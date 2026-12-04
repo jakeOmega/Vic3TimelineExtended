@@ -363,14 +363,19 @@ hidden: the firm's ask is stored (`te_pa_cn_ask`, `te_pa_cn_ask_host`) but shown
 
 **Change, in two parts:**
 
-- [ ] **Show what each firm would thank us for** (display; no owner's answer needed). A "What Our Firms Want" block
+- [x] **Show what each firm would thank us for** (display; no owner's answer needed). A "What Our Firms Want" block
       on the Favors card of each page and a short list under the tab's overview (collapsed, as the ledger): each
       firm's open asks with the Favor each would pay: the law it campaigns for (`te_pa_camp_law`, else its best law
       pick), a legal basis in a named host (the ask above), a charter, a suit against its input's cartel, a tariff
       where one can collect. Each figure is the earn table's own value, read through the same script value the
       payment uses, so the two never drift. The host's country gets a line on its Abroad row ("Firm X would welcome
       a legal basis here").
-- [ ] **New routes that fit a free-trade, antitrust government** (rules; § Decisions, P-b picks which and their sizes).
+      *Built 2026-12-04 (branch `pn-pa-favor`): the tab's section under Standing Orders (collapsed, our own country
+      only) and the Favors card's "What It Wants", a line a want read live: the law (its best law pick), the legal
+      basis it asks, investment rights for a concession it holds, an export market and a technology. Left out, for
+      the owner's call: the charter, the suit and the tariff (each has its own button or petition), the campaign's
+      law before the pick, and the host's line on its Abroad row.*
+- [x] **New routes that fit a free-trade, antitrust government** (rules; § Decisions, P-b picks which and their sizes).
       Candidates, each once in `te_pa_favor_again_years` a firm as the existing routes are:
       - a trade agreement or customs union opening a market the firm exports to (`te_pa_trade` −1);
       - researching the technology a firm seeking A Technical Lead names (`te_pa_tech_pick`) while it seeks it;
@@ -378,6 +383,10 @@ hidden: the firm's ask is stored (`te_pa_cn_ask`, `te_pa_cn_ask_host`) but shown
       - an investment-rights treaty with a host where it holds or wants a concession (wider than today's legal-basis
         route, which pays only where it had an ask);
       - the Favored posture's yearly point raised, or paid up to 30 rather than 20.
+      *Built 2026-12-04 (branch `pn-pa-favor`), P-b as recommended: an export market (trade privileges, a treaty port
+      or no tariffs on its output; a country once a firm, at most once in five years), a technology it named while it
+      seeks A Technical Lead, and investment rights where it holds a concession (once a host, on the legal basis's
+      list), each 12. Ledger lines 460 to 462; play-test items 649 to 658.*
 
 **Guide:** `03-economy.md` § Favor lists the earn table: add the new routes and the new block.
 

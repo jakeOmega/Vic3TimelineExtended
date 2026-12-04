@@ -24464,6 +24464,79 @@ te_pa_gen_fv_law_group = {
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 54 var:te_pa_fv_law ?= 55 var:te_pa_fv_law ?= 56 } } value = 12 }  # lawgroup_trade_policy
 }
 
+# Favor's export market (P2 of the 2026-12-03 play-test notes): how many goods a treaty article reads as its
+# own (input_goods), for the self-check favor_market_goods (te_pa_fv_mk_selfcheck).
+te_pa_gen_fv_mk_goods_n = {
+	value = 0
+	if = { limit = { input_goods = g:advanced_materials } add = 1 }
+	if = { limit = { input_goods = g:aeroplanes } add = 1 }
+	if = { limit = { input_goods = g:ammunition } add = 1 }
+	if = { limit = { input_goods = g:artillery } add = 1 }
+	if = { limit = { input_goods = g:automobiles } add = 1 }
+	if = { limit = { input_goods = g:clippers } add = 1 }
+	if = { limit = { input_goods = g:clothes } add = 1 }
+	if = { limit = { input_goods = g:coal } add = 1 }
+	if = { limit = { input_goods = g:coffee } add = 1 }
+	if = { limit = { input_goods = g:construction } add = 1 }
+	if = { limit = { input_goods = g:consumer_appliances } add = 1 }
+	if = { limit = { input_goods = g:copper } add = 1 }
+	if = { limit = { input_goods = g:digital_access } add = 1 }
+	if = { limit = { input_goods = g:digital_assets } add = 1 }
+	if = { limit = { input_goods = g:dye } add = 1 }
+	if = { limit = { input_goods = g:electricity } add = 1 }
+	if = { limit = { input_goods = g:electronic_components } add = 1 }
+	if = { limit = { input_goods = g:engines } add = 1 }
+	if = { limit = { input_goods = g:explosives } add = 1 }
+	if = { limit = { input_goods = g:fabric } add = 1 }
+	if = { limit = { input_goods = g:fertilizer } add = 1 }
+	if = { limit = { input_goods = g:fine_art } add = 1 }
+	if = { limit = { input_goods = g:fish } add = 1 }
+	if = { limit = { input_goods = g:fruit } add = 1 }
+	if = { limit = { input_goods = g:furniture } add = 1 }
+	if = { limit = { input_goods = g:glass } add = 1 }
+	if = { limit = { input_goods = g:gold } add = 1 }
+	if = { limit = { input_goods = g:grain } add = 1 }
+	if = { limit = { input_goods = g:grid_power } add = 1 }
+	if = { limit = { input_goods = g:groceries } add = 1 }
+	if = { limit = { input_goods = g:hardwood } add = 1 }
+	if = { limit = { input_goods = g:iron } add = 1 }
+	if = { limit = { input_goods = g:ironclads } add = 1 }
+	if = { limit = { input_goods = g:launch_capacity } add = 1 }
+	if = { limit = { input_goods = g:lead } add = 1 }
+	if = { limit = { input_goods = g:liquor } add = 1 }
+	if = { limit = { input_goods = g:luxury_clothes } add = 1 }
+	if = { limit = { input_goods = g:luxury_furniture } add = 1 }
+	if = { limit = { input_goods = g:magnetic_drive_ships } add = 1 }
+	if = { limit = { input_goods = g:manowars } add = 1 }
+	if = { limit = { input_goods = g:meat } add = 1 }
+	if = { limit = { input_goods = g:merchant_marine } add = 1 }
+	if = { limit = { input_goods = g:motor_ships } add = 1 }
+	if = { limit = { input_goods = g:oil } add = 1 }
+	if = { limit = { input_goods = g:opium } add = 1 }
+	if = { limit = { input_goods = g:paper } add = 1 }
+	if = { limit = { input_goods = g:porcelain } add = 1 }
+	if = { limit = { input_goods = g:radios } add = 1 }
+	if = { limit = { input_goods = g:robotics } add = 1 }
+	if = { limit = { input_goods = g:rubber } add = 1 }
+	if = { limit = { input_goods = g:services } add = 1 }
+	if = { limit = { input_goods = g:silk } add = 1 }
+	if = { limit = { input_goods = g:small_arms } add = 1 }
+	if = { limit = { input_goods = g:steamers } add = 1 }
+	if = { limit = { input_goods = g:steel } add = 1 }
+	if = { limit = { input_goods = g:sugar } add = 1 }
+	if = { limit = { input_goods = g:sulfur } add = 1 }
+	if = { limit = { input_goods = g:tanks } add = 1 }
+	if = { limit = { input_goods = g:tea } add = 1 }
+	if = { limit = { input_goods = g:tech_metals } add = 1 }
+	if = { limit = { input_goods = g:telephones } add = 1 }
+	if = { limit = { input_goods = g:tobacco } add = 1 }
+	if = { limit = { input_goods = g:tools } add = 1 }
+	if = { limit = { input_goods = g:tourism } add = 1 }
+	if = { limit = { input_goods = g:transportation } add = 1 }
+	if = { limit = { input_goods = g:wine } add = 1 }
+	if = { limit = { input_goods = g:wood } add = 1 }
+}
+
 # The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call
 # these). A firm that would petition for a law (asks 1, 4 and 5) campaigns for it while it is not ripe, and petitions
 # once the law would probably pass and no strong, angry movement stands against it. Each reading takes one law by its

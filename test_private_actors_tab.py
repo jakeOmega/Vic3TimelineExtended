@@ -211,10 +211,12 @@ class StructureTest(unittest.TestCase):
         body = _type_body(self.gui, "te_pa_tab_body")
         content = _no_comments(body[body.index('block "te_pa_tab_layout"'):])
         # the second pass's petition box (Task W1) straight under the overview, the QoL pass's Standing Orders under
-        # it, the chassis S3's movement actors between them and the firms (shown only while one exists)
+        # it, P2 of the 2026-12-03 play-test notes' What Our Firms Want under that, the chassis S3's movement actors
+        # between them and the firms (shown only while one exists)
         self.assertEqual(re.findall(r"^\t+(te_pa_\w+_panel) = \{\}", content, re.M),
-                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel", "te_pa_ma_roster_panel",
-                          "te_pa_roster_panel", "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
+                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel", "te_pa_wants_panel",
+                          "te_pa_ma_roster_panel", "te_pa_roster_panel", "te_pa_politics_panel", "te_pa_abroad_panel",
+                          "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
         self.assertIn("te_window_private_actors_tab_sgui", body[body.index('blockoverride "tab_gate"'):])
@@ -226,7 +228,7 @@ class StructureTest(unittest.TestCase):
         # the chassis S3's movement actors at the foot of column 1; none but theirs hides while the tab is open (it
         # shows only while a movement actor exists)
         self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel",
-                                    "te_pa_ma_roster_panel"],
+                                    "te_pa_wants_panel", "te_pa_ma_roster_panel"],
                                    ["te_pa_roster_panel"],
                                    ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))
@@ -459,7 +461,11 @@ class StructureTest(unittest.TestCase):
                                                                   "te_pa_c_deed_until",
                                                                   # U4 of the play-test notes of 2026-12-03: the
                                                                   # Abroad section's two lists' client-side flags
-                                                                  "te_pa_ab_here_open", "te_pa_ab_out_open"}
+                                                                  "te_pa_ab_here_open", "te_pa_ab_out_open",
+                                                                  # P2 of the play-test notes of 2026-12-03: What Our
+                                                                  # Firms Want's client-side flag and its stored count
+                                                                  # (a country variable)
+                                                                  "te_pa_fw_open", "te_pa_fw_firms"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}

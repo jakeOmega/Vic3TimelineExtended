@@ -1722,6 +1722,8 @@ te_pa_row_sync = {
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_state TO = te_pa_r_fv_inv_state }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_until TO = te_pa_r_fv_inv_until }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_peace_until TO = te_pa_r_fv_peace_until }
+			# P2 of the 2026-12-03 play-test notes: the names What Our Firms Want gives (te_pa_favor_effects.txt).
+			te_pa_fw_row_sync = yes
 		}
 	}
 	else = {
@@ -2614,7 +2616,9 @@ te_pa_gen_ver_firm = {
 #     and the reason its row gives, each rewritten at its next turn;
 #   - the country's marks of the last stalled and sped law (Task 5a), and the sides' law: renumbered while a law is
 #     being enacted (the sides are on it), dropped with the sides otherwise;
-#   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after.
+#   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after;
+#   - Favor's marks by number: a firm's wants (named again at its turn), Stand Down's and Back This Law's marks, its
+#     stance stamps (stamped again while a law is enacted) and its tariff slots (a pending 5 lost at most).
 # A version the present numbering strictly extends (te_pa_gen_ver_compatible) names the same things by the same
 # numbers, so the country is re-stamped and every firm assessed afresh, its law picks with it (its best law may be one
 # the update added), and nothing lapses: the petition, the pledges, the reasons and the ledger run on.
@@ -2676,6 +2680,23 @@ te_pa_gen_ver_check = {
 			te_pa_gen_ver_zero = { VAR = te_pa_sp_tech }
 			te_pa_gen_ver_zero = { VAR = te_pa_reason_good }
 			te_pa_gen_ver_zero = { VAR = te_pa_reason_law }
+			# Favor (te_pa_favor_effects.txt), its marks by number. What it wants (P2 of the play-test notes of
+			# 2026-12-03: the technology, a research index, and the law with what it would pay), named again at its
+			# next turn; the law it was paid to stand down on or back (it may stall and spend against that enactment
+			# again, the Favor spent not returned); its stance's stamp on the law being enacted (stamped again below);
+			# and its tariff slots' last level, pending move and ten-year span by good (a move pending its year's hold
+			# pays nothing, and a slot's span is forgotten, so the slot may earn its 5 once more within ten years).
+			te_pa_drop = { VAR = te_pa_fv_tw }
+			te_pa_drop = { VAR = te_pa_fv_wl_law }
+			te_pa_drop = { VAR = te_pa_fv_wl_pts }
+			te_pa_drop = { VAR = te_pa_fv_wl_g }
+			te_pa_drop = { VAR = te_pa_fv_down_law }
+			te_pa_drop = { VAR = te_pa_fv_back_law }
+			te_pa_drop = { VAR = te_pa_fv_lst }
+			te_pa_drop = { VAR = te_pa_fv_lst_law }
+			te_pa_fv_tariff_clear = { S = out }
+			te_pa_fv_tariff_clear = { S = in1 }
+			te_pa_fv_tariff_clear = { S = in2 }
 			te_pa_row_sync = yes
 		}
 		te_pa_drop = { VAR = te_pa_stall_law }
@@ -2689,6 +2710,8 @@ te_pa_gen_ver_check = {
 					limit = { has_variable = te_pa_side_of }
 					set_variable = { name = te_pa_side_of value = scope:te_pa_home.var:te_pa_side_law }
 				}
+				# Favor's stance stamps on the law, by its new number (dropped above)
+				te_pa_fv_sides_open = yes
 			}
 			else = {
 				every_company = {

@@ -2140,6 +2140,11 @@ NAME_LOCS = (
     # organizations, slice B1: the interest group whose leader an organization's attempt aimed at, staged on the
     # country for its notice (te_pa_orgv_b_notice)
     NameLoc("te_pa_org_note_ig_name", "ig", "te_pa_org_note_ig", "country"),
+    # P2 of the 2026-12-03 play-test notes, What Our Firms Want (te_pa_fw_row_sync): the law, the technology and the
+    # good a firm's want names, from its row
+    NameLoc("te_pa_fw_law_name", "law", "te_pa_r_fw_law"),
+    NameLoc("te_pa_fw_tech_name", "tech", "te_pa_r_fw_tech"),
+    NameLoc("te_pa_fw_good_name", "good", "te_pa_r_fw_good"),
 )
 
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at

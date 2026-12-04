@@ -136,10 +136,10 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_slots_largest` (C, § 14) | armed by the first challenge that carries with no other unslotted movement past the target too (a queue of challengers would read BROKEN), read after the refill | the largest unslotted movement no longer beats the smallest slotted one by both margins (`smallest`, `largest_unslotted`; a waiting slot reads 0) | it still does: the ranking's `ordered_political_movement` by `te_pa_ma_support_value` did not take the largest | rank by support read afresh at the ranking into a variable, as the check itself reads it |
 | `org_victims_by_standing` (B2, § 21.19 "Pairs") | the first deed in a game whose state holds 1,000 or more people below the victims' line and at least one pop at or above it (`te_pa_orgv_selfcheck_deed`, at the end of `te_pa_orgv_d_strike`), read within the deed's own effect: the victims and the spared before the kills (`v0`, `s0`) and after them (`v1`, `s1`) | the spared kept 99.9% or more of their number and the victims fell to 99.6% or less (`TE_SELF_CHECK OK org_victims_by_standing state=… victims=a->b spared=c->d`): culture and religion passed together to `kill_population_percent_in_state` act as AND, so only the victim pairs died | BROKEN: the spared fell by more than 0.1%, or the victims did not fall | pass the culture alone, and only for a culture with no pop at or above the line in the state (checked by `any_scope_pop` first), so no accepted pop can be hit; a smaller state reads no verdict and the next deed arms it. Read at once, not a week later as the design wrote: a pop's size moves within the effect, and a census a week on has moved for other reasons |
 | `org_flight_abroad` (B2, § 4.3) | the first deed in a game whose victims with a destination number 1,000 or more (`mv`), read within the deed's effect after the moves | the victims fell by 2.5% or more of `mv` after the kills (`TE_SELF_CHECK OK org_flight_abroad … movable= fled= need=`): `move_partial_pop` moves a pop abroad | BROKEN: they fell by less | no flight, and D1 counts the deaths alone (the kin from the victims' cultures, no receiving country) |
+| `favor_market_goods` (P2 of the 2026-12-03 play-test notes, Favor's export market) | the first promise of no tariffs (`no_tariffs`) whose beneficiary is a country with firms, at that country's monthly pulse (`te_pa_fv_mk_selfcheck`, once a game) | every such article reads exactly one good (`input_goods = g:<good>` tried for every good, the generated `te_pa_gen_fv_mk_goods_n`; `articles`, `one`), so a promise of no tariffs on a firm's output pays and one on another good does not | some article reads no good (`none`: the read fails, and the route never pays for a promise of no tariffs) or more than one (`many`: it reads true for goods the article does not name, and would pay for the wrong good) | count a promise of no tariffs as trade privileges are counted, where the granting country's market imports the firm's output (`te_pa_fv_mk_article`'s third term, and `te_pa_fv_mk_meet`'s) |
 | `pa_ties_ranked` (playtest notes U1, 2026-12-04) | the first row sync of a firm the Politics section names as a group's largest patron (`te_pa_pv_f1`), giving half the group's patronage or more (`te_pa_pv_u1` 0.5) of a group whose multiplier is 0.1 or more, so its record is far above the floor a quarter's fade could take it under | `n` 1 or more: the Political Ties' `ordered_interest_group` reads the firm's records through `te_pa_gen_tie_pu` and `scope:te_pa_tie_firm` | `n` 0: the value reads nothing through the saved scope, and every firm's page says it gives no patronage | a generated `if` chain a group on the firm, writing each group's record onto the row and ranking there |
 
 | `od_movement_ideology` (the follow-up of 2026-12-04, items 626 to 630) | the first turn in a game of an organization whose type may hold more than one ideology (`te_pa_gen_od_ideology_several`: the cultural minority, the socialist, the fascist, the pro-slavery, absolutist, Carlist and Miguelist types) | `has_ideology` on the movement reads true for one of its type's ideologies and false for the labor ideology, which none of those types holds: `te_pa_gen_od_best` picks the Demand by the ideology the movement holds | none of its type's ideologies reads true, or the labor ideology does: `has_ideology` does not read a movement's ideology | built: the choice's last branch, the type's own ideology, so a cultural minority asks by its first pluralist ideology (the National Supremacy one) whatever its core; to drop the read, generate one branch a type |
-
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -4257,3 +4257,53 @@ and the pages, and let a few months pass.
      under its voice; the hover says whether the group is in the government now and that its campaign money goes
      there unless a request of the government sends it elsewhere. Self-check `pa_ties_ranked` (§ Self-checks): one
      line in `debug.log` once a firm patronizes a group heavily; BROKEN means every firm's Political Ties read empty.
+
+### The play-test notes of 2026-12-03: P2, Favor's three more routes and What Our Firms Want (items 649 to 658; 2026-12-04)
+
+The owner's note: "Favor feels hard to get from firms - I have free trade and antitrust, so I cannot move tariffs for
+them or grant charters. Law enactments in their favor (and tariff moves) are necessarily rare. Getting a legal basis
+they want seems rare (maybe I just don't know or am not paying attention to where they want it?), petitions are rare
+(they probably should be kinda rare, so the player isn't spammed with them)." Three more routes pay 12 each: an export
+market, a technology the firm wanted and investment rights where it holds a concession. The tab's What Our Firms Want
+section lists what each firm wants now (`docs/systems/mod_systems/private_actors.md` § Favor, "Three more routes" and
+"What Our Firms Want"; the `favor_market_goods` self-check). A plain build serves; a country with a dozen firms, some
+exporting, one seeking A Technical Lead and one with a concession abroad on Corporate Concessions shows every line.
+
+649. **The section.** On our own Private Actors tab, What Our Firms Want sits under Standing Orders, closed, its header
+     giving the count of firms that want something. Click it open and closed. On another country's tab it is not
+     there. With no firm wanting anything, it reads "None of our firms wants anything now that would raise its Favor."
+650. **A firm's lines.** Each firm listed shows its name and, at the right, its arrow, which opens its page. Under it,
+     one line a want: Law, Legal Basis, Investment Rights, Export Market, Research. Hover each: the tooltip names the
+     action and what it pays, in plain sentences. Nothing is cut off at 480 wide in the narrow layout.
+651. **A want met goes at once.** Research the technology a firm's Research line names: the line goes the day it
+     completes, not at the firm's next turn. A law named on a Law line that passes leaves the line at the sides'
+     settlement.
+652. **Research pays.** The firm's Favor rises 12 the day the technology completes (or within the month). The ledger
+     reads "counts <technology>, now researched, in its government's favor", with ", one of N firms that do" where
+     several earned. A firm whose goal is not A Technical Lead shows no Research line and earns nothing for it. The
+     Research line never names the technology we were researching at the firm's turn; after a payment the firm shows
+     no Research line for three years.
+653. **An export market pays.** A firm that exports its output (its Export Market line shows the good): get trade
+     privileges from a country whose market imports that good. Within a month its Favor rises 12 and the ledger reads
+     "counts the market <country> opened to its <good> in its government's favor". The line goes for five years.
+654. **No reward for toggling.** Cancel those trade privileges and sign them again: nothing more. A second country's
+     privileges within the five years pay nothing then, and pay the month the five years end, if the treaty still
+     stands. A treaty that stood when the rule was first switched on, or when the firm was founded, pays nothing; one
+     signed while the rule was off pays once the rule is back on, as a new treaty would.
+655. **A promise of no tariffs.** A treaty in which another country agrees to set no tariffs on the firm's output pays
+     the 12; one on another good does not. Read `TE_SELF_CHECK ... favor_market_goods` in `debug.log` at the first
+     such article (Self-checks table): OK needs every such article to read exactly one good.
+656. **Investment rights pay.** A firm with a concession on Corporate Concessions or the open world (its Investment
+     Rights line names the host): sign investment rights with that host. At the concession's next quarter its Favor
+     rises 12 and, within a month, the ledger reads "counts the legal basis its concession in <state> has
+     gained in its government's favor", with ", one of N firms that do" where several earned that month: bring a
+     host where several firms hold concessions into our power bloc and see one line, not one a concession. Cancel and
+     sign again: nothing more. A firm that also had an ask in that host earns 12 once, not twice.
+657. **The Favors card.** On our own firm's page, the Favors card shows "What It Wants" with the same lines, before the
+     requests' buttons. A foreign firm's page shows none.
+658. **How often, over a soak.** Over a few decades of an observed game (the AI probe counts ledger lines 460 to 462
+     among the outcomes), note how much Favor the new routes add a firm a decade and whether AI governments earn by
+     them too. The design's ceiling is 72 a decade for a firm that exports and seeks A Technical Lead (24 from markets,
+     48 from technologies, the latter only where the country researches what it names)
+     (`private_actors.md` § Favor, "Every route, sized"). Under Free Trade and an antitrust law that forbids charters,
+     check whether a firm now reaches the price of a middle request (20 to 40) within ten years.

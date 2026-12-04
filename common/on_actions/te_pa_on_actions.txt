@@ -130,3 +130,22 @@ te_pa_movement_disbanded = {
 		}
 	}
 }
+
+# P2 of the 2026-12-03 play-test notes: a technology a firm wanted, researched, earns its government Favor at once
+# (te_pa_fv_tech_settle, te_pa_favor_effects.txt; te_pa_fv_monthly pays any this missed). Root = the country that
+# acquired it, as Research Commons and Cultural Hegemony read it (te_research_commons_on_actions.txt,
+# cultural_hegemony_on_actions.txt); scope:technology is not read.
+on_acquired_technology = {
+	on_actions = {
+		te_pa_fv_tech_on_action
+	}
+}
+
+te_pa_fv_tech_on_action = {
+	trigger = {
+		te_pa_on = yes
+	}
+	effect = {
+		te_pa_fv_tech_settle = yes
+	}
+}

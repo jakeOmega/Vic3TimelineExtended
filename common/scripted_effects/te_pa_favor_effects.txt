@@ -43,6 +43,10 @@
 #   216 no longer eases a cartel: the cartel is gone
 #   217 is exposed giving secret money at its government's request (the government's scandal)
 #   218 no longer eases its cartel: private ownership has ended (F9)
+# P2 of the 2026-12-03 play-test notes (§ P2 below; 460-469, the next free block of ten when it was built):
+#   460 counts the market <country> opened to its <good> in its government's favor (and N other firms with it)
+#   461 counts <technology>, now researched, in its government's favor (and N other firms with it)
+#   462 counts investment rights for its concession in <state> in its government's favor
 
 # ---------------------------------------------------------------------------
 # F1, the number: its one writer and the year's tallies
@@ -98,6 +102,8 @@ te_pa_fv_turn = {
 		te_pa_fv_tariff_slot = { S = out DIR = up }
 		te_pa_fv_tariff_slot = { S = in1 DIR = down }
 		te_pa_fv_tariff_slot = { S = in2 DIR = down }
+		# P2 of the 2026-12-03 play-test notes: what it wants now that would earn Favor (§ P2 below).
+		te_pa_fv_wants_turn = yes
 	}
 }
 
@@ -186,6 +192,8 @@ te_pa_fv_firm_quarter = {
 	}
 	# Invest Here's and Keep the Peace's ends (pa4).
 	te_pa_fv_req2_quarter = yes
+	# P2 of the 2026-12-03 play-test notes: its want of investment rights, read again at its concessions' step.
+	te_pa_fv_p2_quarter = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -240,6 +248,18 @@ te_pa_fv_law_settled = {
 				limit = { te_pa_gen_fv_lg_recent = no }
 				te_pa_favor_set = { BY = te_pa_fv_law_earn WHY = earned }
 				te_pa_gen_fv_lg_stamp = yes
+				# P2 of the 2026-12-03 play-test notes: a law it named in this group would pay nothing now, so its
+				# Law line goes (named again at its turn, from a group that may pay).
+				if = {
+					limit = {
+						has_variable = te_pa_fv_wl_g
+						var:te_pa_fv_wl_g >= var:te_pa_fv_g
+						var:te_pa_fv_wl_g <= var:te_pa_fv_g
+					}
+					te_pa_drop = { VAR = te_pa_fv_wl_law }
+					te_pa_drop = { VAR = te_pa_fv_wl_pts }
+					te_pa_drop = { VAR = te_pa_fv_wl_g }
+				}
 				add_to_temporary_list = te_pa_fv_earners
 				scope:te_pa_side_home = { change_variable = { name = te_pa_fv_n add = 1 } }
 			}
@@ -261,6 +281,8 @@ te_pa_fv_law_settled = {
 		remove_variable = te_pa_fv_law
 		remove_variable = te_pa_fv_lg
 		remove_variable = te_pa_fv_n
+		# P2 of the 2026-12-03 play-test notes: a firm that named the law wants it no longer.
+		te_pa_fv_wants_law_passed = yes
 	}
 	# The stamps go, and with them Stand Down's and Back This Law's marks: a request lasts its enactment, so a mark
 	# cannot carry into a later enactment of the same law (the exploit review).
@@ -1207,6 +1229,14 @@ te_pa_fv_monthly = {
 	te_pa_fv_scandal_refresh = yes
 	# pa4: the state card's Invest Here list closes once its state is no longer ours.
 	te_pa_fv_inv_list_monthly = yes
+	# P2 of the 2026-12-03 play-test notes: an export market opened, and a technology a firm wanted that
+	# on_acquired_technology did not pay (§ P2).
+	te_pa_fv_mk_monthly = yes
+	te_pa_fv_tech_settle = yes
+	te_pa_fv_rights_line = yes
+	# What Our Firms Want's header: how many firms want something, stored once a month (a figure that describes, so
+	# it need not read live; each firm's lines do).
+	set_variable = { name = te_pa_fw_firms value = te_pa_fw_firms_n }
 }
 
 # Country scope. Either scandal's modifier goes (the refresh, before it re-applies one; and the teardown, which keeps
@@ -1348,6 +1378,9 @@ te_pa_favor_resume = {
 		te_pa_gen_fv_lg_shift = yes
 		# Issue #2160: Leave Them Be's five years.
 		te_pa_month_shift = { VAR = te_pa_fv_leave_until }
+		# P2 of the 2026-12-03 play-test notes: the export market's span and the technology's.
+		te_pa_month_shift = { VAR = te_pa_fv_mk_month }
+		te_pa_month_shift = { VAR = te_pa_fv_tw_month }
 	}
 }
 
@@ -1391,6 +1424,8 @@ te_pa_favor_clear = {
 	te_pa_drop = { VAR = te_pa_fv_peace_until }
 	# Issue #2160: Leave Them Be's term.
 	te_pa_drop = { VAR = te_pa_fv_leave_until }
+	# P2 of the 2026-12-03 play-test notes: its wants and the three routes' memory.
+	te_pa_fv_p2_clear = yes
 }
 
 te_pa_fv_tariff_clear = {
@@ -2138,3 +2173,492 @@ te_pa_fv_leave_turn = {
 }
 
 # Its term goes with the firm (te_pa_favor_clear) and moves on by the months the rule was off (te_pa_favor_resume).
+
+# ===========================================================================
+# P2 of the 2026-12-03 play-test notes, "Favor is hard to earn" (private_actors.md § Favor, "Three more routes" and
+# "What Our Firms Want"; the numbers te_pa_favor_values.txt § P2, the tests te_pa_favor_triggers.txt § P2). Three more
+# routes, each paid only for what the firm wants at that moment, and what the tab's block names:
+#   an export market   a country grants us trade privileges or a treaty port while its market imports the firm's
+#                      output, or agrees to set no tariffs on that good (ledger 460): read each month from our
+#                      treaties in force (te_pa_fv_mk_monthly), each country once a firm for good, at most once in
+#                      te_pa_fv_market_years
+#   a technology       the one it named at its turn while it seeks A Technical Lead, one its country was not
+#                      researching then, researched (ledger 461): read at on_acquired_technology
+#                      (te_pa_fv_tech_on_action) and each month (te_pa_fv_monthly); none named within
+#                      te_pa_fv_tech_years of its last payment
+#   investment rights  a legal basis that licenses investment (investment rights, our subject, our power bloc) where it
+#                      holds a concession on a weaker one (ledger 462): read at the concession's quarter
+#                      (te_pa_fv_rights_read), once a host for good
+#
+# On the firm (company variables, unset while unused; te_pa_favor_clear drops them):
+#   te_pa_fv_wl_law, _wl_pts   the law it names, its group unpaid for ten years, and what it would pay (its turn);
+#   te_pa_fv_wl_g              its group's number (its Law line goes when a law of that group pays it)
+#   te_pa_fv_tw                the technology it wants researched, a research index (its turn)
+#   te_pa_fv_tw_month          the month it last earned for a technology (none is named within te_pa_fv_tech_years)
+#   te_pa_fv_mk_seeded         its first look at its country's treaties is made (what stood then never pays)
+#   te_pa_fv_mk_seen           (a list) the countries it has met: paid, or counted unpaid at its first look or while it
+#                              did not export the good; once each, for good
+#   te_pa_fv_mk_month          the month it last earned for an export market
+#   (investment rights pay once a host on te_pa_fv_hosts, the legal basis's list, so one host pays 12 once in all)
+#   te_pa_fv_rw_state, _rw_host  a concession of its on a weaker basis, for the block (its quarter's, rewritten each one)
+#   te_pa_fv_mk_paid_p, te_pa_fv_tw_paid  a month's payment staged for its line (transient)
+#   te_pa_fv_rt_paid, _rt_paid_h  a payment for investment rights (its state and host) staged for the month's line
+# On the country, a month's count of earners (transient): te_pa_fv_mk_n, te_pa_fv_tw_n; te_pa_fv_rt_n, held from the
+# concessions' quarters to the month's line; and What Our Firms Want's count, te_pa_fw_firms.
+# ===========================================================================
+
+# Company scope, the firm's turn (te_pa_fv_turn's firm branch: this turn's law pick, technologies and goal). A
+# technology it named that is researched already pays first (te_pa_fv_monthly pays it within the month, so this is
+# the rare case of a turn before that). Then what it wants now is named again.
+te_pa_fv_wants_turn = {
+	if = {
+		limit = {
+			has_variable = te_pa_fv_tw
+			te_pa_gen_fv_tech_held = yes
+		}
+		te_pa_favor_set = { BY = te_pa_favor_tech WHY = earned }
+		set_variable = { name = te_pa_fv_tw_month value = te_history_month_index }
+		save_scope_as = te_pa_l_actor
+		save_scope_as = te_pa_fv_tw_one
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 461 KNOWN = 1 } }
+		scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_tech value = scope:te_pa_fv_tw_one.var:te_pa_fv_tw } }
+	}
+	# The law it names, while a law of its group has not paid it within te_pa_favor_again_years (te_pa_fv_law and
+	# te_pa_fv_g staged as te_pa_fv_law_settled stages them, and dropped).
+	te_pa_drop = { VAR = te_pa_fv_wl_law }
+	te_pa_drop = { VAR = te_pa_fv_wl_pts }
+	te_pa_drop = { VAR = te_pa_fv_wl_g }
+	if = {
+		limit = {
+			has_variable = te_pa_g_law_best_law
+			var:te_pa_g_law_best_law > 0
+			te_pa_fv_wl_pts_value > 0
+		}
+		set_variable = { name = te_pa_fv_law value = var:te_pa_g_law_best_law }
+		set_variable = { name = te_pa_fv_g value = te_pa_gen_fv_law_group }
+		if = {
+			limit = { te_pa_gen_fv_lg_recent = no }
+			set_variable = { name = te_pa_fv_wl_law value = var:te_pa_g_law_best_law }
+			set_variable = { name = te_pa_fv_wl_pts value = te_pa_fv_wl_pts_value }
+			set_variable = { name = te_pa_fv_wl_g value = var:te_pa_fv_g }
+		}
+		remove_variable = te_pa_fv_law
+		remove_variable = te_pa_fv_g
+	}
+	# The technology, while it seeks A Technical Lead and its span is free (te_pa_fv_tech_years since it last earned
+	# for one): the first of its candidates its home can research and is not researching now (te_pa_fv_tw_pick), so
+	# only a change in what the country researches pays. None, and it wants none this year. Within the span it names
+	# none, so nothing it would have earned waits for the span's end.
+	te_pa_drop = { VAR = te_pa_fv_tw }
+	if = {
+		limit = {
+			var:te_pa_goal ?= 7
+			te_pa_fv_tw_free = yes
+			te_pa_fv_tw_pick > 0
+		}
+		set_variable = { name = te_pa_fv_tw value = te_pa_fv_tw_pick }
+	}
+}
+
+# Country scope, the sides settled on a law that passed (te_pa_fv_law_settled; var:te_pa_side_done its number): a
+# firm that named it wants it no longer.
+te_pa_fv_wants_law_passed = {
+	every_company = {
+		limit = {
+			has_variable = te_pa_fv_wl_law
+			var:te_pa_fv_wl_law >= te_pa_fv_side_done
+			var:te_pa_fv_wl_law <= te_pa_fv_side_done
+		}
+		remove_variable = te_pa_fv_wl_law
+		te_pa_drop = { VAR = te_pa_fv_wl_pts }
+		te_pa_drop = { VAR = te_pa_fv_wl_g }
+	}
+}
+
+# Company scope, the quarter (te_pa_fv_firm_quarter): its concession on a weaker basis is read again at its slot's
+# step later in this walk (te_pa_fv_rights_read), so the block names one that still stands.
+te_pa_fv_p2_quarter = {
+	te_pa_drop = { VAR = te_pa_fv_rw_state }
+	te_pa_drop = { VAR = te_pa_fv_rw_host }
+}
+
+# ---------------------------------------------------------------------------
+# A technology it wanted, researched
+# ---------------------------------------------------------------------------
+
+# Country scope (on_acquired_technology, and each month with the rule on: te_pa_fv_monthly). Every firm of the country
+# whose named technology is now researched earns, and its want goes; one line, from the largest earner
+# (te_pa_v_power), its size the count. A technology cannot be researched twice, so nothing here can be farmed.
+te_pa_fv_tech_settle = {
+	save_scope_as = te_pa_fv_tw_home
+	set_variable = { name = te_pa_fv_tw_n value = 0 }
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			has_variable = te_pa_fv_tw
+			te_pa_gen_fv_tech_held = yes
+		}
+		te_pa_favor_set = { BY = te_pa_favor_tech WHY = earned }
+		set_variable = { name = te_pa_fv_tw_month value = te_history_month_index }
+		set_variable = { name = te_pa_fv_tw_paid value = var:te_pa_fv_tw }
+		remove_variable = te_pa_fv_tw
+		add_to_temporary_list = te_pa_fv_tw_earners
+		scope:te_pa_fv_tw_home = { change_variable = { name = te_pa_fv_tw_n add = 1 } }
+	}
+	if = {
+		limit = { var:te_pa_fv_tw_n > 0 }
+		ordered_in_list = {
+			list = te_pa_fv_tw_earners
+			order_by = te_pa_v_power
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_fv_tw_top
+		}
+		scope:te_pa_fv_tw_top = { save_scope_as = te_pa_l_actor }
+		save_scope_value_as = { name = te_pa_l_size value = var:te_pa_fv_tw_n }
+		te_pa_ledger_add = { VERB = 461 KNOWN = 1 }
+		scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_tech value = scope:te_pa_fv_tw_top.var:te_pa_fv_tw_paid } }
+		every_in_list = {
+			list = te_pa_fv_tw_earners
+			remove_variable = te_pa_fv_tw_paid
+		}
+	}
+	remove_variable = te_pa_fv_tw_n
+}
+
+# ---------------------------------------------------------------------------
+# An export market opened for its output
+# ---------------------------------------------------------------------------
+
+# Country scope (te_pa_fv_monthly; scope:te_pa_home). With a treaty in force that grants us trade privileges or a
+# treaty port, or a promise of no tariffs, each firm counts the countries it has not met before (te_pa_fv_mk_meet). A
+# firm's first look counts them without pay, so a treaty that stood before it (or before this build) never pays. One
+# line, from the largest earner, its size the count.
+te_pa_fv_mk_monthly = {
+	te_pa_fv_mk_selfcheck = yes
+	if = {
+		limit = {
+			any_scope_treaty = {
+				any_scope_article = {
+					# the type first: a mutual article (an alliance, a defensive pact) has no source or target
+					OR = {
+						has_type = trade_privilege
+						has_type = treaty_port
+						has_type = no_tariffs
+					}
+					target_country = scope:te_pa_home
+				}
+			}
+		}
+		set_variable = { name = te_pa_fv_mk_n value = 0 }
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				has_variable = te_pa_g_out_good
+				var:te_pa_g_out_good > 0
+			}
+			save_scope_as = te_pa_fv_mk_firm
+			if = {
+				limit = { has_variable = te_pa_fv_mk_seeded }
+				te_pa_fv_mk_walk = { PAY = yes }
+			}
+			else = {
+				te_pa_fv_mk_walk = { PAY = no }
+				set_variable = { name = te_pa_fv_mk_seeded value = 1 }
+			}
+		}
+		if = {
+			limit = { var:te_pa_fv_mk_n > 0 }
+			ordered_in_list = {
+				list = te_pa_fv_mk_earners
+				order_by = te_pa_v_power
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_fv_mk_top
+			}
+			scope:te_pa_fv_mk_top = { save_scope_as = te_pa_l_actor }
+			save_scope_value_as = { name = te_pa_l_size value = var:te_pa_fv_mk_n }
+			te_pa_ledger_add = { VERB = 460 KNOWN = 1 }
+			scope:te_pa_l_new ?= {
+				set_variable = { name = te_pa_l_host value = scope:te_pa_fv_mk_top.var:te_pa_fv_mk_paid_p }
+				set_variable = { name = te_pa_l_good value = scope:te_pa_fv_mk_top.var:te_pa_g_out_good }
+			}
+			every_in_list = {
+				list = te_pa_fv_mk_earners
+				remove_variable = te_pa_fv_mk_paid_p
+			}
+		}
+		remove_variable = te_pa_fv_mk_n
+	}
+	else = {
+		# No such treaty: every firm's first look is made now, at nothing, so the next treaty is new to it.
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				NOT = { has_variable = te_pa_fv_mk_seeded }
+			}
+			set_variable = { name = te_pa_fv_mk_seeded value = 1 }
+		}
+	}
+}
+
+# Company scope (scope:te_pa_fv_mk_firm, scope:te_pa_home its country). Each article of our treaties that opens a
+# market to us (te_pa_fv_mk_article), met (PAY yes: paid where it pays) or only counted (PAY no: the first look).
+te_pa_fv_mk_walk = {
+	scope:te_pa_home = {
+		every_scope_treaty = {
+			every_scope_article = {
+				limit = { te_pa_fv_mk_article = yes }
+				save_scope_as = te_pa_fv_mk_art
+				source_country = { save_scope_as = te_pa_fv_mk_p }
+				scope:te_pa_fv_mk_firm = { te_pa_fv_mk_meet = { PAY = $PAY$ } }
+			}
+		}
+	}
+}
+
+# Company scope (scope:te_pa_fv_mk_art the article, scope:te_pa_fv_mk_p the country that grants it). A country it has
+# not met pays where it exports its output, its span is free, and the country's market imports the good (trade
+# privileges, a treaty port) or the article names the good (no tariffs); paid, it is met for good, so a treaty signed,
+# cancelled and signed again pays nothing more. It is met unpaid at the first look and where the firm does not export
+# the good (a market it did not want). A country held back only by the span or by its market not buying the good now
+# is not met: it pays the month that block lifts, so nothing is lost to the wait.
+te_pa_fv_mk_meet = {
+	if = {
+		limit = {
+			trigger_if = {
+				limit = { has_variable_list = te_pa_fv_mk_seen }
+				NOT = { is_target_in_variable_list = { name = te_pa_fv_mk_seen target = scope:te_pa_fv_mk_p } }
+			}
+		}
+		if = {
+			limit = {
+				always = $PAY$
+				te_pa_fv_mk_wants = yes
+				te_pa_fv_mk_free = yes
+				OR = {
+					scope:te_pa_fv_mk_art = { has_type = no_tariffs }
+					te_pa_gen_fv_mk_buys = yes
+				}
+			}
+			add_to_variable_list = { name = te_pa_fv_mk_seen target = scope:te_pa_fv_mk_p }
+			te_pa_favor_set = { BY = te_pa_favor_market WHY = earned }
+			set_variable = { name = te_pa_fv_mk_month value = te_history_month_index }
+			set_variable = { name = te_pa_fv_mk_paid_p value = scope:te_pa_fv_mk_p }
+			add_to_temporary_list = te_pa_fv_mk_earners
+			scope:te_pa_home = { change_variable = { name = te_pa_fv_mk_n add = 1 } }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { always = $PAY$ }
+					te_pa_fv_mk_wants = no
+				}
+			}
+			add_to_variable_list = { name = te_pa_fv_mk_seen target = scope:te_pa_fv_mk_p }
+		}
+	}
+}
+
+# Country scope (te_pa_fv_mk_monthly; scope:te_pa_home). The self-check favor_market_goods, once a game: at the first
+# promise of no tariffs to a country with the rule on, how many goods each such article reads as its own
+# (input_goods = g:<good>, the form vanilla's own duplicate check and te_bulk_tariff_barred use, unread in game until
+# now), every good tried (te_pa_gen_fv_mk_goods_n). An article names one good, so OK only where each reads exactly
+# one; BROKEN where any reads none (the read fails) or more than one (it reads true for goods it doesn't name).
+te_pa_fv_mk_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_fvmk_done }
+			any_scope_treaty = {
+				any_scope_article = {
+					has_type = no_tariffs
+					target_country = scope:te_pa_home
+				}
+			}
+		}
+		set_global_variable = { name = te_pa_sc_fvmk_done value = 1 }
+		set_global_variable = { name = te_pa_sc_fvmk_n value = 0 }
+		set_global_variable = { name = te_pa_sc_fvmk_one value = 0 }
+		set_global_variable = { name = te_pa_sc_fvmk_none value = 0 }
+		set_global_variable = { name = te_pa_sc_fvmk_many value = 0 }
+		every_scope_treaty = {
+			every_scope_article = {
+				limit = {
+					has_type = no_tariffs
+					target_country = scope:te_pa_home
+				}
+				change_global_variable = { name = te_pa_sc_fvmk_n add = 1 }
+				if = {
+					limit = { te_pa_gen_fv_mk_goods_n = 1 }
+					change_global_variable = { name = te_pa_sc_fvmk_one add = 1 }
+				}
+				else_if = {
+					limit = { te_pa_gen_fv_mk_goods_n < 1 }
+					change_global_variable = { name = te_pa_sc_fvmk_none add = 1 }
+				}
+				else = {
+					change_global_variable = { name = te_pa_sc_fvmk_many add = 1 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_pa_sc_fvmk_n > 0
+				global_var:te_pa_sc_fvmk_one >= global_var:te_pa_sc_fvmk_n
+			}
+			debug_log = "TE_SELF_CHECK OK favor_market_goods articles=[GetGlobalVariable('te_pa_sc_fvmk_n').GetValue|0] one=[GetGlobalVariable('te_pa_sc_fvmk_one').GetValue|0] none=0 many=0 country=[THIS.GetCountry.GetTagName] (each promise of no tariffs to us reads exactly one good: input_goods = g:<good> names its good) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN favor_market_goods articles=[GetGlobalVariable('te_pa_sc_fvmk_n').GetValue|0] one=[GetGlobalVariable('te_pa_sc_fvmk_one').GetValue|0] none=[GetGlobalVariable('te_pa_sc_fvmk_none').GetValue|0] many=[GetGlobalVariable('te_pa_sc_fvmk_many').GetValue|0] country=[THIS.GetCountry.GetTagName] (a promise of no tariffs to us read as no good, or as more than one: input_goods = g:<good> does not name its good, so the export market route misreads one. Fallback: count a promise of no tariffs as trade privileges are counted, where the country's market imports the firm's output) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_sc_fvmk_n
+		remove_global_variable = te_pa_sc_fvmk_one
+		remove_global_variable = te_pa_sc_fvmk_none
+		remove_global_variable = te_pa_sc_fvmk_many
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Investment rights where it holds a concession
+# ---------------------------------------------------------------------------
+
+# State scope, slot N loaded at its quarter (te_pa_cn_basis_read, before the new basis is saved: var:te_pa_cn_w_basis
+# the last quarter's, var:te_pa_cn_basis_now this one's; scope:te_pa_cn_firm, scope:te_pa_home, scope:te_pa_cn_host).
+# A concession it holds, not kept quietly, whose basis moves from a weaker one (none, the host's law, the open world, a
+# frontier: codes 0 and 4 to 6) to one that licenses investment (codes 1 to 3: our subject, investment rights, our
+# power bloc) pays 12, once a host for good, on the legal basis's own list (te_pa_fv_rt_open). While it still stands
+# on a weaker basis, it is the block's want.
+te_pa_fv_rights_read = {
+	save_scope_as = te_pa_fv_rt_state
+	if = {
+		limit = {
+			exists = scope:te_pa_cn_host
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+			scope:te_pa_cn_firm = { te_pa_fv_rt_open = { HOST = te_pa_cn_host STATE = te_pa_fv_rt_state } }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_cn_w_basis
+				NOT = { var:te_pa_cn_w_basis ?= 1 }
+				NOT = { var:te_pa_cn_w_basis ?= 2 }
+				NOT = { var:te_pa_cn_w_basis ?= 3 }
+				var:te_pa_cn_basis_now >= 1
+				var:te_pa_cn_basis_now <= 3
+			}
+			# One line a month for all of them (te_pa_fv_rights_line): a host joining our bloc can pay many
+			# concessions at once, and a line each would push the rest out of the ledger's twenty.
+			scope:te_pa_cn_firm = {
+				te_pa_favor_set = { BY = te_pa_favor_rights WHY = earned }
+				add_to_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_cn_host }
+				te_pa_drop = { VAR = te_pa_fv_rw_state }
+				te_pa_drop = { VAR = te_pa_fv_rw_host }
+				if = {
+					limit = { NOT = { has_variable = te_pa_fv_rt_paid } }
+					scope:te_pa_home = {
+						if = {
+							limit = { NOT = { has_variable = te_pa_fv_rt_n } }
+							set_variable = { name = te_pa_fv_rt_n value = 0 }
+						}
+						change_variable = { name = te_pa_fv_rt_n add = 1 }
+					}
+				}
+				set_variable = { name = te_pa_fv_rt_paid value = scope:te_pa_fv_rt_state }
+				set_variable = { name = te_pa_fv_rt_paid_h value = scope:te_pa_cn_host }
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					var:te_pa_cn_basis_now < 1
+					var:te_pa_cn_basis_now > 3
+				}
+			}
+			scope:te_pa_cn_firm = {
+				set_variable = { name = te_pa_fv_rw_state value = scope:te_pa_fv_rt_state }
+				set_variable = { name = te_pa_fv_rw_host value = scope:te_pa_cn_host }
+			}
+		}
+	}
+}
+
+# Country scope (te_pa_fv_monthly). The month's payments for investment rights as one line (462), from the earner with
+# the most Market Power, naming its concession's state and host, its size the count of firms paid.
+te_pa_fv_rights_line = {
+	if = {
+		limit = {
+			has_variable = te_pa_fv_rt_n
+			var:te_pa_fv_rt_n > 0
+		}
+		every_company = {
+			limit = { has_variable = te_pa_fv_rt_paid }
+			add_to_temporary_list = te_pa_fv_rt_earners
+		}
+		ordered_in_list = {
+			list = te_pa_fv_rt_earners
+			order_by = te_pa_v_power
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_fv_rt_top
+		}
+		# None where every firm paid this month has since gone (te_pa_fv_p2_clear drops its marks): then no line, since
+		# te_pa_l_actor and _target may still hold the 460 or 461 line's from this pass.
+		if = {
+			limit = {
+				exists = scope:te_pa_fv_rt_top
+				scope:te_pa_fv_rt_top = { exists = var:te_pa_fv_rt_paid }
+			}
+			scope:te_pa_fv_rt_top = {
+				save_scope_as = te_pa_l_actor
+				var:te_pa_fv_rt_paid = { save_scope_as = te_pa_l_target }
+			}
+			save_scope_value_as = { name = te_pa_l_size value = var:te_pa_fv_rt_n }
+			te_pa_ledger_add = { VERB = 462 KNOWN = 1 }
+			scope:te_pa_l_new ?= {
+				set_variable = { name = te_pa_l_host value = scope:te_pa_fv_rt_top.var:te_pa_fv_rt_paid_h }
+			}
+		}
+		every_in_list = {
+			list = te_pa_fv_rt_earners
+			remove_variable = te_pa_fv_rt_paid
+			remove_variable = te_pa_fv_rt_paid_h
+		}
+	}
+	te_pa_drop = { VAR = te_pa_fv_rt_n }
+}
+
+# ---------------------------------------------------------------------------
+# The block's names on the row (te_pa_row_sync, the firm's branch, inside its row; scope:te_pa_sync_firm): the law, the
+# technology and the good it wants by number for their names (private_actors_config.NAME_LOCS), and the states and
+# hosts by scope. What shows is decided live (te_pa_fw_*_on); these only name it.
+# ---------------------------------------------------------------------------
+
+te_pa_fw_row_sync = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_wl_law TO = te_pa_r_fw_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_tw TO = te_pa_r_fw_tech }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_out_good TO = te_pa_r_fw_good }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_ask TO = te_pa_r_fw_ask }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_ask_host TO = te_pa_r_fw_ask_host }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_fv_rw_state TO = te_pa_r_fw_rw_state }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_fv_rw_host TO = te_pa_r_fw_rw_host }
+}
+
+# Its records go with the firm (te_pa_favor_clear).
+te_pa_fv_p2_clear = {
+	te_pa_drop = { VAR = te_pa_fv_wl_law }
+	te_pa_drop = { VAR = te_pa_fv_wl_pts }
+	te_pa_drop = { VAR = te_pa_fv_wl_g }
+	te_pa_drop = { VAR = te_pa_fv_tw }
+	te_pa_drop = { VAR = te_pa_fv_tw_paid }
+	te_pa_drop = { VAR = te_pa_fv_tw_month }
+	te_pa_drop = { VAR = te_pa_fv_mk_seeded }
+	te_pa_drop = { VAR = te_pa_fv_mk_month }
+	te_pa_drop = { VAR = te_pa_fv_mk_paid_p }
+	te_pa_drop = { VAR = te_pa_fv_rw_state }
+	te_pa_drop = { VAR = te_pa_fv_rw_host }
+	te_pa_drop = { VAR = te_pa_fv_rt_paid }
+	te_pa_drop = { VAR = te_pa_fv_rt_paid_h }
+	if = {
+		limit = { has_variable_list = te_pa_fv_mk_seen }
+		clear_variable_list = te_pa_fv_mk_seen
+	}
+}

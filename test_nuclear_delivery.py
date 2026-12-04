@@ -81,6 +81,9 @@ ALLOWED = {
         "(the 2a review)",
     ("common/script_values/extra_script_values.txt", "global_tech_spread_script_value"):
         "the world's technology spread counts research",
+    ("common/scripted_triggers/te_pa_gen_triggers.txt", "te_pa_gen_fv_tech_held"):
+        "generated: a firm's named technology, read by key to pay it once researched (Private Actors' Favor, "
+        "play-test notes P2; gen_private_actors.py)",
     ("common/script_values/te_ai_probe_values.txt", "te_aip_tc_military_7"):
         "the AI probe counts researched technologies",
     ("common/ship_types/extra_ship_types.txt", "INJECT:ship_type_submarine"):
