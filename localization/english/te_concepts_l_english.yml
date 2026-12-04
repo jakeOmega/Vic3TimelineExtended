@@ -1831,6 +1831,7 @@
  ip_creator_protection:0 "Intellectual Property: Creator Protection"
  ip_piracy_debate_advance_desc:0 "A strong positive boost to law enactment progress from a recent event."
  ip_piracy_debate_concession_desc:0 "The bill went back for redrafting to answer its critics, which slows law enactment progress."
+ irr_cession_forbidden_modifier_desc:0 "Our overlord has forbidden us to cede a state to a country of our own culture. The people who wanted to join that country resent the decision."
  irr_cultural_ties_modifier_desc:0 "Schools, presses and libraries, paid for as cultural exchange, tie our people to a neighbor of the same culture."
  irr_defiance_modifier:0 "Defiance Against Foreign Demands"
  irr_defiance_modifier_desc:0 "We refused to cede our lands to a foreign power claiming kinship. National pride is up; [Concept('concept_loyalist', 'loyalists')] rally."

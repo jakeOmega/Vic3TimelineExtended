@@ -244,7 +244,10 @@ irredentist_pressure_score = {
 }
 
 # Ratio of the demanding unifier's army projection to ROOT's own. Evaluated in
-# the *target* scope (irredentism.2) with scope:irr_unifier = the demander.
+# the *target* scope (irredentism.2) with scope:irr_unifier = the demander, and
+# in the overlord's scope when a subject's state is demanded (irredentism.14):
+# there it weighs the demander against the overlord that would have to stand up
+# to it, not against the subject.
 # >= 2 means the demander roughly doubles our strength (a target with little
 # hope of winning should fold); <= 0.5 means we clearly outmatch them (defy).
 # Denominator floored by skipping the divide when our projection is < 1, which
@@ -261,3 +264,15 @@ irr_demander_army_ratio = {
 		}
 	}
 }
+
+# irredentism.14: an overlord's answer to a cession its subject agreed to.
+# Allowing it earns the goodwill a country's own cession earns
+# (irredentism.2.b, +10); so does staying out of a play against the subject
+# (irredentism.15.b). Forbidding it costs relations with the demander, which
+# then opens its diplomatic play as it does on any refusal. Where no play can
+# open (either side is in another), forbidding costs twice as much, so that an
+# overlord can't forbid for free by waiting until the demander is busy.
+# Owner-tunable.
+irr_overlord_allow_relations = 10
+irr_overlord_forbid_relations = -20
+irr_overlord_forbid_unopposed_relations = -40
