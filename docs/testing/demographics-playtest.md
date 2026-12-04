@@ -2047,3 +2047,20 @@ figures the census already stores.
    (an older save shows them from its next count). Each figure lies between its states' and leans to the populous ones.
 3. **The hovers.** Each state hover names its cause, the pace (the same share of the gap as access's hover), and what
    raises it: medical technology, and for chronic illness the augmentation laws but No Augmentation and Human Purity.
+
+## The History charts' war pip: war dead past 1 in 100,000 (owner's play-test note, 2026-12-04)
+
+The war pip over a History year read the census's War and Devastation slice, so devastation in any state, whatever its
+cause, marked the year; in a large country that was most years, at peace too. Now a calendar year is marked only when
+the country's war dead that year (the rise in the dead of all its wars, and the Spacers the Space Forces book as war
+dead) pass 1 in 100,000 of its people (`te_demog_hist_war_mark_share`). Offline: `test_demographics_war_pip.py` runs
+the count in the census's interpreter. No self-check: the count reads the same war dead the census already shares out.
+
+1. **Peace.** A large tracked country at peace for some years, with devastation somewhere (an old war's, Violent
+   Hostility's or a weapons accident's): no war pip over those years, while the Causes of Death pie and the War Dead map
+   still show devastation's dead.
+2. **A war.** The same country in a war with real fighting: a war pip over each calendar year with battles, set during
+   the year (hover the bar: "war dead"), including a year in which the war began after the country's census day.
+3. **A token war.** A war joined with almost no fighting (a few hundred dead in a country of tens of millions): no pip.
+4. **The key's hover.** The key's War Dead hover reads the new text: 1 in 100,000, soldiers and Spacers, and why
+   devastation doesn't count.
