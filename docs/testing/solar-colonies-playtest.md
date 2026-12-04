@@ -1938,7 +1938,7 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
 
 | Line in `debug.log` | When | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
-| `TE_SELF_CHECK OK/BROKEN colony_ship_found slot=… [site=…] country=…` | OK once a game, on the first colony fleet that founds on the landing pass; BROKEN once, in a slot's month that finds a fleet carrying colony ships at a location with a world it may found and no enemy fleet there, two months after that slot was first seen so with no founding since (the mark is the slot's own, `sr_fl_<n>_cf_wait`; site 0 is a fleet with no site) | the landing pass (`sr_fl_cf_land_all`, each tick after the location records) reaches the fleet on its landing tick | the pass never reached it: the tick's order, or `sr_fl_<n>_can_found` reading something the pass doesn't | found from the slot's month instead (`sr_fl_cf_month_at`) |
+| `TE_SELF_CHECK OK/BROKEN colony_ship_found slot=… [site=…] country=…` | OK once a game, on the first colony fleet that founds on the landing pass; BROKEN once, in a slot's month that finds a programme or AI fleet carrying colony ships at a location with a world it may found and no enemy fleet there, two months after that slot was first seen so with no founding since (the mark is the slot's own, `sr_fl_<n>_cf_wait`; site 0 is an AI fleet with no site; since Stage 3 a player's fleet with no site waits for Found and is left out, and the line re-armed as `sr_cf_ship_found2_broken_logged`) | the landing pass (`sr_fl_cf_land_all`, each tick after the location records) reaches the fleet on its landing tick | the pass never reached it: the tick's order, or `sr_fl_<n>_can_found` reading something the pass doesn't | found from the slot's month instead (`sr_fl_cf_month_at`) |
 | `TE_SELF_CHECK OK/BROKEN colony_ship_caught slot=… location=… [ships=… pace=… catcher_pace=…] tied=… country=…` | OK once a game, on the first fleet of colony ships alone caught after a battle tick, with the ships lost, its pace, the catcher's and whether it was tied there; BROKEN once, in a slot's month that finds a fleet of colony ships alone where a fleet of a power at war with it would catch it (at least the minimum strength, not on Avoid, at least as fast or the colony fleet tied there), a month after that slot was first seen so (the mark is the slot's own, `sr_fl_<n>_cf_prey`; an Orbital Battlestation is left out of this test, and so is a location where the owner has an armed fleet of its own, which may break the catcher every tick) | the caught pass (`sr_cf_caught_pass`, after each battle tick at the location) reaches the fleet, and the pair rule reads its pace and tie | the pass never reached it: the battle didn't run there (`sr_fl_cf_at_<loc>` unset, or `sr_battle_at`'s war test), or a player's enemy fleet was on Avoid all month | test from the slot's month instead (`sr_fl_cf_month_at`), with `sr_fl_cf_catcher_at` |
 
 1. **A colony fleet is a fleet.** Full Colonies, Solar System Colonization running, a target at Mars in its
@@ -1970,7 +1970,8 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
    race): on landing the fleet founds another Jupiter moon of stage 2 or lower and `.92` says so. With every
    Jupiter world claimed, the fleet stays at Jupiter as a fleet of colony ships alone, `.92` reads "No Ground
    Left to Settle" once, with the reason (claimed, ruined, or the stage not open), and Go can send it home.
-   Release a Jupiter world it may found (`te_debug`): the fleet founds it the next week, with no click.
+   Release a Jupiter world it may found (`te_debug`): since Stage 3 the fleet, a player's with no site, founds
+   nothing by itself; Found on its card founds it (item 23).
 7. **An enemy at the site.** At war, an enemy fleet at Mars when our colony fleet lands there: it waits,
    founds nothing, and founds the week the enemy leaves.
 8. **The AI's waiting fleet.** An AI colony fleet left with nothing to found: within a month or two it flies
@@ -1980,9 +1981,9 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
    they would have, listed under "Launched before colony ships", and no new abstract fleet leaves.
 10. **A player's waiting fleet.** The fleet of item 6, sent home: at Earth its row reads "waits for our next
     launch", and the next Automatic launch sends it, with no new slot. Sent instead to Saturn with a stage-2
-    ship: nothing there it may found, so it waits ("awaiting orders"); sent to Jupiter with a moon free: it
-    founds that moon the week it lands, and no `.92` fires. A colony fleet at Earth with no site founds a free
-    Moon site the week one comes free.
+    ship: nothing there it may found, so it waits ("awaiting orders"); sent to Jupiter with a moon free: since
+    Stage 3 it founds nothing by itself, and no `.92` fires; Found founds the moon. A colony fleet at Earth
+    with no site doesn't found a Moon site that comes free (Found does).
 11. **No posture, no stance.** A fleet of only colony ships shows no posture or stance row. Transfer an escort into it at Mars: the merged fleet's posture button lights
     (Station where we hold a colony, else Stand off).
 12. **Tick time with colony fleets.** In an observer run to 2100 under Full Colonies, the landing pass
@@ -2003,9 +2004,8 @@ Stage 2, battles and being caught (§ 3.5; PR 2):
     half its strength, it loses the colony ship about half the time; the battle report reads "Our fleets in
     the battle carried one colony ship. We lost that colony ship." or "... The colony ship survived the
     battle." Either way it retreats with no site, and no `.92` says it reached its world. Destroyed outright,
-    it loses the ship. With no colony ships aboard, the report has no such line. The 2- and 4-ship cases
-    (one lost in two at Engage, one in four at Hit and Run, on average) wait for Stage 3, which can load more
-    than one ship into a fleet.
+    it loses the ship. With no colony ships aboard, the report has no such line. The 2- and 4-ship cases are
+    item 28.
 14. **Caught alone.** At war, our fleet of colony ships alone (chemical) at Mars when an enemy warfleet on
     fusion engages there: the next tick the card goes, `.92` reads "Colony Fleet Intercepted", naming the
     enemy, the location and, for a programme fleet, its site, with all its ships destroyed; the enemy gains
@@ -2028,3 +2028,52 @@ Stage 2, battles and being caught (§ 3.5; PR 2):
     leaves; it is deleted only with no world there it may found. While an enemy fleet or an enemy's Orbital
     Battlestation is at Earth, it doesn't fly home. An AI power with nine fleets and nothing ready to launch
     merges none of them.
+
+Stage 3, By Hand and Found (§§ 3.1, 3.2, 3.4; PR 3):
+
+19. **Dispatch.** Full Colonies, Solar System Colonization running: Colony Fleets shows a Dispatch row with
+    Automatic lit. Click By Hand: it lights, and its hover says each new colony ship waits at Earth. When the bar
+    covers the goal of our target's stage (Mars: 450), a card appears at Earth: Colony Ships 1, its stage, no
+    site, Avoid, propellant full; the bar falls by exactly the goal, with no premium, whatever the window.
+    The next month another ship of that stage joins the same card (Colony Ships 2), with no new slot; at most
+    one a month. Switch the target to a Jupiter moon: the next ship goes up in a fleet of its own (stage 2).
+    Click Automatic: the next launch is the program's again, and a by-hand fleet waiting at Earth goes on it.
+20. **By Hand's holds.** By Hand, at war: an enemy fleet at Earth, then an enemy's Orbital Battlestation alone
+    at Earth: no ship is built, Colony Fleets' "Held:" line names the enemy at Earth, and the bar keeps its
+    progress. With nine fleets and none of the ship's stage waiting at Earth: "Held:" names the slots. Clear
+    either and a ship goes up the next month.
+21. **The AI never dispatches by hand.** Take a country, set By Hand, switch to another country (the first
+    goes to the AI): within a month the first country's Dispatch reads Automatic (console: its
+    `sr_cf_by_hand` is gone) and its program launches as before.
+22. **A by-hand fleet lands and waits.** Send a by-hand fleet of two stage-1 ships to Mars with Go (only in a
+    month its propellant covers the trip: Go is greyed otherwise, as for any fleet). It lands and founds
+    nothing; no `.92` fires. `debug.log` has no `BROKEN colony_ship_found` for it, two months on.
+23. **Found.** The fleet of item 22 at Mars: Found on its card and its page opens "Found a Colony" over the
+    Fleets window, with every Mars world, its stage, its holder and Returns 0. Click Found on a free world:
+    the colony is founded that week, the card reads Colony Ships 1, the popup closes. A claimed or ruined
+    world's button is greyed with the reason; so is a stage-3 world's for a stage-1 ship.
+    The refund: a stage-2 by-hand ship at Earth: Found on a Moon site shows Returns 225 (525 − 300) and the
+    bar rises by 225 when founded; the Moon Landing's own site shows 300 (its goal 225).
+    Under an enemy fleet at Mars: Found is greyed ("No enemy fleet is here"), on the card and in the popup.
+24. **The popup's refund figure.** The Returns column shows a whole number (the GUI's
+    `Max_CFixedPoint`/`Subtract_CFixedPoint` on script values), never a negative one: 0 for a world of the
+    ship's own stage. **Fallback** if it shows nothing or garbage: a generated `sr_disp_fl_<n>_cf_refund_<key>`
+    display value per slot and world.
+25. **Transfer's colony row.** An escort and a fleet of three colony ships (stage 1) at Mars: Transfer from
+    the colony fleet into the escort, Colony ships 2 (click 1, shift-click 10, ctrl-click 100): the escort
+    carries 2, the colony fleet 1, and neither keeps a site (the escort's card has no "bound for" line). Into a
+    fleet carrying stage-2 ships: greyed, "The other fleet carries no colony ships, or colony ships of the same
+    stage". Split colony ships alone off an escort into a new fleet: it is a card of colony ships alone, on
+    Avoid with no posture. Moving only warships out of a programme fleet keeps its site.
+26. **The Fleets window's page.** A fleet carrying colony ships: the page shows a Colony Ships tile and a
+    Built for Stage tile, and a Colony line with Found. A fleet of colony ships alone hides the role tiles,
+    the Strength, Supply and Marines gauges and the stance choice.
+27. **.92's two notices.** In one month, a colony fleet of ours caught at Mars and a programme fleet of ours
+    finding nothing to found at Jupiter: two `.92`s, one "Colony Fleet Intercepted" naming the caught fleet's
+    site, one "No Ground Left to Settle" naming Jupiter's world, whichever comes first; neither shows the
+    other's site.
+28. **The escort's share at 2 and 4 ships** (item 13's carry-over; fixed-point cases in `LossChanceTest`). An
+    escort carrying two colony ships (Transfer's colony row) breaks at about half its strength at Engage: it
+    loses one ship, and a second only with the small chance of the part left over. Four ships at Hit and Run
+    (about a quarter of the strength lost): one ship, and a small chance of a second. The battle report gives
+    the count.
