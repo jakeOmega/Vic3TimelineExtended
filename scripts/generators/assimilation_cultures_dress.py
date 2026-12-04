@@ -24,6 +24,8 @@ names and graphics already come from). Every other culture answers as in vanilla
     ``culture = { OR = { AND = { <tests> te_hcg_is_hybrid = no } AND = { te_hcg_is_hybrid = yes
     OR = { has_discrimination_trait = language_<l> ... } } } }``, the languages being those whose reference
     culture passes the tests. Only a block whose answer differs for some hybrid is rewritten.
+    ``te_hcg_is_hybrid = no`` is left out where no hybrid passes the tests as itself (a vanilla heritage trait,
+    which no hybrid has), and the hybrid branch is left out where no reference culture passes them.
   - ``culture = cu:X``, ``has_culture = cu:X``, ``has_pop_culture = X`` where X is some language's reference
     culture: ``OR = { <the test> culture = { te_hcg_is_hybrid = yes has_discrimination_trait = language_<l> } }``.
     A hybrid is never X, so the first branch is vanilla's test unchanged.
