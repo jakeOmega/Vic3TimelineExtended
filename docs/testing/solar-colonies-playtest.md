@@ -1938,10 +1938,10 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
 
 | Line in `debug.log` | When | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
-| `TE_SELF_CHECK OK/BROKEN colony_ship_found slot=… [site=… before=… after=… cost=…] country=…` | OK once a game, on the first founding from a fleet (the landing pass or Found; since § 14 with the colony ship strength before and after and the site's goal, and only when before − after is the goal); BROKEN once on that founding when before − after is anything else (a reader still taking a whole ship, or the goal read after the founding moved the stage), and BROKEN once, in a slot's month that finds a programme or AI fleet carrying colony ships at a location with a world it may found and no enemy fleet there, two months after that slot was first seen so with no founding since (the mark is the slot's own, `sr_fl_<n>_cf_wait`; site 0 is an AI fleet with no site; since Stage 3 a player's fleet with no site waits for Found and is left out, and the line re-armed as `sr_cf_ship_found2_broken_logged`) | the landing pass (`sr_fl_cf_land_all`, each tick after the location records) reaches the fleet on its landing tick | the pass never reached it: the tick's order, or `sr_fl_<n>_can_found` reading something the pass doesn't | found from the slot's month instead (`sr_fl_cf_month_at`) |
+| `TE_SELF_CHECK OK/BROKEN colony_ship_found slot=… [site=… before=… after=… cost=…] country=…` | OK once a game, on the first founding from a fleet (the landing pass or Found; since § 14 with the colony ship strength before and after and the site's goal, and only when before − after is the goal, read on its own before the founding, apart from the figure the founding takes); BROKEN once on that founding when before − after is anything else (a reader still taking a whole ship, or the goal read after the founding moved the stage), and BROKEN once, in a slot's month that finds a programme or AI fleet carrying colony ships at a location with a world it may found and no enemy fleet there, two months after that slot was first seen so with no founding since (the mark is the slot's own, `sr_fl_<n>_cf_wait`; site 0 is an AI fleet with no site; since Stage 3 a player's fleet with no site waits for Found and is left out, and the line re-armed as `sr_cf_ship_found2_broken_logged`) | the landing pass (`sr_fl_cf_land_all`, each tick after the location records) reaches the fleet on its landing tick | the pass never reached it: the tick's order, or `sr_fl_<n>_can_found` reading something the pass doesn't | found from the slot's month instead (`sr_fl_cf_month_at`) |
 | `TE_SELF_CHECK OK/BROKEN colony_ship_caught slot=… location=… [strength=… pace=… catcher_pace=…] tied=… country=…` | OK once a game, on the first fleet of colony ships alone caught after a battle tick, with the colony ship strength lost (§ 14; `ships=` before), its pace, the catcher's and whether it was tied there; BROKEN once, in a slot's month that finds a fleet of colony ships alone where a fleet of a power at war with it would catch it (at least the minimum strength, not on Avoid, at least as fast or the colony fleet tied there), a month after that slot was first seen so (the mark is the slot's own, `sr_fl_<n>_cf_prey`; an Orbital Battlestation is left out of this test, and so is a location where the owner has an armed fleet of its own, which may break the catcher every tick) | the caught pass (`sr_cf_caught_pass`, after each battle tick at the location) reaches the fleet, and the pair rule reads its pace and tie | the pass never reached it: the battle didn't run there (`sr_fl_cf_at_<loc>` unset, or `sr_battle_at`'s war test), or a player's enemy fleet was on Avoid all month | test from the slot's month instead (`sr_fl_cf_month_at`), with `sr_fl_cf_catcher_at` |
-| `TE_SELF_CHECK OK/BROKEN colony_store_draw store=…->… bar=…->… cost=… goal=… country=…` | Once a game, on the first launch that draws a store at Earth (colony ships § 14, `sr_cf_spend`): the stores' total and the bar before and after, the launch's cost, and the goal the new fleet carries (0 for a Moon site, founded at once). A launch with no store logs nothing, so OK can't pass on nothing | what the stores gave and what the bar gave add up to the cost (within 0.01) | the draw's order or clamp is off (`sr_cf_spend`, `sr_fl_cf_draw_at`) | draw from the bar alone and let stores wait for By Hand's Go |
-| `TE_SELF_CHECK OK/BROKEN colony_points_migrated slots=… strength=…` | Once a game, at the head of the fleets' first month or tick after loading a save made between #2374 and § 14: the slots that held colony ships as a count and a stage, and the colony ship strength they carry now (count × the stage's goal). A game with no such slot logs nothing. BROKEN once, a month later, if any slot of a fleet power still holds `sr_fl_<n>_colony` or `_colony_stage` | every old fleet converted | a slot was missed (`sr_fl_cf_migrate_at`, its `cf_migrate` dispatch, or `sr_fleet_powers`) | remove the global `sr_cf_points_migrated` in the console so the migration runs again |
+| `TE_SELF_CHECK OK/BROKEN colony_store_draw store=…->… bar=…->… cost=… goal=… country=…` | Once a game, on the first launch that draws a store at Earth (colony ships § 14, `sr_cf_spend`): the stores' total and the bar before and after, the launch's cost, and the goal the new fleet carries (0 for a Moon site, founded at once). A launch with no store logs nothing, so OK can't pass on nothing | what the stores gave and what the bar gave add up to the cost (within 0.01), and the bar paid only once no store was left (it may take back a fraction of a point) | the draw's clamp is off (the sum), or its order (the bar paid while a store was left: `sr_cf_spend`, `sr_fl_cf_draw_at`) | draw from the bar alone and let stores wait for By Hand's Go |
+| `TE_SELF_CHECK OK/BROKEN colony_points_migrated slots=… strength=…` | Once a game, at the head of the first of the fleets' month or tick, a fleet power's month or the programme's month under Full after loading a save made between #2374 and § 14 (a country's pulses run on their own timers and can come first): the slots that held colony ships as a count and a stage, and the colony ship strength they carry now (count × the stage's goal). A game with no such slot logs nothing. BROKEN once, a month later, if any slot of a fleet power still holds `sr_fl_<n>_colony` or `_colony_stage` | every old fleet converted | a slot was missed (`sr_fl_cf_migrate_at`, its `cf_migrate` dispatch, or `sr_fleet_powers`) | remove the global `sr_cf_points_migrated` in the console so the migration runs again |
 
 1. **A colony fleet is a fleet.** Full Colonies, Solar System Colonization running, a target at Mars in its
    window. When the bar fills, Space Fleets shows a new card bound for Mars, its Propellant gauge only (no
@@ -1988,6 +1988,12 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
    `debug.log` has `TE_SELF_CHECK OK colony_points_migrated` with the slots and their strength; each card reads
    ships × its stage's goal (one Mars ship: 450; By Hand's three Mars ships: 1,350); a programme fleet in
    flight founds exactly its world, with nothing left aboard. No `BROKEN colony_points_migrated` a month on.
+   The order (the review of § 14, F2): note the save's date and the day of the line. A country's own monthly
+   pulse or its programme's month can come before the fleets' first tick (the 1st, 8th, 15th or 22nd), and
+   each now migrates first; no old colony fleet may be gone after loading (count the cards against the save).
+   Until the first of these runs (at most a week, with the tick events queued in the save), an old colony
+   fleet's card shows no Colony Ships line and no Found, and Colony Fleets doesn't count it: the Fleets page
+   reads it as empty. Nothing the player can click there removes it.
 10. **A player's waiting fleet** (rewritten for § 14). The fleet of item 6, sent home: at Earth its row
     reads "used first by our next launch", Colony Fleets shows "Waiting at Earth" with its strength, and the
     next Automatic launch draws it first; emptied, its card goes and the slot is free. Sent instead to Saturn
@@ -2133,7 +2139,7 @@ Colony ship strength (§ 14 of the spec; the owner, 2026-12-04: "we convert prog
 
 36. **A diversion keeps the rest.** A Mercury programme fleet (600) whose world a rival takes first founds
     Venus (525) instead: its card reads Colony Ships: 75, and `.92`'s diverted text ends "The colony
-    fleet has 75 colony ship strength left, and it waits there for our orders."
+    fleet has 75 points of colony ship strength left. It waits there for our orders."
 37. **The Moon Landing's site from a store.** By Hand, a store of 450 at Earth, the Moon Landing's site free:
     Found uses 225 and leaves 225, which can't found another Moon site (300): that row is greyed with the
     strength reason.
@@ -2141,3 +2147,24 @@ Colony ship strength (§ 14 of the spec; the owner, 2026-12-04: "we convert prog
     630: the store is cleared, the bar reads 70, the new fleet carries the goal (not 630).
 39. **The card's hover.** A fleet's colony line hover gives the goal of each stage (300 to 800) and the Moon
     Landing's 225, as figures read live: change nothing and compare with the target popup's goals.
+
+The review of § 14 (what only the game can show):
+
+40. **Simple pauses a store** (F1; game rules change mid-game: off pauses, on resumes). Full Colonies, a store
+    of 1,000 waiting at Earth, the bar near 0: switch the rule to Simple Colonies. No launch goes ahead on the
+    store's strength: the bar fills from its own progress and never reads below 0, and "Waiting at Earth" is
+    gone. Switch back to Full: the store's card still reads 1,000, "Waiting at Earth" shows it again, and the
+    next Automatic launch draws it first.
+41. **The labels at the panel's widths.** With a fleet of 12,345 colony ship strength: the card's "Colony
+    Ships: N" line, Colony Fleets' "Each load" row (By Hand, with no target and with the Moon Landing's
+    site), the Found popup's Uses column and the "Waiting at Earth" tile each show the whole figure, none cut
+    off or overlapping its neighbor.
+42. **The battle share's rounding.** In any battle where an escort carrying colony ship strength loses part
+    of its strength, work out strength aboard × (1 − strength now ÷ strength joined) from the report's figures.
+    The colony line's lost figure is that share rounded to the nearest whole point by the engine's `round`
+    (149.6 reads 150, 149.4 reads 149), never cut down to the point below. With 1 aboard and under half the
+    strength lost, none is lost.
+43. **The arrival estimate with a large store.** Under Automatic, a store of 2,000 at Earth and a target of
+    450: the milestone's estimate (`je_space_race_widget_eta_solar_colonization`) reads 0 months, since the
+    store covers the next launch, not the bar's months. Under By Hand with the same store, it reads the bar's
+    months to its goal. Judge whether the estimate reads right to a player.

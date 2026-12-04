@@ -779,8 +779,9 @@ Under Full Colonies, the Dispatch row in Colony Fleets has two buttons.
 Automatic is the program described above. With By Hand, each time the bar
 reaches its goal, that progress goes aboard your colony fleet waiting at Earth
 as colony ship strength, or starts one there, and waits for your orders. The
-goal is your target's, or else the nearest stage's with a site you can target,
-with no off-window premium. Each month every whole goal on the bar goes aboard,
+goal is your target's, or else the goal of the nearest stage that still has an
+unclaimed site, the same goal the bar shows under Automatic. There is no
+off-window premium. Each month every whole goal on the bar goes aboard,
 so progress held up by a hold goes aboard when the hold lifts. One fleet at Earth
 takes every load, and a colony fleet waiting at Earth takes your newest drive.
 Nothing goes aboard while an enemy fleet or an enemy's Orbital Battlestation is
