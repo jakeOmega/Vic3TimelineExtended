@@ -779,19 +779,19 @@ te_pa_hr_sgui = {
 		}
 		if = {
 			limit = { scope:te_pa_ih_line = { var:te_pa_ih_kind ?= 2 } }
-			te_pa_hr_req = { REQ = htown VERB = 463 MOVE = 467 }
+			te_pa_hr_req = { REQ = htown VERB = 463 }
 		}
 		else_if = {
 			limit = { scope:te_pa_ih_line = { var:te_pa_ih_kind ?= 3 } }
-			te_pa_hr_req = { REQ = hfound VERB = 464 MOVE = 468 }
+			te_pa_hr_req = { REQ = hfound VERB = 464 }
 		}
 		else_if = {
 			limit = { scope:te_pa_ih_line = { var:te_pa_ih_kind ?= 4 } }
-			te_pa_hr_req = { REQ = hlab VERB = 465 MOVE = 469 }
+			te_pa_hr_req = { REQ = hlab VERB = 465 }
 		}
 		else_if = {
 			limit = { scope:te_pa_ih_line = { var:te_pa_ih_kind ?= 5 } }
-			te_pa_hr_req = { REQ = hcn VERB = 466 MOVE = 466 }
+			te_pa_hr_req = { REQ = hcn VERB = 466 }
 		}
 	}
 }

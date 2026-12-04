@@ -1,4 +1,4 @@
-"""Private Actors, relief: the failing firm (docs/systems/mod_systems/private_actors.md § Relief; plan Task 8; spec
+﻿"""Private Actors, relief: the failing firm (docs/systems/mod_systems/private_actors.md § Relief; plan Task 8; spec
 §§ 11, 12.1, 13).
 
 What is pinned here:
@@ -102,7 +102,10 @@ class RetrenchmentTest(unittest.TestCase):
         stages = {h: int(values[f"te_pa_retrench_{h}"][1]) for h in ("press", "found", "lab", "concession")}
         self.assertEqual(stages, {"press": 1, "found": 2, "lab": 3, "concession": 4})
         step = block(RELIEF_EFFECTS, "te_pa_retrench_step")
-        cuts = re.findall(r"te_pa_retrench_cut = \{ STAGE = te_pa_retrench_(\w+) VERB = (\d+) \}", step)
+        # step 3 of the holding requests: the foundation's and the laboratory's stages cut their records one a step
+        # (te_pa_retrench_cut_rec, which falls back on te_pa_retrench_cut with one record)
+        cuts = re.findall(r"te_pa_retrench_cut(?:_rec)? = \{ (?:H = \w+ )?STAGE = te_pa_retrench_(\w+) VERB = (\d+) \}",
+                          step)
         self.assertEqual(cuts, [("press", "100"), ("found", "101"), ("lab", "102"), ("concession", "103")])
         # Task 9's hook comes last and is the one named effect it fills
         self.assertGreater(step.index("te_pa_retrench_concession = yes"), step.index("STAGE = te_pa_retrench_lab"))

@@ -901,8 +901,9 @@ te_pa_sn_town_value = {
 	value = 0
 	if = {
 		limit = { te_pa_v_town > 0 }
+		# Step 3: a harsh town if any of its towns is harsh, else a mild one (-10 or +5, not summed).
 		if = {
-			limit = { var:te_pa_town_harsh ?= 1 }
+			limit = { te_pa_holds_harsh_town = yes }
 			value = te_pa_stand_town_harsh
 		}
 		else = {

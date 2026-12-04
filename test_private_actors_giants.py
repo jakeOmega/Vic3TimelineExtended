@@ -399,9 +399,13 @@ class DiversifyTest(unittest.TestCase):
         self.assertIn("te_pa_wait_over = { VAR = te_pa_lab_again }", block(self.triggers, "te_pa_dv_can_lab"))
         self.assertIn("te_pa_v_funds >= te_pa_found_spare_value", block(self.triggers, "te_pa_dv_can_found"))
         town = block(self.triggers, "te_pa_dv_can_town")
-        for line in ("te_pa_can_found_town = yes", "te_pa_can_welfare_but_money = yes",
-                     "te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }"):
+        # the review of PR #2385, O2: the town at its seat while none stands there, else in its next state, so the
+        # seat need not be free; still under its cap of towns and with a seat it keeps
+        for line in ("te_pa_rec_under_cap = { H = town }", "te_pa_seat_kept = yes",
+                     "var:te_pa_seat ?= { NOT = { has_variable = te_pa_st_town_str } }",
+                     "te_pa_can_welfare_but_money = yes", "te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }"):
             self.assertIn(line, town)
+        self.assertNotIn("te_pa_can_found_town = yes", town)
         # Soft caps, not eligibility gates: its share of the seat sets the town's ceiling, not whether it may found one.
         self.assertNotIn("te_pa_v_sn_employ", town)
         cn = block(self.triggers, "te_pa_dv_can_concession")

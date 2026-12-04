@@ -1,4 +1,4 @@
-"""Private Actors, second pass: strength is bought, kept and capped (spec
+﻿"""Private Actors, second pass: strength is bought, kept and capped (spec
 docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.3; plan
 docs/superpowers/plans/2026-11-28-private-actors-second-pass.md Task R2).
 
@@ -241,11 +241,17 @@ class HoldingsTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_$H$_st value = 2 }", step)
         # Each holding's end drops its figures, so the reserve and the row read none; the regulator and the foundation,
         # which no rival presses, drop only those (#2299: a pressure drop there reads names nothing sets).
+        # A town and a laboratory, records of which a firm may hold several (step 3 of the holding requests), end through
+        # te_pa_rec_strength_drop: the pressure goes only with the last of the kind (the review of PR #2385, B1).
         for h, (_v, efile, _q) in HOLDINGS.items():
             with self.subTest(holding=h):
-                drop = "te_pa_strength_drop_figures" if h in ("reg", "found") else "te_pa_strength_drop"
+                drop = {"reg": "te_pa_strength_drop_figures", "found": "te_pa_strength_drop_figures",
+                        "town": "te_pa_rec_strength_drop", "lab": "te_pa_rec_strength_drop"}.get(h, "te_pa_strength_drop")
                 self.assertIn(f"{drop} = {{ H = {h} }}", read(f"common/scripted_effects/{efile}"))
         self.assertIn("te_pa_strength_drop_figures = { H = $H$ }", block(read(STRENGTH_EFFECTS), "te_pa_strength_drop"))
+        rec_drop = block(read("common/scripted_effects/te_pa_rec_effects.txt"), "te_pa_rec_strength_drop")
+        self.assertIn("te_pa_strength_drop = { H = $H$ }", rec_drop)
+        self.assertIn("te_pa_strength_drop_figures = { H = $H$ }", rec_drop)
         # The cartel's upkeep is never cut by retrenchment.
         trust = parse("common/script_values/te_pa_trust_values.txt")
         self.assertNotIn("te_pa_retrench_cuts", str(trust["te_pa_cartel_upkeep_value"][1]))
@@ -334,8 +340,15 @@ class BuyingTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_st_budget value = te_pa_st_budget_value }", start)
         # The reserve: a year's upkeep of every holding paid in Funds, its concessions too.
         reserve = values["te_pa_st_reserve_value"][1]
-        for h in ("cartel", "press", "found", "town", "lab"):
+        for h in ("cartel", "press"):
             self.assertIn(f"te_pa_v_{h}_upk", str(reserve))
+        # step 3 of the holding requests: a town's, foundation's and laboratory's are every record's, else the loaded
+        # one's (te_pa_rec_upk_<h>_value)
+        rec_values = parse("common/script_values/te_pa_rec_values.txt")
+        for h in ("found", "town", "lab"):
+            self.assertIn(f"te_pa_rec_upk_{h}_value", str(reserve))
+            self.assertIn(f"te_pa_v_{h}_upk", str(rec_values[f"te_pa_rec_upk_{h}_value"][1]))
+            self.assertIn(f"var:te_pa_rec_{h}_upk", str(rec_values[f"te_pa_rec_upk_{h}_value"][1]))
         self.assertIn("te_pa_v_cn_upk_sum", str(reserve))
         self.assertIn(("multiply", "te_pa_buy_reserve_years"), list(items(reserve)))
         # a concession's part is what it needs of the firm's Funds, its upkeep less the quarter's pay and at least 0
@@ -364,7 +377,8 @@ class BuyingTest(unittest.TestCase):
         for goal, first in ((4, "press"), (6, "town"), (7, "lab")):
             at = order.index(f"var:te_pa_goal ?= {goal}")
             branch = inner(order, order.rfind("if = {", 0, at))
-            buys = re.findall(r"te_pa_strength_buy = \{ H = (\w+) N = \$N\$ \}", branch)
+            # step 3 of the holding requests: a town, foundation and laboratory buy on each record (te_pa_rec_buy)
+            buys = re.findall(r"te_pa_(?:strength|rec)_buy = \{ H = (\w+) N = \$N\$ \}", branch)
             with self.subTest(goal=goal):
                 self.assertEqual(buys[0], first)
                 self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town"]))
@@ -611,7 +625,9 @@ class TrendTest(unittest.TestCase):
         guarded = inner(buy, buy.index("if = {"))
         for h in HOLDINGS:
             with self.subTest(holding=h):
-                call = f"te_pa_strength_trend = {{ H = {h} }}"
+                # step 3 of the holding requests: a town's, foundation's and laboratory's on each record (te_pa_rec_trend)
+                call = (f"te_pa_rec_trend = {{ H = {h} }}" if h in ("found", "town", "lab")
+                        else f"te_pa_strength_trend = {{ H = {h} }}")
                 self.assertIn(call, buy)
                 # after the buying and outside the retrenching guard: a retrenching firm's holdings decay, and say so
                 self.assertNotIn(call, guarded)

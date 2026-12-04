@@ -227,11 +227,15 @@ te_pa_town_price_value = {
 	value = te_pa_town_base_price
 	multiply = te_pa_point_factor
 	multiply = te_pa_world_factor_value
+	# Step 3 of the holding requests: the span, 1 + 0.5 for each further one of the kind it holds.
+	multiply = te_pa_rec_span_town_value
 }
 te_pa_town_upkeep_value = {
 	value = te_pa_town_base_upkeep
 	multiply = te_pa_upkeep_factor
 	multiply = te_pa_world_factor_value
+	# Step 3 of the holding requests: the span, as the points' price.
+	multiply = te_pa_rec_span_town_value
 }
 te_pa_town_unpaid_quarter = { value = te_pa_town_decay_year divide = te_pa_quarters_a_year }
 
@@ -297,7 +301,8 @@ te_pa_arb_months = 24
 te_pa_arb_conn = 5
 
 te_pa_p_labor_harsh = {
-	value = te_pa_v_town_harsh_q
+	# Step 3: the longest-standing harsh town's quarters (te_pa_rec_harsh_q_value).
+	value = te_pa_rec_harsh_q_value
 	divide = te_pa_quarters_a_year
 	multiply = te_pa_p_labor_harsh_per
 	max = te_pa_p_labor_harsh_max

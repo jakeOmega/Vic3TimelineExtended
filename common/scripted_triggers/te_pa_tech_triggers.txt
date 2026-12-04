@@ -80,13 +80,17 @@ te_pa_can_research = {
 # ---------------------------------------------------------------------------
 
 # Found a laboratory, an opportunistic verb after the goal's (as the press is): a firm seeking A Technical Lead with
-# none, not retrenching, a seat it keeps, private ownership standing, the founding cost and a year's accrual
-# besides, and five years since a laboratory of its ended.
+# none, or (step 3 of the holding requests) fewer than its cap by size (te_pa_rec_under_cap) with every laboratory it
+# holds full (te_pa_dv_full_h, diversifying's measure: the review of step 3, D1, so it builds one up before it founds
+# the next), not retrenching, a seat it keeps, private ownership standing, the founding cost and a year's accrual
+# besides, and five years since a laboratory of its ended. Where it founds it is te_pa_lab_pick_next's (its seat, else
+# its next state).
 # te_pa_can_found_lab in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
 # holds and te_pa_can_found_lab does not).
 te_pa_can_found_lab_but_money = {
 	var:te_pa_goal ?= 7
-	te_pa_v_lab <= 0
+	te_pa_rec_under_cap = { H = lab }
+	te_pa_dv_full_h = { H = lab }
 	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1); the laboratory is the cuts' third
 	# stage, so its upkeep would read 0.
 	te_pa_retrenching = no

@@ -4360,7 +4360,9 @@ concession abroad under investment rights.
      the town's state" with the firm's share of that state's building levels (the full 20 at half of them or more), so
      a town where the firm employs little settles lower than one at the works. A town at its works shows the same term
      as before this change. The hover's note names the state where the town stands.
-681. **A move.** Ask a firm that keeps a town (best a harsh one) for one in another state. The button reads "Move It
+681. **A move.** (Retired in step 3, `pn-pa-holdings3`: a request now founds one more beside those held, item 727;
+     skip this item on that build.) Ask a firm that keeps a town (best a harsh one) for one in another state. The
+     button reads "Move It
      Here" and the hover shows the move's 25% and, for a harsh town, 50% more. After the click the old state shows no
      town at the next state pulse, the new one shows a mild town at half the old strength (never below 10), the firm
      paid half a year's welfare, and the ledger reads "<firm> moves its company town to <state> ...". No line says the
@@ -4391,7 +4393,8 @@ concession abroad under investment rights.
      foundation ... at its government's request", reason "a foundation for the least literate state") or 463 ("founds a
      company town ...", reason "a mild company town for the state in the deepest turmoil"). Note how often, against
      Invest Here's 245. An AI government asks at most one request a quarter and no holding request within a year of
-     its last. It asks only a firm with none of that kind, so no AI line reads a move (467, 468); a town only of a firm
+     its last. It asks only a firm with none of that kind (step 3: under its cap of the kind by size), so no AI line
+     reads a move (467, 468); a town only of a firm
      with Paternalism 0 or more or one barred from breaking strikes (law, court, Keep the Peace).
 689. **The rule off and on.** Switch the Private Actors rule off with a list open: the section goes with the card.
      Switch it on: the section is back and a new list can be made. A holding founded on request stays as any holding
@@ -4482,3 +4485,86 @@ firm's next turn, once a year.
      while it holds an unlawful cartel keeps the cartel (its upkeep paid, its points still bought, its cut still
      taken) and turns to another goal, usually A Friendly Law. Its Ease the Cartel price falls (its goal no longer
      counts against), and Leave Them Be is no longer doubled for Dominance. The Dominance concept ends "The antitrust law sways it too."
+
+### Holding requests step 3: several of a kind (items 715 to 735; 2026-12-04)
+
+Build: `pn-pa-holdings3` (`te_pa_rec_effects.txt`, `te_pa_rec_values.txt`, `te_pa_rec_triggers.txt`;
+`private_actors.md` § Strength, "Several of a kind"). A firm holds up to its cap of company towns, foundations and
+laboratories by size: ceil(100 × its share of the world's GDP) laboratories and ceil(300 × it) of each of the others, at
+least one. Each of n of a kind costs × (1 + 0.5 (n − 1)) in points and upkeep. A late-game save with a giant firm serves
+best (the owner's 2020 save: SAP may hold 7 laboratories and 19 of each other kind); a 1836 start shows the caps at 1.
+
+715. **The caps.** Open the window on SAP in the 2020 save. The laboratory card's head reads "N of 7 held" and the town
+     and foundation cards' "N of 19 held"; the count's hover gives the share of the world's GDP (as the concessions'
+     cap hover does) and the span with the count held. On a firm of a 1836 start, a card with one holding shows no head
+     row (its cap is 1); the East India Company's laboratory card the same.
+716. **The next laboratory.** Let SAP (or any firm with a cap of two or more seeking A Technical Lead) take turns. Its
+     first laboratory goes to its seat; the next to the state with most of its buildings and none of its own
+     laboratories, and only once every laboratory it holds is full (at its ceiling on its row), one founding a turn,
+     until the cap. Note each founding's ledger line and that no two of its laboratories share a state.
+717. **The next town.** A firm under its town cap whose goal is Labor Peace, whose seat already holds its town and
+     whose every town is mild and at its ceiling pays welfare: a new mild town appears in the state with most of its
+     buildings and no town of anyone's. While any of its towns is harsh or has room, welfare grows one of them instead
+     (item 729). Strikebreaking never founds a second town away from the seat.
+718. **The next foundation.** A firm under its foundation cap, every foundation it holds full, endows the next in the
+     state its own rule picks (the least literate one for a Favored firm), never a state with a foundation. While one
+     has room, it endows none.
+719. **The span.** With two towns, each town row's price and upkeep hovers add "The firm holds 2 of this kind, so each
+     point and each quarter's upkeep costs 1.50 times what one alone would". With three, 2.00. A firm with one shows
+     no such line. The next point's price on the row is the spanned one (compare it with a firm of the same size with
+     one town).
+720. **Buying and the trend.** Over a few quarters, each record of a kind gains strength separately, the weakest
+     first, and each row's trend is its own. The head's "Strongest" is the highest row.
+721. **The worst status.** Let a firm run short of Funds so a weaker record goes unpaid while the strongest is paid: the
+     card's head shows "Unpaid" and the card moves up the order. A record above its ceiling shows "Above Ceiling" in
+     preference.
+722. **Laboratories together.** With two laboratories at 80 and 40, the firm's throughput edge on its page is what one
+     laboratory at 100 gives (80 + 0.5 × 40 = 100), under the same Intellectual Property law; with three at 100 it is
+     twice that, and with a fourth two and a half times (no ceiling: the owner's ruling of 2026-12-04). The research
+     figure on each laboratory row is the strongest's.
+723. **The firm row.** On the Private Actors tab, a firm with three foundations shows its foundation chip with the
+     strongest's figures and "×3"; the chip's hover ends "The firm holds 3 foundations. The figures here are for the
+     strongest. Its card lists each one."
+724. **The state card and the Map Room.** Each record shows on its own state's card under its firm. On the Map Room's
+     Concessions map, every state holding one of the viewer's firms' laboratories is marked at home, not only the
+     strongest's.
+725. **Retrenchment.** A firm with several foundations and laboratories that turns to Survival stops paying for them
+     one a quarter, the weakest first; the page's retrenchment stage moves on only after the last of a kind is cut.
+726. **Break the Town.** A firm with two towns, one harsh: Break the Town on the harsh town's row breaks that town; on
+     the mild town's row it is grayed with its reason.
+727. **Ask a Firm past the cap.** Ask a firm at its cap of towns for one more: the price hover adds "Each town at or
+     above that limit raises the price" with the count and the cap, and the request founds a further town beside the
+     others (none ends). Under the cap there is no such line. An AI government never asks a firm that holds one of the
+     kind (item 731).
+728. **The frame rate.** With the window open on a giant firm holding 19 towns and 19 foundations in a large country,
+     note the frame rate against the window closed: each card reads the country's whole list of records every frame.
+     Then with the window closed, note the frame rate over a quarter's turn (the 1st of January, April, July or
+     October) against a quiet day: each record's quarter loads, steps and saves it, but no longer scans its country's
+     list of records (C1 of the review).
+729. **Welfare's year with several towns.** A Labor Peace firm with two towns, one harsh: each welfare turn adds a year
+     toward mild to the harsh one (its row's hover) and founds nothing. With all mild and one below its ceiling, the
+     weaker grows 5. Arbitrate on a firm whose towns are all mild and full: its next quarter grows one and founds none;
+     on a firm with no town and no town at its seat, it founds one at the seat.
+730. **Diversifying's town.** A large firm, every holding full, whose seat holds a town (its own or another firm's) and
+     which reaches the town in its diversifying order: a mild town appears in the state with most of its buildings and
+     no town, with a year's welfare paid.
+731. **How often an AI government asks.** In an observer run of 20 years from 1900, count the ledger lines 463 and 464
+     per AI country: at most one a year, and never of a firm that already holds a foundation (464) or a town (463).
+732. **Records over a save, a load and a change of owner.** Save with a firm holding two towns, load: both rows and
+     both state-card lines stand, and the next quarter steps both. Then let a state holding one of its records change
+     hands (a war or a release), or the country lose a revolution: the record ends with its state or stays, the
+     firm's card lists what stands, and within a quarter the new owner's tab lists the records of its firms. In
+     `debug.log`, `TE_PA_REC_UNDETACHED` should never appear (it marks a founding that skipped setting the loaded
+     record aside).
+733. **One laboratory of several ends.** A firm with two laboratories, one of them ending (robbed to 0 by exposed
+     thefts, which take from the strongest, or decayed unpaid): the country's laboratory modifier for its company type
+     stays (the Modifiers tooltip), and at the next quarter it reads the one left; when the last ends, the modifier
+     goes.
+734. **How fast Technical Lead and Paternalism firms fill their caps.** In the 2020 save, note SAP's (or the largest
+     firm's) laboratories and foundations at the start and after ten and twenty years. The model (PR #2385's body,
+     D1) has a firm of SAP's size found one every three to four years, each once the last is full: two laboratories in
+     3 to 4 years and seven in 18 to 24, nineteen foundations in 54 to 72 (and fewer while its Standing is over its
+     line). Much faster than that means a gate is not holding.
+735. **A rival's pressure on several towns.** A rival stirs up a firm with several towns: every town's ceiling falls 10
+     (the row's ceiling hover names the rival), not only the strongest's; when one of the towns ends, the pressure
+     stays on the others.
