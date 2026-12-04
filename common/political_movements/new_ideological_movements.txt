@@ -63,6 +63,46 @@
 	}
 
 	pop_support_weight = {
+		# Vanilla's suppression and bolstering, first as in every vanilla
+		# ideological movement, so the multiplies below scale it with the rest
+		# (test_movement_vanilla_parity.py).
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		add = {
 			value = 3
 			desc = "POP_BASE_SUPPORT"
@@ -323,6 +363,11 @@
 				add = { value = 0.1 desc = "POLICY_POSSIBLE_FOSSIL_FUEL_DIVESTMENT" }
 			}
 		}
+
+		# Vanilla's post-defeat damping, which every vanilla movement carries. It
+		# reads this.days_since_movement_defeated, so it sits at movement scope,
+		# outside owner = { }, and last, so nothing after it scales it.
+		add = movement_radicalism_suppressed_after_civil_war
 	}
 }
 
@@ -398,6 +443,46 @@ movement_civil_rights = {
 	}
 
 	pop_support_weight = {
+		# Vanilla's suppression and bolstering, first as in every vanilla
+		# ideological movement, so the multiplies below scale it with the rest
+		# (test_movement_vanilla_parity.py).
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		if = {
 			limit = {
 				owner = { has_technology_researched = civil_rights_movement }
@@ -609,6 +694,12 @@ movement_civil_rights = {
 			subtract = this.loyalists
 		}
 	}
+
+	additional_radicalism_factors = {
+		# Vanilla's post-defeat damping, which every vanilla movement carries. It
+		# reads this.days_since_movement_defeated, so it sits at movement scope.
+		add = movement_radicalism_suppressed_after_civil_war
+	}
 }
 
 movement_anti_war = {
@@ -675,6 +766,46 @@ movement_anti_war = {
 	}
 
 	pop_support_weight = {
+		# Vanilla's suppression and bolstering, first as in every vanilla
+		# ideological movement, so the multiplies below scale it with the rest
+		# (test_movement_vanilla_parity.py).
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		if = {
 			limit = {
 				owner = { has_technology_researched = social_justice_movements }
@@ -914,6 +1045,11 @@ movement_anti_war = {
 				}
 			}
 		}
+
+		# No movement_radicalism_suppressed_after_civil_war (vanilla's post-defeat
+		# damping) here: this movement starts no civil war, since its revolution
+		# and secession are both always = no, so it is never defeated in one.
+		# test_movement_vanilla_parity.py exempts it while that holds.
 	}
 }
 
@@ -968,6 +1104,46 @@ movement_transhumanist = {
 	}
 
 	pop_support_weight = {
+		# Vanilla's suppression and bolstering, first as in every vanilla
+		# ideological movement, so the multiplies below scale it with the rest
+		# (test_movement_vanilla_parity.py).
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		add = {
 			value = 3
 			desc = "POP_BASE_SUPPORT"
@@ -1144,5 +1320,297 @@ movement_transhumanist = {
 				}
 			}
 		}
+
+		# Vanilla's post-defeat damping, which every vanilla movement carries. It
+		# reads this.days_since_movement_defeated, so it sits at movement scope,
+		# outside owner = { }, and last, so nothing after it scales it.
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# The Technocratic Movement (owner's play-test note of 2026-12-04: "a Technocracy
+# movement that is likely to spawn if there are cultural hegemons with that
+# model"). It wants Technocracy (ideology_technocratic_movement,
+# extra_ideologies.txt). A soft cap, not a gate (CLAUDE.md § Design defaults):
+# any country with Central Archives, the technology that unlocks Technocracy,
+# can form it at a low weight, and the Technocratic model's share of world
+# culture makes it likely (te_tcm_creation_weight,
+# te_technocratic_movement_values.txt, which has the figures). It is the
+# Technocratic model's first target abroad (ch_apply_hegemon_movement_pressure).
+# docs/systems/mod_systems/cultural_hegemony.md § The Technocratic Movement.
+movement_technocratic = {
+	category = movement_category_ideological
+
+	ideology = ideology_technocratic_movement
+	character_ideologies = {
+		ideology_positivist
+	}
+
+	# Its demand is met: Technocracy, or the algorithmic rule the cultural
+	# hegemony census counts as the same model, is in force.
+	disband_trigger = {
+		te_tcm_demand_met = yes
+	}
+	on_disbanded = {
+	}
+
+	creation_trigger = {
+		has_technology_researched = central_archives
+		NOT = { te_tcm_demand_met = yes }
+	}
+	creation_weight = {
+		value = te_tcm_creation_weight
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_positivist
+			scope:interest_group ?= {
+				OR = {
+					is_interest_group_type = ig_intelligentsia
+					is_interest_group_type = ig_industrialists
+				}
+			}
+		}
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_positivist
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+
+	pop_support_trigger = {
+		NOR = {
+			is_pop_type = clergymen
+			is_pop_type = peasants
+			is_pop_type = slaves
+		}
+	}
+
+	pop_support_factors = {
+		movement_support_high_urbanization
+		movement_support_high_literacy
+		movement_support_academics
+		movement_support_engineers
+		movement_support_bureaucrats
+		movement_support_clerks
+	}
+
+	# The professions that run a modern state, educated and urban: engineers and
+	# academics most, then bureaucrats, clerks and officers. The figures are
+	# vanilla's positivist movement's scale. Suppression and bolstering act on it
+	# as on vanilla's movements.
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
+		add = {
+			desc = "URBAN_STATE"
+			value = 10
+			multiply = state.state_urbanization_rate
+		}
+
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 4
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			else = {
+				add = {
+					value = 2
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = engineers
+				}
+				add = {
+					value = 15
+					desc = "POP_ENGINEERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 15
+					desc = "POP_ACADEMICS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = bureaucrats
+				}
+				add = {
+					value = 12
+					desc = "POP_BUREAUCRATS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = officers
+				}
+				add = {
+					value = 6
+					desc = "POP_OFFICERS"
+				}
+			}
+			else = {
+				add = {
+					value = 3
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 6
+					desc = "POP_CLERKS"
+				}
+			}
+			else = {
+				add = {
+					value = 1
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+
+		multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			multiply = 0.9
+			add = 0.10
+		}
+
+		# The soft cap and the example abroad (te_tcm_pop_example_mult): x0.6
+		# with no technocratic share of world culture, rising with the share
+		# (x1 at 25%), so the movement seldom reaches the support it needs to
+		# form unless the Technocratic model is strong.
+		if = {
+			limit = {
+				exists = owner
+			}
+			multiply = {
+				value = owner.te_tcm_pop_example_mult
+				desc = "TE_TECHNOCRATIC_MODEL_ABROAD"
+			}
+		}
+	}
+
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+
+		weight = {
+			value = 50
+		}
+
+		state_weight = {
+			value = 1
+			add = scope:clout
+			add = { value = this.turmoil divide = 2 }
+			subtract = this.loyalists
+		}
+	}
+
+	secession = {
+		possible = {
+			always = no
+		}
+
+		weight = {
+			value = 1
+		}
+
+		state_weight = {
+			value = 1
+			add = { value = this.turmoil divide = 2 }
+			subtract = this.loyalists
+		}
+	}
+
+	# Offices held by birth stir it: the opposite of a service chosen for
+	# competence. Appointed Bureaucrats, open from 1836, answers it.
+	additional_radicalism_factors = {
+		owner = {
+			if = {
+				limit = { has_law = law_type:law_hereditary_bureaucrats }
+				add = {
+					value = te_tcm_hereditary_bureaucrats_activism
+					desc = "LAW_HEREDITARY_BUREAUCRATS"
+				}
+			}
+		}
+
+		# Vanilla's post-defeat damping, last as in every vanilla ideological
+		# movement. Movement scope: it reads this.days_since_movement_defeated.
+		add = movement_radicalism_suppressed_after_civil_war
 	}
 }
