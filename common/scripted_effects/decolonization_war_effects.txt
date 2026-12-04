@@ -1321,3 +1321,98 @@ decol_iw_after_choice = {
 		colonial_empire_refresh_display = yes
 	}
 }
+
+# ---------------------------------------------------------------------------
+# THE THREE ANSWERS TO A DECLARATION (.70), and who gives them
+# ---------------------------------------------------------------------------
+# The bodies of .70's concede, negotiate and fight, so that an overlord who
+# answers for its subject (.406, 2026-12-04) gives the same answers. Scope:
+# country (the colony's ruler); scope:decol_iw_territory is the territory, its
+# preview is region 1 (.70's immediate).
+
+# Concede: the country forms now (Blood in the Colonies' release, .13.a).
+decol_iw_choice_concede = {
+	scope:decol_iw_territory = {
+		set_variable = decolonization_marker
+		form_decolonized_country = yes
+	}
+	if = {
+		limit = { has_journal_entry = je_colonial_empire }
+		decol_record_chosen_release = yes
+	}
+	add_modifier = {
+		name = colonial_war_exhaustion_modifier
+		days = normal_modifier_time
+		is_decaying = yes
+	}
+	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+	add_modifier = { name = colonial_stability_positive_event days = 150 }
+	decol_iw_after_choice = yes
+}
+
+# Negotiate: a Round Table with the declaration as the partner (.402.b), or
+# under Neocolonialism its terms (.13.c).
+decol_iw_choice_negotiate = {
+	add_modifier = {
+		name = decol_iw_negotiation_modifier
+		days = 365
+		is_decaying = yes
+	}
+	if = {
+		limit = { has_law = law_type:law_neocolonialism }
+		custom_tooltip = decolonization_events.70.b_neo_tt
+		scope:decol_iw_territory = {
+			set_variable = decolonization_marker
+			form_decolonized_country = yes
+		}
+		if = {
+			limit = { has_journal_entry = je_colonial_empire }
+			decol_record_chosen_release = yes
+		}
+		add_modifier = {
+			name = neocolonial_economic_extraction_modifier
+			days = long_modifier_time
+			is_decaying = yes
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		add_modifier = { name = colonial_stability_positive_event days = 90 }
+	}
+	else = {
+		custom_tooltip = decolonization_events.70.b_tt
+		# Relations with the new country: +25 (apply_decolonization_path).
+		set_variable = decolonization_path_round_table
+		scope:decol_iw_territory = {
+			form_decolonized_country = yes
+		}
+		remove_variable = decolonization_path_round_table
+		decol_chosen_release_rewards = { DAYS = normal_modifier_time MONTHS = 12 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	}
+	decol_iw_after_choice = yes
+}
+
+# Fight: the rebels form, and their play against us becomes a war in some
+# three weeks. The caller checks a record is free (decol_iw_has_free_slot).
+decol_iw_choice_fight = {
+	custom_tooltip = {
+		text = decolonization_events.70.c_tt
+		decol_iw_fight = yes
+	}
+	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+	decol_iw_after_choice = yes
+}
+
+# A player's AI subject sends a declaration to its overlord (.70.e,
+# decol_overlord_decides): .406 asks the overlord, whose answer runs one of the
+# three above for the subject. The one-decision lock holds for 30 days rather
+# than .70's 7, so the collapse's wave (decol_wave_step) waits for the answer
+# and no other decision overwrites the preview. Scope: country (the subject).
+decol_iw_ask_overlord = {
+	save_scope_as = decol_iw_subject
+	set_variable = { name = decol_offer_pending days = 30 }
+	overlord = {
+		trigger_event = { id = decolonization_events.406 popup = yes }
+	}
+}

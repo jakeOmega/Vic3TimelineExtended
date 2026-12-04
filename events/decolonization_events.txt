@@ -132,6 +132,11 @@ decolonization_events.1 = {
 				trigger = { colonial_gp_condemners_count >= 3 }
 				add = 5
 			}
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
 				trigger = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -175,6 +180,11 @@ decolonization_events.1 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 4
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
 				trigger = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -460,6 +470,11 @@ decolonization_events.3 = {
 				trigger = { NOT = { country_rank >= rank_value:great_power } }
 				add = 5
 			}
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
 				trigger = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -573,6 +588,11 @@ decolonization_events.3 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 3
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
 				trigger = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -1185,6 +1205,11 @@ decolonization_events.9 = {
 				trigger = { colonial_low_acceptance_count >= 3 }
 				add = 5
 			}
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
 				trigger = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -1216,6 +1241,11 @@ decolonization_events.9 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 3
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
 				trigger = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -1561,6 +1591,12 @@ decolonization_events.13 = {
 		}
 		has_technology_researched = decolonization
 		colonial_low_acceptance_count >= 2
+		# Below 40 the uprising is a declaration of independence, which a
+		# player's AI subject sends its overlord: it comes as .70 (.70.e).
+		OR = {
+			decol_iw_bar_below_40 = no
+			decol_overlord_decides = no
+		}
 		any_scope_state = {
 			is_overseas_colonial_state = yes
 			any_scope_pop = {
@@ -1601,6 +1637,11 @@ decolonization_events.13 = {
 			modifier = {
 				trigger = { NOT = { country_rank >= rank_value:great_power } }
 				add = 5
+			}
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
 			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
@@ -1698,6 +1739,11 @@ decolonization_events.13 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 3
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
 				trigger = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -5169,6 +5215,139 @@ decolonization_events.404 = {
 	}
 }
 
+# Event 405: a player's AI subject asks leave to let a colony go (2026-12-04,
+# the owner's play-test note: "Subjects losing land to decolonization, being
+# annexed without player say is annoying"). Fired on the overlord by the
+# subject's Release Colonial Territory, Planned Full Decolonization or Round
+# Table Conference button (decol_ask_overlord), in place of the decision it
+# would have opened. scope:decol_asking_subject is the subject, its
+# var:decol_overlord_asked the button (1, 2, 3); scope:decol_asked_state the
+# largest colony the decision would let go (for a Round Table, one ready for
+# it). Allow: the decision opens for the subject as before. Forbid: its liberty
+# desire and its bar pay, and its buttons wait two years.
+decolonization_events.405 = {
+	type = country_event
+	placement = scope:decol_asked_state
+	is_popup = yes
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	title = decolonization_events.405.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = decolonization_events.405.d_planned
+				trigger = { scope:decol_asking_subject = { var:decol_overlord_asked ?= 2 } }
+			}
+			triggered_desc = {
+				desc = decolonization_events.405.d_round_table
+				trigger = { scope:decol_asking_subject = { var:decol_overlord_asked ?= 3 } }
+			}
+			triggered_desc = {
+				desc = decolonization_events.405.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = decolonization_events.405.f
+
+	duration = 3
+
+	trigger = {
+		exists = scope:decol_asking_subject
+		exists = scope:decol_asked_state
+	}
+
+	# Allow: as it would have been without asking.
+	option = {
+		name = decolonization_events.405.a
+		default_option = yes
+		ai_chance = { base = 10 }
+		scope:decol_asking_subject = { decol_overlord_allow = yes }
+	}
+
+	# Forbid.
+	option = {
+		name = decolonization_events.405.b
+		ai_chance = { base = 1 }
+		scope:decol_asking_subject = { decol_overlord_forbid = yes }
+	}
+}
+
+# Event 406: a declaration of independence in a player's AI subject's colony,
+# sent to the overlord (2026-12-04). The subject's .70 took its option e
+# (decol_iw_ask_overlord), which saved scope:decol_iw_subject; .70's immediate
+# saved the territory (scope:decol_iw_territory), its people
+# (scope:decol_iw_culture) and its preview. Each option gives the subject's
+# answer for it, the same effects as .70's (decol_iw_choice_*), and ends the
+# one-decision lock. The subject's own tooltips say "we", so each option says
+# what happens in its own words and runs the effects hidden.
+decolonization_events.406 = {
+	type = country_event
+	placement = scope:decol_iw_territory
+	is_popup = yes
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = decolonization_events.406.t
+	desc = decolonization_events.406.d
+	flavor = decolonization_events.406.f
+
+	duration = 3
+
+	trigger = {
+		exists = scope:decol_iw_subject
+		exists = scope:decol_iw_territory
+	}
+
+	# Concede.
+	option = {
+		name = decolonization_events.406.a
+		default_option = yes
+		ai_chance = { base = 4 }
+		custom_tooltip = decolonization_events.406.a_tt
+		hidden_effect = {
+			scope:decol_iw_subject = { decol_iw_choice_concede = yes }
+		}
+	}
+
+	# Negotiate.
+	option = {
+		name = decolonization_events.406.b
+		ai_chance = { base = 3 }
+		custom_tooltip = decolonization_events.406.b_tt
+		hidden_effect = {
+			scope:decol_iw_subject = { decol_iw_choice_negotiate = yes }
+		}
+	}
+
+	# Fight: the subject's war, as .70.c, while it has a free record.
+	option = {
+		name = decolonization_events.406.c
+		highlighted_option = yes
+		trigger = {
+			custom_tooltip = {
+				text = decolonization_events.406.c_slots_tt
+				scope:decol_iw_subject = { decol_iw_has_free_slot = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		ai_chance = { base = 1 }
+		custom_tooltip = decolonization_events.406.c_tt
+		hidden_effect = {
+			scope:decol_iw_subject = { decol_iw_choice_fight = yes }
+		}
+	}
+}
+
 # ============================================================================
 # WARS OF INDEPENDENCE (70-80)
 # A colony declares independence (.70): concede, negotiate or fight. Fight
@@ -5281,24 +5460,13 @@ decolonization_events.70 = {
 				trigger = { decol_iw_bar_crumbling = yes }
 				add = 3
 			}
+			# Not ours to answer: a player's AI subject sends it to its overlord (.70.e)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 		}
-		scope:decol_iw_territory = {
-			set_variable = decolonization_marker
-			form_decolonized_country = yes
-		}
-		if = {
-			limit = { has_journal_entry = je_colonial_empire }
-			decol_record_chosen_release = yes
-		}
-		add_modifier = {
-			name = colonial_war_exhaustion_modifier
-			days = normal_modifier_time
-			is_decaying = yes
-		}
-		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
-		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
-		add_modifier = { name = colonial_stability_positive_event days = 150 }
-		decol_iw_after_choice = yes
+		decol_iw_choice_concede = yes
 	}
 
 	# Negotiate: a Round Table with the declaration as the partner (.402.b),
@@ -5316,44 +5484,13 @@ decolonization_events.70 = {
 				trigger = { has_law = law_type:law_neocolonialism }
 				add = 2
 			}
-		}
-		add_modifier = {
-			name = decol_iw_negotiation_modifier
-			days = 365
-			is_decaying = yes
-		}
-		if = {
-			limit = { has_law = law_type:law_neocolonialism }
-			custom_tooltip = decolonization_events.70.b_neo_tt
-			scope:decol_iw_territory = {
-				set_variable = decolonization_marker
-				form_decolonized_country = yes
+			# Not ours to answer: a player's AI subject sends it to its overlord (.70.e)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
 			}
-			if = {
-				limit = { has_journal_entry = je_colonial_empire }
-				decol_record_chosen_release = yes
-			}
-			add_modifier = {
-				name = neocolonial_economic_extraction_modifier
-				days = long_modifier_time
-				is_decaying = yes
-			}
-			ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
-			add_modifier = { name = colonial_stability_positive_event days = 90 }
 		}
-		else = {
-			custom_tooltip = decolonization_events.70.b_tt
-			# Relations with the new country: +25 (apply_decolonization_path).
-			set_variable = decolonization_path_round_table
-			scope:decol_iw_territory = {
-				form_decolonized_country = yes
-			}
-			remove_variable = decolonization_path_round_table
-			decol_chosen_release_rewards = { DAYS = normal_modifier_time MONTHS = 12 }
-			ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
-			ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
-		}
-		decol_iw_after_choice = yes
+		decol_iw_choice_negotiate = yes
 	}
 
 	# Fight: the rebels form, and their play against us becomes a war in some
@@ -5432,13 +5569,23 @@ decolonization_events.70 = {
 				}
 				factor = 0
 			}
+			# Not ours to answer: a player's AI subject sends it to its overlord (.70.e)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 		}
-		custom_tooltip = {
-			text = decolonization_events.70.c_tt
-			decol_iw_fight = yes
-		}
-		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
-		decol_iw_after_choice = yes
+		decol_iw_choice_fight = yes
+	}
+
+	# Await the overlord's word: a player's AI subject sends the declaration
+	# to its overlord, who answers it (.406, decol_iw_ask_overlord). Not shown
+	# to a person: the test is the AI's.
+	option = {
+		name = decolonization_events.70.e
+		trigger = { decol_overlord_decides = yes }
+		ai_chance = { base = 100 }
+		decol_iw_ask_overlord = yes
 	}
 }
 
@@ -5754,6 +5901,11 @@ decolonization_events.75 = {
 		default_option = yes
 		ai_chance = {
 			base = 3
+			# Not without our overlord's word, if a player rules us (2026-12-04)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
 			# Not through our own civil war while the empire holds (#1735)
 			modifier = {
 				trigger = { colonial_ai_holds_colonies_in_civil_war = yes }

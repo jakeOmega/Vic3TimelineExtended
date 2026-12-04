@@ -210,6 +210,9 @@ decol_path_contagion = {
 			NOT = { this = scope:decolonizing_parent }
 			NOT = { this = scope:decolonized_new_country }
 			NOT = { has_variable = decol_liberation_contagion }
+			# Not the overlord of the country it left: its own subject's
+			# release is no contagion from abroad (2026-12-04).
+			NOT = { any_subject_or_below = { this = scope:decolonizing_parent } }
 		}
 		set_variable = { name = decol_liberation_contagion months = 12 }
 		# One notice per copy, so one a year at most; it names the new
@@ -2126,6 +2129,114 @@ colonial_empire_effect_round_table = {
 
 	# Refresh the widget's snapshot variables now rather than next month.
 	colonial_empire_refresh_display = yes
+}
+
+# ============================================================================
+# A PLAYER'S SUBJECT ASKS FIRST (2026-12-04; the owner's play-test note:
+# "Subjects losing land to decolonization, being annexed without player say is
+# annoying"). An AI subject of a player (decol_overlord_decides,
+# colonial_empire_triggers.txt) that presses one of the three release buttons
+# asks its overlord instead (decolonization_events.405). Allowed, the decision
+# it pressed opens as it would have; forbidden, the subject's liberty desire
+# and its bar pay, and its buttons wait two years (decol_overlord_holds_releases).
+# ============================================================================
+
+# Send the request. $KIND$: 1 Release Colonial Territory, 2 Planned Full
+# Decolonization, 3 Round Table Conference. The request names the largest
+# colony the decision would let go (for a Round Table, one ready for it) and,
+# for Planned Full Decolonization, how many would go. The mark lapses after 60
+# days if no answer comes. Scope: country (the subject).
+decol_ask_overlord = {
+	hidden_effect = {
+		set_variable = { name = decol_overlord_asked value = $KIND$ days = 60 }
+		save_scope_as = decol_asking_subject
+		if = {
+			limit = { var:decol_overlord_asked = 3 }
+			ordered_scope_state = {
+				limit = {
+					is_decolonization_eligible_state = yes
+					colonial_state_round_table_ready = yes
+				}
+				order_by = state_population
+				max = 1
+				save_scope_as = decol_asked_state
+			}
+		}
+		else = {
+			ordered_scope_state = {
+				limit = { is_decolonization_eligible_state = yes }
+				order_by = state_population
+				max = 1
+				save_scope_as = decol_asked_state
+			}
+		}
+		set_variable = { name = decol_asked_count value = 0 }
+		every_scope_state = {
+			limit = { is_decolonization_eligible_state = yes }
+			prev = { change_variable = { name = decol_asked_count add = 1 } }
+		}
+		if = {
+			limit = { exists = scope:decol_asked_state }
+			overlord = {
+				trigger_event = { id = decolonization_events.405 popup = yes }
+			}
+		}
+		else = {
+			remove_variable = decol_overlord_asked
+		}
+	}
+}
+
+# The overlord allows it (.405.a): the subject opens the decision it pressed,
+# if it still can, and answers it as before. Scope: country (the subject).
+decol_overlord_allow = {
+	custom_tooltip = decol_overlord_allow_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				var:decol_overlord_asked ?= 2
+				colonial_empire_possible_planned_decolonization = yes
+			}
+			remove_variable = decol_overlord_asked
+			colonial_empire_effect_planned_decolonization = yes
+		}
+		else_if = {
+			limit = {
+				var:decol_overlord_asked ?= 3
+				colonial_empire_possible_round_table = yes
+			}
+			remove_variable = decol_overlord_asked
+			colonial_empire_effect_round_table = yes
+		}
+		else_if = {
+			limit = {
+				var:decol_overlord_asked ?= 1
+				colonial_empire_possible_release_territory = yes
+			}
+			remove_variable = decol_overlord_asked
+			colonial_empire_effect_release_territory = yes
+		}
+		remove_variable = decol_overlord_asked
+	}
+}
+
+# The overlord forbids it (.405.b): the subject's liberty desire rises
+# (decol_release_forbidden_modifier, +10, easing over five years), its bar
+# drifts down for five months as a crackdown's does (.13.b), and its release
+# buttons wait two years. Scope: country (the subject).
+decol_overlord_forbid = {
+	remove_variable = decol_overlord_asked
+	set_variable = { name = decol_overlord_forbade days = 730 }
+	custom_tooltip = decol_overlord_forbid_tt
+	add_modifier = {
+		name = decol_release_forbidden_modifier
+		days = normal_modifier_time
+		is_decaying = yes
+	}
+	if = {
+		limit = { has_journal_entry = je_colonial_empire }
+		add_modifier = { name = colonial_stability_negative_event days = 150 }
+	}
 }
 
 # ============================================================================

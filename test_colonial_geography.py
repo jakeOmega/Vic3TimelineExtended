@@ -105,11 +105,15 @@ REGION_OF = _strategic_regions()
 SEA = _sea_neighbours()
 
 
-def _fill(owned, capital, homelands, iterator_crosses_straits, near_rules=True, reverse=False):
+def _fill(owned, capital, homelands, iterator_crosses_straits, near_rules=True, reverse=False, bloc=frozenset()):
     """The script's fill (ce_refresh_separation), in Python. Returns the separated states.
 
     near_rules=False is the fill before 2026-12-04 (the land rings alone); reverse
-    walks the states in the other order, since the engine's order is unknown."""
+    walks the states in the other order, since the engine's order is unknown.
+    bloc is the states our bloc owns (ce_fill_every_bloc_member: our direct
+    subjects, and our overlord and its other direct subjects): the rings walk
+    them with ours, and a joined one counts as joined land (ce_fill_joined);
+    only our own states are separated, and only ours take the two near tests."""
     def neighbours(state):
         found = set(LAND.get(state, ()))
         if iterator_crosses_straits:
@@ -122,28 +126,33 @@ def _fill(owned, capital, homelands, iterator_crosses_straits, near_rules=True, 
     def crossing(a, b):
         return frozenset((a, b)) in STRAIT_PAIRS
 
-    def walk():
-        return sorted(owned - linked, reverse=reverse)
+    walked = set(owned) | set(bloc)
+
+    def walk(states):
+        return sorted(states - linked, reverse=reverse)
+
+    def joined(state):
+        return state in walked and state in linked
 
     linked = {capital}
     sea_linked = set()  # ce_sea_linked
     grew = True
     while grew:
         grew = False
-        # 2a. The land rings.
+        # 2a. The land rings, through our bloc's states (ce_fill_ring_states).
         ring = True
         while ring:
             ring = False
-            for x in walk():
+            for x in walk(walked):
                 link = False
                 for n in neighbours(x):
-                    if n not in owned or n not in linked:
+                    if not joined(n):
                         continue
                     # ce_fill_land_link: a crossing the iterator returns joins only two homelands.
                     if crossing(n, x) and not (n in homelands and x in homelands):
                         continue
                     link = True
-                # ce_fill_homeland_strait: the fill's own crossing between two homelands.
+                # ce_fill_homeland_strait: the fill's own crossing between two homelands of ours.
                 if not link and x in homelands:
                     link = any(p in owned and p in linked and p in homelands for p in strait_partners(x))
                 if link:
@@ -153,22 +162,22 @@ def _fill(owned, capital, homelands, iterator_crosses_straits, near_rules=True, 
             break
         # 2b. ce_fill_near_island: the capital's region, no land neighbour, one Sea Node
         # from a joined state that is not itself an island this test joined.
-        for x in walk():
+        for x in walk(set(owned)):
             if (REGION_OF.get(x) == REGION_OF.get(capital)
                     and all(crossing(n, x) for n in neighbours(x))
-                    and any(s in owned and s in linked and s not in sea_linked for s in SEA.get(x, ()))):
+                    and any(joined(s) and s not in sea_linked for s in SEA.get(x, ()))):
                 linked.add(x)
                 sea_linked.add(x)
                 grew = True
         # 2b. ce_fill_one_state_between: a land border with a state not ours that
-        # borders a joined state of ours by land.
-        for x in walk():
+        # borders a joined state by land.
+        for x in walk(set(owned)):
             if any(g not in owned and not crossing(g, x)
-                   and any(l in owned and l in linked and not crossing(l, g) for l in neighbours(g))
+                   and any(joined(l) and not crossing(l, g) for l in neighbours(g))
                    for g in neighbours(x)):
                 linked.add(x)
                 grew = True
-    return owned - linked
+    return set(owned) - linked
 
 
 class StraitListTests(unittest.TestCase):
@@ -302,6 +311,43 @@ class FillModelTests(unittest.TestCase):
                 with self.subTest(case=name, iterator_crosses_straits=crosses, rule="before 2026-12-04"):
                     self.assertEqual(_fill(owned, capital, homelands, crosses, near_rules=False), before)
 
+    # The bloc (2026-12-04, the owner's play-test note: "Subjects losing land to
+    # decolonization"). name: (owned, capital, homelands, bloc's states,
+    # separated with the bloc, separated without it).
+    BLOC_CASES = {
+        # A subject (Bavaria, as in 1836) holding the Rhineland, with its
+        # overlord's Wurttemberg and Baden between: two states in the way, so
+        # the near tests alone leave the Rhineland apart; through the overlord's
+        # land it is joined. The same holds for an overlord whose subject's
+        # land lies between, or a sibling subject's.
+        "subject_through_overlord": ({"STATE_BAVARIA", "STATE_RHINELAND"}, "STATE_BAVARIA", {"STATE_BAVARIA"},
+                                     {"STATE_WURTTEMBERG", "STATE_BADEN"},
+                                     set(), {"STATE_RHINELAND"}),
+        # The bloc's land joins only by land: Spain's Rif stays apart with the
+        # bloc holding Gibraltar's side of the strait.
+        "bloc_takes_no_crossing": ({"STATE_NEW_CASTILE", "STATE_AL_RIF"}, "STATE_NEW_CASTILE", {"STATE_NEW_CASTILE"},
+                                   {"STATE_UPPER_ANDALUSIA", "STATE_LOWER_ANDALUSIA", "STATE_MURCIA"},
+                                   {"STATE_AL_RIF"}, {"STATE_AL_RIF"}),
+        # Britain's far colonies with its dominions' land in the bloc stay apart.
+        "britain_far_with_dominions": (BRITAIN_HOME | BRITAIN_FAR, "STATE_HOME_COUNTIES", BRITAIN_HOME,
+                                       {"STATE_ONTARIO", "STATE_QUEBEC", "STATE_NEW_SOUTH_WALES", "STATE_VICTORIA"},
+                                       BRITAIN_FAR, BRITAIN_FAR),
+    }
+
+    def test_the_bloc_cases(self):
+        for name, (owned, capital, homelands, bloc, separated, alone) in self.BLOC_CASES.items():
+            for crosses in (False, True):
+                for reverse in (False, True):
+                    with self.subTest(case=name, iterator_crosses_straits=crosses, reverse=reverse):
+                        self.assertEqual(_fill(owned, capital, homelands, crosses, reverse=reverse, bloc=bloc),
+                                         separated)
+                        self.assertEqual(_fill(owned, capital, homelands, crosses, reverse=reverse), alone)
+
+    def test_a_bloc_state_is_never_separated(self):
+        # Only our own states take ce_separated (step 3 walks every_scope_state).
+        owned, capital, homelands, bloc, _, _ = self.BLOC_CASES["subject_through_overlord"]
+        self.assertFalse(_fill(owned, capital, homelands, False, bloc=bloc | {"STATE_ALSACE_LORRAINE"}) & bloc)
+
     def test_the_model_reads_the_map(self):
         # The facts the owner's cases rest on, so a map change that moves one shows here.
         for island in ("STATE_CORSICA", "STATE_BALEARIC_ISLANDS", "STATE_MALTA", "STATE_SARDINIA"):
@@ -347,22 +393,49 @@ class FillModelTests(unittest.TestCase):
 class ScriptShapeTests(unittest.TestCase):
     def test_the_fill_reads_the_two_link_tests(self):
         fill = _block(GEO_EFFECTS, "ce_refresh_separation")
-        self.assertIn("ce_fill_land_link = yes", fill)
-        self.assertIn("ce_fill_homeland_strait = yes", fill)
-        self.assertIn("ce_is_strait_endpoint = yes", fill)
+        ring = _block(GEO_EFFECTS, "ce_fill_ring_states")
+        start = _block(GEO_EFFECTS, "ce_fill_bloc_start")
+        self.assertIn("ce_fill_land_link = yes", ring)
+        self.assertIn("ce_fill_homeland_strait = yes", ring)
+        self.assertIn("ce_is_strait_endpoint = yes", start)
         self.assertIn("set_variable = { name = ce_separated value = scope:ce_fill_country }", fill)
         self.assertIn("set_variable = { name = ce_subject_separated value = scope:ce_fill_country }", fill)
         self.assertIn("set_variable = ce_separation_cached", fill)
-        # A neighbour we have lost keeps last month's mark; the owner test refuses it.
-        self.assertRegex(fill, r"any_neighbouring_state = \{\s*owner = scope:ce_fill_country\s*"
-                               r"var:ce_linked \?= scope:ce_fill_country")
+        # A neighbour that changed hands keeps the mark its last pass left; the
+        # owner test refuses it unless its owner is of our bloc this pass.
+        self.assertRegex(ring, r"any_neighbouring_state = \{\s*ce_fill_joined = yes\s*ce_fill_land_link = yes")
+        self.assertEqual(" ".join(_block(GEO_TRIGGERS, "ce_fill_joined").split()),
+                         "var:ce_linked ?= scope:ce_fill_country owner = { var:ce_fill_bloc ?= scope:ce_fill_country }")
+
+    def test_the_bloc(self):
+        # Us, our direct subjects, and our overlord and its other direct subjects.
+        members = " ".join(_block(GEO_EFFECTS, "ce_fill_every_bloc_member",
+                                   GEO_EFFECTS.index("\nce_fill_every_bloc_member = {")).split())
+        self.assertEqual(members, "$EFFECT$ = yes every_direct_subject = { $EFFECT$ = yes } if = { limit = { "
+                                  "is_subject = yes } overlord = { $EFFECT$ = yes every_direct_subject = { limit = { "
+                                  "NOT = { this = scope:ce_fill_country } } $EFFECT$ = yes } } }")
+        norm = " ".join(_block(GEO_EFFECTS, "ce_refresh_separation").split())
+        # Marked first, unmarked last; the rings walk every member's states.
+        self.assertTrue(norm.startswith("save_scope_as = ce_fill_country ce_fill_every_bloc_member = { "
+                                        "EFFECT = ce_fill_bloc_start }"))
+        self.assertTrue(norm.endswith("ce_fill_every_bloc_member = { EFFECT = ce_fill_bloc_end } "
+                                      "set_variable = ce_separation_cached"))
+        self.assertIn("remove_variable = ce_fill_ring ce_fill_every_bloc_member = { EFFECT = ce_fill_ring_states } }",
+                      norm)
+        start = " ".join(_block(GEO_EFFECTS, "ce_fill_bloc_start").split())
+        self.assertIn("set_variable = { name = ce_fill_bloc value = scope:ce_fill_country }", start)
+        # Each member's states lose the marks this country left last month, and
+        # only those: another country's marks are its own to clear.
+        self.assertIn("every_scope_state = { limit = { var:ce_linked ?= scope:ce_fill_country } "
+                      "remove_variable = ce_linked }", start)
+        self.assertEqual(" ".join(_block(GEO_EFFECTS, "ce_fill_bloc_end").split()), "remove_variable = ce_fill_bloc")
 
     def test_the_fill_makes_the_two_near_tests_after_the_rings(self):
         fill = _block(GEO_EFFECTS, "ce_refresh_separation")
         norm = " ".join(fill.split())
         self.assertIn("capital = { set_variable = { name = ce_linked value = scope:ce_fill_country } "
                       "save_scope_as = ce_fill_capital }", norm)
-        rings = norm.index("ce_fill_homeland_strait = yes")
+        rings = norm.index("EFFECT = ce_fill_ring_states")
         island = norm.index("ce_fill_near_island = yes")
         gap = norm.index("ce_fill_one_state_between = yes")
         self.assertLess(rings, island)
@@ -373,7 +446,8 @@ class ScriptShapeTests(unittest.TestCase):
         self.assertIn("every_scope_state = { remove_variable = ce_sea_linked", norm)
         # Each near pass starts the rings again; the rings run to a standstill first.
         self.assertEqual(norm.count("scope:ce_fill_country = { set_variable = ce_fill_grew }"), 2)
-        self.assertIn("scope:ce_fill_country = { set_variable = ce_fill_ring }", norm)
+        self.assertIn("scope:ce_fill_country = { set_variable = ce_fill_ring }",
+                      " ".join(_block(GEO_EFFECTS, "ce_fill_ring_states").split()))
 
     def test_the_near_island_test(self):
         body = " ".join(_block(GEO_TRIGGERS, "ce_fill_near_island").split())
@@ -382,16 +456,15 @@ class ScriptShapeTests(unittest.TestCase):
         self.assertIn("NOT = { any_neighbouring_state = { OR = { scope:ce_strait_other = { NOT = { has_variable = "
                       "ce_strait_end } } NOT = { ce_strait_pair_with_other = yes } } } }", body)
         sea = _block(GEO_TRIGGERS, "any_sea_node_adjacent_state", GEO_TRIGGERS.index("ce_fill_near_island"))
-        self.assertEqual(" ".join(sea.split()), "owner = scope:ce_fill_country var:ce_linked ?= scope:ce_fill_country "
-                                                "NOT = { has_variable = ce_sea_linked }")
+        self.assertEqual(" ".join(sea.split()), "ce_fill_joined = yes NOT = { has_variable = ce_sea_linked }")
         # One Sea Node: never nested (scripting_best_practices.md).
         self.assertEqual(GEO_TRIGGERS.count("any_sea_node_adjacent_state"), 1)
 
     def test_the_state_in_the_way_test(self):
         body = " ".join(_block(GEO_TRIGGERS, "ce_fill_one_state_between").split())
         self.assertTrue(body.startswith("any_neighbouring_state = { NOT = { owner = scope:ce_fill_country } "))
-        self.assertIn("save_temporary_scope_as = ce_gap_state any_neighbouring_state = { owner = scope:ce_fill_country "
-                      "var:ce_linked ?= scope:ce_fill_country OR = { NOT = { has_variable = ce_strait_end } "
+        self.assertIn("save_temporary_scope_as = ce_gap_state any_neighbouring_state = { ce_fill_joined = yes "
+                      "OR = { NOT = { has_variable = ce_strait_end } "
                       "NOT = { ce_strait_pair_with = { OTHER = ce_gap_state } } } }", body)
 
     def test_monthly_and_at_game_start(self):

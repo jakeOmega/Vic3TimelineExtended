@@ -85,10 +85,10 @@ ceilings show their terms.
 
 **Change** (rules, M; § Decisions, D-a):
 
-- [ ] **The fill counts the overlord's land.** At `colonial_geography_effects.txt:78`, a state links where its owner is
+- [x] **The fill counts the overlord's land.** At `colonial_geography_effects.txt:78`, a state links where its owner is
       the country, its overlord, or a direct subject of either; a subject's land joined to its capital through its
       overlord's is no colony. Cases in `test_colonial_geography.py`.
-- [ ] **The overlord decides for a subject it plays.** Recommended: while the subject's overlord is a player, the
+- [x] **The overlord decides for a subject it plays.** Recommended: while the subject's overlord is a player, the
       subject's AI release buttons and its release options are held (the civil-war hold's pattern,
       `colonial_ai_holds_colonies_in_civil_war`, `colonial_empire_triggers.txt:693`), and a release the subject would
       have made becomes an event to the overlord: allow it (as now), or forbid it (the subject's liberty desire and
@@ -96,7 +96,7 @@ ceilings show their terms.
       negotiate or fight. Alternative: a subject of a player runs no entry at all (a subject test in `possible` and
       the re-entry triggers, an invalid outcome, `test_colonial_empire_reentry.py`); simpler, but the subject's
       colonies then never feel decolonization.
-- [ ] Spare an overlord the contagion's year of crisis for its own subject's release (`decolonization.txt:207`: skip
+- [x] Spare an overlord the contagion's year of crisis for its own subject's release (`decolonization.txt:207`: skip
       `scope:decolonizing_parent`'s overlord).
 
 **Guide:** `12-decolonization.md`'s "Freeing colonial subjects" (about lines 370–391) says nothing of subjects running
