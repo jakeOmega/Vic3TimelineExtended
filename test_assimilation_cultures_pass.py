@@ -24,7 +24,9 @@ this state or a state the owner holds that is also a primary culture's homeland.
 The script can't run offline, so a small interpreter (`Interp`) runs it over a stub world of countries, states,
 pops and cultures. It models if/else_if/else and trigger_if, limits with AND/OR/NOT/NOR/NAND, local variables,
 saved scopes, a scope's variable lists, the scope links and scope iterators the pass needs, script values, and
-scripted effects and triggers with $ARG$ substitution, and it records each change_pop_culture. Anything else raises
+scripted effects and triggers with $ARG$ substitution, and it records each change_pop_culture. A culture's community
+in a state is its having pops there, and its acceptance delta there a number the world holds, which add_acceptance
+moves and records. Anything else raises
 NotModeled naming it, so a
 script that does something these tests don't model fails rather than passing untested; an error the interpreter can
 see (a read of an unset local or of a scope never saved, a call whose arguments don't match its callee) raises
@@ -291,6 +293,7 @@ class World:
     def __init__(self, mode=2):
         self.mode = mode
         self.ents = {}
+        self.deltas = {}    # (state, culture) -> the culture's community acceptance delta in that state
 
     def add(self, eid, kind, **attrs):
         assert eid not in self.ents, eid
@@ -387,6 +390,7 @@ class World:
 
 
 LINKS = ("owner", "state", "culture", "capital", "state_region")
+_DELTA_READ = re.compile(r'"cultural_acceptance_delta\((scope:\w+)\)"')
 VALUE_READS = {"pop_radical_fraction": "pop", "total_size": "pop", "pop_acceptance": "pop",
                "culture_current_fervor": "culture"}
 _ITERATOR = re.compile(r"^(every|random|ordered|any)_(scope_state|scope_pop|scope_culture|primary_culture"
@@ -425,6 +429,7 @@ class Interp:
         self.saved = dict(saved or {})
         self.lists = {}         # (entity, list name) -> the entities on that entity's variable list
         self.conversions = []   # (pop, target token, the scope it named, value token)
+        self.acceptance_adds = []   # (state, culture, the amount added)
         self.calls = []         # (effect name, scope) for every te_hc_ or te_hcg_ effect run or stood in for
         self.walks = []         # (iterator, scope walked, effects running, scope stack)
         self.callstack = []
@@ -507,6 +512,8 @@ class Interp:
             self.saved.pop(n.value, None)
         elif k == "change_pop_culture":
             self.change_pop_culture(n, stack)
+        elif k == "add_acceptance":
+            self.add_acceptance(n, stack)
         elif k == "add_to_variable_list":
             name, target = (n.child("name"), n.child("target")) if n.children else (None, None)
             if name is None or target is None or len(n.children) != 2:
@@ -547,6 +554,23 @@ class Interp:
                 or target.children is not None or value.children is not None or not target.value.startswith("scope:")):
             raise NotModeled(f"change_pop_culture in a form other than {{ target = scope:X value = <value name> }}: {n!r}")
         self.conversions.append((cur, target.value, self.saved.get(target.value[len("scope:"):]), value.value))
+
+    def add_acceptance(self, n, stack):
+        cur = stack[-1]
+        if self.ent(cur).kind != "state":
+            raise ScriptBug(f"add_acceptance in {self.ent(cur).kind} scope")
+        target, value = n.child("target"), n.child("value")
+        if (n.children is None or len(n.children) != 2 or target is None or value is None
+                or target.children is not None or not target.value.startswith("scope:")):
+            raise NotModeled(f"add_acceptance in a form other than {{ target = scope:X value = Y }}: {n!r}")
+        culture = self.resolve(target.value, stack, reading=True)
+        if self.ent(culture).kind != "culture":
+            raise ScriptBug(f"add_acceptance's target is a {self.ent(culture).kind}")
+        if not any(self.ent(pid).culture == culture for pid in self.ent(cur).pops):
+            raise ScriptBug(f"add_acceptance on {culture}, which has no community in {cur}")
+        amount = self.operand(value, stack)
+        self.world.deltas[(cur, culture)] = self.world.deltas.get((cur, culture), 0.0) + amount
+        self.acceptance_adds.append((cur, culture, amount))
 
     def call_args(self, name, n, kind):
         if n.children is None:
@@ -866,6 +890,16 @@ class Interp:
             return vanilla_values()[name]
         if name.startswith("modifier:"):
             return self.world.modifier(e.id, name[len("modifier:"):])
+        m = _DELTA_READ.fullmatch(name)
+        if m:
+            if e.kind != "state":
+                raise ScriptBug(f"cultural_acceptance_delta read on a {e.kind}")
+            culture = self.resolve(m.group(1), stack, reading=True)
+            if self.ent(culture).kind != "culture":
+                raise ScriptBug(f"cultural_acceptance_delta of a {self.ent(culture).kind}")
+            if not any(self.ent(pid).culture == culture for pid in e.pops):
+                raise ScriptBug(f"cultural_acceptance_delta of {culture}, which has no community in {e.id}")
+            return float(self.world.deltas.get((e.id, culture), 0.0))
         if name in VALUE_READS:
             if e.kind != VALUE_READS[name]:
                 raise ScriptBug(f"{name} read on a {e.kind}")
@@ -1837,6 +1871,138 @@ class LocalCultureTest(unittest.TestCase):
             text += " " + (effects.get(name) or triggers.get(name))[1]
         self.assertNotIn("cu:", text)
         self.assertEqual(named_cultures(text), set())
+
+
+class LiftTest(unittest.TestCase):
+    """The new-community penalty (Workshop, 2026-12-04): a culture's first people in a state found a community that
+    starts 40 points down and climbs back a point a year (the mod's defines), so a new hybrid sat below the older
+    cultures of its heritage group and the engine sent its pops to them. Under Hybrid Cultures, after a state's pop
+    walk, the pass sets the community delta of each culture the language step converted pops into back to 0: once a
+    culture a state, only where its community exists, only where the delta is below 0, and never for a culture no pop
+    joined this pass, so one that arrives by migration keeps the penalty."""
+
+    def world(self, mode=1, groups=("middle_eastern",), taken=None, delta=-40.0, community=True, local=0, pops=1,
+              states=("S1",)):
+        """Each state of `states` holds, for each group of `groups`, `pops` pops of culture C_P_<group> (not
+        speaking the host's language) that the pass takes when the group is in `taken` (default all), and, with
+        `community`, one pop each of the state's hybrid and local culture for the group, whose deltas are `delta`."""
+        taken = groups if taken is None else taken
+        w = World(mode=mode)
+        w.culture("C_HOST", "european", "l_host")
+        for g in groups:
+            w.culture(f"C_P_{g}", g, "l_pop")
+        w.country("OWNER", ["C_HOST"], capital="SC", modifiers=country_modifiers(cross=1.0))
+        for sid in states:
+            w.state(sid, "OWNER", other=True, host=True, host_culture="C_HOST", targets=1,
+                    locals={g: local for g in groups})
+            for g in GROUPS:
+                w.culture(f"HYB_{g}_{sid}", g, "l_host")
+                w.culture(f"LOC_{g}_{sid}", g, "l_host")
+            for g in groups:
+                for n in range(pops if g in taken else 0):
+                    w.pop(f"P_{g}_{sid}_{n}", sid, f"C_P_{g}")
+                if community:
+                    for culture in (f"HYB_{g}_{sid}", f"LOC_{g}_{sid}"):
+                        w.pop(f"OLD_{culture}", sid, culture)
+                        w.deltas[(sid, culture)] = delta
+        w.state("SC", "OWNER", other=False, host=True, host_culture="C_HOST", targets=False, locals={})
+        w.pop("P_CAP", "SC", "C_HOST")
+        return w
+
+    def run_pass(self, world):
+        interp = Interp(
+            script(), world,
+            effects={"te_hc_pick_host": _pick_host_stand_in, "te_hcg_save_targets": _save_targets_stand_in,
+                     "te_hc_find_locals": _find_locals_stand_in},
+            triggers={"te_hc_state_has_other_group":
+                      lambda i, s, a: _in_scope(i, s, "state", "te_hc_state_has_other_group").facts["other"],
+                      "te_hc_pop_taken":
+                      lambda i, s, a: _in_scope(i, s, "pop", "te_hc_pop_taken").culture.startswith("C_P_"),
+                      "te_hc_speaks_host":
+                      lambda i, s, a: i.ent(_in_scope(i, s, "pop", "te_hc_speaks_host").culture).language == "l_host"},
+            values={"te_hc_pop_rate": 0.024, STEP: 0.024, CROSS_STEP: 0.024},
+        )
+        interp.run_effect("te_hc_yearly_country", ["OWNER"])
+        return interp
+
+    def test_a_new_hybrid_community_is_lifted_to_zero(self):
+        world = self.world()
+        interp = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "P_middle_eastern_S1_0"), [("scope:te_hc_t_middle_eastern", STEP)])
+        self.assertEqual(interp.acceptance_adds, [("S1", "HYB_middle_eastern_S1", 40.0)])
+        self.assertEqual(world.deltas[("S1", "HYB_middle_eastern_S1")], 0.0)
+        self.assertEqual(world.deltas[("S1", "LOC_middle_eastern_S1")], -40.0)
+
+    def test_a_local_culture_is_lifted_in_place_of_the_hybrid(self):
+        world = self.world(local=1)
+        interp = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "P_middle_eastern_S1_0"), [("scope:te_hc_l_middle_eastern", STEP)])
+        self.assertEqual(interp.acceptance_adds, [("S1", "LOC_middle_eastern_S1", 40.0)])
+        self.assertEqual(world.deltas[("S1", "HYB_middle_eastern_S1")], -40.0)
+
+    def test_a_partly_faded_penalty_is_lifted_by_what_is_left(self):
+        interp = self.run_pass(self.world(delta=-12.5))
+        self.assertEqual(interp.acceptance_adds, [("S1", "HYB_middle_eastern_S1", 12.5)])
+
+    def test_many_pops_into_one_culture_lift_it_once(self):
+        # Whether a read sees an add made earlier in the same effect is unread, so the add is made once a state.
+        interp = self.run_pass(self.world(pops=3))
+        self.assertEqual(len(conversions_of(interp, "P_middle_eastern_S1_2")), 1)
+        self.assertEqual(interp.acceptance_adds, [("S1", "HYB_middle_eastern_S1", 40.0)])
+
+    def test_each_group_lifts_its_own_target(self):
+        world = self.world(groups=("middle_eastern", "african"))
+        interp = self.run_pass(world)
+        self.assertEqual(sorted(interp.acceptance_adds),
+                         [("S1", "HYB_african_S1", 40.0), ("S1", "HYB_middle_eastern_S1", 40.0)])
+
+    def test_a_culture_no_pop_joined_keeps_its_penalty(self):
+        # The African hybrid has a community 40 points down (its people came by migration), but no African pop was
+        # taken this pass: it keeps the penalty, as in the base game.
+        world = self.world(groups=("middle_eastern", "african"), taken=("middle_eastern",))
+        interp = self.run_pass(world)
+        self.assertEqual(interp.acceptance_adds, [("S1", "HYB_middle_eastern_S1", 40.0)])
+        self.assertEqual(world.deltas[("S1", "HYB_african_S1")], -40.0)
+
+    def test_nothing_is_read_where_the_community_does_not_exist(self):
+        # The first year's hybrid may have no community yet (whether change_pop_culture founds one at once is
+        # unread): the delta is not read there, and the lift waits for the next pass.
+        interp = self.run_pass(self.world(community=False))
+        self.assertEqual(len(conversions_of(interp, "P_middle_eastern_S1_0")), 1)
+        self.assertEqual(interp.acceptance_adds, [])
+
+    def test_a_delta_at_or_above_zero_is_left(self):
+        for delta in (0.0, 5.0):
+            with self.subTest(delta=delta):
+                self.assertEqual(self.run_pass(self.world(delta=delta)).acceptance_adds, [])
+
+    def test_only_under_hybrid_cultures(self):
+        for mode in (2, 3):
+            with self.subTest(mode=mode):
+                interp = self.run_pass(self.world(mode=mode))
+                self.assertEqual(conversions_of(interp, "P_middle_eastern_S1_0")[0][0], "scope:te_hc_host")
+                self.assertEqual(interp.acceptance_adds, [])
+                names = {name for name, _ in interp.calls}
+                self.assertNotIn("te_hc_lift_communities", names)
+                self.assertNotIn("te_hc_reset_into", names)
+
+    def test_a_conversion_in_one_state_lifts_nothing_in_the_next(self):
+        # The te_hc_into_<group> flags are locals that outlive a state's pass: each state resets them first.
+        world = self.world(states=("S0", "S1"))
+        world.ents["S1"].pops = [pid for pid in world.ents["S1"].pops if not pid.startswith("P_")]
+        interp = self.run_pass(world)
+        self.assertEqual(interp.acceptance_adds, [("S0", "HYB_middle_eastern_S0", 40.0)])
+        self.assertEqual(world.deltas[("S1", "HYB_middle_eastern_S1")], -40.0)
+
+    def test_the_lift_comes_after_the_walk_and_the_reset_before_it(self):
+        interp = self.run_pass(self.world(pops=2))
+        calls = interp.calls
+        reset = calls.index(("te_hc_reset_into", "S1"))
+        lift = calls.index(("te_hc_lift_communities", "S1"))
+        converts = [i for i, (name, scope) in enumerate(calls) if name == "te_hc_convert_pop"]
+        self.assertEqual(len(converts), 2)
+        self.assertLess(reset, min(converts))
+        self.assertGreater(lift, max(converts))
 
 
 def culture_keys():
