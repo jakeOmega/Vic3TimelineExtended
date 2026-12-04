@@ -800,11 +800,9 @@ class RecordsTest(unittest.TestCase):
         # the walk steps the firm's laboratories in founding order and ends on the last; the quarter then loads the
         # strongest, so every reader after it (buying, the trend, the state card) reads the strongest
         world, run = self.migrated()
+        own = world.firm.vars["te_pa_lab_rec"]
         weak = hand_record(world, "lab", world.states["B"], 15.0)
-        world.month += 3
-        run.run("te_pa_strength_quarter_start = yes", world.firm)
-        world.firm.vars["te_pa_st_budget"] = 90000.0
-        run.run("te_pa_hh_quarter = { H = lab }", world.firm)
+        self.quarter_of(world, run, "lab")
         recs = live(world, "lab")
         self.assertEqual(len(recs), 2, "a laboratory ended in the quarter: the scenario tests nothing")
         top = max(recs, key=lambda r: r.vars["te_pa_hh_s"])
@@ -812,6 +810,30 @@ class RecordsTest(unittest.TestCase):
         self.assertEqual(world.firm.lists["te_pa_hh_list"][-1], weak)
         self.assert_loaded(world, "lab", top)
         self.assertEqual(world.firm.vars["te_pa_lab_n"], 2.0)
+        # each took its own step, from its own strength (the step's te_pa_<h>_q0, saved on the record)
+        self.assertEqual((own.vars["te_pa_hh_q0"], weak.vars["te_pa_hh_q0"]), (58.0, 15.0))
+
+    @staticmethod
+    def quarter_of(world, run, h):
+        world.month += 3
+        run.run("te_pa_strength_quarter_start = yes", world.firm)
+        world.firm.vars["te_pa_st_budget"] = 90000.0
+        run.run(f"te_pa_hh_quarter = {{ H = {h} }}", world.firm)
+
+    def test_the_quarter_saves_the_loaded_record_before_the_walk_loads_another(self):
+        # The loaded laboratory is the second in founding order, and an outside change (an exposure's taint) halved
+        # it on the firm's variables since its last sync. The quarter's first sync saves it before the walk loads the
+        # first, so its step starts from the halved strength. (At a count of 1 the walk starts on the loaded record
+        # and skips its load, so only this case needs that sync.)
+        world, run = self.migrated()
+        own = world.firm.vars["te_pa_lab_rec"]
+        second = hand_record(world, "lab", world.states["B"], 30.0)
+        run.saved["te_pa_hh_cur"] = second
+        run.run("te_pa_hh_load = { H = lab }", world.firm)
+        world.firm.vars["te_pa_lab"] = 15.0
+        self.quarter_of(world, run, "lab")
+        self.assertEqual(live(world, "lab"), [own, second], "a laboratory ended: the scenario tests nothing")
+        self.assertEqual((own.vars["te_pa_hh_q0"], second.vars["te_pa_hh_q0"]), (58.0, 15.0))
 
     def assert_no_dead_entry(self, *objs):
         for o in objs:

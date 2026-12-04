@@ -51,9 +51,6 @@ NOT_MOVED = {
     # a ledger entry's month, and the month a firm began to keep a concession quietly, which its exposure's ledger
     # line carries: dates in the record, not waits
     "te_pa_l_month": "a date in the record",
-    # step 2 of the holding requests: the month a town's, foundation's or laboratory's record was last written
-    # (te_pa_hh_effects.txt), a date in the record that nothing waits on
-    "te_pa_hh_m": "a date in the record",
     "te_pa_pr_quiet_since": "a date in the record",
     # the rule's own marks: the month it went off, for the gap
     "te_pa_off_month": "the rule's mark",
