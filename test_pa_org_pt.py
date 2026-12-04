@@ -1131,9 +1131,9 @@ class PlaytestTest(unittest.TestCase):
         # the review of 2026-12-04: the breadth gate, the open gate, the causes and the Terms text
         source = text("docs/testing/private-actors-playtest.md")
         self.assertIn("(items 615 to 625; 2026-12-04)", source)
-        for item, words in ((593, "Indifference"), (594, "breadth gate"), (596, "te_pa_gen_od_open"),
-                            (600, "Universal Suffrage"), (601, "our pledge to enact"), (602, "Official Nationality"),
-                            (603, "ORG_DEMAND_GROUPS")):
+        for item, words in ((615, "Indifference"), (616, "breadth gate"), (618, "te_pa_gen_od_open"),
+                            (622, "Universal Suffrage"), (623, "our pledge to enact"), (624, "Official Nationality"),
+                            (625, "ORG_DEMAND_GROUPS")):
             with self.subTest(item=item):
                 entry = re.search(rf"(?ms)^{item}\. (.*?)(?=^\d+\. |^#|\Z)", source)
                 self.assertIsNotNone(entry)
