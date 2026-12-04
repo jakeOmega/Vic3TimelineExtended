@@ -1707,6 +1707,8 @@ te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_pw }
 	te_pa_drop = { VAR = te_pa_c$N$_tw }
 	te_pa_drop = { VAR = te_pa_st_cn_mult$N$ }
+	# U3: its ceiling's terms (te_pa_strength_effects.txt § Ceiling terms).
+	te_pa_ct_cn_terms = { DO = drop N = $N$ }
 }
 
 # ---------------------------------------------------------------------------
@@ -2302,6 +2304,9 @@ te_pa_ab_row_fill = {
 			set_variable = { name = te_pa_ab_st value = 0 }
 		}
 	}
+	# U3: its ceiling's terms as the step wrote them, for the ceiling's hover; none on a row kept quietly, whose basis's
+	# term P24 hides (te_pa_strength_effects.txt § Ceiling terms).
+	te_pa_ct_cn_terms = { DO = copy N = $N$ }
 	set_variable = { name = te_pa_ab_host value = scope:te_pa_ab_row_state.owner }
 	# The rights track's third pass (R1): basis 2 granted by the host's top overlord, not by the host itself, names that
 	# overlord in the basis's hover (te_pa_ab_via; te_pa_cn_basis_hover).
