@@ -96,7 +96,9 @@ State the number the player will see, or the plain operation on it. Vanilla says
 > **After:** The fleet goes back to seizing its target. Once the site's integrity is 0, we occupy it if our marines number more than 1.5 times its garrison and militia. The assault kills a number of our marines equal to half its garrison and militia.
 
 > **Before** (`te_lolr_calls_tt`): Every call costs its guarantor half as much again as the last.
-> **After:** Each call costs the guarantor 50% more than the one before.
+> **After:** Honoring the first call costs the guarantor 5% of the ward's GDP. Each later call costs more: 7.5%, then 10%, 12.5% and at most 15%.
+
+The relation hid the rule as well as the figure: the script adds half the first call's cost for each call before (`te_mon_lolr_honour_cost`), so the second call costs 50% more than the first but the third only a third more than the second. Read the script before turning a relation into a figure.
 
 > **Before** (`CH_INCREASE_PROGRAM_FUNDING_DESC`): Each step adds flat Cultural Pull, 5% more of it, and a matching recurring expense scaled to our GDP.
 > **After:** Each step adds 1 Cultural Pull and raises our Cultural Pull by a further 5%. It also adds a recurring expense, scaled to our GDP.

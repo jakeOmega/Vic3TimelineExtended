@@ -1874,6 +1874,27 @@ class BackstopCostTest(unittest.TestCase):
         self.assertAlmostEqual(cost, Script().number("te_mon_union_supervision_cost", None, None))
 
 
+class GuaranteeCallTextTest(unittest.TestCase):
+    """The guarantor's call tooltip gives the honour cost as figures, from the script's (the loc style lint's
+    relative-figure rule, 2026-12-04): 5% of the ward's GDP, a half of that more for every call before, to three
+    times. It said "half as much again as the last", which is neither the figure nor the rule (7.5% to 10% is a
+    third more)."""
+
+    def test_the_honour_cost_series_is_the_script_s(self):
+        values = definitions("common/script_values/te_monetary_arrangement_script_values.txt")
+        base = float(field(values["te_mon_lolr_honour_cost_base_share"], "value"))
+        per_call = float(field(values["te_mon_lolr_honour_cost_per_call"], "value"))
+        cap = float(field(values["te_mon_lolr_honour_cost_cap_multiple"], "value"))
+        self.assertEqual((base, per_call, cap), (0.05, 0.5, 3))
+        steps = [base * min(1 + per_call * n, cap) for n in range(int((cap - 1) / per_call) + 1)]
+        text = english()["te_lolr_calls_tt"]
+        figures = [f"#v {share * 100:g}%#!" for share in steps]
+        self.assertIn(f"Honoring the first call costs the guarantor {figures[0]} of the ward's GDP.", text)
+        self.assertIn(f"Each later call costs more: {figures[1]}, then {', '.join(figures[2:-1])} and at most "
+                      f"{figures[-1]}.", text)
+        self.assertNotIn("again", text)
+
+
 class HelpTextTest(unittest.TestCase):
     """#1858: the Banking Help's Monetary Union note covers every tier the group has.
 
