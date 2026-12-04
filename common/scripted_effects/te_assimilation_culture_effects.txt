@@ -540,8 +540,15 @@ te_hc_language_step = {
 # pass sent them back the next year. The lift sets the community's delta to 0
 # in the year the pass converts pops into it: these are people of the state who
 # took up the host's language, not newcomers. Lifted only for a culture the
-# language step converted pops into in this state this pass, so a culture that
-# arrives by migration keeps the penalty, as in the base game.
+# language step converted pops into in this state this pass. A state holds one
+# community per culture, so the lift also clears the penalty for that culture's
+# recent migrants there: a culture that arrives by migration keeps it only where
+# the pass converts nobody into it. The lift sets the community's whole delta to
+# 0, so it also clears a law's change of acceptance still being phased in and a
+# script's add (a known side effect, accepted as it stands: owner, 2026-12-04;
+# culture_merges.md § The New-Community Penalty has the evidence). It runs in the
+# same effect as the conversion: a community the engine founds a tick late is
+# lifted at the next pass that converts into it (assimilation_cultures.md).
 
 # Any scope. Clears the ten per-state te_hc_into_<group> flags, in every state's
 # pass under Hybrid Cultures before the pop walk: 1 where a pop of the group

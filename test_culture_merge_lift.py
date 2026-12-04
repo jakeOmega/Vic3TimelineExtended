@@ -14,6 +14,9 @@ assimilation pass: `cu:` literals, global and scope variables, `every_state`, `e
 community is modeled apart from the pops (World.deltas holds a delta for each community there is), so a conversion can
 found one at once or leave it for a later tick, and an add can be seen by a later read in the same effect or not.
 
+`clear_variable_list` is run both ways: as deleting the list, and as the engine's doc words it ("Empties the list"),
+leaving an empty list that `has_variable_list` still finds. Each class that runs the lift has an `...Emptied` twin.
+
 Run: python3 -m pytest test_culture_merge_lift.py
 """
 
@@ -63,18 +66,20 @@ def tearDownModule():
 
 class MergeWorld(World):
     """`deltas` holds a delta for each community there is. A conversion into a culture with no community in the state
-    founds one at SPAWN, at once when `found_at_once`, else only when the test calls found_late()."""
+    founds one at SPAWN, at once when `found_at_once` and the state is not in `late_states`, else only when the test
+    calls found_late()."""
 
-    def __init__(self, found_at_once=True):
+    def __init__(self, found_at_once=True, late_states=()):
         super().__init__()
         self.found_at_once = found_at_once
+        self.late_states = set(late_states)
         self.unfounded = []
         self.add(GLOBAL, "none")
 
     def found(self, state, culture):
         if (state, culture) in self.deltas or (state, culture) in self.unfounded:
             return
-        if self.found_at_once:
+        if self.found_at_once and state not in self.late_states:
             self.deltas[(state, culture)] = SPAWN
         else:
             self.unfounded.append((state, culture))
@@ -87,11 +92,14 @@ class MergeWorld(World):
 
 class MergeInterp(Interp):
     """With `adds_seen` off, an add_acceptance lands only when the effect has run (apply_adds), as if a read in the
-    same effect could not see it: the lift must then still add once."""
+    same effect could not see it: the lift must then still add once. With `clear_empties` on, clear_variable_list
+    leaves an empty list behind, which has_variable_list still finds; off, it deletes the list. `triggers` stands in
+    for scripted triggers such as te_cm_system_enabled, which the lift must not read."""
 
-    def __init__(self, world, adds_seen=True, globals_=None):
-        super().__init__(script(), world)
+    def __init__(self, world, adds_seen=True, globals_=None, clear_empties=False, triggers=None):
+        super().__init__(script(), world, triggers=triggers)
         self.adds_seen = adds_seen
+        self.clear_empties = clear_empties
         self.pending_adds = []
         self.globals = dict(globals_ or {})
         self.vars = {}          # (entity, name) -> value
@@ -143,6 +151,10 @@ class MergeInterp(Interp):
             if n.children is None or name is None or target is None or len(n.children) != 2:
                 raise NotModeled(f"add_to_variable_list in a form other than {{ name = X target = Y }}: {n!r}")
             self.lists.setdefault((cur, name.value), []).append(self.resolve(target.value, stack, reading=True))
+        elif k == "clear_variable_list" and self.clear_empties:
+            if (cur, n.value) not in self.lists:
+                raise ScriptBug(f"clear_variable_list = {n.value} on a {self.ent(cur).kind} with no such list")
+            self.lists[(cur, n.value)] = []
         elif k.startswith("te_cm_"):
             self.call_effect(k, n, stack)
         else:
@@ -212,6 +224,8 @@ class MergeInterp(Interp):
             return n.value in self.globals
         if k == "has_variable":
             return (stack[-1], n.value) in self.vars
+        if k in self.stand_in_triggers:
+            return self.call_trigger(k, n, stack)
         if k == "culture_has_community_in_state":
             culture = hc._culture_scope(self, stack, k)
             state = hc._target(self, n, stack, "state")
@@ -257,11 +271,12 @@ class MergeInterp(Interp):
         return super().read_last(name, stack)
 
 
-def world(found_at_once=True, parts=("north_german",), states=("S1", "S2"), result="cm_german"):
+def world(found_at_once=True, parts=("north_german",), states=("S1", "S2"), result="cm_german", late_states=()):
     """A starter, GER, holding `states`, each with two pops of every part in `parts` and one of an old culture of the
     same heritage group, Polish; a state S_EMPTY of GER's holds Polish only; a foreign country, USA, holds S_USA with
-    one pop of the first part."""
-    w = MergeWorld(found_at_once)
+    one pop of the first part. The result's community comes a tick late in `late_states` (or everywhere, without
+    `found_at_once`)."""
+    w = MergeWorld(found_at_once, late_states)
     w.culture(result, "european", "l_german")
     w.culture("polish", "european", "l_polish")
     for part in parts:
@@ -331,37 +346,51 @@ def run_monthly(interp):
     interp.run_effect("te_cm_lift_marked", [GLOBAL])
 
 
-class MarkTest(unittest.TestCase):
+def due(interp, state):
+    """The cultures on a state's te_cm_lift_due: [] for a list deleted or emptied alike."""
+    return interp.lists.get((state, "te_cm_lift_due"), [])
+
+
+class Both:
+    """Builds the interpreter with clear_variable_list as a delete; the `...Emptied` twin of each class as an empty
+    list that is still there."""
+    CLEAR_EMPTIES = False
+
+    def interp(self, w, **kw):
+        return MergeInterp(w, clear_empties=self.CLEAR_EMPTIES, **kw)
+
+
+class MarkTest(Both, unittest.TestCase):
     """The conversion walks mark each state they convert pops in, once for the result, and raise the pending flag."""
 
     def test_the_yearly_conversion_marks_each_state_it_converts_in(self):
         w = world()
-        interp = MergeInterp(w)
+        interp = self.interp(w)
         run_convert(interp)
         self.assertEqual(len(interp.conversions), 4)
-        self.assertEqual(interp.lists[("S1", "te_cm_lift_due")], ["cm_german"])
-        self.assertEqual(interp.lists[("S2", "te_cm_lift_due")], ["cm_german"])
-        self.assertNotIn(("S_EMPTY", "te_cm_lift_due"), interp.lists)
-        self.assertNotIn(("S_USA", "te_cm_lift_due"), interp.lists)   # not GER's: its pops are not converted
+        self.assertEqual(due(interp, "S1"), ["cm_german"])
+        self.assertEqual(due(interp, "S2"), ["cm_german"])
+        self.assertEqual(due(interp, "S_EMPTY"), [])
+        self.assertEqual(due(interp, "S_USA"), [])   # not GER's: its pops are not converted
         self.assertIn("te_cm_lift_pending", interp.globals)
 
     def test_two_parts_of_one_merge_mark_a_state_once(self):
         w = world(parts=("north_german", "south_german"))
-        interp = MergeInterp(w)
+        interp = self.interp(w)
         run_convert(interp, "north_german")
         run_convert(interp, "south_german")
-        self.assertEqual(interp.lists[("S1", "te_cm_lift_due")], ["cm_german"])
+        self.assertEqual(due(interp, "S1"), ["cm_german"])
 
     def test_the_switch_marks_every_country_s_states(self):
         w = world()
-        interp = MergeInterp(w)
+        interp = self.interp(w)
         run_switch(interp)
         self.assertEqual({p for p, _, _ in interp.conversions}, {"P_north_german_S1_0", "P_north_german_S1_1",
                                                                 "P_north_german_S2_0", "P_north_german_S2_1", "P_USA"})
         self.assertEqual({v for _, _, v in interp.conversions}, {"1"})
         for sid in ("S1", "S2", "S_USA"):
-            self.assertEqual(interp.lists[(sid, "te_cm_lift_due")], ["cm_german"], sid)
-        self.assertNotIn(("S_EMPTY", "te_cm_lift_due"), interp.lists)
+            self.assertEqual(due(interp, sid), ["cm_german"], sid)
+        self.assertEqual(due(interp, "S_EMPTY"), [])
 
     def test_the_mark_comes_after_the_conversion_in_the_same_pop_walk(self):
         for effect, args in (("te_cm_convert_part", CONVERT_ARGS), ("te_cm_switch_part", SWITCH_ARGS)):
@@ -377,19 +406,24 @@ class MarkTest(unittest.TestCase):
             self.assertEqual(pops.child("change_pop_culture").child("target").value, "cu:cm_german", effect)
 
     def test_the_monthly_walk_of_a_switched_part_marks_nothing(self):
-        # Its pops are mostly emigrants, who keep the penalty as in the base game.
+        # Its pops are mostly emigrants, who keep the penalty as in the base game unless a conversion walk converts into
+        # the same culture in the same state (culture_merges.md § The New-Community Penalty).
         body = squash(block(text_of(MERGE_EFFECTS), "te_cm_monthly_switched_culture"))
         self.assertIn("change_pop_culture", body)
         self.assertNotIn("te_cm_mark_lift", body)
         self.assertNotIn("add_acceptance", body)
 
 
-class LiftTest(unittest.TestCase):
+class MarkTestEmptied(MarkTest):
+    CLEAR_EMPTIES = True
+
+
+class LiftTest(Both, unittest.TestCase):
     """The monthly pass lifts what the walks marked, once a culture a state."""
 
     def converted(self, found_at_once=True, adds_seen=True, **kw):
         w = world(found_at_once, **kw)
-        interp = MergeInterp(w, adds_seen=adds_seen)
+        interp = self.interp(w, adds_seen=adds_seen)
         run_convert(interp)
         return w, interp
 
@@ -399,7 +433,7 @@ class LiftTest(unittest.TestCase):
         run_monthly(interp)
         self.assertEqual(sorted(interp.acceptance_adds), [("S1", "cm_german", 40.0), ("S2", "cm_german", 40.0)])
         self.assertEqual(w.deltas[("S1", "cm_german")], 0.0)
-        self.assertNotIn(("S1", "te_cm_lift_due"), interp.lists)
+        self.assertEqual(due(interp, "S1"), [])
         self.assertNotIn("te_cm_lift_pending", interp.globals)
 
     def test_a_partly_faded_penalty_is_lifted_by_what_is_left(self):
@@ -416,6 +450,32 @@ class LiftTest(unittest.TestCase):
         run_monthly(interp)
         self.assertEqual(len(interp.acceptance_adds), 2)
 
+    def test_a_penalty_back_by_next_year_is_lifted_again(self):
+        # Whatever lowers the community again between two yearly passes (a law phased in, a script's add) is cleared at
+        # the next pass's lift: the second year's marks must reach the monthly pass, list emptied or deleted.
+        w, interp = self.converted()
+        run_monthly(interp)
+        w.deltas[("S1", "cm_german")] = -10.0
+        run_convert(interp)
+        self.assertIn("te_cm_lift_pending", interp.globals)
+        run_monthly(interp)
+        self.assertEqual(interp.acceptance_adds[2:], [("S1", "cm_german", 10.0)])
+
+    def test_a_new_result_in_a_state_lifted_before_is_lifted(self):
+        # A state whose list a lift has cleared, then marked for another result: under an emptied list the mark goes
+        # through te_cm_mark_lift's first branch (a list there, the culture not on it), which must raise the pending flag
+        # as the second does.
+        w, interp = self.converted()
+        run_monthly(interp)
+        w.culture("cm_slavic", "european", "l_polish")
+        interp.run([Node("state", "=", None, [Node("te_cm_mark_lift", "=", None, [Node("RESULT", "=", "cm_slavic")])])],
+                   ["OLD_S1"])
+        w.deltas[("S1", "cm_slavic")] = SPAWN
+        self.assertIn("te_cm_lift_pending", interp.globals)
+        run_monthly(interp)
+        self.assertIn(("S1", "cm_slavic", 40.0), interp.acceptance_adds)
+        self.assertEqual(w.deltas[("S1", "cm_slavic")], 0.0)
+
     def test_other_cultures_keep_their_penalty(self):
         # A culture no walk converted into, here a Polish community that arrived by migration, keeps it.
         w, interp = self.converted()
@@ -427,7 +487,7 @@ class LiftTest(unittest.TestCase):
     def test_two_parts_into_one_result_lift_it_once_even_unseen(self):
         # Whether a read sees an add made earlier in the same effect is unread, so the add is made once a state.
         w = world(parts=("north_german", "south_german"))
-        interp = MergeInterp(w, adds_seen=False)
+        interp = self.interp(w, adds_seen=False)
         run_convert(interp, "north_german")
         run_convert(interp, "south_german")
         run_monthly(interp)
@@ -448,7 +508,7 @@ class LiftTest(unittest.TestCase):
 
     def test_the_switch_lifts_the_diaspora_too(self):
         w = world()
-        interp = MergeInterp(w)
+        interp = self.interp(w)
         run_switch(interp)
         run_monthly(interp)
         self.assertIn(("S_USA", "cm_german", 40.0), interp.acceptance_adds)
@@ -456,7 +516,7 @@ class LiftTest(unittest.TestCase):
         self.assertEqual(w.deltas[("S_USA", "north_german")], SPAWN)   # the part's own community is not touched
 
     def test_nothing_walks_without_a_mark(self):
-        interp = MergeInterp(world())
+        interp = self.interp(world())
         run_monthly(interp)
         self.assertEqual(interp.walks, [])
         self.assertEqual(interp.acceptance_adds, [])
@@ -467,52 +527,91 @@ class LiftTest(unittest.TestCase):
         self.assertEqual([name for name, _ in interp.chk_calls],
                          ["te_cm_chk_lift_before", "te_cm_chk_lift_after"] * 2)
 
+    def test_the_lift_runs_with_the_rule_off(self):
+        # The monthly lift finishes conversions already made, so it has no rule gate (te_cm_lift_marked's comment): a rule
+        # switched off between a conversion and the next pulse still sees the marked communities lifted.
+        w = world()
+        interp = self.interp(w, triggers={"te_cm_system_enabled": lambda i, stack, args: False})
+        run_convert(interp)
+        run_monthly(interp)
+        self.assertEqual(sorted(interp.acceptance_adds), [("S1", "cm_german", 40.0), ("S2", "cm_german", 40.0)])
+        self.assertEqual(due(interp, "S1"), [])
 
-class LateCommunityTest(unittest.TestCase):
+
+class LiftTestEmptied(LiftTest):
+    CLEAR_EMPTIES = True
+
+
+class LateCommunityTest(Both, unittest.TestCase):
     """Whether change_pop_culture founds the community at once or a tick later is unread: a culture with people in the
     state and no community yet keeps the state's list for two more passes."""
 
     def test_a_community_founded_a_tick_later_is_lifted_at_the_next_pass(self):
         w = world(found_at_once=False)
-        interp = MergeInterp(w)
+        interp = self.interp(w)
         run_convert(interp)
         run_monthly(interp)
         self.assertEqual(interp.acceptance_adds, [])
-        self.assertEqual(interp.lists[("S1", "te_cm_lift_due")], ["cm_german"])
+        self.assertEqual(due(interp, "S1"), ["cm_german"])
         self.assertEqual(interp.vars[("S1", "te_cm_lift_tries")], 1)
         self.assertIn("te_cm_lift_pending", interp.globals)
         w.found_late()
         run_monthly(interp)
         self.assertEqual(sorted(interp.acceptance_adds), [("S1", "cm_german", 40.0), ("S2", "cm_german", 40.0)])
-        self.assertNotIn(("S1", "te_cm_lift_due"), interp.lists)
+        self.assertEqual(due(interp, "S1"), [])
         self.assertNotIn(("S1", "te_cm_lift_tries"), interp.vars)
         self.assertNotIn("te_cm_lift_pending", interp.globals)
 
     def test_a_community_that_never_comes_is_given_up_after_three_passes(self):
         w = world(found_at_once=False)
-        interp = MergeInterp(w)
+        interp = self.interp(w)
         run_convert(interp)
         for expected_tries in (1, 2):
             run_monthly(interp)
             self.assertEqual(interp.vars[("S1", "te_cm_lift_tries")], expected_tries)
         run_monthly(interp)
-        self.assertNotIn(("S1", "te_cm_lift_due"), interp.lists)
+        self.assertEqual(due(interp, "S1"), [])
         self.assertNotIn(("S1", "te_cm_lift_tries"), interp.vars)
         self.assertNotIn("te_cm_lift_pending", interp.globals)
         self.assertEqual(interp.acceptance_adds, [])
 
     def test_a_culture_with_neither_people_nor_community_leaves_at_once(self):
-        w, interp = world(), None
-        interp = MergeInterp(w)
+        w = world()
+        interp = self.interp(w)
         run_convert(interp)
         for pop in w.of_kind("pop"):
             if pop.culture == "cm_german" and pop.state == "S1":
                 w.ents["S1"].pops.remove(pop.id)
         del w.deltas[("S1", "cm_german")]
         run_monthly(interp)
-        self.assertNotIn(("S1", "te_cm_lift_due"), interp.lists)
+        self.assertEqual(due(interp, "S1"), [])
         self.assertNotIn(("S1", "te_cm_lift_tries"), interp.vars)
         self.assertEqual(interp.acceptance_adds, [("S2", "cm_german", 40.0)])
+
+    def test_one_state_waiting_does_not_hold_back_the_next(self):
+        # Whether a state's list is kept is decided per state (te_cm_lf_keep, reset for each): a state whose community
+        # comes late keeps its list, and the state walked after it, lifted at once, is cleared all the same. Both orders,
+        # since a keep carried over from one state would only show in the state walked after it.
+        for late, prompt in (("S1", "S2"), ("S2", "S1")):
+            with self.subTest(late=late):
+                w = world(late_states=(late,))
+                interp = self.interp(w)
+                run_convert(interp)
+                run_monthly(interp)
+                self.assertEqual(interp.acceptance_adds, [(prompt, "cm_german", 40.0)])
+                self.assertEqual(due(interp, prompt), [])
+                self.assertNotIn((prompt, "te_cm_lift_tries"), interp.vars)
+                self.assertEqual(due(interp, late), ["cm_german"])
+                self.assertEqual(interp.vars[(late, "te_cm_lift_tries")], 1)
+                w.found_late()
+                run_monthly(interp)
+                self.assertEqual(interp.acceptance_adds[1:], [(late, "cm_german", 40.0)])
+                self.assertEqual(due(interp, late), [])
+                self.assertNotIn((late, "te_cm_lift_tries"), interp.vars)
+
+
+class LateCommunityTestEmptied(LateCommunityTest):
+    CLEAR_EMPTIES = True
 
 
 class WiringTest(unittest.TestCase):
@@ -521,6 +620,14 @@ class WiringTest(unittest.TestCase):
         self.assertEqual(body.count("te_cm_lift_marked = yes"), 1)
         self.assertLess(body.index("te_cm_chk_lift = yes"), body.index("te_cm_lift_marked = yes"))
         self.assertNotIn("te_cm_system_enabled", body)   # the pops it serves were converted already
+
+    def test_no_rule_gate_inside_the_lift(self):
+        # The walks that mark stand behind the rule (the census and the yearly pass); the lift finishes what they marked,
+        # so nothing in the mark, the monthly pass or the add reads the rule.
+        for name in ("te_cm_mark_lift", "te_cm_lift_marked", "te_cm_lift_community"):
+            body = squash(block(text_of(MERGE_EFFECTS), name))
+            for word in ("te_cm_system_enabled", "has_game_rule", "te_cm_rule"):
+                self.assertNotIn(word, body, name)
 
     def test_the_lift_is_the_assimilation_cultures_lift(self):
         # The same add as te_hc_lift_community: the negative of the community delta, read through the quoted value.
