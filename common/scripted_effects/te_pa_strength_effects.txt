@@ -345,7 +345,9 @@ te_pa_strength_drop_figures = {
 #   drop   the holding has ended: te_pa_ct_<h>_<t> goes
 # A new term is its value (te_pa_ct_<h>_<t>_value, added to te_pa_ct_<h>_raw in the holding's values file), one line
 # here, and its line in the ceiling's hover (the loc key te_pa_ct_<h>_<t>, spliced into te_pa_aw_ceil_<h>_tt or, for an
-# organization's, te_pa_ct_<h>_list). test_private_actors_ceiling_terms.py fails while any of the four is missing.
+# organization's, te_pa_ct_<h>_list); an organization's also its name in ORG_CEILING_TERMS
+# (scripts/generators/private_actors_config.py: a movement actor's record fields are classed).
+# test_private_actors_ceiling_terms.py fails while any of them is missing.
 # The order here is the hover's.
 
 te_pa_ct_do_write = {

@@ -16,12 +16,15 @@ Run: .venv/bin/python -m pytest test_private_actors_ceiling_terms.py -q
 
 import random
 import re
+import sys
 import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+import private_actors_config as cfg  # noqa: E402
 STRENGTH_EFFECTS = "common/scripted_effects/te_pa_strength_effects.txt"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
 ORG_EFFECTS = "common/scripted_effects/te_pa_org_effects.txt"
@@ -380,6 +383,14 @@ class PiecesTest(unittest.TestCase):
         cls.values = all_values()
         cls.lists = term_lists()
         cls.loc = load_loc()
+
+    def test_an_organizations_terms_are_classed_on_its_record(self):
+        """An organization is a movement actor: every field its record holds is classed (test_pa_actor_reach.py), and
+        its holdings' terms are derived, written with the ceiling at each quarter (ORG_CEILING_TERMS)."""
+        self.assertEqual({h: list(t) for h, t in cfg.ORG_CEILING_TERMS.items()}, {h: self.lists[h] for h in ORG})
+        for h in ORG:
+            for t in self.lists[h]:
+                self.assertIn(f"te_pa_ct_{h}_{t}", cfg.MA_DERIVED_FIELDS)
 
     def test_each_term_has_a_value_and_joins_the_sum(self):
         for h, terms in self.lists.items():
