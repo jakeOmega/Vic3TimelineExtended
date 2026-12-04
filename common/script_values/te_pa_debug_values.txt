@@ -7,6 +7,10 @@ te_pa_sc_sector_sample = 5
 # A rung of the levels ladder is a quarter above the last, so a company's owned levels are below its rung times this.
 te_pa_sc_ladder_top = 1.25
 
+# power_parts (P1 of the 2026-12-03 play-test notes), company scope: the most the levels Hold counts may read, its
+# market's levels and a hundredth for the rounding of a count shared out (h x m / S, five decimals).
+te_pa_sc_pw_held_cap = { value = te_pa_v_mkt_levels add = 0.01 }
+
 # ledger_size: how far the entry's size may sit from the share it was saved from.
 te_pa_sc_size_tolerance = 0.001
 

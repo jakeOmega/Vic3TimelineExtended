@@ -542,20 +542,26 @@ te_pa_debug_seat = {
 	}
 }
 
-# power_parts (second pass §§ 6.2, 6.4, 7), at the turn (te_pa_read_power) of the first 20 firms whose headquarters
-# was found, whose main output is not a local good and whose sector has levels at home: its headquarters' owned levels
-# of its types (num_building_assets_of_type, own_read), whether they pass its market's levels of the same types
-# (every_country's market test, over_market), and whether its relative export advantage read (above -1, the value for
-# none: adv_read); with the first such firm's figures, own and market levels, Reach's three parts and the raw
-# advantage. OK: some firm's headquarters owned levels, none owned more than its market holds, and some advantage read.
-# BROKEN names which: own_read 0, the asset count reads nothing (fallback: the levels ladder, te_pa_v_levels, which
-# the turn uses without a headquarters); over_market above 0, the market's levels read low (fallback: the home
-# country's, te_pa_g_sector_levels); adv_read 0, the state goods read nothing (spec § 7 fact 1's fallback: the trade
-# advantage leaves Reach). The span -0.3 to 0 is the play-test list's to judge from raw_advantage.
+# power_parts (second pass §§ 6.2, 6.4, 7; re-armed for P1 of the 2026-12-03 play-test notes, Hold by type), at the
+# turn (te_pa_read_power) of the first 20 firms whose headquarters was found, whose main output is not a local good and
+# whose sector has levels at home: its headquarters' owned levels of its types (num_building_assets_of_type, own_read),
+# how many of its types it owned more of than its market holds (over_market, summed over the firms' types: levels
+# abroad, which Hold now holds to the market's levels of each type, te_pa_hold_capped), how many it shared with the
+# country's other firms that run them (shared, te_pa_hold_shared), whether the levels Hold counts ever passed the
+# market's (held_over: the arithmetic failed), whether the country's sum read back below the firm's own count
+# (sum_low, te_pa_hold_sum_low: owner.var did not read), and whether its relative export advantage read (above -1, the
+# value for none: adv_read); with the first such firm's figures, own, held and market levels, Reach's three parts and
+# the raw advantage. OK: some firm's headquarters owned levels, none held more than its market, every sum read back,
+# and some advantage read. BROKEN names which: own_read 0, the asset count reads nothing (fallback: the levels ladder,
+# te_pa_v_levels, which the turn uses without a headquarters); held_over above 0, a count held to the market came out
+# above it (fallback: Hold's ratio held to 1 as before, te_pa_hold_own_ratio's max); sum_low above 0, owner.var did not
+# read (fallback: stage the sum in a country variable the firm reads through scope:te_pa_home); adv_read 0, the state
+# goods read nothing (spec § 7 fact 1's fallback: the trade advantage leaves Reach). over_market and shared are for
+# the record: levels abroad pass the market's by right, and a country with no shared type shares nothing.
 te_pa_debug_power = {
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_pa_sc_pw_done }
+			NOT = { has_global_variable = te_pa_sc_pw2_done }
 			exists = scope:te_pa_hq
 			var:te_pa_g_out_local ?= 0
 			has_variable = te_pa_g_out_good
@@ -567,8 +573,12 @@ te_pa_debug_power = {
 			set_global_variable = { name = te_pa_sc_pw_n value = 0 }
 			set_global_variable = { name = te_pa_sc_pw_own_read value = 0 }
 			set_global_variable = { name = te_pa_sc_pw_over value = 0 }
+			set_global_variable = { name = te_pa_sc_pw_shared value = 0 }
+			set_global_variable = { name = te_pa_sc_pw_held_over value = 0 }
+			set_global_variable = { name = te_pa_sc_pw_sum_low value = 0 }
 			set_global_variable = { name = te_pa_sc_pw_adv_read value = 0 }
 			set_global_variable = { name = te_pa_sc_pw_own value = te_pa_v_own_levels }
+			set_global_variable = { name = te_pa_sc_pw_held value = te_pa_v_held_levels }
 			set_global_variable = { name = te_pa_sc_pw_mkt value = te_pa_v_mkt_levels }
 			set_global_variable = { name = te_pa_sc_pw_tariff value = te_pa_v_reach_tariff }
 			set_global_variable = { name = te_pa_sc_pw_world value = te_pa_v_reach_world }
@@ -581,8 +591,20 @@ te_pa_debug_power = {
 			change_global_variable = { name = te_pa_sc_pw_own_read add = 1 }
 		}
 		if = {
-			limit = { te_pa_v_own_levels > te_pa_v_mkt_levels }
-			change_global_variable = { name = te_pa_sc_pw_over add = 1 }
+			limit = { has_variable = te_pa_hold_capped }
+			change_global_variable = { name = te_pa_sc_pw_over add = var:te_pa_hold_capped }
+		}
+		if = {
+			limit = { has_variable = te_pa_hold_shared }
+			change_global_variable = { name = te_pa_sc_pw_shared add = var:te_pa_hold_shared }
+		}
+		if = {
+			limit = { has_variable = te_pa_hold_sum_low }
+			change_global_variable = { name = te_pa_sc_pw_sum_low add = var:te_pa_hold_sum_low }
+		}
+		if = {
+			limit = { te_pa_v_held_levels > te_pa_sc_pw_held_cap }
+			change_global_variable = { name = te_pa_sc_pw_held_over add = 1 }
 		}
 		if = {
 			limit = { te_pa_gen_export_adv > -1 }
@@ -590,23 +612,28 @@ te_pa_debug_power = {
 		}
 		if = {
 			limit = { global_var:te_pa_sc_pw_n >= te_pa_sc_sample }
-			set_global_variable = { name = te_pa_sc_pw_done value = 1 }
+			set_global_variable = { name = te_pa_sc_pw2_done value = 1 }
 			if = {
 				limit = {
 					global_var:te_pa_sc_pw_own_read >= 1
-					global_var:te_pa_sc_pw_over <= 0
+					global_var:te_pa_sc_pw_held_over <= 0
+					global_var:te_pa_sc_pw_sum_low <= 0
 					global_var:te_pa_sc_pw_adv_read >= 1
 				}
-				debug_log = "TE_SELF_CHECK OK power_parts firms=[GetGlobalVariable('te_pa_sc_pw_n').GetValue|0] own_read=[GetGlobalVariable('te_pa_sc_pw_own_read').GetValue|0] over_market=0 adv_read=[GetGlobalVariable('te_pa_sc_pw_adv_read').GetValue|0] first: own=[GetGlobalVariable('te_pa_sc_pw_own').GetValue|0] market=[GetGlobalVariable('te_pa_sc_pw_mkt').GetValue|0] tariff=[GetGlobalVariable('te_pa_sc_pw_tariff').GetValue|2] world=[GetGlobalVariable('te_pa_sc_pw_world').GetValue|2] advantage=[GetGlobalVariable('te_pa_sc_pw_adv').GetValue|2] raw_advantage=[GetGlobalVariable('te_pa_sc_pw_raw').GetValue|3] (a headquarters' owned levels, its market's levels and the export advantage read) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK power_parts firms=[GetGlobalVariable('te_pa_sc_pw_n').GetValue|0] own_read=[GetGlobalVariable('te_pa_sc_pw_own_read').GetValue|0] over_market=[GetGlobalVariable('te_pa_sc_pw_over').GetValue|0] shared=[GetGlobalVariable('te_pa_sc_pw_shared').GetValue|0] held_over=0 sum_low=0 adv_read=[GetGlobalVariable('te_pa_sc_pw_adv_read').GetValue|0] first: own=[GetGlobalVariable('te_pa_sc_pw_own').GetValue|0] held=[GetGlobalVariable('te_pa_sc_pw_held').GetValue|0] market=[GetGlobalVariable('te_pa_sc_pw_mkt').GetValue|0] tariff=[GetGlobalVariable('te_pa_sc_pw_tariff').GetValue|2] world=[GetGlobalVariable('te_pa_sc_pw_world').GetValue|2] advantage=[GetGlobalVariable('te_pa_sc_pw_adv').GetValue|2] raw_advantage=[GetGlobalVariable('te_pa_sc_pw_raw').GetValue|3] (a headquarters' owned levels, held by type to its market's and shared out, its market's levels and the export advantage read; over_market counts types held to the market) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN power_parts firms=[GetGlobalVariable('te_pa_sc_pw_n').GetValue|0] own_read=[GetGlobalVariable('te_pa_sc_pw_own_read').GetValue|0] over_market=[GetGlobalVariable('te_pa_sc_pw_over').GetValue|0] adv_read=[GetGlobalVariable('te_pa_sc_pw_adv_read').GetValue|0] first: own=[GetGlobalVariable('te_pa_sc_pw_own').GetValue|0] market=[GetGlobalVariable('te_pa_sc_pw_mkt').GetValue|0] tariff=[GetGlobalVariable('te_pa_sc_pw_tariff').GetValue|2] world=[GetGlobalVariable('te_pa_sc_pw_world').GetValue|2] advantage=[GetGlobalVariable('te_pa_sc_pw_adv').GetValue|2] raw_advantage=[GetGlobalVariable('te_pa_sc_pw_raw').GetValue|3] (own_read 0: num_building_assets_of_type reads nothing, use the levels ladder; over_market: the market's levels read low, use te_pa_g_sector_levels; adv_read 0: the state goods read nothing, drop the trade advantage from Reach) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN power_parts firms=[GetGlobalVariable('te_pa_sc_pw_n').GetValue|0] own_read=[GetGlobalVariable('te_pa_sc_pw_own_read').GetValue|0] over_market=[GetGlobalVariable('te_pa_sc_pw_over').GetValue|0] shared=[GetGlobalVariable('te_pa_sc_pw_shared').GetValue|0] held_over=[GetGlobalVariable('te_pa_sc_pw_held_over').GetValue|0] sum_low=[GetGlobalVariable('te_pa_sc_pw_sum_low').GetValue|0] adv_read=[GetGlobalVariable('te_pa_sc_pw_adv_read').GetValue|0] first: own=[GetGlobalVariable('te_pa_sc_pw_own').GetValue|0] held=[GetGlobalVariable('te_pa_sc_pw_held').GetValue|0] market=[GetGlobalVariable('te_pa_sc_pw_mkt').GetValue|0] tariff=[GetGlobalVariable('te_pa_sc_pw_tariff').GetValue|2] world=[GetGlobalVariable('te_pa_sc_pw_world').GetValue|2] advantage=[GetGlobalVariable('te_pa_sc_pw_adv').GetValue|2] raw_advantage=[GetGlobalVariable('te_pa_sc_pw_raw').GetValue|3] (own_read 0: num_building_assets_of_type reads nothing, use the levels ladder; held_over: a count held to the market passed it, hold the ratio to 1; sum_low: owner.var did not read the country's sum, stage it through scope:te_pa_home; adv_read 0: the state goods read nothing, drop the trade advantage from Reach) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			remove_global_variable = te_pa_sc_pw_n
 			remove_global_variable = te_pa_sc_pw_own_read
 			remove_global_variable = te_pa_sc_pw_over
+			remove_global_variable = te_pa_sc_pw_shared
+			remove_global_variable = te_pa_sc_pw_held_over
+			remove_global_variable = te_pa_sc_pw_sum_low
 			remove_global_variable = te_pa_sc_pw_adv_read
 			remove_global_variable = te_pa_sc_pw_own
+			remove_global_variable = te_pa_sc_pw_held
 			remove_global_variable = te_pa_sc_pw_mkt
 			remove_global_variable = te_pa_sc_pw_tariff
 			remove_global_variable = te_pa_sc_pw_world
