@@ -1100,10 +1100,19 @@ wanted, done without its asking:
 | A legal basis abroad where it had a site in mind | 12 |
 | A monopoly charter granted unasked | 15 |
 | A suit against the cartel that sells it an input | 5 |
+| A new export market: another country grants you trade privileges or a treaty port and imports what the firm sells, or agrees to set no tariffs on it | 12 |
+| A technology it wanted researched, while it seeks A Technical Lead | 12 |
+| Investment rights (or that country as your subject or in your power bloc) where it holds a concession on a weaker legal basis | 12 |
 
 A law earns once per law group in ten years, a tariff once per good and a
 charter or a suit once in ten years, so toggling a law or a tariff earns
-nothing more. Meeting a firm's own petition pays **twice** what the same thing
+nothing more. A market earns once per country and at most once in five years,
+and investment rights once per country, so a treaty signed again earns nothing
+more either. The **What Our Firms Want** section of the Private Actors tab,
+under Standing Orders, lists each firm that wants one of these now: the law it
+is for, the legal basis it asks, the investment rights its concession lacks,
+the good it exports and the technology it seeks. Each line's tooltip names the
+action and what it pays, and a firm's Favors card shows the same lines. Meeting a firm's own petition pays **twice** what the same thing
 earns unasked, once the pledge is kept: 30 or 60 for a law when it comes into
 force, 10 for a tariff held its five years, 40 for a rescue or a relief line
 that runs its course and for Back abroad kept ten years with the concession
