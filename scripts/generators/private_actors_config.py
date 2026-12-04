@@ -574,6 +574,8 @@ ORG_ARCHETYPE: dict = {
     "movement_civil_rights": ("reform", None),
     "movement_anti_war": ("reform", None),
     "movement_transhumanist": ("reform", None),
+    # The Technocratic Movement (2026-12-04): the default rule's Reform league, at the positivists' base
+    "movement_technocratic": ("reform", None),
     # none: the state church, whose body is the Devout interest group (§ 7.3)
     "movement_religious_majority": None,
 }
@@ -623,6 +625,7 @@ ORG_BASE = {
     "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
     "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3, "movement_positivist": 3,
     "movement_transhumanist": 3, "movement_utilitarian": 3, "movement_anti_war": 0,
+    "movement_technocratic": 3,
 }
 
 # The voice's ideology (§ 8.1, the owner's change): a small signed term of its own, the character ideology of the voice
@@ -696,6 +699,61 @@ class OrgNamePart:
     wing: bool = False
     from_year: int = 0
     to_year: int = 0
+
+
+# Append only (test_pa_org.MovementNumberTest holds the first 45 to their places): each movement type's number,
+# te_pa_gen_mv_n, is its place here, from 1. A saved ledger line and the readings store a movement by that number, so
+# a type added in the middle would rename every saved line of the types after it. The first 45 are the types on
+# 2026-12-04 in key order, as numbered before this list. A type the data holds and this list does not is numbered
+# after these, in key order (gen_private_actors.movement_order); add it at the end here to fix its number.
+MOVEMENT_NUMBER_ORDER: tuple = (
+    "movement_anarchist",  # 1
+    "movement_anti_communist",  # 2
+    "movement_anti_slavery",  # 3
+    "movement_anti_war",  # 4
+    "movement_bonapartist",  # 5
+    "movement_carlist",  # 6
+    "movement_civil_rights",  # 7
+    "movement_communist",  # 8
+    "movement_corporatist",  # 9
+    "movement_cossack",  # 10
+    "movement_cultural_majority",  # 11
+    "movement_cultural_minority",  # 12
+    "movement_dominican_national",  # 13
+    "movement_environmental",  # 14
+    "movement_fascist",  # 15
+    "movement_feminist",  # 16
+    "movement_german_national",  # 17
+    "movement_hindu_nationalist",  # 18
+    "movement_india_pan_national",  # 19
+    "movement_italian_national",  # 20
+    "movement_labor",  # 21
+    "movement_land_reform",  # 22
+    "movement_legitimist",  # 23
+    "movement_liberal",  # 24
+    "movement_meiji_restorationist",  # 25
+    "movement_miguelist",  # 26
+    "movement_minority_rights",  # 27
+    "movement_modernizer",  # 28
+    "movement_muslim_nationalist",  # 29
+    "movement_nihilist",  # 30
+    "movement_orleanist",  # 31
+    "movement_positivist",  # 32
+    "movement_pro_slavery",  # 33
+    "movement_radical",  # 34
+    "movement_reactionary",  # 35
+    "movement_religious_majority",  # 36
+    "movement_religious_minority",  # 37
+    "movement_royalist_absolutist",  # 38
+    "movement_royalist_constitutional",  # 39
+    "movement_slave_revolt",  # 40
+    "movement_socialist",  # 41
+    "movement_tokugawa_loyalist",  # 42
+    "movement_transhumanist",  # 43
+    "movement_utilitarian",  # 44
+    "movement_yugoslav_national",  # 45
+    "movement_technocratic",  # 46, 2026-12-04
+)
 
 
 # Append only (a test holds the first entries' texts to their places). The parts that misread are left out (§ 12.3);

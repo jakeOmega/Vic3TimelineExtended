@@ -100,6 +100,74 @@ sr_disp_sc_upkeep_pct = {
 	}
 }
 
+# The Upkeep cell's cost (the owner, 2026-12-04: "the actual cost of the goods at
+# current prices"): what the fleets' upkeep adds to Space Command's maintenance
+# line a week, at our market's prices and the building's staffing, as the line
+# runs (sr_space_command_pms.txt).
+#
+# Each good's share of the line at base prices: its amount a week times its base
+# price (common/goods; test_space_race_upkeep_cost checks both). 8,400 together.
+sr_sc_line_base_electronic_components = 1600   # 20 x 80
+sr_sc_line_base_telephones = 1400              # 20 x 70
+sr_sc_line_base_radios = 1600                  # 20 x 80
+sr_sc_line_base_digital_assets = 1000          # 10 x 100
+sr_sc_line_base_robotics = 1600                # 20 x 80
+sr_sc_line_base_fertilizer = 1200              # 40 x 30
+# The fleets' upkeep raises each of those goods +900% a unit
+# (sr_fleet_upkeep_goods' goods_input_<good>_mult = 9).
+sr_fleet_upkeep_mult_per_unit = 9
+# Country scope: each good's price on our market over its base price, signed and
+# built from both clamped halves (scripting_best_practices.md § "Is it signed
+# below base price?"); 1 with no market.
+sr_sc_price_electronic_components = { value = 1 add = sr_sc_price_up_electronic_components subtract = sr_sc_price_down_electronic_components }
+sr_sc_price_telephones = { value = 1 add = sr_sc_price_up_telephones subtract = sr_sc_price_down_telephones }
+sr_sc_price_radios = { value = 1 add = sr_sc_price_up_radios subtract = sr_sc_price_down_radios }
+sr_sc_price_digital_assets = { value = 1 add = sr_sc_price_up_digital_assets subtract = sr_sc_price_down_digital_assets }
+sr_sc_price_robotics = { value = 1 add = sr_sc_price_up_robotics subtract = sr_sc_price_down_robotics }
+sr_sc_price_fertilizer = { value = 1 add = sr_sc_price_up_fertilizer subtract = sr_sc_price_down_fertilizer }
+sr_sc_price_up_electronic_components = { value = 0 market ?= { mg:electronic_components ?= { add = market_goods_pricier } } min = 0 }
+sr_sc_price_down_electronic_components = { value = 0 market ?= { mg:electronic_components ?= { add = market_goods_cheaper } } min = 0 }
+sr_sc_price_up_telephones = { value = 0 market ?= { mg:telephones ?= { add = market_goods_pricier } } min = 0 }
+sr_sc_price_down_telephones = { value = 0 market ?= { mg:telephones ?= { add = market_goods_cheaper } } min = 0 }
+sr_sc_price_up_radios = { value = 0 market ?= { mg:radios ?= { add = market_goods_pricier } } min = 0 }
+sr_sc_price_down_radios = { value = 0 market ?= { mg:radios ?= { add = market_goods_cheaper } } min = 0 }
+sr_sc_price_up_digital_assets = { value = 0 market ?= { mg:digital_assets ?= { add = market_goods_pricier } } min = 0 }
+sr_sc_price_down_digital_assets = { value = 0 market ?= { mg:digital_assets ?= { add = market_goods_cheaper } } min = 0 }
+sr_sc_price_up_robotics = { value = 0 market ?= { mg:robotics ?= { add = market_goods_pricier } } min = 0 }
+sr_sc_price_down_robotics = { value = 0 market ?= { mg:robotics ?= { add = market_goods_cheaper } } min = 0 }
+sr_sc_price_up_fertilizer = { value = 0 market ?= { mg:fertilizer ?= { add = market_goods_pricier } } min = 0 }
+sr_sc_price_down_fertilizer = { value = 0 market ?= { mg:fertilizer ?= { add = market_goods_cheaper } } min = 0 }
+# Country scope: the whole line at our market's prices, 8,400 at base.
+sr_sc_line_cost = {
+	value = 0
+	add = { value = sr_sc_line_base_electronic_components multiply = sr_sc_price_electronic_components }
+	add = { value = sr_sc_line_base_telephones multiply = sr_sc_price_telephones }
+	add = { value = sr_sc_line_base_radios multiply = sr_sc_price_radios }
+	add = { value = sr_sc_line_base_digital_assets multiply = sr_sc_price_digital_assets }
+	add = { value = sr_sc_line_base_robotics multiply = sr_sc_price_robotics }
+	add = { value = sr_sc_line_base_fertilizer multiply = sr_sc_price_fertilizer }
+}
+# Country scope: the upkeep's cost a week. The line runs at the building's
+# staffing, and the upkeep multiplies it by 9 a unit.
+sr_disp_sc_upkeep_cost = {
+	value = 0
+	if = {
+		limit = { sr_sc_buildings >= 1 }
+		every_scope_state = {
+			every_scope_building = {
+				limit = {
+					is_building_type = building_space_command
+					level >= 1
+				}
+				add = occupancy
+			}
+		}
+		multiply = sr_sc_line_cost
+		multiply = sr_fleet_upkeep_units_value
+		multiply = sr_fleet_upkeep_mult_per_unit
+	}
+}
+
 # The Earth alert (UI pass design § 9), the overview's Hostile Fleet cell and
 # space_race_events.111: 0 no fleet of a power at war with us is bound for
 # Earth, 1 some are, 2 a landing would tip the balance (sr_earth_alert_loud);

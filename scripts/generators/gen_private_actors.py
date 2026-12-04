@@ -778,10 +778,11 @@ class Plan:
     # Standing's wage term (the owner's, 2026-11-29): each sector building type's jobs a level, the level_scaled
     # employment of its base methods (Building.jobs, which Sector.jobs averages), rounded
     jobs: dict = None
-    # The campaign for a law (the third pass's laws track): every political movement type (vanilla's and the mod's), by
-    # key; index = position + 1 (te_pa_gen_mv_n, the movement NameLocs). Not in version(): a movement's number names
-    # only a ledger line's movement and a reading refreshed at each turn and quarter, so a renumbering costs a ledger
-    # line its movement's name and lapses nothing.
+    # The campaign for a law (the third pass's laws track): every political movement type (vanilla's and the mod's), in
+    # private_actors_config.MOVEMENT_NUMBER_ORDER's order, then any type it lacks by key (movement_order); index =
+    # position + 1 (te_pa_gen_mv_n, the movement NameLocs). Not in version(): a movement's number names only a ledger
+    # line's movement and a reading refreshed at each turn and quarter, so a renumbering costs a ledger line its
+    # movement's name and lapses nothing; the append-only order keeps a new type from renumbering the others.
     movements: tuple = ()
     # The movement types a country can hold more than one of at once (the chassis S4's review): those whose definition
     # picks a culture or a religion for each movement (culture_selection_trigger, religion_selection_trigger), so one
@@ -1007,6 +1008,14 @@ def entity_loc(root: Path = ROOT):
     return lookup
 
 
+def movement_order(present) -> tuple:
+    """The movement types the data holds, numbered (Plan.movements): those private_actors_config.MOVEMENT_NUMBER_ORDER
+    lists, in its order, then any it does not, by key. A listed type the data lacks is skipped, which renumbers the
+    types after it; test_pa_org.MovementNumberTest fails then, so the list is looked at."""
+    known = [m for m in cfg.MOVEMENT_NUMBER_ORDER if m in present]
+    return tuple(known + sorted(m for m in present if m not in cfg.MOVEMENT_NUMBER_ORDER))
+
+
 def build_plan(mod_state, root: Path = ROOT) -> Plan:
     data = Data.from_state(mod_state)
     sectors = build_sectors(data)
@@ -1041,7 +1050,7 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 untradeable=frozenset(g for g in data.goods if _unwrap(_body(data.goods, g).get("tradeable")) == "no"),
                 producers=goods_producers(data), chains={b: tuple(data.group_chain(b)) for b in buildings},
                 jobs={b: round(read_building(data, b).jobs) for b in buildings},
-                movements=tuple(sorted(data.political_movements or {})),
+                movements=movement_order(data.political_movements or {}),
                 ma_keyed=frozenset(m for m in data.political_movements or {}
                                    if MA_KEYED_FIELDS & set(_body(data.political_movements, m))),
                 ma_people={m: ("culture" if "culture_selection_trigger" in _body(data.political_movements, m)

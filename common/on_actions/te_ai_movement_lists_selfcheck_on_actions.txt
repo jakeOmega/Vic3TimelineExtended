@@ -1,13 +1,13 @@
 ﻿# TEMPORARY self-check (2026-11-15, #1822): do the movement lists te_ai_movement_strategies.txt INJECTs take?
 #
-# That file adds the mod's four ideological movements to four political agendas' pro_movements and anti_movements
+# That file adds the mod's five ideological movements to four political agendas' pro_movements and anti_movements
 # lists. Two things are unread: what an INJECTed list does on an AI strategy (append to vanilla's list, replace it,
 # or nothing), and what the lists do (no file documents it; a government can bolster and suppress movements, and
 # nothing else in a strategy names one). No trigger reads a strategy's list, so this reads the effect among AI
 # countries on the five common agendas:
 #   - the mod's movements on a list ("listed"): how many are bolstered (pro) or suppressed (anti), "as_listed", and
 #     how many are treated the other way round, "against_list";
-#   - the same four movements where the agenda lists them on neither side ("unlisted"), and how many of those are
+#   - the same five movements where the agenda lists them on neither side ("unlisted"), and how many of those are
 #     bolstered or suppressed anyway;
 #   - the control: three movements vanilla itself lists on each of the same lists ("vanilla_listed"), and how many
 #     of those are treated as listed. If the INJECT replaced vanilla's lists, none would be.

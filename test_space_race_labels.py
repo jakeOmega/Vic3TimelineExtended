@@ -107,6 +107,10 @@ EB_MONTHS = 99            # sr_disp_eb_months: the levels to go over the pace, 4
 EB_GAP = 9.99             # sr_disp_eb_gap: clamped to "999%"
 EB_MARGIN = 9999          # sr_disp_eb_margin: 5% of the yardstick, £1,812 with every level on Self-Replicating Miners
 EB_PROFIT = 999_000_000   # sr_disp_eb_now_profit / _end_profit, £ a week: unbounded by script; "+999M"
+# sr_disp_sc_upkeep_cost, £ a week (the owner, 2026-12-04): the line's 8,400 at up to 175% of base
+# prices, x 9 a unit, five-digit strength over 10 a unit: about 1.3 billion; under |K five characters
+# at most ("1.30B", "99.9M").
+SC_UPKEEP_COST = 99_900_000
 
 
 def _read(path):
@@ -315,7 +319,7 @@ def _longest_figure(name):
              "sr_disp_fl_strength": FLEET_STRENGTH, "sr_disp_fl_strength_full": FLEET_STRENGTH,
              "sr_disp_fl_count": SPACE_FLEETS,
              "sr_disp_sc_order_total": ORDER_HULLS, "sr_disp_sc_order_months": ORDER_MONTHS,
-             "sr_disp_sc_upkeep_pct": FLEET_UPKEEP_PCT, "sr_disp_reserve": FLEET_STRENGTH,
+             "sr_disp_sc_upkeep_pct": FLEET_UPKEEP_PCT, "sr_disp_sc_upkeep_cost": SC_UPKEEP_COST, "sr_disp_reserve": FLEET_STRENGTH,
              "sr_disp_pers_in_service": PERSONNEL, "sr_disp_pers_capacity": PERSONNEL, "sr_disp_pers_share_pct": 100,
              "sr_disp_earth_hostile_total": FLEET_STRENGTH, "sr_disp_loc_ours_earth": FLEET_STRENGTH,
              # the colonization overview's cells (audit SPC-6)
@@ -436,8 +440,8 @@ BOUNDED_WORDS = {"je_space_race_widget_ovc_ebase_word_split": _ebase_split_bound
                  "je_space_race_widget_ovc_resort_word_split": _resort_split_bounds,
                  "je_space_race_widget_ovc_resort_word_split_past": _resort_split_bounds,
                  # shown under 1,000 only (the |K key takes the rest)
-                 "je_space_race_widget_def_world_people_n_moon": lambda: {"sr_world_people_moon": 999},
-                 "je_space_race_widget_def_world_people_n_mars": lambda: {"sr_world_people_mars": 999}}
+                 "je_space_race_widget_world_people_n_moon": lambda: {"sr_world_people_moon": 999},
+                 "je_space_race_widget_world_people_n_mars": lambda: {"sr_world_people_mars": 999}}
 
 # Every loc key the panel shows, by the cell it shows in. Keys in more than one
 # cell are measured against each.
@@ -595,7 +599,16 @@ CELLS = {
     "a word beside a page heading, or a page tile's word (te_sr_page_value)": (
         ("te_sr_page_value", None),
         r"je_space_race_widget_(page_settlers|autonomy_status_\w+|autonomy_held_months_\w+|def_status_\w+"
-        r"|terra_(?:years_left|finished|idle)|fw_dock_(?:none|earth|port|flight)|def_world_people_[nk]_\w+)"),
+        r"|terra_(?:years_left|finished|idle)|fw_dock_(?:none|earth|port|flight)|world_people_[nk]_\w+)"),
+    # A shared world's people in a box of their own under People (the owner,
+    # 2026-12-04): "Our Lunar Population", linking the planetary population concept.
+    "the planetary population's caption on a colony's page (te_sr_page_tile_wide)": (
+        ("te_sr_page_tile_wide", 'block "tile_caption"'),
+        r"je_space_race_widget_world_people_label_(moon|mars)"),
+    # The marines a colony needs, beside its status in the Defenses view (the owner, 2026-12-04).
+    "the marines needed's label (te_sr_colony_row)": (
+        ("te_sr_colony_row", 'text = "je_space_race_widget_def_need_label"'),
+        r"je_space_race_widget_def_need_label"),
     "a module's name on a colony's page (te_sr_page_mod_row)": (
         ("te_sr_page_mod_row", 'block "row_name"'),
         r"je_space_race_widget_mod_name_\w+"),
@@ -850,6 +863,10 @@ CELLS = {
     "a module coming down on a colony's page (te_sr_page_mod_row)": (
         ("te_sr_page_mod_row", 'text = "je_space_race_widget_mod_coming_down"'),
         r"je_space_race_widget_mod_coming_down"),
+    # its months, after the levels the order takes down (the owner, 2026-12-04)
+    "a module's months left on a colony's page (te_sr_page_mod_row)": (
+        ("te_sr_page_mod_row", 'text = "je_space_race_widget_mod_months_left"'),
+        r"je_space_race_widget_mod_months_left"),
     # A discovery's boon under the module it doubles on a colony's page (2026-11-25).
     "a discovery's boon on a colony's page (te_sr_page_boon_line)": (
         ("te_sr_page_boon_line", None),
@@ -907,7 +924,7 @@ def _shown_keys(gui):
     # and the queue's next-module figure, which one picks among four
     keys |= set(re.findall(r"'(je_space_race_widget_mq_next_\w+)'", gui))
     # and a shared world's people on a colony's page, which one picks under and at 1,000
-    keys |= set(re.findall(r"'(je_space_race_widget_def_world_people_[nk]_\w+)'", gui))
+    keys |= set(re.findall(r"'(je_space_race_widget_world_people_[nk]_\w+)'", gui))
     return sorted(keys)
 
 
@@ -1048,6 +1065,9 @@ class FigureBudgetTest(unittest.TestCase):
         "settler_crews_short": "99/99", "module_staffing": "100%",
         "module_crews": "99/99", "module_crews_short": "99/99",
         "aut_figure": "100%", "aut_drift": "+0.99", "def_level": "99", "def_integrity": "100%", "def_marines": "99",
+        # the marines a colony needs beside its status (the owner, 2026-12-04): a hold
+        # of 9.9 million people at 100,000 a battalion
+        "def_need": "99", "def_need_short": "99",
         # slots used of slots (4 + 5 technologies + 4 past), base room (60 + 10 levels x 10),
         # what the colony builds of its own (colony management design §§ 4.3, 5)
         "module_slots": "13/9", "module_slots_past": "13/9", "module_bases": "160", "aut_build": "100% (+5.0)",
@@ -1121,7 +1141,9 @@ class FigureBudgetTest(unittest.TestCase):
                 need = len(figure) * UNITS_PER_CHAR[font] * MARGIN
                 self.assertLessEqual(need, width, f"{figure!r}: {need:.0f} units in a {width}-wide cell")
         mod_row = _type_body(gui, "te_sr_page_mod_row")
-        for block, figure in (("row_level", self.CELL["cell_level"]), ("row_pending", self.CELL["cell_pending"])):
+        # the levels an order takes down: at most a Ctrl-click's 100 (gen_solar_sites.MD_STEPS)
+        for block, figure in (("row_level", self.CELL["cell_level"]), ("row_pending", self.CELL["cell_pending"]),
+                              ("row_dismantling_count", "100")):
             with self.subTest(block=block):
                 box = _textbox_with(mod_row, f'block "{block}"')
                 self.assertLessEqual(len(figure) * UNITS_PER_CHAR[_font(box)] * MARGIN, _width(box))

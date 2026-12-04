@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How far each political movement's wishes agree with each AI political agenda's interest groups.
 
-    .venv/bin/python scripts/analysis/ai_agenda_movement_alignment.py            # the mod's four movements
+    .venv/bin/python scripts/analysis/ai_agenda_movement_alignment.py            # the mod's five movements
     .venv/bin/python scripts/analysis/ai_agenda_movement_alignment.py --calibrate # against vanilla's own lists
     .venv/bin/python scripts/analysis/ai_agenda_movement_alignment.py --ideologies # the mod's leader ideologies
     .venv/bin/python scripts/analysis/ai_agenda_movement_alignment.py movement_feminist ideology_corporate
@@ -41,7 +41,8 @@ if str(ROOT) not in sys.path:
 from paradox_file_parser import ParadoxFileParser  # noqa: E402
 
 STANCE = {"strongly_approve": 2, "approve": 1, "neutral": 0, "disapprove": -1, "strongly_disapprove": -2}
-MOD_MOVEMENTS = ("movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_environmental")
+MOD_MOVEMENTS = ("movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_environmental",
+                 "movement_technocratic")
 
 # Vanilla 1.15.1, game/common/ai_strategies/03_political_strategies.txt.
 AGENDAS = {
@@ -221,7 +222,7 @@ def game_agendas():
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("names", nargs="*", help="movements or ideologies to score (default: the mod's four movements)")
+    ap.add_argument("names", nargs="*", help="movements or ideologies to score (default: the mod's five movements)")
     ap.add_argument("--calibrate", action="store_true", help="compare the score's sign with vanilla's own lists")
     ap.add_argument("--ideologies", action="store_true", help="score the mod's leader ideologies")
     args = ap.parse_args(argv)
