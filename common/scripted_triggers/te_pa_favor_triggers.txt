@@ -654,12 +654,20 @@ te_pa_fv_mk_free = {
 	}
 }
 
+# Its technology's span is free: it earned for one more than te_pa_fv_tech_years ago, or never.
+te_pa_fv_tw_free = {
+	trigger_if = {
+		limit = { has_variable = te_pa_fv_tw_month }
+		var:te_pa_fv_tw_month <= te_pa_fv_tech_cut
+	}
+}
+
 # Article scope, a treaty article in force (scope:te_pa_home the firm's country, scope:te_pa_fv_mk_firm the firm): one
 # that opens a market to us. Trade privileges or a treaty port granted to us by another country (any good: the market
-# test is the firm's, te_pa_gen_fv_mk_buys), or that country's promise to set no tariffs on the firm's output.
+# test is the firm's, te_pa_gen_fv_mk_buys), or that country's promise to set no tariffs on the firm's output. The
+# type is read first, before either country: a mutual article (an alliance, a defensive pact) has no source or target
+# country, and reading one through the unset link logs an error (vanilla's treaty_articles.md).
 te_pa_fv_mk_article = {
-	target_country = scope:te_pa_home
-	NOT = { source_country = scope:te_pa_home }
 	OR = {
 		has_type = trade_privilege
 		has_type = treaty_port
@@ -668,6 +676,8 @@ te_pa_fv_mk_article = {
 			te_pa_gen_fv_mk_good = yes
 		}
 	}
+	target_country = scope:te_pa_home
+	NOT = { source_country = scope:te_pa_home }
 }
 
 # A held concession's want of investment rights (HOST and STATE the names of saved scopes: its host and its state): no
@@ -746,8 +756,8 @@ te_pa_fw_mk_open = {
 	te_pa_fv_mk_free = yes
 }
 
-# A technology: the one it named at its turn, not yet researched.
+# A technology: the one it named at its turn. Its research removes it (te_pa_fv_tech_settle, at
+# on_acquired_technology), so no read of the technologies is needed here, where a frame reads it.
 te_pa_fw_tech_open = {
 	has_variable = te_pa_fv_tw
-	te_pa_gen_fv_tech_held = no
 }

@@ -70,7 +70,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   law its ``te_pa_fv_law`` numbers), and for a firm's once-per-group span the effects ``te_pa_gen_fv_lg_stamp``,
   ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``);
   its three more routes (P2 of the 2026-12-03 play-test notes, ``render_favor_route_triggers``): the triggers
-  ``te_pa_gen_fv_tech_held``, ``te_pa_gen_fv_mk_buys``, ``te_pa_gen_fv_mk_good`` and ``te_pa_gen_fv_mk_any_good``.
+  ``te_pa_gen_fv_tech_held``, ``te_pa_gen_fv_mk_buys`` and ``te_pa_gen_fv_mk_good``, and the self-check's value
+  ``te_pa_gen_fv_mk_goods_n`` (``render_favor_route_values``).
 * Movement actors (the chassis design, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1, 7.2):
   the values ``te_pa_gen_ma_temper_<axis>`` (a political movement's scope, its voice saved as
   ``scope:te_pa_exec_now``: the firms' temperament tables read off the voice) and the trigger
@@ -5367,8 +5368,9 @@ FAVOR_ROUTES_PREAMBLE = """\
 #                              output (te_pa_g_out_good: a traded output, Plan.reach_goods)
 #   te_pa_gen_fv_mk_good       treaty article scope, scope:te_pa_fv_mk_firm a firm: the article's good is its main
 #                              output (no tariffs; input_goods = g:<good>, as te_bulk_tariff_barred reads it)
-#   te_pa_gen_fv_mk_any_good   treaty article scope: the article's good is one of the goods (the self-check
-#                              favor_market_goods: input_goods reads at all)
+# The self-check favor_market_goods counts the goods an article reads as its own (te_pa_gen_values.txt):
+#   te_pa_gen_fv_mk_goods_n    treaty article scope: how many of the goods input_goods reads true for (1 for a
+#                              promise of no tariffs if the read works; 0 or more than 1 if it does not)
 """
 
 
@@ -5388,10 +5390,17 @@ def render_favor_route_triggers(plan: Plan) -> str:
     good += [f"\t\tAND = {{ scope:te_pa_fv_mk_firm = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }}"
              f" input_goods = g:{g} }}" for g in goods]
     good += ["\t\talways = no", "\t}", "}"]
-    every = ["te_pa_gen_fv_mk_any_good = {", "\tOR = {"]
-    every += [f"\t\tinput_goods = g:{g}" for g in plan.goods if g not in plan.untradeable]
-    every += ["\t}", "}"]
-    return FAVOR_ROUTES_PREAMBLE + "\n".join(_block(b) for b in (held, buys, good, every))
+    return FAVOR_ROUTES_PREAMBLE + "\n".join(_block(b) for b in (held, buys, good))
+
+
+def render_favor_route_values(plan: Plan) -> str:
+    """The self-check favor_market_goods' count (FAVOR_ROUTES_PREAMBLE): an article's goods, every good tried."""
+    count = ["# Favor's export market (P2 of the 2026-12-03 play-test notes): how many goods a treaty article reads as its",
+             "# own (input_goods), for the self-check favor_market_goods (te_pa_fv_mk_selfcheck).",
+             "te_pa_gen_fv_mk_goods_n = {", "\tvalue = 0"]
+    count += [f"\tif = {{ limit = {{ input_goods = g:{g} }} add = 1 }}" for g in plan.goods]
+    count += ["}"]
+    return _block(count)
 
 
 RIVAL_PREAMBLE = """\
@@ -5776,6 +5785,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_research_values(plan))
     parts.append(render_standing_values(plan))
     parts.append(render_favor(plan)[0])
+    parts.append(render_favor_route_values(plan))
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_values(plan))
     parts.append(render_ma_values(plan))
     parts.append(render_ma_host_values(plan))

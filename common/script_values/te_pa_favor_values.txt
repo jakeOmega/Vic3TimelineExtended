@@ -890,10 +890,12 @@ te_pa_fv_row_leave_left = {
 # te_pa_fv_market_years.
 te_pa_favor_market = 12
 te_pa_fv_market_years = 5
-# A technology it wanted researched (ledger 461): one that unlocks a production method of its building types, named
-# at its turn while it seeks A Technical Lead. 1 here: named whatever it seeks (the switch the owner may turn).
+# A technology it wanted researched (ledger 461): one that unlocks a production method of its building types and
+# that its country is not researching when the firm names it at its turn, while it seeks A Technical Lead. A firm
+# names none within te_pa_fv_tech_years of its last payment (the review of P2: research the country does anyway must
+# not pay at every turn).
 te_pa_favor_tech = 12
-te_pa_fv_tech_any_goal = 0
+te_pa_fv_tech_years = 3
 # A legal basis that licenses investment (investment rights, our subject, our power bloc) where it holds a concession
 # on a weaker one (the host's law, the open world) (ledger 462): once a host for good.
 te_pa_favor_rights = 12
@@ -904,6 +906,40 @@ te_pa_fv_market_cut = {
 	subtract = { value = te_pa_fv_market_years multiply = 12 }
 }
 te_pa_fv_market_months = { value = te_pa_fv_market_years multiply = 12 }
+# Any scope: the month the technology's span began.
+te_pa_fv_tech_cut = {
+	value = te_history_month_index
+	subtract = { value = te_pa_fv_tech_years multiply = 12 }
+}
+
+# The technology it names at its turn: the first of its three candidates by era (te_pa_g_tech_c1 to _c3, those its
+# country can research) that its country is not researching now (te_pa_g_tech_cur), 0 for none.
+te_pa_fv_v_tc2 = { value = 0 if = { limit = { has_variable = te_pa_g_tech_c2 } value = var:te_pa_g_tech_c2 } }
+te_pa_fv_v_tc3 = { value = 0 if = { limit = { has_variable = te_pa_g_tech_c3 } value = var:te_pa_g_tech_c3 } }
+te_pa_fv_tw_pick = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_v_tech_c1 > 0
+			te_pa_v_tech_c1 != te_pa_v_tech_cur
+		}
+		value = te_pa_v_tech_c1
+	}
+	else_if = {
+		limit = {
+			te_pa_fv_v_tc2 > 0
+			te_pa_fv_v_tc2 != te_pa_v_tech_cur
+		}
+		value = te_pa_fv_v_tc2
+	}
+	else_if = {
+		limit = {
+			te_pa_fv_v_tc3 > 0
+			te_pa_fv_v_tc3 != te_pa_v_tech_cur
+		}
+		value = te_pa_fv_v_tc3
+	}
+}
 
 # What the law it names would pay when it comes into force: its side, a point of stance (te_pa_fv_law_earn's rule).
 te_pa_fv_wl_pts_value = {
@@ -937,7 +973,8 @@ te_pa_fw_mk_on = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fw_mk_
 te_pa_fw_tech_on = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fw_tech_open = yes } add = 1 } } }
 te_pa_fw_law_pts = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_v_wl_pts } }
 
-# Country scope: how many of its firms want something now that would earn Favor (the block's header).
+# Country scope: how many of its firms want something now that would earn Favor, stored once a month for the block's
+# header as te_pa_fw_firms (te_pa_fv_monthly).
 te_pa_fw_firms_n = {
 	value = 0
 	every_company = {

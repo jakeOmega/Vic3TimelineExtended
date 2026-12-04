@@ -7685,7 +7685,8 @@ blockoverride "link_own" {
 	### call to action reads live); the names are the row's copies
 	### (te_pa_fw_row_sync). A list of many, so it starts collapsed
 	### (te_pa_fw_open), as the Abroad section's lists do (U4), its header
-	### keeping the count of firms.
+	### keeping the count of firms, stored once a month (te_pa_fw_firms: a
+	### figure that describes, so no frame walks the firms for it).
 	### ----------------------------------------------------------------------
 
 	### A firm's wants, under a row's datacontext (the block's item and the
@@ -7803,7 +7804,7 @@ blockoverride "link_own" {
 			visible = "[GetVariableSystem.Exists('te_pa_fw_open')]"
 
 			te_pa_note = {
-				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_fw_firms_n'), '(CFixedPoint)0' ) )]"
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' ) )]"
 				text = "te_pa_fw_none"
 			}
 			flowcontainer = {
