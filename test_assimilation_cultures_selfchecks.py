@@ -1,12 +1,15 @@
 """Assimilation cultures: the TEMPORARY self-checks and the play-test list.
 
-Two engine facts the system rests on that nobody has read in a game
-(docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md, "Unverified"):
+Three engine facts the system rests on that nobody has read in a game
+(docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md, "Unverified"; the third from a Workshop
+report, 2026-12-04):
 
 * ``hc_define_blocks``: the define ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP stops the engine assimilating
   a pop into a culture of another heritage group.
 * ``hc_rate_inputs``: from pop scope, the state's assimilation sum includes its country's lines, and the
   per-status assimilation switches read as the Minority Rights laws set them.
+* ``hc_community_lift``: ``add_acceptance`` by the negative of ``cultural_acceptance_delta`` lifts a new
+  community's penalty to 0, and the lift holds.
 
 The script can't run offline, so these tests read its text: each check logs OK and BROKEN with its
 numbers, once a game, behind its latch; a degenerate input gives no verdict; each has one hook; and
@@ -33,6 +36,9 @@ CHECKS_BY_NAME = {
                          r"local_var:te_hc_chk_same > 0 local_var:te_hc_chk_candidates > 0"),
     "hc_rate_inputs": ("te_hc_chk_rate_inputs", "te_hc_chk_rate_inputs_done",
                        r"owner = \{ NOT = \{ modifier:state_assimilation_mult = 0 \} \}"),
+    "hc_community_lift": ("te_hc_chk_lift", "te_hc_chk_community_lift_done",
+                          r"global_var:te_hc_chk_lift_culture = \{ culture_has_community_in_state = "
+                          r"global_var:te_hc_chk_lift_state \}"),
 }
 
 
@@ -141,13 +147,48 @@ class VerdictTest(unittest.TestCase):
         self.assertLess(guard_at, read_at)
 
 
+class LiftCheckTest(unittest.TestCase):
+    def test_it_arms_only_on_a_new_communitys_penalty(self):
+        # A delta near 0 lifted to 0 shows nothing: only one below -20, a new community's -40 or most of it.
+        text = body("te_hc_chk_lift_before")
+        self.assertIn("NOT = { has_global_variable = te_hc_chk_community_lift_done } "
+                      "NOT = { has_global_variable = te_hc_chk_lift_armed } te_hc_lift_delta < -20", text)
+        for kept in ("te_hc_chk_lift_before", "te_hc_chk_lift_state", "te_hc_chk_lift_culture"):
+            self.assertIn(f"set_global_variable = {{ name = {kept} value = ", text)
+
+    def test_it_reads_again_in_the_same_effect_and_waits_thirty_days(self):
+        text = body("te_hc_chk_lift_after")
+        self.assertTrue(text.startswith("if = { limit = { local_var:te_hc_chk_lift_now = 1 }"), text[:80])
+        self.assertIn("set_global_variable = { name = te_hc_chk_lift_seen value = te_hc_lift_delta }", text)
+        self.assertIn("set_global_variable = { name = te_hc_chk_lift_wait value = yes days = 30 }", text)
+
+    def test_ok_is_the_lift_holding_a_month_later(self):
+        text = body("te_hc_chk_lift")
+        ok = text.index('debug_log = "TE_SELF_CHECK OK hc_community_lift')
+        self.assertIn("global_var:te_hc_chk_lift_later >= -2", text[ok - 160:ok])
+        self.assertIn("has_global_variable = te_hc_chk_lift_armed NOT = { has_global_variable = te_hc_chk_lift_wait }",
+                      text)
+        self.assertIn("global_var:te_hc_chk_lift_tries >= 5", text)
+        self.assertEqual(len(re.findall(r'debug_log = "TE_SELF_CHECK NOT_JUDGED hc_community_lift ', text)), 1)
+
+    def test_the_two_calls_stand_either_side_of_the_add(self):
+        lift = words(braced(code(EFFECTS), r"^te_hc_lift_community\s*=\s*\{"))
+        self.assertRegex(lift, r"te_hc_chk_lift_before = yes add_acceptance = \{ target = scope:te_hc_lift "
+                               r"value = \{ value = 0 subtract = te_hc_lift_delta \} \} te_hc_chk_lift_after = yes")
+        text = words(code(EFFECTS))
+        self.assertEqual(text.count("te_hc_chk_lift_before = yes"), 1)
+        self.assertEqual(text.count("te_hc_chk_lift_after = yes"), 1)
+
+
 class HookTest(unittest.TestCase):
-    def test_the_define_check_rides_the_global_monthly_pulse(self):
+    def test_the_define_and_lift_checks_ride_the_global_monthly_pulse(self):
         text = code(ON_ACTIONS)
         pulse = words(braced(text, r"^on_monthly_pulse\s*=\s*\{"))
-        self.assertEqual(pulse, "on_actions = { te_hc_chk_define_on_action }")
+        self.assertEqual(pulse, "on_actions = { te_hc_chk_define_on_action te_hc_chk_lift_on_action }")
         action = words(braced(text, r"^te_hc_chk_define_on_action\s*=\s*\{"))
         self.assertEqual(action, "effect = { te_hc_chk_define = yes }")
+        action = words(braced(text, r"^te_hc_chk_lift_on_action\s*=\s*\{"))
+        self.assertEqual(action, "effect = { te_hc_chk_lift = yes }")
 
     def test_the_rate_check_is_one_call_at_the_top_of_the_conversion(self):
         text = words(code(EFFECTS))
@@ -178,6 +219,7 @@ class PlaytestListTest(unittest.TestCase):
         text = read(PLAYTEST)
         self.assertIn(CHECKS.name, text)
         self.assertIn("te_hc_chk_define_on_action", text)
+        self.assertIn("te_hc_chk_lift_on_action", text)
 
 
 if __name__ == "__main__":
