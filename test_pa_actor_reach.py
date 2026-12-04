@@ -239,6 +239,8 @@ REF_KINDS = {
     # (te_pa_campaign_spend saves the actor that spends, a firm or an organization)
     ("scope", "te_pa_orgv_mv"): "movement",
     ("scope", "te_pa_orgv_foe"): "movement",
+    # the follow-up of 2026-12-04: the organization whose Demand Recognize's and Terms' cost reads (te_pa_osa_hostile_govt)
+    ("scope", "te_pa_osa_dmv"): "movement",
     ("var", "te_pa_rv_town_by"): "either",
     ("var", "te_pa_rv_$H$_by"): "either",
     ("var", "te_pa_rv_town_by_mv_shown"): "movement",

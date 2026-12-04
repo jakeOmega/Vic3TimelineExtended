@@ -848,8 +848,9 @@ ORG_WHO_NAMES = {"movement_india_pan_national": "Indian", "movement_german_natio
 # LAW_TABLE, so no firm gains a stance row on a law it does not care about. A Demand is its movement's most desired law
 # (vanilla's most_desired_law) where that law is listed here, numbered from 1 in this order (te_pa_gen_od_law_n): the
 # record keeps the number of a petition's law and of a pledge's (te_pa_org_pt_law, te_pa_org_pl_law), so the list is
-# APPEND-ONLY (test_pa_org_pt.py holds it to the names a save may hold). A movement whose most desired law is not
-# listed declares no Demand; its aim passes to the next verb. The Union's first five (slice A2b): every law its type's
+# APPEND-ONLY (test_pa_org_pt.py holds it to the names a save may hold). Where a movement's most desired law is not
+# listed, the Demand is the listed law of its cause its ideology rates highest (te_pa_gen_od_best, the follow-up of
+# 2026-12-04); with none, its aim passes to the next verb. The Union's first five (slice A2b): every law its type's
 # ideology approves or strongly approves in the four labor groups the firms' labor pick reads (LABOR_LAW_GROUPS; § 21.5:
 # "the groups the Union's ideology ranks", the mod's ideology_labor_movement in common/ideologies/modified.txt). Every
 # later one: a law some hosted type's movement ideology approves or strongly approves (the rule below). Which of them a
@@ -970,7 +971,9 @@ ORG_DEMAND_LADDERS: dict = {
 # that would accept the movement's culture and rate every broader one only neutral, so in a country at Universal
 # Citizenship a minority's movement most desired Racialized Citizenship. An organization whose program ranks peoples
 # (ORG_CIVILIAN_VIOLENCE) asks only for a narrower one. Any other type follows its ideology's stances either way. A
-# Demand gated out leaves the organization with no Demand that turn (te_pa_gen_od_barred). test_pa_org_pt.py derives
+# Demand gated out gives way to the law of its cause its ideology rates highest that turn (te_pa_gen_od_barred, then
+# te_pa_gen_od_best, which on a ladder takes any law the type's way its ideology does not oppose: the follow-up of
+# 2026-12-04). test_pa_org_pt.py derives
 # each type's direction from its ideologies' stances and holds these two lists to it.
 ORG_DEMAND_WIDENS: tuple = ("movement_cultural_minority", "movement_religious_minority")
 ORG_DEMAND_NARROWS: tuple = ORG_CIVILIAN_VIOLENCE
@@ -1227,8 +1230,10 @@ LABOR_LAW_GROUPS = (
 # orthogonal to the reason for the organization. It'd feel odd for them to demand that instead of something for their
 # constituents?"). An organization petitions only for laws that bear on the people it speaks for: each hosted type's
 # Demand counts only in the law groups listed here, with the reason. A law outside them is still its movement's to want
-# (most_desired_law reads the whole ideology), but the organization has no Demand that turn and pursues another aim
-# (te_pa_gen_od_barred; te_pa_orgv_turn drops it). A hosted type missing here has no Demand at all (the generated bar
+# (most_desired_law reads the whole ideology), but the organization does not ask for it (te_pa_gen_od_barred;
+# te_pa_orgv_turn drops it). Its Demand that turn is instead the law of these groups its ideology rates highest above
+# the law in force (te_pa_gen_od_best, the follow-up of 2026-12-04; in the groups' order here where two are rated
+# alike), and with none it pursues another aim. A hosted type missing here has no Demand at all (the generated bar
 # fails closed), and test_pa_org_pt.py holds every hosted type to an entry. The Union's were slice A2b's four labor
 # groups; slice B1 appended suffrage, tax and AI laws for the Vanguard's types to the one shared list, which let the
 # Union ask for them too (the review of 2026-12-04), so its entry names its groups.

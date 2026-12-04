@@ -493,8 +493,12 @@ or an organization's, runs at a time. It asks for one of three things:
 - Its Demand: your pledge that the law its movement most wants will be in
   force within two years. Nothing enacts the law for you; a kept pledge earns
   its Favor, a broken one costs Favor and Grievance. An organization petitions
-  only for laws that bear on the people it speaks for: while its movement most
-  wants some other law, it has no Demand and pursues another aim.
+  only for laws that bear on the people it speaks for. While its movement most
+  wants some other law, the organization asks instead for the law of its cause
+  that its ideology rates highest above the law in force. A minority asks only
+  for broader citizenship or minority rights, a supremacist only for narrower.
+  An organization with every such law already where it wants it has no Demand,
+  and its page says so.
 - Recognition, while it is Moderate or Militant.
 - Terms, while it is Underground or Armed: it disarms under a five-year amnesty,
   with its Demand pledged and recognition given where they can be.

@@ -74,23 +74,21 @@ te_pa_ma_sa_cost = {
 	}
 }
 
-# Political movement scope: the governing groups whose stance on its Demand (its movement's most desired law) is below
-# neutral, as the temporary list te_pa_osa_hostile, which the caller charges (Recognize's two points, accepted terms'
-# three: each its own static modifier, named in the caller, so the teardown's test reads every name applied). With no
-# Demand, none. A group's earlier copy is replaced, so two actions in its span cost the one term again.
+# Political movement scope: the governing groups whose stance on its Demand (te_pa_org_demand, the law it petitions
+# for, as its last turn chose it; the follow-up of 2026-12-04: no longer its movement's raw most desired law, which may
+# lie outside its cause) is below neutral, as the temporary list te_pa_osa_hostile, which the caller charges
+# (Recognize's two points, accepted terms' three: each its own static modifier, named in the caller, so the teardown's
+# test reads every name applied). With no Demand, none. A group's earlier copy is replaced, so two actions in its span
+# cost the one term again.
 te_pa_osa_hostile_govt = {
-	clear_saved_scope = te_pa_osa_law
-	most_desired_law ?= { save_scope_as = te_pa_osa_law }
+	save_scope_as = te_pa_osa_dmv
 	if = {
-		limit = { exists = scope:te_pa_osa_law }
+		limit = { has_variable = te_pa_org_demand }
 		scope:te_pa_home = {
 			every_interest_group = {
 				limit = {
 					is_in_government = yes
-					law_stance = {
-						law = scope:te_pa_osa_law
-						value < neutral
-					}
+					te_pa_gen_od_ig_hostile = { MV = te_pa_osa_dmv }
 				}
 				add_to_temporary_list = te_pa_osa_hostile
 			}

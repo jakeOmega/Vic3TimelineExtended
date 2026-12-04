@@ -11871,3 +11871,212 @@ te_pa_gen_od_ig_below = {
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 172 } law_stance = { law = law_type:law_official_nationality value < $STANCE$ } }
 	}
 }
+
+# Scope: a political movement, an organization of a hosted type with more than one ideology it may hold. It
+# holds one of them (has_ideology on a movement), the od_movement_ideology self-check's reading: where none
+# reads true, te_pa_gen_od_best reads the type's own ideology.
+te_pa_gen_od_ideology_read = {
+	OR = {
+		AND = { is_political_movement_type = movement_socialist OR = { has_ideology = ideology:ideology_state_socialist_movement has_ideology = ideology:ideology_revolutionary_socialist_movement has_ideology = ideology:ideology_socialist_movement } }
+		AND = { is_political_movement_type = movement_fascist OR = { has_ideology = ideology:ideology_integralist_movement has_ideology = ideology:ideology_fascist_movement } }
+		AND = { is_political_movement_type = movement_pro_slavery OR = { has_ideology = ideology:ideology_pro_slavery_colonial_movement has_ideology = ideology:ideology_pro_slavery_movement } }
+		AND = { is_political_movement_type = movement_royalist_absolutist OR = { has_ideology = ideology:ideology_tsarist_movement has_ideology = ideology:ideology_absolutist_movement } }
+		AND = { is_political_movement_type = movement_carlist OR = { has_ideology = ideology:ideology_carlist_movement_2 has_ideology = ideology:ideology_carlist_movement } }
+		AND = { is_political_movement_type = movement_miguelist OR = { has_ideology = ideology:ideology_miguelist_movement_2 has_ideology = ideology:ideology_miguelist_movement } }
+		AND = { is_political_movement_type = movement_cultural_minority OR = { has_ideology = ideology:ideology_pluralist_movement_2 has_ideology = ideology:ideology_pluralist_movement_3 has_ideology = ideology:ideology_pluralist_movement_4 has_ideology = ideology:ideology_pluralist_movement_1 } }
+	}
+}
+
+# Scope: a political movement. Its type is a hosted one with more than one ideology it may hold (the
+# od_movement_ideology self-check's population).
+te_pa_gen_od_ideology_several = {
+	OR = {
+		is_political_movement_type = movement_socialist
+		is_political_movement_type = movement_fascist
+		is_political_movement_type = movement_pro_slavery
+		is_political_movement_type = movement_royalist_absolutist
+		is_political_movement_type = movement_carlist
+		is_political_movement_type = movement_miguelist
+		is_political_movement_type = movement_cultural_minority
+	}
+}
+
+# Scope: an interest group; scope:$MV$ an organization. The group's stance on that organization's Demand
+# (te_pa_org_demand, a number in ORG_DEMAND_LAWS) is below neutral; false with no Demand. Recognize's and
+# Terms' cost read the Demand this way (te_pa_osa_hostile_govt), the law the organization petitions for.
+te_pa_gen_od_ig_hostile = {
+	OR = {
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 1 } law_stance = { law = law_type:law_worker_protections value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 2 } law_stance = { law = law_type:law_compulsory_primary_school value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 3 } law_stance = { law = law_type:law_right_to_associate value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 4 } law_stance = { law = law_type:law_factory_councils value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 5 } law_stance = { law = law_type:law_pro_labor_ministry_of_labor value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 6 } law_stance = { law = law_type:law_automation_dividend value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 7 } law_stance = { law = law_type:law_statutory_courts value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 8 } law_stance = { law = law_type:law_command_cooperative_economy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 9 } law_stance = { law = law_type:law_publicly_funded_elections value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 10 } law_stance = { law = law_type:law_revolutionary_guard value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 11 } law_stance = { law = law_type:law_national_ai_licensing value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 12 } law_stance = { law = law_type:law_state_ai_monopoly value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 13 } law_stance = { law = law_type:law_international_ai_oversight value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 14 } law_stance = { law = law_type:law_open_weights value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 15 } law_stance = { law = law_type:law_robot_tax value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 16 } law_stance = { law = law_type:law_human_labor_quotas value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 17 } law_stance = { law = law_type:law_local_police value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 18 } law_stance = { law = law_type:law_elected_bureaucrats value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 19 } law_stance = { law = law_type:law_communal_administration value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 20 } law_stance = { law = law_type:law_regulated_utilities value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 21 } law_stance = { law = law_type:law_state_sponsored_family_planning value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 22 } law_stance = { law = law_type:law_donation_limits value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 23 } law_stance = { law = law_type:law_equal_inheritance value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 24 } law_stance = { law = law_type:law_state_universal_heir value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 25 } law_stance = { law = law_type:law_council_republic value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 26 } law_stance = { law = law_type:law_liquid_democracy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 27 } law_stance = { law = law_type:law_universal_suffrage value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 28 } law_stance = { law = law_type:law_national_militia value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 29 } law_stance = { law = law_type:law_command_economy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 30 } law_stance = { law = law_type:law_cooperative_ownership value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 31 } law_stance = { law = law_type:law_graduated_taxation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 32 } law_stance = { law = law_type:law_executive_tribunals value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 33 } law_stance = { law = law_type:law_communal_child_rearing value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 34 } law_stance = { law = law_type:law_open_source_innovation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 35 } law_stance = { law = law_type:law_algorithmic_jurisprudence value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 36 } law_stance = { law = law_type:law_no_ip_protection value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 37 } law_stance = { law = law_type:law_state_intellectual_property value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 38 } law_stance = { law = law_type:law_labour_suffrage value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 39 } law_stance = { law = law_type:law_rehabilitation_focused_criminal_justice value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 40 } law_stance = { law = law_type:law_direct_democracy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 41 } law_stance = { law = law_type:law_anarchy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 42 } law_stance = { law = law_type:law_protected_speech value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 43 } law_stance = { law = law_type:law_restorative_justice value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 44 } law_stance = { law = law_type:law_no_ministry_of_thought_control value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 45 } law_stance = { law = law_type:law_no_ministry_of_propaganda value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 46 } law_stance = { law = law_type:law_no_police value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 47 } law_stance = { law = law_type:law_right_of_assembly value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 48 } law_stance = { law = law_type:law_no_ministry_of_religion value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 49 } law_stance = { law = law_type:law_penal_labor_camps value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 50 } law_stance = { law = law_type:law_pro_natalist_subsidies value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 51 } law_stance = { law = law_type:law_population_control_measures value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 52 } law_stance = { law = law_type:law_state_controlled_internet value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 53 } law_stance = { law = law_type:law_directed_credit_development_banks value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 54 } law_stance = { law = law_type:law_ministry_of_propaganda value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 55 } law_stance = { law = law_type:law_corporate_state value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 56 } law_stance = { law = law_type:law_single_party_state value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 57 } law_stance = { law = law_type:law_mass_conscription value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 58 } law_stance = { law = law_type:law_militarized_police value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 59 } law_stance = { law = law_type:law_outlawed_dissent value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 60 } law_stance = { law = law_type:law_punishment_focused_criminal_justice value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 61 } law_stance = { law = law_type:law_dirigisme value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 62 } law_stance = { law = law_type:law_traditional_family_structure value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 63 } law_stance = { law = law_type:law_universal_banking_light_prudence value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 64 } law_stance = { law = law_type:law_state_owned_banking value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 65 } law_stance = { law = law_type:law_unregulated_donations value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 66 } law_stance = { law = law_type:law_social_monarchy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 67 } law_stance = { law = law_type:law_autocracy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 68 } law_stance = { law = law_type:law_professional_army value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 69 } law_stance = { law = law_type:law_dedicated_police value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 70 } law_stance = { law = law_type:law_oligarchy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 71 } law_stance = { law = law_type:law_presidential_republic value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 72 } law_stance = { law = law_type:law_parliamentary_republic value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 73 } law_stance = { law = law_type:law_census_voting value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 74 } law_stance = { law = law_type:law_contracted_administration value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 75 } law_stance = { law = law_type:law_no_home_affairs value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 76 } law_stance = { law = law_type:law_interventionism value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 77 } law_stance = { law = law_type:law_anti_strike_laws value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 78 } law_stance = { law = law_type:law_ministry_of_intelligence_and_security value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 79 } law_stance = { law = law_type:law_migration_controls value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 80 } law_stance = { law = law_type:law_no_ministry_of_refugee_affairs value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 81 } law_stance = { law = law_type:law_pro_capital_ministry_of_labor value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 82 } law_stance = { law = law_type:law_ministry_of_culture value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 83 } law_stance = { law = law_type:law_unrestricted_extraction value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 84 } law_stance = { law = law_type:law_no_ministry_of_the_environment value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 85 } law_stance = { law = law_type:law_state_secrets value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 86 } law_stance = { law = law_type:law_monarchy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 87 } law_stance = { law = law_type:law_theocracy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 88 } law_stance = { law = law_type:law_closed_borders value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 89 } law_stance = { law = law_type:law_private_policing value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 90 } law_stance = { law = law_type:law_landed_voting value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 91 } law_stance = { law = law_type:law_hereditary_bureaucrats value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 92 } law_stance = { law = law_type:law_military_bureaucrats value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 93 } law_stance = { law = law_type:law_appointed_bureaucrats value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 94 } law_stance = { law = law_type:law_traditionalism value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 95 } law_stance = { law = law_type:law_primogeniture value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 96 } law_stance = { law = law_type:law_censorship value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 97 } law_stance = { law = law_type:law_guild_system value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 98 } law_stance = { law = law_type:law_laissez_faire value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 99 } law_stance = { law = law_type:law_free_trade value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 100 } law_stance = { law = law_type:law_partible value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 101 } law_stance = { law = law_type:law_wealth_voting value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 102 } law_stance = { law = law_type:law_combination_acts value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 103 } law_stance = { law = law_type:law_auxiliary_fleet value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 104 } law_stance = { law = law_type:law_professional_navy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 105 } law_stance = { law = law_type:law_diplomatic_navy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 106 } law_stance = { law = law_type:law_corporatized_unions value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 107 } law_stance = { law = law_type:law_agrarianism value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 108 } law_stance = { law = law_type:law_peasant_levies value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 109 } law_stance = { law = law_type:law_littoral_defense value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 110 } law_stance = { law = law_type:law_merchant_navy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 111 } law_stance = { law = law_type:law_secret_police value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 112 } law_stance = { law = law_type:law_jeune_ecole value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 113 } law_stance = { law = law_type:law_isolationism value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 114 } law_stance = { law = law_type:law_peasant_proprietorship value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 115 } law_stance = { law = law_type:law_collectivized_agriculture value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 116 } law_stance = { law = law_type:law_ministry_of_religion value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 117 } law_stance = { law = law_type:law_free_testation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 118 } law_stance = { law = law_type:law_national_guard value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 119 } law_stance = { law = law_type:law_guaranteed_liberties value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 120 } law_stance = { law = law_type:law_public_schools value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 121 } law_stance = { law = law_type:law_state_led_language_reform value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 122 } law_stance = { law = law_type:law_civic_monolingualism value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 123 } law_stance = { law = law_type:law_multilingual_federalism value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 124 } law_stance = { law = law_type:law_ubiquitous_translation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 125 } law_stance = { law = law_type:law_minority_rights_affirmative_action value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 126 } law_stance = { law = law_type:law_open_source_genetics value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 127 } law_stance = { law = law_type:law_state_eugenics_program value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 128 } law_stance = { law = law_type:law_minority_rights_protection value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 129 } law_stance = { law = law_type:law_state_atheism value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 130 } law_stance = { law = law_type:law_morphological_freedom value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 131 } law_stance = { law = law_type:law_clade_citizenship value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 132 } law_stance = { law = law_type:law_multicultural value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 133 } law_stance = { law = law_type:law_cultural_exclusion value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 134 } law_stance = { law = law_type:law_prescribed_form value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 135 } law_stance = { law = law_type:law_linguistic_purity value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 136 } law_stance = { law = law_type:law_unitary_state value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 137 } law_stance = { law = law_type:law_minority_rights_violent_hostility value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 138 } law_stance = { law = law_type:law_ethnostate value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 139 } law_stance = { law = law_type:law_minority_rights_ghettoization value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 140 } law_stance = { law = law_type:law_national_supremacy value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 141 } law_stance = { law = law_type:law_racial_segregation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 142 } law_stance = { law = law_type:law_state_religion value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 143 } law_stance = { law = law_type:law_subjecthood value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 144 } law_stance = { law = law_type:law_minority_rights_discrimination value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 145 } law_stance = { law = law_type:law_active_persecution value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 146 } law_stance = { law = law_type:law_minority_rights_cultural_assimilation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 147 } law_stance = { law = law_type:law_legal_limbo value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 148 } law_stance = { law = law_type:law_slave_trade value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 149 } law_stance = { law = law_type:law_debt_slavery value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 150 } law_stance = { law = law_type:law_legacy_slavery value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 151 } law_stance = { law = law_type:law_colonial_exploitation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 152 } law_stance = { law = law_type:law_colonial_slavery value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 153 } law_stance = { law = law_type:law_strict_edo_system value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 154 } law_stance = { law = law_type:law_lax_edo_system value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 155 } law_stance = { law = law_type:law_minority_rights_indifference value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 156 } law_stance = { law = law_type:law_slavery_banned value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 157 } law_stance = { law = law_type:law_devolution value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 158 } law_stance = { law = law_type:law_hindu_caste_enforced value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 159 } law_stance = { law = law_type:law_feudal_contracts value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 160 } law_stance = { law = law_type:law_hindu_caste_codified value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 161 } law_stance = { law = law_type:law_total_separation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 162 } law_stance = { law = law_type:law_no_womens_rights value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 163 } law_stance = { law = law_type:law_internal_colonization value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 164 } law_stance = { law = law_type:law_post-scarcity value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 165 } law_stance = { law = law_type:law_old_age_pension value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 166 } law_stance = { law = law_type:law_proportional_taxation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 167 } law_stance = { law = law_type:law_public_health_insurance value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 168 } law_stance = { law = law_type:law_regulatory_bodies value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 169 } law_stance = { law = law_type:law_universal_basic_income value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 170 } law_stance = { law = law_type:law_wage_subsidies value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 171 } law_stance = { law = law_type:law_ministry_of_refugee_affairs value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 172 } law_stance = { law = law_type:law_official_nationality value < neutral } }
+	}
+}
