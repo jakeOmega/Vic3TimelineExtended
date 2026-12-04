@@ -3473,6 +3473,295 @@ sr_cf_notice_founded_name = {
 	}
 }
 
+sr_cf_notice_caught_target_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 1
+		}
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 2
+		}
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 3
+		}
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 4
+		}
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 5
+		}
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 6
+		}
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 7
+		}
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 8
+		}
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 9
+		}
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 10
+		}
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 11
+		}
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 12
+		}
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 13
+		}
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 14
+		}
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 15
+		}
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 16
+		}
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 17
+		}
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 18
+		}
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 19
+		}
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 20
+		}
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 21
+		}
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 22
+		}
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 23
+		}
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 24
+		}
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 25
+		}
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 26
+		}
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 27
+		}
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 28
+		}
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 29
+		}
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 30
+		}
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 31
+		}
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 32
+		}
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 33
+		}
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 34
+		}
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 35
+		}
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 36
+		}
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 37
+		}
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 38
+		}
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 39
+		}
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_caught_target
+			var:sr_cf_notice_caught_target = 40
+		}
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
 sr_mq_1_world_name = {
 	type = country
 	random_valid = no

@@ -4414,3 +4414,71 @@ concession abroad under investment rights.
 694. **A town left behind by the works.** A firm whose works (seat) moved, keeping its town in the old state: that town's
      ceiling term now reads the firm's share in the town's state, not 0. Note whether its strength settles where it
      should.
+
+### Holding requests step 2: the town, foundation and laboratory as records (items 695 to 700; 2026-12-04)
+
+Build: `pn-pa-holdings` (`te_pa_rec_effects.txt`; `private_actors.md` § Strength, "Holding records"). Nothing a player
+sees changes but the three cards' layout; a test runs the script and holds every figure to main's.
+
+695. **The town's card.** Open the window on a firm with a company town. The card's head shows the icon, the name and
+     the status word, and no strength row of its own. Below it, one row: "Company Town: N, in <state>" with the go-to
+     arrow (click it: the map goes to the state), then the strength bar with the ceiling line and its figure, the
+     trend, and the next point's price and upkeep (or "not read yet" before the firm's first quarter). The ceiling's
+     hover lists its terms as before (#2347). Break the Town sits under the row, grayed with its reason on a mild town.
+     Note anything cut off at 464 wide. Then open the window on a firm of the country with the most firms and note the
+     frame rate against the window closed: each of the three cards reads the country's whole list of records every
+     frame.
+696. **The laboratory's and the foundation's cards.** The same for a firm with a laboratory and one with a foundation:
+     "In <state>" with the arrow, then the strength row and the money row. The effects lines (research, throughput;
+     education, mortality) stay on the card above the row.
+697. **A save from before the update.** Load a save made on an earlier build of this version with a firm holding a
+     town, a foundation or a laboratory. Until the first month passes the cards may show no row (the records are made
+     at the country's first monthly pulse on this build). After one month, each holding has its row with
+     the same strength, ceiling, price, upkeep and trend it had; a harsh town is still harsh (its icon, Break the Town
+     enabled). Nothing else on the page moves. Then save, and load that save: every row is still there with the same
+     figures (a record lives on its state).
+698. **Break the Town from the row.** On a harsh town's row, click Break the Town: the town ends, its row and the
+     card go, the state card loses the town's line, and the ledger has its line, as before.
+699. **A move.** Ask a firm that has a town to found one in another state (Stage A's move): the row shows the new
+     state at once; the old state's card line goes at the next refresh, as before. Then a change of owner: a state
+     with a firm's town or foundation passes to another country at a peace. The holding does as it did before the
+     update, and once it ends no row of it shows on either country's cards. Last, a record the engine removes: a split
+     state merges when one owner takes the rest of it, or rebels win a state with a town. The row goes by the next
+     quarter at the latest, no empty row stays, and neither error.log nor debug.log has a line about a destroyed
+     container or the records.
+700. **The rule off and on.** Switch the Private Actors rule off for a few months, then on: at the next month the cards
+     have their rows again, with the figures they had (records stay while the rule is off).
+
+### The play-test notes of 2026-12-04: Dominance's weight by the antitrust law (items 711 to 714; 2026-12-04)
+
+The owner, 2026-12-04: "could we also have Dominance's weight increased when cartels are legal and reduced when they
+are illegal (with the latter in inverse proportion to their boldness)"; asked which Boldness, the same day: "I'd lean
+towards the firm page one". Where a firm may hold a cartel lawfully its Dominance weight is 0.2 higher; where a cartel
+is unlawful but not banned it is 0.3 × (1 − Boldness ÷ 100) lower, Boldness being the 0–100 figure on the firm's page:
+0.3 at Boldness 0, 0.18 at 40, 0.09 at 70 and nothing at 100 (`docs/systems/mod_systems/private_actors.md` § Goals,
+"Dominance and the antitrust law"). The executive's temperament still adds its own 0.3 a unit, as before. A plain
+build serves: a country with a dozen firms, the antitrust law set by console between turns, and each firm's Boldness
+on its page, read just after its turn, beside its Dominance goal's hover ("weight N"). The weight moves only at the
+firm's next turn, once a year.
+
+711. **Lawful and unlawful.** For a firm neither prosperous nor in a boom or slump, with an executive of middling
+     temperament (Temperament hover: Boldness 0), the Dominance weight reads 1.20 under Freedom of Contract or Guilds
+     and Chartered Monopolies and 1.00 under Command or Cooperative Economy (where its pressure, and so its score, is
+     0), whatever its page's Boldness. Under Antitrust Enforcement it reads 1 − 0.3 × (1 − Boldness ÷ 100): 0.70 at
+     Boldness 0, 0.82 at 40, 0.91 at 70. An executive at temperament −1 or 1 reads 0.3 less or more throughout. A
+     prosperous firm reads 0.15 more, a boom 0.2 more and a slump 0.2 less, the whole held to 0.5 to 1.5. The Boldness
+     used is the one the page shows just after the turn. Where the turn's own move spent Funds, the page can show up to
+     10 less. For a firm with a concession kept quietly the page shows up to 10 less than the firm's own Boldness.
+712. **Regulated Utilities and the charter.** Under Regulated Utilities a power or infrastructure firm reads the
+     unlawful weight and a firm of any other sector the lawful one. A chartered firm whose charter stands under
+     Antitrust Enforcement (grandfathered) reads the lawful weight.
+713. **Dirigiste Policy and the posture.** Under Dirigiste Policy, a Favored firm reads the lawful weight and a
+     Neutral or Restrained one the unlawful weight, at its next turn. The exploit lens: Favoring a firm just before its
+     turn and Restraining it after steers its goal toward Dominance for a year and earns the government nothing (no
+     Favor beyond Favored's usual point at the turn, no cheaper Ease the Cartel, no proof). Note any gain.
+714. **The goal choice and a standing cartel.** In a long AI game, count firms on Dominance by antitrust law (the AI
+     probe's Dominance count): under Antitrust Enforcement fewer firms of low Boldness hold it, and a large firm (its
+     Market Power) or one with Grievance is put off less. A firm that leaves Dominance
+     while it holds an unlawful cartel keeps the cartel (its upkeep paid, its points still bought, its cut still
+     taken) and turns to another goal, usually A Friendly Law. Its Ease the Cartel price falls (its goal no longer
+     counts against), and Leave Them Be is no longer doubled for Dominance. The Dominance concept ends "The antitrust law sways it too."

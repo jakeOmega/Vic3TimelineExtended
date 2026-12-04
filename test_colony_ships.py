@@ -355,7 +355,7 @@ class LaunchTest(Texts):
         fleet = _flat(_block(self.ship, "sr_cf_store_fleet"))
         # a colony fleet waiting at Earth goes first, for a player as for the AI
         # (review of the colony ships PR: ReuseRuleTest runs it)
-        self.assertTrue(fleet.startswith("sr_fl_cf_find_reuse = { LOC = $LOC$ }"))
+        self.assertTrue(fleet.startswith("sr_fl_cf_find_reuse = { LOC = $LOC$ CODE = $CODE$ }"))
         self.assertNotIn("is_ai", fleet)
         self.assertLess(fleet.index("sr_fl_cf_find_reuse"), fleet.index("sr_fl_find_empty = yes"))
         self.assertIn("sr_fl_cf_launch_by_local = { LOC = $LOC$ CODE = $CODE$ }", fleet)
@@ -401,14 +401,20 @@ class LaunchTest(Texts):
             with self.subTest(site=site.key):
                 self.assertEqual("NOT = { sr_earth_hostile_present = yes }" in eligible, site not in gss.LUNAR)
 
-    def test_reuse_refunds_the_goal(self):
+    def test_reuse_refunds_the_ship_s_own_goal(self):
+        """Review of Stage 3, finding 3: the ship's own stage goal back (the
+        world's until then), the ship relabelled to the world's stage, and only
+        a lone ship (or an AI's stack) reused."""
         reuse = _flat(_block(self.ship, "sr_fl_cf_reuse"))
-        self.assertIn("change_variable = { name = sr_progress_solar_colonization add = local_var:sr_cf_new_goal }", reuse)
+        self.assertIn("change_variable = { name = sr_progress_solar_colonization add = sr_fl_$N$_cf_ship_goal }", reuse)
+        self.assertIn("set_variable = { name = sr_fl_$N$_colony_stage value = local_var:sr_cf_new_stage }", reuse)
+        self.assertLess(reuse.index("sr_fl_$N$_cf_ship_goal"), reuse.index("name = sr_fl_$N$_colony_stage"))
         find = _flat(_block(self.fl_effects, "sr_fl_cf_find_reuse"))
         for n in range(1, gsf.SLOTS + 1):
             with self.subTest(slot=n):
                 self.assertIn(f"sr_fl_{n}_cf_idle_at_earth = yes", find)
                 self.assertIn(f"sr_fl_{n}_colony_stage_value >= local_var:sr_cf_new_stage", find)
+                self.assertIn(f"OR = {{ sr_fl_{n}_colony_value = 1 is_ai = yes }}", find)
 
 
 class ReachTest(Texts):
@@ -499,8 +505,9 @@ class LandingTest(Texts):
         """Review of the colony ships PR: a fleet with no site founds too
         (LandRuleTest runs it)."""
         land = _flat(_block(self.ship, "sr_fl_cf_land_at"))
-        self.assertIn("while = { limit = { sr_fl_$N$_carries_colony = yes sr_fl_$N$_can_found = yes } "
-                      "sr_fl_cf_found_here_at = { N = $N$ } }", land)
+        # the loop asks again before each ship (review of Stage 3, finding 3)
+        self.assertIn("while = { limit = { sr_fl_$N$_carries_colony = yes sr_fl_$N$_can_found = yes "
+                      "sr_fl_cf_founds_itself = { N = $N$ } } sr_fl_cf_found_here_at = { N = $N$ } }", land)
         self.assertIn("limit = { sr_fl_$N$_cf_programme = yes NOT = { sr_fl_$N$_enemy_here = yes } } "
                       "sr_fl_cf_note_waiting = { N = $N$ } remove_variable = sr_fl_$N$_colony_site", land)
         for n in range(1, gsf.SLOTS + 1):
@@ -707,10 +714,12 @@ class FoundRuleTest(unittest.TestCase):
         self.assertNotIn("sr_fl_1_colony_site", w.vars)
         self.assertEqual(w.called("sr_cf_note_diverted"), [])
 
-    def test_another_world_is_a_diversion_and_keeps_the_errand(self):
+    def test_another_world_is_a_diversion_and_ends_the_errand(self):
+        """Review of Stage 3: founding any world ends a programme fleet's errand
+        (until then a diversion kept the site, and a waiting notice followed)."""
         w = self._found(_fleet(1, "mars", colony=2, stage=1, site="olympus_mons"), "valles_marineris")
         self.assertEqual(len(w.called("sr_cf_note_diverted")), 1)
-        self.assertEqual(w.vars["sr_fl_1_colony_site"], SITE["olympus_mons"].index)
+        self.assertNotIn("sr_fl_1_colony_site", w.vars)
 
     def test_the_last_ship_clears_a_lone_fleet_and_leaves_an_escort(self):
         w = self._found(_fleet(1, "mars", colony=1, stage=1), "valles_marineris")
@@ -781,8 +790,8 @@ class ReuseRuleTest(unittest.TestCase):
 
     STUB = "sr_fl_cf_reuse|sr_fl_cf_launch|sr_fl_find_empty"
 
-    def _store(self, vars, ai, depart=True):
-        table = {"is_ai": ai, "sr_fl_4_may_depart_mars": depart}
+    def _store(self, vars, ai, depart=True, **extra):
+        table = {"is_ai": ai, "sr_fl_4_may_depart_mars": depart, "is_at_war": False, **extra}
         w = World(vars, over=_readings(table), stub=self.STUB, lvars={"sr_cf_new_stage": 1})
         return w.run("sr_cf_store_fleet", LOC="mars", CODE=LOC_CODE["mars"])
 
@@ -797,18 +806,48 @@ class ReuseRuleTest(unittest.TestCase):
         for why, vars, depart in (("stage too low", _fleet(4, "earth", colony=1, stage=0), True),
                                   ("the leg is beyond it", _fleet(4, "earth", colony=1, stage=2), False),
                                   ("it has a site", _fleet(4, "earth", colony=1, stage=2, site="ceres"), True),
+                                  ("a player's stack of two", _fleet(4, "earth", colony=2, stage=2), True),
                                   ("it is away", _fleet(4, "mars", colony=1, stage=2), True)):
             with self.subTest(why=why):
                 w = self._store(vars, False, depart)
                 self.assertEqual(w.called("sr_fl_cf_reuse"), [])
                 self.assertEqual(w.called("sr_fl_find_empty"), [{}])
 
-    def test_reuse_pays_back_the_new_ship(self):
-        w = World({**_fleet(4, "earth", colony=1, stage=2), "sr_progress_solar_colonization": 10},
-                  lvars={"sr_cf_new_goal": 50}, stub="sr_fl_cf_send",
+    def test_not_one_an_enemy_bound_there_outpaces(self):
+        """Stage 3: an Automatic launch sends no reused fleet that an enemy fleet
+        at the location or bound there would catch at the fleet's own drive
+        (sr_fl_cf_outpaced): the new ship would fly at ours, the reused one at its own."""
+        for war, bound, reused in ((False, True, True), (True, False, True), (True, True, False)):
+            with self.subTest(war=war, bound=bound):
+                w = self._store(_fleet(4, "earth", colony=1, stage=2), False, is_at_war=war,
+                                sr_cf_enemy_pace_bound=bound, sr_fl_4_drive_value=0)
+                self.assertEqual(bool(w.called("sr_fl_cf_reuse")), reused)
+        body = _flat(_block(_strip(_raw(ROOT / "common/scripted_triggers/sr_fleet_triggers.txt")), "sr_fl_cf_outpaced"))
+        for pace in range(4):
+            self.assertIn(f"sr_cf_enemy_pace_bound = {{ CODE = $CODE$ PACE = {pace} }}", body)
+        self.assertIn("sr_fl_$N$_drive_value >= 3", body)
+
+    def test_an_ai_s_stack_may_go(self):
+        """An AI that inherits a player's stack has no other orders for it, so
+        its next launch sends it; the ships left found there (LandRuleTest)."""
+        w = self._store(_fleet(4, "earth", colony=2, stage=2), True)
+        self.assertEqual(len(w.called("sr_fl_cf_reuse")), 1)
+
+    def test_reuse_pays_back_the_ship_s_own_goal_and_takes_the_world_s_stage(self):
+        """Review of Stage 3, finding 3: the ship's own stage goal comes back
+        (until then the world's), and the ship is the world's stage from then
+        on, so the total paid is the world's cost and Found's refund reads it.
+        A stage-2 ship (525) reused for a stage-1 world (450, no premium):
+        525 paid to build it, 450 spent by the launch, 525 back."""
+        goal = gss.STAGE_GOALS
+        w = World({**_fleet(4, "earth", colony=1, stage=2), "sr_progress_solar_colonization": 1000 - goal[1]},
+                  lvars={"sr_cf_new_goal": goal[1], "sr_cf_new_stage": 1}, stub="sr_fl_cf_send",
                   on_call={"sr_fl_cf_send": lambda world, args: world.vars.update({"sr_fl_4_arrive": 40})})
         w.run("sr_fl_cf_reuse", N=4, LOC="mars", CODE=LOC_CODE["mars"])
-        self.assertEqual(w.vars["sr_progress_solar_colonization"], 60)
+        self.assertEqual(w.vars["sr_progress_solar_colonization"], 1000 - goal[1] + goal[2])
+        self.assertEqual(goal[2] + (goal[1] - goal[2]), goal[1])
+        self.assertEqual(w.vars["sr_fl_4_colony_stage"], 1)
+        self.assertEqual(w.num("sr_fl_4_cf_ship_goal"), goal[1])
         self.assertEqual(w.lvars["sr_cf_new_arrive"], 10)
 
 
@@ -819,7 +858,8 @@ class SlotRuleTest(unittest.TestCase):
     with no fleet to fill."""
 
     def _slot_for(self, vars, free=False, depart=True):
-        table = {"sr_colonies_full_enabled": True, "sr_fl_has_free_slot": free, "sr_fl_3_may_depart_mars": depart}
+        table = {"sr_colonies_full_enabled": True, "sr_fl_has_free_slot": free, "sr_fl_3_may_depart_mars": depart,
+                 "is_at_war": False, "is_ai": False}
         return World(vars, over=_readings(table)).call_trigger("sr_cf_slot_for_mars_1")
 
     def test_a_free_slot_or_a_fleet_that_serves(self):
@@ -829,9 +869,11 @@ class SlotRuleTest(unittest.TestCase):
         self.assertFalse(self._slot_for(_fleet(3, "earth", colony=1, stage=0)))
         self.assertFalse(self._slot_for(_fleet(3, "earth", colony=1, stage=1), depart=False))
         self.assertFalse(self._slot_for(_fleet(3, "earth", colony=1, stage=1, site="ceres")))
+        self.assertFalse(self._slot_for(_fleet(3, "earth", colony=2, stage=1)), "a player's stack waits for orders")
         w = World(_fleet(3, "earth", colony=1, stage=1),
                   over=_readings({"sr_colonies_full_enabled": True, "sr_fl_has_free_slot": False,
-                                  "sr_fl_3_may_depart_mars": True, "sr_fl_3_strength": 2}))
+                                  "sr_fl_3_may_depart_mars": True, "sr_fl_3_strength": 2, "is_at_war": False,
+                                  "is_ai": False}))
         self.assertFalse(w.call_trigger("sr_cf_slot_for_mars_1"), "an escorted fleet is no reuse")
 
     def test_simple_reads_its_six_slots(self):
@@ -842,15 +884,17 @@ class SlotRuleTest(unittest.TestCase):
 
 
 class LandRuleTest(unittest.TestCase):
-    """Finding B2: a colony fleet at a location founds every world there its
-    ships may found, one a ship, with or without a site of its own; it waits
-    while an enemy fleet is there; a programme fleet with nothing there to found
-    loses its site and is told of once."""
+    """Stage 3's arrival rule (Finding B2 before it): a programme fleet at its
+    location founds its own world, then every other world there its ships may
+    found, one a ship; an AI's fleet with no site founds what it may there; a
+    player's fleet with no site founds nothing by itself (Found is the
+    player's); any waits while an enemy fleet is there; a programme fleet with
+    nothing there to found loses its site and is told of once."""
 
     def _world(self, vars, free, player=True, enemy=False):
         free = set(free)
         on_call = {f"sr_site_found_{k}": (lambda world, args, k=k: free.discard(k)) for k in SITE}
-        over = _readings({"is_player": player, "sr_fl_1_enemy_here": enemy},
+        over = _readings({"is_player": player, "is_ai": not player, "sr_fl_1_enemy_here": enemy},
                          sr_cf_targetable_=lambda name: name[len("sr_cf_targetable_"):] in free)
         return World(vars, over=over, on_call=on_call,
                      stub=r"sr_cf_after_found|sr_fl_clear_at|sr_cf_note_diverted"), free
@@ -858,8 +902,20 @@ class LandRuleTest(unittest.TestCase):
     def _founded(self, w):
         return [k[len("sr_site_found_"):] for k, _a in w.calls if k.startswith("sr_site_found_")]
 
-    def test_a_fleet_with_no_site_founds_what_is_free(self):
-        w, free = self._world(_fleet(1, "mars", colony=2, stage=1), {"olympus_mons"})
+    def test_a_player_s_fleet_with_no_site_waits_for_found(self):
+        for vars, free in ((_fleet(1, "mars", colony=2, stage=1), {"olympus_mons"}),
+                           (_fleet(1, "earth", colony=1, stage=1), {"shackleton"})):
+            w, left = self._world(vars, free)
+            for _tick in range(3):
+                w.run("sr_fl_cf_land_at", N=1)
+            with self.subTest(loc=vars["sr_fl_1_loc"]):
+                self.assertEqual(self._founded(w), [])
+                self.assertEqual(left, free)
+                self.assertEqual(w.vars["sr_fl_1_colony"], vars["sr_fl_1_colony"])
+                self.assertEqual(w.events, [])
+
+    def test_an_ai_fleet_with_no_site_founds_what_is_free(self):
+        w, free = self._world(_fleet(1, "mars", colony=2, stage=1), {"olympus_mons"}, player=False)
         w.run("sr_fl_cf_land_at", N=1)
         self.assertEqual(self._founded(w), ["olympus_mons"])
         self.assertEqual(w.vars["sr_fl_1_colony"], 1)
@@ -872,23 +928,47 @@ class LandRuleTest(unittest.TestCase):
         self.assertEqual(self._founded(w), ["hellas_planitia"])
         self.assertEqual(w.called("sr_fl_clear_at"), [{"N": "1"}])
 
-    def test_its_own_world_first_then_the_others(self):
-        w, _ = self._world(_fleet(1, "mars", colony=3, stage=1, site="utopia_planitia"),
-                           {"valles_marineris", "utopia_planitia"})
+    def test_its_own_world_first_then_the_others_for_the_ai_alone(self):
+        """Review of Stage 3, finding 3: the loop asks again before each ship
+        whether the fleet founds by itself. The first founding ends a programme
+        fleet's errand, so a player's ships left aboard wait for Found; an AI's
+        found on. (Stage 3 as first built founded them all for a player too; a
+        programme fleet of a player's now carries one ship, so this is the
+        defensive case.)"""
+        for player, want, left in ((True, ["utopia_planitia"], 2), (False, ["utopia_planitia", "valles_marineris"], 1)):
+            w, _ = self._world(_fleet(1, "mars", colony=3, stage=1, site="utopia_planitia"),
+                               {"valles_marineris", "utopia_planitia"}, player=player)
+            w.run("sr_fl_cf_land_at", N=1)
+            with self.subTest(player=player):
+                self.assertEqual(self._founded(w), want)
+                self.assertEqual(w.vars["sr_fl_1_colony"], left)
+                self.assertNotIn("sr_fl_1_colony_site", w.vars)
+                self.assertEqual(w.called("sr_cf_note_diverted"), [])
+                self.assertEqual(w.events.count(("event", "space_race_events.92")), 0)
+
+    def test_a_diversion_sends_one_notice_and_ends_the_errand(self):
+        """Review of Stage 3, finding 3: a programme fleet whose world was taken
+        founds another there and is told of that once; the ships left aboard
+        send no waiting notice in the same pass (both .92s showed its text)."""
+        w, _ = self._world(_fleet(1, "mars", colony=2, stage=1, site="utopia_planitia"), {"valles_marineris"})
+        del w.stub
+        w.stub = re.compile(r"sr_cf_after_found|sr_fl_clear_at")
+        w.on_call["sr_site_found_valles_marineris"] = lambda world, args: None
         w.run("sr_fl_cf_land_at", N=1)
-        self.assertEqual(self._founded(w), ["utopia_planitia", "valles_marineris"])
-        self.assertEqual(w.vars["sr_fl_1_colony"], 1)
+        self.assertEqual(self._founded(w), ["valles_marineris"])
+        self.assertEqual(w.events.count(("event", "space_race_events.92")), 1)
+        self.assertIn("sr_cf_notice_founded", w.vars)
+        self.assertNotIn("sr_cf_notice_waiting", w.vars)
         self.assertNotIn("sr_fl_1_colony_site", w.vars)
-        self.assertEqual(w.called("sr_cf_note_diverted"), [])
 
     def test_only_worlds_of_its_stage_or_lower(self):
-        w, _ = self._world(_fleet(1, "inner", colony=1, stage=2), {"mercury"})
+        w, _ = self._world(_fleet(1, "inner", colony=1, stage=2), {"mercury"}, player=False)
         w.run("sr_fl_cf_land_at", N=1)
         self.assertEqual(self._founded(w), [])
         self.assertEqual(w.events, [])
 
-    def test_at_earth_a_free_moon_site_is_founded(self):
-        w, _ = self._world(_fleet(1, "earth", colony=1, stage=1), {"shackleton"})
+    def test_at_earth_a_free_moon_site_is_founded_by_the_ai(self):
+        w, _ = self._world(_fleet(1, "earth", colony=1, stage=1), {"shackleton"}, player=False)
         w.run("sr_fl_cf_land_at", N=1)
         self.assertEqual(self._founded(w), ["shackleton"])
 
@@ -913,6 +993,55 @@ class LandRuleTest(unittest.TestCase):
                     self.assertEqual(w.vars["sr_cf_notice_target"], SITE["valles_marineris"].index)
 
 
+class GoTakesInHandRuleTest(unittest.TestCase):
+    """Review of Stage 3, finding 1: the player's Go ends a programme fleet's
+    errand (sr_fl_cf_drop_errand), so a fleet sent elsewhere founds nowhere by
+    itself, is in no inbound record and waits for Found. The programme's own
+    launch and the AI's orders dispatch without it."""
+
+    MARKS = ("colony_site", "cf_wait", "cf_held", "cf_prey")
+
+    def test_a_programme_fleet_sent_home_waits_for_found_at_earth(self):
+        vars = {**_fleet(1, "jupiter", colony=1, stage=2, site="ganymede", cf_wait=3, cf_held=3, cf_prey=3),
+                "sr_fl_dest_pick_1": LOC_CODE["earth"]}
+        w = World(vars, over=_readings({"sr_fl_1_may_depart_earth": True}), stub="sr_fl_dispatch")
+        w.run("sr_fl_go_at", N=1)
+        self.assertEqual(w.called("sr_fl_dispatch"), [{"N": "1", "LOC": "earth", "CODE": str(LOC_CODE["earth"])}])
+        for k in self.MARKS:
+            self.assertNotIn(f"sr_fl_1_{k}", w.vars)
+        # it lands at Earth with a Moon world free: no founding by itself, no notice
+        w.vars["sr_fl_1_loc"] = LOC_CODE["earth"]
+        free = {"shackleton"}
+        land = World(w.vars, over=_readings({"is_player": True, "is_ai": False},
+                                            sr_cf_targetable_=lambda name: name[len("sr_cf_targetable_"):] in free),
+                     stub=r"sr_site_found_\w+|sr_cf_after_found|sr_fl_clear_at|sr_cf_note_diverted")
+        land.run("sr_fl_cf_land_at", N=1)
+        self.assertEqual([k for k, _a in land.calls if k.startswith("sr_site_found_")], [])
+        self.assertEqual((land.events, land.vars["sr_fl_1_colony"]), ([], 1))
+        # nor is it in Ganymede's inbound record while it flies
+        flying = World({**_fleet(1, colony=1, stage=2), "sr_fl_1_dest": 1, "sr_fl_1_arrive": 40},
+                       stub="sr_cf_note_inbound_by_index")
+        flying.run("sr_fl_cf_note_at", N=1)
+        self.assertEqual(flying.called("sr_cf_note_inbound_by_index"), [])
+
+    def test_go_refused_or_a_warfleet_changes_nothing_else(self):
+        vars = {**_fleet(1, "jupiter", colony=1, stage=2, site="ganymede"), "sr_fl_dest_pick_1": LOC_CODE["earth"]}
+        w = World(vars, over=_readings({"sr_fl_1_may_depart_earth": False}), stub="sr_fl_dispatch")
+        w.run("sr_fl_go_at", N=1)
+        self.assertEqual((w.called("sr_fl_dispatch"), w.vars["sr_fl_1_colony_site"]), ([], SITE["ganymede"].index))
+
+    def test_only_the_player_s_go_drops_it(self):
+        text = _strip(_raw(ROOT / "common/scripted_effects/sr_fleets_generated.txt"))
+        go = _flat(_block(text, "sr_fl_go_at"))
+        self.assertEqual(go.count("sr_fl_cf_drop_errand = { N = $N$ }"), len(gsf.LOCATIONS))
+        for name in ("sr_fl_dispatch", "sr_fl_cf_send", "sr_fl_ai_cf_orders_at"):
+            effects = _strip(_raw(SHIP_EFFECTS)) + _strip(_raw(ROOT / "common/scripted_effects/sr_fleet_effects.txt"))
+            with self.subTest(effect=name):
+                self.assertNotIn("sr_fl_cf_drop_errand", _flat(_block(effects, name)))
+        sgui = _flat(_block(_strip(_raw(SGUIS)), "sr_fleet_go_sgui"))
+        self.assertIn("if = { limit = { sr_fl_op_check = { TEST = cf_programme } } custom_tooltip = sr_fl_go_programme_tt }", sgui)
+
+
 class WaitCheckRuleTest(unittest.TestCase):
     """Finding G: the self-check's wait mark is each slot's own, so one slot's
     founding doesn't clear another's."""
@@ -921,7 +1050,8 @@ class WaitCheckRuleTest(unittest.TestCase):
         month = {"te_history_month_index": 10}
         table = {"sr_fl_1_can_found": True, "sr_fl_2_can_found": True}
         over = _readings(table, te_history_month_index=lambda _n: month["te_history_month_index"])
-        w = World({**_fleet(1, "mars", colony=1, stage=1), **_fleet(2, "mars", colony=1, stage=1)}, over=over)
+        w = World({**_fleet(1, "mars", colony=1, stage=1, site="olympus_mons"),
+                   **_fleet(2, "mars", colony=1, stage=1, site="ceres")}, over=over)
         w.run("sr_cf_ship_wait_check", N=1)
         self.assertEqual(w.vars["sr_fl_1_cf_wait"], 10)
         # slot 2 founds: slot 1's mark stays
@@ -931,6 +1061,17 @@ class WaitCheckRuleTest(unittest.TestCase):
         month["te_history_month_index"] = 12
         w.run("sr_cf_ship_wait_check", N=1)
         self.assertTrue(any(kind == "log" and "BROKEN colony_ship_found" in text for kind, text in w.events))
+        self.assertIn("sr_cf_ship_found2_broken_logged", w.gvars)
+
+    def test_a_player_s_fleet_with_no_site_is_never_marked(self):
+        """Stage 3: such a fleet waits for its player's Found, so sitting where it
+        may found is no fault of the landing pass; the AI's still is."""
+        for ai, marked in ((False, False), (True, True)):
+            w = World(_fleet(1, "mars", colony=1, stage=1),
+                      over=_readings({"sr_fl_1_can_found": True, "te_history_month_index": 10, "is_ai": ai}))
+            w.run("sr_cf_ship_wait_check", N=1)
+            with self.subTest(ai=ai):
+                self.assertEqual("sr_fl_1_cf_wait" in w.vars, marked)
 
     def test_a_fleet_that_can_t_found_loses_its_mark(self):
         w = World({**_fleet(1, "mars", colony=1, stage=1), "sr_fl_1_cf_wait": 3},
@@ -1043,12 +1184,28 @@ class HoldRuleTest(unittest.TestCase):
         # the Moon: no fleet goes, so no hold (decision D2)
         self.assertEqual(self._hold("shackleton", **{**war, "sr_loc_ai_enemy_fleets_earth": 3}), 0)
 
+    def test_by_hand_names_its_own_two_holds(self):
+        """Stage 3: By Hand holds while Earth is hostile to a colony fleet (an
+        enemy fleet, or an enemy's Orbital Battlestation alone: 6) and with no
+        slot and no colony fleet of the ship's stage waiting at Earth (7); the
+        reach and war holds of Automatic don't apply."""
+        hand = {"sr_cf_earth_hostile": False, "sr_cf_hand_stage": 1, "sr_cf_hand_has_room": True}
+        w = lambda **x: World({"sr_cf_by_hand": 1}, over=_readings({"sr_colonies_full_enabled": True,  # noqa: E731
+                                                                     "sr_solar_colonization_running": True, **hand, **x}))
+        self.assertEqual(w().num("sr_cf_hold_value"), 0)
+        self.assertEqual(w(sr_cf_earth_hostile=True).num("sr_cf_hold_value"), 6)
+        self.assertEqual(w(sr_cf_hand_has_room=False).num("sr_cf_hold_value"), 7)
+        self.assertEqual(w(sr_cf_hand_has_room=False, sr_cf_hand_stage=-1).num("sr_cf_hold_value"), 0)
+        # the battlestation alone holds By Hand (sr_cf_earth_hostile, not sr_earth_hostile_present)
+        earth = _block(_strip(_raw(ROOT / "common/script_values/space_race_values.txt")), "sr_cf_hold_value")
+        self.assertIn("limit = { sr_cf_earth_hostile = yes }\n\t\t\tvalue = 6", earth)
+
     def test_the_line_names_each_hold(self):
         custom = _flat(_block(_strip(_raw(ROOT / "common/customizable_localization/sr_site_custom_loc.txt")),
                               "sr_cf_hold_why"))
         self.assertEqual(re.findall(r"sr_cf_hold_value = (\d) \} localization_key = (\w+)", custom),
                          [("1", "sr_cf_hold_enemy"), ("2", "sr_cf_hold_slots"), ("3", "sr_cf_hold_never"),
-                          ("5", "sr_cf_hold_war")])
+                          ("5", "sr_cf_hold_war"), ("6", "sr_cf_hold_hand_earth"), ("7", "sr_cf_hold_hand_slots")])
         self.assertTrue(custom.endswith("text = { localization_key = sr_cf_hold_month }"))
 
 
@@ -1135,6 +1292,52 @@ class AiEnemyWaitRuleTest(unittest.TestCase):
     def test_the_wait_is_six_months(self):
         values = _raw(ROOT / "common/script_values/sr_fleet_values.txt")
         self.assertRegex(values, r"(?m)^sr_cf_ai_enemy_wait_months = \{ value = 6 \}")
+
+
+class AiEscortRuleTest(unittest.TestCase):
+    """Review of Stage 3, finding 5: an AI that inherits a player's escort
+    carrying colony ships founds here with them if it can; otherwise the colony
+    ships go and the fleet is a warfleet again, so its warships take the AI's
+    orders (sr_fl_<n>_ai_military). Its strength is kept."""
+
+    def _run(self, free, enemy=False, loc="mars", site=None):
+        free = set(free)
+
+        def over(name):
+            if name == "sr_fl_1_can_found":
+                return bool(free) and not enemy
+            if name in ("is_ai", "sr_fl_1_has_site_here"):
+                return True
+            if name == "sr_fl_1_strength":
+                return 3
+            if name == "sr_fl_1_enemy_here":
+                return enemy
+            return None
+
+        def found(world, args):
+            free.pop()
+            world.run("sr_fl_cf_found_site", N=1, KEY="valles_marineris", INDEX=SITE["valles_marineris"].index)
+        vars = _fleet(1, loc, colony=2, stage=1, site=site, cf_held=3)
+        w = World(vars, over=over, on_call={"sr_fl_cf_found_here_at": found},
+                  stub=r"sr_site_found_\w+|sr_cf_after_found|sr_cf_note_diverted|sr_fl_clear_at|sr_fl_dispatch")
+        return w.run("sr_fl_ai_cf_orders_at", N=1)
+
+    def test_nothing_to_found_it_drops_its_colony_ships(self):
+        for why, kw in (("no world here", dict(free=())), ("an enemy here", dict(free=("x",), enemy=True)),
+                        ("a programme site", dict(free=(), site="valles_marineris"))):
+            with self.subTest(why=why):
+                w = self._run(**kw)
+                for gone in ("colony", "colony_stage", "colony_site", "cf_held"):
+                    self.assertNotIn(f"sr_fl_1_{gone}", w.vars)
+                self.assertEqual(w.vars["sr_fl_1_loc"], LOC_CODE["mars"])
+                self.assertEqual((w.called("sr_fl_clear_at"), w.called("sr_fl_dispatch")), ([], []))
+
+    def test_a_world_here_it_founds_then_drops_the_rest(self):
+        w = self._run(free=("x",))
+        self.assertEqual(len(w.called("sr_fl_cf_found_here_at")), 1)
+        self.assertEqual(len(w.called("sr_site_found_valles_marineris")), 1)
+        self.assertNotIn("sr_fl_1_colony", w.vars)
+        self.assertEqual(w.called("sr_fl_clear_at"), [])
 
 
 class SendClearsMarksRuleTest(unittest.TestCase):
@@ -1272,6 +1475,341 @@ class CaughtTextTest(Texts):
         self.assertIn("trigger_event = { id = space_race_events.92 days = 1 }", caught)
         self.assertIn("sr_fl_clear_at = { N = $N$ }", caught)
         self.assertIn("sr_cf_caught_check = { N = $N$ }", _flat(_block(self.ship, "sr_fl_cf_month_at")))
+
+
+
+# ---- Stage 3: By Hand and Found (colony ships design §§ 3.1, 3.4, 6) -------------------
+
+SGUIS = ROOT / "common/scripted_guis/sr_fleet_sguis.txt"
+
+
+def _refusals(w, sgui):
+    """The scripted GUI's is_valid, as the engine lists it: each custom_tooltip
+    that fails, by its text; a hidden_trigger that fails refuses with no line."""
+    body = _parse(_block(_block(_strip(_raw(SGUIS)), sgui).replace("\n\t", "\n"), "is_valid"))
+    out = []
+    for key, _op, v in body:
+        if key == "custom_tooltip":
+            if not w.holds([c for c in v if c[0] != "text"]):
+                out.append(dict((k, x) for k, _o, x in v if k == "text")["text"])
+        elif not w.cond(key, _op, v):
+            out.append(f"<{key}>")
+    return out
+
+
+class ByHandRuleTest(unittest.TestCase):
+    """§ 3.1: under By Hand a colony ship goes up at Earth once progress covers
+    the goal of its stage (our target's, else the lowest stage we may target),
+    one a month, into our colony fleet of that stage waiting at Earth, else a
+    new fleet; it holds while Earth is hostile to a colony fleet (an enemy
+    fleet, or an enemy's Orbital Battlestation alone), with no room, or with
+    nothing to target, and keeps the progress staged meanwhile."""
+
+    STUB = "sr_fl_strip_military_at|sr_launch_note_held"
+
+    def _world(self, progress, vars=None, stage=1, hostile=False, free=True, **over):
+        table = {"sr_cf_hand_stage": stage, "sr_cf_earth_hostile": hostile, "sr_earth_hostile_present": False,
+                 "sr_fl_has_free_slot": free, "sr_drive_level": 0, **{f"sr_fl_{n}_dv_capacity": 10 for n in range(1, 10)},
+                 **over}
+        created = {"sr_fl_create": lambda w, a: w.vars.update({f"sr_fl_{a['N']}_loc": int(a["CODE"])})}
+        return World({"sr_cf_by_hand": 1, "sr_progress_solar_colonization": progress, **(vars or {})},
+                     over=_readings(table), stub=self.STUB, on_call=created)
+
+    def test_a_ship_at_the_goal_of_its_stage_stacking_at_earth(self):
+        goal = gss.STAGE_GOALS
+        w = self._world(goal[1] + 10)
+        w.run("sr_cf_build_by_hand")
+        self.assertEqual(w.vars["sr_progress_solar_colonization"], 10)
+        self.assertEqual((w.vars["sr_fl_1_loc"], w.vars["sr_fl_1_colony"], w.vars["sr_fl_1_colony_stage"]),
+                         (LOC_CODE["earth"], 1, 1))
+        self.assertEqual(w.vars["sr_fl_1_dv"], 10)
+        self.assertNotIn("sr_fl_1_colony_site", w.vars)
+        # the next month's ship of that stage joins it, with every slot taken
+        w.vars["sr_progress_solar_colonization"] = goal[1]
+        w.over = _readings({"sr_cf_hand_stage": 1, "sr_cf_earth_hostile": False, "sr_fl_has_free_slot": False,
+                            "sr_drive_level": 0})
+        w.run("sr_cf_build_by_hand")
+        self.assertEqual((w.vars["sr_fl_1_colony"], w.vars["sr_progress_solar_colonization"]), (2, 0))
+        self.assertNotIn("sr_fl_2_loc", w.vars)
+        # a ship of another stage goes up in a fleet of its own
+        w.vars["sr_progress_solar_colonization"] = goal[2]
+        w.over = _readings({"sr_cf_hand_stage": 2, "sr_cf_earth_hostile": False, "sr_fl_has_free_slot": True,
+                            "sr_fl_2_dv_capacity": 10, "sr_drive_level": 0})
+        w.run("sr_cf_build_by_hand")
+        self.assertEqual((w.vars["sr_fl_2_colony"], w.vars["sr_fl_2_colony_stage"]), (1, 2))
+        self.assertEqual(w.vars["sr_fl_1_colony"], 2)
+
+    def test_each_stage_s_price_is_its_goal(self):
+        for stage, goal in gss.STAGE_GOALS.items():
+            with self.subTest(stage=stage):
+                self.assertEqual(self._world(0, stage=stage).num("sr_cf_hand_goal"), goal)
+                w = self._world(goal - 1, stage=stage)
+                w.run("sr_cf_build_by_hand")
+                self.assertEqual(w.vars["sr_progress_solar_colonization"], goal - 1)
+                self.assertEqual(w.called("sr_launch_note_held"), [{}])
+
+    def test_the_holds_keep_progress(self):
+        for why, over in (("an enemy fleet or battlestation at Earth", dict(hostile=True)),
+                          ("no slot and no stack", dict(free=False)),
+                          ("nothing to target", dict(stage=-1))):
+            with self.subTest(why=why):
+                w = self._world(5000, **over)
+                w.run("sr_cf_build_by_hand")
+                self.assertEqual(w.vars["sr_progress_solar_colonization"], 5000)
+                self.assertNotIn("sr_fl_1_loc", w.vars)
+                self.assertEqual(w.called("sr_launch_note_held"), [{}])
+        # the battlestation alone (sr_cf_earth_hostile, which sr_earth_hostile_present misses)
+        self.assertIn("NOT = { sr_cf_earth_hostile = yes }", _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_cf_build_by_hand")))
+        # a stack with its stage's ships leaves room with every slot taken; one with a site does not
+        w = self._world(5000, _fleet(4, "earth", colony=1, stage=1, site="ceres"), free=False)
+        self.assertFalse(w.call_trigger("sr_cf_hand_has_room"))
+        w = self._world(5000, _fleet(4, "earth", colony=1, stage=1), free=False)
+        self.assertTrue(w.call_trigger("sr_cf_hand_has_room"))
+        w = self._world(5000, _fleet(4, "earth", colony=1, stage=0), free=False)
+        self.assertFalse(w.call_trigger("sr_cf_hand_has_room"))
+
+    def test_a_stack_takes_ships_only_at_earth_on_our_drive_now(self):
+        """Review of Stage 3, findings 2 and 6 C: a new ship joins its stage's fleet
+        only while that fleet waits at Earth and flies our drive now. A fleet of
+        colony ships alone never refits, so a ship on a newer drive starts a fleet
+        of its own; one at Jupiter is no stack. The room the hold line reads is
+        the same test."""
+        goal = gss.STAGE_GOALS[1]
+        for why, fleet, level in (("an older drive", _fleet(4, "earth", colony=1, stage=1, drive=0), 1),
+                                  ("away from Earth", _fleet(4, "jupiter", colony=1, stage=1, drive=0), 0)):
+            with self.subTest(why=why):
+                w = self._world(goal, fleet, free=False, sr_drive_level=level)
+                self.assertFalse(w.call_trigger("sr_cf_hand_has_room"))
+                w.run("sr_cf_build_by_hand")
+                self.assertEqual((w.vars["sr_fl_4_colony"], w.vars["sr_progress_solar_colonization"]), (1, goal))
+                w = self._world(goal, fleet, free=True, sr_drive_level=level)
+                w.run("sr_cf_build_by_hand")
+                self.assertEqual((w.vars["sr_fl_4_colony"], w.vars["sr_fl_1_colony"]), (1, 1))
+        w = self._world(goal, _fleet(4, "earth", colony=1, stage=1, drive=1), free=False, sr_drive_level=1)
+        w.run("sr_cf_build_by_hand")
+        self.assertEqual(w.vars["sr_fl_4_colony"], 2)
+
+    def test_the_stage_is_the_target_s_or_the_lowest_open(self):
+        ceres, olympus = SITE["ceres"], SITE["olympus_mons"]
+        w = World({"sr_cf_target": ceres.index}, over=_readings({}, sr_cf_targetable_=True))
+        self.assertEqual(w.num("sr_cf_hand_stage"), ceres.stage)
+        w = World({}, over=_readings({}, sr_cf_targetable_=lambda n: n.endswith(("_ceres", "_olympus_mons"))))
+        self.assertEqual(w.num("sr_cf_hand_stage"), min(ceres.stage, olympus.stage))
+        w = World({}, over=_readings({}, sr_cf_targetable_=False))
+        self.assertEqual(w.num("sr_cf_hand_stage"), -1)
+
+    def test_the_month_and_the_ai(self):
+        """The launch month builds by hand under Full alone, after the bar; the AI
+        never uses By Hand and drops it if it inherits it."""
+        stub = "sr_cf_build_by_hand|sr_cf_dispatch_target|sr_launch_note_held|sr_cf_pick_auto"
+        for ai, full, built in ((False, True, True), (False, False, False), (True, True, False)):
+            w = World({"sr_cf_by_hand": 1, "sr_cf_target": 1}, stub=stub,
+                      over=_readings({"is_ai": ai, "sr_colonies_full_enabled": full, "sr_launches_barred": False,
+                                      "sr_cf_target_ready": True}))
+            w.run("sr_cf_launch_month")
+            with self.subTest(ai=ai, full=full):
+                self.assertEqual(bool(w.called("sr_cf_build_by_hand")), built)
+                self.assertEqual("sr_cf_by_hand" in w.vars, not ai)
+                self.assertEqual(bool(w.called("sr_cf_dispatch_target")), not built)
+
+
+class ByHandDisplayRuleTest(unittest.TestCase):
+    """Review of Stage 3, finding 4: what Colony Fleets says under By Hand.
+    (a) A fleet waiting at Earth under By Hand, or a stack of two or more under
+    Automatic, awaits orders; a lone ship under Automatic waits for the next
+    launch; a fleet that won't found by itself never reads that it waits for
+    the enemy to leave. (b) With no target, By Hand's row replaces "chosen at
+    launch". (c) The bar's goal is the next ship's price."""
+
+    CUSTOM = ROOT / "common/customizable_localization/sr_fleets_generated_custom_loc.txt"
+
+    def _when(self, vars, **table):
+        body = _parse(_block(_strip(_raw(self.CUSTOM)), "sr_fl_1_cf_when"))
+        w = World(vars, over=_readings({"is_ai": False, "sr_fl_1_has_site_here": False, **table}))
+        for key, _op, v in body:
+            if key != "text":
+                continue
+            trig = [c for c in v if c[0] == "trigger"]
+            if not trig or w.holds(trig[0][2]):
+                return dict((k, x) for k, _o, x in v if k == "localization_key")["localization_key"]
+
+    def test_a_fleet_s_status(self):
+        at_earth, waiting, enemy = ("je_space_race_widget_cf_fleet_at_earth", "je_space_race_widget_cf_fleet_waiting",
+                                    "je_space_race_widget_cf_fleet_enemy")
+        for why, vars, table, want in (
+                ("By Hand, one ship at Earth", {**_fleet(1, "earth", colony=1, stage=1), "sr_cf_by_hand": 1}, {}, waiting),
+                ("Automatic, a stack at Earth", _fleet(1, "earth", colony=2, stage=1), {}, waiting),
+                ("Automatic, one ship at Earth", _fleet(1, "earth", colony=1, stage=1), {}, at_earth),
+                ("a player's fleet with no site under an enemy", _fleet(1, "mars", colony=1, stage=1),
+                 {"sr_fl_1_has_site_here": True, "sr_fl_1_enemy_here": True}, waiting),
+                ("a programme fleet under an enemy", _fleet(1, "mars", colony=1, stage=1, site="valles_marineris"),
+                 {"sr_fl_1_has_site_here": True, "sr_fl_1_enemy_here": True}, enemy)):
+            with self.subTest(why=why):
+                self.assertEqual(self._when(vars, **table), want)
+
+    def test_the_next_ship_row_under_by_hand(self):
+        gui = _strip(_raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui"))
+        rows = re.findall(r"te_sr_cf_dest_row = \{\s*blockoverride \"dest_row\" \{\s*visible = \"([^\"]+)\"\s*tooltip = \"(\w+)\"", gui)
+        by_tip = dict((tip, vis) for vis, tip in rows)
+        hand0 = "ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)0'"
+        for tip in ("je_space_race_widget_cf_destination_auto", "je_space_race_widget_cf_destination_auto_contested"):
+            self.assertIn(hand0, by_tip[tip])
+        self.assertIn("ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)1'", by_tip["je_space_race_widget_cf_destination_hand"])
+        # By Hand reads 1 under Full alone: under Simple the setting is kept and does nothing
+        for full, want in ((True, 1), (False, 0)):
+            w = World({"sr_cf_by_hand": 1}, over=_readings({"sr_colonies_full_enabled": full}))
+            self.assertEqual(w.num("sr_disp_cf_by_hand"), want)
+
+    def test_the_bar_s_goal_is_the_next_ship_s_price(self):
+        goal = gss.STAGE_GOALS
+        moon = next(s for s in gss.SITES if s.stage == 0)
+        base = {"sr_colonies_full_enabled": True, "sr_colonies_contested_enabled": True}
+        # the landing site as target: Automatic's goal carries the discount, By Hand's ship doesn't
+        vars = {"sr_cf_target": moon.index, f"sr_moon_site_{moon.key}": 1}
+        over = _readings({**base, "sr_landing_site_factor": 0.75}, sr_cf_targetable_=True)
+        self.assertEqual(World(vars, over=over).num("sr_solar_colonization_goal"), goal[0] * 0.75)
+        self.assertEqual(World({**vars, "sr_cf_by_hand": 1}, over=over).num("sr_solar_colonization_goal"), goal[0])
+        # no target: the lowest open stage's goal, not the global stage's
+        over = _readings(base, sr_cf_targetable_=lambda n: n.endswith("_europa"))
+        w = World({"sr_cf_by_hand": 1}, gvars={"sr_colonization_stage": 4}, over=over)
+        self.assertEqual(w.num("sr_solar_colonization_goal"), goal[SITE["europa"].stage])
+        # nothing to target: the global stage's, as before
+        w = World({"sr_cf_by_hand": 1}, gvars={"sr_colonization_stage": 4}, over=_readings(base, sr_cf_targetable_=False))
+        self.assertEqual(w.num("sr_solar_colonization_goal"), goal[4])
+
+
+class FoundByHandRuleTest(unittest.TestCase):
+    """§ 3.4: Found founds the world picked at the fleet's location with one
+    colony ship, if the world is unclaimed, not in ruins, of the ships' stage or
+    an earlier one, open to our programme, and no enemy fleet is there; the bar
+    gets back what the ship was worth (its stage's goal) past the world's own
+    goal, never below 0, and nothing at a programme fleet's own world."""
+
+    def _world(self, vars, pick, enemy=False, open_=True, **over):
+        """The real founding (sr_fl_cf_found_site), with the claim and its
+        trailer stubbed and the slot's clear run as the engine's: the last ship
+        of a fleet below the minimum strength clears every variable of the slot,
+        its stage too (review of Stage 3, finding 6 A: a stub that never cleared
+        the slot let the refund be read after the founding)."""
+        founded = []
+        on_call = {f"sr_site_found_{k}": (lambda w, a, k=k: founded.append(k)) for k in SITE}
+        on_call["sr_fl_clear_at"] = lambda w, a: [w.vars.pop(v) for v in list(w.vars) if v.startswith(f"sr_fl_{a['N']}_")]
+        table = {"scope:op": 1, "scope:pick": SITE[pick].index, "sr_colonies_contested_enabled": True,
+                 "sr_fl_1_enemy_here": enemy, "sr_fl_minimum_strength": 0.05, **over}
+        w = World({"sr_progress_solar_colonization": 0, **vars}, on_call=on_call,
+                  stub=r"sr_cf_after_found|sr_cf_note_diverted", over=_readings(table, sr_cf_targetable_=open_))
+        return w, founded
+
+    def test_worked_cases(self):
+        goal = gss.STAGE_GOALS
+        vm = SITE["valles_marineris"]
+        cases = {
+            "a ship of the world's stage: nothing back": (_fleet(1, "mars", colony=2, stage=vm.stage), {}, ["valles_marineris"], 0),
+            "a later stage's ship: the difference": (_fleet(1, "mars", colony=2, stage=vm.stage + 1), {},
+                                                     ["valles_marineris"], goal[vm.stage + 1] - goal[vm.stage]),
+            # A programme fleet's ship is of its own world's stage (a launch builds it so, a
+            # reuse relabels it), so its own world returns nothing by the one rule; until the
+            # review of Stage 3 a rule of its own returned nothing here for a later stage's ship.
+            "the programme's own world: nothing back": (_fleet(1, "mars", colony=1, stage=vm.stage, site="valles_marineris"),
+                                                        {}, ["valles_marineris"], 0),
+            "a programme fleet's ship of a later stage: the difference, as any": (
+                _fleet(1, "mars", colony=1, stage=vm.stage + 1, site="valles_marineris"), {}, ["valles_marineris"],
+                goal[vm.stage + 1] - goal[vm.stage]),
+            "an earlier stage's ship: refused": (_fleet(1, "mars", colony=1, stage=vm.stage - 1), {}, [], 0),
+            "under an enemy fleet: refused": (_fleet(1, "mars", colony=1, stage=vm.stage), {"enemy": True}, [], 0),
+            "a world not open to us: refused": (_fleet(1, "mars", colony=1, stage=vm.stage), {"open_": False}, [], 0),
+            "elsewhere: refused": (_fleet(1, "asteroids", colony=1, stage=vm.stage + 1), {}, [], 0),
+        }
+        for why, (vars, kw, founded_want, back) in cases.items():
+            with self.subTest(why=why):
+                w, founded = self._world(vars, "valles_marineris", **kw)
+                w.run("sr_fl_by_op", DO="found_pick")
+                self.assertEqual(founded, founded_want)
+                self.assertEqual(w.vars["sr_progress_solar_colonization"], back)
+        # the refund is read before the founding takes the ship: the last ship's founding clears the slot
+        w, _ = self._world(_fleet(1, "mars", colony=1, stage=vm.stage + 1), "valles_marineris")
+        w.run("sr_fl_by_op", DO="found_pick")
+        self.assertNotIn("sr_fl_1_colony_stage", w.vars)
+        self.assertEqual(w.vars["sr_progress_solar_colonization"], goal[vm.stage + 1] - goal[vm.stage])
+        # the landing site's discount comes back too: a Moon ship founding it
+        moon = next(s for s in gss.SITES if s.stage == 0)
+        w, founded = self._world({**_fleet(1, "earth", colony=1, stage=0), f"sr_moon_site_{moon.key}": 1}, moon.key,
+                                 sr_landing_site_factor=0.75)
+        w.run("sr_fl_by_op", DO="found_pick")
+        self.assertEqual(founded, [moon.key])
+        self.assertEqual(w.vars["sr_progress_solar_colonization"], goal[0] * 0.25)
+
+    def test_the_popup_names_each_refusal(self):
+        vm = SITE["valles_marineris"]
+        w, _ = self._world(_fleet(1, "mars", colony=1, stage=vm.stage - 1), "valles_marineris", enemy=True,
+                           open_=False, sr_cf_pick_unclaimed=True, sr_cf_pick_unruined=True)
+        self.assertEqual(_refusals(w, "sr_fleet_found_on_sgui"),
+                         ["sr_fl_req_found_stage_tt", "sr_fl_req_found_open_tt", "sr_fl_req_no_enemy_here_tt"])
+        w, _ = self._world(_fleet(1, "mars", colony=1, stage=vm.stage), "valles_marineris")
+        self.assertEqual(_refusals(w, "sr_fleet_found_on_sgui"), [])
+        # Found on the page: greyed under an enemy fleet, with no world to found, or no ships
+        w, _ = self._world(_fleet(1, "mars", colony=1, stage=vm.stage), "valles_marineris", enemy=True,
+                           sr_fl_1_has_site_here=True)
+        self.assertEqual(_refusals(w, "sr_fleet_found_sgui"), ["sr_fl_req_no_enemy_here_tt"])
+
+    def test_the_popup_shows_what_the_click_pays(self):
+        """Review of Stage 3, finding 3: the popup's Returns figure and the
+        refund read the same two values, with no case of their own."""
+        refund = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_found_refund"))
+        self.assertEqual(refund, "set_local_variable = { name = sr_cf_refund value = { value = sr_fl_$N$_cf_ship_goal "
+                                 "subtract = sr_cf_goal_$KEY$ min = 0 } }")
+        row = "\n".join(gsf._found_row(1, SITE["venus"]))
+        self.assertIn("Max_CFixedPoint( '(CFixedPoint)0', Subtract_CFixedPoint( "
+                      "JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_cf_ship_goal'), "
+                      "JournalEntry.GetCountry.MakeScope.ScriptValue('sr_cf_goal_venus') ) )", row)
+
+    def test_no_refund_on_landing_or_for_the_ai(self):
+        """Found alone refunds: the landing pass (a programme fleet's, an AI's) does not."""
+        land = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_land_at"))
+        self.assertNotIn("sr_fl_cf_found_refund", land)
+        self.assertEqual(len(re.findall(r"sr_fl_cf_found_refund = \{ N =", _strip(_raw(SHIP_EFFECTS)))), 1)
+
+
+class NoticeSplitTest(Texts):
+    """Stage 2's carry-over: the caught notice's variables are its own, apart
+    from the waiting and diverted notices', and the .92 its first caught fleet
+    triggered shows it (sr_cf_notice_caught_due, claimed in immediate), so a
+    caught notice and a waiting or diverted one pending together each show once."""
+
+    CAUGHT = ("sr_cf_notice_caught", "sr_cf_notice_caught_fleets", "sr_cf_notice_caught_target",
+              "sr_cf_notice_loc", "sr_cf_notice_enemy", "sr_cf_notice_caught_due")
+
+    def test_each_notice_clears_its_own(self):
+        clear = _flat(_block(self.cf, "sr_cf_clear_notice"))
+        clear_caught = _flat(_block(self.cf, "sr_cf_clear_notice_caught"))
+        self.assertEqual(set(re.findall(r"remove_variable = (\w+)", clear_caught)), set(self.CAUGHT))
+        self.assertEqual(set(re.findall(r"remove_variable = (\w+)", clear)),
+                         {"sr_cf_notice_target", "sr_cf_notice_founded", "sr_cf_notice_waiting"})
+        for name, text in (("sr_cf_note_diverted", self.cf), ("sr_cf_note_lost", self.cf),
+                           ("sr_fl_cf_note_waiting", self.ship)):
+            with self.subTest(effect=name):
+                self.assertNotRegex(_flat(_block(text, name)), r"remove_variable = sr_cf_notice_(caught|loc|enemy)")
+        caught = _flat(_block(self.ship, "sr_cf_caught_at"))
+        self.assertNotRegex(caught, r"sr_cf_notice_(target|founded|waiting)\b")
+        self.assertIn("set_variable = { name = sr_cf_notice_caught_due value = yes }", caught)
+
+    def test_the_event_shows_the_caught_text_by_its_claim(self):
+        events = _strip(_raw(ROOT / "events/space_race_events.txt"))
+        body = _block(events, "space_race_events.92")
+        top = body.replace("\n\t", "\n")
+        immediate = _flat(_block(top, "immediate"))
+        self.assertIn("remove_variable = sr_cf_notice_caught_due", immediate)
+        self.assertIn("save_scope_value_as = { name = sr_cf_show_caught value = yes }", immediate)
+        rest = top.replace(_block(top, "immediate"), "").replace(_block(top, "trigger"), "")
+        # past its trigger and immediate, the event reads the claim, never the variable
+        self.assertNotRegex(rest, r"has_variable = sr_cf_notice_caught\s")
+        self.assertGreaterEqual(rest.count("exists = scope:sr_cf_show_caught"), 6)
+        after = _flat(_block(top, "after"))
+        self.assertEqual(after, "if = { limit = { exists = scope:sr_cf_show_caught } sr_cf_clear_notice_caught = yes } "
+                                "else = { sr_cf_clear_notice = yes }")
+        loc = _raw(ROOT / "localization/english/te_events_l_english.yml")
+        line = re.search(r"(?m)^ space_race_events\.92\.d_caught:0 .*$", loc).group(0)
+        self.assertIn("sr_cf_notice_caught_target_name", line)
 
 
 if __name__ == "__main__":

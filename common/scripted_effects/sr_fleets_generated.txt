@@ -4,7 +4,7 @@
 # common/scripted_effects/sr_fleet_effects.txt; country scope unless said.
 
 # ===== Slot dispatchers =====
-# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot:
+# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, found_pick, cf_hand_add, cf_hand_new, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot:
 # every slot; the scripted GUIs' slot (scope:op); local_var:sr_fl_n's.
 sr_fl_each_slot = {
 	sr_fl_$DO$_at = { N = 1 }
@@ -531,6 +531,7 @@ sr_fl_1_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_1_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_1_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_1_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_1_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -575,6 +576,7 @@ sr_fl_2_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_2_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_2_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_2_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_2_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -619,6 +621,7 @@ sr_fl_3_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_3_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_3_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_3_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_3_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -663,6 +666,7 @@ sr_fl_4_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_4_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_4_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_4_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_4_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -707,6 +711,7 @@ sr_fl_5_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_5_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_5_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_5_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_5_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -751,6 +756,7 @@ sr_fl_6_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_6_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_6_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_6_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_6_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -795,6 +801,7 @@ sr_fl_7_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_7_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_7_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_7_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_7_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -839,6 +846,7 @@ sr_fl_8_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_8_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_8_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_8_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_8_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -883,6 +891,7 @@ sr_fl_9_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_9_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_9_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_9_marines_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_9_colony_value multiply = 0.5 round = yes } }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -922,7 +931,7 @@ sr_fl_9_xfer_open_now = {
 }
 sr_fl_xfer_open_at = { sr_fl_$N$_xfer_open_now = yes }
 
-# A step (sr_fleet_xfer_step_sgui): scope:pick the role (1 war, 2 rapid, 3 siege, 4 carrier, 5 tender, 6 marines),
+# A step (sr_fleet_xfer_step_sgui): scope:pick the role (1 war, 2 rapid, 3 siege, 4 carrier, 5 tender, 6 marines, 7 colony),
 # scope:step its code (XF_STEPS: 1-4 take 1, 10, 100 or 1,000 off, 5 none;
 # 6-9 add them, 10 all), the amount then held to 0 and what slot N has.
 sr_fl_xfer_step_at = {
@@ -949,6 +958,10 @@ sr_fl_xfer_step_at = {
 	else_if = {
 		limit = { scope:pick = 6 }
 		sr_fl_xfer_step_role = { N = $N$ ROLE = marines CODE = 6 }
+	}
+	else_if = {
+		limit = { scope:pick = 7 }
+		sr_fl_xfer_step_role = { N = $N$ ROLE = colony CODE = 7 }
 	}
 }
 sr_fl_xfer_step_role = {
@@ -1697,6 +1710,7 @@ sr_fl_transfer_new = {
 	set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_xf_strength }
 	if = { limit = { local_var:sr_xf_all = 1 } set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_strength_full } }
 	set_local_variable = { name = sr_xf_marines value = sr_fl_$N$_xf_marines_moved }
+	set_local_variable = { name = sr_xf_colony value = sr_fl_$N$_xf_colony }
 	set_local_variable = { name = sr_xf_amt_war value = sr_fl_$N$_xf_war }
 	set_local_variable = { name = sr_xf_now_war value = sr_fl_$N$_war_value }
 	set_local_variable = { name = sr_xf_amt_rapid value = sr_fl_$N$_xf_rapid }
@@ -1784,10 +1798,24 @@ sr_fl_transfer_new = {
 	}
 	set_variable = { name = sr_fl_$M$_marines value = { value = sr_fl_$M$_marines_value add = local_var:sr_xf_marines } }
 	set_variable = { name = sr_fl_$N$_marines value = { value = sr_fl_$N$_marines_value subtract = local_var:sr_xf_marines min = 0 } }
+	# Colony ships (Stage 3): M takes N's stage when it carries none; any ship
+	# moved ends both fleets' errands and marks (sr_fl_cf_xf_marks).
+	if = {
+		limit = { local_var:sr_xf_colony > 0 }
+		if = {
+			limit = { NOT = { sr_fl_$M$_carries_colony = yes } }
+			set_variable = { name = sr_fl_$M$_colony value = 0 }
+			set_variable = { name = sr_fl_$M$_colony_stage value = sr_fl_$N$_colony_stage_value }
+		}
+		change_variable = { name = sr_fl_$M$_colony add = local_var:sr_xf_colony }
+		set_variable = { name = sr_fl_$N$_colony value = { value = sr_fl_$N$_colony_value subtract = local_var:sr_xf_colony min = 0 } }
+		sr_fl_cf_xf_marks = { N = $N$ M = $M$ }
+	}
 	set_variable = { name = sr_fl_$N$_dv value = { value = sr_fl_$N$_dv_capacity multiply = local_var:sr_fl_dv_share } }
 	set_variable = { name = sr_fl_$M$_dv value = { value = sr_fl_$M$_dv_capacity multiply = local_var:sr_fl_dv_share } }
 	set_variable = { name = sr_fl_$N$_supply value = { value = sr_fl_$N$_endurance multiply = local_var:sr_fl_supply_share } }
 	set_variable = { name = sr_fl_$M$_supply value = { value = sr_fl_$M$_endurance multiply = local_var:sr_fl_supply_share } }
+	sr_fl_cf_xf_after = { N = $N$ M = $M$ }
 	sr_loc_rebuild = yes
 }
 # N into M, one of ours there, Merge's rules: with ships joining, M takes the
@@ -1800,6 +1828,7 @@ sr_fl_transfer_into = {
 	set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_xf_strength }
 	if = { limit = { local_var:sr_xf_all = 1 } set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_strength_full } }
 	set_local_variable = { name = sr_xf_marines value = sr_fl_$N$_xf_marines_moved }
+	set_local_variable = { name = sr_xf_colony value = sr_fl_$N$_xf_colony }
 	set_local_variable = { name = sr_xf_amt_war value = sr_fl_$N$_xf_war }
 	set_local_variable = { name = sr_xf_now_war value = sr_fl_$N$_war_value }
 	set_local_variable = { name = sr_xf_amt_rapid value = sr_fl_$N$_xf_rapid }
@@ -1898,6 +1927,19 @@ sr_fl_transfer_into = {
 	}
 	set_variable = { name = sr_fl_$M$_marines value = { value = sr_fl_$M$_marines_value add = local_var:sr_xf_marines } }
 	set_variable = { name = sr_fl_$N$_marines value = { value = sr_fl_$N$_marines_value subtract = local_var:sr_xf_marines min = 0 } }
+	# Colony ships (Stage 3): M takes N's stage when it carries none; any ship
+	# moved ends both fleets' errands and marks (sr_fl_cf_xf_marks).
+	if = {
+		limit = { local_var:sr_xf_colony > 0 }
+		if = {
+			limit = { NOT = { sr_fl_$M$_carries_colony = yes } }
+			set_variable = { name = sr_fl_$M$_colony value = 0 }
+			set_variable = { name = sr_fl_$M$_colony_stage value = sr_fl_$N$_colony_stage_value }
+		}
+		change_variable = { name = sr_fl_$M$_colony add = local_var:sr_xf_colony }
+		set_variable = { name = sr_fl_$N$_colony value = { value = sr_fl_$N$_colony_value subtract = local_var:sr_xf_colony min = 0 } }
+		sr_fl_cf_xf_marks = { N = $N$ M = $M$ }
+	}
 	set_variable = { name = sr_fl_$M$_dv value = { value = sr_fl_$M$_dv_capacity multiply = local_var:sr_xf_m_dv_share } }
 	set_variable = { name = sr_fl_$M$_supply value = { value = sr_fl_$M$_endurance multiply = local_var:sr_xf_m_supply_share } }
 	# A fleet of only colony ships has no posture (sr_fl_strip_military_at): an escort
@@ -1915,6 +1957,7 @@ sr_fl_transfer_into = {
 		set_variable = { name = sr_fl_$N$_dv value = { value = sr_fl_$N$_dv_capacity multiply = local_var:sr_fl_dv_share } }
 		set_variable = { name = sr_fl_$N$_supply value = { value = sr_fl_$N$_endurance multiply = local_var:sr_fl_supply_share } }
 	}
+	sr_fl_cf_xf_after = { N = $N$ M = $M$ }
 	sr_loc_rebuild = yes
 }
 
@@ -2034,42 +2077,55 @@ sr_fl_arrival_contact_at = {
 	}
 }
 
-# The panel's Go: the picked destination, flown if it may be.
+# The panel's Go: the picked destination, flown if it may be. A fleet the
+# player sends is the player's from then on: a programme fleet's colony ships
+# leave the programme's errand (sr_fl_cf_drop_errand; colony ships design
+# § 3.4, review of Stage 3), so it founds nowhere by itself and waits for Found.
+# Not in sr_fl_dispatch, which the programme's launch and the AI's orders use.
 sr_fl_go_at = {
 	if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 1 sr_fl_$N$_may_depart_earth = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = earth CODE = 1 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 2 sr_fl_$N$_may_depart_inner = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = inner CODE = 2 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 3 sr_fl_$N$_may_depart_mars = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = mars CODE = 3 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 4 sr_fl_$N$_may_depart_asteroids = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = asteroids CODE = 4 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 5 sr_fl_$N$_may_depart_jupiter = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = jupiter CODE = 5 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 6 sr_fl_$N$_may_depart_saturn = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = saturn CODE = 6 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 7 sr_fl_$N$_may_depart_uranus = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = uranus CODE = 7 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 8 sr_fl_$N$_may_depart_neptune = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = neptune CODE = 8 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 9 sr_fl_$N$_may_depart_kuiper = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = kuiper CODE = 9 }
 	}
 }
@@ -12611,6 +12667,172 @@ sr_cf_found_any_kuiper = {
 	}
 }
 
+# Found (Stage 3, § 3.4; sr_fleet_found_on_sgui): slot N founds the world whose
+# index is scope:pick, one chain over the worlds (sr_cf_found_from_fleet_by_index
+# in the design), through sr_fl_cf_found_by_hand, which checks it again.
+sr_fl_found_pick_at = {
+	if = {
+		limit = { scope:pick = 1 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = valles_marineris INDEX = 1 STAGE = 1 CODE = 3 }
+	}
+	else_if = {
+		limit = { scope:pick = 2 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = olympus_mons INDEX = 2 STAGE = 1 CODE = 3 }
+	}
+	else_if = {
+		limit = { scope:pick = 3 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = hellas_planitia INDEX = 3 STAGE = 1 CODE = 3 }
+	}
+	else_if = {
+		limit = { scope:pick = 4 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = utopia_planitia INDEX = 4 STAGE = 1 CODE = 3 }
+	}
+	else_if = {
+		limit = { scope:pick = 5 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = arcadia_planitia INDEX = 5 STAGE = 1 CODE = 3 }
+	}
+	else_if = {
+		limit = { scope:pick = 6 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = ceres INDEX = 6 STAGE = 1 CODE = 4 }
+	}
+	else_if = {
+		limit = { scope:pick = 7 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = vesta INDEX = 7 STAGE = 1 CODE = 4 }
+	}
+	else_if = {
+		limit = { scope:pick = 8 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = psyche INDEX = 8 STAGE = 1 CODE = 4 }
+	}
+	else_if = {
+		limit = { scope:pick = 9 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = pallas INDEX = 9 STAGE = 1 CODE = 4 }
+	}
+	else_if = {
+		limit = { scope:pick = 10 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = hygiea INDEX = 10 STAGE = 1 CODE = 4 }
+	}
+	else_if = {
+		limit = { scope:pick = 11 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = io INDEX = 11 STAGE = 2 CODE = 5 }
+	}
+	else_if = {
+		limit = { scope:pick = 12 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = europa INDEX = 12 STAGE = 2 CODE = 5 }
+	}
+	else_if = {
+		limit = { scope:pick = 13 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = ganymede INDEX = 13 STAGE = 2 CODE = 5 }
+	}
+	else_if = {
+		limit = { scope:pick = 14 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = callisto INDEX = 14 STAGE = 2 CODE = 5 }
+	}
+	else_if = {
+		limit = { scope:pick = 15 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = himalia INDEX = 15 STAGE = 2 CODE = 5 }
+	}
+	else_if = {
+		limit = { scope:pick = 16 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = amalthea INDEX = 16 STAGE = 2 CODE = 5 }
+	}
+	else_if = {
+		limit = { scope:pick = 17 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = venus INDEX = 17 STAGE = 2 CODE = 2 }
+	}
+	else_if = {
+		limit = { scope:pick = 18 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = mercury INDEX = 18 STAGE = 3 CODE = 2 }
+	}
+	else_if = {
+		limit = { scope:pick = 19 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = titan INDEX = 19 STAGE = 3 CODE = 6 }
+	}
+	else_if = {
+		limit = { scope:pick = 20 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = enceladus INDEX = 20 STAGE = 3 CODE = 6 }
+	}
+	else_if = {
+		limit = { scope:pick = 21 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = rhea INDEX = 21 STAGE = 3 CODE = 6 }
+	}
+	else_if = {
+		limit = { scope:pick = 22 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = mimas INDEX = 22 STAGE = 3 CODE = 6 }
+	}
+	else_if = {
+		limit = { scope:pick = 23 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = iapetus INDEX = 23 STAGE = 3 CODE = 6 }
+	}
+	else_if = {
+		limit = { scope:pick = 24 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = titania INDEX = 24 STAGE = 4 CODE = 7 }
+	}
+	else_if = {
+		limit = { scope:pick = 25 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = oberon INDEX = 25 STAGE = 4 CODE = 7 }
+	}
+	else_if = {
+		limit = { scope:pick = 26 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = miranda INDEX = 26 STAGE = 4 CODE = 7 }
+	}
+	else_if = {
+		limit = { scope:pick = 27 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = ariel INDEX = 27 STAGE = 4 CODE = 7 }
+	}
+	else_if = {
+		limit = { scope:pick = 28 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = triton INDEX = 28 STAGE = 4 CODE = 8 }
+	}
+	else_if = {
+		limit = { scope:pick = 29 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = proteus INDEX = 29 STAGE = 4 CODE = 8 }
+	}
+	else_if = {
+		limit = { scope:pick = 30 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = pluto INDEX = 30 STAGE = 5 CODE = 9 }
+	}
+	else_if = {
+		limit = { scope:pick = 31 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = eris INDEX = 31 STAGE = 5 CODE = 9 }
+	}
+	else_if = {
+		limit = { scope:pick = 32 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = makemake INDEX = 32 STAGE = 5 CODE = 9 }
+	}
+	else_if = {
+		limit = { scope:pick = 33 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = haumea INDEX = 33 STAGE = 5 CODE = 9 }
+	}
+	else_if = {
+		limit = { scope:pick = 34 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = sedna INDEX = 34 STAGE = 5 CODE = 9 }
+	}
+	else_if = {
+		limit = { scope:pick = 35 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = shackleton INDEX = 35 STAGE = 0 CODE = 1 }
+	}
+	else_if = {
+		limit = { scope:pick = 36 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = peary INDEX = 36 STAGE = 0 CODE = 1 }
+	}
+	else_if = {
+		limit = { scope:pick = 37 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = tranquility INDEX = 37 STAGE = 0 CODE = 1 }
+	}
+	else_if = {
+		limit = { scope:pick = 38 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = marius_hills INDEX = 38 STAGE = 0 CODE = 1 }
+	}
+	else_if = {
+		limit = { scope:pick = 39 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = daedalus INDEX = 39 STAGE = 0 CODE = 1 }
+	}
+	else_if = {
+		limit = { scope:pick = 40 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = imbrium INDEX = 40 STAGE = 0 CODE = 1 }
+	}
+}
+
 # A colony ship of the programme's (Automatic, § 3.1) into the slot in
 # local_var:sr_fl_n, bound for the location LOC (code CODE).
 sr_fl_cf_launch_by_local = {
@@ -12654,45 +12876,86 @@ sr_fl_cf_launch_by_local = {
 # A colony fleet of ours waiting at Earth with no site (§ 5, the owner's C-9:
 # reuse at Earth; for a player as for the AI since the review of the colony
 # ships PR) that the launch to LOC can send instead of a new ship: of ships of
-# the new world's stage or higher (local_var:sr_cf_new_stage), and its own
-# propellant covering the leg. The lowest such slot in local_var:sr_fl_n, 0
-# none. The same test as sr_cf_slot_for_<loc>_<stage>.
+# the new world's stage or higher (local_var:sr_cf_new_stage), one ship alone
+# (an AI's stack too), and its own propellant covering the leg. The lowest such
+# slot in local_var:sr_fl_n, 0 none. The same test as sr_cf_slot_for_<loc>_<stage>.
 sr_fl_cf_find_reuse = {
 	set_local_variable = { name = sr_fl_n value = 0 }
 	if = {
-		limit = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_1_may_depart_$LOC$ = yes }
+		limit = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 1 }
 	}
 	else_if = {
-		limit = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_2_may_depart_$LOC$ = yes }
+		limit = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 2 }
 	}
 	else_if = {
-		limit = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_3_may_depart_$LOC$ = yes }
+		limit = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 3 }
 	}
 	else_if = {
-		limit = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_4_may_depart_$LOC$ = yes }
+		limit = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 4 }
 	}
 	else_if = {
-		limit = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_5_may_depart_$LOC$ = yes }
+		limit = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 5 }
 	}
 	else_if = {
-		limit = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_6_may_depart_$LOC$ = yes }
+		limit = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 6 }
 	}
 	else_if = {
-		limit = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_7_may_depart_$LOC$ = yes }
+		limit = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 7 }
 	}
 	else_if = {
-		limit = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_8_may_depart_$LOC$ = yes }
+		limit = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 8 }
 	}
 	else_if = {
-		limit = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_9_may_depart_$LOC$ = yes }
+		limit = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = $CODE$ } } }
+		set_local_variable = { name = sr_fl_n value = 9 }
+	}
+}
+# By hand (Stage 3, § 3.1): the lowest colony fleet of the next ship's stage
+# waiting at Earth (sr_fl_<n>_cf_hand_stack) in local_var:sr_fl_n, 0 none.
+sr_fl_cf_find_hand_stack = {
+	set_local_variable = { name = sr_fl_n value = 0 }
+	if = {
+		limit = { sr_fl_1_cf_hand_stack = yes }
+		set_local_variable = { name = sr_fl_n value = 1 }
+	}
+	else_if = {
+		limit = { sr_fl_2_cf_hand_stack = yes }
+		set_local_variable = { name = sr_fl_n value = 2 }
+	}
+	else_if = {
+		limit = { sr_fl_3_cf_hand_stack = yes }
+		set_local_variable = { name = sr_fl_n value = 3 }
+	}
+	else_if = {
+		limit = { sr_fl_4_cf_hand_stack = yes }
+		set_local_variable = { name = sr_fl_n value = 4 }
+	}
+	else_if = {
+		limit = { sr_fl_5_cf_hand_stack = yes }
+		set_local_variable = { name = sr_fl_n value = 5 }
+	}
+	else_if = {
+		limit = { sr_fl_6_cf_hand_stack = yes }
+		set_local_variable = { name = sr_fl_n value = 6 }
+	}
+	else_if = {
+		limit = { sr_fl_7_cf_hand_stack = yes }
+		set_local_variable = { name = sr_fl_n value = 7 }
+	}
+	else_if = {
+		limit = { sr_fl_8_cf_hand_stack = yes }
+		set_local_variable = { name = sr_fl_n value = 8 }
+	}
+	else_if = {
+		limit = { sr_fl_9_cf_hand_stack = yes }
 		set_local_variable = { name = sr_fl_n value = 9 }
 	}
 }
@@ -13100,5 +13363,6 @@ sr_fl_ai_merge_all = {
 	set_variable = { name = sr_det_amt_carrier value = sr_fl_$N$_carrier_value }
 	set_variable = { name = sr_det_amt_tender value = sr_fl_$N$_tender_value }
 	set_variable = { name = sr_det_amt_marines value = sr_fl_$N$_marines_value }
+	set_variable = { name = sr_det_amt_colony value = 0 }
 	sr_fl_transfer_into = { N = $N$ M = $M$ }
 }

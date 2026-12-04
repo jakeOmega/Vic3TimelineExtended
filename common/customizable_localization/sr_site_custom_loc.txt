@@ -94,6 +94,14 @@ sr_cf_hold_why = {
 		localization_key = sr_cf_hold_war
 	}
 	text = {
+		trigger = { sr_cf_hold_value = 6 }
+		localization_key = sr_cf_hold_hand_earth
+	}
+	text = {
+		trigger = { sr_cf_hold_value = 7 }
+		localization_key = sr_cf_hold_hand_slots
+	}
+	text = {
 		localization_key = sr_cf_hold_month
 	}
 }

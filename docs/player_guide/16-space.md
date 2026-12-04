@@ -743,13 +743,16 @@ lands on the same date as under Simple Colonies, and founds its site the week it
 lands. While a fleet of a country at war with you is at that location, it waits,
 and founds once the location is clear. If its site is taken, it founds another
 unclaimed site at the same location, of its ship's stage or an earlier one. If
-there is none, the fleet stays there, and an event tells you once. A colony
-fleet with no site of its own founds any unclaimed site of its stage or an
-earlier one where it is, the week it can: one that waits where a site comes
-free, or one you send to another location. At Earth, that includes a free site
-on the Moon. Otherwise, a colony fleet waiting at Earth goes out on your next
-launch in place of a new colony fleet, so that launch takes no new slot and
-costs only its off-window premium. Colony fleets that left before Full
+there is none, the fleet stays there with no site, and an event tells you once.
+A colony fleet of yours with no site founds nothing by itself: choose a site
+where it is with Found (see [Colony ships by hand](#colony-ships-by-hand)), send
+it to another location, or bring it home. A fleet the program sent is yours
+once you send it with Go: it gives up its site and founds only with Found. A
+single colony ship waiting at Earth with no site goes out on your next automatic
+launch in place of a new colony fleet. That launch takes no new slot, and the
+progress the waiting ship cost comes back to the bar, so you pay the site's
+cost once. A fleet of two or more colony ships at Earth waits for your orders.
+AI colony fleets still found where they can. Colony fleets that left before Full
 Colonies flew them in fleets land as they would have, listed under Launched
 before colony ships.
 
@@ -766,6 +769,32 @@ can start while it flies or waits, an enemy fleet can arrive after it, and a
 fleet coming home can find one at Earth. Away from Earth and your colonies, a
 better drive than the enemy's keeps a colony fleet from being caught. A
 warfleet moved into it fights for it instead.
+
+### Colony ships by hand
+
+Under Full Colonies, the Dispatch row in Colony Fleets has two buttons.
+Automatic is the program described above. With By Hand, each new colony ship is
+built at Earth and waits there for your orders. A ship is of your target's
+stage, or else of the nearest stage with a site you can target. It costs its
+stage's progress, with no off-window premium, and at most one is built a month.
+Ships of the same stage and drive wait together in one fleet at Earth, so only
+a new stage or a new drive takes a fleet slot. The bar's goal is the next ship's
+price. No ship is built while an enemy fleet or an enemy's Orbital Battlestation
+is at Earth, or while every slot is taken with no such fleet at Earth. The bar
+keeps its progress meanwhile, and Colony Fleets names the hold. Switching
+between Automatic and By Hand keeps the progress too. AI programs always
+dispatch automatically.
+
+You fly these fleets as any other. Go needs the propellant for the trip, so a
+fleet with tenders reaches farther than colony ships alone. Transfer moves
+colony ships between your fleets at one location, into a fleet with none or
+with ships of the same stage. Once colony ships move, neither fleet keeps a
+site from the program. At a location, Found on the fleet's card or page lists
+its sites. One colony ship founds the site you pick, if it is unclaimed, not in
+ruins, of the ships' stage or an earlier one, open to your program, and no enemy
+fleet is there. A colony ship is worth its stage's progress, so a site with a
+lower goal returns the difference to the bar: a Mars ship that founds a Moon
+site returns 150.
 
 ### Colony settlers
 
@@ -1654,10 +1683,11 @@ one brings you back to the fleet.
 |---|---|
 | The destination button | Opens Fleet Destination, a row for each other location: the trip's weeks and propellant (in red when the fleet carries too little), from Earth its launch window (blank for a fleet with torch or antimatter engines, which leaves in any month), your colonies there, the enemy's strength there and on its way, and Battle, a forecast of a fight there (see [Battles in space](#battles-in-space)). Choose picks it; the button's hover then gives that trip |
 | Go | Sends the fleet to the destination chosen. It can't leave while it refits, when it is all but destroyed (below the minimum strength), when its propellant doesn't cover this month's trip (leaving Earth outside a launch window takes more), from Earth while Earth is blockaded or your launch site occupied, or without a Space Command (below). You can choose a destination before it can leave, and Fleet Destination says what holds it back |
-| Transfer | Opens a window to move ships and marines into a new fleet, or into another of your fleets at the same location. Each role and the marines start at half; − and + change an amount by 1, with Shift, Ctrl and Alt by 10, 100 and 1,000, and a right-click sets none or all. The marines stay within what the ships on each side can hold, so moving assault carriers or rapid response can change them too. Ships moved into another fleet give it the slower drive and the lower share of propellant and supply; moving all of a fleet merges the two |
+| Transfer | Opens a window to move ships and marines into a new fleet, or into another of your fleets at the same location. Each role and the marines start at half; − and + change an amount by 1, with Shift, Ctrl and Alt by 10, 100 and 1,000, and a right-click sets none or all. The marines stay within what the ships on each side can hold, so moving assault carriers or rapid response can change them too. Ships moved into another fleet give it the slower drive and the lower share of propellant and supply; moving all of a fleet merges the two. Colony ships move only into a fleet with none or with ships of the same stage (see [Colony ships by hand](#colony-ships-by-hand)) |
 | Stance | Avoid, Hit and Run, Engage or Fight to the Last: whom the fleet fights and when it breaks off, from the next week (see [Battles in space](#battles-in-space)). On the card one button shows the stance and a click sets the next, while the fleet flies and where its posture buttons show; in the Fleets window a button for each, always. A new fleet engages |
 | Pursue | In the Fleets window only, under the stances: whether the fleet keeps fighting an enemy fleet that breaks off, if it is faster (see [Battles in space](#battles-in-space)). A click turns it on or off, from the next week; a new fleet's is off |
 | Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the fleet has room for. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
+| Found | On a fleet carrying colony ships: opens Found a Colony, the sites at the fleet's location, each with its stage, its holder and the progress founding it returns. Found on a row founds that site with one colony ship (see [Colony ships by hand](#colony-ships-by-hand)). It is grayed while an enemy fleet is there |
 
 Your fleets take orders only while you have a Space Command level in a state
 you control; a fleet of colony ships alone needs none (see [Colony fleets in

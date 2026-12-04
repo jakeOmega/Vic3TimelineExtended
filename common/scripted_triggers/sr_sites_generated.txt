@@ -2180,6 +2180,314 @@ sr_cf_scope_site_held = {
 	}
 }
 
+# The Found popup's world (scope:pick): unclaimed, not ruined, open to us
+# (sr_cf_targetable_<key>), of a stage up to each stage.
+sr_cf_pick_unclaimed = {
+	OR = {
+		AND = { scope:pick = 1 NOT = { has_global_variable = sr_colony_valles_marineris } }
+		AND = { scope:pick = 2 NOT = { has_global_variable = sr_colony_olympus_mons } }
+		AND = { scope:pick = 3 NOT = { has_global_variable = sr_colony_hellas_planitia } }
+		AND = { scope:pick = 4 NOT = { has_global_variable = sr_colony_utopia_planitia } }
+		AND = { scope:pick = 5 NOT = { has_global_variable = sr_colony_arcadia_planitia } }
+		AND = { scope:pick = 6 NOT = { has_global_variable = sr_colony_ceres } }
+		AND = { scope:pick = 7 NOT = { has_global_variable = sr_colony_vesta } }
+		AND = { scope:pick = 8 NOT = { has_global_variable = sr_colony_psyche } }
+		AND = { scope:pick = 9 NOT = { has_global_variable = sr_colony_pallas } }
+		AND = { scope:pick = 10 NOT = { has_global_variable = sr_colony_hygiea } }
+		AND = { scope:pick = 11 NOT = { has_global_variable = sr_colony_io } }
+		AND = { scope:pick = 12 NOT = { has_global_variable = sr_colony_europa } }
+		AND = { scope:pick = 13 NOT = { has_global_variable = sr_colony_ganymede } }
+		AND = { scope:pick = 14 NOT = { has_global_variable = sr_colony_callisto } }
+		AND = { scope:pick = 15 NOT = { has_global_variable = sr_colony_himalia } }
+		AND = { scope:pick = 16 NOT = { has_global_variable = sr_colony_amalthea } }
+		AND = { scope:pick = 17 NOT = { has_global_variable = sr_colony_venus } }
+		AND = { scope:pick = 18 NOT = { has_global_variable = sr_colony_mercury } }
+		AND = { scope:pick = 19 NOT = { has_global_variable = sr_colony_titan } }
+		AND = { scope:pick = 20 NOT = { has_global_variable = sr_colony_enceladus } }
+		AND = { scope:pick = 21 NOT = { has_global_variable = sr_colony_rhea } }
+		AND = { scope:pick = 22 NOT = { has_global_variable = sr_colony_mimas } }
+		AND = { scope:pick = 23 NOT = { has_global_variable = sr_colony_iapetus } }
+		AND = { scope:pick = 24 NOT = { has_global_variable = sr_colony_titania } }
+		AND = { scope:pick = 25 NOT = { has_global_variable = sr_colony_oberon } }
+		AND = { scope:pick = 26 NOT = { has_global_variable = sr_colony_miranda } }
+		AND = { scope:pick = 27 NOT = { has_global_variable = sr_colony_ariel } }
+		AND = { scope:pick = 28 NOT = { has_global_variable = sr_colony_triton } }
+		AND = { scope:pick = 29 NOT = { has_global_variable = sr_colony_proteus } }
+		AND = { scope:pick = 30 NOT = { has_global_variable = sr_colony_pluto } }
+		AND = { scope:pick = 31 NOT = { has_global_variable = sr_colony_eris } }
+		AND = { scope:pick = 32 NOT = { has_global_variable = sr_colony_makemake } }
+		AND = { scope:pick = 33 NOT = { has_global_variable = sr_colony_haumea } }
+		AND = { scope:pick = 34 NOT = { has_global_variable = sr_colony_sedna } }
+		AND = { scope:pick = 35 NOT = { has_global_variable = sr_colony_shackleton } }
+		AND = { scope:pick = 36 NOT = { has_global_variable = sr_colony_peary } }
+		AND = { scope:pick = 37 NOT = { has_global_variable = sr_colony_tranquility } }
+		AND = { scope:pick = 38 NOT = { has_global_variable = sr_colony_marius_hills } }
+		AND = { scope:pick = 39 NOT = { has_global_variable = sr_colony_daedalus } }
+		AND = { scope:pick = 40 NOT = { has_global_variable = sr_colony_imbrium } }
+	}
+}
+sr_cf_pick_unruined = {
+	OR = {
+		AND = { scope:pick = 1 NOT = { has_global_variable = sr_site_ruined_valles_marineris } }
+		AND = { scope:pick = 2 NOT = { has_global_variable = sr_site_ruined_olympus_mons } }
+		AND = { scope:pick = 3 NOT = { has_global_variable = sr_site_ruined_hellas_planitia } }
+		AND = { scope:pick = 4 NOT = { has_global_variable = sr_site_ruined_utopia_planitia } }
+		AND = { scope:pick = 5 NOT = { has_global_variable = sr_site_ruined_arcadia_planitia } }
+		AND = { scope:pick = 6 NOT = { has_global_variable = sr_site_ruined_ceres } }
+		AND = { scope:pick = 7 NOT = { has_global_variable = sr_site_ruined_vesta } }
+		AND = { scope:pick = 8 NOT = { has_global_variable = sr_site_ruined_psyche } }
+		AND = { scope:pick = 9 NOT = { has_global_variable = sr_site_ruined_pallas } }
+		AND = { scope:pick = 10 NOT = { has_global_variable = sr_site_ruined_hygiea } }
+		AND = { scope:pick = 11 NOT = { has_global_variable = sr_site_ruined_io } }
+		AND = { scope:pick = 12 NOT = { has_global_variable = sr_site_ruined_europa } }
+		AND = { scope:pick = 13 NOT = { has_global_variable = sr_site_ruined_ganymede } }
+		AND = { scope:pick = 14 NOT = { has_global_variable = sr_site_ruined_callisto } }
+		AND = { scope:pick = 15 NOT = { has_global_variable = sr_site_ruined_himalia } }
+		AND = { scope:pick = 16 NOT = { has_global_variable = sr_site_ruined_amalthea } }
+		AND = { scope:pick = 17 NOT = { has_global_variable = sr_site_ruined_venus } }
+		AND = { scope:pick = 18 NOT = { has_global_variable = sr_site_ruined_mercury } }
+		AND = { scope:pick = 19 NOT = { has_global_variable = sr_site_ruined_titan } }
+		AND = { scope:pick = 20 NOT = { has_global_variable = sr_site_ruined_enceladus } }
+		AND = { scope:pick = 21 NOT = { has_global_variable = sr_site_ruined_rhea } }
+		AND = { scope:pick = 22 NOT = { has_global_variable = sr_site_ruined_mimas } }
+		AND = { scope:pick = 23 NOT = { has_global_variable = sr_site_ruined_iapetus } }
+		AND = { scope:pick = 24 NOT = { has_global_variable = sr_site_ruined_titania } }
+		AND = { scope:pick = 25 NOT = { has_global_variable = sr_site_ruined_oberon } }
+		AND = { scope:pick = 26 NOT = { has_global_variable = sr_site_ruined_miranda } }
+		AND = { scope:pick = 27 NOT = { has_global_variable = sr_site_ruined_ariel } }
+		AND = { scope:pick = 28 NOT = { has_global_variable = sr_site_ruined_triton } }
+		AND = { scope:pick = 29 NOT = { has_global_variable = sr_site_ruined_proteus } }
+		AND = { scope:pick = 30 NOT = { has_global_variable = sr_site_ruined_pluto } }
+		AND = { scope:pick = 31 NOT = { has_global_variable = sr_site_ruined_eris } }
+		AND = { scope:pick = 32 NOT = { has_global_variable = sr_site_ruined_makemake } }
+		AND = { scope:pick = 33 NOT = { has_global_variable = sr_site_ruined_haumea } }
+		AND = { scope:pick = 34 NOT = { has_global_variable = sr_site_ruined_sedna } }
+		AND = { scope:pick = 35 NOT = { has_global_variable = sr_site_ruined_shackleton } }
+		AND = { scope:pick = 36 NOT = { has_global_variable = sr_site_ruined_peary } }
+		AND = { scope:pick = 37 NOT = { has_global_variable = sr_site_ruined_tranquility } }
+		AND = { scope:pick = 38 NOT = { has_global_variable = sr_site_ruined_marius_hills } }
+		AND = { scope:pick = 39 NOT = { has_global_variable = sr_site_ruined_daedalus } }
+		AND = { scope:pick = 40 NOT = { has_global_variable = sr_site_ruined_imbrium } }
+	}
+}
+sr_cf_pick_targetable = {
+	OR = {
+		AND = { scope:pick = 1 sr_cf_targetable_valles_marineris = yes }
+		AND = { scope:pick = 2 sr_cf_targetable_olympus_mons = yes }
+		AND = { scope:pick = 3 sr_cf_targetable_hellas_planitia = yes }
+		AND = { scope:pick = 4 sr_cf_targetable_utopia_planitia = yes }
+		AND = { scope:pick = 5 sr_cf_targetable_arcadia_planitia = yes }
+		AND = { scope:pick = 6 sr_cf_targetable_ceres = yes }
+		AND = { scope:pick = 7 sr_cf_targetable_vesta = yes }
+		AND = { scope:pick = 8 sr_cf_targetable_psyche = yes }
+		AND = { scope:pick = 9 sr_cf_targetable_pallas = yes }
+		AND = { scope:pick = 10 sr_cf_targetable_hygiea = yes }
+		AND = { scope:pick = 11 sr_cf_targetable_io = yes }
+		AND = { scope:pick = 12 sr_cf_targetable_europa = yes }
+		AND = { scope:pick = 13 sr_cf_targetable_ganymede = yes }
+		AND = { scope:pick = 14 sr_cf_targetable_callisto = yes }
+		AND = { scope:pick = 15 sr_cf_targetable_himalia = yes }
+		AND = { scope:pick = 16 sr_cf_targetable_amalthea = yes }
+		AND = { scope:pick = 17 sr_cf_targetable_venus = yes }
+		AND = { scope:pick = 18 sr_cf_targetable_mercury = yes }
+		AND = { scope:pick = 19 sr_cf_targetable_titan = yes }
+		AND = { scope:pick = 20 sr_cf_targetable_enceladus = yes }
+		AND = { scope:pick = 21 sr_cf_targetable_rhea = yes }
+		AND = { scope:pick = 22 sr_cf_targetable_mimas = yes }
+		AND = { scope:pick = 23 sr_cf_targetable_iapetus = yes }
+		AND = { scope:pick = 24 sr_cf_targetable_titania = yes }
+		AND = { scope:pick = 25 sr_cf_targetable_oberon = yes }
+		AND = { scope:pick = 26 sr_cf_targetable_miranda = yes }
+		AND = { scope:pick = 27 sr_cf_targetable_ariel = yes }
+		AND = { scope:pick = 28 sr_cf_targetable_triton = yes }
+		AND = { scope:pick = 29 sr_cf_targetable_proteus = yes }
+		AND = { scope:pick = 30 sr_cf_targetable_pluto = yes }
+		AND = { scope:pick = 31 sr_cf_targetable_eris = yes }
+		AND = { scope:pick = 32 sr_cf_targetable_makemake = yes }
+		AND = { scope:pick = 33 sr_cf_targetable_haumea = yes }
+		AND = { scope:pick = 34 sr_cf_targetable_sedna = yes }
+		AND = { scope:pick = 35 sr_cf_targetable_shackleton = yes }
+		AND = { scope:pick = 36 sr_cf_targetable_peary = yes }
+		AND = { scope:pick = 37 sr_cf_targetable_tranquility = yes }
+		AND = { scope:pick = 38 sr_cf_targetable_marius_hills = yes }
+		AND = { scope:pick = 39 sr_cf_targetable_daedalus = yes }
+		AND = { scope:pick = 40 sr_cf_targetable_imbrium = yes }
+	}
+}
+sr_cf_pick_stage_upto_0 = {
+	OR = {
+		scope:pick = 35
+		scope:pick = 36
+		scope:pick = 37
+		scope:pick = 38
+		scope:pick = 39
+		scope:pick = 40
+	}
+}
+sr_cf_pick_stage_upto_1 = {
+	OR = {
+		scope:pick = 1
+		scope:pick = 2
+		scope:pick = 3
+		scope:pick = 4
+		scope:pick = 5
+		scope:pick = 6
+		scope:pick = 7
+		scope:pick = 8
+		scope:pick = 9
+		scope:pick = 10
+		scope:pick = 35
+		scope:pick = 36
+		scope:pick = 37
+		scope:pick = 38
+		scope:pick = 39
+		scope:pick = 40
+	}
+}
+sr_cf_pick_stage_upto_2 = {
+	OR = {
+		scope:pick = 1
+		scope:pick = 2
+		scope:pick = 3
+		scope:pick = 4
+		scope:pick = 5
+		scope:pick = 6
+		scope:pick = 7
+		scope:pick = 8
+		scope:pick = 9
+		scope:pick = 10
+		scope:pick = 11
+		scope:pick = 12
+		scope:pick = 13
+		scope:pick = 14
+		scope:pick = 15
+		scope:pick = 16
+		scope:pick = 17
+		scope:pick = 35
+		scope:pick = 36
+		scope:pick = 37
+		scope:pick = 38
+		scope:pick = 39
+		scope:pick = 40
+	}
+}
+sr_cf_pick_stage_upto_3 = {
+	OR = {
+		scope:pick = 1
+		scope:pick = 2
+		scope:pick = 3
+		scope:pick = 4
+		scope:pick = 5
+		scope:pick = 6
+		scope:pick = 7
+		scope:pick = 8
+		scope:pick = 9
+		scope:pick = 10
+		scope:pick = 11
+		scope:pick = 12
+		scope:pick = 13
+		scope:pick = 14
+		scope:pick = 15
+		scope:pick = 16
+		scope:pick = 17
+		scope:pick = 18
+		scope:pick = 19
+		scope:pick = 20
+		scope:pick = 21
+		scope:pick = 22
+		scope:pick = 23
+		scope:pick = 35
+		scope:pick = 36
+		scope:pick = 37
+		scope:pick = 38
+		scope:pick = 39
+		scope:pick = 40
+	}
+}
+sr_cf_pick_stage_upto_4 = {
+	OR = {
+		scope:pick = 1
+		scope:pick = 2
+		scope:pick = 3
+		scope:pick = 4
+		scope:pick = 5
+		scope:pick = 6
+		scope:pick = 7
+		scope:pick = 8
+		scope:pick = 9
+		scope:pick = 10
+		scope:pick = 11
+		scope:pick = 12
+		scope:pick = 13
+		scope:pick = 14
+		scope:pick = 15
+		scope:pick = 16
+		scope:pick = 17
+		scope:pick = 18
+		scope:pick = 19
+		scope:pick = 20
+		scope:pick = 21
+		scope:pick = 22
+		scope:pick = 23
+		scope:pick = 24
+		scope:pick = 25
+		scope:pick = 26
+		scope:pick = 27
+		scope:pick = 28
+		scope:pick = 29
+		scope:pick = 35
+		scope:pick = 36
+		scope:pick = 37
+		scope:pick = 38
+		scope:pick = 39
+		scope:pick = 40
+	}
+}
+sr_cf_pick_stage_upto_5 = {
+	OR = {
+		scope:pick = 1
+		scope:pick = 2
+		scope:pick = 3
+		scope:pick = 4
+		scope:pick = 5
+		scope:pick = 6
+		scope:pick = 7
+		scope:pick = 8
+		scope:pick = 9
+		scope:pick = 10
+		scope:pick = 11
+		scope:pick = 12
+		scope:pick = 13
+		scope:pick = 14
+		scope:pick = 15
+		scope:pick = 16
+		scope:pick = 17
+		scope:pick = 18
+		scope:pick = 19
+		scope:pick = 20
+		scope:pick = 21
+		scope:pick = 22
+		scope:pick = 23
+		scope:pick = 24
+		scope:pick = 25
+		scope:pick = 26
+		scope:pick = 27
+		scope:pick = 28
+		scope:pick = 29
+		scope:pick = 30
+		scope:pick = 31
+		scope:pick = 32
+		scope:pick = 33
+		scope:pick = 34
+		scope:pick = 35
+		scope:pick = 36
+		scope:pick = 37
+		scope:pick = 38
+		scope:pick = 39
+		scope:pick = 40
+	}
+}
+
 # ===== Modules (slice 4 design §§ 2, 5-6) =====
 # Per world, country scope:
 #   sr_mq_any_<key>               THIS has a module of it queued

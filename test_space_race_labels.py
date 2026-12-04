@@ -456,7 +456,7 @@ BOUNDED_WORDS = {"je_space_race_widget_ovc_ebase_word_split": _ebase_split_bound
 MULTILINE = (r"je_space_race_widget_(how_\w+|profile_\w+|colonies_(?:brief_)?empty|solar_system_note"
              r"|powers_(?:more|pending|none)|free_empty|sc_blockaded_note|sc_site_lost_note|space_fleets_empty|space_fleets_no_sc|space_fleets_short"
              r"|howc_(?!sub_)\w+|win_none|win_beyond|tp_intro|tp_none|tp_gone|xf_intro|xf_gone|dp_why_\w+|dp_gone|ft_intro"
-             r"|eb_no_gain|cw_gone|ld_intro|fw_gone|fw_in_transit|cf_hold)")
+             r"|eb_no_gain|cw_gone|ld_intro|fw_gone|fw_in_transit|cf_hold|fo_intro)")
 CELLS = {
     # (type, marker picking the textbox): patterns of the keys it shows
     "state, risk, first and stage (te_sr_ov_icon_label)": (
@@ -607,7 +607,8 @@ CELLS = {
     "a tile's caption on a colony's page (te_sr_page_tile)": (
         ("te_sr_page_tile", 'block "tile_caption"'),
         r"je_space_race_widget_(page_(staffing|bases|resorts|status|terraformed)|ch_\w+|modules_col_slots"
-        r"|fw_role_(war|rapid|siege|carrier|tender)|fw_drive|fw_fire_(fleets|defences)|fw_dock|fw_repair)"),
+        r"|fw_role_(war|rapid|siege|carrier|tender)|fw_drive|fw_fire_(fleets|defences)|fw_dock|fw_repair"
+        r"|fw_colony|fw_colony_stage)"),
     "a word beside a page heading, or a page tile's word (te_sr_page_value)": (
         ("te_sr_page_value", None),
         r"je_space_race_widget_(page_settlers|autonomy_status_\w+|autonomy_held_months_\w+|def_status_\w+"
@@ -659,13 +660,13 @@ CELLS = {
         r"je_space_race_widget_eb_(toward|toward_months|at_assignments_line|moving|stay|all_lose|next_month|last|last_one)"),
     "the next fleet's label (te_sr_cf_dest_row)": (
         ("te_sr_cf_dest_row", 'block "dest_label"'),
-        r"je_space_race_widget_cf_(target_label|next_label)"),
+        r"je_space_race_widget_cf_(target_label|next_label|next_ship_label)"),
     "the next fleet's Change and Choose (te_sr_sec_colony_fleets)": (
         ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_change"'),
         r"je_space_race_widget_cf_(change|choose)"),
     "the next fleet's world (te_sr_cf_dest_row)": (
         ("te_sr_cf_dest_row", 'block "dest_value"'),
-        r"je_space_race_widget_cf_(target_value|next_auto)"),
+        r"je_space_race_widget_cf_(target_value|next_auto|next_hand)"),
     "show all or fewer worlds (te_sr_sec_solar_system)": (
         ("te_sr_sec_solar_system", 'text = "je_space_race_widget_ss_show_all"'),
         r"je_space_race_widget_ss_show_(all|fewer)"),
@@ -705,7 +706,7 @@ CELLS = {
         r"je_space_race_widget_fl_role_\w+"),
     "a fleet's orders (te_sr_fl_button)": (
         ("te_sr_fl_button", 'block "fl_btn_label"'),
-        r"je_space_race_widget_fl_(go|land|embark)"),
+        r"je_space_race_widget_fl_(go|land|embark|found)"),
     "a fleet's Transfer (te_sr_fleet_row)": (
         ("te_sr_fleet_row", 'text = "je_space_race_widget_fl_transfer"'),
         r"je_space_race_widget_fl_transfer"),
@@ -722,7 +723,7 @@ CELLS = {
         r"je_space_race_widget_fw_fleet"),
     "an orders line's caption on a fleet's page (te_sr_fp_caption)": (
         ("te_sr_fp_caption", 'block "caption_text"'),
-        r"je_space_race_widget_(fw_destination|fw_posture|fw_target|fw_battle|fl_col_marines)"),
+        r"je_space_race_widget_(fw_destination|fw_posture|fw_target|fw_battle|fl_col_marines|fw_found_caption)"),
     "the leg to the destination picked, on a fleet's page (te_sr_fleet_page)": (
         ("te_sr_fleet_page", 'block "fp_leg"'),
         r"je_space_race_widget_fw_\d_leg"),
@@ -809,6 +810,16 @@ CELLS = {
         ("te_sr_land_row", 'text = "je_space_race_widget_ld_embark_button"'), r"je_space_race_widget_ld_embark_button"),
     "the Marines popup's amount label (te_sr_land_slot)": (
         ("te_sr_land_slot", 'text = "je_space_race_widget_ld_amount"'), r"je_space_race_widget_ld_amount"),
+    # The Found popup (colony ships Stage 3): the ships aboard and their stage, the
+    # columns' heads, a world's holder word and Found.
+    **{f"the Found popup's {what} (te_sr_found_slot)": (
+        ("te_sr_found_slot", f'text = "je_space_race_widget_fo_{what}"'), f"je_space_race_widget_fo_{what}")
+       for what in ("aboard", "stage", "col_site", "col_stage", "col_holder", "col_refund")},
+    **{f"a world's holder in the Found popup: {word} (te_sr_found_row)": (
+        ("te_sr_found_row", f'text = "je_space_race_widget_ss_{word}"'), f"je_space_race_widget_ss_{word}")
+       for word in ("ours", "unknown", "unclaimed", "free", "occupied", "ruined")},
+    "the Found popup's Found (te_sr_found_row)": (
+        ("te_sr_found_row", 'text = "je_space_race_widget_fl_found"'), r"je_space_race_widget_fl_found"),
     "a destination's Choose and Chosen (te_sr_dest_row)": (
         ("te_sr_dest_row", 'text = "je_space_race_widget_dp_choose"'),
         r"je_space_race_widget_dp_(choose|chosen)"),
@@ -868,7 +879,11 @@ CELLS = {
     "the personnel priority (te_sr_sc_button_wide)": (
         ("te_sr_sc_button_wide", 'block "sc_label"'), r"je_space_race_widget_sc_(hulls|marines)_first"),
     "the yards' modes (te_sr_sc_mode_choice)": (
-        ("te_sr_sc_mode_choice", 'block "mode_label"'), r"je_space_race_widget_sc_mode_(full|orders|paused)"),
+        ("te_sr_sc_mode_choice", 'block "mode_label"'),
+        r"je_space_race_widget_(sc_mode_(full|orders|paused)|cf_dispatch_(auto|hand))"),
+    "Colony Fleets' Dispatch, its label (te_sr_sec_colony_fleets; colony ships Stage 3)": (
+        ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_dispatch_label"'),
+        r"je_space_race_widget_cf_dispatch_label"),
     **{f"the Construction table's {col} head (te_sr_sc_build_heads)": (
         ("te_sr_sc_build_heads", f'text = "je_space_race_widget_sc_col_{col}"'), f"je_space_race_widget_sc_col_{col}")
        for col in ("role", "fleets", "reserve", "mix", "order")},
@@ -890,7 +905,7 @@ CELLS = {
 SECTION_HEADERS = (r"je_space_race_widget_(control_header|rivals_header|colonies_header|solar_system_header|how_header"
                    r"|fleets_header|powers_header|orbit_header|howc_header"
                    r"|sc_header|space_fleets_header|locations_header|tp_title|xf_title|dp_title|ft_title|cw_title|ld_title"
-                   r"|fw_title)")
+                   r"|fw_title|fo_title)")
 
 
 # The Bases move area's lines that name a place, through the controls' custom
@@ -1123,7 +1138,9 @@ class FigureBudgetTest(unittest.TestCase):
     BUILD = {"br_fleets": "99999", "br_reserve": "99999", "br_mix_weight": "3", "br_mix_share": "100%", "br_order": "9999"}
     FLEET_PAGE = {"fp_role_war": "9999 / 9999", "fp_role_rapid": "9999 / 9999", "fp_role_siege": "9999 / 9999",
                   "fp_role_carrier": "9999 / 9999", "fp_role_tender": "9999 / 9999",
-                  "fp_fire_fleets": "99999.9", "fp_fire_defences": "99999.9", "fl_refit": "3", "fp_repair": "100%"}
+                  "fp_fire_fleets": "99999.9", "fp_fire_defences": "99999.9", "fl_refit": "3", "fp_repair": "100%",
+                  # colony ships as a ship type (colony ships Stage 3): the ships, their stage
+                  "fp_colony": "999", "fp_colony_stage": "5"}
     FLEET_PAGE_WORDS = ("fl_drive", "fp_dock_none", "fp_dock_earth", "fp_dock_port", "fp_dock_flight")
     # Solar System's line: the inbound weeks, and a world's Habitat cap (1 to 4,
     # gen_solar_sites.SITES' slots; test_a_site_s_habitat_cap holds it to the table)

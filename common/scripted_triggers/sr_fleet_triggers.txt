@@ -844,3 +844,29 @@ sr_cf_fast_enemy_bound = {
 		AND = { sr_drive_level >= 3 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 3 } }
 	}
 }
+# Country scope (ours), Stage 3: at war, a fleet of a power at war with us at
+# the location of code CODE, or on its way there, is at least as fast as our
+# colony fleet in slot N, read at that fleet's own drive (a fleet carrying
+# colony ships flies at its drive, never the rapid pace). Automatic's reuse of
+# a colony fleet waiting at Earth (gen_space_fleets._cf_reuse_ok) passes over
+# such a fleet, so an older drive is not sent where a new ship on our newest
+# drive would slip past and it would be caught.
+sr_fl_cf_outpaced = {
+	is_at_war = yes
+	OR = {
+		AND = { sr_fl_$N$_drive_value <= 0 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 0 } }
+		AND = { sr_fl_$N$_drive_value = 1 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 1 } }
+		AND = { sr_fl_$N$_drive_value = 2 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 2 } }
+		AND = { sr_fl_$N$_drive_value >= 3 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 3 } }
+	}
+}
+# Slot N, carrying colony ships, founds by itself on the landing pass (Stage 3's
+# arrival rule, sr_fl_cf_land_at): the programme sent it (Automatic, a site of
+# its own), or the AI owns it, which decides for itself (the owner's C-9 for the
+# AI: "found if they can"). A player's fleet with no site waits for Found.
+sr_fl_cf_founds_itself = {
+	OR = {
+		sr_fl_$N$_cf_programme = yes
+		is_ai = yes
+	}
+}
