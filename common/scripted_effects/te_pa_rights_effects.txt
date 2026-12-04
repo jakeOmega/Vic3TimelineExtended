@@ -347,12 +347,13 @@ te_pa_rights_keep = {
 # Company scope, as te_pa_rights_keep. P20: the right is granted, not money. Where the firm holds a concession in the
 # state already (its ask was one whose basis had ended, te_pa_cn_held_ask_write), nothing opens: no second concession
 # in one state, and its wait since its last look stands; the concession's next quarter reads the basis (line 161 in
-# both ledgers), so it pays its upkeep, buys points, is paid privilege and draws again, and counts toward the cap of
-# two once more. Otherwise the wait goes, so a firm that cannot open here now looks again at its next turn, and it
-# opens now, as its search would (the cost through te_pa_spend_funds by the soft caps, with Funds to spare, the wait
-# set again), where it could open a concession at all, the state still takes one of its (te_pa_cn_site_ok), still has
-# what the firm came for (te_pa_gen_cn_site_has: the search's te_pa_cn_site_has with its type's buildings, since the
-# ask may be years old) and the host is not closed to the home.
+# both ledgers), so it pays its upkeep, buys points, is paid privilege and draws again, and counts toward the cap by
+# size once more (a firm over its cap may restore one it holds: te_pa_can_declare_rights). Otherwise the wait goes, so
+# a firm that cannot open here now looks again at its next turn, and it opens now, as its search would (the cost
+# through te_pa_spend_funds by the soft caps, with Funds to spare, the wait set again), where it could open a
+# concession at all, under its cap (te_pa_can_open_concession), the state still takes one of its (te_pa_cn_site_ok),
+# still has what the firm came for (te_pa_gen_cn_site_has: the search's te_pa_cn_site_has with its type's buildings,
+# since the ask may be years old) and the host is not closed to the home.
 te_pa_rights_open = {
 	clear_saved_scope = te_pa_cn_pick
 	scope:te_pa_rp_st = { save_scope_as = te_pa_cn_pick }

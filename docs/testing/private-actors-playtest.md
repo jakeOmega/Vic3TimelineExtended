@@ -65,6 +65,7 @@ Each logs once a game in `debug.log` (`TE_SELF_CHECK OK|BROKEN <name>`, with its
 turn-time checks wait for 20 firms, so the first lines come within a few months of switching the rule on.
 
 | Line | When | OK means | BROKEN means | Fallback |
+| `firm_size` (P4 of the play-test notes of 2026-12-04) | twelve months after the first firm's turn that reads its size (`te_pa_debug_size`, from `te_pa_size_read`), counting the turns of firms of 20 levels or more whose headquarters was found | a game whose first reading comes in its first years (`early=1`, the world factor under 1.3): the top share per mille lies from 2 to 5, the East India Company's band (2.1 to 3.8 in the July 1836 fixture), and `top_cap` should read 2. A later game: some firm read a profit above 0 (`above_zero`) and none read a quarter of the world's GDP or more (`top_share_per_mille` below 250): a headquarters' `weekly_profit` and its regional headquarters' add up to a profit of the right size. `main` 0 says the engine does not list the headquarters among its regional ones | `BROKEN firm_size scale`: an early game's top share outside 2 to 5 per mille, the profit read at about twice the panel's figure (above 5) or half or less (below 2); `above_zero=0`: `weekly_profit` at a headquarters reads nothing; a top share of 250 or more: a double count | size a firm by its owned levels' share of the world's levels instead, or hold the cap at 2 (`te_pa_cn_max_firm`) |
 |---|---|---|---|---|
 | `firm_share` | after 20 firms' turns whose sector has two levels or more at home | some read a share above 0 and below 1 (`between`): the `company_owned_levels` ladder and the sector's levels both read | `zero` = all: the ladder matched nothing; `full` = all: `te_pa_g_sector_levels` reads too low | zero: a ladder of `company_employed_levels`; full: sum `b:<type>.level` over the owner's states for the sector |
 | `firm_executive` (probe 7) | after the first 20 firms' turns | every firm had an executive (`executive` = `firms`), each held exactly one character ideology, and some held a personality trait | `executive` below `firms`: some company has none; `with_trait` 0: `has_trait` doesn't reach through `company.executive`; `one_ideology` below `executive`: `has_ideology` doesn't | none needed for a missing executive (its temperament is neutral, built); no traits: drop `TRAIT_TEMPERAMENT` and read the ideology alone; no ideology: drop `IDEOLOGY_TEMPERAMENT` |
@@ -4060,6 +4061,63 @@ minority asks by its first pluralist ideology, whatever its core.
      groups. An AI government's lean on its recognition petition counts the same groups (`te_pa_gen_od_hostile_n`). An
      organization with no Demand after its turn shows the militancy hover's "Its demands met" line (−15) and stops
      counting years shut out of power (`te_pa_org_content`), even while its movement still lists a law it wants.
+
+### The play-test notes of 2026-12-04: P4, giant firms' concessions by size, and large firms diversifying (items 659 to 668; 2026-12-04)
+
+A firm's concession cap is now 500 times its profit's share of the world's GDP, rounded up, at least 1 (the owner's
+ruling of 2026-12-04), and a large firm whose holdings at home are full takes new kinds of holding whatever its goal
+(`private_actors.md` § Abroad, "Size and the cap" and "Diversifying"). The size reads the headquarters' profit at each
+firm's turn, so nothing shows until a firm has had its turn. A new 1836 game and the owner's 2020 Byzantium save both
+serve; the figures below are read from them (the fixture save of July 1836 and `logothesion of the romans_2020_03_16`).
+
+659. **The self-check.** In a new game with the rule on, a year after the first turns `debug.log` has
+     `TE_SELF_CHECK OK firm_size` with `top_cap=2` and `top_share_per_mille` about 3 (the East India Company's
+     £1.2–1.4 million a year), and `main=0`. Loaded into the 2020 save, the line a year on reads `top_cap` about 31
+     (SAP, £4.3 billion a year at a world factor of 178) and `top_share_per_mille` about 60.
+660. **1836: two for the East India Company, one for the rest.** In a new game, the East India Company (when it seeks
+     Cheaper Inputs or Dominance) opens a second concession; no other firm holds more than one on a legal basis. A
+     save from before the build in which a small firm holds two keeps both (item 665).
+661. **The giants of 2020.** In the 2020 save, each of Byzantium's large firms (all fifteen seek Dominance and hold two
+     concessions) opens one more concession at each turn it has the Funds and a site, up to its cap: SAP 31, FANUC 29,
+     Hyundai 22, Rosatom 20, Disney 19, Verizon 14, Basic Metal Mining 13, TSMC 11, Samsung 8, Lockheed Martin and Saudi
+     Aramco 6, Basic Home Goods 5, the sugar plantations and Basic Fabrics 4, Basic Paper 1 (it keeps its two). The
+     ledger's line 120 comes once a year a firm at most: the wait, a year for a cap above two, binds first; then Funds
+     (an opening costs about a year's accrual, more where a soft cap doubles it, with half as much again in hand);
+     then sites (two slots a state, its main building there, a legal basis). Over a decade, note how many each holds.
+662. **Diversifying at home.** A large firm (cap 2 or more) whose cartel, press, foundation, laboratory and town are
+     each at their ceiling or not held founds a laboratory at its seat (ledger 81) though it does not seek Technical
+     Lead; a turn later, once that laboratory has reached its ceiling, a foundation (its ledger line) though its
+     Standing is high; then, where its temperament pays welfare, a mild company town at its seat through a year's
+     welfare (ledger 60, then the town on the map). Each kind comes only when the firm has its usual price in hand,
+     and a turn takes the first in that order it can pay for: a firm short of a laboratory's price tries the
+     foundation, then the town, the cheapest (a year's welfare). In the 2020 save, at their
+     next turns: FANUC, Lockheed Martin, Saudi Aramco and Basic Fabrics found a laboratory; SAP, Disney, TSMC, Samsung
+     and Basic Home Goods a town (or nothing, where the executive would break strikes); Hyundai, Rosatom, Verizon,
+     Basic Metal Mining and the sugar plantations still have a holding to buy up, and Basic Paper is too small.
+663. **Diversifying abroad.** A large firm that seeks neither Cheaper Inputs nor Dominance (Friendly Law, Labor Peace,
+     Technical Lead) opens concessions in states with its own main building, up to its cap, once a year; Cheaper
+     Inputs and Dominance firms open through their own verb as before.
+664. **Small firms don't.** A firm whose cap is 1 never diversifies, whatever its Funds; a large firm with a holding
+     below its ceiling buys that first and founds nothing new that turn.
+665. **Keep what you have.** A firm whose profit falls (a recession, its goods' prices falling) holds every
+     concession it had; its count stays above the cap and it opens none until the count falls below it. Its card's
+     head reads "Concessions: N of M" with N above M, and the hover says it keeps what it holds. A concession of its
+     whose basis lapses may still be restored: its firm petitions for investment rights in that state though it is
+     over its cap, and the right granted opens no new concession.
+666. **The cost, and the Involvement bound.** Over a decade on the 2020 save, the monthly pulse takes no visibly
+     longer as the concessions grow (the index of concession states, walked by each firm with a concession every
+     quarter and by every country's Abroad refresh, might grow from about 100 states toward 300). Then grep the
+     session's `error.log` for `INTEREST_MAX_INVOLVEMENT`: none. A home now holds many concessions in one region, and
+     each quarterly add is held to its share of the room its tier leaves below 10,000 (issue #2171); a line there
+     means the shares are not enough, or Back's step met a quarter's adds in the same week.
+667. **The pages.** Byzantium's Abroad list, closed by default, counts the new concessions in its header; opened, a
+     list of 50 or more rows scrolls and reads. SAP's page's concessions card lists each of its concessions with its
+     figures; with 15 or more, the page still scrolls to the cards below it.
+668. **Blanketing a rival.** Watch whether a favored giant fills a rival's states with concessions. What resists it:
+     a legal basis the home must hold in the host (investment rights, a bloc, a subject), a host closed to the home
+     (Isolationism, Command Economy, an embargo), the host's Expel, two slots a state shared with the host's own firms'
+     rivals, and the concession's ceiling (40, the posture's ±20, the basis's 0–20). If one host ends with more than
+     ten of one firm's concessions, note the host and its laws.
 
 ### The play-test notes of 2026-12-03: P5, technology gates for the bombings and their counters (items 631 to 636; 2026-12-04)
 
