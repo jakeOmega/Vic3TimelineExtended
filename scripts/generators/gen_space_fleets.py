@@ -126,11 +126,31 @@ POSTURES = {1: "station", 2: "standoff", 3: "closein", 4: "interdict"}
 STANCES = {1: "avoid", 2: "hit_and_run", 3: "engage", 4: "last"}
 STANCE_DEFAULT = 3
 
+# Colony Fleets' row (colony ships design § 6.1; review of the colony ships PR):
+# a fleet in flight shows the weeks to its landing below this many weeks, then
+# the months and the year, as the abstract colony fleets' rows do.
+CF_WEEKS_SHOWN = 8
+
 # Every variable of a slot, cleared together (sr_fl_clear_at). Its Pursue order
 # (sr_fl_<n>_pursue, design § 6) is one: a new fleet, in a cleared slot, starts
 # with it off, as its stance starts at Engage.
 SLOT_VARS = ("loc", "dest", "depart", "arrive", "leg_quarters", "dv", "supply", "marines", "drive",
-             "refit_until", "posture", "target", "destroy", "charged", "icpt", "stance", "pursue")
+             "refit_until", "posture", "target", "destroy", "charged", "icpt", "stance", "pursue",
+             *("colony", "colony_stage", "colony_site", "cf_wait"))
+# Colony ships (the colony ships design, docs/superpowers/specs/2026-12-04-colony-ships-design.md
+# § 2): a counted cargo of a slot, as its marines are. sr_fl_<n>_colony the whole
+# ships aboard, _colony_stage the stage whose goal paid for them (0 to 5; one
+# stage a fleet), and _colony_site, on a fleet the programme dispatched
+# (Automatic, § 3.3), its world's index. They join SLOT_VARS, so a cleared slot
+# clears them, with _cf_wait, the month the self-check colony_ship_found first
+# saw the fleet able to found and not founding (sr_cf_ship_wait_check; one a
+# fleet, review of the colony ships PR). A ship has no strength, fire, crew,
+# supply or upkeep.
+COLONY_VARS = ("colony", "colony_stage", "colony_site")
+# What a slot loses when its military strength is gone and its colony ships
+# stay, a fleet of colony ships alone (§ 3.5, § 3.6): the roles (with SLOT_VARS'
+# own below), its marines, supply, refit and every combat order.
+MILITARY_VARS = ("marines", "supply", "refit_until", "posture", "target", "destroy", "charged", "icpt", "pursue")
 
 # A slot's variable lists, cleared with it, and on each new leg and landing
 # (sr_fl_dispatch, sr_fl_arrive_at): the players already told of the leg, by
@@ -146,6 +166,7 @@ TICK_CEILING = 999999
 # (sr_fl_each_slot, sr_fl_by_op, sr_fl_by_local). Each names $N$, so every one
 # takes the dispatchers' one argument (script_argument_audit).
 SLOT_ACTIONS = ("clear", "month", "arrive", "note", "new_at_earth", "take_marines", "go",
+                "cf_land", "cf_note", "ai_cf_orders", "cf_debug_land",
                 "land", "fill", "debug_strength", "debug_land", "ai_home",
                 "gather", "apply_losses", "toggle_destroy", "ai_recall", "debug_drive",
                 "ai_assault", "debug_icpt", "icpt_repoint", "reserve_in", "set_pick", "set_posture", "set_target",
@@ -245,6 +266,11 @@ def render_slot_values(n: int) -> list[str]:
     out += _opt(var(n, "dv_value"), var(n, "dv"))
     out += _opt(var(n, "supply_value"), var(n, "supply"))
     out += _opt(var(n, "marines_value"), var(n, "marines"))
+    # Colony ships (colony ships design § 2): the ships aboard, their stage and,
+    # on a fleet the programme dispatched, its world's index (0 none).
+    out += _opt(var(n, "colony_value"), var(n, "colony"))
+    out += _opt(var(n, "colony_stage_value"), var(n, "colony_stage"))
+    out += _opt(var(n, "colony_site_value"), var(n, "colony_site"))
     out += _opt(var(n, "loc_value"), var(n, "loc"))
     out += _opt(var(n, "posture_value"), var(n, "posture"))
     out += _opt(var(n, "stance_value"), var(n, "stance"), str(STANCE_DEFAULT))
@@ -359,8 +385,11 @@ def render_slot_values(n: int) -> list[str]:
 
 
 def _bound(n: int, code: int) -> str:
-    """Slot n is in flight to the location of this code."""
-    return f"has_variable = sr_fl_{n}_dest var:sr_fl_{n}_dest = {code} NOT = {{ has_variable = sr_fl_{n}_loc }}"
+    """Slot n is in flight to the location of this code, a fleet with military
+    strength: a fleet of colony ships alone raises no hostile-fleet alert and
+    counts in no estimate (colony ships design § 3.6)."""
+    return (f"has_variable = sr_fl_{n}_dest var:sr_fl_{n}_dest = {code} NOT = {{ has_variable = sr_fl_{n}_loc }} "
+            f"NOT = {{ sr_fl_{n}_colony_alone = yes }}")
 
 
 def _hostile_inbound(lc: glw.Location) -> list[str]:
@@ -402,6 +431,11 @@ def render_values() -> str:
         out += render_transfer_values(n) + render_marines_values(n) + [""]
     out += ["# Where a transfer goes (sr_det_to): 0 a new fleet, else that slot.",
             *_opt("sr_det_to_value", "sr_det_to"), ""]
+    out += ["# Colony Fleets' row (sr_fl_<n>_cf_when): a fleet landing by this tick lands",
+            "# this week, and one landing before the second shows its weeks; else its",
+            f"# months and year (CF_WEEKS_SHOWN = {CF_WEEKS_SHOWN}).",
+            "sr_fl_cf_soon_tick = { value = sr_fl_tick_now add = 1 }",
+            f"sr_fl_cf_weeks_shown_tick = {{ value = sr_fl_tick_now add = {CF_WEEKS_SHOWN} }}", ""]
     out += ["# ===== Totals, country scope =====",
             "sr_fl_strength_total = {", "\tvalue = 0", *[f"\tadd = {var(n, 'strength')}" for n in range(1, SLOTS + 1)], "}",
             "sr_fl_strength_full_total = {", "\tvalue = 0",
@@ -571,10 +605,23 @@ def render_slot_triggers(n: int) -> list[str]:
              f"global_var:sr_site_holder_{w.key} ?= this }} }}" for w in gss.SITES],
            "\t}",
            "}",
+           "# Rapid response hulls alone, and no colony ships aboard (colony ships design",
+           "# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.",
            f"{var(n, 'all_rapid')} = {{",
            f"\t{var(n, 'rapid_value')} > 0",
            f"\t{var(n, 'rapid_value')} >= {var(n, 'strength')}",
+           f"\tNOT = {{ {var(n, 'carries_colony')} = yes }}",
            "}",
+           "# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of",
+           "# them alone, below the minimum military strength (it travels without",
+           "# becoming a military fleet: no Space Command, crews, supply or upkeep, no",
+           "# place in the location records); a programme fleet, dispatched by Automatic",
+           "# to a world (_colony_site); and a military fleet, the only kind the AI's",
+           "# fleet orders pick (§ 5).",
+           f"{var(n, 'carries_colony')} = {{ {var(n, 'colony_value')} >= 1 }}",
+           f"{var(n, 'colony_alone')} = {{ {var(n, 'carries_colony')} = yes {var(n, 'strength')} < sr_fl_minimum_strength }}",
+           f"{var(n, 'cf_programme')} = {{ has_variable = {var(n, 'colony_site')} {var(n, 'carries_colony')} = yes }}",
+           f"{var(n, 'ai_military')} = {{ {var(n, 'strength')} >= sr_fl_minimum_strength NOT = {{ {var(n, 'carries_colony')} = yes }} }}",
            f"{var(n, 'refitting')} = {{",
            f"\thas_variable = {var(n, 'refit_until')}",
            f"\tvar:{var(n, 'refit_until')} > te_history_month_index",
@@ -614,10 +661,13 @@ def render_slot_triggers(n: int) -> list[str]:
                 f"\thas_variable = {loc}",
                 f"\tNOT = {{ var:{loc} = {b.code} }}",
                 f"\tNOT = {{ {var(n, 'refitting')} = yes }}",
-                f"\t{var(n, 'strength')} >= sr_fl_minimum_strength",
+                # Colony ships design § 3.3: a fleet of colony ships alone needs
+                # neither the minimum strength nor a Space Command (the ships are
+                # the Space Program's, not the military's).
+                f"\tOR = {{ {var(n, 'strength')} >= sr_fl_minimum_strength {var(n, 'colony_alone')} = yes }}",
                 f"\t{var(n, 'dv_value')} >= {var(n, f'leg_dv_{b.key}')}",
                 # UI pass design § 10: no Space Command, no fleet orders.
-                "\tsr_sc_operational = yes"]
+                f"\tOR = {{ sr_sc_operational = yes {var(n, 'colony_alone')} = yes }}"]
         if b.code != EARTH:
             # 6d (design § 15): nothing leaves Earth blockaded or with the launch site lost.
             out.append(f"\tNOT = {{ AND = {{ var:{loc} = {EARTH} sr_launches_barred = yes }} }}")
@@ -754,9 +804,11 @@ def render_slot_triggers(n: int) -> list[str]:
             f"\t\tAND = {{ {var(n, 'posture_value')} = 4 {var(n, 'has_interdict_world')} = yes }}",
             f"\t\tAND = {{ NOT = {{ {var(n, 'posture_value')} = 4 }} {var(n, 'has_hostile_world')} = yes }}",
             "\t}", "}",
-            "# The AI's: at Earth, or where no world of ours is threatened.",
+            "# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),",
+            "# at Earth, or where no world of ours is threatened.",
             f"{var(n, 'ai_free')} = {{",
             f"\thas_variable = {loc}",
+            f"\t{var(n, 'ai_military')} = yes",
             "\tNOT = { "
             + f"OR = {{ {' '.join(f'AND = {{ var:{loc} = {lc.code} sr_fl_ai_threatened_{lc.key} = yes }}' for lc in LOCATIONS[1:])} }}"
             + " }",
@@ -805,7 +857,95 @@ def render_slot_triggers(n: int) -> list[str]:
                 "\t}",
                 f"\t{var(n, 'strength')} >= {{ value = sr_loc_ai_enemy_force_{lc.key} multiply = sr_fl_ai_attack_margin }}",
                 "}"]
+    return out + render_colony_slot_triggers(n)
+
+
+def _stage_ok(n: int, w: gss.Site) -> str:
+    """Slot n's colony ships may found the world w: their stage is at least its."""
+    return f"{var(n, 'colony_stage_value')} >= {w.stage}"
+
+
+def render_colony_slot_triggers(n: int) -> list[str]:
+    """Colony ships design §§ 3.4, 5: slot n's Found and the AI's orders for a
+    fleet of colony ships waiting with no site."""
+    loc = var(n, "loc")
+    out = ["# Colony ships (colony ships design § 3.4): a fleet of a power at war with us",
+           "# is at its location; a world there it may found (unclaimed, not ruined,",
+           "# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found",
+           "# is possible (both, no enemy fleet there: a battle settles that first).",
+           f"{var(n, 'enemy_here')} = {{",
+           f"\thas_variable = {loc}",
+           "\tOR = {",
+           *[f"\t\tAND = {{ var:{loc} = {lc.code} sr_loc_ai_enemy_fleets_{lc.key} > 0 }}" for lc in LOCATIONS],
+           "\t}",
+           "}",
+           f"{var(n, 'has_site_here')} = {{",
+           f"\t{var(n, 'carries_colony')} = yes",
+           f"\thas_variable = {loc}",
+           "\tOR = {"]
+    for lc in CLOSE_IN_LOCATIONS:
+        out.append(f"\t\tAND = {{ var:{loc} = {lc.code} OR = {{ "
+                   + " ".join(f"AND = {{ sr_cf_targetable_{w.key} = yes {_stage_ok(n, w)} }}" for w in worlds_at(lc.key))
+                   + " } }")
+    out += ["\t}", "}",
+            f"{var(n, 'can_found')} = {{ {var(n, 'has_site_here')} = yes NOT = {{ {var(n, 'enemy_here')} = yes }} }}",
+            "# A fleet of only colony ships, at Earth with no world to go to: the next",
+            "# Automatic launch sends it in place of a new colony ship, for a player as for",
+            "# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:",
+            "# reuse at Earth, \"good ideas\").",
+            f"{var(n, 'cf_idle_at_earth')} = {{ {var(n, 'at_earth')} = yes {var(n, 'colony_alone')} = yes "
+            f"NOT = {{ has_variable = {var(n, 'colony_site')} }} }}",
+            "# The leg home can never fit its propellant (colony ships design § 5, the",
+            "# owner's rule for the AI: \"'neither is possible' means never possible\"): away",
+            "# from Earth with no Spaceport of ours there to refuel it, and less propellant",
+            "# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).",
+            f"{var(n, 'cf_never_home')} = {{",
+            f"\thas_variable = {loc}",
+            f"\tNOT = {{ var:{loc} = {EARTH} }}",
+            f"\tNOT = {{ {var(n, 'docked')} = yes }}",
+            "\tOR = {"]
+    for lc in LOCATIONS[1:]:
+        for level, drive in enumerate(DRIVES):
+            drive_test = f"{var(n, 'drive_value')} >= {level}" if level == len(DRIVES) - 1 else f"{var(n, 'drive_value')} = {level}"
+            out.append(f"\t\tAND = {{ var:{loc} = {lc.code} {drive_test} "
+                       f"{var(n, 'dv_value')} < sr_leg_dv_best_{drive}_{lc.key}_earth }}")
+    out += ["\t}", "}",
+            "# A world anywhere it could still found: unclaimed, of its ships' stage or lower",
+            "# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.",
+            f"{var(n, 'cf_any_site')} = {{",
+            "\tOR = {",
+            *[f"\t\tAND = {{ {var(n, 'colony_stage_value')} = {stage} sr_cf_unclaimed_upto_{stage} = yes }}"
+              for stage in sorted({w.stage for w in gss.SITES})],
+            "\t}",
+            "}"]
     return out
+
+
+def render_cf_slot_for() -> list[str]:
+    """sr_cf_slot_for_<loc>_<stage>: a slot for a colony ship bound for a world of
+    that stage at that location (each world's sr_cf_eligible_<key> and its arm of
+    sr_cf_target_ready; review of the colony ships PR). An empty fleet slot (under
+    Simple Colonies one of the six abstract ones: sr_cf_has_free_slot), or under
+    Full a fleet of only colony ships at Earth that the launch sends instead: of
+    that stage or higher and able to make the leg (sr_fl_cf_find_reuse's own
+    test, so a launch that passes always finds a fleet to fill)."""
+    out = ["# A slot for a colony ship to the location LOC, of stage STAGE: an empty one, or",
+           "# under Full a colony fleet waiting at Earth that would go instead (the test of",
+           "# sr_fl_cf_find_reuse)."]
+    for loc, stage in sorted({(s.location, s.stage) for s in gss.SITES if s not in gss.LUNAR},
+                             key=lambda p: (gss.LOCATIONS.index(p[0]), p[1])):
+        out += [f"sr_cf_slot_for_{loc}_{stage} = {{", "\tOR = {", "\t\tsr_cf_has_free_slot = yes", "\t\tAND = {",
+                "\t\t\tsr_colonies_full_enabled = yes", "\t\t\tOR = {"]
+        out += [f"\t\t\t\tAND = {{ {_cf_reuse_ok(n, str(stage), loc)} }}" for n in range(1, SLOTS + 1)]
+        out += ["\t\t\t}", "\t\t}", "\t}", "}"]
+    return out
+
+
+def _cf_reuse_ok(n: int, stage: str, loc: str) -> str:
+    """Slot n is a colony fleet waiting at Earth that a launch to `loc` for a
+    world of `stage` may send (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>)."""
+    return (f"{var(n, 'cf_idle_at_earth')} = yes {var(n, 'colony_stage_value')} >= {stage} "
+            f"{var(n, f'may_depart_{loc}')} = yes")
 
 
 def _hostile_step_free() -> list[str]:
@@ -883,22 +1023,37 @@ def render_triggers() -> str:
             "sr_fl_has_any = {", "\tOR = {", *[f"\t\t{var(n, 'exists')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
             "sr_fl_has_free_slot = {", "\tOR = {",
             *[f"\t\tNOT = {{ {var(n, 'exists')} = yes }}" for n in range(1, SLOTS + 1)], "\t}", "}",
+            "# A fleet of ours carries colony ships (colony ships design § 2).",
+            "sr_fl_any_colony = {", "\tOR = {", *[f"\t\t{var(n, 'carries_colony')} = yes" for n in range(1, SLOTS + 1)],
+            "\t}", "}",
+            "# A military fleet of ours: at least the minimum strength, colony ships aboard",
+            "# or not (a fleet of only colony ships is no military fleet: colony ships design",
+            "# § 3.6). Survey Colony Defences' AI reads it (covert_operations.txt).",
+            "sr_fl_any_warfleet = {", "\tOR = {",
+            *[f"\t\t{var(n, 'strength')} >= sr_fl_minimum_strength" for n in range(1, SLOTS + 1)], "\t}", "}",
+            "# A fleet of only colony ships waits at Earth with no world to go to.",
+            "sr_fl_cf_any_idle_at_earth = {", "\tOR = {",
+            *[f"\t\t{var(n, 'cf_idle_at_earth')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
+            *render_cf_slot_for(),
             "# A fleet of ours at Earth waits for marines (sr_fl_<n>_marines_waiting).",
             "sr_fl_any_marines_waiting = {", "\tOR = {",
             *[f"\t\t{var(n, 'marines_waiting')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
             "", "# A fleet of ours is at, or bound for, the location CODE.",
             "sr_fl_any_at_or_bound = {", "\tOR = {"]
+    # A fleet of colony ships alone is no fleet here (colony ships design § 3.6):
+    # it guards, garrisons, attacks and threatens nothing.
+    mil = {n: f"NOT = {{ {var(n, 'colony_alone')} = yes }}" for n in range(1, SLOTS + 1)}
     for n in range(1, SLOTS + 1):
-        out += [f"\t\tAND = {{ has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = $CODE$ }}",
-                f"\t\tAND = {{ has_variable = {var(n, 'dest')} var:{var(n, 'dest')} = $CODE$ }}"]
+        out += [f"\t\tAND = {{ has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = $CODE$ {mil[n]} }}",
+                f"\t\tAND = {{ has_variable = {var(n, 'dest')} var:{var(n, 'dest')} = $CODE$ {mil[n]} }}"]
     out += ["\t}", "}",
             "# ... at it.",
             "sr_fl_any_at = {", "\tOR = {"]
-    out += [f"\t\tAND = {{ has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = $CODE$ }}" for n in range(1, SLOTS + 1)]
+    out += [f"\t\tAND = {{ has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = $CODE$ {mil[n]} }}" for n in range(1, SLOTS + 1)]
     out += ["\t}", "}",
             "# ... bound for it.",
             "sr_fl_any_bound = {", "\tOR = {"]
-    out += [f"\t\tAND = {{ has_variable = {var(n, 'dest')} var:{var(n, 'dest')} = $CODE$ }}" for n in range(1, SLOTS + 1)]
+    out += [f"\t\tAND = {{ has_variable = {var(n, 'dest')} var:{var(n, 'dest')} = $CODE$ {mil[n]} }}" for n in range(1, SLOTS + 1)]
     out += ["\t}", "}",
             "", *_hostile_step_free(),
             "", "# The target popup's pick (scope:pick, a world's index): a world we may close",
@@ -1549,8 +1704,16 @@ def render_transfer() -> list[str]:
             *_xf_move(),
             "\tset_variable = { name = sr_fl_$M$_dv value = { value = sr_fl_$M$_dv_capacity multiply = local_var:sr_xf_m_dv_share } }",
             "\tset_variable = { name = sr_fl_$M$_supply value = { value = sr_fl_$M$_endurance multiply = local_var:sr_xf_m_supply_share } }",
+            "\t# A fleet of only colony ships has no posture (sr_fl_strip_military_at): an escort",
+            "\t# merged into it takes the posture a fleet arriving there takes (review of the",
+            "\t# colony ships PR), where none would act as Station and light no button.",
             "\tif = {",
-            "\t\tlimit = { sr_fl_$N$_strength < sr_fl_minimum_strength }",
+            "\t\tlimit = { NOT = { has_variable = sr_fl_$M$_posture } has_variable = sr_fl_$M$_loc "
+            "sr_fl_$M$_strength >= sr_fl_minimum_strength }",
+            "\t\tsr_fl_arrival_posture_at = { N = $M$ }",
+            "\t}",
+            "\tif = {",
+            "\t\tlimit = { sr_fl_$N$_strength < sr_fl_minimum_strength NOT = { sr_fl_$N$_carries_colony = yes } }",
             "\t\tsr_fl_clear_at = { N = $N$ }",
             "\t}",
             "\telse = {",
@@ -1605,15 +1768,17 @@ def render_location_effects() -> list[str]:
                    for b in LOCATIONS])
     out += ["}", "",
             "# The slot into the location records (sr_loc_rebuild): where it is, or where",
-            "# it is bound and when it lands.",
+            "# it is bound and when it lands. Never a fleet of colony ships alone (colony",
+            "# ships design § 3.6): it holds no orbit, blockades nothing, takes no part in a",
+            "# battle and raises no hostile-fleet alert.",
             "sr_fl_note_at = {",
             "\tif = {",
-            "\t\tlimit = { has_variable = sr_fl_$N$_loc }",
+            "\t\tlimit = { has_variable = sr_fl_$N$_loc NOT = { sr_fl_$N$_colony_alone = yes } }",
             "\t\tset_local_variable = { name = sr_fl_str value = sr_fl_$N$_strength }"]
     out += _chain([(f"var:sr_fl_$N$_loc = {lc.code}", [f"sr_loc_add_present = {{ LOC = {lc.key} }}"]) for lc in LOCATIONS], 2)
     out += ["\t}",
             "\telse_if = {",
-            "\t\tlimit = { has_variable = sr_fl_$N$_dest has_variable = sr_fl_$N$_arrive }",
+            "\t\tlimit = { has_variable = sr_fl_$N$_dest has_variable = sr_fl_$N$_arrive NOT = { sr_fl_$N$_colony_alone = yes } }",
             "\t\tset_local_variable = { name = sr_fl_arr value = var:sr_fl_$N$_arrive }"]
     out += _chain([(f"var:sr_fl_$N$_dest = {lc.code}", [f"sr_loc_add_inbound = {{ LOC = {lc.key} }}"]) for lc in LOCATIONS], 2)
     out += ["\t}", "}", "",
@@ -1669,10 +1834,13 @@ def render_location_effects() -> list[str]:
 def render_finders() -> list[str]:
     out = ["# ===== Finders (country scope; the slot in local_var:sr_fl_n, 0 for none) =====",
            "# The home fleet (design § 5): the lowest slot at Earth, not in transit or",
-           "# refitting; else the lowest empty slot, created at Earth; else none.",
+           "# refitting, with no colony ships aboard (the reserve's hulls never join a",
+           "# colony fleet: colony ships design § 3.2); else the lowest empty slot,",
+           "# created at Earth; else none.",
            "sr_fl_find_home = {",
            "\tset_local_variable = { name = sr_fl_n value = 0 }"]
-    out += _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} NOT = {{ {var(n, 'refitting')} = yes }}",
+    out += _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} NOT = {{ {var(n, 'refitting')} = yes }} "
+                    f"NOT = {{ {var(n, 'carries_colony')} = yes }}",
                     [f"set_local_variable = {{ name = sr_fl_n value = {n} }}"]) for n in range(1, SLOTS + 1)])
     out += ["\tif = {",
             "\t\tlimit = { local_var:sr_fl_n = 0 }",
@@ -1683,10 +1851,11 @@ def render_finders() -> list[str]:
             "\t\t}",
             "\t}",
             "}",
-            "# The lowest slot at Earth (marines coming home).",
+            "# The lowest slot at Earth (marines coming home), not a fleet of colony ships",
+            "# alone, which has no room for them.",
             "sr_fl_find_at_earth = {",
             "\tset_local_variable = { name = sr_fl_n value = 0 }"]
-    out += _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH}",
+    out += _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} NOT = {{ {var(n, 'colony_alone')} = yes }}",
                     [f"set_local_variable = {{ name = sr_fl_n value = {n} }}"]) for n in range(1, SLOTS + 1)])
     out += ["}",
             "sr_fl_find_empty = {",
@@ -1762,14 +1931,14 @@ def render_ai_effects() -> list[str]:
            "# on a lunar world (lunar colonization § 8.4). One",
            "# order a month. One due on the Moon, a fleet at Earth lands (owner, 2026-11-24).",
            "sr_fl_ai_send_garrisons = {"]
-    landers = _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} "
+    landers = _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} {var(n, 'ai_military')} = yes "
                        f"{var(n, 'marines_value')} >= sr_garrison_marines_needed {var(n, 'can_land')} = yes "
                        f"NOT = {{ {var(n, 'closing_at_earth')} = yes }}",
                        [f"sr_fl_land_at = {{ N = {n} }}"]) for n in range(1, SLOTS + 1)], 0)
     cases = [("sr_loc_garrison_due_earth = yes", landers)]
     for lc in LOCATIONS[1:]:
         k = lc.key
-        senders = _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} "
+        senders = _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} {var(n, 'ai_military')} = yes "
                            f"{var(n, 'marines_value')} >= sr_garrison_marines_needed {var(n, f'may_depart_{k}')} = yes "
                            f"{var(n, f'ai_supplied_{k}')} = yes "
                            f"NOT = {{ {var(n, 'closing_at_earth')} = yes }}",
@@ -1779,10 +1948,12 @@ def render_ai_effects() -> list[str]:
     out += ["}", "",
             "# A fleet away from Earth with nothing to do there (no garrison due, no world of",
             "# ours under threat, and (6c) no enemy world it is attacking while its fleets",
-            "# there are a match for the enemy's) comes home when it can.",
+            "# there are a match for the enemy's) comes home when it can. A military fleet:",
+            "# a fleet of colony ships has its own orders (sr_fl_ai_cf_orders_at).",
             "sr_fl_ai_home_at = {",
             "\tif = {",
-            f"\t\tlimit = {{ has_variable = sr_fl_$N$_loc NOT = {{ var:sr_fl_$N$_loc = {EARTH} }} sr_fl_$N$_may_depart_earth = yes }}"]
+            f"\t\tlimit = {{ has_variable = sr_fl_$N$_loc NOT = {{ var:sr_fl_$N$_loc = {EARTH} }} sr_fl_$N$_ai_military = yes "
+            "sr_fl_$N$_may_depart_earth = yes }"]
     cases = [(f"var:sr_fl_$N$_loc = {lc.code} NOT = {{ sr_loc_garrison_due_{lc.key} = yes }} "
               f"NOT = {{ sr_fl_ai_threatened_{lc.key} = yes }} "
               f"NOT = {{ AND = {{ sr_loc_ai_target_{lc.key} = yes sr_fl_ai_holds_{lc.key} = yes }} }}",
@@ -2024,14 +2195,14 @@ def render_ai_attack() -> list[str]:
             "\tif = {",
             "\t\tlimit = { local_var:sr_ai_tgt > 0 }"]
     for n in range(1, SLOTS + 1):
-        out += [f"\t\tif = {{ limit = {{ {var(n, 'at_earth')} = yes {var(n, 'marines_eff')} > local_var:sr_ai_need "
+        out += [f"\t\tif = {{ limit = {{ {var(n, 'at_earth')} = yes {var(n, 'ai_military')} = yes {var(n, 'marines_eff')} > local_var:sr_ai_need "
                 f"{var(n, 'strength')} > local_var:sr_fl_best }} "
                 f"set_local_variable = {{ name = sr_fl_best value = {var(n, 'strength')} }} "
                 f"set_local_variable = {{ name = sr_fl_n value = {n} }} }}"]
     out += ["\t}"]
     for n in range(1, SLOTS + 1):
         out += ["\tif = {",
-                f"\t\tlimit = {{ {var(n, 'at_earth')} = yes }}",
+                f"\t\tlimit = {{ {var(n, 'at_earth')} = yes {var(n, 'ai_military')} = yes }}",
                 f"\t\tif = {{ limit = {{ has_variable = {var(n, 'destroy')} }} remove_variable = {var(n, 'destroy')} }}",
                 "\t\tif = {",
                 f"\t\t\tlimit = {{ local_var:sr_fl_n = {n} }}",
@@ -2050,7 +2221,7 @@ def render_ai_attack() -> list[str]:
             "# stands off and blockades. Never to destroy (design § 14).",
             "sr_fl_ai_assault_at = {",
             "\tif = {",
-            f"\t\tlimit = {{ has_variable = sr_fl_$N$_loc NOT = {{ var:sr_fl_$N$_loc = {EARTH} }} }}",
+            f"\t\tlimit = {{ has_variable = sr_fl_$N$_loc NOT = {{ var:sr_fl_$N$_loc = {EARTH} }} sr_fl_$N$_ai_military = yes }}",
             "\t\tset_local_variable = { name = sr_ai_tgt value = 0 }",
             "\t\tset_local_variable = { name = sr_ai_need value = 0 }",
             "\t\tset_local_variable = { name = sr_ai_best value = -1 }"]
@@ -2444,6 +2615,93 @@ def render_earth_alert() -> list[str]:
     return out
 
 
+def render_colony_effects() -> list[str]:
+    """Colony ships (docs/superpowers/specs/2026-12-04-colony-ships-design.md):
+    the blocks that enumerate slots, roles or worlds. The one-slot logic is
+    hand-written in common/scripted_effects/sr_colony_ship_effects.txt."""
+    out = ["# ===== Colony ships (colony ships design; sr_colony_ship_effects.txt) =====",
+           "# Slot N's military strength is gone and its colony ships stay (§§ 3.5, 3.6): its",
+           "# roles, marines, supply, refit and combat orders cleared, its stance Avoid. The",
+           "# caller books the crews and marines lost.",
+           "sr_fl_strip_military_at = {"]
+    names = [*[r.key for r in ROLES], *[f"{r.key}_full" for r in ROLES], *MILITARY_VARS]
+    out += [f"\tif = {{ limit = {{ has_variable = sr_fl_$N$_{x} }} remove_variable = sr_fl_$N$_{x} }}" for x in names]
+    out += ["\tset_variable = { name = sr_fl_$N$_stance value = 1 }", "}", "",
+            "# Slot N founds one world at its location (§ 3.4): a programme fleet's own world",
+            "# first, else the first there it may found within its ships' stage, in table",
+            "# order. The caller has checked sr_fl_<n>_can_found.",
+            "sr_fl_cf_found_here_at = {"]
+    out += _chain([(f"var:sr_fl_$N$_loc = {lc.code}", [f"sr_cf_found_any_{lc.key} = {{ N = $N$ }}"])
+                   for lc in CLOSE_IN_LOCATIONS])
+    out.append("}")
+    for lc in CLOSE_IN_LOCATIONS:
+        ws = worlds_at(lc.key)
+        found = lambda w: [f"sr_fl_cf_found_site = {{ N = $N$ KEY = {w.key} INDEX = {w.index} }}"]  # noqa: E731
+        ok = lambda w: f"sr_cf_targetable_{w.key} = yes sr_fl_$N$_colony_stage_value >= {w.stage}"  # noqa: E731
+        cases = [(f"sr_fl_$N$_colony_site_value = {w.index} {ok(w)}", found(w)) for w in ws]
+        cases += [(ok(w), found(w)) for w in ws]
+        out += [f"sr_cf_found_any_{lc.key} = {{", *_chain(cases), "}"]
+    out += ["",
+            "# A colony ship of the programme's (Automatic, § 3.1) into the slot in",
+            "# local_var:sr_fl_n, bound for the location LOC (code CODE).",
+            "sr_fl_cf_launch_by_local = {"]
+    out += _chain([(f"local_var:sr_fl_n = {n}", [f"sr_fl_cf_launch = {{ N = {n} LOC = $LOC$ CODE = $CODE$ }}"])
+                   for n in range(1, SLOTS + 1)])
+    out += ["}",
+            "# A colony fleet of ours waiting at Earth with no site (§ 5, the owner's C-9:",
+            "# reuse at Earth; for a player as for the AI since the review of the colony",
+            "# ships PR) that the launch to LOC can send instead of a new ship: of ships of",
+            "# the new world's stage or higher (local_var:sr_cf_new_stage), and its own",
+            "# propellant covering the leg. The lowest such slot in local_var:sr_fl_n, 0",
+            "# none. The same test as sr_cf_slot_for_<loc>_<stage>.",
+            "sr_fl_cf_find_reuse = {",
+            "\tset_local_variable = { name = sr_fl_n value = 0 }"]
+    out += _chain([(_cf_reuse_ok(n, "local_var:sr_cf_new_stage", "$LOC$"),
+                    [f"set_local_variable = {{ name = sr_fl_n value = {n} }}"]) for n in range(1, SLOTS + 1)])
+    out += ["}",
+            "sr_fl_cf_reuse_by_local = {"]
+    out += _chain([(f"local_var:sr_fl_n = {n}", [f"sr_fl_cf_reuse = {{ N = {n} LOC = $LOC$ CODE = $CODE$ }}"])
+                   for n in range(1, SLOTS + 1)])
+    out += ["}", "",
+            "# The AI frees a fleet slot for its colony ships (§ 5, C-10: colony fleets share",
+            "# the nine): with none free and the colonization bar past a stage-1 goal, its",
+            "# weakest military fleet idle at Earth (stationed, not refitting) goes into its",
+            "# strongest other one there (Transfer's Merge rules, sr_fl_transfer_into).",
+            "sr_fl_ai_free_slot = {",
+            "\tif = {",
+            "\t\tlimit = {",
+            "\t\t\tNOT = { sr_fl_has_free_slot = yes }",
+            "\t\t\tsr_solar_colonization_running = yes",
+            "\t\t\tsr_progress_solar_colonization_value >= sr_colonization_goal_stage_1",
+            "\t\t}",
+            "\t\tset_local_variable = { name = sr_fl_n value = 0 }",
+            "\t\tset_local_variable = { name = sr_fl_m value = 0 }",
+            "\t\tset_local_variable = { name = sr_fl_low value = 999999 }",
+            "\t\tset_local_variable = { name = sr_fl_high value = -1 }"]
+    idle = lambda n: (f"{var(n, 'at_earth')} = yes {var(n, 'ai_military')} = yes "  # noqa: E731
+                      f"NOT = {{ {var(n, 'refitting')} = yes }} NOT = {{ {var(n, 'closing_at_earth')} = yes }}")
+    for n in range(1, SLOTS + 1):
+        out += [f"\t\tif = {{ limit = {{ {idle(n)} {var(n, 'strength')} < local_var:sr_fl_low }} "
+                f"set_local_variable = {{ name = sr_fl_low value = {var(n, 'strength')} }} "
+                f"set_local_variable = {{ name = sr_fl_n value = {n} }} }}"]
+    for n in range(1, SLOTS + 1):
+        out += [f"\t\tif = {{ limit = {{ {idle(n)} NOT = {{ local_var:sr_fl_n = {n} }} {var(n, 'strength')} > local_var:sr_fl_high }} "
+                f"set_local_variable = {{ name = sr_fl_high value = {var(n, 'strength')} }} "
+                f"set_local_variable = {{ name = sr_fl_m value = {n} }} }}"]
+    pairs = []
+    for n in range(1, SLOTS + 1):
+        inner = [(f"local_var:sr_fl_m = {m}", [f"sr_fl_ai_merge_all = {{ N = {n} M = {m} }}"]) for m in _others(n)]
+        pairs.append((f"local_var:sr_fl_n = {n}", _chain(inner, 0)))
+    out += ["\t\tif = {", "\t\t\tlimit = { local_var:sr_fl_n > 0 local_var:sr_fl_m > 0 }", *_chain(pairs, 3), "\t\t}",
+            "\t}", "}",
+            "# All of slot N into slot M: every role and marine chosen, then Transfer's",
+            "# Merge (sr_fl_transfer_into clears N once nothing of it is left).",
+            "sr_fl_ai_merge_all = {"]
+    out += [f"\tset_variable = {{ name = sr_det_amt_{k} value = sr_fl_$N$_{k}_value }}" for k in XF_KEYS]
+    out += ["\tsr_fl_transfer_into = { N = $N$ M = $M$ }", "}"]
+    return out
+
+
 def render_effects() -> str:
     parts = [HEADER.rstrip("\n"),
              "# The fleets' per-slot and per-location effects, from gen_space_fleets (slice 6",
@@ -2454,7 +2712,8 @@ def render_effects() -> str:
                   render_location_effects(),
                   render_finders(), render_records(), render_ai_effects(), render_combat(), render_battle(),
                   render_ai_defend(), render_forecast(),
-                  render_ai_attack(), render_debug(), render_overview_list(), render_earth_alert()):
+                  render_ai_attack(), render_debug(), render_overview_list(), render_earth_alert(),
+                  render_colony_effects()):
         parts += block + [""]
     return "\n".join(parts)
 
@@ -2554,7 +2813,12 @@ def render_display() -> str:
            "#                               a location with no dock, 1 docked at Earth, 2 at a Spaceport",
            "#                               of ours, 3 in flight",
            "#   sr_disp_fl_<n>_repair_pct   the share of its damage a month there repairs, in percent",
-           "#                               (sr_fl_month_at: its dock's share, and only with a Space Command)"]
+           "#                               (sr_fl_month_at: its dock's share, and only with a Space Command)",
+           "#   sr_disp_fl_<n>_months_left, _land_year  the months to its landing, rounded up, and",
+           "#                               the year it lands (Colony Fleets' row, past CF_WEEKS_SHOWN)",
+           "#   sr_disp_fl_<n>_colony       its colony ships: 0 none, 1 a fleet of them alone, 2 escorted",
+           "#   sr_disp_cf_fleet_count, sr_disp_cf_ship_count  our fleets carrying colony ships, and",
+           "#                               the ships (Colony Fleets, colony ships design § 6.1)"]
     for n in range(1, SLOTS + 1):
         out += [f"sr_disp_fl_{n} = {{",
                 "\tvalue = 0",
@@ -2565,6 +2829,20 @@ def render_display() -> str:
                 "\tvalue = 0",
                 f"\tif = {{ limit = {{ has_variable = {var(n, 'arrive')} }} value = var:{var(n, 'arrive')} subtract = sr_fl_tick_now }}",
                 "\tmin = 0",
+                "}",
+                # Colony Fleets' row past CF_WEEKS_SHOWN weeks (review of the colony
+                # ships PR): the months to its landing, rounded up, and the year of
+                # its landing month (the abstract rows' sr_disp_cf_slot_<n>_year).
+                f"sr_disp_fl_{n}_months_left = {{",
+                f"\tvalue = sr_disp_fl_{n}_weeks_left",
+                "\tadd = 3",
+                "\tdivide = 4",
+                "\tfloor = yes",
+                "}",
+                f"sr_disp_fl_{n}_land_year = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ has_variable = {var(n, 'arrive')} }} value = var:{var(n, 'arrive')} add = 3 divide = 4 floor = yes divide = 12 }}",
+                "\tfloor = yes",
                 "}",
                 f"sr_disp_fl_{n}_refit_left = {{",
                 "\tvalue = 0",
@@ -2578,12 +2856,22 @@ def render_display() -> str:
             out.append("}")
         # may_depart_<loc>'s slot-wide terms, in its order; the per-leg one,
         # delta-v, is each row's own (UI pass design § 4).
+        # A fleet of colony ships alone needs neither a Space Command nor the
+        # minimum strength (colony ships design § 3.3).
+        alone = f"{var(n, 'colony_alone')} = yes"
         out += [f"sr_disp_fl_{n}_why = {{",
                 "\tvalue = 0",
-                "\tif = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }",
+                f"\tif = {{ limit = {{ NOT = {{ sr_sc_operational = yes }} NOT = {{ {alone} }} }} value = 4 }}",
                 f"\telse_if = {{ limit = {{ {var(n, 'refitting')} = yes }} value = 1 }}",
-                f"\telse_if = {{ limit = {{ {var(n, 'strength')} < sr_fl_minimum_strength }} value = 2 }}",
+                f"\telse_if = {{ limit = {{ {var(n, 'strength')} < sr_fl_minimum_strength NOT = {{ {alone} }} }} value = 2 }}",
                 f"\telse_if = {{ limit = {{ {var(n, 'at_earth')} = yes sr_launches_barred = yes }} value = 3 }}",
+                "}",
+                "# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships",
+                "# alone, 2 colony ships with an escort. The card and Colony Fleets read it.",
+                f"sr_disp_fl_{n}_colony = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ {alone} }} value = 1 }}",
+                f"\telse_if = {{ limit = {{ {var(n, 'carries_colony')} = yes }} value = 2 }}",
                 "}",
                 f"sr_disp_fl_{n}_pick = {{",
                 "\tvalue = 0",
@@ -2628,7 +2916,9 @@ def render_display() -> str:
                 "}"]
         out += [f"sr_disp_fl_{n}_combat = {{",
                 "\tvalue = 0",
-                f"\tif = {{ limit = {{ has_variable = {var(n, 'loc')} NOT = {{ var:{var(n, 'loc')} = {EARTH} }} }} value = 1 }}",
+                "\t# A fleet of colony ships alone has no posture or target (colony ships § 3.3).",
+                f"\tif = {{ limit = {{ {var(n, 'colony_alone')} = yes }} value = 0 }}",
+                f"\telse_if = {{ limit = {{ has_variable = {var(n, 'loc')} NOT = {{ var:{var(n, 'loc')} = {EARTH} }} }} value = 1 }}",
                 "\t# At Earth only while a lunar world there may be closed in on (lunar",
                 "\t# colonization § 8.1).",
                 f"\telse_if = {{ limit = {{ {var(n, 'at_earth')} = yes {var(n, 'has_hostile_world')} = yes }} value = 1 }}",
@@ -2664,6 +2954,13 @@ def render_display() -> str:
                 "\t}",
                 "}"]
     out += ["",
+            "# Colony Fleets (colony ships design § 6.1): our fleets carrying colony ships and",
+            "# the ships aboard them.",
+            "sr_disp_cf_fleet_count = {", "\tvalue = 0",
+            *[f"\tif = {{ limit = {{ {var(n, 'carries_colony')} = yes }} add = 1 }}" for n in range(1, SLOTS + 1)], "}",
+            "sr_disp_cf_ship_count = {", "\tvalue = 0",
+            *[f"\tadd = {var(n, 'colony_value')}" for n in range(1, SLOTS + 1)], "}",
+            "",
             "# Per location: our strength there, the strongest other power's, the",
             "# inbound record (as the Solar System rows), and our worlds there."]
     for lc in LOCATIONS:
@@ -2897,6 +3194,35 @@ def render_custom_loc() -> str:
             out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'dest')} var:{var(n, 'dest')} = {lc.code} }}",
                     f"\t\tlocalization_key = sr_loc_bound_{lc.key}", "\t}"]
         out += ["\ttext = {", "\t\tlocalization_key = sr_site_name_unknown", "\t}", "}", "",
+                # Colony Fleets' row (colony ships design § 6.1): a programme fleet's
+                # world, else where the fleet is or is bound.
+                f"sr_fl_{n}_cf_name = {{", "\ttype = country", "\trandom_valid = no", ""]
+        for w in gss.SITES:
+            out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'colony_site')} var:{var(n, 'colony_site')} = {w.index} }}",
+                    f"\t\tlocalization_key = sr_site_name_{w.key}", "\t}"]
+        for lc in LOCATIONS:
+            out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {lc.code} }}",
+                    f"\t\tlocalization_key = sr_loc_short_{lc.key}", "\t}"]
+        for lc in LOCATIONS:
+            out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'dest')} var:{var(n, 'dest')} = {lc.code} }}",
+                    f"\t\tlocalization_key = sr_loc_bound_{lc.key}", "\t}"]
+        out += ["\ttext = {", "\t\tlocalization_key = sr_site_name_unknown", "\t}", "}", "",
+                # ... and when it lands, or why it waits (review of the colony ships PR):
+                # for an enemy fleet to leave a world it will found, for the next launch
+                # at Earth, or for orders; in flight, this week, in weeks, then in months
+                # and the year, as the abstract rows read (CF_WEEKS_SHOWN).
+                f"sr_fl_{n}_cf_when = {{", "\ttype = country", "\trandom_valid = no", "",
+                "\ttext = {", f"\t\ttrigger = {{ {var(n, 'has_site_here')} = yes {var(n, 'enemy_here')} = yes }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_enemy", "\t}",
+                "\ttext = {", f"\t\ttrigger = {{ {var(n, 'cf_idle_at_earth')} = yes }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_at_earth", "\t}",
+                "\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'loc')} }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_waiting", "\t}",
+                "\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'arrive')} var:{var(n, 'arrive')} <= sr_fl_cf_soon_tick }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_lands_soon", "\t}",
+                "\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'arrive')} var:{var(n, 'arrive')} < sr_fl_cf_weeks_shown_tick }}",
+                f"\t\tlocalization_key = je_space_race_widget_fl_{n}_cf_lands", "\t}",
+                "\ttext = {", f"\t\tlocalization_key = je_space_race_widget_fl_{n}_cf_lands_months", "\t}", "}", "",
                 f"sr_fl_{n}_pick_name = {{", "\ttype = country", "\trandom_valid = no", ""]
         for lc in LOCATIONS:
             out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = sr_fl_dest_pick_{n} var:sr_fl_dest_pick_{n} = {lc.code} }}",
@@ -3168,7 +3494,27 @@ def _fleet_blocks(n: int) -> list[str]:
         out += _override(f"fl_stance_{c}_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_stance", c)}]"')
     out += _override("fl_destroy_off_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_destroy", 0)}]"')
     out += _override("fl_destroy_on_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_destroy", 1)}]"')
+    # Its colony ships (colony ships design § 6.2): their line while it carries
+    # any; a fleet of them alone has no roles and, of the gauges, Propellant.
+    alone = _eq(f"sr_disp_fl_{n}_colony", 1)
+    out += _override("fl_roles_visible", f'visible = "[Not( {alone} )]"')
+    out += _override("fl_military_visible", f'visible = "[Not( {alone} )]"')
+    out += _override("fl_colony_visible", f'visible = "[{_ge(f"sr_disp_fl_{n}_colony", 1)}]"',
+                     f'tooltip = "je_space_race_widget_fl_{n}_colony_tt"')
+    out += _override("fl_colony", f'text = "je_space_race_widget_fl_{n}_colony"')
     return out
+
+
+def _cf_fleet_row(n: int) -> list[str]:
+    """Slot n's row in Colony Fleets (te_sr_cf_fleet_rows), while it carries
+    colony ships (colony ships design § 6.1)."""
+    out = ["\t\tte_sr_cf_slot_row = {"]
+    out += _override("slot_visible", f'visible = "[{_ge(f"sr_disp_fl_{n}_colony", 1)}]"',
+                     f'tooltip = "je_space_race_widget_fl_{n}_colony_tt"')
+    out += _override("slot_name", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_cf_name')]\"")
+    out += _override("slot_frac", _frac(f"sr_disp_fl_{n}_transit_frac"))
+    out += _override("slot_eta", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_cf_when')]\"")
+    return out + ["\t\t}"]
 
 
 # The card's blocks its page in the Fleets window has no use for
@@ -3177,7 +3523,9 @@ def _fleet_blocks(n: int) -> list[str]:
 # tiles give each role now of full) and the arrow that opens the window.
 _FLEET_ROW_ONLY = re.compile(r"fl_visible|fl_number|fl_open|fl_roll_(?:up|down)|fl_rolled_visible|fl_strength_brief|"
                              r"fl_stance_button|fl_stance_\d_visible|"
-                             r"fl_body_visible|fl_roles_tooltip|fl_role_\w+")
+                             r"fl_body_visible|fl_roles_tooltip|fl_role_\w+|"
+                             # the colony ships' line and what it hides: the page's in PR 3
+                             r"fl_roles_visible|fl_military_visible|fl_colony\w*")
 
 
 def _fleet_page(n: int) -> list[str]:
@@ -3658,6 +4006,17 @@ def render_gui() -> str:
            "\t\tspacing = 6"]
     for n in range(1, SLOTS + 1):
         out += [""] + _fleet_row(n)
+    out += ["\t}", "",
+            "\t### Colony Fleets under Full Colonies (colony ships design § 6.1): a row a",
+            "\t### fleet slot carrying colony ships, on te_sr_cf_slot_row (Colony Fleets'",
+            "\t### own row type): its world or where it is, its leg flown so far, and when",
+            "\t### it lands or that it awaits orders; its ships and their stage on hover.",
+            "\ttype te_sr_cf_fleet_rows = flowcontainer {",
+            "\t\tdirection = vertical",
+            "\t\tignoreinvisible = yes",
+            "\t\tspacing = 2"]
+    for n in range(1, SLOTS + 1):
+        out += [""] + _cf_fleet_row(n)
     out += ["\t}", "",
             "\t### Locations, a strip: the captions' column, then a column per location,",
             "\t### from Earth outward.",

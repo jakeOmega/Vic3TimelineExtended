@@ -191,6 +191,517 @@ sr_lunar_world_free_imbrium = {
 	NOT = { has_global_variable = sr_site_ruined_imbrium }
 }
 
+# Colony ships (colony ships design § 3.1, the owner's C-7: "today's rule, as
+# long as the trip is possible with the fleets' delta-v"): under Full Colonies
+# Automatic sends a colony ship only where a fleet of that ship alone could
+# make the trip by hand, the leg from Earth this month at THIS's drive
+# (sr_leg_dv_<drive>_earth_<loc>) at most that drive's propellant
+# (sr_fl_capacity_<drive>). Country scope, a fleet location beyond Earth.
+sr_cf_reach_inner = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_inner <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_inner <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_inner <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_inner <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_mars = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_mars <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_mars <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_mars <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_mars <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_asteroids = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_asteroids <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_asteroids <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_asteroids <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_asteroids <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_jupiter = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_jupiter <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_jupiter <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_jupiter <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_jupiter <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_saturn = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_saturn <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_saturn <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_saturn <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_saturn <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_uranus = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_uranus <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_uranus <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_uranus <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_uranus <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_neptune = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_neptune <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_neptune <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_neptune <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_neptune <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_kuiper = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_kuiper <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_kuiper <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_kuiper <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_kuiper <= sr_fl_capacity_antimatter }
+	}
+}
+
+# ... in some month: the leg's best month (sr_leg_dv_best_<drive>_earth_<loc>) at
+# most the drive's propellant. Never in reach, a target waits for a better drive
+# (Colony Fleets' hold line, the Target button's hover).
+sr_cf_reach_ever_inner = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_inner <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_inner <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_inner <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_inner <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_ever_mars = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_mars <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_mars <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_mars <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_mars <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_ever_asteroids = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_asteroids <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_asteroids <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_asteroids <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_asteroids <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_ever_jupiter = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_jupiter <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_jupiter <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_jupiter <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_jupiter <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_ever_saturn = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_saturn <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_saturn <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_saturn <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_saturn <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_ever_uranus = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_uranus <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_uranus <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_uranus <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_uranus <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_ever_neptune = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_neptune <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_neptune <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_neptune <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_neptune <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_ever_kuiper = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_kuiper <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_kuiper <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_kuiper <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_kuiper <= sr_fl_capacity_antimatter }
+	}
+}
+
+# Our target (var:sr_cf_target) for Colony Fleets' hold line under Full (the review
+# of the colony ships PR): a world beyond the Moon; its leg in reach this month, and
+# in some month, on our drive; a slot for its colony ship (cf_slot_for).
+sr_cf_target_beyond_moon = {
+	OR = {
+		var:sr_cf_target ?= 1
+		var:sr_cf_target ?= 2
+		var:sr_cf_target ?= 3
+		var:sr_cf_target ?= 4
+		var:sr_cf_target ?= 5
+		var:sr_cf_target ?= 6
+		var:sr_cf_target ?= 7
+		var:sr_cf_target ?= 8
+		var:sr_cf_target ?= 9
+		var:sr_cf_target ?= 10
+		var:sr_cf_target ?= 11
+		var:sr_cf_target ?= 12
+		var:sr_cf_target ?= 13
+		var:sr_cf_target ?= 14
+		var:sr_cf_target ?= 15
+		var:sr_cf_target ?= 16
+		var:sr_cf_target ?= 17
+		var:sr_cf_target ?= 18
+		var:sr_cf_target ?= 19
+		var:sr_cf_target ?= 20
+		var:sr_cf_target ?= 21
+		var:sr_cf_target ?= 22
+		var:sr_cf_target ?= 23
+		var:sr_cf_target ?= 24
+		var:sr_cf_target ?= 25
+		var:sr_cf_target ?= 26
+		var:sr_cf_target ?= 27
+		var:sr_cf_target ?= 28
+		var:sr_cf_target ?= 29
+		var:sr_cf_target ?= 30
+		var:sr_cf_target ?= 31
+		var:sr_cf_target ?= 32
+		var:sr_cf_target ?= 33
+		var:sr_cf_target ?= 34
+	}
+}
+sr_cf_target_reach_now = {
+	OR = {
+		AND = { var:sr_cf_target ?= 1 sr_cf_reach_mars = yes }
+		AND = { var:sr_cf_target ?= 2 sr_cf_reach_mars = yes }
+		AND = { var:sr_cf_target ?= 3 sr_cf_reach_mars = yes }
+		AND = { var:sr_cf_target ?= 4 sr_cf_reach_mars = yes }
+		AND = { var:sr_cf_target ?= 5 sr_cf_reach_mars = yes }
+		AND = { var:sr_cf_target ?= 6 sr_cf_reach_asteroids = yes }
+		AND = { var:sr_cf_target ?= 7 sr_cf_reach_asteroids = yes }
+		AND = { var:sr_cf_target ?= 8 sr_cf_reach_asteroids = yes }
+		AND = { var:sr_cf_target ?= 9 sr_cf_reach_asteroids = yes }
+		AND = { var:sr_cf_target ?= 10 sr_cf_reach_asteroids = yes }
+		AND = { var:sr_cf_target ?= 11 sr_cf_reach_jupiter = yes }
+		AND = { var:sr_cf_target ?= 12 sr_cf_reach_jupiter = yes }
+		AND = { var:sr_cf_target ?= 13 sr_cf_reach_jupiter = yes }
+		AND = { var:sr_cf_target ?= 14 sr_cf_reach_jupiter = yes }
+		AND = { var:sr_cf_target ?= 15 sr_cf_reach_jupiter = yes }
+		AND = { var:sr_cf_target ?= 16 sr_cf_reach_jupiter = yes }
+		AND = { var:sr_cf_target ?= 17 sr_cf_reach_inner = yes }
+		AND = { var:sr_cf_target ?= 18 sr_cf_reach_inner = yes }
+		AND = { var:sr_cf_target ?= 19 sr_cf_reach_saturn = yes }
+		AND = { var:sr_cf_target ?= 20 sr_cf_reach_saturn = yes }
+		AND = { var:sr_cf_target ?= 21 sr_cf_reach_saturn = yes }
+		AND = { var:sr_cf_target ?= 22 sr_cf_reach_saturn = yes }
+		AND = { var:sr_cf_target ?= 23 sr_cf_reach_saturn = yes }
+		AND = { var:sr_cf_target ?= 24 sr_cf_reach_uranus = yes }
+		AND = { var:sr_cf_target ?= 25 sr_cf_reach_uranus = yes }
+		AND = { var:sr_cf_target ?= 26 sr_cf_reach_uranus = yes }
+		AND = { var:sr_cf_target ?= 27 sr_cf_reach_uranus = yes }
+		AND = { var:sr_cf_target ?= 28 sr_cf_reach_neptune = yes }
+		AND = { var:sr_cf_target ?= 29 sr_cf_reach_neptune = yes }
+		AND = { var:sr_cf_target ?= 30 sr_cf_reach_kuiper = yes }
+		AND = { var:sr_cf_target ?= 31 sr_cf_reach_kuiper = yes }
+		AND = { var:sr_cf_target ?= 32 sr_cf_reach_kuiper = yes }
+		AND = { var:sr_cf_target ?= 33 sr_cf_reach_kuiper = yes }
+		AND = { var:sr_cf_target ?= 34 sr_cf_reach_kuiper = yes }
+	}
+}
+sr_cf_target_reach_ever = {
+	OR = {
+		AND = { var:sr_cf_target ?= 1 sr_cf_reach_ever_mars = yes }
+		AND = { var:sr_cf_target ?= 2 sr_cf_reach_ever_mars = yes }
+		AND = { var:sr_cf_target ?= 3 sr_cf_reach_ever_mars = yes }
+		AND = { var:sr_cf_target ?= 4 sr_cf_reach_ever_mars = yes }
+		AND = { var:sr_cf_target ?= 5 sr_cf_reach_ever_mars = yes }
+		AND = { var:sr_cf_target ?= 6 sr_cf_reach_ever_asteroids = yes }
+		AND = { var:sr_cf_target ?= 7 sr_cf_reach_ever_asteroids = yes }
+		AND = { var:sr_cf_target ?= 8 sr_cf_reach_ever_asteroids = yes }
+		AND = { var:sr_cf_target ?= 9 sr_cf_reach_ever_asteroids = yes }
+		AND = { var:sr_cf_target ?= 10 sr_cf_reach_ever_asteroids = yes }
+		AND = { var:sr_cf_target ?= 11 sr_cf_reach_ever_jupiter = yes }
+		AND = { var:sr_cf_target ?= 12 sr_cf_reach_ever_jupiter = yes }
+		AND = { var:sr_cf_target ?= 13 sr_cf_reach_ever_jupiter = yes }
+		AND = { var:sr_cf_target ?= 14 sr_cf_reach_ever_jupiter = yes }
+		AND = { var:sr_cf_target ?= 15 sr_cf_reach_ever_jupiter = yes }
+		AND = { var:sr_cf_target ?= 16 sr_cf_reach_ever_jupiter = yes }
+		AND = { var:sr_cf_target ?= 17 sr_cf_reach_ever_inner = yes }
+		AND = { var:sr_cf_target ?= 18 sr_cf_reach_ever_inner = yes }
+		AND = { var:sr_cf_target ?= 19 sr_cf_reach_ever_saturn = yes }
+		AND = { var:sr_cf_target ?= 20 sr_cf_reach_ever_saturn = yes }
+		AND = { var:sr_cf_target ?= 21 sr_cf_reach_ever_saturn = yes }
+		AND = { var:sr_cf_target ?= 22 sr_cf_reach_ever_saturn = yes }
+		AND = { var:sr_cf_target ?= 23 sr_cf_reach_ever_saturn = yes }
+		AND = { var:sr_cf_target ?= 24 sr_cf_reach_ever_uranus = yes }
+		AND = { var:sr_cf_target ?= 25 sr_cf_reach_ever_uranus = yes }
+		AND = { var:sr_cf_target ?= 26 sr_cf_reach_ever_uranus = yes }
+		AND = { var:sr_cf_target ?= 27 sr_cf_reach_ever_uranus = yes }
+		AND = { var:sr_cf_target ?= 28 sr_cf_reach_ever_neptune = yes }
+		AND = { var:sr_cf_target ?= 29 sr_cf_reach_ever_neptune = yes }
+		AND = { var:sr_cf_target ?= 30 sr_cf_reach_ever_kuiper = yes }
+		AND = { var:sr_cf_target ?= 31 sr_cf_reach_ever_kuiper = yes }
+		AND = { var:sr_cf_target ?= 32 sr_cf_reach_ever_kuiper = yes }
+		AND = { var:sr_cf_target ?= 33 sr_cf_reach_ever_kuiper = yes }
+		AND = { var:sr_cf_target ?= 34 sr_cf_reach_ever_kuiper = yes }
+	}
+}
+sr_cf_target_has_slot = {
+	OR = {
+		AND = { var:sr_cf_target ?= 1 sr_cf_slot_for_mars_1 = yes }
+		AND = { var:sr_cf_target ?= 2 sr_cf_slot_for_mars_1 = yes }
+		AND = { var:sr_cf_target ?= 3 sr_cf_slot_for_mars_1 = yes }
+		AND = { var:sr_cf_target ?= 4 sr_cf_slot_for_mars_1 = yes }
+		AND = { var:sr_cf_target ?= 5 sr_cf_slot_for_mars_1 = yes }
+		AND = { var:sr_cf_target ?= 6 sr_cf_slot_for_asteroids_1 = yes }
+		AND = { var:sr_cf_target ?= 7 sr_cf_slot_for_asteroids_1 = yes }
+		AND = { var:sr_cf_target ?= 8 sr_cf_slot_for_asteroids_1 = yes }
+		AND = { var:sr_cf_target ?= 9 sr_cf_slot_for_asteroids_1 = yes }
+		AND = { var:sr_cf_target ?= 10 sr_cf_slot_for_asteroids_1 = yes }
+		AND = { var:sr_cf_target ?= 11 sr_cf_slot_for_jupiter_2 = yes }
+		AND = { var:sr_cf_target ?= 12 sr_cf_slot_for_jupiter_2 = yes }
+		AND = { var:sr_cf_target ?= 13 sr_cf_slot_for_jupiter_2 = yes }
+		AND = { var:sr_cf_target ?= 14 sr_cf_slot_for_jupiter_2 = yes }
+		AND = { var:sr_cf_target ?= 15 sr_cf_slot_for_jupiter_2 = yes }
+		AND = { var:sr_cf_target ?= 16 sr_cf_slot_for_jupiter_2 = yes }
+		AND = { var:sr_cf_target ?= 17 sr_cf_slot_for_inner_2 = yes }
+		AND = { var:sr_cf_target ?= 18 sr_cf_slot_for_inner_3 = yes }
+		AND = { var:sr_cf_target ?= 19 sr_cf_slot_for_saturn_3 = yes }
+		AND = { var:sr_cf_target ?= 20 sr_cf_slot_for_saturn_3 = yes }
+		AND = { var:sr_cf_target ?= 21 sr_cf_slot_for_saturn_3 = yes }
+		AND = { var:sr_cf_target ?= 22 sr_cf_slot_for_saturn_3 = yes }
+		AND = { var:sr_cf_target ?= 23 sr_cf_slot_for_saturn_3 = yes }
+		AND = { var:sr_cf_target ?= 24 sr_cf_slot_for_uranus_4 = yes }
+		AND = { var:sr_cf_target ?= 25 sr_cf_slot_for_uranus_4 = yes }
+		AND = { var:sr_cf_target ?= 26 sr_cf_slot_for_uranus_4 = yes }
+		AND = { var:sr_cf_target ?= 27 sr_cf_slot_for_uranus_4 = yes }
+		AND = { var:sr_cf_target ?= 28 sr_cf_slot_for_neptune_4 = yes }
+		AND = { var:sr_cf_target ?= 29 sr_cf_slot_for_neptune_4 = yes }
+		AND = { var:sr_cf_target ?= 30 sr_cf_slot_for_kuiper_5 = yes }
+		AND = { var:sr_cf_target ?= 31 sr_cf_slot_for_kuiper_5 = yes }
+		AND = { var:sr_cf_target ?= 32 sr_cf_slot_for_kuiper_5 = yes }
+		AND = { var:sr_cf_target ?= 33 sr_cf_slot_for_kuiper_5 = yes }
+		AND = { var:sr_cf_target ?= 34 sr_cf_slot_for_kuiper_5 = yes }
+	}
+}
+# The Target button's world (scope:site) is beyond the Moon and never in reach on
+# our drive (its hover says so; choosing it stays open: a later drive reaches it).
+sr_cf_scope_site_never_reach = {
+	OR = {
+		AND = { scope:site = 1 NOT = { sr_cf_reach_ever_mars = yes } }
+		AND = { scope:site = 2 NOT = { sr_cf_reach_ever_mars = yes } }
+		AND = { scope:site = 3 NOT = { sr_cf_reach_ever_mars = yes } }
+		AND = { scope:site = 4 NOT = { sr_cf_reach_ever_mars = yes } }
+		AND = { scope:site = 5 NOT = { sr_cf_reach_ever_mars = yes } }
+		AND = { scope:site = 6 NOT = { sr_cf_reach_ever_asteroids = yes } }
+		AND = { scope:site = 7 NOT = { sr_cf_reach_ever_asteroids = yes } }
+		AND = { scope:site = 8 NOT = { sr_cf_reach_ever_asteroids = yes } }
+		AND = { scope:site = 9 NOT = { sr_cf_reach_ever_asteroids = yes } }
+		AND = { scope:site = 10 NOT = { sr_cf_reach_ever_asteroids = yes } }
+		AND = { scope:site = 11 NOT = { sr_cf_reach_ever_jupiter = yes } }
+		AND = { scope:site = 12 NOT = { sr_cf_reach_ever_jupiter = yes } }
+		AND = { scope:site = 13 NOT = { sr_cf_reach_ever_jupiter = yes } }
+		AND = { scope:site = 14 NOT = { sr_cf_reach_ever_jupiter = yes } }
+		AND = { scope:site = 15 NOT = { sr_cf_reach_ever_jupiter = yes } }
+		AND = { scope:site = 16 NOT = { sr_cf_reach_ever_jupiter = yes } }
+		AND = { scope:site = 17 NOT = { sr_cf_reach_ever_inner = yes } }
+		AND = { scope:site = 18 NOT = { sr_cf_reach_ever_inner = yes } }
+		AND = { scope:site = 19 NOT = { sr_cf_reach_ever_saturn = yes } }
+		AND = { scope:site = 20 NOT = { sr_cf_reach_ever_saturn = yes } }
+		AND = { scope:site = 21 NOT = { sr_cf_reach_ever_saturn = yes } }
+		AND = { scope:site = 22 NOT = { sr_cf_reach_ever_saturn = yes } }
+		AND = { scope:site = 23 NOT = { sr_cf_reach_ever_saturn = yes } }
+		AND = { scope:site = 24 NOT = { sr_cf_reach_ever_uranus = yes } }
+		AND = { scope:site = 25 NOT = { sr_cf_reach_ever_uranus = yes } }
+		AND = { scope:site = 26 NOT = { sr_cf_reach_ever_uranus = yes } }
+		AND = { scope:site = 27 NOT = { sr_cf_reach_ever_uranus = yes } }
+		AND = { scope:site = 28 NOT = { sr_cf_reach_ever_neptune = yes } }
+		AND = { scope:site = 29 NOT = { sr_cf_reach_ever_neptune = yes } }
+		AND = { scope:site = 30 NOT = { sr_cf_reach_ever_kuiper = yes } }
+		AND = { scope:site = 31 NOT = { sr_cf_reach_ever_kuiper = yes } }
+		AND = { scope:site = 32 NOT = { sr_cf_reach_ever_kuiper = yes } }
+		AND = { scope:site = 33 NOT = { sr_cf_reach_ever_kuiper = yes } }
+		AND = { scope:site = 34 NOT = { sr_cf_reach_ever_kuiper = yes } }
+	}
+}
+
+# An unclaimed world of stage STAGE or lower (the AI deletes a colony fleet at
+# Earth with none for its ships: colony ships design § 5). Any scope.
+sr_cf_unclaimed_upto_0 = {
+	OR = {
+		NOT = { has_global_variable = sr_colony_shackleton }
+		NOT = { has_global_variable = sr_colony_peary }
+		NOT = { has_global_variable = sr_colony_tranquility }
+		NOT = { has_global_variable = sr_colony_marius_hills }
+		NOT = { has_global_variable = sr_colony_daedalus }
+		NOT = { has_global_variable = sr_colony_imbrium }
+	}
+}
+sr_cf_unclaimed_upto_1 = {
+	OR = {
+		NOT = { has_global_variable = sr_colony_valles_marineris }
+		NOT = { has_global_variable = sr_colony_olympus_mons }
+		NOT = { has_global_variable = sr_colony_hellas_planitia }
+		NOT = { has_global_variable = sr_colony_utopia_planitia }
+		NOT = { has_global_variable = sr_colony_arcadia_planitia }
+		NOT = { has_global_variable = sr_colony_ceres }
+		NOT = { has_global_variable = sr_colony_vesta }
+		NOT = { has_global_variable = sr_colony_psyche }
+		NOT = { has_global_variable = sr_colony_pallas }
+		NOT = { has_global_variable = sr_colony_hygiea }
+		NOT = { has_global_variable = sr_colony_shackleton }
+		NOT = { has_global_variable = sr_colony_peary }
+		NOT = { has_global_variable = sr_colony_tranquility }
+		NOT = { has_global_variable = sr_colony_marius_hills }
+		NOT = { has_global_variable = sr_colony_daedalus }
+		NOT = { has_global_variable = sr_colony_imbrium }
+	}
+}
+sr_cf_unclaimed_upto_2 = {
+	OR = {
+		NOT = { has_global_variable = sr_colony_valles_marineris }
+		NOT = { has_global_variable = sr_colony_olympus_mons }
+		NOT = { has_global_variable = sr_colony_hellas_planitia }
+		NOT = { has_global_variable = sr_colony_utopia_planitia }
+		NOT = { has_global_variable = sr_colony_arcadia_planitia }
+		NOT = { has_global_variable = sr_colony_ceres }
+		NOT = { has_global_variable = sr_colony_vesta }
+		NOT = { has_global_variable = sr_colony_psyche }
+		NOT = { has_global_variable = sr_colony_pallas }
+		NOT = { has_global_variable = sr_colony_hygiea }
+		NOT = { has_global_variable = sr_colony_io }
+		NOT = { has_global_variable = sr_colony_europa }
+		NOT = { has_global_variable = sr_colony_ganymede }
+		NOT = { has_global_variable = sr_colony_callisto }
+		NOT = { has_global_variable = sr_colony_himalia }
+		NOT = { has_global_variable = sr_colony_amalthea }
+		NOT = { has_global_variable = sr_colony_venus }
+		NOT = { has_global_variable = sr_colony_shackleton }
+		NOT = { has_global_variable = sr_colony_peary }
+		NOT = { has_global_variable = sr_colony_tranquility }
+		NOT = { has_global_variable = sr_colony_marius_hills }
+		NOT = { has_global_variable = sr_colony_daedalus }
+		NOT = { has_global_variable = sr_colony_imbrium }
+	}
+}
+sr_cf_unclaimed_upto_3 = {
+	OR = {
+		NOT = { has_global_variable = sr_colony_valles_marineris }
+		NOT = { has_global_variable = sr_colony_olympus_mons }
+		NOT = { has_global_variable = sr_colony_hellas_planitia }
+		NOT = { has_global_variable = sr_colony_utopia_planitia }
+		NOT = { has_global_variable = sr_colony_arcadia_planitia }
+		NOT = { has_global_variable = sr_colony_ceres }
+		NOT = { has_global_variable = sr_colony_vesta }
+		NOT = { has_global_variable = sr_colony_psyche }
+		NOT = { has_global_variable = sr_colony_pallas }
+		NOT = { has_global_variable = sr_colony_hygiea }
+		NOT = { has_global_variable = sr_colony_io }
+		NOT = { has_global_variable = sr_colony_europa }
+		NOT = { has_global_variable = sr_colony_ganymede }
+		NOT = { has_global_variable = sr_colony_callisto }
+		NOT = { has_global_variable = sr_colony_himalia }
+		NOT = { has_global_variable = sr_colony_amalthea }
+		NOT = { has_global_variable = sr_colony_venus }
+		NOT = { has_global_variable = sr_colony_mercury }
+		NOT = { has_global_variable = sr_colony_titan }
+		NOT = { has_global_variable = sr_colony_enceladus }
+		NOT = { has_global_variable = sr_colony_rhea }
+		NOT = { has_global_variable = sr_colony_mimas }
+		NOT = { has_global_variable = sr_colony_iapetus }
+		NOT = { has_global_variable = sr_colony_shackleton }
+		NOT = { has_global_variable = sr_colony_peary }
+		NOT = { has_global_variable = sr_colony_tranquility }
+		NOT = { has_global_variable = sr_colony_marius_hills }
+		NOT = { has_global_variable = sr_colony_daedalus }
+		NOT = { has_global_variable = sr_colony_imbrium }
+	}
+}
+sr_cf_unclaimed_upto_4 = {
+	OR = {
+		NOT = { has_global_variable = sr_colony_valles_marineris }
+		NOT = { has_global_variable = sr_colony_olympus_mons }
+		NOT = { has_global_variable = sr_colony_hellas_planitia }
+		NOT = { has_global_variable = sr_colony_utopia_planitia }
+		NOT = { has_global_variable = sr_colony_arcadia_planitia }
+		NOT = { has_global_variable = sr_colony_ceres }
+		NOT = { has_global_variable = sr_colony_vesta }
+		NOT = { has_global_variable = sr_colony_psyche }
+		NOT = { has_global_variable = sr_colony_pallas }
+		NOT = { has_global_variable = sr_colony_hygiea }
+		NOT = { has_global_variable = sr_colony_io }
+		NOT = { has_global_variable = sr_colony_europa }
+		NOT = { has_global_variable = sr_colony_ganymede }
+		NOT = { has_global_variable = sr_colony_callisto }
+		NOT = { has_global_variable = sr_colony_himalia }
+		NOT = { has_global_variable = sr_colony_amalthea }
+		NOT = { has_global_variable = sr_colony_venus }
+		NOT = { has_global_variable = sr_colony_mercury }
+		NOT = { has_global_variable = sr_colony_titan }
+		NOT = { has_global_variable = sr_colony_enceladus }
+		NOT = { has_global_variable = sr_colony_rhea }
+		NOT = { has_global_variable = sr_colony_mimas }
+		NOT = { has_global_variable = sr_colony_iapetus }
+		NOT = { has_global_variable = sr_colony_titania }
+		NOT = { has_global_variable = sr_colony_oberon }
+		NOT = { has_global_variable = sr_colony_miranda }
+		NOT = { has_global_variable = sr_colony_ariel }
+		NOT = { has_global_variable = sr_colony_triton }
+		NOT = { has_global_variable = sr_colony_proteus }
+		NOT = { has_global_variable = sr_colony_shackleton }
+		NOT = { has_global_variable = sr_colony_peary }
+		NOT = { has_global_variable = sr_colony_tranquility }
+		NOT = { has_global_variable = sr_colony_marius_hills }
+		NOT = { has_global_variable = sr_colony_daedalus }
+		NOT = { has_global_variable = sr_colony_imbrium }
+	}
+}
+sr_cf_unclaimed_upto_5 = {
+	OR = {
+		NOT = { has_global_variable = sr_colony_valles_marineris }
+		NOT = { has_global_variable = sr_colony_olympus_mons }
+		NOT = { has_global_variable = sr_colony_hellas_planitia }
+		NOT = { has_global_variable = sr_colony_utopia_planitia }
+		NOT = { has_global_variable = sr_colony_arcadia_planitia }
+		NOT = { has_global_variable = sr_colony_ceres }
+		NOT = { has_global_variable = sr_colony_vesta }
+		NOT = { has_global_variable = sr_colony_psyche }
+		NOT = { has_global_variable = sr_colony_pallas }
+		NOT = { has_global_variable = sr_colony_hygiea }
+		NOT = { has_global_variable = sr_colony_io }
+		NOT = { has_global_variable = sr_colony_europa }
+		NOT = { has_global_variable = sr_colony_ganymede }
+		NOT = { has_global_variable = sr_colony_callisto }
+		NOT = { has_global_variable = sr_colony_himalia }
+		NOT = { has_global_variable = sr_colony_amalthea }
+		NOT = { has_global_variable = sr_colony_venus }
+		NOT = { has_global_variable = sr_colony_mercury }
+		NOT = { has_global_variable = sr_colony_titan }
+		NOT = { has_global_variable = sr_colony_enceladus }
+		NOT = { has_global_variable = sr_colony_rhea }
+		NOT = { has_global_variable = sr_colony_mimas }
+		NOT = { has_global_variable = sr_colony_iapetus }
+		NOT = { has_global_variable = sr_colony_titania }
+		NOT = { has_global_variable = sr_colony_oberon }
+		NOT = { has_global_variable = sr_colony_miranda }
+		NOT = { has_global_variable = sr_colony_ariel }
+		NOT = { has_global_variable = sr_colony_triton }
+		NOT = { has_global_variable = sr_colony_proteus }
+		NOT = { has_global_variable = sr_colony_pluto }
+		NOT = { has_global_variable = sr_colony_eris }
+		NOT = { has_global_variable = sr_colony_makemake }
+		NOT = { has_global_variable = sr_colony_haumea }
+		NOT = { has_global_variable = sr_colony_sedna }
+		NOT = { has_global_variable = sr_colony_shackleton }
+		NOT = { has_global_variable = sr_colony_peary }
+		NOT = { has_global_variable = sr_colony_tranquility }
+		NOT = { has_global_variable = sr_colony_marius_hills }
+		NOT = { has_global_variable = sr_colony_daedalus }
+		NOT = { has_global_variable = sr_colony_imbrium }
+	}
+}
+
 # THIS holds a world beyond the Moon (stage 1 or later): Deep Space's colony
 # arm (sr_cf_targetable_<key>, stages 3 to 5; lunar colonization design § 4). A
 # lunar colony alone doesn't open the outer system. Country scope.
@@ -244,7 +755,10 @@ sr_has_colony_beyond_moon = {
 #                           paid launch the approach accepts, or a torch; Mercury and
 #                           the Moon always)
 #   sr_cf_eligible_<key>    the automatic pick may take it: targetable, a fleet slot free
-#                           (not for the Moon, founded at once), departs, its cost
+#                           or under Full a colony fleet waiting at Earth to send
+#                           (sr_cf_slot_for_<loc>_<stage>; not for the Moon, founded at
+#                           once), departs, under Full the leg in reach and no enemy
+#                           fleet at Earth (colony ships design § 3.1), its cost
 #                           covered, its transit within 180 months (design § 7);
 #                           the goal alone first, the cheap test before the window's
 #   sr_cf_beaten_<key>      a fleet already on its way lands no later than ours would
@@ -260,9 +774,10 @@ sr_cf_targetable_valles_marineris = {
 sr_cf_departs_valles_marineris = { sr_launch_target_cost_mars < sr_launch_never }
 sr_cf_eligible_valles_marineris = {
 	sr_cf_targetable_valles_marineris = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_mars_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_valles_marineris
 	sr_cf_departs_valles_marineris = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_valles_marineris
 	sr_transit_months_mars <= sr_cf_horizon_months
 }
@@ -282,9 +797,10 @@ sr_cf_targetable_olympus_mons = {
 sr_cf_departs_olympus_mons = { sr_launch_target_cost_mars < sr_launch_never }
 sr_cf_eligible_olympus_mons = {
 	sr_cf_targetable_olympus_mons = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_mars_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_olympus_mons
 	sr_cf_departs_olympus_mons = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_olympus_mons
 	sr_transit_months_mars <= sr_cf_horizon_months
 }
@@ -304,9 +820,10 @@ sr_cf_targetable_hellas_planitia = {
 sr_cf_departs_hellas_planitia = { sr_launch_target_cost_mars < sr_launch_never }
 sr_cf_eligible_hellas_planitia = {
 	sr_cf_targetable_hellas_planitia = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_mars_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_hellas_planitia
 	sr_cf_departs_hellas_planitia = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_hellas_planitia
 	sr_transit_months_mars <= sr_cf_horizon_months
 }
@@ -326,9 +843,10 @@ sr_cf_targetable_utopia_planitia = {
 sr_cf_departs_utopia_planitia = { sr_launch_target_cost_mars < sr_launch_never }
 sr_cf_eligible_utopia_planitia = {
 	sr_cf_targetable_utopia_planitia = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_mars_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_utopia_planitia
 	sr_cf_departs_utopia_planitia = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_utopia_planitia
 	sr_transit_months_mars <= sr_cf_horizon_months
 }
@@ -348,9 +866,10 @@ sr_cf_targetable_arcadia_planitia = {
 sr_cf_departs_arcadia_planitia = { sr_launch_target_cost_mars < sr_launch_never }
 sr_cf_eligible_arcadia_planitia = {
 	sr_cf_targetable_arcadia_planitia = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_mars_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_arcadia_planitia
 	sr_cf_departs_arcadia_planitia = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_arcadia_planitia
 	sr_transit_months_mars <= sr_cf_horizon_months
 }
@@ -370,9 +889,10 @@ sr_cf_targetable_ceres = {
 sr_cf_departs_ceres = { sr_launch_target_cost_ceres < sr_launch_never }
 sr_cf_eligible_ceres = {
 	sr_cf_targetable_ceres = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_asteroids_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_ceres
 	sr_cf_departs_ceres = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_ceres
 	sr_transit_months_ceres <= sr_cf_horizon_months
 }
@@ -389,12 +909,13 @@ sr_cf_targetable_vesta = {
 		sr_colonies_contested_enabled = yes
 	}
 }
-sr_cf_departs_vesta = { sr_launch_target_cost_vesta < sr_launch_never }
+sr_cf_departs_vesta = { OR = { sr_colonies_full_enabled = yes sr_launch_target_cost_vesta < sr_launch_never } }
 sr_cf_eligible_vesta = {
 	sr_cf_targetable_vesta = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_asteroids_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_vesta
 	sr_cf_departs_vesta = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_vesta
 	sr_transit_months_vesta <= sr_cf_horizon_months
 }
@@ -411,12 +932,13 @@ sr_cf_targetable_psyche = {
 		sr_colonies_contested_enabled = yes
 	}
 }
-sr_cf_departs_psyche = { sr_launch_target_cost_psyche < sr_launch_never }
+sr_cf_departs_psyche = { OR = { sr_colonies_full_enabled = yes sr_launch_target_cost_psyche < sr_launch_never } }
 sr_cf_eligible_psyche = {
 	sr_cf_targetable_psyche = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_asteroids_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_psyche
 	sr_cf_departs_psyche = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_psyche
 	sr_transit_months_psyche <= sr_cf_horizon_months
 }
@@ -433,12 +955,13 @@ sr_cf_targetable_pallas = {
 		sr_colonies_contested_enabled = yes
 	}
 }
-sr_cf_departs_pallas = { sr_launch_target_cost_pallas < sr_launch_never }
+sr_cf_departs_pallas = { OR = { sr_colonies_full_enabled = yes sr_launch_target_cost_pallas < sr_launch_never } }
 sr_cf_eligible_pallas = {
 	sr_cf_targetable_pallas = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_asteroids_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_pallas
 	sr_cf_departs_pallas = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_pallas
 	sr_transit_months_pallas <= sr_cf_horizon_months
 }
@@ -455,12 +978,13 @@ sr_cf_targetable_hygiea = {
 		sr_colonies_contested_enabled = yes
 	}
 }
-sr_cf_departs_hygiea = { sr_launch_target_cost_hygiea < sr_launch_never }
+sr_cf_departs_hygiea = { OR = { sr_colonies_full_enabled = yes sr_launch_target_cost_hygiea < sr_launch_never } }
 sr_cf_eligible_hygiea = {
 	sr_cf_targetable_hygiea = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_asteroids_1 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_hygiea
 	sr_cf_departs_hygiea = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_hygiea
 	sr_transit_months_hygiea <= sr_cf_horizon_months
 }
@@ -480,9 +1004,10 @@ sr_cf_targetable_io = {
 sr_cf_departs_io = { sr_launch_target_cost_jupiter < sr_launch_never }
 sr_cf_eligible_io = {
 	sr_cf_targetable_io = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_jupiter_2 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_io
 	sr_cf_departs_io = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_io
 	sr_transit_months_jupiter <= sr_cf_horizon_months
 }
@@ -502,9 +1027,10 @@ sr_cf_targetable_europa = {
 sr_cf_departs_europa = { sr_launch_target_cost_jupiter < sr_launch_never }
 sr_cf_eligible_europa = {
 	sr_cf_targetable_europa = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_jupiter_2 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_europa
 	sr_cf_departs_europa = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_europa
 	sr_transit_months_jupiter <= sr_cf_horizon_months
 }
@@ -524,9 +1050,10 @@ sr_cf_targetable_ganymede = {
 sr_cf_departs_ganymede = { sr_launch_target_cost_jupiter < sr_launch_never }
 sr_cf_eligible_ganymede = {
 	sr_cf_targetable_ganymede = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_jupiter_2 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_ganymede
 	sr_cf_departs_ganymede = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_ganymede
 	sr_transit_months_jupiter <= sr_cf_horizon_months
 }
@@ -546,9 +1073,10 @@ sr_cf_targetable_callisto = {
 sr_cf_departs_callisto = { sr_launch_target_cost_jupiter < sr_launch_never }
 sr_cf_eligible_callisto = {
 	sr_cf_targetable_callisto = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_jupiter_2 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_callisto
 	sr_cf_departs_callisto = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_callisto
 	sr_transit_months_jupiter <= sr_cf_horizon_months
 }
@@ -568,9 +1096,10 @@ sr_cf_targetable_himalia = {
 sr_cf_departs_himalia = { sr_launch_target_cost_jupiter < sr_launch_never }
 sr_cf_eligible_himalia = {
 	sr_cf_targetable_himalia = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_jupiter_2 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_himalia
 	sr_cf_departs_himalia = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_himalia
 	sr_transit_months_jupiter <= sr_cf_horizon_months
 }
@@ -590,9 +1119,10 @@ sr_cf_targetable_amalthea = {
 sr_cf_departs_amalthea = { sr_launch_target_cost_jupiter < sr_launch_never }
 sr_cf_eligible_amalthea = {
 	sr_cf_targetable_amalthea = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_jupiter_2 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_amalthea
 	sr_cf_departs_amalthea = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_amalthea
 	sr_transit_months_jupiter <= sr_cf_horizon_months
 }
@@ -612,9 +1142,10 @@ sr_cf_targetable_venus = {
 sr_cf_departs_venus = { sr_launch_target_cost_venus < sr_launch_never }
 sr_cf_eligible_venus = {
 	sr_cf_targetable_venus = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_inner_2 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_venus
 	sr_cf_departs_venus = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_venus
 	sr_transit_months_venus <= sr_cf_horizon_months
 }
@@ -640,9 +1171,10 @@ sr_cf_targetable_mercury = {
 sr_cf_departs_mercury = { always = yes }
 sr_cf_eligible_mercury = {
 	sr_cf_targetable_mercury = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_inner_3 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_mercury
 	sr_cf_departs_mercury = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_mercury
 	sr_transit_months_mercury <= sr_cf_horizon_months
 }
@@ -668,9 +1200,10 @@ sr_cf_targetable_titan = {
 sr_cf_departs_titan = { sr_launch_target_cost_saturn < sr_launch_never }
 sr_cf_eligible_titan = {
 	sr_cf_targetable_titan = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_saturn_3 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_titan
 	sr_cf_departs_titan = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_titan
 	sr_transit_months_saturn <= sr_cf_horizon_months
 }
@@ -696,9 +1229,10 @@ sr_cf_targetable_enceladus = {
 sr_cf_departs_enceladus = { sr_launch_target_cost_saturn < sr_launch_never }
 sr_cf_eligible_enceladus = {
 	sr_cf_targetable_enceladus = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_saturn_3 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_enceladus
 	sr_cf_departs_enceladus = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_enceladus
 	sr_transit_months_saturn <= sr_cf_horizon_months
 }
@@ -724,9 +1258,10 @@ sr_cf_targetable_rhea = {
 sr_cf_departs_rhea = { sr_launch_target_cost_saturn < sr_launch_never }
 sr_cf_eligible_rhea = {
 	sr_cf_targetable_rhea = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_saturn_3 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_rhea
 	sr_cf_departs_rhea = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_rhea
 	sr_transit_months_saturn <= sr_cf_horizon_months
 }
@@ -752,9 +1287,10 @@ sr_cf_targetable_mimas = {
 sr_cf_departs_mimas = { sr_launch_target_cost_saturn < sr_launch_never }
 sr_cf_eligible_mimas = {
 	sr_cf_targetable_mimas = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_saturn_3 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_mimas
 	sr_cf_departs_mimas = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_mimas
 	sr_transit_months_saturn <= sr_cf_horizon_months
 }
@@ -780,9 +1316,10 @@ sr_cf_targetable_iapetus = {
 sr_cf_departs_iapetus = { sr_launch_target_cost_saturn < sr_launch_never }
 sr_cf_eligible_iapetus = {
 	sr_cf_targetable_iapetus = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_saturn_3 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_iapetus
 	sr_cf_departs_iapetus = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_iapetus
 	sr_transit_months_saturn <= sr_cf_horizon_months
 }
@@ -808,9 +1345,10 @@ sr_cf_targetable_titania = {
 sr_cf_departs_titania = { sr_launch_target_cost_uranus < sr_launch_never }
 sr_cf_eligible_titania = {
 	sr_cf_targetable_titania = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_uranus_4 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_titania
 	sr_cf_departs_titania = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_uranus = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_titania
 	sr_transit_months_uranus <= sr_cf_horizon_months
 }
@@ -836,9 +1374,10 @@ sr_cf_targetable_oberon = {
 sr_cf_departs_oberon = { sr_launch_target_cost_uranus < sr_launch_never }
 sr_cf_eligible_oberon = {
 	sr_cf_targetable_oberon = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_uranus_4 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_oberon
 	sr_cf_departs_oberon = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_uranus = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_oberon
 	sr_transit_months_uranus <= sr_cf_horizon_months
 }
@@ -864,9 +1403,10 @@ sr_cf_targetable_miranda = {
 sr_cf_departs_miranda = { sr_launch_target_cost_uranus < sr_launch_never }
 sr_cf_eligible_miranda = {
 	sr_cf_targetable_miranda = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_uranus_4 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_miranda
 	sr_cf_departs_miranda = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_uranus = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_miranda
 	sr_transit_months_uranus <= sr_cf_horizon_months
 }
@@ -892,9 +1432,10 @@ sr_cf_targetable_ariel = {
 sr_cf_departs_ariel = { sr_launch_target_cost_uranus < sr_launch_never }
 sr_cf_eligible_ariel = {
 	sr_cf_targetable_ariel = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_uranus_4 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_ariel
 	sr_cf_departs_ariel = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_uranus = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_ariel
 	sr_transit_months_uranus <= sr_cf_horizon_months
 }
@@ -920,9 +1461,10 @@ sr_cf_targetable_triton = {
 sr_cf_departs_triton = { sr_launch_target_cost_neptune < sr_launch_never }
 sr_cf_eligible_triton = {
 	sr_cf_targetable_triton = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_neptune_4 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_triton
 	sr_cf_departs_triton = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_neptune = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_triton
 	sr_transit_months_neptune <= sr_cf_horizon_months
 }
@@ -948,9 +1490,10 @@ sr_cf_targetable_proteus = {
 sr_cf_departs_proteus = { sr_launch_target_cost_neptune < sr_launch_never }
 sr_cf_eligible_proteus = {
 	sr_cf_targetable_proteus = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_neptune_4 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_proteus
 	sr_cf_departs_proteus = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_neptune = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_proteus
 	sr_transit_months_neptune <= sr_cf_horizon_months
 }
@@ -976,9 +1519,10 @@ sr_cf_targetable_pluto = {
 sr_cf_departs_pluto = { sr_launch_target_cost_kuiper < sr_launch_never }
 sr_cf_eligible_pluto = {
 	sr_cf_targetable_pluto = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_kuiper_5 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_pluto
 	sr_cf_departs_pluto = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_pluto
 	sr_transit_months_kuiper <= sr_cf_horizon_months
 }
@@ -1004,9 +1548,10 @@ sr_cf_targetable_eris = {
 sr_cf_departs_eris = { sr_launch_target_cost_kuiper < sr_launch_never }
 sr_cf_eligible_eris = {
 	sr_cf_targetable_eris = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_kuiper_5 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_eris
 	sr_cf_departs_eris = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_eris
 	sr_transit_months_kuiper <= sr_cf_horizon_months
 }
@@ -1032,9 +1577,10 @@ sr_cf_targetable_makemake = {
 sr_cf_departs_makemake = { sr_launch_target_cost_kuiper < sr_launch_never }
 sr_cf_eligible_makemake = {
 	sr_cf_targetable_makemake = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_kuiper_5 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_makemake
 	sr_cf_departs_makemake = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_makemake
 	sr_transit_months_kuiper <= sr_cf_horizon_months
 }
@@ -1060,9 +1606,10 @@ sr_cf_targetable_haumea = {
 sr_cf_departs_haumea = { sr_launch_target_cost_kuiper < sr_launch_never }
 sr_cf_eligible_haumea = {
 	sr_cf_targetable_haumea = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_kuiper_5 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_haumea
 	sr_cf_departs_haumea = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_haumea
 	sr_transit_months_kuiper <= sr_cf_horizon_months
 }
@@ -1088,9 +1635,10 @@ sr_cf_targetable_sedna = {
 sr_cf_departs_sedna = { sr_launch_target_cost_kuiper < sr_launch_never }
 sr_cf_eligible_sedna = {
 	sr_cf_targetable_sedna = yes
-	sr_cf_has_free_slot = yes
+	sr_cf_slot_for_kuiper_5 = yes
 	sr_progress_solar_colonization_value >= sr_cf_goal_sedna
 	sr_cf_departs_sedna = yes
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } }
 	sr_progress_solar_colonization_value >= sr_cf_cost_sedna
 	sr_transit_months_kuiper <= sr_cf_horizon_months
 }
@@ -1267,44 +1815,45 @@ sr_cf_target_valid = {
 }
 
 # The target can be launched for now: targetable, a fleet slot free (not for the
-# Moon, founded at once; slots never fill under races only), departs, its cost covered.
+# Moon, founded at once; slots never fill under races only), under Full the leg in
+# reach and no enemy fleet at Earth, departs, its cost covered.
 sr_cf_target_ready = {
 	has_variable = sr_cf_target
 	OR = {
-		AND = { var:sr_cf_target = 1 sr_cf_targetable_valles_marineris = yes sr_cf_has_free_slot = yes sr_cf_departs_valles_marineris = yes sr_progress_solar_colonization_value >= sr_cf_cost_valles_marineris }
-		AND = { var:sr_cf_target = 2 sr_cf_targetable_olympus_mons = yes sr_cf_has_free_slot = yes sr_cf_departs_olympus_mons = yes sr_progress_solar_colonization_value >= sr_cf_cost_olympus_mons }
-		AND = { var:sr_cf_target = 3 sr_cf_targetable_hellas_planitia = yes sr_cf_has_free_slot = yes sr_cf_departs_hellas_planitia = yes sr_progress_solar_colonization_value >= sr_cf_cost_hellas_planitia }
-		AND = { var:sr_cf_target = 4 sr_cf_targetable_utopia_planitia = yes sr_cf_has_free_slot = yes sr_cf_departs_utopia_planitia = yes sr_progress_solar_colonization_value >= sr_cf_cost_utopia_planitia }
-		AND = { var:sr_cf_target = 5 sr_cf_targetable_arcadia_planitia = yes sr_cf_has_free_slot = yes sr_cf_departs_arcadia_planitia = yes sr_progress_solar_colonization_value >= sr_cf_cost_arcadia_planitia }
-		AND = { var:sr_cf_target = 6 sr_cf_targetable_ceres = yes sr_cf_has_free_slot = yes sr_cf_departs_ceres = yes sr_progress_solar_colonization_value >= sr_cf_cost_ceres }
-		AND = { var:sr_cf_target = 7 sr_cf_targetable_vesta = yes sr_cf_has_free_slot = yes sr_cf_departs_vesta = yes sr_progress_solar_colonization_value >= sr_cf_cost_vesta }
-		AND = { var:sr_cf_target = 8 sr_cf_targetable_psyche = yes sr_cf_has_free_slot = yes sr_cf_departs_psyche = yes sr_progress_solar_colonization_value >= sr_cf_cost_psyche }
-		AND = { var:sr_cf_target = 9 sr_cf_targetable_pallas = yes sr_cf_has_free_slot = yes sr_cf_departs_pallas = yes sr_progress_solar_colonization_value >= sr_cf_cost_pallas }
-		AND = { var:sr_cf_target = 10 sr_cf_targetable_hygiea = yes sr_cf_has_free_slot = yes sr_cf_departs_hygiea = yes sr_progress_solar_colonization_value >= sr_cf_cost_hygiea }
-		AND = { var:sr_cf_target = 11 sr_cf_targetable_io = yes sr_cf_has_free_slot = yes sr_cf_departs_io = yes sr_progress_solar_colonization_value >= sr_cf_cost_io }
-		AND = { var:sr_cf_target = 12 sr_cf_targetable_europa = yes sr_cf_has_free_slot = yes sr_cf_departs_europa = yes sr_progress_solar_colonization_value >= sr_cf_cost_europa }
-		AND = { var:sr_cf_target = 13 sr_cf_targetable_ganymede = yes sr_cf_has_free_slot = yes sr_cf_departs_ganymede = yes sr_progress_solar_colonization_value >= sr_cf_cost_ganymede }
-		AND = { var:sr_cf_target = 14 sr_cf_targetable_callisto = yes sr_cf_has_free_slot = yes sr_cf_departs_callisto = yes sr_progress_solar_colonization_value >= sr_cf_cost_callisto }
-		AND = { var:sr_cf_target = 15 sr_cf_targetable_himalia = yes sr_cf_has_free_slot = yes sr_cf_departs_himalia = yes sr_progress_solar_colonization_value >= sr_cf_cost_himalia }
-		AND = { var:sr_cf_target = 16 sr_cf_targetable_amalthea = yes sr_cf_has_free_slot = yes sr_cf_departs_amalthea = yes sr_progress_solar_colonization_value >= sr_cf_cost_amalthea }
-		AND = { var:sr_cf_target = 17 sr_cf_targetable_venus = yes sr_cf_has_free_slot = yes sr_cf_departs_venus = yes sr_progress_solar_colonization_value >= sr_cf_cost_venus }
-		AND = { var:sr_cf_target = 18 sr_cf_targetable_mercury = yes sr_cf_has_free_slot = yes sr_cf_departs_mercury = yes sr_progress_solar_colonization_value >= sr_cf_cost_mercury }
-		AND = { var:sr_cf_target = 19 sr_cf_targetable_titan = yes sr_cf_has_free_slot = yes sr_cf_departs_titan = yes sr_progress_solar_colonization_value >= sr_cf_cost_titan }
-		AND = { var:sr_cf_target = 20 sr_cf_targetable_enceladus = yes sr_cf_has_free_slot = yes sr_cf_departs_enceladus = yes sr_progress_solar_colonization_value >= sr_cf_cost_enceladus }
-		AND = { var:sr_cf_target = 21 sr_cf_targetable_rhea = yes sr_cf_has_free_slot = yes sr_cf_departs_rhea = yes sr_progress_solar_colonization_value >= sr_cf_cost_rhea }
-		AND = { var:sr_cf_target = 22 sr_cf_targetable_mimas = yes sr_cf_has_free_slot = yes sr_cf_departs_mimas = yes sr_progress_solar_colonization_value >= sr_cf_cost_mimas }
-		AND = { var:sr_cf_target = 23 sr_cf_targetable_iapetus = yes sr_cf_has_free_slot = yes sr_cf_departs_iapetus = yes sr_progress_solar_colonization_value >= sr_cf_cost_iapetus }
-		AND = { var:sr_cf_target = 24 sr_cf_targetable_titania = yes sr_cf_has_free_slot = yes sr_cf_departs_titania = yes sr_progress_solar_colonization_value >= sr_cf_cost_titania }
-		AND = { var:sr_cf_target = 25 sr_cf_targetable_oberon = yes sr_cf_has_free_slot = yes sr_cf_departs_oberon = yes sr_progress_solar_colonization_value >= sr_cf_cost_oberon }
-		AND = { var:sr_cf_target = 26 sr_cf_targetable_miranda = yes sr_cf_has_free_slot = yes sr_cf_departs_miranda = yes sr_progress_solar_colonization_value >= sr_cf_cost_miranda }
-		AND = { var:sr_cf_target = 27 sr_cf_targetable_ariel = yes sr_cf_has_free_slot = yes sr_cf_departs_ariel = yes sr_progress_solar_colonization_value >= sr_cf_cost_ariel }
-		AND = { var:sr_cf_target = 28 sr_cf_targetable_triton = yes sr_cf_has_free_slot = yes sr_cf_departs_triton = yes sr_progress_solar_colonization_value >= sr_cf_cost_triton }
-		AND = { var:sr_cf_target = 29 sr_cf_targetable_proteus = yes sr_cf_has_free_slot = yes sr_cf_departs_proteus = yes sr_progress_solar_colonization_value >= sr_cf_cost_proteus }
-		AND = { var:sr_cf_target = 30 sr_cf_targetable_pluto = yes sr_cf_has_free_slot = yes sr_cf_departs_pluto = yes sr_progress_solar_colonization_value >= sr_cf_cost_pluto }
-		AND = { var:sr_cf_target = 31 sr_cf_targetable_eris = yes sr_cf_has_free_slot = yes sr_cf_departs_eris = yes sr_progress_solar_colonization_value >= sr_cf_cost_eris }
-		AND = { var:sr_cf_target = 32 sr_cf_targetable_makemake = yes sr_cf_has_free_slot = yes sr_cf_departs_makemake = yes sr_progress_solar_colonization_value >= sr_cf_cost_makemake }
-		AND = { var:sr_cf_target = 33 sr_cf_targetable_haumea = yes sr_cf_has_free_slot = yes sr_cf_departs_haumea = yes sr_progress_solar_colonization_value >= sr_cf_cost_haumea }
-		AND = { var:sr_cf_target = 34 sr_cf_targetable_sedna = yes sr_cf_has_free_slot = yes sr_cf_departs_sedna = yes sr_progress_solar_colonization_value >= sr_cf_cost_sedna }
+		AND = { var:sr_cf_target = 1 sr_cf_targetable_valles_marineris = yes sr_cf_slot_for_mars_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_valles_marineris = yes sr_progress_solar_colonization_value >= sr_cf_cost_valles_marineris }
+		AND = { var:sr_cf_target = 2 sr_cf_targetable_olympus_mons = yes sr_cf_slot_for_mars_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_olympus_mons = yes sr_progress_solar_colonization_value >= sr_cf_cost_olympus_mons }
+		AND = { var:sr_cf_target = 3 sr_cf_targetable_hellas_planitia = yes sr_cf_slot_for_mars_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_hellas_planitia = yes sr_progress_solar_colonization_value >= sr_cf_cost_hellas_planitia }
+		AND = { var:sr_cf_target = 4 sr_cf_targetable_utopia_planitia = yes sr_cf_slot_for_mars_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_utopia_planitia = yes sr_progress_solar_colonization_value >= sr_cf_cost_utopia_planitia }
+		AND = { var:sr_cf_target = 5 sr_cf_targetable_arcadia_planitia = yes sr_cf_slot_for_mars_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mars = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_arcadia_planitia = yes sr_progress_solar_colonization_value >= sr_cf_cost_arcadia_planitia }
+		AND = { var:sr_cf_target = 6 sr_cf_targetable_ceres = yes sr_cf_slot_for_asteroids_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_ceres = yes sr_progress_solar_colonization_value >= sr_cf_cost_ceres }
+		AND = { var:sr_cf_target = 7 sr_cf_targetable_vesta = yes sr_cf_slot_for_asteroids_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_vesta = yes sr_progress_solar_colonization_value >= sr_cf_cost_vesta }
+		AND = { var:sr_cf_target = 8 sr_cf_targetable_psyche = yes sr_cf_slot_for_asteroids_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_psyche = yes sr_progress_solar_colonization_value >= sr_cf_cost_psyche }
+		AND = { var:sr_cf_target = 9 sr_cf_targetable_pallas = yes sr_cf_slot_for_asteroids_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_pallas = yes sr_progress_solar_colonization_value >= sr_cf_cost_pallas }
+		AND = { var:sr_cf_target = 10 sr_cf_targetable_hygiea = yes sr_cf_slot_for_asteroids_1 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_asteroids = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_hygiea = yes sr_progress_solar_colonization_value >= sr_cf_cost_hygiea }
+		AND = { var:sr_cf_target = 11 sr_cf_targetable_io = yes sr_cf_slot_for_jupiter_2 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_io = yes sr_progress_solar_colonization_value >= sr_cf_cost_io }
+		AND = { var:sr_cf_target = 12 sr_cf_targetable_europa = yes sr_cf_slot_for_jupiter_2 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_europa = yes sr_progress_solar_colonization_value >= sr_cf_cost_europa }
+		AND = { var:sr_cf_target = 13 sr_cf_targetable_ganymede = yes sr_cf_slot_for_jupiter_2 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_ganymede = yes sr_progress_solar_colonization_value >= sr_cf_cost_ganymede }
+		AND = { var:sr_cf_target = 14 sr_cf_targetable_callisto = yes sr_cf_slot_for_jupiter_2 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_callisto = yes sr_progress_solar_colonization_value >= sr_cf_cost_callisto }
+		AND = { var:sr_cf_target = 15 sr_cf_targetable_himalia = yes sr_cf_slot_for_jupiter_2 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_himalia = yes sr_progress_solar_colonization_value >= sr_cf_cost_himalia }
+		AND = { var:sr_cf_target = 16 sr_cf_targetable_amalthea = yes sr_cf_slot_for_jupiter_2 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_amalthea = yes sr_progress_solar_colonization_value >= sr_cf_cost_amalthea }
+		AND = { var:sr_cf_target = 17 sr_cf_targetable_venus = yes sr_cf_slot_for_inner_2 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_venus = yes sr_progress_solar_colonization_value >= sr_cf_cost_venus }
+		AND = { var:sr_cf_target = 18 sr_cf_targetable_mercury = yes sr_cf_slot_for_inner_3 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_mercury = yes sr_progress_solar_colonization_value >= sr_cf_cost_mercury }
+		AND = { var:sr_cf_target = 19 sr_cf_targetable_titan = yes sr_cf_slot_for_saturn_3 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_titan = yes sr_progress_solar_colonization_value >= sr_cf_cost_titan }
+		AND = { var:sr_cf_target = 20 sr_cf_targetable_enceladus = yes sr_cf_slot_for_saturn_3 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_enceladus = yes sr_progress_solar_colonization_value >= sr_cf_cost_enceladus }
+		AND = { var:sr_cf_target = 21 sr_cf_targetable_rhea = yes sr_cf_slot_for_saturn_3 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_rhea = yes sr_progress_solar_colonization_value >= sr_cf_cost_rhea }
+		AND = { var:sr_cf_target = 22 sr_cf_targetable_mimas = yes sr_cf_slot_for_saturn_3 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_mimas = yes sr_progress_solar_colonization_value >= sr_cf_cost_mimas }
+		AND = { var:sr_cf_target = 23 sr_cf_targetable_iapetus = yes sr_cf_slot_for_saturn_3 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_iapetus = yes sr_progress_solar_colonization_value >= sr_cf_cost_iapetus }
+		AND = { var:sr_cf_target = 24 sr_cf_targetable_titania = yes sr_cf_slot_for_uranus_4 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_uranus = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_titania = yes sr_progress_solar_colonization_value >= sr_cf_cost_titania }
+		AND = { var:sr_cf_target = 25 sr_cf_targetable_oberon = yes sr_cf_slot_for_uranus_4 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_uranus = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_oberon = yes sr_progress_solar_colonization_value >= sr_cf_cost_oberon }
+		AND = { var:sr_cf_target = 26 sr_cf_targetable_miranda = yes sr_cf_slot_for_uranus_4 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_uranus = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_miranda = yes sr_progress_solar_colonization_value >= sr_cf_cost_miranda }
+		AND = { var:sr_cf_target = 27 sr_cf_targetable_ariel = yes sr_cf_slot_for_uranus_4 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_uranus = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_ariel = yes sr_progress_solar_colonization_value >= sr_cf_cost_ariel }
+		AND = { var:sr_cf_target = 28 sr_cf_targetable_triton = yes sr_cf_slot_for_neptune_4 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_neptune = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_triton = yes sr_progress_solar_colonization_value >= sr_cf_cost_triton }
+		AND = { var:sr_cf_target = 29 sr_cf_targetable_proteus = yes sr_cf_slot_for_neptune_4 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_neptune = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_proteus = yes sr_progress_solar_colonization_value >= sr_cf_cost_proteus }
+		AND = { var:sr_cf_target = 30 sr_cf_targetable_pluto = yes sr_cf_slot_for_kuiper_5 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_pluto = yes sr_progress_solar_colonization_value >= sr_cf_cost_pluto }
+		AND = { var:sr_cf_target = 31 sr_cf_targetable_eris = yes sr_cf_slot_for_kuiper_5 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_eris = yes sr_progress_solar_colonization_value >= sr_cf_cost_eris }
+		AND = { var:sr_cf_target = 32 sr_cf_targetable_makemake = yes sr_cf_slot_for_kuiper_5 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_makemake = yes sr_progress_solar_colonization_value >= sr_cf_cost_makemake }
+		AND = { var:sr_cf_target = 33 sr_cf_targetable_haumea = yes sr_cf_slot_for_kuiper_5 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_haumea = yes sr_progress_solar_colonization_value >= sr_cf_cost_haumea }
+		AND = { var:sr_cf_target = 34 sr_cf_targetable_sedna = yes sr_cf_slot_for_kuiper_5 = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_kuiper = yes NOT = { sr_earth_hostile_present = yes } } } sr_cf_departs_sedna = yes sr_progress_solar_colonization_value >= sr_cf_cost_sedna }
 		AND = { var:sr_cf_target = 35 sr_cf_targetable_shackleton = yes sr_cf_departs_shackleton = yes sr_progress_solar_colonization_value >= sr_cf_cost_shackleton }
 		AND = { var:sr_cf_target = 36 sr_cf_targetable_peary = yes sr_cf_departs_peary = yes sr_progress_solar_colonization_value >= sr_cf_cost_peary }
 		AND = { var:sr_cf_target = 37 sr_cf_targetable_tranquility = yes sr_cf_departs_tranquility = yes sr_progress_solar_colonization_value >= sr_cf_cost_tranquility }

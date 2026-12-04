@@ -59,6 +59,16 @@ the `law_pick_chance` self-check). A law that forbids monopolies ending or grand
 adds items 406 to 415 and the `charter_grandfathered` self-check. pa5's draw among laws close in score adds items
 416 to 419 and the `law_pick_factor` self-check.
 
+The later sections each name their own self-checks, if any. The QoL pass adds items 279 to 286, the top-bar alert
+clicks items 330 to 341, and the pressure on a rival's holding and who is a rival items 350 to 364 and 390 to 394.
+pa5's ministries on a case and the laws that weigh on Connections and favors add items 420 to 431, and pa6's movement
+actors items 432 to 453. The organizations add items 454 to 467 (A1), 474 to 481 and 506 to 520 (A2), 537 to 548
+(B1), 550 to 567 (C) and 568 to 583 (B2), three fixes to them items 533 to 536, and what the sessions of 2026-12-02
+saw items 468 to 473. pa7 adds items 459, 482 to 505 and 521 to 532: a movement's widgets, the firm's page, patronage,
+what the firms take from the investment pool and the cartel's cut. A Move Abroad's alert is item 549. The play-test
+notes of 2026-12-03 and 2026-12-04 add items 584 to 674, among them the law tooltip's Firms block in vanilla's style
+and the Enact button's summary (items 669 to 674), whose wording items 273 to 276 now quote.
+
 ## Self-checks
 
 Each logs once a game in `debug.log` (`TE_SELF_CHECK OK|BROKEN <name>`, with its counts), with the rule on. The four
@@ -1390,8 +1400,9 @@ country with several firms in different sectors (a 1900 Germany, Britain or the 
 
 273. **The hovered law reaches script.** *Seen 2026-11-29* (a harness session on a copy of a 1936 save, as Byzantium): Laissez-Faire in force read "For: 7" over Peloponnese Metals, Eastern Thrace Fabrics and East Roman Home Goods with their Market Power, Regulatory Bodies in force "Against: 7" over the same three, and `error.log` held no line from the block; the names came through `ExecuteTooltip` with no scope header. Still to see: a law with firms on both sides. Open the change-law panel of a covered group (Antitrust, Labor Rights, the
     Economic System) and hover a law you are not enacting, and your law in force. After Movements and Agitators:
-    "Your firms, by what it does to them:", then "For: N" and "Against: N", each over up to three of your firms with
-    "(Market Power N)" beside each. A side with no firm is left out. Note `debug.log` and `error.log` while
+    the title "Firms:", then "Firms in favor: N" and "Firms opposed: N", each over up to three of your firms with
+    "(Market Power N)" beside each (item 669; the session above read the old wording, "For: 7"). A side with no firm
+    is left out. Note `debug.log` and `error.log` while
     hovering: no line naming `te_pa_tip_law` or `type`. A scope of the wrong type would show there as about one line
     an evaluation from the readers' guard (`exists = scope:te_pa_tip_law.type`, the outer limit of each
     `te_pa_gen_tip_*` in `te_pa_gen_values.txt` and `te_pa_gen_effects.txt`), with no block: the case below. Check
@@ -1402,15 +1413,16 @@ country with several firms in different sectors (a 1900 Germany, Britain or the 
     item 274's level. If the counts show but no names do, the scripted GUI's saved scope is the part that fails:
     drop the names' textboxes (`_names`) from `firms_block` and keep the counts.
 274. **The law being enacted.** *Seen 2026-11-29* (the same session, Workers' Protections being enacted, its sides open after the firms' turns): "Against: 7, £1.32M put in openly" over the three largest spenders with their money, after Movements and Agitators and before the divider, so the reused Politics lines find their country in the tooltip. Still to see: a side with firms and no spender (its three largest by Market Power), and the days between an enactment starting and its sides opening. Enact a covered law that splits your firms. Once its sides open (the next quarter,
-    or a firm's turn), its tooltip gives "For: N, £X put in openly" and "Against: N, £Y put in openly", and under
-    each the firms that have put most in openly with their sums: the same figures as the tab's Politics section,
+    or a firm's turn), its tooltip gives "Firms in favor: N" and "Firms opposed: N", each with "Money given openly:
+    £X" under it once a firm on that side has given some (item 670), and under each the firms that have put most in
+    openly with their sums: the same figures as the tab's Politics section,
     which now counts the firms from the day the sides open rather than from the first spend. A side on which no firm
     has put money in yet names instead the three with the most Market Power, as item 273 does (with `FIRMS_ANY_LAW =
     False`, it shows its count alone). Before the sides open, the block is item 273's. If the firms' lines print a
     raw key or nothing while the Politics section prints them, the block's `datacontext = "[GetPlayer]"` does not
     give the lines their `Country`: give the tooltip lines keys of their own that read `GetPlayer`.
 275. **Three names, most Market Power first.** *Seen 2026-11-29*: with seven firms on a side, three names, 42, 38 and 37, in that order. On a law where four or more of your firms stand on one side, three
-    names show, ordered by the figure beside them, and the count above gives the rest. If every firm on the side is
+    names show, ordered by the figure beside them, and "and N more" under them gives the rest (item 670). If every firm on the side is
     listed, `max` is not honored in a tooltip's walk: name the three by position instead (three `ordered_company`
     with `position` 0, 1 and 2, each behind `te_pa_side_top_one`'s count guard). If they are out of order,
     `order_by` is not honored there; note it, the names alone still say who is on the side.
@@ -1420,8 +1432,9 @@ country with several firms in different sectors (a 1900 Germany, Britain or the 
     law (its National Info), and, after switching the rule off mid-game, any covered law: each tooltip is vanilla's,
     with no blank line where the block would sit. While hovering a covered law on which your firms stand on both
     sides, in a large late-game country, the frame rate is not noticeably lower than over an uncovered law. Each
-    frame the block costs seven passes over your firms (the gate, each side's gate and count line, each side's
-    names), each behind a ladder of up to 51 comparisons on the law's type; an uncovered law still runs the gate's
+    frame the block costs up to eleven passes over your firms (the gate, each side's gate and count line, each side's
+    names, and since 2026-12-04 the four passes of the "and N more" lines; item 674), each behind a ladder of up to 51
+    comparisons on the law's type; an uncovered law still runs the gate's
     ladder, with no pass. If it is noticeably lower, note the two frame rates: the counts can be stored at the
     month as level 1's are, or level 2 dropped (`FIRMS_ANY_LAW = False`).
 277. **A petition abroad says where.** A firm of yours petitions for investment rights (or for protection of a
@@ -4161,8 +4174,8 @@ Dynamite, then console-research Dynamite and Identification Documents.
 The owner's note: "Law enactment tooltips could use formatting to match others, Enact button tooltip and similar could
 use it added as well." The law tooltip's Firms block (private_actors.md § Politics at Home, "The law tooltip") now
 reads as vanilla's endorsement blocks beside it, and every Enact button's tooltip ends with a two-lines-a-side summary
-("The Enact button's summary"). The wording these items quote supersedes items 273 to 276's ("Your firms, by what it
-does to them:", "For: N", "Against: N, £X put in openly"); what those items check otherwise still holds. A 1900
+("The Enact button's summary"). Items 273 to 276 quote this wording since 2026-12-04 (they had quoted "Your firms, by
+what it does to them:", "For: N", "Against: N, £X put in openly"); what those items check otherwise still holds. A 1900
 Germany, Britain or the United States with several firms in different sectors, the rule on, serves; the Antitrust,
 Labor Rights and Economic System groups split firms most often.
 

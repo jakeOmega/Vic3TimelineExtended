@@ -220,6 +220,276 @@ sr_fl_1_where_name = {
 	}
 }
 
+sr_fl_1_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_colony_site var:sr_fl_1_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_1_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_1_has_site_here = yes sr_fl_1_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_1_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_arrive var:sr_fl_1_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_arrive var:sr_fl_1_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_1_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_1_cf_lands_months
+	}
+}
+
 sr_fl_1_pick_name = {
 	type = country
 	random_valid = no
@@ -564,6 +834,276 @@ sr_fl_2_where_name = {
 	}
 	text = {
 		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_2_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_colony_site var:sr_fl_2_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_2_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_2_has_site_here = yes sr_fl_2_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_2_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_arrive var:sr_fl_2_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_arrive var:sr_fl_2_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_2_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_2_cf_lands_months
 	}
 }
 
@@ -914,6 +1454,276 @@ sr_fl_3_where_name = {
 	}
 }
 
+sr_fl_3_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_colony_site var:sr_fl_3_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_3_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_3_has_site_here = yes sr_fl_3_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_3_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_arrive var:sr_fl_3_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_arrive var:sr_fl_3_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_3_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_3_cf_lands_months
+	}
+}
+
 sr_fl_3_pick_name = {
 	type = country
 	random_valid = no
@@ -1258,6 +2068,276 @@ sr_fl_4_where_name = {
 	}
 	text = {
 		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_4_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_colony_site var:sr_fl_4_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_4_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_4_has_site_here = yes sr_fl_4_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_4_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_arrive var:sr_fl_4_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_arrive var:sr_fl_4_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_4_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_4_cf_lands_months
 	}
 }
 
@@ -1608,6 +2688,276 @@ sr_fl_5_where_name = {
 	}
 }
 
+sr_fl_5_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_colony_site var:sr_fl_5_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_5_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_5_has_site_here = yes sr_fl_5_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_5_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_arrive var:sr_fl_5_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_arrive var:sr_fl_5_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_5_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_5_cf_lands_months
+	}
+}
+
 sr_fl_5_pick_name = {
 	type = country
 	random_valid = no
@@ -1952,6 +3302,276 @@ sr_fl_6_where_name = {
 	}
 	text = {
 		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_6_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_colony_site var:sr_fl_6_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_6_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_6_has_site_here = yes sr_fl_6_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_6_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_arrive var:sr_fl_6_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_arrive var:sr_fl_6_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_6_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_6_cf_lands_months
 	}
 }
 
@@ -2302,6 +3922,276 @@ sr_fl_7_where_name = {
 	}
 }
 
+sr_fl_7_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_colony_site var:sr_fl_7_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_7_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_7_has_site_here = yes sr_fl_7_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_7_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_arrive var:sr_fl_7_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_arrive var:sr_fl_7_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_7_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_7_cf_lands_months
+	}
+}
+
 sr_fl_7_pick_name = {
 	type = country
 	random_valid = no
@@ -2649,6 +4539,276 @@ sr_fl_8_where_name = {
 	}
 }
 
+sr_fl_8_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_colony_site var:sr_fl_8_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_8_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_8_has_site_here = yes sr_fl_8_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_8_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_arrive var:sr_fl_8_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_arrive var:sr_fl_8_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_8_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_8_cf_lands_months
+	}
+}
+
 sr_fl_8_pick_name = {
 	type = country
 	random_valid = no
@@ -2993,6 +5153,276 @@ sr_fl_9_where_name = {
 	}
 	text = {
 		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_9_cf_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 1 }
+		localization_key = sr_site_name_valles_marineris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 2 }
+		localization_key = sr_site_name_olympus_mons
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 3 }
+		localization_key = sr_site_name_hellas_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 4 }
+		localization_key = sr_site_name_utopia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 5 }
+		localization_key = sr_site_name_arcadia_planitia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 6 }
+		localization_key = sr_site_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 7 }
+		localization_key = sr_site_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 8 }
+		localization_key = sr_site_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 9 }
+		localization_key = sr_site_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 10 }
+		localization_key = sr_site_name_hygiea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 11 }
+		localization_key = sr_site_name_io
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 12 }
+		localization_key = sr_site_name_europa
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 13 }
+		localization_key = sr_site_name_ganymede
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 14 }
+		localization_key = sr_site_name_callisto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 15 }
+		localization_key = sr_site_name_himalia
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 16 }
+		localization_key = sr_site_name_amalthea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 17 }
+		localization_key = sr_site_name_venus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 18 }
+		localization_key = sr_site_name_mercury
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 19 }
+		localization_key = sr_site_name_titan
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 20 }
+		localization_key = sr_site_name_enceladus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 21 }
+		localization_key = sr_site_name_rhea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 22 }
+		localization_key = sr_site_name_mimas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 23 }
+		localization_key = sr_site_name_iapetus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 24 }
+		localization_key = sr_site_name_titania
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 25 }
+		localization_key = sr_site_name_oberon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 26 }
+		localization_key = sr_site_name_miranda
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 27 }
+		localization_key = sr_site_name_ariel
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 28 }
+		localization_key = sr_site_name_triton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 29 }
+		localization_key = sr_site_name_proteus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 30 }
+		localization_key = sr_site_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 31 }
+		localization_key = sr_site_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 32 }
+		localization_key = sr_site_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 33 }
+		localization_key = sr_site_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 34 }
+		localization_key = sr_site_name_sedna
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 35 }
+		localization_key = sr_site_name_shackleton
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 36 }
+		localization_key = sr_site_name_peary
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 37 }
+		localization_key = sr_site_name_tranquility
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 38 }
+		localization_key = sr_site_name_marius_hills
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 39 }
+		localization_key = sr_site_name_daedalus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_colony_site var:sr_fl_9_colony_site = 40 }
+		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 }
+		localization_key = sr_loc_short_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 2 }
+		localization_key = sr_loc_short_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 3 }
+		localization_key = sr_loc_short_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 4 }
+		localization_key = sr_loc_short_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 5 }
+		localization_key = sr_loc_short_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 6 }
+		localization_key = sr_loc_short_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 7 }
+		localization_key = sr_loc_short_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 8 }
+		localization_key = sr_loc_short_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 9 }
+		localization_key = sr_loc_short_kuiper
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 }
+		localization_key = sr_loc_bound_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 }
+		localization_key = sr_loc_bound_inner
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 }
+		localization_key = sr_loc_bound_mars
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 }
+		localization_key = sr_loc_bound_asteroids
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 }
+		localization_key = sr_loc_bound_jupiter
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 6 }
+		localization_key = sr_loc_bound_saturn
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 7 }
+		localization_key = sr_loc_bound_uranus
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 8 }
+		localization_key = sr_loc_bound_neptune
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 }
+		localization_key = sr_loc_bound_kuiper
+	}
+	text = {
+		localization_key = sr_site_name_unknown
+	}
+}
+
+sr_fl_9_cf_when = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_fl_9_has_site_here = yes sr_fl_9_enemy_here = yes }
+		localization_key = je_space_race_widget_cf_fleet_enemy
+	}
+	text = {
+		trigger = { sr_fl_9_cf_idle_at_earth = yes }
+		localization_key = je_space_race_widget_cf_fleet_at_earth
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc }
+		localization_key = je_space_race_widget_cf_fleet_waiting
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_arrive var:sr_fl_9_arrive <= sr_fl_cf_soon_tick }
+		localization_key = je_space_race_widget_cf_fleet_lands_soon
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_arrive var:sr_fl_9_arrive < sr_fl_cf_weeks_shown_tick }
+		localization_key = je_space_race_widget_fl_9_cf_lands
+	}
+	text = {
+		localization_key = je_space_race_widget_fl_9_cf_lands_months
 	}
 }
 

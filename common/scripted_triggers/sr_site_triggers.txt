@@ -38,15 +38,27 @@ sr_site_can_hold = {
 }
 
 # ---- Colony fleets (slices 2-3 design) -------------------------------------------
-# Country scope. A fleet slot is free (six: sr_colony_fleet_effects.txt).
+# Country scope. A fleet slot is free: under Simple Colonies one of the six
+# abstract slots (sr_colony_fleet_effects.txt); under Full Colonies one of the
+# nine fleet slots, which colony fleets share with warfleets (colony ships
+# design § 3.1, the owner's C-10: "share the 9").
 sr_cf_has_free_slot = {
 	OR = {
-		NOT = { has_variable = sr_cf_1_site }
-		NOT = { has_variable = sr_cf_2_site }
-		NOT = { has_variable = sr_cf_3_site }
-		NOT = { has_variable = sr_cf_4_site }
-		NOT = { has_variable = sr_cf_5_site }
-		NOT = { has_variable = sr_cf_6_site }
+		AND = {
+			sr_colonies_full_enabled = yes
+			sr_fl_has_free_slot = yes
+		}
+		AND = {
+			NOT = { sr_colonies_full_enabled = yes }
+			OR = {
+				NOT = { has_variable = sr_cf_1_site }
+				NOT = { has_variable = sr_cf_2_site }
+				NOT = { has_variable = sr_cf_3_site }
+				NOT = { has_variable = sr_cf_4_site }
+				NOT = { has_variable = sr_cf_5_site }
+				NOT = { has_variable = sr_cf_6_site }
+			}
+		}
 	}
 }
 

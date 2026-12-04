@@ -446,6 +446,7 @@ sr_cf_cost_vesta = {
 	value = sr_launch_target_cost_vesta
 	add = 1
 	multiply = sr_cf_goal_vesta
+	if = { limit = { sr_colonies_full_enabled = yes } value = sr_cf_goal_vesta }
 }
 sr_cf_arrival_vesta = {
 	value = te_history_month_index
@@ -462,7 +463,7 @@ sr_site_people_at_cap_vesta = {
 sr_cf_score_vesta = {
 	value = 90
 	subtract = { value = sr_transit_months_vesta divide = 2 }
-	subtract = { value = sr_launch_target_cost_vesta multiply = 40 }
+	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } subtract = { value = sr_launch_target_cost_vesta multiply = 40 } }
 	add = { value = sr_site_people_at_cap_vesta divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_vesta } subtract = { value = global_var:sr_site_inbound_vesta multiply = 10 } }
 	if = { limit = { sr_cf_beaten_vesta = yes } subtract = 60 }
@@ -482,6 +483,7 @@ sr_cf_cost_psyche = {
 	value = sr_launch_target_cost_psyche
 	add = 1
 	multiply = sr_cf_goal_psyche
+	if = { limit = { sr_colonies_full_enabled = yes } value = sr_cf_goal_psyche }
 }
 sr_cf_arrival_psyche = {
 	value = te_history_month_index
@@ -498,7 +500,7 @@ sr_site_people_at_cap_psyche = {
 sr_cf_score_psyche = {
 	value = 90
 	subtract = { value = sr_transit_months_psyche divide = 2 }
-	subtract = { value = sr_launch_target_cost_psyche multiply = 40 }
+	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } subtract = { value = sr_launch_target_cost_psyche multiply = 40 } }
 	add = { value = sr_site_people_at_cap_psyche divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_psyche } subtract = { value = global_var:sr_site_inbound_psyche multiply = 10 } }
 	if = { limit = { sr_cf_beaten_psyche = yes } subtract = 60 }
@@ -518,6 +520,7 @@ sr_cf_cost_pallas = {
 	value = sr_launch_target_cost_pallas
 	add = 1
 	multiply = sr_cf_goal_pallas
+	if = { limit = { sr_colonies_full_enabled = yes } value = sr_cf_goal_pallas }
 }
 sr_cf_arrival_pallas = {
 	value = te_history_month_index
@@ -534,7 +537,7 @@ sr_site_people_at_cap_pallas = {
 sr_cf_score_pallas = {
 	value = 90
 	subtract = { value = sr_transit_months_pallas divide = 2 }
-	subtract = { value = sr_launch_target_cost_pallas multiply = 40 }
+	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } subtract = { value = sr_launch_target_cost_pallas multiply = 40 } }
 	add = { value = sr_site_people_at_cap_pallas divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_pallas } subtract = { value = global_var:sr_site_inbound_pallas multiply = 10 } }
 	if = { limit = { sr_cf_beaten_pallas = yes } subtract = 60 }
@@ -554,6 +557,7 @@ sr_cf_cost_hygiea = {
 	value = sr_launch_target_cost_hygiea
 	add = 1
 	multiply = sr_cf_goal_hygiea
+	if = { limit = { sr_colonies_full_enabled = yes } value = sr_cf_goal_hygiea }
 }
 sr_cf_arrival_hygiea = {
 	value = te_history_month_index
@@ -570,7 +574,7 @@ sr_site_people_at_cap_hygiea = {
 sr_cf_score_hygiea = {
 	value = 90
 	subtract = { value = sr_transit_months_hygiea divide = 2 }
-	subtract = { value = sr_launch_target_cost_hygiea multiply = 40 }
+	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } subtract = { value = sr_launch_target_cost_hygiea multiply = 40 } }
 	add = { value = sr_site_people_at_cap_hygiea divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_hygiea } subtract = { value = global_var:sr_site_inbound_hygiea multiply = 10 } }
 	if = { limit = { sr_cf_beaten_hygiea = yes } subtract = 60 }
@@ -1721,6 +1725,112 @@ sr_cf_target_goal = {
 	else_if = { limit = { has_variable = sr_cf_target var:sr_cf_target = 38 } value = sr_cf_base_goal_marius_hills }
 	else_if = { limit = { has_variable = sr_cf_target var:sr_cf_target = 39 } value = sr_cf_base_goal_daedalus }
 	else_if = { limit = { has_variable = sr_cf_target var:sr_cf_target = 40 } value = sr_cf_base_goal_imbrium }
+}
+
+# Colony Fleets' hold line under Full Colonies (the review of the colony ships
+# PR): a colony ship's propellant on our drive, and the leg to each location
+# from Earth this month and at its best month on our drive; then our target's.
+sr_cf_capacity_now = {
+	value = sr_fl_capacity_chemical
+	if = { limit = { sr_drive_level >= 1 } value = sr_fl_capacity_fusion }
+	if = { limit = { sr_drive_level >= 2 } value = sr_fl_capacity_torch }
+	if = { limit = { sr_drive_level >= 3 } value = sr_fl_capacity_antimatter }
+}
+sr_cf_leg_dv_now_inner = {
+	value = sr_leg_dv_chemical_earth_inner
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_inner }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_inner }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_inner }
+}
+sr_cf_leg_dv_best_inner = {
+	value = sr_leg_dv_best_chemical_earth_inner
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_inner }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_inner }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_inner }
+}
+sr_cf_leg_dv_now_mars = {
+	value = sr_leg_dv_chemical_earth_mars
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_mars }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_mars }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_mars }
+}
+sr_cf_leg_dv_best_mars = {
+	value = sr_leg_dv_best_chemical_earth_mars
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_mars }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_mars }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_mars }
+}
+sr_cf_leg_dv_now_asteroids = {
+	value = sr_leg_dv_chemical_earth_asteroids
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_asteroids }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_asteroids }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_asteroids }
+}
+sr_cf_leg_dv_best_asteroids = {
+	value = sr_leg_dv_best_chemical_earth_asteroids
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_asteroids }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_asteroids }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_asteroids }
+}
+sr_cf_leg_dv_now_jupiter = {
+	value = sr_leg_dv_chemical_earth_jupiter
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_jupiter }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_jupiter }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_jupiter }
+}
+sr_cf_leg_dv_best_jupiter = {
+	value = sr_leg_dv_best_chemical_earth_jupiter
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_jupiter }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_jupiter }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_jupiter }
+}
+sr_cf_leg_dv_now_saturn = {
+	value = sr_leg_dv_chemical_earth_saturn
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_saturn }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_saturn }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_saturn }
+}
+sr_cf_leg_dv_best_saturn = {
+	value = sr_leg_dv_best_chemical_earth_saturn
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_saturn }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_saturn }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_saturn }
+}
+sr_cf_leg_dv_now_uranus = {
+	value = sr_leg_dv_chemical_earth_uranus
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_uranus }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_uranus }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_uranus }
+}
+sr_cf_leg_dv_best_uranus = {
+	value = sr_leg_dv_best_chemical_earth_uranus
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_uranus }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_uranus }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_uranus }
+}
+sr_cf_leg_dv_now_neptune = {
+	value = sr_leg_dv_chemical_earth_neptune
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_neptune }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_neptune }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_neptune }
+}
+sr_cf_leg_dv_best_neptune = {
+	value = sr_leg_dv_best_chemical_earth_neptune
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_neptune }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_neptune }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_neptune }
+}
+sr_cf_leg_dv_now_kuiper = {
+	value = sr_leg_dv_chemical_earth_kuiper
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_kuiper }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_kuiper }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_kuiper }
+}
+sr_cf_leg_dv_best_kuiper = {
+	value = sr_leg_dv_best_chemical_earth_kuiper
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_kuiper }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_kuiper }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_kuiper }
 }
 
 # ===== Population (slices 2-3 design § 10) =====
