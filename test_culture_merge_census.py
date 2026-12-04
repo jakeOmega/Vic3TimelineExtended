@@ -944,6 +944,9 @@ class TriggerShapeTest(unittest.TestCase):
 class StateIsVariablesTest(unittest.TestCase):
     def test_counters_are_variables(self):
         # Revolution inheritance: a modifier or a variable list would be lost to a civil war's winner.
+        # One list is allowed: te_cm_lift_due, on a state, the cultures whose new community the next global pulse lifts
+        # (te_cm_mark_lift, 2026-12-04). It is not merge state but a month's working storage on a state, not a country,
+        # and the next yearly conversion would list a culture again.
         paths = sorted((ROOT / "common").rglob("*culture_merge*")) + list(SCRIPT_FILES)
         seen = 0
         for path in set(paths):
@@ -951,6 +954,10 @@ class StateIsVariablesTest(unittest.TestCase):
                 continue
             seen += 1
             text = text_of(path)
+            mark = block(text, "te_cm_mark_lift")
+            if mark is not None:
+                self.assertEqual(set(re.findall(r"add_to_variable_list = \{ name = (\w+)", mark)), {"te_cm_lift_due"})
+                text = text.replace("te_cm_mark_lift = {\n%s}" % mark, "")
             for banned in ("add_modifier", "add_to_variable_list", "add_to_global_variable_list"):
                 self.assertNotIn(banned, text, "%s uses %s" % (path.name, banned))
         self.assertGreaterEqual(seen, len(SCRIPT_FILES))
@@ -963,9 +970,12 @@ class StateIsVariablesTest(unittest.TestCase):
         # measure dominance, switch and keep the primary cultures (Task 6) sit in the same file but are not the
         # census: the release, the unjoin and the switch are the places a global variable is removed, and
         # test_culture_merge_entries and test_culture_merge_switch pin what each of them writes.
+        # Nor are the three of the new-community penalty (2026-12-04), whose pending flag and tries are a month's
+        # working storage of the lift (test_culture_merge_lift.py).
         helpers = (
             "te_cm_start_merge", "te_cm_join_part", "te_cm_unjoin_part", "te_cm_release_starter",
             "te_cm_convert_part", "te_cm_census_dominance", "te_cm_switch_part", "te_cm_monthly_switched_culture",
+            "te_cm_mark_lift", "te_cm_lift_marked", "te_cm_lift_community",
         )
 
         def census_only(path):

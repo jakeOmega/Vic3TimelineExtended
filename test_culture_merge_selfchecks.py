@@ -53,15 +53,17 @@ SELFCHECKS = (
     "cm_untouched_stripped",
     "cm_tradition_carried",
     "cm_definition_inject",
+    "cm_community_lift",
 )
 # The checks that read merge state and so wait for the rule (ruling 4). Russification's reads the INJECTed outcome
 # of a vanilla entry, which has no rule gate (Task 7), and no merge variable; the fervor copy's rides the copy, which
 # has no rule gate either (it serves pops that stay switched with the rule off).
 # The four of 2026-11-09 (a switched part leaving the primary cultures) carry no rule gate of their own: the removal
 # check rides the monthly upkeep, which is itself behind the rule; the strip, the traditions and the definitions work
-# whatever the rule says.
+# whatever the rule says. The lift of the new-community penalty (2026-12-04) rides the global pulse beside the fervor
+# copy, with no rule gate: the pops it serves were converted already.
 UNGATED = ("cm_russification_outcome", "cm_fervor_copy", "cm_dead_primary_removed", "cm_untouched_stripped",
-           "cm_tradition_carried", "cm_definition_inject")
+           "cm_tradition_carried", "cm_definition_inject", "cm_community_lift")
 RULE_GATED = tuple(n for n in SELFCHECKS if n not in UNGATED)
 
 
@@ -270,6 +272,9 @@ class HookTest(unittest.TestCase):
         (MERGE_EFFECTS, "te_cm_monthly_switched_culture", "te_cm_chk_dead_primary_verify = { CULTURE = $CULTURE$ }"),
         (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_fervor_monthly = yes"),
         (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_definition_inject = yes"),
+        (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_lift = yes"),
+        (MERGE_EFFECTS, "te_cm_lift_community", "te_cm_chk_lift_before = yes"),
+        (MERGE_EFFECTS, "te_cm_lift_community", "te_cm_chk_lift_after = yes"),
         (GEN_EFFECTS, "te_cmg_carry_traditions", "te_cm_chk_traditions = yes"),
         (GEN_EFFECTS, "te_cmg_strip_untouched_results", "te_cm_chk_strip_verify = yes"),
         (MERGE_ON_ACTIONS, "te_cm_yearly_on_action", "te_cm_chk_census_year = yes"),
