@@ -81,6 +81,9 @@ te_pa_org_expose_restrained = 10
 te_pa_org_expose_decree = 10
 te_pa_org_expose_support = 30
 te_pa_org_expose_max = 60
+# The Ministry of Intelligence and Security, a level of investment (the owner, 2026-12-04: secrets "more likely to come
+# out with good intelligence ministries"): a first guess, as Home Affairs' te_pa_org_expose_home_affairs.
+te_pa_org_expose_intel = 3
 # A Sweep's roll at its start (§ 10.5).
 te_pa_org_expose_sweep = 40
 
@@ -124,12 +127,26 @@ te_pa_osa_expose_privacy = {
 	if = { limit = { has_law = law_type:law_intrusive_surveillance } value = te_pa_org_expose_surveillance }
 	else_if = { limit = { has_law = law_type:law_strong_privacy_rights } value = te_pa_org_expose_privacy }
 }
+# Country scope. The Ministry of Intelligence and Security's level of investment, 0 without the institution (Home
+# Affairs' reader's form, te_pa_org_home_affairs_level), and its part of the chance.
+te_pa_osa_intel_level = {
+	value = 0
+	if = {
+		limit = { has_institution = institution_ministry_of_intelligence_and_security }
+		value = "institution_investment_level(institution_ministry_of_intelligence_and_security)"
+	}
+}
+te_pa_osa_expose_intel = {
+	value = te_pa_osa_intel_level
+	multiply = te_pa_org_expose_intel
+}
 te_pa_osa_expose_laws = {
 	value = te_pa_osa_expose_police
 	add = te_pa_osa_expose_ministry
 	add = te_pa_osa_expose_security
 	add = te_pa_osa_expose_speech
 	add = te_pa_osa_expose_privacy
+	add = te_pa_osa_expose_intel
 }
 
 # Its own terms, signed: an inquiry open, Emergency Measures in force, Restrained (watched), the anti-terrorism decree in

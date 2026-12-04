@@ -185,6 +185,10 @@ institution_ministry_of_intelligence_and_security = {
 		country_intelligence_capacity_add = 4
 		country_covert_operation_slot_add = 1
 		country_covert_operation_efficiency_mult = 0.05
+		# Private Actors (the owner, 2026-12-04: secrets "more likely to come out with good intelligence ministries"),
+		# a first guess, as Home Affairs' 2 a level (te_pa_expose_home_affairs_per_level): the yearly chance that a
+		# firm's secrets are exposed (te_pa_expose_state_value, te_pa_trust_values.txt)
+		country_firm_secret_exposure_add = 2
 	}
 }
 

@@ -83,15 +83,26 @@ te_pa_cartel_ru_cap_now = {
 
 # Company scope. Its ceiling (second pass § 6.3): its Market Power x 100 (te_pa_v_power, its share until its first turn
 # on that build), under Regulated Utilities outside infrastructure and utilities no more than the cap the regulator
-# raises, 0 to 100 (te_pa_cartel_ceiling_bare); less pressure from rivals (issue #2160, te_pa_rv_cut_cartel: never
-# below te_pa_rv_floor).
+# raises, then the Intellectual Property law's term (te_pa_cartel_ip_term), 0 to 100 (te_pa_cartel_ceiling_bare); less
+# pressure from rivals (issue #2160, te_pa_rv_cut_cartel: never below te_pa_rv_floor).
 te_pa_cartel_ceiling_bare = {
 	value = te_pa_v_power
 	multiply = 100
 	if = { limit = { te_pa_cartel_ru_capped = yes } max = te_pa_cartel_ru_cap_now }
+	add = te_pa_cartel_ip_term
 	max = 100
 	min = 0
 }
+# Company scope. The Intellectual Property law's term in its ceiling (the owner, 2026-12-04: "Less strict IP laws
+# should weaken cartels"): its country's country_cartel_ceiling_add, which No IP Protection, Creative Commons and Open
+# Source Innovation carry at -20 (te_pa_secrets_modifier_types.txt; a first guess, on the laws), after Regulated
+# Utilities' cap, so it lowers whatever the ceiling would be. 0 under the other IP laws.
+te_pa_cartel_ip_term = {
+	value = 0
+	owner = { add = te_pa_cartel_ip_country }
+}
+# Country scope. The same term, for the ceiling's hover (te_pa_ceil_cartel_ip_tt, through GetPlayer).
+te_pa_cartel_ip_country = { value = modifier:country_cartel_ceiling_add }
 te_pa_cartel_ceiling_value = {
 	value = te_pa_cartel_ceiling_bare
 	subtract = te_pa_rv_cut_cartel
@@ -373,7 +384,10 @@ te_pa_v_judicial_independence = {
 	if = { limit = { has_variable = te_judicial_independence } value = var:te_judicial_independence }
 }
 
-# Country scope. What the state brings to a roll: its speech law, its policing and Home Affairs, its courts.
+# Country scope. What the state brings to a roll: its speech law, its policing and Home Affairs, its courts, and its
+# country_firm_secret_exposure_add (te_pa_secrets_modifier_types.txt; the owner, 2026-12-04): the Ministry of
+# Intelligence and Security's 2 a level, Moderate Data Privacy's -2 and Strong Privacy Rights' -5, first guesses on
+# their carriers.
 te_pa_expose_state_value = {
 	value = 0
 	if = { limit = { has_law = law_type:law_outlawed_dissent } add = te_pa_expose_outlawed_dissent }
@@ -386,6 +400,7 @@ te_pa_expose_state_value = {
 		subtract = te_pa_expose_courts_neutral
 		multiply = te_pa_expose_courts_per_point
 	}
+	add = modifier:country_firm_secret_exposure_add
 }
 
 # Company scope. The hook later tasks add their terms to: Task 4b's Inquiry (§ 6.6: +30 for a year,
@@ -421,11 +436,23 @@ te_pa_expose_cartel_value = {
 	min = 0
 }
 
-# Company scope. The captured regulator's own roll.
+# Company scope. The captured regulator's own roll: the shared chance and the Right to Information law's term, 0 to
+# te_pa_expose_max.
 te_pa_expose_reg_value = {
 	value = te_pa_expose_chance_value
+	add = te_pa_expose_reg_law_term
+	max = te_pa_expose_max
 	round = yes
 	min = 0
+}
+# Company scope. The Right to Information law's term in the captured regulator's roll alone (the owner, 2026-12-04:
+# "Open government or freedom of information should increase it for regulators while state secrets should reduce
+# it"): its country's country_captured_regulator_exposure_add, which Freedom of Information carries at +5, Open
+# Government at +10 and State Secrets at -10 (te_pa_secrets_modifier_types.txt; first guesses, on the laws). An audit
+# reads it through te_pa_expose_reg_value (te_pa_audit_chance_value).
+te_pa_expose_reg_law_term = {
+	value = 0
+	owner = { add = modifier:country_captured_regulator_exposure_add }
 }
 
 te_pa_stand_after_exposure = {

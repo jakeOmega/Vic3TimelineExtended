@@ -844,7 +844,7 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 
 | Holding | Its ceiling |
 |---|---|
-| Cartel | Its Market Power, whatever your posture; under Regulated Utilities no more than 40 outside infrastructure and power, lifted toward 80 by a captured regulator |
+| Cartel | Its Market Power, whatever your posture; under Regulated Utilities no more than 40 outside infrastructure and power, lifted toward 80 by a captured regulator; 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
 | Captured Regulator | 20 higher under Contracted Administration or the Spoils System, and higher with the firm's Connections |
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
@@ -938,8 +938,9 @@ is proof. The antitrust law decides:
 An unproven cartel reads "Unproven" on its card and at the head of its firm's
 page. Until proof is found you can't sue it or levy its rents, and Bring Suits
 passes it by. Each year proof may turn up, at a chance of about 10% that
-Protected Speech, Law Enforcement and Home Affairs funding and independent
-courts raise, Outlawed Dissent and Censorship lower, an Inquiry raises by 30
+Protected Speech, Law Enforcement, Home Affairs and Ministry of Intelligence and
+Security funding and independent courts raise, Outlawed Dissent, Censorship,
+Moderate Data Privacy and Strong Privacy Rights lower, an Inquiry raises by 30
 points, and firms that buy its good raise by paying for it. When it does, the
 ledger says so, and the firm loses 15 Standing and its foundation 20 strength.
 A cartel your law allows is proven, and stays proven when a new law makes it
@@ -950,7 +951,9 @@ A cartel firm under a law with a regulator to capture (Antitrust Enforcement,
 Regulated Utilities, Dirigiste Policy) captures the regulator for 5
 Connections, then buys and keeps its strength with Connections. The captured
 regulator cuts the chance of finding proof against the cartel by its strength in
-percent; it is secret, and is exposed much the same way. While you enact a law that would
+percent; it is secret, and is exposed much the same way, more often under
+Freedom of Information (5 points) and Open Government (10), less often under
+State Secrets (10). While you enact a law that would
 outlaw its cartel, the firm spends 20 Connections a year to give the enactment
 a setback, never the setback that would make it fail.
 

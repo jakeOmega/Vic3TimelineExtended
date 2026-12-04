@@ -3839,3 +3839,33 @@ organization of each built kind (set the stage from the console where a step nee
 592. **Off.** Oversight Off: no further inquiry opens on the organization; the one open runs its year, and its Inquiry
      opens again once that year is out.
 
+
+### The play-test notes of 2026-12-04: laws and institutions on secrets and cartels (items 593 to 597; 2026-12-04)
+
+The owner's note: "Are secrets more likely to come out with good intelligence ministries and/or good freedom of speech
+laws? We should make both yes. Open government or freedom of information should increase it for regulators while
+state secrets should reduce it. Privacy rights should reduce it somewhat. Less strict IP laws should weaken cartels."
+(`private_actors.md` § The Trust, "Laws and institutions on secrets and cartels"). A late-game build serves: a country
+with the Ministry of Intelligence and Security, the Right to Information, Privacy Rights and Intellectual Property laws
+open, and a firm holding a cartel. Every figure is a first guess.
+
+593. **The law tooltips.** Hover Freedom of Information, Open Government and State Secrets in the law panel: each lists
+     "Chance of Exposing a Captured Regulator" at +5, +10 and −10, green for the two rises and red for State Secrets.
+     Moderate Data Privacy and Strong Privacy Rights list "Chance of Exposing Firms’ Secrets" at −2 and −5, red. No IP
+     Protection, Creative Commons and Open Source Innovation list "Cartel Ceiling" at −20, green. Each name's hover gives
+     its description, with no raw key.
+594. **The ministry's panel.** The Ministry of Intelligence and Security's institution panel lists "Chance of Exposing
+     Firms’ Secrets" at +2 a level of investment, and the country's modifier breakdown shows it at 2 times the level
+     (the same engine fact as the self-check `court_cartel_ministry`: an institution's script-only line reaches the
+     country's sum scaled by its level; until that check reads OK, read this one by hand).
+595. **The cartel's ceiling.** Enact No IP Protection with a firm holding a cartel: at the firm's next quarter its
+     cartel card's ceiling is 20 lower than its Market Power, and the ceiling's hover ends "Our law on intellectual
+     property: −20". Under Traditional or Strict IP Protection the line is gone. A cartel above its new ceiling wears
+     down 5 a year toward it.
+596. **The Help page.** The tab's Help, "Holdings", names the Ministry of Intelligence and Security among what finds
+     proof against a cartel, says Moderate Data Privacy and Strong Privacy Rights make a firm's secrets harder to find,
+     and says Freedom of Information and Open Government make a captured regulator likelier to be exposed and State
+     Secrets less likely.
+597. **An organization's chance.** On an organization's page, the Chance of Exposure hover names the Ministry of
+     Intelligence and Security at 3 a level beside Home Affairs, and the page's yearly figure rises by 3 for each level
+     of investment once its next turn reads it.

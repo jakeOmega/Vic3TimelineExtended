@@ -5,8 +5,8 @@ Each value is evaluated from the script (te_pa_osa_values.txt and the values it 
 and held to a Python model written from the design's own figures, so a builder of slice A2 who moves a term, a bound
 or a branch hears of it here. Pinned:
 
-- the organization's exposure chance (§ 10.5): every police, internal security, speech and privacy law, the action
-  terms and support, held to 0 to 60; a Sweep's roll at +40, at most 100; every law it names exists;
+- the organization's exposure chance (§ 10.5): every police, internal security, speech and privacy law, the Ministry
+  of Intelligence and Security's level (the owner, 2026-12-04), the action terms and support, held to 0 to 60; a Sweep's roll at +40, at most 100; every law it names exists;
 - the three requests' prices (§ 10.2): base x (1 + militancy / 50 + Grievance / 10), never below half the base,
   rounded, 1 to 100, with no firms' law discount;
 - the ban's legitimacy (§ 10.5): by the speech law in force each month, for the two years after the ban, none while
@@ -166,14 +166,17 @@ PRIVACY = {"law_intrusive_surveillance": 10, "law_strong_privacy_rights": -10, N
 
 
 def expose_model(police, security, speech, privacy, ha=0, inquiry=False, em=False, restrained=False, decree=False,
-                 support=0.0) -> float:
-    out = 10 + POLICE[police] + 3 * ha + SECURITY[security] + SPEECH[speech] + PRIVACY[privacy]
+                 support=0.0, intel=0) -> float:
+    # intel: the Ministry of Intelligence and Security's level, 3 a level (the owner, 2026-12-04: secrets "more likely
+    # to come out with good intelligence ministries"; te_pa_org_expose_intel, a first guess)
+    out = 10 + POLICE[police] + 3 * ha + 3 * intel + SECURITY[security] + SPEECH[speech] + PRIVACY[privacy]
     out += 30 * inquiry + 20 * em + 10 * restrained + 10 * decree - 30 * support
     return paradox_round(min(60, max(0, out)))
 
 
-def expose_env(ha=0, inquiry=False, em=False, restrained=False, decree=False, support=0.0) -> dict:
-    env = {"te_history_month_index": 1000, "te_pa_org_home_affairs_level": ha, "te_pa_osa_under_inquiry": inquiry,
+def expose_env(ha=0, inquiry=False, em=False, restrained=False, decree=False, support=0.0, intel=0) -> dict:
+    env = {"te_history_month_index": 1000, "te_pa_org_home_affairs_level": ha, "te_pa_osa_intel_level": intel,
+           "te_pa_osa_under_inquiry": inquiry,
            "te_pa_osa_em_in_force": em, "te_pa_ma_support_value": support,
            "has_decree:decree_antiterrorism_campaign": decree, "var:te_pa_seat": 1}
     if restrained:
@@ -191,7 +194,8 @@ class ExposureTest(unittest.TestCase):
 
     def test_the_chance_by_every_law_and_term(self):
         terms = [dict(), dict(inquiry=True), dict(em=True, restrained=True), dict(decree=True, ha=5),
-                 dict(support=0.4), dict(inquiry=True, em=True, restrained=True, decree=True, ha=5)]
+                 dict(support=0.4), dict(inquiry=True, em=True, restrained=True, decree=True, ha=5), dict(intel=4),
+                 dict(intel=2, ha=3, support=0.2)]
         for police, security, speech, privacy in itertools.product(POLICE, SECURITY, SPEECH, PRIVACY):
             laws = {x for x in (police, security, speech, privacy) if x}
             for t in terms:
@@ -200,7 +204,7 @@ class ExposureTest(unittest.TestCase):
                 self.assertEqual(got, want, (police, security, speech, privacy, t))
 
     def test_the_bounds(self):
-        top = OsaEval(expose_env(ha=5, inquiry=True, em=True, restrained=True, decree=True),
+        top = OsaEval(expose_env(ha=5, inquiry=True, em=True, restrained=True, decree=True, intel=5),
                       {"law_militarized_police", "law_secret_police", "law_outlawed_dissent",
                        "law_intrusive_surveillance"})
         self.assertEqual(top.value("te_pa_org_expose_value"), 60)
