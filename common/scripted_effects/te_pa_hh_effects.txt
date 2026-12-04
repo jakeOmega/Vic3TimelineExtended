@@ -31,7 +31,8 @@
 # On the firm: te_pa_hh_list (its records, in founding order), te_pa_<h>_rec (the loaded record of kind h), te_pa_<h>_n
 # (its count of kind h, 0 or 1), te_pa_hh_walk (a copy of the list while it is walked, cleared after).
 # On the firm's country: te_pa_hh_rows (its firms' records, the Holdings cards' rows). Global: te_pa_hh_all (every
-# record, for the yearly sweep).
+# record, for the yearly sweep). te_pa_hh_keep, on the firm or the country, holds a list's entries while the list is
+# rebuilt, cleared after (a record the engine removed leaves a dead entry no effect can name: te_pa_hh_prune).
 #
 # Every name here is test_private_actors_holding_records.py's: it runs this file's quarter against main's on the same
 # firm and holds the figures equal.
@@ -42,7 +43,8 @@
 
 # Company scope, a firm (te_pa_hh_quarter before and after each record's quarter; te_pa_row_sync at every turn, quarter
 # and click that syncs the row). Holding H's record follows the firm's variables:
-#   - a pointer to a record that no longer stands (the engine culled it with its state) is let go;
+#   - a pointer to a record that no longer stands (the engine removed it with its state) is let go, after its dead
+#     entry leaves the firm's list and its country's rows (te_pa_hh_prune);
 #   - while the firm holds H (te_pa_v_<h> above 0 and a state), a record in another state ends (Stage A's move put the
 #     holding there) and a record is made where it has none: the save migration (a save from an earlier build holds
 #     the variables and no record) and a new holding alike; the record then takes the firm's figures, and is on the
@@ -56,6 +58,7 @@ te_pa_hh_sync = {
 			has_variable = te_pa_$H$_rec
 			NOT = { var:te_pa_$H$_rec ?= { has_tag = te_pa_hh } }
 		}
+		te_pa_hh_prune = yes
 		remove_variable = te_pa_$H$_rec
 	}
 	clear_saved_scope = te_pa_hh_st
@@ -182,6 +185,34 @@ te_pa_hh_kill = {
 		remove_list_global_variable = { name = te_pa_hh_all target = scope:te_pa_hh_dead }
 	}
 	destroy_container = yes
+}
+
+# Company scope, scope:te_pa_hh_firm the firm (te_pa_hh_sync, when the loaded record no longer stands). A record the
+# engine removed by itself (its state merged into another after a conquest, or rebels won it) leaves a dead entry on
+# the lists that held it, and no effect can name a removed record to take it off. So the firm's list is rebuilt from its
+# entries that still carry the te_pa_hh tag, through te_pa_hh_keep (never te_pa_hh_walk, which the quarter may be
+# walking), and so is its country's (te_pa_hh_rows_sweep). The global index keeps the dead entry until the year's sweep.
+te_pa_hh_prune = {
+	if = {
+		limit = { has_variable_list = te_pa_hh_list }
+		every_in_list = {
+			variable = te_pa_hh_list
+			limit = { has_tag = te_pa_hh }
+			save_scope_as = te_pa_hh_one
+			scope:te_pa_hh_firm = { add_to_variable_list = { name = te_pa_hh_keep target = scope:te_pa_hh_one } }
+		}
+		clear_variable_list = te_pa_hh_list
+		if = {
+			limit = { has_variable_list = te_pa_hh_keep }
+			every_in_list = {
+				variable = te_pa_hh_keep
+				save_scope_as = te_pa_hh_one
+				scope:te_pa_hh_firm = { add_to_variable_list = { name = te_pa_hh_list target = scope:te_pa_hh_one } }
+			}
+			clear_variable_list = te_pa_hh_keep
+		}
+	}
+	owner ?= { te_pa_hh_rows_sweep = yes }
 }
 
 # ---------------------------------------------------------------------------
@@ -390,6 +421,11 @@ te_pa_hh_clear = {
 		}
 		clear_variable_list = te_pa_hh_walk
 	}
+	# The dead entry of a record the engine removed, which the kills cannot name, goes with the list.
+	if = {
+		limit = { has_variable_list = te_pa_hh_list }
+		clear_variable_list = te_pa_hh_list
+	}
 	te_pa_drop = { VAR = te_pa_found_rec }
 	te_pa_drop = { VAR = te_pa_town_rec }
 	te_pa_drop = { VAR = te_pa_lab_rec }
@@ -408,8 +444,10 @@ te_pa_hh_teardown = {
 	}
 }
 
-# Country scope, te_pa_rows_sweep (the quarter). A record on the country's list whose firm is gone or now another
-# country's leaves the list (its own firm's sync lists it there; the yearly sweep ends it if no firm holds it).
+# Country scope, te_pa_rows_sweep (the quarter) and te_pa_hh_prune. The country's list is rebuilt from its entries that
+# are records (the te_pa_hh tag) of an initialised firm of this country, through te_pa_hh_keep. A record whose firm is
+# gone or now another country's leaves the list (its own firm's sync lists it there; the yearly sweep ends it if no firm
+# holds it), and so does the dead entry of a record the engine removed, which no effect can name.
 te_pa_hh_rows_sweep = {
 	if = {
 		limit = { has_variable_list = te_pa_hh_rows }
@@ -417,39 +455,38 @@ te_pa_hh_rows_sweep = {
 		every_in_list = {
 			variable = te_pa_hh_rows
 			limit = {
-				NOT = {
-					var:te_pa_hh_firm ?= {
-						has_variable = te_pa_init
-						owner ?= scope:te_pa_hh_home
-					}
+				has_tag = te_pa_hh
+				var:te_pa_hh_firm ?= {
+					has_variable = te_pa_init
+					owner ?= scope:te_pa_hh_home
 				}
 			}
-			add_to_temporary_list = te_pa_hh_rows_off
+			save_scope_as = te_pa_hh_one
+			scope:te_pa_hh_home = { add_to_variable_list = { name = te_pa_hh_keep target = scope:te_pa_hh_one } }
 		}
-		# A temporary list lives for the whole pulse, so it holds other countries' finds too: each is tested again here.
-		every_in_list = {
-			list = te_pa_hh_rows_off
-			limit = {
-				NOT = {
-					var:te_pa_hh_firm ?= {
-						has_variable = te_pa_init
-						owner ?= scope:te_pa_hh_home
-					}
-				}
+		clear_variable_list = te_pa_hh_rows
+		if = {
+			limit = { has_variable_list = te_pa_hh_keep }
+			every_in_list = {
+				variable = te_pa_hh_keep
+				save_scope_as = te_pa_hh_one
+				scope:te_pa_hh_home = { add_to_variable_list = { name = te_pa_hh_rows target = scope:te_pa_hh_one } }
 			}
-			save_scope_as = te_pa_hh_off
-			scope:te_pa_hh_home = { remove_list_variable = { name = te_pa_hh_rows target = scope:te_pa_hh_off } }
+			clear_variable_list = te_pa_hh_keep
 		}
 	}
 }
 
 # No scope (te_pa_yearly_on_action). A record no firm holds ends: its firm gone without the clear, or its firm's
-# loaded record of its kind another (a record left behind by a list or a pointer the firm lost).
+# loaded record of its kind another (a record left behind by a list or a pointer the firm lost). The index is then
+# rebuilt from the records that stand, so the dead entry of a record the engine removed leaves it, never destroyed
+# again. For step 3: a firm with several records of a kind points to one of them, so this test must read its list.
 te_pa_hh_sweep = {
 	if = {
 		limit = { has_global_variable_list = te_pa_hh_all }
 		every_in_global_list = {
 			variable = te_pa_hh_all
+			limit = { has_tag = te_pa_hh }
 			save_scope_as = te_pa_hh_one
 			if = {
 				limit = {
@@ -466,10 +503,19 @@ te_pa_hh_sweep = {
 				}
 				add_to_temporary_list = te_pa_hh_orphans
 			}
+			else = {
+				add_to_temporary_list = te_pa_hh_held
+			}
 		}
 		every_in_list = {
 			list = te_pa_hh_orphans
 			te_pa_hh_kill = yes
+		}
+		clear_global_variable_list = te_pa_hh_all
+		every_in_list = {
+			list = te_pa_hh_held
+			save_scope_as = te_pa_hh_one
+			add_to_global_variable_list = { name = te_pa_hh_all target = scope:te_pa_hh_one }
 		}
 	}
 }

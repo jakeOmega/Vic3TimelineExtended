@@ -108,6 +108,10 @@ class Run:
         self.w, self.effects, self.triggers, self.values = world, effects, triggers, values
         self.saved, self.temp, self.log, self.depth = {}, {}, [], 0
         self.calls = collections.Counter()      # each scripted effect run, by name
+        # How the engine treats the entry a list still holds for a record it removed (World.cull) is unread: skipped
+        # by every iteration (False), or visited as a scope with no tag and no variable (True). Either way no effect
+        # can name it (resolve gives None), and destroying it again is an error.
+        self.visit_dead, self.errors = False, []
 
     # -- scopes and values ------------------------------------------------------------------------------------------
     def resolve(self, ref, scope):
@@ -269,7 +273,7 @@ class Run:
         if key in ("any_in_list", "any_in_global_list"):
             got, _f = self.list_of(val, scope, "global" in key)
             rest = [x for x in val if x[0] not in ("variable", "list")]
-            return any(self.cond(rest, o) for o in got if o.alive)
+            return any(self.cond(rest, o) for o in got if isinstance(o, Obj) and (o.alive or self.visit_dead))
         if key in self.triggers and op == "=":
             if isinstance(val, list):
                 body = substitute(self.triggers[key], {k: v for k, _o, v in val})
@@ -293,6 +297,8 @@ class Run:
 
     # -- effects ----------------------------------------------------------------------------------------------------
     def run(self, text_or_items, scope):
+        """A top-level effect: its temporary lists live until it ends, as the engine's do."""
+        self.temp = {}
         items = text_or_items if isinstance(text_or_items, list) else parse_block(tokenize(text_or_items))[0]
         self.effect(items, scope)
 
@@ -354,8 +360,8 @@ class Run:
         if key == "set_global_variable":
             self.w.glob.vars[f["name"]] = self.value(f["value"], scope)
             return
-        if key == "clear_variable_list":
-            scope.lists.pop(val, None)
+        if key in ("clear_variable_list", "clear_global_variable_list"):
+            (self.w.glob if "global" in key else scope).lists.pop(val, None)
             return
         if key in ("add_to_variable_list", "add_to_global_variable_list"):
             src = self.w.glob if "global" in key else scope
@@ -385,6 +391,8 @@ class Run:
                 self.saved[f["save_scope_as"]] = made
             return
         if key == "destroy_container":
+            if not scope.alive:
+                self.errors.append(("destroy_container on a removed record", scope.name))
             scope.alive = False
             return
         if key == "every_company":
@@ -407,7 +415,7 @@ class Run:
             lim = next((v for k, _o, v in val if k == "limit"), [])
             body = [x for x in val if x[0] not in ("variable", "list", "limit", "order_by", "position", "max",
                                                   "min", "check_range_bounds")]
-            got = [o for o in got if isinstance(o, Obj) and o.alive and self.cond(lim, o)]
+            got = [o for o in got if isinstance(o, Obj) and (o.alive or self.visit_dead) and self.cond(lim, o)]
             if key == "ordered_in_list":
                 got = sorted(got, key=lambda o: -self.num(fl["order_by"], o))
                 pos = int(fl.get("position", "0"))
@@ -470,6 +478,12 @@ class World:
 
     def objects(self):
         return [self.glob, self.home, self.abroad, self.firm, *self.states.values()]
+
+    @staticmethod
+    def cull(obj):
+        """The engine removes a record by itself (its state object gone: a split state merged after a conquest, rebels
+        winning): it reads no tag and no variable, and the lists that held it keep a dead entry."""
+        obj.alive, obj.tags, obj.vars = False, set(), {}
 
     def snapshot(self):
         """Every figure outside the records' bookkeeping, objects by name."""
@@ -798,6 +812,59 @@ class RecordsTest(unittest.TestCase):
         self.assertEqual(world.firm.lists["te_pa_hh_list"][-1], weak)
         self.assert_loaded(world, "lab", top)
         self.assertEqual(world.firm.vars["te_pa_lab_n"], 2.0)
+
+    def assert_no_dead_entry(self, *objs):
+        for o in objs:
+            for name, lst in o.lists.items():
+                self.assertTrue(all(isinstance(x, Obj) and x.alive for x in lst), f"a dead entry on {o.name}.{name}")
+
+    def test_a_record_the_engine_removed_leaves_no_entry_behind(self):
+        # The engine removes the town's record by itself, both ways it may treat the entry its lists keep (World.cull)
+        for visit_dead in (False, True):
+            with self.subTest(visit_dead=visit_dead):
+                world, run = self.migrated()
+                run.visit_dead = visit_dead
+                town = world.firm.vars["te_pa_town_rec"]
+                World.cull(town)
+                # the firm's next sync lets the pointer go, and the dead entry leaves the firm's list and its
+                # country's rows; the town, still the firm's, gets a new record
+                for h in ("found", "town", "lab"):
+                    run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+                self.assert_no_dead_entry(world.firm, world.home)
+                self.assertNotIn(town, world.firm.lists["te_pa_hh_list"])
+                self.assertEqual(len(live(world, "town")), 1)
+                # the global index keeps it until the year's sweep, which drops it and destroys nothing twice
+                run.run("te_pa_hh_sweep = yes", world.glob)
+                self.check_records(world)
+                self.assertEqual(run.errors, [])
+
+    def test_a_removed_record_of_a_firm_gone_leaves_no_entry_behind(self):
+        # no sync sees it: its firm is gone without the clear (a company removed with no on_company_disbanded), and the
+        # engine has removed one of its records; the quarter's rows sweep and the year's sweep clear every list
+        for visit_dead in (False, True):
+            with self.subTest(visit_dead=visit_dead):
+                world, run = self.migrated()
+                run.visit_dead = visit_dead
+                World.cull(world.firm.vars["te_pa_lab_rec"])
+                del world.firm.vars["te_pa_init"]
+                run.run("te_pa_hh_rows_sweep = yes", world.home)
+                self.assertFalse(world.home.lists.get("te_pa_hh_rows"))
+                run.run("te_pa_hh_sweep = yes", world.glob)
+                self.assertEqual(live(world), [], "the year's sweep left a record no firm holds")
+                self.assert_no_dead_entry(world.home, world.glob)
+                self.assertFalse(world.glob.lists.get("te_pa_hh_all"))
+                self.assertEqual(run.errors, [])
+
+    def test_the_clear_drops_a_removed_records_entry(self):
+        for visit_dead in (False, True):
+            with self.subTest(visit_dead=visit_dead):
+                world, run = self.migrated()
+                run.visit_dead = visit_dead
+                World.cull(world.firm.vars["te_pa_found_rec"])
+                run.run("te_pa_hh_clear = yes", world.firm)
+                self.assertFalse(world.firm.lists.get("te_pa_hh_list"))
+                self.assertEqual(live(world), [])
+                self.assertEqual(run.errors, [])
 
     def test_the_yearly_sweep_ends_a_record_no_firm_holds(self):
         world = World().old_figures()
