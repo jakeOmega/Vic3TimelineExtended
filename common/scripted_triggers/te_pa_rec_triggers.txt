@@ -24,3 +24,41 @@ te_pa_rec_holds_in = {
 		}
 	}
 }
+
+# Company scope. It may found another holding of kind H by its own rule: it holds none, or fewer than its cap by size
+# (te_pa_rec_max_<h>; a firm whose records are not counted yet, a save from before them until its first month, holds
+# one). Soft in the owner's sense nowhere else: a request prices a holding past the cap instead (step 3c).
+te_pa_rec_under_cap = {
+	OR = {
+		te_pa_v_$H$ <= 0
+		AND = {
+			has_variable = te_pa_$H$_n
+			var:te_pa_$H$_n < te_pa_rec_max_$H$
+		}
+		AND = {
+			NOT = { has_variable = te_pa_$H$_n }
+			te_pa_rec_max_$H$ > 1
+		}
+	}
+}
+
+# State scope, the generated te_pa_gen_next_pick's limit (te_pa_rec_pick_next; scope:te_pa_rec_firm the firm, its
+# te_pa_rec_pick_h 1 for a town, 2 for a laboratory). None of the firm's own of the kind here (te_pa_rec_mine, set for
+# the pick on its records' states), and for a town no town at all (a state holds one town; the state pulse applies its
+# one record).
+te_pa_rec_pick_ok = {
+	NOT = { has_variable = te_pa_rec_mine }
+	OR = {
+		scope:te_pa_rec_firm = { NOT = { var:te_pa_rec_pick_h ?= 1 } }
+		NOT = { has_variable = te_pa_st_town_str }
+	}
+}
+
+# Company scope. None of its records of kind H has room to buy (te_pa_rec_<h>_open, written by the kind's tally with
+# two or more): with one, or for a holding that has no records, true, and the loaded one's own figures decide.
+te_pa_rec_none_open = {
+	OR = {
+		NOT = { has_variable = te_pa_rec_$H$_open }
+		var:te_pa_rec_$H$_open <= 0
+	}
+}

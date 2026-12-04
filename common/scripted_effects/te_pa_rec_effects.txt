@@ -446,6 +446,7 @@ te_pa_rec_tally = {
 		limit = { te_pa_rec_many = { H = $H$ } }
 		set_variable = { name = te_pa_rec_$H$_upk value = 0 }
 		set_variable = { name = te_pa_rec_$H$_sum value = 0 }
+		set_variable = { name = te_pa_rec_$H$_open value = 0 }
 		every_in_list = {
 			variable = te_pa_rec_list
 			limit = { has_tag = te_pa_rec_$H$ }
@@ -458,6 +459,20 @@ te_pa_rec_tally = {
 				if = {
 					limit = { scope:te_pa_rec_one = { has_variable = te_pa_rec_s } }
 					change_variable = { name = te_pa_rec_$H$_sum add = scope:te_pa_rec_one.var:te_pa_rec_s }
+				}
+				# step 3b: the records with room to buy (te_pa_dv_full_h: a large firm diversifies only when none has)
+				if = {
+					limit = {
+						scope:te_pa_rec_one = {
+							has_variable = te_pa_rec_s
+							has_variable = te_pa_rec_ceil
+							var:te_pa_rec_s < {
+								value = var:te_pa_rec_ceil
+								subtract = te_pa_dv_full_slack
+							}
+						}
+					}
+					change_variable = { name = te_pa_rec_$H$_open add = 1 }
 				}
 				if = {
 					limit = { scope:te_pa_rec_one = { var:te_pa_rec_harsh ?= 1 } }
@@ -482,6 +497,7 @@ te_pa_rec_tally = {
 te_pa_rec_untally = {
 	te_pa_drop = { VAR = te_pa_rec_$H$_upk }
 	te_pa_drop = { VAR = te_pa_rec_$H$_sum }
+	te_pa_drop = { VAR = te_pa_rec_$H$_open }
 	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_n }
 	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_q }
 }
@@ -1008,4 +1024,51 @@ te_pa_rec_sweep = {
 			add_to_global_variable_list = { name = te_pa_rec_all target = scope:te_pa_rec_one }
 		}
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Step 3b: where a firm's own verb founds the next one
+# ---------------------------------------------------------------------------
+
+# Company scope. scope:te_pa_rec_pick, the state a firm's own verb founds its next town (H = town, away from a seat that
+# holds one: te_pa_town_from_welfare) or laboratory (H = lab, its seat taken: te_pa_lab_pick_next) in: the incorporated
+# home state with the most levels of its building types that holds none of its own of the kind, and for a town no town
+# at all (the generated te_pa_gen_next_pick, its limit te_pa_rec_pick_ok). Its records' states are marked for the pick
+# (te_pa_rec_mine, a state variable, read at once) and unmarked after. Unset when no state qualifies.
+te_pa_rec_pick_next = {
+	save_scope_as = te_pa_rec_firm
+	clear_saved_scope = te_pa_rec_pick
+	te_pa_rec_mark_$H$ = { DO = set }
+	set_variable = { name = te_pa_rec_pick_h value = te_pa_rec_pick_h_$H$ }
+	te_pa_gen_next_pick = yes
+	remove_variable = te_pa_rec_pick_h
+	te_pa_rec_mark_$H$ = { DO = unset }
+}
+te_pa_rec_mark_town = {
+	if = {
+		limit = { has_variable_list = te_pa_rec_list }
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_town }
+			var:te_pa_rec_state ?= { te_pa_rec_mine_$DO$ = yes }
+		}
+	}
+	var:te_pa_town_state ?= { te_pa_rec_mine_$DO$ = yes }
+}
+te_pa_rec_mark_lab = {
+	if = {
+		limit = { has_variable_list = te_pa_rec_list }
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_lab }
+			var:te_pa_rec_state ?= { te_pa_rec_mine_$DO$ = yes }
+		}
+	}
+	var:te_pa_lab_state ?= { te_pa_rec_mine_$DO$ = yes }
+}
+te_pa_rec_mine_set = {
+	set_variable = { name = te_pa_rec_mine value = 1 }
+}
+te_pa_rec_mine_unset = {
+	te_pa_drop = { VAR = te_pa_rec_mine }
 }

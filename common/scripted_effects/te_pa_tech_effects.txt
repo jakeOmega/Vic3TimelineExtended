@@ -247,21 +247,47 @@ te_pa_ledger_note_tech = {
 # The laboratory (§ 10.2), at the seat
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn (te_pa_act's opportunistic check). Founds a laboratory at its seat: the founding cost, then
-# upkeep each quarter. Its modifier comes with the next quarter, the one refresh site. Ledger 81.
+# Company scope, the turn (te_pa_act's opportunistic check, and a large firm diversifying). Founds a laboratory at its
+# seat, or (step 3 of the holding requests) where te_pa_lab_pick_next names: the founding cost, then upkeep each
+# quarter. Its modifier comes with the next quarter, the one refresh site. Ledger 81. Nothing, and nothing spent, where
+# no state qualifies.
 te_pa_do_found_lab = {
-	te_pa_spend_funds = { AMOUNT = te_pa_lab_cost_value USE = found }
+	te_pa_lab_pick_next = yes
 	if = {
-		limit = { var:te_pa_spent ?= 1 }
-		# Step 3 of the holding requests: a new record, beside any it holds (te_pa_rec_detach, then te_pa_rec_settle).
-		te_pa_rec_detach = { H = lab }
-		set_variable = { name = te_pa_lab value = te_pa_lab_start }
-		set_variable = { name = te_pa_lab_state value = var:te_pa_seat }
-		set_variable = { name = te_pa_lab_mark value = 0 }
-		te_pa_rec_settle = { H = lab }
-		save_scope_as = te_pa_l_actor
-		var:te_pa_seat ?= { save_scope_as = te_pa_l_target }
-		scope:te_pa_home = { te_pa_ledger_add = { VERB = 81 KNOWN = 1 } }
+		limit = { exists = scope:te_pa_lab_pick }
+		te_pa_spend_funds = { AMOUNT = te_pa_lab_cost_value USE = found }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			# Step 3: a new record, beside any it holds (te_pa_rec_detach, then te_pa_rec_settle).
+			te_pa_rec_detach = { H = lab }
+			set_variable = { name = te_pa_lab value = te_pa_lab_start }
+			set_variable = { name = te_pa_lab_state value = scope:te_pa_lab_pick }
+			set_variable = { name = te_pa_lab_mark value = 0 }
+			te_pa_rec_settle = { H = lab }
+			save_scope_as = te_pa_l_actor
+			scope:te_pa_lab_pick = { save_scope_as = te_pa_l_target }
+			scope:te_pa_home = { te_pa_ledger_add = { VERB = 81 KNOWN = 1 } }
+		}
+	}
+}
+
+# Company scope. scope:te_pa_lab_pick, where te_pa_do_found_lab founds (step 3 of the holding requests): its seat, kept
+# and holding no laboratory of its own; else its next state, the incorporated home state with the most levels of its
+# building types where it holds none (te_pa_rec_pick_next; another firm's laboratory may share it). Unset when neither.
+te_pa_lab_pick_next = {
+	clear_saved_scope = te_pa_lab_pick
+	clear_saved_scope = te_pa_rec_at
+	var:te_pa_seat ?= { save_scope_as = te_pa_rec_at }
+	if = {
+		limit = {
+			te_pa_seat_kept = yes
+			NOT = { te_pa_rec_holds_in = { H = lab ST = te_pa_rec_at } }
+		}
+		scope:te_pa_rec_at = { save_scope_as = te_pa_lab_pick }
+	}
+	else = {
+		te_pa_rec_pick_next = { H = lab }
+		scope:te_pa_rec_pick ?= { save_scope_as = te_pa_lab_pick }
 	}
 }
 

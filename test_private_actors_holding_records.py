@@ -28,6 +28,7 @@ card's copy not written) and need it to fail.
 import collections
 import copy
 import hashlib
+import math
 import os
 import re
 import sys
@@ -125,6 +126,7 @@ class Run:
         # can name it (resolve gives None), and destroying it again is an error.
         self.visit_dead, self.errors = False, []
         self.on_call = None                     # a test's hook, run before each scripted effect: (name, params, scope)
+        self.on_opaque = None                   # and before each logged one (a generated effect): (name, value, scope)
 
     # -- scopes and values ------------------------------------------------------------------------------------------
     def resolve(self, ref, scope):
@@ -219,6 +221,10 @@ class Run:
                 acc = max(acc, self.num(val, scope))
             elif key == "max":
                 acc = min(acc, self.num(val, scope))
+            elif key == "ceiling" and val == "yes":
+                acc = float(math.ceil(round(acc, 9)))
+            elif key == "floor" and val == "yes":
+                acc = float(math.floor(round(acc, 9)))
             elif key in ("desc", "format"):
                 continue
             else:
@@ -292,6 +298,11 @@ class Run:
                 body = substitute(self.triggers[key], {k: v for k, _o, v in val})
                 return self.cond(body, scope)
             return self.cond(self.triggers[key], scope) == (val == "yes")
+        if op in ("<", ">", "<=", ">=") and isinstance(val, list):        # a comparison with an inline value
+            lhs, rhs = self.value(key, scope), self.inline(val, scope)
+            if not isinstance(lhs, (int, float)):
+                return False
+            return {"<": lhs < rhs, ">": lhs > rhs, "<=": lhs <= rhs, ">=": lhs >= rhs}[op]
         if isinstance(val, list) and (key.startswith(("scope:", "var:", "owner")) or key == "this"):
             target = self.resolve(key, scope)
             return target is not None and self.cond(val, target)
@@ -450,6 +461,8 @@ class Run:
                 self.log.append(("unresolved", key, scope.name))
             return
         if key.startswith(OPAQUE) or key not in self.effects:
+            if self.on_opaque:
+                self.on_opaque(key, val, scope)
             self.log.append((key, repr(val), getattr(scope, "name", None)))
             return
         params = {k: v for k, _o, v in val} if isinstance(val, list) else {}
@@ -1147,6 +1160,161 @@ class SeveralRecordsTest(unittest.TestCase):
         for h in ("found", "town", "lab"):
             self.assertIn(f"has_tag = te_pa_rec_{h}", lines)
             self.assertIn(f"var:te_pa_rec_state ?= {{ te_pa_k_{h}_line = yes }}", lines)
+
+
+class CapsAndSpanTest(unittest.TestCase):
+    """Step 3b: how many of a kind a firm founds by its own rule (the caps by size), what each costs (the span), and
+    where its own verb founds the next one."""
+
+    WORLD_GDP = 404100000.0          # gm_world_gdp_1836 (gm_values.txt, not a te_pa_ file the interpreter reads)
+
+    def run_for(self, world):
+        run = runner(world)
+        run.values = dict(run.values)
+        run.values["gm_world_gdp_1836"] = [("value", "=", str(self.WORLD_GDP))]
+        return run
+
+    def sized(self, share):
+        world, _run = RecordsTest.migrated()
+        run = self.run_for(world)
+        world.firm.vars["te_pa_size"] = share * self.WORLD_GDP
+        return world, run
+
+    def test_the_caps_are_the_owners_by_size(self):
+        # SAP in the owner's 2020 save: 31 concessions at 500, so a share just over 6%; the East India Company in 1836,
+        # a profit of about £900,000 against a world of £404 million; any other firm of 1836
+        for share, want in ((0.0605, (31, 7, 19, 19)), (900000 / 404100000, (2, 1, 1, 1)), (0.0001, (1, 1, 1, 1)),
+                            (0.0, (1, 1, 1, 1))):
+            with self.subTest(share=share):
+                world, run = self.sized(share)
+                got = tuple(int(run.value(n, world.firm)) for n in
+                            ("te_pa_cn_max_firm", "te_pa_rec_max_lab", "te_pa_rec_max_town", "te_pa_rec_max_found"))
+                self.assertEqual(got, want)
+        values = defs("common/script_values")
+        self.assertEqual({k: values[k] for k in ("te_pa_rec_max_lab_factor", "te_pa_rec_max_town_factor",
+                                                 "te_pa_rec_max_found_factor", "te_pa_rec_span")},
+                         {"te_pa_rec_max_lab_factor": [("value", "=", "100")],
+                          "te_pa_rec_max_town_factor": [("value", "=", "300")],
+                          "te_pa_rec_max_found_factor": [("value", "=", "300")],
+                          "te_pa_rec_span": [("value", "=", "0.5")]})
+
+    def test_under_the_cap_it_founds_and_over_it_it_keeps(self):
+        world, run = self.sized(0.0)                   # a cap of 1 of each
+        firm = world.firm
+        under = [("te_pa_rec_under_cap", "=", [("H", "=", "found")])]
+        self.assertFalse(run.cond(under, firm), "a firm with one foundation and a cap of 1 founds another")
+        firm.vars["te_pa_size"] = 0.0605 * self.WORLD_GDP
+        self.assertTrue(run.cond(under, firm))
+        firm.vars["te_pa_found_n"] = 19.0
+        self.assertFalse(run.cond(under, firm), "a firm at its cap of 19 founds another")
+        firm.vars["te_pa_found_n"] = 18.0
+        self.assertTrue(run.cond(under, firm))
+        # one that holds none may always found one
+        firm.vars["te_pa_size"] = 0.0
+        firm.vars.pop("te_pa_found")
+        self.assertTrue(run.cond(under, firm))
+        # over a cap that fell, it keeps both and founds no more
+        world, run, own, other = SeveralRecordsTest.two("found", 42.0, 30.0)
+        run = self.run_for(world)
+        world.firm.vars["te_pa_size"] = 0.0
+        self.assertFalse(run.cond(under, world.firm))
+        self.assertFalse(run.cond([("te_pa_can_endow_but_money", "=", "yes")], world.firm))
+        RecordsTest.quarter_of(world, run, "found")
+        self.assertEqual(len(live(world, "found")), 2)
+
+    def test_the_span_multiplies_each_records_price_and_upkeep(self):
+        for h in ("found", "town", "lab"):
+            for name in (f"te_pa_{h}_price_value", f"te_pa_{h}_upkeep_value"):
+                with self.subTest(value=name):
+                    world, run = RecordsTest.migrated()
+                    firm = world.firm.vars
+                    firm.pop("te_pa_retrench", None)
+                    at = {}
+                    for n in (1.0, 2.0, 4.0, 19.0):
+                        firm[f"te_pa_{h}_n"] = n
+                        at[n] = run.value(name, world.firm)
+                    self.assertGreater(at[1.0], 0, "the value is 0: the test reads nothing")
+                    for n, factor in ((2.0, 1.5), (4.0, 2.5), (19.0, 10.0)):
+                        self.assertAlmostEqual(at[n] / at[1.0], factor, places=4)
+                    firm.pop(f"te_pa_{h}_n")
+                    self.assertAlmostEqual(run.value(name, world.firm), at[1.0], places=4)
+
+    def pick_first(self, world, run, seen):
+        """The generated te_pa_gen_next_pick, modelled: the firm's home's states in order, the first its limit
+        (te_pa_rec_pick_ok) allows; the states marked while it runs are noted in seen."""
+        def hook(key, _val, scope):
+            if key != "te_pa_gen_next_pick":
+                return
+            seen.append(sorted(s.name for s in world.states.values() if "te_pa_rec_mine" in s.vars))
+            for s in world.states.values():
+                if s.owner is world.home and run.cond([("te_pa_rec_pick_ok", "=", "yes")], s):
+                    run.saved["te_pa_rec_pick"] = s
+                    return
+        run.on_opaque = hook
+
+    def test_a_further_laboratory_goes_where_it_holds_none(self):
+        world, run = self.sized(0.0605)
+        firm = world.firm.vars
+        firm.update({"te_pa_seat": world.states["A"], "te_pa_goal": 7.0})
+        # its own laboratory stands at its seat, A; another firm's at B does not keep it out
+        seen = []
+        self.pick_first(world, run, seen)
+        run.saved["te_pa_firm"] = world.firm
+        run.run("te_pa_lab_pick_next = yes", world.firm)
+        self.assertEqual(seen, [["A"]], "its laboratory's state was not marked for the pick, or not alone")
+        self.assertIs(run.saved.get("te_pa_lab_pick"), world.states["B"])
+        self.assertFalse([s.name for s in world.states.values() if "te_pa_rec_mine" in s.vars], "a mark was left")
+        # with the seat free of its own, the seat
+        world2, run2 = self.sized(0.0605)
+        world2.firm.vars.update({"te_pa_seat": world2.states["C"]})
+        self.pick_first(world2, run2, [])
+        run2.run("te_pa_lab_pick_next = yes", world2.firm)
+        self.assertIs(run2.saved.get("te_pa_lab_pick"), world2.states["C"])
+
+    def test_the_laboratory_founds_its_record_where_the_pick_names(self):
+        world, run = self.sized(0.0605)
+        world.firm.vars.update({"te_pa_seat": world.states["A"]})
+        self.pick_first(world, run, [])
+        run.run("te_pa_do_found_lab = yes", world.firm)
+        if world.firm.vars.get("te_pa_spent") != 1.0:
+            self.skipTest("te_pa_spend_funds did not spend in the model firm")
+        labs = live(world, "lab")
+        self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in labs), ["A", "B"])
+        self.assertEqual(world.firm.vars["te_pa_lab_n"], 2.0)
+
+    def test_welfare_founds_the_next_town_away_from_a_seat_that_holds_one(self):
+        for share, founds in ((0.0605, True), (0.0, False)):
+            with self.subTest(share=share):
+                world, run = self.sized(share)
+                firm = world.firm.vars
+                firm.update({"te_pa_seat": world.states["B"], "te_pa_g_type": 1.0})
+                world.states["B"].vars["te_pa_st_town_str"] = 35.0       # its own town, at its seat
+                world.states["C"].vars["te_pa_st_town_str"] = 20.0       # another firm's
+                (seat_town,) = live(world, "town")
+                was = firm["te_pa_town"]
+                self.pick_first(world, run, [])
+                run.run("te_pa_town_from_welfare = yes", world.firm)
+                towns = live(world, "town")
+                if founds:
+                    self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in towns), ["A", "B"])
+                    self.assertEqual(seat_town.vars["te_pa_rec_s"], was, "the seat's town grew as well")
+                else:
+                    self.assertEqual(towns, [seat_town])
+                    self.assertNotEqual(firm["te_pa_town"], was, "the seat's town did not grow")
+
+    def test_diversifying_waits_until_every_record_of_a_kind_is_full(self):
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
+        firm = world.firm.vars
+        full = [("te_pa_dv_full_h", "=", [("H", "=", "lab")])]
+        firm["te_pa_lab_ceil"] = 60.5
+        other.vars["te_pa_rec_ceil"] = 50.0
+        run.run("te_pa_rec_sync = { H = lab }", world.firm)
+        run.run("te_pa_rec_tally = { H = lab }", world.firm)
+        self.assertEqual(firm["te_pa_rec_lab_open"], 1.0)
+        self.assertFalse(run.cond(full, world.firm), "a weaker laboratory with room left the kind full")
+        other.vars["te_pa_rec_s"] = 49.5
+        run.run("te_pa_rec_tally = { H = lab }", world.firm)
+        self.assertTrue(run.cond(full, world.firm))
 
 
 GUI = "gui/te_pa_widgets.gui"

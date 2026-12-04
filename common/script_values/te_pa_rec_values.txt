@@ -65,3 +65,92 @@ te_pa_rec_keep_value = {
 		value = var:te_pa_rec_keep_by
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Step 3 of the holding requests: how many of a kind, and the span
+# ---------------------------------------------------------------------------
+
+# Company scope. The most company towns, foundations and laboratories of its own a firm founds, by its size as the
+# concession cap reads it (te_pa_cn_max_firm, te_pa_abroad_values.txt): the factor times its profit's share of the
+# world's GDP, rounded up, at least 1. The owner, 2026-12-04: laboratories at 100, towns and foundations at 300 (SAP
+# in the owner's 2020 save, a share of about 6%: 7 laboratories and 19 of each of the others, against 31 concessions;
+# every firm of 1836 but the largest 1 of each). Only founding reads it (te_pa_rec_under_cap): a firm over a cap that
+# fell keeps every one it holds and founds no more until it is under the cap again.
+te_pa_rec_max_lab_factor = 100
+te_pa_rec_max_town_factor = 300
+te_pa_rec_max_found_factor = 300
+te_pa_rec_max_min = 1
+te_pa_rec_max_lab = {
+	value = te_pa_v_size
+	multiply = te_pa_rec_max_lab_factor
+	divide = gm_world_gdp_1836
+	ceiling = yes
+	min = te_pa_rec_max_min
+}
+te_pa_rec_max_town = {
+	value = te_pa_v_size
+	multiply = te_pa_rec_max_town_factor
+	divide = gm_world_gdp_1836
+	ceiling = yes
+	min = te_pa_rec_max_min
+}
+te_pa_rec_max_found = {
+	value = te_pa_v_size
+	multiply = te_pa_rec_max_found_factor
+	divide = gm_world_gdp_1836
+	ceiling = yes
+	min = te_pa_rec_max_min
+}
+
+# Company scope. The span (spec § 4.3; the owner, 2026-12-04, decision 10: "perhaps, I may want to see in practice how
+# that looks"): each of n holdings of a kind costs 1 + te_pa_rec_span × (n - 1) times as much, in its points' price and
+# its upkeep, so the fourth makes each of the four cost 2.5 times as much. n is the kind's count (te_pa_<h>_n, every
+# sync); 1 with one or none, so a firm with one of a kind pays as before. Read by te_pa_<h>_price_value and
+# te_pa_<h>_upkeep_value, the loaded record's, which buying and the quarter's upkeep read for each record in turn.
+te_pa_rec_span = 0.5
+te_pa_rec_span_found_value = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_pa_found_n
+			var:te_pa_found_n > 1
+		}
+		add = {
+			value = var:te_pa_found_n
+			subtract = 1
+			multiply = te_pa_rec_span
+		}
+	}
+}
+te_pa_rec_span_town_value = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_pa_town_n
+			var:te_pa_town_n > 1
+		}
+		add = {
+			value = var:te_pa_town_n
+			subtract = 1
+			multiply = te_pa_rec_span
+		}
+	}
+}
+te_pa_rec_span_lab_value = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_pa_lab_n
+			var:te_pa_lab_n > 1
+		}
+		add = {
+			value = var:te_pa_lab_n
+			subtract = 1
+			multiply = te_pa_rec_span
+		}
+	}
+}
+
+# te_pa_rec_pick_next's kind, for te_pa_rec_pick_ok.
+te_pa_rec_pick_h_town = 1
+te_pa_rec_pick_h_lab = 2
