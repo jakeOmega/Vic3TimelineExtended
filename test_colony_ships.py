@@ -1412,7 +1412,8 @@ class ByHandRuleTest(unittest.TestCase):
 
     def _world(self, progress, vars=None, stage=1, hostile=False, free=True, **over):
         table = {"sr_cf_hand_stage": stage, "sr_cf_earth_hostile": hostile, "sr_earth_hostile_present": False,
-                 "sr_fl_has_free_slot": free, **{f"sr_fl_{n}_dv_capacity": 10 for n in range(1, 10)}, **over}
+                 "sr_fl_has_free_slot": free, "sr_drive_level": 0, **{f"sr_fl_{n}_dv_capacity": 10 for n in range(1, 10)},
+                 **over}
         created = {"sr_fl_create": lambda w, a: w.vars.update({f"sr_fl_{a['N']}_loc": int(a["CODE"])})}
         return World({"sr_cf_by_hand": 1, "sr_progress_solar_colonization": progress, **(vars or {})},
                      over=_readings(table), stub=self.STUB, on_call=created)
@@ -1428,14 +1429,15 @@ class ByHandRuleTest(unittest.TestCase):
         self.assertNotIn("sr_fl_1_colony_site", w.vars)
         # the next month's ship of that stage joins it, with every slot taken
         w.vars["sr_progress_solar_colonization"] = goal[1]
-        w.over = _readings({"sr_cf_hand_stage": 1, "sr_cf_earth_hostile": False, "sr_fl_has_free_slot": False})
+        w.over = _readings({"sr_cf_hand_stage": 1, "sr_cf_earth_hostile": False, "sr_fl_has_free_slot": False,
+                            "sr_drive_level": 0})
         w.run("sr_cf_build_by_hand")
         self.assertEqual((w.vars["sr_fl_1_colony"], w.vars["sr_progress_solar_colonization"]), (2, 0))
         self.assertNotIn("sr_fl_2_loc", w.vars)
         # a ship of another stage goes up in a fleet of its own
         w.vars["sr_progress_solar_colonization"] = goal[2]
         w.over = _readings({"sr_cf_hand_stage": 2, "sr_cf_earth_hostile": False, "sr_fl_has_free_slot": True,
-                            "sr_fl_2_dv_capacity": 10})
+                            "sr_fl_2_dv_capacity": 10, "sr_drive_level": 0})
         w.run("sr_cf_build_by_hand")
         self.assertEqual((w.vars["sr_fl_2_colony"], w.vars["sr_fl_2_colony_stage"]), (1, 2))
         self.assertEqual(w.vars["sr_fl_1_colony"], 2)
@@ -1468,6 +1470,27 @@ class ByHandRuleTest(unittest.TestCase):
         self.assertTrue(w.call_trigger("sr_cf_hand_has_room"))
         w = self._world(5000, _fleet(4, "earth", colony=1, stage=0), free=False)
         self.assertFalse(w.call_trigger("sr_cf_hand_has_room"))
+
+    def test_a_stack_takes_ships_only_at_earth_on_our_drive_now(self):
+        """Review of Stage 3, findings 2 and 6 C: a new ship joins its stage's fleet
+        only while that fleet waits at Earth and flies our drive now. A fleet of
+        colony ships alone never refits, so a ship on a newer drive starts a fleet
+        of its own; one at Jupiter is no stack. The room the hold line reads is
+        the same test."""
+        goal = gss.STAGE_GOALS[1]
+        for why, fleet, level in (("an older drive", _fleet(4, "earth", colony=1, stage=1, drive=0), 1),
+                                  ("away from Earth", _fleet(4, "jupiter", colony=1, stage=1, drive=0), 0)):
+            with self.subTest(why=why):
+                w = self._world(goal, fleet, free=False, sr_drive_level=level)
+                self.assertFalse(w.call_trigger("sr_cf_hand_has_room"))
+                w.run("sr_cf_build_by_hand")
+                self.assertEqual((w.vars["sr_fl_4_colony"], w.vars["sr_progress_solar_colonization"]), (1, goal))
+                w = self._world(goal, fleet, free=True, sr_drive_level=level)
+                w.run("sr_cf_build_by_hand")
+                self.assertEqual((w.vars["sr_fl_4_colony"], w.vars["sr_fl_1_colony"]), (1, 1))
+        w = self._world(goal, _fleet(4, "earth", colony=1, stage=1, drive=1), free=False, sr_drive_level=1)
+        w.run("sr_cf_build_by_hand")
+        self.assertEqual(w.vars["sr_fl_4_colony"], 2)
 
     def test_the_stage_is_the_target_s_or_the_lowest_open(self):
         ceres, olympus = SITE["ceres"], SITE["olympus_mons"]

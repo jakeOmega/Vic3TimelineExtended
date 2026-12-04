@@ -1102,9 +1102,11 @@ sr_fl_1_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_1_cf_hand_stack = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_1_cf_hand_stack = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value = sr_cf_hand_stage sr_fl_1_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_1_cf_any_site = {
@@ -2214,9 +2216,11 @@ sr_fl_2_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_2_cf_hand_stack = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_2_cf_hand_stack = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value = sr_cf_hand_stage sr_fl_2_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_2_cf_any_site = {
@@ -3326,9 +3330,11 @@ sr_fl_3_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_3_cf_hand_stack = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_3_cf_hand_stack = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value = sr_cf_hand_stage sr_fl_3_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_3_cf_any_site = {
@@ -4438,9 +4444,11 @@ sr_fl_4_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_4_cf_hand_stack = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_4_cf_hand_stack = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value = sr_cf_hand_stage sr_fl_4_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_4_cf_any_site = {
@@ -5550,9 +5558,11 @@ sr_fl_5_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_5_cf_hand_stack = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_5_cf_hand_stack = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value = sr_cf_hand_stage sr_fl_5_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_5_cf_any_site = {
@@ -6662,9 +6672,11 @@ sr_fl_6_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_6_cf_hand_stack = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_6_cf_hand_stack = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value = sr_cf_hand_stage sr_fl_6_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_6_cf_any_site = {
@@ -7774,9 +7786,11 @@ sr_fl_7_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_7_cf_hand_stack = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_7_cf_hand_stack = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value = sr_cf_hand_stage sr_fl_7_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_7_cf_any_site = {
@@ -8886,9 +8900,11 @@ sr_fl_8_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_8_cf_hand_stack = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_8_cf_hand_stack = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value = sr_cf_hand_stage sr_fl_8_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_8_cf_any_site = {
@@ -9998,9 +10014,11 @@ sr_fl_9_pick_stage_ok = {
 	}
 }
 # By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
-# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
-# goes up into it.
-sr_fl_9_cf_hand_stack = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value = sr_cf_hand_stage }
+# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our
+# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships
+# alone never refits, so a new ship on a newer drive starts a fleet of its own
+# (the review of Stage 3: it would fly at the old drive's pace and propellant).
+sr_fl_9_cf_hand_stack = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value = sr_cf_hand_stage sr_fl_9_drive_value = sr_drive_level }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_9_cf_any_site = {
