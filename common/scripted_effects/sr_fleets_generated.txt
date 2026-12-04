@@ -464,8 +464,15 @@ sr_fl_attrition_at = {
 # screens (warships, rapid response) take them in proportion to
 # their strength until they are gone, then the screened roles; of each role's
 # cut, sr_fl_loss_destroyed_share is destroyed (now and full), the rest damage
-# (now only). Nothing goes below 0.
+# (now only). Nothing goes below 0. Its supply keeps its share of the months
+# it carries, as Transfer's does, but never grows (review of #2355): the
+# months are read from strength now, and the screens' losses raise the
+# tenders' share, so keeping the share outright would pay months for being
+# shot at. Tenders cut harder than the rest would take their supply with them.
+# Repair is only ever docked, where supply refills after it.
 sr_fl_take_losses_at = {
+	set_local_variable = { name = sr_fl_loss_supply_share value = 1 }
+	if = { limit = { sr_fl_$N$_endurance > 0 } set_local_variable = { name = sr_fl_loss_supply_share value = { value = sr_fl_$N$_supply_value divide = sr_fl_$N$_endurance max = 1 } } }
 	set_local_variable = { name = sr_fl_screens value = sr_fl_$N$_screen_strength }
 	set_local_variable = { name = sr_fl_screened value = { value = sr_fl_$N$_strength subtract = local_var:sr_fl_screens } }
 	set_local_variable = { name = sr_fl_on_screens value = { value = local_var:sr_fl_loss max = local_var:sr_fl_screens } }
@@ -495,6 +502,7 @@ sr_fl_take_losses_at = {
 		set_local_variable = { name = sr_fl_cut value = { value = local_var:sr_fl_on_screened multiply = sr_fl_$N$_tender_value divide = local_var:sr_fl_screened max = sr_fl_$N$_tender_value } }
 		sr_fl_cut_role = { N = $N$ ROLE = tender }
 	}
+	if = { limit = { has_variable = sr_fl_$N$_supply } set_variable = { name = sr_fl_$N$_supply value = { value = sr_fl_$N$_endurance multiply = local_var:sr_fl_loss_supply_share max = sr_fl_$N$_supply_value } } }
 }
 
 # Console: 100 strength of each role (te_debug_space_race.6).
@@ -3550,8 +3558,9 @@ sr_loc_refresh_snapshot = {
 
 # ===== The AI (design § 14) =====
 # A garrison due at a world of ours (design § 9.6): a fleet at Earth with
-# marines for it leaves for its location, if none of ours is there or on its
-# way; not one closing in on a lunar world (lunar colonization § 8.4). One
+# marines for it and the supply for the trip (sr_fl_<n>_ai_supplied_<loc>) leaves
+# for its location, if none of ours is there or on its way; not one closing in
+# on a lunar world (lunar colonization § 8.4). One
 # order a month. One due on the Moon, a fleet at Earth lands (owner, 2026-11-24).
 sr_fl_ai_send_garrisons = {
 	if = {
@@ -3596,312 +3605,312 @@ sr_fl_ai_send_garrisons = {
 	else_if = {
 		limit = { sr_loc_garrison_due_inner = yes NOT = { sr_fl_any_at_or_bound = { CODE = 2 } } }
 		if = {
-			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_inner = yes NOT = { sr_fl_1_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_inner = yes sr_fl_1_ai_supplied_inner = yes NOT = { sr_fl_1_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 1 LOC = inner CODE = 2 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_inner = yes NOT = { sr_fl_2_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_inner = yes sr_fl_2_ai_supplied_inner = yes NOT = { sr_fl_2_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 2 LOC = inner CODE = 2 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_inner = yes NOT = { sr_fl_3_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_inner = yes sr_fl_3_ai_supplied_inner = yes NOT = { sr_fl_3_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 3 LOC = inner CODE = 2 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_inner = yes NOT = { sr_fl_4_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_inner = yes sr_fl_4_ai_supplied_inner = yes NOT = { sr_fl_4_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 4 LOC = inner CODE = 2 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_inner = yes NOT = { sr_fl_5_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_inner = yes sr_fl_5_ai_supplied_inner = yes NOT = { sr_fl_5_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 5 LOC = inner CODE = 2 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_inner = yes NOT = { sr_fl_6_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_inner = yes sr_fl_6_ai_supplied_inner = yes NOT = { sr_fl_6_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 6 LOC = inner CODE = 2 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_inner = yes NOT = { sr_fl_7_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_inner = yes sr_fl_7_ai_supplied_inner = yes NOT = { sr_fl_7_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 7 LOC = inner CODE = 2 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_inner = yes NOT = { sr_fl_8_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_inner = yes sr_fl_8_ai_supplied_inner = yes NOT = { sr_fl_8_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 8 LOC = inner CODE = 2 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_inner = yes NOT = { sr_fl_9_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_inner = yes sr_fl_9_ai_supplied_inner = yes NOT = { sr_fl_9_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 9 LOC = inner CODE = 2 }
 		}
 	}
 	else_if = {
 		limit = { sr_loc_garrison_due_mars = yes NOT = { sr_fl_any_at_or_bound = { CODE = 3 } } }
 		if = {
-			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_mars = yes NOT = { sr_fl_1_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_mars = yes sr_fl_1_ai_supplied_mars = yes NOT = { sr_fl_1_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 1 LOC = mars CODE = 3 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_mars = yes NOT = { sr_fl_2_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_mars = yes sr_fl_2_ai_supplied_mars = yes NOT = { sr_fl_2_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 2 LOC = mars CODE = 3 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_mars = yes NOT = { sr_fl_3_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_mars = yes sr_fl_3_ai_supplied_mars = yes NOT = { sr_fl_3_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 3 LOC = mars CODE = 3 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_mars = yes NOT = { sr_fl_4_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_mars = yes sr_fl_4_ai_supplied_mars = yes NOT = { sr_fl_4_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 4 LOC = mars CODE = 3 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_mars = yes NOT = { sr_fl_5_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_mars = yes sr_fl_5_ai_supplied_mars = yes NOT = { sr_fl_5_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 5 LOC = mars CODE = 3 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_mars = yes NOT = { sr_fl_6_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_mars = yes sr_fl_6_ai_supplied_mars = yes NOT = { sr_fl_6_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 6 LOC = mars CODE = 3 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_mars = yes NOT = { sr_fl_7_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_mars = yes sr_fl_7_ai_supplied_mars = yes NOT = { sr_fl_7_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 7 LOC = mars CODE = 3 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_mars = yes NOT = { sr_fl_8_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_mars = yes sr_fl_8_ai_supplied_mars = yes NOT = { sr_fl_8_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 8 LOC = mars CODE = 3 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_mars = yes NOT = { sr_fl_9_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_mars = yes sr_fl_9_ai_supplied_mars = yes NOT = { sr_fl_9_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 9 LOC = mars CODE = 3 }
 		}
 	}
 	else_if = {
 		limit = { sr_loc_garrison_due_asteroids = yes NOT = { sr_fl_any_at_or_bound = { CODE = 4 } } }
 		if = {
-			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_asteroids = yes NOT = { sr_fl_1_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_asteroids = yes sr_fl_1_ai_supplied_asteroids = yes NOT = { sr_fl_1_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 1 LOC = asteroids CODE = 4 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_asteroids = yes NOT = { sr_fl_2_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_asteroids = yes sr_fl_2_ai_supplied_asteroids = yes NOT = { sr_fl_2_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 2 LOC = asteroids CODE = 4 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_asteroids = yes NOT = { sr_fl_3_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_asteroids = yes sr_fl_3_ai_supplied_asteroids = yes NOT = { sr_fl_3_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 3 LOC = asteroids CODE = 4 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_asteroids = yes NOT = { sr_fl_4_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_asteroids = yes sr_fl_4_ai_supplied_asteroids = yes NOT = { sr_fl_4_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 4 LOC = asteroids CODE = 4 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_asteroids = yes NOT = { sr_fl_5_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_asteroids = yes sr_fl_5_ai_supplied_asteroids = yes NOT = { sr_fl_5_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 5 LOC = asteroids CODE = 4 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_asteroids = yes NOT = { sr_fl_6_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_asteroids = yes sr_fl_6_ai_supplied_asteroids = yes NOT = { sr_fl_6_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 6 LOC = asteroids CODE = 4 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_asteroids = yes NOT = { sr_fl_7_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_asteroids = yes sr_fl_7_ai_supplied_asteroids = yes NOT = { sr_fl_7_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 7 LOC = asteroids CODE = 4 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_asteroids = yes NOT = { sr_fl_8_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_asteroids = yes sr_fl_8_ai_supplied_asteroids = yes NOT = { sr_fl_8_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 8 LOC = asteroids CODE = 4 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_asteroids = yes NOT = { sr_fl_9_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_asteroids = yes sr_fl_9_ai_supplied_asteroids = yes NOT = { sr_fl_9_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 9 LOC = asteroids CODE = 4 }
 		}
 	}
 	else_if = {
 		limit = { sr_loc_garrison_due_jupiter = yes NOT = { sr_fl_any_at_or_bound = { CODE = 5 } } }
 		if = {
-			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_jupiter = yes NOT = { sr_fl_1_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_jupiter = yes sr_fl_1_ai_supplied_jupiter = yes NOT = { sr_fl_1_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 1 LOC = jupiter CODE = 5 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_jupiter = yes NOT = { sr_fl_2_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_jupiter = yes sr_fl_2_ai_supplied_jupiter = yes NOT = { sr_fl_2_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 2 LOC = jupiter CODE = 5 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_jupiter = yes NOT = { sr_fl_3_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_jupiter = yes sr_fl_3_ai_supplied_jupiter = yes NOT = { sr_fl_3_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 3 LOC = jupiter CODE = 5 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_jupiter = yes NOT = { sr_fl_4_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_jupiter = yes sr_fl_4_ai_supplied_jupiter = yes NOT = { sr_fl_4_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 4 LOC = jupiter CODE = 5 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_jupiter = yes NOT = { sr_fl_5_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_jupiter = yes sr_fl_5_ai_supplied_jupiter = yes NOT = { sr_fl_5_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 5 LOC = jupiter CODE = 5 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_jupiter = yes NOT = { sr_fl_6_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_jupiter = yes sr_fl_6_ai_supplied_jupiter = yes NOT = { sr_fl_6_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 6 LOC = jupiter CODE = 5 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_jupiter = yes NOT = { sr_fl_7_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_jupiter = yes sr_fl_7_ai_supplied_jupiter = yes NOT = { sr_fl_7_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 7 LOC = jupiter CODE = 5 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_jupiter = yes NOT = { sr_fl_8_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_jupiter = yes sr_fl_8_ai_supplied_jupiter = yes NOT = { sr_fl_8_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 8 LOC = jupiter CODE = 5 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_jupiter = yes NOT = { sr_fl_9_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_jupiter = yes sr_fl_9_ai_supplied_jupiter = yes NOT = { sr_fl_9_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 9 LOC = jupiter CODE = 5 }
 		}
 	}
 	else_if = {
 		limit = { sr_loc_garrison_due_saturn = yes NOT = { sr_fl_any_at_or_bound = { CODE = 6 } } }
 		if = {
-			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_saturn = yes NOT = { sr_fl_1_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_saturn = yes sr_fl_1_ai_supplied_saturn = yes NOT = { sr_fl_1_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 1 LOC = saturn CODE = 6 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_saturn = yes NOT = { sr_fl_2_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_saturn = yes sr_fl_2_ai_supplied_saturn = yes NOT = { sr_fl_2_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 2 LOC = saturn CODE = 6 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_saturn = yes NOT = { sr_fl_3_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_saturn = yes sr_fl_3_ai_supplied_saturn = yes NOT = { sr_fl_3_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 3 LOC = saturn CODE = 6 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_saturn = yes NOT = { sr_fl_4_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_saturn = yes sr_fl_4_ai_supplied_saturn = yes NOT = { sr_fl_4_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 4 LOC = saturn CODE = 6 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_saturn = yes NOT = { sr_fl_5_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_saturn = yes sr_fl_5_ai_supplied_saturn = yes NOT = { sr_fl_5_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 5 LOC = saturn CODE = 6 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_saturn = yes NOT = { sr_fl_6_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_saturn = yes sr_fl_6_ai_supplied_saturn = yes NOT = { sr_fl_6_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 6 LOC = saturn CODE = 6 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_saturn = yes NOT = { sr_fl_7_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_saturn = yes sr_fl_7_ai_supplied_saturn = yes NOT = { sr_fl_7_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 7 LOC = saturn CODE = 6 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_saturn = yes NOT = { sr_fl_8_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_saturn = yes sr_fl_8_ai_supplied_saturn = yes NOT = { sr_fl_8_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 8 LOC = saturn CODE = 6 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_saturn = yes NOT = { sr_fl_9_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_saturn = yes sr_fl_9_ai_supplied_saturn = yes NOT = { sr_fl_9_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 9 LOC = saturn CODE = 6 }
 		}
 	}
 	else_if = {
 		limit = { sr_loc_garrison_due_uranus = yes NOT = { sr_fl_any_at_or_bound = { CODE = 7 } } }
 		if = {
-			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_uranus = yes NOT = { sr_fl_1_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_uranus = yes sr_fl_1_ai_supplied_uranus = yes NOT = { sr_fl_1_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 1 LOC = uranus CODE = 7 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_uranus = yes NOT = { sr_fl_2_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_uranus = yes sr_fl_2_ai_supplied_uranus = yes NOT = { sr_fl_2_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 2 LOC = uranus CODE = 7 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_uranus = yes NOT = { sr_fl_3_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_uranus = yes sr_fl_3_ai_supplied_uranus = yes NOT = { sr_fl_3_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 3 LOC = uranus CODE = 7 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_uranus = yes NOT = { sr_fl_4_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_uranus = yes sr_fl_4_ai_supplied_uranus = yes NOT = { sr_fl_4_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 4 LOC = uranus CODE = 7 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_uranus = yes NOT = { sr_fl_5_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_uranus = yes sr_fl_5_ai_supplied_uranus = yes NOT = { sr_fl_5_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 5 LOC = uranus CODE = 7 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_uranus = yes NOT = { sr_fl_6_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_uranus = yes sr_fl_6_ai_supplied_uranus = yes NOT = { sr_fl_6_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 6 LOC = uranus CODE = 7 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_uranus = yes NOT = { sr_fl_7_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_uranus = yes sr_fl_7_ai_supplied_uranus = yes NOT = { sr_fl_7_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 7 LOC = uranus CODE = 7 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_uranus = yes NOT = { sr_fl_8_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_uranus = yes sr_fl_8_ai_supplied_uranus = yes NOT = { sr_fl_8_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 8 LOC = uranus CODE = 7 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_uranus = yes NOT = { sr_fl_9_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_uranus = yes sr_fl_9_ai_supplied_uranus = yes NOT = { sr_fl_9_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 9 LOC = uranus CODE = 7 }
 		}
 	}
 	else_if = {
 		limit = { sr_loc_garrison_due_neptune = yes NOT = { sr_fl_any_at_or_bound = { CODE = 8 } } }
 		if = {
-			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_neptune = yes NOT = { sr_fl_1_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_neptune = yes sr_fl_1_ai_supplied_neptune = yes NOT = { sr_fl_1_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 1 LOC = neptune CODE = 8 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_neptune = yes NOT = { sr_fl_2_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_neptune = yes sr_fl_2_ai_supplied_neptune = yes NOT = { sr_fl_2_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 2 LOC = neptune CODE = 8 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_neptune = yes NOT = { sr_fl_3_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_neptune = yes sr_fl_3_ai_supplied_neptune = yes NOT = { sr_fl_3_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 3 LOC = neptune CODE = 8 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_neptune = yes NOT = { sr_fl_4_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_neptune = yes sr_fl_4_ai_supplied_neptune = yes NOT = { sr_fl_4_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 4 LOC = neptune CODE = 8 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_neptune = yes NOT = { sr_fl_5_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_neptune = yes sr_fl_5_ai_supplied_neptune = yes NOT = { sr_fl_5_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 5 LOC = neptune CODE = 8 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_neptune = yes NOT = { sr_fl_6_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_neptune = yes sr_fl_6_ai_supplied_neptune = yes NOT = { sr_fl_6_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 6 LOC = neptune CODE = 8 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_neptune = yes NOT = { sr_fl_7_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_neptune = yes sr_fl_7_ai_supplied_neptune = yes NOT = { sr_fl_7_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 7 LOC = neptune CODE = 8 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_neptune = yes NOT = { sr_fl_8_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_neptune = yes sr_fl_8_ai_supplied_neptune = yes NOT = { sr_fl_8_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 8 LOC = neptune CODE = 8 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_neptune = yes NOT = { sr_fl_9_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_neptune = yes sr_fl_9_ai_supplied_neptune = yes NOT = { sr_fl_9_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 9 LOC = neptune CODE = 8 }
 		}
 	}
 	else_if = {
 		limit = { sr_loc_garrison_due_kuiper = yes NOT = { sr_fl_any_at_or_bound = { CODE = 9 } } }
 		if = {
-			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_kuiper = yes NOT = { sr_fl_1_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 1 sr_fl_1_marines_value >= sr_garrison_marines_needed sr_fl_1_may_depart_kuiper = yes sr_fl_1_ai_supplied_kuiper = yes NOT = { sr_fl_1_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 1 LOC = kuiper CODE = 9 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_kuiper = yes NOT = { sr_fl_2_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 1 sr_fl_2_marines_value >= sr_garrison_marines_needed sr_fl_2_may_depart_kuiper = yes sr_fl_2_ai_supplied_kuiper = yes NOT = { sr_fl_2_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 2 LOC = kuiper CODE = 9 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_kuiper = yes NOT = { sr_fl_3_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 1 sr_fl_3_marines_value >= sr_garrison_marines_needed sr_fl_3_may_depart_kuiper = yes sr_fl_3_ai_supplied_kuiper = yes NOT = { sr_fl_3_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 3 LOC = kuiper CODE = 9 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_kuiper = yes NOT = { sr_fl_4_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 1 sr_fl_4_marines_value >= sr_garrison_marines_needed sr_fl_4_may_depart_kuiper = yes sr_fl_4_ai_supplied_kuiper = yes NOT = { sr_fl_4_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 4 LOC = kuiper CODE = 9 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_kuiper = yes NOT = { sr_fl_5_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 1 sr_fl_5_marines_value >= sr_garrison_marines_needed sr_fl_5_may_depart_kuiper = yes sr_fl_5_ai_supplied_kuiper = yes NOT = { sr_fl_5_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 5 LOC = kuiper CODE = 9 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_kuiper = yes NOT = { sr_fl_6_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 1 sr_fl_6_marines_value >= sr_garrison_marines_needed sr_fl_6_may_depart_kuiper = yes sr_fl_6_ai_supplied_kuiper = yes NOT = { sr_fl_6_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 6 LOC = kuiper CODE = 9 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_kuiper = yes NOT = { sr_fl_7_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 1 sr_fl_7_marines_value >= sr_garrison_marines_needed sr_fl_7_may_depart_kuiper = yes sr_fl_7_ai_supplied_kuiper = yes NOT = { sr_fl_7_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 7 LOC = kuiper CODE = 9 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_kuiper = yes NOT = { sr_fl_8_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 1 sr_fl_8_marines_value >= sr_garrison_marines_needed sr_fl_8_may_depart_kuiper = yes sr_fl_8_ai_supplied_kuiper = yes NOT = { sr_fl_8_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 8 LOC = kuiper CODE = 9 }
 		}
 		else_if = {
-			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_kuiper = yes NOT = { sr_fl_9_closing_at_earth = yes } }
+			limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 1 sr_fl_9_marines_value >= sr_garrison_marines_needed sr_fl_9_may_depart_kuiper = yes sr_fl_9_ai_supplied_kuiper = yes NOT = { sr_fl_9_closing_at_earth = yes } }
 			sr_fl_dispatch = { N = 9 LOC = kuiper CODE = 9 }
 		}
 	}

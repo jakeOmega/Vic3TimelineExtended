@@ -49,14 +49,22 @@ class ResortTableTest(unittest.TestCase):
     def test_every_site_has_a_resort_row(self):
         self.assertEqual(set(gss.RESORTS), {s.key for s in gss.SITES})
 
-    def test_room_is_twice_the_worlds_room_for_now(self):
+    def test_room_is_four_times_the_worlds_room_for_now(self):
         # The design's starting value (§ 6.1): a world that houses more people
         # houses more guests; doubled on 2026-11-28 (the owner: double the resort
-        # room from every source). A later tune of one world changes this test on purpose.
+        # room from every source), and again on 2026-12-04 (the owner: "Resort room
+        # should be comparable to mine slots"). A later tune of one world changes
+        # this test on purpose.
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                self.assertEqual(site.resort_room, 2 * site.room)
-        self.assertEqual(sum(s.resort_room for s in gss.SITES), 1890)
+                self.assertEqual(site.resort_room, 4 * site.room)
+        self.assertEqual(sum(s.resort_room for s in gss.SITES), 3780)
+        # Comparable to the mine room: the same order in all (4,325) and world by world.
+        mine = sum(s.ebase_room for s in gss.SITES)
+        self.assertTrue(0.75 < sum(s.resort_room for s in gss.SITES) / mine < 1.25)
+        for site in gss.SITES:
+            with self.subTest(site=site.key):
+                self.assertTrue(0.25 <= site.resort_room / site.ebase_room <= 2.5)
 
     def test_draws_are_the_designs(self):
         self.assertEqual({s.key: s.resort_draw for s in gss.SITES}, DRAWS)
@@ -146,7 +154,9 @@ class ResortRoomTest(unittest.TestCase):
 
     def test_hand_values(self):
         values = _strip(_raw("common", "script_values", "sr_colony_module_values.txt"))
-        self.assertRegex(values, r"(?m)^sr_mod_resort_room = \{ value = 20 \}")
+        # The Mining Complex's figure since 2026-12-04 (20 until then).
+        self.assertRegex(values, r"(?m)^sr_mod_resort_room = \{ value = 50 \}")
+        self.assertRegex(values, r"(?m)^sr_mod_mine_room = \{ value = 50 \}")
         # Each state's colony by the engine's b: lookup, never a walk of its buildings: the private
         # investment pass reads the queued count in every state.
         levels = _block(_values(), "sr_resort_levels")  # gss.render_room_levels (#1951)
