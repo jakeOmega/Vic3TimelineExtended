@@ -160,6 +160,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/static_modifiers/te_hybrid_culture_static_modifiers.txt",
     "common/modifier_type_definitions/te_hybrid_culture_modifier_types.txt",
     "common/scripted_effects/te_hybrid_cultures_generated_effects.txt",
+    "common/scripted_triggers/00_a_te_hybrid_dress_triggers.txt",
     "common/scripted_effects/te_pa_gen_effects.txt",
     "common/scripted_triggers/te_pa_gen_triggers.txt",
     "common/script_values/te_pa_gen_values.txt",
