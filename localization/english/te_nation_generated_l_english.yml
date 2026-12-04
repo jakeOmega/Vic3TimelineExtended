@@ -52,6 +52,8 @@
  te_nation_type_country_cultural_pull_mult_tt:0 "$country_cultural_pull_mult_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_cultural_pull_mult')]"
  te_nation_type_country_diplomatic_reputation_add:0 "$country_diplomatic_reputation_add$: #v [Country.GetModifier.GetFormattedValueFor('country_diplomatic_reputation_add')]#!"
  te_nation_type_country_diplomatic_reputation_add_tt:0 "$country_diplomatic_reputation_add_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_diplomatic_reputation_add')]"
+ te_nation_type_country_infamy_decay_mult:0 "$country_infamy_decay_mult$: #v [Country.GetModifier.GetFormattedValueFor('country_infamy_decay_mult')]#!"
+ te_nation_type_country_infamy_decay_mult_tt:0 "$country_infamy_decay_mult_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_infamy_decay_mult')]"
  te_nation_type_country_influence_cost_add:0 "$country_influence_cost_add$: #v [Country.GetModifier.GetFormattedValueFor('country_influence_cost_add')]#!"
  te_nation_type_country_influence_cost_add_tt:0 "$country_influence_cost_add_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_influence_cost_add')]"
  te_nation_type_country_influence_mult:0 "$country_influence_mult$: #v [Country.GetModifier.GetFormattedValueFor('country_influence_mult')]#!"
