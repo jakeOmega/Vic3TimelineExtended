@@ -240,6 +240,11 @@ which today's colony fleets never are.
 whether colony ships can be lost in battle, what the AI does, and whether a fleet may carry both marines and colony
 ships to seize and settle in one trip.
 
+*Spec:* `docs/superpowers/specs/2026-12-04-colony-ships-design.md` (2026-12-04), with the owner's answers of the
+same day: colony ships as a counted cargo shown as a ship type, Automatic and By hand dispatch, Found on the Marines
+popup's pattern, the battle rules, the AI's dispatch-only path with its guards, and four PRs. Its § 13 records the
+decisions (C-1 to C-10), S-a's among them.
+
 ## T1. Treaty articles' AI value by treaty length
 
 > "Vanilla made some treaty articles AI value dependent on treaty length - we may want to do the same."
