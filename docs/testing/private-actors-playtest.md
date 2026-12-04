@@ -3866,7 +3866,7 @@ body. A save from before this build shows "The ceiling's terms show from the hol
 598. **Secrets.** A captured regulator the state doesn't know, and an organization's network kept secret, show no
      card and no list. Expose the regulator: its card's hover lists its terms after the next sync.
 
-### The play-test notes of 2026-12-03: P1, Hold by type, the count in the market and Dominance at the ceiling (items 599 to 605; 2026-12-04)
+### The play-test notes of 2026-12-03: P1, Hold by type, the count in the market and Dominance at the ceiling (items 608 to 614; 2026-12-04)
 
 Hold counts, building type by building type, the levels a firm owns in its market (its owned levels split in and out
 of the market as its country's investors' levels of the type are: issue #2289), held to its market's levels of the
@@ -3875,23 +3875,23 @@ count is scaled by the market's levels over their sum. While a firm holds a cart
 cartel nears its ceiling (`private_actors.md` § Market Power and § Goals). A plain build serves; the owner's 2020
 Byzantium save shows the figures.
 
-599. **The Hold hover and concept.** On a firm's page, the Hold label links the new Hold concept, which gives the
+608. **The Hold hover and concept.** On a firm's page, the Hold label links the new Hold concept, which gives the
      rule. Hover Hold: it gives the levels the firm holds of the levels of its types in
      its market, the imports, and the levels it owns with how many of them stand in its market. Where the firm owns no
      levels outside its market and shares no type, the held figure and the in-market figure are the same.
-600. **Levels outside the market.** A firm with many levels outside its market (Basic Fabrics' cotton plantations in
+609. **Levels outside the market.** A firm with many levels outside its market (Basic Fabrics' cotton plantations in
      the 2020 save: 1,844 worldwide, 263 in a market of 765) reads an in-market figure near the true one (about 275
      there) and a Hold to match (about 0.47 with its imports, 0.84 before).
-601. **Two firms on one type.** Where two of the country's firms run the same building type and own more of it between
+610. **Two firms on one type.** Where two of the country's firms run the same building type and own more of it between
      them than the market has, their held levels of it add up to the market's at most (each firm's turn reads the
      others' counts as of their last turns, so a count that has grown since, or a market that has grown, can leave a
      little over until each firm's next turn).
-602. **The first pulse.** The month the build loads, nothing changes on the page; each firm's Hold changes at its own
+611. **The first pulse.** The month the build loads, nothing changes on the page; each firm's Hold changes at its own
      turn. No error line in `error.log` names `te_pa_hold_type`, `te_pa_gen_hold_read`, `te_pa_hs_` or `b:building_`.
-603. **The cost.** Over a year on a late save, the monthly pulse takes no visibly longer than before the build (each
+612. **The cost.** Over a year on a late save, the monthly pulse takes no visibly longer than before the build (each
      firm's yearly turn now walks every state once for each of its building types it owns levels of).
-604. **Dominance at the ceiling.** A firm whose cartel stands at its ceiling reads Dominance's pressure at 0 and seeks
+613. **Dominance at the ceiling.** A firm whose cartel stands at its ceiling reads Dominance's pressure at 0 and seeks
      another goal; its cartel keeps its strength. Hover Dominance among the goals on the firm's page: it says so
      in a sentence.
-605. **No flip back.** The same firm, a year on, still seeks its other goal while its cartel stands near its ceiling;
+614. **No flip back.** The same firm, a year on, still seeks its other goal while its cartel stands near its ceiling;
      it turns back to Dominance only if the cartel is broken or falls well below its ceiling.
