@@ -713,7 +713,10 @@ an exposure costs it 15.
 Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
 on your market times its reach. Hold is its share of what your market consumes
 of its good, the levels of its building types it owns over all such levels in
-your market, less what the market imports. Reach is its freedom from the world
+your market, less what the market imports. For each building type a firm counts
+its levels at home and abroad, but never more than your market has of that
+type, and when your firms together own more of a type than your market has,
+each firm's count of it is cut in proportion. Reach is its freedom from the world
 price, the largest of three: the import tariff on its good (a third a level,
 and all of it under a closed trade policy), the square root of your market's
 share of the world's production of the good (a hundredth reads a tenth, a
