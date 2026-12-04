@@ -631,10 +631,10 @@ style, icons and spacing. The Enact button and the enactment-chance tooltips sho
 
 **Change** (display, M):
 
-- [ ] Restyle the Firms block to match its neighbors: the same header widget and delimiter as vanilla's endorsement
+- [x] Restyle the Firms block to match its neighbors: the same header widget and delimiter as vanilla's endorsement
       block, each firm with its company icon, For and Against in the approve and disapprove colors, and the money put
       in where the sides are open.
-- [ ] Add a compact form (the counts for and against and the largest firm on each side) to the Enact button's tooltip
+- [x] Add a compact form (the counts for and against and the largest firm on each side) to the Enact button's tooltip
       and the other tooltips § Decisions, U-a, names. These are vanilla widgets in the law panel, so the change is an
       override of the panel's file, kept as small as the law tooltip's.
 
