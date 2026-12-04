@@ -575,6 +575,9 @@ heading line keeping the count and the most troubled concession's name and Troub
 Do the same for the foreign concessions in our states if that list can run long. Test in `test_private_actors_tab.py`.
 **Guide:** below its level of detail.
 
+*Done:* both lists collapse, closed at first, each header with its count. The most troubled concession is a line
+under the list abroad, shown open or closed, rather than in the header beside the count.
+
 ## U5. Posture wording, and a wording pass on the system's text
 
 > "Under posture: 'its holdings' ceilings but a cartel's are 20 higher' - this is confusing, say 'except' not 'but.'
