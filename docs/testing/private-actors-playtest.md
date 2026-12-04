@@ -3810,3 +3810,32 @@ victims die but do not flee. Every figure is a first guess, so note where one fe
     the guard's two years resume where they stood, moved on by the months off.
 583. **A revolution inside the six months.** Its winner's verdict lands with no kin countries to count (the kin list, a
     variable list, is not inherited); everything else lands as item 577 or 575 says.
+
+### The play-test notes of 2026-12-03: U4, U2 and P6's first step (items 584 to 592; 2026-12-04)
+
+Display and text packages from `docs/superpowers/plans/2026-12-03-playtest-notes.md`, and Oversight's reach. A plain
+build serves: a country with firms holding concessions abroad, a foreign firm with one in its states, and an
+organization of each built kind (set the stage from the console where a step needs one).
+
+584. **The Abroad lists collapse (U4).** On the tab's Abroad section, both lists (foreign concessions here, ours abroad)
+     sit under a header like the ledger's, closed at first, each header with its count. Open and close each: the rows
+     show and hide, and nothing else on the tab moves but the section's height.
+585. **The most troubled concession (U4).** Under the list abroad, open or closed, a line names the concession with the
+     most Trouble and its Trouble; with none troubled, no line. A concession kept quietly never appears there.
+586. **Aims as concepts (U2).** An organization's page reads "Aim:" and its aim as a concept link: hover it for what the
+     aim wants, what makes the organization want it more and its moves by stage. Each of the eight aims reads its own.
+587. **Its Demand names its law (U2).** An organization whose aim is Its Demand, with a Demand set, reads "Aim: Its
+     Demand (<the law>)", the law's name as Laws shows it; with none set, "Its Demand" alone. It reads the organization's last turn, so a
+     Demand set since shows at its next turn.
+588. **Kinds as concepts (U2).** "Kind:" on the page links the Union's, the Vanguard's and the National organization's
+     concepts; a Reform league, if one appears, reads its plain name.
+589. **Oversight reaches organizations (P6).** Oversight On, an organization Restrained, no inquiry open: at the next
+     month an inquiry opens on it at its Inquiry button's price (its group's approval or loyalists, as the button's
+     hover says), and the ledger's line for it ends ", by standing order".
+590. **Its Inquiry is closed (P6).** On that organization's page Inquiry is grayed, its hover saying it is not under
+     standing oversight, which keeps an inquiry open on it. A Tolerated or Favored organization's Inquiry stays open.
+591. **The order's words (P6).** The Oversight row's hovers say "Restrained firm and organization" and give an
+     organization's exposure figure beside a firm's.
+592. **Off.** Oversight Off: no further inquiry opens on the organization; the one open runs its year, and its Inquiry
+     opens again once that year is out.
+

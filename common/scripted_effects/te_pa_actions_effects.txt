@@ -608,8 +608,11 @@ te_pa_sa_ai_quarter = {
 #     audited whenever an audit can be made (te_pa_ord_audits). An inquiry never stacks (one is open or none), and the
 #     manual Inquiry is closed on an overseen firm (te_pa_sa_can_inquire_row), so the order and a click never both pay
 #     for the same year.
+#   It oversees a Restrained organization too (playtest notes P6, 2026-12-03): each month one with no inquiry open is
+#     placed under its own (te_pa_ord_org_inquires, te_pa_osa_inquiry at its own price, te_pa_ma_sa_cost's half), and
+#     its manual Inquiry is closed while overseen (te_pa_osa_inquiry_row). No audit: an organization has no cartel.
 # Each action is the button's own effect at the button's own price (te_pa_sa_cost), from ROOT the country, and its
-# ledger line (34, 35, 38) carries te_pa_l_auto, which the ledger's row prints as "by standing order". A verdict and
+# ledger line (34, 35, 38; an organization's 370) carries te_pa_l_auto, which the ledger's row prints as "by standing order". A verdict and
 # an exposure come as they do for any suit or inquiry.
 # Country scope, te_pa_monthly (ROOT the country, scope:te_pa_home saved), after the month's verdicts, the quarter and
 # the moves.
@@ -651,6 +654,16 @@ te_pa_orders_month = {
 					te_pa_sa_cost = { SIZE = half }
 					te_pa_ord_mark = yes
 				}
+			}
+		}
+		# The organizations: the button's own effect, which pays its own price and writes its own line (370).
+		if = {
+			limit = { var:te_pa_ord_watch ?= 1 }
+			every_political_movement = {
+				limit = { te_pa_ord_org_inquires = yes }
+				clear_saved_scope = te_pa_l_new
+				te_pa_osa_inquiry = yes
+				scope:te_pa_home = { te_pa_ord_mark = yes }
 			}
 		}
 		clear_saved_scope = te_pa_act_firm

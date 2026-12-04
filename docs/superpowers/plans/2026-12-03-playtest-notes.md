@@ -482,7 +482,7 @@ saying "firms".
 
 **Change:**
 
-- [ ] **Oversight covers organizations**: a sibling walk over the country's movement actors with an organization
+- [x] **Oversight covers organizations**: a sibling walk over the country's movement actors with an organization
       record and the Restrained posture, opening the organizations' own inquiry at its own price (`te_pa_osa`'s),
       with the ledger's "by standing order" mark; the organizations' Inquiry closed on an overseen one with the same
       tooltip. The order's row and hover say "Restrained firms and organizations". Bring Suits stays the firms' (an
@@ -493,6 +493,8 @@ saying "firms".
       wants the reverse too (oversee a Tolerated actor), the setting becomes three-way: By Posture / Always / Never.
 
 Tests: `test_private_actors_qol.py`'s `OrdersTest` gains the organization walk and the flag.
+*Done (first step):* the walk, the closed Inquiry, the order's words and the guide's Oversight row; the ledger's
+movement rows gain the "by standing order" mark a firm's had. The per-actor override waits for P-f.
 **Guide:** `03-economy.md` § Petitions and the state's actions describes the orders: one sentence each.
 
 ## U1. A firm's page shows no support for interest groups

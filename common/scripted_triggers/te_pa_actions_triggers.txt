@@ -276,7 +276,9 @@ te_pa_sa_ai_target = {
 # stands for could, through the same tests, so the waits and immunities hold.
 # ---------------------------------------------------------------------------
 
-# Its government keeps Restrained firms under standing oversight, and it is Restrained.
+# Its government keeps Restrained firms and organizations under standing oversight, and it is Restrained. Company or
+# political movement scope: a firm or an organization (owner reaches a movement's country too; the posture is the
+# same field on either record).
 te_pa_ord_oversees = {
 	owner = { var:te_pa_ord_watch ?= 1 }
 	var:te_pa_posture ?= -1
@@ -305,4 +307,12 @@ te_pa_ord_audits = {
 	te_pa_ord_oversees = yes
 	te_pa_holds_cartel = yes
 	te_pa_sa_can_audit = yes
+}
+
+# Standing oversight opens an organization's own inquiry now (playtest notes P6, 2026-12-03). Political movement
+# scope: it is overseen, and an inquiry can be opened into it (te_pa_osa_can_inquiry: an organization of the
+# system's, its uprising not running, none open). Bring Suits stays the firms': an organization has no cartel.
+te_pa_ord_org_inquires = {
+	te_pa_ord_oversees = yes
+	te_pa_osa_can_inquiry = yes
 }
