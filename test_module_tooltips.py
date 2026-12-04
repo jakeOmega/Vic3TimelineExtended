@@ -172,7 +172,7 @@ class FiguresMatchTheScript(unittest.TestCase):
                     techs[m.group(1)] = float(found.group(1))
         self.assertEqual(len(set(techs.values())), 1, techs)
         self.assertSays("sr_mod_queue_hab_tt", f"#v {_pct(gss.HABITAT_BASE_SHARE)}#! of the colony's starting room",
-                        f"#v {round(next(iter(techs.values())) * 100):g}#! points more",
+                        f"another #v {round(next(iter(techs.values())) * 100):g}%#! of the starting room",
                         *(f"${t}$" for t in techs))
 
 
