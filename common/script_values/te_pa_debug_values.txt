@@ -7,6 +7,10 @@ te_pa_sc_sector_sample = 5
 # A rung of the levels ladder is a quarter above the last, so a company's owned levels are below its rung times this.
 te_pa_sc_ladder_top = 1.25
 
+# power_parts (P1 of the 2026-12-03 play-test notes), company scope: the most the levels Hold counts may read, its
+# market's levels and a hundredth for the rounding of a count shared out (h x m / S, five decimals).
+te_pa_sc_pw_held_cap = { value = te_pa_v_mkt_levels add = 0.01 }
+
 # ledger_size: how far the entry's size may sit from the share it was saved from.
 te_pa_sc_size_tolerance = 0.001
 
@@ -336,3 +340,10 @@ te_pa_sc_own_occ_value = {
 		scope:te_pa_hq = { add = occupancy }
 	}
 }
+
+# hold_in_market (issue #2289), company scope: the most the count in the market may read, the worldwide count and a
+# hundredth for the rounding of the split (te_pa_hold_type: own x investors' in-market / investors' worldwide); and the
+# line under the worldwide count past which the count in the market saw levels outside the market (half a level).
+te_pa_sc_im_in_cap = { value = te_pa_v_own_levels add = 0.01 }
+te_pa_sc_im_out_line = { value = te_pa_v_own_levels subtract = 0.5 }
+te_pa_sc_im_inv_value = { value = 0 if = { limit = { has_variable = te_pa_inv_levels } value = var:te_pa_inv_levels } }

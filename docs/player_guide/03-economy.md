@@ -667,7 +667,7 @@ from what the firm faces:
 | A Protected Market | Its output selling below its base price while your market imports it, or no tariff on that import |
 | Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
 | A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it and that someone in your government backs, or your tariffs: none on its output while your market imports it, or one on an input it buys |
-| Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
+| Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; while it holds a cartel, less as the cartel nears its ceiling, and nothing at the ceiling, so a firm whose cartel is full turns to its other goals; nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
@@ -713,7 +713,12 @@ an exposure costs it 15.
 Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
 on your market times its reach. Hold is its share of what your market consumes
 of its good, the levels of its building types it owns over all such levels in
-your market, less what the market imports. Reach is its freedom from the world
+your market, less what the market imports. A firm counts only its levels inside
+your market: no game figure says where a firm's levels stand, so its levels of
+each building type are split in and out of the market as your country's
+investors' levels of that type are. It never counts more of a type than your
+market has, and when your firms together own more of a type than your market
+has, each firm's count of it is cut in proportion. Reach is its freedom from the world
 price, the largest of three: the import tariff on its good (a third a level,
 and all of it under a closed trade policy), the square root of your market's
 share of the world's production of the good (a hundredth reads a tenth, a

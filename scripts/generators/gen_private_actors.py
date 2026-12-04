@@ -43,9 +43,9 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   the executive's temperament (§ 5.3), ``te_pa_gen_temper_<axis>`` (company scope, -1 to 1, from the config's trait
   and ideology tables) and the self-check counts ``te_pa_gen_exec_traits_held`` and ``_ideologies_held``; and
   ``te_pa_gen_seat_levels_<company type>`` (state scope), the order the seat is picked by; and Market Power's
-  readings (company scope): ``te_pa_gen_own_levels`` (the levels its headquarters owns of its building types,
-  ``num_building_assets_of_type``), ``te_pa_gen_mkt_levels`` (those types' levels in every country of its home
-  market), ``te_pa_gen_home_levels`` (in its home country alone: its cartel's share of the sector), and, by its main
+  readings (company scope): ``te_pa_gen_mkt_levels`` (its building types' levels in every country of its home
+  market, read where no headquarters is found; with one, the effect ``te_pa_gen_hold_read`` reads its owned levels
+  and its market's a building type at a time, P1 of the 2026-12-03 play-test notes), ``te_pa_gen_home_levels`` (in its home country alone: its cartel's share of the sector), and, by its main
   output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
   ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``); and the concession's
   readings (state scope, the Concessions track's C2): ``te_pa_gen_cn_owned_levels`` (the levels the home's investors
@@ -221,6 +221,12 @@ CUT_LAST_PREFIX = "te_pa_cl_"  # the sum the standing cut was made from, kept be
 # the buckets with a sum or a cut to drop.
 CUT_BUCKET = 16
 CUT_BUCKET_PREFIX = "te_pa_cb_"
+# Hold by type, shared out (P1 of the 2026-12-03 play-test notes): a firm's count of a building type at its last turn,
+# held to its market's levels of the type (a company variable, te_pa_hh_<building type>), and the sum of those counts
+# over the country's firms (a country variable, te_pa_hs_<building type>), which the turn reads to share the market's
+# levels of the type out among them (te_pa_hold_type, te_pa_core_effects.txt).
+HOLD_HELD_PREFIX = "te_pa_hh_"
+HOLD_SUM_PREFIX = "te_pa_hs_"
 CARTEL_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 FOUNDATION_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 # The workforce (Task 6): the company town, two state modifiers a firm type, one a kind (organize_loc files their names
@@ -1613,7 +1619,7 @@ HQ_PREAMBLE = """\
 # Scope: a company, the turn (te_pa_read_power, te_pa_core_effects.txt; second pass §§ 6.2, 6.4). Its own
 # headquarters, saved as scope:te_pa_hq: the engine makes a building type for each company type, building_ + the
 # type's key (building_company_kouppas for company_kouppas, read in game on 1.15.2), whose building owns the
-# company's levels (num_building_assets_of_type, te_pa_gen_own_levels). Looked for first in scope:te_pa_hq_seat, the
+# company's levels (num_building_assets_of_type, te_pa_gen_hold_read). Looked for first in scope:te_pa_hq_seat, the
 # state the last turn found it in while that state stays in the country (te_pa_hq_state, a few buildings), then in
 # every building of its home country. Unset when none is found: a company before its building exists, a headquarters
 # in a state that has left the country, or a type this file does not know; the turn then falls back on the levels
@@ -1659,12 +1665,94 @@ def render_world_prod_cache(plan: Plan) -> str:
     return _block(lines)
 
 
+HOLD_PREAMBLE = """\
+# Hold by type, shared out (P1 of the 2026-12-03 play-test notes; te_pa_read_power, te_pa_core_effects.txt, calls the
+# first at the turn, te_pa_quarter the next two, te_pa_clear_firm and the turn without a headquarters the take).
+#   te_pa_gen_hold_read   company scope, the turn, scope:te_pa_hq its headquarters and scope:te_pa_home its country
+#                         saved: for each of its type's building types, the levels its headquarters owns
+#                         (num_building_assets_of_type, worldwide: te_pa_ho), the levels of the type in every country of
+#                         its home market (te_pa_hm), and, where it owns any, the levels of the type its country's
+#                         investors own in the market (te_pa_hi) and anywhere (te_pa_hw: "levels_owned_by_country" in
+#                         each state's building of the type, b:<type>; issue #2289's in-market count); then
+#                         te_pa_hold_type, which takes its count in the market as its own levels times the investors'
+#                         share in the market, holds it to the market's levels, puts it in the country's sum
+#                         (te_pa_hs_<t>) in place of its last reading (te_pa_hh_<t>), and shares the market's levels out
+#                         where the sum passes them. Leaves the sums of its owned, in-market, held and market levels and
+#                         its country's investors' levels in te_pa_hr_own, _in, _held, _mkt and _inv for the caller (the
+#                         turn keeps them, the seed drops them), and how many of its types were held to the market
+#                         (te_pa_hold_capped) or shared out (te_pa_hold_shared). Also the country's first pulse with Hold
+#                         by type (te_pa_hold_seed), with scope:te_pa_hq found the same way.
+#   te_pa_gen_hold_clear  country scope, the quarter: every building type's sum dropped, before the firms add theirs,
+#                         so a type whose last firm has gone keeps no sum
+#   te_pa_gen_hold_add    company scope, the quarter: its last turn's counts added to its owner's sums (each started at
+#                         0 where unset)
+#   te_pa_gen_hold_take   company scope: its last counts taken out of its owner's sums (at least 0), as it is cleared
+#                         or found with no headquarters
+#   te_pa_gen_hold_drop   company scope, after the take: its last counts dropped, so the next quarter's sums leave it out
+"""
+
+
+def render_hold_effects(plan: Plan) -> str:
+    read = ["te_pa_gen_hold_read = {", "\tsave_scope_as = te_pa_hold_firm",
+            *(f"\tset_variable = {{ name = {v} value = 0 }}" for v in (
+                "te_pa_hr_own", "te_pa_hr_in", "te_pa_hr_held", "te_pa_hr_mkt", "te_pa_hr_inv", "te_pa_hold_capped",
+                "te_pa_hold_shared", "te_pa_hold_sum_low", "te_pa_hold_inv_short", "te_pa_hold_share_flat")),
+            "\tif = {", "\t\tlimit = { exists = scope:te_pa_home scope:te_pa_home = { exists = market } }"]
+    add = ["te_pa_gen_hold_add = {", "\tsave_scope_as = te_pa_hold_firm"]
+    take = ["te_pa_gen_hold_take = {", "\tsave_scope_as = te_pa_hold_firm"]
+    drop = ["te_pa_gen_hold_drop = {"]
+    in_market = "exists = market market = scope:te_pa_home.market"
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        limit = f"\t{keyword} = {{\n\t\tlimit = {{ is_company_type = company_type:{s.company} }}"
+        read.append("\t" + limit.replace("\n", "\n\t"))
+        for b in s.buildings:
+            owned_by_home = f"every_scope_state = {{ b:{b} ?= {{ add = \"levels_owned_by_country(scope:te_pa_home)\" }} }}"
+            read += [
+                f"\t\t\tset_variable = {{ name = te_pa_hm value = {{ value = 0 every_country = {{ limit = {{ {in_market} }}"
+                f" add = \"country_has_building_type_levels(bt:{b})\" }} }} }}",
+                f"\t\t\tset_variable = {{ name = te_pa_ho value = {{ value = 0 scope:te_pa_hq = {{ add ="
+                f" \"num_building_assets_of_type({b})\" }} }} }}",
+                "\t\t\tset_variable = { name = te_pa_hi value = 0 }",
+                "\t\t\tset_variable = { name = te_pa_hw value = 0 }",
+                "\t\t\tif = {",
+                "\t\t\t\tlimit = { var:te_pa_ho > 0 }",
+                f"\t\t\t\tset_variable = {{ name = te_pa_hi value = {{ value = 0 every_country = {{ limit = {{ {in_market} }}"
+                f" {owned_by_home} }} }} }}",
+                f"\t\t\t\tset_variable = {{ name = te_pa_hw value = {{ value = var:te_pa_hi every_country = {{ limit = {{"
+                f" NOT = {{ AND = {{ {in_market} }} }} }} {owned_by_home} }} }} }}",
+                "\t\t\t}",
+                f"\t\t\tte_pa_hold_type = {{ HELD = {HOLD_HELD_PREFIX}{b} SUM = {HOLD_SUM_PREFIX}{b} }}",
+            ]
+        read.append("\t\t}")
+        add.append(limit)
+        take.append(limit)
+        for b in s.buildings:
+            held, total = f"{HOLD_HELD_PREFIX}{b}", f"{HOLD_SUM_PREFIX}{b}"
+            add.append(f"\t\tif = {{ limit = {{ has_variable = {held} }} owner = {{ if = {{ limit = {{ NOT = {{ has_variable"
+                       f" = {total} }} }} set_variable = {{ name = {total} value = 0 }} }} change_variable = {{ name = {total}"
+                       f" add = scope:te_pa_hold_firm.var:{held} }} }} }}")
+            take.append(f"\t\tif = {{ limit = {{ has_variable = {held} }} owner ?= {{ if = {{ limit = {{ has_variable = {total} }}"
+                        f" change_variable = {{ name = {total} subtract = scope:te_pa_hold_firm.var:{held} }} if = {{ limit = {{"
+                        f" var:{total} < 0 }} set_variable = {{ name = {total} value = 0 }} }} }} }} }}")
+        add.append("\t}")
+        take.append("\t}")
+        drop += [limit, *(f"\t\tte_pa_drop = {{ VAR = {HOLD_HELD_PREFIX}{b} }}" for b in s.buildings), "\t}"]
+    read += ["\t}", *(f"\tte_pa_drop = {{ VAR = {v} }}" for v in (
+        "te_pa_ho", "te_pa_hm", "te_pa_hi", "te_pa_hw", "te_pa_hh", "te_pa_hin", "te_pa_hsum")), "}"]
+    types = sorted({b for s in plan.sectors for b in s.buildings})
+    clear = ["te_pa_gen_hold_clear = {", *(f"\tte_pa_drop = {{ VAR = {HOLD_SUM_PREFIX}{b} }}" for b in types), "}"]
+    return HOLD_PREAMBLE + "\n".join(_block(part) for part in (read, clear, add + ["}"], take + ["}"], drop + ["}"]))
+
+
 POWER_VALUES_PREAMBLE = """\
 # Market Power's readings (second pass §§ 6.2, 6.4; the hand-written te_pa_read_power, te_pa_core_effects.txt, writes
 # them at the turn and te_pa_core_values.txt makes Hold and Reach of them). Company scope, at the turn: scope:te_pa_hq
-# (te_pa_gen_hq_find) and scope:te_pa_home (its country) saved, te_pa_g_out_good (te_pa_gen_assess) current.
-#   te_pa_gen_own_levels   the levels its headquarters owns of its type's building types (0 without one)
-#   te_pa_gen_mkt_levels   those types' levels in every country of its home market (a customs union's members too)
+# (te_pa_gen_hq_find) and scope:te_pa_home (its country) saved, te_pa_g_out_good (te_pa_gen_assess) current. The
+# levels its headquarters owns are read a building type at a time, held to the market's and shared out among the
+# country's firms (te_pa_gen_hold_read, an effect: P1 of the 2026-12-03 play-test notes).
+#   te_pa_gen_mkt_levels   its type's building types' levels in every country of its home market (a customs union's
+#                          members too): the turn's reading where no headquarters is found
 #   te_pa_gen_home_levels  those types' levels in its home country alone (any scope:te_pa_hq; the pa7 follow-up: its
 #                          cartel's share of the sector, read at the cartel's quarter, te_pa_cartel_quarter)
 #   te_pa_gen_world_share  its market's production of its main output over the world's (te_pa_wp_<good>), 0 to 1
@@ -1682,18 +1770,14 @@ POWER_VALUES_PREAMBLE = """\
 
 
 def render_power_values(plan: Plan) -> str:
-    own = ["te_pa_gen_own_levels = {", "\tvalue = 0", "\tif = {", "\t\tlimit = { exists = scope:te_pa_hq }"]
     mkt = ["te_pa_gen_mkt_levels = {", "\tvalue = 0", "\tif = {",
            "\t\tlimit = { exists = scope:te_pa_home scope:te_pa_home = { exists = market } }"]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
         limit = f"\t\t{keyword} = {{\n\t\t\tlimit = {{ is_company_type = company_type:{s.company} }}"
-        own += [limit, "\t\t\tscope:te_pa_hq = {",
-                *(f"\t\t\t\tadd = \"num_building_assets_of_type({b})\"" for b in s.buildings), "\t\t\t}", "\t\t}"]
         mkt += [limit, "\t\t\tevery_country = {", "\t\t\t\tlimit = { exists = market market = scope:te_pa_home.market }",
                 *(f"\t\t\t\tadd = \"country_has_building_type_levels(bt:{b})\"" for b in s.buildings),
                 "\t\t\t}", "\t\t}"]
-    own += ["\t}", "}"]
     mkt += ["\t}", "}"]
     # pa7 follow-up: the same types' levels in its home country alone, for its cartel's share of the sector
     home = ["te_pa_gen_home_levels = {", "\tvalue = 0"]
@@ -1745,7 +1829,7 @@ def render_power_values(plan: Plan) -> str:
         keyword = "if" if position == 0 else "else_if"
         local.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }} value = 1 }}  # {g}")
     local.append("}")
-    return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, home, world, adv, imports, local))
+    return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (mkt, home, world, adv, imports, local))
 
 
 CONCESSION_VALUES_PREAMBLE = """\
@@ -5018,6 +5102,7 @@ def render_effects(plan: Plan) -> str:
         render_law_selfcheck(plan),
         SEAT_PREAMBLE + render_seat_pick(plan),
         HQ_PREAMBLE + render_hq_find(plan),
+        render_hold_effects(plan),
         WORLD_PREAMBLE + render_world_prod_cache(plan),
         TRUST_PREAMBLE + render_cartel_effects(plan),
         CUT_PREAMBLE + render_cut_effects(plan),

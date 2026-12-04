@@ -443,6 +443,9 @@ concept_te_pa_standing = {}
 concept_te_pa_boldness = {}
 concept_te_pa_grievance = {}
 concept_te_pa_market_power = {}
+# P1 of the 2026-12-03 play-test notes and issue #2289: Hold, the levels a firm counts, its own concept since Market
+# Power's rule and Hold's together came to more than one hover holds.
+concept_te_pa_hold = {}
 concept_te_pa_posture = {}
 concept_te_pa_petition = {}
 # The Concessions track's two, the same way: Legal Basis (no plain label names it alone, so its name is its own) and
