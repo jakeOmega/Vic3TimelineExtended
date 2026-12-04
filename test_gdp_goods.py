@@ -191,7 +191,8 @@ class GrossOutputTest(unittest.TestCase):
 		}
 		self.assertTrue(lines["te_nation_gdpg_total_row"].startswith("Gross Output:"))
 		self.assertIn("te_gdpg_gross_ratio_disp", lines["te_nation_gdpg_total_row_tt"])
-		self.assertIn("inputs", lines["te_nation_gdpg_total_row_tt"])
+		self.assertIn("the value that each building adds", lines["te_nation_gdpg_total_row_tt"])
+		self.assertIn("inputs", lines["te_nation_gdpg_gdp_row_tt"])
 
 
 if __name__ == "__main__":
