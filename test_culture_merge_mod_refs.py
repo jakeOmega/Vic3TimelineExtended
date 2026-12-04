@@ -71,6 +71,11 @@ GENERATED_RESTATEMENTS = {
         "vanilla's; the Spain and Portugal two-party term, French legitimism and the antebellum "
         "Northern and Southern interests are vanilla's"
     ),
+    "common/scripted_triggers/00_a_te_hybrid_dress_triggers.txt": (
+        "gen_assimilation_cultures restates 32 of vanilla's clothes triggers so that a hybrid culture answers each "
+        "culture test as its language's reference culture does; every culture named in them is vanilla's own test, "
+        "copied unchanged (test_assimilation_cultures_dress holds each copy to vanilla's)"
+    ),
     "common/scripted_triggers/00_a_te_culture_merge_vanilla_triggers.txt": (
         "gen_culture_merges restates vanilla's has_indian_primary_culture, a plain list of cultures, with every "
         "culture a listed part can become added to it (test_culture_merge_primary_reads holds the copy to vanilla's "
