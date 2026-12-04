@@ -2034,46 +2034,92 @@ Stage 3, By Hand and Found (§§ 3.1, 3.2, 3.4; PR 3):
 19. **Dispatch.** Full Colonies, Solar System Colonization running: Colony Fleets shows a Dispatch row with
     Automatic lit. Click By Hand: it lights, and its hover says each new colony ship waits at Earth. When the bar
     covers the goal of our target's stage (Mars: 450), a card appears at Earth: Colony Ships 1, its stage, no
-    site, Avoid, propellant full; the bar falls by exactly the goal, with no premium, whatever the window.
+    posture, no site, Avoid, propellant full; the bar falls by exactly the goal, with no premium, whatever the
+    window.
     The next month another ship of that stage joins the same card (Colony Ships 2), with no new slot; at most
     one a month. Switch the target to a Jupiter moon: the next ship goes up in a fleet of its own (stage 2).
-    Click Automatic: the next launch is the program's again, and a by-hand fleet waiting at Earth goes on it.
+    Click Automatic: the next launch is the program's again. The lone stage-2 ship goes on it if the launch is
+    to a world of stage 2 or lower; the stack of two stage-1 ships stays at Earth and its row reads "awaiting
+    orders" (item 31).
 20. **By Hand's holds.** By Hand, at war: an enemy fleet at Earth, then an enemy's Orbital Battlestation alone
     at Earth: no ship is built, Colony Fleets' "Held:" line names the enemy at Earth, and the bar keeps its
     progress. With nine fleets and none of the ship's stage waiting at Earth: "Held:" names the slots. Clear
     either and a ship goes up the next month.
-21. **The AI never dispatches by hand.** Take a country, set By Hand, switch to another country (the first
-    goes to the AI): within a month the first country's Dispatch reads Automatic (console: its
-    `sr_cf_by_hand` is gone) and its program launches as before.
+21. **The AI never dispatches by hand.** Take a country whose AI runs the space race (its program must run
+    for the AI: `sr_ai_should_participate`, so pick a great power with Solar System Colonization under way),
+    set By Hand, switch to another country (the first goes to the AI): within a month the first country's
+    Dispatch reads Automatic (console: its `sr_cf_by_hand` is gone) and its program launches as before.
 22. **A by-hand fleet lands and waits.** Send a by-hand fleet of two stage-1 ships to Mars with Go (only in a
     month its propellant covers the trip: Go is greyed otherwise, as for any fleet). It lands and founds
     nothing; no `.92` fires. `debug.log` has no `BROKEN colony_ship_found` for it, two months on.
 23. **Found.** The fleet of item 22 at Mars: Found on its card and its page opens "Found a Colony" over the
-    Fleets window, with every Mars world, its stage, its holder and Returns 0. Click Found on a free world:
-    the colony is founded that week, the card reads Colony Ships 1, the popup closes. A claimed or ruined
+    Fleets window, with every Mars world, its stage and its holder; the Returns figure is hidden on every
+    row, since none returns more than 0. Click Found on a free world: the colony is founded that week, the
+    card reads Colony Ships 1, and the popup stays open (by design, so a fleet of several ships can found
+    several worlds in a row). A claimed or ruined
     world's button is greyed with the reason; so is a stage-3 world's for a stage-1 ship.
     The refund: a stage-2 by-hand ship at Earth: Found on a Moon site shows Returns 225 (525 − 300) and the
     bar rises by 225 when founded; the Moon Landing's own site shows 300 (its goal 225).
     Under an enemy fleet at Mars: Found is greyed ("No enemy fleet is here"), on the card and in the popup.
 24. **The popup's refund figure.** The Returns column shows a whole number (the GUI's
-    `Max_CFixedPoint`/`Subtract_CFixedPoint` on script values), never a negative one: 0 for a world of the
-    ship's own stage. **Fallback** if it shows nothing or garbage: a generated `sr_disp_fl_<n>_cf_refund_<key>`
-    display value per slot and world.
+    `Max_CFixedPoint`/`Subtract_CFixedPoint` on script values) where it is above 0, and nothing for a world
+    of the ship's own stage. **Fallback** if it shows nothing or garbage where a refund is due: a generated
+    `sr_disp_fl_<n>_cf_refund_<key>` display value per slot and world.
 25. **Transfer's colony row.** An escort and a fleet of three colony ships (stage 1) at Mars: Transfer from
     the colony fleet into the escort, Colony ships 2 (click 1, shift-click 10, ctrl-click 100): the escort
     carries 2, the colony fleet 1, and neither keeps a site (the escort's card has no "bound for" line). Into a
     fleet carrying stage-2 ships: greyed, "The other fleet carries no colony ships, or colony ships of the same
     stage". Split colony ships alone off an escort into a new fleet: it is a card of colony ships alone, on
-    Avoid with no posture. Moving only warships out of a programme fleet keeps its site.
+    Avoid with no posture. Moving only warships out of a programme fleet keeps its site: Transfer opens every
+    row at half, the colony row too, and half of one ship may round to one, so set Colony ships to 0 first.
+    Then try the other way: colony ships from a by-hand fleet into a programme fleet that waits at its world
+    under an enemy fleet. The programme fleet loses its "bound for" line.
 26. **The Fleets window's page.** A fleet carrying colony ships: the page shows a Colony Ships tile and a
     Built for Stage tile, and a Colony line with Found. A fleet of colony ships alone hides the role tiles,
     the Strength, Supply and Marines gauges and the stance choice.
 27. **.92's two notices.** In one month, a colony fleet of ours caught at Mars and a programme fleet of ours
     finding nothing to found at Jupiter: two `.92`s, one "Colony Fleet Intercepted" naming the caught fleet's
     site, one "No Ground Left to Settle" naming Jupiter's world, whichever comes first; neither shows the
-    other's site.
+    other's site. Then let a second fleet be caught later in the war: it gets a notice of its own. **If it
+    doesn't**, `.92`'s `after` did not see `scope:sr_cf_show_caught`, so the caught variables were never
+    cleared and every later catch only adds to them (console: `sr_cf_notice_caught` still set on our country
+    after the first notice was read).
 28. **The escort's share at 2 and 4 ships** (item 13's carry-over; fixed-point cases in `LossChanceTest`). An
     escort carrying two colony ships (Transfer's colony row) breaks at about half its strength at Engage: it
     loses one ship, and a second only with the small chance of the part left over. Four ships at Hit and Run
     (about a quarter of the strength lost): one ship, and a small chance of a second. The battle report gives
     the count.
+
+Stage 3's review (findings 1 to 5):
+
+29. **Go takes a programme fleet in hand.** An Automatic fleet on fusion bound for a Jupiter moon waits there
+    under a slow enemy picket (it isn't caught). Hover Go with Earth picked: besides the usual line it says the
+    Space Program no longer guides the fleet. Send it home: at Earth, with a Moon site free, it founds nothing
+    by itself and no `.92` fires; its row reads "waits for our next launch" (a lone ship under Automatic), and
+    the Jupiter moon no longer counts it as inbound. Found from Earth founds a Moon site with a refund of the
+    stage difference (525 − 300 = 225 for a stage-2 ship; 300 at the Moon Landing's own site).
+30. **A new drive starts a new stack.** By Hand, a stage-5 stack of one ship waits at Earth on chemical
+    rockets. Research Fusion Power (console): the next stage-5 ship goes up in a fleet of its own on fusion,
+    not into the chemical stack. With nine slots taken and only the chemical stack waiting, the "Held:" line
+    names the slots.
+31. **Automatic reuses a lone ship only.** By Hand, build one stage-2 ship (a Jupiter moon as target) and, in
+    another fleet, two stage-1 ships (Mars as target). Switch to Automatic with the Mars target: the next Mars
+    launch sends the stage-2 ship (its card's stage reads 1 from then on). The bar falls by Mars's cost (450 in
+    its window) and rises by 525, the stage-2 ship's goal, so it ends 75 higher: the ship, built for 525, has
+    cost Mars's 450. The stack of two stays at Earth, "awaiting orders", and the program never sends it. The AI
+    is unaffected: its waiting fleets carry one ship.
+32. **Colony Fleets under By Hand.** By Hand with no target: the Next Ship row reads "lowest open stage"
+    with Choose, and no "chosen at launch" row shows. Set the Moon Landing's own site as target: the bar's
+    goal reads 300 (the stage-0 ship's price), not 225, and fills to 100% only when a ship can be built.
+    Clear the target with only stage-2 worlds open: the goal reads 525. Under Automatic, the "chosen at
+    launch" row is back and the goal is the target's or the stage's as before.
+33. **An AI's inherited escort.** Transfer a stage-1 colony ship into an escort at Jupiter (nothing there it
+    may found), then hand the country to the AI. Within a month the escort carries no colony ships and takes
+    AI orders as a warfleet; its warships are intact. With a stage-2 world free there instead, it founds it
+    first.
+34. **A battlestation catches a stack at Earth.** By Hand, a stack of two stage-1 ships waiting at Earth
+    when a war starts with a power whose Orbital Battlestation is at Earth: the stack is caught at the first
+    battle tick, both ships are lost, and `.92` reads "Colony Fleet Intercepted" with Earth as the place and
+    no site. No new ship goes up while the battlestation stays ("Held:" names the enemy at Earth).
+35. **The card's Found at width 340.** A fleet carrying colony ships: on its card, Found sits beside the
+    colony line and neither is cut off (the colony line is cut to 340 wide).
