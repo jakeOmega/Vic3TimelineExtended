@@ -536,6 +536,7 @@
  movement_anti_war_short:0 "Anti-War"
  movement_civil_rights_short:0 "Civil Rights"
  movement_environmental_short:0 "Environmentalist"
+ movement_technocratic_short:0 "Technocratic"
  movement_transhumanist_short:0 "Transhumanist"
  nd_home_line_business:0 "#v [THIS.Var('nd_ig_stance').GetValue|+0]#!  [THIS.GetInterestGroup.GetName] — business"
  nd_home_line_business_hawkish:0 "#v [THIS.Var('nd_ig_stance').GetValue|+0]#!  [THIS.GetInterestGroup.GetName] — business, hawkish"

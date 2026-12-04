@@ -1,4 +1,4 @@
-"""The mod's four ideological movements on the political agendas' movement lists (#1822).
+"""The mod's ideological movements on the political agendas' movement lists (#1822; five since 2026-12-04).
 
 Each vanilla political agenda lists the movements its government sides with and against; none named a movement the
 mod adds, so every AI government was indifferent to all four. common/ai_strategies/te_ai_movement_strategies.txt
@@ -31,7 +31,8 @@ SYSTEM_DOC = ROOT / "docs/systems/mod_systems/ai.md"
 PLACEMENT = {
     "ai_strategy_conservative_agenda": (set(), set()),  # held: ai.md, "Proposals left for the owner"
     "ai_strategy_reactionary_agenda": (set(), {"movement_civil_rights", "movement_transhumanist"}),
-    "ai_strategy_progressive_agenda": ({"movement_civil_rights", "movement_transhumanist"}, set()),
+    "ai_strategy_progressive_agenda": ({"movement_civil_rights", "movement_transhumanist", "movement_technocratic"},
+                                       set()),
     "ai_strategy_egalitarian_agenda": ({"movement_environmental", "movement_civil_rights", "movement_anti_war"}, set()),
     "ai_strategy_nationalist_agenda": (set(), {"movement_civil_rights", "movement_anti_war"}),
 }
@@ -103,7 +104,7 @@ class MovementListTests(unittest.TestCase):
                 self.assertEqual(pro & anti, set())
 
     def test_every_mod_movement_is_placed_somewhere(self):
-        self.assertEqual(len(self.movements), 4)
+        self.assertEqual(len(self.movements), 5)
         placed = set().union(*(pro | anti for pro, anti in PLACEMENT.values()))
         self.assertEqual(placed, set(self.movements),
                          "a movement the mod defines is on no agenda's list (or a listed one is gone)")
