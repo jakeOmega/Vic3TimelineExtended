@@ -653,6 +653,23 @@ class RecordsTest(unittest.TestCase):
         self.assertEqual(live(new, "lab"), [])
         self.assertTrue(live(new), "no record outlived the quarters: the scenario tests nothing at the end")
 
+    def test_at_count_one_the_walk_steps_each_holding_once(self):
+        # The walk follows the firm's list, not its pointer, so a second live record of a kind on the list would be
+        # stepped as a second holding. At a count of 1 no path makes one: after each outside change the equivalence
+        # test applies, each kind's list entries are its loaded record alone, and its quarter runs once.
+        world = World().old_figures()
+        run = runner(world)
+        for q in range(1, self.QUARTERS + 1):
+            outside_change(world, q)
+            before = {h: run.calls[f"te_pa_hh_q_{h}"] for h in KINDS}
+            quarter(world, run, records=True)
+            for h in KINDS:
+                with self.subTest(quarter=q, kind=h):
+                    self.assertEqual(run.calls[f"te_pa_hh_q_{h}"] - before[h], 1)
+                    on_list = [x for x in world.firm.lists.get("te_pa_hh_list", []) if f"te_pa_hh_{h}" in x.tags]
+                    rec = world.firm.vars.get(f"te_pa_{h}_rec")
+                    self.assertEqual(on_list, [rec] if rec is not None else [])
+
     def test_the_callers_hold_the_walk_where_main_held_the_quarter(self):
         for h, (path, name) in CALLERS.items():
             with self.subTest(kind=h):
