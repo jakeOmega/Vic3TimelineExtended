@@ -8,11 +8,15 @@
 # Full Colonies only: Simple Colonies and Races Only keep the abstract colony
 # fleets of sr_colony_fleet_effects.txt (§ 4).
 #
-# A colony ship is a counted cargo of a fleet slot, as marines are:
-# sr_fl_<n>_colony (whole ships), _colony_stage (the stage whose goal paid for
-# them) and, on a fleet the programme dispatched, _colony_site (its world's
-# index). A ship has no strength, fire, crew, supply or upkeep. A fleet of
-# colony ships alone (sr_fl_<n>_colony_alone: ships aboard, strength below
+# Colony ships are a cargo of a fleet slot, as marines are, counted as colony
+# ship strength (§ 14, the owner, 2026-12-04: "we convert progress point
+# directly into 'strength' or count of colony ships. Colonizing somewhere that
+# costs 800 points now uses 800 colony ship strength"): sr_fl_<n>_colony_strength,
+# one point for each progress point that built it, and, on a fleet the programme
+# dispatched, _colony_site (its world's index). Founding a world uses its goal
+# (sr_cf_goal_<key>) and the rest stays aboard. Colony ships have no military
+# strength, fire, crew, supply or upkeep. A fleet of colony ships alone
+# (sr_fl_<n>_colony_alone: strength aboard, military strength below
 # sr_fl_minimum_strength) travels without a Space Command, never refits, draws
 # no supply and is in no location record (§ 3.6). The per-slot and per-world
 # blocks are generated (gen_space_fleets.render_colony_effects); this file
@@ -22,39 +26,32 @@
 # ---- Launch (Automatic, § 3.1) ---------------------------------------------------
 # Country scope, from sr_cf_store_new under Full Colonies, with
 # local_var:sr_cf_new_site (the world's index), _new_arrive (the month today's
-# colony fleet would land), _new_stage (its stage) and _new_goal (its goal, the
-# price of a ship) set: the programme's colony ship goes up in a fleet of its
-# own bound for the location LOC (code CODE), in the lowest empty slot. A colony
-# fleet of ours waiting at Earth with no site goes first, when it carries one
-# ship (an AI's any number; Stage 3's review) and its ships' stage
-# and propellant serve (sr_fl_cf_find_reuse; the owner's C-9: reuse at Earth,
-# "good ideas"). That holds for a player as for the AI since the review of the
-# colony ships PR: otherwise a player's waiting fleet held a slot for good. The
-# launch checked there is a slot or such a fleet (sr_cf_slot_for_<loc>_<stage>,
-# the same test as sr_fl_cf_find_reuse, in each world's eligibility).
+# colony fleet would land) and _new_goal (the world's goal) set, after the
+# launch's cost was spent (sr_cf_spend: our stores at Earth first, then the
+# bar; § 14): the programme's colony ships go up in a fleet of their own bound
+# for the location LOC (code CODE), in the lowest empty slot. The launch
+# checked there is one, or that the draw empties a store and so frees its slot
+# (sr_cf_slot_free_for, in each world's eligibility). Every launch is a new
+# fleet on our newest drive, so the war hold and the reach test read the fleet
+# that flies (§ 14 replaced the reuse of a fleet waiting at Earth).
 sr_cf_store_fleet = {
-	sr_fl_cf_find_reuse = { LOC = $LOC$ CODE = $CODE$ }
+	sr_fl_find_empty = yes
 	if = {
 		limit = { local_var:sr_fl_n > 0 }
-		sr_fl_cf_reuse_by_local = { LOC = $LOC$ CODE = $CODE$ }
-	}
-	else = {
-		sr_fl_find_empty = yes
-		if = {
-			limit = { local_var:sr_fl_n > 0 }
-			sr_fl_cf_launch_by_local = { LOC = $LOC$ CODE = $CODE$ }
-		}
+		sr_fl_cf_launch_by_local = { LOC = $LOC$ CODE = $CODE$ }
 	}
 }
 
-# A new colony ship in the empty slot N: a fleet at Earth on the nation's drive
-# (sr_fl_create), one ship of the world's stage, its propellant full (its
-# drive's capacity: no strength, so no tenders' share), then sent (§ 3.3). It
-# lands on the date today's colony fleet would, the first tick of that month.
+# New colony ships in the empty slot N: a fleet at Earth on the nation's drive
+# (sr_fl_create), carrying the world's goal in colony ship strength
+# (local_var:sr_cf_new_goal; § 14: never the off-window premium, which the
+# launch spent, so a remainder can't bring it back), its propellant full (its
+# drive's capacity: no military strength, so no tenders' share), then sent
+# (§ 3.3). It lands on the date today's colony fleet would, the first tick of
+# that month.
 sr_fl_cf_launch = {
 	sr_fl_create = { N = $N$ CODE = 1 }
-	set_variable = { name = sr_fl_$N$_colony value = 1 }
-	set_variable = { name = sr_fl_$N$_colony_stage value = local_var:sr_cf_new_stage }
+	set_variable = { name = sr_fl_$N$_colony_strength value = local_var:sr_cf_new_goal }
 	set_variable = { name = sr_fl_$N$_dv value = sr_fl_$N$_dv_capacity }
 	sr_fl_cf_send = { N = $N$ LOC = $LOC$ CODE = $CODE$ }
 	set_variable = {
@@ -74,37 +71,11 @@ sr_fl_cf_launch = {
 	}
 }
 
-# Our colony fleet at Earth in slot N sent instead (§ 5), one ship alone (an
-# AI's stack too: sr_fl_cf_find_reuse): no new slot. The launch has spent the
-# world's cost (its goal and any off-window premium), and the ship already up
-# was paid for when it was built, at its own stage's goal. That goal comes back
-# into the bar (sr_fl_<n>_cf_ship_goal; the review of Stage 3: the world's goal
-# came back, so a ship built for a later stage lost the difference), and the
-# ship is the world's stage from now on, so the total paid for it is the
-# world's cost, as a new ship's would be, and Found's refund reads what was
-# paid. It flies its own leg, at its own drive, so its landing month goes into
-# the inbound record as it is.
-sr_fl_cf_reuse = {
-	change_variable = { name = sr_progress_solar_colonization add = sr_fl_$N$_cf_ship_goal }
-	set_variable = { name = sr_fl_$N$_colony_stage value = local_var:sr_cf_new_stage }
-	sr_fl_cf_send = { N = $N$ LOC = $LOC$ CODE = $CODE$ }
-	set_local_variable = {
-		name = sr_cf_new_arrive
-		value = {
-			value = var:sr_fl_$N$_arrive
-			add = 3
-			divide = 4
-			floor = yes
-		}
-	}
-}
-
 # Slot N, at Earth, goes as a programme fleet to the world in
 # local_var:sr_cf_new_site: stance Avoid, the leg's delta-v spent from its
 # propellant (sr_fl_dispatch; the launch's sr_cf_reach_<loc> made sure it fits).
-# A reused fleet's wait marks from its last location go (Stage 2's review): the
-# AI's enemy wait (_cf_held) and the caught self-check's (_cf_prey) start again
-# where it lands.
+# Wait marks go (Stage 2's review): the AI's enemy wait (_cf_held) and the
+# caught self-check's (_cf_prey) start again where it lands.
 sr_fl_cf_send = {
 	set_variable = { name = sr_fl_$N$_colony_site value = local_var:sr_cf_new_site }
 	set_variable = { name = sr_fl_$N$_stance value = 1 }
@@ -130,14 +101,15 @@ sr_fl_cf_land_all = {
 
 # The arrival rule (Stage 3). A fleet carrying colony ships at a location founds
 # there by itself, with no click, only when the programme sent it or the AI
-# owns it (sr_fl_cf_founds_itself, read again before each ship): a programme
-# fleet (Automatic, with a site of its own) founds its own world if Found is
-# possible there, else another world there within its ships' stage
-# (sr_fl_cf_found_here_at), and that ends its errand; an AI's fleet founds what
-# it may there, one a ship, in the same pass (the owner's C-9 for the AI: "found
-# if they can"). A player's fleet with no site (By hand, one whose errand ended,
-# one the player sent with Go, or one that took ships in a Transfer) never
-# founds by itself: the player chooses with
+# owns it (sr_fl_cf_founds_itself, read again before each founding): a
+# programme fleet (Automatic, with a site of its own) founds its own world if
+# Found is possible there, else another world there that its colony ship
+# strength can pay for (sr_fl_cf_found_here_at; § 14), and that ends its
+# errand; an AI's fleet founds what it may there, while its strength pays, in
+# the same pass (the owner's C-9 for the AI: "found if they can"). A player's
+# fleet with no site (By Hand, one whose errand ended, one the player sent with
+# Go, or one that took colony ship strength in a Transfer) never founds by
+# itself: the player chooses with
 # Found (sr_fleet_found_sgui; the owner's C-9: "it should just be a fleet at that
 # location - you can order it home, use a command like the land marines button
 # to select a new site"). With a fleet of a power at war with us there a fleet
@@ -146,18 +118,21 @@ sr_fl_cf_land_all = {
 # player hears of it once (.92), then it takes orders, or comes home for the
 # next Automatic launch to send (sr_cf_store_fleet). Only that one change of
 # state notifies, so a fleet that waits is told of once, not every tick. The
-# AI's review gives such a fleet its orders (sr_fl_ai_cf_orders_at).
+# AI's review gives such a fleet its orders (sr_fl_ai_cf_orders_at). A
+# programme fleet carries its world's goal, so founding it leaves nothing; one
+# that founds a cheaper world there keeps the difference (§ 14: a Mercury fleet
+# that founds Venus keeps 75).
 sr_fl_cf_land_at = {
 	if = {
 		limit = {
 			sr_fl_$N$_carries_colony = yes
 			has_variable = sr_fl_$N$_loc
 		}
-		# The loop asks again each ship whether the fleet founds by itself: a
-		# programme fleet's first founding ends its errand, so a player's ships
-		# left aboard wait for Found, and an AI's found on (the review of Stage 3).
-		# Only an AI's fleet can have ships left: a programme fleet of a player's
-		# carries one ship (a launch builds one, and Automatic reuses a lone ship).
+		# The loop asks again before each founding whether the fleet founds by
+		# itself: a programme fleet's first founding ends its errand, so a
+		# player's remainder waits for Found, and an AI's founds on while it
+		# pays (the review of Stage 3). A programme fleet of a player's carries
+		# its world's goal, so only a diversion to a cheaper world leaves any.
 		if = {
 			limit = {
 				sr_fl_$N$_can_found = yes
@@ -195,16 +170,25 @@ sr_fl_cf_land_at = {
 	}
 }
 
-# Slot N founds the world KEY (index INDEX), at its location, with one colony
-# ship: the claim, the founding event, the charter and the stage
-# (sr_site_found_<key>, sr_cf_after_found). A programme fleet that founds
-# another world than its own tells a player once (.92). A fleet left with no
-# colony ships and below the minimum strength is cleared; one with strength
+# Slot N founds the world KEY (index INDEX), at its location, using the
+# world's goal in colony ship strength (sr_cf_goal_<key>, the Moon Landing's
+# discount included; § 14, the owner: "If it has more, the remainder is left
+# over"): the claim, the founding event, the charter and the stage
+# (sr_site_found_<key>, sr_cf_after_found). The callers checked the fleet can
+# pay. The goal is read before the founding, since a founding can move the
+# stage. A programme fleet that founds another world than its own tells a
+# player once (.92), with what it has left. A fleet left with less than 1 and
+# below the minimum military strength is cleared; one with military strength
 # keeps going as a warfleet. A programme fleet that founds any world, its own
 # or another there, has done its errand: its site goes, so no waiting notice
 # follows the diverted one in the same pass (the review of Stage 3: both .92s
-# then showed the waiting text).
+# then showed the waiting text). The self-check reads the goal again, apart
+# from what the founding takes (sr_cf_found_goal; the review of § 14: checked
+# against the founding's own figure it could never fail).
 sr_fl_cf_found_site = {
+	set_local_variable = { name = sr_cf_found_goal value = sr_cf_goal_$KEY$ }
+	set_local_variable = { name = sr_cf_found_cost value = sr_cf_goal_$KEY$ }
+	set_local_variable = { name = sr_cf_found_before value = sr_fl_$N$_colony_strength_value }
 	if = {
 		limit = {
 			has_variable = sr_fl_$N$_colony_site
@@ -213,27 +197,90 @@ sr_fl_cf_found_site = {
 		}
 		set_local_variable = { name = sr_cf_diverted_noted value = yes }
 		sr_cf_note_diverted = { TARGET = var:sr_fl_$N$_colony_site FOUNDED = $INDEX$ }
+		if = {
+			limit = {
+				is_player = yes
+				local_var:sr_cf_found_before > local_var:sr_cf_found_cost
+			}
+			set_variable = {
+				name = sr_cf_notice_left
+				value = {
+					value = local_var:sr_cf_found_before
+					subtract = local_var:sr_cf_found_cost
+				}
+			}
+		}
 	}
 	sr_site_found_$KEY$ = yes
 	sr_cf_after_found = { INDEX = $INDEX$ }
-	change_variable = { name = sr_fl_$N$_colony subtract = 1 }
-	# Any ships left aboard are a fleet with no site, with no notice: an AI's
-	# found any other world there they may (sr_fl_cf_land_at), and a player's
-	# wait for Found.
+	set_variable = {
+		name = sr_fl_$N$_colony_strength
+		value = {
+			value = local_var:sr_cf_found_before
+			subtract = local_var:sr_cf_found_cost
+			min = 0
+		}
+	}
+	sr_cf_found_cost_check = { N = $N$ INDEX = $INDEX$ }
+	# Strength left aboard is a fleet with no site, with no notice: an AI's
+	# founds any other world there it can pay for (sr_fl_cf_land_at), and a
+	# player's waits for Found.
 	if = {
 		limit = { has_variable = sr_fl_$N$_colony_site }
 		remove_variable = sr_fl_$N$_colony_site
 	}
 	if = {
-		limit = { sr_fl_$N$_colony_value < 1 }
+		limit = { sr_fl_$N$_colony_strength_value < 1 }
 		if = {
 			limit = { sr_fl_$N$_strength < sr_fl_minimum_strength }
 			sr_fl_clear_at = { N = $N$ }
 		}
 		else = {
-			remove_variable = sr_fl_$N$_colony
-			if = { limit = { has_variable = sr_fl_$N$_colony_stage } remove_variable = sr_fl_$N$_colony_stage }
-			if = { limit = { has_variable = sr_fl_$N$_colony_site } remove_variable = sr_fl_$N$_colony_site }
+			sr_fl_cf_unload_at = { N = $N$ }
+		}
+	}
+}
+
+# ---- Self-check: colony_ship_found (§ 10; § 14) -----------------------------------------------
+# Once a game, on the first founding from a fleet (sr_fl_cf_found_site, right
+# after the strength is taken, before a cleared slot loses it): OK when the
+# strength before less the strength after is the world's goal, read on its own
+# before the founding (local_var:sr_cf_found_goal), not the figure the
+# founding took (sr_cf_found_cost), so a founding that takes anything else is
+# BROKEN: a reader still taking a whole ship, a goal read after the founding
+# moved the stage, or the Moon Landing's discount missed. The figures are
+# logged, cost= the goal. Degenerate inputs are left out: the fleet carried at
+# least the goal, and the goal is above 0.
+sr_cf_found_cost_check = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = sr_cf_found_cost_logged }
+			local_var:sr_cf_found_goal > 0
+			local_var:sr_cf_found_before >= local_var:sr_cf_found_goal
+		}
+		set_global_variable = { name = sr_cf_found_cost_logged value = yes }
+		set_global_variable = { name = sr_cf_log_ship_slot value = $N$ }
+		set_global_variable = { name = sr_cf_log_found_site value = $INDEX$ }
+		set_global_variable = { name = sr_cf_log_found_before value = local_var:sr_cf_found_before }
+		set_global_variable = { name = sr_cf_log_found_after value = sr_fl_$N$_colony_strength_value }
+		set_global_variable = { name = sr_cf_log_found_cost value = local_var:sr_cf_found_goal }
+		set_local_variable = {
+			name = sr_cf_found_gap
+			value = {
+				value = local_var:sr_cf_found_before
+				subtract = sr_fl_$N$_colony_strength_value
+				subtract = local_var:sr_cf_found_goal
+			}
+		}
+		if = {
+			limit = {
+				local_var:sr_cf_found_gap > -0.01
+				local_var:sr_cf_found_gap < 0.01
+			}
+			debug_log = "TE_SELF_CHECK OK colony_ship_found slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] site=[GetGlobalVariable('sr_cf_log_found_site').GetValue|0] before=[GetGlobalVariable('sr_cf_log_found_before').GetValue|0] after=[GetGlobalVariable('sr_cf_log_found_after').GetValue|0] cost=[GetGlobalVariable('sr_cf_log_found_cost').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a founding took the site's goal from the fleet's colony ship strength: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN colony_ship_found slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] site=[GetGlobalVariable('sr_cf_log_found_site').GetValue|0] before=[GetGlobalVariable('sr_cf_log_found_before').GetValue|0] after=[GetGlobalVariable('sr_cf_log_found_after').GetValue|0] cost=[GetGlobalVariable('sr_cf_log_found_cost').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a founding took other than the site's goal from the fleet's colony ship strength: a reader still counts ships, or the goal was read after the founding; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }
@@ -247,6 +294,7 @@ sr_fl_cf_note_waiting = {
 		set_variable = { name = sr_cf_notice_target value = var:sr_fl_$N$_colony_site }
 		set_variable = { name = sr_cf_notice_waiting value = yes }
 		if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
+		if = { limit = { has_variable = sr_cf_notice_left } remove_variable = sr_cf_notice_left }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -281,11 +329,16 @@ sr_fl_cf_note_at = {
 # From sr_fl_month_at, in place of a warfleet's month. Military strength left
 # below the minimum (an escort beaten: § 3.5) goes, its crews and marines lost
 # as when a slot below the minimum is cleared; the colony ships stay as a fleet
-# of their own. Docked, its propellant refills as any fleet's (fully at Earth
-# or a propellant world's Spaceport, else a quarter of its capacity a month);
-# no refit, repair or supply.
+# of their own. A store at Earth takes our newest drive (sr_fl_cf_rehull_at;
+# § 14). Docked, its propellant refills as any fleet's (fully at Earth or a
+# propellant world's Spaceport, else a quarter of its capacity a month); no
+# refit, repair or supply.
 sr_fl_cf_month_at = {
 	sr_fl_cf_shed_military_at = { N = $N$ }
+	if = {
+		limit = { sr_fl_$N$_cf_store = yes }
+		sr_fl_cf_rehull_at = { N = $N$ }
+	}
 	if = {
 		limit = { sr_fl_$N$_docked = yes }
 		if = {
@@ -335,12 +388,22 @@ sr_fl_cf_shed_military_at = {
 	sr_fl_strip_military_at = { N = $N$ }
 }
 
-# Slot N has no colony ships left aboard, and keeps its strength (an escort
-# that lost its last ship in a battle, sr_fl_bt_cf_loss_at): its colony
-# variables and marks go, so it is a warfleet again.
+# A store at Earth (sr_fl_<n>_cf_store; § 14) takes our newest drive, its
+# propellant full at that drive's capacity: points have no hulls of their own,
+# so new progress never waits on an old drive. A store has no warships, and a
+# Transfer into a fleet takes the slower drive, so no warship gains a drive by
+# it. From its month (sr_fl_cf_month_at) and each By Hand load (sr_fl_cf_load_at).
+sr_fl_cf_rehull_at = {
+	set_variable = { name = sr_fl_$N$_drive value = sr_drive_level }
+	set_variable = { name = sr_fl_$N$_dv value = sr_fl_$N$_dv_capacity }
+}
+
+# Slot N has less than 1 colony ship strength left aboard, and keeps its
+# military strength (an escort that lost the last in a battle,
+# sr_fl_bt_cf_loss_at, or founded with all of it): its colony variables and
+# marks go, so it is a warfleet again.
 sr_fl_cf_unload_at = {
-	if = { limit = { has_variable = sr_fl_$N$_colony } remove_variable = sr_fl_$N$_colony }
-	if = { limit = { has_variable = sr_fl_$N$_colony_stage } remove_variable = sr_fl_$N$_colony_stage }
+	if = { limit = { has_variable = sr_fl_$N$_colony_strength } remove_variable = sr_fl_$N$_colony_strength }
 	if = { limit = { has_variable = sr_fl_$N$_colony_site } remove_variable = sr_fl_$N$_colony_site }
 	if = { limit = { has_variable = sr_fl_$N$_cf_wait } remove_variable = sr_fl_$N$_cf_wait }
 	if = { limit = { has_variable = sr_fl_$N$_cf_held } remove_variable = sr_fl_$N$_cf_held }
@@ -351,21 +414,21 @@ sr_fl_cf_unload_at = {
 # Country scope, from the battle's caught pass (sr_fl_cf_caught_at,
 # sr_fleet_combat_effects.txt; local_var:sr_cb_code the location, the catching
 # power saved as scope:sr_cf_catcher): slot N, a fleet of colony ships alone,
-# is caught by an enemy fleet and loses every colony ship. The ships are
-# destroyed, not taken: no one gains them, and no people are booked dead, since
+# is caught by an enemy fleet and loses all its colony ship strength. The ships
+# are destroyed, not taken: no one gains them, and no people are booked dead, since
 # a colony ship is an automated system that sets up a colony's infrastructure
 # (the owner, C-4: "no booked death makes sense in this case"). Any military
 # strength still left in it goes as at its month, its crews booked dead
 # (sr_fl_cf_shed_military_at). The slot is cleared. A player hears of it
 # (.92's caught text: its site if the programme sent it, the location, the
 # enemy). A second fleet caught while that notice waits to be read adds its
-# ships to it, and the notice gives the totals instead (sr_cf_notice_caught_fleets;
+# strength to it, and the notice gives the totals instead (sr_cf_notice_caught_fleets;
 # Stage 2's review: two notices shared one set of figures). Its variables are
 # its own, its site sr_cf_notice_caught_target (Stage 3: it shared
 # sr_cf_notice_target with the waiting and diverted texts, and each cleared the
 # other's); sr_cf_notice_caught_due marks the .92 it triggered, which shows it.
 sr_cf_caught_at = {
-	set_local_variable = { name = sr_cf_caught_ships value = sr_fl_$N$_colony_value }
+	set_local_variable = { name = sr_cf_caught_strength value = sr_fl_$N$_colony_strength_value }
 	set_local_variable = { name = sr_cf_had_drive value = 0 }
 	if = {
 		limit = { has_variable = sr_fl_$N$_drive }
@@ -377,12 +440,12 @@ sr_cf_caught_at = {
 			has_variable = sr_cf_notice_caught
 			has_variable = sr_cf_notice_caught_fleets
 		}
-		change_variable = { name = sr_cf_notice_caught add = local_var:sr_cf_caught_ships }
+		change_variable = { name = sr_cf_notice_caught add = local_var:sr_cf_caught_strength }
 		change_variable = { name = sr_cf_notice_caught_fleets add = 1 }
 	}
 	else_if = {
 		limit = { is_player = yes }
-		set_variable = { name = sr_cf_notice_caught value = local_var:sr_cf_caught_ships }
+		set_variable = { name = sr_cf_notice_caught value = local_var:sr_cf_caught_strength }
 		set_variable = { name = sr_cf_notice_caught_fleets value = 1 }
 		set_variable = { name = sr_cf_notice_loc value = local_var:sr_cb_code }
 		set_variable = { name = sr_cf_notice_enemy value = scope:sr_cf_catcher }
@@ -406,25 +469,25 @@ sr_cf_caught_at = {
 # OK once a game, on the first fleet of colony ships alone caught (from
 # sr_cf_caught_at, after the slot is cleared), logging both paces and whether
 # the fleet was tied there. Degenerate inputs are left out, so OK can't pass on
-# a fleet that wasn't one: it needs at least one ship aboard, a drive on the
-# fleet (its pace read from it), and the slot empty after the clear.
+# a fleet that wasn't one: it needs at least 1 colony ship strength aboard, a
+# drive on the fleet (its pace read from it), and the slot empty after the clear.
 sr_cf_caught_ok = {
 	if = {
 		limit = {
 			NOT = { has_global_variable = sr_cf_caught_ok_logged }
-			local_var:sr_cf_caught_ships >= 1
+			local_var:sr_cf_caught_strength >= 1
 			local_var:sr_cf_had_drive = 1
-			NOT = { has_variable = sr_fl_$N$_colony }
+			NOT = { has_variable = sr_fl_$N$_colony_strength }
 			NOT = { has_variable = sr_fl_$N$_loc }
 		}
 		set_global_variable = { name = sr_cf_caught_ok_logged value = yes }
 		set_global_variable = { name = sr_cf_log_ship_slot value = $N$ }
 		set_global_variable = { name = sr_cf_log_caught_loc value = local_var:sr_cb_code }
-		set_global_variable = { name = sr_cf_log_caught_ships value = local_var:sr_cf_caught_ships }
+		set_global_variable = { name = sr_cf_log_caught_ships value = local_var:sr_cf_caught_strength }
 		set_global_variable = { name = sr_cf_log_prey_pace value = local_var:sr_bt_my_pace }
 		set_global_variable = { name = sr_cf_log_catcher_pace value = local_var:sr_cf_catcher_pace }
 		set_global_variable = { name = sr_cf_log_caught_tied value = local_var:sr_cf_tied }
-		debug_log = "TE_SELF_CHECK OK colony_ship_caught slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] location=[GetGlobalVariable('sr_cf_log_caught_loc').GetValue|0] ships=[GetGlobalVariable('sr_cf_log_caught_ships').GetValue|0] pace=[GetGlobalVariable('sr_cf_log_prey_pace').GetValue|0] catcher_pace=[GetGlobalVariable('sr_cf_log_catcher_pace').GetValue|0] tied=[GetGlobalVariable('sr_cf_log_caught_tied').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a fleet of colony ships alone caught after a battle tick by the pair rule and cleared: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SELF_CHECK OK colony_ship_caught slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] location=[GetGlobalVariable('sr_cf_log_caught_loc').GetValue|0] strength=[GetGlobalVariable('sr_cf_log_caught_ships').GetValue|0] pace=[GetGlobalVariable('sr_cf_log_prey_pace').GetValue|0] catcher_pace=[GetGlobalVariable('sr_cf_log_catcher_pace').GetValue|0] tied=[GetGlobalVariable('sr_cf_log_caught_tied').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a fleet of colony ships alone caught after a battle tick by the pair rule and cleared: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -502,10 +565,12 @@ sr_cf_caught_check = {
 # else it goes home to Earth the first month the leg home fits its propellant;
 # else, if neither can ever happen, it is deleted: no world there it may found,
 # and no month's leg home fits the propellant it has left with no Spaceport of
-# ours there to refuel it (sr_fl_<n>_cf_never_home). At Earth the programme
-# sends it on its next launch to a world within its stage (sr_cf_store_fleet),
-# and with no unclaimed world of its stage or lower anywhere it is deleted
-# too. It is never sent on to another world.
+# ours there to refuel it (sr_fl_<n>_cf_never_home). Away from Earth what it
+# can pay for never changes (nothing loads there, and the AI never transfers
+# colony ship strength), so a fleet that can found nothing there never will.
+# At Earth it is a store, and the next launch draws on it (sr_cf_spend; § 14);
+# with no unclaimed world anywhere it is deleted too, since nothing could ever
+# use its strength. It is never sent on to another world.
 #
 # Waiting under an enemy fleet (Stage 2): a fleet of colony ships alone can't
 # found while a fleet of a power at war with it is there (sr_fl_<n>_can_found),
@@ -585,7 +650,7 @@ sr_fl_ai_cf_orders_at = {
 					}
 					AND = {
 						var:sr_fl_$N$_loc = 1
-						NOT = { sr_fl_$N$_cf_any_site = yes }
+						NOT = { sr_any_site_unclaimed = yes }
 					}
 				}
 			}
@@ -594,8 +659,8 @@ sr_fl_ai_cf_orders_at = {
 	}
 	# An escort carrying colony ships, a player's that the AI inherited (the AI
 	# never escorts, § 5). Its warships take no AI orders while colony ships are
-	# aboard (sr_fl_<n>_ai_military), so it founds here if it can. Otherwise its
-	# colony ships go, and it is a warfleet again (the review of Stage 3: it held
+	# aboard (sr_fl_<n>_ai_military), so it founds here while its strength pays.
+	# Then the rest goes, and it is a warfleet again (the review of Stage 3: it held
 	# a slot of idle warships for good). The owner's rule for the AI is found if
 	# it can, return to Earth if not, and delete when neither is possible; here
 	# only the colony ships are deleted, since the warships are worth keeping.
@@ -632,19 +697,13 @@ sr_fl_cf_debug_land_at = {
 	}
 }
 
-# ---- Self-check: colony_ship_found (§ 10) ----------------------------------------------------
-# OK once a game, on the first fleet carrying colony ships that founds on the
-# landing pass (from sr_fl_cf_land_at, local_var:sr_cf_land_slot the slot N).
-# It also clears the slot's wait mark below, since every such fleet that can
-# found does so on the tick it can.
+# ---- Self-check: colony_ship_found's wait (§ 10) ----------------------------------------------
+# The landing pass founds for slot N (from sr_fl_cf_land_at): the slot's wait
+# mark below goes, since every such fleet that can found does so on the tick it
+# can. The OK is the founding's own since § 14 (sr_cf_found_cost_check, with
+# the figures), so it covers a Found click too.
 sr_cf_ship_found_ok = {
 	if = { limit = { has_variable = sr_fl_$N$_cf_wait } remove_variable = sr_fl_$N$_cf_wait }
-	if = {
-		limit = { NOT = { has_global_variable = sr_cf_ship_found_ok_logged } }
-		set_global_variable = { name = sr_cf_ship_found_ok_logged value = yes }
-		set_global_variable = { name = sr_cf_log_ship_slot value = local_var:sr_cf_land_slot }
-		debug_log = "TE_SELF_CHECK OK colony_ship_found slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a colony fleet founded on the landing pass, on the fleets' clock: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
 }
 
 # BROKEN once a game: in a slot's month, a fleet of only colony ships that the
@@ -689,69 +748,201 @@ sr_cf_ship_wait_check = {
 	}
 }
 
-# ---- By hand (§ 3.1, Stage 3) --------------------------------------------------------------
+# ---- By Hand (§ 3.1, Stage 3; § 14) -------------------------------------------------------
 # Country scope, from sr_cf_launch_month under Full Colonies with
 # sr_cf_by_hand set (the Dispatch control, sr_cf_dispatch_mode_sgui), launches
-# not barred. A colony ship goes up once progress covers the goal of its stage
-# (sr_cf_hand_stage: our target's while we may target it, else the lowest stage
-# with a world we may target), at that goal alone (sr_cf_hand_goal: no premium,
-# no Moon Landing discount, which comes back at Found). It goes into our colony
-# fleet of that stage waiting at Earth with no site (sr_fl_<n>_cf_hand_stack),
-# else the lowest empty slot, at Earth with no orders; at most one a month. It
-# holds while Earth is hostile to a colony fleet (sr_cf_earth_hostile: an enemy
-# fleet there, or an enemy's Orbital Battlestation, which catches every colony
-# fleet at Earth; Stage 2's review), with no slot or such fleet, or with no
-# world we may target; progress stays staged meanwhile, nothing lost.
+# not barred. Each time the bar holds its goal (G, sr_solar_colonization_goal:
+# our target's goal with the Moon Landing's discount, else the stage's goal,
+# the figure the bar fills to), G goes aboard as colony ship strength (§ 14:
+# one progress point is one point of strength). It goes into our lowest store
+# (a fleet of colony ships alone at Earth with no site, sr_fl_cf_find_store),
+# else a new one in the lowest empty slot, at Earth with no orders. As many
+# whole goals load as the bar holds, so a backlog held up last month loads now
+# (the owner's default: progress made while blocked is kept, not lost); 20 is
+# only a guard. Only whole goals leave the bar: the part below G stays, open to
+# setbacks as before. Nothing loads while Earth is hostile to a colony fleet
+# (sr_cf_earth_hostile: an enemy fleet there, or an enemy's Orbital
+# Battlestation, which catches every colony fleet at Earth; Stage 2's review),
+# with no store and no empty slot (sr_cf_load_room), or with no world we may
+# target (sr_cf_any_targetable); progress stays on the bar meanwhile.
 sr_cf_build_by_hand = {
-	if = {
+	set_local_variable = { name = sr_cf_loads value = 0 }
+	while = {
 		limit = {
-			sr_cf_hand_stage >= 0
-			sr_progress_solar_colonization_value >= sr_cf_hand_goal
+			local_var:sr_cf_loads < 20
+			sr_solar_colonization_goal >= 1
+			sr_progress_solar_colonization_value >= sr_solar_colonization_goal
+			sr_cf_any_targetable = yes
 			NOT = { sr_cf_earth_hostile = yes }
-			sr_cf_hand_has_room = yes
+			sr_cf_load_room = yes
 		}
-		set_local_variable = { name = sr_cf_new_stage value = sr_cf_hand_stage }
-		change_variable = { name = sr_progress_solar_colonization subtract = sr_cf_hand_goal }
-		sr_fl_cf_find_hand_stack = yes
+		change_local_variable = { name = sr_cf_loads add = 1 }
+		set_local_variable = { name = sr_cf_load_amt value = sr_solar_colonization_goal }
+		change_variable = { name = sr_progress_solar_colonization subtract = local_var:sr_cf_load_amt }
+		sr_fl_cf_find_store = yes
 		if = {
 			limit = { local_var:sr_fl_n > 0 }
-			sr_fl_by_local = { DO = cf_hand_add }
+			sr_fl_by_local = { DO = cf_load }
 		}
 		else = {
 			sr_fl_find_empty = yes
-			sr_fl_by_local = { DO = cf_hand_new }
+			sr_fl_by_local = { DO = cf_new_store }
 		}
 	}
-	else = {
+	if = {
+		limit = { local_var:sr_cf_loads = 0 }
 		sr_launch_note_held = yes
 	}
 }
 
-# One more colony ship into our colony fleet N waiting at Earth.
-sr_fl_cf_hand_add_at = {
-	change_variable = { name = sr_fl_$N$_colony add = 1 }
+# The month's load (local_var:sr_cf_load_amt) into our store N, which takes our
+# newest drive with it (sr_fl_cf_rehull_at).
+sr_fl_cf_load_at = {
+	change_variable = { name = sr_fl_$N$_colony_strength add = local_var:sr_cf_load_amt }
+	sr_fl_cf_rehull_at = { N = $N$ }
 }
 
-# A new colony ship in the empty slot N: a fleet of colony ships alone at Earth
-# on the nation's drive, its propellant full, stance Avoid, no orders.
-sr_fl_cf_hand_new_at = {
+# A new store in the empty slot N: a fleet of colony ships alone at Earth on
+# the nation's drive, carrying the month's load, its propellant full, stance
+# Avoid, no orders.
+sr_fl_cf_new_store_at = {
 	sr_fl_create = { N = $N$ CODE = 1 }
-	set_variable = { name = sr_fl_$N$_colony value = 1 }
-	set_variable = { name = sr_fl_$N$_colony_stage value = local_var:sr_cf_new_stage }
+	set_variable = { name = sr_fl_$N$_colony_strength value = local_var:sr_cf_load_amt }
 	sr_fl_strip_military_at = { N = $N$ }
 	set_variable = { name = sr_fl_$N$_dv value = sr_fl_$N$_dv_capacity }
 }
 
+# ---- The draw (Automatic, § 14) -------------------------------------------------------------
+# Country scope, with local_var:sr_cf_spend_amt the launch's cost
+# (sr_cf_cost_<key>, the goal and any off-window premium; from each world's
+# dispatch and the Moon's founding at once, gen_solar_sites): our stores at
+# Earth pay first, in slot order, each what it holds or what is left to pay,
+# whichever is less (sr_fl_cf_draw_at); the bar pays the rest. A store drawn to
+# nothing is cleared, so its slot is free for the launch. A player's store is
+# drawn as an AI's: colony ship strength waiting at Earth is the programme's
+# progress, worth as much as the bar's. A fleet with warships aboard is never
+# a store and never drawn. Stores exist only under Full Colonies. A store pays
+# whole points (the draw rounds up), so a store's strength stays whole and the
+# bar takes back the fraction (less than 1 point).
+sr_cf_spend = {
+	set_local_variable = { name = sr_cf_spend_left value = local_var:sr_cf_spend_amt }
+	set_local_variable = { name = sr_cf_spend_store_before value = sr_cf_store_total }
+	set_local_variable = { name = sr_cf_spend_bar_before value = sr_progress_solar_colonization_value }
+	if = {
+		limit = {
+			sr_colonies_full_enabled = yes
+			sr_fl_cf_any_store = yes
+		}
+		sr_fl_each_slot = { DO = cf_draw }
+	}
+	change_variable = { name = sr_progress_solar_colonization subtract = local_var:sr_cf_spend_left }
+	sr_cf_store_draw_check = yes
+}
+
+# Store N pays its share of the launch (sr_cf_spend).
+sr_fl_cf_draw_at = {
+	if = {
+		limit = {
+			local_var:sr_cf_spend_left > 0
+			sr_fl_$N$_cf_store = yes
+		}
+		set_local_variable = {
+			name = sr_cf_draw
+			value = {
+				value = local_var:sr_cf_spend_left
+				ceiling = yes
+				max = sr_fl_$N$_colony_strength_value
+			}
+		}
+		change_local_variable = { name = sr_cf_spend_left subtract = local_var:sr_cf_draw }
+		set_variable = {
+			name = sr_fl_$N$_colony_strength
+			value = {
+				value = sr_fl_$N$_colony_strength_value
+				subtract = local_var:sr_cf_draw
+				min = 0
+			}
+		}
+		if = {
+			limit = { sr_fl_$N$_colony_strength_value < 1 }
+			sr_fl_clear_at = { N = $N$ }
+		}
+	}
+}
+
+# ---- Self-check: colony_store_draw (§ 14) ------------------------------------------------------
+# Once a game, on the first launch that draws a store (sr_cf_spend), read from
+# the stores' total and the bar before and after, not the draw's own locals:
+# OK when what the stores gave and what the bar gave add up to the launch's
+# cost, and the bar paid anything only once no store was left (the stores pay
+# first; the bar may take back a fraction of a point); BROKEN on any other sum
+# (the draw's clamp is off) or when the bar paid while a store was left (its
+# order is off; the review of § 14). The figures are logged, with the goal the
+# new fleet carries (0 for a world on the Moon, founded at once). Degenerate
+# inputs are left out: a store held strength before, and the cost is above 0.
+sr_cf_store_draw_check = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = sr_cf_store_draw_logged }
+			local_var:sr_cf_spend_store_before > 0
+			local_var:sr_cf_spend_amt > 0
+		}
+		set_global_variable = { name = sr_cf_store_draw_logged value = yes }
+		set_global_variable = { name = sr_cf_log_draw_store_before value = local_var:sr_cf_spend_store_before }
+		set_global_variable = { name = sr_cf_log_draw_store_after value = sr_cf_store_total }
+		set_global_variable = { name = sr_cf_log_draw_bar_before value = local_var:sr_cf_spend_bar_before }
+		set_global_variable = { name = sr_cf_log_draw_bar_after value = sr_progress_solar_colonization_value }
+		set_global_variable = { name = sr_cf_log_draw_cost value = local_var:sr_cf_spend_amt }
+		set_global_variable = { name = sr_cf_log_draw_goal value = 0 }
+		if = {
+			limit = { has_local_variable = sr_cf_new_goal }
+			set_global_variable = { name = sr_cf_log_draw_goal value = local_var:sr_cf_new_goal }
+		}
+		set_local_variable = {
+			name = sr_cf_draw_gap
+			value = {
+				value = local_var:sr_cf_spend_store_before
+				subtract = sr_cf_store_total
+				add = local_var:sr_cf_spend_bar_before
+				subtract = sr_progress_solar_colonization_value
+				subtract = local_var:sr_cf_spend_amt
+			}
+		}
+		set_local_variable = {
+			name = sr_cf_draw_bar_paid
+			value = {
+				value = local_var:sr_cf_spend_bar_before
+				subtract = sr_progress_solar_colonization_value
+			}
+		}
+		if = {
+			limit = {
+				local_var:sr_cf_draw_gap > -0.01
+				local_var:sr_cf_draw_gap < 0.01
+				OR = {
+					local_var:sr_cf_draw_bar_paid < 0.01
+					sr_cf_store_total < 1
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK colony_store_draw store=[GetGlobalVariable('sr_cf_log_draw_store_before').GetValue|0]->[GetGlobalVariable('sr_cf_log_draw_store_after').GetValue|0] bar=[GetGlobalVariable('sr_cf_log_draw_bar_before').GetValue|2]->[GetGlobalVariable('sr_cf_log_draw_bar_after').GetValue|2] cost=[GetGlobalVariable('sr_cf_log_draw_cost').GetValue|2] goal=[GetGlobalVariable('sr_cf_log_draw_goal').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a launch drew our stores at Earth first, then the bar, and the two paid its cost: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN colony_store_draw store=[GetGlobalVariable('sr_cf_log_draw_store_before').GetValue|0]->[GetGlobalVariable('sr_cf_log_draw_store_after').GetValue|0] bar=[GetGlobalVariable('sr_cf_log_draw_bar_before').GetValue|2]->[GetGlobalVariable('sr_cf_log_draw_bar_after').GetValue|2] cost=[GetGlobalVariable('sr_cf_log_draw_cost').GetValue|2] goal=[GetGlobalVariable('sr_cf_log_draw_goal').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (what the stores and the bar gave does not add up to the launch's cost, or the bar paid while a store was left: sr_cf_spend's clamp or order; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
 # ---- Found (§ 3.4, Stage 3) ------------------------------------------------------------------
 # Country scope, from the Found popup (sr_fleet_found_on_sgui → sr_fl_found_pick_at):
-# slot N founds the world KEY (index INDEX, stage STAGE, at the location of code
-# CODE) with one colony ship, checked again here (the scripted GUI's is_valid
-# gives each reason): colony ships aboard, at that location, the world open to
-# us (sr_cf_targetable_<key>: unclaimed, not ruined, the Mars Landing beyond the
-# Moon, Deep Space Exploration or a colony beyond the Moon for stages 3 to 5),
-# its stage at most the ships', and no fleet of a power at war with us there.
-# The player chose the world, so a programme fleet's diverted notice is not
-# sent. The refund follows (sr_fl_cf_found_refund).
+# slot N founds the world KEY (index INDEX, at the location of code CODE),
+# checked again here (the scripted GUI's is_valid gives each reason): colony
+# ships aboard, at that location, the world open to us (sr_cf_targetable_<key>:
+# unclaimed, not ruined, the Mars Landing beyond the Moon, Deep Space
+# Exploration or a colony beyond the Moon for stages 3 to 5), at least the
+# world's goal in colony ship strength aboard (§ 14, the owner: "If the fleet
+# has less than 800, it cannot found"), and no fleet of a power at war with us
+# there. The player chose the world, so a programme fleet's diverted notice is
+# not sent. The rest stays aboard: the popup stays open to found again.
 sr_fl_cf_found_by_hand = {
 	if = {
 		limit = {
@@ -759,34 +950,11 @@ sr_fl_cf_found_by_hand = {
 			has_variable = sr_fl_$N$_loc
 			var:sr_fl_$N$_loc = $CODE$
 			sr_cf_targetable_$KEY$ = yes
-			sr_fl_$N$_colony_stage_value >= $STAGE$
+			sr_fl_$N$_colony_strength_value >= sr_cf_goal_$KEY$
 			NOT = { sr_fl_$N$_enemy_here = yes }
 		}
-		sr_fl_cf_found_refund = { N = $N$ KEY = $KEY$ }
 		set_local_variable = { name = sr_cf_diverted_noted value = yes }
 		sr_fl_cf_found_site = { N = $N$ KEY = $KEY$ INDEX = $INDEX$ }
-		change_variable = { name = sr_progress_solar_colonization add = local_var:sr_cf_refund }
-	}
-}
-
-# The refund at Found (§ 3.4): what one of slot N's colony ships is worth (its
-# stage's goal, sr_fl_<n>_cf_ship_goal) past the world KEY's own goal
-# (sr_cf_goal_<key>, which carries the Moon Landing's discount), so a ship
-# spent on a world of a lower goal wastes nothing; never below 0. The Found
-# popup shows the same figure. A programme fleet's ship is of its own world's
-# stage (a launch builds it so, and a reuse relabels it: sr_fl_cf_reuse), so
-# its own world returns nothing by the same rule (the review of Stage 3: a
-# rule of its own made the popup show a figure the click didn't pay). Read
-# before the founding takes the ship, since the last ship's founding clears
-# the slot.
-sr_fl_cf_found_refund = {
-	set_local_variable = {
-		name = sr_cf_refund
-		value = {
-			value = sr_fl_$N$_cf_ship_goal
-			subtract = sr_cf_goal_$KEY$
-			min = 0
-		}
 	}
 }
 
@@ -796,7 +964,7 @@ sr_fl_cf_found_refund = {
 # fleet founds nowhere by itself (sr_fl_cf_founds_itself), counts in no inbound
 # record and waits for Found. From the player's Go (sr_fl_go_at; the review of
 # Stage 3: a programme fleet sent home with Go still founded by itself at Earth)
-# and from a Transfer of colony ships (sr_fl_cf_xf_marks). The other player
+# and from a Transfer of colony ship strength (sr_fl_cf_xf_marks). The other player
 # orders don't move a fleet or found with it: a stance or a posture keeps it
 # where it is, and Land and Embark move marines alone.
 sr_fl_cf_drop_errand = {
@@ -806,26 +974,26 @@ sr_fl_cf_drop_errand = {
 	if = { limit = { has_variable = sr_fl_$N$_cf_prey } remove_variable = sr_fl_$N$_cf_prey }
 }
 
-# ---- Transfer's colony row (§ 3.2, Stage 3) ---------------------------------------------------
-# Colony ships moved from N into M (sr_fl_transfer_new, sr_fl_transfer_into): the
-# fleet that takes ships, and the one that gives them, are the player's, so
-# both drop a programme errand (sr_fl_cf_drop_errand).
+# ---- Transfer's colony row (§ 3.2, Stage 3; § 14) ----------------------------------------------
+# Colony ship strength moved from N into M (sr_fl_transfer_new,
+# sr_fl_transfer_into): the fleet that takes it, and the one that gives it, are
+# the player's, so both drop a programme errand (sr_fl_cf_drop_errand).
 sr_fl_cf_xf_marks = {
 	sr_fl_cf_drop_errand = { N = $N$ }
 	sr_fl_cf_drop_errand = { N = $M$ }
 }
 
-# After any transfer: a fleet left with no colony ships drops their variables
-# and is a warfleet (sr_fl_cf_unload_at); a fleet that ends as colony ships
+# After any transfer: a fleet left with less than 1 colony ship strength drops
+# its variables and is a warfleet (sr_fl_cf_unload_at); a fleet that ends as colony ships
 # alone sheds what military it had left (none, since Transfer leaves a fleet
 # with the minimum strength or none) and takes stance Avoid with no posture
-# (sr_fl_cf_shed_military_at). A fleet that takes ships keeps its own stance and
-# posture, under Merge's rules.
+# (sr_fl_cf_shed_military_at). A fleet that takes strength keeps its own stance
+# and posture, under Merge's rules.
 sr_fl_cf_xf_after = {
 	if = {
 		limit = {
-			has_variable = sr_fl_$N$_colony
-			sr_fl_$N$_colony_value < 1
+			has_variable = sr_fl_$N$_colony_strength
+			sr_fl_$N$_colony_strength_value < 1
 		}
 		sr_fl_cf_unload_at = { N = $N$ }
 	}
@@ -836,5 +1004,111 @@ sr_fl_cf_xf_after = {
 	if = {
 		limit = { sr_fl_$M$_colony_alone = yes }
 		sr_fl_cf_shed_military_at = { N = $M$ }
+	}
+}
+
+# ---- Migration: ships to colony ship strength (§ 14) -------------------------------------------
+# Any scope, at the head of each entry point that reads a slot: the fleets'
+# month and each tick (sr_fl_global_month, sr_fl_tick_step), a fleet power's
+# month (sr_fl_country_month, after it joins sr_fleet_powers) and the
+# programme's month under Full (sr_cf_launch_month), since a country's pulses
+# run on their own timers and can come first after loading (the review of
+# § 14). Once a game (sr_cf_points_migrated, the month it ran): a
+# game saved between #2374 and § 14 holds colony ships as a count and a stage
+# (sr_fl_<n>_colony, _colony_stage). Each such slot of every fleet power
+# carries the count times its stage's goal from now on (sr_fl_cf_migrate_at),
+# so a programme fleet in flight, one ship of its world's stage, carries its
+# world's goal and founds it with nothing left, and a By Hand fleet of 3 Mars
+# ships carries 1,350. Remove with LEGACY_COLONY_VARS (gen_space_fleets.py) at
+# the next save-breaking cut: no release holds colony ships as a count.
+#
+# Self-check colony_points_migrated: OK the month it runs, with the slots
+# converted and their strength, when any slot held ships (a game with none logs
+# nothing, so OK can't pass on nothing); BROKEN once, the month after, when any
+# slot of a fleet power still holds the count or the stage
+# (sr_fl_any_legacy_colony).
+sr_fl_cf_points_migrate = {
+	if = {
+		limit = { NOT = { has_global_variable = sr_cf_points_migrated } }
+		set_local_variable = { name = sr_cf_mig_slots value = 0 }
+		set_local_variable = { name = sr_cf_mig_strength value = 0 }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			sr_fl_each_slot = { DO = cf_migrate }
+		}
+		set_global_variable = { name = sr_cf_points_migrated value = te_history_month_index }
+		if = {
+			limit = { local_var:sr_cf_mig_slots > 0 }
+			set_global_variable = { name = sr_cf_log_mig_slots value = local_var:sr_cf_mig_slots }
+			set_global_variable = { name = sr_cf_log_mig_strength value = local_var:sr_cf_mig_strength }
+			debug_log = "TE_SELF_CHECK OK colony_points_migrated slots=[GetGlobalVariable('sr_cf_log_mig_slots').GetValue|0] strength=[GetGlobalVariable('sr_cf_log_mig_strength').GetValue|0] (a save's colony ships, a count and a stage, now carry colony ship strength, ships x the stage's goal: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = sr_cf_points_migrated_checked }
+			te_history_month_index > global_var:sr_cf_points_migrated
+		}
+		set_global_variable = { name = sr_cf_points_migrated_checked value = yes }
+		if = {
+			limit = {
+				any_in_global_list = {
+					variable = sr_fleet_powers
+					sr_fl_any_legacy_colony = yes
+				}
+			}
+			debug_log = "TE_SELF_CHECK BROKEN colony_points_migrated (a month after the migration a fleet slot still holds a count of colony ships or their stage, sr_fl_<n>_colony or _colony_stage: remove the global sr_cf_points_migrated from the console so it runs again, and check sr_fl_cf_migrate_at and its cf_migrate dispatch; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Slot N of a fleet power: its count of colony ships, times the goal of their
+# stage (stage 0's when the stage is missing), becomes its colony ship strength;
+# the count and the stage go.
+sr_fl_cf_migrate_at = {
+	if = {
+		limit = { has_variable = sr_fl_$N$_colony }
+		set_local_variable = { name = sr_cf_mig_goal value = sr_colonization_goal_stage_0 }
+		if = {
+			limit = { var:sr_fl_$N$_colony_stage ?= 1 }
+			set_local_variable = { name = sr_cf_mig_goal value = sr_colonization_goal_stage_1 }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_colony_stage ?= 2 }
+			set_local_variable = { name = sr_cf_mig_goal value = sr_colonization_goal_stage_2 }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_colony_stage ?= 3 }
+			set_local_variable = { name = sr_cf_mig_goal value = sr_colonization_goal_stage_3 }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_colony_stage ?= 4 }
+			set_local_variable = { name = sr_cf_mig_goal value = sr_colonization_goal_stage_4 }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_colony_stage ?= 5 }
+			set_local_variable = { name = sr_cf_mig_goal value = sr_colonization_goal_stage_5 }
+		}
+		set_variable = {
+			name = sr_fl_$N$_colony_strength
+			value = {
+				value = var:sr_fl_$N$_colony
+				multiply = local_var:sr_cf_mig_goal
+			}
+		}
+		change_local_variable = { name = sr_cf_mig_slots add = 1 }
+		change_local_variable = { name = sr_cf_mig_strength add = var:sr_fl_$N$_colony_strength }
+		remove_variable = sr_fl_$N$_colony
+	}
+	if = {
+		limit = { has_variable = sr_fl_$N$_colony_stage }
+		remove_variable = sr_fl_$N$_colony_stage
+	}
+	if = {
+		limit = {
+			has_variable = sr_fl_$N$_colony_strength
+			var:sr_fl_$N$_colony_strength < 1
+		}
+		remove_variable = sr_fl_$N$_colony_strength
 	}
 }

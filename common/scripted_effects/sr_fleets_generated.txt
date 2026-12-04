@@ -4,7 +4,7 @@
 # common/scripted_effects/sr_fleet_effects.txt; country scope unless said.
 
 # ===== Slot dispatchers =====
-# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, found_pick, cf_hand_add, cf_hand_new, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot:
+# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, found_pick, cf_draw, cf_load, cf_new_store, cf_migrate, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot:
 # every slot; the scripted GUIs' slot (scope:op); local_var:sr_fl_n's.
 sr_fl_each_slot = {
 	sr_fl_$DO$_at = { N = 1 }
@@ -114,8 +114,7 @@ sr_fl_clear_at = {
 	if = { limit = { has_variable = sr_fl_$N$_icpt } remove_variable = sr_fl_$N$_icpt }
 	if = { limit = { has_variable = sr_fl_$N$_stance } remove_variable = sr_fl_$N$_stance }
 	if = { limit = { has_variable = sr_fl_$N$_pursue } remove_variable = sr_fl_$N$_pursue }
-	if = { limit = { has_variable = sr_fl_$N$_colony } remove_variable = sr_fl_$N$_colony }
-	if = { limit = { has_variable = sr_fl_$N$_colony_stage } remove_variable = sr_fl_$N$_colony_stage }
+	if = { limit = { has_variable = sr_fl_$N$_colony_strength } remove_variable = sr_fl_$N$_colony_strength }
 	if = { limit = { has_variable = sr_fl_$N$_colony_site } remove_variable = sr_fl_$N$_colony_site }
 	if = { limit = { has_variable = sr_fl_$N$_cf_wait } remove_variable = sr_fl_$N$_cf_wait }
 	if = { limit = { has_variable = sr_fl_$N$_cf_held } remove_variable = sr_fl_$N$_cf_held }
@@ -130,6 +129,8 @@ sr_fl_clear_at = {
 	if = { limit = { has_variable = sr_fl_$N$_siege_full } remove_variable = sr_fl_$N$_siege_full }
 	if = { limit = { has_variable = sr_fl_$N$_carrier_full } remove_variable = sr_fl_$N$_carrier_full }
 	if = { limit = { has_variable = sr_fl_$N$_tender_full } remove_variable = sr_fl_$N$_tender_full }
+	if = { limit = { has_variable = sr_fl_$N$_colony } remove_variable = sr_fl_$N$_colony }
+	if = { limit = { has_variable = sr_fl_$N$_colony_stage } remove_variable = sr_fl_$N$_colony_stage }
 	if = { limit = { has_variable_list = sr_fl_$N$_warned_quiet } clear_variable_list = sr_fl_$N$_warned_quiet }
 	if = { limit = { has_variable_list = sr_fl_$N$_warned_loud } clear_variable_list = sr_fl_$N$_warned_loud }
 }
@@ -531,7 +532,7 @@ sr_fl_1_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_1_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_1_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_1_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_1_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -576,7 +577,7 @@ sr_fl_2_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_2_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_2_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_2_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_2_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -621,7 +622,7 @@ sr_fl_3_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_3_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_3_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_3_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_3_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -666,7 +667,7 @@ sr_fl_4_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_4_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_4_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_4_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_4_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -711,7 +712,7 @@ sr_fl_5_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_5_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_5_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_5_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_5_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -756,7 +757,7 @@ sr_fl_6_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_6_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_6_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_6_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_6_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -801,7 +802,7 @@ sr_fl_7_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_7_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_7_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_7_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_7_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -846,7 +847,7 @@ sr_fl_8_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_8_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_8_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_8_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_8_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -891,7 +892,7 @@ sr_fl_9_xfer_open_now = {
 	set_variable = { name = sr_det_amt_carrier value = { value = sr_fl_9_carrier_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_tender value = { value = sr_fl_9_tender_value multiply = 0.5 round = yes } }
 	set_variable = { name = sr_det_amt_marines value = { value = sr_fl_9_marines_value multiply = 0.5 round = yes } }
-	set_variable = { name = sr_det_amt_colony value = { value = sr_fl_9_colony_value multiply = 0.5 round = yes } }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	if = {
 		limit = { sr_fl_has_free_slot = yes }
 		set_variable = { name = sr_det_to value = 0 }
@@ -931,7 +932,7 @@ sr_fl_9_xfer_open_now = {
 }
 sr_fl_xfer_open_at = { sr_fl_$N$_xfer_open_now = yes }
 
-# A step (sr_fleet_xfer_step_sgui): scope:pick the role (1 war, 2 rapid, 3 siege, 4 carrier, 5 tender, 6 marines, 7 colony),
+# A step (sr_fleet_xfer_step_sgui): scope:pick the role (1 war, 2 rapid, 3 siege, 4 carrier, 5 tender, 6 marines, 7 colony_strength),
 # scope:step its code (XF_STEPS: 1-4 take 1, 10, 100 or 1,000 off, 5 none;
 # 6-9 add them, 10 all), the amount then held to 0 and what slot N has.
 sr_fl_xfer_step_at = {
@@ -961,7 +962,7 @@ sr_fl_xfer_step_at = {
 	}
 	else_if = {
 		limit = { scope:pick = 7 }
-		sr_fl_xfer_step_role = { N = $N$ ROLE = colony CODE = 7 }
+		sr_fl_xfer_step_role = { N = $N$ ROLE = colony_strength CODE = 7 }
 	}
 }
 sr_fl_xfer_step_role = {
@@ -1710,7 +1711,7 @@ sr_fl_transfer_new = {
 	set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_xf_strength }
 	if = { limit = { local_var:sr_xf_all = 1 } set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_strength_full } }
 	set_local_variable = { name = sr_xf_marines value = sr_fl_$N$_xf_marines_moved }
-	set_local_variable = { name = sr_xf_colony value = sr_fl_$N$_xf_colony }
+	set_local_variable = { name = sr_xf_colony value = sr_fl_$N$_xf_colony_strength }
 	set_local_variable = { name = sr_xf_amt_war value = sr_fl_$N$_xf_war }
 	set_local_variable = { name = sr_xf_now_war value = sr_fl_$N$_war_value }
 	set_local_variable = { name = sr_xf_amt_rapid value = sr_fl_$N$_xf_rapid }
@@ -1798,17 +1799,12 @@ sr_fl_transfer_new = {
 	}
 	set_variable = { name = sr_fl_$M$_marines value = { value = sr_fl_$M$_marines_value add = local_var:sr_xf_marines } }
 	set_variable = { name = sr_fl_$N$_marines value = { value = sr_fl_$N$_marines_value subtract = local_var:sr_xf_marines min = 0 } }
-	# Colony ships (Stage 3): M takes N's stage when it carries none; any ship
-	# moved ends both fleets' errands and marks (sr_fl_cf_xf_marks).
+	# Colony ship strength (Stage 3; § 14): any amount into any fleet; any moved
+	# ends both fleets' errands and marks (sr_fl_cf_xf_marks).
 	if = {
 		limit = { local_var:sr_xf_colony > 0 }
-		if = {
-			limit = { NOT = { sr_fl_$M$_carries_colony = yes } }
-			set_variable = { name = sr_fl_$M$_colony value = 0 }
-			set_variable = { name = sr_fl_$M$_colony_stage value = sr_fl_$N$_colony_stage_value }
-		}
-		change_variable = { name = sr_fl_$M$_colony add = local_var:sr_xf_colony }
-		set_variable = { name = sr_fl_$N$_colony value = { value = sr_fl_$N$_colony_value subtract = local_var:sr_xf_colony min = 0 } }
+		set_variable = { name = sr_fl_$M$_colony_strength value = { value = sr_fl_$M$_colony_strength_value add = local_var:sr_xf_colony } }
+		set_variable = { name = sr_fl_$N$_colony_strength value = { value = sr_fl_$N$_colony_strength_value subtract = local_var:sr_xf_colony min = 0 } }
 		sr_fl_cf_xf_marks = { N = $N$ M = $M$ }
 	}
 	set_variable = { name = sr_fl_$N$_dv value = { value = sr_fl_$N$_dv_capacity multiply = local_var:sr_fl_dv_share } }
@@ -1828,7 +1824,7 @@ sr_fl_transfer_into = {
 	set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_xf_strength }
 	if = { limit = { local_var:sr_xf_all = 1 } set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_strength_full } }
 	set_local_variable = { name = sr_xf_marines value = sr_fl_$N$_xf_marines_moved }
-	set_local_variable = { name = sr_xf_colony value = sr_fl_$N$_xf_colony }
+	set_local_variable = { name = sr_xf_colony value = sr_fl_$N$_xf_colony_strength }
 	set_local_variable = { name = sr_xf_amt_war value = sr_fl_$N$_xf_war }
 	set_local_variable = { name = sr_xf_now_war value = sr_fl_$N$_war_value }
 	set_local_variable = { name = sr_xf_amt_rapid value = sr_fl_$N$_xf_rapid }
@@ -1927,17 +1923,12 @@ sr_fl_transfer_into = {
 	}
 	set_variable = { name = sr_fl_$M$_marines value = { value = sr_fl_$M$_marines_value add = local_var:sr_xf_marines } }
 	set_variable = { name = sr_fl_$N$_marines value = { value = sr_fl_$N$_marines_value subtract = local_var:sr_xf_marines min = 0 } }
-	# Colony ships (Stage 3): M takes N's stage when it carries none; any ship
-	# moved ends both fleets' errands and marks (sr_fl_cf_xf_marks).
+	# Colony ship strength (Stage 3; § 14): any amount into any fleet; any moved
+	# ends both fleets' errands and marks (sr_fl_cf_xf_marks).
 	if = {
 		limit = { local_var:sr_xf_colony > 0 }
-		if = {
-			limit = { NOT = { sr_fl_$M$_carries_colony = yes } }
-			set_variable = { name = sr_fl_$M$_colony value = 0 }
-			set_variable = { name = sr_fl_$M$_colony_stage value = sr_fl_$N$_colony_stage_value }
-		}
-		change_variable = { name = sr_fl_$M$_colony add = local_var:sr_xf_colony }
-		set_variable = { name = sr_fl_$N$_colony value = { value = sr_fl_$N$_colony_value subtract = local_var:sr_xf_colony min = 0 } }
+		set_variable = { name = sr_fl_$M$_colony_strength value = { value = sr_fl_$M$_colony_strength_value add = local_var:sr_xf_colony } }
+		set_variable = { name = sr_fl_$N$_colony_strength value = { value = sr_fl_$N$_colony_strength_value subtract = local_var:sr_xf_colony min = 0 } }
 		sr_fl_cf_xf_marks = { N = $N$ M = $M$ }
 	}
 	set_variable = { name = sr_fl_$M$_dv value = { value = sr_fl_$M$_dv_capacity multiply = local_var:sr_xf_m_dv_share } }
@@ -12288,7 +12279,7 @@ sr_fl_strip_military_at = {
 }
 
 # Slot N founds one world at its location (§ 3.4): a programme fleet's own world
-# first, else the first there it may found within its ships' stage, in table
+# first, else the first there it may found and can afford (§ 14), in table
 # order. The caller has checked sr_fl_<n>_can_found.
 sr_fl_cf_found_here_at = {
 	if = {
@@ -12330,339 +12321,339 @@ sr_fl_cf_found_here_at = {
 }
 sr_cf_found_any_earth = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 35 sr_cf_targetable_shackleton = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_fl_$N$_colony_site_value = 35 sr_cf_targetable_shackleton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_shackleton }
 		sr_fl_cf_found_site = { N = $N$ KEY = shackleton INDEX = 35 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 36 sr_cf_targetable_peary = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_fl_$N$_colony_site_value = 36 sr_cf_targetable_peary = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_peary }
 		sr_fl_cf_found_site = { N = $N$ KEY = peary INDEX = 36 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 37 sr_cf_targetable_tranquility = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_fl_$N$_colony_site_value = 37 sr_cf_targetable_tranquility = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_tranquility }
 		sr_fl_cf_found_site = { N = $N$ KEY = tranquility INDEX = 37 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 38 sr_cf_targetable_marius_hills = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_fl_$N$_colony_site_value = 38 sr_cf_targetable_marius_hills = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_marius_hills }
 		sr_fl_cf_found_site = { N = $N$ KEY = marius_hills INDEX = 38 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 39 sr_cf_targetable_daedalus = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_fl_$N$_colony_site_value = 39 sr_cf_targetable_daedalus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_daedalus }
 		sr_fl_cf_found_site = { N = $N$ KEY = daedalus INDEX = 39 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 40 sr_cf_targetable_imbrium = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_fl_$N$_colony_site_value = 40 sr_cf_targetable_imbrium = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_imbrium }
 		sr_fl_cf_found_site = { N = $N$ KEY = imbrium INDEX = 40 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_shackleton = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_cf_targetable_shackleton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_shackleton }
 		sr_fl_cf_found_site = { N = $N$ KEY = shackleton INDEX = 35 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_peary = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_cf_targetable_peary = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_peary }
 		sr_fl_cf_found_site = { N = $N$ KEY = peary INDEX = 36 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_tranquility = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_cf_targetable_tranquility = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_tranquility }
 		sr_fl_cf_found_site = { N = $N$ KEY = tranquility INDEX = 37 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_marius_hills = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_cf_targetable_marius_hills = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_marius_hills }
 		sr_fl_cf_found_site = { N = $N$ KEY = marius_hills INDEX = 38 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_daedalus = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_cf_targetable_daedalus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_daedalus }
 		sr_fl_cf_found_site = { N = $N$ KEY = daedalus INDEX = 39 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_imbrium = yes sr_fl_$N$_colony_stage_value >= 0 }
+		limit = { sr_cf_targetable_imbrium = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_imbrium }
 		sr_fl_cf_found_site = { N = $N$ KEY = imbrium INDEX = 40 }
 	}
 }
 sr_cf_found_any_inner = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 17 sr_cf_targetable_venus = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_fl_$N$_colony_site_value = 17 sr_cf_targetable_venus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_venus }
 		sr_fl_cf_found_site = { N = $N$ KEY = venus INDEX = 17 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 18 sr_cf_targetable_mercury = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_fl_$N$_colony_site_value = 18 sr_cf_targetable_mercury = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mercury }
 		sr_fl_cf_found_site = { N = $N$ KEY = mercury INDEX = 18 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_venus = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_cf_targetable_venus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_venus }
 		sr_fl_cf_found_site = { N = $N$ KEY = venus INDEX = 17 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_mercury = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_cf_targetable_mercury = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mercury }
 		sr_fl_cf_found_site = { N = $N$ KEY = mercury INDEX = 18 }
 	}
 }
 sr_cf_found_any_mars = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 1 sr_cf_targetable_valles_marineris = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 1 sr_cf_targetable_valles_marineris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_valles_marineris }
 		sr_fl_cf_found_site = { N = $N$ KEY = valles_marineris INDEX = 1 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 2 sr_cf_targetable_olympus_mons = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 2 sr_cf_targetable_olympus_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_olympus_mons }
 		sr_fl_cf_found_site = { N = $N$ KEY = olympus_mons INDEX = 2 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 3 sr_cf_targetable_hellas_planitia = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 3 sr_cf_targetable_hellas_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hellas_planitia }
 		sr_fl_cf_found_site = { N = $N$ KEY = hellas_planitia INDEX = 3 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 4 sr_cf_targetable_utopia_planitia = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 4 sr_cf_targetable_utopia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_utopia_planitia }
 		sr_fl_cf_found_site = { N = $N$ KEY = utopia_planitia INDEX = 4 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 5 sr_cf_targetable_arcadia_planitia = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 5 sr_cf_targetable_arcadia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_arcadia_planitia }
 		sr_fl_cf_found_site = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_valles_marineris = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_valles_marineris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_valles_marineris }
 		sr_fl_cf_found_site = { N = $N$ KEY = valles_marineris INDEX = 1 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_olympus_mons = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_olympus_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_olympus_mons }
 		sr_fl_cf_found_site = { N = $N$ KEY = olympus_mons INDEX = 2 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_hellas_planitia = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_hellas_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hellas_planitia }
 		sr_fl_cf_found_site = { N = $N$ KEY = hellas_planitia INDEX = 3 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_utopia_planitia = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_utopia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_utopia_planitia }
 		sr_fl_cf_found_site = { N = $N$ KEY = utopia_planitia INDEX = 4 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_arcadia_planitia = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_arcadia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_arcadia_planitia }
 		sr_fl_cf_found_site = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
 	}
 }
 sr_cf_found_any_asteroids = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 6 sr_cf_targetable_ceres = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 6 sr_cf_targetable_ceres = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ceres }
 		sr_fl_cf_found_site = { N = $N$ KEY = ceres INDEX = 6 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 7 sr_cf_targetable_vesta = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 7 sr_cf_targetable_vesta = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_vesta }
 		sr_fl_cf_found_site = { N = $N$ KEY = vesta INDEX = 7 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 8 sr_cf_targetable_psyche = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 8 sr_cf_targetable_psyche = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_psyche }
 		sr_fl_cf_found_site = { N = $N$ KEY = psyche INDEX = 8 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 9 sr_cf_targetable_pallas = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 9 sr_cf_targetable_pallas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pallas }
 		sr_fl_cf_found_site = { N = $N$ KEY = pallas INDEX = 9 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 10 sr_cf_targetable_hygiea = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_fl_$N$_colony_site_value = 10 sr_cf_targetable_hygiea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hygiea }
 		sr_fl_cf_found_site = { N = $N$ KEY = hygiea INDEX = 10 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_ceres = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_ceres = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ceres }
 		sr_fl_cf_found_site = { N = $N$ KEY = ceres INDEX = 6 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_vesta = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_vesta = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_vesta }
 		sr_fl_cf_found_site = { N = $N$ KEY = vesta INDEX = 7 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_psyche = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_psyche = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_psyche }
 		sr_fl_cf_found_site = { N = $N$ KEY = psyche INDEX = 8 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_pallas = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_pallas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pallas }
 		sr_fl_cf_found_site = { N = $N$ KEY = pallas INDEX = 9 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_hygiea = yes sr_fl_$N$_colony_stage_value >= 1 }
+		limit = { sr_cf_targetable_hygiea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hygiea }
 		sr_fl_cf_found_site = { N = $N$ KEY = hygiea INDEX = 10 }
 	}
 }
 sr_cf_found_any_jupiter = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 11 sr_cf_targetable_io = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_fl_$N$_colony_site_value = 11 sr_cf_targetable_io = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_io }
 		sr_fl_cf_found_site = { N = $N$ KEY = io INDEX = 11 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 12 sr_cf_targetable_europa = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_fl_$N$_colony_site_value = 12 sr_cf_targetable_europa = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_europa }
 		sr_fl_cf_found_site = { N = $N$ KEY = europa INDEX = 12 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 13 sr_cf_targetable_ganymede = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_fl_$N$_colony_site_value = 13 sr_cf_targetable_ganymede = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ganymede }
 		sr_fl_cf_found_site = { N = $N$ KEY = ganymede INDEX = 13 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 14 sr_cf_targetable_callisto = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_fl_$N$_colony_site_value = 14 sr_cf_targetable_callisto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_callisto }
 		sr_fl_cf_found_site = { N = $N$ KEY = callisto INDEX = 14 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 15 sr_cf_targetable_himalia = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_fl_$N$_colony_site_value = 15 sr_cf_targetable_himalia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_himalia }
 		sr_fl_cf_found_site = { N = $N$ KEY = himalia INDEX = 15 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 16 sr_cf_targetable_amalthea = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_fl_$N$_colony_site_value = 16 sr_cf_targetable_amalthea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_amalthea }
 		sr_fl_cf_found_site = { N = $N$ KEY = amalthea INDEX = 16 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_io = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_cf_targetable_io = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_io }
 		sr_fl_cf_found_site = { N = $N$ KEY = io INDEX = 11 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_europa = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_cf_targetable_europa = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_europa }
 		sr_fl_cf_found_site = { N = $N$ KEY = europa INDEX = 12 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_ganymede = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_cf_targetable_ganymede = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ganymede }
 		sr_fl_cf_found_site = { N = $N$ KEY = ganymede INDEX = 13 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_callisto = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_cf_targetable_callisto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_callisto }
 		sr_fl_cf_found_site = { N = $N$ KEY = callisto INDEX = 14 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_himalia = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_cf_targetable_himalia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_himalia }
 		sr_fl_cf_found_site = { N = $N$ KEY = himalia INDEX = 15 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_amalthea = yes sr_fl_$N$_colony_stage_value >= 2 }
+		limit = { sr_cf_targetable_amalthea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_amalthea }
 		sr_fl_cf_found_site = { N = $N$ KEY = amalthea INDEX = 16 }
 	}
 }
 sr_cf_found_any_saturn = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 19 sr_cf_targetable_titan = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_fl_$N$_colony_site_value = 19 sr_cf_targetable_titan = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titan }
 		sr_fl_cf_found_site = { N = $N$ KEY = titan INDEX = 19 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 20 sr_cf_targetable_enceladus = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_fl_$N$_colony_site_value = 20 sr_cf_targetable_enceladus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_enceladus }
 		sr_fl_cf_found_site = { N = $N$ KEY = enceladus INDEX = 20 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 21 sr_cf_targetable_rhea = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_fl_$N$_colony_site_value = 21 sr_cf_targetable_rhea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rhea }
 		sr_fl_cf_found_site = { N = $N$ KEY = rhea INDEX = 21 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 22 sr_cf_targetable_mimas = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_fl_$N$_colony_site_value = 22 sr_cf_targetable_mimas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mimas }
 		sr_fl_cf_found_site = { N = $N$ KEY = mimas INDEX = 22 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 23 sr_cf_targetable_iapetus = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_fl_$N$_colony_site_value = 23 sr_cf_targetable_iapetus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_iapetus }
 		sr_fl_cf_found_site = { N = $N$ KEY = iapetus INDEX = 23 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_titan = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_cf_targetable_titan = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titan }
 		sr_fl_cf_found_site = { N = $N$ KEY = titan INDEX = 19 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_enceladus = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_cf_targetable_enceladus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_enceladus }
 		sr_fl_cf_found_site = { N = $N$ KEY = enceladus INDEX = 20 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_rhea = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_cf_targetable_rhea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rhea }
 		sr_fl_cf_found_site = { N = $N$ KEY = rhea INDEX = 21 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_mimas = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_cf_targetable_mimas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mimas }
 		sr_fl_cf_found_site = { N = $N$ KEY = mimas INDEX = 22 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_iapetus = yes sr_fl_$N$_colony_stage_value >= 3 }
+		limit = { sr_cf_targetable_iapetus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_iapetus }
 		sr_fl_cf_found_site = { N = $N$ KEY = iapetus INDEX = 23 }
 	}
 }
 sr_cf_found_any_uranus = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 24 sr_cf_targetable_titania = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_fl_$N$_colony_site_value = 24 sr_cf_targetable_titania = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titania }
 		sr_fl_cf_found_site = { N = $N$ KEY = titania INDEX = 24 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 25 sr_cf_targetable_oberon = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_fl_$N$_colony_site_value = 25 sr_cf_targetable_oberon = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_oberon }
 		sr_fl_cf_found_site = { N = $N$ KEY = oberon INDEX = 25 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 26 sr_cf_targetable_miranda = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_fl_$N$_colony_site_value = 26 sr_cf_targetable_miranda = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_miranda }
 		sr_fl_cf_found_site = { N = $N$ KEY = miranda INDEX = 26 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 27 sr_cf_targetable_ariel = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_fl_$N$_colony_site_value = 27 sr_cf_targetable_ariel = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ariel }
 		sr_fl_cf_found_site = { N = $N$ KEY = ariel INDEX = 27 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_titania = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_cf_targetable_titania = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titania }
 		sr_fl_cf_found_site = { N = $N$ KEY = titania INDEX = 24 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_oberon = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_cf_targetable_oberon = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_oberon }
 		sr_fl_cf_found_site = { N = $N$ KEY = oberon INDEX = 25 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_miranda = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_cf_targetable_miranda = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_miranda }
 		sr_fl_cf_found_site = { N = $N$ KEY = miranda INDEX = 26 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_ariel = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_cf_targetable_ariel = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ariel }
 		sr_fl_cf_found_site = { N = $N$ KEY = ariel INDEX = 27 }
 	}
 }
 sr_cf_found_any_neptune = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 28 sr_cf_targetable_triton = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_fl_$N$_colony_site_value = 28 sr_cf_targetable_triton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_triton }
 		sr_fl_cf_found_site = { N = $N$ KEY = triton INDEX = 28 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 29 sr_cf_targetable_proteus = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_fl_$N$_colony_site_value = 29 sr_cf_targetable_proteus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_proteus }
 		sr_fl_cf_found_site = { N = $N$ KEY = proteus INDEX = 29 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_triton = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_cf_targetable_triton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_triton }
 		sr_fl_cf_found_site = { N = $N$ KEY = triton INDEX = 28 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_proteus = yes sr_fl_$N$_colony_stage_value >= 4 }
+		limit = { sr_cf_targetable_proteus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_proteus }
 		sr_fl_cf_found_site = { N = $N$ KEY = proteus INDEX = 29 }
 	}
 }
 sr_cf_found_any_kuiper = {
 	if = {
-		limit = { sr_fl_$N$_colony_site_value = 30 sr_cf_targetable_pluto = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_fl_$N$_colony_site_value = 30 sr_cf_targetable_pluto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pluto }
 		sr_fl_cf_found_site = { N = $N$ KEY = pluto INDEX = 30 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 31 sr_cf_targetable_eris = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_fl_$N$_colony_site_value = 31 sr_cf_targetable_eris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_eris }
 		sr_fl_cf_found_site = { N = $N$ KEY = eris INDEX = 31 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 32 sr_cf_targetable_makemake = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_fl_$N$_colony_site_value = 32 sr_cf_targetable_makemake = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_makemake }
 		sr_fl_cf_found_site = { N = $N$ KEY = makemake INDEX = 32 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 33 sr_cf_targetable_haumea = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_fl_$N$_colony_site_value = 33 sr_cf_targetable_haumea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_haumea }
 		sr_fl_cf_found_site = { N = $N$ KEY = haumea INDEX = 33 }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_colony_site_value = 34 sr_cf_targetable_sedna = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_fl_$N$_colony_site_value = 34 sr_cf_targetable_sedna = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_sedna }
 		sr_fl_cf_found_site = { N = $N$ KEY = sedna INDEX = 34 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_pluto = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_cf_targetable_pluto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pluto }
 		sr_fl_cf_found_site = { N = $N$ KEY = pluto INDEX = 30 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_eris = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_cf_targetable_eris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_eris }
 		sr_fl_cf_found_site = { N = $N$ KEY = eris INDEX = 31 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_makemake = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_cf_targetable_makemake = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_makemake }
 		sr_fl_cf_found_site = { N = $N$ KEY = makemake INDEX = 32 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_haumea = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_cf_targetable_haumea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_haumea }
 		sr_fl_cf_found_site = { N = $N$ KEY = haumea INDEX = 33 }
 	}
 	else_if = {
-		limit = { sr_cf_targetable_sedna = yes sr_fl_$N$_colony_stage_value >= 5 }
+		limit = { sr_cf_targetable_sedna = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_sedna }
 		sr_fl_cf_found_site = { N = $N$ KEY = sedna INDEX = 34 }
 	}
 }
@@ -12673,163 +12664,163 @@ sr_cf_found_any_kuiper = {
 sr_fl_found_pick_at = {
 	if = {
 		limit = { scope:pick = 1 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = valles_marineris INDEX = 1 STAGE = 1 CODE = 3 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = valles_marineris INDEX = 1 CODE = 3 }
 	}
 	else_if = {
 		limit = { scope:pick = 2 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = olympus_mons INDEX = 2 STAGE = 1 CODE = 3 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = olympus_mons INDEX = 2 CODE = 3 }
 	}
 	else_if = {
 		limit = { scope:pick = 3 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = hellas_planitia INDEX = 3 STAGE = 1 CODE = 3 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = hellas_planitia INDEX = 3 CODE = 3 }
 	}
 	else_if = {
 		limit = { scope:pick = 4 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = utopia_planitia INDEX = 4 STAGE = 1 CODE = 3 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = utopia_planitia INDEX = 4 CODE = 3 }
 	}
 	else_if = {
 		limit = { scope:pick = 5 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = arcadia_planitia INDEX = 5 STAGE = 1 CODE = 3 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = arcadia_planitia INDEX = 5 CODE = 3 }
 	}
 	else_if = {
 		limit = { scope:pick = 6 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = ceres INDEX = 6 STAGE = 1 CODE = 4 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = ceres INDEX = 6 CODE = 4 }
 	}
 	else_if = {
 		limit = { scope:pick = 7 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = vesta INDEX = 7 STAGE = 1 CODE = 4 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = vesta INDEX = 7 CODE = 4 }
 	}
 	else_if = {
 		limit = { scope:pick = 8 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = psyche INDEX = 8 STAGE = 1 CODE = 4 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = psyche INDEX = 8 CODE = 4 }
 	}
 	else_if = {
 		limit = { scope:pick = 9 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = pallas INDEX = 9 STAGE = 1 CODE = 4 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = pallas INDEX = 9 CODE = 4 }
 	}
 	else_if = {
 		limit = { scope:pick = 10 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = hygiea INDEX = 10 STAGE = 1 CODE = 4 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = hygiea INDEX = 10 CODE = 4 }
 	}
 	else_if = {
 		limit = { scope:pick = 11 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = io INDEX = 11 STAGE = 2 CODE = 5 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = io INDEX = 11 CODE = 5 }
 	}
 	else_if = {
 		limit = { scope:pick = 12 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = europa INDEX = 12 STAGE = 2 CODE = 5 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = europa INDEX = 12 CODE = 5 }
 	}
 	else_if = {
 		limit = { scope:pick = 13 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = ganymede INDEX = 13 STAGE = 2 CODE = 5 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = ganymede INDEX = 13 CODE = 5 }
 	}
 	else_if = {
 		limit = { scope:pick = 14 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = callisto INDEX = 14 STAGE = 2 CODE = 5 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = callisto INDEX = 14 CODE = 5 }
 	}
 	else_if = {
 		limit = { scope:pick = 15 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = himalia INDEX = 15 STAGE = 2 CODE = 5 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = himalia INDEX = 15 CODE = 5 }
 	}
 	else_if = {
 		limit = { scope:pick = 16 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = amalthea INDEX = 16 STAGE = 2 CODE = 5 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = amalthea INDEX = 16 CODE = 5 }
 	}
 	else_if = {
 		limit = { scope:pick = 17 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = venus INDEX = 17 STAGE = 2 CODE = 2 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = venus INDEX = 17 CODE = 2 }
 	}
 	else_if = {
 		limit = { scope:pick = 18 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = mercury INDEX = 18 STAGE = 3 CODE = 2 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = mercury INDEX = 18 CODE = 2 }
 	}
 	else_if = {
 		limit = { scope:pick = 19 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = titan INDEX = 19 STAGE = 3 CODE = 6 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = titan INDEX = 19 CODE = 6 }
 	}
 	else_if = {
 		limit = { scope:pick = 20 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = enceladus INDEX = 20 STAGE = 3 CODE = 6 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = enceladus INDEX = 20 CODE = 6 }
 	}
 	else_if = {
 		limit = { scope:pick = 21 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = rhea INDEX = 21 STAGE = 3 CODE = 6 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = rhea INDEX = 21 CODE = 6 }
 	}
 	else_if = {
 		limit = { scope:pick = 22 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = mimas INDEX = 22 STAGE = 3 CODE = 6 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = mimas INDEX = 22 CODE = 6 }
 	}
 	else_if = {
 		limit = { scope:pick = 23 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = iapetus INDEX = 23 STAGE = 3 CODE = 6 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = iapetus INDEX = 23 CODE = 6 }
 	}
 	else_if = {
 		limit = { scope:pick = 24 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = titania INDEX = 24 STAGE = 4 CODE = 7 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = titania INDEX = 24 CODE = 7 }
 	}
 	else_if = {
 		limit = { scope:pick = 25 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = oberon INDEX = 25 STAGE = 4 CODE = 7 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = oberon INDEX = 25 CODE = 7 }
 	}
 	else_if = {
 		limit = { scope:pick = 26 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = miranda INDEX = 26 STAGE = 4 CODE = 7 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = miranda INDEX = 26 CODE = 7 }
 	}
 	else_if = {
 		limit = { scope:pick = 27 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = ariel INDEX = 27 STAGE = 4 CODE = 7 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = ariel INDEX = 27 CODE = 7 }
 	}
 	else_if = {
 		limit = { scope:pick = 28 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = triton INDEX = 28 STAGE = 4 CODE = 8 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = triton INDEX = 28 CODE = 8 }
 	}
 	else_if = {
 		limit = { scope:pick = 29 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = proteus INDEX = 29 STAGE = 4 CODE = 8 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = proteus INDEX = 29 CODE = 8 }
 	}
 	else_if = {
 		limit = { scope:pick = 30 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = pluto INDEX = 30 STAGE = 5 CODE = 9 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = pluto INDEX = 30 CODE = 9 }
 	}
 	else_if = {
 		limit = { scope:pick = 31 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = eris INDEX = 31 STAGE = 5 CODE = 9 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = eris INDEX = 31 CODE = 9 }
 	}
 	else_if = {
 		limit = { scope:pick = 32 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = makemake INDEX = 32 STAGE = 5 CODE = 9 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = makemake INDEX = 32 CODE = 9 }
 	}
 	else_if = {
 		limit = { scope:pick = 33 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = haumea INDEX = 33 STAGE = 5 CODE = 9 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = haumea INDEX = 33 CODE = 9 }
 	}
 	else_if = {
 		limit = { scope:pick = 34 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = sedna INDEX = 34 STAGE = 5 CODE = 9 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = sedna INDEX = 34 CODE = 9 }
 	}
 	else_if = {
 		limit = { scope:pick = 35 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = shackleton INDEX = 35 STAGE = 0 CODE = 1 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = shackleton INDEX = 35 CODE = 1 }
 	}
 	else_if = {
 		limit = { scope:pick = 36 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = peary INDEX = 36 STAGE = 0 CODE = 1 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = peary INDEX = 36 CODE = 1 }
 	}
 	else_if = {
 		limit = { scope:pick = 37 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = tranquility INDEX = 37 STAGE = 0 CODE = 1 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = tranquility INDEX = 37 CODE = 1 }
 	}
 	else_if = {
 		limit = { scope:pick = 38 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = marius_hills INDEX = 38 STAGE = 0 CODE = 1 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = marius_hills INDEX = 38 CODE = 1 }
 	}
 	else_if = {
 		limit = { scope:pick = 39 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = daedalus INDEX = 39 STAGE = 0 CODE = 1 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = daedalus INDEX = 39 CODE = 1 }
 	}
 	else_if = {
 		limit = { scope:pick = 40 }
-		sr_fl_cf_found_by_hand = { N = $N$ KEY = imbrium INDEX = 40 STAGE = 0 CODE = 1 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = imbrium INDEX = 40 CODE = 1 }
 	}
 }
 
@@ -12873,133 +12864,51 @@ sr_fl_cf_launch_by_local = {
 		sr_fl_cf_launch = { N = 9 LOC = $LOC$ CODE = $CODE$ }
 	}
 }
-# A colony fleet of ours waiting at Earth with no site (§ 5, the owner's C-9:
-# reuse at Earth; for a player as for the AI since the review of the colony
-# ships PR) that the launch to LOC can send instead of a new ship: of ships of
-# the new world's stage or higher (local_var:sr_cf_new_stage), one ship alone
-# (an AI's stack too), and its own propellant covering the leg. The lowest such
-# slot in local_var:sr_fl_n, 0 none. The same test as sr_cf_slot_for_<loc>_<stage>.
-sr_fl_cf_find_reuse = {
+# By Hand (§ 14): our lowest store (sr_fl_<n>_cf_store: colony ships alone at
+# Earth with no site) in local_var:sr_fl_n, 0 none. The month's load goes into it.
+sr_fl_cf_find_store = {
 	set_local_variable = { name = sr_fl_n value = 0 }
 	if = {
-		limit = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = $CODE$ } } }
+		limit = { sr_fl_1_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 1 }
 	}
 	else_if = {
-		limit = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = $CODE$ } } }
+		limit = { sr_fl_2_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 2 }
 	}
 	else_if = {
-		limit = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = $CODE$ } } }
+		limit = { sr_fl_3_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 3 }
 	}
 	else_if = {
-		limit = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = $CODE$ } } }
+		limit = { sr_fl_4_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 4 }
 	}
 	else_if = {
-		limit = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = $CODE$ } } }
+		limit = { sr_fl_5_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 5 }
 	}
 	else_if = {
-		limit = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = $CODE$ } } }
+		limit = { sr_fl_6_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 6 }
 	}
 	else_if = {
-		limit = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = $CODE$ } } }
+		limit = { sr_fl_7_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 7 }
 	}
 	else_if = {
-		limit = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = $CODE$ } } }
+		limit = { sr_fl_8_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 8 }
 	}
 	else_if = {
-		limit = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = $CODE$ } } }
+		limit = { sr_fl_9_cf_store = yes }
 		set_local_variable = { name = sr_fl_n value = 9 }
-	}
-}
-# By hand (Stage 3, § 3.1): the lowest colony fleet of the next ship's stage
-# waiting at Earth (sr_fl_<n>_cf_hand_stack) in local_var:sr_fl_n, 0 none.
-sr_fl_cf_find_hand_stack = {
-	set_local_variable = { name = sr_fl_n value = 0 }
-	if = {
-		limit = { sr_fl_1_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 1 }
-	}
-	else_if = {
-		limit = { sr_fl_2_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 2 }
-	}
-	else_if = {
-		limit = { sr_fl_3_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 3 }
-	}
-	else_if = {
-		limit = { sr_fl_4_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 4 }
-	}
-	else_if = {
-		limit = { sr_fl_5_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 5 }
-	}
-	else_if = {
-		limit = { sr_fl_6_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 6 }
-	}
-	else_if = {
-		limit = { sr_fl_7_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 7 }
-	}
-	else_if = {
-		limit = { sr_fl_8_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 8 }
-	}
-	else_if = {
-		limit = { sr_fl_9_cf_hand_stack = yes }
-		set_local_variable = { name = sr_fl_n value = 9 }
-	}
-}
-sr_fl_cf_reuse_by_local = {
-	if = {
-		limit = { local_var:sr_fl_n = 1 }
-		sr_fl_cf_reuse = { N = 1 LOC = $LOC$ CODE = $CODE$ }
-	}
-	else_if = {
-		limit = { local_var:sr_fl_n = 2 }
-		sr_fl_cf_reuse = { N = 2 LOC = $LOC$ CODE = $CODE$ }
-	}
-	else_if = {
-		limit = { local_var:sr_fl_n = 3 }
-		sr_fl_cf_reuse = { N = 3 LOC = $LOC$ CODE = $CODE$ }
-	}
-	else_if = {
-		limit = { local_var:sr_fl_n = 4 }
-		sr_fl_cf_reuse = { N = 4 LOC = $LOC$ CODE = $CODE$ }
-	}
-	else_if = {
-		limit = { local_var:sr_fl_n = 5 }
-		sr_fl_cf_reuse = { N = 5 LOC = $LOC$ CODE = $CODE$ }
-	}
-	else_if = {
-		limit = { local_var:sr_fl_n = 6 }
-		sr_fl_cf_reuse = { N = 6 LOC = $LOC$ CODE = $CODE$ }
-	}
-	else_if = {
-		limit = { local_var:sr_fl_n = 7 }
-		sr_fl_cf_reuse = { N = 7 LOC = $LOC$ CODE = $CODE$ }
-	}
-	else_if = {
-		limit = { local_var:sr_fl_n = 8 }
-		sr_fl_cf_reuse = { N = 8 LOC = $LOC$ CODE = $CODE$ }
-	}
-	else_if = {
-		limit = { local_var:sr_fl_n = 9 }
-		sr_fl_cf_reuse = { N = 9 LOC = $LOC$ CODE = $CODE$ }
 	}
 }
 
 # The AI frees a fleet slot for its colony ships (§ 5, C-10: colony fleets share
-# the nine): with none free, the colonization bar past a stage-1 goal and a
+# the nine): with none free, its funds past a stage-1 goal (sr_cf_funds: the bar
+# and its stores, § 14) and a
 # world beyond the Moon that the programme would launch for now but for the
 # slot (sr_cf_any_wants_slot, Stage 2: no merge while nothing could launch),
 # its weakest military fleet idle at Earth (stationed, not refitting) goes into
@@ -13009,7 +12918,7 @@ sr_fl_ai_free_slot = {
 		limit = {
 			NOT = { sr_fl_has_free_slot = yes }
 			sr_solar_colonization_running = yes
-			sr_progress_solar_colonization_value >= sr_colonization_goal_stage_1
+			sr_cf_funds >= sr_colonization_goal_stage_1
 			sr_cf_any_wants_slot = yes
 		}
 		set_local_variable = { name = sr_fl_n value = 0 }
@@ -13363,6 +13272,6 @@ sr_fl_ai_merge_all = {
 	set_variable = { name = sr_det_amt_carrier value = sr_fl_$N$_carrier_value }
 	set_variable = { name = sr_det_amt_tender value = sr_fl_$N$_tender_value }
 	set_variable = { name = sr_det_amt_marines value = sr_fl_$N$_marines_value }
-	set_variable = { name = sr_det_amt_colony value = 0 }
+	set_variable = { name = sr_det_amt_colony_strength value = 0 }
 	sr_fl_transfer_into = { N = $N$ M = $M$ }
 }

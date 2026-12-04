@@ -515,11 +515,15 @@ sr_fl_1_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_1_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_1_colony_value >= 2 } }
+		trigger = { sr_fl_1_cf_store = yes has_variable = sr_cf_by_hand }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_1_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_1_cf_idle_at_earth = yes }
+		trigger = { sr_fl_1_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
@@ -1136,11 +1140,15 @@ sr_fl_2_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_2_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_2_colony_value >= 2 } }
+		trigger = { sr_fl_2_cf_store = yes has_variable = sr_cf_by_hand NOT = { OR = { sr_fl_1_cf_store = yes } } }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_2_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_2_cf_idle_at_earth = yes }
+		trigger = { sr_fl_2_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
@@ -1757,11 +1765,15 @@ sr_fl_3_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_3_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_3_colony_value >= 2 } }
+		trigger = { sr_fl_3_cf_store = yes has_variable = sr_cf_by_hand NOT = { OR = { sr_fl_1_cf_store = yes sr_fl_2_cf_store = yes } } }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_3_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_3_cf_idle_at_earth = yes }
+		trigger = { sr_fl_3_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
@@ -2378,11 +2390,15 @@ sr_fl_4_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_4_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_4_colony_value >= 2 } }
+		trigger = { sr_fl_4_cf_store = yes has_variable = sr_cf_by_hand NOT = { OR = { sr_fl_1_cf_store = yes sr_fl_2_cf_store = yes sr_fl_3_cf_store = yes } } }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_4_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_4_cf_idle_at_earth = yes }
+		trigger = { sr_fl_4_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
@@ -2999,11 +3015,15 @@ sr_fl_5_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_5_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_5_colony_value >= 2 } }
+		trigger = { sr_fl_5_cf_store = yes has_variable = sr_cf_by_hand NOT = { OR = { sr_fl_1_cf_store = yes sr_fl_2_cf_store = yes sr_fl_3_cf_store = yes sr_fl_4_cf_store = yes } } }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_5_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_5_cf_idle_at_earth = yes }
+		trigger = { sr_fl_5_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
@@ -3620,11 +3640,15 @@ sr_fl_6_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_6_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_6_colony_value >= 2 } }
+		trigger = { sr_fl_6_cf_store = yes has_variable = sr_cf_by_hand NOT = { OR = { sr_fl_1_cf_store = yes sr_fl_2_cf_store = yes sr_fl_3_cf_store = yes sr_fl_4_cf_store = yes sr_fl_5_cf_store = yes } } }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_6_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_6_cf_idle_at_earth = yes }
+		trigger = { sr_fl_6_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
@@ -4241,11 +4265,15 @@ sr_fl_7_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_7_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_7_colony_value >= 2 } }
+		trigger = { sr_fl_7_cf_store = yes has_variable = sr_cf_by_hand NOT = { OR = { sr_fl_1_cf_store = yes sr_fl_2_cf_store = yes sr_fl_3_cf_store = yes sr_fl_4_cf_store = yes sr_fl_5_cf_store = yes sr_fl_6_cf_store = yes } } }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_7_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_7_cf_idle_at_earth = yes }
+		trigger = { sr_fl_7_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
@@ -4862,11 +4890,15 @@ sr_fl_8_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_8_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_8_colony_value >= 2 } }
+		trigger = { sr_fl_8_cf_store = yes has_variable = sr_cf_by_hand NOT = { OR = { sr_fl_1_cf_store = yes sr_fl_2_cf_store = yes sr_fl_3_cf_store = yes sr_fl_4_cf_store = yes sr_fl_5_cf_store = yes sr_fl_6_cf_store = yes sr_fl_7_cf_store = yes } } }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_8_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_8_cf_idle_at_earth = yes }
+		trigger = { sr_fl_8_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
@@ -5483,11 +5515,15 @@ sr_fl_9_cf_when = {
 		localization_key = je_space_race_widget_cf_fleet_enemy
 	}
 	text = {
-		trigger = { sr_fl_9_cf_idle_at_earth = yes OR = { has_variable = sr_cf_by_hand sr_fl_9_colony_value >= 2 } }
+		trigger = { sr_fl_9_cf_store = yes has_variable = sr_cf_by_hand NOT = { OR = { sr_fl_1_cf_store = yes sr_fl_2_cf_store = yes sr_fl_3_cf_store = yes sr_fl_4_cf_store = yes sr_fl_5_cf_store = yes sr_fl_6_cf_store = yes sr_fl_7_cf_store = yes sr_fl_8_cf_store = yes } } }
+		localization_key = je_space_race_widget_cf_fleet_loading
+	}
+	text = {
+		trigger = { sr_fl_9_cf_store = yes has_variable = sr_cf_by_hand }
 		localization_key = je_space_race_widget_cf_fleet_waiting
 	}
 	text = {
-		trigger = { sr_fl_9_cf_idle_at_earth = yes }
+		trigger = { sr_fl_9_cf_store = yes }
 		localization_key = je_space_race_widget_cf_fleet_at_earth
 	}
 	text = {
