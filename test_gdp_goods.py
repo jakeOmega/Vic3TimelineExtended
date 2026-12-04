@@ -146,8 +146,14 @@ class NamesTest(unittest.TestCase):
 
 	def test_every_script_value_read_exists(self):
 		values = read(VALUES)
-		for name in set(re.findall(r"ScriptValue\('(te_gdpg_\w+)'\)", self.section + read(EFFECTS))):
+		section_loc = "\n".join(
+			line for path in LOC_DIR.glob("*.yml") for line in read(path).splitlines() if "te_nation_gdpg_" in line
+		)
+		names = set(re.findall(r"ScriptValue\('(te_gdpg_\w+)'\)", self.section + read(EFFECTS) + section_loc))
+		self.assertIn("te_gdpg_gdp_w_disp", names)
+		for name in names:
 			self.assertRegex(values, rf"(?m)^{name} = ", name)
+
 
 	def test_every_loc_key_the_section_names_exists(self):
 		keys = loc_keys()
@@ -157,6 +163,35 @@ class NamesTest(unittest.TestCase):
 		named |= {"te_nation_how_gdp", "te_nation_how_sub_gdp"}
 		self.assertTrue(named)
 		self.assertEqual(sorted(named - keys), [])
+
+
+class GrossOutputTest(unittest.TestCase):
+	"""The goods' total is gross output, about three times a week of GDP late in a game (the owner asked why,
+	2026-12-04): the section says so and shows a week of the engine's GDP beside it, read at the same count."""
+
+	def test_the_count_keeps_a_week_of_gdp_and_the_clear_drops_it(self):
+		script = strip_comments(read(EFFECTS))
+		self.assertRegex(
+			block(script, "te_gdpg_refresh"),
+			r"(?s)name = te_gdpg_gdp_w\s*value = \{\s*value = gdp\s*divide = 52\s*\}",
+		)
+		self.assertIn("remove_variable = te_gdpg_gdp_w", block(script, "te_gdpg_clear"))
+
+	def test_the_gdp_line_follows_the_total(self):
+		section = block(strip_comments(read(GUI)), "type te_nation_section_gdp")
+		total, gdp = section.index('"te_nation_gdpg_total_row"'), section.index('"te_nation_gdpg_gdp_row"')
+		self.assertLess(total, gdp)
+		self.assertLess(gdp, section.index("datamodel = \"[Country.MakeScope.GetList('te_gdpg_top')]\""))
+		self.assertIn('tooltip = "te_nation_gdpg_gdp_row_tt"', section)
+
+	def test_the_total_is_named_gross_output_and_its_hover_says_why_it_exceeds_gdp(self):
+		lines = {
+			key: text for path in LOC_DIR.glob("*.yml")
+			for key, text in re.findall(r'(?m)^\s+(te_nation_gdpg_\w+):\d*\s+"(.*)"\s*$', read(path))
+		}
+		self.assertTrue(lines["te_nation_gdpg_total_row"].startswith("Gross Output:"))
+		self.assertIn("te_gdpg_gross_ratio_disp", lines["te_nation_gdpg_total_row_tt"])
+		self.assertIn("inputs", lines["te_nation_gdpg_total_row_tt"])
 
 
 if __name__ == "__main__":
