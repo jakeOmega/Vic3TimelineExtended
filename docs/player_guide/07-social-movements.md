@@ -366,9 +366,12 @@ strike:
 
 They petition, campaign and rally as the Union does, and pursue Its Demand,
 Growth and Resistance; the left and the right also Defend Its Own, and once
-Underground or Armed all three seek **Power**. They never ask for recognition. The left and the right fight each other, and the Union counts
-as the left's. If you Favor an organization of one side, each organization of
-the other side loses Standing every quarter, as a firm does when you Favor its
+Underground or Armed all three seek **Power**. They never ask for recognition.
+Its Demand is whatever law its movement most wants, of any kind: a fascist or
+cultural majority organization often asks for Ancestral Citizenship or for the
+minority law Violent Hostility. The left and the right fight each other, and
+the Union counts as the left's. If you Favor an organization of one side, each
+organization of the other side loses Standing every quarter, as a firm does when you Favor its
 rival.
 
 | Act | Who | Stage | Does |
@@ -450,10 +453,12 @@ It pursues Its Demand, Recognition, Growth, Resistance and **Autonomy**, which
 it wants most where its people are least accepted in their homeland:
 acceptance below 40 in any homeland state, then below 60 and 80. A faith's
 organization reads its three most restless states; the national causes and the
-Cossacks never seek Autonomy. Most of what a minority's movement wants is a
-law on citizenship, minority rights, language or religion, and no organization
-asks you to pledge one of those, so most National organizations make no
-Demand.
+Cossacks never seek Autonomy. Its Demand is the law its movement most wants,
+usually one on citizenship, minority rights or religion: a cultural minority
+asks for a citizenship law that accepts its people (up to Universal
+Citizenship) and for the minority law Protection, a religious minority for
+Total Separation,
+and a slave revolt for Slavery Banned.
 
 Its acts land in its states: its people's homeland states for a culture's
 organization, and the three incorporated states with the most turmoil for a
@@ -480,7 +485,7 @@ arms.
 The Union petitions you on the same terms as a firm, and one petition, a firm's
 or an organization's, runs at a time. It asks for one of three things:
 
-- Its Demand: your pledge that the labor law its movement most wants will be in
+- Its Demand: your pledge that the law its movement most wants will be in
   force within two years. Nothing enacts the law for you; a kept pledge earns
   its Favor, a broken one costs Favor and Grievance.
 - Recognition, while it is Moderate or Militant.

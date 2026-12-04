@@ -3839,3 +3839,40 @@ organization of each built kind (set the stage from the console where a step nee
 592. **Off.** Oversight Off: no further inquiry opens on the organization; the one open runs its year, and its Inquiry
      opens again once that year is out.
 
+### The play-test notes of 2026-12-04: an organization's Demand may name any law (items 593 to 599; 2026-12-04)
+
+The owner's rule (private_actors.md § Organizations, "The rule the identity bar serves, and laws"): a Demand may name a
+law of any group, citizenship, church and state, minority rights and language policy included, in either direction.
+`ORG_DEMAND_LAWS` gained those groups' laws; the Demand is still its movement's `most_desired_law`, so which law the
+engine names is what these items read. A plain build serves: Austria at the start (Czech, Polish and other cultural
+minorities), a country with a religious minority (the Ottoman Empire, Russia), the United States or Brazil (a slave
+revolt), and any country once a fascist or cultural majority movement passes 3% (set its support from the console if
+none does).
+
+593. **A cultural minority asks for wider rights.** A cultural minority's organization at Moderate, at its yearly turn:
+     its aim reads "Its Demand (<the law>)" with a citizenship law that would accept its people (Cultural, Racialized,
+     Assimilatory or Universal Citizenship) or the minority law Protection, and its petition offers the pledge.
+594. **Never narrower than the law in force (the open question).** A cultural minority whose movement's ideology
+     approves Cultural Citizenship, in a country already at Universal or Assimilatory Citizenship: its Demand must not
+     name Cultural Citizenship. If it does, the engine's `most_desired_law` takes "approve" over a law the movement
+     only rates "neutral" even where the law in force is wider; the fallback is to gate the Demand on the movement's
+     own enactment stance (`te_pa_gen_od_law_n` adds a law's number only where
+     `law_enactment_stance = { law = law_type:<law> value > neutral }`).
+595. **A supremacist organization asks for narrower rights.** A fascist or cultural majority organization at Moderate
+     or Militant: its Demand names Ancestral Citizenship, Violent Hostility, Ghettoization or another law its ideology
+     wants; a Grant pledges it, and an AI government grants it only where a governing group is above neutral on the law
+     and none below.
+596. **A religious minority, the faith laws.** A religious minority's organization asks for Total Separation or
+     Devolved Administration. Vanilla's ideology for it (shared with the Hindu and Muslim nationalists) also approves
+     Enforced Caste and No Women's Rights: note whether a minority outside India is ever given a law its country cannot
+     enact. If it is, its aim line names that law while no petition opens (`te_pa_gen_od_open`), and it campaigns or
+     rallies instead; if that reads wrong, the fallback is to read a Demand only where the law is available
+     (`law_is_available` in `te_pa_gen_od_law_n`).
+597. **A slave revolt and the pro-slavery movement.** A slave revolt's organization asks for Slavery Banned; a
+     pro-slavery organization for a slavery law (Slave Trade, Debt Slavery, Legacy Slavery).
+598. **Its foe.** A National organization with such a Demand that turns to Assassinate (Armed) aims at the leader of
+     the governing group most against its law: for a minority's Universal Citizenship or Protection, a group that
+     disapproves of it. (The paramilitary right aims at the Trade Unions or a left voice instead, whatever its Demand.)
+599. **The words.** Hover Its Demand on the page: the text reads as plain sentences and names wider citizenship or
+     minority rights for a minority and the reverse for a supremacist. The ledger line, the petition's alerts and its
+     event name the law as Laws shows it.
