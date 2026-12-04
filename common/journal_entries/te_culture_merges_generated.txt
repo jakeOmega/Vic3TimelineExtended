@@ -6888,15 +6888,6 @@ je_te_cm_hindustani = {
 				}
 			}
 			triggered_desc = {
-				desc = je_te_cm_hindustani_status_paused
-				trigger = {
-					te_cmg_hindustani_is_starter = yes
-					NOT = {
-						te_cmg_hindustani_gate_ok = yes
-					}
-				}
-			}
-			triggered_desc = {
 				desc = je_te_cm_hindustani_status_late
 				trigger = {
 					te_cmg_hindustani_is_starter = yes
@@ -6928,14 +6919,6 @@ je_te_cm_hindustani = {
 				trigger = {
 					NOT = {
 						has_variable = te_cm_ok_hindustani_hindustani
-					}
-				}
-			}
-			triggered_desc = {
-				desc = je_te_cm_hindustani_status_gate
-				trigger = {
-					NOT = {
-						te_cmg_hindustani_gate_ok = yes
 					}
 				}
 			}
@@ -7973,15 +7956,6 @@ je_te_cm_filipino = {
 				}
 			}
 			triggered_desc = {
-				desc = je_te_cm_filipino_status_paused
-				trigger = {
-					te_cmg_filipino_is_starter = yes
-					NOT = {
-						te_cmg_filipino_gate_ok = yes
-					}
-				}
-			}
-			triggered_desc = {
 				desc = je_te_cm_filipino_status_late
 				trigger = {
 					te_cmg_filipino_is_starter = yes
@@ -8013,14 +7987,6 @@ je_te_cm_filipino = {
 				trigger = {
 					NOT = {
 						has_variable = te_cm_ok_filipino_filipino
-					}
-				}
-			}
-			triggered_desc = {
-				desc = je_te_cm_filipino_status_gate
-				trigger = {
-					NOT = {
-						te_cmg_filipino_gate_ok = yes
 					}
 				}
 			}

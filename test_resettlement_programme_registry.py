@@ -1055,6 +1055,24 @@ class EventTests(unittest.TestCase):
         self.assertIn("EFFECT = add_radicals_in_state", squash(back))
         self.assertNotIn("add_modifier", back)
 
+    def test_land_disputes_tooltip_shows_one_line_not_one_a_pop(self):
+        # Owner, 2026-12-04: the option's tooltip printed the loyalists or
+        # radicals line once a pop. The helper's pop walk tests a variable list
+        # that the tooltip walk never writes, so each option wraps the call in a
+        # custom_tooltip, which prints one line and runs the same effect.
+        negotiate, back = (squash(o) for o in options(event(8)))
+        L = loc()
+        for opt, effect, word in ((negotiate, "add_loyalists_in_state", "loyalists"),
+                                  (back, "add_radicals_in_state", "radicals")):
+            key = f"resettlement_8_inhabitants_{word}_tt"
+            self.assertIn(f"custom_tooltip = {{ text = {key} resettlement_touch_pressed_cultures = "
+                          f"{{ EFFECT = {effect} VALUE = medium_radicals }} }}", opt)
+            self.assertEqual(opt.count("resettlement_touch_pressed_cultures"), 1)
+            self.assertIn("ScriptValue('medium_radicals')", L[key])
+            self.assertIn("$second_rate_citizen$", L[key])
+        self.assertIn("[concept_loyalist]", L["resettlement_8_inhabitants_loyalists_tt"])
+        self.assertIn("[concept_radical]", L["resettlement_8_inhabitants_radicals_tt"])
+
     def test_event_modifiers_are_localized(self):
         mods = read(RS_MODIFIERS)
         L = loc()

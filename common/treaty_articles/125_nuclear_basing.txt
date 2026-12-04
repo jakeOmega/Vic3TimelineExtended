@@ -275,5 +275,14 @@ nuclear_basing = {
 				value = 10
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the guest (source) commits its weapons and pays their upkeep, as a guarantor does.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 }
