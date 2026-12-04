@@ -277,6 +277,7 @@ te_pa_lc_prune = {
 # organization is open (te_pa_gen_lc_refresh, the one refresh site; te_pa_lc_on).
 te_pa_lc_state_monthly = {
 	te_pa_gen_lc_each = { DO = te_pa_lc_state_one }
+	te_pa_gen_lc_each = { DO = te_pa_lc_sc_one }
 	te_pa_gen_lc_refresh = yes
 }
 te_pa_lc_state_one = {
@@ -582,4 +583,75 @@ te_pa_lc_line = {
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_lc_st = { save_scope_as = te_pa_l_target }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+}
+
+# ---------------------------------------------------------------------------
+# Self-check org_local_modifier (docs/testing/private-actors-playtest.md § Self-checks)
+# ---------------------------------------------------------------------------
+
+# Unread: whether a state modifier applied from script moves the state's radicals from political movements and its
+# movement's pop support by its two lines times the multiplier (the engine reads both as state modifiers; a movement's
+# support modifier on a state is vanilla's own pattern, political_movements' owner.modifier reads). Once a game, before
+# the refresh (State scope, MV the key): the first local about to take its modifier from none here arms it, with the
+# state's two modifier sums before and the multiplier; the state's next pulse, before its refresh, reads the two sums
+# again while that copy still stands: OK where each rose by its line times the multiplier (within 0.005), BROKEN
+# otherwise, with every figure. A copy gone in between (the organization closed, the local ended) lets the arm go, and
+# the next local to take its modifier arms it again. Degenerate inputs never arm: a multiplier of 0 is no modifier.
+te_pa_lc_sc_one = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_lc_st
+			global_var:te_pa_sc_lc_st ?= this
+			NOT = { has_global_variable = te_pa_sc_lc_done }
+		}
+		if = {
+			limit = { has_modifier = te_pa_local_$MV$ }
+			set_global_variable = { name = te_pa_sc_lc_done value = 1 }
+			set_global_variable = { name = te_pa_sc_lc_after_r value = modifier:state_radicals_from_political_movements_mult }
+			set_global_variable = { name = te_pa_sc_lc_after_s value = modifier:state_pop_support_$MV$_mult }
+			if = {
+				limit = {
+					te_pa_lc_sc_gap_r > -0.005
+					te_pa_lc_sc_gap_r < 0.005
+					te_pa_lc_sc_gap_s > -0.005
+					te_pa_lc_sc_gap_s < 0.005
+				}
+				owner = {
+					debug_log = "TE_SELF_CHECK OK org_local_modifier country=[THIS.GetCountry.GetTagName] mult=[GetGlobalVariable('te_pa_sc_lc_mult').GetValue|2] radicals=[GetGlobalVariable('te_pa_sc_lc_before_r').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_r').GetValue|3] support=[GetGlobalVariable('te_pa_sc_lc_before_s').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_s').GetValue|3] (a local's state modifier moves both sums by its lines times its multiplier) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			else = {
+				owner = {
+					debug_log = "TE_SELF_CHECK BROKEN org_local_modifier country=[THIS.GetCountry.GetTagName] mult=[GetGlobalVariable('te_pa_sc_lc_mult').GetValue|2] radicals=[GetGlobalVariable('te_pa_sc_lc_before_r').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_r').GetValue|3] support=[GetGlobalVariable('te_pa_sc_lc_before_s').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_s').GetValue|3] (expected -0.1 and +0.2 times the multiplier; fallback: the movement's support through its country-wide money modifier, te_pa_mvmoney_<type>, and no radicals line) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			te_pa_lc_sc_clear = yes
+		}
+		else = {
+			te_pa_lc_sc_clear = yes
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_lc_st }
+			NOT = { has_global_variable = te_pa_sc_lc_done }
+			te_pa_lc_on = { MV = $MV$ }
+			NOT = { has_modifier = te_pa_local_$MV$ }
+		}
+		set_global_variable = { name = te_pa_sc_lc_st value = this }
+		set_global_variable = { name = te_pa_sc_lc_mult value = var:te_pa_st_lc_$MV$_mult }
+		set_global_variable = { name = te_pa_sc_lc_before_r value = modifier:state_radicals_from_political_movements_mult }
+		set_global_variable = { name = te_pa_sc_lc_before_s value = modifier:state_pop_support_$MV$_mult }
+	}
+}
+te_pa_lc_sc_clear = {
+	remove_global_variable = te_pa_sc_lc_st
+	remove_global_variable = te_pa_sc_lc_mult
+	remove_global_variable = te_pa_sc_lc_before_r
+	remove_global_variable = te_pa_sc_lc_before_s
+	if = {
+		limit = { has_global_variable = te_pa_sc_lc_after_r }
+		remove_global_variable = te_pa_sc_lc_after_r
+		remove_global_variable = te_pa_sc_lc_after_s
+	}
 }

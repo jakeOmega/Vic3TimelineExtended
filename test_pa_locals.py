@@ -31,7 +31,10 @@ Pinned:
 - its own verb (OwnVerbTest): at its turn, while open, under its cap and with half a year's dues, it opens a local for a
   quarter's dues in the incorporated state with a harsh company town and the most turmoil, else the most populous
   incorporated state, never a second of its own in one state; its first local must be full before its second, and from
-  two on fewer than te_pa_lc_build_at_once may still be building; a local worn to 0 writes its closing line.
+  two on fewer than te_pa_lc_build_at_once may still be building; a local worn to 0 writes its closing line;
+- the self-check org_local_modifier (SelfCheckTest): armed once at the first local to take its modifier, read at that
+  state's next pulse: OK where both sums moved by the lines times the multiplier, BROKEN where the engine applied
+  nothing, never armed at a multiplier of 0, and once a game.
 
 Run: .venv/bin/python -m pytest test_pa_locals.py -q
 """
@@ -70,8 +73,17 @@ class LRun(Run):
     def __init__(self, world, pins=None):
         super().__init__(world, *hr.script())
         self.pins = dict(PINS, **(pins or {}))
+        self.engine_applies = True
 
     def value(self, raw, scope):
+        # a scope's modifier sum: its base (_base_<name>) and each copy's lines (UNITS) times its multiplier, unless the
+        # model engine applies none (engine_applies off: the self-check's BROKEN)
+        if isinstance(raw, str) and raw.startswith("modifier:") and isinstance(scope, Obj):
+            name = raw[len("modifier:"):]
+            total = scope.vars.get(f"_base_{name}", 0.0)
+            if self.engine_applies:
+                total += sum(m * UNITS.get(mod, {}).get(name, 0.0) for mod, m in mods(scope))
+            return round(total, 6)
         if isinstance(raw, str) and raw in self.pins:
             pin = self.pins[raw]
             return float(pin(scope)) if callable(pin) else float(pin)
@@ -80,6 +92,8 @@ class LRun(Run):
     def one(self, key, op, val, scope):
         if key == "is_political_movement_type":
             return getattr(scope, "mvtype", None) == val
+        if key == "has_modifier":
+            return any(m[0] == val for m in mods(scope))
         if key == "is_incorporated":
             return (scope.vars.get("_inc", 1.0) == 1.0) == (val == "yes")
         return super().one(key, op, val, scope)
@@ -98,6 +112,9 @@ class LRun(Run):
             return
         if key == "remove_modifier":
             scope.mods = [m for m in mods(scope) if m[0] != val]
+            return
+        if key == "remove_global_variable":
+            self.w.glob.vars.pop(val, None)
             return
         if key == "clamp_variable":
             f = self.fields(val)
@@ -123,6 +140,11 @@ class LRun(Run):
                     self.effect([x for x in val if x[0] != "limit"], o)
             return
         super().do(key, op, val, scope)
+
+
+# The generated local modifier's lines (te_pa_gen_modifiers.txt), for the model engine's modifier sums.
+UNITS = {f"te_pa_local_{MV}": {"state_radicals_from_political_movements_mult": -0.1,
+                               f"state_pop_support_{MV}_mult": 0.2}}
 
 
 def mods(scope):
@@ -585,6 +607,41 @@ class OwnVerbTest(unittest.TestCase):
             if key == "te_pa_ledger_add" else None
         run.run("te_pa_lc_quarter = yes", w.mv)
         self.assertEqual(lines, ["471"])
+
+
+class SelfCheckTest(unittest.TestCase):
+
+    def months(self, w, a, n, engine=True):
+        run = runner(w)
+        run.engine_applies = engine
+        logs = []
+        run.on_opaque = lambda key, val, scope: logs.append(val) if key == "debug_log" else None
+        for _ in range(n):
+            run.run("te_pa_lc_state_monthly = yes", a)
+        return logs
+
+    def test_ok_where_both_sums_move(self):
+        w = World()
+        a = w.local("A", 40, mult=0.4)
+        a.vars["_base_state_radicals_from_political_movements_mult"] = 0.05
+        logs = self.months(w, a, 3)
+        self.assertEqual(len(logs), 1)
+        self.assertIn("TE_SELF_CHECK OK org_local_modifier", logs[0])
+        self.assertEqual(w.glob.vars.get("te_pa_sc_lc_done"), 1.0)
+        self.assertFalse({k for k in w.glob.vars if k.startswith("te_pa_sc_lc_") and k != "te_pa_sc_lc_done"})
+
+    def test_broken_where_the_engine_applies_nothing(self):
+        w = World()
+        a = w.local("A", 40, mult=0.4)
+        logs = self.months(w, a, 2, engine=False)
+        self.assertEqual(len(logs), 1)
+        self.assertIn("TE_SELF_CHECK BROKEN org_local_modifier", logs[0])
+
+    def test_never_armed_at_zero(self):
+        w = World()
+        a = w.local("A", 40, mult=0.0)
+        self.assertEqual(self.months(w, a, 3), [])
+        self.assertNotIn("te_pa_sc_lc_st", w.glob.vars)
 
 
 if __name__ == "__main__":

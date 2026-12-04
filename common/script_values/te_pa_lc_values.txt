@@ -151,3 +151,22 @@ te_pa_v_lc_open_n = { value = 0 if = { limit = { has_variable = te_pa_lc_open_n 
 te_pa_lc_st_pop = {
 	value = state_population
 }
+
+# The self-check org_local_modifier's gaps (te_pa_lc_sc_one; any scope): each sum's rise less its line times the
+# multiplier armed (te_pa_gen_lc_radicals, te_pa_gen_lc_support: the generated modifier's own lines).
+te_pa_lc_sc_gap_r = {
+	value = global_var:te_pa_sc_lc_after_r
+	subtract = global_var:te_pa_sc_lc_before_r
+	add = {
+		value = te_pa_gen_lc_radicals
+		multiply = global_var:te_pa_sc_lc_mult
+	}
+}
+te_pa_lc_sc_gap_s = {
+	value = global_var:te_pa_sc_lc_after_s
+	subtract = global_var:te_pa_sc_lc_before_s
+	subtract = {
+		value = te_pa_gen_lc_support
+		multiply = global_var:te_pa_sc_lc_mult
+	}
+}
