@@ -805,7 +805,8 @@ class OldSystemGoneTests(unittest.TestCase):
                     continue
                 text = path.read_text(encoding="utf-8-sig", errors="replace")
                 for name in self.GONE:
-                    self.assertNotRegex(text, rf"(?<![\w]){name}(?![\w])", f"{name} in {path.relative_to(ROOT)}")
+                    if name in text:  # the regex alone, over every file, took 30 to 40 s in CI
+                        self.assertNotRegex(text, rf"(?<![\w]){name}(?![\w])", f"{name} in {path.relative_to(ROOT)}")
 
 
 UN_REGISTRY = "test_un_convention_registry.py"

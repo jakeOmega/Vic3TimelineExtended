@@ -134,21 +134,39 @@ def gated_at(body, at):
     return any(gate in squash(limit) for limit in enclosing_limits(body, at) for gate in CUSTOMS_GATES)
 
 
+_WALK = None    # (the definitions, every call in them, callers by name, gated by call): built once per definitions
+
+
+def _walk(defined):
+    """The call index ungated_paths reads, and its memos: it asked the same callers and gates of the same definitions
+    thousands of times (130 s of the test's 132, 2026-12-04)."""
+    global _WALK
+    if _WALK is None or _WALK[0] is not defined:
+        # A call may be parameterised (te_tax_dr_customs_$DIR$ = { ... }): its $P$ stands for any name part.
+        calls = [(caller, match.start(), re.compile(re.sub(r"\\\$\w+\\\$", r"\\w+", re.escape(match.group(1)))))
+                 for caller, body in defined.items()
+                 for match in re.finditer(r"\b(te_tax_[\w$]+) = (?:yes|\{)", body)]
+        _WALK = (defined, calls, {}, {})
+    return _WALK[1:]
+
+
 def ungated_paths(name, defined, seen=None):
     """Definitions reaching `name` with no customs gate on the way (empty: every path is gated)."""
     seen = set() if seen is None else seen
     if name in seen:
         return []
     seen.add(name)
-    # A call may be parameterised (te_tax_dr_customs_$DIR$ = { ... }): its $P$ stands for any name part.
-    callers = [(caller, match.start()) for caller, body in defined.items()
-               for match in re.finditer(r"\b(te_tax_[\w$]+) = (?:yes|\{)", body)
-               if re.fullmatch(re.sub(r"\\\$\w+\\\$", r"\\w+", re.escape(match.group(1))), name)]
+    calls, callers_of, gated = _walk(defined)
+    if name not in callers_of:
+        callers_of[name] = [(caller, at) for caller, at, pattern in calls if pattern.fullmatch(name)]
+    callers = callers_of[name]
     if not callers:
         return [name]
     missing = []
     for caller, at in callers:
-        if not gated_at(defined[caller], at):
+        if (caller, at) not in gated:
+            gated[caller, at] = gated_at(defined[caller], at)
+        if not gated[caller, at]:
             missing += ungated_paths(caller, defined, seen)
     return missing
 
