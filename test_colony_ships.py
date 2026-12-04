@@ -1567,6 +1567,71 @@ class ByHandRuleTest(unittest.TestCase):
                 self.assertEqual(bool(w.called("sr_cf_dispatch_target")), not built)
 
 
+class ByHandDisplayRuleTest(unittest.TestCase):
+    """Review of Stage 3, finding 4: what Colony Fleets says under By Hand.
+    (a) A fleet waiting at Earth under By Hand, or a stack of two or more under
+    Automatic, awaits orders; a lone ship under Automatic waits for the next
+    launch; a fleet that won't found by itself never reads that it waits for
+    the enemy to leave. (b) With no target, By Hand's row replaces "chosen at
+    launch". (c) The bar's goal is the next ship's price."""
+
+    CUSTOM = ROOT / "common/customizable_localization/sr_fleets_generated_custom_loc.txt"
+
+    def _when(self, vars, **table):
+        body = _parse(_block(_strip(_raw(self.CUSTOM)), "sr_fl_1_cf_when"))
+        w = World(vars, over=_readings({"is_ai": False, "sr_fl_1_has_site_here": False, **table}))
+        for key, _op, v in body:
+            if key != "text":
+                continue
+            trig = [c for c in v if c[0] == "trigger"]
+            if not trig or w.holds(trig[0][2]):
+                return dict((k, x) for k, _o, x in v if k == "localization_key")["localization_key"]
+
+    def test_a_fleet_s_status(self):
+        at_earth, waiting, enemy = ("je_space_race_widget_cf_fleet_at_earth", "je_space_race_widget_cf_fleet_waiting",
+                                    "je_space_race_widget_cf_fleet_enemy")
+        for why, vars, table, want in (
+                ("By Hand, one ship at Earth", {**_fleet(1, "earth", colony=1, stage=1), "sr_cf_by_hand": 1}, {}, waiting),
+                ("Automatic, a stack at Earth", _fleet(1, "earth", colony=2, stage=1), {}, waiting),
+                ("Automatic, one ship at Earth", _fleet(1, "earth", colony=1, stage=1), {}, at_earth),
+                ("a player's fleet with no site under an enemy", _fleet(1, "mars", colony=1, stage=1),
+                 {"sr_fl_1_has_site_here": True, "sr_fl_1_enemy_here": True}, waiting),
+                ("a programme fleet under an enemy", _fleet(1, "mars", colony=1, stage=1, site="valles_marineris"),
+                 {"sr_fl_1_has_site_here": True, "sr_fl_1_enemy_here": True}, enemy)):
+            with self.subTest(why=why):
+                self.assertEqual(self._when(vars, **table), want)
+
+    def test_the_next_ship_row_under_by_hand(self):
+        gui = _strip(_raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui"))
+        rows = re.findall(r"te_sr_cf_dest_row = \{\s*blockoverride \"dest_row\" \{\s*visible = \"([^\"]+)\"\s*tooltip = \"(\w+)\"", gui)
+        by_tip = dict((tip, vis) for vis, tip in rows)
+        hand0 = "ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)0'"
+        for tip in ("je_space_race_widget_cf_destination_auto", "je_space_race_widget_cf_destination_auto_contested"):
+            self.assertIn(hand0, by_tip[tip])
+        self.assertIn("ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)1'", by_tip["je_space_race_widget_cf_destination_hand"])
+        # By Hand reads 1 under Full alone: under Simple the setting is kept and does nothing
+        for full, want in ((True, 1), (False, 0)):
+            w = World({"sr_cf_by_hand": 1}, over=_readings({"sr_colonies_full_enabled": full}))
+            self.assertEqual(w.num("sr_disp_cf_by_hand"), want)
+
+    def test_the_bar_s_goal_is_the_next_ship_s_price(self):
+        goal = gss.STAGE_GOALS
+        moon = next(s for s in gss.SITES if s.stage == 0)
+        base = {"sr_colonies_full_enabled": True, "sr_colonies_contested_enabled": True}
+        # the landing site as target: Automatic's goal carries the discount, By Hand's ship doesn't
+        vars = {"sr_cf_target": moon.index, f"sr_moon_site_{moon.key}": 1}
+        over = _readings({**base, "sr_landing_site_factor": 0.75}, sr_cf_targetable_=True)
+        self.assertEqual(World(vars, over=over).num("sr_solar_colonization_goal"), goal[0] * 0.75)
+        self.assertEqual(World({**vars, "sr_cf_by_hand": 1}, over=over).num("sr_solar_colonization_goal"), goal[0])
+        # no target: the lowest open stage's goal, not the global stage's
+        over = _readings(base, sr_cf_targetable_=lambda n: n.endswith("_europa"))
+        w = World({"sr_cf_by_hand": 1}, gvars={"sr_colonization_stage": 4}, over=over)
+        self.assertEqual(w.num("sr_solar_colonization_goal"), goal[SITE["europa"].stage])
+        # nothing to target: the global stage's, as before
+        w = World({"sr_cf_by_hand": 1}, gvars={"sr_colonization_stage": 4}, over=_readings(base, sr_cf_targetable_=False))
+        self.assertEqual(w.num("sr_solar_colonization_goal"), goal[4])
+
+
 class FoundByHandRuleTest(unittest.TestCase):
     """§ 3.4: Found founds the world picked at the fleet's location with one
     colony ship, if the world is unclaimed, not in ruins, of the ships' stage or

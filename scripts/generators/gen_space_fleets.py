@@ -3325,12 +3325,19 @@ def render_custom_loc() -> str:
                     f"\t\tlocalization_key = sr_loc_bound_{lc.key}", "\t}"]
         out += ["\ttext = {", "\t\tlocalization_key = sr_site_name_unknown", "\t}", "}", "",
                 # ... and when it lands, or why it waits (review of the colony ships PR):
-                # for an enemy fleet to leave a world it will found, for the next launch
-                # at Earth, or for orders; in flight, this week, in weeks, then in months
-                # and the year, as the abstract rows read (CF_WEEKS_SHOWN).
+                # for an enemy fleet to leave a world it will found by itself, for the
+                # next launch at Earth, or for orders; in flight, this week, in weeks,
+                # then in months and the year, as the abstract rows read (CF_WEEKS_SHOWN).
+                # Under By Hand nothing launches a fleet waiting at Earth, and under
+                # Automatic a stack of two or more is not reused: either awaits orders
+                # (the review of Stage 3).
                 f"sr_fl_{n}_cf_when = {{", "\ttype = country", "\trandom_valid = no", "",
-                "\ttext = {", f"\t\ttrigger = {{ {var(n, 'has_site_here')} = yes {var(n, 'enemy_here')} = yes }}",
+                "\ttext = {", f"\t\ttrigger = {{ sr_fl_cf_founds_itself = {{ N = {n} }} {var(n, 'has_site_here')} = yes "
+                f"{var(n, 'enemy_here')} = yes }}",
                 "\t\tlocalization_key = je_space_race_widget_cf_fleet_enemy", "\t}",
+                "\ttext = {", f"\t\ttrigger = {{ {var(n, 'cf_idle_at_earth')} = yes OR = {{ has_variable = sr_cf_by_hand "
+                f"{var(n, 'colony_value')} >= 2 }} }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_waiting", "\t}",
                 "\ttext = {", f"\t\ttrigger = {{ {var(n, 'cf_idle_at_earth')} = yes }}",
                 "\t\tlocalization_key = je_space_race_widget_cf_fleet_at_earth", "\t}",
                 "\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'loc')} }}",

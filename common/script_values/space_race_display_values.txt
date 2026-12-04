@@ -1488,11 +1488,15 @@ sr_disp_eb_unassigned = {
 }
 
 # Colony Fleets' Dispatch under Full Colonies (colony ships design § 6.1, Stage
-# 3): 1 By Hand (sr_cf_by_hand), 0 Automatic.
+# 3): 1 By Hand (sr_cf_by_hand), 0 Automatic. Under Simple Colonies the setting
+# is kept and does nothing, so it reads 0 there (the next-ship rows read it).
 sr_disp_cf_by_hand = {
 	value = 0
 	if = {
-		limit = { has_variable = sr_cf_by_hand }
+		limit = {
+			has_variable = sr_cf_by_hand
+			sr_colonies_full_enabled = yes
+		}
 		value = 1
 	}
 }

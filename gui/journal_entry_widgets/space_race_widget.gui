@@ -6961,7 +6961,7 @@ types space_race_widget_types
 			}
 			te_sr_cf_dest_row = {
 				blockoverride "dest_row" {
-					visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)0' ) )]"
+					visible = "[And( And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)0' ) )]"
 					tooltip = "je_space_race_widget_cf_destination_auto"
 				}
 				blockoverride "dest_label" {
@@ -6992,7 +6992,7 @@ types space_race_widget_types
 			}
 			te_sr_cf_dest_row = {
 				blockoverride "dest_row" {
-					visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ) )]"
+					visible = "[And( And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ) ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)0' ) )]"
 					tooltip = "je_space_race_widget_cf_destination_auto_contested"
 				}
 				blockoverride "dest_label" {
@@ -7000,6 +7000,40 @@ types space_race_widget_types
 				}
 				blockoverride "dest_value" {
 					text = "je_space_race_widget_cf_next_auto"
+				}
+				blockoverride "dest_button" {
+					button = {
+						using = default_button_action
+						size = { 66 24 }
+						parentanchor = vcenter
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_target')]"
+						tooltip = "je_space_race_widget_cf_change_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 62
+							elide = right
+							using = te_sr_fontsize_row
+							text = "je_space_race_widget_cf_choose"
+						}
+					}
+				}
+			}
+			### By Hand with no target (the review of colony ships Stage 3): nothing is
+			### chosen at launch; the next colony ship is built for the lowest open stage
+			### (sr_cf_hand_stage), and Choose sets the target that sets it.
+			te_sr_cf_dest_row = {
+				blockoverride "dest_row" {
+					visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)1' ) )]"
+					tooltip = "je_space_race_widget_cf_destination_hand"
+				}
+				blockoverride "dest_label" {
+					text = "je_space_race_widget_cf_next_ship_label"
+				}
+				blockoverride "dest_value" {
+					text = "je_space_race_widget_cf_next_hand"
 				}
 				blockoverride "dest_button" {
 					button = {

@@ -2143,7 +2143,7 @@ class ColonyTargetOpenerTest(unittest.TestCase):
 
     def test_each_destination_row_opens_the_picker(self):
         rows = self._rows()
-        self.assertEqual(len(rows), 3)
+        self.assertEqual(len(rows), 4)   # the target's, Automatic's two, By Hand's (review of colony ships Stage 3)
         target, *automatic = rows
         self.assertIn(self.OPEN, target)
         self.assertIn('text = "je_space_race_widget_cf_change"', target)

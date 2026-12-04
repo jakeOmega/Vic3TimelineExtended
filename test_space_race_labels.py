@@ -660,13 +660,13 @@ CELLS = {
         r"je_space_race_widget_eb_(toward|toward_months|at_assignments_line|moving|stay|all_lose|next_month|last|last_one)"),
     "the next fleet's label (te_sr_cf_dest_row)": (
         ("te_sr_cf_dest_row", 'block "dest_label"'),
-        r"je_space_race_widget_cf_(target_label|next_label)"),
+        r"je_space_race_widget_cf_(target_label|next_label|next_ship_label)"),
     "the next fleet's Change and Choose (te_sr_sec_colony_fleets)": (
         ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_change"'),
         r"je_space_race_widget_cf_(change|choose)"),
     "the next fleet's world (te_sr_cf_dest_row)": (
         ("te_sr_cf_dest_row", 'block "dest_value"'),
-        r"je_space_race_widget_cf_(target_value|next_auto)"),
+        r"je_space_race_widget_cf_(target_value|next_auto|next_hand)"),
     "show all or fewer worlds (te_sr_sec_solar_system)": (
         ("te_sr_sec_solar_system", 'text = "je_space_race_widget_ss_show_all"'),
         r"je_space_race_widget_ss_show_(all|fewer)"),
