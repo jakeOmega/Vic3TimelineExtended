@@ -1831,3 +1831,32 @@ Full Colonies, at war with a colony holder.
    and open its page in the Fleets window, and its card on the journal entry: the intelligence line reads
    Defenses, integrity and marines as numbers (or "Defenses about N–M" before a survey), not blank. Then search
    `error.log` for `je_space_race_widget_fl_`: no line.
+
+## The owner's display notes (2026-12-04)
+
+The owner's notes of 2026-12-04 on the Space Race panel, display only: a colony page's People box for the
+Moon's and Mars's people, the marines a colony needs beside its status, the Upkeep cell's cost and link,
+the tenders' share of a fleet's propellant, and the Extraplanetary Base renamed Extraplanetary Mine.
+
+1. **Our Lunar Population.** Full Colonies, two colonies of ours on the Moon. Open one's page: under People a
+   wide box reads "Our Lunar Population" over the figure (three digits under 1,000, then "1.23K"), and the
+   Marines tile under Defenses shows only the marines. Hover the caption's "Lunar Population": the planetary
+   population concept opens. Hover the box: the people and the battalions a hold of them all would take.
+   Do the same on Mars ("Our Martian Population"), and open a colony on another world: no box.
+2. **Marines needed.** In the Colonies list's Defenses view, each colony's line reads "Needs N" after its status,
+   and its page has a Marines Needed tile. A colony of 150,000 people reads 2 (a battalion for every 100,000,
+   rounded up). Pick "Send a garrison" in a self-government event: the colony reads at least 2, red until two
+   battalions stand there (on the Moon and Mars, at any colony of ours there). A colony held by force reads
+   red while our marines there are fewer than its hold needs. Check line 1 still fits the list's column.
+3. **Upkeep's cost.** Full Colonies with a Space Command and a fleet. The Upkeep cell reads the cost a week
+   ("£12.6K a week"), with "Goods +900%" under it. Check the cost against the building's input tooltip: the
+   six maintenance goods' extra amount at the market's prices (the cell reads market prices, so a state with
+   poor market access pays a little more). The arrow at the cell's top right opens the Space Command
+   building; with no Space Command it is hidden, and it can lag a month after the building is built.
+4. **Tenders' propellant.** A fleet with a quarter of its strength in tenders: hover its Propellant gauge,
+   on the card and in the Fleets window. The hover ends "This fleet's tenders make up 25% of its strength.
+   They add N km/s to the M km/s its drive gives", where N + M is the gauge's capacity. A fleet with none
+   reads 0%. The Supply Ships concept gives the rule and the 25% and 50% examples.
+5. **Extraplanetary Mine.** The building reads Extraplanetary Mine in the build menu, the state view and
+   the tooltips; the Colonies section's fifth view button reads Mines, the overview's cell Mine Room, the
+   colony page's tile Mine Room. Search the panel and the events for "Extraplanetary Base": none.

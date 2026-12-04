@@ -380,6 +380,54 @@ class UpkeepTest(unittest.TestCase):
         refreshes = re.findall(r"sr_fl_upkeep_refresh = yes", _strip(_raw(FLEET_EFFECTS)) + _strip(_raw(DEBUG_EVENTS)))
         self.assertEqual(len(refreshes), 1)
 
+    def test_the_upkeep_cell_shows_its_cost_and_opens_the_building(self):
+        """The owner, 2026-12-04: "Space Command 'Upkeep' would be better if it
+        showed the actual cost of the goods at current prices and if it included
+        a link to the building." Each good's base share of the line is its amount
+        times its base price, the multiplier the modifier's, and the cost reads
+        the staffing the line runs at."""
+        display = _strip(_raw(ROOT / "common/script_values/sr_fleet_display_values.txt"))
+        goods = "\n".join(_strip(_raw(f)) for f in (ROOT / "common/goods").glob("*.txt"))
+        vanilla = __import__("json").loads((ROOT / "vanilla_parsed/common/goods.json").read_text(encoding="utf-8"))
+
+        def base_price(good):
+            m = re.search(rf"(?m)^(?:REPLACE:)?{good} = \{{", goods)
+            if m:
+                return int(re.search(r"\bcost = (\d+)", _block(goods[m.start():], goods[m.start():m.end() - 4])).group(1))
+            def find(o):
+                if isinstance(o, dict):
+                    if good in o:
+                        return o[good]
+                    return next((r for v in o.values() if (r := find(v)) is not None), None)
+                return None
+            return int(find(vanilla)[1]["cost"][1])
+
+        for good, amount in self.LINE.items():
+            with self.subTest(good=good):
+                share = re.search(rf"(?m)^sr_sc_line_base_{good} = (\d+)", display)
+                self.assertIsNotNone(share)
+                self.assertEqual(int(share.group(1)), amount * base_price(good))
+                self.assertIn(f"add = {{ value = sr_sc_line_base_{good} multiply = sr_sc_price_{good} }}",
+                              _block(display, "sr_sc_line_cost"))
+                for half, read in (("up", "market_goods_pricier"), ("down", "market_goods_cheaper")):
+                    self.assertIn(f"sr_sc_price_{half}_{good} = {{ value = 0 market ?= {{ mg:{good} ?= {{ add = {read} }} }} min = 0 }}",
+                                  display)
+        self.assertEqual(sum(a * base_price(g) for g, a in self.LINE.items()), 8400)
+        self.assertRegex(display, rf"(?m)^sr_fleet_upkeep_mult_per_unit = {self.K}$")
+        cost = _block(display, "sr_disp_sc_upkeep_cost")
+        self.assertRegex(cost, r"add = occupancy\s*\}\s*\}\s*multiply = sr_sc_line_cost\s*"
+                               r"multiply = sr_fleet_upkeep_units_value\s*multiply = sr_fleet_upkeep_mult_per_unit")
+        # The building's state, set where the upkeep is applied, and the arrow opening it.
+        apply = _block(_strip(_raw(FLEET_EFFECTS)), "sr_fl_upkeep_apply")
+        self.assertLess(apply.index("remove_variable = sr_sc_state"), apply.index("set_variable = { name = sr_sc_state value = prev }"))
+        gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        cell = gui[gui.index('tooltip = "je_space_race_widget_sc_upkeep_tt"'):]
+        cell = cell[:cell.index("te_banking_ov_cell = {")]
+        self.assertIn("ScriptValue('sr_disp_sc_upkeep_cost')", _raw(ROOT / "localization/english/te_journal_entries_l_english.yml"))
+        self.assertIn("Var('sr_sc_state').GetState", cell)
+        self.assertIn("State.GetBuilding('building_space_command')", cell)
+        self.assertIn("InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)", cell)
+
     def test_one_building_carries_the_whole_upkeep(self):
         """One Space Command a nation (owner, 2026-10-31) replaced PR 7's
         split: the upkeep sits on the one building at the fleets' units."""
@@ -4528,6 +4576,31 @@ def _rendered_length(loc, key):
     text = re.sub(r"\[[^\[\]]*(\[[^\[\]]*\][^\[\]]*)*\]", "xx", text)
     text = re.sub(r"#[a-zA-Z_]+ ?|#!", "", text)
     return len(text.replace("\\n", "\n"))
+
+
+class TenderPropellantDisplayTest(unittest.TestCase):
+    """The owner, 2026-12-04: "We need to make clear how much tenders increase
+    propellant." Display only: the Propellant gauge's hover on each fleet says
+    what its tenders add, by the rule the capacity follows (1 + their share)."""
+
+    def test_each_slot_says_what_its_tenders_add(self):
+        values = _strip(_raw(ROOT / "common/script_values/sr_fleets_generated.txt"))
+        rows = _raw(ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui")
+        loc = _loc_english()
+        for n in range(1, gsf.SLOTS + 1):
+            with self.subTest(slot=n):
+                self.assertIn(f"sr_fl_{n}_dv_capacity = {{\n\tvalue = sr_fl_{n}_tender_share\n\tadd = 1\n"
+                              f"\tmultiply = sr_fl_{n}_capacity_base\n}}", values)
+                self.assertIn(f"sr_fl_{n}_dv_tender_add = {{ value = sr_fl_{n}_tender_share multiply = sr_fl_{n}_capacity_base }}", values)
+                self.assertIn(f"sr_fl_{n}_dv_tender_pct = {{ value = sr_fl_{n}_tender_share multiply = 100 }}", values)
+                # the card's gauge and the Fleets window's page both
+                self.assertEqual(rows.count(f'tooltip = "je_space_race_widget_fl_{n}_dv_tt"'), 2)
+                hover = loc[f"je_space_race_widget_fl_{n}_dv_tt"]
+                self.assertTrue(hover.startswith("$je_space_race_widget_fl_dv_tt$"))
+                for name in ("dv_tender_add", "dv_tender_pct", "capacity_base"):
+                    self.assertIn(f"ScriptValue('sr_fl_{n}_{name}')", hover)
+        gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        self.assertEqual(len(re.findall(r'block "fl_dv_tt" \{\s*tooltip = "je_space_race_widget_fl_dv_tt"\s*\}', gui)), 2)
 
 
 class HoverLengthTest(unittest.TestCase):

@@ -368,20 +368,34 @@ class WorldPeopleTest(unittest.TestCase):
                 self.assertIn(figure, self._loc(self.loc, f"je_space_race_widget_world_people_{w}"))
                 for fmt in ("0", "K"):   # under 1,000 whole, else abbreviated ("0.00K" at zero)
                     self.assertIn(figure.replace("|D0]", f"|{fmt}]"),
-                                  self._loc(self.loc, f"je_space_race_widget_def_world_people_{fmt.lower() if fmt == 'K' else 'n'}_{w}"))
+                                  self._loc(self.loc, f"je_space_race_widget_world_people_{fmt.lower() if fmt == 'K' else 'n'}_{w}"))
+                # "Our Lunar Population", linking the concept that says what it counts
+                # (the owner, 2026-12-04: no parenthesis in the label)
+                adj = {"moon": "Lunar", "mars": "Martian"}[w]
+                link = f"Our [Concept('concept_sr_planetary_population','{adj} Population')]"
+                self.assertEqual(self._loc(self.loc, f"je_space_race_widget_world_people_label_{w}"), link)
+                self.assertTrue(self._loc(self.loc, f"je_space_race_widget_world_people_{w}").startswith(link))
+                self.assertIn(f"ScriptValue('sr_world_hold_need_{w}')",
+                              self._loc(self.loc, f"je_space_race_widget_world_people_tt_{w}"))
                 tile = self._loc(self.loc, f"je_space_race_widget_def_marines_tt_{w}")
                 self.assertTrue(tile.startswith("$je_space_race_widget_def_marines_tt$"))
                 self.assertIn(f"$je_space_race_widget_world_people_{w}$", tile)
                 self.assertIn(f"ScriptValue('sr_world_hold_need_{w}')", tile)
                 self.assertIn("ScriptValue('sr_hold_people_per_battalion')", tile)
 
-    def test_the_marines_tile_shows_them_beside_the_marines(self):
+    def test_the_people_section_shows_them_in_a_box_of_their_own(self):
+        """The owner, 2026-12-04: the population "should be under People (likely as
+        its own box for the Moon and Mars)", not in the Marines tile."""
         page = _type_body(self.gui, "te_sr_colony_page")
         row = _type_body(self.gui, "te_sr_colony_row")
         for body in (page, row):
             self.assertRegex(body, r'block "def_marines_tt" \{\s*tooltip = "je_space_race_widget_def_marines_tt"\s*\}')
-        self.assertRegex(page, r'block "def_marines" \{\}\s*\}\s*te_sr_page_value = \{\s*default_format = "#grey"\s*'
-                               r'block "def_world_people" \{\s*visible = no\s*\}')
+        self.assertNotIn("def_world_people", page + row)
+        people, autonomy = page.index('text = "je_space_race_widget_cv_people"'), page.index('text = "je_space_race_widget_cv_autonomy"')
+        box = page.index("te_sr_page_tile_wide = {")
+        self.assertTrue(people < box < autonomy, "the box sits in the People section")
+        self.assertRegex(page[box:autonomy], r'block "world_people_visible" \{\s*visible = no\s*\}')
+        self.assertIn("type te_sr_page_tile_wide = widget {", self.gui)
         pages = _instances(_type_body(self.rows, "te_sr_colony_pages"), "te_sr_colony_page")
         rows = _instances(_type_body(self.rows, "te_sr_colony_rows"), "te_sr_colony_row")
         for site, pg, rw in zip(gss.panel_order(), pages, rows):
@@ -391,11 +405,45 @@ class WorldPeopleTest(unittest.TestCase):
                     for inst in (pg, rw):
                         self.assertIn(f'tooltip = "je_space_race_widget_def_marines_tt_{w}"', inst)
                     self.assertIn(f"[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
-                                  f"'sr_world_people_{w}'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_{w}', "
-                                  f"'je_space_race_widget_def_world_people_k_{w}' )]", pg)
+                                  f"'sr_world_people_{w}'), '(CFixedPoint)1000' ), 'je_space_race_widget_world_people_n_{w}', "
+                                  f"'je_space_race_widget_world_people_k_{w}' )]", pg)
+                    self.assertIn(f'text = "je_space_race_widget_world_people_label_{w}"', pg)
+                    self.assertIn(f'tooltip = "je_space_race_widget_world_people_tt_{w}"', pg)
                 else:
                     self.assertNotIn("def_marines_tt", pg + rw)
-                self.assertNotIn("def_world_people", rw)
+                    self.assertNotIn("world_people", pg)
+                self.assertNotIn("world_people", rw)
+
+    def test_the_defenses_view_shows_the_marines_a_colony_needs(self):
+        """The owner, 2026-12-04: "include the marines required for garrisons next
+        to the status": the battalions a hold of the colony takes, whole, and at
+        least a Garrison order's while one waits; red while they are short."""
+        pages = _instances(_type_body(self.rows, "te_sr_colony_pages"), "te_sr_colony_page")
+        rows = _instances(_type_body(self.rows, "te_sr_colony_rows"), "te_sr_colony_row")
+        display = _read(os.path.join(REPO, "common", "script_values", "sr_sites_display_generated.txt"))
+        for site, pg, rw in zip(gss.panel_order(), pages, rows):
+            k = site.key
+            with self.subTest(site=k):
+                start = display.index(f"\nsr_disp_def_need_{k} = {{") + 1
+                block = display[start:_close(display, display.index("{", start))]
+                self.assertIn(f"limit = {{ global_var:sr_site_holder_{k} ?= this }}", block)
+                self.assertIn(f"value = sr_site_hold_need_{k}", block)
+                self.assertLess(block.index("ceiling = yes"), block.index("min = sr_garrison_marines_needed"))
+                self.assertIn(f"has_global_variable = sr_site_garrison_due_{k} }} min = sr_garrison_marines_needed", block)
+                start = display.index(f"\nsr_disp_def_need_short_{k} = {{") + 1
+                block = display[start:_close(display, display.index("{", start))]
+                self.assertIn(f"sr_site_shared_marines_{k} < sr_garrison_marines_needed", block)
+                self.assertIn(f"sr_site_hold_marines_{k} < sr_site_hold_need_{k}", block)
+                self.assertIn(f"'sr_disp_def_need_{k}'", rw)
+                self.assertIn(f"'sr_disp_def_need_{k}'", pg)
+                self.assertIn('blockoverride "def_need_visible"', rw)
+                self.assertNotIn('blockoverride "def_need_visible"', pg)
+        row = _type_body(self.gui, "te_sr_colony_row")
+        self.assertIn('text = "je_space_race_widget_def_need_label"', row)
+        self.assertIn('tooltip = "je_space_race_widget_def_need_tt"', row)
+        need = self._loc(self.loc, "je_space_race_widget_def_need_tt")
+        for name in ("sr_garrison_marines_needed", "sr_hold_people_per_battalion", "sr_aut_break_level"):
+            self.assertIn(f"ScriptValue('{name}')", need)
 
     def test_the_marines_concept_explains_garrisons_and_holds(self):
         text = self._loc(self.concepts, "concept_sr_marines_desc")

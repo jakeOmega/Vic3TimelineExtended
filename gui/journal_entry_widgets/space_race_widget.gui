@@ -1724,11 +1724,61 @@ types space_race_widget_types
 					}
 				}
 				### Defenses (Full Colonies): calm, blockaded, under assault, occupied
-				### (with the occupier's flag) or interdicted.
+				### (with the occupier's flag) or interdicted; beside it, from x 144,
+				### the marines the colony needs (the owner, 2026-12-04: "include the
+				### marines required for garrisons next to the status"): "Needs 2",
+				### red while a garrison or a hold waits on them (sr_disp_def_need_<key>,
+				### sr_disp_def_need_short_<key>). 140 + 4 + 80 = 224; line 1 is then
+				### 8 + 24 + 180 + 24 + 224 + 4 x 4 = 476, in the 480 column.
 				widget = {
 					visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_colony_view', 'defences') )]"
-					size = { 140 24 }
+					size = { 224 24 }
 					parentanchor = vcenter
+
+					flowcontainer = {
+						position = { 144 0 }
+						parentanchor = vcenter
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
+						tooltip = "je_space_race_widget_def_need_tt"
+						block "def_need_visible" {
+							visible = no
+						}
+
+						textbox = {
+							parentanchor = vcenter
+							autoresize = yes
+							max_width = 52
+							align = left|nobaseline
+							using = te_sr_fontsize_row
+							elide = right
+							default_format = "#grey"
+							text = "je_space_race_widget_def_need_label"
+						}
+						textbox = {
+							parentanchor = vcenter
+							autoresize = yes
+							max_width = 24
+							align = left|nobaseline
+							using = te_sr_fontsize_row
+							elide = right
+							default_format = "#v"
+							block "def_need" {}
+						}
+						textbox = {
+							parentanchor = vcenter
+							autoresize = yes
+							max_width = 24
+							align = left|nobaseline
+							using = te_sr_fontsize_row
+							elide = right
+							default_format = "#R"
+							block "def_need_short" {
+								visible = no
+							}
+						}
+					}
 
 					textbox = {
 						parentanchor = left|vcenter
@@ -2739,6 +2789,33 @@ types space_race_widget_types
 						}
 					}
 				}
+				### On the Moon and Mars, our people on the whole world, in a box
+				### of its own under People (the owner, 2026-12-04: "It should be
+				### under People"): Our Lunar or Martian Population, the caption
+				### linking the planetary population concept, the figure
+				### sr_world_people_<world> (|0 under 1,000, |K from it), the hover
+				### the battalions a hold of them all would take. Hidden elsewhere.
+				te_sr_page_tile_wide = {
+					block "world_people_visible" {
+						visible = no
+					}
+					blockoverride "tile_tooltip" {
+						block "world_people_tt" {}
+					}
+					blockoverride "tile_icon" {
+						texture = "gfx/interface/icons/generic_icons/population.dds"
+					}
+					blockoverride "tile_caption" {
+						block "world_people_caption" {}
+					}
+					blockoverride "tile_value" {
+						te_sr_page_value = {
+							default_format = "#v"
+							max_width = 400
+							block "world_people" {}
+						}
+					}
+				}
 
 				te_sr_page_heading = {
 					blockoverride "heading_text" {
@@ -2942,17 +3019,9 @@ types space_race_widget_types
 							blockoverride "tile_caption" {
 								text = "je_space_race_widget_ch_marines"
 							}
-							### On the Moon and Mars, our people on the world beside
-							### them (sr_world_people_<world>; playtest notes S2).
 							blockoverride "tile_value" {
 								te_sr_page_value = {
 									block "def_marines" {}
-								}
-								te_sr_page_value = {
-									default_format = "#grey"
-									block "def_world_people" {
-										visible = no
-									}
 								}
 							}
 						}
@@ -3007,6 +3076,39 @@ types space_race_widget_types
 												datacontext = "[State.GetCountry]"
 											}
 										}
+									}
+								}
+							}
+						}
+					}
+					### The marines the colony needs, the list's "Needs" cell beside
+					### its status (the owner, 2026-12-04): a Garrison order's
+					### battalions while one waits, else those a hold at the break
+					### level would take (sr_disp_def_need_<key>), red while a garrison
+					### or a hold waits on them.
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_def_need_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/generic_icons/battalions.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_ch_marines_needed"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "def_need" {}
+								}
+								te_sr_page_value = {
+									default_format = "#R"
+									block "def_need_short" {
+										visible = no
 									}
 								}
 							}
@@ -4094,6 +4196,49 @@ types space_race_widget_types
 			position = { 54 3 }
 			autoresize = yes
 			max_width = 175
+			elide = right
+			align = left|nobaseline
+			using = te_sr_fontsize_overview
+			block "tile_caption" {}
+		}
+		flowcontainer = {
+			position = { 54 23 }
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			block "tile_value" {}
+		}
+	}
+
+	### A reading across the whole column (472): te_sr_page_tile's shape, for a
+	### caption too long for half of it ("Our Martian Population" and its
+	### concept link). The caption's and the figure's column is 472 - 54 - 8 = 410.
+	type te_sr_page_tile_wide = widget {
+		size = { 472 50 }
+		block "tile_tooltip" {}
+
+		background = {
+			using = entry_bg_simple
+		}
+		widget = {
+			size = { 42 42 }
+			position = { 4 0 }
+			parentanchor = left|vcenter
+
+			background = {
+				using = dark_area
+				alpha = 0.3
+			}
+			icon = {
+				size = { 34 34 }
+				parentanchor = center
+				block "tile_icon" {}
+			}
+		}
+		textbox = {
+			position = { 54 3 }
+			autoresize = yes
+			max_width = 410
 			elide = right
 			align = left|nobaseline
 			using = te_sr_fontsize_overview
@@ -7793,8 +7938,12 @@ types space_race_widget_types
 						block "fl_strength" {}
 					}
 				}
+				### Its hover: the rule, then what this fleet's tenders add (the
+				### owner, 2026-12-04; je_space_race_widget_fl_<n>_dv_tt).
 				te_sr_fl_gauge = {
-					tooltip = "je_space_race_widget_fl_dv_tt"
+					block "fl_dv_tt" {
+						tooltip = "je_space_race_widget_fl_dv_tt"
+					}
 					blockoverride "fg_label" {
 						text = "je_space_race_widget_fl_col_dv"
 					}
@@ -10063,6 +10212,12 @@ types space_race_widget_types
 				direction = horizontal
 				spacing = 4
 
+				### Upkeep (the owner, 2026-12-04): what the fleets' upkeep costs a
+				### week at our market's prices (sr_disp_sc_upkeep_cost), the share
+				### it adds to the line under it, and a go-to arrow at the top right
+				### opening Space Command's building, in the state the month's upkeep
+				### refresh found it in (sr_sc_state). The arrow sits past the
+				### caption: 78 + "Upkeep" < 206.
 				te_banking_ov_cell = {
 					tooltip = "je_space_race_widget_sc_upkeep_tt"
 					blockoverride "caption" {
@@ -10077,6 +10232,27 @@ types space_race_widget_types
 					blockoverride "word" {
 						te_banking_ov_word = {
 							text = "je_space_race_widget_ovc_sc_upkeep_word"
+						}
+					}
+					blockoverride "third_line" {
+						te_banking_ov_word = {
+							position = { 78 46 }
+							text = "je_space_race_widget_ovc_sc_upkeep_fig"
+						}
+					}
+					blockoverride "badge" {
+						widget = {
+							position = { 208 4 }
+							size = { 24 24 }
+							visible = "[JournalEntry.GetCountry.MakeScope.Var('sr_sc_state').IsSet]"
+							datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_sc_state').GetState]"
+
+							button_icon_goto = {
+								size = { 24 24 }
+								datacontext = "[State.GetBuilding('building_space_command')]"
+								tooltip = "je_space_race_widget_sc_open_tt"
+								onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -11009,7 +11185,9 @@ types space_race_widget_types
 						}
 					}
 					te_sr_fl_gauge = {
-						tooltip = "je_space_race_widget_fl_dv_tt"
+						block "fl_dv_tt" {
+							tooltip = "je_space_race_widget_fl_dv_tt"
+						}
 						blockoverride "fg_label" {
 							text = "je_space_race_widget_fl_col_dv"
 						}

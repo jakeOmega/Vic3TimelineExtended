@@ -4950,6 +4950,11 @@ def render_autonomy_display() -> list[str]:
            "#   sr_disp_hold_<fig>_<key>      a hold's figures, ours only: marines, need, loss",
            "#                                 (the world's) a month, months it holds, and 1 while",
            "#                                 it loses nothing (steady)",
+           "#   sr_disp_def_need_<key>        the marines it needs, ours only (the owner, 2026-12-04:",
+           "#                                 beside its status): the battalions a hold of it at the",
+           "#                                 break level takes, whole, and at least",
+           "#                                 sr_garrison_marines_needed while a Garrison order waits",
+           "#   sr_disp_def_need_short_<key>  1 while a garrison or a hold waits on more than stand there",
            "#   sr_disp_free_<key>            1 while it is a free colony",
            "#   sr_disp_free_ties_<key>       our ties with it, whole",
            "#   sr_disp_free_supplied_<key>   1 while we supply it"]
@@ -4973,6 +4978,22 @@ def render_autonomy_display() -> list[str]:
                                    ("loss", f"sr_site_hold_world_loss_{k}"), ("months", f"sr_site_hold_months_{k}"))],
                 f"sr_disp_hold_steady_{k} = {{ value = 0 if = {{ limit = {{ global_var:sr_site_holder_{k} ?= this "
                 f"has_global_variable = sr_site_resisting_{k} sr_site_hold_world_loss_{k} <= 0 }} value = 1 }} }}",
+                f"sr_disp_def_need_{k} = {{",
+                "\tvalue = 0",
+                "\tif = {",
+                f"\t\tlimit = {{ global_var:sr_site_holder_{k} ?= this }}",
+                f"\t\tvalue = sr_site_hold_need_{k}",
+                "\t\tceiling = yes",
+                f"\t\tif = {{ limit = {{ has_global_variable = sr_site_garrison_due_{k} }} min = sr_garrison_marines_needed }}",
+                "\t}",
+                "}",
+                f"sr_disp_def_need_short_{k} = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ global_var:sr_site_holder_{k} ?= this has_global_variable = sr_site_garrison_due_{k} "
+                f"sr_site_shared_marines_{k} < sr_garrison_marines_needed }} value = 1 }}",
+                f"\tif = {{ limit = {{ global_var:sr_site_holder_{k} ?= this has_global_variable = sr_site_resisting_{k} "
+                f"sr_site_hold_marines_{k} < sr_site_hold_need_{k} }} value = 1 }}",
+                "}",
                 f"sr_disp_free_{k} = {{",
                 "\tvalue = 0",
                 f"\tif = {{ limit = {{ has_global_variable = sr_site_free_{k} }} value = 1 }}",
@@ -5719,8 +5740,8 @@ def _switch_row(site: Site) -> list[str]:
 # specializations' full names are the page's; the crews cell in its three colors
 # is the list's.
 _PAGE_ONLY = re.compile(r"mod_\w+_dismantl\w+|mod_\w+_boons|aut_revoke_button|module_(?:draw|resorts|resorts_tooltip)|page_name_[ab]"
-                        r"|aut_held_(?:steady|months)_visible|def_world_people")
-_ROW_ONLY = re.compile(r"settler_crews(?:_exact|_short)?|aut_held_visible")
+                        r"|aut_held_(?:steady|months)_visible|world_people(?:_visible|_tt|_caption)?")
+_ROW_ONLY = re.compile(r"settler_crews(?:_exact|_short)?|aut_held_visible|def_need_visible")
 
 
 def _without(lines: list[str], names: re.Pattern) -> list[str]:
@@ -5894,14 +5915,27 @@ def _colony_blocks(site: Site) -> list[str]:
     out += _override("def_integrity", f'raw_text = "#v [{_sv(f"sr_disp_def_integrity_{k}")}|0]%#!"')
     # The marines defending it: on the Moon and Mars, ours at our other colonies there too.
     out += _override("def_marines", f'raw_text = "#v [{_sv(f"sr_site_shared_marines_{k}")}|0]#!"')
-    # On the Moon and Mars, our people on the world beside them, and in the hover the
-    # battalions a hold of them all would need (playtest notes S2).
+    # On the Moon and Mars, the marines' hover adds the battalions a hold of our people
+    # on the world would need (playtest notes S2); the people themselves are the
+    # page's People box (the owner, 2026-12-04: "It should be under People"): Our
+    # Lunar or Martian Population, its caption linking the planetary population
+    # concept, the figure |0 under 1,000 and |K from it.
     if (world := world_of(site)) in SHARED_WORLDS:
         out += _override("def_marines_tt", f'tooltip = "je_space_race_widget_def_marines_tt_{world}"')
-        out += _override("def_world_people", "visible = yes",
+        out += _override("world_people_visible", "visible = yes")
+        out += _override("world_people_tt", f'tooltip = "je_space_race_widget_world_people_tt_{world}"')
+        out += _override("world_people_caption", f'text = "je_space_race_widget_world_people_label_{world}"')
+        out += _override("world_people",
                          f"text = \"[SelectLocalization( LessThan_CFixedPoint( {_sv(f'sr_world_people_{world}')}, "
-                         f"'(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_{world}', "
-                         f"'je_space_race_widget_def_world_people_k_{world}' )]\"")
+                         f"'(CFixedPoint)1000' ), 'je_space_race_widget_world_people_n_{world}', "
+                         f"'je_space_race_widget_world_people_k_{world}' )]\"")
+    # The marines the colony needs, beside its status in the list and in a tile of
+    # its own on the page (the owner, 2026-12-04: "include the marines required for
+    # garrisons next to the status"), red while a garrison or a hold waits on them.
+    need, short = f"sr_disp_def_need_{k}", f"sr_disp_def_need_short_{k}"
+    out += _override("def_need_visible", f'visible = "[{_ge(need, 1)}]"')
+    out += _override("def_need", f'visible = "[{_eq(short, 0)}]"', f'raw_text = "[{_sv(need)}|0]"')
+    out += _override("def_need_short", f'visible = "[{_eq(short, 1)}]"', f'raw_text = "[{_sv(need)}|0]"')
     for code, name in ((0, "calm"), (1, "blockaded"), (2, "assault"), (3, "occupied"), (4, "interdicted")):
         out += _override(f"def_{name}_visible", f'visible = "[{_eq(dstatus, code)}]"')
     out += _override("def_occupier_context",

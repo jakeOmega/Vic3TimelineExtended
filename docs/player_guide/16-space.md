@@ -10,12 +10,12 @@ Program building, unlocked by Guided Missiles in era 7, before any of them can
 make progress. The Space Race game rule controls the system; with it off, the
 journal entries and their events never appear. Its Full Colonies setting, the
 default, and its Simple Colonies setting also make colony fleets take months or
-years to arrive, give colonies settlers and modules, tie Extraplanetary Bases to
+years to arrive, give colonies settlers and modules, tie Extraplanetary Mines to
 the room colonies give, let a colony change hands, and let colonies grow
 restless and break away (see [Colony fleets in
 flight](#colony-fleets-in-flight), [Colony settlers](#colony-settlers),
-[Colony modules](#colony-modules), [Extraplanetary Base
-room](#extraplanetary-base-room), [Resort Colony room](#resort-colony-room),
+[Colony modules](#colony-modules), [Extraplanetary Mine
+room](#extraplanetary-mine-room), [Resort Colony room](#resort-colony-room),
 [Ceding a colony](#ceding-a-colony) and
 [Colony autonomy and free colonies](#colony-autonomy-and-free-colonies)).
 Full Colonies adds warships in space: fleets you build, move between the
@@ -229,7 +229,7 @@ needs you, with the detail on hover. A word turns red when something is due:
 | Defense | Under Full Colonies only. Calm; or, in red, what threatens you (Under assault, Blockaded, Occupied, Interdicted, Earth blockaded or Launch site lost) and the colony it threatens. Hover it for every colony under threat and any hostile fleet on its way. |
 | Modules | How many modules are queued, and fabrication's stock. Queue empty turns red once the stock is full and waiting. |
 | Next Window | The months to your chemical rockets' next launch window, Open now, Any month once your drive needs no window, or No site left; and the stage. |
-| Base Room | Once you have In-Situ Resource Utilization: your Extraplanetary Base levels, built and queued, against your room (120 +20 / 400 with 20 queued, or their sum once the figures run long), red once they pass it, and the site the next level goes to, queued levels counted, or "next at −75%" once they pass all of your room. Hover it for that site's type, grade and profit a level (see [Extraplanetary Base room](#extraplanetary-base-room)). |
+| Mine Room | Once you have In-Situ Resource Utilization: your Extraplanetary Mine levels, built and queued, against your room (120 +20 / 400 with 20 queued, or their sum once the figures run long), red once they pass it, and the site the next level goes to, queued levels counted, or "next at −75%" once they pass all of your room. Hover it for that site's type, grade and profit a level (see [Extraplanetary Mine room](#extraplanetary-mine-room)). |
 | Resort Room | Once you have Space Colonization: the same for your Resort Colony levels and their room, and the draw the next level would work at (see [Resort Colony room](#resort-colony-room)). |
 | Hostile Fleet | Under Full Colonies, while a fleet of a country at war with you is on its way to Earth: Earth in the weeks until the first lands, and their strength at and bound for Earth against your fleets there. Red while a landing would tip the balance: you have no fleet at Earth and it isn't blockaded already, or yours holds against what is there now but not against what is coming too. Hover it for how many are coming. |
 
@@ -257,7 +257,7 @@ the asteroids, a moon of Jupiter, Saturn, Uranus or Neptune, Venus, Mercury, or 
 dwarf planet). Hovering its name shows the colony's permanent effects, and
 clicking it, or the arrow beside it, opens the colony's page in a window of its
 own, Our Colonies. The page sets out People, Autonomy, (under Full Colonies)
-Defenses and, with In-Situ Resource Utilization, the colony's Extraplanetary Base
+Defenses and, with In-Situ Resource Utilization, the colony's Extraplanetary Mine
 levels on the left, and Modules on the right,
 each with its control beside its heading (the settler priority, Clear, Abandon,
 and Revoke while the colony has a charter),
@@ -271,10 +271,10 @@ shows:
 | View | Shows | Above the rows |
 |---|---|---|
 | People (the default) | Each colony's people and room, its crews in use against the crews it has (green with crews to spare for the modules queued and on their way, yellow with just enough, red short) and its settler priority | Settlers a month, last month's settlers and their Launch Capacity a week, and your people off Earth |
-| Modules | Each colony's crews against the crews it needs (red while short), its Habitats against their cap (red past it) and its Extraplanetary Base room and grade, then every module's level with a button to queue one more | Fabrication, shipments, module upkeep, Extraplanetary Base and Resort Colony room, and the queue in a box of its own with when its next module is built |
+| Modules | Each colony's crews against the crews it needs (red while short), its Habitats against their cap (red past it) and its Extraplanetary Mine room and grade, then every module's level with a button to queue one more | Fabrication, shipments, module upkeep, Extraplanetary Mine and Resort Colony room, and the queue in a box of its own with when its next module is built |
 | Autonomy | Each colony's autonomy, how much it moves a month (hover it for that colony's terms), what it is building of its own, its charter or garrison, and Abandon | Free colony trade; the free colonies are listed below the rows |
 | Defenses | Each colony's Defenses, integrity and marines, and what threatens it | |
-| Bases | With In-Situ Resource Utilization, the Near-Earth Asteroids and each colony: its ground type and grade, your levels there against its room with − and + to assign them, and a level's profit and output (see [The Bases view](#the-bases-view)) | The Assign for the most profit checkbox, your levels against your room, what is moving and why, and your bases' output and profit a week |
+| Mines | With In-Situ Resource Utilization, the Near-Earth Asteroids and each colony: its ground type and grade, your levels there against its room with − and + to assign them, and a level's profit and output (see [The Bases view](#the-mines-view)) | The Assign for the most profit checkbox, your levels against your room, what is moving and why, and your bases' output and profit a week |
 
 The section stays on the panel when the program is Idle, so you can always see
 where your colony modifiers come from. Under Races Only, Colonies lists your
@@ -369,7 +369,7 @@ whatever the funding and approach, and its reward fades over twenty years.
 | Who Flies First? | Orbital Flight | Civilian volunteer (riskier; prestige, cultural pull); military test pilot (lower risk, faster; military research, influence); scientist (a little riskier; research, innovation cap) |
 | Where the Eagle Shall Land | Moon Landing | Shackleton Crater (much riskier, faster; research, innovation cap); Equatorial Plain (lower risk; prestige, research); Sea of Tranquility (a little riskier; prestige, cultural pull); far side of the Moon (riskier, faster; research, innovation cap) |
 | Where Shall We Send the Probe? | Deep-Space Probe | Venus (riskier; research, space race progress); Mars (lower risk, faster; the most space race progress, prestige); the asteroid belt (much riskier; space race progress, innovation cap); the Grand Tour past Jupiter and the planets beyond it (slower and costlier; research, space race progress, prestige and innovation cap, each no higher than the best single target's) |
-| The Mars Strategy | Mars Landing | Direct landing (much riskier, much faster; prestige, cultural pull); orbital-first (slightly lower risk, faster; research, Space Program throughput); robotic precursors (lower risk; Extraplanetary Base throughput, innovation cap, and Mars Resource Extraction: research speed, space race progress and cultural pull) |
+| The Mars Strategy | Mars Landing | Direct landing (much riskier, much faster; prestige, cultural pull); orbital-first (slightly lower risk, faster; research, Space Program throughput); robotic precursors (lower risk; Extraplanetary Mine throughput, innovation cap, and Mars Resource Extraction: research speed, space race progress and cultural pull) |
 
 ## Space race funding and cost
 
@@ -548,7 +548,7 @@ small permanent modifier on the journal entry. Under Simple Colonies and Full
 Colonies you can raise it, and add the other, with modules (see [Colony
 modules](#colony-modules)). The options differ by site:
 research speed, military research speed, innovation cap, space race progress,
-Extraplanetary Base, Fusion Plant or Orbital Solar Collector throughput,
+Extraplanetary Mine, Fusion Plant or Orbital Solar Collector throughput,
 Advanced Materials or Launch Capacity output, cultural pull, influence,
 diplomatic reputation or cheaper military goods. Your first colony also brings
 the event Beyond the Blue.
@@ -779,7 +779,7 @@ colonies:
 
 | Facility | A staffed level gives |
 |---|---|
-| Mining Complex | +50 Extraplanetary Base room at the colony |
+| Mining Complex | +50 Extraplanetary Mine room at the colony |
 | Orbital Yard | +4 module fabrication points a month; under Full Colonies, +0.5 Space Command strength a month while you have a Space Command in a state you control. Modules for your colonies on its world, or on any moon of the same planet, are built at the yard (see below) |
 | Research Station | +25 innovation cap, which pays only while your universities make more innovation than you can invest |
 | Cultural Center | +3% cultural pull, +1% prestige, and +1 to the colony's Resort Draw |
@@ -975,7 +975,7 @@ top three, queues one module a year at each colony when it has money to spare:
 a Habitat once its people fill three quarters of its room, within the cap, otherwise the next
 specialization level its crews can run, its founding specialization first, then
 a facility its crews can run: an Administration where autonomy has reached 25 and is heading for 45
-or more and it has 50 authority to spare, a Mining Complex when its bases outgrow their room, an Off-World Resort once
+or more and it has 50 authority to spare, a Mining Complex when its mines outgrow their room, an Off-World Resort once
 its Resort Colonies, built and queued, fill all of its resort room, Terraforming once its
 people fill half its room, a Nuclear Command Center with nuclear weapons, an Orbital Yard with a Space Command, an Orbital Yard, Cultural Center or Materials Foundry that a discovery there doubles, otherwise a Research Station. While
 anything is queued it runs the best fabrication method it has whose cost fits
@@ -983,9 +983,9 @@ in a twentieth of its government's weekly income, or its cheapest one if none
 does. It never builds Spaceports or Defenses, and never pays for a Habitat past
 a colony's cap.
 
-### Extraplanetary Base room
+### Extraplanetary Mine room
 
-Under Simple Colonies and Full Colonies, Extraplanetary Bases need room. With
+Under Simple Colonies and Full Colonies, Extraplanetary Mines need room. With
 Asteroid Mining, the near-Earth asteroids give every country room for 10 levels,
 and each colony you hold adds its own, from 50 levels on the small outer moons to 300 at 16 Psyche,
 and 50 more for each staffed level of its Mining Complexes.
@@ -1031,21 +1031,21 @@ weigh a site before you colonize or seize it.
 
 Levels past all of your room work at −75% and count as Mixed. Before Asteroid
 Mining, a country with no colony has no room at all. One country modifier,
-Extraplanetary Base Room, carries the average grade over all your levels, so
+Extraplanetary Mine Room, carries the average grade over all your levels, so
 only the levels past the room pay the penalty: with room for 10 and 20 levels
-built, the base works at −37.5%. Every base building carries the same mix, the
-average over the sites all your levels work (Extraplanetary Base Ground), so
+built, the mine works at −37.5%. Every mine building carries the same mix, the
+average over the sites all your levels work (Extraplanetary Mine Ground), so
 with every level at one site each building shows that site's type. A new poor colony adds room without lowering what
-your levels already earn. The overview's Base Room cell shows your levels, built
+your levels already earn. The overview's Mine Room cell shows your levels, built
 and queued, against your room, and names the site the next level goes to, its
 hover giving that site's type, grade and profit a level; it reads −75% at once
 when your queue passes all of your room. Private investors don't build past your
 room, and AI governments don't either; your government can, at the penalty.
-Under Races Only, bases have no room limit and no ground types.
+Under Races Only, mines have no room limit and no ground types.
 
-#### The Bases view
+#### The Mines view
 
-The Colonies section's Bases view, shown under Simple and Full Colonies once you
+The Colonies section's Mines view, shown under Simple and Full Colonies once you
 have In-Situ Resource Utilization, says where your levels work and what they
 make. At the top are:
 
@@ -1053,7 +1053,7 @@ make. At the top are:
 - your levels against your room;
 - what is moving and why: the pace, the two sites and the gain, or why levels
   stay where they are;
-- what your bases make of each good and their profit a week, before other
+- what your mines make of each good and their profit a week, before other
   modifiers: Now, and If prices hold with the checkbox on or At our assignments
   with it off.
 
@@ -1069,7 +1069,7 @@ grade 0 and base prices: about £360 a week on the Asteroid Mine, and about £1,
 once Tethered Launch and Fusion Tugs cut its Launch Capacity. It never moves
 levels to a site that loses money, so when every site loses money, levels stay
 where they are until prices recover. A feed notice tells you when it starts
-moving your bases to a different type of ground.
+moving your mines to a different type of ground.
 
 **By hand**, the − and + buttons on a site set how many levels you want there:
 5 a click, 25 a right-click. A click switches the checkbox off, keeping where
@@ -1083,9 +1083,9 @@ with room when they're built. Switching the checkbox back on drops your
 assignments.
 
 **Every move is paced**, whoever decides it: a 48th of your levels a month,
-rounded up and at least one, so 4 a month for a base of 150 levels and at least
-a quarter of the base a year. Since the checkbox and your buttons share the
-pace, switching the checkbox off and on gains nothing, and a large base can't
+rounded up and at least one, so 4 a month for a mine of 150 levels and at least
+a quarter of the mine a year. Since the checkbox and your buttons share the
+pace, switching the checkbox off and on gains nothing, and a large mine can't
 flip its own market in a month. New levels go straight to their place.
 
 **A blockaded or occupied colony** gives no room: at the next monthly update its
@@ -1099,13 +1099,13 @@ Space Colonization brings the Resort Colony, a building of its own. Its Luxury
 Resorts method makes Art and Entertainment and Tourism from Launch Capacity, a little
 electronics and Advanced Materials, and wine, furniture and fruit for the
 guests: about £132,000 a level a week at base prices. Under Simple Colonies and
-Full Colonies its levels need room, as bases do, but room of their own. Earth
+Full Colonies its levels need room, as mines do, but room of their own. Earth
 orbit gives every country room for 20 levels, and each colony you hold adds its
 own, from 20 levels on the small moons to 100 on Mars, and 20 more
 for each staffed level of its Off-World Resorts. Each colony's room has a draw
 (Resort Draw, a term you can hover in game): how many guests it brings in, the
 spectacle against the length of the trip. It raises or lowers the output of the
-levels that work it, as the grade does for bases:
+levels that work it, as the grade does for mines:
 
 | Sites | Draw |
 |---|---|
@@ -1124,7 +1124,7 @@ Valles Marineris with two reads +27%; each site has its own, so the other Mars
 sites don't share it. Your levels fill the best room first, in the order of the
 table above, and any past all of it work at −75%. One
 country modifier, Resort Colony Room, carries the average over all your levels,
-as Extraplanetary Base Room does for bases. The overview's Resort Room cell
+as Extraplanetary Mine Room does for mines. The overview's Resort Room cell
 shows your levels, built and queued, against your room and the draw the next
 level would work at. The Modules view shows your levels against your room, and
 each colony's page and its line in Solar System its own room and draw. Private
@@ -1447,7 +1447,7 @@ hulls wait on the ground in the reserve until they are launched (see
 | Rapid response | 0.5 | 0.5 | 12 | Takes losses first; a fleet of these alone flies one drive faster |
 | Siege ship | 0.5 | 2 | 18 | |
 | Assault carrier | 0.25 | 0.25 | 12 | Carries 2 marine battalions a point of strength |
-| Tender | 0.1 | 0.1 | 36 | Adds propellant and supply to its fleet |
+| Tender | 0.1 | 0.1 | 36 | Raises its fleet's propellant by its share of the fleet's strength (a quarter in tenders carries 25% more) and its supply by twice that share |
 
 Every Space Command uses a maintenance line, the same whatever its method and
 however many levels it has: 20 Electronic Components, 20 Wired and 20 Wireless
@@ -1459,7 +1459,8 @@ method or cutting levels doesn't lower it. If annexed or formed land brings a
 second Space Command, the smaller of the two is dismantled, whichever it is (on
 a tie, the one outside your capital), and you are told. A large fleet
 makes Space Command costlier to run; it builds as fast while those goods can be
-bought.
+bought. The Upkeep cell gives what the upkeep costs a week at your market's
+prices, and its arrow opens the Space Command building.
 Directed Energy Weapons, Orbital Weapon Platforms and Antimatter Production each
 raise your fleets' fire by a quarter.
 
@@ -1719,10 +1720,13 @@ at most one a week, and the war support breakdown shows Battles in space.
 A colony is blockaded when an enemy fleet stands off at its location and none
 of its holder's fleets holds orbit there. A colony on the Moon is blockaded
 while its holder's Earth is (see [Holding Earth orbit](#holding-earth-orbit)). Settlers and modules stop reaching it,
-it gives its holder no Extraplanetary Base room, and a specialization that
+it gives its holder no Extraplanetary Mine room, and a specialization that
 ships goods home (mining, industry, propellant) stops; research and observatory
 specializations keep running. The Colonies section's Defenses view lists your
-colonies with their Defenses, integrity, marines and status.
+colonies with their Defenses, integrity, marines and status, and the marines each
+needs: a battalion for every 100,000 people, which a hold by force takes (see
+below), and at least two while a garrison you ordered waits. The figure is red
+while they are short.
 
 A fleet closing in on a site brings its integrity down, from 100 to 0, faster
 with siege ships and against fewer Defenses; the site's Defenses fire back.
@@ -1761,10 +1765,10 @@ So the colony with the most Defenses stays the hardest to take, and a colony
 with none of its own still holds out longer than it would alone. An occupied
 colony shares nothing: its occupier's garrison defends it alone, and its
 Defenses fire for no one. The Defenses view's Marines and the target's hover
-give the shared figures. A colony's page there shows beside its Marines
-your people on that world, in colonies of yours not occupied, as the Moon's and
-Mars's hovers on the system map do, and its Marines hover the battalions it
-would take to hold them all by force. The moons of Jupiter, Saturn, Uranus and Neptune share
+give the shared figures. A colony's page there shows under People your
+Lunar or Martian Population: your people on that world, in colonies of yours not
+occupied, as the Moon's and Mars's hovers on the system map do. Its hover and the
+Marines hover give the battalions it would take to hold them all by force. The moons of Jupiter, Saturn, Uranus and Neptune share
 none of this: each moon is a world of its own, though an Orbital Yard on one of
 them builds for all of its planet's moons.
 
@@ -1902,7 +1906,7 @@ The race is over for you once you have finished all six single-goal
 milestones, all 40 sites have been claimed by anyone, and no program of yours is
 still running. A power that gets there after the last site is gone qualifies as
 soon as its own six milestones are done. From then on, the progress your
-sources still give each month goes into your Extraplanetary Bases and Resort
+sources still give each month goes into your Extraplanetary Mines and Resort
 Colonies as Commercial Space Industry: each point of monthly progress adds +5%
 throughput to both, up to +50% at 10 points. The first time it
 applies, the event The Commercial Space Age tells you.
@@ -1916,7 +1920,7 @@ and neither do progress bonuses such as Antimatter Engines. The figure is
 recalculated every month, so a new Space Elevator level or a space company
 losing its prosperity shows in the next one.
 
-Commercial Space Industry does nothing until you build Extraplanetary Bases
+Commercial Space Industry does nothing until you build Extraplanetary Mines
 (In-Situ Resource Utilization). A Space Elevator of 10 levels reaches the cap on its own. The
 Space Program's method counts for at most one point, so once the race is over
 you can switch it to Earth Orbit, which uses 500 Launch Capacity instead of up to
@@ -1948,13 +1952,13 @@ up.
 
 Every country that uses orbit pays for each point of the index: one with a
 Space Program, a Space Elevator, an Orbital Solar Collector, an Orbital
-Battlestation, an Extraplanetary Base or a Resort Colony.
+Battlestation, an Extraplanetary Mine or a Resort Colony.
 
 | Each point | At 50 | At 100 |
 |---|---|---|
 | +1% setback risk | +50% | +100% (risk still stops at 50% a month) |
 | −0.3% space race pace | −15% | −30% (pace never drops below 0.5 a month) |
-| −0.2% throughput for Extraplanetary Bases, Resort Colonies, Space Elevators, Orbital Battlestations and Solar Receivers | −10% | −20% |
+| −0.2% throughput for Extraplanetary Mines, Resort Colonies, Space Elevators, Orbital Battlestations and Solar Receivers | −10% | −20% |
 
 Nothing stops: your milestones keep moving, and every cost fades as the debris
 does. An Orbital Battlestation's lower throughput also lowers the military
@@ -2031,7 +2035,7 @@ Their options add progress to the milestones they concern, usually 1 to 3
 months of it, counted at your pace when the event fires as setbacks are; a few
 cost a month or more instead. Some also bring loyalists, radicals or better
 relations. A handful tie the race to other systems: the SpaceX company, a
-Tourism Industry, the United Nations, the Extraplanetary Base and the Space
+Tourism Industry, the United Nations, the Extraplanetary Mine and the Space
 Elevator. They are listed in [Space race event
 list](19-appendix-events.md#space-race-event-list).
 

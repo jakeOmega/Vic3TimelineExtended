@@ -217,12 +217,12 @@ class Modifiers(unittest.TestCase):
             for kind in ("bonus", "penalty"):
                 name = f"sr_ebase_mix_{g}_{kind}"
                 with self.subTest(modifier=name):
-                    self.assertEqual(loc.get(name), "Extraplanetary Base Ground")
+                    self.assertEqual(loc.get(name), "Extraplanetary Mine Ground")
                     desc = loc.get(f"{name}_desc", "")
                     self.assertIn(f"${g}$", desc)
-                    # On top of Extraplanetary Base Room, which carries the grade (§ 9.5).
+                    # On top of Extraplanetary Mine Room, which carries the grade (§ 9.5).
                     self.assertIn("on top of $sr_ebase_room_bonus$, which carries the sites' grade", desc)
-        self.assertEqual(loc["sr_ebase_room_bonus"], "Extraplanetary Base Room")
+        self.assertEqual(loc["sr_ebase_room_bonus"], "Extraplanetary Mine Room")
 
 
 

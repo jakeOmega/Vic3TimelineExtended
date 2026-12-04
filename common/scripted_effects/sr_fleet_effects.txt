@@ -1179,7 +1179,23 @@ sr_fl_upkeep_self_check = {
 }
 
 sr_fl_upkeep_apply = {
+	# The state Space Command stands in, for the panel's Upkeep cell, whose go-to
+	# arrow opens the building (the owner, 2026-12-04). Display only; a month old
+	# at most, and gone with the building.
+	if = {
+		limit = { has_variable = sr_sc_state }
+		remove_variable = sr_sc_state
+	}
 	every_scope_state = {
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_space_command
+					level >= 1
+				}
+			}
+			root = { set_variable = { name = sr_sc_state value = prev } }
+		}
 		every_scope_building = {
 			limit = { is_building_type = building_space_command }
 			if = {
