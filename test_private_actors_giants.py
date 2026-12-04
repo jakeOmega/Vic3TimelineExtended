@@ -361,9 +361,18 @@ class DiversifyTest(unittest.TestCase):
         # The regulator is paid in Connections, which money does not buy.
         self.assertNotIn("H = reg", full)
         ready = block(self.triggers, "te_pa_dv_ready")
-        for line in ("te_pa_dv_large = yes", "te_pa_dv_full = yes", "te_pa_retrenching = no",
+        # the owner, 2026-12-04: two of a kind building at once, so a further one of a kind it holds needs each kind
+        # built up (te_pa_dv_built); a first of a kind, and a concession, still need every holding full
+        for line in ("te_pa_dv_large = yes", "te_pa_dv_built = yes", "te_pa_retrenching = no",
                      "te_pa_private_ownership_ended = no"):
             self.assertIn(line, ready)
+        built = block(self.triggers, "te_pa_dv_built")
+        self.assertEqual(re.findall(r"te_pa_dv_full_h = \{ H = (\w+) \}", built), ["cartel", "press"])
+        self.assertEqual(re.findall(r"te_pa_rec_built_up = \{ H = (\w+) \}", built), ["found", "lab", "town"])
+        self.assertIn("te_pa_dv_full = yes", block(self.triggers, "te_pa_dv_first"))
+        for kind in ("lab", "found", "town"):
+            self.assertIn(f"te_pa_dv_first = {{ H = {kind} }}", block(self.triggers, f"te_pa_dv_can_{kind}"))
+        self.assertIn("te_pa_dv_full = yes", block(self.triggers, "te_pa_dv_can_concession"))
         self.assertIn("te_pa_dv_ready = yes", block(self.triggers, "te_pa_can_diversify"))
         self.assertEqual(float(self.values["te_pa_dv_cap_min"][1]), 2)
 
@@ -426,7 +435,8 @@ class DiversifyTest(unittest.TestCase):
         self.assertNotIn("te_pa_note_short = { VERB = diversify }", act)
 
     def test_no_player_or_ai_test(self):
-        for rel, names in ((TRUST_TRIGGERS, ("te_pa_dv_large", "te_pa_dv_full_h", "te_pa_dv_full", "te_pa_dv_ready",
+        for rel, names in ((TRUST_TRIGGERS, ("te_pa_dv_large", "te_pa_dv_full_h", "te_pa_dv_full", "te_pa_dv_built",
+                                             "te_pa_dv_ready", "te_pa_dv_first",
                                              "te_pa_dv_can_lab", "te_pa_dv_can_found", "te_pa_dv_can_town",
                                              "te_pa_dv_can_concession", "te_pa_can_diversify")),
                            (TRUST_EFFECTS, ("te_pa_do_diversify",)),

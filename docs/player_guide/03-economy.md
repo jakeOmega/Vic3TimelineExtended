@@ -870,17 +870,20 @@ its size allows: one laboratory for each 1% of the world's GDP that its yearly
 profit makes up, and one town and one foundation for each third of a percent,
 rounded up and at least one. Most firms hold one of each; the largest firms of a
 late game hold many. While it holds fewer than its size allows, a firm founds the
-next one by its own rule once every one of that kind it holds is full, in the state
-that rule would choose, never two of a kind in one state. A year of welfare grows a
-town the firm holds, a harsh one first, and founds a further town only when every
-town it holds is mild and full; arbitration's year never does. Each one makes all
-of its kind cost more: a point and the upkeep each quarter cost half as much again
-for each one after the first, so with three, each costs twice what one alone
-would. Its laboratories work together: the strongest counts in full and each other
-adds half its strength to the throughput they give, and the strongest alone makes
-its research count for more. The card for each kind heads its holdings with the
-strongest, how many it holds of how many its size allows, and the worst status
-among them, and lists each one with its own strength, ceiling and costs.
+next one by its own rule in the state that rule would choose, never two of a kind
+in one state and at most one of a kind a year. Its first of a kind must be full
+before it founds a second; after that, one may still be below its ceiling when it
+founds the next, so two build at once. A year of welfare grows a town the firm
+holds, a harsh one first, and founds a further town only when every town it holds
+is mild and no more than one is below its ceiling; arbitration's year never does.
+Each one makes all of its kind cost more: a point and the upkeep each quarter
+cost half as much again for each one after the first, so with three, each costs
+twice what one alone would. Its laboratories work together: the strongest counts
+in full and each other adds half its strength to the throughput they give, and
+the strongest alone makes its research count for more. The card for each kind
+heads its holdings with the strongest, how many it holds of how many its size
+allows, and the worst status among them, and lists each one with its own
+strength, ceiling and costs.
 
 A captured regulator is secret: it shows on no row or page until it is exposed,
 and its firm pays for it in secret. A cartel always shows.
@@ -1537,8 +1540,9 @@ many it holds of its limit. A firm that may hold two or more, whose holdings at
 home are all at their ceilings, branches out on its own whatever its goal: it
 founds a laboratory, then a foundation, then, where its executive would not
 break strikes, a mild company town at its seat, each when it has the money for
-it and the last new one has reached its ceiling, and it opens concessions in
-states with its own kind of building.
+it, and it opens concessions in states with its own kind of building. Once it
+holds a kind, it founds the next of that kind as its own rule does, two building
+at once.
 
 A concession starts at strength 10, and its firm buys its strength after its
 holdings at home, a point costing a third less where you hold investment rights
