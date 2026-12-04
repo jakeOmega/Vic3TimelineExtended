@@ -4425,7 +4425,9 @@ sees changes but the three cards' layout; a test runs the script and holds every
      arrow (click it: the map goes to the state), then the strength bar with the ceiling line and its figure, the
      trend, and the next point's price and upkeep (or "not read yet" before the firm's first quarter). The ceiling's
      hover lists its terms as before (#2347). Break the Town sits under the row, grayed with its reason on a mild town.
-     Note anything cut off at 464 wide.
+     Note anything cut off at 464 wide. Then open the window on a firm of the country with the most firms and note the
+     frame rate against the window closed: each of the three cards reads the country's whole list of records every
+     frame.
 696. **The laboratory's and the foundation's cards.** The same for a firm with a laboratory and one with a foundation:
      "In <state>" with the arrow, then the strength row and the money row. The effects lines (research, throughput;
      education, mortality) stay on the card above the row.
@@ -4433,10 +4435,16 @@ sees changes but the three cards' layout; a test runs the script and holds every
      town, a foundation or a laboratory. Until the first month passes the cards may show no row (the records are made
      at the country's first monthly pulse on this build). After one month, each holding has its row with
      the same strength, ceiling, price, upkeep and trend it had; a harsh town is still harsh (its icon, Break the Town
-     enabled). Nothing else on the page moves.
+     enabled). Nothing else on the page moves. Then save, and load that save: every row is still there with the same
+     figures (a record lives on its state).
 698. **Break the Town from the row.** On a harsh town's row, click Break the Town: the town ends, its row and the
      card go, the state card loses the town's line, and the ledger has its line, as before.
 699. **A move.** Ask a firm that has a town to found one in another state (Stage A's move): the row shows the new
-     state at once; the old state's card line goes at the next refresh, as before.
+     state at once; the old state's card line goes at the next refresh, as before. Then a change of owner: a state
+     with a firm's town or foundation passes to another country at a peace. The holding does as it did before the
+     update, and once it ends no row of it shows on either country's cards. Last, a record the engine removes: a split
+     state merges when one owner takes the rest of it, or rebels win a state with a town. The row goes by the next
+     quarter at the latest, no empty row stays, and neither error.log nor debug.log has a line about a destroyed
+     container or the records.
 700. **The rule off and on.** Switch the Private Actors rule off for a few months, then on: at the next month the cards
      have their rows again, with the figures they had (records stay while the rule is off).
