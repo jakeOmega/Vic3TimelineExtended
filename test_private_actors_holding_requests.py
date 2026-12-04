@@ -296,6 +296,22 @@ class GateTest(unittest.TestCase):
         self.assertIn("NOT = { te_pa_rec_holds_in = { H = lab ST = te_pa_fv_inv_st } }",
                       flat(block(HTR, "te_pa_hr_state_ok_hlab")))
 
+    def test_one_town_and_one_foundation_a_state_whoever_holds_them(self):
+        """The review of PR #2385, T8 (R2): the state's own gate, worked rather than read. A town is asked only where no
+        town stands, a foundation only where no foundation stands, whichever firm's."""
+        e = GateEngine()
+        home = country()
+        f = firm(home, fv=100)
+        e.saved["te_pa_fv_inv_firm"] = f
+        for req, var, ok_without in (("htown", "te_pa_st_town_str", True), ("hfound", "te_pa_st_found_str", True)):
+            for held, ok in ((None, ok_without), (40, False)):
+                with self.subTest(request=req, held=held):
+                    st = Scope("state", owner=home)
+                    if held is not None:
+                        st.vars[var] = held
+                    e.saved["te_pa_fv_inv_st"] = st
+                    self.assertEqual(e.trig(e.TRIGGERS[f"te_pa_hr_state_ok_{req}"], home), ok)
+
     def test_every_key_has_its_text(self):
         strings = loc()
         texts = set(re.findall(r"text = ([\w$]+)", code(read(HTR)) + code(read(HFX))))

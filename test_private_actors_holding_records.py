@@ -1690,6 +1690,81 @@ class FoundingKeepsTest(unittest.TestCase):
                 self.assertEqual(world.firm.vars.get("te_pa_spent"), 1.0)
 
 
+class ReviewGapsTest(unittest.TestCase):
+    """The review of PR #2385, T1, T2 and T5 to T7: what the reviewer's mutations got past (M1, M7, M4, M8, M10)."""
+
+    def test_the_survivor_is_loaded_whole_when_the_loaded_laboratory_ends_outside_a_walk(self):
+        # T1 (M1): a robbery takes the loaded laboratory to 0 between quarters; the next sync ends its record and
+        # loads the other, every field of it
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0, te_pa_rec_ceil=50.0, te_pa_rec_mark=0.0)
+        firm = world.firm.vars
+        self.assertIs(firm["te_pa_lab_rec"], own)
+        want = dict(other.vars)
+        run.saved["te_pa_home"] = world.home
+        run.run("te_pa_lab_end = yes", world.firm)
+        run.run("te_pa_rec_sync = { H = lab }", world.firm)
+        self.assertFalse(own.alive)
+        self.assertIs(firm.get("te_pa_lab_rec"), other, "no survivor was loaded")
+        self.assertEqual(firm["te_pa_lab_n"], 1.0)
+        for firm_name, rec_name in FIELDS["lab"].items():
+            with self.subTest(field=firm_name):
+                self.assertEqual(firm.get(firm_name), want.get(rec_name))
+
+    def test_the_laboratories_modifier_stays_until_the_last_ends(self):
+        # T2 (M7): one of two ending leaves the country's modifier to the walk's end; the last takes it off
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
+        run.saved["te_pa_home"] = world.home
+        removed = lambda: [e for e in run.log if e[0] == "te_pa_gen_lab_remove"]
+        run.run("te_pa_lab_end = yes", world.firm)
+        self.assertEqual(removed(), [], "one laboratory of two ending took the firm's modifier off")
+        run.run("te_pa_rec_sync = { H = lab }", world.firm)
+        self.assertIs(world.firm.vars["te_pa_lab_rec"], other)
+        run.run("te_pa_lab_end = yes", world.firm)
+        self.assertEqual(len(removed()), 1, "the last laboratory ending left the firm's modifier on")
+
+    def test_the_reserve_holds_every_records_upkeep(self):
+        # T5 (M4): with several of a kind, the reserve reads the kind's sum, not the loaded record's
+        for h in ("found", "town", "lab"):
+            with self.subTest(kind=h):
+                world, run, own, other = SeveralRecordsTest.two(h, 60.0, 20.0, te_pa_rec_upk=3.0)
+                firm = world.firm.vars
+                firm[f"te_pa_{h}_upk"] = 5.0
+                run.run(f"te_pa_rec_settle = {{ H = {h} }}", world.firm)
+                self.assertEqual(run.value(f"te_pa_rec_upk_{h}_value", world.firm), 8.0)
+                one = run.value("te_pa_st_reserve_value", world.firm)
+                other.vars["te_pa_rec_upk"] = 4.0
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertGreater(run.value("te_pa_st_reserve_value", world.firm), one,
+                                   "the reserve did not move with a record that is not loaded")
+
+    def test_the_quarter_drops_a_removed_records_entry_with_several(self):
+        # T6 (M8): three towns, the engine removes one that is not loaded; the kind's quarter rebuilds the list
+        for visit_dead in (False, True):
+            with self.subTest(visit_dead=visit_dead):
+                world, run, own, other = SeveralRecordsTest.two("town", 60.0, 20.0)
+                run.visit_dead = visit_dead
+                third = hand_record(world, "town", world.states["A"], 30.0)
+                run.run("te_pa_rec_settle = { H = town }", world.firm)
+                self.assertEqual(world.firm.vars["te_pa_town_n"], 3.0)
+                World.cull(third)
+                run.saved["te_pa_home"] = world.home
+                run.run("te_pa_rec_quarter = { H = town }", world.firm)
+                self.assertTrue(all(o.alive for o in world.firm.lists["te_pa_rec_list"]),
+                                "the quarter left a removed record's entry on the firm's list")
+                self.assertEqual(len(live(world, "town")), 2)
+
+    def test_a_firm_not_counted_yet_founds_a_second_only_with_a_cap_above_one(self):
+        # T7 (M10): a firm whose records are not counted yet (a save from before them, until its first month) holds
+        # one of each; it may found another only where its cap by size is above 1
+        c = CapsAndSpanTest()
+        under = [("te_pa_rec_under_cap", "=", [("H", "=", "lab")])]
+        for share, ok in ((0.0, False), (0.0605, True)):
+            with self.subTest(share=share):
+                world, run = c.sized(share)
+                world.firm.vars.pop("te_pa_lab_n")
+                self.assertEqual(run.cond(under, world.firm), ok)
+
+
 class SeveralShownTest(unittest.TestCase):
     """Step 3d: what the cards, the Map Room and the hovers read with several of a kind."""
 
