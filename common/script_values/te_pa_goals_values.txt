@@ -553,9 +553,12 @@ te_pa_w_dom_slump = -0.2
 # coordinator's: +0.2 where the firm may hold a cartel lawfully (te_pa_cartel_lawful, its Favored posture under
 # Dirigiste Policy included), and -0.3 times te_pa_w_dom_timid_value where a cartel would be illegal but no law bans it
 # outright (where one does, Dominance's pressure is already 0). Asymmetric on purpose, never a mirrored pair: the law
-# against a cartel deters a timid executive more than the law for one draws in a bold one.
+# against a cartel deters a timid firm more than the law for one draws in a bold one.
 te_pa_w_dom_lawful = 0.2
 te_pa_w_dom_unlawful = -0.3
+# The Boldness at and above which a law against its cartel no longer puts a firm off at all (te_pa_w_dom_timid_value):
+# the top of the firm page's 0-100 scale, so the deterrent falls evenly across the whole scale.
+te_pa_w_dom_bold_unafraid = 100
 te_pa_w_labor_patern = 0.25
 te_pa_w_tech_prosperous = 0.3
 te_pa_w_tech_bold = 0.2
@@ -602,22 +605,31 @@ te_pa_w_law_value = {
 	max = te_pa_weight_max
 }
 
-# Dominance's timidity under a law against its cartel: one less Boldness (te_pa_v_bold, -1 to 1), halved, so 1 for the
-# most cautious executive, 0.5 for one at 0 and 0 for the boldest, held to 0-1 ("in inverse proportion to their
-# boldness", the owner's, 2026-12-04).
+# Dominance's timidity under a law against its cartel ("in inverse proportion to their boldness", the owner's,
+# 2026-12-04; asked which Boldness, the same day: "I'd lean towards the firm page one"): one less the firm's Boldness
+# over te_pa_w_dom_bold_unafraid, held to 0-1, so 1 at Boldness 0, 0.6 at the base of 40, 0.3 at 70 and 0 at 100.
+# Boldness here is the firm page's 0-100 figure, § 7.5's nine terms (te_pa_ladder_bold_value, te_pa_protect_values.txt),
+# evaluated at the turn rather than read from te_pa_ladder_bold, which the last row sync wrote with last year's
+# temperament and Market Power: te_pa_turn reads those, and fades Grievance, before te_pa_score_goals, and its closing
+# te_pa_row_sync writes the page's figure from the same readings. The firm's own figure, not the row's as the state can
+# know it (te_pa_ladder_bold_shown, which leaves out a concession kept quietly). At the turn scope:te_pa_ld_state is
+# unset (only the ladder after Forbid saves it), so the reach term reads the most troubled concession, as the page does.
 te_pa_w_dom_timid_value = {
 	value = 1
-	subtract = te_pa_v_bold
-	divide = 2
+	subtract = {
+		value = te_pa_ladder_bold_value
+		divide = te_pa_w_dom_bold_unafraid
+	}
 	min = 0
 	max = 1
 }
 
 # Dominance: prosperous (§ 5.4), bold, in a boom; less in a slump. More where the antitrust law lets it hold a cartel;
-# less where the law makes a cartel illegal, by more for a more timid executive (te_pa_w_dom_lawful,
-# te_pa_w_dom_unlawful). Company scope, at the turn (te_pa_score_one), the scope te_pa_cartel_lawful reads: the
-# firm's owner, its charter and posture, and its sector (te_pa_g_f_*, written by te_pa_gen_assess earlier in the turn);
-# the AI's posture is set earlier in the turn too (te_pa_ai_posture).
+# less where the law makes a cartel illegal, by more the lower the firm's Boldness on its page (te_pa_w_dom_lawful,
+# te_pa_w_dom_unlawful, te_pa_w_dom_timid_value). Company scope, at the turn (te_pa_score_one), the scope
+# te_pa_cartel_lawful and te_pa_ladder_bold_value read: the firm's owner, its charter and posture, and its sector
+# (te_pa_g_f_*, written by te_pa_gen_assess earlier in the turn); the AI's posture is set earlier in the turn too
+# (te_pa_ai_posture).
 te_pa_w_dominance_value = {
 	value = 1
 	if = { limit = { var:te_pa_cond ?= 1 } add = te_pa_w_dom_prosperous }

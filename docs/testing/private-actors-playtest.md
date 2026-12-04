@@ -4418,18 +4418,23 @@ concession abroad under investment rights.
 ### The play-test notes of 2026-12-04: Dominance's weight by the antitrust law (items 711 to 714; 2026-12-04)
 
 The owner, 2026-12-04: "could we also have Dominance's weight increased when cartels are legal and reduced when they
-are illegal (with the latter in inverse proportion to their boldness)". Where a firm may hold a cartel lawfully its
-Dominance weight is 0.2 higher; where a cartel is unlawful but not banned it is 0.3 × (1 − Boldness) ÷ 2 lower, so
-0.3 for the most cautious executive, 0.15 at Boldness 0 and nothing for the boldest (`docs/systems/mod_systems/private_actors.md`
-§ Goals, "Dominance and the antitrust law"). A plain build serves: a country with a dozen firms, the antitrust law
-set by console between turns, and each firm's Temperament hover (its Boldness) beside its Dominance goal's hover
-("weight N"). The weight moves only at the firm's next turn, once a year.
+are illegal (with the latter in inverse proportion to their boldness)"; asked which Boldness, the same day: "I'd lean
+towards the firm page one". Where a firm may hold a cartel lawfully its Dominance weight is 0.2 higher; where a cartel
+is unlawful but not banned it is 0.3 × (1 − Boldness ÷ 100) lower, Boldness being the 0–100 figure on the firm's page:
+0.3 at Boldness 0, 0.18 at 40, 0.09 at 70 and nothing at 100 (`docs/systems/mod_systems/private_actors.md` § Goals,
+"Dominance and the antitrust law"). The executive's temperament still adds its own 0.3 a unit, as before. A plain
+build serves: a country with a dozen firms, the antitrust law set by console between turns, and each firm's Boldness
+on its page, read just after its turn, beside its Dominance goal's hover ("weight N"). The weight moves only at the
+firm's next turn, once a year.
 
-711. **Lawful and unlawful.** For a firm neither prosperous nor in a boom or slump, the Dominance weight reads, at
-     Boldness −1, 0 and 1: 0.90, 1.20 and 1.50 under Freedom of Contract or Guilds and Chartered Monopolies; 0.50,
-     0.85 and 1.30 under Antitrust Enforcement; 0.70, 1.00 and 1.30 under Command or Cooperative Economy (where its
-     pressure, and so its score, is 0). A prosperous firm reads 0.15 more, a boom 0.2 more and a slump 0.2 less, the
-     whole held to 0.5 to 1.5.
+711. **Lawful and unlawful.** For a firm neither prosperous nor in a boom or slump, with an executive of middling
+     temperament (Temperament hover: Boldness 0), the Dominance weight reads 1.20 under Freedom of Contract or Guilds
+     and Chartered Monopolies and 1.00 under Command or Cooperative Economy (where its pressure, and so its score, is
+     0), whatever its page's Boldness. Under Antitrust Enforcement it reads 1 − 0.3 × (1 − Boldness ÷ 100): 0.70 at
+     Boldness 0, 0.82 at 40, 0.91 at 70. An executive at temperament −1 or 1 reads 0.3 less or more throughout. A
+     prosperous firm reads 0.15 more, a boom 0.2 more and a slump 0.2 less, the whole held to 0.5 to 1.5. The Boldness
+     used is the one the page shows just after the turn. Where the turn's own move spent Funds, the page can show up to
+     10 less. For a firm with a concession kept quietly the page shows up to 10 less than the firm's own Boldness.
 712. **Regulated Utilities and the charter.** Under Regulated Utilities a power or infrastructure firm reads the
      unlawful weight and a firm of any other sector the lawful one. A chartered firm whose charter stands under
      Antitrust Enforcement (grandfathered) reads the lawful weight.
@@ -4438,7 +4443,8 @@ set by console between turns, and each firm's Temperament hover (its Boldness) b
      turn and Restraining it after steers its goal toward Dominance for a year and earns the government nothing (no
      Favor beyond Favored's usual point at the turn, no cheaper Ease the Cartel, no proof). Note any gain.
 714. **The goal choice and a standing cartel.** In a long AI game, count firms on Dominance by antitrust law (the AI
-     probe's Dominance count): under Antitrust Enforcement fewer cautious firms hold it. A firm that leaves Dominance
+     probe's Dominance count): under Antitrust Enforcement fewer firms of low Boldness hold it, and a large firm (its
+     Market Power) or one with Grievance is put off less. A firm that leaves Dominance
      while it holds an unlawful cartel keeps the cartel (its upkeep paid, its points still bought, its cut still
      taken) and turns to another goal, usually A Friendly Law. Its Ease the Cartel price falls (its goal no longer
      counts against), and Leave Them Be is no longer doubled for Dominance. The Dominance concept ends "The antitrust law sways it too."
