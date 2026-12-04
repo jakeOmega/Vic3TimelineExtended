@@ -533,6 +533,8 @@ te_cm_release_starter = {
 #    only where the part being converted is a primary culture here (R34) or this is the starter:
 #    a bloc member holding a sliver of a part that is not its own converts those pops without
 #    gaining a primary culture. Guarded, so a formation that dropped it gives it back at the next pass.
+#    Each state where a pop converts is marked for the lift of the result's new-community penalty there
+#    (te_cm_mark_lift, § The New-Community Penalty below).
 te_cm_convert_part = {
 	cu:$CULTURE$ = { save_temporary_scope_as = te_cm_part }
 	global_var:te_cm_starter_$MERGE$ = { save_temporary_scope_as = te_cm_starter }
@@ -618,6 +620,8 @@ te_cm_convert_part = {
 			every_scope_pop = {
 				limit = { culture = cu:$CULTURE$ }
 				change_pop_culture = { target = cu:$RESULT$ value = te_cm_pop_rate }
+				# The new-community penalty: the state's community of the result is lifted at the next global pulse.
+				state = { te_cm_mark_lift = { RESULT = $RESULT$ } }
 			}
 		}
 	}
@@ -673,7 +677,8 @@ te_cm_census_dominance = {
 # part has not switched. Never a rule check: te_cmg_dominance_all, its only caller, runs behind the rule.
 # 1. Every pop of the part, in every country, converts whole (value = 1): the diaspora stops seeing itself
 #    as from Bavaria. No culture_percent_country prefilter on this one-off walk (M3): values are kept in
-#    units of 1e-5, so a few hundred pops in a huge country can read 0 and would be left behind.
+#    units of 1e-5, so a few hundred pops in a huge country can read 0 and would be left behind. Each state where a
+#    pop converts is marked for the lift of the result's new-community penalty (te_cm_mark_lift).
 # 2. Every homeland state of the part becomes a homeland of the result as well, where it isn't one
 #    yet, whoever holds the state. The part's own homeland is kept (a part with no pops costs nothing,
 #    and formables that count states by their cultures' homelands keep finding them); Dynamic Homeland
@@ -708,6 +713,7 @@ te_cm_switch_part = {
 			every_scope_pop = {
 				limit = { culture = cu:$CULTURE$ }
 				change_pop_culture = { target = cu:$RESULT$ value = 1 }
+				state = { te_cm_mark_lift = { RESULT = $RESULT$ } }
 			}
 		}
 		cu:$CULTURE$ = {
@@ -754,7 +760,9 @@ te_cm_switch_part = {
 # 2. A country that has the part as a primary culture and that culture not gets it as well: Austria at the switch, a
 #    country released or formed from a definition that lists only the parts.
 # 3. Pops of the part that reappear (a vanilla event converting into it, an emigrant) convert whole, behind the
-#    culture_percent_country prefilter so a country without any costs one check.
+#    culture_percent_country prefilter so a country without any costs one check. No lift of the new-community penalty:
+#    these are mostly migrants, who keep it as in the base game unless a conversion walk lifts the same culture in their
+#    state (§ The New-Community Penalty).
 # 4. The part leaves the primary cultures (owner, 2026-11-09, in place of spec 7's "parts stay for good") once nothing
 #    is tied to it: te_cmg_part_held_<c>, from the ledger of vanilla's reads
 #    (scripts/generators/culture_merge_primary_ledger.py). Only where the successor is a primary culture, so a country
@@ -813,6 +821,127 @@ te_cm_copy_fervor = {
 	# TEMPORARY self-check cm_fervor_copy (te_culture_merge_selfcheck_effects.txt; delete after the 1.3.x play-test).
 	te_cm_chk_fervor = { CULTURE = $CULTURE$ }
 	cu:$CULTURE$ = { te_cmg_set_fervor_from_source = yes }
+}
+
+# ============================================================================
+# THE NEW-COMMUNITY PENALTY (docs/systems/mod_systems/culture_merges.md § The New-Community Penalty)
+# A culture's first people in a state found a cultural community there, which starts below the culture's acceptance in
+# the country and climbs back a point a year: CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_ON_SPAWN -0.4 of the maximum of 100,
+# CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_DECAY_PER_MONTH 0.0833 points (the mod's, extra_defines.txt). A merge's result is
+# such a newcomer in every state the conversion first reaches: a cm_ culture has nobody until its merge converts them.
+# Where the result is not a primary culture (a bloc member converting a sliver of a part that is not its own, R34), the
+# engine, which keeps a pop inside its heritage group (ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP) and sends it to the
+# group's most accepted culture in the state, can send the result's pops on to an older culture of the group (Maghrebi
+# merged into cm_arab in a French Algeria to Sephardic: the step the assimilation cultures' hybrids met, Workshop,
+# 2026-12-04).
+# Where it is primary, whether the delta lowers it at all is unread: the self-check cm_community_lift prints it.
+# These are people of the state who merged into a wider culture, not newcomers, so the community of the result is set
+# back to 0 in each state where the yearly conversion (te_cm_convert_part) or the switch (te_cm_switch_part) converts
+# pops into it. Not the monthly walk of te_cm_monthly_switched_culture: the pops it converts are mostly emigrants of a
+# switched part, who keep the penalty as in the base game. A state holds one community per culture, so a lift also
+# clears it for the result's recent migrants there, and for a part's migrants converted with the rest: a culture that
+# arrives by migration keeps the penalty only where nothing converts into it. The lift sets the community's whole delta
+# to 0, so it also clears a law's change of acceptance still being phased in and a script's add (a known side effect,
+# accepted as it stands: owner, 2026-12-04; the doc's section has the evidence).
+# The walks only mark the state (te_cm_mark_lift); the lift waits for the next global monthly pulse
+# (te_cm_lift_marked), so it is made once a culture a state however many parts of one merge convert there, and whether
+# change_pop_culture founds the community at once or a tick later does not matter.
+# ============================================================================
+
+# State scope, from a pop a conversion walk has just converted: $RESULT$ = the culture it converted into. Lists that
+# culture on the state (te_cm_lift_due), once, and raises te_cm_lift_pending for the monthly pass.
+te_cm_mark_lift = {
+	if = {
+		limit = { has_variable_list = te_cm_lift_due }
+		if = {
+			limit = {
+				NOT = { is_target_in_variable_list = { name = te_cm_lift_due target = cu:$RESULT$ } }
+			}
+			add_to_variable_list = { name = te_cm_lift_due target = cu:$RESULT$ }
+			set_global_variable = { name = te_cm_lift_pending value = yes }
+		}
+	}
+	else = {
+		add_to_variable_list = { name = te_cm_lift_due target = cu:$RESULT$ }
+		set_global_variable = { name = te_cm_lift_pending value = yes }
+	}
+}
+
+# No scope: the global monthly pulse (te_cm_fervor_on_action), with no rule gate, like the fervor copy beside it: the
+# pops it serves were converted already. Only after a conversion walk marked a state (te_cm_lift_pending). In each
+# state with a list, each culture listed is lifted where its community exists (te_cm_lift_community), once: a list
+# holds a culture once. A culture with people in the state but no community yet keeps the state's list for the next
+# pass, two more at most (te_cm_lift_tries), in case the engine founds a community a tick after change_pop_culture; one
+# with neither has nothing to lift. A culture lifted already reads a delta of 0 if the list is kept, and is left alone.
+# The list is cleared whole, never an entry at a time inside its own walk.
+te_cm_lift_marked = {
+	if = {
+		limit = { has_global_variable = te_cm_lift_pending }
+		remove_global_variable = te_cm_lift_pending
+		every_state = {
+			limit = { has_variable_list = te_cm_lift_due }
+			save_temporary_scope_as = te_cm_lift_state
+			set_local_variable = { name = te_cm_lf_keep value = 0 }
+			every_in_list = {
+				variable = te_cm_lift_due
+				save_temporary_scope_as = te_cm_lift
+				if = {
+					limit = { culture_has_community_in_state = scope:te_cm_lift_state }
+					scope:te_cm_lift_state = { te_cm_lift_community = yes }
+				}
+				else_if = {
+					limit = {
+						scope:te_cm_lift_state = {
+							any_scope_pop = { culture = scope:te_cm_lift }
+						}
+					}
+					set_local_variable = { name = te_cm_lf_keep value = 1 }
+				}
+			}
+			if = {
+				limit = {
+					local_var:te_cm_lf_keep = 1
+					NOT = { var:te_cm_lift_tries ?= 2 }
+				}
+				if = {
+					limit = { NOT = { has_variable = te_cm_lift_tries } }
+					set_variable = { name = te_cm_lift_tries value = 0 }
+				}
+				change_variable = { name = te_cm_lift_tries add = 1 }
+				set_global_variable = { name = te_cm_lift_pending value = yes }
+			}
+			else = {
+				clear_variable_list = te_cm_lift_due
+				if = {
+					limit = { has_variable = te_cm_lift_tries }
+					remove_variable = te_cm_lift_tries
+				}
+			}
+		}
+	}
+}
+
+# State scope; reads scope:te_cm_lift (a culture) and scope:te_cm_lift_state (this state). Adds what brings the
+# culture's community delta here (te_cm_lift_delta) back to 0, where the community exists and the delta is below 0.
+# One call per culture per state per pass (te_cm_lift_marked), so an add that a read in the same effect does not see is
+# never added twice. The assimilation cultures' te_hc_lift_community does the same for their hybrids.
+te_cm_lift_community = {
+	if = {
+		limit = {
+			scope:te_cm_lift = { culture_has_community_in_state = scope:te_cm_lift_state }
+			te_cm_lift_delta < 0
+		}
+		# TEMPORARY self-check cm_community_lift (te_culture_merge_selfcheck_effects.txt; delete after the 1.3.x play-test).
+		te_cm_chk_lift_before = yes
+		add_acceptance = {
+			target = scope:te_cm_lift
+			value = {
+				value = 0
+				subtract = te_cm_lift_delta
+			}
+		}
+		te_cm_chk_lift_after = yes
+	}
 }
 
 # ============================================================================
