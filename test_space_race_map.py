@@ -444,6 +444,10 @@ class WorldPeopleTest(unittest.TestCase):
         need = self._loc(self.loc, "je_space_race_widget_def_need_tt")
         for name in ("sr_garrison_marines_needed", "sr_hold_people_per_battalion", "sr_aut_break_level"):
             self.assertIn(f"ScriptValue('{name}')", need)
+        # The owner, 2026-12-04, on "Needs 1" at every colony with people: "a
+        # tooltip should explain needs one if they want to declare independence".
+        self.assertIn("if it declared independence", need)
+        self.assertIn("so any colony with people needs one", need)
 
     def test_the_marines_concept_explains_garrisons_and_holds(self):
         text = self._loc(self.concepts, "concept_sr_marines_desc")

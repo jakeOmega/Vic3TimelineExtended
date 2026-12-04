@@ -1849,6 +1849,8 @@ lands, and taking several levels of a module down at once.
    rounded up). Pick "Send a garrison" in a self-government event: the colony reads at least 2, red until two
    battalions stand there (on the Moon and Mars, at any colony of ours there). A colony held by force reads
    red while our marines there are fewer than its hold needs. Check line 1 still fits the list's column.
+   Hover the figure: it reads as the battalions a hold by force would take if the colony declared
+   independence, so every colony with people needs one, and gives why a waiting garrison needs two.
 3. **Upkeep's cost.** Full Colonies with a Space Command and a fleet. The Upkeep cell reads the cost a week
    ("£12.6K a week"), with "Goods +900%" under it. Check the cost against the building's input tooltip: the
    six maintenance goods' extra amount at the market's prices (the cell reads market prices, so a state with
