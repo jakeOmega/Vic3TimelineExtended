@@ -102,6 +102,21 @@ te_pa_rec_max_found = {
 	min = te_pa_rec_max_min
 }
 
+# The share of the world's GDP a year that each holding of a kind's cap stands for (the caps' hovers,
+# te_pa_aw_rec_cap_<h>_tt): 1% for a laboratory, a third of that for a town or a foundation.
+te_pa_rec_max_lab_step = {
+	value = 1
+	divide = te_pa_rec_max_lab_factor
+}
+te_pa_rec_max_town_step = {
+	value = 1
+	divide = te_pa_rec_max_town_factor
+}
+te_pa_rec_max_found_step = {
+	value = 1
+	divide = te_pa_rec_max_found_factor
+}
+
 # Company scope. The span (spec § 4.3; the owner, 2026-12-04, decision 10: "perhaps, I may want to see in practice how
 # that looks"): each of n holdings of a kind costs 1 + te_pa_rec_span × (n - 1) times as much, in its points' price and
 # its upkeep, so the fourth makes each of the four cost 2.5 times as much. n is the kind's count (te_pa_<h>_n, every

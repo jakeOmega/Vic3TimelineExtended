@@ -227,6 +227,11 @@ class Run:
                 acc = float(math.floor(round(acc, 9)))
             elif key in ("desc", "format"):
                 continue
+            elif key.startswith(("var:", "scope:")) and isinstance(val, list):
+                # a scope change inside a value (var:te_pa_rec_firm ?= { add = ... }): its ops run on the same sum
+                target = self.resolve(key, scope)
+                if isinstance(target, Obj):
+                    acc = self.apply_ops(acc, val, target)
             else:
                 raise Unsupported(key)
         return acc
@@ -1317,6 +1322,39 @@ class CapsAndSpanTest(unittest.TestCase):
         self.assertTrue(run.cond(full, world.firm))
 
 
+class SeveralShownTest(unittest.TestCase):
+    """Step 3d: what the cards, the Map Room and the hovers read with several of a kind."""
+
+    def test_the_tally_keeps_the_worst_status(self):
+        for h in ("found", "town", "lab"):
+            with self.subTest(kind=h):
+                world, run, own, other = SeveralRecordsTest.two(h, 60.0, 20.0, te_pa_rec_st=1.0)
+                firm = world.firm.vars
+                firm[f"te_pa_{h}_st"] = 0.0
+                run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertEqual(firm[f"te_pa_rec_{h}_worst"], 1.0, "an unpaid weaker record shows on the head")
+                other.vars["te_pa_rec_st"] = 2.0
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertEqual(firm[f"te_pa_rec_{h}_worst"], 2.0)
+                run.run(f"te_pa_rec_untally = {{ H = {h} }}", world.firm)
+                self.assertNotIn(f"te_pa_rec_{h}_worst", firm)
+
+    def test_the_map_marks_every_laboratory(self):
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
+        run.run("te_pa_cn_map_marks = yes", world.firm)
+        marked = [s for s in world.states.values() if "te_pa_st_lab" in s.vars]
+        self.assertEqual(len(marked), 2, "both laboratories' states")
+        self.assertIn(other.vars["te_pa_rec_state"], marked)
+
+    def test_a_record_row_reads_its_firms_span_and_count(self):
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
+        self.assertEqual(run.value("te_pa_page_rec_span", other), 1.5)
+        self.assertEqual(run.value("te_pa_page_rec_n", other), 2.0)
+        # the research figure on a weaker laboratory's row is the strongest's, as the firm's research reads it
+        self.assertEqual(run.value("te_pa_row_lab_research", other), 0.6)
+
+
 GUI = "gui/te_pa_widgets.gui"
 SC_READ = re.compile(r"ScriptContainer\.(?:GetVariableValue|HasVariable|MakeScope\.Var)\(\s*'(\w+)'\s*\)")
 SC_VALUE = re.compile(r"ScriptContainer\.MakeScope\.ScriptValue\(\s*'(\w+)'\s*\)")
@@ -1324,7 +1362,9 @@ SGUI = re.compile(r"GetScriptedGui\(\s*'(\w+)'\s*\)")
 ROW_SCOPE = "AddScope( 'te_pa_row', ScriptContainer.MakeScope )"
 ROW_READ = re.compile(r"scope:te_pa_row(?:\s*\??=\s*\{\s*|\.)var:(\w+)")
 # Read on a record row and not written by te_pa_rec_show, each with its writer.
-NOT_SHOWN = {"te_pa_rec_firm": "te_pa_rec_make writes it; the rows' filter reads it to show the page's firm's records"}
+NOT_SHOWN = {"te_pa_rec_firm": "te_pa_rec_make writes it; the rows' filter reads it to show the page's firm's records",
+             **{f"te_pa_r_{h}_n": "the holding's hover names the firm row's count; on a record it reads 0 and its line "
+                                  "stays hidden (te_pa_chip_<h>_many)" for h in ("found", "town", "lab")}}
 
 
 def src(rel):
@@ -1396,6 +1436,8 @@ class RecordRowsReadTest(unittest.TestCase):
         if body is None or name in seen:
             return set()
         seen.add(name)
+        # what a block in another scope reads (var:te_pa_rec_firm ?= { ... }, the firm's) is not the record's
+        body = re.sub(r"var:\w+ \?= \{[^{}]*\}", "", " ".join(body.split()))
         reads = set(re.findall(r"(?<![\w.:])var:(\w+)", body)) | set(re.findall(r"has_variable\s*=\s*(\w+)", body))
         for other in set(re.findall(r"\b(te_\w+)\b", body)):
             reads |= self.value_reads(other, seen)

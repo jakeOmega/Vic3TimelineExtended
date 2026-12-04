@@ -698,12 +698,23 @@ te_pa_abroad_firm_quarter = {
 	}
 }
 
-# Company scope. The Map Room's Concessions map (selector 92) marks a firm's seat and its laboratory's state at home
+# Company scope. The Map Room's Concessions map (selector 92) marks a firm's seat and its laboratories' states at home
 # (te_jmap_pa_home): timed state variables that lapse a little after a quarter, so a seat or laboratory moved or gone
-# drops off by itself, the rule off included.
+# drops off by itself, the rule off included. A firm with several laboratories (step 3) marks each record's state.
 te_pa_cn_map_marks = {
 	var:te_pa_seat ?= { set_variable = { name = te_pa_st_seat value = 1 days = te_pa_cn_mark_days } }
 	if = {
+		limit = {
+			te_pa_rec_many = { H = lab }
+			has_variable_list = te_pa_rec_list
+		}
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_lab }
+			var:te_pa_rec_state ?= { set_variable = { name = te_pa_st_lab value = 1 days = te_pa_cn_mark_days } }
+		}
+	}
+	else_if = {
 		limit = { te_pa_v_lab > 0 }
 		var:te_pa_lab_state ?= { set_variable = { name = te_pa_st_lab value = 1 days = te_pa_cn_mark_days } }
 	}

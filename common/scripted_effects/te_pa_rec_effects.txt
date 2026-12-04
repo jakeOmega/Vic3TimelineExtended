@@ -439,6 +439,8 @@ te_pa_rec_after_town = {
 #   te_pa_rec_town_harsh_n     how many of its towns are harsh, set only while one is (te_pa_holds_harsh_town,
 #                              Standing's town term)
 #   te_pa_rec_town_harsh_q     the quarters its longest-standing harsh town has stood harsh (Labor Peace's rise)
+#   te_pa_rec_<h>_worst        the highest status among its records (te_pa_rec_st: 2 above its ceiling, 1 unpaid, 0
+#                              sound), the card's head (te_pa_row_<h>_st_worst) and its order (te_pa_row_holding_rank_<h>)
 te_pa_rec_tally = {
 	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_n }
 	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_q }
@@ -447,6 +449,7 @@ te_pa_rec_tally = {
 		set_variable = { name = te_pa_rec_$H$_upk value = 0 }
 		set_variable = { name = te_pa_rec_$H$_sum value = 0 }
 		set_variable = { name = te_pa_rec_$H$_open value = 0 }
+		set_variable = { name = te_pa_rec_$H$_worst value = 0 }
 		every_in_list = {
 			variable = te_pa_rec_list
 			limit = { has_tag = te_pa_rec_$H$ }
@@ -474,6 +477,16 @@ te_pa_rec_tally = {
 					}
 					change_variable = { name = te_pa_rec_$H$_open add = 1 }
 				}
+				# step 3d: the card's head gives the worst status of the kind
+				if = {
+					limit = {
+						scope:te_pa_rec_one = {
+							has_variable = te_pa_rec_st
+							var:te_pa_rec_st > scope:te_pa_rec_firm.var:te_pa_rec_$H$_worst
+						}
+					}
+					set_variable = { name = te_pa_rec_$H$_worst value = scope:te_pa_rec_one.var:te_pa_rec_st }
+				}
 				if = {
 					limit = { scope:te_pa_rec_one = { var:te_pa_rec_harsh ?= 1 } }
 					if = {
@@ -498,6 +511,7 @@ te_pa_rec_untally = {
 	te_pa_drop = { VAR = te_pa_rec_$H$_upk }
 	te_pa_drop = { VAR = te_pa_rec_$H$_sum }
 	te_pa_drop = { VAR = te_pa_rec_$H$_open }
+	te_pa_drop = { VAR = te_pa_rec_$H$_worst }
 	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_n }
 	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_q }
 }

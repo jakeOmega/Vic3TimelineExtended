@@ -775,7 +775,7 @@ the group; money given in secret is not counted there. A Watch line under its go
 may bring: another goal close enough to take its goal's place, its cartel near
 the Market Power it ends below, a petition for relief coming, or a concession
 nearing Trouble 60, where the firm may petition you for protection. It names
-nothing the government doesn't know of. Its seat, where its laboratory and company town go, is
+nothing the government doesn't know of. Its seat, where its first laboratory and company town go, is
 the state with most of its buildings, which need not be where its headquarters
 stands; the page names one state when the two are the same. Each
 holding is a card with its strength against its ceiling, where the strength is
@@ -864,6 +864,21 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 The tooltip on a card's ceiling adds it up for that holding: the base, your
 posture, each law by name, the holding's own terms and any rivals' pressure, in
 figures.
+
+A firm may hold several company towns, foundations and laboratories, as many as
+its size allows: one laboratory for each 1% of the world's GDP that its yearly
+profit makes up, and one town and one foundation for each third of a percent,
+rounded up and at least one. Most firms hold one of each; the largest firms of a
+late game hold many. While it holds fewer than its size allows, a firm founds the
+next one by its own rule, in the state that rule would choose, never two of a kind
+in one state. Each one makes all of its kind cost more: a point and the upkeep each
+quarter cost half as much again for each one after the first, so with three, each
+costs twice what one alone would. Its laboratories work together: the strongest
+counts in full and each other adds half its strength, up to one and a half times
+one laboratory at full strength, and the strongest alone makes its research count
+for more. The card for each kind heads its holdings with the strongest, how many
+it holds of how many its size allows, and the worst status among them, and lists
+each one with its own strength, ceiling and costs.
 
 A captured regulator is secret: it shows on no row or page until it is exposed,
 and its firm pays for it in secret. A cartel always shows.
@@ -955,7 +970,7 @@ Protected Speech, Law Enforcement, Home Affairs and Ministry of Intelligence and
 Security funding and independent courts raise, Outlawed Dissent, Censorship,
 Moderate Data Privacy and Strong Privacy Rights lower, an Inquiry raises by 30
 points, and firms that buy its good raise by paying for it. When it does, the
-ledger says so, and the firm loses 15 Standing and its foundation 20 strength.
+ledger says so, and the firm loses 15 Standing and each of its foundations 20 strength.
 A cartel your law allows is proven, and stays proven when a new law makes it
 illegal. Under Dirigiste Policy, Favoring a firm makes its cartel legal but
 proves nothing, so Restraining it afterwards leaves the cartel unproven.
@@ -1429,8 +1444,8 @@ militancy](07-social-movements.md#organizations-and-militancy)).
 ### Relief for a failing firm
 
 A firm whose goal is Survival retrenches: it stops paying for what it can live
-without, in a fixed order, one a quarter: its press, its foundation, its
-laboratory, its weakest concession. Each decays while unpaid, the ledger says so, and its page shows
+without, in a fixed order, one a quarter: its press, its foundations, its
+laboratories (the weakest of a kind first), its weakest concession. Each decays while unpaid, the ledger says so, and its page shows
 how far it has cut. It founds nothing new meanwhile. Once Survival is no longer
 its goal it pays again, and buys strength for what is left.
 

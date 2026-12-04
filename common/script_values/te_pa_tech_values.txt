@@ -301,7 +301,15 @@ te_pa_w_tech_ip_half = 0.5
 
 te_pa_row_lab_research = {
 	value = 0
+	# step 3d: a laboratory record's row reads its firm's strongest (the loaded record), since only the strongest lifts
+	# the firm's research; a firm row reads its own copy, the strongest's too.
 	if = {
+		limit = { has_tag = te_pa_rec_lab }
+		var:te_pa_rec_firm ?= { add = te_pa_v_lab }
+		divide = 100
+		multiply = te_pa_gen_research_lab_extra
+	}
+	else_if = {
 		limit = { has_variable = te_pa_r_lab }
 		value = var:te_pa_r_lab
 		divide = 100
