@@ -371,6 +371,10 @@ TEXT_ALLOW: dict = {
         "the Share aim is labor's share from the firms: its Drive, boycott and sabotage press firms",
     ("text", "text set", "concept_te_pa_org_kind_union_desc"):
         "the Union's moves by stage: Drives against company towns, sabotage of firms",
+    # Play-test notes P5 (2026-12-03): the Bombing concept, which the aims and kinds link, names the acts Dynamite
+    # gates, among them a Union's or the Vanguard's sabotage of a firm's works.
+    ("text", "text set", "concept_te_pa_org_bombing_desc"):
+        "the bombings Dynamite gates include the sabotage of a firm's works",
 }
 
 # The walk table (§ 7.3): every walk over companies, or over a list of them, in a Private Actors definition, by its

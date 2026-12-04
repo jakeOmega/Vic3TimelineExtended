@@ -286,6 +286,33 @@ te_pa_orgv_act = {
 		te_pa_orgv_try = { V = assassinate }
 		te_pa_orgv_try = { V = assn_leader }
 	}
+	# P5 (the play-test notes of 2026-12-03): a turn the explosives technology left with no verb falls back.
+	te_pa_orgv_fallback = yes
+}
+# P5 (the play-test notes of 2026-12-03; the owner's P-e, "As the table"): Attack and the three Sabotages need the
+# explosives technology (te_pa_orgv_explosives, te_pa_orgv_triggers.txt), and each is Armed's alone. Where the country
+# lacks it, an Armed organization whose aim's list holds one of them and found no verb takes Resistance's verbs that need
+# none: Street Fight, then its petition for terms. The aims are Power (305), Labor's Share (306) and Autonomy (307), whose
+# Armed verbs were mostly bombings (the Legitimist's Power held Attack and its rare Assassinate alone). Resistance's own
+# list (304) already ends with the two, and Defend Its Own's (308) holds no bombing. With the technology this does
+# nothing, so a country that has it sees the turn as before. Where neither verb is open either (a pledge running, terms
+# offered in the last two years, the petition slot taken), the turn does nothing, as any turn whose list finds nothing:
+# its Funds go to its holdings at the quarter.
+te_pa_orgv_fallback = {
+	if = {
+		limit = {
+			NOT = { local_var:te_pa_orgv_done ?= 1 }
+			te_pa_osa_armed = yes
+			te_pa_orgv_explosives = no
+			OR = {
+				var:te_pa_goal ?= 305
+				var:te_pa_goal ?= 306
+				var:te_pa_goal ?= 307
+			}
+		}
+		te_pa_orgv_try = { V = street_fight }
+		te_pa_orgv_try = { V = terms }
+	}
 }
 # A verb takes the turn only where its spend went through (te_pa_spend_funds sets te_pa_spent 1; a verb that found
 # no target or could not pay leaves it 0, as set here first): one that cannot be paid for falls to the next on the

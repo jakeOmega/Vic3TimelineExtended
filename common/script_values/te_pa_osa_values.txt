@@ -76,7 +76,8 @@ te_pa_org_expose_sweep = 40
 # Country scope: the laws' and institutions' part, signed (the hover reads it): the police law, the internal security
 # law, the speech law, the privacy law, and a level of investment in Home Affairs and in the Ministry of Intelligence
 # and Security, each figure on its carrier (te_pa_secrets_law_injections.txt, extra_laws.txt,
-# extra_institutions.txt).
+# extra_institutions.txt); and since P5 of the play-test notes of 2026-12-03 (the owner's P-e) two technologies, Mass
+# Surveillance and Automated Surveillance, +5 each on theirs (technologies/modified.txt, era_9.txt).
 te_pa_osa_expose_laws = { value = modifier:country_org_exposure_add }
 
 # Its own terms, signed: an inquiry open, Emergency Measures in force, Restrained (watched), the anti-terrorism decree in

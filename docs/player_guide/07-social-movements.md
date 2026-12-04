@@ -343,7 +343,7 @@ home is the strongest.
 | Strike | Militant, or in secret when Underground | Less throughput at the firm's seat, and your Strike journal entry moves closer to a general strike |
 | Boycott | Militant | The firm loses Standing and Connections |
 | Assassinate | Armed | Rarely, and at most once in five years: an attempt on the firm's head |
-| Sabotage | Armed | The firm's strongest holding loses strength, and its seat's state produces less for a year |
+| Sabotage | Armed, with Dynamite | The firm's strongest holding loses strength, and its seat's state produces less for a year |
 | Street Fight | Armed | Pressure on a paramilitary organization (see below) |
 
 A secret act shows in your ledger with its author unknown until the cells or
@@ -351,6 +351,13 @@ the wing that did it are exposed. A firm's strikebreaking, bloodshed and Send
 Troops anger the Union; welfare, arbitration and a labor case you win calm it.
 For a year after an armed organization attacks, sabotages or kills, you lose 2
 Legitimacy for it.
+
+**Bombings need Dynamite.** An organization has no technology of its own.
+Its Attacks and Sabotage, the Union's here and the other organizations' below,
+wait until your country has researched Dynamite. Until then an armed
+organization whose aim calls for one fights in the streets or petitions you for
+terms instead. Assassination, street fights and robbing the treasury need no
+technology.
 
 ### The Vanguard or paramilitary
 
@@ -382,8 +389,8 @@ rival.
 |---|---|---|---|
 | Street Fight | The left and the right | Militant to Armed | Pressure on the other side's organization, and its outrage rises |
 | Expropriate | The left | Underground, Armed | Robs your treasury of twice a year of its dues |
-| Attack | All three | Armed | Your most restless state loses tax collection and construction speed for a year |
-| Sabotage | The left | Armed | A firm's works, as the Union's does, or your most restless state loses infrastructure and construction speed for a year |
+| Attack | All three | Armed, with Dynamite | Your most restless state loses tax collection and construction speed for a year |
+| Sabotage | The left | Armed, with Dynamite | A firm's works, as the Union's does, or your most restless state loses infrastructure and construction speed for a year |
 | Assassinate | All three | Armed | Rarely, at most once in five years: the right aims at the Trade Unions' leader or a left organization's leader, the others at the leader of the governing group most against its Demand |
 
 As with the Union, an act done through cells or an armed wing that you have not
@@ -422,7 +429,8 @@ state and offers Prosecute, Ban, Sweep or Protect the State at their prices, or
 looking away, and a red alert stays while you have done none of them. Protect
 the State, also beside Emergency Measures on any organization's page, keeps
 every organization from attacking civilians in that state for two years and
-holds 50 Authority while it lasts. If six months pass with none of these done,
+holds 50 Authority while it lasts, 25 once you have researched Terrorism and
+Antiterrorism. If six months pass with none of these done,
 or you Favored the organization when it struck, the attack's costs fall on you:
 infamy, worse relations with the countries the victims fled to or belong to,
 five years of unrest in the state, more radicals among the victims and among
@@ -474,8 +482,8 @@ faith's or a cause's. Each scales with the strength of the holding that acts.
 | Disobedience | Militant, Underground | Tax Refusal in one of its states: tax collection −15% for a year. At most once in two years, and not while it holds back |
 | Parallel Administration | Underground, Armed | Its own courts and tax collectors in its most restless state for two years: tax collection −25% and bureaucracy cost +10%. It collects half a year's dues a year there, and a Sweep against it breaks it up |
 | Boycott | Militant | A foreign concession in its people's homeland has 15 more Trouble for a year |
-| Sabotage | Armed | A foreign concession there loses strength and has 20 more Trouble for a year, or one of its states loses infrastructure, as the Vanguard's Sabotage |
-| Attack | Armed | One of its states loses tax collection and construction speed for a year, as the Vanguard's Attack |
+| Sabotage | Armed, with Dynamite | A foreign concession there loses strength and has 20 more Trouble for a year, or one of its states loses infrastructure, as the Vanguard's Sabotage |
+| Attack | Armed, with Dynamite | One of its states loses tax collection and construction speed for a year, as the Vanguard's Attack |
 | Assassinate | Armed | A governing group's leader: the group most against its Demand, or the strongest where it makes none; rarely your ruler or heir |
 
 While a culture's organization is Militant or above, every foreign concession
@@ -524,7 +532,8 @@ button is grayed with its reason and priced in its hover; the figures are in
   give openly goes in secret, and if that money is ever exposed the scandal is
   yours.
 - Actions work against it: an inquiry, recognition or a ban, prosecution,
-  Sweeps, Emergency Measures while one is armed, and an offer of terms. After
+  Sweeps once you have researched Identification Documents, Emergency Measures
+  while one is armed, and an offer of terms. After
   an attack on civilians, Protect the State guards the state it struck.
 
 An offer of terms opens talks. The Union states up to three asks; each round

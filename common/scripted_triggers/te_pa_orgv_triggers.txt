@@ -137,14 +137,34 @@ te_pa_orgv_can_rally = {
 }
 
 # ---------------------------------------------------------------------------
+# The technology gate (P5 of the play-test notes of 2026-12-03; the owner: "Need to gate some actions with tech (e.g.
+# Terrorism and Antiterrorism)", and on the plan's table, P-e: "As the table")
+# ---------------------------------------------------------------------------
+
+# The bombings need explosives: Attack, the Sabotage of a firm's works, of infrastructure and of a concession
+# (te_pa_orgv_can_attack, _sabotage, _sabotage_infra, _sabotage_cn) are open only once the organization's country has
+# researched Dynamite. An organization has no technology of its own: it reads the country it acts in, which is its
+# movement's (every verb lands at home: a firm seated there, one of its states, an outsider's concession in one of
+# them). So the country's own research opens its organizations' bombings, as it opens its own counters (a Sweep needs
+# Identification Documents, te_pa_osa_sweep_tech): nothing comes from elsewhere. The gate is read only when a verb is
+# chosen: a bombing's year already running runs to its end. Assassinate, Street Fight, Expropriate and the attack on
+# civilians stay ungated (the plan's table: 1836 had assassins; pogroms predate any technology). An Armed organization
+# that loses its turn's verb to the gate falls back to Resistance's verbs that need none (te_pa_orgv_fallback).
+te_pa_orgv_explosives = {
+	owner ?= { has_technology_researched = dynamite }
+}
+
+# ---------------------------------------------------------------------------
 # Slice A2b: the Union's two armed verbs (§ 10.3): Sabotage of a firm's works, Assassinate of an employer
 # ---------------------------------------------------------------------------
 
 # Sabotage: Armed, a harsh company town's firm to strike at, a quarter's dues in its Funds; not while an amnesty's
 # pledge runs (§ 21.17: "while the pledge runs the organization takes no Armed verb"; A2b's review: its deal term holds
-# militancy down 25, which Grievance can outrun, so the stage alone did not keep the pledge).
+# militancy down 25, which Grievance can outrun, so the stage alone did not keep the pledge); its country holds the
+# explosives technology (P5, te_pa_orgv_explosives).
 te_pa_orgv_can_sabotage = {
 	te_pa_orgv_kit_sabotage = yes
+	te_pa_orgv_explosives = yes
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
 	owner = { any_company = { te_pa_orgv_tgt_town = yes } }

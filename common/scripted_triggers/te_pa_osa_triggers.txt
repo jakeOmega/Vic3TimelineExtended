@@ -137,7 +137,16 @@ te_pa_osa_can_prosecute = {
 	te_pa_osa_case_running = no
 	te_pa_osa_immune = no
 }
+# A Sweep: everything the moment asks of it (te_pa_osa_sweep_ready), and the technology (P5 of the play-test notes of
+# 2026-12-03, the owner's P-e: "As the table"): a sweep needs records of who is who, so the country must have
+# researched Identification Documents (te_pa_osa_sweep_tech). The gate is read only when a Sweep starts: one already
+# under way runs its six months to the end. The stage events' options show the two apart (the technology's own line,
+# then te_pa_org_ev_sweep_tt over te_pa_osa_sweep_ready), so a greyed option names what is missing.
 te_pa_osa_can_sweep = {
+	te_pa_osa_sweep_ready = yes
+	owner ?= { te_pa_osa_sweep_tech = yes }
+}
+te_pa_osa_sweep_ready = {
 	te_pa_osa_live = yes
 	te_pa_osa_hidden_stage = yes
 	OR = {
@@ -207,6 +216,11 @@ te_pa_osa_can_em_set = {
 # The AI's Sweep (§ 15 step 4): the police law allows it (any police force at all).
 te_pa_osa_police_can_sweep = {
 	NOT = { has_law = law_type:law_no_police }
+}
+# A Sweep's technology (P5): Identification Documents researched. Its own trigger, so the button's line, the events'
+# options and te_pa_osa_can_sweep read one test.
+te_pa_osa_sweep_tech = {
+	has_technology_researched = identification_documents
 }
 # A Ban costs it no legitimacy now (the AI's step 6): Outlawed Dissent, or Emergency Measures in force.
 te_pa_osa_ban_free_now = {
@@ -284,6 +298,11 @@ te_pa_osa_prosecute_row = {
 }
 te_pa_osa_sweep_row = {
 	te_pa_osa_row_ours = yes
+	# P5: the technology, its own line, naming it
+	custom_tooltip = {
+		text = te_pa_osa_sweep_tech_tt
+		te_pa_osa_sweep_tech = yes
+	}
 	te_pa_osa_row_is = { IS = te_pa_osa_hidden_stage TT = te_pa_osa_hidden_stage_tt }
 	custom_tooltip = {
 		text = te_pa_osa_sweep_known_tt
