@@ -62,6 +62,26 @@ sr_cf_has_free_slot = {
 	}
 }
 
+# Country scope, COST a launch's cost (sr_cf_cost_<key>): a slot for the
+# launch's colony fleet. A free one (sr_cf_has_free_slot), or under Full
+# Colonies our lowest store at Earth (a fleet of colony ships alone with no
+# site) when the cost draws it to nothing: the draw takes the stores first,
+# lowest slot first, in whole points (sr_cf_spend, sr_fl_cf_draw_at), so that
+# store's slot is free for the launch (colony ships design § 14). A store holds
+# whole points, so the draw empties it when it is less than the cost plus 1 (a
+# premium's fraction is paid as a whole point). A store bigger than that keeps
+# its slot, and the launch holds (Colony Fleets' hold 2).
+sr_cf_slot_free_for = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			sr_cf_first_store_value > 0
+			sr_cf_first_store_value < { value = $COST$ add = 1 }
+		}
+	}
+}
+
 # The inner worlds (stages 1 and 2) are not all claimed, so Solar Colonization
 # still reaches a world without Deep Space Exploration (the entry's `possible`,
 # the two mission decisions). Races only: the stage is at most 2, as before.

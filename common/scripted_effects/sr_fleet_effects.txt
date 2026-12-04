@@ -623,7 +623,8 @@ sr_loc_add_inbound = {
 
 # ---- The global monthly step (sr_sites_global_monthly; no ROOT) -------------------------------------
 # Full colonies: the month's first tick of the fleets' clock (an old save's
-# fleets in flight converted first, and last month's clock checked), every
+# fleets in flight converted first, and its colony ships to colony ship
+# strength, sr_fl_cf_points_migrate; and last month's clock checked), every
 # fleet whose tick has come lands, the location records are rebuilt, the
 # tick's battles are fought (2026-11-25 design § 2, sr_battle_global_tick), the
 # players' Earth alert, then the month's siege (6b, sr_fleet_combat_effects.txt);
@@ -631,6 +632,7 @@ sr_loc_add_inbound = {
 sr_fl_global_month = {
 	if = {
 		limit = { has_global_variable_list = sr_fleet_powers }
+		sr_fl_cf_points_migrate = yes
 		sr_fl_ticks_migrate_once = yes
 		sr_fl_clock_self_check = yes
 		sr_fl_tick_set = { Q = 0 }
@@ -690,7 +692,8 @@ sr_fl_clock_queue = {
 }
 
 # Any scope (space_race_events.120-.122): the tick Q, once. A tick already run
-# (a save loaded with the events queued, a second queue) does nothing. Fleets
+# (a save loaded with the events queued, a second queue) does nothing. A save's
+# colony ships are converted first, once (sr_fl_cf_points_migrate), then fleets
 # land, the location records follow, then the tick's battles (sr_battle_global_tick)
 # and the players' Earth alert.
 sr_fl_tick_step = {
@@ -708,6 +711,7 @@ sr_fl_tick_step = {
 				}
 			}
 		}
+		sr_fl_cf_points_migrate = yes
 		sr_fl_tick_set = { Q = $Q$ }
 		every_in_global_list = {
 			variable = sr_fleet_powers
@@ -885,10 +889,16 @@ sr_fl_clock_self_check = {
 # default, launches before the slots refill their marines; marines first the
 # other way round), the upkeep, war support's records, orbital fire support
 # (6d), the AI's review and its pause, the crewed share and the dead, a
-# player's Locations snapshot.
+# player's Locations snapshot. An old save's colony ships are converted to
+# colony ship strength before any slot is read (sr_fl_cf_points_migrate, once
+# a game, after this country joins the fleet powers it walks): a country's
+# pulse runs on its own 30-day timer, so after loading it can come before the
+# fleets' first month or tick, and a slot's month cleared an old fleet of
+# colony ships it read as empty (the review of colony ships § 14).
 sr_fl_country_month = {
 	sr_sc_one_per_nation = yes
 	sr_fl_join_powers = yes
+	sr_fl_cf_points_migrate = yes
 	sr_pers_migrate_once = yes
 	sr_sc_month = yes
 	if = {

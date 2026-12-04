@@ -1833,36 +1833,6 @@ sr_cf_leg_dv_best_kuiper = {
 	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_kuiper }
 }
 
-# By hand: the next colony ship's stage (our target's, else the lowest stage
-# with a world we may target; -1 none) and its price, that stage's goal.
-sr_cf_hand_stage = {
-	value = -1
-	if = {
-		limit = { sr_cf_target_valid = yes }
-		if = { limit = { OR = { var:sr_cf_target = 35 var:sr_cf_target = 36 var:sr_cf_target = 37 var:sr_cf_target = 38 var:sr_cf_target = 39 var:sr_cf_target = 40 } } value = 0 }
-		if = { limit = { OR = { var:sr_cf_target = 1 var:sr_cf_target = 2 var:sr_cf_target = 3 var:sr_cf_target = 4 var:sr_cf_target = 5 var:sr_cf_target = 6 var:sr_cf_target = 7 var:sr_cf_target = 8 var:sr_cf_target = 9 var:sr_cf_target = 10 } } value = 1 }
-		if = { limit = { OR = { var:sr_cf_target = 11 var:sr_cf_target = 12 var:sr_cf_target = 13 var:sr_cf_target = 14 var:sr_cf_target = 15 var:sr_cf_target = 16 var:sr_cf_target = 17 } } value = 2 }
-		if = { limit = { OR = { var:sr_cf_target = 18 var:sr_cf_target = 19 var:sr_cf_target = 20 var:sr_cf_target = 21 var:sr_cf_target = 22 var:sr_cf_target = 23 } } value = 3 }
-		if = { limit = { OR = { var:sr_cf_target = 24 var:sr_cf_target = 25 var:sr_cf_target = 26 var:sr_cf_target = 27 var:sr_cf_target = 28 var:sr_cf_target = 29 } } value = 4 }
-		if = { limit = { OR = { var:sr_cf_target = 30 var:sr_cf_target = 31 var:sr_cf_target = 32 var:sr_cf_target = 33 var:sr_cf_target = 34 } } value = 5 }
-	}
-	else_if = { limit = { OR = { sr_cf_targetable_shackleton = yes sr_cf_targetable_peary = yes sr_cf_targetable_tranquility = yes sr_cf_targetable_marius_hills = yes sr_cf_targetable_daedalus = yes sr_cf_targetable_imbrium = yes } } value = 0 }
-	else_if = { limit = { OR = { sr_cf_targetable_valles_marineris = yes sr_cf_targetable_olympus_mons = yes sr_cf_targetable_hellas_planitia = yes sr_cf_targetable_utopia_planitia = yes sr_cf_targetable_arcadia_planitia = yes sr_cf_targetable_ceres = yes sr_cf_targetable_vesta = yes sr_cf_targetable_psyche = yes sr_cf_targetable_pallas = yes sr_cf_targetable_hygiea = yes } } value = 1 }
-	else_if = { limit = { OR = { sr_cf_targetable_io = yes sr_cf_targetable_europa = yes sr_cf_targetable_ganymede = yes sr_cf_targetable_callisto = yes sr_cf_targetable_himalia = yes sr_cf_targetable_amalthea = yes sr_cf_targetable_venus = yes } } value = 2 }
-	else_if = { limit = { OR = { sr_cf_targetable_mercury = yes sr_cf_targetable_titan = yes sr_cf_targetable_enceladus = yes sr_cf_targetable_rhea = yes sr_cf_targetable_mimas = yes sr_cf_targetable_iapetus = yes } } value = 3 }
-	else_if = { limit = { OR = { sr_cf_targetable_titania = yes sr_cf_targetable_oberon = yes sr_cf_targetable_miranda = yes sr_cf_targetable_ariel = yes sr_cf_targetable_triton = yes sr_cf_targetable_proteus = yes } } value = 4 }
-	else_if = { limit = { OR = { sr_cf_targetable_pluto = yes sr_cf_targetable_eris = yes sr_cf_targetable_makemake = yes sr_cf_targetable_haumea = yes sr_cf_targetable_sedna = yes } } value = 5 }
-}
-sr_cf_hand_goal = {
-	value = 0
-	if = { limit = { sr_cf_hand_stage = 0 } value = sr_colonization_goal_stage_0 }
-	if = { limit = { sr_cf_hand_stage = 1 } value = sr_colonization_goal_stage_1 }
-	if = { limit = { sr_cf_hand_stage = 2 } value = sr_colonization_goal_stage_2 }
-	if = { limit = { sr_cf_hand_stage = 3 } value = sr_colonization_goal_stage_3 }
-	if = { limit = { sr_cf_hand_stage = 4 } value = sr_colonization_goal_stage_4 }
-	if = { limit = { sr_cf_hand_stage = 5 } value = sr_colonization_goal_stage_5 }
-}
-
 # ===== Population (slices 2-3 design § 10) =====
 
 # Per world, any scope: its base room factor (now: 1 plus the holder's

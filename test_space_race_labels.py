@@ -72,6 +72,7 @@ FLEET_SLOTS = 6           # sr_disp_cf_in_flight, "6 of 6": gen_solar_sites.FLEE
 SETTLERS_SENT = 4_096_000  # sr_disp_emig_last_sent: the step at or past the open room (every world's, ~3.4 million at the cap)
 SETTLERS_LC_WEEK = 2_835_693  # sr_disp_emig_bill_week: that many settlers x 3 x 12 / 52
 OFFWORLD_PEOPLE = 9_999_999  # sr_disp_offworld_pop: the rooms' sum is 945,000 before modules; seven digits
+COLONY_STRENGTH = 99999   # colony ship strength (colony ships design § 14): a fleet's, as its strength
 TRANSIT_CEILING = 999     # sr_disp_cf_slot_<n>_months: the longest transit is 611 (chemical, the Kuiper Belt)
 WEEKS_CEILING = 9999      # a fleet's legs in weeks (ticks, four a month): the Kuiper Belt's chemical one is about 2,440
 END_YEAR = 2136           # sr_disp_cf_slot_<n>_year: END_DATE's year
@@ -268,14 +269,14 @@ def _longest_figure(name):
         return TRANSIT_CEILING
     if re.fullmatch(r"sr_disp_fl_\d_weeks_left|sr_disp_earth_(?:hostile|alert)_weeks", name):
         return WEEKS_CEILING
-    # Colony ships (colony ships design § 6): a fleet's, up to 99 (By hand stacks
-    # them at Earth); all of ours, up to 999; a stage, 0 to 5.
-    if re.fullmatch(r"sr_fl_\d_colony_value", name):
-        return 99
-    if name == "sr_disp_cf_ship_count":
-        return 999
-    if re.fullmatch(r"sr_fl_\d_colony_stage_value", name):
-        return 5
+    # Colony ship strength (colony ships design § 14): a fleet's, our stores' and
+    # all of ours, up to 99999 (By Hand loads every whole goal into one store at
+    # Earth, with no cap); a world's goal for a founding, at most the largest
+    # stage's.
+    if re.fullmatch(r"sr_fl_\d_colony_strength_value|sr_disp_cf_(?:strength|store_total)", name):
+        return COLONY_STRENGTH
+    if re.fullmatch(r"sr_cf_goal_\w+", name):
+        return SCRIPT.goal("solar_colonization")
     if re.fullmatch(r"sr_window_wait_months_\w+", name):
         return WINDOW_WAIT
     if re.fullmatch(r"sr_disp_fl_\d_leg_weeks", name):  # the Fleets window's leg line
@@ -482,14 +483,14 @@ CELLS = {
         r"je_space_race_widget_band_(?!tt$)\w+"),
     "value-row label (te_sr_value_row)": (
         ("te_sr_value_row", 'block "row_label"'),
-        r"je_space_race_widget_(setbacks_label|eta_label|colonies_held_label|cf_in_flight_label|cf_ships_label"
+        r"je_space_race_widget_(setbacks_label|eta_label|colonies_held_label|cf_in_flight_label|cf_ships_label|cf_store_label"
         r"|emig_sent_label|emig_bill_label|offworld_label|orbit_\w+_label|fab_label|shipments_label|mod_upkeep_label"
         r"|ebase_label|ebase_queued_label|eb_unassigned_label|resort_label|resort_queued_label|free_trade_label|sc_rate_label|sc_strength_label|sc_upkeep_label|sc_reserve_label"
         r"|sc_orders_label|sc_order_months_label"
         r"|cf_drive_label|mq_next_label)"),
     "value-row figure (te_sr_value_row)": (
         ("te_sr_value_row", 'block "row_value"'),
-        r"je_space_race_widget_((setbacks|eta)_(?!label)\w+|colonies_held_figure|cf_in_flight_figure|cf_ships_figure"
+        r"je_space_race_widget_((setbacks|eta)_(?!label)\w+|colonies_held_figure|cf_in_flight_figure|cf_ships_figure|cf_store_figure"
         r"|emig_sent_figure|emig_bill_figure|offworld_figure|fab_figure|shipments_figure|mod_upkeep_figure|ebase_figure|ebase_queued_figure"
         r"|eb_unassigned_figure"
         r"|resort_figure|resort_queued_figure"
@@ -608,7 +609,7 @@ CELLS = {
         ("te_sr_page_tile", 'block "tile_caption"'),
         r"je_space_race_widget_(page_(staffing|bases|resorts|status|terraformed)|ch_\w+|modules_col_slots"
         r"|fw_role_(war|rapid|siege|carrier|tender)|fw_drive|fw_fire_(fleets|defences)|fw_dock|fw_repair"
-        r"|fw_colony|fw_colony_stage)"),
+        r"|fw_colony)"),
     "a word beside a page heading, or a page tile's word (te_sr_page_value)": (
         ("te_sr_page_value", None),
         r"je_space_race_widget_(page_settlers|autonomy_status_\w+|autonomy_held_months_\w+|def_status_\w+"
@@ -660,13 +661,13 @@ CELLS = {
         r"je_space_race_widget_eb_(toward|toward_months|at_assignments_line|moving|stay|all_lose|next_month|last|last_one)"),
     "the next fleet's label (te_sr_cf_dest_row)": (
         ("te_sr_cf_dest_row", 'block "dest_label"'),
-        r"je_space_race_widget_cf_(target_label|next_label|next_ship_label)"),
+        r"je_space_race_widget_cf_(target_label|next_label|load_label)"),
     "the next fleet's Change and Choose (te_sr_sec_colony_fleets)": (
         ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_change"'),
         r"je_space_race_widget_cf_(change|choose)"),
     "the next fleet's world (te_sr_cf_dest_row)": (
         ("te_sr_cf_dest_row", 'block "dest_value"'),
-        r"je_space_race_widget_cf_(target_value|next_auto|next_hand)"),
+        r"je_space_race_widget_cf_(target_value|next_auto|load_value)"),
     "show all or fewer worlds (te_sr_sec_solar_system)": (
         ("te_sr_sec_solar_system", 'text = "je_space_race_widget_ss_show_all"'),
         r"je_space_race_widget_ss_show_(all|fewer)"),
@@ -810,11 +811,11 @@ CELLS = {
         ("te_sr_land_row", 'text = "je_space_race_widget_ld_embark_button"'), r"je_space_race_widget_ld_embark_button"),
     "the Marines popup's amount label (te_sr_land_slot)": (
         ("te_sr_land_slot", 'text = "je_space_race_widget_ld_amount"'), r"je_space_race_widget_ld_amount"),
-    # The Found popup (colony ships Stage 3): the ships aboard and their stage, the
-    # columns' heads, a world's holder word and Found.
+    # The Found popup (colony ships Stage 3; § 14): the colony ship strength aboard,
+    # the columns' heads, a world's holder word and Found.
     **{f"the Found popup's {what} (te_sr_found_slot)": (
         ("te_sr_found_slot", f'text = "je_space_race_widget_fo_{what}"'), f"je_space_race_widget_fo_{what}")
-       for what in ("aboard", "stage", "col_site", "col_stage", "col_holder", "col_refund")},
+       for what in ("aboard", "col_site", "col_stage", "col_holder", "col_cost")},
     **{f"a world's holder in the Found popup: {word} (te_sr_found_row)": (
         ("te_sr_found_row", f'text = "je_space_race_widget_ss_{word}"'), f"je_space_race_widget_ss_{word}")
        for word in ("ours", "unknown", "unclaimed", "free", "occupied", "ruined")},
@@ -1139,8 +1140,8 @@ class FigureBudgetTest(unittest.TestCase):
     FLEET_PAGE = {"fp_role_war": "9999 / 9999", "fp_role_rapid": "9999 / 9999", "fp_role_siege": "9999 / 9999",
                   "fp_role_carrier": "9999 / 9999", "fp_role_tender": "9999 / 9999",
                   "fp_fire_fleets": "99999.9", "fp_fire_defences": "99999.9", "fl_refit": "3", "fp_repair": "100%",
-                  # colony ships as a ship type (colony ships Stage 3): the ships, their stage
-                  "fp_colony": "999", "fp_colony_stage": "5"}
+                  # colony ships as a ship type (colony ships Stage 3): their strength (§ 14)
+                  "fp_colony": "99999"}
     FLEET_PAGE_WORDS = ("fl_drive", "fp_dock_none", "fp_dock_earth", "fp_dock_port", "fp_dock_flight")
     # Solar System's line: the inbound weeks, and a world's Habitat cap (1 to 4,
     # gen_solar_sites.SITES' slots; test_a_site_s_habitat_cap holds it to the table)

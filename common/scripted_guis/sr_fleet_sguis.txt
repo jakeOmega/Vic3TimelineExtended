@@ -383,10 +383,6 @@ sr_fleet_transfer_sgui = {
 				sr_fl_op_check = { TEST = xf_keeps_or_all }
 			}
 			custom_tooltip = {
-				text = sr_fl_xf_stage_tt
-				sr_fl_op_check = { TEST = xf_stage_ok }
-			}
-			custom_tooltip = {
 				text = sr_fl_xf_there_ok_tt
 				sr_fl_op_check = { TEST = xf_there_ok }
 			}
@@ -1375,7 +1371,8 @@ sr_cf_dispatch_mode_sgui = {
 # Found: the fleet card's button (on the colony ships' line) and the page's
 # open the slot's Found popup (te_popup sr_found_<n>). A gate with no effect, as
 # the target button's: greyed in flight, with no colony ships aboard, with no
-# world here its ships may found, or with an enemy fleet here.
+# world here open to us that its colony ship strength pays for (§ 14), or with
+# an enemy fleet here.
 sr_fleet_found_sgui = {
 	scope = country
 	saved_scopes = { op }
@@ -1413,12 +1410,13 @@ sr_fleet_found_sgui = {
 	}
 }
 
-# The Found popup's row: one colony ship founds the world whose index is
-# scope:pick, and what it is worth past the world's own goal goes back into the
-# bar (sr_fl_cf_found_by_hand, sr_fl_cf_found_refund). The popup stays open, so
-# a fleet of three ships can found three. Greyed, each its own line: claimed,
-# ruined, its stage above the ships', closed to us (the Mars Landing, Deep Space
-# Exploration or a colony beyond the Moon), an enemy fleet here.
+# The Found popup's row: the fleet founds the world whose index is scope:pick,
+# using its goal in colony ship strength, and the rest stays aboard
+# (sr_fl_cf_found_by_hand; colony ships design § 14). The popup stays open, so
+# a fleet with strength left can found again. Greyed, each its own line:
+# claimed, ruined, more than the fleet carries (sr_fl_<n>_pick_afford), closed
+# to us (the Mars Landing, Deep Space Exploration or a colony beyond the Moon),
+# an enemy fleet here.
 sr_fleet_found_on_sgui = {
 	scope = country
 	saved_scopes = { op pick }
@@ -1452,8 +1450,8 @@ sr_fleet_found_on_sgui = {
 			sr_cf_pick_unruined = yes
 		}
 		custom_tooltip = {
-			text = sr_fl_req_found_stage_tt
-			sr_fl_op_check = { TEST = pick_stage_ok }
+			text = sr_fl_req_found_afford_tt
+			sr_fl_op_check = { TEST = pick_afford }
 		}
 		custom_tooltip = {
 			text = sr_fl_req_found_open_tt

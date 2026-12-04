@@ -353,9 +353,9 @@ class SlotsTest(unittest.TestCase):
     def test_the_page_s_lines_fit_its_columns(self):
         page = self.page_type
         tile = int(re.search(r"size = \{ (\d+) \d+ \}", _type_body(self.gui, "te_sr_page_tile")).group(1))
-        # five roles and the drive; the colony ships and their stage (colony ships Stage 3);
+        # five roles and the drive; the colony ship strength (colony ships Stage 3, § 14);
         # the two fires; dock and repair
-        self.assertEqual(page.count("te_sr_page_tile = {"), 12)
+        self.assertEqual(page.count("te_sr_page_tile = {"), 11)
         self.assertLessEqual(2 * tile + 6, 472)
         gauge = int(re.search(r"size = \{ (\d+) \d+ \}", _type_body(self.gui, "te_sr_fl_gauge")).group(1))
         self.assertEqual(page.count("te_sr_fl_gauge = {"), 4)
