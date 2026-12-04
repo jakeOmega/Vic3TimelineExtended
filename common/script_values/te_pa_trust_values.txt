@@ -85,12 +85,38 @@ te_pa_cartel_ru_cap_now = {
 # on that build), under Regulated Utilities outside infrastructure and utilities no more than the cap the regulator
 # raises, 0 to 100 (te_pa_cartel_ceiling_bare); less pressure from rivals (issue #2160, te_pa_rv_cut_cartel: never
 # below te_pa_rv_floor).
-te_pa_cartel_ceiling_bare = {
+# U3: the bare ceiling is the sum of its terms (te_pa_ct_cartel_raw), held to 0-100; each term is a value of its own,
+# which the strength step writes and the ceiling's hover lists (te_pa_strength_values.txt § Ceiling terms; the list is
+# te_pa_ct_terms_cartel). Market Power; Regulated Utilities' cap, what it takes off (0 or less).
+te_pa_ct_cartel_power_value = {
 	value = te_pa_v_power
 	multiply = 100
-	if = { limit = { te_pa_cartel_ru_capped = yes } max = te_pa_cartel_ru_cap_now }
+}
+te_pa_ct_cartel_ru_value = {
+	value = 0
+	if = {
+		limit = { te_pa_cartel_ru_capped = yes }
+		value = te_pa_cartel_ru_cap_now
+		subtract = te_pa_ct_cartel_power_value
+		max = 0
+	}
+}
+te_pa_ct_cartel_raw = {
+	value = te_pa_ct_cartel_power_value
+	add = te_pa_ct_cartel_ru_value
+}
+te_pa_cartel_ceiling_bare = {
+	value = te_pa_ct_cartel_raw
 	max = 100
 	min = 0
+}
+te_pa_ct_cartel_held_value = {
+	value = te_pa_cartel_ceiling_bare
+	subtract = te_pa_ct_cartel_raw
+}
+te_pa_ct_cartel_rivals_value = {
+	value = te_pa_rv_cut_cartel
+	multiply = -1
 }
 te_pa_cartel_ceiling_value = {
 	value = te_pa_cartel_ceiling_bare
@@ -296,13 +322,32 @@ te_pa_ceiling_reg_conn_div = 5
 te_pa_reg_in_conn = 1
 
 # Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, +20 under Contracted Administration or the Spoils
-# System, + Connections / 5, less pressure from rivals, 0 to 100.
+# System, + Connections / 5, 0 to 100. No rival presses it.
+# U3: the sum of its terms (te_pa_ct_reg_raw), held to 0-100 (te_pa_strength_values.txt § Ceiling terms).
+te_pa_ct_reg_base_value = { value = te_pa_ceiling_base }
+te_pa_ct_reg_posture_value = { value = te_pa_ceiling_posture_term }
+te_pa_ct_reg_admin_value = {
+	value = 0
+	if = { limit = { owner = { te_pa_reg_fast = yes } } value = te_pa_ceiling_reg_admin }
+}
+te_pa_ct_reg_conn_value = {
+	value = te_pa_v_conn
+	divide = te_pa_ceiling_reg_conn_div
+}
+te_pa_ct_reg_raw = {
+	value = te_pa_ct_reg_base_value
+	add = te_pa_ct_reg_posture_value
+	add = te_pa_ct_reg_admin_value
+	add = te_pa_ct_reg_conn_value
+}
 te_pa_reg_ceiling_value = {
-	value = te_pa_ceiling_common
-	if = { limit = { owner = { te_pa_reg_fast = yes } } add = te_pa_ceiling_reg_admin }
-	add = { value = te_pa_v_conn divide = te_pa_ceiling_reg_conn_div }
+	value = te_pa_ct_reg_raw
 	max = 100
 	min = 0
+}
+te_pa_ct_reg_held_value = {
+	value = te_pa_reg_ceiling_value
+	subtract = te_pa_ct_reg_raw
 }
 
 # Company scope, te_pa_st_s staged: the next point's price and the quarter's upkeep, in Connections; the loss unpaid.
@@ -534,16 +579,35 @@ te_pa_ceiling_found_literacy = 20
 te_pa_ceiling_found_literacy_line = 0.5
 
 # Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, + Paternalism x 20, +20 where its state's literacy is
-# under half, less pressure from rivals, 0 to 100.
-te_pa_found_ceiling_value = {
-	value = te_pa_ceiling_common
-	add = { value = te_pa_v_patern multiply = te_pa_ceiling_found_patern }
+# under half, 0 to 100. No rival presses it.
+# U3: the sum of its terms (te_pa_ct_found_raw), held to 0-100 (te_pa_strength_values.txt § Ceiling terms).
+te_pa_ct_found_base_value = { value = te_pa_ceiling_base }
+te_pa_ct_found_posture_value = { value = te_pa_ceiling_posture_term }
+te_pa_ct_found_patern_value = {
+	value = te_pa_v_patern
+	multiply = te_pa_ceiling_found_patern
+}
+te_pa_ct_found_literacy_value = {
+	value = 0
 	if = {
 		limit = { var:te_pa_found_state ?= { literacy_rate < te_pa_ceiling_found_literacy_line } }
-		add = te_pa_ceiling_found_literacy
+		value = te_pa_ceiling_found_literacy
 	}
+}
+te_pa_ct_found_raw = {
+	value = te_pa_ct_found_base_value
+	add = te_pa_ct_found_posture_value
+	add = te_pa_ct_found_patern_value
+	add = te_pa_ct_found_literacy_value
+}
+te_pa_found_ceiling_value = {
+	value = te_pa_ct_found_raw
 	max = 100
 	min = 0
+}
+te_pa_ct_found_held_value = {
+	value = te_pa_found_ceiling_value
+	subtract = te_pa_ct_found_raw
 }
 
 # Company scope, te_pa_st_s staged: the next point's price and the quarter's upkeep in pounds of the day; the loss
