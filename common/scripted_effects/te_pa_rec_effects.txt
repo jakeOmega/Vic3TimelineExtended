@@ -3,8 +3,8 @@
 # a kind").
 #
 # A firm's company town, foundation and laboratory are records: a script container each, tagged te_pa_rec and
-# te_pa_rec_<h> (h: found, town, lab), with its state as parent, so the record goes with the state. A firm holds at most
-# one record of each kind (the count is still 1; step 3 raises it).
+# te_pa_rec_<h> (h: found, town, lab), with its state as parent, so the record goes with the state. A firm holds up to
+# its cap of each kind (step 3), one of a kind and firm in a state.
 #
 # The firm's own variables (te_pa_<h>, te_pa_<h>_state, the strength module's te_pa_<h>_ceil, _price, _upk, _st, _q0,
 # _dy and ceiling terms te_pa_ct_<h>_<t>, a town's te_pa_town_harsh, _harsh_q, _welfare_n, _emp, a laboratory's
@@ -54,6 +54,7 @@
 # Then the count te_pa_<h>_n: the firm's records of kind H.
 te_pa_rec_sync = {
 	save_scope_as = te_pa_rec_firm
+	clear_saved_scope = te_pa_rec_new
 	if = {
 		limit = {
 			has_variable = te_pa_$H$_rec
@@ -79,6 +80,16 @@ te_pa_rec_sync = {
 		}
 		if = {
 			limit = { has_variable = te_pa_$H$_rec }
+			# Step 3: a firm whose list is gone (a revolution's winner inherits no lists) rebuilds it, and its
+			# country's rows, from the global index, so every record it holds is listed again, not the loaded alone.
+			# Not for a record this sync made: a firm's first record has no list yet and nothing to find.
+			if = {
+				limit = {
+					NOT = { has_variable_list = te_pa_rec_list }
+					NOT = { exists = scope:te_pa_rec_new }
+				}
+				te_pa_rec_relist = yes
+			}
 			var:te_pa_$H$_rec = { save_scope_as = te_pa_rec_cur }
 			te_pa_rec_save = { H = $H$ }
 			te_pa_rec_list_in = yes
@@ -87,6 +98,19 @@ te_pa_rec_sync = {
 	else_if = {
 		limit = { has_variable = te_pa_$H$_rec }
 		var:te_pa_$H$_rec = { te_pa_rec_kill = yes }
+	}
+	# Step 3: a firm with records of the kind always has one loaded. Where the loaded one ended and others stand (a
+	# laboratory robbed to 0, a town broken), the strongest of them is loaded (at a count of 1 none stands).
+	if = {
+		limit = {
+			NOT = { has_variable = te_pa_$H$_rec }
+			has_variable_list = te_pa_rec_list
+			any_in_list = {
+				variable = te_pa_rec_list
+				has_tag = te_pa_rec_$H$
+			}
+		}
+		te_pa_rec_load_top = { H = $H$ }
 	}
 	set_variable = { name = te_pa_$H$_n value = 0 }
 	if = {
@@ -190,6 +214,14 @@ te_pa_rec_kill = {
 # walking), and so is its country's (te_pa_rec_rows_sweep). The global index keeps the dead entry until the year's
 # sweep.
 te_pa_rec_prune = {
+	te_pa_rec_list_rebuild = yes
+	owner ?= { te_pa_rec_rows_sweep = yes }
+}
+
+# Company scope, scope:te_pa_rec_firm the firm (te_pa_rec_prune; te_pa_rec_quarter with several records of a kind,
+# since a record the engine removed is noticed by the sync only when it is the loaded one). The firm's list rebuilt
+# from its entries that still carry the te_pa_rec tag, in their order, through te_pa_rec_keep.
+te_pa_rec_list_rebuild = {
 	if = {
 		limit = { has_variable_list = te_pa_rec_list }
 		every_in_list = {
@@ -209,7 +241,24 @@ te_pa_rec_prune = {
 			clear_variable_list = te_pa_rec_keep
 		}
 	}
-	owner ?= { te_pa_rec_rows_sweep = yes }
+}
+
+# Company scope, scope:te_pa_rec_firm the firm (te_pa_rec_sync, when the firm holds a record and has no list: a
+# revolution's winner inherits no lists). Every record of the global index whose firm is this one goes back on the
+# firm's list and its country's rows (step 3: with several of a kind, the per-kind pointers name only the loaded ones).
+te_pa_rec_relist = {
+	if = {
+		limit = { has_global_variable_list = te_pa_rec_all }
+		every_in_global_list = {
+			variable = te_pa_rec_all
+			limit = {
+				has_tag = te_pa_rec
+				var:te_pa_rec_firm ?= scope:te_pa_rec_firm
+			}
+			save_scope_as = te_pa_rec_cur
+			scope:te_pa_rec_firm = { te_pa_rec_list_in = yes }
+		}
+	}
 }
 
 # ---------------------------------------------------------------------------
@@ -234,6 +283,7 @@ te_pa_rec_fields_found = {
 	te_pa_rec_fld_$DO$ = { FROM = te_pa_found_st TO = te_pa_rec_st }
 	te_pa_rec_fld_$DO$ = { FROM = te_pa_found_q0 TO = te_pa_rec_q0 }
 	te_pa_rec_fld_$DO$ = { FROM = te_pa_found_dy TO = te_pa_rec_dy }
+	te_pa_rec_fld_$DO$ = { FROM = te_pa_found_cut TO = te_pa_rec_cut }
 	te_pa_ct_terms_found = { DO = hh_$DO$ }
 }
 te_pa_rec_fields_town = {
@@ -261,6 +311,7 @@ te_pa_rec_fields_lab = {
 	te_pa_rec_fld_$DO$ = { FROM = te_pa_lab_q0 TO = te_pa_rec_q0 }
 	te_pa_rec_fld_$DO$ = { FROM = te_pa_lab_dy TO = te_pa_rec_dy }
 	te_pa_rec_fld_$DO$ = { FROM = te_pa_lab_mark TO = te_pa_rec_mark }
+	te_pa_rec_fld_$DO$ = { FROM = te_pa_lab_cut TO = te_pa_rec_cut }
 	te_pa_ct_terms_lab = { DO = hh_$DO$ }
 }
 
@@ -318,7 +369,15 @@ te_pa_rec_quarter = {
 	te_pa_rec_sync = { H = $H$ }
 	if = {
 		limit = { has_variable = te_pa_$H$_rec }
+		# Step 3: with several records, the firm's list is rebuilt from its live entries first, so a record the engine
+		# removed with its state leaves no dead entry behind (te_pa_rec_prune's rebuild, the firm's list alone).
+		if = {
+			limit = { te_pa_rec_many = { H = $H$ } }
+			te_pa_rec_list_rebuild = yes
+		}
 		te_pa_rec_walk_fill = { TAG = te_pa_rec_$H$ }
+		# The kinds' quarters leave what they do once a firm to te_pa_rec_after_<h> while this mark stands.
+		set_variable = { name = te_pa_rec_walking value = 1 }
 		every_in_list = {
 			variable = te_pa_rec_walk
 			save_scope_as = te_pa_rec_cur
@@ -332,12 +391,99 @@ te_pa_rec_quarter = {
 			}
 		}
 		clear_variable_list = te_pa_rec_walk
+		remove_variable = te_pa_rec_walking
 		te_pa_rec_load_top = { H = $H$ }
+		te_pa_rec_after_$H$ = yes
 	}
 	else = {
 		te_pa_rec_q_$H$ = yes
 		te_pa_rec_sync = { H = $H$ }
 	}
+}
+
+# Company scope, the end of te_pa_rec_quarter (the strongest record loaded). What a kind does once a firm (step 3; the
+# review of step 2: "firm-level effects inside the kinds' quarters would repeat per record"):
+#   - a foundation: nothing beyond its tallies;
+#   - a laboratory: its one country modifier a firm type, at the laboratories' combined multiplier (te_pa_lab_mult_value:
+#     the strongest plus te_pa_rec_lab_more of each other, held to te_pa_rec_lab_max, times the Intellectual Property
+#     factor), applied here only (te_pa_gen_lab_apply, the one refresh site), and its throughput edge for the cards;
+#   - a company town: its quarter's Connection, the strongest town's (te_pa_conn_after_town).
+te_pa_rec_after_found = {
+	te_pa_rec_tally = { H = found }
+}
+te_pa_rec_after_lab = {
+	te_pa_rec_tally = { H = lab }
+	if = {
+		limit = { te_pa_v_lab > 0 }
+		set_variable = { name = te_pa_lab_mult value = te_pa_lab_mult_value }
+		set_variable = { name = te_pa_lab_tp value = te_pa_lab_tp_value }
+		te_pa_gen_lab_apply = yes
+		# The loaded record's card copy of the edge, which its last sync wrote before this.
+		var:te_pa_lab_rec ?= { te_pa_copy_from = { FIRM = te_pa_rec_firm FROM = te_pa_lab_tp TO = te_pa_r_lab_tp } }
+	}
+}
+te_pa_rec_after_town = {
+	te_pa_rec_tally = { H = town }
+	if = {
+		limit = { te_pa_v_town > 0 }
+		te_pa_conn_set = { TO = te_pa_conn_after_town WHY = in }
+	}
+}
+
+# Company scope, scope:te_pa_rec_firm the firm, after a walk of kind H (every record saved). With several records of
+# the kind, the firm's tallies, which readers of the whole kind read in place of the loaded record (none is set at a
+# count of 1, where the loaded record is the whole kind):
+#   te_pa_rec_<h>_upk          the sum of its records' upkeep (the reserve, te_pa_st_reserve_value)
+#   te_pa_rec_<h>_sum          the sum of its records' strengths (the laboratories' combined multiplier,
+#                              te_pa_lab_mult_value)
+#   te_pa_rec_town_harsh_n     how many of its towns are harsh, set only while one is (te_pa_holds_harsh_town,
+#                              Standing's town term)
+#   te_pa_rec_town_harsh_q     the quarters its longest-standing harsh town has stood harsh (Labor Peace's rise)
+te_pa_rec_tally = {
+	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_n }
+	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_q }
+	if = {
+		limit = { te_pa_rec_many = { H = $H$ } }
+		set_variable = { name = te_pa_rec_$H$_upk value = 0 }
+		set_variable = { name = te_pa_rec_$H$_sum value = 0 }
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_$H$ }
+			save_scope_as = te_pa_rec_one
+			scope:te_pa_rec_firm = {
+				if = {
+					limit = { scope:te_pa_rec_one = { has_variable = te_pa_rec_upk } }
+					change_variable = { name = te_pa_rec_$H$_upk add = scope:te_pa_rec_one.var:te_pa_rec_upk }
+				}
+				if = {
+					limit = { scope:te_pa_rec_one = { has_variable = te_pa_rec_s } }
+					change_variable = { name = te_pa_rec_$H$_sum add = scope:te_pa_rec_one.var:te_pa_rec_s }
+				}
+				if = {
+					limit = { scope:te_pa_rec_one = { var:te_pa_rec_harsh ?= 1 } }
+					if = {
+						limit = { NOT = { has_variable = te_pa_rec_$H$_harsh_n } }
+						set_variable = { name = te_pa_rec_$H$_harsh_n value = 0 }
+						set_variable = { name = te_pa_rec_$H$_harsh_q value = 0 }
+					}
+					change_variable = { name = te_pa_rec_$H$_harsh_n add = 1 }
+					if = {
+						limit = { scope:te_pa_rec_one = { var:te_pa_rec_harsh_q > scope:te_pa_rec_firm.var:te_pa_rec_$H$_harsh_q } }
+						set_variable = { name = te_pa_rec_$H$_harsh_q value = scope:te_pa_rec_one.var:te_pa_rec_harsh_q }
+					}
+				}
+			}
+		}
+	}
+	else = {
+		te_pa_rec_untally = { H = $H$ }
+	}
+}
+te_pa_rec_untally = {
+	te_pa_drop = { VAR = te_pa_rec_$H$_upk }
+	te_pa_drop = { VAR = te_pa_rec_$H$_sum }
+	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_n }
+	te_pa_drop = { VAR = te_pa_rec_$H$_harsh_q }
 }
 
 # Company scope. Each kind's own quarter, unchanged (a dispatch by name, so the walk reaches these three alone).
@@ -395,6 +541,334 @@ te_pa_rec_load_top = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# Step 3: the walks every outside writer takes, and the founding path
+# ---------------------------------------------------------------------------
+#
+# A writer from outside the quarter acts on a record by loading it: te_pa_rec_walk = { H DO ORDER } runs DO on each
+# record of kind H, and te_pa_rec_buy, te_pa_rec_trend the quarter's buying and trend on each. With one record of the
+# kind (te_pa_rec_many no), each runs DO once on the firm's own variables, the loaded record, exactly as before step 3;
+# the record is saved by the next sync. With several: the loaded record is saved (a sync), each record is loaded in turn
+# (in founding order, ORDER = made, or weakest first, ORDER = weak), DO runs, and it is saved or ended (a sync); then
+# the strongest is loaded again and the kind's tallies written (te_pa_rec_tally). The list walked is a copy of the
+# kind's records (te_pa_rec_wk_<h>, one a kind, so a walk of one kind may run inside a walk of another: bloodshed's
+# towns, then its foundations' taint).
+
+# Company scope. DO (te_pa_rec_do_<DO>, company scope, no parameters) on each record of kind H, as above.
+te_pa_rec_walk = {
+	save_scope_as = te_pa_rec_firm
+	if = {
+		limit = { te_pa_rec_many = { H = $H$ } }
+		te_pa_rec_sync = { H = $H$ }
+		te_pa_rec_wk_fill_$ORDER$ = { H = $H$ }
+		te_pa_rec_wk_each_$H$ = { DO = $DO$ }
+		te_pa_rec_load_top = { H = $H$ }
+		te_pa_rec_tally = { H = $H$ }
+	}
+	else = {
+		te_pa_rec_do_$DO$ = yes
+	}
+}
+
+# Company scope, te_pa_rec_walk's and te_pa_rec_buy's firm (scope:te_pa_rec_firm): each record on te_pa_rec_wk_<h> loaded
+# in turn, DO run (or N points bought) and the record saved, then the copy cleared. One a kind, each naming its list, so
+# no list walked has a name built from a parameter (the identity audit's c_people rule reads such a list as one it
+# cannot see into).
+te_pa_rec_wk_each_found = {
+	every_in_list = {
+		variable = te_pa_rec_wk_found
+		save_scope_as = te_pa_rec_cur
+		scope:te_pa_rec_firm = {
+			if = {
+				limit = { NOT = { var:te_pa_found_rec ?= scope:te_pa_rec_cur } }
+				te_pa_rec_load = { H = found }
+			}
+			te_pa_rec_do_$DO$ = yes
+			te_pa_rec_sync = { H = found }
+		}
+	}
+	clear_variable_list = te_pa_rec_wk_found
+}
+te_pa_rec_wk_each_town = {
+	every_in_list = {
+		variable = te_pa_rec_wk_town
+		save_scope_as = te_pa_rec_cur
+		scope:te_pa_rec_firm = {
+			if = {
+				limit = { NOT = { var:te_pa_town_rec ?= scope:te_pa_rec_cur } }
+				te_pa_rec_load = { H = town }
+			}
+			te_pa_rec_do_$DO$ = yes
+			te_pa_rec_sync = { H = town }
+		}
+	}
+	clear_variable_list = te_pa_rec_wk_town
+}
+te_pa_rec_wk_each_lab = {
+	every_in_list = {
+		variable = te_pa_rec_wk_lab
+		save_scope_as = te_pa_rec_cur
+		scope:te_pa_rec_firm = {
+			if = {
+				limit = { NOT = { var:te_pa_lab_rec ?= scope:te_pa_rec_cur } }
+				te_pa_rec_load = { H = lab }
+			}
+			te_pa_rec_do_$DO$ = yes
+			te_pa_rec_sync = { H = lab }
+		}
+	}
+	clear_variable_list = te_pa_rec_wk_lab
+}
+te_pa_rec_buy_each_found = {
+	every_in_list = {
+		variable = te_pa_rec_wk_found
+		save_scope_as = te_pa_rec_cur
+		scope:te_pa_rec_firm = {
+			if = {
+				limit = { NOT = { var:te_pa_found_rec ?= scope:te_pa_rec_cur } }
+				te_pa_rec_load = { H = found }
+			}
+			te_pa_strength_buy = { H = found N = $N$ }
+			te_pa_rec_sync = { H = found }
+		}
+	}
+	clear_variable_list = te_pa_rec_wk_found
+}
+te_pa_rec_buy_each_town = {
+	every_in_list = {
+		variable = te_pa_rec_wk_town
+		save_scope_as = te_pa_rec_cur
+		scope:te_pa_rec_firm = {
+			if = {
+				limit = { NOT = { var:te_pa_town_rec ?= scope:te_pa_rec_cur } }
+				te_pa_rec_load = { H = town }
+			}
+			te_pa_strength_buy = { H = town N = $N$ }
+			te_pa_rec_sync = { H = town }
+		}
+	}
+	clear_variable_list = te_pa_rec_wk_town
+}
+te_pa_rec_buy_each_lab = {
+	every_in_list = {
+		variable = te_pa_rec_wk_lab
+		save_scope_as = te_pa_rec_cur
+		scope:te_pa_rec_firm = {
+			if = {
+				limit = { NOT = { var:te_pa_lab_rec ?= scope:te_pa_rec_cur } }
+				te_pa_rec_load = { H = lab }
+			}
+			te_pa_strength_buy = { H = lab N = $N$ }
+			te_pa_rec_sync = { H = lab }
+		}
+	}
+	clear_variable_list = te_pa_rec_wk_lab
+}
+
+# Company scope. te_pa_rec_wk_<h>, a copy of the firm's records of kind H: in founding order (made), or weakest first
+# (weak: te_pa_rec_weak_order, the strength negated, since an ordered walk runs from its highest value down).
+te_pa_rec_wk_fill_made = {
+	save_scope_as = te_pa_rec_firm
+	if = {
+		limit = { has_variable_list = te_pa_rec_wk_$H$ }
+		clear_variable_list = te_pa_rec_wk_$H$
+	}
+	if = {
+		limit = { has_variable_list = te_pa_rec_list }
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_$H$ }
+			save_scope_as = te_pa_rec_one
+			scope:te_pa_rec_firm = { add_to_variable_list = { name = te_pa_rec_wk_$H$ target = scope:te_pa_rec_one } }
+		}
+	}
+}
+te_pa_rec_wk_fill_weak = {
+	save_scope_as = te_pa_rec_firm
+	if = {
+		limit = { has_variable_list = te_pa_rec_wk_$H$ }
+		clear_variable_list = te_pa_rec_wk_$H$
+	}
+	if = {
+		limit = { has_variable_list = te_pa_rec_list }
+		ordered_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_$H$ }
+			order_by = te_pa_rec_weak_order
+			min = 0
+			max = te_pa_rec_walk_max
+			check_range_bounds = no
+			save_scope_as = te_pa_rec_one
+			scope:te_pa_rec_firm = { add_to_variable_list = { name = te_pa_rec_wk_$H$ target = scope:te_pa_rec_one } }
+		}
+	}
+}
+
+# Company scope, te_pa_strength_buy_order (the quarter's buying, and the turn's roll-over): up to N points of holding H
+# on each record, weakest first (§ 4.4: "the buying pass ... each kind's weakest record first"), each under the same
+# three limits as any holding: at most N points a record (te_pa_buy_points_quarter, 3, so a kind of n records buys at
+# most 3n points a quarter), the quarter's half-income budget shared by every holding, and the reserve.
+te_pa_rec_buy = {
+	save_scope_as = te_pa_rec_firm
+	if = {
+		limit = { te_pa_rec_many = { H = $H$ } }
+		te_pa_rec_sync = { H = $H$ }
+		te_pa_rec_wk_fill_weak = { H = $H$ }
+		te_pa_rec_buy_each_$H$ = { N = $N$ }
+		te_pa_rec_load_top = { H = $H$ }
+		te_pa_rec_tally = { H = $H$ }
+	}
+	else = {
+		te_pa_strength_buy = { H = $H$ N = $N$ }
+	}
+}
+
+# Company scope, te_pa_strength_buy_quarter's end: each record's trend, from its own strength at its step's start
+# (te_pa_<h>_q0, saved on the record) to now (§ 4.4: "trend and buying see only the loaded record" was step 2's).
+te_pa_rec_trend = {
+	te_pa_rec_walk = { H = $H$ DO = trend_$H$ ORDER = made }
+}
+te_pa_rec_do_trend_found = {
+	te_pa_strength_trend = { H = found }
+}
+te_pa_rec_do_trend_town = {
+	te_pa_strength_trend = { H = town }
+}
+te_pa_rec_do_trend_lab = {
+	te_pa_strength_trend = { H = lab }
+}
+
+# Company scope, a verb about to write a new holding of kind H into the firm's variables (its own founding, a request,
+# a town founded at the seat while another stands elsewhere). The loaded record is saved and let go (its pointer
+# dropped, its figures off the firm's variables: te_pa_rec_vars_drop), so the verb's writes make a new record at the
+# next sync (the verb's te_pa_rec_settle). A firm holding none of the kind lets nothing
+# go, so its founding is as before step 3.
+te_pa_rec_detach = {
+	save_scope_as = te_pa_rec_firm
+	if = {
+		limit = { has_variable = te_pa_$H$_rec }
+		te_pa_rec_sync = { H = $H$ }
+		remove_variable = te_pa_$H$_rec
+		te_pa_rec_vars_drop_$H$ = yes
+	}
+}
+
+# Company scope. The loaded record's figures off the firm (the fields of te_pa_rec_fields_<h>); firm-level figures stay.
+te_pa_rec_vars_drop_found = {
+	te_pa_drop = { VAR = te_pa_found }
+	te_pa_drop = { VAR = te_pa_found_state }
+	te_pa_drop = { VAR = te_pa_found_cut }
+	te_pa_strength_drop_figures = { H = found }
+}
+te_pa_rec_vars_drop_town = {
+	te_pa_town_drop = yes
+	te_pa_strength_drop_figures = { H = town }
+}
+te_pa_rec_vars_drop_lab = {
+	te_pa_drop = { VAR = te_pa_lab }
+	te_pa_drop = { VAR = te_pa_lab_state }
+	te_pa_drop = { VAR = te_pa_lab_mark }
+	te_pa_drop = { VAR = te_pa_lab_cut }
+	te_pa_strength_drop_figures = { H = lab }
+}
+
+# Company scope, scope:te_pa_rec_at a state. The firm's record of kind H in that state loaded, if it has one and it is
+# not the loaded one (the loaded saved first). For a verb that acts where it stands: welfare and strikebreaking at the
+# seat, Break the Town on the row's town. The caller settles after (te_pa_rec_settle), so the strongest is loaded again.
+te_pa_rec_load_at = {
+	save_scope_as = te_pa_rec_firm
+	if = {
+		limit = {
+			NOT = { var:te_pa_$H$_state ?= scope:te_pa_rec_at }
+			has_variable_list = te_pa_rec_list
+			any_in_list = {
+				variable = te_pa_rec_list
+				has_tag = te_pa_rec_$H$
+				var:te_pa_rec_state ?= scope:te_pa_rec_at
+			}
+		}
+		te_pa_rec_sync = { H = $H$ }
+		clear_saved_scope = te_pa_rec_cur
+		ordered_in_list = {
+			variable = te_pa_rec_list
+			limit = {
+				has_tag = te_pa_rec_$H$
+				var:te_pa_rec_state ?= scope:te_pa_rec_at
+			}
+			order_by = te_pa_rec_s_value
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_rec_cur
+		}
+		if = {
+			limit = { exists = scope:te_pa_rec_cur }
+			te_pa_rec_load = { H = $H$ }
+		}
+	}
+}
+
+# Company scope, the firm Break the Town names (te_pa_sa_break_town; scope:te_pa_row the button's row, where a player
+# clicked it). The town to break loaded: the record the row names, or, with no record row (an AI government's action),
+# its strongest harsh town where the loaded one is mild.
+te_pa_rec_load_break = {
+	save_scope_as = te_pa_rec_firm
+	clear_saved_scope = te_pa_rec_at
+	scope:te_pa_row ?= {
+		if = {
+			limit = {
+				has_tag = te_pa_rec_town
+				var:te_pa_rec_firm ?= scope:te_pa_rec_firm
+			}
+			var:te_pa_rec_state ?= { save_scope_as = te_pa_rec_at }
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_rec_at }
+		te_pa_rec_load_at = { H = town }
+	}
+	else_if = {
+		limit = {
+			te_pa_rec_many = { H = town }
+			NOT = { var:te_pa_town_harsh ?= 1 }
+		}
+		te_pa_rec_sync = { H = town }
+		clear_saved_scope = te_pa_rec_cur
+		ordered_in_list = {
+			variable = te_pa_rec_list
+			limit = {
+				has_tag = te_pa_rec_town
+				var:te_pa_rec_harsh ?= 1
+			}
+			order_by = te_pa_rec_s_value
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_rec_cur
+		}
+		if = {
+			limit = { exists = scope:te_pa_rec_cur }
+			te_pa_rec_load = { H = town }
+		}
+	}
+}
+
+# Company scope. The firm's record of kind H at its seat loaded (te_pa_rec_load_at), where it holds one.
+te_pa_rec_load_seat = {
+	clear_saved_scope = te_pa_rec_at
+	var:te_pa_seat ?= { save_scope_as = te_pa_rec_at }
+	if = {
+		limit = { exists = scope:te_pa_rec_at }
+		te_pa_rec_load_at = { H = $H$ }
+	}
+}
+
+# Company scope, after a verb wrote the loaded record of kind H or a new one (te_pa_rec_detach): it is saved, or made
+# (te_pa_rec_sync), the strongest record loaded again, and the kind's tallies written.
+te_pa_rec_settle = {
+	te_pa_rec_sync = { H = $H$ }
+	te_pa_rec_load_top = { H = $H$ }
+	te_pa_rec_tally = { H = $H$ }
+}
+
 # Country scope, te_pa_rows_check (the monthly pulse). Once a country (te_pa_rec_v), every firm's records are made from
 # its variables at once, so a save from an earlier build shows its cards' rows within a month rather than at each
 # firm's next turn or quarter. A firm's first sync is the save migration (te_pa_rec_sync); later ones change nothing.
@@ -438,6 +912,12 @@ te_pa_rec_clear = {
 	te_pa_drop = { VAR = te_pa_found_n }
 	te_pa_drop = { VAR = te_pa_town_n }
 	te_pa_drop = { VAR = te_pa_lab_n }
+	# Step 3: the kinds' tallies and the retrenchment marks.
+	te_pa_drop = { VAR = te_pa_found_cut }
+	te_pa_drop = { VAR = te_pa_lab_cut }
+	te_pa_rec_untally = { H = found }
+	te_pa_rec_untally = { H = town }
+	te_pa_rec_untally = { H = lab }
 }
 
 # Country scope, te_pa_teardown (the rule switched off). The records stay on their states and their firms; only the
@@ -483,10 +963,12 @@ te_pa_rec_rows_sweep = {
 	}
 }
 
-# No scope (te_pa_yearly_on_action). A record no firm holds ends: its firm gone without the clear, or its firm's
-# loaded record of its kind another (a record left behind by a list or a pointer the firm lost). The index is then
-# rebuilt from the records that stand, so the dead entry of a record the engine removed leaves it, never destroyed
-# again. For step 3: a firm with several records of a kind points to one of them, so this test must read its list.
+# No scope (te_pa_yearly_on_action). A record no firm holds ends: its firm gone without the clear, or not on its
+# firm's list and not its firm's loaded record of its kind (a record left behind by a list or a pointer the firm lost).
+# A firm with no list at all keeps its records: a revolution's winner inherits none, and its next sync rebuilds it
+# from this index (te_pa_rec_relist). Step 3: a firm with several records of a kind points to one of them, so the test
+# reads its list. The index is then rebuilt from the records that stand, so the dead entry of a record the engine
+# removed leaves it, never destroyed again.
 te_pa_rec_sweep = {
 	if = {
 		limit = { has_global_variable_list = te_pa_rec_all }
@@ -500,6 +982,8 @@ te_pa_rec_sweep = {
 						var:te_pa_rec_firm ?= {
 							has_variable = te_pa_init
 							OR = {
+								NOT = { has_variable_list = te_pa_rec_list }
+								is_target_in_variable_list = { name = te_pa_rec_list target = scope:te_pa_rec_one }
 								var:te_pa_found_rec ?= scope:te_pa_rec_one
 								var:te_pa_town_rec ?= scope:te_pa_rec_one
 								var:te_pa_lab_rec ?= scope:te_pa_rec_one

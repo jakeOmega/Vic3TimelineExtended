@@ -188,9 +188,11 @@ te_pa_st_reserve_value = {
 	value = 0
 	if = { limit = { te_pa_v_cartel > 0 } add = te_pa_v_cartel_upk }
 	if = { limit = { te_pa_v_press > 0 } add = te_pa_v_press_upk }
-	if = { limit = { te_pa_v_found > 0 } add = te_pa_v_found_upk }
-	if = { limit = { te_pa_v_town > 0 } add = te_pa_v_town_upk }
-	if = { limit = { te_pa_v_lab > 0 } add = te_pa_v_lab_upk }
+	# Step 3: a town's, foundation's and laboratory's are every record's (te_pa_rec_<h>_upk, the kind's sum, written
+	# after each walk while it holds several), else the loaded record's.
+	if = { limit = { te_pa_v_found > 0 } add = te_pa_rec_upk_found_value }
+	if = { limit = { te_pa_v_town > 0 } add = te_pa_rec_upk_town_value }
+	if = { limit = { te_pa_v_lab > 0 } add = te_pa_rec_upk_lab_value }
 	if = { limit = { te_pa_v_cn_n > 0 } add = te_pa_v_cn_upk_sum }
 	# Organizations A1a: a movement actor's are an organization's three (te_pa_org_upk_sum).
 	if = { limit = { te_pa_is_ma = yes } add = te_pa_org_upk_sum }

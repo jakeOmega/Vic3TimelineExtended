@@ -1,4 +1,4 @@
-"""Private Actors, the second pass's state card (plan docs/superpowers/plans/2026-11-28-private-actors-second-pass.md,
+﻿"""Private Actors, the second pass's state card (plan docs/superpowers/plans/2026-11-28-private-actors-second-pass.md,
 Task W3; spec docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6, "The state card", and § 7
 fact 4). The owner: "(Non-secret) holdings need to be viewable from the state view and its impacts need to be clearer."
 
@@ -280,15 +280,20 @@ class KindsTest(unittest.TestCase):
 
     def test_each_kind_reads_the_holding_on_its_state(self):
         lines = _txt_block(self.fx, "te_pa_k_firm_lines")
-        for var, test in (("te_pa_found_state", "var:te_pa_st_found_str > 0"),
-                          ("te_pa_town_state", "var:te_pa_st_town_str > 0"),
-                          ("te_pa_lab_state", "te_pa_v_lab > 0")):
-            with self.subTest(holding=var):
-                at = lines.index(f"var:{var} ?= {{")
-                body = _block_from(lines, at)
+        # step 3 of the holding requests: a line for each record, in its state (te_pa_k_<h>_line); a firm with no
+        # record list yet draws its holdings from its own variables, through the same lines
+        for h, test in (("found", "var:te_pa_st_found_str > 0"),
+                        ("town", "var:te_pa_st_town_str > 0"),
+                        ("lab", "te_pa_k_lab_str > 0")):
+            with self.subTest(holding=h):
+                self.assertIn(f"limit = {{ has_tag = te_pa_rec_{h} }}", lines)
+                self.assertIn(f"var:te_pa_rec_state ?= {{ te_pa_k_{h}_line = yes }}", lines)
+                self.assertIn(f"var:te_pa_{h}_state ?= {{ te_pa_k_{h}_line = yes }}", lines)
+                body = _txt_block(self.fx, f"te_pa_k_{h}_line")
                 self.assertIn("owner ?= scope:te_pa_k_c", body)
                 self.assertIn(test, body)
-        self.assertIn("var:te_pa_st_town_harsh ?= 1", lines)
+        self.assertIn("var:te_pa_st_town_harsh ?= 1", _txt_block(self.fx, "te_pa_k_town_line"))
+        self.assertIn("scope:te_pa_k_line_rec.var:te_pa_rec_s", _txt_block(self.sv, "te_pa_k_lab_str"))
         # the works are the seat unless it is the capital for want of a state with the firm's buildings
         self.assertIn("NOT = { var:te_pa_seat_fallback ?= 1 }", lines)
         # an orphaned foundation is one its firm stopped writing (§ 5.5: it outlasts its firm), not merely another's
@@ -328,10 +333,17 @@ class KindsTest(unittest.TestCase):
             self.assertIn(part, town)
             self.assertIn(part, lab)
         self.assertIn("te_pa_k_firm_town_here", lab)
-        # in the order the heads assume: the works and headquarters, the foundation, the town, the laboratory
+        # in the order the heads assume: the works and headquarters, the foundation, the town, the laboratory (step 3:
+        # each kind's records walked in that order, before the variables' fallback)
         lines = _txt_block(self.fx, "te_pa_k_firm_lines")
-        order = [lines.index(f"KIND = {k}") for k in (8, 1, 2, 3, 5)]
+        order = [lines.index(f"KIND = {k}") for k in (8, 1)] + [
+            lines.index(f"te_pa_k_{h}_line = yes") for h in ("found", "town", "lab")]
         self.assertEqual(order, sorted(order))
+        fallback = lines[lines.index("else = {"):]
+        order = [fallback.index(f"te_pa_k_{h}_line = yes") for h in ("found", "town", "lab")]
+        self.assertEqual(order, sorted(order))
+        for h, k in (("found", 2), ("town", 3), ("lab", 5)):
+            self.assertIn(f"KIND = {k}", _txt_block(self.fx, f"te_pa_k_{h}_line"))
 
     def test_every_kind_has_its_name_and_hovers(self):
         for name in ("te_pa_k_head", "te_pa_k_head_hover", "te_pa_k_name", "te_pa_k_line_hover", "te_pa_k_v1_label",

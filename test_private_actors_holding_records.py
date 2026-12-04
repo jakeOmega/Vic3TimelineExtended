@@ -15,6 +15,11 @@ fields the firm's, and its card's copy (te_pa_rec_show) what te_pa_row_sync's ow
 check (RecordRowsReadTest) holds every figure the three cards' record rows read, through their loc, script values and
 scripted GUI, to a write of te_pa_rec_show.
 
+Step 3a (SeveralRecordsTest): a firm with two records of a kind. Each outside writer walks them (buying weakest first,
+the trend, the taint, relief's scaling, bloodshed, retrenchment one a step) or takes the one its caller names (Break the
+Town); the firm-level work of a kind's quarter (the laboratory's modifier, the town's Connection) runs once; the
+laboratories' multiplier is the strongest's and half of the rest's, held to its cap; a lost list comes back whole.
+
 TE_HH_ROOT points the test at another copy of the tree: the mutation checks in the PR's scratch run it on mutated
 copies (a field not saved back, the migration dropping the harsh flag, the clear leaving a record, a figure of the
 card's copy not written) and need it to fail.
@@ -52,6 +57,9 @@ FIELDS = {"found": {"te_pa_found": "te_pa_rec_s", "te_pa_found_state": "te_pa_re
                    "te_pa_town_harsh": "te_pa_rec_harsh", "te_pa_town_harsh_q": "te_pa_rec_harsh_q",
                    "te_pa_town_welfare_n": "te_pa_rec_welfare_n", "te_pa_town_emp": "te_pa_rec_emp"},
           "lab": {"te_pa_lab": "te_pa_rec_s", "te_pa_lab_state": "te_pa_rec_state", "te_pa_lab_mark": "te_pa_rec_mark"}}
+# step 3: retrenchment's mark on one of several records it cuts one a step (te_pa_retrench_cut_rec)
+FIELDS["found"]["te_pa_found_cut"] = "te_pa_rec_cut"
+FIELDS["lab"]["te_pa_lab_cut"] = "te_pa_rec_cut"
 for _h in KINDS:
     FIELDS[_h].update({f"te_pa_{_h}_{f}": f"te_pa_rec_{f}" for f in ("ceil", "price", "upk", "st", "q0", "dy")})
 TERMS = {"found": ("base", "posture", "patern", "literacy", "held"),
@@ -79,6 +87,8 @@ def defs(folder):
         for key, _op, value in items_of(path.relative_to(ROOT)):
             if isinstance(value, list):
                 out[key] = value
+            elif folder.endswith("script_values") and re.fullmatch(r"-?\d+(\.\d+)?", value):
+                out[key] = [("value", "=", value)]          # a constant: te_pa_rec_lab_more = 0.5
     return out
 
 
@@ -114,6 +124,7 @@ class Run:
         # by every iteration (False), or visited as a scope with no tag and no variable (True). Either way no effect
         # can name it (resolve gives None), and destroying it again is an error.
         self.visit_dead, self.errors = False, []
+        self.on_call = None                     # a test's hook, run before each scripted effect: (name, params, scope)
 
     # -- scopes and values ------------------------------------------------------------------------------------------
     def resolve(self, ref, scope):
@@ -419,9 +430,15 @@ class Run:
                                                   "min", "check_range_bounds")]
             got = [o for o in got if isinstance(o, Obj) and (o.alive or self.visit_dead) and self.cond(lim, o)]
             if key == "ordered_in_list":
+                # highest first, stable on ties as the list stands; position, or min to max (check_range_bounds = no:
+                # a range past the list's end walks what there is)
                 got = sorted(got, key=lambda o: -self.num(fl["order_by"], o))
-                pos = int(fl.get("position", "0"))
-                got = got[pos:pos + 1]
+                if "position" in fl or "max" not in fl:
+                    pos = int(self.num(fl.get("position", "0"), scope))
+                    got = got[pos:pos + 1]
+                else:
+                    lo, hi = int(self.num(fl.get("min", "0"), scope)), int(self.num(fl["max"], scope))
+                    got = got[lo:hi + 1]
             for o in got:
                 self.effect(body, o)
             return
@@ -437,6 +454,8 @@ class Run:
             return
         params = {k: v for k, _o, v in val} if isinstance(val, list) else {}
         self.calls[key] += 1
+        if self.on_call:
+            self.on_call(key, params, scope)
         self.depth += 1
         if self.depth > 60:
             raise RecursionError(key)
@@ -908,15 +927,226 @@ class RecordsTest(unittest.TestCase):
                 self.assertEqual(run.errors, [])
 
     def test_the_yearly_sweep_ends_a_record_no_firm_holds(self):
+        # Step 3: the sweep reads the firm's list, since a firm with several records of a kind points to one. A record
+        # its firm neither lists nor points to ends; one it lists stays without the pointer.
         world = World().old_figures()
         run = runner(world)
         quarter(world, run, records=True)
         (town,) = live(world, "town")
         world.firm.vars.pop("te_pa_town_rec")
         run.run("te_pa_rec_sweep = yes", world.glob)
+        self.assertTrue(town.alive, "the sweep ended a record its firm lists")
+        world.firm.lists["te_pa_rec_list"].remove(town)
+        run.run("te_pa_rec_sweep = yes", world.glob)
         self.assertFalse(town.alive)
         self.assertNotIn(town, world.firm.lists.get("te_pa_rec_list", []))
         self.assertEqual(len(live(world)), 2)
+
+
+class SeveralRecordsTest(unittest.TestCase):
+    """Step 3a: a firm holding two records of a kind. Each outside writer walks them or takes the one its caller names;
+    the firm-level work of a kind's quarter runs once; the strongest is loaded after each walk."""
+
+    OTHER = {"found": "C", "town": "C", "lab": "B"}      # the second record's state, apart from the firm's own
+
+    @staticmethod
+    def two(h, own_s, other_s, **fields):
+        """The migrated firm with a second record of kind h, of strength other_s, its own set to own_s; fields set on
+        the second record by its record names. Synced, so the kind's count is 2 and the strongest loaded."""
+        world, run = RecordsTest.migrated()
+        own = world.firm.vars[f"te_pa_{h}_rec"]
+        world.firm.vars[f"te_pa_{h}"] = own_s
+        # uncut and mild unless fields say so (hand_record gives every field a value of its own)
+        unset = [r for r in ("te_pa_rec_cut", "te_pa_rec_harsh") if r in FIELDS[h].values()]
+        other = hand_record(world, h, world.states[SeveralRecordsTest.OTHER[h]], other_s, unset=unset)
+        other.vars.update(fields)
+        run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        return world, run, own, other
+
+    def strength(self, rec, world, h):
+        """A record's strength: the firm's own figure while it is loaded, else the record's."""
+        return world.firm.vars[f"te_pa_{h}"] if world.firm.vars.get(f"te_pa_{h}_rec") is rec else rec.vars["te_pa_rec_s"]
+
+    def test_the_count_is_two_and_the_strongest_is_loaded(self):
+        for h in ("found", "town", "lab"):
+            with self.subTest(kind=h):
+                world, run, own, other = self.two(h, 20.0, 70.0)
+                self.assertEqual(world.firm.vars[f"te_pa_{h}_n"], 2.0)
+                run.run(f"te_pa_rec_load_top = {{ H = {h} }}", world.firm)
+                self.assertIs(world.firm.vars[f"te_pa_{h}_rec"], other)
+                self.assertEqual(own.vars["te_pa_rec_s"], 20.0)
+
+    def test_each_record_steps_once_and_the_firm_level_work_runs_once(self):
+        # the laboratory's modifier (te_pa_gen_lab_apply) and the town's Connection are the firm's: once a quarter, at
+        # the walk's end, however many records the kind has
+        counts = {}
+        for n in (1, 2):
+            for h in ("lab", "town"):
+                if n == 1:
+                    world, run = RecordsTest.migrated()
+                else:
+                    world, run, _own, _other = self.two(h, 60.0, 30.0)
+                before = (len([x for x in run.log if x[0] == "te_pa_gen_lab_apply"]), run.calls["te_pa_conn_set"],
+                          run.calls[f"te_pa_rec_q_{h}"])
+                RecordsTest.quarter_of(world, run, h)
+                after = (len([x for x in run.log if x[0] == "te_pa_gen_lab_apply"]), run.calls["te_pa_conn_set"],
+                         run.calls[f"te_pa_rec_q_{h}"])
+                counts[n, h] = tuple(b - a for a, b in zip(before, after))
+        self.assertEqual(counts[1, "lab"][0], 1)
+        self.assertEqual(counts[2, "lab"][0], 1, "the laboratory's modifier was applied once a record")
+        self.assertEqual(counts[2, "town"][1], counts[1, "town"][1], "the town's Connection was set once a record")
+        self.assertGreater(counts[1, "town"][1], 0)
+        self.assertEqual((counts[2, "lab"][2], counts[2, "town"][2]), (2, 2), "each record steps once")
+
+    def test_the_laboratories_multiplier_is_the_strongest_and_half_of_the_rest(self):
+        world, run, own, other = self.two("lab", 60.0, 10.0)
+        firm = world.firm
+        run.run("te_pa_rec_load_top = { H = lab }", firm)
+        firm.vars.update({"te_pa_lab_n": 1.0})
+        firm.vars.pop("te_pa_rec_lab_sum", None)
+        one = run.value("te_pa_lab_mult_value", firm)
+        self.assertGreater(one, 0, "the laboratory's multiplier is 0: the test reads nothing")
+        ip = one / 0.6
+        for total, want in ((100.0, (60 + 0.5 * 40) / 100), (60.0, 0.6), (400.0, 1.5)):
+            with self.subTest(sum=total):
+                firm.vars.update({"te_pa_lab_n": 2.0, "te_pa_rec_lab_sum": total})
+                self.assertAlmostEqual(run.value("te_pa_lab_mult_value", firm), round(want * ip, 6), places=5)
+        values = defs("common/script_values")
+        self.assertEqual((values["te_pa_rec_lab_more"], values["te_pa_rec_lab_max"]),
+                         ([("value", "=", "0.5")], [("value", "=", "1.5")]))
+        # the walk's tally writes the sum of every record's strength
+        RecordsTest.quarter_of(world, run, "lab")
+        recs = live(world, "lab")
+        self.assertEqual(len(recs), 2, "a laboratory ended: the scenario tests nothing")
+        self.assertAlmostEqual(firm.vars["te_pa_rec_lab_sum"], sum(self.strength(r, world, "lab") for r in recs),
+                               places=5)
+
+    def test_the_yearly_sweep_keeps_every_listed_record(self):
+        world, run, own, other = self.two("town", 35.0, 20.0)
+        run.run("te_pa_rec_sweep = yes", world.glob)
+        self.assertTrue(own.alive and other.alive)
+        self.assertEqual(len(live(world, "town")), 2)
+
+    def test_the_taint_hits_each_foundation(self):
+        world, run, own, other = self.two("found", 42.0, 30.0)
+        before = run.calls["te_pa_rec_do_taint"]
+        run.run("te_pa_taint_found = yes", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_do_taint"] - before, 2)
+        for rec, was in ((own, 42.0), (other, 30.0)):
+            self.assertLess(self.strength(rec, world, "found") if rec.alive else 0.0, was)
+
+    def test_buying_walks_each_kinds_weakest_record_first(self):
+        world, run, own, other = self.two("found", 42.0, 10.0)
+        seen = []
+        run.on_call = lambda key, params, scope: seen.append(world.firm.vars.get("te_pa_found_rec")) \
+            if key == "te_pa_strength_buy" and params.get("H") == "found" else None
+        run.run("te_pa_rec_buy = { H = found N = te_pa_buy_points_quarter }", world.firm)
+        self.assertEqual(seen, [other, own])
+        self.assertIs(world.firm.vars["te_pa_found_rec"], max(live(world, "found"),
+                                                                key=lambda r: self.strength(r, world, "found")))
+
+    def test_the_trend_is_each_records_own(self):
+        world, run, own, other = self.two("found", 42.0, 10.0)
+        RecordsTest.quarter_of(world, run, "found")
+        q0 = {r.name: r.vars.get("te_pa_rec_q0") for r in (own, other)}
+        self.assertEqual(q0, {own.name: 42.0, other.name: 10.0})
+        before = run.calls["te_pa_rec_do_trend_found"]
+        run.run("te_pa_rec_trend = { H = found }", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_do_trend_found"] - before, 2)
+        for rec in (own, other):
+            self.assertNotIn("te_pa_rec_q0", rec.vars)
+        self.assertNotIn("te_pa_found_q0", world.firm.vars)
+
+    def test_retrenchment_cuts_the_weakest_first_and_reaches_the_stage_with_the_last(self):
+        for h, stage in (("found", 2.0), ("lab", 3.0)):
+            with self.subTest(kind=h):
+                world, run, own, other = self.two(h, 40.0, 12.0)
+                firm = world.firm.vars
+                firm["te_pa_retrench"] = stage - 1
+                verb = {"found": 101, "lab": 102}[h]
+                call = f"te_pa_retrench_cut_rec = {{ H = {h} STAGE = te_pa_retrench_{h} VERB = {verb} }}"
+                run.run(call, world.firm)
+                self.assertEqual(other.vars.get("te_pa_rec_cut"), 1.0)
+                self.assertNotIn("te_pa_rec_cut", own.vars)
+                self.assertEqual(firm["te_pa_retrench"], stage - 1, "the stage came before its last record was cut")
+                upkeep = f"te_pa_{h}_upkeep_value"
+                run.saved["te_pa_rec_cur"] = other
+                run.run(f"te_pa_rec_load = {{ H = {h} }}", world.firm)
+                self.assertEqual(run.value(upkeep, world.firm), 0.0)
+                run.saved["te_pa_rec_cur"] = own
+                run.run(f"te_pa_rec_load = {{ H = {h} }}", world.firm)
+                self.assertNotEqual(run.value(upkeep, world.firm), 0.0, "an uncut record pays no upkeep")
+                run.run(call, world.firm)
+                self.assertEqual(firm["te_pa_retrench"], stage)
+                self.assertEqual(firm.get(f"te_pa_{h}_cut"), 1.0)
+                # the next retrenchment starts with every record paid for again, and its first step cuts the weakest
+                # foundation (the firm holds no press): of two, the stage waits for the second; of one, it is reached
+                run.run("te_pa_retrench_begin = yes", world.firm)
+                self.assertEqual(firm["te_pa_retrench"], 0.0 if h == "found" else 2.0)
+                self.assertNotIn(f"te_pa_{h}_cut", firm)
+                self.assertNotIn("te_pa_rec_cut", own.vars)
+                self.assertEqual(other.vars.get("te_pa_rec_cut"), 1.0 if h == "found" else None)
+
+    def test_relief_scales_each_record(self):
+        for h in ("found", "town", "lab"):
+            with self.subTest(kind=h):
+                world, run, own, other = self.two(h, 40.0, 12.0)
+                run.run("te_pa_holdings_scale = { KEEP = 0.5 }", world.firm)
+                self.assertEqual(sorted(self.strength(r, world, h) for r in (own, other)), [6.0, 20.0])
+                self.assertNotIn("te_pa_rec_keep_by", world.firm.vars)
+
+    def test_bloodshed_and_the_verdict_reach_each_harsh_town(self):
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0)
+        before = run.calls["te_pa_rec_do_bloodshed"]
+        run.run("te_pa_rec_walk = { H = town DO = bloodshed ORDER = made }", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_do_bloodshed"] - before, 2)
+        factor = run.value("te_pa_town_bloodshed_factor", world.firm)
+        for rec, was in ((own, 35.0), (other, 20.0)):
+            self.assertAlmostEqual(self.strength(rec, world, "town"), round(was * factor, 6), places=5)
+
+    def test_labor_peace_reads_a_harsh_town_though_the_loaded_one_is_mild(self):
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0, te_pa_rec_harsh_q=9.0)
+        world.firm.vars.pop("te_pa_town_harsh", None)        # the loaded (the firm's own, strongest) turned mild
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        run.run("te_pa_rec_tally = { H = town }", world.firm)
+        self.assertIs(world.firm.vars["te_pa_town_rec"], own)
+        self.assertTrue(run.cond([("te_pa_holds_harsh_town", "=", "yes")], world.firm))
+        self.assertEqual(run.value("te_pa_rec_harsh_q_value", world.firm), 9.0)
+
+    def test_break_the_town_ends_the_town_its_row_names(self):
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0)
+        run.saved.update({"te_pa_row": other, "te_pa_act_firm": world.firm})
+        run.run("te_pa_sa_break_town = yes", world.home)
+        self.assertFalse(other.alive, "the town the row names stands")
+        self.assertTrue(own.alive)
+        self.assertIs(world.firm.vars["te_pa_town_rec"], own)
+        self.assertEqual(world.firm.vars["te_pa_town_n"], 1.0)
+
+    def test_break_the_town_from_the_firms_row_ends_a_harsh_town(self):
+        # an AI government's action names the firm, not a town: its strongest harsh town ends, the mild one stands
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0)
+        world.firm.vars.pop("te_pa_town_harsh", None)
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        run.saved.update({"te_pa_row": world.row, "te_pa_act_firm": world.firm})
+        run.run("te_pa_sa_break_town = yes", world.home)
+        self.assertFalse(other.alive)
+        self.assertTrue(own.alive)
+
+    def test_a_lost_list_is_rebuilt_with_every_record(self):
+        world, run, own, other = self.two("found", 42.0, 30.0)
+        world.firm.lists.pop("te_pa_rec_list")
+        for h in ("found", "town", "lab"):
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertIn(other, world.firm.lists["te_pa_rec_list"])
+        self.assertIn(own, world.firm.lists["te_pa_rec_list"])
+        self.assertEqual(len(world.firm.lists["te_pa_rec_list"]), 4)
+        self.assertEqual(world.firm.vars["te_pa_found_n"], 2.0)
+
+    def test_the_state_card_draws_a_line_for_each_record(self):
+        lines = block_text("common/scripted_effects/te_pa_card_effects.txt", "te_pa_k_firm_lines")
+        for h in ("found", "town", "lab"):
+            self.assertIn(f"has_tag = te_pa_rec_{h}", lines)
+            self.assertIn(f"var:te_pa_rec_state ?= {{ te_pa_k_{h}_line = yes }}", lines)
 
 
 GUI = "gui/te_pa_widgets.gui"

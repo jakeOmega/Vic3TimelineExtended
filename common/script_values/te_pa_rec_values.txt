@@ -9,3 +9,59 @@ te_pa_rec_s_value = {
 		value = var:te_pa_rec_s
 	}
 }
+
+# Container scope, a record: its strength negated, the order of a walk weakest first (te_pa_rec_wk_fill_weak: an
+# ordered walk runs from its highest value down).
+te_pa_rec_weak_order = {
+	value = 0
+	subtract = te_pa_rec_s_value
+}
+
+# The most records an ordered walk visits (te_pa_rec_wk_fill_weak; check_range_bounds = no, so a shorter list is
+# walked whole). Above every cap a firm can reach (step 3: 300 times a share of world GDP, so a firm with a third of
+# the world's GDP as profit).
+te_pa_rec_walk_max = 100
+
+# Company scope. A kind's upkeep a quarter for the reserve (te_pa_st_reserve_value): every record's (te_pa_rec_<h>_upk,
+# the sum te_pa_rec_tally writes after each walk while the firm holds several), else the loaded record's.
+te_pa_rec_upk_found_value = {
+	value = te_pa_v_found_upk
+	if = {
+		limit = { has_variable = te_pa_rec_found_upk }
+		value = var:te_pa_rec_found_upk
+	}
+}
+te_pa_rec_upk_town_value = {
+	value = te_pa_v_town_upk
+	if = {
+		limit = { has_variable = te_pa_rec_town_upk }
+		value = var:te_pa_rec_town_upk
+	}
+}
+te_pa_rec_upk_lab_value = {
+	value = te_pa_v_lab_upk
+	if = {
+		limit = { has_variable = te_pa_rec_lab_upk }
+		value = var:te_pa_rec_lab_upk
+	}
+}
+
+# Company scope. The quarters its longest-standing harsh town has stood harsh (Labor Peace's rise, te_pa_p_labor_harsh):
+# with several towns the tally (te_pa_rec_town_harsh_q), else the loaded town's.
+te_pa_rec_harsh_q_value = {
+	value = te_pa_v_town_harsh_q
+	if = {
+		limit = { has_variable = te_pa_rec_town_harsh_q }
+		min = var:te_pa_rec_town_harsh_q
+	}
+}
+
+# Company scope, relief's scaling of each record (te_pa_holdings_scale): the share it keeps, staged on the firm for the
+# walk; 1 where unset (a tooltip's walk writes no variable).
+te_pa_rec_keep_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_rec_keep_by }
+		value = var:te_pa_rec_keep_by
+	}
+}

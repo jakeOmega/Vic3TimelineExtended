@@ -220,6 +220,9 @@ te_pa_spy_exposed = {
 			if = {
 				limit = { te_pa_v_lab <= 0 }
 				te_pa_lab_end = yes
+				# Step 3: its strongest laboratory is the one robbed; where it ends and others stand, the next is
+				# loaded, and the modifier stays at the firm's last multiplier until its next quarter's walk.
+				te_pa_rec_settle = { H = lab }
 			}
 		}
 	}
@@ -250,9 +253,12 @@ te_pa_do_found_lab = {
 	te_pa_spend_funds = { AMOUNT = te_pa_lab_cost_value USE = found }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
+		# Step 3 of the holding requests: a new record, beside any it holds (te_pa_rec_detach, then te_pa_rec_settle).
+		te_pa_rec_detach = { H = lab }
 		set_variable = { name = te_pa_lab value = te_pa_lab_start }
 		set_variable = { name = te_pa_lab_state value = var:te_pa_seat }
 		set_variable = { name = te_pa_lab_mark value = 0 }
+		te_pa_rec_settle = { H = lab }
 		save_scope_as = te_pa_l_actor
 		var:te_pa_seat ?= { save_scope_as = te_pa_l_target }
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = 81 KNOWN = 1 } }
@@ -265,7 +271,9 @@ te_pa_do_found_lab = {
 # are bought later in the quarter); at 0 it is gone (one a rival's exposed theft robs to 0 ends at the
 # robbery, te_pa_spy_exposed; a record left at 0 from before that ends here). Then its modifier is replaced, at its
 # strength times the Intellectual Property law's factor (te_pa_gen_lab_apply, the one refresh site), and the row's
-# figure written.
+# figure written. Step 3: it runs once a record inside te_pa_rec_quarter's walk, which marks the firm
+# te_pa_rec_walking, and there the modifier is replaced once a firm after the walk, at the laboratories' combined
+# multiplier (te_pa_rec_after_lab).
 te_pa_lab_quarter = {
 	if = {
 		limit = { te_pa_v_lab > 0 }
@@ -295,9 +303,14 @@ te_pa_lab_quarter = {
 					set_variable = { name = te_pa_lab_mark value = 1 }
 					te_pa_ledger_firm = { VERB = 82 }
 				}
-				set_variable = { name = te_pa_lab_mult value = te_pa_lab_mult_value }
-				set_variable = { name = te_pa_lab_tp value = te_pa_lab_tp_value }
-				te_pa_gen_lab_apply = yes
+				# Once a firm: inside te_pa_rec_quarter's walk (te_pa_rec_walking) the walk's end applies it
+				# (te_pa_rec_after_lab), from every laboratory the firm holds.
+				if = {
+					limit = { NOT = { has_variable = te_pa_rec_walking } }
+					set_variable = { name = te_pa_lab_mult value = te_pa_lab_mult_value }
+					set_variable = { name = te_pa_lab_tp value = te_pa_lab_tp_value }
+					te_pa_gen_lab_apply = yes
+				}
 			}
 		}
 	}
@@ -311,13 +324,19 @@ te_pa_lab_quarter = {
 # theft that robs it to 0, te_pa_spy_exposed, where scope:te_pa_home is the thief's country): its modifier comes off,
 # its record goes, the firm founds no other for te_pa_lab_again_months, and its owner's ledger says so (83).
 te_pa_lab_end = {
-	te_pa_gen_lab_remove = yes
+	# Step 3 of the holding requests: the firm's modifier and its figures go with its last laboratory; one of several
+	# leaves them to the walk's end (te_pa_rec_after_lab), or to the next quarter's after a robbery.
+	if = {
+		limit = { NOT = { te_pa_rec_many = { H = lab } } }
+		te_pa_gen_lab_remove = yes
+		te_pa_drop = { VAR = te_pa_lab_mult }
+		te_pa_drop = { VAR = te_pa_lab_tp }
+	}
 	te_pa_drop = { VAR = te_pa_lab }
 	te_pa_strength_drop = { H = lab }
 	te_pa_drop = { VAR = te_pa_lab_state }
 	te_pa_drop = { VAR = te_pa_lab_mark }
-	te_pa_drop = { VAR = te_pa_lab_mult }
-	te_pa_drop = { VAR = te_pa_lab_tp }
+	te_pa_drop = { VAR = te_pa_lab_cut }
 	set_variable = { name = te_pa_lab_again value = te_pa_lab_again_value }
 	save_scope_as = te_pa_l_actor
 	owner = { te_pa_ledger_add = { VERB = 83 KNOWN = 1 } }

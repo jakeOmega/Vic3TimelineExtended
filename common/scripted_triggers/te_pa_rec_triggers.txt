@@ -1,0 +1,26 @@
+﻿# Private Actors, the home holdings' records (te_pa_rec_effects.txt; docs/systems/mod_systems/private_actors.md
+# § Strength, "Holding records").
+
+# Company scope. The firm holds more than one record of kind H (its count, te_pa_<h>_n, written at every sync). Every
+# walk of step 3 loads each record only then; with one, it acts on the firm's own variables, the loaded record, as
+# before (te_pa_rec_walk).
+te_pa_rec_many = {
+	has_variable = te_pa_$H$_n
+	var:te_pa_$H$_n > 1
+}
+
+# Company scope. The firm holds a holding of kind H in the state scope:<ST> names: its loaded one, or (step 3) any of
+# its records of the kind (the state card's lines and heads, te_pa_card_triggers.txt).
+te_pa_rec_holds_in = {
+	OR = {
+		var:te_pa_$H$_state ?= scope:$ST$
+		AND = {
+			has_variable_list = te_pa_rec_list
+			any_in_list = {
+				variable = te_pa_rec_list
+				has_tag = te_pa_rec_$H$
+				var:te_pa_rec_state ?= scope:$ST$
+			}
+		}
+	}
+}

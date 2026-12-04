@@ -111,10 +111,17 @@ te_pa_can_found_town = {
 	var:te_pa_seat ?= { NOT = { has_variable = te_pa_st_town_str } }
 }
 
-# It holds a harsh company town.
+# It holds a harsh company town: the loaded one, or (step 3: several towns) any of its towns (te_pa_rec_town_harsh_n,
+# set after each walk of its towns while one of several is harsh).
 te_pa_holds_harsh_town = {
 	te_pa_v_town > 0
-	var:te_pa_town_harsh ?= 1
+	OR = {
+		var:te_pa_town_harsh ?= 1
+		AND = {
+			has_variable = te_pa_rec_town_harsh_n
+			var:te_pa_rec_town_harsh_n > 0
+		}
+	}
 }
 
 # Arbitration holds its Labor Peace at 0 (§ 9.4). One comparison through a guarded reader, so "= no" is safe.
@@ -225,9 +232,22 @@ te_pa_sa_can_arbitrate_row = {
 
 te_pa_sa_can_break_town_row = {
 	te_pa_sa_row_ours = yes
+	# Step 3 of the holding requests: on a town's record row, that town is harsh (its record, saved at each sync); on a
+	# firm's row, the firm holds a harsh town.
 	custom_tooltip = {
 		text = te_pa_sa_harsh_town_tt
-		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_holds_harsh_town = yes } }
+		scope:te_pa_row ?= {
+			OR = {
+				AND = {
+					has_tag = te_pa_rec_town
+					var:te_pa_rec_harsh ?= 1
+				}
+				AND = {
+					NOT = { has_tag = te_pa_rec }
+					var:te_pa_r_firm ?= { te_pa_holds_harsh_town = yes }
+				}
+			}
+		}
 	}
 }
 

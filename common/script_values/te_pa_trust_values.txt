@@ -640,6 +640,9 @@ te_pa_found_upkeep_value = {
 	multiply = te_pa_upkeep_factor
 	multiply = te_pa_world_factor_value
 	# Task 8: retrenchment stops paying for it (§ 11.1, second in the order): nothing spent, so it decays unpaid.
+	# Step 3 of the holding requests: with several foundations it cuts them one a step, weakest first (te_pa_found_cut,
+	# the loaded record's mark; te_pa_retrench_cut_rec).
+	if = { limit = { te_pa_retrench_cut_mark = { H = found } } value = 0 }
 	if = { limit = { te_pa_retrench_cuts = { STAGE = te_pa_retrench_found } } value = 0 }
 }
 te_pa_found_unpaid_quarter = { value = te_pa_found_decay_year divide = te_pa_quarters_a_year }

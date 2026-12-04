@@ -1,4 +1,4 @@
-"""Private Actors, technology: research, the laboratory, espionage (docs/systems/mod_systems/private_actors.md
+﻿"""Private Actors, technology: research, the laboratory, espionage (docs/systems/mod_systems/private_actors.md
 § Technology; plan Task 7; spec §§ 10, 4.7, 13).
 
 What is pinned here:
@@ -259,7 +259,15 @@ class LaboratoryModifiersTest(unittest.TestCase):
     def test_applied_from_the_quarter_only(self):
         callers = {name for name, (_op, body) in self.effects.items()
                    if any(k == "te_pa_gen_lab_apply" for k, _ in walk(body))}
-        self.assertEqual(callers, {"te_pa_lab_quarter"})
+        # step 3 of the holding requests: inside the records' walk the quarter leaves it to the walk's end, once a firm
+        # (te_pa_rec_after_lab, from te_pa_rec_quarter's te_pa_rec_after_$H$ alone); te_pa_lab_quarter applies it only
+        # off the walk (te_pa_rec_walking unset)
+        self.assertEqual(callers, {"te_pa_lab_quarter", "te_pa_rec_after_lab"})
+        tech = (ROOT / TECH_EFFECTS).read_text(encoding="utf-8-sig")
+        self.assertIn("NOT = { has_variable = te_pa_rec_walking }", block(tech, "te_pa_lab_quarter"))
+        rec = (ROOT / "common/scripted_effects/te_pa_rec_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertEqual(rec.count("te_pa_rec_after_lab = yes"), 0)
+        self.assertEqual(rec.count("te_pa_rec_after_$H$ = yes"), 1)
         _removed, seen = self.reached("te_pa_quarter")
         # Step 2 of the holding requests: the quarter reaches it through the records' walk, which runs it once a record
         # (te_pa_rec_quarter = { H = lab } calls te_pa_rec_q_lab, which calls it)

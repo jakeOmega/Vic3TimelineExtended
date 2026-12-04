@@ -18,6 +18,13 @@ te_pa_retrench_cuts = {
 	var:te_pa_retrench >= $STAGE$
 }
 
+# Step 3 of the holding requests: retrenchment has cut the loaded record of kind H (found or lab) on its own, one of
+# several it cuts one a step, weakest first (te_pa_retrench_cut_rec). The mark counts only while it retrenches.
+te_pa_retrench_cut_mark = {
+	has_variable = te_pa_retrench
+	var:te_pa_$H$_cut ?= 1
+}
+
 # A quarter or more has passed since its last cut, so the quarter cuts the next (one a quarter, in the fixed order).
 te_pa_retrench_due = {
 	te_pa_retrench_since >= te_pa_quarter_months

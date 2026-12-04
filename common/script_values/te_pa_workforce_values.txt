@@ -297,7 +297,8 @@ te_pa_arb_months = 24
 te_pa_arb_conn = 5
 
 te_pa_p_labor_harsh = {
-	value = te_pa_v_town_harsh_q
+	# Step 3: the longest-standing harsh town's quarters (te_pa_rec_harsh_q_value).
+	value = te_pa_rec_harsh_q_value
 	divide = te_pa_quarters_a_year
 	multiply = te_pa_p_labor_harsh_per
 	max = te_pa_p_labor_harsh_max
