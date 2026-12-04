@@ -234,7 +234,8 @@ def goal_env(**kw) -> dict:
            "te_pa_org_activism_value": r["activism"], "te_pa_org_floored_org": r["floored"] == "org",
            "te_pa_org_floored_cell": r["floored"] == "cell", "te_pa_org_ceiling_value": r["org_ceil"],
            "te_pa_cell_ceiling_value": r["cell_ceil"], "te_pa_org_harsh_towns": r["towns"],
-           "most_desired_law.te_pa_orgv_labor_law": r["labor_law"] and r["desired"],
+           # the follow-up of 2026-12-04: Labor's Share reads whether its Demand is a labor law (te_pa_gen_od_labor)
+           "te_pa_gen_od_labor": r["labor_law"] and r["desired"] and r["listed"],
            "owner.has_journal_entry:je_strike": r["strike_je"], "var:te_pa_bold_t": r["bold"],
            "var:te_pa_force": r["force"], "var:te_pa_posture": r["posture"], "var:te_pa_org": r["org"],
            "var:te_pa_cell": r["cell"], "exists:scope:te_pa_orgv_foe": r["foe"] is not None,
@@ -275,7 +276,10 @@ def goals_model(r: dict) -> dict:
     out["resist"] = clamp(40 * r["banned"] + 15 * (r["posture"] == -1) + 20 * recent, 0, 100)
     # B1: Labor's Share is the Union's alone; Power (§ 10.6) the Vanguard or paramilitary's, underground or armed: its
     # militancy / 1.5
-    out["share"] = clamp(10 * r["towns"] + 20 * (r["labor_law"] and r["desired"]) + 30 * r["strike_je"], 0, 100) \
+    # the follow-up of 2026-12-04: Labor's Share's 20 reads the organization's Demand (a labor law), not its movement's
+    # raw most desired law
+    out["share"] = clamp(10 * r["towns"] + 20 * (r["labor_law"] and r["desired"] and r["listed"]) + 30 * r["strike_je"],
+                         0, 100) \
         if r["arch"] == 1 else 0.0
     out["power"] = clamp(r["mil"] / 1.5, 0, 100) if r["arch"] == 2 and r["hidden"] else 0.0
     out["defend"] = clamp(0.5 * max(r["foe"]) if r["foe"] else 0.0, 0, 100)

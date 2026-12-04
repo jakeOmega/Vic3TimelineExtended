@@ -5165,3 +5165,167 @@ te_pa_org_vanilla_c = {
 		localization_key = te_pa_org_vanilla_neither
 	}
 }
+
+# Playtest notes P6, the second step: what Oversight does to the page's firm or organization now, the last line of its
+# Standing Orders hover (te_pa_page_ord_tt, te_pa_org_page_ord_tt). Read live from the record and its country's order
+# through the row, so it answers "why is Inquiry closed here?" as it stands. The organization has its own words (no
+# movement actor's text names a firm: test_pa_actor_reach.py's TextTest).
+te_pa_ord_status_firm = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_firm ?= { te_pa_ord_exempt_now = yes } }
+		localization_key = te_pa_ord_status_firm_exempt
+	}
+	text = {
+		trigger = { var:te_pa_r_firm ?= { te_pa_ord_oversees = yes } }
+		localization_key = te_pa_ord_status_firm_overseen
+	}
+	text = {
+		trigger = { var:te_pa_r_firm ?= { owner = { var:te_pa_ord_watch ?= 1 } } }
+		localization_key = te_pa_ord_status_firm_not_restrained
+	}
+	text = {
+		localization_key = te_pa_ord_status_watch_off
+	}
+}
+te_pa_ord_status_org = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_firm ?= { te_pa_ord_exempt_now = yes } }
+		localization_key = te_pa_ord_status_org_exempt
+	}
+	text = {
+		trigger = { var:te_pa_r_firm ?= { te_pa_ord_oversees = yes } }
+		localization_key = te_pa_ord_status_org_overseen
+	}
+	text = {
+		trigger = { var:te_pa_r_firm ?= { owner = { var:te_pa_ord_watch ?= 1 } } }
+		localization_key = te_pa_ord_status_org_not_restrained
+	}
+	text = {
+		localization_key = te_pa_ord_status_watch_off
+	}
+}
+
+# Playtest notes U1: why the firm's money reached place K of its Political Ties (te_pa_r_tie_w<K>, te_pa_ties_row): the
+# marks of the part of its last patronage spend that went to the group (1 the law's side, 2 its owners', 4 its
+# executive's, added; 8 the government's side), or earlier money, fading, with none.
+te_pa_ties_why_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 8 }
+		localization_key = te_pa_ties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 1 }
+		localization_key = te_pa_ties_why_l
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 2 }
+		localization_key = te_pa_ties_why_o
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 3 }
+		localization_key = te_pa_ties_why_lo
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 4 }
+		localization_key = te_pa_ties_why_e
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 5 }
+		localization_key = te_pa_ties_why_le
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 6 }
+		localization_key = te_pa_ties_why_oe
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 7 }
+		localization_key = te_pa_ties_why_loe
+	}
+	text = {
+		localization_key = te_pa_ties_why_old
+	}
+}
+te_pa_ties_why_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 8 }
+		localization_key = te_pa_ties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 1 }
+		localization_key = te_pa_ties_why_l
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 2 }
+		localization_key = te_pa_ties_why_o
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 3 }
+		localization_key = te_pa_ties_why_lo
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 4 }
+		localization_key = te_pa_ties_why_e
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 5 }
+		localization_key = te_pa_ties_why_le
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 6 }
+		localization_key = te_pa_ties_why_oe
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 7 }
+		localization_key = te_pa_ties_why_loe
+	}
+	text = {
+		localization_key = te_pa_ties_why_old
+	}
+}
+te_pa_ties_why_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 8 }
+		localization_key = te_pa_ties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 1 }
+		localization_key = te_pa_ties_why_l
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 2 }
+		localization_key = te_pa_ties_why_o
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 3 }
+		localization_key = te_pa_ties_why_lo
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 4 }
+		localization_key = te_pa_ties_why_e
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 5 }
+		localization_key = te_pa_ties_why_le
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 6 }
+		localization_key = te_pa_ties_why_oe
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 7 }
+		localization_key = te_pa_ties_why_loe
+	}
+	text = {
+		localization_key = te_pa_ties_why_old
+	}
+}

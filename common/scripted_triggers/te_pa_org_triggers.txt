@@ -121,8 +121,29 @@ te_pa_org_cw_linked = {
 	}
 }
 
+# Political movement scope: it asks for nothing (the follow-up of 2026-12-04, where the demand term and the shut-out
+# test read its movement's raw most desired law, which may lie outside its cause). After its first turn (te_pa_goal,
+# written at each), it has no Demand (te_pa_orgv_turn wrote none: every law of its cause is where its ideology wants it,
+# or none it wants is open to its country), or its Demand has passed since; before it, or for a type that takes no turn,
+# its movement has no most desired law, as before.
+te_pa_org_content = {
+	OR = {
+		AND = {
+			has_variable = te_pa_goal
+			OR = {
+				NOT = { has_variable = te_pa_org_demand }
+				te_pa_gen_od_in_force = { VAR = te_pa_org_demand }
+			}
+		}
+		AND = {
+			NOT = { has_variable = te_pa_goal }
+			NOT = { exists = most_desired_law }
+		}
+	}
+}
+
 # Not shut out of power this quarter (te_pa_org_shut_quarter; the owner, 2026-12-02): its group is in government (the
-# share term's read), or its movement has no most desired law (what it wants is in force: the demand term's). A law its
+# share term's read), or it asks for nothing (te_pa_org_content: the demand term's). A law its
 # movement stands for that passes resets the stamp too, at its passing (te_pa_org_law_passed, from on_law_activated):
 # the owner's words are "fail to get laws passed they want", so a law merely in enactment, which may yet fail, does not.
 # Slice A2b: a pledge on its Demand kept, the law in force, within the last three months resets it too (a law passed;
@@ -130,7 +151,7 @@ te_pa_org_cw_linked = {
 te_pa_org_not_shut = {
 	OR = {
 		var:te_pa_ig_gov ?= 1
-		NOT = { exists = most_desired_law }
+		te_pa_org_content = yes
 		te_pa_org_pl_kept_lately = yes
 	}
 }

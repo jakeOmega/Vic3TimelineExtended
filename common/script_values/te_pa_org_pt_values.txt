@@ -104,24 +104,11 @@ te_pa_org_pt_ai_why_code = {
 	if = { limit = { var:te_pa_org_pt_ask ?= 2 } value = 300 }
 	else_if = { limit = { var:te_pa_org_pt_ask ?= 3 } value = 301 }
 }
-# The governing groups whose stance on its movement's most desired law is below neutral (Recognition's AI lean, the
-# talks' AI weight): A1b's te_pa_osa_hostile_govt counted, live.
+# The governing groups whose stance on its Demand (te_pa_org_demand; the follow-up of 2026-12-04: no longer its
+# movement's raw most desired law) is below neutral (Recognition's AI lean, the talks' AI weight): A1b's
+# te_pa_osa_hostile_govt counted, live (te_pa_gen_od_hostile_n).
 te_pa_org_pt_demand_hostile_n = {
-	value = 0
-	most_desired_law ?= { save_temporary_scope_as = te_pa_od_law_now }
-	owner = {
-		every_interest_group = {
-			limit = {
-				exists = scope:te_pa_od_law_now
-				is_in_government = yes
-				law_stance = {
-					law = scope:te_pa_od_law_now
-					value < neutral
-				}
-			}
-			add = 1
-		}
-	}
+	value = te_pa_gen_od_hostile_n
 }
 
 # ---------------------------------------------------------------------------
