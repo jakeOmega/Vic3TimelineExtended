@@ -12379,8 +12379,6 @@
  te_pa_link_privilege:0 "[concept_te_pa_privilege]"
  te_pa_link_stand:0 "[concept_te_pa_standing]"
  te_pa_link_trouble:0 "[concept_te_pa_trouble]"
- te_pa_local_movement_labor:0 "$te_pa_lc_word$: $movement_labor$"
- te_pa_local_movement_labor_desc:0 "$te_pa_lc_desc$"
  te_pa_ma_aw_pick:0 "Choose a movement or a firm at the left."
  te_pa_ma_cond_growing:0 "Growing"
  te_pa_ma_cond_steady:0 "Steady"
