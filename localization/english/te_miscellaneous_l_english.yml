@@ -8664,7 +8664,7 @@
  te_demog_hist_pip_famine:0 "Famine"
  te_demog_hist_pip_famine_tt:0 "A year with a famine in the country in at least one month."
  te_demog_hist_pip_war:0 "War dead"
- te_demog_hist_pip_war_tt:0 "A year whose census took war dead: the states' counts that year took the dead of the country's wars."
+ te_demog_hist_pip_war_tt:0 "A year in which the country's wars killed more than 1 in 100,000 of its people. The count includes its soldiers killed in war and the Spacers it lost in space. Deaths from devastation don't count, because disasters and violence also cause devastation in peacetime."
  te_demog_hist_range_100y:0 "100 Years"
  te_demog_hist_tfr_legend:0 "#lore One bar a census.#!"
  te_demog_hist_tfr_title:0 "Children per Woman"
