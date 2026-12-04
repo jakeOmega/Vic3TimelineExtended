@@ -357,7 +357,18 @@ class DiversifyTest(unittest.TestCase):
 
     def test_full_means_every_funds_holding(self):
         full = block(self.triggers, "te_pa_dv_full")
-        self.assertEqual(re.findall(r"te_pa_dv_full_h = \{ H = (\w+) \}", full), list(self.FUNDS_HOLDINGS))
+        self.assertEqual(re.findall(r"te_pa_dv_full_(?:h|one) = \{ H = (\w+) \}", full), list(self.FUNDS_HOLDINGS))
+        # The cartel and the press are one to a firm: their check reads no tally of records (te_pa_rec_<h>_open), which
+        # nothing writes for them. The others are te_pa_dv_full_h's, which does.
+        self.assertEqual(re.findall(r"te_pa_dv_full_one = \{ H = (\w+) \}", full), ["cartel", "press"])
+        one = block(self.triggers, "te_pa_dv_full_one")
+        self.assertNotIn("te_pa_rec_none_open", one)
+        h = block(self.triggers, "te_pa_dv_full_h")
+        self.assertIn("te_pa_rec_none_open = { H = $H$ }", h)
+        # Apart from that check, the two bodies are the same.
+        def lines(body):
+            return [ln.strip() for ln in body.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+        self.assertEqual([ln for ln in lines(h) if not ln.startswith("te_pa_rec_none_open")], lines(one))
         # The regulator is paid in Connections, which money does not buy.
         self.assertNotIn("H = reg", full)
         ready = block(self.triggers, "te_pa_dv_ready")
