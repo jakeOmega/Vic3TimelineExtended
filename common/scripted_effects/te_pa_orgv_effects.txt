@@ -41,6 +41,8 @@
 te_pa_orgv_rv_turn = {
 	te_pa_orgv_rv_fade = { H = org }
 	te_pa_orgv_rv_fade = { H = cell }
+	# Holding requests step 4: each local's own pressure, as its open body's (te_pa_lc_effects.txt).
+	te_pa_lc_rv_turn = yes
 	te_pa_rv_tally = { K = rv_org_in }
 	te_pa_rv_tally = { K = rv_cell_in }
 	te_pa_rv_tally = { K = rv_org_fade }
@@ -337,9 +339,10 @@ te_pa_orgv_try = {
 # The verbs (te_pa_orgv_act; scope:te_pa_orgv_mv the organization, scope:te_pa_home its country)
 # ---------------------------------------------------------------------------
 
-# The last pick's target goes before a new one.
+# The last pick's target goes before a new one, and its local's staged strength (holding requests step 4).
 te_pa_orgv_pick_clear = {
 	clear_saved_scope = te_pa_orgv_target
+	te_pa_drop = { VAR = te_pa_lc_at_str }
 }
 # The harshest town's firm (§ 21.18): among the country's firms holding a harsh company town and passing the verb's
 # test (WHO: te_pa_orgv_<who>), the one whose town is strongest.
@@ -354,6 +357,8 @@ te_pa_orgv_pick = {
 			save_scope_as = te_pa_orgv_target
 		}
 	}
+	# Holding requests step 4: its own local at the target's seat, where the verb lands (te_pa_lc_effects.txt).
+	te_pa_lc_stage_at = yes
 }
 # Drive (§ 10.3, § 21.8): rivals' pressure on the harshest town that one more press would bite, its step 10 times its
 # reach; the Union the author, in the open at Moderate and Militant, in secret at Underground.
@@ -1130,8 +1135,9 @@ te_pa_org_hit = {
 te_pa_org_hit_welfare = {
 	set_variable = { name = te_pa_org_mild_until value = te_pa_orgv_mild_end }
 }
-# Strikebreaking (te_pa_do_strikebreak): rivals' pressure 5 on its floored holding (its open body while open, else its
-# network), the firm its author, unknown while the strikebreaking is secret; outrage +5.
+# Strikebreaking (te_pa_do_strikebreak): rivals' pressure 5 on its floored holding (its open body while open, or its
+# local at the firm's seat where one stands, else its network), the firm its author, unknown while the strikebreaking is
+# secret; outrage +5.
 te_pa_org_hit_sb_open = {
 	te_pa_orgv_sb_hit = { KNOWN = 1 }
 }
@@ -1141,7 +1147,16 @@ te_pa_org_hit_sb_secret = {
 te_pa_orgv_sb_hit = {
 	if = {
 		limit = { te_pa_org_floored_org = yes }
-		te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ }
+		# Holding requests step 4 (§ 4.6): its own local at the firm's seat takes the press where one stands, else its
+		# open body (te_pa_lc_effects.txt)
+		te_pa_lc_sb_press = yes
+		if = {
+			limit = { has_variable = te_pa_lc_sb_done }
+			remove_variable = te_pa_lc_sb_done
+		}
+		else = {
+			te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ }
+		}
 	}
 	else_if = {
 		limit = { te_pa_org_floored_cell = yes }

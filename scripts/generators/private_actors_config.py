@@ -472,6 +472,10 @@ MA_DERIVED_FIELDS: tuple = (
     # upkeep's sum, written at each quarter's walk (the span, the page's head and the reserve read them)
     "te_pa_lc", *(f"te_pa_lc_{part}" for part in ("ceil", "upk", "st", "price", "q0", "dy", "rv", "mult")),
     *(f"te_pa_ct_lc_{t}" for t in LC_CEILING_TERMS), "te_pa_lc_n", "te_pa_lc_cap", "te_pa_lc_upk_sum",
+    # and, written afresh at each of its verbs' picks and dropped at the pick's clear, the strength of its own local where
+    # the verb lands (te_pa_lc_stage_at, te_pa_orgv_pick_clear); written by a strikebreaking hook's press on a local and
+    # removed by the same hook (te_pa_lc_sb_press, te_pa_orgv_sb_hit)
+    "te_pa_lc_at_str", "te_pa_lc_sb_done",
     # organizations (C, § 14): its identity slot, 1 to ORG_SLOT_N, found from its own people at every attach
     # (te_pa_gen_ma_slot_find) and set by the quarter's ranking when it takes one (te_pa_org_slot_take); the mirror is
     # the slot's, so the field is never mirrored; and a movement's count of the quarter's readings that it beat a slot

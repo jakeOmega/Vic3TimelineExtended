@@ -37,10 +37,13 @@ te_pa_org_reach_cell = {
 	max = te_pa_orgv_rally_reach_max
 }
 # The reach a verb is scaled by: its open body's at Moderate and Militant, its network's at Underground (§ 21.1: the
-# reach of cell scales a secret Strike and Drive).
+# reach of cell scales a secret Strike and Drive). Holding requests step 4: in the open, where its own local stands at
+# the state the verb lands in (te_pa_lc_at_str, staged at the pick), the larger of the local's and the open body's
+# reach, plus 0.25 (te_pa_lc_reach_value).
 te_pa_orgv_reach_now = {
 	value = te_pa_org_reach_org
 	if = { limit = { te_pa_osa_hidden_stage = yes } value = te_pa_org_reach_cell }
+	else_if = { limit = { has_variable = te_pa_lc_at_str } value = te_pa_lc_reach_value }
 }
 
 # ---------------------------------------------------------------------------
@@ -255,11 +258,12 @@ te_pa_orgv_strike_pts_value = {
 	value = te_pa_orgv_strike_labor
 	multiply = te_pa_orgv_reach_now
 }
-# Boycott (§ 10.3): the firm's Standing -5 and Connections -5, times its open body's reach (Militant only).
+# Boycott (§ 10.3): the firm's Standing -5 and Connections -5, times its open body's reach (Militant only: the reach
+# a verb is scaled by is the open body's there, or a local's at the firm's seat, holding requests step 4).
 te_pa_orgv_boycott_cut = 5
 te_pa_orgv_boycott_step_value = {
 	value = te_pa_orgv_boycott_cut
-	multiply = te_pa_org_reach_org
+	multiply = te_pa_orgv_reach_now
 }
 
 # Company scope, the target firm (scope:te_pa_orgv_mv the organization, whose te_pa_orgv_step the verb staged): the

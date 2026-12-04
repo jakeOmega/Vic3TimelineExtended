@@ -100,3 +100,26 @@ te_pa_lc_mult_value = {
 		min = 0
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The verbs' reach (§ 4.6: "a verb that lands in a state ... uses the larger of the local's reach and the open body's
+# there, plus 0.25")
+# ---------------------------------------------------------------------------
+
+# Where its own local stands at the state a verb lands in (the target firm's seat), its strength staged at the verb's
+# pick (te_pa_lc_at_str, te_pa_lc_stage_at; dropped at te_pa_orgv_pick_clear): the larger of that local's reach and its
+# open body's, each strength / 50 within 0.2 to 1.5 (A1b's te_pa_org_reach_org), plus te_pa_lc_reach_add.
+# te_pa_orgv_reach_now reads it in place of the open body's alone.
+te_pa_lc_reach_add = 0.25
+te_pa_lc_v_at_str = { value = 0 if = { limit = { has_variable = te_pa_lc_at_str } value = var:te_pa_lc_at_str } }
+te_pa_lc_reach_local = {
+	value = te_pa_lc_v_at_str
+	divide = te_pa_orgv_rally_reach_div
+	min = te_pa_orgv_rally_reach_min
+	max = te_pa_orgv_rally_reach_max
+}
+te_pa_lc_reach_value = {
+	value = te_pa_org_reach_org
+	min = te_pa_lc_reach_local
+	add = te_pa_lc_reach_add
+}

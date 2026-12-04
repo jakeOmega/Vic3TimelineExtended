@@ -367,3 +367,100 @@ te_pa_lc_cw_take_one = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The verbs' reach; strikebreaking; the local's pressure fading (§ 4.6, "What it does")
+# ---------------------------------------------------------------------------
+
+# Political movement scope, te_pa_orgv_pick (scope:te_pa_orgv_target the firm, scope:te_pa_home its country): where its
+# own local stands at the target's seat, the state the verb lands in, the local's strength staged for the verb's reach
+# (te_pa_lc_at_str: te_pa_orgv_reach_now; dropped at te_pa_orgv_pick_clear). In the open only: closed, a local adds
+# nothing. Where no local stands, the verb is as before.
+te_pa_lc_stage_at = {
+	if = {
+		limit = {
+			te_pa_gen_lc_keyed = yes
+			te_pa_v_lc_n > 0
+			te_pa_osa_hidden_stage = no
+			scope:te_pa_orgv_target ?= { exists = var:te_pa_seat }
+		}
+		clear_saved_scope = te_pa_lc_at
+		scope:te_pa_orgv_target = {
+			var:te_pa_seat ?= { save_scope_as = te_pa_lc_at }
+		}
+		te_pa_gen_lc_do = { DO = te_pa_lc_stage_at_mv }
+	}
+}
+te_pa_lc_stage_at_mv = {
+	if = {
+		limit = { scope:te_pa_lc_at = { te_pa_lc_ours = { MV = $MV$ } } }
+		set_variable = { name = te_pa_lc_at_str value = scope:te_pa_lc_at.var:te_pa_st_lc_$MV$_str }
+	}
+}
+
+# Political movement scope, te_pa_orgv_sb_hit while its open body is open (scope:te_pa_hit_firm the firm that broke a
+# strike): its own local at the firm's seat takes the rivals' pressure, 5 (te_pa_orgv_sb_step) up to te_pa_rv_cap, in
+# place of its open body; te_pa_lc_sb_done tells the hook so. The press lands on that local alone.
+te_pa_lc_sb_press = {
+	if = {
+		limit = {
+			te_pa_gen_lc_keyed = yes
+			scope:te_pa_hit_firm ?= { exists = var:te_pa_seat }
+		}
+		clear_saved_scope = te_pa_lc_at
+		clear_saved_scope = te_pa_lc_sb_home
+		scope:te_pa_hit_firm = {
+			var:te_pa_seat ?= { save_scope_as = te_pa_lc_at }
+			owner ?= { save_scope_as = te_pa_lc_sb_home }
+		}
+		te_pa_gen_lc_do = { DO = te_pa_lc_sb_mv }
+	}
+}
+te_pa_lc_sb_mv = {
+	if = {
+		limit = {
+			exists = scope:te_pa_lc_sb_home
+			scope:te_pa_lc_at = {
+				has_variable = te_pa_st_lc_$MV$_str
+				var:te_pa_st_lc_$MV$_by ?= scope:te_pa_lc_sb_home
+				owner ?= scope:te_pa_lc_sb_home
+			}
+		}
+		scope:te_pa_lc_at = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_st_lc_$MV$_rv } }
+				set_variable = { name = te_pa_st_lc_$MV$_rv value = 0 }
+			}
+			change_variable = { name = te_pa_st_lc_$MV$_rv add = te_pa_orgv_sb_step }
+			clamp_variable = { name = te_pa_st_lc_$MV$_rv max = te_pa_rv_cap min = 0 }
+		}
+		set_variable = { name = te_pa_lc_sb_done value = 1 }
+	}
+}
+
+# Political movement scope, its turn (te_pa_orgv_rv_turn, scope:te_pa_home its country): each local's own pressure fades
+# by te_pa_rv_fade, as its open body's does, and goes at 0.
+te_pa_lc_rv_turn = {
+	if = {
+		limit = {
+			te_pa_gen_lc_keyed = yes
+			te_pa_v_lc_n > 0
+		}
+		te_pa_gen_lc_do = { DO = te_pa_lc_rv_turn_mv }
+	}
+}
+te_pa_lc_rv_turn_mv = {
+	te_pa_lc_walk = { MV = $MV$ DO = te_pa_lc_rv_fade_one }
+}
+te_pa_lc_rv_fade_one = {
+	scope:te_pa_lc_st = {
+		if = {
+			limit = { has_variable = te_pa_st_lc_$MV$_rv }
+			change_variable = { name = te_pa_st_lc_$MV$_rv subtract = te_pa_rv_fade }
+			if = {
+				limit = { var:te_pa_st_lc_$MV$_rv <= 0 }
+				remove_variable = te_pa_st_lc_$MV$_rv
+			}
+		}
+	}
+}

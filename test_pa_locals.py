@@ -23,7 +23,11 @@ Pinned:
   movement is gone; a local whose state is another country's ends, its modifier with it, unless the uprising against
   its holder holds the state in a civil war; the rule off takes every modifier and keeps the locals, and the pulse puts
   them back; where the uprising won, the winner takes the loser's locals in its states onto its own index; a deleted
-  state leaves the index.
+  state leaves the index;
+- the verbs (VerbTest): where its own local stands at the state a verb lands in (the target firm's seat), the verb's
+  reach is the larger of the local's and the open body's, plus 0.25, and as before where none stands or the
+  organization is hidden; a firm's strikebreaking presses its local at the firm's seat in place of its open body, up to
+  the cap, and the open body where no local stands; a local's pressure fades at the turn and goes at 0.
 
 Run: .venv/bin/python -m pytest test_pa_locals.py -q
 """
@@ -86,6 +90,15 @@ class LRun(Run):
             return
         if key == "remove_modifier":
             scope.mods = [m for m in mods(scope) if m[0] != val]
+            return
+        if key == "clamp_variable":
+            f = self.fields(val)
+            v = scope.vars.get(f["name"], 0.0)
+            if "max" in f:
+                v = min(v, self.value(f["max"], scope))
+            if "min" in f:
+                v = max(v, self.value(f["min"], scope))
+            scope.vars[f["name"]] = float(v)
             return
         if key == "every_scope_state":
             lim = next((v for k, _o, v in val if k == "limit"), [])
@@ -391,6 +404,79 @@ class ModifierTest(unittest.TestCase):
         run.run("te_pa_lc_quarter = yes", w.mv)
         self.assertEqual(mods(a), [])
         self.assertEqual(w.home.lists["te_pa_lc_states"], [])
+
+
+class VerbTest(unittest.TestCase):
+
+    def world_with_firm(self):
+        w = World()
+        firm = Obj("company", "FIRM", owner=w.home)
+        firm.vars["te_pa_seat"] = w.states["A"]
+        return w, firm
+
+    def reach(self, w, firm, run=None):
+        run = run or runner(w)
+        run.saved["te_pa_orgv_target"] = firm
+        run.run("te_pa_lc_stage_at = yes", w.mv)
+        got = run.value("te_pa_orgv_reach_now", w.mv)
+        run.run("te_pa_orgv_pick_clear = yes", w.mv)
+        self.assertNotIn("te_pa_lc_at_str", w.mv.vars)
+        return round(got, 6)
+
+    def test_the_larger_reach_plus_a_quarter_where_its_local_stands(self):
+        for local, org, reach in ((75, 40, 1.75), (20, 40, 1.05), (100, 10, 1.75), (5, 5, 0.45)):
+            with self.subTest(local=local, org=org):
+                w, firm = self.world_with_firm()
+                w.mv.vars["te_pa_org"] = float(org)
+                w.mv.vars["te_pa_lc_n"] = 1.0
+                w.local("A", local)
+                self.assertEqual(self.reach(w, firm), reach)
+
+    def test_as_before_where_none_stands_or_it_is_hidden(self):
+        w, firm = self.world_with_firm()
+        w.mv.vars["te_pa_lc_n"] = 1.0
+        w.local("B", 75)                                     # not at the seat
+        self.assertEqual(self.reach(w, firm), 0.8)
+        w, firm = self.world_with_firm()
+        w.mv.vars.update({"te_pa_lc_n": 1.0, "te_pa_stage": 3.0, "te_pa_cell": 25.0})
+        w.local("A", 75)
+        self.assertEqual(self.reach(w, firm), 0.5)           # its network's reach, 25 / 50
+        w, firm = self.world_with_firm()
+        w.mv.vars["te_pa_lc_n"] = 1.0
+        w.local("A", 75, by=w.abroad)                        # not its own
+        self.assertEqual(self.reach(w, firm), 0.8)
+
+    def test_strikebreaking_presses_its_local_at_the_seat(self):
+        w, firm = self.world_with_firm()
+        a = w.local("A", 50)
+        run = runner(w)
+        run.saved["te_pa_hit_firm"] = firm
+        for want in (5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 30.0):
+            run.run("te_pa_lc_sb_press = yes", w.mv)
+            self.assertEqual(a.vars[st("rv")], want)
+            self.assertEqual(w.mv.vars.pop("te_pa_lc_sb_done"), 1.0)
+        # none at the seat: nothing pressed, and the hook presses the open body
+        w, firm = self.world_with_firm()
+        b = w.local("B", 50)
+        run = runner(w)
+        run.saved["te_pa_hit_firm"] = firm
+        run.run("te_pa_lc_sb_press = yes", w.mv)
+        self.assertNotIn(st("rv"), b.vars)
+        self.assertNotIn("te_pa_lc_sb_done", w.mv.vars)
+        hook = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
+        hook = hook[hook.index("\nte_pa_orgv_sb_hit = {"):hook.index("\nte_pa_orgv_sb_press = {")]
+        self.assertLess(hook.index("te_pa_lc_sb_press = yes"), hook.index("te_pa_orgv_sb_press = { H = org"))
+        self.assertIn("else = {\n\t\t\tte_pa_orgv_sb_press = { H = org", hook)
+
+    def test_its_pressure_fades_at_the_turn(self):
+        w = World()
+        a = w.local("A", 50, rv=12)
+        w.mv.vars["te_pa_lc_n"] = 1.0
+        run = runner(w)
+        for want in (7.0, 2.0, None):
+            run.run("te_pa_lc_rv_turn = yes", w.mv)
+            self.assertEqual(a.vars.get(st("rv")), want)
+        self.assertEqual(a.vars[st("str")], 50.0)
 
 
 if __name__ == "__main__":
