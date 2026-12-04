@@ -354,7 +354,7 @@ TEXT_ALLOW: dict = {
     ("text", "text set", "te_pa_ledger_rv_gone"): "the firm a Union's verb pressed, since dissolved",
     **{("text", "text set", f"concept_te_pa_{c}_desc"):
        "a firm's concept the Ceiling link of the Union's Drive line (400, 401) reaches: the Ceiling lowered is a firm's"
-       for c in ("ceiling", "boldness", "connections", "funds", "goal_dominance", "grievance", "market_power",
+       for c in ("ceiling", "boldness", "connections", "funds", "goal_dominance", "grievance", "hold", "market_power",
                  "petition", "posture", "reason_market_power", "reason_rival_abroad", "standing", "strength",
                  "investment_reduction")},
     # The pa7 follow-up: the Investment Reduction concept, which the Funds concept above links, ends on the player's
