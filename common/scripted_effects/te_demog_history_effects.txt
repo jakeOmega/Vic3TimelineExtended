@@ -26,12 +26,16 @@
 #              pie's order (te_demog_cause_deaths_total's codes), from a census
 #              with deaths by cause (te_dg_dc_total above 0)
 #   te_dg_h_mk_war, te_dg_h_mk_famine, te_dg_h_mk_event  (issue #1029) the
-#              charts' marker pips, 1 when set: the states' last counts took war
-#              dead; a month of the year had a famine (te_dg_famine_year); a
-#              demographic event fired (te_dg_wv_year, te_demog_history_note_event,
-#              which marks a sample already stored too)
+#              charts' marker pips, 1 when set: the year's war dead passed a
+#              share of the people (te_dg_war_mk_year, te_demog_history_note_war,
+#              2026-12-04; until then any death the War and Devastation slice
+#              counted); a month of the year had a famine (te_dg_famine_year); a
+#              demographic event fired (te_dg_wv_year, te_demog_history_note_event).
+#              All three mark a sample already stored too
 #   country    te_dg_hist (the list), te_dg_hist_year (the year last recorded),
-#              te_dg_famine_year and te_dg_wv_year (the markers' years),
+#              te_dg_war_mk_year, te_dg_famine_year and te_dg_wv_year (the
+#              markers' years), te_dg_war_cal and te_dg_war_cal_y (the calendar
+#              year's war dead so far, and that year),
 #              te_dg_h_bd_max, te_dg_h_mig_max, te_dg_h_e0_max, te_dg_h_tfr_max, te_dg_h_median_max
 #              (five charts' axes: te_demog_history_axes)
 #
@@ -157,15 +161,16 @@ te_demog_history_share = {
 	}
 }
 
-# Scope: a sample container, with scope:te_dg_hist_owner the country (issue #1029): the year's marker pips. War dead in
-# the states' last counts; a famine in a month of the year (te_demog_history_note_famine); a demographic event
-# (te_demog_history_note_event). A pip once set stays for the year: the yearly pulse's run only adds.
+# Scope: a sample container, with scope:te_dg_hist_owner the country (issue #1029): the year's marker pips. War dead
+# past a share of the people in the calendar year (te_demog_history_note_war); a famine in a month of the year
+# (te_demog_history_note_famine); a demographic event (te_demog_history_note_event). A pip once set stays for the year:
+# the yearly pulse's run only adds.
 te_demog_history_markers = {
 	if = {
 		limit = {
 			scope:te_dg_hist_owner = {
-				has_variable = te_dg_dc_war
-				var:te_dg_dc_war >= 1
+				has_variable = te_dg_war_mk_year
+				var:te_dg_war_mk_year = te_demog_year
 			}
 		}
 		set_variable = { name = te_dg_h_mk_war value = 1 }
@@ -207,6 +212,43 @@ te_demog_history_note_famine = {
 				variable = te_dg_hist
 				limit = { var:te_hist_i = te_demog_year }
 				set_variable = { name = te_dg_h_mk_famine value = 1 }
+			}
+		}
+	}
+}
+
+# Scope: a tracked country (owner's play-test note, 2026-12-04): $VALUE$ more war dead this calendar year, from its
+# monthly pulse (te_demog_country_monthly: the month's rise in the dead of all its wars) and from the Spacers the Space
+# Forces book as war dead (te_demog_note_war_dead). The year's count (te_dg_war_cal, for the year te_dg_war_cal_y)
+# starts again with the first war dead of a new year. Once it passes te_demog_hist_war_mark_floor (a share of the
+# people) the year is marked (te_dg_war_mk_year), for the census's sample at the yearly pulse, and on this year's
+# sample at once where it is stored already, as the famine marker does. Only the war dead count, never the deaths
+# devastation adds: devastation also follows disasters, violence and wars long over, so the old read of the War and
+# Devastation slice marked a large country's years at peace.
+te_demog_history_note_war = {
+	if = {
+		limit = { te_history_country_is_tracked = yes }
+		if = {
+			limit = {
+				has_variable = te_dg_war_cal_y
+				var:te_dg_war_cal_y = te_demog_year
+			}
+			change_variable = { name = te_dg_war_cal add = $VALUE$ }
+		}
+		else = {
+			set_variable = { name = te_dg_war_cal_y value = te_demog_year }
+			set_variable = { name = te_dg_war_cal value = $VALUE$ }
+		}
+		if = {
+			limit = { var:te_dg_war_cal > te_demog_hist_war_mark_floor }
+			set_variable = { name = te_dg_war_mk_year value = te_demog_year }
+			if = {
+				limit = { has_variable_list = te_dg_hist }
+				every_in_list = {
+					variable = te_dg_hist
+					limit = { var:te_hist_i = te_demog_year }
+					set_variable = { name = te_dg_h_mk_war value = 1 }
+				}
 			}
 		}
 	}

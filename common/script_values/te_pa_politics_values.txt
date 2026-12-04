@@ -783,14 +783,55 @@ te_pa_press_ceiling_value = {
 	value = te_pa_press_ceiling_bare
 	subtract = te_pa_rv_cut_press
 }
+# U3: the bare ceiling is the sum of its terms (te_pa_ct_press_raw), held to 0-100 (te_pa_strength_values.txt § Ceiling
+# terms; the list is te_pa_ct_terms_press). One term a speech law, so the hover names the law in force.
+te_pa_ct_press_base_value = { value = te_pa_ceiling_base }
+te_pa_ct_press_posture_value = { value = te_pa_ceiling_posture_term }
+te_pa_ct_press_protected_value = {
+	value = 0
+	if = { limit = { owner = { has_law = law_type:law_protected_speech } } value = te_pa_ceiling_press_protected }
+}
+te_pa_ct_press_assembly_value = {
+	value = 0
+	if = { limit = { owner = { has_law = law_type:law_right_of_assembly } } value = te_pa_ceiling_press_assembly }
+}
+te_pa_ct_press_censorship_value = {
+	value = 0
+	if = {
+		limit = { owner = { has_law = law_type:law_censorship } }
+		value = te_pa_ceiling_press_censorship
+		multiply = -1
+	}
+}
+te_pa_ct_press_stake_value = {
+	value = te_pa_press_stake_weight
+	multiply = te_pa_ceiling_press_stake
+}
+# The most the law at stake can add, for its hover's sentence (te_pa_ct_press_stake_note).
+te_pa_ct_press_stake_most = {
+	value = te_pa_ceiling_press_stake
+	multiply = te_pa_ceiling_press_stake_max
+}
+te_pa_ct_press_raw = {
+	value = te_pa_ct_press_base_value
+	add = te_pa_ct_press_posture_value
+	add = te_pa_ct_press_protected_value
+	add = te_pa_ct_press_assembly_value
+	add = te_pa_ct_press_censorship_value
+	add = te_pa_ct_press_stake_value
+}
 te_pa_press_ceiling_bare = {
-	value = te_pa_ceiling_common
-	if = { limit = { owner = { has_law = law_type:law_protected_speech } } add = te_pa_ceiling_press_protected }
-	else_if = { limit = { owner = { has_law = law_type:law_right_of_assembly } } add = te_pa_ceiling_press_assembly }
-	else_if = { limit = { owner = { has_law = law_type:law_censorship } } subtract = te_pa_ceiling_press_censorship }
-	add = { value = te_pa_press_stake_weight multiply = te_pa_ceiling_press_stake }
+	value = te_pa_ct_press_raw
 	max = 100
 	min = 0
+}
+te_pa_ct_press_held_value = {
+	value = te_pa_press_ceiling_bare
+	subtract = te_pa_ct_press_raw
+}
+te_pa_ct_press_rivals_value = {
+	value = te_pa_rv_cut_press
+	multiply = -1
 }
 
 # Company scope, te_pa_st_s staged: the next point's price and the quarter's upkeep in pounds of the day; the loss

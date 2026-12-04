@@ -240,6 +240,11 @@ which today's colony fleets never are.
 whether colony ships can be lost in battle, what the AI does, and whether a fleet may carry both marines and colony
 ships to seize and settle in one trip.
 
+*Spec:* `docs/superpowers/specs/2026-12-04-colony-ships-design.md` (2026-12-04), with the owner's answers of the
+same day: colony ships as a counted cargo shown as a ship type, Automatic and By hand dispatch, Found on the Marines
+popup's pattern, the battle rules, the AI's dispatch-only path with its guards, and four PRs. Its § 13 records the
+decisions (C-1 to C-10), S-a's among them.
+
 ## T1. Treaty articles' AI value by treaty length
 
 > "Vanilla made some treaty articles AI value dependent on treaty length - we may want to do the same."
@@ -383,7 +388,7 @@ pull on its type in that state for ten years (`private_actors.md` § The State C
 home holding is one variable on the firm (`te_pa_press`, `te_pa_found_state`, `te_pa_town_state`,
 `te_pa_lab_state`), and a firm holds at most two concessions (P4).
 
-**Package: a design spec** (`docs/superpowers/specs/<date>-pa-holding-requests-design.md`), for the owner to approve,
+**Package: a design spec** (`docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md`), for the owner to approve,
 covering:
 
 - **The requests**, from the state card's Invest Here section, which becomes "Ask a Firm…": Found a Company Town
@@ -399,6 +404,9 @@ covering:
 - **Other actors:** "a local union branch in New York" needs an organization's holdings to stand in states, which
   they don't (the open body, network and armed wing are national). The spec says whether that is P3's second phase
   or waits for P4's option 3.
+
+*Written:* the spec (2026-12-04) covers the requests (its § 3) and P4's third step with the local branches (its § 4);
+it recommends shipping the requests first on today's storage (its § 5). Its § 9 holds the owner's decisions.
 
 ## P4. Giant firms hold too few holdings
 
@@ -434,6 +442,7 @@ covering:
       one variable on the firm to a record on its state, as concessions are, and count them on the firm. This touches
       the row sync, the cards, the state card, the strength step and its ceilings, the rivals, the teardown and resume
       sweeps, and the secrecy rules, so it gets a spec of its own, and P3's local union branch rides on it.
+      *Spec:* `docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md` § 4 (with P3).
 
 **Movements:** an organization's three holdings are national. "More holdings" for a large movement means branches
 in states, which is the same refactor as the third step; until then, larger movements already read larger reach
@@ -554,16 +563,23 @@ Protected Speech…"), not the firm's own terms in figures. The terms are comput
 
 **Change** (display, M), on Standing's pattern (`te_pa_page_term`, its terms `te_pa_r_sn_<term>`):
 
-- [ ] The strength step writes each ceiling term on the firm (`te_pa_ct_<h>_<term>`: base, posture, each law term,
+- [x] The strength step writes each ceiling term on the firm (`te_pa_ct_<h>_<term>`: base, posture, each law term,
       employment, rivals' pressure, the regulated-utilities cap), and `te_pa_row_sync` copies them
       (`te_pa_r_ct_<h>_<term>`); a concession's slot terms reach its Abroad row (`te_pa_ab_ct_<term>`); an
       organization's three holdings likewise.
-- [ ] Each ceiling hover becomes a signed list, "Base 40 / Favored +20 / Protected Speech +20 / Rivals' pressure −12 /
+- [x] Each ceiling hover becomes a signed list, "Base 40 / Favored +20 / Protected Speech +20 / Rivals' pressure −12 /
       Ceiling 68", a line a term that isn't 0, then a one-line rule for the terms in words.
-- [ ] A test holds the terms' sum to the ceiling for each holding (the strength values' arithmetic, in Python).
+- [x] A test holds the terms' sum to the ceiling for each holding (the strength values' arithmetic, in Python).
 
 Secrecy: a secret regulator's terms read 0 on the row, as its ceiling does.
 **Guide:** below its level of detail.
+
+*Done:* every holding's ceiling is now built from its terms (`te_pa_ct_<h>_<t>_value`, summed in `te_pa_ct_<h>_raw`),
+so the hover's figures and the ceiling cannot part; what the 0-100 bounds, an organization's stage and rivals'
+pressure take are terms too (`held`, `stage`, `rivals`). One term a law, so a line names the law in force. All terms
+are stored for every firm, not only the page's: about 35 copies a firm's row, 28 an organization's, 5 an Abroad row.
+The sentence after the list is there only where a term needs one (a cap, a divisor), not a rule for every holding.
+A new term is four lines (§ Strength, "The terms").
 
 ## U4. The country's concessions abroad can't be collapsed
 
