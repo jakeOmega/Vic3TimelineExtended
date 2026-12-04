@@ -5,7 +5,8 @@
 # General Assembly Resolution 1541 (XV), Principle IV), which the UN read as
 # separated by sea. In the game: a state of ours not joined to our capital over
 # land through states we own or our bloc owns (ce_fill_joined), with a near
-# island and one state in the way counting as joined (is_separated_from_capital,
+# island and a state or two in the way counting as joined, as far as the
+# state's people are close to ours (CLOSENESS, below; is_separated_from_capital,
 # colonial_empire_triggers.txt). No trigger answers that, so a monthly ring
 # fill works it out and caches it on our states (ce_refresh_separation,
 # common/scripted_effects/colonial_geography_effects.txt); these triggers are
@@ -15,8 +16,10 @@
 # (adjacencies.csv, read into scripts/analysis/demographics_state_adjacency.json
 # under "strait"). A crossing joins two states only when both are homelands of
 # our primary cultures: Constantinople reaches Anatolia, Tokyo Kyushu and
-# Hokkaido, Copenhagen Jutland, Rome Sicily; Spanish Morocco, Ireland, Ryukyu
-# and Sakhalin are separated. Whether the engine's any_neighbouring_state
+# Hokkaido, Copenhagen Jutland, Rome Sicily; Spanish Morocco and Ireland are
+# not reached across theirs. (Ryukyu and Sakhalin, which their crossings do not
+# join to Japan either, join it as near islands since 2026-12-04.) Whether the
+# engine's any_neighbouring_state
 # crosses a strait is unverified (the demographics self-check
 # neighbouring_state_reads logs strait=0|1), so the fill does both halves and
 # gives the same answer either way: it refuses a crossing the iterator may
@@ -27,9 +30,9 @@
 # SCOPE: state.
 # ============================================================================
 
-# One end of a sea crossing. The fill tags our states that are
-# (ce_strait_end) once a month, so the costly pair test below runs only where
-# both states of a link are ends.
+# One end of a sea crossing. The fill tags such a state (ce_strait_end) the
+# first time a pass reads it (ce_strait_read, never cleared), so the costly
+# pair test below runs only where both states of a link are ends.
 ce_is_strait_endpoint = {
 	OR = {
 		state_region = s:STATE_ALAND
@@ -174,43 +177,87 @@ ce_fill_land_link = {
 	}
 }
 
-# A crossing from one of our marked homelands into this unmarked homeland of
-# ours (scope:ce_strait_other is this state, saved by the caller). The fill's
-# own half of the strait rule, for an iterator that does not cross straits.
+# This state, of our bloc and not yet joined, is a homeland of ours at the
+# other end of a crossing from scope:ce_fill_from, a joined homeland of ours
+# on the fill's front. The fill's own half of the strait rule, for an iterator
+# that does not cross straits (ce_fill_expand).
 ce_fill_homeland_strait = {
 	has_variable = ce_strait_end
+	NOT = { var:ce_linked ?= scope:ce_fill_country }
 	is_homeland_of_country_cultures = scope:ce_fill_country
-	scope:ce_fill_country = {
-		any_scope_state = {
-			has_variable = ce_strait_end
-			var:ce_linked ?= scope:ce_fill_country
-			is_homeland_of_country_cultures = scope:ce_fill_country
-			ce_strait_pair_with_other = yes
-		}
+	ce_strait_pair_with = { OTHER = ce_fill_from }
+}
+
+# CLOSENESS (2026-12-04; the owner: "the physical distance allowed should be
+# inversely proportional to the cultural distance"). How close a state's people
+# are to ours decides how far the fill's two allowances below reach. It reads
+# the traits the colony test's distinct people reads
+# (colonial_state_distinct_people: a culture sharing no heritage trait with
+# ours), each culture over colonial_state_indigenous_min_share of the state's
+# people against our primary cultures, and the state takes its least close:
+#   2 close:   every such culture shares a heritage trait or a language with
+#              one of ours (Yankee and British share a language; Maghrebi and
+#              Bedouin Arab a heritage);
+#   1 related: every such culture shares at least a heritage group or a
+#              language group (Corsican and French: European heritage, Romance
+#              language; Berber and Arab: Middle Eastern heritage);
+#   0 distant: some such culture shares neither (Bengali and British,
+#              Maghrebi and French, Vietnamese and French).
+# The fill works it out once a pass for each state of ours the land rings left
+# (ce_fill_set_tier, ce_fill_tier), not once a ring. Traditions are not read:
+# few cultures have one, and the shared ones span unrelated peoples.
+# Scope: culture; scope:ce_fill_country is the country filling.
+ce_culture_close_to_fill_country = {
+	OR = {
+		shares_heritage_trait_with_any_primary_culture = scope:ce_fill_country
+		shares_language_trait_with_any_primary_culture = scope:ce_fill_country
 	}
 }
 
-# NEAR ISLANDS AND ONE STATE IN THE WAY (2026-12-04; the owner's play-test
-# note: "Italy loses Corsica, Balearic Islands ... Arabia loses Morocco when
-# one state blocks full land connection"). After the land rings stop, the fill
-# makes one pass with these two tests over what they left
-# (ce_refresh_separation's step 2b); a state either marks starts the rings
-# again from it.
+ce_culture_related_to_fill_country = {
+	OR = {
+		shares_heritage_trait_group_with_any_primary_culture = scope:ce_fill_country
+		shares_language_trait_group_with_any_primary_culture = scope:ce_fill_country
+	}
+}
+
+# The state's closeness is at least $TIER$ (1 or 2). Scope: state, one of ours
+# the fill has worked it out for this pass.
+ce_fill_tier_at_least = {
+	has_variable = ce_fill_tier
+	var:ce_fill_tier >= $TIER$
+}
+
+# NEAR ISLANDS AND STATES IN THE WAY (2026-12-04; the owner's play-test note:
+# "Italy loses Corsica, Balearic Islands ... Arabia loses Morocco when one
+# state blocks full land connection"). After the land rings stop, the fill
+# makes one pass with these tests over what they left (ce_refresh_separation's
+# step 2c); a state either marks starts the rings again from it. How far they
+# reach goes by the state's closeness (CLOSENESS, above):
+#
+#              island                              states in the way
+#   distant    in the capital's strategic region   none
+#   related    in any region                       one
+#   close      any region, and past another        two
+#              island joined this way
 #
 # A near island (this, a state of ours the fill has not reached; the caller
 # saves it as scope:ce_strait_other): it has no land neighbour (every
-# neighbour the iterator returns is across a strait), it is in the strategic
-# region of our capital (scope:ce_fill_capital), and it shares a Sea Node
+# neighbour the iterator returns is across a strait), and it shares a Sea Node
 # with a state the fill has joined to the capital, ours or our bloc's
-# (ce_fill_joined). One hop: the
-# neighbour must not be an island this test joined (ce_sea_linked, which the
-# fill sets and clears in the same pass), so the test never walks from
-# island to island. Italy keeps Corsica, the Balearics and Malta (region
-# southern Europe, with Lazio); Britain's Malta and Cyprus, the USA's Cuba and
-# Puerto Rico and Japan's Taiwan stay separated, each in another region than
-# its ruler's capital. The region test is first: it is one comparison.
+# (ce_fill_joined). A distant people's island must also be in the strategic
+# region of our capital (scope:ce_fill_capital). One hop, except for a close
+# people's: the neighbour must not be an island this test joined
+# (ce_sea_linked, which the fill sets and clears in the same pass). Italy keeps
+# Corsica, the Balearics and Malta, and France Corsica (Corsican is related to
+# French); Britain's Malta and Cyprus (related) share no Sea Node with British
+# land, and the USA's Cuba and Puerto Rico and Japan's Taiwan (distant) are in
+# other regions than their rulers' capitals.
 ce_fill_near_island = {
-	region = scope:ce_fill_capital.region
+	OR = {
+		ce_fill_tier_at_least = { TIER = 1 }
+		region = scope:ce_fill_capital.region
+	}
 	NOT = {
 		any_neighbouring_state = {
 			OR = {
@@ -223,21 +270,26 @@ ce_fill_near_island = {
 	# Sea Node scope either").
 	any_sea_node_adjacent_state = {
 		ce_fill_joined = yes
-		NOT = { has_variable = ce_sea_linked }
+		OR = {
+			NOT = { has_variable = ce_sea_linked }
+			scope:ce_strait_other = { ce_fill_tier_at_least = { TIER = 2 } }
+		}
 	}
 }
 
 # One state in the way (this, a state of ours the fill has not reached, saved
 # by the caller as scope:ce_strait_other): it borders by land a state that is
 # not ours, which borders by land a state the fill has joined to the capital,
-# ours or our bloc's (ce_fill_joined). Any owner's state counts as the gap. A crossing never counts, on
-# either side (the strait rule is for our homelands, and the fill already
-# applies it): Spain's Rif is not joined through Andalusia's crossing. A state
-# this test joins counts as joined for the ones after it, so two of our
-# blocks each one state apart join; two states in a row still separate.
-# Arabia keeps Morocco and Algeria with Constantine in other hands (the
-# owner's 2020 save). A tagged strait end of ours is the only state that can
-# be across a crossing, so the costly pair test runs only for one.
+# ours or our bloc's (ce_fill_joined). For a related or close people
+# (ce_fill_states_in_the_way). Any owner's state counts as the gap. A crossing
+# never counts, on either side (the strait rule is for our homelands, and the
+# fill already applies it): Spain's Rif is not joined through Andalusia's
+# crossing. A state this test joins counts as joined for the ones after it, so
+# two of our blocks each one state apart join. Arabia keeps Morocco and
+# Algeria with Constantine in other hands (the owner's 2020 save: Berber and
+# Maghrebi are related and close to Arab). A tagged strait end of ours is the
+# only state that can be across a crossing, so the costly pair test runs only
+# for one.
 ce_fill_one_state_between = {
 	any_neighbouring_state = {
 		NOT = { owner = scope:ce_fill_country }
@@ -252,6 +304,52 @@ ce_fill_one_state_between = {
 				NOT = { has_variable = ce_strait_end }
 				NOT = { ce_strait_pair_with = { OTHER = ce_gap_state } }
 			}
+		}
+	}
+}
+
+# Two states in the way, for a close people: as above, past two land borders
+# with states not ours. The middle crossing is between two states not ours,
+# which no pass may have tagged, so it reads the strait list itself
+# (ce_is_strait_endpoint). Some 200 owner tests a state, only for a close
+# people's state the rings and the tests above left.
+ce_fill_two_states_between = {
+	any_neighbouring_state = {
+		NOT = { owner = scope:ce_fill_country }
+		OR = {
+			scope:ce_strait_other = { NOT = { has_variable = ce_strait_end } }
+			NOT = { ce_strait_pair_with_other = yes }
+		}
+		save_temporary_scope_as = ce_gap_state
+		any_neighbouring_state = {
+			NOT = { owner = scope:ce_fill_country }
+			OR = {
+				ce_is_strait_endpoint = no
+				NOT = { ce_strait_pair_with = { OTHER = ce_gap_state } }
+			}
+			save_temporary_scope_as = ce_gap_state_2
+			any_neighbouring_state = {
+				ce_fill_joined = yes
+				OR = {
+					NOT = { has_variable = ce_strait_end }
+					NOT = { ce_strait_pair_with = { OTHER = ce_gap_state_2 } }
+				}
+			}
+		}
+	}
+}
+
+# The states-in-the-way allowance for this state's closeness: one state for a
+# related people, two for a close one, none for a distant one.
+ce_fill_states_in_the_way = {
+	OR = {
+		AND = {
+			ce_fill_tier_at_least = { TIER = 1 }
+			ce_fill_one_state_between = yes
+		}
+		AND = {
+			ce_fill_tier_at_least = { TIER = 2 }
+			ce_fill_two_states_between = yes
 		}
 	}
 }

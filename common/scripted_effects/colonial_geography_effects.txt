@@ -4,8 +4,8 @@
 # A colony is separated from its ruler: no state of it is joined to our
 # capital over land through states we own or our bloc owns (our direct
 # subjects, and our overlord and its other direct subjects), with two
-# allowances, a near island and one state in the way (both 2026-12-04;
-# is_separated_from_capital,
+# allowances, a near island and a state or two in the way, as far as the
+# state's people are close to ours (all 2026-12-04; is_separated_from_capital,
 # colonial_empire_triggers.txt; the strait rule and the fill's tests are in
 # common/scripted_triggers/colonial_geography_triggers.txt). No trigger answers
 # "connected over land through our states", and an effect cannot run inside a
@@ -19,7 +19,16 @@
 #   ce_strait_end, ce_strait_read
 #                  on a state that ends one of the map's sea crossings, and on
 #                  every state once it has been read for the list (never
-#                  cleared: the answer is the region's)
+#                  cleared: the answer is the region's). If the strait list in
+#                  ce_is_strait_endpoint ever changes, rename both variables,
+#                  so that every state is read again
+#   ce_fill_next, ce_fill_front
+#                  variable lists on us, the states joined in the last ring
+#                  and those walking their neighbours in this one; emptied
+#                  within the pass (ce_fill_rings). ce_fill_ring, on us: the
+#                  last ring joined a state
+#   ce_fill_tier   on a state of ours the land rings left, for the pass: how
+#                  close its people are to ours, 0 to 2 (ce_fill_set_tier)
 #   ce_fill_bloc   on each country of our bloc, us included, for the length of
 #                  the pass; value: us (ce_fill_joined's owner test)
 #   ce_separated   on a state of ours that is not joined; value: us
@@ -28,7 +37,7 @@
 #                  state of ours joined to the capital; value: us
 #   ce_sea_linked  working mark, set and cleared within the pass: a state of
 #                  ours joined only as a near island (ce_fill_near_island),
-#                  which no other island may join through
+#                  which only a close people's island may join through
 #   ce_separation_cached
 #                  on us, once our first pass has run: the entry's voluntary
 #                  end (je_colonial_empire's fail) waits for it, so a save from
@@ -46,24 +55,25 @@
 # technology: naval laws' AI weights, the anti-colonialist ideology and the UN
 # votes read is_overseas_colonial_state for any country at any date.
 #
-# COST. One pass is a ring fill (the while loop form_decolonized_country and
-# _decolonization_preview_region already run): about two neighbour tests per
-# state per ring, a few hundred a month for a large empire and under two
-# thousand for Russia at its widest, against the dozens of region comparisons
-# each call of the old macro-region test cost. Every colony test reads one
-# variable instead. The near-island and one-state-in-the-way tests (step 2b,
-# 2026-12-04) run once a month for each state the rings left, twice when they
-# join something: one region comparison for the island test (the Sea Node walk,
-# about ten to twenty-five states, only for an island in the capital's region),
-# and for the gap test the state's neighbours and each foreign neighbour's
-# neighbours, about twenty owner tests. A great empire with 150 colonies adds
-# some 3,000 cheap tests a month; a country with none left adds nothing. The
-# bloc's states (2026-12-04) join the rings: a subject's rings walk its
-# overlord's states and its siblings' as well as its own, and an overlord's
-# walk its direct subjects'. A state the rings never reach (a far colony) is
-# walked once a ring, a mark test that fails at once for most of its
-# neighbours: for a subject of a great empire some 2,000 tests a month, for an
-# independent country with no subject nothing new.
+# COST. One pass is a ring fill grown from a front (ce_fill_rings): each
+# state the fill joins walks its neighbours once, about three tests each (the
+# mark, the owner's bloc mark, the link), and a state it never reaches is never
+# walked. A country walks its own joined land and the bloc's land joined to it:
+# for an empire, its homeland plus the bloc's land that touches it, not its far
+# colonies or its subjects' far colonies. (The ring fill before 2026-12-04's
+# review walked every unjoined state of the bloc in every ring, so a bloc cost
+# each member's pass the whole bloc times the rings.) On the 1836 map, every
+# country's pass together comes to some 13,700 tests a month (counting three a
+# neighbour), against 2,600 before the bloc and 15,600 for the bloc walked by
+# rings (the review's model); a late-game bloc of many subjects grows with each
+# subject's joined land, not with the bloc's size times the rings.
+# Then, for each state of ours the rings left, once a pass: its closeness
+# (ce_fill_set_tier, a walk of its cultures), the island test (one region
+# comparison or the tier, then the Sea Node walk, about ten to twenty-five
+# states) and the states-in-the-way test (about twenty owner tests for one
+# state, some two hundred for two, only for a close people). A great empire
+# with 150 colonies adds some 3,000 to 5,000 cheap tests a month; a country
+# with none left adds nothing.
 #
 # SCOPE: country.
 # ============================================================================
@@ -77,41 +87,44 @@ ce_refresh_separation = {
 	ce_fill_every_bloc_member = { EFFECT = ce_fill_bloc_start }
 
 	# 2. The capital, then ring after ring of our bloc's states joined to a
-	#    marked one (2a): by land (a crossing only between two of our
-	#    homelands, ce_fill_land_link), or by a crossing between two homelands
-	#    the iterator does not return (ce_fill_homeland_strait). A state marked
-	#    in a pass counts for the states after it in the same pass, so a pass
-	#    may take several rings; the rings stop at the first pass that marks
-	#    none.
-	#    Then (2b) one pass each of the two tests the rings don't make
-	#    (colonial_geography_triggers.txt, 2026-12-04): a near island joins
-	#    across one Sea Node, and a state joins across one state in the way.
-	#    Either starts the rings again from what it marked; the fill ends when
-	#    2b marks nothing.
+	#    joined one (2a, ce_fill_rings): by land (a crossing only between two
+	#    of our homelands, ce_fill_land_link), or by a crossing between two
+	#    homelands the iterator does not return (ce_fill_homeland_strait). The
+	#    rings grow from a front: each state joined goes on a list
+	#    (ce_fill_mark), and each ring walks the neighbours of the states the
+	#    last one joined, so a state the rings never reach is never walked.
+	#    Then (2b) how close the people of each state of ours the rings left
+	#    are to ours (ce_fill_set_tier, once a pass), and (2c) one pass each of
+	#    the two tests the rings don't make (colonial_geography_triggers.txt,
+	#    2026-12-04), as far as that closeness allows: a near island joins
+	#    across one Sea Node, and a state joins across a state or two in the
+	#    way. Either starts the rings again from what it marked; the fill ends
+	#    when 2c marks nothing.
 	capital = {
-		set_variable = { name = ce_linked value = scope:ce_fill_country }
 		save_scope_as = ce_fill_capital
+		ce_fill_mark = yes
+	}
+	# 2a. The land rings, through our bloc's states.
+	ce_fill_rings = yes
+	# 2b. The closeness of what they left.
+	every_scope_state = {
+		limit = { NOT = { var:ce_linked ?= scope:ce_fill_country } }
+		ce_fill_set_tier = yes
 	}
 	set_variable = ce_fill_grew
 	while = {
 		limit = { has_variable = ce_fill_grew }
 		remove_variable = ce_fill_grew
-		# 2a. The land rings, through our bloc's states.
-		set_variable = ce_fill_ring
-		while = {
-			limit = { has_variable = ce_fill_ring }
-			remove_variable = ce_fill_ring
-			ce_fill_every_bloc_member = { EFFECT = ce_fill_ring_states }
-		}
-		# 2b. Near islands, marked so that no island joins another
-		#     (ce_sea_linked, cleared in step 3), then one state in the way.
+		# 2c. Near islands, marked so that only a close people's island joins
+		#     past another (ce_sea_linked, cleared in step 3), then the states
+		#     in the way; then the rings again from what they joined.
 		every_scope_state = {
 			limit = {
 				NOT = { var:ce_linked ?= scope:ce_fill_country }
 				save_temporary_scope_as = ce_strait_other
 				ce_fill_near_island = yes
 			}
-			set_variable = { name = ce_linked value = scope:ce_fill_country }
+			ce_fill_mark = yes
 			set_variable = ce_sea_linked
 			scope:ce_fill_country = { set_variable = ce_fill_grew }
 		}
@@ -119,16 +132,18 @@ ce_refresh_separation = {
 			limit = {
 				NOT = { var:ce_linked ?= scope:ce_fill_country }
 				save_temporary_scope_as = ce_strait_other
-				ce_fill_one_state_between = yes
+				ce_fill_states_in_the_way = yes
 			}
-			set_variable = { name = ce_linked value = scope:ce_fill_country }
+			ce_fill_mark = yes
 			scope:ce_fill_country = { set_variable = ce_fill_grew }
 		}
+		ce_fill_rings = yes
 	}
 
 	# 3. Every state of ours the fill did not reach is separated.
 	every_scope_state = {
 		remove_variable = ce_sea_linked
+		remove_variable = ce_fill_tier
 		if = {
 			limit = { var:ce_linked ?= scope:ce_fill_country }
 			remove_variable = ce_separated
@@ -159,19 +174,64 @@ ce_refresh_separation = {
 		}
 	}
 
+	ce_fill_front_selfcheck = yes
 	ce_fill_bloc_selfcheck = yes
 	ce_fill_every_bloc_member = { EFFECT = ce_fill_bloc_end }
 	set_variable = ce_separation_cached
 }
 
+# TE_SELF_CHECK ce_fill_front (2026-12-04 review): once a game, the first
+# country whose capital borders a state of its own by land (not across a
+# strait) reports whether the rings joined that state, as they must in their
+# first ring. OK reads the front list (ce_fill_rings: add_to_variable_list,
+# every_in_list, clear_variable_list) and the neighbour walk; BROKEN means the
+# fill joins nothing past the capital, so every state of every country but its
+# capital reads separated: go back to the ring fill of 2026-12-04's D1 commit
+# (every unjoined state of the bloc tests its neighbours each ring). Scope:
+# country (us), at the end of the pass.
+ce_fill_front_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_sc_ce_fill_front }
+			capital ?= {
+				any_neighbouring_state = {
+					owner = scope:ce_fill_country
+					NOT = { has_variable = ce_strait_end }
+				}
+			}
+		}
+		set_global_variable = te_sc_ce_fill_front
+		if = {
+			limit = {
+				capital = {
+					any_neighbouring_state = {
+						owner = scope:ce_fill_country
+						NOT = { has_variable = ce_strait_end }
+						var:ce_linked ?= scope:ce_fill_country
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK ce_fill_front country=[THIS.GetCountry.GetNameNoFormatting] (the separation fill's front list joined a state beside the capital) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN ce_fill_front country=[THIS.GetCountry.GetNameNoFormatting] (a state of ours beside the capital is not joined: the front list in ce_fill_rings did not run, so every state but the capital reads separated; go back to the ring fill, colonial-holdings-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
 # TE_SELF_CHECK ce_bloc_fill (2026-12-04): once a game, the first subject whose
 # capital borders its overlord's land (not across a strait) reports whether
-# the rings walked into that land, as they must in their first ring. It reads
-# the bloc's walk: ce_fill_every_bloc_member's $EFFECT$ parameter, the
-# overlord and every_direct_subject iterators, and ce_fill_joined's owner
-# test. BROKEN means a subject's land joined through its overlord's still
-# reads separated (docs/testing/colonial-holdings-playtest.md). Scope: country
-# (us), at the end of the pass.
+# the rings walked into that land, as they must in their first ring, and
+# whether the overlord carries this pass's bloc mark (ce_fill_bloc, still set
+# here). The mark rules out a false OK from a state that was the subject's
+# last month and kept its link. OK reads ce_fill_every_bloc_member's $EFFECT$
+# parameter on the overlord, the overlord link as an effect, the front list
+# (ce_fill_rings) and the owner test the rings make; it does not exercise
+# every_direct_subject (a sibling's or our own subjects' land), which the
+# play-test list checks by hand. BROKEN means a subject's land joined through
+# its overlord's still reads separated
+# (docs/testing/colonial-holdings-playtest.md). Scope: country (us), at the
+# end of the pass.
 ce_fill_bloc_selfcheck = {
 	if = {
 		limit = {
@@ -191,6 +251,7 @@ ce_fill_bloc_selfcheck = {
 			set_global_variable = te_sc_ce_bloc_fill
 			if = {
 				limit = {
+					scope:ce_sc_overlord = { var:ce_fill_bloc ?= scope:ce_fill_country }
 					capital = {
 						any_neighbouring_state = {
 							owner = scope:ce_sc_overlord
@@ -202,7 +263,7 @@ ce_fill_bloc_selfcheck = {
 				debug_log = "TE_SELF_CHECK OK ce_bloc_fill subject=[THIS.GetCountry.GetNameNoFormatting] overlord=[SCOPE.sCountry('ce_sc_overlord').GetNameNoFormatting] (the separation fill walked into the overlord's state beside the subject's capital) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN ce_bloc_fill subject=[THIS.GetCountry.GetNameNoFormatting] overlord=[SCOPE.sCountry('ce_sc_overlord').GetNameNoFormatting] (the overlord's state beside the subject's capital is not joined: the bloc walk in ce_refresh_separation did not reach it, so a subject's land joined through its overlord's still reads separated) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN ce_bloc_fill subject=[THIS.GetCountry.GetNameNoFormatting] overlord=[SCOPE.sCountry('ce_sc_overlord').GetNameNoFormatting] (the overlord's state beside the subject's capital is not joined, or the overlord lacks this pass's bloc mark: the bloc walk in ce_refresh_separation did not reach it, so a subject's land joined through its overlord's still reads separated) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}
@@ -250,22 +311,110 @@ ce_fill_bloc_start = {
 	}
 }
 
-# One ring over a member's states not yet joined (step 2a). Scope: the member.
-ce_fill_ring_states = {
-	every_scope_state = {
-		limit = {
-			NOT = { var:ce_linked ?= scope:ce_fill_country }
-			save_temporary_scope_as = ce_strait_other
-			OR = {
-				any_neighbouring_state = {
-					ce_fill_joined = yes
-					ce_fill_land_link = yes
-				}
-				ce_fill_homeland_strait = yes
+# The land rings (step 2a): while the last ring joined a state
+# (ce_fill_ring), the states it joined (the list ce_fill_next) become the
+# front (ce_fill_front), and each walks its neighbours (ce_fill_expand). Each
+# state joined in the pass walks its neighbours once; a state the rings never
+# reach costs nothing. Scope: country (us).
+ce_fill_rings = {
+	while = {
+		limit = { has_variable = ce_fill_ring }
+		remove_variable = ce_fill_ring
+		every_in_list = {
+			variable = ce_fill_next
+			save_temporary_scope_as = ce_fill_moved
+			scope:ce_fill_country = {
+				add_to_variable_list = { name = ce_fill_front target = scope:ce_fill_moved }
 			}
 		}
-		set_variable = { name = ce_linked value = scope:ce_fill_country }
-		scope:ce_fill_country = { set_variable = ce_fill_ring }
+		clear_variable_list = ce_fill_next
+		every_in_list = {
+			variable = ce_fill_front
+			ce_fill_expand = yes
+		}
+		clear_variable_list = ce_fill_front
+	}
+}
+
+# A state on the front joins each neighbour of our bloc not yet joined that it
+# links to by land (ce_fill_land_link, read from the front state into
+# scope:ce_strait_other) and, when it is a homeland of ours at one end of a
+# crossing, the homeland of ours at the other (ce_fill_homeland_strait: for an
+# iterator that does not cross straits; the bloc's states are walked for it,
+# for the few such states). Scope: state (the front state).
+ce_fill_expand = {
+	save_temporary_scope_as = ce_fill_from
+	every_neighbouring_state = {
+		limit = {
+			NOT = { var:ce_linked ?= scope:ce_fill_country }
+			owner = { var:ce_fill_bloc ?= scope:ce_fill_country }
+			save_temporary_scope_as = ce_strait_other
+			scope:ce_fill_from = { ce_fill_land_link = yes }
+		}
+		ce_fill_mark = yes
+	}
+	if = {
+		limit = {
+			has_variable = ce_strait_end
+			owner = scope:ce_fill_country
+			is_homeland_of_country_cultures = scope:ce_fill_country
+		}
+		scope:ce_fill_country = {
+			ce_fill_every_bloc_member = { EFFECT = ce_fill_strait_partners }
+		}
+	}
+}
+
+# The homelands of ours across a crossing from scope:ce_fill_from. Scope: the
+# member.
+ce_fill_strait_partners = {
+	every_scope_state = {
+		limit = { ce_fill_homeland_strait = yes }
+		ce_fill_mark = yes
+	}
+}
+
+# A state joins the capital in this pass: marked for us, and listed for the
+# next ring (ce_fill_next, ce_fill_ring). Scope: state.
+ce_fill_mark = {
+	set_variable = { name = ce_linked value = scope:ce_fill_country }
+	save_temporary_scope_as = ce_fill_marked
+	scope:ce_fill_country = {
+		add_to_variable_list = { name = ce_fill_next target = scope:ce_fill_marked }
+		set_variable = ce_fill_ring
+	}
+}
+
+# How close this state's people are to ours (CLOSENESS,
+# colonial_geography_triggers.txt): ce_fill_tier 0 distant, 1 related,
+# 2 close, from its least close culture over colonial_state_indigenous_min_share
+# of its people. Once a pass, for a state of ours the land rings left; step 3
+# clears it. Scope: state.
+ce_fill_set_tier = {
+	if = {
+		limit = {
+			any_scope_culture = {
+				NOT = { ce_culture_related_to_fill_country = yes }
+				prev = {
+					culture_percent_state = { target = prev value > colonial_state_indigenous_min_share }
+				}
+			}
+		}
+		set_variable = { name = ce_fill_tier value = 0 }
+	}
+	else_if = {
+		limit = {
+			any_scope_culture = {
+				NOT = { ce_culture_close_to_fill_country = yes }
+				prev = {
+					culture_percent_state = { target = prev value > colonial_state_indigenous_min_share }
+				}
+			}
+		}
+		set_variable = { name = ce_fill_tier value = 1 }
+	}
+	else = {
+		set_variable = { name = ce_fill_tier value = 2 }
 	}
 }
 

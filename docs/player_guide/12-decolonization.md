@@ -36,12 +36,21 @@ people and is held down. It is separated when it isn't joined to your capital
 over land through your own states. The states of your direct subjects count as
 your own here, and so, if you are a subject, do your overlord's and its other
 direct subjects'. A strait joins two states only when both are homelands of
-your primary cultures. Two kinds of state count as joined. An
-island with no land border counts when it lies in your capital's strategic
-region and shares a Sea Node with your joined land, so Italy keeps Corsica and
-the Balearics. A state also counts when a single state of another country lies
-between it and your joined land, so Arabia keeps Morocco when one Algerian
-state is in other hands. It has a distinct people when a culture
+your primary cultures. Two kinds of state can count as joined, and how far
+they reach depends on how close the state's people are to yours:
+
+| The state's people | An island counts | States of another country in the way |
+|---|---|---|
+| Share no heritage group and no language group with yours | If it lies in your capital's strategic region | None |
+| Share a heritage group or a language group | From any region | One |
+| Share a heritage or a language | From any region, also past another such island | Two |
+
+An island here is a state with no land border that shares a Sea Node with your
+joined land. A state takes the least close people that make up more than a
+tenth of it. So Italy keeps Corsica and the Balearics, and France keeps
+Corsica, whose people are of a Romance language like the French. Arabia keeps
+Morocco when one Algerian state is in other hands, since Berbers and Arabs
+share a heritage group, but France's Algeria stays apart. It has a distinct people when a culture
 that shares no heritage trait with any of your primary cultures is more than a
 tenth of it. It is held down when it is unincorporated, when that people's
 average acceptance there is below 60, or when its average standard of living is
@@ -398,11 +407,13 @@ full decolonization or call a Round Table, you get A Subject Asks Leave. Allow
 it, the default, and the subject goes ahead and chooses for itself. Forbid it,
 and its liberty desire rises by 10, easing over five years, its colonial
 stability falls 1 a month for five months, and it does not ask again for two
-years. It takes no release in its own colonial events either. When one of its
+years. A second refusal starts the five years again rather than adding another
+10. It takes no release in its own colonial events either. When one of its
 colonies declares independence, Our Subject's Colony Declares comes to you with
 the three choices of a declaration in your own colonies, made for the subject;
-an unanswered popup lets the colony go. A subject of an AI overlord, or one a
-person plays, decides for itself.
+an unanswered popup lets the colony go. If you choose to fight, the subject
+fights on until the war ends or stalls, and you hear how it ended. A subject
+of an AI overlord, or one a person plays, decides for itself.
 
 Once the UN charter carries Charter Reform II and the Decolonization Resolution
 is in force, the General Assembly can order a referendum in a direct subject
