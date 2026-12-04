@@ -2235,6 +2235,22 @@ irr_cultural_ties_notice = {
 	color = good
 }
 
+# Irredentism: a subject's overlord answered a demand for the subject's state
+# (irredentism.14). The subject and the demander each hear which answer it gave.
+irr_overlord_allowed_cession_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
+irr_overlord_forbade_cession_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
 nationalization_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"

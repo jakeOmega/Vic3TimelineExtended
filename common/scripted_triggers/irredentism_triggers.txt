@@ -115,6 +115,31 @@ is_irredentist_candidate_for = {
 	}
 }
 
+# Target scope (THIS = the country a state is demanded from); reads
+# scope:irr_unifier (the demander). True when the target is another country's
+# subject, at any depth: its direct overlord, not the target, then answers the
+# demand (irredentism.14), allowing the cession or forbidding it. A demand on
+# the demander's own subject stays with the subject (irredentism.2).
+# Before 2026-12-04 the subject answered alone, and an AI subject facing a far
+# stronger demander nearly always ceded: the owner's dominion Oregon lost its
+# last states to the North American Union with no word to its overlord.
+irr_demand_goes_to_overlord = {
+	is_subject = yes
+	NOT = { is_subject_of = scope:irr_unifier }
+}
+
+# Country scope (ROOT = the overlord answering irredentism.14); reads
+# scope:irr_unifier, scope:target_country and scope:irr_demanded_state. The
+# demand on the subject still stands when the overlord answers, which can be up
+# to three months after the event arrived (an event's duration is in months):
+# the demander exists, the subject is still ROOT's, and the state still the
+# subject's. Both of .14's options act only while it holds and lapse otherwise.
+irr_subject_demand_stands = {
+	exists = scope:irr_unifier
+	scope:target_country ?= { is_direct_subject_of = ROOT }
+	scope:irr_demanded_state ?= { owner = scope:target_country }
+}
+
 # Country scope (ROOT only). Binary on/off gate: is the system active for
 # this country? Active iff ANY ideology driver is present (warlike or
 # peaceful flavor). Tilt (in irredentism_values.txt) determines AI bias
