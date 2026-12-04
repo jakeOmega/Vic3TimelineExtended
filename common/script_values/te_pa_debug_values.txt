@@ -340,3 +340,10 @@ te_pa_sc_own_occ_value = {
 		scope:te_pa_hq = { add = occupancy }
 	}
 }
+
+# hold_in_market (issue #2289), company scope: the most the count in the market may read, the worldwide count and a
+# hundredth for the rounding of the split (te_pa_hold_type: own x investors' in-market / investors' worldwide); and the
+# line under the worldwide count past which the count in the market saw levels outside the market (half a level).
+te_pa_sc_im_in_cap = { value = te_pa_v_own_levels add = 0.01 }
+te_pa_sc_im_out_line = { value = te_pa_v_own_levels subtract = 0.5 }
+te_pa_sc_im_inv_value = { value = 0 if = { limit = { has_variable = te_pa_inv_levels } value = var:te_pa_inv_levels } }

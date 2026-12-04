@@ -514,15 +514,18 @@ te_pa_read_power = {
 	te_pa_hq_locate = yes
 	# pa7: its owners' group, read where its headquarters is found (the split of its money, te_pa_cm_pick).
 	te_pa_own_read = yes
-	# P1 of the 2026-12-03 play-test notes, Hold by type, shared out: with a headquarters, its owned levels and its
-	# market's are read a building type at a time (te_pa_gen_hold_read, te_pa_hold_type below), and the levels it holds
-	# (te_pa_held_levels) are each type's count held to the market's levels of it and shared out among the country's
-	# firms that run it. Without one, the ladder over the market's levels, held to them, as before; its last counts are
-	# dropped, so the next quarter's sums leave it out.
+	# P1 of the 2026-12-03 play-test notes, Hold by type, shared out, and issue #2289, the count in the market: with a
+	# headquarters, its owned levels, its count of them in its market and its market's levels are read a building type
+	# at a time (te_pa_gen_hold_read, te_pa_hold_type below), and the levels it holds (te_pa_held_levels) are each type's
+	# count in the market held to the market's levels of it and shared out among the country's firms that run it.
+	# Without one, the ladder over the market's levels, held to them, as before; its last counts are taken out of its
+	# country's sums and dropped (te_pa_gen_hold_take, te_pa_gen_hold_drop).
 	if = {
 		limit = { exists = scope:te_pa_hq }
 		te_pa_gen_hold_read = yes
 		set_variable = { name = te_pa_own_levels value = var:te_pa_hr_own }
+		set_variable = { name = te_pa_in_levels value = var:te_pa_hr_in }
+		set_variable = { name = te_pa_inv_levels value = var:te_pa_hr_inv }
 		set_variable = { name = te_pa_mkt_levels value = var:te_pa_hr_mkt }
 		set_variable = { name = te_pa_held_levels value = var:te_pa_hr_held }
 		te_pa_hold_read_drop = yes
@@ -531,10 +534,15 @@ te_pa_read_power = {
 		set_variable = { name = te_pa_own_levels value = te_pa_v_levels }
 		set_variable = { name = te_pa_mkt_levels value = te_pa_gen_mkt_levels }
 		set_variable = { name = te_pa_held_levels value = { value = var:te_pa_own_levels max = var:te_pa_mkt_levels } }
+		set_variable = { name = te_pa_in_levels value = var:te_pa_held_levels }
+		te_pa_gen_hold_take = yes
 		te_pa_gen_hold_drop = yes
+		te_pa_drop = { VAR = te_pa_inv_levels }
 		te_pa_drop = { VAR = te_pa_hold_capped }
 		te_pa_drop = { VAR = te_pa_hold_shared }
 		te_pa_drop = { VAR = te_pa_hold_sum_low }
+		te_pa_drop = { VAR = te_pa_hold_inv_short }
+		te_pa_drop = { VAR = te_pa_hold_share_flat }
 	}
 	set_variable = { name = te_pa_imp_share value = te_pa_gen_imp_share }
 	set_variable = { name = te_pa_hold value = te_pa_hold_value }
@@ -568,28 +576,48 @@ te_pa_read_power = {
 	set_variable = { name = te_pa_reach value = te_pa_reach_value }
 	set_variable = { name = te_pa_power value = te_pa_power_value }
 	te_pa_debug_power = yes
+	te_pa_debug_in_market = yes
 }
 
 # Company scope, the turn: one of its building types in te_pa_gen_hold_read (generated, scope:te_pa_hold_firm the firm),
 # which has read var:te_pa_ho, the levels of the type its headquarters owns (num_building_assets_of_type: at home and
-# abroad, scripting_best_practices.md, "num_building_assets_of_type Counts a Company's Levels Worldwide"), and
-# var:te_pa_hm, the levels of the type in every country of its home market. P1 of the 2026-12-03 play-test notes, Hold
-# by type, shared out (the owner's rule for cartels of 2026-12-02, "strictly less than... the effect of a single firm
-# formed from them combined", applied to Hold):
-#   its count h = min(own, market): levels abroad never count past the market's levels of the type;
-#   the country's sum S ($SUM$, its owner's) takes h in place of the firm's last count ($HELD$, kept on the firm), and
-#   te_pa_quarter rebuilds it from every firm's last count (te_pa_hold_sums_rebuild), so a firm gone leaves it;
-#   where S passes the market's levels m, its count is h x m / S, so the country's firms that run the type never hold
-#   more of it between them than the market holds (each at its own turn, against the others' last counts).
-# Adds own, h (shared out) and m to te_pa_hr_own, te_pa_hr_held and te_pa_hr_mkt (the turn keeps them as
-# te_pa_own_levels, te_pa_held_levels and te_pa_mkt_levels; te_pa_hold_seed drops them), and counts the type in
-# te_pa_hold_capped where own passed m and in te_pa_hold_shared where S did (the power_parts self-check reads both, and
-# te_pa_hold_sum_low where S, read back from its owner, came out below h: the sum is held to at least h, so only a
-# read of owner.var that fails can do it).
+# abroad, scripting_best_practices.md, "num_building_assets_of_type Counts a Company's Levels Worldwide"), var:te_pa_hm,
+# the levels of the type in every country of its home market, and, where it owns any, var:te_pa_hi and var:te_pa_hw,
+# the levels of the type its country's investors own in the market and anywhere ("levels_owned_by_country"). P1 of the
+# 2026-12-03 play-test notes, Hold by type, shared out (the owner's rule for cartels of 2026-12-02, "strictly less
+# than... the effect of a single firm formed from them combined", applied to Hold), and issue #2289, the count in the
+# market (the owner, 2026-12-04: "this would be good"):
+#   its count in the market, own x hi / hw: no read gives a company's levels in one country (a building has no link to
+#   its owner company), so its levels are split in and out of the market as its country's investors' are; on the
+#   owner's 2020 save that came within 0.01 of the true in-market count's Hold for 96% of 164 firms (te_pa_hin; with
+#   hw 0, the owned count, as the first build of P1 read it);
+#   its count h = min(that, market): no type counts past the market's levels of it;
+#   the country's sum S ($SUM$, its owner's) takes h in place of the firm's last count ($HELD$, kept on the firm), never
+#   below h; te_pa_quarter rebuilds it from every firm's last count (te_pa_hold_sums_rebuild), and a firm cleared or
+#   found with no headquarters takes its count out (te_pa_gen_hold_take);
+#   where S passes the market's levels m, its count is h x m / S, so the country's firms that run the type hold no more
+#   of it between them than the market holds (each at its own turn, against the others' last counts: a little over,
+#   until each firm's next turn, where a market has grown or a count has changed since).
+# Adds own, the count in the market, h (shared out), m and hw to te_pa_hr_own, _in, _held, _mkt and _inv (the turn keeps
+# them as te_pa_own_levels, te_pa_in_levels, te_pa_held_levels, te_pa_mkt_levels and te_pa_inv_levels; te_pa_hold_seed
+# drops them), and counts for the power_parts and hold_in_market self-checks: te_pa_hold_capped (the count in the
+# market passed m), te_pa_hold_shared (S passed m), te_pa_hold_sum_low (S, read back from its owner, came out below
+# h: te_pa_hsum starts at -1, so a read of owner.var that fails shows), te_pa_hold_share_flat (a type shared out whose
+# count did not fall, with S a hundredth and a level over m) and te_pa_hold_inv_short (its country's investors read
+# fewer levels of the type than its headquarters owns: levels_owned_by_country does not count them as its country's).
 te_pa_hold_type = {
-	set_variable = { name = te_pa_hh value = var:te_pa_ho }
+	set_variable = { name = te_pa_hin value = var:te_pa_ho }
 	if = {
-		limit = { var:te_pa_ho > var:te_pa_hm }
+		limit = { var:te_pa_hw > 0 }
+		set_variable = { name = te_pa_hin value = { value = var:te_pa_hi divide = var:te_pa_hw multiply = var:te_pa_ho max = var:te_pa_ho } }
+	}
+	if = {
+		limit = { var:te_pa_hw < te_pa_hold_inv_line }
+		change_variable = { name = te_pa_hold_inv_short add = 1 }
+	}
+	set_variable = { name = te_pa_hh value = var:te_pa_hin }
+	if = {
+		limit = { var:te_pa_hin > var:te_pa_hm }
 		set_variable = { name = te_pa_hh value = var:te_pa_hm }
 		change_variable = { name = te_pa_hold_capped add = 1 }
 	}
@@ -610,6 +638,7 @@ te_pa_hold_type = {
 		}
 	}
 	set_variable = { name = $HELD$ value = var:te_pa_hh }
+	set_variable = { name = te_pa_hsum value = -1 }
 	set_variable = { name = te_pa_hsum value = owner.var:$SUM$ }
 	if = {
 		limit = { var:te_pa_hsum < var:te_pa_hh }
@@ -617,26 +646,42 @@ te_pa_hold_type = {
 	}
 	if = {
 		limit = { var:te_pa_hsum > var:te_pa_hm }
-		change_variable = { name = te_pa_hh multiply = { value = var:te_pa_hm divide = { value = var:te_pa_hsum min = 1 } } }
+		set_variable = { name = te_pa_hshare value = { value = var:te_pa_hm divide = { value = var:te_pa_hsum min = 1 } multiply = var:te_pa_hh } }
+		if = {
+			limit = {
+				var:te_pa_hh >= 1
+				var:te_pa_hsum > te_pa_hold_share_line
+				var:te_pa_hshare >= var:te_pa_hh
+			}
+			change_variable = { name = te_pa_hold_share_flat add = 1 }
+		}
+		set_variable = { name = te_pa_hh value = var:te_pa_hshare }
+		remove_variable = te_pa_hshare
 		change_variable = { name = te_pa_hold_shared add = 1 }
 	}
 	change_variable = { name = te_pa_hr_own add = var:te_pa_ho }
+	change_variable = { name = te_pa_hr_in add = var:te_pa_hin }
 	change_variable = { name = te_pa_hr_held add = var:te_pa_hh }
 	change_variable = { name = te_pa_hr_mkt add = var:te_pa_hm }
+	change_variable = { name = te_pa_hr_inv add = var:te_pa_hw }
 }
 
-# Company scope: the three sums te_pa_gen_hold_read leaves for its caller, dropped once read.
+# Company scope: the sums te_pa_gen_hold_read leaves for its caller, dropped once read.
 te_pa_hold_read_drop = {
 	te_pa_drop = { VAR = te_pa_hr_own }
+	te_pa_drop = { VAR = te_pa_hr_in }
 	te_pa_drop = { VAR = te_pa_hr_held }
 	te_pa_drop = { VAR = te_pa_hr_mkt }
+	te_pa_drop = { VAR = te_pa_hr_inv }
 }
 
 # Country scope, scope:te_pa_home saved (te_pa_monthly, before the turns): the first pulse of a country with the rule on
 # and Hold by type (te_pa_hs_seeded unset). Each firm's counts by building type are read once (its headquarters found as
 # the turn finds it, te_pa_gen_hold_read), so the country's sums hold every firm's before the first turn shares the
 # market's levels out by them; without it, the first firm to take its turn would read only its own count, and keep that
-# reading for a year. Nothing a turn writes changes here: the firm's own, held and market levels wait for its turn.
+# reading for a year. The firm's own, held and market levels on its record wait for its turn: the seed drops the
+# reading's sums, keeping only each type's count (te_pa_hh_<building type>) and the self-checks' tallies, which its turn
+# sets again. A firm with no headquarters found adds nothing.
 te_pa_hold_seed = {
 	every_company = {
 		limit = { has_variable = te_pa_init }
@@ -652,15 +697,12 @@ te_pa_hold_seed = {
 }
 
 # Country scope, first in te_pa_quarter: the sums of its firms' counts by building type (te_pa_hs_<t>, te_pa_hold_type)
-# rebuilt from each firm's count at its last turn (te_pa_hh_<t>): every type a firm runs set to 0, then each firm's
-# counts added. A firm gone (disbanded, removed, passed to another country) or with no headquarters at its last turn
-# (te_pa_gen_hold_drop) is out of the sums from this quarter on; a type no firm runs keeps its old sum, which no turn
-# reads until a firm runs it again, and the zeroing then comes first. Two walks of the country's firms, no building read.
+# rebuilt from each firm's count at its last turn (te_pa_hh_<t>): every type's sum dropped (te_pa_gen_hold_clear, so a
+# type whose last firm has gone keeps none), then each firm's counts added. A firm gone (disbanded, removed, passed to
+# another country) or with no headquarters at its last turn (te_pa_gen_hold_drop) is out of the sums from this quarter
+# on. One walk of the country's firms, no building read; the clear checks each building type the firms' types run.
 te_pa_hold_sums_rebuild = {
-	every_company = {
-		limit = { has_variable = te_pa_init }
-		te_pa_gen_hold_zero = yes
-	}
+	te_pa_gen_hold_clear = yes
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		te_pa_gen_hold_add = yes
@@ -1402,12 +1444,25 @@ te_pa_row_sync = {
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_export_adv TO = te_pa_r_export_adv }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_own_levels TO = te_pa_r_own_levels }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_mkt_levels TO = te_pa_r_mkt_levels }
-			# P1 of the 2026-12-03 play-test notes: the levels Hold counts, its owned levels until its first turn on that
-			# build (te_pa_v_held_levels' fallback).
+			# P1 of the 2026-12-03 play-test notes and issue #2289: the levels Hold counts and its count in the market;
+			# until its first turn on that build, its owned levels held to the market's (te_pa_v_held_levels' fallback),
+			# and its owned levels.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_own_levels TO = te_pa_r_held_levels }
+			if = {
+				limit = {
+					scope:te_pa_sync_firm = { has_variable = te_pa_mkt_levels }
+					var:te_pa_r_held_levels > scope:te_pa_sync_firm.var:te_pa_mkt_levels
+				}
+				set_variable = { name = te_pa_r_held_levels value = scope:te_pa_sync_firm.var:te_pa_mkt_levels }
+			}
 			if = {
 				limit = { scope:te_pa_sync_firm = { has_variable = te_pa_held_levels } }
 				set_variable = { name = te_pa_r_held_levels value = scope:te_pa_sync_firm.var:te_pa_held_levels }
+			}
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_own_levels TO = te_pa_r_in_levels }
+			if = {
+				limit = { scope:te_pa_sync_firm = { has_variable = te_pa_in_levels } }
+				set_variable = { name = te_pa_r_in_levels value = scope:te_pa_sync_firm.var:te_pa_in_levels }
 			}
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_imp_share TO = te_pa_r_imp_share }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reach_local TO = te_pa_r_reach_local }
@@ -2453,6 +2508,9 @@ te_pa_clear_firm = {
 	te_pa_rights_clear = yes
 	# Issue #2160: the pressure on its holdings, and its name on the holdings it pressed (te_pa_rivals_effects.txt).
 	te_pa_rv_clear = yes
+	# P1 of the 2026-12-03 play-test notes: its counts by building type leave its country's sums (te_pa_hold_type).
+	te_pa_gen_hold_take = yes
+	te_pa_gen_hold_drop = yes
 	# Second pass § 6.1: its Funds are its own money, kept back from the investment pool; when it is wound up they go
 	# back to the pool (its owners), a relief line's last settlement among them, so none is lost with the firm.
 	save_scope_as = te_pa_wound_firm

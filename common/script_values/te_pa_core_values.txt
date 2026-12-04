@@ -358,8 +358,19 @@ te_pa_v_reach_adv = { value = 0 if = { limit = { has_variable = te_pa_reach_adv 
 te_pa_v_own_levels = { value = 0 if = { limit = { has_variable = te_pa_own_levels } value = var:te_pa_own_levels } }
 te_pa_v_mkt_levels = { value = 0 if = { limit = { has_variable = te_pa_mkt_levels } value = var:te_pa_mkt_levels } }
 # The levels Hold counts (P1 of the 2026-12-03 play-test notes); a firm before its first turn on that build reads its
-# owned levels, as Hold read them then.
-te_pa_v_held_levels = { value = te_pa_v_own_levels if = { limit = { has_variable = te_pa_held_levels } value = var:te_pa_held_levels } }
+# owned levels held to its market's, as Hold's ratio, held to 1, read them then.
+te_pa_v_held_levels = {
+	value = te_pa_v_own_levels
+	if = { limit = { has_variable = te_pa_mkt_levels } max = var:te_pa_mkt_levels }
+	if = { limit = { has_variable = te_pa_held_levels } value = var:te_pa_held_levels }
+}
+# Company scope, te_pa_hold_type: a building type's levels its country's investors own (var:te_pa_hw) below this are
+# fewer than its headquarters owns of the type (var:te_pa_ho), half a level allowed for rounding: the hold_in_market
+# self-check's inv_short.
+te_pa_hold_inv_line = { value = var:te_pa_ho subtract = 0.5 }
+# Company scope, te_pa_hold_type: a country's sum on a type (var:te_pa_hsum) past this is far enough over the market's
+# levels (var:te_pa_hm) that a count shared out must fall: power_parts' share_flat.
+te_pa_hold_share_line = { value = var:te_pa_hm multiply = 1.01 add = 1 }
 te_pa_v_imp_share = { value = 0 if = { limit = { has_variable = te_pa_imp_share } value = var:te_pa_imp_share } }
 te_pa_v_reach_local = { value = 0 if = { limit = { has_variable = te_pa_reach_local } value = var:te_pa_reach_local } }
 

@@ -209,22 +209,33 @@ class HeadquartersTest(unittest.TestCase):
                 self.assertEqual(sorted(named), sorted(merged))
 
     def test_every_type_counts_its_market_levels_by_the_same_types(self):
-        """P1 of the 2026-12-03 play-test notes: a building type at a time, its owned levels and its market's are read and
-        handed to te_pa_hold_type with that type's own pair of variables, and the quarter's zeroing and adding and the
-        no-headquarters drop name the same types; the fallback te_pa_gen_mkt_levels too."""
+        """P1 of the 2026-12-03 play-test notes and issue #2289: a building type at a time, its owned levels, its market's,
+        and (where it owns any) its country's investors' levels of the type in the market and anywhere are read and handed
+        to te_pa_hold_type with that type's own pair of variables, and the quarter's adding and the take and drop name the
+        same types, the clear every type; the fallback te_pa_gen_mkt_levels too."""
         hold_read = block(self.effects, "te_pa_gen_hold_read")
         self.assertIn("limit = { exists = scope:te_pa_home scope:te_pa_home = { exists = market } }",
                       hold_read.split("is_company_type")[0])
-        zero = block(self.effects, "te_pa_gen_hold_zero")
+        clear = block(self.effects, "te_pa_gen_hold_clear")
         add = block(self.effects, "te_pa_gen_hold_add")
+        take = block(self.effects, "te_pa_gen_hold_take")
         drop = block(self.effects, "te_pa_gen_hold_drop")
         mkt = block(self.values, "te_pa_gen_mkt_levels")
+        in_market = r"exists = market market = scope:te_pa_home\.market"
+        owned = r'every_scope_state = \{ b:(\w+) \?= \{ add = "levels_owned_by_country\(scope:te_pa_home\)" \} \}'
         step = re.compile(
-            r'set_variable = \{ name = te_pa_hm value = \{ value = 0 every_country = \{ limit = \{ exists = market market = '
-            r'scope:te_pa_home\.market \} add = "country_has_building_type_levels\(bt:(\w+)\)" \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hm value = \{ value = 0 every_country = \{ limit = \{ ' + in_market +
+            r' \} add = "country_has_building_type_levels\(bt:(\w+)\)" \} \} \}\n\t+'
             r'set_variable = \{ name = te_pa_ho value = \{ value = 0 scope:te_pa_hq = \{ add = '
             r'"num_building_assets_of_type\((\w+)\)" \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hi value = 0 \}\n\t+set_variable = \{ name = te_pa_hw value = 0 \}\n\t+'
+            r'if = \{\n\t+limit = \{ var:te_pa_ho > 0 \}\n\t+'
+            r'set_variable = \{ name = te_pa_hi value = \{ value = 0 every_country = \{ limit = \{ ' + in_market + r' \} ' +
+            owned + r' \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hw value = \{ value = var:te_pa_hi every_country = \{ limit = \{ NOT = \{ AND = '
+            r'\{ ' + in_market + r' \} \} \} ' + owned + r' \} \} \}\n\t+\}\n\t+'
             r'te_pa_hold_type = \{ HELD = te_pa_hh_(\w+) SUM = te_pa_hs_(\w+) \}')
+        cleared = set(re.findall(r"te_pa_drop = \{ VAR = te_pa_hs_(\w+) \}", clear))
         for company, s in self.sectors.items():
             with self.subTest(company=company):
                 branch = type_branch(hold_read, company)
@@ -233,10 +244,11 @@ class HeadquartersTest(unittest.TestCase):
                 for m in steps:
                     self.assertEqual(len(set(m)), 1, f"one type's reads and variables: {m}")
                 self.assertEqual(branch.count("te_pa_hold_type = {"), len(s.buildings))
-                self.assertEqual(re.findall(r"name = te_pa_hs_(\w+) value = 0", type_branch(zero, company)),
-                                 list(s.buildings))
+                self.assertLessEqual(set(s.buildings), cleared)
                 self.assertEqual(re.findall(r"add = scope:te_pa_hold_firm\.var:te_pa_hh_(\w+) ", type_branch(add, company)),
                                  list(s.buildings))
+                self.assertEqual(re.findall(r"subtract = scope:te_pa_hold_firm\.var:te_pa_hh_(\w+) ",
+                                            type_branch(take, company)), list(s.buildings))
                 self.assertEqual(re.findall(r"te_pa_drop = \{ VAR = te_pa_hh_(\w+) \}", type_branch(drop, company)),
                                  list(s.buildings))
                 branch = type_branch(mkt, company)
@@ -244,6 +256,13 @@ class HeadquartersTest(unittest.TestCase):
                 self.assertIn("market = scope:te_pa_home.market", branch)
                 self.assertEqual(sorted(re.findall(r"country_has_building_type_levels\(bt:(\w+)\)", branch)),
                                  sorted(s.buildings))
+        # the take never leaves a sum below 0, and it reads the firm's counts through the scope it saves
+        self.assertIn("save_scope_as = te_pa_hold_firm", take.split("is_company_type")[0])
+        for line in re.findall(r"\t\tif = \{ limit = \{ has_variable = te_pa_hh_\w+ \}.*", take):
+            total = re.search(r"subtract = scope:te_pa_hold_firm\.var:te_pa_hh_(\w+) ", line).group(1)
+            self.assertIn(f"owner ?= {{ if = {{ limit = {{ has_variable = te_pa_hs_{total} }}", line)
+            self.assertIn(f"if = {{ limit = {{ var:te_pa_hs_{total} < 0 }} set_variable = {{ name = te_pa_hs_{total} value = 0 }}",
+                          line)
 
     def test_the_seat_stays_with_the_works_and_records_the_headquarters(self):
         """§ 6.4 as changed while building: the seat is the first version's pick (the home state with most levels of
@@ -458,7 +477,8 @@ class PowerTest(unittest.TestCase):
         found = inner(self.read_power, m.start())
         self.assertIn("te_pa_gen_hold_read = yes", found)
         for var, tmp in (("te_pa_own_levels", "te_pa_hr_own"), ("te_pa_mkt_levels", "te_pa_hr_mkt"),
-                         ("te_pa_held_levels", "te_pa_hr_held")):
+                         ("te_pa_held_levels", "te_pa_hr_held"), ("te_pa_in_levels", "te_pa_hr_in"),
+                         ("te_pa_inv_levels", "te_pa_hr_inv")):
             self.assertIn(f"set_variable = {{ name = {var} value = var:{tmp} }}", found)
         self.assertIn("te_pa_hold_read_drop = yes", found)
         rest = self.read_power[m.start() + len(found):]
@@ -468,7 +488,11 @@ class PowerTest(unittest.TestCase):
         # the ladder held to the market's levels, as the ratio's max held it before; its last counts dropped
         self.assertIn("set_variable = { name = te_pa_held_levels value = { value = var:te_pa_own_levels "
                       "max = var:te_pa_mkt_levels } }", fallback)
-        self.assertIn("te_pa_gen_hold_drop = yes", fallback)
+        # its last counts taken out of its country's sums, then dropped (the review of #2337: a sum out of step)
+        self.assertLess(fallback.index("te_pa_gen_hold_take = yes"), fallback.index("te_pa_gen_hold_drop = yes"))
+        clear_firm = block(read(CORE_EFFECTS), "te_pa_clear_firm")
+        self.assertLess(clear_firm.index("te_pa_gen_hold_take = yes"), clear_firm.index("te_pa_gen_hold_drop = yes"))
+        self.assertLess(clear_firm.index("te_pa_gen_hold_take = yes"), clear_firm.index("remove_variable = te_pa_init"))
         seat = block(read(CORE_EFFECTS), "te_pa_read_seat")
         found = seat.index("limit = { exists = scope:te_pa_hq_state_now }")
         no_hq = seat[found:]
@@ -560,41 +584,58 @@ class PowerTest(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# P1 of the 2026-12-03 play-test notes, Hold by type, shared out: a model of te_pa_hold_type, te_pa_hold_sums_rebuild and
-# te_pa_hold_seed, the script pinned to it below.
+# P1 of the 2026-12-03 play-test notes, Hold by type, shared out, and issue #2289, the count in the market: a model of
+# te_pa_hold_type, te_pa_hold_sums_rebuild, te_pa_hold_seed and te_pa_gen_hold_take, the script pinned to it below.
 # ---------------------------------------------------------------------------------------------------------------------
 class HoldFirm:
-    """A firm: its owned levels by building type (worldwide, as num_building_assets_of_type reads them) and the counts it
-    kept at its last turn (te_pa_hh_<t>)."""
+    """A firm: by building type, its owned levels (worldwide, as num_building_assets_of_type reads them) and its
+    country's investors' levels of the type in its market and anywhere (levels_owned_by_country); and the counts it kept
+    at its last turn (te_pa_hh_<t>). With no investors' figures given, they are its own levels, all in the market."""
 
-    def __init__(self, own: dict):
+    def __init__(self, own: dict, inv_in: dict = None, inv_world: dict = None):
         self.own, self.held = dict(own), {}
+        self.inv_in = dict(inv_in) if inv_in is not None else dict(own)
+        self.inv_world = dict(inv_world) if inv_world is not None else dict(self.inv_in)
 
 
-def hold_turn(firm: HoldFirm, sums: dict, market: dict, store=True) -> dict:
-    """te_pa_gen_hold_read with te_pa_hold_type, a type at a time: h = min(own, market); the country's sum takes h in
-    place of the firm's last count, never below h; the count is shared out, h x m / S, where the sum passes the market.
-    Returns the three sums (te_pa_hr_own, te_pa_hr_held, te_pa_hr_mkt) and the per-type shared counts."""
-    out = {"own": 0.0, "held": 0.0, "mkt": 0.0, "by_type": {}}
+def in_market(o: float, inv_in: float, inv_world: float) -> float:
+    """te_pa_hold_type's te_pa_hin: the owned levels split in and out of the market as the country's investors' are."""
+    return min(inv_in / inv_world * o, o) if inv_world > 0 else o
+
+
+def hold_turn(firm: HoldFirm, sums: dict, market: dict) -> dict:
+    """te_pa_gen_hold_read with te_pa_hold_type, a type at a time: the count in the market; h = min(that, market); the
+    country's sum takes h in place of the firm's last count, never below h; the count is shared out, h x m / S, where
+    the sum passes the market. Returns the sums (te_pa_hr_own, _in, _held, _mkt) and the per-type shared counts."""
+    out = {"own": 0.0, "in": 0.0, "held": 0.0, "mkt": 0.0, "by_type": {}}
     for t, o in firm.own.items():
         m = market[t]
-        h = min(o, m)
+        hin = in_market(o, firm.inv_in.get(t, 0), firm.inv_world.get(t, 0)) if o > 0 else o
+        h = min(hin, m)
         s = max(sums.get(t, 0) + h - firm.held.get(t, 0), h)
         sums[t] = s
         firm.held[t] = h
-        x = h * m / max(s, 1) if s > m else h
+        x = m / max(s, 1) * h if s > m else h
         out["own"] += o
+        out["in"] += hin
         out["held"] += x
         out["mkt"] += m
         out["by_type"][t] = x
     return out
 
 
+def hold_take(firm: HoldFirm, sums: dict) -> None:
+    """te_pa_gen_hold_take then te_pa_gen_hold_drop: its last counts out of its country's sums, at least 0, then
+    dropped."""
+    for t, h in firm.held.items():
+        if t in sums:
+            sums[t] = max(0.0, sums[t] - h)
+    firm.held = {}
+
+
 def hold_rebuild(firms, sums: dict) -> None:
-    """te_pa_hold_sums_rebuild: every type a firm runs set to 0, then each firm's last counts added."""
-    for f in firms:
-        for t in f.own:
-            sums[t] = 0
+    """te_pa_hold_sums_rebuild: every type's sum dropped (te_pa_gen_hold_clear), then each firm's last counts added."""
+    sums.clear()
     for f in firms:
         for t, h in f.held.items():
             sums[t] = sums.get(t, 0) + h
@@ -619,21 +660,26 @@ def old_hold_value(firm: HoldFirm, market: dict, imp_share: float = 0.0) -> floa
 
 class HoldByTypeTest(unittest.TestCase):
     """P1 of the 2026-12-03 play-test notes ("All 15 of my companies in 2020 want Dominance due to Market Power, even
-    when they share their sector with another company"): Hold counts, type by type, the levels a firm owns held to its
-    market's levels of the type, and where the country's firms that run a type own more of it between them than the
-    market holds, each one's count is scaled by the market's levels over their sum."""
+    when they share their sector with another company") and issue #2289: Hold counts, type by type, the levels a firm
+    owns in its market (its owned levels split in and out of the market as its country's investors' levels of the type
+    are), held to its market's levels of the type, and where the country's firms that run a type own more of it between
+    them than the market holds, each one's count is scaled by the market's levels over their sum."""
 
     def test_the_worked_example(self):
         """The PR's example. Market: 100 levels of type t, 50 of type u. Firm A runs t and u and owns 80 of t and 70 of
-        u (20 of the u abroad, outside the market); firm B runs t and owns 50 of it. A holds 80 x 100 / 130 = 61.5 of t
-        and 50 of u, Hold 111.5 / 150 = 0.74 (1.0 before: 150 / 150); B holds 50 x 100 / 130 = 38.5 of t, Hold 0.38
-        (0.5 before). Between them they hold the market's 100 of t, as one firm owning both would."""
+        u; firm B runs t and owns 50 of it. The country's investors own 70 of u, 60 in the market and 10 outside it
+        (A's ten levels abroad outside the market). A's count of u in the market is 70 x 60 / 70 = 60, held to the
+        market's 50; t: S = 130, so A holds 80 x 100 / 130 = 61.5 and B 38.5. A's Hold is (61.5 + 50) / 150 = 0.74 (1.0
+        before: 150 / 150); B's 0.38 (0.5 before). Between them they hold the market's 100 of t, as one firm owning both
+        would."""
         market = {"t": 100, "u": 50}
-        a, b = HoldFirm({"t": 80, "u": 70}), HoldFirm({"t": 50})
+        a = HoldFirm({"t": 80, "u": 70}, inv_in={"t": 130, "u": 60}, inv_world={"t": 130, "u": 70})
+        b = HoldFirm({"t": 50}, inv_in={"t": 130}, inv_world={"t": 130})
         sums = {}
         hold_seed([a, b], sums, market)
         self.assertEqual(sums, {"t": 130, "u": 50})
         ra, rb = hold_turn(a, sums, market), hold_turn(b, sums, market)
+        self.assertAlmostEqual(ra["in"], 80 + 60)
         self.assertAlmostEqual(ra["by_type"]["t"], 80 * 100 / 130)
         self.assertAlmostEqual(ra["by_type"]["u"], 50)
         self.assertAlmostEqual(hold_value(ra), (80 * 100 / 130 + 50) / 150)
@@ -643,8 +689,30 @@ class HoldByTypeTest(unittest.TestCase):
         self.assertEqual(old_hold_value(a, market), 1.0)
         self.assertEqual(old_hold_value(b, market), 0.5)
 
+    def test_levels_outside_the_market_no_longer_count(self):
+        """Issue #2289, Basic Fabrics' cotton in the owner's 2020 save (the ownership records decoded): 1,844 plantations
+        worldwide, 263 in a market of 765. Byzantium's investors own 277 in the market and 1,858 anywhere, so the count
+        in the market is 1,844 x 277 / 1,858 = 275, not the 765 the cap alone read."""
+        market = {"cotton": 765}
+        f = HoldFirm({"cotton": 1844}, inv_in={"cotton": 277}, inv_world={"cotton": 1858})
+        r = hold_turn(f, {}, market)
+        self.assertAlmostEqual(r["in"], 1844 * 277 / 1858)
+        self.assertLess(abs(r["held"] - 263), 15)
+        self.assertEqual(old_hold_value(f, market), 1.0)
+        self.assertAlmostEqual(hold_value(r), 1844 * 277 / 1858 / 765)
+
+    def test_the_count_in_the_market_never_passes_the_owned_count(self):
+        for o, i, w in ((100, 0, 100), (100, 50, 100), (100, 100, 100), (100, 120, 110), (0, 10, 20), (40, 5, 0)):
+            with self.subTest(own=o, inv_in=i, inv_world=w):
+                got = in_market(o, i, w)
+                self.assertLessEqual(got, o)
+                self.assertGreaterEqual(got, 0)
+        # no investors' figure (a read that fails): the owned count, as the first build of P1 read it
+        self.assertEqual(in_market(40, 5, 0), 40)
+
     def test_levels_abroad_never_count_past_the_markets_levels_of_their_type(self):
-        """One firm alone: its count of a type above the market's (levels abroad) no longer fills its other types."""
+        """One firm alone, its levels all in the market by its country's investors' reading: its count of a type above
+        the market's no longer fills its other types."""
         market = {"t": 100, "u": 100}
         f = HoldFirm({"t": 150, "u": 0})
         r = hold_turn(f, {}, market)
@@ -677,7 +745,7 @@ class HoldByTypeTest(unittest.TestCase):
                             got[name] = hold_turn(firm, sums, market)["by_type"]["t"]
                         together = got["a"] + got["b"]
                         self.assertLessEqual(together, m + 1e-9)
-                        self.assertAlmostEqual(together, min(oa + ob, m), places=6)
+                        self.assertAlmostEqual(together, min(min(oa, m) + min(ob, m), m), places=6)
                         self.assertLessEqual(got["a"], min(oa, m) + 1e-9)
                         self.assertLessEqual(got["b"], min(ob, m) + 1e-9)
 
@@ -691,6 +759,36 @@ class HoldByTypeTest(unittest.TestCase):
         self.assertEqual(sums["t"], 120)
         self.assertAlmostEqual(hold_turn(a, sums, market)["by_type"]["t"], 50)
 
+    def test_a_firm_cleared_between_turns_leaves_the_sum_at_once(self):
+        """The review of #2337: a firm disbanded between two turns took its count with it only at the next quarter, so
+        a peer's turn in that window was shared against it and kept the reading a year. te_pa_clear_firm now takes it
+        out (te_pa_gen_hold_take), as the turn does for a firm found with no headquarters."""
+        market = {"t": 100}
+        a, b, c = HoldFirm({"t": 60}), HoldFirm({"t": 60}), HoldFirm({"t": 60})
+        sums = {}
+        hold_seed([a, b, c], sums, market)
+        hold_take(c, sums)
+        self.assertEqual(sums["t"], 120)
+        self.assertAlmostEqual(hold_turn(a, sums, market)["by_type"]["t"], 50)
+        # the take never leaves a sum below 0 (a sum already rebuilt without the firm)
+        d = HoldFirm({"t": 60})
+        d.held["t"] = 90
+        sums = {"t": 30}
+        hold_take(d, sums)
+        self.assertEqual(sums["t"], 0)
+
+    def test_a_type_whose_last_firm_has_gone_keeps_no_sum(self):
+        """The review of #2337: the quarter's zeroing reached only the types a live firm runs, so a type whose last firm
+        had gone kept its old sum, and a new firm on it shared against a phantom. The clear drops every type's sum."""
+        market = {"t": 100}
+        old = HoldFirm({"t": 90})
+        sums = {}
+        hold_turn(old, sums, market)
+        hold_rebuild([], sums)  # old gone without a take (an engine-side removal)
+        self.assertNotIn("t", sums)
+        new = HoldFirm({"t": 70})
+        self.assertEqual(hold_turn(new, sums, market)["by_type"]["t"], 70)
+
     def test_a_sum_out_of_step_never_reads_below_the_firms_own_count(self):
         """A sum the quarter has not yet rebuilt (a civil war's winner, a firm's count dropped) is held to at least the
         firm's own count, so a count is never scaled up past it."""
@@ -702,13 +800,34 @@ class HoldByTypeTest(unittest.TestCase):
         self.assertEqual(sums["t"], 80)
         self.assertEqual(r["by_type"]["t"], 80)
 
+    def test_a_market_that_changes_reads_a_little_over_until_each_turn(self):
+        """The review of #2337: a market that grows (a customs union joined) leaves a peer's last count held to the old,
+        smaller market, so the two read more than the market together until the peer's own turn re-reads. Inherent to
+        reading the others' last counts; each firm's next turn sets it right."""
+        a, b = HoldFirm({"t": 500}), HoldFirm({"t": 300})
+        sums = {}
+        hold_seed([a, b], sums, {"t": 100})
+        market = {"t": 600}
+        hold_rebuild([a, b], sums)
+        gb = hold_turn(b, sums, market)["by_type"]["t"]
+        ga = hold_turn(a, sums, market)["by_type"]["t"]
+        self.assertGreater(ga + gb, 600)
+        gb = hold_turn(b, sums, market)["by_type"]["t"]
+        self.assertAlmostEqual(ga + gb, 600)
+
     def test_the_script_is_the_model(self):
         effects = read(CORE_EFFECTS)
         step = block(effects, "te_pa_hold_type")
         lines = [ln.strip() for ln in step.split("\n") if ln.strip() and not ln.strip().startswith("#")]
         code = "\n".join(lines)
-        # h = min(own, market)
-        self.assertIn("set_variable = { name = te_pa_hh value = var:te_pa_ho }\nif = {\nlimit = { var:te_pa_ho > "
+        # the count in the market: owned x investors' in-market / investors' anywhere, the owned count with none
+        self.assertIn("set_variable = { name = te_pa_hin value = var:te_pa_ho }\nif = {\nlimit = { var:te_pa_hw > 0 }\n"
+                      "set_variable = { name = te_pa_hin value = { value = var:te_pa_hi divide = var:te_pa_hw multiply = "
+                      "var:te_pa_ho max = var:te_pa_ho } }", code)
+        self.assertIn("limit = { var:te_pa_hw < te_pa_hold_inv_line }\nchange_variable = { name = te_pa_hold_inv_short "
+                      "add = 1 }", code)
+        # h = min(in the market, market)
+        self.assertIn("set_variable = { name = te_pa_hh value = var:te_pa_hin }\nif = {\nlimit = { var:te_pa_hin > "
                       "var:te_pa_hm }\nset_variable = { name = te_pa_hh value = var:te_pa_hm }", code)
         # the country's sum takes h in place of the firm's last count, never below h
         owner = inner(step, step.index("owner = {"))
@@ -719,35 +838,56 @@ class HoldByTypeTest(unittest.TestCase):
         self.assertIn("set_variable = { name = $SUM$ value = scope:te_pa_hold_firm.var:te_pa_hh }", owner)
         self.assertLess(owner.index("add = scope:te_pa_hold_firm.var:te_pa_hh"), owner.index("subtract ="))
         self.assertLess(owner.index("subtract ="), owner.index("var:$SUM$ < "))
-        # the firm keeps h (unscaled: what the sums add), then reads the sum back and shares out
+        # the firm keeps h (unscaled: what the sums add), then reads the sum back (from -1, so a failed read shows as
+        # sum_low) and shares out
         keep = step.index("set_variable = { name = $HELD$ value = var:te_pa_hh }")
+        unset = step.index("set_variable = { name = te_pa_hsum value = -1 }")
         back = step.index("set_variable = { name = te_pa_hsum value = owner.var:$SUM$ }")
         share = step.index("limit = { var:te_pa_hsum > var:te_pa_hm }")
         self.assertLess(step.index("owner = {"), keep)
-        self.assertLess(keep, back)
+        self.assertLess(keep, unset)
+        self.assertLess(unset, back)
         self.assertLess(back, share)
-        self.assertIn("change_variable = { name = te_pa_hh multiply = { value = var:te_pa_hm divide = { value = "
-                      "var:te_pa_hsum min = 1 } } }", step[share:])
-        for tmp, var in (("te_pa_hr_own", "te_pa_ho"), ("te_pa_hr_held", "te_pa_hh"), ("te_pa_hr_mkt", "te_pa_hm")):
+        # the review of #2337: a set_variable with the value block, not change_variable with a block operand
+        self.assertNotIn("change_variable = { name = te_pa_hh multiply", step)
+        self.assertIn("set_variable = { name = te_pa_hshare value = { value = var:te_pa_hm divide = { value = "
+                      "var:te_pa_hsum min = 1 } multiply = var:te_pa_hh } }", step[share:])
+        flat = step.index("change_variable = { name = te_pa_hold_share_flat add = 1 }")
+        self.assertIn("var:te_pa_hshare >= var:te_pa_hh", step[share:flat])
+        self.assertIn("var:te_pa_hsum > te_pa_hold_share_line", step[share:flat])
+        self.assertLess(flat, step.index("set_variable = { name = te_pa_hh value = var:te_pa_hshare }"))
+        for tmp, var in (("te_pa_hr_own", "te_pa_ho"), ("te_pa_hr_in", "te_pa_hin"), ("te_pa_hr_held", "te_pa_hh"),
+                         ("te_pa_hr_mkt", "te_pa_hm"), ("te_pa_hr_inv", "te_pa_hw")):
             at = step.index(f"change_variable = {{ name = {tmp} add = var:{var} }}")
             self.assertLess(share, at)
+        values = parse(CORE_VALUES)
+        self.assertEqual(dict(items(values["te_pa_hold_inv_line"][1])),
+                         {"value": "var:te_pa_ho", "subtract": "0.5"})
+        self.assertEqual(dict(items(values["te_pa_hold_share_line"][1])),
+                         {"value": "var:te_pa_hm", "multiply": "1.01", "add": "1"})
         # the generated read starts its sums at 0, the turn keeps them, the seed drops them
         hold_read = block(read(gen.EFFECTS_OUT), "te_pa_gen_hold_read")
         head = hold_read.split("is_company_type")[0]
         self.assertIn("save_scope_as = te_pa_hold_firm", head)
-        for var in ("te_pa_hr_own", "te_pa_hr_held", "te_pa_hr_mkt", "te_pa_hold_capped", "te_pa_hold_shared",
-                    "te_pa_hold_sum_low"):
+        for var in ("te_pa_hr_own", "te_pa_hr_in", "te_pa_hr_held", "te_pa_hr_mkt", "te_pa_hr_inv", "te_pa_hold_capped",
+                    "te_pa_hold_shared", "te_pa_hold_sum_low", "te_pa_hold_inv_short", "te_pa_hold_share_flat"):
             self.assertIn(f"set_variable = {{ name = {var} value = 0 }}", head)
+        drop = block(effects, "te_pa_hold_read_drop")
+        for var in ("te_pa_hr_own", "te_pa_hr_in", "te_pa_hr_held", "te_pa_hr_mkt", "te_pa_hr_inv"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", drop)
         seed = block(effects, "te_pa_hold_seed")
         self.assertIn("te_pa_hq_locate = yes", seed)
         self.assertLess(seed.index("te_pa_gen_hold_read = yes"), seed.index("te_pa_hold_read_drop = yes"))
         self.assertIn("set_variable = { name = te_pa_hs_seeded value = 1 }", seed)
         self.assertNotIn("te_pa_own_levels", seed)
         self.assertNotIn("te_pa_held_levels", seed)
-        # the rebuild zeroes every firm's types before adding any firm's counts
+        # the rebuild drops every type's sum before adding any firm's counts
         rebuild = block(effects, "te_pa_hold_sums_rebuild")
-        self.assertLess(rebuild.index("te_pa_gen_hold_zero = yes"), rebuild.index("te_pa_gen_hold_add = yes"))
-        self.assertEqual(rebuild.count("every_company = {"), 2)
+        self.assertLess(rebuild.index("te_pa_gen_hold_clear = yes"), rebuild.index("te_pa_gen_hold_add = yes"))
+        self.assertEqual(rebuild.count("every_company = {"), 1)
+        clear = block(read(gen.EFFECTS_OUT), "te_pa_gen_hold_clear")
+        every_type = {b for s in plan().sectors for b in s.buildings}
+        self.assertEqual(set(re.findall(r"te_pa_drop = \{ VAR = te_pa_hs_(\w+) \}", clear)), every_type)
 
     def test_the_seed_comes_before_the_turns_and_the_rebuild_first_in_the_quarter(self):
         effects = read(CORE_EFFECTS)
@@ -762,17 +902,94 @@ class HoldByTypeTest(unittest.TestCase):
     def test_the_row_and_the_hover_show_what_hold_counts(self):
         sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
         first = sync.index("te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_own_levels TO = te_pa_r_held_levels }")
+        held_to = sync.index("set_variable = { name = te_pa_r_held_levels value = scope:te_pa_sync_firm.var:te_pa_mkt_levels }")
         then = sync.index("set_variable = { name = te_pa_r_held_levels value = scope:te_pa_sync_firm.var:te_pa_held_levels }")
-        self.assertLess(first, then)
+        self.assertLess(first, held_to)
+        self.assertLess(held_to, then)
+        self.assertIn("set_variable = { name = te_pa_r_in_levels value = scope:te_pa_sync_firm.var:te_pa_in_levels }", sync)
         values = parse(CORE_VALUES)
-        reader = dict(items(values["te_pa_v_held_levels"][1]))
-        self.assertEqual(reader["value"], "te_pa_v_own_levels")
-        self.assertEqual(dict(items(reader["if"]))["value"], "var:te_pa_held_levels")
+        reader = list(items(values["te_pa_v_held_levels"][1]))
+        self.assertEqual(reader[0], ("value", "te_pa_v_own_levels"))
+        ifs = [dict(items(v)) for k, v in reader if k == "if"]
+        self.assertEqual(ifs[0]["max"], "var:te_pa_mkt_levels")
+        self.assertEqual(ifs[1]["value"], "var:te_pa_held_levels")
         loc = read("localization/english/te_miscellaneous_l_english.yml")
         hover = next(ln for ln in loc.split("\n") if ln.startswith(" te_pa_aw_hold_tt:"))
-        for field in ("te_pa_r_held_levels", "te_pa_r_mkt_levels", "te_pa_r_imp_share", "te_pa_r_own_levels"):
+        for field in ("te_pa_r_held_levels", "te_pa_r_mkt_levels", "te_pa_r_imp_share", "te_pa_r_own_levels",
+                      "te_pa_r_in_levels"):
             self.assertIn(f"GetVariableValue('{field}')", hover)
         self.assertLess(hover.index("te_pa_r_held_levels"), hover.index("te_pa_r_own_levels"))
+        # the review of #2337: the firms share a type only where together they own more of it than the market has
+        self.assertIn("together own more of a building type than the market has", hover)
+        # issue #2289: Hold's rule is its own concept, the levels in the market split as the investors' are
+        concept = next(ln for ln in read("localization/english/te_concepts_l_english.yml").split("\n")
+                       if ln.startswith(" concept_te_pa_hold_desc:"))
+        for words in ("split in and out of the market as its country's investors' levels", "never counts more of a type",
+                      "together own more of a type than the market has"):
+            self.assertIn(words, concept)
+        self.assertIn("[concept_te_pa_hold]", next(ln for ln in read("localization/english/te_concepts_l_english.yml")
+                                                    .split("\n") if ln.startswith(" concept_te_pa_market_power_desc:")))
+
+
+class DominanceEaseTest(unittest.TestCase):
+    """P1's option (a) (the owner, 2026-12-04: "this is a good idea too - they have achieved their goal so will attempt
+    to improve their condition in other ways"): while a firm holds a cartel, Dominance's pressure times one less the
+    cartel's strength over its ceiling, at least 0."""
+
+    @staticmethod
+    def factor(strength, ceiling, ease=1.0):
+        if strength <= 0:
+            return 1.0
+        f = 1 - (strength / ceiling) * ease if ceiling > 0 else 1 - ease
+        return min(1.0, max(0.0, f))
+
+    def test_the_value_is_the_model(self):
+        goals = parse("common/script_values/te_pa_goals_values.txt")
+        self.assertEqual(goals["te_pa_p_dom_cartel_ease"][1], "1")
+        body = block(read("common/script_values/te_pa_goals_values.txt"), "te_pa_p_dom_cartel_factor")
+        self.assertIn("limit = { te_pa_v_cartel > 0 }", body)
+        self.assertIn("limit = { te_pa_cartel_ceiling_value > 0 }", body)
+        self.assertRegex(body, r"subtract = \{\s*value = te_pa_v_cartel\s*divide = te_pa_cartel_ceiling_value\s*"
+                               r"multiply = te_pa_p_dom_cartel_ease\s*\}")
+        self.assertIn("min = 0", body)
+        self.assertIn("max = 1", body)
+        dom = list(items(goals["te_pa_p_dominance_value"][1]))
+        keys = [k for k, _ in dom]
+        self.assertLess(keys.index("add"), keys.index("multiply"))
+        self.assertEqual(dict(dom)["multiply"], "te_pa_p_dom_cartel_factor")
+        self.assertLess(keys.index("multiply"), keys.index("if"))
+        # the plain sentence on the goal's hover on the firm's page (the goal's concept is at the 500 characters the
+        # long-tooltip audit allows)
+        hover = next(ln for ln in read("localization/english/te_miscellaneous_l_english.yml").split("\n")
+                     if ln.startswith(" te_pa_aw_goal_5_tt:"))
+        self.assertIn("When the firm's cartel stands at its ceiling, the firm no longer presses for Dominance and turns "
+                      "to its other goals.", hover)
+
+    def test_the_factor(self):
+        self.assertEqual(self.factor(0, 60), 1)
+        self.assertEqual(self.factor(60, 60), 0)
+        self.assertEqual(self.factor(75, 60), 0)  # above a ceiling that fell
+        self.assertAlmostEqual(self.factor(30, 60), 0.5)
+        self.assertEqual(self.factor(10, 0), 0)  # no ceiling at all
+
+    def test_the_held_goal_damps_a_flip_back(self):
+        """A firm leaves Dominance when its weighted pressure plus the held goal's 15 falls under the best other goal's,
+        and comes back only when it passes the other's plus 15: a band of 30 points of weighted pressure, which the
+        two goals' chances (±5 each) can't cross. Off Dominance its cartel keeps paying its upkeep and buying points
+        (second in te_pa_strength_buy_order), so it only climbs further into the band."""
+        held, chance = 15, 5
+        for pw in (80, 100, 115, 145):
+            for other in (40, 60, 75):
+                with self.subTest(dominance=pw, other=other):
+                    leave = 1 - (other - held) / pw   # strength over ceiling past which it leaves Dominance
+                    back = 1 - (other + held) / pw    # under which it comes back
+                    self.assertGreater(leave - back, 2 * chance / pw)
+                    self.assertAlmostEqual((leave - back) * pw, 2 * held)
+        buy = block(read("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_strength_buy_order")
+        for goal in ("4", "6", "7"):
+            branch = buy[buy.index(f"var:te_pa_goal ?= {goal}"):]
+            branch = branch[:branch.index("}\n\telse")]
+            self.assertIn("te_pa_strength_buy = { H = cartel N = $N$ }", branch)
 
 
 class ReadersTest(unittest.TestCase):
@@ -904,10 +1121,17 @@ class SelfChecksTest(unittest.TestCase):
         self.assertNotIn("te_pa_sc_pw_done ", power)
         for word in ("held=", "over_market=", "shared=", "held_over=", "sum_low="):
             self.assertIn(word, power)
-        ok = power[power.index("limit = {", power.index("global_var:te_pa_sc_pw_n >= te_pa_sc_sample")):
+        # The review of #2337: the counter is the second version's own, so a save part-way through the first sample
+        # starts afresh; a type shared out whose count did not fall is BROKEN (share_flat).
+        self.assertNotRegex(power, r"te_pa_sc_pw_n\b")
+        self.assertIn("limit = { NOT = { has_global_variable = te_pa_sc_pw2_n } }", power)
+        ok = power[power.index("limit = {", power.index("global_var:te_pa_sc_pw2_n >= te_pa_sc_sample")):
                    power.index("TE_SELF_CHECK OK power_parts")]
         self.assertIn("global_var:te_pa_sc_pw_held_over <= 0", ok)
         self.assertIn("global_var:te_pa_sc_pw_sum_low <= 0", ok)
+        self.assertIn("global_var:te_pa_sc_pw_flat <= 0", ok)
+        self.assertIn("change_global_variable = { name = te_pa_sc_pw_flat add = var:te_pa_hold_share_flat }", power)
+        self.assertIn("share_flat=", power)
         self.assertNotIn("te_pa_sc_pw_over <= 0", ok)
         self.assertIn("change_global_variable = { name = te_pa_sc_pw_over add = var:te_pa_hold_capped }", power)
         self.assertIn("limit = { te_pa_v_held_levels > te_pa_sc_pw_held_cap }", power)
@@ -920,8 +1144,25 @@ class SelfChecksTest(unittest.TestCase):
         self.assertNotIn("hq_link=none", seat)
         self.assertNotIn("by_hq=", seat)
         self.assertIn("has_variable = te_pa_hq_state", seat)
+        # Issue #2289: hold_in_market, the count in the market against the worldwide count, at every turn after
+        # power_parts; firms that own levels of their types in a market that has some.
+        inm = block(debug, "te_pa_debug_in_market")
+        for cond in ("NOT = { has_global_variable = te_pa_sc_im_done }", "exists = scope:te_pa_hq",
+                     "te_pa_v_own_levels >= 1", "te_pa_v_mkt_levels >= 1"):
+            self.assertIn(cond, inm[:inm.index("if = {", inm.index("limit") + 5)])
+        ok = inm[inm.index("limit = {", inm.index("global_var:te_pa_sc_im_n >= te_pa_sc_sample")):
+                 inm.index("TE_SELF_CHECK OK hold_in_market")]
+        for cond in ("global_var:te_pa_sc_im_over <= 0", "global_var:te_pa_sc_im_short <= 0",
+                     "global_var:te_pa_sc_im_read >= 1"):
+            self.assertIn(cond, ok)
+        self.assertIn("limit = { var:te_pa_in_levels > te_pa_sc_im_in_cap }", inm)
+        self.assertIn("TE_SELF_CHECK BROKEN hold_in_market", inm)
+        turn = block(read(CORE_EFFECTS), "te_pa_read_power")
+        self.assertLess(turn.index("te_pa_debug_power = yes"), turn.index("te_pa_debug_in_market = yes"))
+        dv = parse("common/script_values/te_pa_debug_values.txt")
+        self.assertEqual(dict(items(dv["te_pa_sc_im_in_cap"][1])), {"value": "te_pa_v_own_levels", "add": "0.01"})
         playtest = read(PLAYTEST)
-        for name in ("power_parts", "firm_hq"):
+        for name in ("power_parts", "firm_hq", "hold_in_market"):
             self.assertIn(f"| `{name}`", playtest)
 
 
