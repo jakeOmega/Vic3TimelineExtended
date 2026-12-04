@@ -291,7 +291,7 @@ Four PRs, each a merge on its own. Build after the space-rules track merges (§ 
 
 | Id | Question | Recommendation |
 |---|---|---|
-| C-1 | Build this now, or after the space race's open work (the plan's S-a)? | After the space-rules track merges; then PRs 1 to 4 |
+| C-1 | Build this now, or after the space race's open work (the plan's S-a)? | After the change that gives Rapid Response ships marines and uses supply in transit (another track of this wave) merges; then PRs 1 to 4 |
 | C-2 | Colony ship as a counted cargo shown as a ship type, or a sixth role? | Counted cargo, as marines are (§ 2) |
 | C-3 | Simple Colonies and Races Only keep today's path? | Yes |
 | C-4 | Can colony ships be lost in battle, and how? | Yes: an escort's ships by its strength's share; ships alone, all, when caught by an enemy at least as fast; destroyed, not captured; no people booked dead |
