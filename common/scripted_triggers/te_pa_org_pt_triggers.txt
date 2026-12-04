@@ -31,7 +31,7 @@ te_pa_org_pt_may = {
 }
 
 # The Demand (ask 1): its movement's most desired law, listed in ORG_DEMAND_LAWS (te_pa_org_demand, its number, written
-# at its turn), one its country could move to and is not enacting already; no pledge of the government's to it running;
+# at its turn where it counts: te_pa_orgv_turn), one its country could move to and is not enacting already; no pledge of the government's to it running;
 # not banned (a banned organization petitions for nothing but terms, § 8.5); and the country's five years between
 # petitions for a law over (te_pa_pt_law_gap_over: § 21.5, "the country-wide five-year wait between petitions for a law
 # binds a Demand too").

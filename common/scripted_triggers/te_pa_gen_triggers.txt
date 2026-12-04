@@ -11016,6 +11016,58 @@ te_pa_gen_od_in_force = {
 		AND = { var:$VAR$ ?= 118 owner = { has_law = law_type:law_national_guard } }
 		AND = { var:$VAR$ ?= 119 owner = { has_law = law_type:law_guaranteed_liberties } }
 		AND = { var:$VAR$ ?= 120 owner = { has_law = law_type:law_public_schools } }
+		AND = { var:$VAR$ ?= 121 owner = { has_law = law_type:law_state_led_language_reform } }
+		AND = { var:$VAR$ ?= 122 owner = { has_law = law_type:law_civic_monolingualism } }
+		AND = { var:$VAR$ ?= 123 owner = { has_law = law_type:law_multilingual_federalism } }
+		AND = { var:$VAR$ ?= 124 owner = { has_law = law_type:law_ubiquitous_translation } }
+		AND = { var:$VAR$ ?= 125 owner = { has_law = law_type:law_minority_rights_affirmative_action } }
+		AND = { var:$VAR$ ?= 126 owner = { has_law = law_type:law_open_source_genetics } }
+		AND = { var:$VAR$ ?= 127 owner = { has_law = law_type:law_state_eugenics_program } }
+		AND = { var:$VAR$ ?= 128 owner = { has_law = law_type:law_minority_rights_protection } }
+		AND = { var:$VAR$ ?= 129 owner = { has_law = law_type:law_state_atheism } }
+		AND = { var:$VAR$ ?= 130 owner = { has_law = law_type:law_morphological_freedom } }
+		AND = { var:$VAR$ ?= 131 owner = { has_law = law_type:law_clade_citizenship } }
+		AND = { var:$VAR$ ?= 132 owner = { has_law = law_type:law_multicultural } }
+		AND = { var:$VAR$ ?= 133 owner = { has_law = law_type:law_cultural_exclusion } }
+		AND = { var:$VAR$ ?= 134 owner = { has_law = law_type:law_prescribed_form } }
+		AND = { var:$VAR$ ?= 135 owner = { has_law = law_type:law_linguistic_purity } }
+		AND = { var:$VAR$ ?= 136 owner = { has_law = law_type:law_unitary_state } }
+		AND = { var:$VAR$ ?= 137 owner = { has_law = law_type:law_minority_rights_violent_hostility } }
+		AND = { var:$VAR$ ?= 138 owner = { has_law = law_type:law_ethnostate } }
+		AND = { var:$VAR$ ?= 139 owner = { has_law = law_type:law_minority_rights_ghettoization } }
+		AND = { var:$VAR$ ?= 140 owner = { has_law = law_type:law_national_supremacy } }
+		AND = { var:$VAR$ ?= 141 owner = { has_law = law_type:law_racial_segregation } }
+		AND = { var:$VAR$ ?= 142 owner = { has_law = law_type:law_state_religion } }
+		AND = { var:$VAR$ ?= 143 owner = { has_law = law_type:law_subjecthood } }
+		AND = { var:$VAR$ ?= 144 owner = { has_law = law_type:law_minority_rights_discrimination } }
+		AND = { var:$VAR$ ?= 145 owner = { has_law = law_type:law_active_persecution } }
+		AND = { var:$VAR$ ?= 146 owner = { has_law = law_type:law_minority_rights_cultural_assimilation } }
+		AND = { var:$VAR$ ?= 147 owner = { has_law = law_type:law_legal_limbo } }
+		AND = { var:$VAR$ ?= 148 owner = { has_law = law_type:law_slave_trade } }
+		AND = { var:$VAR$ ?= 149 owner = { has_law = law_type:law_debt_slavery } }
+		AND = { var:$VAR$ ?= 150 owner = { has_law = law_type:law_legacy_slavery } }
+		AND = { var:$VAR$ ?= 151 owner = { has_law = law_type:law_colonial_exploitation } }
+		AND = { var:$VAR$ ?= 152 owner = { has_law = law_type:law_colonial_slavery } }
+		AND = { var:$VAR$ ?= 153 owner = { has_law = law_type:law_strict_edo_system } }
+		AND = { var:$VAR$ ?= 154 owner = { has_law = law_type:law_lax_edo_system } }
+		AND = { var:$VAR$ ?= 155 owner = { has_law = law_type:law_minority_rights_indifference } }
+		AND = { var:$VAR$ ?= 156 owner = { has_law = law_type:law_slavery_banned } }
+		AND = { var:$VAR$ ?= 157 owner = { has_law = law_type:law_devolution } }
+		AND = { var:$VAR$ ?= 158 owner = { has_law = law_type:law_hindu_caste_enforced } }
+		AND = { var:$VAR$ ?= 159 owner = { has_law = law_type:law_feudal_contracts } }
+		AND = { var:$VAR$ ?= 160 owner = { has_law = law_type:law_hindu_caste_codified } }
+		AND = { var:$VAR$ ?= 161 owner = { has_law = law_type:law_total_separation } }
+		AND = { var:$VAR$ ?= 162 owner = { has_law = law_type:law_no_womens_rights } }
+		AND = { var:$VAR$ ?= 163 owner = { has_law = law_type:law_internal_colonization } }
+		AND = { var:$VAR$ ?= 164 owner = { has_law = law_type:law_post-scarcity } }
+		AND = { var:$VAR$ ?= 165 owner = { has_law = law_type:law_old_age_pension } }
+		AND = { var:$VAR$ ?= 166 owner = { has_law = law_type:law_proportional_taxation } }
+		AND = { var:$VAR$ ?= 167 owner = { has_law = law_type:law_public_health_insurance } }
+		AND = { var:$VAR$ ?= 168 owner = { has_law = law_type:law_regulatory_bodies } }
+		AND = { var:$VAR$ ?= 169 owner = { has_law = law_type:law_universal_basic_income } }
+		AND = { var:$VAR$ ?= 170 owner = { has_law = law_type:law_wage_subsidies } }
+		AND = { var:$VAR$ ?= 171 owner = { has_law = law_type:law_ministry_of_refugee_affairs } }
+		AND = { var:$VAR$ ?= 172 owner = { has_law = law_type:law_official_nationality } }
 	}
 }
 
@@ -11143,6 +11195,58 @@ te_pa_gen_od_enacting = {
 		AND = { var:$VAR$ ?= 118 owner = { is_enacting_law = law_type:law_national_guard } }
 		AND = { var:$VAR$ ?= 119 owner = { is_enacting_law = law_type:law_guaranteed_liberties } }
 		AND = { var:$VAR$ ?= 120 owner = { is_enacting_law = law_type:law_public_schools } }
+		AND = { var:$VAR$ ?= 121 owner = { is_enacting_law = law_type:law_state_led_language_reform } }
+		AND = { var:$VAR$ ?= 122 owner = { is_enacting_law = law_type:law_civic_monolingualism } }
+		AND = { var:$VAR$ ?= 123 owner = { is_enacting_law = law_type:law_multilingual_federalism } }
+		AND = { var:$VAR$ ?= 124 owner = { is_enacting_law = law_type:law_ubiquitous_translation } }
+		AND = { var:$VAR$ ?= 125 owner = { is_enacting_law = law_type:law_minority_rights_affirmative_action } }
+		AND = { var:$VAR$ ?= 126 owner = { is_enacting_law = law_type:law_open_source_genetics } }
+		AND = { var:$VAR$ ?= 127 owner = { is_enacting_law = law_type:law_state_eugenics_program } }
+		AND = { var:$VAR$ ?= 128 owner = { is_enacting_law = law_type:law_minority_rights_protection } }
+		AND = { var:$VAR$ ?= 129 owner = { is_enacting_law = law_type:law_state_atheism } }
+		AND = { var:$VAR$ ?= 130 owner = { is_enacting_law = law_type:law_morphological_freedom } }
+		AND = { var:$VAR$ ?= 131 owner = { is_enacting_law = law_type:law_clade_citizenship } }
+		AND = { var:$VAR$ ?= 132 owner = { is_enacting_law = law_type:law_multicultural } }
+		AND = { var:$VAR$ ?= 133 owner = { is_enacting_law = law_type:law_cultural_exclusion } }
+		AND = { var:$VAR$ ?= 134 owner = { is_enacting_law = law_type:law_prescribed_form } }
+		AND = { var:$VAR$ ?= 135 owner = { is_enacting_law = law_type:law_linguistic_purity } }
+		AND = { var:$VAR$ ?= 136 owner = { is_enacting_law = law_type:law_unitary_state } }
+		AND = { var:$VAR$ ?= 137 owner = { is_enacting_law = law_type:law_minority_rights_violent_hostility } }
+		AND = { var:$VAR$ ?= 138 owner = { is_enacting_law = law_type:law_ethnostate } }
+		AND = { var:$VAR$ ?= 139 owner = { is_enacting_law = law_type:law_minority_rights_ghettoization } }
+		AND = { var:$VAR$ ?= 140 owner = { is_enacting_law = law_type:law_national_supremacy } }
+		AND = { var:$VAR$ ?= 141 owner = { is_enacting_law = law_type:law_racial_segregation } }
+		AND = { var:$VAR$ ?= 142 owner = { is_enacting_law = law_type:law_state_religion } }
+		AND = { var:$VAR$ ?= 143 owner = { is_enacting_law = law_type:law_subjecthood } }
+		AND = { var:$VAR$ ?= 144 owner = { is_enacting_law = law_type:law_minority_rights_discrimination } }
+		AND = { var:$VAR$ ?= 145 owner = { is_enacting_law = law_type:law_active_persecution } }
+		AND = { var:$VAR$ ?= 146 owner = { is_enacting_law = law_type:law_minority_rights_cultural_assimilation } }
+		AND = { var:$VAR$ ?= 147 owner = { is_enacting_law = law_type:law_legal_limbo } }
+		AND = { var:$VAR$ ?= 148 owner = { is_enacting_law = law_type:law_slave_trade } }
+		AND = { var:$VAR$ ?= 149 owner = { is_enacting_law = law_type:law_debt_slavery } }
+		AND = { var:$VAR$ ?= 150 owner = { is_enacting_law = law_type:law_legacy_slavery } }
+		AND = { var:$VAR$ ?= 151 owner = { is_enacting_law = law_type:law_colonial_exploitation } }
+		AND = { var:$VAR$ ?= 152 owner = { is_enacting_law = law_type:law_colonial_slavery } }
+		AND = { var:$VAR$ ?= 153 owner = { is_enacting_law = law_type:law_strict_edo_system } }
+		AND = { var:$VAR$ ?= 154 owner = { is_enacting_law = law_type:law_lax_edo_system } }
+		AND = { var:$VAR$ ?= 155 owner = { is_enacting_law = law_type:law_minority_rights_indifference } }
+		AND = { var:$VAR$ ?= 156 owner = { is_enacting_law = law_type:law_slavery_banned } }
+		AND = { var:$VAR$ ?= 157 owner = { is_enacting_law = law_type:law_devolution } }
+		AND = { var:$VAR$ ?= 158 owner = { is_enacting_law = law_type:law_hindu_caste_enforced } }
+		AND = { var:$VAR$ ?= 159 owner = { is_enacting_law = law_type:law_feudal_contracts } }
+		AND = { var:$VAR$ ?= 160 owner = { is_enacting_law = law_type:law_hindu_caste_codified } }
+		AND = { var:$VAR$ ?= 161 owner = { is_enacting_law = law_type:law_total_separation } }
+		AND = { var:$VAR$ ?= 162 owner = { is_enacting_law = law_type:law_no_womens_rights } }
+		AND = { var:$VAR$ ?= 163 owner = { is_enacting_law = law_type:law_internal_colonization } }
+		AND = { var:$VAR$ ?= 164 owner = { is_enacting_law = law_type:law_post-scarcity } }
+		AND = { var:$VAR$ ?= 165 owner = { is_enacting_law = law_type:law_old_age_pension } }
+		AND = { var:$VAR$ ?= 166 owner = { is_enacting_law = law_type:law_proportional_taxation } }
+		AND = { var:$VAR$ ?= 167 owner = { is_enacting_law = law_type:law_public_health_insurance } }
+		AND = { var:$VAR$ ?= 168 owner = { is_enacting_law = law_type:law_regulatory_bodies } }
+		AND = { var:$VAR$ ?= 169 owner = { is_enacting_law = law_type:law_universal_basic_income } }
+		AND = { var:$VAR$ ?= 170 owner = { is_enacting_law = law_type:law_wage_subsidies } }
+		AND = { var:$VAR$ ?= 171 owner = { is_enacting_law = law_type:law_ministry_of_refugee_affairs } }
+		AND = { var:$VAR$ ?= 172 owner = { is_enacting_law = law_type:law_official_nationality } }
 	}
 }
 
@@ -11271,6 +11375,58 @@ te_pa_gen_od_open = {
 		AND = { var:$VAR$ ?= 118 owner = { NOT = { has_law = law_type:law_national_guard } any_law = { type = law_type:law_national_guard law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 119 owner = { NOT = { has_law = law_type:law_guaranteed_liberties } any_law = { type = law_type:law_guaranteed_liberties law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 120 owner = { NOT = { has_law = law_type:law_public_schools } any_law = { type = law_type:law_public_schools law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 121 owner = { NOT = { has_law = law_type:law_state_led_language_reform } any_law = { type = law_type:law_state_led_language_reform law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 122 owner = { NOT = { has_law = law_type:law_civic_monolingualism } any_law = { type = law_type:law_civic_monolingualism law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 123 owner = { NOT = { has_law = law_type:law_multilingual_federalism } any_law = { type = law_type:law_multilingual_federalism law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 124 owner = { NOT = { has_law = law_type:law_ubiquitous_translation } any_law = { type = law_type:law_ubiquitous_translation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 125 owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 126 owner = { NOT = { has_law = law_type:law_open_source_genetics } any_law = { type = law_type:law_open_source_genetics law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 127 owner = { NOT = { has_law = law_type:law_state_eugenics_program } any_law = { type = law_type:law_state_eugenics_program law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 128 owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 129 owner = { NOT = { has_law = law_type:law_state_atheism } any_law = { type = law_type:law_state_atheism law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 130 owner = { NOT = { has_law = law_type:law_morphological_freedom } any_law = { type = law_type:law_morphological_freedom law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 131 owner = { NOT = { has_law = law_type:law_clade_citizenship } any_law = { type = law_type:law_clade_citizenship law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 132 owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 133 owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 134 owner = { NOT = { has_law = law_type:law_prescribed_form } any_law = { type = law_type:law_prescribed_form law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 135 owner = { NOT = { has_law = law_type:law_linguistic_purity } any_law = { type = law_type:law_linguistic_purity law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 136 owner = { NOT = { has_law = law_type:law_unitary_state } any_law = { type = law_type:law_unitary_state law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 137 owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 138 owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 139 owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 140 owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 141 owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 142 owner = { NOT = { has_law = law_type:law_state_religion } any_law = { type = law_type:law_state_religion law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 143 owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 144 owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 145 owner = { NOT = { has_law = law_type:law_active_persecution } any_law = { type = law_type:law_active_persecution law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 146 owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 147 owner = { NOT = { has_law = law_type:law_legal_limbo } any_law = { type = law_type:law_legal_limbo law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 148 owner = { NOT = { has_law = law_type:law_slave_trade } any_law = { type = law_type:law_slave_trade law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 149 owner = { NOT = { has_law = law_type:law_debt_slavery } any_law = { type = law_type:law_debt_slavery law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 150 owner = { NOT = { has_law = law_type:law_legacy_slavery } any_law = { type = law_type:law_legacy_slavery law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 151 owner = { NOT = { has_law = law_type:law_colonial_exploitation } any_law = { type = law_type:law_colonial_exploitation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 152 owner = { NOT = { has_law = law_type:law_colonial_slavery } any_law = { type = law_type:law_colonial_slavery law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 153 owner = { NOT = { has_law = law_type:law_strict_edo_system } any_law = { type = law_type:law_strict_edo_system law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 154 owner = { NOT = { has_law = law_type:law_lax_edo_system } any_law = { type = law_type:law_lax_edo_system law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 155 owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 156 owner = { NOT = { has_law = law_type:law_slavery_banned } any_law = { type = law_type:law_slavery_banned law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 157 owner = { NOT = { has_law = law_type:law_devolution } any_law = { type = law_type:law_devolution law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 158 owner = { NOT = { has_law = law_type:law_hindu_caste_enforced } any_law = { type = law_type:law_hindu_caste_enforced law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 159 owner = { NOT = { has_law = law_type:law_feudal_contracts } any_law = { type = law_type:law_feudal_contracts law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 160 owner = { NOT = { has_law = law_type:law_hindu_caste_codified } any_law = { type = law_type:law_hindu_caste_codified law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 161 owner = { NOT = { has_law = law_type:law_total_separation } any_law = { type = law_type:law_total_separation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 162 owner = { NOT = { has_law = law_type:law_no_womens_rights } any_law = { type = law_type:law_no_womens_rights law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 163 owner = { NOT = { has_law = law_type:law_internal_colonization } any_law = { type = law_type:law_internal_colonization law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 164 owner = { NOT = { has_law = law_type:law_post-scarcity } any_law = { type = law_type:law_post-scarcity law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 165 owner = { NOT = { has_law = law_type:law_old_age_pension } any_law = { type = law_type:law_old_age_pension law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 166 owner = { NOT = { has_law = law_type:law_proportional_taxation } any_law = { type = law_type:law_proportional_taxation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 167 owner = { NOT = { has_law = law_type:law_public_health_insurance } any_law = { type = law_type:law_public_health_insurance law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 168 owner = { te_pa_gen_law_open_law_regulatory_bodies = yes } }
+		AND = { var:$VAR$ ?= 169 owner = { NOT = { has_law = law_type:law_universal_basic_income } any_law = { type = law_type:law_universal_basic_income law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 170 owner = { NOT = { has_law = law_type:law_wage_subsidies } any_law = { type = law_type:law_wage_subsidies law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 171 owner = { NOT = { has_law = law_type:law_ministry_of_refugee_affairs } any_law = { type = law_type:law_ministry_of_refugee_affairs law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 172 owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } } }
 	}
 }
 
@@ -11399,6 +11555,140 @@ te_pa_gen_od_gov_keeps = {
 		AND = { var:$VAR$ ?= 118 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_national_guard value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_national_guard value < neutral } } } } }
 		AND = { var:$VAR$ ?= 119 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_guaranteed_liberties value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_guaranteed_liberties value < neutral } } } } }
 		AND = { var:$VAR$ ?= 120 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_public_schools value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_public_schools value < neutral } } } } }
+		AND = { var:$VAR$ ?= 121 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_state_led_language_reform value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_state_led_language_reform value < neutral } } } } }
+		AND = { var:$VAR$ ?= 122 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_civic_monolingualism value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_civic_monolingualism value < neutral } } } } }
+		AND = { var:$VAR$ ?= 123 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_multilingual_federalism value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_multilingual_federalism value < neutral } } } } }
+		AND = { var:$VAR$ ?= 124 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ubiquitous_translation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ubiquitous_translation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 125 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_affirmative_action value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_affirmative_action value < neutral } } } } }
+		AND = { var:$VAR$ ?= 126 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_open_source_genetics value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_open_source_genetics value < neutral } } } } }
+		AND = { var:$VAR$ ?= 127 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_state_eugenics_program value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_state_eugenics_program value < neutral } } } } }
+		AND = { var:$VAR$ ?= 128 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_protection value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_protection value < neutral } } } } }
+		AND = { var:$VAR$ ?= 129 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_state_atheism value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_state_atheism value < neutral } } } } }
+		AND = { var:$VAR$ ?= 130 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_morphological_freedom value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_morphological_freedom value < neutral } } } } }
+		AND = { var:$VAR$ ?= 131 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_clade_citizenship value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_clade_citizenship value < neutral } } } } }
+		AND = { var:$VAR$ ?= 132 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_multicultural value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_multicultural value < neutral } } } } }
+		AND = { var:$VAR$ ?= 133 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_cultural_exclusion value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_cultural_exclusion value < neutral } } } } }
+		AND = { var:$VAR$ ?= 134 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_prescribed_form value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_prescribed_form value < neutral } } } } }
+		AND = { var:$VAR$ ?= 135 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_linguistic_purity value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_linguistic_purity value < neutral } } } } }
+		AND = { var:$VAR$ ?= 136 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_unitary_state value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_unitary_state value < neutral } } } } }
+		AND = { var:$VAR$ ?= 137 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_violent_hostility value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_violent_hostility value < neutral } } } } }
+		AND = { var:$VAR$ ?= 138 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ethnostate value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ethnostate value < neutral } } } } }
+		AND = { var:$VAR$ ?= 139 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_ghettoization value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_ghettoization value < neutral } } } } }
+		AND = { var:$VAR$ ?= 140 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_national_supremacy value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_national_supremacy value < neutral } } } } }
+		AND = { var:$VAR$ ?= 141 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_racial_segregation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_racial_segregation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 142 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_state_religion value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_state_religion value < neutral } } } } }
+		AND = { var:$VAR$ ?= 143 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_subjecthood value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_subjecthood value < neutral } } } } }
+		AND = { var:$VAR$ ?= 144 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_discrimination value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_discrimination value < neutral } } } } }
+		AND = { var:$VAR$ ?= 145 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_active_persecution value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_active_persecution value < neutral } } } } }
+		AND = { var:$VAR$ ?= 146 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_cultural_assimilation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_cultural_assimilation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 147 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_legal_limbo value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_legal_limbo value < neutral } } } } }
+		AND = { var:$VAR$ ?= 148 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_slave_trade value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_slave_trade value < neutral } } } } }
+		AND = { var:$VAR$ ?= 149 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_debt_slavery value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_debt_slavery value < neutral } } } } }
+		AND = { var:$VAR$ ?= 150 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_legacy_slavery value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_legacy_slavery value < neutral } } } } }
+		AND = { var:$VAR$ ?= 151 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_colonial_exploitation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_colonial_exploitation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 152 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_colonial_slavery value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_colonial_slavery value < neutral } } } } }
+		AND = { var:$VAR$ ?= 153 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_strict_edo_system value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_strict_edo_system value < neutral } } } } }
+		AND = { var:$VAR$ ?= 154 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_lax_edo_system value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_lax_edo_system value < neutral } } } } }
+		AND = { var:$VAR$ ?= 155 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_indifference value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_minority_rights_indifference value < neutral } } } } }
+		AND = { var:$VAR$ ?= 156 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_slavery_banned value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_slavery_banned value < neutral } } } } }
+		AND = { var:$VAR$ ?= 157 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_devolution value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_devolution value < neutral } } } } }
+		AND = { var:$VAR$ ?= 158 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_hindu_caste_enforced value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_hindu_caste_enforced value < neutral } } } } }
+		AND = { var:$VAR$ ?= 159 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_feudal_contracts value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_feudal_contracts value < neutral } } } } }
+		AND = { var:$VAR$ ?= 160 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_hindu_caste_codified value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_hindu_caste_codified value < neutral } } } } }
+		AND = { var:$VAR$ ?= 161 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_total_separation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_total_separation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 162 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_no_womens_rights value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_no_womens_rights value < neutral } } } } }
+		AND = { var:$VAR$ ?= 163 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_internal_colonization value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_internal_colonization value < neutral } } } } }
+		AND = { var:$VAR$ ?= 164 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_post-scarcity value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_post-scarcity value < neutral } } } } }
+		AND = { var:$VAR$ ?= 165 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_old_age_pension value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_old_age_pension value < neutral } } } } }
+		AND = { var:$VAR$ ?= 166 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_proportional_taxation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_proportional_taxation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 167 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_public_health_insurance value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_public_health_insurance value < neutral } } } } }
+		AND = { var:$VAR$ ?= 168 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_regulatory_bodies value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_regulatory_bodies value < neutral } } } } }
+		AND = { var:$VAR$ ?= 169 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_universal_basic_income value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_universal_basic_income value < neutral } } } } }
+		AND = { var:$VAR$ ?= 170 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_wage_subsidies value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_wage_subsidies value < neutral } } } } }
+		AND = { var:$VAR$ ?= 171 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ministry_of_refugee_affairs value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ministry_of_refugee_affairs value < neutral } } } } }
+		AND = { var:$VAR$ ?= 172 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_official_nationality value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_official_nationality value < neutral } } } } }
+	}
+}
+
+# Scope: a political movement, an organization; VAR names a record field holding a Demand's number
+# (ORG_DEMAND_LAWS). True where the law is outside its type's cause (private_actors_config.ORG_DEMAND_GROUPS:
+# an organization petitions only for laws that bear on the people it speaks for; a type missing there has no
+# Demand at all), or the law is on a breadth ladder (ORG_DEMAND_LADDERS, narrowest first) and would not move
+# its country the type's way: a minority's organization (ORG_DEMAND_WIDENS) asks only for a law on a broader
+# rung than the law in force, an organization whose program ranks peoples (ORG_DEMAND_NARROWS) only for one on
+# a narrower rung (the review of 2026-12-04). False with no number. te_pa_orgv_turn drops a Demand that is
+# barred.
+te_pa_gen_od_barred = {
+	has_variable = $VAR$
+	OR = {
+		NOT = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_fascist is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_labor is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_yugoslav_national } }
+		AND = { is_political_movement_type = movement_anarchist NOT = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 2 var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 5 var:$VAR$ ?= 6 var:$VAR$ ?= 8 var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 17 var:$VAR$ ?= 20 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 46 var:$VAR$ ?= 47 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 58 var:$VAR$ ?= 59 var:$VAR$ ?= 61 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 69 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 76 var:$VAR$ ?= 77 var:$VAR$ ?= 81 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 89 var:$VAR$ ?= 90 var:$VAR$ ?= 94 var:$VAR$ ?= 96 var:$VAR$ ?= 97 var:$VAR$ ?= 98 var:$VAR$ ?= 101 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 107 var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 167 var:$VAR$ ?= 168 var:$VAR$ ?= 169 var:$VAR$ ?= 170 } } }
+		AND = { is_political_movement_type = movement_anti_communist NOT = { OR = { var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 8 var:$VAR$ ?= 20 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 31 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 61 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 76 var:$VAR$ ?= 77 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 94 var:$VAR$ ?= 97 var:$VAR$ ?= 98 var:$VAR$ ?= 101 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 107 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 166 } } }
+		AND = { is_political_movement_type = movement_bonapartist NOT = { OR = { var:$VAR$ ?= 10 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 28 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 57 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 68 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 108 } } }
+		AND = { is_political_movement_type = movement_carlist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_communist NOT = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 2 var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 5 var:$VAR$ ?= 6 var:$VAR$ ?= 8 var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 20 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 31 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 61 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 76 var:$VAR$ ?= 77 var:$VAR$ ?= 81 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 94 var:$VAR$ ?= 97 var:$VAR$ ?= 98 var:$VAR$ ?= 101 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 107 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 166 var:$VAR$ ?= 167 var:$VAR$ ?= 168 var:$VAR$ ?= 169 var:$VAR$ ?= 170 } } }
+		AND = { is_political_movement_type = movement_cossack NOT = { OR = { var:$VAR$ ?= 10 var:$VAR$ ?= 28 var:$VAR$ ?= 57 var:$VAR$ ?= 68 var:$VAR$ ?= 108 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 129 var:$VAR$ ?= 136 var:$VAR$ ?= 142 var:$VAR$ ?= 151 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 163 } } }
+		AND = { is_political_movement_type = movement_cultural_majority NOT = { OR = { var:$VAR$ ?= 79 var:$VAR$ ?= 88 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_cultural_minority NOT = { OR = { var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_dominican_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_fascist NOT = { OR = { var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 77 var:$VAR$ ?= 79 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 88 var:$VAR$ ?= 90 var:$VAR$ ?= 97 var:$VAR$ ?= 101 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_german_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_hindu_nationalist NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 158 var:$VAR$ ?= 159 var:$VAR$ ?= 160 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_india_pan_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_italian_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_labor NOT = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 2 var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 5 var:$VAR$ ?= 6 var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 77 var:$VAR$ ?= 81 var:$VAR$ ?= 97 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 167 var:$VAR$ ?= 168 var:$VAR$ ?= 169 var:$VAR$ ?= 170 } } }
+		AND = { is_political_movement_type = movement_legitimist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 129 var:$VAR$ ?= 142 var:$VAR$ ?= 161 } } }
+		AND = { is_political_movement_type = movement_meiji_restorationist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 153 var:$VAR$ ?= 154 } } }
+		AND = { is_political_movement_type = movement_miguelist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_muslim_nationalist NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_nihilist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 48 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 116 var:$VAR$ ?= 129 var:$VAR$ ?= 142 var:$VAR$ ?= 161 } } }
+		AND = { is_political_movement_type = movement_orleanist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 } } }
+		AND = { is_political_movement_type = movement_pro_slavery NOT = { OR = { var:$VAR$ ?= 148 var:$VAR$ ?= 149 var:$VAR$ ?= 150 var:$VAR$ ?= 151 var:$VAR$ ?= 152 var:$VAR$ ?= 156 var:$VAR$ ?= 163 } } }
+		AND = { is_political_movement_type = movement_reactionary NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 79 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 88 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_religious_minority NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_royalist_absolutist NOT = { OR = { var:$VAR$ ?= 18 var:$VAR$ ?= 19 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 74 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 91 var:$VAR$ ?= 92 var:$VAR$ ?= 93 var:$VAR$ ?= 101 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_slave_revolt NOT = { OR = { var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 148 var:$VAR$ ?= 149 var:$VAR$ ?= 150 var:$VAR$ ?= 152 var:$VAR$ ?= 155 var:$VAR$ ?= 156 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_socialist NOT = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 2 var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 5 var:$VAR$ ?= 6 var:$VAR$ ?= 8 var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 20 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 31 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 61 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 76 var:$VAR$ ?= 77 var:$VAR$ ?= 81 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 94 var:$VAR$ ?= 97 var:$VAR$ ?= 98 var:$VAR$ ?= 101 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 107 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 166 var:$VAR$ ?= 167 var:$VAR$ ?= 168 var:$VAR$ ?= 169 var:$VAR$ ?= 170 } } }
+		AND = { is_political_movement_type = movement_tokugawa_loyalist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 153 var:$VAR$ ?= 154 } } }
+		AND = { is_political_movement_type = movement_yugoslav_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 } } }
+		AND = {
+			OR = { is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_religious_minority }
+			OR = {
+				var:$VAR$ ?= 138
+				AND = { var:$VAR$ ?= 140 owner = { NOT = { OR = { has_law = law_type:law_ethnostate } } } }
+				AND = { var:$VAR$ ?= 143 owner = { NOT = { OR = { has_law = law_type:law_ethnostate } } } }
+				AND = { var:$VAR$ ?= 172 owner = { NOT = { OR = { has_law = law_type:law_ethnostate } } } }
+				AND = { var:$VAR$ ?= 141 owner = { NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_subjecthood has_law = law_type:law_official_nationality } } } }
+				AND = { var:$VAR$ ?= 133 owner = { NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_subjecthood has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation } } } }
+				AND = { var:$VAR$ ?= 132 owner = { NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_subjecthood has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_cultural_exclusion } } } }
+				var:$VAR$ ?= 137
+				AND = { var:$VAR$ ?= 139 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility } } } }
+				AND = { var:$VAR$ ?= 144 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility has_law = law_type:law_minority_rights_ghettoization } } } }
+				AND = { var:$VAR$ ?= 146 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_discrimination } } } }
+				AND = { var:$VAR$ ?= 155 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_cultural_assimilation } } } }
+				AND = { var:$VAR$ ?= 128 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference } } } }
+				AND = { var:$VAR$ ?= 125 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } }
+			}
+		}
+		AND = {
+			OR = { is_political_movement_type = movement_fascist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_cultural_majority }
+			OR = {
+				AND = { var:$VAR$ ?= 138 owner = { NOT = { OR = { has_law = law_type:law_national_supremacy has_law = law_type:law_subjecthood has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } }
+				AND = { var:$VAR$ ?= 140 owner = { NOT = { OR = { has_law = law_type:law_racial_segregation has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } }
+				AND = { var:$VAR$ ?= 143 owner = { NOT = { OR = { has_law = law_type:law_racial_segregation has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } }
+				AND = { var:$VAR$ ?= 172 owner = { NOT = { OR = { has_law = law_type:law_racial_segregation has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } }
+				AND = { var:$VAR$ ?= 141 owner = { NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } }
+				AND = { var:$VAR$ ?= 133 owner = { NOT = { OR = { has_law = law_type:law_multicultural } } } }
+				var:$VAR$ ?= 132
+				AND = { var:$VAR$ ?= 137 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_affirmative_action } } } }
+				AND = { var:$VAR$ ?= 139 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_affirmative_action } } } }
+				AND = { var:$VAR$ ?= 144 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_affirmative_action } } } }
+				AND = { var:$VAR$ ?= 146 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_affirmative_action } } } }
+				AND = { var:$VAR$ ?= 155 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_affirmative_action } } } }
+				AND = { var:$VAR$ ?= 128 owner = { NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } }
+				var:$VAR$ ?= 125
+			}
+		}
 	}
 }
 
@@ -11527,5 +11817,57 @@ te_pa_gen_od_ig_below = {
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 118 } law_stance = { law = law_type:law_national_guard value < $STANCE$ } }
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 119 } law_stance = { law = law_type:law_guaranteed_liberties value < $STANCE$ } }
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 120 } law_stance = { law = law_type:law_public_schools value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 121 } law_stance = { law = law_type:law_state_led_language_reform value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 122 } law_stance = { law = law_type:law_civic_monolingualism value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 123 } law_stance = { law = law_type:law_multilingual_federalism value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 124 } law_stance = { law = law_type:law_ubiquitous_translation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 125 } law_stance = { law = law_type:law_minority_rights_affirmative_action value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 126 } law_stance = { law = law_type:law_open_source_genetics value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 127 } law_stance = { law = law_type:law_state_eugenics_program value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 128 } law_stance = { law = law_type:law_minority_rights_protection value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 129 } law_stance = { law = law_type:law_state_atheism value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 130 } law_stance = { law = law_type:law_morphological_freedom value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 131 } law_stance = { law = law_type:law_clade_citizenship value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 132 } law_stance = { law = law_type:law_multicultural value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 133 } law_stance = { law = law_type:law_cultural_exclusion value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 134 } law_stance = { law = law_type:law_prescribed_form value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 135 } law_stance = { law = law_type:law_linguistic_purity value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 136 } law_stance = { law = law_type:law_unitary_state value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 137 } law_stance = { law = law_type:law_minority_rights_violent_hostility value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 138 } law_stance = { law = law_type:law_ethnostate value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 139 } law_stance = { law = law_type:law_minority_rights_ghettoization value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 140 } law_stance = { law = law_type:law_national_supremacy value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 141 } law_stance = { law = law_type:law_racial_segregation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 142 } law_stance = { law = law_type:law_state_religion value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 143 } law_stance = { law = law_type:law_subjecthood value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 144 } law_stance = { law = law_type:law_minority_rights_discrimination value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 145 } law_stance = { law = law_type:law_active_persecution value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 146 } law_stance = { law = law_type:law_minority_rights_cultural_assimilation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 147 } law_stance = { law = law_type:law_legal_limbo value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 148 } law_stance = { law = law_type:law_slave_trade value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 149 } law_stance = { law = law_type:law_debt_slavery value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 150 } law_stance = { law = law_type:law_legacy_slavery value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 151 } law_stance = { law = law_type:law_colonial_exploitation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 152 } law_stance = { law = law_type:law_colonial_slavery value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 153 } law_stance = { law = law_type:law_strict_edo_system value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 154 } law_stance = { law = law_type:law_lax_edo_system value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 155 } law_stance = { law = law_type:law_minority_rights_indifference value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 156 } law_stance = { law = law_type:law_slavery_banned value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 157 } law_stance = { law = law_type:law_devolution value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 158 } law_stance = { law = law_type:law_hindu_caste_enforced value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 159 } law_stance = { law = law_type:law_feudal_contracts value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 160 } law_stance = { law = law_type:law_hindu_caste_codified value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 161 } law_stance = { law = law_type:law_total_separation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 162 } law_stance = { law = law_type:law_no_womens_rights value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 163 } law_stance = { law = law_type:law_internal_colonization value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 164 } law_stance = { law = law_type:law_post-scarcity value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 165 } law_stance = { law = law_type:law_old_age_pension value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 166 } law_stance = { law = law_type:law_proportional_taxation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 167 } law_stance = { law = law_type:law_public_health_insurance value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 168 } law_stance = { law = law_type:law_regulatory_bodies value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 169 } law_stance = { law = law_type:law_universal_basic_income value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 170 } law_stance = { law = law_type:law_wage_subsidies value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 171 } law_stance = { law = law_type:law_ministry_of_refugee_affairs value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 172 } law_stance = { law = law_type:law_official_nationality value < $STANCE$ } }
 	}
 }

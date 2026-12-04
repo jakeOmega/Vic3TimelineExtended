@@ -2235,6 +2235,40 @@ irr_cultural_ties_notice = {
 	color = good
 }
 
+# Irredentism: a subject's overlord answered a cession the subject agreed to
+# (irredentism.14). The subject and the demander each hear which answer it gave,
+# in neutral wording both can read: allowed; forbidden with the demander's play
+# opened; forbidden where no play could open. The last notice tells an overlord
+# busy in another play that an irredentist has opened one against its subject
+# (te_irredentism_on_actions.txt), where others get irredentism.15.
+irr_overlord_allowed_cession_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
+irr_overlord_forbade_cession_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
+irr_overlord_forbade_cession_no_play_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
+irr_play_against_subject_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
 nationalization_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"

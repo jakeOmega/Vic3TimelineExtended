@@ -115,6 +115,75 @@ is_irredentist_candidate_for = {
 	}
 }
 
+# Target scope (THIS = the country a state is demanded from); reads
+# scope:irr_unifier (the demander). True when the target is another country's
+# subject, at any depth. Such a subject still answers the demand itself
+# (irredentism.2), but a cession it agrees to goes to its direct overlord
+# (irredentism.14), which allows it or forbids it. A demand on the demander's
+# own subject needs no third party's consent.
+# Before 2026-12-04 the subject's cession went through unasked, and an AI
+# subject facing a far stronger demander nearly always ceded: the owner's
+# dominion Oregon lost its last states to the North American Union with no
+# word to its overlord.
+irr_demand_goes_to_overlord = {
+	is_subject = yes
+	NOT = { is_subject_of = scope:irr_unifier }
+}
+
+# Country scope (ROOT = the overlord answering irredentism.14); reads
+# scope:irr_unifier, scope:target_country and scope:irr_demanded_state. The
+# demand on the subject still stands when the overlord answers, which can be up
+# to three months after the event arrived (an event's duration is in months):
+# the demander and the subject are alive (a country with no state left still
+# exists until its war ends), the subject is still ROOT's, and the state still
+# the subject's. Both of .14's options act only while it holds and lapse
+# otherwise.
+irr_subject_demand_stands = {
+	exists = scope:irr_unifier
+	scope:irr_unifier = { is_country_alive = yes }
+	scope:target_country ?= {
+		is_country_alive = yes
+		is_direct_subject_of = ROOT
+	}
+	scope:irr_demanded_state ?= { owner = scope:target_country }
+}
+
+# Country scope (ROOT = the overlord answering irredentism.15); reads
+# scope:irr_play, scope:irr_unifier and scope:target_country. The play against
+# the subject still runs, and has not become a war, when the overlord answers,
+# up to three months after the event arrived: the initiator and the subject are
+# alive, the subject is still ROOT's and in a play, and ROOT in none. Both of
+# .15's options act only while it holds and lapse otherwise.
+irr_subject_play_stands = {
+	exists = scope:irr_play
+	scope:irr_play = { is_war = no }
+	exists = scope:irr_unifier
+	scope:irr_unifier = { is_country_alive = yes }
+	is_diplomatic_play_committed_participant = no
+	scope:target_country ?= {
+		is_country_alive = yes
+		is_direct_subject_of = ROOT
+		is_diplomatic_play_committed_participant = yes
+	}
+}
+
+# Country scope (ROOT = an overlord that chose to stand by its subject in
+# irredentism.15); reads scope:irr_unifier. A case the self-check
+# (irredentism.16) can't read: the overlord was already an undecided party to a
+# play, or is allied with, in a bloc with, or under truce with the initiator,
+# where the engine may keep it out of the play or put it in for another reason.
+irr_backing_check_degenerate = {
+	OR = {
+		is_diplomatic_play_undecided_participant = yes
+		any_scope_treaty = {
+			binds = scope:irr_unifier
+			any_scope_article = { has_type = alliance }
+		}
+		is_in_same_power_bloc = scope:irr_unifier
+		has_truce_with = scope:irr_unifier
+	}
+}
+
 # Country scope (ROOT only). Binary on/off gate: is the system active for
 # this country? Active iff ANY ideology driver is present (warlike or
 # peaceful flavor). Tilt (in irredentism_values.txt) determines AI bias
