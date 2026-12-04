@@ -77,7 +77,7 @@ ce_release_colonial_territory = {
 	effect = {
 		if = {
 			limit = { decol_overlord_decides = yes }
-			decol_ask_overlord = { KIND = 1 }
+			decol_ask_overlord = { KIND = 1 READY = is_decolonization_eligible_state }
 		}
 		else = {
 			colonial_empire_effect_release_territory = yes
@@ -149,7 +149,7 @@ ce_planned_decolonization = {
 	effect = {
 		if = {
 			limit = { decol_overlord_decides = yes }
-			decol_ask_overlord = { KIND = 2 }
+			decol_ask_overlord = { KIND = 2 READY = is_decolonization_eligible_state }
 		}
 		else = {
 			colonial_empire_effect_planned_decolonization = yes
@@ -218,7 +218,7 @@ ce_round_table_conference = {
 	effect = {
 		if = {
 			limit = { decol_overlord_decides = yes }
-			decol_ask_overlord = { KIND = 3 }
+			decol_ask_overlord = { KIND = 3 READY = colonial_state_round_table_ready }
 		}
 		else = {
 			colonial_empire_effect_round_table = yes

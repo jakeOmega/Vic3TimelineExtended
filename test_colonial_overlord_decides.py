@@ -88,16 +88,20 @@ class WhoDecidesTests(unittest.TestCase):
 
 
 class ButtonTests(unittest.TestCase):
-    BUTTONS = {"ce_release_colonial_territory": ("1", "colonial_empire_effect_release_territory"),
-               "ce_planned_decolonization": ("2", "colonial_empire_effect_planned_decolonization"),
-               "ce_round_table_conference": ("3", "colonial_empire_effect_round_table")}
+    # The state test each decision's own pick adds (colonial_empire_effect_*).
+    BUTTONS = {"ce_release_colonial_territory": ("1", "is_decolonization_eligible_state",
+                                                 "colonial_empire_effect_release_territory"),
+               "ce_planned_decolonization": ("2", "is_decolonization_eligible_state",
+                                             "colonial_empire_effect_planned_decolonization"),
+               "ce_round_table_conference": ("3", "colonial_state_round_table_ready",
+                                             "colonial_empire_effect_round_table")}
 
     def test_each_button_asks_instead_of_opening(self):
-        for button, (kind, helper) in self.BUTTONS.items():
+        for button, (kind, ready, helper) in self.BUTTONS.items():
             with self.subTest(button=button):
                 effect = _norm(_block(_def(BUTTONS, button), "effect"))
-                self.assertEqual(effect, "if = { limit = { %s } decol_ask_overlord = { KIND = %s } } "
-                                         "else = { %s = yes }" % (DECIDES, kind, helper))
+                self.assertEqual(effect, "if = { limit = { %s } decol_ask_overlord = { KIND = %s READY = %s } } "
+                                         "else = { %s = yes }" % (DECIDES, kind, ready, helper))
 
     def test_each_button_weighs_zero_while_it_waits(self):
         # The two holds are the weight's last two terms, the civil war's last
@@ -115,7 +119,10 @@ class RequestTests(unittest.TestCase):
         ask = _norm(_def(EFFECTS, "decol_ask_overlord"))
         self.assertIn("set_variable = { name = decol_overlord_asked value = $KIND$ days = 60 }", ask)
         self.assertIn("save_scope_as = decol_asking_subject", ask)
-        self.assertIn("save_scope_as = decol_asked_state", ask)
+        self.assertIn("ordered_scope_state = { limit = { is_decolonization_eligible_state = yes $READY$ = yes } "
+                      "order_by = state_population max = 1 save_scope_as = decol_asked_state }", ask)
+        # The pick reads no variable the effect has just written (tooltip_walk_variable_audit).
+        self.assertNotIn("var:decol_overlord_asked", ask)
         self.assertIn("overlord = { trigger_event = { id = decolonization_events.405 popup = yes } }", ask)
         # No colony left to name: no request, and no hold.
         self.assertIn("else = { remove_variable = decol_overlord_asked }", ask)

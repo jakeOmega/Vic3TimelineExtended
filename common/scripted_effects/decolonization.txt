@@ -2142,33 +2142,24 @@ colonial_empire_effect_round_table = {
 # ============================================================================
 
 # Send the request. $KIND$: 1 Release Colonial Territory, 2 Planned Full
-# Decolonization, 3 Round Table Conference. The request names the largest
-# colony the decision would let go (for a Round Table, one ready for it) and,
-# for Planned Full Decolonization, how many would go. The mark lapses after 60
-# days if no answer comes. Scope: country (the subject).
+# Decolonization, 3 Round Table Conference. $READY$: the state test the
+# decision's pick adds (colonial_state_round_table_ready for a Round Table,
+# is_decolonization_eligible_state again for the other two). The request
+# names the largest colony the decision would let go and, for Planned Full
+# Decolonization, how many would go. The mark lapses after 60 days if no
+# answer comes. Scope: country (the subject).
 decol_ask_overlord = {
 	hidden_effect = {
 		set_variable = { name = decol_overlord_asked value = $KIND$ days = 60 }
 		save_scope_as = decol_asking_subject
-		if = {
-			limit = { var:decol_overlord_asked = 3 }
-			ordered_scope_state = {
-				limit = {
-					is_decolonization_eligible_state = yes
-					colonial_state_round_table_ready = yes
-				}
-				order_by = state_population
-				max = 1
-				save_scope_as = decol_asked_state
+		ordered_scope_state = {
+			limit = {
+				is_decolonization_eligible_state = yes
+				$READY$ = yes
 			}
-		}
-		else = {
-			ordered_scope_state = {
-				limit = { is_decolonization_eligible_state = yes }
-				order_by = state_population
-				max = 1
-				save_scope_as = decol_asked_state
-			}
+			order_by = state_population
+			max = 1
+			save_scope_as = decol_asked_state
 		}
 		set_variable = { name = decol_asked_count value = 0 }
 		every_scope_state = {
