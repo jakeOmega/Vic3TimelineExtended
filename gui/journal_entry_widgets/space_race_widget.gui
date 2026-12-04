@@ -7030,13 +7030,49 @@ types space_race_widget_types
 				}
 			}
 			te_sr_value_row = {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ) ) )]"
 				blockoverride "row_label" {
 					text = "je_space_race_widget_cf_in_flight_label"
 				}
 				blockoverride "row_value" {
 					text = "je_space_race_widget_cf_in_flight_figure"
 				}
+			}
+			### Full Colonies: what holds our next colony ship, read live
+			### (sr_disp_cf_hold, sr_cf_hold_why; review of the colony ships PR,
+			### where a held program showed no reason): an enemy fleet at Earth,
+			### no fleet slot, or our target out of our drive's reach this month or
+			### in any month. The bar keeps its progress meanwhile.
+			te_sr_text = {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ), GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_hold'), '(CFixedPoint)0' ) )]"
+				text = "je_space_race_widget_cf_hold"
+			}
+			### Full Colonies (colony ships design § 6.1): colony ships go up in the
+			### fleet slots, a row a fleet carrying any (te_sr_cf_fleet_rows,
+			### sr_fleets_generated_rows.gui); the abstract slots' rows only for
+			### fleets launched before the change, under a line of their own.
+			te_sr_value_row = {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_cf_ships_tt"
+				blockoverride "row_label" {
+					text = "je_space_race_widget_cf_ships_label"
+				}
+				blockoverride "row_value" {
+					text = "je_space_race_widget_cf_ships_figure"
+				}
+			}
+			te_sr_cf_fleet_rows = {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' )]"
+			}
+			textbox = {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ), GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_in_flight'), '(CFixedPoint)0' ) )]"
+				autoresize = yes
+				max_width = 470
+				margin_left = 4
+				align = left|nobaseline
+				using = te_sr_fontsize_row
+				text = "je_space_race_widget_cf_legacy_label"
+				tooltip = "je_space_race_widget_cf_legacy_tt"
 			}
 			te_sr_cf_slot_rows = {}
 		}
@@ -7885,10 +7921,12 @@ types space_race_widget_types
 			spacing = 4
 			block "fl_body_visible" {}
 
-			### Its ships, by role.
+			### Its ships, by role; hidden for a fleet of colony ships alone, which
+			### has none (colony ships design § 6.2).
 			flowcontainer = {
 				direction = horizontal
 				spacing = 4
+				block "fl_roles_visible" {}
 
 				te_sr_fl_role_cell = {
 					blockoverride "rc_tooltip" {
@@ -7991,12 +8029,42 @@ types space_race_widget_types
 					}
 				}
 			}
-			### Strength, propellant, supply and marines, now of full.
+			### Its colony ships, while it carries any (colony ships design § 6.2):
+			### a line of their own under the roles, whose five cells fill the row
+			### (5 x 90 + 4 x 4 = 466 of 468). The icon is Solar Colonization's,
+			### a placeholder until a colony ship's is painted. Its hover: the
+			### concept, and the stage the ships serve.
 			flowcontainer = {
 				direction = horizontal
+				spacing = 6
+				block "fl_colony_visible" {}
+
+				background = {
+					using = dark_area
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = vcenter
+					texture = "gfx/interface/icons/event_icons/je_space_race_solar_colonization.dds"
+				}
+				textbox = {
+					autoresize = yes
+					max_width = 430
+					parentanchor = vcenter
+					align = left|nobaseline
+					using = te_sr_fontsize_row
+					block "fl_colony" {}
+				}
+			}
+			### Strength, propellant, supply and marines, now of full; of them a
+			### fleet of colony ships alone shows Propellant alone (§ 6.2).
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
 				spacing = 4
 
 				te_sr_fl_gauge = {
+					block "fl_military_visible" {}
 					tooltip = "je_space_race_widget_fl_strength_tt"
 					blockoverride "fg_label" {
 						text = "je_space_race_widget_fl_col_strength"
@@ -8030,6 +8098,7 @@ types space_race_widget_types
 				### of tenders alone their own months (review of #2355); for an empty
 				### slot neither (sr_fl_<n>_supply_hover).
 				te_sr_fl_gauge = {
+					block "fl_military_visible" {}
 					blockoverride "fg_label" {
 						text = "je_space_race_widget_fl_col_supply"
 					}
@@ -8054,6 +8123,7 @@ types space_race_widget_types
 					}
 				}
 				te_sr_fl_gauge = {
+					block "fl_military_visible" {}
 					tooltip = "je_space_race_widget_fl_marines_tt"
 					blockoverride "fg_label" {
 						text = "je_space_race_widget_fl_col_marines"

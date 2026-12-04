@@ -1852,6 +1852,28 @@ def render_legs(plans: list[LegPlan]) -> str:
             out.append(f"sr_leg_dv_min_from_{drive.key}_{la.key} = {{ value = {_num(min(dvs))} }}")
         out.append(f"sr_leg_dv_min_from_rapid_{DRIVES[-1].key}_{la.key} = {{ value = sr_leg_dv_min_from_{DRIVES[-1].key}_{la.key} }}")
     out.append("")
+    # The leg home from each location but Earth at its best month, by drive
+    # (colony ships design § 5, the owner's rule for the AI's colony fleets):
+    # a fleet of colony ships away from a dock with less propellant can never
+    # come home (sr_fl_<n>_cf_never_home).
+    out.append("# ===== The leg home to Earth at its best month =====")
+    for la in LOCATIONS[1:]:
+        for drive in DRIVES:
+            dvs = [float(_dv_text(drive, v)) for p in plans if p.a == la.key and p.b == LOCATIONS[0].key
+                   for v in p.dv[drive.key].values()]
+            out.append(f"sr_leg_dv_best_{drive.key}_{la.key}_earth = {{ value = {_num(min(dvs))} }}")
+    out.append("")
+    # The leg out from Earth to each location at its best month, by drive (the
+    # review of the colony ships PR): a colony ship whose drive's propellant is
+    # less can never make the trip (sr_cf_reach_ever_<loc>, Colony Fleets' hold
+    # line and the Target button's hover).
+    out.append("# ===== The leg out from Earth at its best month =====")
+    for lb in LOCATIONS[1:]:
+        for drive in DRIVES:
+            dvs = [float(_dv_text(drive, v)) for p in plans if p.a == LOCATIONS[0].key and p.b == lb.key
+                   for v in p.dv[drive.key].values()]
+            out.append(f"sr_leg_dv_best_{drive.key}_earth_{lb.key} = {{ value = {_num(min(dvs))} }}")
+    out.append("")
     return "\n".join(out)
 
 

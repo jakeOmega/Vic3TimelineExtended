@@ -2360,6 +2360,9 @@ sr_fl_ai_recall_at = {
 			has_variable = sr_fl_$N$_loc
 			NOT = { var:sr_fl_$N$_loc = 1 }
 			NOT = { sr_fl_$N$_docked = yes }
+			# A military fleet (colony ships design § 5): a colony fleet has its own
+			# orders (sr_fl_ai_cf_orders_at).
+			sr_fl_$N$_ai_military = yes
 			sr_fl_$N$_may_depart_earth = yes
 			OR = {
 				sr_fl_$N$_supply_value < { value = sr_fl_$N$_leg_quarters_earth divide = 4 add = sr_fl_ai_supply_margin_months }

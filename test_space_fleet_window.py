@@ -494,7 +494,11 @@ class DockTest(unittest.TestCase):
         effects = _read(os.path.join(REPO, "common", "scripted_effects", "sr_fleet_effects.txt"))
         month = effects[effects.index("\nsr_fl_month_at = {"):]
         month = month[:month.index("\n}\n")]
-        self.assertTrue(month.startswith("\nsr_fl_month_at = {\n\tif = {\n\t\tlimit = { has_variable = sr_fl_$N$_loc }"))
+        # A fleet of colony ships alone has a month of its own, with no supply
+        # (colony ships design § 3.6), first.
+        self.assertTrue(month.startswith("\nsr_fl_month_at = {\n\tif = {\n\t\tlimit = { sr_fl_$N$_colony_alone = yes }\n"
+                                         "\t\tsr_fl_cf_month_at = { N = $N$ }\n\t}\n\telse_if = {\n"
+                                         "\t\tlimit = { has_variable = sr_fl_$N$_loc }"))
         self.assertRegex(month, r"\n\telse_if = \{\n\t\tlimit = \{ has_variable = sr_fl_\$N\$_dest \}\n"
                                 r"\t\tsr_fl_supply_month_at = \{ N = \$N\$ \}\n\t\}")
         self.assertRegex(month, r"\t\telse = \{\n\t\t\tsr_fl_supply_month_at = \{ N = \$N\$ \}\n\t\t\}")

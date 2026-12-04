@@ -1123,6 +1123,10 @@ sr_disp_cf_in_flight = {
 	value = 0
 	if = { limit = { has_variable = sr_cf_in_flight } value = var:sr_cf_in_flight }
 }
+# Colony Fleets' hold line (sr_cf_hold_value in space_race_values.txt) and what
+# a colony ship of our drive carries.
+sr_disp_cf_hold = { value = sr_cf_hold_value }
+sr_disp_cf_capacity = { value = sr_cf_capacity_now }
 # The emigration programme's step, 0 Off; and the amount it sends a month
 # (colony people design § 6.1: the panel shows the number, not a name).
 sr_disp_emig_level = {

@@ -305,6 +305,19 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_destroy'), '(CFixedPoint)1' )]"
 			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_1_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_1_colony"
+			}
 		}
 
 		te_sr_fleet_row = {
@@ -587,6 +600,19 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_destroy'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_2_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_2_colony"
 			}
 		}
 
@@ -871,6 +897,19 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_destroy'), '(CFixedPoint)1' )]"
 			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_3_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_3_colony"
+			}
 		}
 
 		te_sr_fleet_row = {
@@ -1153,6 +1192,19 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_destroy'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_4_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_4_colony"
 			}
 		}
 
@@ -1437,6 +1489,19 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_destroy'), '(CFixedPoint)1' )]"
 			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_5_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_5_colony"
+			}
 		}
 
 		te_sr_fleet_row = {
@@ -1719,6 +1784,19 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_destroy'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_6_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_6_colony"
 			}
 		}
 
@@ -2003,6 +2081,19 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_destroy'), '(CFixedPoint)1' )]"
 			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_7_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_7_colony"
+			}
 		}
 
 		te_sr_fleet_row = {
@@ -2286,6 +2377,19 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_destroy'), '(CFixedPoint)1' )]"
 			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_8_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_8_colony"
+			}
 		}
 
 		te_sr_fleet_row = {
@@ -2568,6 +2672,173 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_destroy_on_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_destroy'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fl_roles_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_military_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_colony'), '(CFixedPoint)1' ) )]"
+			}
+			blockoverride "fl_colony_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_9_colony_tt"
+			}
+			blockoverride "fl_colony" {
+				text = "je_space_race_widget_fl_9_colony"
+			}
+		}
+	}
+
+	### Colony Fleets under Full Colonies (colony ships design § 6.1): a row a
+	### fleet slot carrying colony ships, on te_sr_cf_slot_row (Colony Fleets'
+	### own row type): its world or where it is, its leg flown so far, and when
+	### it lands or that it awaits orders; its ships and their stage on hover.
+	type te_sr_cf_fleet_rows = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_1_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_1_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_1_cf_when')]"
+			}
+		}
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_2_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_2_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_2_cf_when')]"
+			}
+		}
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_3_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_when')]"
+			}
+		}
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_4_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_4_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_4_cf_when')]"
+			}
+		}
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_5_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_5_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_5_cf_when')]"
+			}
+		}
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_6_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_6_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_6_cf_when')]"
+			}
+		}
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_7_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_7_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_7_cf_when')]"
+			}
+		}
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_8_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_8_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_8_cf_when')]"
+			}
+		}
+
+		te_sr_cf_slot_row = {
+			blockoverride "slot_visible" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_colony'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_fl_9_colony_tt"
+			}
+			blockoverride "slot_name" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_9_cf_name')]"
+			}
+			blockoverride "slot_frac" {
+				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_transit_frac') )]"
+			}
+			blockoverride "slot_eta" {
+				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_9_cf_when')]"
 			}
 		}
 	}

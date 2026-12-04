@@ -66,6 +66,17 @@ sr_colony_target_sgui = {
 				text = sr_cf_target_set_tt
 				sr_cf_set_target_from_scope = yes
 			}
+			# Under Full Colonies a colony ship on our drive can never reach the
+			# site: the hover says so, and choosing it stays open, since a later
+			# drive reaches it and progress waits meanwhile (review of the colony
+			# ships PR; the owner prefers soft caps to bans).
+			if = {
+				limit = {
+					sr_colonies_full_enabled = yes
+					sr_cf_scope_site_never_reach = yes
+				}
+				custom_tooltip = sr_cf_target_never_reach_tt
+			}
 		}
 	}
 }

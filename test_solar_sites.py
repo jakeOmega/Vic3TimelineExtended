@@ -836,7 +836,7 @@ class FleetTest(unittest.TestCase):
             with self.subTest(site=site.key):
                 self.assertIn(f"set_local_variable = {{ name = sr_cf_new_site value = {site.index} }}", body)
                 self.assertIn(f"value = sr_cf_cost_{site.key}", body)
-                self.assertLess(body.index("subtract = var:sr_goal_before_colony"), body.index("sr_cf_store_new = yes"))
+                self.assertLess(body.index("subtract = var:sr_goal_before_colony"), body.index("sr_cf_store_new = {"))
                 gate = re.findall(r"sr_launch_window_gate_check = \{ BODY = (\w+) \}", body)
                 self.assertEqual(gate, [site.body] if site.body else [])
                 arrival = _block(self.values, f"sr_cf_arrival_{site.key}")
@@ -902,15 +902,24 @@ class FleetTest(unittest.TestCase):
                     self.assertLess(found.index(guard),
                                     found.index(f"set_global_variable = {{ name = sr_site_holder_{k} value = this }}"))
                 else:
-                    self.assertIn("sr_cf_store_new = yes", dispatch)
-                    self.assertIn("sr_cf_has_free_slot = yes", eligible)
-                    self.assertLess(eligible.index(f"sr_cf_targetable_{k} = yes"), eligible.index("sr_cf_has_free_slot"))
+                    # under Full a fleet bound for the world's location (colony ships design § 3.1)
+                    self.assertIn(f"sr_cf_store_new = {{ LOC = {site.location} CODE = {gss.location_code(site.location)} }}",
+                                  dispatch)
+                    self.assertIn(f"set_local_variable = {{ name = sr_cf_new_stage value = {site.stage} }}", dispatch)
+                    self.assertIn(f"sr_cf_reach_{site.location} = yes", eligible)
+                    # a free slot, or (under Full) a colony fleet of ours at Earth that
+                    # may go in its place (review of the colony ships PR)
+                    slot = f"sr_cf_slot_for_{site.location}_{site.stage} = yes"
+                    self.assertIn(slot, eligible)
+                    self.assertLess(eligible.index(f"sr_cf_targetable_{k} = yes"), eligible.index(slot))
         ready = _block(self.triggers, "sr_cf_target_ready")
         for site in gss.SITES:
             with self.subTest(target=site.key):
                 branch = re.search(rf"AND = \{{ var:sr_cf_target = {site.index} ([^\n]*) \}}\n", ready)
                 self.assertTrue(branch, site.key)
-                self.assertEqual("sr_cf_has_free_slot = yes" in branch.group(1), site not in gss.LUNAR)
+                self.assertEqual(f"sr_cf_slot_for_{site.location}_{site.stage} = yes" in branch.group(1),
+                                 site not in gss.LUNAR)
+                self.assertNotIn("sr_cf_has_free_slot", branch.group(1))
                 self.assertIn(f"sr_cf_targetable_{site.key} = yes", branch.group(1))
 
     def test_the_landing_site_discounts_its_world(self):
