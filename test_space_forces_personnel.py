@@ -334,8 +334,10 @@ class LossesTest(unittest.TestCase):
         cut = _block(self.fleet, "sr_fl_cut_role")
         self.assertLess(cut.index("name = sr_pers_full_was"), cut.index("sr_pers_note_lost = yes"))
         month = _block(self.fleet, "sr_fl_month_at")
-        # a slot cleared, attrition and the marine trim
-        self.assertEqual(month.count("sr_pers_note_lost = yes"), 3)
+        # a slot cleared and the marine trim; attrition, away or in flight, in the supply step it calls
+        self.assertEqual(month.count("sr_pers_note_lost = yes"), 2)
+        self.assertEqual(month.count("sr_fl_supply_month_at = { N = $N$ }"), 2)
+        self.assertEqual(_block(self.fleet, "sr_fl_supply_month_at").count("sr_pers_note_lost = yes"), 1)
         self.assertLess(month.index("sr_pers_note_lost = yes"), month.index("sr_fl_clear_at = { N = $N$ }"))
 
     def test_the_garrison_losses(self):
@@ -454,11 +456,17 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertIn("max = sr_fl_$N$_marine_capacity", take)
 
     def test_only_marines_past_the_full_room_die(self):
-        # Damage kills no crew: a damaged carrier's marines leave service alive.
+        # Damage kills no crew: a damaged carrier's marines leave service alive. The room at full is
+        # the carriers' and, since 2026-12-04, the rapid response hulls' (sr_fl_<n>_marine_capacity_full).
         month = _block(self.fleet, "sr_fl_month_at")
         trim = month[month.index("sr_fl_$N$_marines_value > sr_fl_$N$_marine_capacity"):]
-        self.assertLess(trim.index("sr_fl_$N$_carrier_full_value"), trim.index("sr_pers_note_lost = yes"))
-        self.assertIn("multiply = sr_fl_marines_per_carrier", trim[:trim.index("sr_pers_note_lost = yes")])
+        self.assertLess(trim.index("subtract = sr_fl_$N$_marine_capacity_full"), trim.index("sr_pers_note_lost = yes"))
+        generated = _raw(gsf.ROOT / gsf.VALUES_OUT)
+        for n in range(1, 10):
+            full = generated[generated.index(f"\nsr_fl_{n}_marine_capacity_full = {{"):]
+            full = full[:full.index("\n}\n")]
+            self.assertIn(f"value = sr_fl_{n}_carrier_full_value\n\tmultiply = sr_fl_marines_per_carrier", full)
+            self.assertIn(f"value = sr_fl_{n}_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes", full)
 
     def test_the_kill_shares_add_up(self):
         kill = _block(self.pers, "sr_pers_kill_step")

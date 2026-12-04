@@ -634,9 +634,90 @@ sr_fl_1_ai_free = {
 	has_variable = sr_fl_1_loc
 	NOT = { OR = { AND = { var:sr_fl_1_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_1_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_1_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_1_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_1_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_1_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_1_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_1_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_1_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_inner add = sr_fl_1_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_1_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_mars add = sr_fl_1_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_1_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_asteroids add = sr_fl_1_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_1_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_jupiter add = sr_fl_1_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_1_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_saturn add = sr_fl_1_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_1_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_uranus add = sr_fl_1_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_1_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_neptune add = sr_fl_1_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_1_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_1_supply_value >= { value = sr_fl_1_leg_quarters_kuiper add = sr_fl_1_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_1_ai_reaches_inner = {
+	sr_fl_1_ai_supplied_inner = yes
 	OR = {
 		sr_fl_1_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_1_leg_quarters_inner } }
@@ -647,8 +728,9 @@ sr_fl_1_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_1_ai_reaches_mars = {
+	sr_fl_1_ai_supplied_mars = yes
 	OR = {
 		sr_fl_1_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_1_leg_quarters_mars } }
@@ -659,8 +741,9 @@ sr_fl_1_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_1_ai_reaches_asteroids = {
+	sr_fl_1_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_1_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_1_leg_quarters_asteroids } }
@@ -671,8 +754,9 @@ sr_fl_1_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_1_ai_reaches_jupiter = {
+	sr_fl_1_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_1_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_1_leg_quarters_jupiter } }
@@ -683,8 +767,9 @@ sr_fl_1_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_1_ai_reaches_saturn = {
+	sr_fl_1_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_1_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_1_leg_quarters_saturn } }
@@ -695,8 +780,9 @@ sr_fl_1_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_1_ai_reaches_uranus = {
+	sr_fl_1_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_1_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_1_leg_quarters_uranus } }
@@ -707,8 +793,9 @@ sr_fl_1_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_1_ai_reaches_neptune = {
+	sr_fl_1_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_1_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_1_leg_quarters_neptune } }
@@ -719,8 +806,9 @@ sr_fl_1_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_1_ai_reaches_kuiper = {
+	sr_fl_1_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_1_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_1_leg_quarters_kuiper } }
@@ -731,12 +819,14 @@ sr_fl_1_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_1_ai_attacks_inner = {
 	sr_fl_1_docked = yes
 	sr_fl_1_may_depart_inner = yes
 	sr_fl_1_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_1_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_inner add = sr_fl_1_return_dv_inner }
@@ -744,12 +834,14 @@ sr_fl_1_ai_attacks_inner = {
 	sr_fl_1_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_1_ai_attacks_mars = {
 	sr_fl_1_docked = yes
 	sr_fl_1_may_depart_mars = yes
 	sr_fl_1_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_1_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_mars add = sr_fl_1_return_dv_mars }
@@ -757,12 +849,14 @@ sr_fl_1_ai_attacks_mars = {
 	sr_fl_1_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_1_ai_attacks_asteroids = {
 	sr_fl_1_docked = yes
 	sr_fl_1_may_depart_asteroids = yes
 	sr_fl_1_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_1_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_asteroids add = sr_fl_1_return_dv_asteroids }
@@ -770,12 +864,14 @@ sr_fl_1_ai_attacks_asteroids = {
 	sr_fl_1_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_1_ai_attacks_jupiter = {
 	sr_fl_1_docked = yes
 	sr_fl_1_may_depart_jupiter = yes
 	sr_fl_1_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_1_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_jupiter add = sr_fl_1_return_dv_jupiter }
@@ -783,12 +879,14 @@ sr_fl_1_ai_attacks_jupiter = {
 	sr_fl_1_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_1_ai_attacks_saturn = {
 	sr_fl_1_docked = yes
 	sr_fl_1_may_depart_saturn = yes
 	sr_fl_1_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_1_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_saturn add = sr_fl_1_return_dv_saturn }
@@ -796,12 +894,14 @@ sr_fl_1_ai_attacks_saturn = {
 	sr_fl_1_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_1_ai_attacks_uranus = {
 	sr_fl_1_docked = yes
 	sr_fl_1_may_depart_uranus = yes
 	sr_fl_1_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_1_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_uranus add = sr_fl_1_return_dv_uranus }
@@ -809,12 +909,14 @@ sr_fl_1_ai_attacks_uranus = {
 	sr_fl_1_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_1_ai_attacks_neptune = {
 	sr_fl_1_docked = yes
 	sr_fl_1_may_depart_neptune = yes
 	sr_fl_1_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_1_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_neptune add = sr_fl_1_return_dv_neptune }
@@ -822,12 +924,14 @@ sr_fl_1_ai_attacks_neptune = {
 	sr_fl_1_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_1_ai_attacks_kuiper = {
 	sr_fl_1_docked = yes
 	sr_fl_1_may_depart_kuiper = yes
 	sr_fl_1_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_1_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_kuiper add = sr_fl_1_return_dv_kuiper }
@@ -1463,9 +1567,90 @@ sr_fl_2_ai_free = {
 	has_variable = sr_fl_2_loc
 	NOT = { OR = { AND = { var:sr_fl_2_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_2_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_2_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_2_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_2_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_2_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_2_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_2_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_2_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_inner add = sr_fl_2_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_2_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_mars add = sr_fl_2_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_2_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_asteroids add = sr_fl_2_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_2_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_jupiter add = sr_fl_2_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_2_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_saturn add = sr_fl_2_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_2_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_uranus add = sr_fl_2_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_2_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_neptune add = sr_fl_2_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_2_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_2_supply_value >= { value = sr_fl_2_leg_quarters_kuiper add = sr_fl_2_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_2_ai_reaches_inner = {
+	sr_fl_2_ai_supplied_inner = yes
 	OR = {
 		sr_fl_2_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_2_leg_quarters_inner } }
@@ -1476,8 +1661,9 @@ sr_fl_2_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_2_ai_reaches_mars = {
+	sr_fl_2_ai_supplied_mars = yes
 	OR = {
 		sr_fl_2_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_2_leg_quarters_mars } }
@@ -1488,8 +1674,9 @@ sr_fl_2_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_2_ai_reaches_asteroids = {
+	sr_fl_2_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_2_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_2_leg_quarters_asteroids } }
@@ -1500,8 +1687,9 @@ sr_fl_2_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_2_ai_reaches_jupiter = {
+	sr_fl_2_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_2_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_2_leg_quarters_jupiter } }
@@ -1512,8 +1700,9 @@ sr_fl_2_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_2_ai_reaches_saturn = {
+	sr_fl_2_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_2_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_2_leg_quarters_saturn } }
@@ -1524,8 +1713,9 @@ sr_fl_2_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_2_ai_reaches_uranus = {
+	sr_fl_2_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_2_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_2_leg_quarters_uranus } }
@@ -1536,8 +1726,9 @@ sr_fl_2_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_2_ai_reaches_neptune = {
+	sr_fl_2_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_2_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_2_leg_quarters_neptune } }
@@ -1548,8 +1739,9 @@ sr_fl_2_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_2_ai_reaches_kuiper = {
+	sr_fl_2_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_2_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_2_leg_quarters_kuiper } }
@@ -1560,12 +1752,14 @@ sr_fl_2_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_2_ai_attacks_inner = {
 	sr_fl_2_docked = yes
 	sr_fl_2_may_depart_inner = yes
 	sr_fl_2_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_2_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_inner add = sr_fl_2_return_dv_inner }
@@ -1573,12 +1767,14 @@ sr_fl_2_ai_attacks_inner = {
 	sr_fl_2_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_2_ai_attacks_mars = {
 	sr_fl_2_docked = yes
 	sr_fl_2_may_depart_mars = yes
 	sr_fl_2_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_2_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_mars add = sr_fl_2_return_dv_mars }
@@ -1586,12 +1782,14 @@ sr_fl_2_ai_attacks_mars = {
 	sr_fl_2_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_2_ai_attacks_asteroids = {
 	sr_fl_2_docked = yes
 	sr_fl_2_may_depart_asteroids = yes
 	sr_fl_2_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_2_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_asteroids add = sr_fl_2_return_dv_asteroids }
@@ -1599,12 +1797,14 @@ sr_fl_2_ai_attacks_asteroids = {
 	sr_fl_2_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_2_ai_attacks_jupiter = {
 	sr_fl_2_docked = yes
 	sr_fl_2_may_depart_jupiter = yes
 	sr_fl_2_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_2_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_jupiter add = sr_fl_2_return_dv_jupiter }
@@ -1612,12 +1812,14 @@ sr_fl_2_ai_attacks_jupiter = {
 	sr_fl_2_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_2_ai_attacks_saturn = {
 	sr_fl_2_docked = yes
 	sr_fl_2_may_depart_saturn = yes
 	sr_fl_2_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_2_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_saturn add = sr_fl_2_return_dv_saturn }
@@ -1625,12 +1827,14 @@ sr_fl_2_ai_attacks_saturn = {
 	sr_fl_2_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_2_ai_attacks_uranus = {
 	sr_fl_2_docked = yes
 	sr_fl_2_may_depart_uranus = yes
 	sr_fl_2_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_2_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_uranus add = sr_fl_2_return_dv_uranus }
@@ -1638,12 +1842,14 @@ sr_fl_2_ai_attacks_uranus = {
 	sr_fl_2_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_2_ai_attacks_neptune = {
 	sr_fl_2_docked = yes
 	sr_fl_2_may_depart_neptune = yes
 	sr_fl_2_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_2_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_neptune add = sr_fl_2_return_dv_neptune }
@@ -1651,12 +1857,14 @@ sr_fl_2_ai_attacks_neptune = {
 	sr_fl_2_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_2_ai_attacks_kuiper = {
 	sr_fl_2_docked = yes
 	sr_fl_2_may_depart_kuiper = yes
 	sr_fl_2_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_2_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_kuiper add = sr_fl_2_return_dv_kuiper }
@@ -2292,9 +2500,90 @@ sr_fl_3_ai_free = {
 	has_variable = sr_fl_3_loc
 	NOT = { OR = { AND = { var:sr_fl_3_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_3_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_3_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_3_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_3_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_3_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_3_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_3_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_3_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_inner add = sr_fl_3_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_3_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_mars add = sr_fl_3_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_3_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_asteroids add = sr_fl_3_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_3_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_jupiter add = sr_fl_3_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_3_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_saturn add = sr_fl_3_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_3_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_uranus add = sr_fl_3_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_3_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_neptune add = sr_fl_3_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_3_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_3_supply_value >= { value = sr_fl_3_leg_quarters_kuiper add = sr_fl_3_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_3_ai_reaches_inner = {
+	sr_fl_3_ai_supplied_inner = yes
 	OR = {
 		sr_fl_3_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_3_leg_quarters_inner } }
@@ -2305,8 +2594,9 @@ sr_fl_3_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_3_ai_reaches_mars = {
+	sr_fl_3_ai_supplied_mars = yes
 	OR = {
 		sr_fl_3_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_3_leg_quarters_mars } }
@@ -2317,8 +2607,9 @@ sr_fl_3_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_3_ai_reaches_asteroids = {
+	sr_fl_3_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_3_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_3_leg_quarters_asteroids } }
@@ -2329,8 +2620,9 @@ sr_fl_3_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_3_ai_reaches_jupiter = {
+	sr_fl_3_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_3_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_3_leg_quarters_jupiter } }
@@ -2341,8 +2633,9 @@ sr_fl_3_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_3_ai_reaches_saturn = {
+	sr_fl_3_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_3_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_3_leg_quarters_saturn } }
@@ -2353,8 +2646,9 @@ sr_fl_3_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_3_ai_reaches_uranus = {
+	sr_fl_3_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_3_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_3_leg_quarters_uranus } }
@@ -2365,8 +2659,9 @@ sr_fl_3_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_3_ai_reaches_neptune = {
+	sr_fl_3_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_3_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_3_leg_quarters_neptune } }
@@ -2377,8 +2672,9 @@ sr_fl_3_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_3_ai_reaches_kuiper = {
+	sr_fl_3_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_3_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_3_leg_quarters_kuiper } }
@@ -2389,12 +2685,14 @@ sr_fl_3_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_3_ai_attacks_inner = {
 	sr_fl_3_docked = yes
 	sr_fl_3_may_depart_inner = yes
 	sr_fl_3_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_3_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_inner add = sr_fl_3_return_dv_inner }
@@ -2402,12 +2700,14 @@ sr_fl_3_ai_attacks_inner = {
 	sr_fl_3_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_3_ai_attacks_mars = {
 	sr_fl_3_docked = yes
 	sr_fl_3_may_depart_mars = yes
 	sr_fl_3_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_3_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_mars add = sr_fl_3_return_dv_mars }
@@ -2415,12 +2715,14 @@ sr_fl_3_ai_attacks_mars = {
 	sr_fl_3_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_3_ai_attacks_asteroids = {
 	sr_fl_3_docked = yes
 	sr_fl_3_may_depart_asteroids = yes
 	sr_fl_3_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_3_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_asteroids add = sr_fl_3_return_dv_asteroids }
@@ -2428,12 +2730,14 @@ sr_fl_3_ai_attacks_asteroids = {
 	sr_fl_3_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_3_ai_attacks_jupiter = {
 	sr_fl_3_docked = yes
 	sr_fl_3_may_depart_jupiter = yes
 	sr_fl_3_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_3_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_jupiter add = sr_fl_3_return_dv_jupiter }
@@ -2441,12 +2745,14 @@ sr_fl_3_ai_attacks_jupiter = {
 	sr_fl_3_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_3_ai_attacks_saturn = {
 	sr_fl_3_docked = yes
 	sr_fl_3_may_depart_saturn = yes
 	sr_fl_3_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_3_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_saturn add = sr_fl_3_return_dv_saturn }
@@ -2454,12 +2760,14 @@ sr_fl_3_ai_attacks_saturn = {
 	sr_fl_3_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_3_ai_attacks_uranus = {
 	sr_fl_3_docked = yes
 	sr_fl_3_may_depart_uranus = yes
 	sr_fl_3_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_3_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_uranus add = sr_fl_3_return_dv_uranus }
@@ -2467,12 +2775,14 @@ sr_fl_3_ai_attacks_uranus = {
 	sr_fl_3_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_3_ai_attacks_neptune = {
 	sr_fl_3_docked = yes
 	sr_fl_3_may_depart_neptune = yes
 	sr_fl_3_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_3_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_neptune add = sr_fl_3_return_dv_neptune }
@@ -2480,12 +2790,14 @@ sr_fl_3_ai_attacks_neptune = {
 	sr_fl_3_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_3_ai_attacks_kuiper = {
 	sr_fl_3_docked = yes
 	sr_fl_3_may_depart_kuiper = yes
 	sr_fl_3_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_3_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_kuiper add = sr_fl_3_return_dv_kuiper }
@@ -3121,9 +3433,90 @@ sr_fl_4_ai_free = {
 	has_variable = sr_fl_4_loc
 	NOT = { OR = { AND = { var:sr_fl_4_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_4_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_4_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_4_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_4_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_4_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_4_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_4_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_4_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_inner add = sr_fl_4_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_4_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_mars add = sr_fl_4_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_4_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_asteroids add = sr_fl_4_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_4_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_jupiter add = sr_fl_4_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_4_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_saturn add = sr_fl_4_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_4_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_uranus add = sr_fl_4_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_4_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_neptune add = sr_fl_4_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_4_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_4_supply_value >= { value = sr_fl_4_leg_quarters_kuiper add = sr_fl_4_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_4_ai_reaches_inner = {
+	sr_fl_4_ai_supplied_inner = yes
 	OR = {
 		sr_fl_4_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_4_leg_quarters_inner } }
@@ -3134,8 +3527,9 @@ sr_fl_4_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_4_ai_reaches_mars = {
+	sr_fl_4_ai_supplied_mars = yes
 	OR = {
 		sr_fl_4_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_4_leg_quarters_mars } }
@@ -3146,8 +3540,9 @@ sr_fl_4_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_4_ai_reaches_asteroids = {
+	sr_fl_4_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_4_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_4_leg_quarters_asteroids } }
@@ -3158,8 +3553,9 @@ sr_fl_4_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_4_ai_reaches_jupiter = {
+	sr_fl_4_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_4_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_4_leg_quarters_jupiter } }
@@ -3170,8 +3566,9 @@ sr_fl_4_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_4_ai_reaches_saturn = {
+	sr_fl_4_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_4_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_4_leg_quarters_saturn } }
@@ -3182,8 +3579,9 @@ sr_fl_4_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_4_ai_reaches_uranus = {
+	sr_fl_4_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_4_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_4_leg_quarters_uranus } }
@@ -3194,8 +3592,9 @@ sr_fl_4_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_4_ai_reaches_neptune = {
+	sr_fl_4_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_4_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_4_leg_quarters_neptune } }
@@ -3206,8 +3605,9 @@ sr_fl_4_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_4_ai_reaches_kuiper = {
+	sr_fl_4_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_4_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_4_leg_quarters_kuiper } }
@@ -3218,12 +3618,14 @@ sr_fl_4_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_4_ai_attacks_inner = {
 	sr_fl_4_docked = yes
 	sr_fl_4_may_depart_inner = yes
 	sr_fl_4_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_4_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_inner add = sr_fl_4_return_dv_inner }
@@ -3231,12 +3633,14 @@ sr_fl_4_ai_attacks_inner = {
 	sr_fl_4_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_4_ai_attacks_mars = {
 	sr_fl_4_docked = yes
 	sr_fl_4_may_depart_mars = yes
 	sr_fl_4_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_4_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_mars add = sr_fl_4_return_dv_mars }
@@ -3244,12 +3648,14 @@ sr_fl_4_ai_attacks_mars = {
 	sr_fl_4_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_4_ai_attacks_asteroids = {
 	sr_fl_4_docked = yes
 	sr_fl_4_may_depart_asteroids = yes
 	sr_fl_4_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_4_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_asteroids add = sr_fl_4_return_dv_asteroids }
@@ -3257,12 +3663,14 @@ sr_fl_4_ai_attacks_asteroids = {
 	sr_fl_4_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_4_ai_attacks_jupiter = {
 	sr_fl_4_docked = yes
 	sr_fl_4_may_depart_jupiter = yes
 	sr_fl_4_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_4_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_jupiter add = sr_fl_4_return_dv_jupiter }
@@ -3270,12 +3678,14 @@ sr_fl_4_ai_attacks_jupiter = {
 	sr_fl_4_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_4_ai_attacks_saturn = {
 	sr_fl_4_docked = yes
 	sr_fl_4_may_depart_saturn = yes
 	sr_fl_4_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_4_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_saturn add = sr_fl_4_return_dv_saturn }
@@ -3283,12 +3693,14 @@ sr_fl_4_ai_attacks_saturn = {
 	sr_fl_4_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_4_ai_attacks_uranus = {
 	sr_fl_4_docked = yes
 	sr_fl_4_may_depart_uranus = yes
 	sr_fl_4_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_4_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_uranus add = sr_fl_4_return_dv_uranus }
@@ -3296,12 +3708,14 @@ sr_fl_4_ai_attacks_uranus = {
 	sr_fl_4_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_4_ai_attacks_neptune = {
 	sr_fl_4_docked = yes
 	sr_fl_4_may_depart_neptune = yes
 	sr_fl_4_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_4_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_neptune add = sr_fl_4_return_dv_neptune }
@@ -3309,12 +3723,14 @@ sr_fl_4_ai_attacks_neptune = {
 	sr_fl_4_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_4_ai_attacks_kuiper = {
 	sr_fl_4_docked = yes
 	sr_fl_4_may_depart_kuiper = yes
 	sr_fl_4_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_4_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_kuiper add = sr_fl_4_return_dv_kuiper }
@@ -3950,9 +4366,90 @@ sr_fl_5_ai_free = {
 	has_variable = sr_fl_5_loc
 	NOT = { OR = { AND = { var:sr_fl_5_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_5_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_5_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_5_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_5_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_5_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_5_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_5_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_5_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_inner add = sr_fl_5_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_5_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_mars add = sr_fl_5_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_5_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_asteroids add = sr_fl_5_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_5_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_jupiter add = sr_fl_5_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_5_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_saturn add = sr_fl_5_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_5_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_uranus add = sr_fl_5_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_5_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_neptune add = sr_fl_5_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_5_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_5_supply_value >= { value = sr_fl_5_leg_quarters_kuiper add = sr_fl_5_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_5_ai_reaches_inner = {
+	sr_fl_5_ai_supplied_inner = yes
 	OR = {
 		sr_fl_5_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_5_leg_quarters_inner } }
@@ -3963,8 +4460,9 @@ sr_fl_5_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_5_ai_reaches_mars = {
+	sr_fl_5_ai_supplied_mars = yes
 	OR = {
 		sr_fl_5_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_5_leg_quarters_mars } }
@@ -3975,8 +4473,9 @@ sr_fl_5_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_5_ai_reaches_asteroids = {
+	sr_fl_5_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_5_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_5_leg_quarters_asteroids } }
@@ -3987,8 +4486,9 @@ sr_fl_5_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_5_ai_reaches_jupiter = {
+	sr_fl_5_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_5_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_5_leg_quarters_jupiter } }
@@ -3999,8 +4499,9 @@ sr_fl_5_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_5_ai_reaches_saturn = {
+	sr_fl_5_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_5_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_5_leg_quarters_saturn } }
@@ -4011,8 +4512,9 @@ sr_fl_5_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_5_ai_reaches_uranus = {
+	sr_fl_5_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_5_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_5_leg_quarters_uranus } }
@@ -4023,8 +4525,9 @@ sr_fl_5_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_5_ai_reaches_neptune = {
+	sr_fl_5_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_5_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_5_leg_quarters_neptune } }
@@ -4035,8 +4538,9 @@ sr_fl_5_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_5_ai_reaches_kuiper = {
+	sr_fl_5_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_5_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_5_leg_quarters_kuiper } }
@@ -4047,12 +4551,14 @@ sr_fl_5_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_5_ai_attacks_inner = {
 	sr_fl_5_docked = yes
 	sr_fl_5_may_depart_inner = yes
 	sr_fl_5_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_5_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_inner add = sr_fl_5_return_dv_inner }
@@ -4060,12 +4566,14 @@ sr_fl_5_ai_attacks_inner = {
 	sr_fl_5_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_5_ai_attacks_mars = {
 	sr_fl_5_docked = yes
 	sr_fl_5_may_depart_mars = yes
 	sr_fl_5_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_5_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_mars add = sr_fl_5_return_dv_mars }
@@ -4073,12 +4581,14 @@ sr_fl_5_ai_attacks_mars = {
 	sr_fl_5_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_5_ai_attacks_asteroids = {
 	sr_fl_5_docked = yes
 	sr_fl_5_may_depart_asteroids = yes
 	sr_fl_5_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_5_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_asteroids add = sr_fl_5_return_dv_asteroids }
@@ -4086,12 +4596,14 @@ sr_fl_5_ai_attacks_asteroids = {
 	sr_fl_5_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_5_ai_attacks_jupiter = {
 	sr_fl_5_docked = yes
 	sr_fl_5_may_depart_jupiter = yes
 	sr_fl_5_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_5_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_jupiter add = sr_fl_5_return_dv_jupiter }
@@ -4099,12 +4611,14 @@ sr_fl_5_ai_attacks_jupiter = {
 	sr_fl_5_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_5_ai_attacks_saturn = {
 	sr_fl_5_docked = yes
 	sr_fl_5_may_depart_saturn = yes
 	sr_fl_5_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_5_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_saturn add = sr_fl_5_return_dv_saturn }
@@ -4112,12 +4626,14 @@ sr_fl_5_ai_attacks_saturn = {
 	sr_fl_5_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_5_ai_attacks_uranus = {
 	sr_fl_5_docked = yes
 	sr_fl_5_may_depart_uranus = yes
 	sr_fl_5_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_5_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_uranus add = sr_fl_5_return_dv_uranus }
@@ -4125,12 +4641,14 @@ sr_fl_5_ai_attacks_uranus = {
 	sr_fl_5_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_5_ai_attacks_neptune = {
 	sr_fl_5_docked = yes
 	sr_fl_5_may_depart_neptune = yes
 	sr_fl_5_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_5_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_neptune add = sr_fl_5_return_dv_neptune }
@@ -4138,12 +4656,14 @@ sr_fl_5_ai_attacks_neptune = {
 	sr_fl_5_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_5_ai_attacks_kuiper = {
 	sr_fl_5_docked = yes
 	sr_fl_5_may_depart_kuiper = yes
 	sr_fl_5_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_5_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_kuiper add = sr_fl_5_return_dv_kuiper }
@@ -4779,9 +5299,90 @@ sr_fl_6_ai_free = {
 	has_variable = sr_fl_6_loc
 	NOT = { OR = { AND = { var:sr_fl_6_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_6_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_6_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_6_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_6_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_6_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_6_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_6_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_6_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_inner add = sr_fl_6_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_6_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_mars add = sr_fl_6_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_6_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_asteroids add = sr_fl_6_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_6_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_jupiter add = sr_fl_6_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_6_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_saturn add = sr_fl_6_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_6_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_uranus add = sr_fl_6_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_6_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_neptune add = sr_fl_6_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_6_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_6_supply_value >= { value = sr_fl_6_leg_quarters_kuiper add = sr_fl_6_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_6_ai_reaches_inner = {
+	sr_fl_6_ai_supplied_inner = yes
 	OR = {
 		sr_fl_6_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_6_leg_quarters_inner } }
@@ -4792,8 +5393,9 @@ sr_fl_6_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_6_ai_reaches_mars = {
+	sr_fl_6_ai_supplied_mars = yes
 	OR = {
 		sr_fl_6_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_6_leg_quarters_mars } }
@@ -4804,8 +5406,9 @@ sr_fl_6_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_6_ai_reaches_asteroids = {
+	sr_fl_6_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_6_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_6_leg_quarters_asteroids } }
@@ -4816,8 +5419,9 @@ sr_fl_6_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_6_ai_reaches_jupiter = {
+	sr_fl_6_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_6_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_6_leg_quarters_jupiter } }
@@ -4828,8 +5432,9 @@ sr_fl_6_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_6_ai_reaches_saturn = {
+	sr_fl_6_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_6_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_6_leg_quarters_saturn } }
@@ -4840,8 +5445,9 @@ sr_fl_6_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_6_ai_reaches_uranus = {
+	sr_fl_6_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_6_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_6_leg_quarters_uranus } }
@@ -4852,8 +5458,9 @@ sr_fl_6_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_6_ai_reaches_neptune = {
+	sr_fl_6_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_6_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_6_leg_quarters_neptune } }
@@ -4864,8 +5471,9 @@ sr_fl_6_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_6_ai_reaches_kuiper = {
+	sr_fl_6_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_6_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_6_leg_quarters_kuiper } }
@@ -4876,12 +5484,14 @@ sr_fl_6_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_6_ai_attacks_inner = {
 	sr_fl_6_docked = yes
 	sr_fl_6_may_depart_inner = yes
 	sr_fl_6_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_6_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_inner add = sr_fl_6_return_dv_inner }
@@ -4889,12 +5499,14 @@ sr_fl_6_ai_attacks_inner = {
 	sr_fl_6_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_6_ai_attacks_mars = {
 	sr_fl_6_docked = yes
 	sr_fl_6_may_depart_mars = yes
 	sr_fl_6_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_6_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_mars add = sr_fl_6_return_dv_mars }
@@ -4902,12 +5514,14 @@ sr_fl_6_ai_attacks_mars = {
 	sr_fl_6_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_6_ai_attacks_asteroids = {
 	sr_fl_6_docked = yes
 	sr_fl_6_may_depart_asteroids = yes
 	sr_fl_6_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_6_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_asteroids add = sr_fl_6_return_dv_asteroids }
@@ -4915,12 +5529,14 @@ sr_fl_6_ai_attacks_asteroids = {
 	sr_fl_6_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_6_ai_attacks_jupiter = {
 	sr_fl_6_docked = yes
 	sr_fl_6_may_depart_jupiter = yes
 	sr_fl_6_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_6_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_jupiter add = sr_fl_6_return_dv_jupiter }
@@ -4928,12 +5544,14 @@ sr_fl_6_ai_attacks_jupiter = {
 	sr_fl_6_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_6_ai_attacks_saturn = {
 	sr_fl_6_docked = yes
 	sr_fl_6_may_depart_saturn = yes
 	sr_fl_6_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_6_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_saturn add = sr_fl_6_return_dv_saturn }
@@ -4941,12 +5559,14 @@ sr_fl_6_ai_attacks_saturn = {
 	sr_fl_6_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_6_ai_attacks_uranus = {
 	sr_fl_6_docked = yes
 	sr_fl_6_may_depart_uranus = yes
 	sr_fl_6_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_6_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_uranus add = sr_fl_6_return_dv_uranus }
@@ -4954,12 +5574,14 @@ sr_fl_6_ai_attacks_uranus = {
 	sr_fl_6_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_6_ai_attacks_neptune = {
 	sr_fl_6_docked = yes
 	sr_fl_6_may_depart_neptune = yes
 	sr_fl_6_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_6_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_neptune add = sr_fl_6_return_dv_neptune }
@@ -4967,12 +5589,14 @@ sr_fl_6_ai_attacks_neptune = {
 	sr_fl_6_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_6_ai_attacks_kuiper = {
 	sr_fl_6_docked = yes
 	sr_fl_6_may_depart_kuiper = yes
 	sr_fl_6_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_6_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_kuiper add = sr_fl_6_return_dv_kuiper }
@@ -5608,9 +6232,90 @@ sr_fl_7_ai_free = {
 	has_variable = sr_fl_7_loc
 	NOT = { OR = { AND = { var:sr_fl_7_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_7_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_7_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_7_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_7_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_7_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_7_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_7_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_7_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_inner add = sr_fl_7_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_7_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_mars add = sr_fl_7_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_7_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_asteroids add = sr_fl_7_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_7_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_jupiter add = sr_fl_7_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_7_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_saturn add = sr_fl_7_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_7_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_uranus add = sr_fl_7_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_7_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_neptune add = sr_fl_7_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_7_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_7_supply_value >= { value = sr_fl_7_leg_quarters_kuiper add = sr_fl_7_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_7_ai_reaches_inner = {
+	sr_fl_7_ai_supplied_inner = yes
 	OR = {
 		sr_fl_7_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_7_leg_quarters_inner } }
@@ -5621,8 +6326,9 @@ sr_fl_7_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_7_ai_reaches_mars = {
+	sr_fl_7_ai_supplied_mars = yes
 	OR = {
 		sr_fl_7_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_7_leg_quarters_mars } }
@@ -5633,8 +6339,9 @@ sr_fl_7_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_7_ai_reaches_asteroids = {
+	sr_fl_7_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_7_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_7_leg_quarters_asteroids } }
@@ -5645,8 +6352,9 @@ sr_fl_7_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_7_ai_reaches_jupiter = {
+	sr_fl_7_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_7_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_7_leg_quarters_jupiter } }
@@ -5657,8 +6365,9 @@ sr_fl_7_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_7_ai_reaches_saturn = {
+	sr_fl_7_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_7_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_7_leg_quarters_saturn } }
@@ -5669,8 +6378,9 @@ sr_fl_7_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_7_ai_reaches_uranus = {
+	sr_fl_7_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_7_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_7_leg_quarters_uranus } }
@@ -5681,8 +6391,9 @@ sr_fl_7_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_7_ai_reaches_neptune = {
+	sr_fl_7_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_7_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_7_leg_quarters_neptune } }
@@ -5693,8 +6404,9 @@ sr_fl_7_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_7_ai_reaches_kuiper = {
+	sr_fl_7_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_7_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_7_leg_quarters_kuiper } }
@@ -5705,12 +6417,14 @@ sr_fl_7_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_7_ai_attacks_inner = {
 	sr_fl_7_docked = yes
 	sr_fl_7_may_depart_inner = yes
 	sr_fl_7_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_7_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_inner add = sr_fl_7_return_dv_inner }
@@ -5718,12 +6432,14 @@ sr_fl_7_ai_attacks_inner = {
 	sr_fl_7_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_7_ai_attacks_mars = {
 	sr_fl_7_docked = yes
 	sr_fl_7_may_depart_mars = yes
 	sr_fl_7_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_7_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_mars add = sr_fl_7_return_dv_mars }
@@ -5731,12 +6447,14 @@ sr_fl_7_ai_attacks_mars = {
 	sr_fl_7_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_7_ai_attacks_asteroids = {
 	sr_fl_7_docked = yes
 	sr_fl_7_may_depart_asteroids = yes
 	sr_fl_7_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_7_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_asteroids add = sr_fl_7_return_dv_asteroids }
@@ -5744,12 +6462,14 @@ sr_fl_7_ai_attacks_asteroids = {
 	sr_fl_7_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_7_ai_attacks_jupiter = {
 	sr_fl_7_docked = yes
 	sr_fl_7_may_depart_jupiter = yes
 	sr_fl_7_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_7_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_jupiter add = sr_fl_7_return_dv_jupiter }
@@ -5757,12 +6477,14 @@ sr_fl_7_ai_attacks_jupiter = {
 	sr_fl_7_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_7_ai_attacks_saturn = {
 	sr_fl_7_docked = yes
 	sr_fl_7_may_depart_saturn = yes
 	sr_fl_7_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_7_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_saturn add = sr_fl_7_return_dv_saturn }
@@ -5770,12 +6492,14 @@ sr_fl_7_ai_attacks_saturn = {
 	sr_fl_7_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_7_ai_attacks_uranus = {
 	sr_fl_7_docked = yes
 	sr_fl_7_may_depart_uranus = yes
 	sr_fl_7_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_7_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_uranus add = sr_fl_7_return_dv_uranus }
@@ -5783,12 +6507,14 @@ sr_fl_7_ai_attacks_uranus = {
 	sr_fl_7_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_7_ai_attacks_neptune = {
 	sr_fl_7_docked = yes
 	sr_fl_7_may_depart_neptune = yes
 	sr_fl_7_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_7_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_neptune add = sr_fl_7_return_dv_neptune }
@@ -5796,12 +6522,14 @@ sr_fl_7_ai_attacks_neptune = {
 	sr_fl_7_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_7_ai_attacks_kuiper = {
 	sr_fl_7_docked = yes
 	sr_fl_7_may_depart_kuiper = yes
 	sr_fl_7_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_7_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_kuiper add = sr_fl_7_return_dv_kuiper }
@@ -6437,9 +7165,90 @@ sr_fl_8_ai_free = {
 	has_variable = sr_fl_8_loc
 	NOT = { OR = { AND = { var:sr_fl_8_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_8_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_8_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_8_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_8_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_8_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_8_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_8_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_8_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_inner add = sr_fl_8_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_8_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_mars add = sr_fl_8_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_8_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_asteroids add = sr_fl_8_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_8_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_jupiter add = sr_fl_8_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_8_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_saturn add = sr_fl_8_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_8_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_uranus add = sr_fl_8_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_8_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_neptune add = sr_fl_8_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_8_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_8_supply_value >= { value = sr_fl_8_leg_quarters_kuiper add = sr_fl_8_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_8_ai_reaches_inner = {
+	sr_fl_8_ai_supplied_inner = yes
 	OR = {
 		sr_fl_8_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_8_leg_quarters_inner } }
@@ -6450,8 +7259,9 @@ sr_fl_8_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_8_ai_reaches_mars = {
+	sr_fl_8_ai_supplied_mars = yes
 	OR = {
 		sr_fl_8_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_8_leg_quarters_mars } }
@@ -6462,8 +7272,9 @@ sr_fl_8_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_8_ai_reaches_asteroids = {
+	sr_fl_8_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_8_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_8_leg_quarters_asteroids } }
@@ -6474,8 +7285,9 @@ sr_fl_8_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_8_ai_reaches_jupiter = {
+	sr_fl_8_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_8_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_8_leg_quarters_jupiter } }
@@ -6486,8 +7298,9 @@ sr_fl_8_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_8_ai_reaches_saturn = {
+	sr_fl_8_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_8_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_8_leg_quarters_saturn } }
@@ -6498,8 +7311,9 @@ sr_fl_8_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_8_ai_reaches_uranus = {
+	sr_fl_8_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_8_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_8_leg_quarters_uranus } }
@@ -6510,8 +7324,9 @@ sr_fl_8_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_8_ai_reaches_neptune = {
+	sr_fl_8_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_8_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_8_leg_quarters_neptune } }
@@ -6522,8 +7337,9 @@ sr_fl_8_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_8_ai_reaches_kuiper = {
+	sr_fl_8_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_8_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_8_leg_quarters_kuiper } }
@@ -6534,12 +7350,14 @@ sr_fl_8_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_8_ai_attacks_inner = {
 	sr_fl_8_docked = yes
 	sr_fl_8_may_depart_inner = yes
 	sr_fl_8_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_8_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_inner add = sr_fl_8_return_dv_inner }
@@ -6547,12 +7365,14 @@ sr_fl_8_ai_attacks_inner = {
 	sr_fl_8_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_8_ai_attacks_mars = {
 	sr_fl_8_docked = yes
 	sr_fl_8_may_depart_mars = yes
 	sr_fl_8_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_8_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_mars add = sr_fl_8_return_dv_mars }
@@ -6560,12 +7380,14 @@ sr_fl_8_ai_attacks_mars = {
 	sr_fl_8_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_8_ai_attacks_asteroids = {
 	sr_fl_8_docked = yes
 	sr_fl_8_may_depart_asteroids = yes
 	sr_fl_8_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_8_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_asteroids add = sr_fl_8_return_dv_asteroids }
@@ -6573,12 +7395,14 @@ sr_fl_8_ai_attacks_asteroids = {
 	sr_fl_8_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_8_ai_attacks_jupiter = {
 	sr_fl_8_docked = yes
 	sr_fl_8_may_depart_jupiter = yes
 	sr_fl_8_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_8_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_jupiter add = sr_fl_8_return_dv_jupiter }
@@ -6586,12 +7410,14 @@ sr_fl_8_ai_attacks_jupiter = {
 	sr_fl_8_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_8_ai_attacks_saturn = {
 	sr_fl_8_docked = yes
 	sr_fl_8_may_depart_saturn = yes
 	sr_fl_8_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_8_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_saturn add = sr_fl_8_return_dv_saturn }
@@ -6599,12 +7425,14 @@ sr_fl_8_ai_attacks_saturn = {
 	sr_fl_8_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_8_ai_attacks_uranus = {
 	sr_fl_8_docked = yes
 	sr_fl_8_may_depart_uranus = yes
 	sr_fl_8_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_8_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_uranus add = sr_fl_8_return_dv_uranus }
@@ -6612,12 +7440,14 @@ sr_fl_8_ai_attacks_uranus = {
 	sr_fl_8_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_8_ai_attacks_neptune = {
 	sr_fl_8_docked = yes
 	sr_fl_8_may_depart_neptune = yes
 	sr_fl_8_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_8_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_neptune add = sr_fl_8_return_dv_neptune }
@@ -6625,12 +7455,14 @@ sr_fl_8_ai_attacks_neptune = {
 	sr_fl_8_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_8_ai_attacks_kuiper = {
 	sr_fl_8_docked = yes
 	sr_fl_8_may_depart_kuiper = yes
 	sr_fl_8_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_8_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_kuiper add = sr_fl_8_return_dv_kuiper }
@@ -7266,9 +8098,90 @@ sr_fl_9_ai_free = {
 	has_variable = sr_fl_9_loc
 	NOT = { OR = { AND = { var:sr_fl_9_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_9_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_9_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_9_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_9_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_9_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_9_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_9_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
+# Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_9_ai_supplied_inner = {
+	OR = {
+		AND = { sr_loc_port_inner = yes sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_inner add = sr_fl_9_return_quarters_inner divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to Mars (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_9_ai_supplied_mars = {
+	OR = {
+		AND = { sr_loc_port_mars = yes sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_mars add = sr_fl_9_return_quarters_mars divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Asteroid Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_9_ai_supplied_asteroids = {
+	OR = {
+		AND = { sr_loc_port_asteroids = yes sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_asteroids add = sr_fl_9_return_quarters_asteroids divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Jupiter system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_9_ai_supplied_jupiter = {
+	OR = {
+		AND = { sr_loc_port_jupiter = yes sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_jupiter add = sr_fl_9_return_quarters_jupiter divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Saturn system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_9_ai_supplied_saturn = {
+	OR = {
+		AND = { sr_loc_port_saturn = yes sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_saturn add = sr_fl_9_return_quarters_saturn divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Uranus system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_9_ai_supplied_uranus = {
+	OR = {
+		AND = { sr_loc_port_uranus = yes sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_uranus add = sr_fl_9_return_quarters_uranus divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Neptune system (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_9_ai_supplied_neptune = {
+	OR = {
+		AND = { sr_loc_port_neptune = yes sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_neptune add = sr_fl_9_return_quarters_neptune divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
+# Its supply covers the trip to the Kuiper Belt (the owner, 2026-12-04: supply in transit),
+# with sr_fl_ai_supply_margin_months to spare: there and home again, or there
+# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI
+# fleet never leaves on a trip its supply can't cover.
+sr_fl_9_ai_supplied_kuiper = {
+	OR = {
+		AND = { sr_loc_port_kuiper = yes sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months } }
+		sr_fl_9_supply_value >= { value = sr_fl_9_leg_quarters_kuiper add = sr_fl_9_return_quarters_kuiper divide = 4 add = sr_fl_ai_supply_margin_months }
+	}
+}
 # It reaches Mercury and Venus within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_9_ai_reaches_inner = {
+	sr_fl_9_ai_supplied_inner = yes
 	OR = {
 		sr_fl_9_leg_quarters_inner <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_inner global_var:sr_loc_inbound_first_inner >= { value = sr_fl_tick_now add = sr_fl_9_leg_quarters_inner } }
@@ -7279,8 +8192,9 @@ sr_fl_9_ai_reaches_inner = {
 	}
 }
 # It reaches Mars within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_9_ai_reaches_mars = {
+	sr_fl_9_ai_supplied_mars = yes
 	OR = {
 		sr_fl_9_leg_quarters_mars <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_mars global_var:sr_loc_inbound_first_mars >= { value = sr_fl_tick_now add = sr_fl_9_leg_quarters_mars } }
@@ -7291,8 +8205,9 @@ sr_fl_9_ai_reaches_mars = {
 	}
 }
 # It reaches the Asteroid Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_9_ai_reaches_asteroids = {
+	sr_fl_9_ai_supplied_asteroids = yes
 	OR = {
 		sr_fl_9_leg_quarters_asteroids <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_asteroids global_var:sr_loc_inbound_first_asteroids >= { value = sr_fl_tick_now add = sr_fl_9_leg_quarters_asteroids } }
@@ -7303,8 +8218,9 @@ sr_fl_9_ai_reaches_asteroids = {
 	}
 }
 # It reaches the Jupiter system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_9_ai_reaches_jupiter = {
+	sr_fl_9_ai_supplied_jupiter = yes
 	OR = {
 		sr_fl_9_leg_quarters_jupiter <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_jupiter global_var:sr_loc_inbound_first_jupiter >= { value = sr_fl_tick_now add = sr_fl_9_leg_quarters_jupiter } }
@@ -7315,8 +8231,9 @@ sr_fl_9_ai_reaches_jupiter = {
 	}
 }
 # It reaches the Saturn system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_9_ai_reaches_saturn = {
+	sr_fl_9_ai_supplied_saturn = yes
 	OR = {
 		sr_fl_9_leg_quarters_saturn <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_saturn global_var:sr_loc_inbound_first_saturn >= { value = sr_fl_tick_now add = sr_fl_9_leg_quarters_saturn } }
@@ -7327,8 +8244,9 @@ sr_fl_9_ai_reaches_saturn = {
 	}
 }
 # It reaches the Uranus system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_9_ai_reaches_uranus = {
+	sr_fl_9_ai_supplied_uranus = yes
 	OR = {
 		sr_fl_9_leg_quarters_uranus <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_uranus global_var:sr_loc_inbound_first_uranus >= { value = sr_fl_tick_now add = sr_fl_9_leg_quarters_uranus } }
@@ -7339,8 +8257,9 @@ sr_fl_9_ai_reaches_uranus = {
 	}
 }
 # It reaches the Neptune system within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_9_ai_reaches_neptune = {
+	sr_fl_9_ai_supplied_neptune = yes
 	OR = {
 		sr_fl_9_leg_quarters_neptune <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_neptune global_var:sr_loc_inbound_first_neptune >= { value = sr_fl_tick_now add = sr_fl_9_leg_quarters_neptune } }
@@ -7351,8 +8270,9 @@ sr_fl_9_ai_reaches_neptune = {
 	}
 }
 # It reaches the Kuiper Belt within six months (sr_fl_ai_reach_quarters) or before the first
-# fleet bound there, and can come home again or dock there.
+# fleet bound there, can come home again or dock there, and has the supply for it.
 sr_fl_9_ai_reaches_kuiper = {
+	sr_fl_9_ai_supplied_kuiper = yes
 	OR = {
 		sr_fl_9_leg_quarters_kuiper <= sr_fl_ai_reach_quarters
 		AND = { has_global_variable = sr_loc_inbound_first_kuiper global_var:sr_loc_inbound_first_kuiper >= { value = sr_fl_tick_now add = sr_fl_9_leg_quarters_kuiper } }
@@ -7363,12 +8283,14 @@ sr_fl_9_ai_reaches_kuiper = {
 	}
 }
 # 6c: it may attack Mercury and Venus: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_9_ai_attacks_inner = {
 	sr_fl_9_docked = yes
 	sr_fl_9_may_depart_inner = yes
 	sr_fl_9_leg_quarters_inner <= sr_fl_ai_attack_quarters
+	sr_fl_9_ai_supplied_inner = yes
 	OR = {
 		sr_loc_port_inner = yes
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_inner add = sr_fl_9_return_dv_inner }
@@ -7376,12 +8298,14 @@ sr_fl_9_ai_attacks_inner = {
 	sr_fl_9_strength >= { value = sr_loc_ai_enemy_force_inner multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack Mars: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_9_ai_attacks_mars = {
 	sr_fl_9_docked = yes
 	sr_fl_9_may_depart_mars = yes
 	sr_fl_9_leg_quarters_mars <= sr_fl_ai_attack_quarters
+	sr_fl_9_ai_supplied_mars = yes
 	OR = {
 		sr_loc_port_mars = yes
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_mars add = sr_fl_9_return_dv_mars }
@@ -7389,12 +8313,14 @@ sr_fl_9_ai_attacks_mars = {
 	sr_fl_9_strength >= { value = sr_loc_ai_enemy_force_mars multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Asteroid Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_9_ai_attacks_asteroids = {
 	sr_fl_9_docked = yes
 	sr_fl_9_may_depart_asteroids = yes
 	sr_fl_9_leg_quarters_asteroids <= sr_fl_ai_attack_quarters
+	sr_fl_9_ai_supplied_asteroids = yes
 	OR = {
 		sr_loc_port_asteroids = yes
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_asteroids add = sr_fl_9_return_dv_asteroids }
@@ -7402,12 +8328,14 @@ sr_fl_9_ai_attacks_asteroids = {
 	sr_fl_9_strength >= { value = sr_loc_ai_enemy_force_asteroids multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Jupiter system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_9_ai_attacks_jupiter = {
 	sr_fl_9_docked = yes
 	sr_fl_9_may_depart_jupiter = yes
 	sr_fl_9_leg_quarters_jupiter <= sr_fl_ai_attack_quarters
+	sr_fl_9_ai_supplied_jupiter = yes
 	OR = {
 		sr_loc_port_jupiter = yes
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_jupiter add = sr_fl_9_return_dv_jupiter }
@@ -7415,12 +8343,14 @@ sr_fl_9_ai_attacks_jupiter = {
 	sr_fl_9_strength >= { value = sr_loc_ai_enemy_force_jupiter multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Saturn system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_9_ai_attacks_saturn = {
 	sr_fl_9_docked = yes
 	sr_fl_9_may_depart_saturn = yes
 	sr_fl_9_leg_quarters_saturn <= sr_fl_ai_attack_quarters
+	sr_fl_9_ai_supplied_saturn = yes
 	OR = {
 		sr_loc_port_saturn = yes
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_saturn add = sr_fl_9_return_dv_saturn }
@@ -7428,12 +8358,14 @@ sr_fl_9_ai_attacks_saturn = {
 	sr_fl_9_strength >= { value = sr_loc_ai_enemy_force_saturn multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Uranus system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_9_ai_attacks_uranus = {
 	sr_fl_9_docked = yes
 	sr_fl_9_may_depart_uranus = yes
 	sr_fl_9_leg_quarters_uranus <= sr_fl_ai_attack_quarters
+	sr_fl_9_ai_supplied_uranus = yes
 	OR = {
 		sr_loc_port_uranus = yes
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_uranus add = sr_fl_9_return_dv_uranus }
@@ -7441,12 +8373,14 @@ sr_fl_9_ai_attacks_uranus = {
 	sr_fl_9_strength >= { value = sr_loc_ai_enemy_force_uranus multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Neptune system: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_9_ai_attacks_neptune = {
 	sr_fl_9_docked = yes
 	sr_fl_9_may_depart_neptune = yes
 	sr_fl_9_leg_quarters_neptune <= sr_fl_ai_attack_quarters
+	sr_fl_9_ai_supplied_neptune = yes
 	OR = {
 		sr_loc_port_neptune = yes
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_neptune add = sr_fl_9_return_dv_neptune }
@@ -7454,12 +8388,14 @@ sr_fl_9_ai_attacks_neptune = {
 	sr_fl_9_strength >= { value = sr_loc_ai_enemy_force_neptune multiply = sr_fl_ai_attack_margin }
 }
 # 6c: it may attack the Kuiper Belt: docked, within sr_fl_ai_attack_quarters' leg, able to
-# come home again or dock there, and outmatching the enemy's force there
-# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.
+# come home again or dock there, with the supply for it, and outmatching the
+# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin
+# times over.
 sr_fl_9_ai_attacks_kuiper = {
 	sr_fl_9_docked = yes
 	sr_fl_9_may_depart_kuiper = yes
 	sr_fl_9_leg_quarters_kuiper <= sr_fl_ai_attack_quarters
+	sr_fl_9_ai_supplied_kuiper = yes
 	OR = {
 		sr_loc_port_kuiper = yes
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_kuiper add = sr_fl_9_return_dv_kuiper }

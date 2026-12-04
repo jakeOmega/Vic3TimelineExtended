@@ -481,20 +481,28 @@ class DockTest(unittest.TestCase):
         for key in ("fw_dock_tt", "fw_repair_tt", "fw_fire_fleets_tt"):
             with self.subTest(key=key):
                 self.assertIn("$building_space_command$ in a state we control", loc[f"je_space_race_widget_{key}"])
-        # Away from a dock supply counts down only at a location (sr_fl_month_at acts on a slot with one).
-        self.assertIn("At a location with no dock its supply counts down", loc["je_space_race_widget_fw_dock_tt"])
+        # Away from a dock supply counts down, in flight too since 2026-12-04 (sr_fl_month_at).
+        self.assertIn("In flight and at a location with no dock, its supply counts down", loc["je_space_race_widget_fw_dock_tt"])
 
-    def test_supply_holds_in_flight_and_the_texts_say_so(self):
-        """sr_fl_month_at acts only on a slot with a location, so a fleet in
-        flight spends no supply however long the leg. The concept, the Supply
-        hover and the player guide said it counted down "away from a dock"
-        until #2057, which read as a month of supply for each month of a leg."""
+    def test_supply_runs_down_in_flight_and_the_texts_say_so(self):
+        """The owner, 2026-12-04: "use supplies in transit". sr_fl_month_at spends a
+        month of supply on a fleet in flight (a slot with a destination and no
+        location) as on one away from a dock, through the one step
+        (sr_fl_supply_month_at), and the month's attrition comes only once none
+        is left at the month's start. From #2057 until then a fleet in flight
+        spent none, and the concept, the Supply hover and the guide said so."""
         effects = _read(os.path.join(REPO, "common", "scripted_effects", "sr_fleet_effects.txt"))
         month = effects[effects.index("\nsr_fl_month_at = {"):]
         month = month[:month.index("\n}\n")]
         self.assertTrue(month.startswith("\nsr_fl_month_at = {\n\tif = {\n\t\tlimit = { has_variable = sr_fl_$N$_loc }"))
-        self.assertNotRegex(month, r"\n\telse", "an outer else would act on a fleet in flight")
-        self.assertIn("subtract = 1", month)
+        self.assertRegex(month, r"\n\telse_if = \{\n\t\tlimit = \{ has_variable = sr_fl_\$N\$_dest \}\n"
+                                r"\t\tsr_fl_supply_month_at = \{ N = \$N\$ \}\n\t\}")
+        self.assertRegex(month, r"\t\telse = \{\n\t\t\tsr_fl_supply_month_at = \{ N = \$N\$ \}\n\t\t\}")
+        step = effects[effects.index("\nsr_fl_supply_month_at = {"):]
+        step = step[:step.index("\n}\n")]
+        self.assertLess(step.index("limit = { sr_fl_$N$_supply_value > 0 }"), step.index("subtract = 1"))
+        self.assertLess(step.index("subtract = 1"), step.index("\telse = {"))
+        self.assertLess(step.index("\telse = {"), step.index("sr_fl_attrition_at = { N = $N$ }"))
         loc = dict(re.findall(r'(?m)^ (\w+):\d* "(.*)"$', _read(LOC)))
         concepts = dict(re.findall(r'(?m)^ (\w+):\d* "(.*)"$', _read(os.path.join(
             REPO, "localization", "english", "te_concepts_l_english.yml"))))
@@ -504,9 +512,19 @@ class DockTest(unittest.TestCase):
         for name, text in texts.items():
             with self.subTest(text=name):
                 self.assertNotIn("away from a dock", text.lower())
-        self.assertIn("spending propellant but no supply", texts["concept"])
-        self.assertIn("holds while the fleet is in flight", texts["supply hover"])
-        self.assertIn("A fleet in flight\nuses none, however long the leg.", guide)
+                self.assertNotIn("but no supply", text)
+                self.assertNotIn("holds while the fleet is in flight", text)
+                self.assertNotIn("uses none, however long", " ".join(text.split()))
+        self.assertIn("a month of supply for each month in flight", texts["concept"])
+        self.assertIn("each month the fleet spends in flight or at a location with no dock", texts["supply hover"])
+        self.assertIn("A fleet in flight uses a month of supply each month", " ".join(guide.split()))
+        # The figures in the texts are the script's.
+        values = _read(os.path.join(REPO, "common", "script_values", "sr_fleet_values.txt"))
+        factor = re.search(r"(?m)^sr_fl_tender_supply_factor = \{ value = (\d+) \}", values).group(1)
+        tender = re.search(r"(?m)^sr_fl_endurance_tender = \{ value = (\d+) \}", values).group(1)
+        self.assertIn(f"1 plus #v {factor}#! times their share", texts["supply hover"])
+        self.assertIn(f"1 plus #v {factor}#! times their share", concepts["concept_sr_role_tender_desc"])
+        self.assertIn(f"#v {tender}#! months of supply", concepts["concept_sr_role_tender_desc"])
 
 
 class TextTest(unittest.TestCase):

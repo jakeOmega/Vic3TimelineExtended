@@ -133,22 +133,43 @@ sr_fl_1_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_1_dv_tender_add = { value = sr_fl_1_tender_share multiply = sr_fl_1_capacity_base }
 sr_fl_1_dv_tender_pct = { value = sr_fl_1_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_1_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_1_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_1_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_1_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_1_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_1_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_1_strength > sr_fl_1_tender_value }
-		multiply = { value = sr_fl_1_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_1_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_1_strength > sr_fl_1_tender_value } add = { value = sr_fl_1_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_1_endurance = { value = sr_fl_1_endurance_base multiply = sr_fl_1_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_1_supply_quarters = { value = sr_fl_1_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_1_marine_capacity = {
 	value = sr_fl_1_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_1_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_1_marine_capacity_full = {
+	value = sr_fl_1_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_1_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -192,12 +213,26 @@ sr_fl_1_return_dv_inner = {
 	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_1_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_1_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_1_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_1_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -206,12 +241,26 @@ sr_fl_1_return_dv_asteroids = {
 	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_1_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_1_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_1_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_1_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -220,12 +269,26 @@ sr_fl_1_return_dv_saturn = {
 	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_1_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_1_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_1_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_1_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -234,12 +297,26 @@ sr_fl_1_return_dv_neptune = {
 	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_1_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_1_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_1_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_1_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_1_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_1_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_1_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_1_leg_quarters_earth = {
 	value = 0
@@ -1190,22 +1267,43 @@ sr_fl_2_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_2_dv_tender_add = { value = sr_fl_2_tender_share multiply = sr_fl_2_capacity_base }
 sr_fl_2_dv_tender_pct = { value = sr_fl_2_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_2_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_2_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_2_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_2_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_2_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_2_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_2_strength > sr_fl_2_tender_value }
-		multiply = { value = sr_fl_2_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_2_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_2_strength > sr_fl_2_tender_value } add = { value = sr_fl_2_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_2_endurance = { value = sr_fl_2_endurance_base multiply = sr_fl_2_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_2_supply_quarters = { value = sr_fl_2_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_2_marine_capacity = {
 	value = sr_fl_2_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_2_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_2_marine_capacity_full = {
+	value = sr_fl_2_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_2_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -1249,12 +1347,26 @@ sr_fl_2_return_dv_inner = {
 	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_2_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_2_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_2_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_2_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -1263,12 +1375,26 @@ sr_fl_2_return_dv_asteroids = {
 	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_2_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_2_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_2_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_2_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -1277,12 +1403,26 @@ sr_fl_2_return_dv_saturn = {
 	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_2_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_2_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_2_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_2_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -1291,12 +1431,26 @@ sr_fl_2_return_dv_neptune = {
 	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_2_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_2_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_2_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_2_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_2_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_2_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_2_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_2_leg_quarters_earth = {
 	value = 0
@@ -2247,22 +2401,43 @@ sr_fl_3_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_3_dv_tender_add = { value = sr_fl_3_tender_share multiply = sr_fl_3_capacity_base }
 sr_fl_3_dv_tender_pct = { value = sr_fl_3_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_3_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_3_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_3_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_3_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_3_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_3_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_3_strength > sr_fl_3_tender_value }
-		multiply = { value = sr_fl_3_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_3_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_3_strength > sr_fl_3_tender_value } add = { value = sr_fl_3_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_3_endurance = { value = sr_fl_3_endurance_base multiply = sr_fl_3_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_3_supply_quarters = { value = sr_fl_3_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_3_marine_capacity = {
 	value = sr_fl_3_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_3_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_3_marine_capacity_full = {
+	value = sr_fl_3_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_3_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -2306,12 +2481,26 @@ sr_fl_3_return_dv_inner = {
 	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_3_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_3_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_3_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_3_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -2320,12 +2509,26 @@ sr_fl_3_return_dv_asteroids = {
 	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_3_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_3_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_3_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_3_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -2334,12 +2537,26 @@ sr_fl_3_return_dv_saturn = {
 	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_3_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_3_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_3_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_3_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -2348,12 +2565,26 @@ sr_fl_3_return_dv_neptune = {
 	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_3_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_3_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_3_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_3_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_3_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_3_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_3_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_3_leg_quarters_earth = {
 	value = 0
@@ -3304,22 +3535,43 @@ sr_fl_4_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_4_dv_tender_add = { value = sr_fl_4_tender_share multiply = sr_fl_4_capacity_base }
 sr_fl_4_dv_tender_pct = { value = sr_fl_4_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_4_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_4_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_4_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_4_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_4_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_4_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_4_strength > sr_fl_4_tender_value }
-		multiply = { value = sr_fl_4_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_4_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_4_strength > sr_fl_4_tender_value } add = { value = sr_fl_4_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_4_endurance = { value = sr_fl_4_endurance_base multiply = sr_fl_4_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_4_supply_quarters = { value = sr_fl_4_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_4_marine_capacity = {
 	value = sr_fl_4_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_4_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_4_marine_capacity_full = {
+	value = sr_fl_4_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_4_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -3363,12 +3615,26 @@ sr_fl_4_return_dv_inner = {
 	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_4_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_4_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_4_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_4_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -3377,12 +3643,26 @@ sr_fl_4_return_dv_asteroids = {
 	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_4_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_4_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_4_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_4_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -3391,12 +3671,26 @@ sr_fl_4_return_dv_saturn = {
 	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_4_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_4_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_4_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_4_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -3405,12 +3699,26 @@ sr_fl_4_return_dv_neptune = {
 	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_4_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_4_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_4_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_4_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_4_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_4_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_4_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_4_leg_quarters_earth = {
 	value = 0
@@ -4361,22 +4669,43 @@ sr_fl_5_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_5_dv_tender_add = { value = sr_fl_5_tender_share multiply = sr_fl_5_capacity_base }
 sr_fl_5_dv_tender_pct = { value = sr_fl_5_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_5_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_5_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_5_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_5_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_5_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_5_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_5_strength > sr_fl_5_tender_value }
-		multiply = { value = sr_fl_5_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_5_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_5_strength > sr_fl_5_tender_value } add = { value = sr_fl_5_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_5_endurance = { value = sr_fl_5_endurance_base multiply = sr_fl_5_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_5_supply_quarters = { value = sr_fl_5_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_5_marine_capacity = {
 	value = sr_fl_5_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_5_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_5_marine_capacity_full = {
+	value = sr_fl_5_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_5_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -4420,12 +4749,26 @@ sr_fl_5_return_dv_inner = {
 	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_5_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_5_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_5_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_5_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -4434,12 +4777,26 @@ sr_fl_5_return_dv_asteroids = {
 	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_5_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_5_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_5_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_5_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -4448,12 +4805,26 @@ sr_fl_5_return_dv_saturn = {
 	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_5_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_5_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_5_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_5_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -4462,12 +4833,26 @@ sr_fl_5_return_dv_neptune = {
 	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_5_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_5_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_5_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_5_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_5_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_5_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_5_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_5_leg_quarters_earth = {
 	value = 0
@@ -5418,22 +5803,43 @@ sr_fl_6_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_6_dv_tender_add = { value = sr_fl_6_tender_share multiply = sr_fl_6_capacity_base }
 sr_fl_6_dv_tender_pct = { value = sr_fl_6_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_6_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_6_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_6_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_6_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_6_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_6_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_6_strength > sr_fl_6_tender_value }
-		multiply = { value = sr_fl_6_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_6_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_6_strength > sr_fl_6_tender_value } add = { value = sr_fl_6_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_6_endurance = { value = sr_fl_6_endurance_base multiply = sr_fl_6_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_6_supply_quarters = { value = sr_fl_6_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_6_marine_capacity = {
 	value = sr_fl_6_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_6_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_6_marine_capacity_full = {
+	value = sr_fl_6_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_6_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -5477,12 +5883,26 @@ sr_fl_6_return_dv_inner = {
 	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_6_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_6_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_6_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_6_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -5491,12 +5911,26 @@ sr_fl_6_return_dv_asteroids = {
 	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_6_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_6_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_6_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_6_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -5505,12 +5939,26 @@ sr_fl_6_return_dv_saturn = {
 	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_6_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_6_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_6_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_6_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -5519,12 +5967,26 @@ sr_fl_6_return_dv_neptune = {
 	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_6_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_6_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_6_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_6_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_6_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_6_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_6_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_6_leg_quarters_earth = {
 	value = 0
@@ -6475,22 +6937,43 @@ sr_fl_7_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_7_dv_tender_add = { value = sr_fl_7_tender_share multiply = sr_fl_7_capacity_base }
 sr_fl_7_dv_tender_pct = { value = sr_fl_7_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_7_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_7_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_7_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_7_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_7_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_7_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_7_strength > sr_fl_7_tender_value }
-		multiply = { value = sr_fl_7_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_7_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_7_strength > sr_fl_7_tender_value } add = { value = sr_fl_7_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_7_endurance = { value = sr_fl_7_endurance_base multiply = sr_fl_7_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_7_supply_quarters = { value = sr_fl_7_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_7_marine_capacity = {
 	value = sr_fl_7_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_7_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_7_marine_capacity_full = {
+	value = sr_fl_7_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_7_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -6534,12 +7017,26 @@ sr_fl_7_return_dv_inner = {
 	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_7_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_7_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_7_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_7_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -6548,12 +7045,26 @@ sr_fl_7_return_dv_asteroids = {
 	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_7_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_7_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_7_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_7_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -6562,12 +7073,26 @@ sr_fl_7_return_dv_saturn = {
 	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_7_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_7_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_7_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_7_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -6576,12 +7101,26 @@ sr_fl_7_return_dv_neptune = {
 	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_7_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_7_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_7_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_7_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_7_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_7_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_7_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_7_leg_quarters_earth = {
 	value = 0
@@ -7532,22 +8071,43 @@ sr_fl_8_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_8_dv_tender_add = { value = sr_fl_8_tender_share multiply = sr_fl_8_capacity_base }
 sr_fl_8_dv_tender_pct = { value = sr_fl_8_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_8_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_8_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_8_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_8_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_8_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_8_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_8_strength > sr_fl_8_tender_value }
-		multiply = { value = sr_fl_8_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_8_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_8_strength > sr_fl_8_tender_value } add = { value = sr_fl_8_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_8_endurance = { value = sr_fl_8_endurance_base multiply = sr_fl_8_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_8_supply_quarters = { value = sr_fl_8_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_8_marine_capacity = {
 	value = sr_fl_8_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_8_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_8_marine_capacity_full = {
+	value = sr_fl_8_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_8_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -7591,12 +8151,26 @@ sr_fl_8_return_dv_inner = {
 	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_8_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_8_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_8_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_8_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -7605,12 +8179,26 @@ sr_fl_8_return_dv_asteroids = {
 	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_8_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_8_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_8_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_8_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -7619,12 +8207,26 @@ sr_fl_8_return_dv_saturn = {
 	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_8_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_8_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_8_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_8_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -7633,12 +8235,26 @@ sr_fl_8_return_dv_neptune = {
 	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_8_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_8_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_8_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_8_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_8_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_8_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_8_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_8_leg_quarters_earth = {
 	value = 0
@@ -8589,22 +9205,43 @@ sr_fl_9_dv_capacity = {
 # x the tenders' share, and the same as a percentage of the pace's.
 sr_fl_9_dv_tender_add = { value = sr_fl_9_tender_share multiply = sr_fl_9_capacity_base }
 sr_fl_9_dv_tender_pct = { value = sr_fl_9_tender_share multiply = 100 }
-# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
-# share); tenders alone, theirs.
-sr_fl_9_endurance = {
+# Endurance, months: the lowest of its other roles' (tenders alone, theirs),
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
+# A fleet spends a month of it for each month in flight or away from a dock
+# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+sr_fl_9_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_9_war_value > 0 } max = sr_fl_endurance_war }
 	if = { limit = { sr_fl_9_rapid_value > 0 } max = sr_fl_endurance_rapid }
 	if = { limit = { sr_fl_9_siege_value > 0 } max = sr_fl_endurance_siege }
 	if = { limit = { sr_fl_9_carrier_value > 0 } max = sr_fl_endurance_carrier }
-	if = {
-		limit = { sr_fl_9_strength > sr_fl_9_tender_value }
-		multiply = { value = sr_fl_9_tender_share multiply = 2 add = 1 }
-	}
 }
+sr_fl_9_supply_tender_mult = {
+	value = 1
+	if = { limit = { sr_fl_9_strength > sr_fl_9_tender_value } add = { value = sr_fl_9_tender_share multiply = sr_fl_tender_supply_factor } }
+}
+sr_fl_9_endurance = { value = sr_fl_9_endurance_base multiply = sr_fl_9_supply_tender_mult }
+# Its supply in quarters, the legs' unit: the destination popup reads a leg
+# longer than it red.
+sr_fl_9_supply_quarters = { value = sr_fl_9_supply_value multiply = 4 }
+# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a
+# point, and (the owner, 2026-12-04: "Rapid Response ships should be able to
+# carry Marines, but in small quantities") a battalion for every
+# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded
+# down from the whole points the panel shows. Every reader of the room (the
+# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,
+# the alert for marines waiting) reads this one figure.
 sr_fl_9_marine_capacity = {
 	value = sr_fl_9_carrier_value
 	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_9_rapid_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+# ... and at full strength: the month's trim reads it (marines past it went
+# down with hulls destroyed).
+sr_fl_9_marine_capacity_full = {
+	value = sr_fl_9_carrier_full_value
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_9_rapid_full_value add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
 }
 # Space forces personnel (2026-11-24 design § 4): its marines at the crewed
 # share and our Training Grounds' weight (sr_marine_training_mult; the owner,
@@ -8648,12 +9285,26 @@ sr_fl_9_return_dv_inner = {
 	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_dv_antimatter_inner_earth }
 	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_dv_rapid_antimatter_inner_earth }
 }
+sr_fl_9_return_quarters_inner = {
+	value = sr_leg_quarters_chemical_inner_earth
+	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_quarters_fusion_inner_earth }
+	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_quarters_torch_inner_earth }
+	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_quarters_antimatter_inner_earth }
+	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_inner_earth }
+}
 sr_fl_9_return_dv_mars = {
 	value = sr_leg_dv_chemical_mars_earth
 	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_dv_fusion_mars_earth }
 	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_dv_torch_mars_earth }
 	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_dv_antimatter_mars_earth }
 	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_dv_rapid_antimatter_mars_earth }
+}
+sr_fl_9_return_quarters_mars = {
+	value = sr_leg_quarters_chemical_mars_earth
+	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_quarters_fusion_mars_earth }
+	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_quarters_torch_mars_earth }
+	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_quarters_antimatter_mars_earth }
+	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_mars_earth }
 }
 sr_fl_9_return_dv_asteroids = {
 	value = sr_leg_dv_chemical_asteroids_earth
@@ -8662,12 +9313,26 @@ sr_fl_9_return_dv_asteroids = {
 	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_dv_antimatter_asteroids_earth }
 	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_dv_rapid_antimatter_asteroids_earth }
 }
+sr_fl_9_return_quarters_asteroids = {
+	value = sr_leg_quarters_chemical_asteroids_earth
+	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_quarters_fusion_asteroids_earth }
+	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_quarters_torch_asteroids_earth }
+	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_quarters_antimatter_asteroids_earth }
+	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_asteroids_earth }
+}
 sr_fl_9_return_dv_jupiter = {
 	value = sr_leg_dv_chemical_jupiter_earth
 	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_dv_fusion_jupiter_earth }
 	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_dv_torch_jupiter_earth }
 	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_dv_antimatter_jupiter_earth }
 	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_dv_rapid_antimatter_jupiter_earth }
+}
+sr_fl_9_return_quarters_jupiter = {
+	value = sr_leg_quarters_chemical_jupiter_earth
+	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_quarters_fusion_jupiter_earth }
+	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_quarters_torch_jupiter_earth }
+	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_quarters_antimatter_jupiter_earth }
+	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_jupiter_earth }
 }
 sr_fl_9_return_dv_saturn = {
 	value = sr_leg_dv_chemical_saturn_earth
@@ -8676,12 +9341,26 @@ sr_fl_9_return_dv_saturn = {
 	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_dv_antimatter_saturn_earth }
 	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_dv_rapid_antimatter_saturn_earth }
 }
+sr_fl_9_return_quarters_saturn = {
+	value = sr_leg_quarters_chemical_saturn_earth
+	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_quarters_fusion_saturn_earth }
+	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_quarters_torch_saturn_earth }
+	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_quarters_antimatter_saturn_earth }
+	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_saturn_earth }
+}
 sr_fl_9_return_dv_uranus = {
 	value = sr_leg_dv_chemical_uranus_earth
 	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_dv_fusion_uranus_earth }
 	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_dv_torch_uranus_earth }
 	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_dv_antimatter_uranus_earth }
 	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_dv_rapid_antimatter_uranus_earth }
+}
+sr_fl_9_return_quarters_uranus = {
+	value = sr_leg_quarters_chemical_uranus_earth
+	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_quarters_fusion_uranus_earth }
+	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_quarters_torch_uranus_earth }
+	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_quarters_antimatter_uranus_earth }
+	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_uranus_earth }
 }
 sr_fl_9_return_dv_neptune = {
 	value = sr_leg_dv_chemical_neptune_earth
@@ -8690,12 +9369,26 @@ sr_fl_9_return_dv_neptune = {
 	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_dv_antimatter_neptune_earth }
 	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_dv_rapid_antimatter_neptune_earth }
 }
+sr_fl_9_return_quarters_neptune = {
+	value = sr_leg_quarters_chemical_neptune_earth
+	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_quarters_fusion_neptune_earth }
+	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_quarters_torch_neptune_earth }
+	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_quarters_antimatter_neptune_earth }
+	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_neptune_earth }
+}
 sr_fl_9_return_dv_kuiper = {
 	value = sr_leg_dv_chemical_kuiper_earth
 	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_dv_fusion_kuiper_earth }
 	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_dv_torch_kuiper_earth }
 	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_dv_antimatter_kuiper_earth }
 	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_dv_rapid_antimatter_kuiper_earth }
+}
+sr_fl_9_return_quarters_kuiper = {
+	value = sr_leg_quarters_chemical_kuiper_earth
+	if = { limit = { sr_fl_9_pace >= 1 } value = sr_leg_quarters_fusion_kuiper_earth }
+	if = { limit = { sr_fl_9_pace >= 2 } value = sr_leg_quarters_torch_kuiper_earth }
+	if = { limit = { sr_fl_9_pace >= 3 } value = sr_leg_quarters_antimatter_kuiper_earth }
+	if = { limit = { sr_fl_9_pace >= 4 } value = sr_leg_quarters_rapid_antimatter_kuiper_earth }
 }
 sr_fl_9_leg_quarters_earth = {
 	value = 0
@@ -9638,8 +10331,18 @@ sr_fl_1_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_strength }
 	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_strength }
 }
-sr_fl_1_xf_stay_room = { value = sr_fl_1_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_1_xf_there_room = { value = sr_fl_1_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_1_xf_stay_room = {
+	value = sr_fl_1_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_1_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_1_xf_there_room = {
+	value = sr_fl_1_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_1_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_1_xf_now_over = { value = sr_fl_1_marines_value subtract = sr_fl_1_marine_capacity min = 0 }
@@ -9816,8 +10519,18 @@ sr_fl_2_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_strength }
 	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_strength }
 }
-sr_fl_2_xf_stay_room = { value = sr_fl_2_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_2_xf_there_room = { value = sr_fl_2_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_2_xf_stay_room = {
+	value = sr_fl_2_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_2_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_2_xf_there_room = {
+	value = sr_fl_2_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_2_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_2_xf_now_over = { value = sr_fl_2_marines_value subtract = sr_fl_2_marine_capacity min = 0 }
@@ -9994,8 +10707,18 @@ sr_fl_3_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_strength }
 	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_strength }
 }
-sr_fl_3_xf_stay_room = { value = sr_fl_3_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_3_xf_there_room = { value = sr_fl_3_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_3_xf_stay_room = {
+	value = sr_fl_3_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_3_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_3_xf_there_room = {
+	value = sr_fl_3_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_3_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_3_xf_now_over = { value = sr_fl_3_marines_value subtract = sr_fl_3_marine_capacity min = 0 }
@@ -10172,8 +10895,18 @@ sr_fl_4_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_strength }
 	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_strength }
 }
-sr_fl_4_xf_stay_room = { value = sr_fl_4_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_4_xf_there_room = { value = sr_fl_4_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_4_xf_stay_room = {
+	value = sr_fl_4_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_4_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_4_xf_there_room = {
+	value = sr_fl_4_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_4_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_4_xf_now_over = { value = sr_fl_4_marines_value subtract = sr_fl_4_marine_capacity min = 0 }
@@ -10350,8 +11083,18 @@ sr_fl_5_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_strength }
 	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_strength }
 }
-sr_fl_5_xf_stay_room = { value = sr_fl_5_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_5_xf_there_room = { value = sr_fl_5_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_5_xf_stay_room = {
+	value = sr_fl_5_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_5_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_5_xf_there_room = {
+	value = sr_fl_5_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_5_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_5_xf_now_over = { value = sr_fl_5_marines_value subtract = sr_fl_5_marine_capacity min = 0 }
@@ -10528,8 +11271,18 @@ sr_fl_6_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_strength }
 	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_strength }
 }
-sr_fl_6_xf_stay_room = { value = sr_fl_6_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_6_xf_there_room = { value = sr_fl_6_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_6_xf_stay_room = {
+	value = sr_fl_6_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_6_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_6_xf_there_room = {
+	value = sr_fl_6_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_6_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_6_xf_now_over = { value = sr_fl_6_marines_value subtract = sr_fl_6_marine_capacity min = 0 }
@@ -10706,8 +11459,18 @@ sr_fl_7_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_strength }
 	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_strength }
 }
-sr_fl_7_xf_stay_room = { value = sr_fl_7_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_7_xf_there_room = { value = sr_fl_7_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_7_xf_stay_room = {
+	value = sr_fl_7_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_7_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_7_xf_there_room = {
+	value = sr_fl_7_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_7_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_7_xf_now_over = { value = sr_fl_7_marines_value subtract = sr_fl_7_marine_capacity min = 0 }
@@ -10884,8 +11647,18 @@ sr_fl_8_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_strength }
 	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_strength }
 }
-sr_fl_8_xf_stay_room = { value = sr_fl_8_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_8_xf_there_room = { value = sr_fl_8_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_8_xf_stay_room = {
+	value = sr_fl_8_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_8_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_8_xf_there_room = {
+	value = sr_fl_8_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_8_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_8_xf_now_over = { value = sr_fl_8_marines_value subtract = sr_fl_8_marine_capacity min = 0 }
@@ -11062,8 +11835,18 @@ sr_fl_9_xf_there_strength = {
 	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_strength }
 	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_strength }
 }
-sr_fl_9_xf_stay_room = { value = sr_fl_9_xf_stay_carrier multiply = sr_fl_marines_per_carrier }
-sr_fl_9_xf_there_room = { value = sr_fl_9_xf_there_carrier multiply = sr_fl_marines_per_carrier }
+# The marines' room of what stays and of the fleet it goes into: their
+# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).
+sr_fl_9_xf_stay_room = {
+	value = sr_fl_9_xf_stay_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_9_xf_stay_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
+sr_fl_9_xf_there_room = {
+	value = sr_fl_9_xf_there_carrier
+	multiply = sr_fl_marines_per_carrier
+	add = { value = sr_fl_9_xf_there_rapid add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }
+}
 # How far past its carriers' room the fleet is now (carriers lost in battle):
 # a transfer may leave it no further past (owner, 2026-10-31).
 sr_fl_9_xf_now_over = { value = sr_fl_9_marines_value subtract = sr_fl_9_marine_capacity min = 0 }

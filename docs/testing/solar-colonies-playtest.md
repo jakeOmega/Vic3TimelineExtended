@@ -1875,3 +1875,41 @@ lands, and taking several levels of a module down at once.
    the Habitats: the order stops at the Habitats the people can spare, and growth stops at the room left.
    A click on a module already coming down stops it, levels standing. Search `error.log` for
    `sr_md_` and `amt`: no line. The hover names the Shift and Ctrl amounts.
+
+## The owner's rules notes (2026-12-04)
+
+The owner's notes of 2026-12-04 on the fleets' rules: rapid response hulls carry a few marines, resort room as
+large as mine room, supply spent in flight with tenders that give more of it, and chemical rockets at 13 km/s.
+No self-check: all four are script arithmetic on variables the panel shows, and the one engine form new to these
+values (`floor = yes` inside an `add = { }` block) is already used in `extra_script_values.txt`. The console is
+`event te_debug_space_race.6` (log our fleets and every location's forces; 100 strength of each role).
+
+1. **Marines on rapid response.** Full Colonies. A fleet at Earth with 25 rapid response and 1 assault carrier
+   (Transfer from the console's fleet): its Marines gauge reads x/4, 2 for the carrier and 2 for the rapid
+   response, and fills to 4 at Earth as far as personnel allow. Transfer 15 rapid response into a new fleet:
+   the marines can go up to 1 into it and at most 3 stay. A fleet of 9 rapid response alone reads 0 room, one
+   of 10 reads 1, one at 29.4 after a battle reads 2 and one at 29.6 reads 3 (the panel shows 30). Land
+   and Embark move as many as that room. A rapid response fleet keeps its faster pace with marines aboard.
+2. **A rapid response fleet seizes.** At war, a fleet of 60 rapid response alone at an enemy colony of 50,000
+   people and no garrison (2 militia): once integrity is 0, Close In seizes it with 6 battalions aboard (more
+   than 3), and one dies taking it. Search `error.log` for `marine_capacity`: no line.
+3. **Resort room.** Space Colonization, a colony at Valles Marineris: the colony page's Resort Room reads 200
+   (+25%) and fits its cell, Earth orbit still 20, and one staffed Off-World Resort adds 50 (250). Solar
+   System's resort cell shows "200 (+25%)" without eliding, and the overview's Resort Room cell the total. The
+   Off-World Resort's queue hover and the module hover read 50.
+4. **Supply in flight.** A chemical fleet of warships and assault carriers (12 months of supply), no tenders,
+   at Earth. Fleet Destination: the Asteroid Belt's weeks (63) read red with the hover saying the trip lasts
+   longer than the supply, Mars's (35) white. Send it to the Belt: its Supply gauge counts down each month in
+   flight, reaches 0 after 12 months, and the fleet then loses 5% of its strength a month until it lands. Add
+   tenders to a quarter of its strength: its supply reads 30, the Belt's weeks turn white, and the Supply
+   hover reads "ships with the fewest months of supply carry 12", "tenders make up 25%", "multiply those
+   months by 2.5, to 30". A fleet of tenders alone reads 84. A fleet at a location with no dock with 1 month
+   left loses nothing that month and 5% the next.
+5. **The AI and supply.** An AI power at war with fleets (`te_debug_space_race.6` option a lists them):
+   its new hulls come in the mix 3 warships, 1 siege, 1 carrier, 2 tenders. Over a few years of war, no AI
+   fleet sits away from a dock with supply 0 (the log's supply column), and none leaves for a location whose
+   leg there and back is longer than its supply less 3 months, unless it holds a Spaceport there.
+6. **Chemical rockets at 13 km/s.** A chemical fleet with no tenders: its Propellant gauge reads 13. Fleet
+   Destination in the Asteroid Belt's window: the propellant reads 12.6 in white in the optimum's month and
+   12.5 the month after, 13.1 in red the month before. The Kuiper Belt stays red in every month. The Drives
+   concept reads 13 km/s for chemical rockets.

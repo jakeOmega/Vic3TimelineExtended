@@ -1015,13 +1015,51 @@ class FleetLegsTest(unittest.TestCase):
         self.assertAlmostEqual(float(glw.parking_dv(2.94)), 3.6, places=1)  # Earth to Mars, the textbook 3.6
 
     def test_the_chemical_drive_s_reach(self):
-        """Design § 2: 12 km/s is a round trip to Mars or Venus, one way to Jupiter."""
+        """Design § 2: a chemical fleet's propellant is a round trip to Mars or Venus, one way to Jupiter.
+        Since 2026-12-04 it is 13 km/s (the owner; 12 before), which also reaches the Asteroid Belt (a
+        rendezvous with Ceres) at the window's optimum and the month after, and never the Kuiper Belt."""
+        cap = float(re.search(r"(?m)^sr_fl_capacity_chemical = \{ value = ([\d.]+) \}",
+                              _raw("common", "script_values", "sr_fleet_values.txt")).group(1))
+        self.assertEqual(cap, 13)
         by = {(p.a, p.b): p for p in legs()}
-        trip = lambda a, b: by[(a, b)].dv["chemical"][0]  # noqa: E731
-        self.assertLess(trip("earth", "mars") + trip("mars", "earth"), 12)
-        self.assertLess(trip("earth", "inner") + trip("inner", "earth"), 12)
-        self.assertLess(trip("earth", "jupiter"), 12)
-        self.assertGreater(trip("earth", "jupiter") + trip("jupiter", "earth"), 12)
+        trip = lambda a, b, off=0: by[(a, b)].dv["chemical"][off]  # noqa: E731
+        self.assertLess(trip("earth", "mars") + trip("mars", "earth"), cap)
+        self.assertLess(trip("earth", "inner") + trip("inner", "earth"), cap)
+        self.assertLess(trip("earth", "jupiter"), cap)
+        self.assertGreater(trip("earth", "jupiter") + trip("jupiter", "earth"), cap)
+        self.assertEqual([off for off in (-1, 0, 1) if trip("earth", "asteroids", off) <= cap], [0, 1])
+        self.assertTrue(all(dv > cap for dv in by[("earth", "kuiper")].dv["chemical"].values()))
+
+    def test_the_tenders_a_trip_needs(self):
+        """Supply in transit (the owner, 2026-12-04): a leg costs a month of supply a month, and tenders
+        multiply a fleet's months by 1 + their share x sr_fl_tender_supply_factor. The owner's targets, at
+        the window's optimum, for a fleet with assault carriers (12 months before tenders): an inner trip
+        needs none, the Asteroid Belt and Jupiter on chemical rockets some, Saturn on chemical a fleet mostly
+        of tenders, and the torch and antimatter none (a torch trip to the Kuiper Belt, 12.5 months, spends
+        under a month of attrition at none)."""
+        values = _raw("common", "script_values", "sr_fleet_values.txt")
+        def value(name):
+            return float(re.search(rf"(?m)^{name} = \{{ value = ([\d.]+) \}}", values).group(1))
+        factor, base, tenders = value("sr_fl_tender_supply_factor"), value("sr_fl_endurance_carrier"), \
+            value("sr_fl_endurance_tender")
+        self.assertEqual(tenders, base * (1 + factor), "a fleet's months run on to a fleet of tenders alone")
+        by = {(p.a, p.b): p for p in legs()}
+
+        def need(drive, b):
+            months = by[("earth", b)].quarters[drive][0] / 4
+            return max(0.0, (months / base - 1) / factor)
+        for b in ("inner", "mars"):
+            self.assertEqual(need("chemical", b), 0, b)
+        self.assertTrue(0 < need("chemical", "asteroids") < 0.1)
+        self.assertTrue(0.1 < need("chemical", "jupiter") < 0.5)
+        self.assertTrue(0.5 < need("chemical", "saturn") < 1)
+        for b in ("uranus", "neptune", "kuiper"):   # past any fleet's supply: arrives worn down
+            self.assertGreater(by[("earth", b)].quarters["chemical"][0] / 4, tenders, b)
+        for b in ("mars", "asteroids", "jupiter", "saturn"):
+            self.assertLess(need("fusion", b), 0.1, b)
+        for drive in ("torch", "antimatter"):
+            for b in ("inner", "mars", "asteroids", "jupiter", "saturn", "uranus", "neptune", "kuiper"):
+                self.assertLess(need(drive, b), 0.01, (drive, b))
 
     def test_the_file_stays_a_sane_size(self):
         # 12,400 lines in months; about 15,000 in quarters (2026-11-25), whose curves have more steps.

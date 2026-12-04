@@ -1193,7 +1193,8 @@ class OrdersTest(unittest.TestCase):
 
     def test_the_ai_s_mix_and_the_start_mix_are_untouched(self):
         defend = _block(_strip(_raw(COMBAT_EFFECTS)), "sr_fl_ai_defend")
-        for role, weight in (("war", 3), ("siege", 1), ("carrier", 1), ("tender", 1), ("rapid", 0)):
+        # Tenders 2 since 2026-12-04, when a leg began to cost supply (1 until then).
+        for role, weight in (("war", 3), ("siege", 1), ("carrier", 1), ("tender", 2), ("rapid", 0)):
             self.assertIn(f"set_variable = {{ name = sr_sc_mix_{role} value = {weight} }}", defend)
         # The AI neither orders nor picks a mode.
         everything = "\n".join(_strip(_raw(p)) for p in (ROOT / "common").rglob("*.txt"))
@@ -3446,6 +3447,8 @@ class _Fx:
                 acc = (q + (2 * r >= _FX_SCALE)) * _FX_SCALE * (1 if acc >= 0 else -1)
             elif key == "ceiling":
                 acc = -((-acc) // _FX_SCALE) * _FX_SCALE
+            elif key == "floor":
+                acc = (acc // _FX_SCALE) * _FX_SCALE
             else:
                 x = self.num(v)
                 if key == "value":
@@ -4064,6 +4067,30 @@ class TransferRunTest(unittest.TestCase):
         self.assertIn("sr_fl_xf_room_tt", fx.refusals("sr_fleet_transfer_sgui"))
         self.assertEqual(fx.refusals("sr_fleet_xfer_step_sgui"), ["sr_fl_xf_marines_more_tt"])
 
+    def test_rapid_response_hulls_hold_a_battalion_for_every_ten_points(self):
+        """The owner, 2026-12-04: rapid response hulls carry marines, a few: a battalion for every
+        sr_fl_rapid_strength_per_marine (10) points of the strength the panel shows (whole points),
+        rounded down, beside the assault carriers' 2 a point. One figure: the slot's room, its room at
+        full (the month's trim), and Transfer's rooms on each side all follow it."""
+        per = float(re.search(r"(?m)^sr_fl_rapid_strength_per_marine = \{ value = (\d+) \}",
+                              _raw(FLEET_VALUES)).group(1))
+        self.assertEqual(per, 10)
+        for carrier, rapid, room in ((0, 0, 0), (0, 9, 0), (0, 9.6, 1), (0, 10, 1), (0, 29.4, 2), (0, 29.6, 3),
+                                     (0, 115, 11), (3, 25, 8), (2.5, 0, 5)):
+            with self.subTest(carrier=carrier, rapid=rapid):
+                fx = _Fx(op=1)
+                fx.fleet(1, loc=2, rapid=(rapid, rapid + 20), carrier=(carrier, carrier), war=(1, 1))
+                self.assertEqual(fx.num("sr_fl_1_marine_capacity"), _fxn(room))
+                self.assertEqual(fx.num("sr_fl_1_marine_capacity_full"),
+                                 _fxn(carrier * 2 + int((rapid + 20 + 0.5) // 10)))
+        # Transfer: 25 rapid response and 1 carrier, 15 of the rapid response chosen into a new fleet. What
+        # goes holds 1 (15 rapid), what stays 2 (carrier) + 1 (10 rapid) = 3: 4 marines all fit.
+        fx = _Fx(op=1)
+        fx.fleet(1, loc=2, marines=4, war=(5, 5), rapid=(25, 25), carrier=(1, 1))
+        fx.choose(0, rapid=15, marines=1)
+        self.assertEqual((fx.num("sr_fl_1_xf_there_room"), fx.num("sr_fl_1_xf_stay_room")), (_fxn(1), _fxn(3)))
+        self.assertEqual(fx.refusals("sr_fleet_transfer_sgui"), [])
+
     def test_the_marines_offered_are_those_the_room_allows(self):
         """The fleet the owner reported (2026-11-24): 199 warships, 99 assault
         carriers (room for 198 marines), 99 tenders and 199 marines, 5 of each
@@ -4601,6 +4628,82 @@ class TenderPropellantDisplayTest(unittest.TestCase):
                     self.assertIn(f"ScriptValue('sr_fl_{n}_{name}')", hover)
         gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
         self.assertEqual(len(re.findall(r'block "fl_dv_tt" \{\s*tooltip = "je_space_race_widget_fl_dv_tt"\s*\}', gui)), 2)
+
+
+class SupplyInTransitTest(unittest.TestCase):
+    """The owner, 2026-12-04: "maybe increase supply and use supplies in transit".
+    A month in flight costs a month of supply as a month away from a dock does,
+    attrition comes once none is left, and tenders multiply a fleet's months by
+    1 + their share x sr_fl_tender_supply_factor."""
+
+    class _MonthFx(_Fx):
+        STUBS = ("sr_loc_rebuild", "sr_pers_note_lost", "sr_fl_attrition_at")
+
+        def num(self, v):   # the crews a point: the personnel's figure, by technology, not the month's question
+            return _fxn(1) if v == "sr_pers_per_point" else super().num(v)
+
+    def test_the_months_by_the_tenders_share(self):
+        for roles, months in (({"war": (10, 10), "carrier": (10, 10)}, 12),
+                              ({"war": (6, 6), "carrier": (6, 6), "tender": (4, 4)}, 12 * 2.5),
+                              ({"war": (10, 10)}, 18),
+                              ({"war": (5, 5), "tender": (5, 5)}, 18 * 4),
+                              ({"tender": (5, 5)}, 84)):
+            with self.subTest(roles=roles):
+                fx = _Fx(op=1)
+                fx.fleet(1, loc=1, **roles)
+                self.assertEqual(fx.num("sr_fl_1_endurance"), _fxn(months))
+                self.assertEqual(fx.num("sr_fl_1_supply_quarters"), _fxn(months * 4 * 0.5))
+
+    def test_a_month_in_flight_spends_supply_then_strength(self):
+        fx = self._MonthFx(op=1)
+        fx.fleet(1, loc=1, war=(10, 10), carrier=(10, 10), supply=0)
+        del fx.vars["sr_fl_1_loc"]
+        fx.vars["sr_fl_1_dest"] = _fxn(4)
+        fx.vars["sr_fl_1_supply"] = _fxn(2)
+        for month, (left, attrition) in enumerate(((1, 0), (0, 0), (0, 1), (0, 2)), start=1):
+            with self.subTest(month=month):
+                fx.effect("sr_fl_month_at", N=1)
+                self.assertEqual(fx.vars["sr_fl_1_supply"], _fxn(left))
+                self.assertEqual(fx.calls.count("sr_fl_attrition_at"), attrition)
+        # A part month left is a month unharmed.
+        fx.vars["sr_fl_1_supply"] = _fxn(0.4)
+        fx.effect("sr_fl_month_at", N=1)
+        self.assertEqual((fx.vars["sr_fl_1_supply"], fx.calls.count("sr_fl_attrition_at")), (0, 2))
+
+    def test_the_ai_checks_its_supply_before_it_leaves(self):
+        triggers = _strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT))
+        effects = _strip(_raw(gsf.ROOT / gsf.EFFECTS_OUT))
+        for n in range(1, gsf.SLOTS + 1):
+            for lc in gsf.LOCATIONS[1:]:
+                k = lc.key
+                with self.subTest(slot=n, loc=k):
+                    supplied = _block(triggers, f"sr_fl_{n}_ai_supplied_{k}")
+                    self.assertIn(f"sr_fl_{n}_leg_quarters_{k} add = sr_fl_{n}_return_quarters_{k} divide = 4 "
+                                  "add = sr_fl_ai_supply_margin_months", supplied)
+                    self.assertIn(f"sr_loc_port_{k} = yes", supplied)
+                    for reader in ("ai_reaches", "ai_attacks"):
+                        self.assertIn(f"sr_fl_{n}_ai_supplied_{k} = yes", _block(triggers, f"sr_fl_{n}_{reader}_{k}"))
+        senders = _block(effects, "sr_fl_ai_send_garrisons")
+        self.assertEqual(senders.count("_ai_supplied_"), gsf.SLOTS * (len(gsf.LOCATIONS) - 1))
+        recall = _block(_strip(_raw(COMBAT_EFFECTS)), "sr_fl_ai_recall_at")
+        self.assertIn("sr_fl_$N$_supply_value < { value = sr_fl_$N$_leg_quarters_earth divide = 4 "
+                      "add = sr_fl_ai_supply_margin_months }", recall)
+
+    def test_the_supply_hover_and_the_red_weeks(self):
+        rows = _raw(ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui")
+        loc = _loc_english()
+        for n in range(1, gsf.SLOTS + 1):
+            with self.subTest(slot=n):
+                self.assertEqual(rows.count(f'tooltip = "je_space_race_widget_fl_{n}_supply_tt"'), 2)
+                hover = loc[f"je_space_race_widget_fl_{n}_supply_tt"]
+                self.assertTrue(hover.startswith("$je_space_race_widget_fl_supply_tt$"))
+                for name in ("endurance_base", "dv_tender_pct", "supply_tender_mult", "endurance"):
+                    self.assertIn(f"ScriptValue('sr_fl_{n}_{name}')", hover)
+                self.assertEqual(rows.count(f"ScriptValue('sr_fl_{n}_supply_quarters')"), 2 * (len(gsf.LOCATIONS)))
+        gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        self.assertEqual(len(re.findall(r'block "fl_supply_tt" \{\s*tooltip = "je_space_race_widget_fl_supply_tt"\s*\}', gui)), 2)
+        self.assertIn('tooltip = "je_space_race_widget_dp_supply_short_tt"\n\t\t\t\tblock "dr_weeks_short" {}', gui)
+        self.assertIn("je_space_race_widget_dp_supply_short_tt", loc)
 
 
 class ArrivalNoticeTest(unittest.TestCase):

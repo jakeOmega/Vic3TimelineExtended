@@ -180,6 +180,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_1_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_1_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1'), '(CFixedPoint)1' )]"
 			}
@@ -455,6 +458,9 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_2_dv_tt"
+			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_2_supply_tt"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2'), '(CFixedPoint)1' )]"
@@ -732,6 +738,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_3_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_3_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3'), '(CFixedPoint)1' )]"
 			}
@@ -1007,6 +1016,9 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_4_dv_tt"
+			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_4_supply_tt"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4'), '(CFixedPoint)1' )]"
@@ -1284,6 +1296,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_5_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_5_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5'), '(CFixedPoint)1' )]"
 			}
@@ -1559,6 +1574,9 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_6_dv_tt"
+			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_6_supply_tt"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6'), '(CFixedPoint)1' )]"
@@ -1836,6 +1854,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_7_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_7_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7'), '(CFixedPoint)1' )]"
 			}
@@ -2112,6 +2133,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_8_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_8_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8'), '(CFixedPoint)1' )]"
 			}
@@ -2387,6 +2411,9 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_9_dv_tt"
+			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_9_supply_tt"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9'), '(CFixedPoint)1' )]"
@@ -6714,7 +6741,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_earth') )]"
@@ -6778,7 +6810,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_inner') )]"
@@ -6843,7 +6880,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_mars') )]"
@@ -6908,7 +6950,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_asteroids') )]"
@@ -6973,7 +7020,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_jupiter') )]"
@@ -7038,7 +7090,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_saturn') )]"
@@ -7103,7 +7160,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_uranus') )]"
@@ -7168,7 +7230,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_neptune') )]"
@@ -7233,7 +7300,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_leg_dv_kuiper') )]"
@@ -7337,7 +7409,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_earth') )]"
@@ -7401,7 +7478,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_inner') )]"
@@ -7466,7 +7548,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_mars') )]"
@@ -7531,7 +7618,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_asteroids') )]"
@@ -7596,7 +7688,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_jupiter') )]"
@@ -7661,7 +7758,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_saturn') )]"
@@ -7726,7 +7828,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_uranus') )]"
@@ -7791,7 +7898,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_neptune') )]"
@@ -7856,7 +7968,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_leg_dv_kuiper') )]"
@@ -7960,7 +8077,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_earth') )]"
@@ -8024,7 +8146,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_inner') )]"
@@ -8089,7 +8216,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_mars') )]"
@@ -8154,7 +8286,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_asteroids') )]"
@@ -8219,7 +8356,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_jupiter') )]"
@@ -8284,7 +8426,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_saturn') )]"
@@ -8349,7 +8496,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_uranus') )]"
@@ -8414,7 +8566,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_neptune') )]"
@@ -8479,7 +8636,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_leg_dv_kuiper') )]"
@@ -8583,7 +8745,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_earth') )]"
@@ -8647,7 +8814,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_inner') )]"
@@ -8712,7 +8884,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_mars') )]"
@@ -8777,7 +8954,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_asteroids') )]"
@@ -8842,7 +9024,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_jupiter') )]"
@@ -8907,7 +9094,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_saturn') )]"
@@ -8972,7 +9164,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_uranus') )]"
@@ -9037,7 +9234,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_neptune') )]"
@@ -9102,7 +9304,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_leg_dv_kuiper') )]"
@@ -9206,7 +9413,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_earth') )]"
@@ -9270,7 +9482,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_inner') )]"
@@ -9335,7 +9552,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_mars') )]"
@@ -9400,7 +9622,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_asteroids') )]"
@@ -9465,7 +9692,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_jupiter') )]"
@@ -9530,7 +9762,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_saturn') )]"
@@ -9595,7 +9832,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_uranus') )]"
@@ -9660,7 +9902,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_neptune') )]"
@@ -9725,7 +9972,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_leg_dv_kuiper') )]"
@@ -9829,7 +10081,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_earth') )]"
@@ -9893,7 +10150,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_inner') )]"
@@ -9958,7 +10220,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_mars') )]"
@@ -10023,7 +10290,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_asteroids') )]"
@@ -10088,7 +10360,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_jupiter') )]"
@@ -10153,7 +10430,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_saturn') )]"
@@ -10218,7 +10500,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_uranus') )]"
@@ -10283,7 +10570,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_neptune') )]"
@@ -10348,7 +10640,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_leg_dv_kuiper') )]"
@@ -10452,7 +10749,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_earth') )]"
@@ -10516,7 +10818,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_inner') )]"
@@ -10581,7 +10888,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_mars') )]"
@@ -10646,7 +10958,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_asteroids') )]"
@@ -10711,7 +11028,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_jupiter') )]"
@@ -10776,7 +11098,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_saturn') )]"
@@ -10841,7 +11168,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_uranus') )]"
@@ -10906,7 +11238,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_neptune') )]"
@@ -10971,7 +11308,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_leg_dv_kuiper') )]"
@@ -11075,7 +11417,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_earth') )]"
@@ -11139,7 +11486,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_inner') )]"
@@ -11204,7 +11556,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_mars') )]"
@@ -11269,7 +11626,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_asteroids') )]"
@@ -11334,7 +11696,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_jupiter') )]"
@@ -11399,7 +11766,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_saturn') )]"
@@ -11464,7 +11836,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_uranus') )]"
@@ -11529,7 +11906,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_neptune') )]"
@@ -11594,7 +11976,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_leg_dv_kuiper') )]"
@@ -11698,7 +12085,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_earth"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_earth') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_earth')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_earth') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_earth')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_earth') )]"
@@ -11762,7 +12154,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_inner"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_inner') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_inner')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_inner') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_inner')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_inner') )]"
@@ -11827,7 +12224,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_mars"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_mars') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_mars')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_mars') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_mars')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_mars') )]"
@@ -11892,7 +12294,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_asteroids"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_asteroids') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_asteroids')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_asteroids') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_asteroids')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_asteroids') )]"
@@ -11957,7 +12364,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_jupiter"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_jupiter') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_jupiter')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_jupiter') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_jupiter')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_jupiter') )]"
@@ -12022,7 +12434,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_saturn"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_saturn') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_saturn')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_saturn') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_saturn')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_saturn') )]"
@@ -12087,7 +12504,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_uranus"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_uranus') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_uranus')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_uranus') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_uranus')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_uranus') )]"
@@ -12152,7 +12574,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_neptune"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_neptune') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_neptune')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_neptune') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_neptune')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_neptune') )]"
@@ -12217,7 +12644,12 @@ types sr_fleets_generated_rows_types
 						text = "sr_loc_name_kuiper"
 					}
 					blockoverride "dr_weeks" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_kuiper') )]"
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_kuiper')|0]"
+					}
+					blockoverride "dr_weeks_short" {
+						visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_quarters'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_kuiper') ) )]"
+						raw_text = "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_quarters_kuiper')|0]#!"
 					}
 					blockoverride "dr_dv_covered" {
 						visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_value'), JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_leg_dv_kuiper') )]"
@@ -40685,6 +41117,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_1_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_1_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1'), '(CFixedPoint)1' )]"
 			}
@@ -40996,6 +41431,9 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_2_dv_tt"
+			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_2_supply_tt"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2'), '(CFixedPoint)1' )]"
@@ -41309,6 +41747,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_3_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_3_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3'), '(CFixedPoint)1' )]"
 			}
@@ -41620,6 +42061,9 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_4_dv_tt"
+			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_4_supply_tt"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4'), '(CFixedPoint)1' )]"
@@ -41933,6 +42377,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_5_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_5_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5'), '(CFixedPoint)1' )]"
 			}
@@ -42244,6 +42691,9 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_6_dv_tt"
+			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_6_supply_tt"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6'), '(CFixedPoint)1' )]"
@@ -42557,6 +43007,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_7_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_7_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7'), '(CFixedPoint)1' )]"
 			}
@@ -42869,6 +43322,9 @@ types sr_fleets_generated_rows_types
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_8_dv_tt"
 			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_8_supply_tt"
+			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8'), '(CFixedPoint)1' )]"
 			}
@@ -43180,6 +43636,9 @@ types sr_fleets_generated_rows_types
 			}
 			blockoverride "fl_dv_tt" {
 				tooltip = "je_space_race_widget_fl_9_dv_tt"
+			}
+			blockoverride "fl_supply_tt" {
+				tooltip = "je_space_race_widget_fl_9_supply_tt"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9'), '(CFixedPoint)1' )]"

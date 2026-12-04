@@ -102,7 +102,7 @@ ROLES: tuple[Role, ...] = (
     Role("rapid", "Rapid response", 0.5, 0.5, 12, True, 0),
     Role("siege", "Siege ships", 0.5, 2.0, 18, False, 0),
     Role("carrier", "Assault carriers", 0.25, 0.25, 12, False, 2),
-    Role("tender", "Tenders", 0.1, 0.1, 36, False, 0),
+    Role("tender", "Tenders", 0.1, 0.1, 84, False, 0),  # 36 until 2026-12-04 (supply in transit)
 )
 ROLE_CODE = {r.key: i for i, r in enumerate(ROLES, start=1)}  # Space Command's table: a role's scope:op
 # Space Command's table (the owner, 2026-11-25): scope:op the role, scope:pick
@@ -209,6 +209,20 @@ def _opt(name: str, variable: str, default: str = "0") -> list[str]:
             "}"]
 
 
+def _marine_room(name: str, carrier: str, rapid: str) -> list[str]:
+    """A value block: the marine battalions that much carrier and rapid response
+    strength holds. Carriers sr_fl_marines_per_carrier a point; rapid response
+    one battalion for every sr_fl_rapid_strength_per_marine points, rounded down
+    from the strength rounded to whole points (the figure the panel shows, so a
+    fleet reading 30 holds 3 even at 29.99999 after a repair): half a point is
+    added before the floor, floor((x + 0.5) / 10) being floor(round(x) / 10)."""
+    return [f"{name} = {{",
+            f"\tvalue = {carrier}",
+            "\tmultiply = sr_fl_marines_per_carrier",
+            f"\tadd = {{ value = {rapid} add = 0.5 divide = sr_fl_rapid_strength_per_marine floor = yes }}",
+            "}"]
+
+
 def render_slot_values(n: int) -> list[str]:
     out = [f"# --- Slot {n} ---"]
     for r in ROLES:
@@ -255,22 +269,36 @@ def render_slot_values(n: int) -> list[str]:
             "# x the tenders' share, and the same as a percentage of the pace's.",
             f"{var(n, 'dv_tender_add')} = {{ value = {var(n, 'tender_share')} multiply = {var(n, 'capacity_base')} }}",
             f"{var(n, 'dv_tender_pct')} = {{ value = {var(n, 'tender_share')} multiply = 100 }}",
-            "# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'",
-            "# share); tenders alone, theirs.",
-            f"{var(n, 'endurance')} = {{",
+            "# Endurance, months: the lowest of its other roles' (tenders alone, theirs),",
+            "# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.",
+            "# A fleet spends a month of it for each month in flight or away from a dock",
+            "# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.",
+            f"{var(n, 'endurance_base')} = {{",
             "\tvalue = sr_fl_endurance_tender"]
     for r in ROLES:
         if r.key != "tender":
             out.append(f"\tif = {{ limit = {{ {var(n, r.key + '_value')} > 0 }} max = sr_fl_endurance_{r.key} }}")
-    out += ["\tif = {",
-            f"\t\tlimit = {{ {var(n, 'strength')} > {var(n, 'tender_value')} }}",
-            f"\t\tmultiply = {{ value = {var(n, 'tender_share')} multiply = 2 add = 1 }}",
-            "\t}",
+    out += ["}",
+            f"{var(n, 'supply_tender_mult')} = {{",
+            "\tvalue = 1",
+            f"\tif = {{ limit = {{ {var(n, 'strength')} > {var(n, 'tender_value')} }} "
+            f"add = {{ value = {var(n, 'tender_share')} multiply = sr_fl_tender_supply_factor }} }}",
             "}",
-            f"{var(n, 'marine_capacity')} = {{",
-            f"\tvalue = {var(n, 'carrier_value')}",
-            "\tmultiply = sr_fl_marines_per_carrier",
-            "}",
+            f"{var(n, 'endurance')} = {{ value = {var(n, 'endurance_base')} multiply = {var(n, 'supply_tender_mult')} }}",
+            "# Its supply in quarters, the legs' unit: the destination popup reads a leg",
+            "# longer than it red.",
+            f"{var(n, 'supply_quarters')} = {{ value = {var(n, 'supply_value')} multiply = 4 }}",
+            "# Marines' room, battalions: the assault carriers' sr_fl_marines_per_carrier a",
+            "# point, and (the owner, 2026-12-04: \"Rapid Response ships should be able to",
+            "# carry Marines, but in small quantities\") a battalion for every",
+            "# sr_fl_rapid_strength_per_marine points of rapid response strength, rounded",
+            "# down from the whole points the panel shows. Every reader of the room (the",
+            "# card, the refill at Earth, Land and Embark, Transfer, the personnel's room,",
+            "# the alert for marines waiting) reads this one figure.",
+            *_marine_room(var(n, "marine_capacity"), var(n, "carrier_value"), var(n, "rapid_value")),
+            "# ... and at full strength: the month's trim reads it (marines past it went",
+            "# down with hulls destroyed).",
+            *_marine_room(var(n, "marine_capacity_full"), var(n, "carrier_full_value"), var(n, "rapid_full_value")),
             "# Space forces personnel (2026-11-24 design § 4): its marines at the crewed",
             "# share and our Training Grounds' weight (sr_marine_training_mult; the owner,",
             "# 2026-11-24), as a seizure weighs them, and the carriers' room they don't fill.",
@@ -292,12 +320,14 @@ def render_slot_values(n: int) -> list[str]:
         out.append(f"\telse_if = {{ limit = {{ has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {loc.code} }} "
                    f"value = {{ value = sr_loc_port_level_{loc.key} multiply = sr_fl_repair_port_level max = 1 }} }}")
     out.append("}")
-    # The leg home from each location, at its pace (the AI's return check).
+    # The leg home from each location, at its pace (the AI's return checks):
+    # delta-v, and quarters (the AI's supply check, sr_fl_<n>_ai_supplied_<loc>).
     for b in LOCATIONS[1:]:
-        out += [f"{var(n, f'return_dv_{b.key}')} = {{", f"\tvalue = sr_leg_dv_{PACE_LEGS[0]}_{b.key}_earth"]
-        for pace in (1, 2, 3, 4):
-            out.append(f"\tif = {{ limit = {{ {var(n, 'pace')} >= {pace} }} value = sr_leg_dv_{PACE_LEGS[pace]}_{b.key}_earth }}")
-        out.append("}")
+        for kind in ("dv", "quarters"):
+            out += [f"{var(n, f'return_{kind}_{b.key}')} = {{", f"\tvalue = sr_leg_{kind}_{PACE_LEGS[0]}_{b.key}_earth"]
+            for pace in (1, 2, 3, 4):
+                out.append(f"\tif = {{ limit = {{ {var(n, 'pace')} >= {pace} }} value = sr_leg_{kind}_{PACE_LEGS[pace]}_{b.key}_earth }}")
+            out.append("}")
     # The legs from where it is to every location, at its pace: quarters (ticks
     # of the fleets' clock) and delta-v.
     for b in LOCATIONS:
@@ -708,9 +738,23 @@ def render_slot_triggers(n: int) -> list[str]:
             + " }",
             "}"]
     for lc in LOCATIONS[1:]:
+        out += [f"# Its supply covers the trip to {lc.name} (the owner, 2026-12-04: supply in transit),",
+                "# with sr_fl_ai_supply_margin_months to spare: there and home again, or there",
+                "# alone where a Spaceport of ours docks it. The AI's orders read it, so an AI",
+                "# fleet never leaves on a trip its supply can't cover.",
+                f"{var(n, f'ai_supplied_{lc.key}')} = {{",
+                "\tOR = {",
+                f"\t\tAND = {{ sr_loc_port_{lc.key} = yes {var(n, 'supply_value')} >= {{ value = {var(n, f'leg_quarters_{lc.key}')} "
+                "divide = 4 add = sr_fl_ai_supply_margin_months } }",
+                f"\t\t{var(n, 'supply_value')} >= {{ value = {var(n, f'leg_quarters_{lc.key}')} add = {var(n, f'return_quarters_{lc.key}')} "
+                "divide = 4 add = sr_fl_ai_supply_margin_months }",
+                "\t}",
+                "}"]
+    for lc in LOCATIONS[1:]:
         out += [f"# It reaches {lc.name} within six months (sr_fl_ai_reach_quarters) or before the first",
-                "# fleet bound there, and can come home again or dock there.",
+                "# fleet bound there, can come home again or dock there, and has the supply for it.",
                 f"{var(n, f'ai_reaches_{lc.key}')} = {{",
+                f"\t{var(n, f'ai_supplied_{lc.key}')} = yes",
                 "\tOR = {",
                 f"\t\t{var(n, f'leg_quarters_{lc.key}')} <= sr_fl_ai_reach_quarters",
                 f"\t\tAND = {{ has_global_variable = sr_loc_inbound_first_{lc.key} "
@@ -723,12 +767,14 @@ def render_slot_triggers(n: int) -> list[str]:
                 "}"]
     for lc in LOCATIONS[1:]:
         out += [f"# 6c: it may attack {lc.name}: docked, within sr_fl_ai_attack_quarters' leg, able to",
-                "# come home again or dock there, and outmatching the enemy's force there",
-                "# (its fleets and its worlds' Defences) sr_fl_ai_attack_margin times over.",
+                "# come home again or dock there, with the supply for it, and outmatching the",
+                "# enemy's force there (its fleets and its worlds' Defences) sr_fl_ai_attack_margin",
+                "# times over.",
                 f"{var(n, f'ai_attacks_{lc.key}')} = {{",
                 f"\t{var(n, 'docked')} = yes",
                 f"\t{var(n, f'may_depart_{lc.key}')} = yes",
                 f"\t{var(n, f'leg_quarters_{lc.key}')} <= sr_fl_ai_attack_quarters",
+                f"\t{var(n, f'ai_supplied_{lc.key}')} = yes",
                 "\tOR = {",
                 f"\t\tsr_loc_port_{lc.key} = yes",
                 f"\t\t{var(n, 'dv_value')} >= {{ value = {var(n, f'leg_dv_{lc.key}')} add = {var(n, f'return_dv_{lc.key}')} }}",
@@ -1181,8 +1227,10 @@ def render_transfer_values(n: int) -> list[str]:
     out += [f"{var(n, 'xf_there_strength')} = {{", f"\tvalue = {var(n, 'xf_strength')}",
             *[f"\tif = {{ limit = {{ sr_det_to_value = {m} }} add = {var(m, 'strength')} }}" for m in _others(n)],
             "}",
-            f"{var(n, 'xf_stay_room')} = {{ value = {var(n, 'xf_stay_carrier')} multiply = sr_fl_marines_per_carrier }}",
-            f"{var(n, 'xf_there_room')} = {{ value = {var(n, 'xf_there_carrier')} multiply = sr_fl_marines_per_carrier }}",
+            "# The marines' room of what stays and of the fleet it goes into: their",
+            "# assault carriers' and rapid response hulls' (sr_fl_<n>_marine_capacity's rule).",
+            *_marine_room(var(n, "xf_stay_room"), var(n, "xf_stay_carrier"), var(n, "xf_stay_rapid")),
+            *_marine_room(var(n, "xf_there_room"), var(n, "xf_there_carrier"), var(n, "xf_there_rapid")),
             "# How far past its carriers' room the fleet is now (carriers lost in battle):",
             "# a transfer may leave it no further past (owner, 2026-10-31).",
             f"{var(n, 'xf_now_over')} = {{ value = {var(n, 'marines_value')} subtract = {var(n, 'marine_capacity')} min = 0 }}",
@@ -1675,8 +1723,9 @@ def render_records() -> list[str]:
 def render_ai_effects() -> list[str]:
     out = ["# ===== The AI (design § 14) =====",
            "# A garrison due at a world of ours (design § 9.6): a fleet at Earth with",
-           "# marines for it leaves for its location, if none of ours is there or on its",
-           "# way; not one closing in on a lunar world (lunar colonization § 8.4). One",
+           "# marines for it and the supply for the trip (sr_fl_<n>_ai_supplied_<loc>) leaves",
+           "# for its location, if none of ours is there or on its way; not one closing in",
+           "# on a lunar world (lunar colonization § 8.4). One",
            "# order a month. One due on the Moon, a fleet at Earth lands (owner, 2026-11-24).",
            "sr_fl_ai_send_garrisons = {"]
     landers = _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} "
@@ -1688,6 +1737,7 @@ def render_ai_effects() -> list[str]:
         k = lc.key
         senders = _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} "
                            f"{var(n, 'marines_value')} >= sr_garrison_marines_needed {var(n, f'may_depart_{k}')} = yes "
+                           f"{var(n, f'ai_supplied_{k}')} = yes "
                            f"NOT = {{ {var(n, 'closing_at_earth')} = yes }}",
                            [f"sr_fl_dispatch = {{ N = {n} LOC = {k} CODE = {lc.code} }}"]) for n in range(1, SLOTS + 1)], 0)
         cases.append((f"sr_loc_garrison_due_{k} = yes NOT = {{ sr_fl_any_at_or_bound = {{ CODE = {lc.code} }} }}", senders))
@@ -3017,6 +3067,9 @@ def _fleet_blocks(n: int) -> list[str]:
     # The Propellant gauge's hover: the rule, then what this fleet's tenders add
     # (the owner, 2026-12-04).
     out += _override("fl_dv_tt", f'tooltip = "je_space_race_widget_fl_{n}_dv_tt"')
+    # The Supply gauge's: the rule, then the months its other ships carry and what
+    # its tenders multiply them by (2026-12-04, supply in transit).
+    out += _override("fl_supply_tt", f'tooltip = "je_space_race_widget_fl_{n}_supply_tt"')
     out += _override("fl_orders_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}", 1)}]"')
     # The destination button opens the slot's destination popup (UI pass
     # design § 4; te_popup sr_dest_<n>). It greys on sr_fleet_pick_sgui's
@@ -3326,8 +3379,9 @@ def _xfer_body(n: int) -> list[str]:
 
 def _dest_row(n: int, b: glw.Location) -> list[str]:
     """Slot n's row for the location b in its destination popup (UI pass
-    design § 4): hidden for where the fleet is; the leg's weeks and delta-v
-    (red when the fleet carries less), from Earth the window toward b's body
+    design § 4): hidden for where the fleet is; the leg's weeks (red when the
+    fleet's supply runs out first) and delta-v (red when the fleet carries
+    less), from Earth the window toward b's body
     (blank at a torch or antimatter pace, which leaves in any month), our
     worlds there, the enemy's strength there and on its way, and Choose."""
     k = b.key
@@ -3338,7 +3392,12 @@ def _dest_row(n: int, b: glw.Location) -> list[str]:
     out = ["\t\t\t\tte_sr_dest_row = {"]
     rows = _override("dr_visible", f'visible = "[Not( {_eq(loc, b.code)} )]"')
     rows += _override("dr_name", f'text = "sr_loc_name_{k}"')
-    rows += _override("dr_weeks", f'raw_text = "[{_sv(var(n, f"leg_quarters_{k}"))}|0]"')
+    # The weeks red when the leg lasts longer than the fleet's supply (2026-12-04,
+    # supply in transit): it may still leave, and loses strength on the way.
+    supplied = f"GreaterThanOrEqualTo_CFixedPoint( {_sv(var(n, 'supply_quarters'))}, {_sv(var(n, f'leg_quarters_{k}'))} )"
+    rows += _override("dr_weeks", f'visible = "[{supplied}]"', f'raw_text = "[{_sv(var(n, f"leg_quarters_{k}"))}|0]"')
+    rows += _override("dr_weeks_short", f'visible = "[Not( {supplied} )]"',
+                      f'raw_text = "#R [{_sv(var(n, f"leg_quarters_{k}"))}|0]#!"')
     rows += _override("dr_dv_covered", f'visible = "[{covered}]"', f'raw_text = "[{_sv(leg_dv)}|1]"')
     rows += _override("dr_dv_short", f'visible = "[Not( {covered} )]"', f'raw_text = "#R [{_sv(leg_dv)}|1]#!"')
     if b.code == EARTH:
