@@ -2927,6 +2927,7 @@
  decol_support_break_tt:0 "No new $decol_support_colonial_empire$ pact between the two countries can be signed for a year."
  decol_support_colonial_empire:0 "Support $je_colonial_empire$"
  decol_support_colonial_empire_action_break_name:0 "Stop Colonial Support"
+ decol_support_colonial_empire_action_name:0 "$decol_support_colonial_empire$"
  decol_support_colonial_empire_action_notification_break_name:0 "Colonial support ended"
  decol_support_colonial_empire_action_propose_name:0 "$decol_support_colonial_empire$"
  decol_support_cooldown_tt:0 "No $decol_support_colonial_empire$ pact with [SCOPE.sCountry('target_country').GetName] has been broken in the last year"
