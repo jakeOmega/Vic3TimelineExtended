@@ -766,8 +766,8 @@ all of it if it is destroyed. If it breaks, it also gives up its site. A fleet o
 colony ships alone is caught by an enemy fleet there that engages it and is at
 least as fast. Where it can't slip away, at Earth or where you hold a colony, it
 is caught at any speed. A caught fleet loses all its colony ship strength, and
-an event tells you. The program sends no colony fleet to a location where an enemy fleet that
-could catch it is, or is on its way. A colony fleet can still meet one: a war
+an event tells you. The program sends no colony fleet to a location where an
+enemy fleet that could catch it is, or is on its way. A colony fleet can still meet one: a war
 can start while it flies or waits, an enemy fleet can arrive after it, and a
 fleet coming home can find one at Earth. Away from Earth and your colonies, a
 better drive than the enemy's keeps a colony fleet from being caught. A
@@ -781,7 +781,7 @@ reaches its goal, that progress goes aboard your colony fleet waiting at Earth
 as colony ship strength, or starts one there, and waits for your orders. The
 goal is your target's, or else the nearest stage's with a site you can target,
 with no off-window premium. Each month every whole goal on the bar goes aboard,
-so progress held up for a while goes up when the hold lifts. One fleet at Earth
+so progress held up by a hold goes aboard when the hold lifts. One fleet at Earth
 takes every load, and a colony fleet waiting at Earth takes your newest drive.
 Nothing goes aboard while an enemy fleet or an enemy's Orbital Battlestation is
 at Earth, or while every slot is taken with no colony fleet at Earth. The bar
