@@ -1,7 +1,7 @@
 """The systems' top-bar alerts (the owner, 2026-11-30): common/alert_types/te_system_alerts.txt (colonial
 stability, a nuclear crisis, a peacetime nuclear exchange, forces held at High Alert, covert detection, a banking crash
-and an unanswered panic, unused seabed claims) and the space race's four in te_space_race_alerts.txt (a rival may
-lead, a colony's demand, a colony's break, a hostile fleet bound for Earth).
+and an unanswered panic, unused seabed claims) and the space race's in te_space_race_alerts.txt (a rival may lead, a
+colony's demand, a colony's break, a hostile fleet bound for Earth, hulls or marines waiting for personnel).
 
 An alert's `valid` is read on drawn frames, about 200 times a game day (scripting_best_practices.md § "Top-Bar Alerts
 Are Script in `common/alert_types`"), so it must walk no list. This follows every scripted trigger and script value each
@@ -41,6 +41,8 @@ ALERTS = {
     "banking_panic_unanswered": (SYSTEM_ALERTS, "te_banking_cycle_running", "red", "budget|te_banking"),
     "nd_exchange_alert": (SYSTEM_ALERTS, "has_game_rule", "red", "military|te_nuclear"),
     "nd_high_alert_held": (SYSTEM_ALERTS, "has_game_rule", "yellow", "military|te_nuclear"),
+    # Personnel leave hulls or marines unfilled (play-test notes of 2026-12-03, S1).
+    "sr_pers_unfilled": (SPACE_ALERTS, "sr_colonies_full_enabled", "yellow", "journal"),
 }
 ITERATOR = re.compile(r"^(?:any|every|ordered|random)_")
 HEAD = re.compile(r"^([A-Za-z_][\w.]*) = \{", re.M)

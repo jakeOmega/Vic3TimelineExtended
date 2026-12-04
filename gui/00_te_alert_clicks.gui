@@ -80,6 +80,7 @@ types te_alert_clicks {
 		te_alert_click_sr_modules = {}
 		te_alert_click_sr_autonomy = {}
 		te_alert_click_sr_fleets = {}
+		te_alert_click_sr_command = {}
 		te_alert_click_sr_tab = {}
 		te_alert_click_ce_tab = {}
 		te_alert_click_seabed_tab = {}
@@ -171,6 +172,18 @@ types te_alert_clicks {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_sr_earth_fleet_inbound_name' ) ) )]"
 		onclick = "[GetVariableSystem.Set('sr_tab', 'fleets')]"
 		onclick = "[GetVariableSystem.Clear('sr_panel_space_fleets_closed')]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'space_race' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### Hulls or Marines Wait for Personnel: Fleets, whose Space Command section
+	### holds the Reserve cell (red while hulls wait, its hover the count),
+	### Personnel and Crewed, Launch and the Crews first toggle; the fleet
+	### cards below it show a red marines figure where marines wait.
+	type te_alert_click_sr_command = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_sr_pers_unfilled_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set('sr_tab', 'fleets')]"
+		onclick = "[GetVariableSystem.Clear('sr_panel_space_command_closed')]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'space_race' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
 	}

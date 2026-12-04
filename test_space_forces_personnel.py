@@ -267,6 +267,59 @@ class GatesAndOrderTest(unittest.TestCase):
                         close.index("sr_pers_kill_step = yes"))
 
 
+class UnfilledTest(unittest.TestCase):
+    """S1 of the play-test notes of 2026-12-03 ("When you are not replenishing marines or ship crews due to lack of
+    personnel, it should have an alert and/or red icon"): the flag the top-bar alert reads, written at the month's close
+    and after a launch, and the red figures that show each half."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pers = _strip(_raw(PERS_EFFECTS))
+        cls.earth = _strip(_raw(EARTH_EFFECTS))
+        cls.triggers = _strip(_raw(ROOT / "common/scripted_triggers/sr_fleets_generated.txt"))
+        cls.display = _strip(_raw(ROOT / "common/script_values/sr_fleets_display_generated.txt"))
+        cls.rows = (ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui").read_text(encoding="utf-8-sig")
+        cls.widget = (ROOT / "gui/journal_entry_widgets/space_race_widget.gui").read_text(encoding="utf-8-sig")
+
+    def test_the_flag_is_written_after_the_close_and_a_launch(self):
+        close = _block(self.pers, "sr_pers_close")
+        self.assertLess(close.index("sr_pers_kill_step = yes"), close.index("sr_pers_unfilled_note = yes"))
+        launch = _block(self.earth, "sr_reserve_launch")
+        self.assertLess(launch.index("sr_reserve_launch_crewed = yes"), launch.index("sr_pers_unfilled_note = yes"))
+
+    def test_the_flag_holds_while_hulls_or_marines_wait(self):
+        note = " ".join(_block(self.pers, "sr_pers_unfilled_note").split())
+        self.assertIn("is_player = yes OR = { sr_pers_reserve_waiting > 0 sr_fl_any_marines_waiting = yes } } "
+                      "set_variable = { name = sr_pers_unfilled value = 1 }", note)
+        self.assertIn("else_if = { limit = { has_variable = sr_pers_unfilled } remove_variable = sr_pers_unfilled }",
+                      note)
+
+    def test_a_fleet_waits_for_marines_at_earth_with_room_and_less_than_a_battalion_in_hand(self):
+        for n in range(1, gsf.SLOTS + 1):
+            with self.subTest(slot=n):
+                self.assertIn(f"sr_fl_{n}_marines_waiting = {{ sr_fl_{n}_at_earth = yes sr_fl_{n}_has_marine_room = "
+                              f"yes sr_pers_room_battalions < 1 }}", self.triggers)
+                self.assertIn(f"sr_fl_{n}_marines_waiting = yes", _block(self.triggers, "sr_fl_any_marines_waiting"))
+                short = " ".join(_block(self.display, f"sr_disp_fl_{n}_marines_short").split())
+                self.assertEqual(short, f"value = 0 if = {{ limit = {{ sr_fl_{n}_marines_waiting = yes }} value = 1 }}")
+        # where the slot's marines figure is red: the gauge's second figure, one shown at a time, the same text
+        short = "EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_marines_short'), " \
+                "'(CFixedPoint)1' )"
+        self.assertIn(f'blockoverride "fl_marines" {{\n\t\t\t\tvisible = "[Not( {short} )]"', self.rows)
+        self.assertIn(f'blockoverride "fl_marines_short" {{\n\t\t\t\tvisible = "[{short}]"', self.rows)
+        self.assertEqual(self.rows.count('blockoverride "fl_marines_short"'), self.rows.count('blockoverride "fl_marines"'))
+        self.assertIn('default_format = "#R"\n\t\t\tblock "fg_figure_alt" {\n\t\t\t\tvisible = no', self.widget)
+        self.assertEqual(self.widget.count('block "fl_marines_short" {'), self.widget.count('block "fl_marines" {}'))
+
+    def test_the_reserve_figure_is_red_while_hulls_wait(self):
+        waiting = "GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_reserve_waiting')" \
+                  ", '(CFixedPoint)0' )"
+        self.assertIn(f'visible = "[{waiting}]"\n\t\t\t\t\t\t\ttext = "je_space_race_widget_ovc_sc_reserve_word_short"',
+                      self.widget)
+        self.assertIn(f'visible = "[Not( {waiting} )]"\n\t\t\t\t\t\t\ttext = "je_space_race_widget_ovc_sc_reserve_word"',
+                      self.widget)
+
+
 class LossesTest(unittest.TestCase):
     """Design § 5.1: every loss adds its people to the due, at the loser's
     share; moves that are not deaths add nothing."""

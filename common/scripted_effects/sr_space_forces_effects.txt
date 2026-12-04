@@ -123,6 +123,33 @@ sr_pers_close = {
 	set_variable = { name = sr_pers_share value = sr_pers_share_calc }
 	sr_pers_kill_step = yes
 	sr_pers_pop_type_self_check = yes
+	sr_pers_unfilled_note = yes
+}
+
+# Country scope, a player, at the month's close and after a launch
+# (sr_reserve_launch): whether the personnel leave anything unfilled (play-test
+# notes of 2026-12-03, S1): hulls in the ground reserve waiting for crews
+# (sr_pers_reserve_waiting), or a fleet at Earth with room for marines while
+# the room holds less than a battalion (sr_fl_any_marines_waiting, generated).
+# The top-bar alert sr_pers_unfilled (te_space_race_alerts.txt) reads the flag,
+# since an alert's `valid` runs on drawn frames and may walk no list (the
+# capacity walks the states). The Space Command's Reserve cell and the fleet
+# cards read the two halves live.
+sr_pers_unfilled_note = {
+	if = {
+		limit = {
+			is_player = yes
+			OR = {
+				sr_pers_reserve_waiting > 0
+				sr_fl_any_marines_waiting = yes
+			}
+		}
+		set_variable = { name = sr_pers_unfilled value = 1 }
+	}
+	else_if = {
+		limit = { has_variable = sr_pers_unfilled }
+		remove_variable = sr_pers_unfilled
+	}
 }
 
 # Country scope. The dead owed (sr_pers_dead_due, people) killed in whole

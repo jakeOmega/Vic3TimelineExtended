@@ -611,6 +611,11 @@ sr_fl_1_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_1_has_marine_room = { sr_fl_1_marine_capacity > sr_fl_1_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_1_marines_waiting = { sr_fl_1_at_earth = yes sr_fl_1_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_1_ld_some = { sr_fl_1_ld_amount >= 1 }
 sr_fl_1_ld_fewer = { sr_fl_1_ld_amount > 0 }
 sr_fl_1_ld_more = { sr_fl_1_ld_amount < sr_fl_1_ld_most }
@@ -1435,6 +1440,11 @@ sr_fl_2_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_2_has_marine_room = { sr_fl_2_marine_capacity > sr_fl_2_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_2_marines_waiting = { sr_fl_2_at_earth = yes sr_fl_2_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_2_ld_some = { sr_fl_2_ld_amount >= 1 }
 sr_fl_2_ld_fewer = { sr_fl_2_ld_amount > 0 }
 sr_fl_2_ld_more = { sr_fl_2_ld_amount < sr_fl_2_ld_most }
@@ -2259,6 +2269,11 @@ sr_fl_3_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_3_has_marine_room = { sr_fl_3_marine_capacity > sr_fl_3_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_3_marines_waiting = { sr_fl_3_at_earth = yes sr_fl_3_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_3_ld_some = { sr_fl_3_ld_amount >= 1 }
 sr_fl_3_ld_fewer = { sr_fl_3_ld_amount > 0 }
 sr_fl_3_ld_more = { sr_fl_3_ld_amount < sr_fl_3_ld_most }
@@ -3083,6 +3098,11 @@ sr_fl_4_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_4_has_marine_room = { sr_fl_4_marine_capacity > sr_fl_4_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_4_marines_waiting = { sr_fl_4_at_earth = yes sr_fl_4_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_4_ld_some = { sr_fl_4_ld_amount >= 1 }
 sr_fl_4_ld_fewer = { sr_fl_4_ld_amount > 0 }
 sr_fl_4_ld_more = { sr_fl_4_ld_amount < sr_fl_4_ld_most }
@@ -3907,6 +3927,11 @@ sr_fl_5_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_5_has_marine_room = { sr_fl_5_marine_capacity > sr_fl_5_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_5_marines_waiting = { sr_fl_5_at_earth = yes sr_fl_5_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_5_ld_some = { sr_fl_5_ld_amount >= 1 }
 sr_fl_5_ld_fewer = { sr_fl_5_ld_amount > 0 }
 sr_fl_5_ld_more = { sr_fl_5_ld_amount < sr_fl_5_ld_most }
@@ -4731,6 +4756,11 @@ sr_fl_6_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_6_has_marine_room = { sr_fl_6_marine_capacity > sr_fl_6_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_6_marines_waiting = { sr_fl_6_at_earth = yes sr_fl_6_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_6_ld_some = { sr_fl_6_ld_amount >= 1 }
 sr_fl_6_ld_fewer = { sr_fl_6_ld_amount > 0 }
 sr_fl_6_ld_more = { sr_fl_6_ld_amount < sr_fl_6_ld_most }
@@ -5555,6 +5585,11 @@ sr_fl_7_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_7_has_marine_room = { sr_fl_7_marine_capacity > sr_fl_7_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_7_marines_waiting = { sr_fl_7_at_earth = yes sr_fl_7_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_7_ld_some = { sr_fl_7_ld_amount >= 1 }
 sr_fl_7_ld_fewer = { sr_fl_7_ld_amount > 0 }
 sr_fl_7_ld_more = { sr_fl_7_ld_amount < sr_fl_7_ld_most }
@@ -6379,6 +6414,11 @@ sr_fl_8_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_8_has_marine_room = { sr_fl_8_marine_capacity > sr_fl_8_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_8_marines_waiting = { sr_fl_8_at_earth = yes sr_fl_8_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_8_ld_some = { sr_fl_8_ld_amount >= 1 }
 sr_fl_8_ld_fewer = { sr_fl_8_ld_amount > 0 }
 sr_fl_8_ld_more = { sr_fl_8_ld_amount < sr_fl_8_ld_most }
@@ -7203,6 +7243,11 @@ sr_fl_9_pick_has_marines = {
 }
 # ... room aboard; the amount is at least one; its - and + (none, the most).
 sr_fl_9_has_marine_room = { sr_fl_9_marine_capacity > sr_fl_9_marines_value }
+# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,
+# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel
+# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and
+# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.
+sr_fl_9_marines_waiting = { sr_fl_9_at_earth = yes sr_fl_9_has_marine_room = yes sr_pers_room_battalions < 1 }
 sr_fl_9_ld_some = { sr_fl_9_ld_amount >= 1 }
 sr_fl_9_ld_fewer = { sr_fl_9_ld_amount > 0 }
 sr_fl_9_ld_more = { sr_fl_9_ld_amount < sr_fl_9_ld_most }
@@ -8198,6 +8243,20 @@ sr_fl_has_free_slot = {
 		NOT = { sr_fl_7_exists = yes }
 		NOT = { sr_fl_8_exists = yes }
 		NOT = { sr_fl_9_exists = yes }
+	}
+}
+# A fleet of ours at Earth waits for marines (sr_fl_<n>_marines_waiting).
+sr_fl_any_marines_waiting = {
+	OR = {
+		sr_fl_1_marines_waiting = yes
+		sr_fl_2_marines_waiting = yes
+		sr_fl_3_marines_waiting = yes
+		sr_fl_4_marines_waiting = yes
+		sr_fl_5_marines_waiting = yes
+		sr_fl_6_marines_waiting = yes
+		sr_fl_7_marines_waiting = yes
+		sr_fl_8_marines_waiting = yes
+		sr_fl_9_marines_waiting = yes
 	}
 }
 

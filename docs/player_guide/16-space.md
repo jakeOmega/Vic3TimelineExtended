@@ -1534,6 +1534,11 @@ give. Personnel to spare are what launches the reserve and fills marines:
   which takes the month's spare personnel first: the reserve's launch (Hulls,
   the default) or the marines of your fleets at Earth (Marines).
 
+While hulls wait on the ground or marines wait at Earth for want of personnel,
+a yellow alert, Hulls or Marines Wait for Personnel, stays on the top bar, the
+Reserve figure is red, and so is the marines figure of each fleet still waiting.
+This can happen with every place filled, when the Crewed cell reads 100%.
+
 With more in service than your bases give, as after a base loses staff, a level
 is demolished or the reserve went up during an old game's grace (below), your
 forces are short of personnel. The Crewed cell gives the share crewed, and a

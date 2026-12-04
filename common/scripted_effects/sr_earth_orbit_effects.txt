@@ -49,12 +49,14 @@ sr_reserve_auto_step = {
 # personnel crew it (space forces personnel design § 4): the lowest empty slot,
 # created at Earth, else our first fleet at Earth. The caller has checked
 # sr_reserve_may_launch (only the launch site's occupation stops it); with no
-# personnel to crew a hull nothing goes up.
+# personnel to crew a hull nothing goes up. The unfilled flag is refreshed after
+# it, so the alert goes once the last hull is up (S1).
 sr_reserve_launch = {
 	if = {
 		limit = { sr_pers_can_crew_launch = yes }
 		sr_reserve_launch_crewed = yes
 	}
+	sr_pers_unfilled_note = yes
 }
 
 sr_reserve_launch_crewed = {

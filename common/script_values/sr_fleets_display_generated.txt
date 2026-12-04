@@ -10,6 +10,7 @@
 #   sr_disp_fl_<n>_place        the code of the location it is at, or is bound for (the card's world icon)
 #   sr_disp_fl_<n>_strength_frac, _dv_frac, _supply_frac, _marines_frac  the card's bars:
 #                               each reading as a share of its full, 0 to 1
+#   sr_disp_fl_<n>_marines_short  1 while its marines wait for personnel at Earth
 #   sr_disp_fl_<n>_transit_frac the share of its leg flown so far (the transit track)
 #   sr_disp_fl_<n>_combat, _posture, _destroy  the 6b orders
 #   sr_disp_fl_<n>_tgt_*        its target world's figures (the target hover)
@@ -110,6 +111,10 @@ sr_disp_fl_1_marines_frac = {
 	if = { limit = { sr_fl_1_marine_capacity > 0 } value = sr_fl_1_marines_value divide = sr_fl_1_marine_capacity }
 	min = 0
 	max = 1
+}
+sr_disp_fl_1_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_1_marines_waiting = yes } value = 1 }
 }
 sr_disp_fl_1_transit_frac = {
 	value = 0
@@ -245,6 +250,10 @@ sr_disp_fl_2_marines_frac = {
 	min = 0
 	max = 1
 }
+sr_disp_fl_2_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_2_marines_waiting = yes } value = 1 }
+}
 sr_disp_fl_2_transit_frac = {
 	value = 0
 	if = {
@@ -378,6 +387,10 @@ sr_disp_fl_3_marines_frac = {
 	if = { limit = { sr_fl_3_marine_capacity > 0 } value = sr_fl_3_marines_value divide = sr_fl_3_marine_capacity }
 	min = 0
 	max = 1
+}
+sr_disp_fl_3_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_3_marines_waiting = yes } value = 1 }
 }
 sr_disp_fl_3_transit_frac = {
 	value = 0
@@ -513,6 +526,10 @@ sr_disp_fl_4_marines_frac = {
 	min = 0
 	max = 1
 }
+sr_disp_fl_4_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_4_marines_waiting = yes } value = 1 }
+}
 sr_disp_fl_4_transit_frac = {
 	value = 0
 	if = {
@@ -646,6 +663,10 @@ sr_disp_fl_5_marines_frac = {
 	if = { limit = { sr_fl_5_marine_capacity > 0 } value = sr_fl_5_marines_value divide = sr_fl_5_marine_capacity }
 	min = 0
 	max = 1
+}
+sr_disp_fl_5_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_5_marines_waiting = yes } value = 1 }
 }
 sr_disp_fl_5_transit_frac = {
 	value = 0
@@ -781,6 +802,10 @@ sr_disp_fl_6_marines_frac = {
 	min = 0
 	max = 1
 }
+sr_disp_fl_6_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_6_marines_waiting = yes } value = 1 }
+}
 sr_disp_fl_6_transit_frac = {
 	value = 0
 	if = {
@@ -914,6 +939,10 @@ sr_disp_fl_7_marines_frac = {
 	if = { limit = { sr_fl_7_marine_capacity > 0 } value = sr_fl_7_marines_value divide = sr_fl_7_marine_capacity }
 	min = 0
 	max = 1
+}
+sr_disp_fl_7_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_7_marines_waiting = yes } value = 1 }
 }
 sr_disp_fl_7_transit_frac = {
 	value = 0
@@ -1049,6 +1078,10 @@ sr_disp_fl_8_marines_frac = {
 	min = 0
 	max = 1
 }
+sr_disp_fl_8_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_8_marines_waiting = yes } value = 1 }
+}
 sr_disp_fl_8_transit_frac = {
 	value = 0
 	if = {
@@ -1182,6 +1215,10 @@ sr_disp_fl_9_marines_frac = {
 	if = { limit = { sr_fl_9_marine_capacity > 0 } value = sr_fl_9_marines_value divide = sr_fl_9_marine_capacity }
 	min = 0
 	max = 1
+}
+sr_disp_fl_9_marines_short = {
+	value = 0
+	if = { limit = { sr_fl_9_marines_waiting = yes } value = 1 }
 }
 sr_disp_fl_9_transit_frac = {
 	value = 0

@@ -244,7 +244,7 @@ The colony module queue's two alerts (`common/alert_types/te_space_race_alerts.t
 
 Three of the first four Stock Full candidates drew the arrow rising, which says the opposite: check its direction at 40 px.
 
-The four alerts of 2026-11-30 use the panel's own icons, not vanilla's: A Rival May Lead the Race (yellow) the Rivals list's mark for a first (`space_race_icons/first.dds`), A Colony Will Demand Self-Government (yellow) and A Colony Nears Independence (red) the colony page's Autonomy tile (`space_race_icons/page_autonomy.dds`), and A Hostile Fleet Bound for Earth (red) the panel's warship (`space_race_icons/warship.dds`). None was painted at the alert's 150 px; if one reads poorly on the top bar, it is a candidate for the next icon round.
+The four alerts of 2026-11-30 use the panel's own icons, not vanilla's: A Rival May Lead the Race (yellow) the Rivals list's mark for a first (`space_race_icons/first.dds`), A Colony Will Demand Self-Government (yellow) and A Colony Nears Independence (red) the colony page's Autonomy tile (`space_race_icons/page_autonomy.dds`), and A Hostile Fleet Bound for Earth (red) the panel's warship (`space_race_icons/warship.dds`). None was painted at the alert's 150 px; if one reads poorly on the top bar, it is a candidate for the next icon round. Hulls or Marines Wait for Personnel (yellow, 2026-12-03) uses the Space Command's crewman, its Upkeep cell's icon (`space_race_icons/page_crews.dds`), on the same terms.
 
 ## Kept as they are
 

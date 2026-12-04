@@ -2241,6 +2241,7 @@
  je_space_race_widget_ovc_sc_rate_word_resuming:0 "Resuming"
  je_space_race_widget_ovc_sc_reserve_cap:0 "Reserve"
  je_space_race_widget_ovc_sc_reserve_word:0 "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_reserve')|0]#!"
+ je_space_race_widget_ovc_sc_reserve_word_short:0 "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_reserve')|0]#!"
  je_space_race_widget_ovc_sc_strength_cap:0 "Fleet strength"
  je_space_race_widget_ovc_sc_strength_word:0 "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_strength')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_strength_full')|0]"
  je_space_race_widget_ovc_sc_upkeep_cap:0 "Upkeep"
