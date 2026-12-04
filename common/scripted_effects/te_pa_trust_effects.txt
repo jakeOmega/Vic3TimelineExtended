@@ -1686,7 +1686,8 @@ te_pa_trust_quarter = {
 	# Task 4b: the state's levy on the cartel's rents, while it stands (te_pa_actions_effects.txt).
 	te_pa_levy_quarter = yes
 	te_pa_reg_quarter = yes
-	te_pa_found_quarter = yes
+	# Step 2 of the holding requests: the foundation's quarter runs once a record (te_pa_hh_effects.txt).
+	te_pa_hh_quarter = { H = found }
 	te_pa_expose_push_quarter = yes
 	if = {
 		limit = { te_pa_can_stall_cartel = yes }

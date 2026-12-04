@@ -457,12 +457,17 @@ class StorageTest(unittest.TestCase):
                            ("copy", "te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_$H$_$T$ "
                                     "TO = te_pa_r_ct_$H$_$T$ }"),
                            ("zero", "set_variable = { name = te_pa_r_ct_$H$_$T$ value = 0 }"),
-                           ("drop", "te_pa_drop = { VAR = te_pa_ct_$H$_$T$ }")):
+                           ("drop", "te_pa_drop = { VAR = te_pa_ct_$H$_$T$ }"),
+                           # a home holding's record (te_pa_hh_effects.txt): its terms onto the record and back
+                           ("hh_save", "te_pa_hh_fld_save = { FROM = te_pa_ct_$H$_$T$ TO = te_pa_hh_ct_$T$ }"),
+                           ("hh_load", "te_pa_hh_fld_load = { FROM = te_pa_ct_$H$_$T$ TO = te_pa_hh_ct_$T$ }"),
+                           ("hh_copy", "te_pa_copy_from = { FIRM = te_pa_hh_firm FROM = te_pa_ct_$H$_$T$ "
+                                       "TO = te_pa_r_ct_$H$_$T$ }")):
             self.assertIn(body, block(self.strength, f"te_pa_ct_do_{mode}"))
         # a dispatcher reaches only its own modes (script_argument_audit checks every callee its prefix names)
         names = set(re.findall(r"^(te_pa_ct_\w+) = \{", self.strength, re.M))
         self.assertEqual({n for n in names if n.startswith("te_pa_ct_do_")},
-                         {f"te_pa_ct_do_{m}" for m in ("write", "copy", "zero", "drop")})
+                         {f"te_pa_ct_do_{m}" for m in ("write", "copy", "zero", "drop", "hh_save", "hh_load", "hh_copy")})
         self.assertEqual({n for n in names if n.startswith("te_pa_ct_cndo_")},
                          {f"te_pa_ct_cndo_{m}" for m in ("write", "copy", "drop")})
         self.assertEqual({n for n in names if n.startswith("te_pa_ct_terms_")},
