@@ -4569,3 +4569,40 @@ best (the owner's 2020 save: SAP may hold 7 laboratories and 19 of each other ki
 735. **A rival's pressure on several towns.** A rival stirs up a firm with several towns: every town's ceiling falls 10
      (the row's ceiling hover names the rival), not only the strongest's; when one of the towns ends, the pressure
      stays on the others.
+
+### Holding requests steps 4 and 5: an organization's locals (items 736 to 746; 2026-12-04)
+
+Build: `pn-pa-locals` (`te_pa_lc_effects.txt`, `te_pa_lc_values.txt`, `te_pa_lc_triggers.txt`; `private_actors.md`
+§ Organizations, "Locals"). A Union holds up to 1 + its movement's support ÷ 5% locals (at most 6), each a state
+modifier `te_pa_local_<type>` (radicals from political movements −10%, the movement's support +20% at strength 100).
+A save past 1880 with a Moderate Union of some size serves best. Items 744 and 745 need the state card's Organization
+button (stage e of the build).
+
+736. **The first local.** A Moderate or Militant Union with half a year's dues in its Funds opens a local at its yearly
+     turn: the ledger's line 470 names the state and the Funds paid. The state is the incorporated one with a harsh
+     company town and the most turmoil, else the most populous. The state's modifiers show "Local: <movement>" at
+     radicals −1% and support +2% (strength 10).
+737. **One copy, growing.** A year on, the state shows one copy of the modifier, its lines the local's strength ÷ 100
+     times −10% and +20% (the self-check `org_local_modifier` says whether the sums moved).
+738. **Closed.** The Union goes Underground (or is banned): within the month the modifier is gone from every state with
+     a local; the locals wear down and each writes line 471 when it closes. Back to Militant before they close, the
+     modifiers come back within the month.
+739. **The rule off and back on.** Switch the Private Actors rule off: every local's modifier goes; on again, they come
+     back within the month at the strength they had.
+740. **A lost state, an uprising.** A state ceded in a peace loses its local and the modifier at the next month. A state
+     the labor uprising holds keeps its local; if the uprising wins, the new country's Union holds it.
+741. **The verbs at a local's seat.** A Strike or Boycott at a firm seated in a state with the Union's local is larger
+     than one at a firm without (reach: the larger of the local's and the Union's, plus 0.25; the ledger's size).
+742. **Strikebreaking at a local's seat.** The firm's strikebreaking lowers the local's ceiling (its hover's rivals
+     line), not the Union's own; the pressure fades over the next years.
+743. **How fast the locals fill.** In an observer run of 30 years from 1880, note the largest Union's locals each
+     decade: the first full before the second, then at most two growing at once, up to its cap. Note what the locals'
+     upkeep does to its Funds.
+744. **Open a Local Here: the price.** On the state card of the most populous state, the button's hover prices the
+     request at 15 × (1 + militancy ÷ 50 + Grievance ÷ 10), 21 at militancy 20; in a state with a twentieth of its
+     people, 28. A state with a harsh company town costs as the most populous. Grayed with its reason in a state
+     abroad, where the Union already holds one, while it is Underground, or short of Favor.
+745. **Open a Local Here: the answer.** Pressing it spends the Favor, opens the local at strength 10 at once with no
+     Funds spent, and writes line 472.
+746. **How it reads to a player.** Does the trade (calmer streets now, a larger movement there) show on the state's
+     modifiers and the Union's page well enough to choose by? Note what was missing.
