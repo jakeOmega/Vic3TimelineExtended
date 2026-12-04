@@ -394,3 +394,96 @@ te_pa_found_state_kept = {
 te_pa_ledger_verb_of_reg = {
 	var:te_pa_l_verb ?= 25
 }
+
+# ---------------------------------------------------------------------------
+# Diversifying (P4 of the play-test notes of 2026-12-04: "Giant firms hold too few holdings")
+# ---------------------------------------------------------------------------
+# The owner: "I feel like giant companies, like mine, should have more holdings." A large firm (its size, its profit
+# as a share of the world's GDP, allows two concessions or more: te_pa_dv_cap_min) whose holdings at home are all at
+# their ceilings has nothing left to buy with its money, so at its turn it takes a holding its goal's list would not:
+# the first it can afford of a laboratory at its seat, a foundation and a mild company town at its seat; and, beside
+# that, a concession while it is under its cap, where its goal would not already open one (Cheaper Inputs and
+# Dominance open them through their own verb). Each at its usual price and with its usual money in hand; nothing is
+# saved up for it (no shortage is noted, as for pressing a rival: it is money the firm has no better use for). The
+# rules read no player or AI: the same for every country's firms.
+
+# Company scope. A large firm by its size.
+te_pa_dv_large = {
+	te_pa_cn_max_firm >= te_pa_dv_cap_min
+}
+
+# Company scope. Holding H (one paid in Funds) has no room to buy: not held, or within a point of its ceiling
+# (te_pa_dv_full_slack: a ceiling that moved since the quarter's buying leaves a fraction). One founded this turn has
+# no ceiling yet (its first quarter writes it), so it is not yet full.
+te_pa_dv_full_h = {
+	OR = {
+		te_pa_v_$H$ <= 0
+		AND = {
+			has_variable = te_pa_$H$_ceil
+			te_pa_v_$H$ >= { value = var:te_pa_$H$_ceil subtract = te_pa_dv_full_slack }
+		}
+	}
+}
+
+# Company scope. Every holding at home it pays for in Funds is full. The captured regulator is paid in Connections,
+# which money does not buy, and its concessions buy on their own slots after the holdings at home, so neither counts.
+te_pa_dv_full = {
+	te_pa_dv_full_h = { H = cartel }
+	te_pa_dv_full_h = { H = press }
+	te_pa_dv_full_h = { H = found }
+	te_pa_dv_full_h = { H = lab }
+	te_pa_dv_full_h = { H = town }
+}
+
+# Company scope, the turn. It may diversify at all: large, full, not retrenching, private ownership standing at home.
+te_pa_dv_ready = {
+	te_pa_dv_large = yes
+	te_pa_dv_full = yes
+	te_pa_retrenching = no
+	owner = { te_pa_private_ownership_ended = no }
+}
+
+# Company scope, the turn. Each kind, its usual gates but the goal's (and the foundation's Standing line), and its usual
+# money in hand.
+te_pa_dv_can_lab = {
+	te_pa_v_lab <= 0
+	te_pa_seat_kept = yes
+	te_pa_wait_over = { VAR = te_pa_lab_again }
+	te_pa_v_funds >= te_pa_lab_spare_value
+}
+te_pa_dv_can_found = {
+	te_pa_v_found <= 0
+	owner = {
+		any_scope_state = {
+			is_incorporated = yes
+			NOT = { has_variable = te_pa_st_found_str }
+		}
+	}
+	te_pa_v_funds >= te_pa_found_spare_value
+}
+# A mild town comes with a year's welfare at its seat (te_pa_do_welfare founds it, as for a firm seeking Labor Peace),
+# so a firm whose temperament would break strikes instead does not (te_pa_can_welfare_but_money). Its share of the
+# seat's levels sets the town's ceiling (te_pa_v_town_emp), not whether it may found one.
+te_pa_dv_can_town = {
+	te_pa_can_found_town = yes
+	te_pa_can_welfare_but_money = yes
+	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
+}
+te_pa_dv_can_concession = {
+	NOT = { var:te_pa_goal ?= 1 }
+	NOT = { var:te_pa_goal ?= 5 }
+	te_pa_v_cn_based_n < te_pa_cn_max_firm
+	te_pa_wait_over = { VAR = te_pa_cn_again }
+	te_pa_v_funds >= te_pa_cn_spare_value
+}
+
+# Company scope, te_pa_act. It diversifies this turn: ready, and one kind open to it.
+te_pa_can_diversify = {
+	te_pa_dv_ready = yes
+	OR = {
+		te_pa_dv_can_lab = yes
+		te_pa_dv_can_found = yes
+		te_pa_dv_can_town = yes
+		te_pa_dv_can_concession = yes
+	}
+}

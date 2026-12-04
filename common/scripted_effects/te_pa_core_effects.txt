@@ -24,6 +24,7 @@
 #   te_pa_bold_t, te_pa_force, te_pa_patern, te_pa_attach (-1 to 1) | te_pa_exec, te_pa_ig_gov, te_pa_ig_marginal
 #   te_pa_seat (a state), te_pa_seat_fallback | te_pa_hq_state (its headquarters' state, unset when none was found),
 #   te_pa_seat_hq (1: the seat is that state) | te_pa_trade (stance on protection, -2 to 2)
+#   te_pa_size (its profit a year in 1836 pounds, smoothed: P4 of the 2026-12-04 play-test notes, § Size below)
 #   te_pa_row (its row container) | te_pa_n_failing, te_pa_n_big (a notice's crossing, set until back below)
 #   te_pa_funds_fill (the tab's Funds bar, 0-1, written by te_pa_row_sync)
 #   Funds (second pass § 6.1): te_pa_ret_q, te_pa_rent_q (the quarter's retained sum and its cartel's part);
@@ -352,6 +353,9 @@ te_pa_turn = {
 	# Second pass: the headquarters and Market Power (before the seat, which records the headquarters' state beside it,
 	# and the law pick, whose antitrust stances read the power).
 	te_pa_read_power = yes
+	# P4 of the play-test notes of 2026-12-04: its size, its profit as a share of the world's GDP, read at the
+	# headquarters the line above found (te_pa_size_read below; the concession cap and diversifying read it).
+	te_pa_size_read = yes
 	te_pa_read_temperament = yes
 	te_pa_read_seat = yes
 	# The owner's wage term for Standing (2026-11-29): the wage share at its works, once a year, the seat known.
@@ -1299,6 +1303,9 @@ te_pa_row_sync = {
 	# campaign, defiance and rivals. A movement actor's row is the else branch below.
 	if = {
 		limit = { te_pa_is_ma = no }
+		# P4 of the play-test notes of 2026-12-04: its concession cap by size, for the concessions card's head
+		# (te_pa_r_cn_cap; te_pa_r_size gives the hover its share of the world's GDP).
+		set_variable = { name = te_pa_cn_cap_shown value = te_pa_cn_max_firm }
 		# The holdings as the state knows them (Task 4, § 4.6: a secret holding shows nowhere under its firm's name, so
 		# its strength reads 0 on the row until it is exposed: the captured regulator; a cartel is always known, pa7,
 		# and the row copies its own figures), and whether the cartel is lawful.
@@ -1631,6 +1638,9 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst_trouble TO = te_pa_r_cn_trouble }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_rivals TO = te_pa_r_cn_rivals }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst TO = te_pa_r_cn_worst }
+			# P4 of the play-test notes of 2026-12-04: its cap by size and its size, for the card's "N of M" line.
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_cap_shown TO = te_pa_r_cn_cap }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_size TO = te_pa_r_size }
 			# Task 10: Boldness, defiance (and where), a protector countdown.
 			# Second pass § 6.7: Boldness as the state can know it and its nine terms in points, signed, which sum to it
 			# before its clamp (te_pa_bd_write; the cn term from the concessions its home sees).
@@ -2796,5 +2806,21 @@ te_pa_repair_after_civil_war = {
 		set_global_variable = { name = te_pa_sc_ma_rev_done value = 1 }
 		debug_log = "TE_SELF_CHECK BROKEN ma_revolution loser=none (the revolution's loser does not resolve at on_civil_war_won, so the nation's mirror could not be copied and the winner's own records stand; fallback: copy the original's mirror onto the uprising at on_revolution_start under a second prefix) date=[TimeKeeper.GetCurrentDate.GetString]"
 		debug_log_scopes = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Size (P4 of the play-test notes of 2026-12-04; te_pa_core_values.txt § Size)
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn, after te_pa_read_power (scope:te_pa_hq its headquarters when found). Where the turn found
+# its headquarters, this year's profit (te_pa_size_now, in 1836 pounds) moves its smoothed size (te_pa_size) a third of
+# the way; with none found it takes no reading, so a firm between headquarters keeps the size it had. The self-check
+# firm_size tallies the readings (te_pa_debug_size).
+te_pa_size_read = {
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		set_variable = { name = te_pa_size value = te_pa_size_after }
+		te_pa_debug_size = yes
 	}
 }

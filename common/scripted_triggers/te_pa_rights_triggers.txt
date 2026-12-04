@@ -4,15 +4,20 @@
 
 # Kind rights (code 6), at the firm's turn (scope:te_pa_firm the firm, scope:te_pa_home its country), in Cheaper Inputs'
 # list after the law's and in Dominance's after the charter's: the frame's slot is open, the firm could open a
-# concession but for money (its goal, room, not retrenching, private ownership at home, the wait since its last look
-# over), its last search kept an ask (te_pa_cn_ask: the best site it found with no legal basis, C2), it holds no pledge
+# concession but for money (its goal, not retrenching, private ownership at home, the wait since its last look over,
+# and room under its cap by size, waived for an ask that is a concession it holds whose basis has gone: P4 of the
+# play-test notes of 2026-12-04, a firm over a cap that fell keeps what it holds), its last search kept an ask (te_pa_cn_ask: the best site it found with no legal basis, C2), it holds no pledge
 # of rights already, the wait since a refusal is over, and the ask is still a foreign country's state whose host could
 # grant a basis (te_pa_cn_ask_ok: a country, not closed to the home, its grantor able to grant). A hard ask passes the
 # floor only when the firm presses for it (te_pa_rp_floor_ok, the third pass's R3). The ask may be two years old: the
 # declaring effect reads its basis and its host again before it nominates.
 te_pa_can_declare_rights = {
 	te_pa_move_open = yes
-	te_pa_can_open_concession_but_money = yes
+	te_pa_cn_may_look = yes
+	OR = {
+		var:te_pa_cn_ask_held ?= 1
+		te_pa_v_cn_based_n < te_pa_cn_max_firm
+	}
 	has_variable = te_pa_cn_ask
 	NOT = { has_variable = te_pa_rp_state }
 	te_pa_wait_over = { VAR = te_pa_rights_again }

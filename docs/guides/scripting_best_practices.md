@@ -1731,11 +1731,11 @@ Output should be `truly missing loc: none`. Two pitfalls the audit accounts for:
 
 A company at full prosperity makes the prestige goods in its `possible_prestige_goods` in place of their base good, in the buildings it owns. If none of its `building_types` buildings produces the base good, the prestige good never appears. The engine accepts the definition and logs nothing. An `extension_building_types` building doesn't count. It joins the roster only through an industry charter, a company holds one at a time, and each grant has a cooldown. Google listed Precision Robotics with robotics only in its extensions, and five more mod companies had the same gap. Either move the building that makes the good into `building_types` or drop the prestige good. `prestige_good_roster_audit` catches both cases (`--strict` in CI). Vanilla's named prestige goods (Tailored Suits and the like) aren't in the `vanilla_parsed/` snapshot, so the audit can't check them; it reads base goods from the mod's `common/prestige_goods/` and takes `prestige_good_generic_<good>` to mean `<good>`.
 
-## Company AI Fields: Targets Need a `state_trigger`, and Profit Is Not Readable
+## Company AI Fields: Targets Need a `state_trigger`, and Profit Is Read Only at Its Headquarters
 
 An `ai_construction_targets` entry is `building_x = { level = N state_trigger = { ... } }`. Without a `state_trigger` it does nothing: vanilla's `companies.md` says so, because an empty trigger would mean building in every state. The engine accepts it silently; all 82 mod flavored companies shipped that way. `ai_weight` is a country-scope script value and takes `if`/`add` like vanilla's Korea companies (`has_journal_entry = je_colonize_korea`).
 
-Script can read a company's `company_prosperity`, `company_productivity`, `company_global_productivity_comparison`, `company_employed_levels` and `company_owned_levels` (comparison triggers only, no value links), and the country's total non-subsistence `building_levels` (a value link) to compare a company's size against, via `save_temporary_scope_value_as` before the company iteration, but not its profit or revenue: there is no trigger, link or building-to-owning-company scope for them, though the save records `profit_trend`. Companies hold variables (`set_variable` in company scope works; prestige goods already use it). Remove one from inside its own scope the way vanilla does: `owner ?= { remove_company = prev.type }`. Details and the evidence for using prosperity as a stand-in: docs/systems/mod_systems/ai.md § "Company AI".
+Script can read a company's `company_prosperity`, `company_productivity`, `company_global_productivity_comparison`, `company_employed_levels` and `company_owned_levels` (comparison triggers only, no value links), and the country's total non-subsistence `building_levels` (a value link) to compare a company's size against, via `save_temporary_scope_value_as` before the company iteration, but not its profit or revenue as such: there is no company trigger or link for them, though the save records `profit_trend`. Its profit can be summed at its headquarters, though (§ "A Company's Profit Is Its Headquarters' `weekly_profit`, Summed With Its Regional Headquarters'"). Companies hold variables (`set_variable` in company scope works; prestige goods already use it). Remove one from inside its own scope the way vanilla does: `owner ?= { remove_company = prev.type }`. Details and the evidence for using prosperity as a stand-in: docs/systems/mod_systems/ai.md § "Company AI".
 
 ## A Company's Headquarters Is a Building Type of Its Own: Find It by Group
 
@@ -6732,3 +6732,20 @@ inside a script value's iterator (`occupation_values.txt`, `01_power_bloc_values
 nothing because the iterator sits at the value's root or under a saved scope, whose type the check doesn't know, or the
 `if` tests something any scope takes (`exists`, `ROOT = { }`). The mod's `te_pa_fv_gov_top_hostile` is that unflagged
 shape too, and reads right.
+
+## A Company's Profit Is Its Headquarters' `weekly_profit`, Summed With Its Regional Headquarters'
+
+No company-scope trigger or link reads a company's profit, but the company panel's own tooltip
+(`COMPANY_TREND_PROFIT_TOOLTIP`) says the profit is "due to company HQs" and lists each headquarters' balance
+(`COMPANY_HQ_PROFIT_ENTRY`, `REGIONAL_COMPANY_HQ_PROFIT_ENTRY`). So in company scope the profit a week is the main
+headquarters' `weekly_profit` (`building_<company type>`, such as `building_company_basic_fabrics`, in its country,
+found with `random_scope_building`) plus `every_scope_regional_hqs = { add = weekly_profit }` (regional ones are
+`building_regional_<company type>`, such as `building_regional_company_hbc`; never the templates
+`building_company_headquarter` and `building_company_regional_headquarter`, which no building in a game has: §§ "A
+Company's Headquarters Is a Building Type of Its Own"), and a year's is that times 52. The owner's "annual profit" figures are that: SAP's save trend, 83.2
+million a week, times 52 is the 4.3 billion the owner read off the panel (2026-12-04). `weekly_profit` at a
+headquarters reads above 0 (the Company Headquarters map's `hq_profit` self-check, 2026-11-11); that the sum equals the
+panel's figure is the Private Actors `firm_size` self-check's (P4, `te_pa_size_read`). In a binary save the company
+record's trends are keys 0x6097 (owned levels), 0x6098 (profit a week), 0x6099 (revenue a week), 0x609a
+(productivity) and 0x609d (prosperity); each sample is an f64 token whose bits hold an i64 fixed point × 100,000
+(`struct.unpack('<q', struct.pack('<d', v))[0] / 1e5`).

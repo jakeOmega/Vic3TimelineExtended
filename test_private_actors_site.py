@@ -453,10 +453,11 @@ class FirstVersionTest(unittest.TestCase):
         self.assertIn("var:te_pa_cn_w_basis ?= 0", block(text(STRENGTH), "te_pa_cn_strength_step"))
 
     def test_the_search_looks_for_what_the_goal_needs(self):
-        # the search's goal test: Cheaper Inputs (1) looks for its input's maker, Dominance (5) its main building
+        # the search's goal test: Cheaper Inputs (1) looks for its input's maker, Dominance (5) its main building; P4 of
+        # the play-test notes of 2026-12-04: a large firm of any other goal diversifying abroad looks where Dominance does
         has = block(text(TRIGGERS), "te_pa_cn_site_has")
         self.assertRegex(has, r"var:te_pa_goal \?= 1 \}\s*has_building = \$IN\$")
-        self.assertRegex(has, r"var:te_pa_goal \?= 5 \}\s*has_building = \$MAIN\$")
+        self.assertRegex(has, r"NOT = \{ scope:te_pa_cn_firm = \{ var:te_pa_goal \?= 1 \} \}\s*has_building = \$MAIN\$")
 
     def test_no_slot_records_what_it_came_for(self):
         # C2's `came` was read by nothing once privilege was sized against upkeep, so it went (C8): no file writes,
