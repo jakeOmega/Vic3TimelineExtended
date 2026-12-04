@@ -1055,11 +1055,28 @@ class FleetLegsTest(unittest.TestCase):
         self.assertTrue(0.5 < need("chemical", "saturn") < 1)
         for b in ("uranus", "neptune", "kuiper"):   # past any fleet's supply: arrives worn down
             self.assertGreater(by[("earth", b)].quarters["chemical"][0] / 4, tenders, b)
+        # A fleet's months stop at the tenders' own (review of #2355); Saturn by chemical rocket, the
+        # guide's longest row for warships (18 months before tenders), is under them.
+        self.assertLess(by[("earth", "saturn")].quarters["chemical"][0] / 4, tenders)
         for b in ("mars", "asteroids", "jupiter", "saturn"):
             self.assertLess(need("fusion", b), 0.1, b)
         for drive in ("torch", "antimatter"):
             for b in ("inner", "mars", "asteroids", "jupiter", "saturn", "uranus", "neptune", "kuiper"):
                 self.assertLess(need(drive, b), 0.01, (drive, b))
+
+    def test_the_cheapest_leg_out_of_each_location(self):
+        """Review of #2355: a fleet away from a dock with less propellant than this can never leave
+        (sr_fl_<n>_stranded): the least of every leg out of the location, at any phase, by drive."""
+        for loc in glw.LOCATIONS[1:]:
+            for drive in glw.DRIVES:
+                least = min(float(glw._dv_text(drive, v)) for p in legs() if p.a == loc.key
+                            for v in p.dv[drive.key].values())
+                with self.subTest(location=loc.key, drive=drive.key):
+                    self.assertEqual(_block(self.text, f"sr_leg_dv_min_from_{drive.key}_{loc.key}").strip(),
+                                     f"value = {glw._num(least)}")
+            self.assertEqual(_block(self.text, f"sr_leg_dv_min_from_rapid_antimatter_{loc.key}").strip(),
+                             f"value = sr_leg_dv_min_from_antimatter_{loc.key}")
+        self.assertNotIn("sr_leg_dv_min_from_chemical_earth", self.names)
 
     def test_the_file_stays_a_sane_size(self):
         # 12,400 lines in months; about 15,000 in quarters (2026-11-25), whose curves have more steps.

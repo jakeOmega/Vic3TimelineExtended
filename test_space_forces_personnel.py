@@ -334,8 +334,10 @@ class LossesTest(unittest.TestCase):
         cut = _block(self.fleet, "sr_fl_cut_role")
         self.assertLess(cut.index("name = sr_pers_full_was"), cut.index("sr_pers_note_lost = yes"))
         month = _block(self.fleet, "sr_fl_month_at")
-        # a slot cleared and the marine trim; attrition, away or in flight, in the supply step it calls
-        self.assertEqual(month.count("sr_pers_note_lost = yes"), 2)
+        # a slot cleared, an AI fleet that can never leave disbanded, and the marine
+        # trim; attrition, away or in flight, in the supply step it calls
+        self.assertEqual(month.count("sr_pers_note_lost = yes"), 3)
+        self.assertEqual(month.count("sr_fl_clear_at = { N = $N$ }"), 2)
         self.assertEqual(month.count("sr_fl_supply_month_at = { N = $N$ }"), 2)
         self.assertEqual(_block(self.fleet, "sr_fl_supply_month_at").count("sr_pers_note_lost = yes"), 1)
         self.assertLess(month.index("sr_pers_note_lost = yes"), month.index("sr_fl_clear_at = { N = $N$ }"))

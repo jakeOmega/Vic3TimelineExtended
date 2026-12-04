@@ -464,8 +464,15 @@ sr_fl_attrition_at = {
 # screens (warships, rapid response) take them in proportion to
 # their strength until they are gone, then the screened roles; of each role's
 # cut, sr_fl_loss_destroyed_share is destroyed (now and full), the rest damage
-# (now only). Nothing goes below 0.
+# (now only). Nothing goes below 0. Its supply keeps its share of the months
+# it carries, as Transfer's does, but never grows (review of #2355): the
+# months are read from strength now, and the screens' losses raise the
+# tenders' share, so keeping the share outright would pay months for being
+# shot at. Tenders cut harder than the rest would take their supply with them.
+# Repair is only ever docked, where supply refills after it.
 sr_fl_take_losses_at = {
+	set_local_variable = { name = sr_fl_loss_supply_share value = 1 }
+	if = { limit = { sr_fl_$N$_endurance > 0 } set_local_variable = { name = sr_fl_loss_supply_share value = { value = sr_fl_$N$_supply_value divide = sr_fl_$N$_endurance max = 1 } } }
 	set_local_variable = { name = sr_fl_screens value = sr_fl_$N$_screen_strength }
 	set_local_variable = { name = sr_fl_screened value = { value = sr_fl_$N$_strength subtract = local_var:sr_fl_screens } }
 	set_local_variable = { name = sr_fl_on_screens value = { value = local_var:sr_fl_loss max = local_var:sr_fl_screens } }
@@ -495,6 +502,7 @@ sr_fl_take_losses_at = {
 		set_local_variable = { name = sr_fl_cut value = { value = local_var:sr_fl_on_screened multiply = sr_fl_$N$_tender_value divide = local_var:sr_fl_screened max = sr_fl_$N$_tender_value } }
 		sr_fl_cut_role = { N = $N$ ROLE = tender }
 	}
+	if = { limit = { has_variable = sr_fl_$N$_supply } set_variable = { name = sr_fl_$N$_supply value = { value = sr_fl_$N$_endurance multiply = local_var:sr_fl_loss_supply_share max = sr_fl_$N$_supply_value } } }
 }
 
 # Console: 100 strength of each role (te_debug_space_race.6).

@@ -270,9 +270,12 @@ def render_slot_values(n: int) -> list[str]:
             f"{var(n, 'dv_tender_add')} = {{ value = {var(n, 'tender_share')} multiply = {var(n, 'capacity_base')} }}",
             f"{var(n, 'dv_tender_pct')} = {{ value = {var(n, 'tender_share')} multiply = 100 }}",
             "# Endurance, months: the lowest of its other roles' (tenders alone, theirs),",
-            "# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.",
-            "# A fleet spends a month of it for each month in flight or away from a dock",
-            "# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.",
+            "# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,",
+            "# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of",
+            "# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the",
+            "# last warship point would cut a third). A fleet spends a month of it for",
+            "# each month in flight or away from a dock (sr_fl_month_at). The parts are",
+            "# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).",
             f"{var(n, 'endurance_base')} = {{",
             "\tvalue = sr_fl_endurance_tender"]
     for r in ROLES:
@@ -284,7 +287,15 @@ def render_slot_values(n: int) -> list[str]:
             f"\tif = {{ limit = {{ {var(n, 'strength')} > {var(n, 'tender_value')} }} "
             f"add = {{ value = {var(n, 'tender_share')} multiply = sr_fl_tender_supply_factor }} }}",
             "}",
-            f"{var(n, 'endurance')} = {{ value = {var(n, 'endurance_base')} multiply = {var(n, 'supply_tender_mult')} }}",
+            f"{var(n, 'endurance')} = {{ value = {var(n, 'endurance_base')} multiply = {var(n, 'supply_tender_mult')} "
+            "max = sr_fl_endurance_tender }",
+            "# Which Supply hover the card shows: 0 no ships (none), 1 the base months and",
+            "# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).",
+            f"{var(n, 'supply_hover')} = {{",
+            "\tvalue = 0",
+            f"\tif = {{ limit = {{ {var(n, 'strength')} > 0 }} value = 1 }}",
+            f"\tif = {{ limit = {{ {var(n, 'tender_value')} > 0 {var(n, 'strength')} <= {var(n, 'tender_value')} }} value = 2 }}",
+            "}",
             "# Its supply in quarters, the legs' unit: the destination popup reads a leg",
             "# longer than it red.",
             f"{var(n, 'supply_quarters')} = {{ value = {var(n, 'supply_value')} multiply = 4 }}",
@@ -584,6 +595,19 @@ def render_slot_triggers(n: int) -> list[str]:
     for lc in LOCATIONS[1:]:
         if any(s.propellant for s in worlds_at(lc.key)):
             out.append(f"\t\tAND = {{ var:{loc} = {lc.code} sr_loc_propellant_port_{lc.key} = yes }}")
+    out += ["\t}", "}",
+            "# It can never leave (review of #2355): away from a dock, out of supply, and",
+            "# with less propellant than the cheapest leg out of where it is at any phase,",
+            "# at its pace. The AI disbands such a fleet (sr_fl_month_at).",
+            f"{var(n, 'stranded')} = {{",
+            f"\thas_variable = {loc}",
+            f"\tNOT = {{ {var(n, 'docked')} = yes }}",
+            f"\t{var(n, 'supply_value')} <= 0",
+            "\tOR = {"]
+    for lc in LOCATIONS[1:]:
+        for pace, reader in PACE_LEGS.items():
+            out.append(f"\t\tAND = {{ var:{loc} = {lc.code} {var(n, 'pace')} = {pace} "
+                       f"{var(n, 'dv_value')} < sr_leg_dv_min_from_{reader}_{lc.key} }}")
     out += ["\t}", "}"]
     for b in LOCATIONS:
         out += [f"{var(n, f'may_depart_{b.key}')} = {{",
@@ -828,7 +852,7 @@ def render_triggers() -> str:
     out = [HEADER.rstrip("\n"),
            "# The fleets' per-slot and per-location triggers, from gen_space_fleets.",
            "# Country scope. Per slot n: sr_fl_<n>_exists, _all_rapid, _refitting, _docked,",
-           "# _refills_fully, _may_depart_<loc> (at a location, not there, not refitting,",
+           "# _refills_fully, _stranded, _may_depart_<loc> (at a location, not there, not refitting,",
            "# its propellant covering the leg), and the panel's _can_go, _can_land,",
            "# _can_embark; the Transfer popup's _can_transfer (_can_merge or _can_detach),",
            "# _xf_pick_here and its refusals (_xf_moves, _xf_keeps, ...).",
@@ -1143,8 +1167,16 @@ def render_role_effects() -> list[str]:
             "# screens (" + ", ".join(r.name.lower() for r in ROLES if r.screen) + ") take them in proportion to",
             "# their strength until they are gone, then the screened roles; of each role's",
             "# cut, sr_fl_loss_destroyed_share is destroyed (now and full), the rest damage",
-            "# (now only). Nothing goes below 0.",
+            "# (now only). Nothing goes below 0. Its supply keeps its share of the months",
+            "# it carries, as Transfer's does, but never grows (review of #2355): the",
+            "# months are read from strength now, and the screens' losses raise the",
+            "# tenders' share, so keeping the share outright would pay months for being",
+            "# shot at. Tenders cut harder than the rest would take their supply with them.",
+            "# Repair is only ever docked, where supply refills after it.",
             "sr_fl_take_losses_at = {",
+            "\tset_local_variable = { name = sr_fl_loss_supply_share value = 1 }",
+            "\tif = { limit = { sr_fl_$N$_endurance > 0 } set_local_variable = { name = sr_fl_loss_supply_share "
+            "value = { value = sr_fl_$N$_supply_value divide = sr_fl_$N$_endurance max = 1 } } }",
             "\tset_local_variable = { name = sr_fl_screens value = sr_fl_$N$_screen_strength }",
             "\tset_local_variable = { name = sr_fl_screened value = { value = sr_fl_$N$_strength subtract = local_var:sr_fl_screens } }",
             "\tset_local_variable = { name = sr_fl_on_screens value = { value = local_var:sr_fl_loss max = local_var:sr_fl_screens } }",
@@ -1158,7 +1190,9 @@ def render_role_effects() -> list[str]:
                 f"multiply = sr_fl_$N$_{r.key}_value divide = local_var:{total} max = sr_fl_$N$_{r.key}_value }} }}",
                 f"\t\tsr_fl_cut_role = {{ N = $N$ ROLE = {r.key} }}",
                 "\t}"]
-    out += ["}", "",
+    out += ["\tif = { limit = { has_variable = sr_fl_$N$_supply } set_variable = { name = sr_fl_$N$_supply "
+            "value = { value = sr_fl_$N$_endurance multiply = local_var:sr_fl_loss_supply_share max = sr_fl_$N$_supply_value } } }",
+            "}", "",
             "# Console: 100 strength of each role (te_debug_space_race.6).",
             "sr_fl_debug_strength_at = {"]
     out += [f"\tsr_fl_add_role = {{ N = $N$ ROLE = {r.key} AMOUNT = 100 }}" for r in ROLES]
@@ -3069,7 +3103,11 @@ def _fleet_blocks(n: int) -> list[str]:
     out += _override("fl_dv_tt", f'tooltip = "je_space_race_widget_fl_{n}_dv_tt"')
     # The Supply gauge's: the rule, then the months its other ships carry and what
     # its tenders multiply them by (2026-12-04, supply in transit).
-    out += _override("fl_supply_tt", f'tooltip = "je_space_race_widget_fl_{n}_supply_tt"')
+    # A fleet of tenders alone has no base months for them to multiply: its own
+    # hover instead, and an empty slot none (review of #2355).
+    out += _override("fl_supply_tt", f'visible = "[{_eq(var(n, "supply_hover"), 1)}]"',
+                     f'tooltip = "je_space_race_widget_fl_{n}_supply_tt"')
+    out += _override("fl_supply_tenders_visible", f'visible = "[{_eq(var(n, "supply_hover"), 2)}]"')
     out += _override("fl_orders_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}", 1)}]"')
     # The destination button opens the slot's destination popup (UI pass
     # design § 4; te_popup sr_dest_<n>). It greys on sr_fleet_pick_sgui's

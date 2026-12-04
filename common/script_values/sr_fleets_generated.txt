@@ -134,9 +134,12 @@ sr_fl_1_dv_capacity = {
 sr_fl_1_dv_tender_add = { value = sr_fl_1_tender_share multiply = sr_fl_1_capacity_base }
 sr_fl_1_dv_tender_pct = { value = sr_fl_1_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_1_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_1_war_value > 0 } max = sr_fl_endurance_war }
@@ -148,7 +151,14 @@ sr_fl_1_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_1_strength > sr_fl_1_tender_value } add = { value = sr_fl_1_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_1_endurance = { value = sr_fl_1_endurance_base multiply = sr_fl_1_supply_tender_mult }
+sr_fl_1_endurance = { value = sr_fl_1_endurance_base multiply = sr_fl_1_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_1_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_1_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_1_tender_value > 0 sr_fl_1_strength <= sr_fl_1_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_1_supply_quarters = { value = sr_fl_1_supply_value multiply = 4 }
@@ -1268,9 +1278,12 @@ sr_fl_2_dv_capacity = {
 sr_fl_2_dv_tender_add = { value = sr_fl_2_tender_share multiply = sr_fl_2_capacity_base }
 sr_fl_2_dv_tender_pct = { value = sr_fl_2_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_2_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_2_war_value > 0 } max = sr_fl_endurance_war }
@@ -1282,7 +1295,14 @@ sr_fl_2_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_2_strength > sr_fl_2_tender_value } add = { value = sr_fl_2_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_2_endurance = { value = sr_fl_2_endurance_base multiply = sr_fl_2_supply_tender_mult }
+sr_fl_2_endurance = { value = sr_fl_2_endurance_base multiply = sr_fl_2_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_2_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_2_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_2_tender_value > 0 sr_fl_2_strength <= sr_fl_2_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_2_supply_quarters = { value = sr_fl_2_supply_value multiply = 4 }
@@ -2402,9 +2422,12 @@ sr_fl_3_dv_capacity = {
 sr_fl_3_dv_tender_add = { value = sr_fl_3_tender_share multiply = sr_fl_3_capacity_base }
 sr_fl_3_dv_tender_pct = { value = sr_fl_3_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_3_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_3_war_value > 0 } max = sr_fl_endurance_war }
@@ -2416,7 +2439,14 @@ sr_fl_3_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_3_strength > sr_fl_3_tender_value } add = { value = sr_fl_3_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_3_endurance = { value = sr_fl_3_endurance_base multiply = sr_fl_3_supply_tender_mult }
+sr_fl_3_endurance = { value = sr_fl_3_endurance_base multiply = sr_fl_3_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_3_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_3_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_3_tender_value > 0 sr_fl_3_strength <= sr_fl_3_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_3_supply_quarters = { value = sr_fl_3_supply_value multiply = 4 }
@@ -3536,9 +3566,12 @@ sr_fl_4_dv_capacity = {
 sr_fl_4_dv_tender_add = { value = sr_fl_4_tender_share multiply = sr_fl_4_capacity_base }
 sr_fl_4_dv_tender_pct = { value = sr_fl_4_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_4_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_4_war_value > 0 } max = sr_fl_endurance_war }
@@ -3550,7 +3583,14 @@ sr_fl_4_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_4_strength > sr_fl_4_tender_value } add = { value = sr_fl_4_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_4_endurance = { value = sr_fl_4_endurance_base multiply = sr_fl_4_supply_tender_mult }
+sr_fl_4_endurance = { value = sr_fl_4_endurance_base multiply = sr_fl_4_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_4_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_4_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_4_tender_value > 0 sr_fl_4_strength <= sr_fl_4_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_4_supply_quarters = { value = sr_fl_4_supply_value multiply = 4 }
@@ -4670,9 +4710,12 @@ sr_fl_5_dv_capacity = {
 sr_fl_5_dv_tender_add = { value = sr_fl_5_tender_share multiply = sr_fl_5_capacity_base }
 sr_fl_5_dv_tender_pct = { value = sr_fl_5_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_5_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_5_war_value > 0 } max = sr_fl_endurance_war }
@@ -4684,7 +4727,14 @@ sr_fl_5_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_5_strength > sr_fl_5_tender_value } add = { value = sr_fl_5_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_5_endurance = { value = sr_fl_5_endurance_base multiply = sr_fl_5_supply_tender_mult }
+sr_fl_5_endurance = { value = sr_fl_5_endurance_base multiply = sr_fl_5_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_5_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_5_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_5_tender_value > 0 sr_fl_5_strength <= sr_fl_5_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_5_supply_quarters = { value = sr_fl_5_supply_value multiply = 4 }
@@ -5804,9 +5854,12 @@ sr_fl_6_dv_capacity = {
 sr_fl_6_dv_tender_add = { value = sr_fl_6_tender_share multiply = sr_fl_6_capacity_base }
 sr_fl_6_dv_tender_pct = { value = sr_fl_6_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_6_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_6_war_value > 0 } max = sr_fl_endurance_war }
@@ -5818,7 +5871,14 @@ sr_fl_6_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_6_strength > sr_fl_6_tender_value } add = { value = sr_fl_6_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_6_endurance = { value = sr_fl_6_endurance_base multiply = sr_fl_6_supply_tender_mult }
+sr_fl_6_endurance = { value = sr_fl_6_endurance_base multiply = sr_fl_6_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_6_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_6_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_6_tender_value > 0 sr_fl_6_strength <= sr_fl_6_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_6_supply_quarters = { value = sr_fl_6_supply_value multiply = 4 }
@@ -6938,9 +6998,12 @@ sr_fl_7_dv_capacity = {
 sr_fl_7_dv_tender_add = { value = sr_fl_7_tender_share multiply = sr_fl_7_capacity_base }
 sr_fl_7_dv_tender_pct = { value = sr_fl_7_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_7_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_7_war_value > 0 } max = sr_fl_endurance_war }
@@ -6952,7 +7015,14 @@ sr_fl_7_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_7_strength > sr_fl_7_tender_value } add = { value = sr_fl_7_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_7_endurance = { value = sr_fl_7_endurance_base multiply = sr_fl_7_supply_tender_mult }
+sr_fl_7_endurance = { value = sr_fl_7_endurance_base multiply = sr_fl_7_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_7_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_7_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_7_tender_value > 0 sr_fl_7_strength <= sr_fl_7_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_7_supply_quarters = { value = sr_fl_7_supply_value multiply = 4 }
@@ -8072,9 +8142,12 @@ sr_fl_8_dv_capacity = {
 sr_fl_8_dv_tender_add = { value = sr_fl_8_tender_share multiply = sr_fl_8_capacity_base }
 sr_fl_8_dv_tender_pct = { value = sr_fl_8_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_8_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_8_war_value > 0 } max = sr_fl_endurance_war }
@@ -8086,7 +8159,14 @@ sr_fl_8_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_8_strength > sr_fl_8_tender_value } add = { value = sr_fl_8_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_8_endurance = { value = sr_fl_8_endurance_base multiply = sr_fl_8_supply_tender_mult }
+sr_fl_8_endurance = { value = sr_fl_8_endurance_base multiply = sr_fl_8_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_8_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_8_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_8_tender_value > 0 sr_fl_8_strength <= sr_fl_8_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_8_supply_quarters = { value = sr_fl_8_supply_value multiply = 4 }
@@ -9206,9 +9286,12 @@ sr_fl_9_dv_capacity = {
 sr_fl_9_dv_tender_add = { value = sr_fl_9_tender_share multiply = sr_fl_9_capacity_base }
 sr_fl_9_dv_tender_pct = { value = sr_fl_9_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' (tenders alone, theirs),
-# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships.
-# A fleet spends a month of it for each month in flight or away from a dock
-# (sr_fl_month_at). The two parts are the Supply gauge's hover's figures.
+# x (1 + the tenders' share x sr_fl_tender_supply_factor) beside other ships,
+# at most the tenders' own sr_fl_endurance_tender (review of #2355: a sliver of
+# warships beside tenders would otherwise carry 18 x 7 = 126, and losing the
+# last warship point would cut a third). A fleet spends a month of it for
+# each month in flight or away from a dock (sr_fl_month_at). The parts are
+# the Supply gauge's hover's figures (sr_fl_<n>_supply_hover picks the hover).
 sr_fl_9_endurance_base = {
 	value = sr_fl_endurance_tender
 	if = { limit = { sr_fl_9_war_value > 0 } max = sr_fl_endurance_war }
@@ -9220,7 +9303,14 @@ sr_fl_9_supply_tender_mult = {
 	value = 1
 	if = { limit = { sr_fl_9_strength > sr_fl_9_tender_value } add = { value = sr_fl_9_tender_share multiply = sr_fl_tender_supply_factor } }
 }
-sr_fl_9_endurance = { value = sr_fl_9_endurance_base multiply = sr_fl_9_supply_tender_mult }
+sr_fl_9_endurance = { value = sr_fl_9_endurance_base multiply = sr_fl_9_supply_tender_mult max = sr_fl_endurance_tender }
+# Which Supply hover the card shows: 0 no ships (none), 1 the base months and
+# the tenders' multiplier, 2 a fleet of tenders alone (review of #2355).
+sr_fl_9_supply_hover = {
+	value = 0
+	if = { limit = { sr_fl_9_strength > 0 } value = 1 }
+	if = { limit = { sr_fl_9_tender_value > 0 sr_fl_9_strength <= sr_fl_9_tender_value } value = 2 }
+}
 # Its supply in quarters, the legs' unit: the destination popup reads a leg
 # longer than it red.
 sr_fl_9_supply_quarters = { value = sr_fl_9_supply_value multiply = 4 }

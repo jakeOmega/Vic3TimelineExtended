@@ -8024,12 +8024,12 @@ types space_race_widget_types
 						block "fl_dv" {}
 					}
 				}
-				### Its hover: the rule, then the months its other ships carry and what
-				### its tenders multiply them by (2026-12-04; je_space_race_widget_fl_<n>_supply_tt).
+				### Its hover, on one of two layers over it: the rule, then the months
+				### its other ships carry and what its tenders multiply them by
+				### (2026-12-04; je_space_race_widget_fl_<n>_supply_tt), or for a fleet
+				### of tenders alone their own months (review of #2355); for an empty
+				### slot neither (sr_fl_<n>_supply_hover).
 				te_sr_fl_gauge = {
-					block "fl_supply_tt" {
-						tooltip = "je_space_race_widget_fl_supply_tt"
-					}
 					blockoverride "fg_label" {
 						text = "je_space_race_widget_fl_col_supply"
 					}
@@ -8038,6 +8038,19 @@ types space_race_widget_types
 					}
 					blockoverride "fg_figure" {
 						block "fl_supply" {}
+					}
+					widget = {
+						size = { 100% 100% }
+						block "fl_supply_tt" {
+							tooltip = "je_space_race_widget_fl_supply_tt"
+						}
+					}
+					widget = {
+						size = { 100% 100% }
+						tooltip = "je_space_race_widget_fl_supply_tenders_tt"
+						block "fl_supply_tenders_visible" {
+							visible = no
+						}
 					}
 				}
 				te_sr_fl_gauge = {
@@ -11282,12 +11295,12 @@ types space_race_widget_types
 							block "fl_dv" {}
 						}
 					}
-					### Its hover: the rule, then the months its other ships carry and what
-					### its tenders multiply them by (2026-12-04; je_space_race_widget_fl_<n>_supply_tt).
+					### Its hover, on one of two layers over it: the rule, then the months
+					### its other ships carry and what its tenders multiply them by
+					### (2026-12-04; je_space_race_widget_fl_<n>_supply_tt), or for a fleet
+					### of tenders alone their own months (review of #2355); for an empty
+					### slot neither (sr_fl_<n>_supply_hover).
 					te_sr_fl_gauge = {
-						block "fl_supply_tt" {
-							tooltip = "je_space_race_widget_fl_supply_tt"
-						}
 						blockoverride "fg_label" {
 							text = "je_space_race_widget_fl_col_supply"
 						}
@@ -11296,6 +11309,19 @@ types space_race_widget_types
 						}
 						blockoverride "fg_figure" {
 							block "fl_supply" {}
+						}
+						widget = {
+							size = { 100% 100% }
+							block "fl_supply_tt" {
+								tooltip = "je_space_race_widget_fl_supply_tt"
+							}
+						}
+						widget = {
+							size = { 100% 100% }
+							tooltip = "je_space_race_widget_fl_supply_tenders_tt"
+							block "fl_supply_tenders_visible" {
+								visible = no
+							}
 						}
 					}
 					te_sr_fl_gauge = {

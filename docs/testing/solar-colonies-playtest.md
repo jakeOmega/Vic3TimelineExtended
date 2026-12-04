@@ -1903,13 +1903,29 @@ values (`floor = yes` inside an `add = { }` block) is already used in `extra_scr
    flight, reaches 0 after 12 months, and the fleet then loses 5% of its strength a month until it lands. Add
    tenders to a quarter of its strength: its supply reads 30, the Belt's weeks turn white, and the Supply
    hover reads "Without tenders, this fleet carries 12 months", "tenders make up 25%", "multiply that by
-   2.5, to 30". A fleet of tenders alone reads 84 (its hover reads 84 months without tenders, a known oddity). A fleet at a location with no dock with 1 month
-   left loses nothing that month and 5% the next.
+   2.5, to 30". A fleet of tenders alone reads 84, and its hover says the fleet is all tenders, which carry 84
+   months; an empty slot's Supply gauge has no hover. A fleet of 1 warship point and 9 of tenders reads 84 too,
+   not 115. A fleet at a location with no dock with 1 month left loses nothing that month and 5% the next. A
+   fleet that loses a battle keeps its months of supply (its full may rise, as its screens took the losses).
 5. **The AI and supply.** An AI power at war with fleets (`te_debug_space_race.6` option a lists them):
    its new hulls come in the mix 3 warships, 1 siege, 1 carrier, 2 tenders. Over a few years of war, no AI
    fleet sits away from a dock with supply 0 (the log's supply column), and none leaves for a location whose
-   leg there and back is longer than its supply less 3 months, unless it holds a Spaceport there.
+   leg there and back is longer than its supply less 3 months, unless it holds a Spaceport there. By chemical
+   rocket no AI fleet goes to the Asteroid Belt without a Spaceport there, nor to Jupiter or beyond at all. An
+   AI fleet whose Spaceport is taken while it flies there lands, spends its supply, and is then disbanded the
+   month its supply is out, if it lacks the propellant for any trip out (the log line shows the slot gone, its
+   crews counted lost); a player's fleet in the same place stays and loses 5% a month.
 6. **Chemical rockets at 13 km/s.** A chemical fleet with no tenders: its Propellant gauge reads 13. Fleet
    Destination in the Asteroid Belt's window: the propellant reads 12.6 in white in the optimum's month and
    12.5 the month after, 13.1 in red the month before. The Kuiper Belt stays red in every month. The Drives
    concept reads 13 km/s for chemical rockets.
+7. **A chemical-era raid on Jupiter (an owner decision to watch).** At war with an AI power that holds a
+   colony at Jupiter of under 60,000 people, in the chemical era: a fleet of 40 rapid response alone flies at
+   fusion pace, about 8 months, against 33 for any defender on chemical rockets, and AI colonies are rarely
+   garrisoned. Wear its integrity to 0 and Close In: the 4 battalions aboard seize it. Note whether the AI
+   ever answers in time, and how the raiders fare on 12 months of supply (about 16 months there and back, so
+   3 or 4 months at 5%, and one more for each month they stay). If the raid is too strong, see the PR's "Decisions the owner may want to revisit".
+8. **The lumpy marine loss.** A fleet of 30 rapid response alone with 3 battalions aboard takes a little
+   damage in a battle (29.4): its room reads 2, and one battalion leaves the fleet at the month's trim (it
+   leaves service; damage kills no one). Repair at Earth gives the room back in a month or two, and the
+   refill brings one aboard. Note whether this reads as a fair cost of damage or a nuisance.

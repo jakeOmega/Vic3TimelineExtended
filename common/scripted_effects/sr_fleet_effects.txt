@@ -253,7 +253,8 @@ sr_fl_arrival_notice = {
 # world's Spaceport, else a quarter); supply refills; repair; marines refill
 # at Earth. Away, and in flight since 2026-12-04: a month of supply, and
 # attrition once it runs out (sr_fl_supply_month_at). A fleet with nothing
-# left at a location is gone. Then marines past the fleet's room are lost.
+# left at a location is gone, and so is an AI fleet that can never leave.
+# Then marines past the fleet's room are lost.
 sr_fl_month_at = {
 	if = {
 		limit = { has_variable = sr_fl_$N$_loc }
@@ -323,18 +324,46 @@ sr_fl_month_at = {
 					}
 				}
 			}
-			set_variable = { name = sr_fl_$N$_supply value = sr_fl_$N$_endurance }
 			set_local_variable = { name = sr_fl_share value = sr_fl_$N$_repair_share }
 			if = {
 				limit = { local_var:sr_fl_share > 0 sr_sc_operational = yes }
 				sr_fl_repair_roles_at = { N = $N$ }
 			}
+			# Supply fills after the repair: the months are read from strength
+			# now, which repair changes (review of #2355).
+			set_variable = { name = sr_fl_$N$_supply value = sr_fl_$N$_endurance }
 			# Marines come aboard at Earth up to the carriers' room, and only as far
 			# as the personnel allow (space forces personnel design § 4).
 			if = {
 				limit = { var:sr_fl_$N$_loc = 1 }
 				sr_fl_marines_refill_at = { N = $N$ }
 			}
+		}
+		# The AI disbands a fleet that can never leave (sr_fl_<n>_stranded: away
+		# from a dock, out of supply, and short of the propellant for the cheapest
+		# leg out at any phase) rather than watch it bleed sr_fl_attrition_share a
+		# month to nothing, as the owner ruled for its colony fleets ("If neither
+		# is possible, just delete the fleet for AI"; review of #2355). Its
+		# crews and marines are lost with it, as a fleet worn below the minimum.
+		# A player's fleet is left to the player.
+		else_if = {
+			limit = {
+				is_ai = yes
+				sr_fl_$N$_stranded = yes
+			}
+			set_local_variable = {
+				name = sr_pers_lost
+				value = {
+					value = sr_fl_$N$_strength_full
+					multiply = sr_pers_per_point
+					add = {
+						value = sr_fl_$N$_marines_value
+						multiply = sr_pers_per_battalion
+					}
+				}
+			}
+			sr_pers_note_lost = yes
+			sr_fl_clear_at = { N = $N$ }
 		}
 		else = {
 			sr_fl_supply_month_at = { N = $N$ }

@@ -1632,6 +1632,7 @@ with the weeks until it arrives and Space Command's forecast of the fight.
 A fleet carries the months of supply of its ships with the fewest (see the
 roles above), and tenders multiply them by 1 plus 6 times their share of its
 strength: a quarter in tenders gives 2.5 times the months, half gives 4 times.
+No fleet carries more than the 84 months of a fleet of tenders alone.
 For a fleet with assault carriers or rapid response (12 months before tenders),
 the share of tenders a trip from Earth needs, leaving in its window:
 
@@ -1648,8 +1649,8 @@ the share of tenders a trip from Earth needs, leaving in its window:
 A fleet of warships and siege ships alone (18 months) needs less: none for the
 Belt, about 14% for Jupiter and half for Saturn by chemical rocket. The fusion
 torch and antimatter reach anywhere in about a year or less, so a fleet needs
-no tenders for supply. A trip back home costs supply too, unless the fleet docks
-at a Spaceport of yours there.
+no tenders for supply. The trip home costs supply too, so a fleet needs supply
+for both legs unless it can refill at a Spaceport of yours at the destination.
 
 ### Battles in space
 

@@ -181,7 +181,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_1_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_1_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1'), '(CFixedPoint)1' )]"
@@ -460,7 +464,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_2_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_2_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2'), '(CFixedPoint)1' )]"
@@ -739,7 +747,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_3_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_3_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3'), '(CFixedPoint)1' )]"
@@ -1018,7 +1030,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_4_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_4_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4'), '(CFixedPoint)1' )]"
@@ -1297,7 +1313,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_5_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_5_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5'), '(CFixedPoint)1' )]"
@@ -1576,7 +1596,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_6_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_6_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6'), '(CFixedPoint)1' )]"
@@ -1855,7 +1879,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_7_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_7_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7'), '(CFixedPoint)1' )]"
@@ -2134,7 +2162,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_8_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_8_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8'), '(CFixedPoint)1' )]"
@@ -2413,7 +2445,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_9_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_9_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9'), '(CFixedPoint)1' )]"
@@ -41118,7 +41154,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_1_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_1_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1'), '(CFixedPoint)1' )]"
@@ -41433,7 +41473,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_2_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_2_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2'), '(CFixedPoint)1' )]"
@@ -41748,7 +41792,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_3_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_3_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3'), '(CFixedPoint)1' )]"
@@ -42063,7 +42111,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_4_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_4_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4'), '(CFixedPoint)1' )]"
@@ -42378,7 +42430,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_5_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_5_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5'), '(CFixedPoint)1' )]"
@@ -42693,7 +42749,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_6_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_6_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6'), '(CFixedPoint)1' )]"
@@ -43008,7 +43068,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_7_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_7_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7'), '(CFixedPoint)1' )]"
@@ -43323,7 +43387,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_8_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_8_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8'), '(CFixedPoint)1' )]"
@@ -43638,7 +43706,11 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_9_dv_tt"
 			}
 			blockoverride "fl_supply_tt" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_hover'), '(CFixedPoint)1' )]"
 				tooltip = "je_space_race_widget_fl_9_supply_tt"
+			}
+			blockoverride "fl_supply_tenders_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_supply_hover'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "fl_orders_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9'), '(CFixedPoint)1' )]"
