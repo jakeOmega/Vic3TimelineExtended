@@ -70,14 +70,16 @@ BUTTONS = _read("common", "scripted_buttons", "colonial_empire_buttons.txt")
 EVENTS = _read("events", "decolonization_events.txt")
 HOLD = "colonial_ai_holds_colonies_in_civil_war = yes"
 RELEASES = ("form_decolonized_country = yes", "make_independent = yes", "decol_record_chosen_release = yes",
-            "decol_iw_release_all_territories = yes", "decol_chosen_release_rewards = {", "decol_iw_fight = yes")
+            "decol_iw_release_all_territories = yes", "decol_chosen_release_rewards = {", "decol_iw_fight = yes",
+            "decol_iw_choice_concede = yes", "decol_iw_choice_negotiate = yes", "decol_iw_choice_fight = yes")
 # Release options the hold does not read: the buttons' confirmations (the
 # button's weight already did), the player's widget, and the declaration of
 # independence (.70 and .13.e), which comes only below a bar of 40 or in a
-# collapse's wave, with no entry: the hold never reads true there.
+# collapse's wave, with no entry: the hold never reads true there. .406 is the
+# overlord answering a declaration for its subject (2026-12-04).
 NOT_A_CHOICE = {"decolonization_events.%s" % n for n in
                 ("400.a", "400.b", "400.c", "401.a", "402.a", "402.b", "403.a", "403.b",
-                 "70.a", "70.b", "70.c", "13.e")}
+                 "70.a", "70.b", "70.c", "13.e", "406.a", "406.b", "406.c")}
 
 
 class CivilWarTriggerTests(unittest.TestCase):

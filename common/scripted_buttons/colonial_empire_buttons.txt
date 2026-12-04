@@ -11,6 +11,11 @@
 # decolonization decisions through their `ai_chance`. Do not remove them, and do
 # not drop the is_ai line without restoring a player surface.
 #
+# An AI subject of a player asks its overlord instead (2026-12-04,
+# decol_overlord_decides in colonial_empire_triggers.txt): each `effect` sends
+# the request (decol_ask_overlord, decolonization_events.405), and an allowed
+# request opens the same decision.
+#
 # `possible` and `effect` delegate to colonial_empire_possible_* /
 # colonial_empire_effect_* (common/scripted_triggers/colonial_empire_triggers.txt,
 # common/scripted_effects/decolonization.txt), which the widget's scripted GUIs
@@ -51,6 +56,12 @@ ce_release_colonial_territory = {
 			limit = { country_rank >= rank_value:great_power }
 			add = -20
 		}
+		# Not while a request is with our overlord, or for two years after it
+		# forbade one (decol_overlord_holds_releases, 2026-12-04)
+		if = {
+			limit = { decol_overlord_holds_releases = yes }
+			multiply = 0
+		}
 		# Not through our own civil war while the empire holds (#1735)
 		if = {
 			limit = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -62,8 +73,15 @@ ce_release_colonial_territory = {
 		colonial_empire_possible_release_territory = yes
 	}
 
+	# An AI subject of a player asks its overlord first (decol_overlord_decides).
 	effect = {
-		colonial_empire_effect_release_territory = yes
+		if = {
+			limit = { decol_overlord_decides = yes }
+			decol_ask_overlord = { KIND = 1 READY = is_decolonization_eligible_state }
+		}
+		else = {
+			colonial_empire_effect_release_territory = yes
+		}
 	}
 }
 
@@ -110,6 +128,12 @@ ce_planned_decolonization = {
 			limit = { colonial_high_acceptance_count >= 2 }
 			add = -100
 		}
+		# Not while a request is with our overlord, or for two years after it
+		# forbade one (decol_overlord_holds_releases, 2026-12-04)
+		if = {
+			limit = { decol_overlord_holds_releases = yes }
+			multiply = 0
+		}
 		# Not through our own civil war while the empire holds (#1735)
 		if = {
 			limit = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -121,8 +145,15 @@ ce_planned_decolonization = {
 		colonial_empire_possible_planned_decolonization = yes
 	}
 
+	# An AI subject of a player asks its overlord first (decol_overlord_decides).
 	effect = {
-		colonial_empire_effect_planned_decolonization = yes
+		if = {
+			limit = { decol_overlord_decides = yes }
+			decol_ask_overlord = { KIND = 2 READY = is_decolonization_eligible_state }
+		}
+		else = {
+			colonial_empire_effect_planned_decolonization = yes
+		}
 	}
 }
 
@@ -166,6 +197,12 @@ ce_round_table_conference = {
 			}
 			add = 20
 		}
+		# Not while a request is with our overlord, or for two years after it
+		# forbade one (decol_overlord_holds_releases, 2026-12-04)
+		if = {
+			limit = { decol_overlord_holds_releases = yes }
+			multiply = 0
+		}
 		# Not through our own civil war while the empire holds (#1735)
 		if = {
 			limit = { colonial_ai_holds_colonies_in_civil_war = yes }
@@ -177,7 +214,14 @@ ce_round_table_conference = {
 		colonial_empire_possible_round_table = yes
 	}
 
+	# An AI subject of a player asks its overlord first (decol_overlord_decides).
 	effect = {
-		colonial_empire_effect_round_table = yes
+		if = {
+			limit = { decol_overlord_decides = yes }
+			decol_ask_overlord = { KIND = 3 READY = colonial_state_round_table_ready }
+		}
+		else = {
+			colonial_empire_effect_round_table = yes
+		}
 	}
 }
