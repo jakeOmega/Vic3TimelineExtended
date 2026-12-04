@@ -11,10 +11,13 @@ firm, its country, its states and the world, and every logged engine call, must 
 same outside changes made to both between quarters (an exposure's taint, Stage A's move of the town, the laboratory's
 state lost, the town turned mild). The records' own bookkeeping (BOOKKEEPING) is left out of the comparison and held
 to its rules instead: one live record a kind held, on the firm's list, its country's rows and the global index, its
-fields the firm's.
+fields the firm's, and its card's copy (te_pa_hh_show) what te_pa_row_sync's own lines write on the firm's row. A GUI
+check (RecordRowsReadTest) holds every figure the three cards' record rows read, through their loc, script values and
+scripted GUI, to a write of te_pa_hh_show.
 
 TE_HH_ROOT points the test at another copy of the tree: the mutation checks in the PR's scratch run it on mutated
-copies (a field not saved back, the migration dropping the harsh flag, the clear leaving a record) and need it to fail.
+copies (a field not saved back, the migration dropping the harsh flag, the clear leaving a record, a figure of the
+card's copy not written) and need it to fail.
 """
 
 import copy
@@ -53,6 +56,12 @@ TERMS = {"found": ("base", "posture", "patern", "literacy", "held"),
          "lab": ("base", "posture", "mos", "strict", "noedge", "held", "rivals")}
 for _h, _ts in TERMS.items():
     FIELDS[_h].update({f"te_pa_ct_{_h}_{t}": f"te_pa_hh_ct_{t}" for t in _ts})
+# The card's copy on a record (te_pa_hh_show), under the firm row's names: each must equal what te_pa_row_sync writes on
+# the firm's row, read by running the row sync's own lines for these names (firm_row_copy).
+CARD = {h: [f"te_pa_r_{h}"] + [f"te_pa_r_{h}_{f}" for f in ("state", "ceil", "price", "upk", "st", "dy")]
+        + [f"te_pa_r_ct_{h}_{t}" for t in TERMS[h]] + ["te_pa_r_firm"] for h in KINDS}
+CARD["town"].append("te_pa_r_town_harsh")
+CARD["lab"].append("te_pa_r_lab_tp")
 
 
 def items_of(path):
@@ -450,6 +459,10 @@ class World:
             for t in TERMS[h]:
                 f[f"te_pa_ct_{h}_{t}"] = 3.0
         self.firm.lists["te_pa_found_states"] = [self.states["A"]]
+        # its row, as te_pa_row_make leaves it: the record copies the row's te_pa_r_firm (Break the Town)
+        self.row = Obj("container", "row", tags=("te_pa_row",))
+        self.row.vars["te_pa_r_firm"] = self.firm
+        f["te_pa_row"] = self.row
         return self
 
     def objects(self):
@@ -479,6 +492,43 @@ def runner(world):
     run = Run(world, *script())
     run.saved["te_pa_home"] = world.home
     return run
+
+
+def row_lines():
+    """te_pa_row_sync's own lines that write a name of CARD on the firm's row (its te_pa_r_firm, the copies of the
+    three holdings' figures and their ceiling terms), in its order."""
+    if "row_lines" not in SCRIPT:
+        names = {n for ns in CARD.values() for n in ns}
+        (_name, _op, body), = parse_block(tokenize(block_text("common/scripted_effects/te_pa_core_effects.txt",
+                                                              "te_pa_row_sync")))[0]
+        out = []
+
+        def walk(items):
+            for key, op, val in items:
+                if not isinstance(val, list):
+                    continue
+                f = {k: v for k, _o, v in val}
+                if key in ("te_pa_copy_from", "te_pa_copy_scope") and f.get("TO") in names:
+                    out.append((key, op, val))
+                elif key == "set_variable" and f.get("name") in names:
+                    out.append((key, op, val))
+                elif key == "te_pa_ct_row" and f.get("H") in KINDS:
+                    out.append((key, op, val))
+                else:
+                    walk(val)
+        walk(body)
+        SCRIPT["row_lines"] = out
+    return SCRIPT["row_lines"]
+
+
+def firm_row_copy(world):
+    """What te_pa_row_sync would write now on the firm's row for the names of CARD: its own lines run on a scratch row,
+    with a run of their own, so the quarters' logs are untouched."""
+    row = Obj("container", "row copy", tags=("te_pa_row",))
+    run = Run(world, *script())
+    run.saved["te_pa_sync_firm"] = world.firm
+    run.effect(row_lines(), row)
+    return row
 
 
 def outside_change(world, quarter):
@@ -541,6 +591,12 @@ class RecordsTest(unittest.TestCase):
                 for f_name, r_name in FIELDS[h].items():
                     self.assertEqual(Run.show(rec.vars.get(r_name)), Run.show(firm.vars.get(f_name)), r_name)
                 self.assertEqual(rec.vars["te_pa_r_" + h], firm.vars[f"te_pa_{h}"])
+                # the card's copy (te_pa_hh_show) is what the row sync writes on the firm's row, name by name, set or
+                # unset alike: the record row's strength, state, ceiling and its terms, price, upkeep, status, trend, the
+                # firm (Break the Town), a town's harshness and a laboratory's throughput
+                row = firm_row_copy(world)
+                for name in CARD[h]:
+                    self.assertEqual(Run.show(rec.vars.get(name)), Run.show(row.vars.get(name)), name)
         self.assertEqual(len(live(world)), len(listed))
 
     def test_a_record_steps_as_the_holding_did(self):
@@ -597,6 +653,19 @@ class RecordsTest(unittest.TestCase):
             run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
         self.assertEqual(everything(), once, "a second run changed something")
 
+    def test_the_card_copy_is_the_firm_rows_name_by_name(self):
+        world = World().old_figures()
+        row = firm_row_copy(world)
+        for h in KINDS:
+            for name in CARD[h]:
+                with self.subTest(name=name):
+                    # the row sync writes each name the record copies (so check_records compares something)
+                    self.assertIn(name, row.vars)
+        run = runner(world)
+        for h in ("found", "town", "lab"):
+            run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+        self.check_records(world)
+
     def test_the_monthly_pulse_migrates_every_firm_once_a_country(self):
         world = World().old_figures()
         run = runner(world)
@@ -652,6 +721,149 @@ class RecordsTest(unittest.TestCase):
         self.assertFalse(town.alive)
         self.assertNotIn(town, world.firm.lists.get("te_pa_hh_list", []))
         self.assertEqual(len(live(world)), 2)
+
+
+GUI = "gui/te_pa_widgets.gui"
+SC_READ = re.compile(r"ScriptContainer\.(?:GetVariableValue|HasVariable|MakeScope\.Var)\(\s*'(\w+)'\s*\)")
+SC_VALUE = re.compile(r"ScriptContainer\.MakeScope\.ScriptValue\(\s*'(\w+)'\s*\)")
+SGUI = re.compile(r"GetScriptedGui\(\s*'(\w+)'\s*\)")
+ROW_SCOPE = "AddScope( 'te_pa_row', ScriptContainer.MakeScope )"
+ROW_READ = re.compile(r"scope:te_pa_row(?:\s*\??=\s*\{\s*|\.)var:(\w+)")
+# Read on a record row and not written by te_pa_hh_show, each with its writer.
+NOT_SHOWN = {"te_pa_hh_firm": "te_pa_hh_make writes it; the rows' filter reads it to show the page's firm's records"}
+
+
+def src(rel):
+    """A file of the tree under test, else of this checkout (the mutation checks copy only common/)."""
+    return ROOT / rel if (ROOT / rel).exists() else HERE / rel
+
+
+def braced(text, start):
+    """The block whose opening brace is the first at or after start, braces included."""
+    i = text.index("{", start)
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == "{":
+            depth += 1
+        elif text[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[i:j + 1]
+    raise ValueError("unclosed block")
+
+
+class RecordRowsReadTest(unittest.TestCase):
+    """Every figure the town's, foundation's and laboratory's record rows read, in the GUI, in the loc of their texts
+    and hovers, in the script values those call and in the scripted GUI they pass the record to, is one te_pa_hh_show
+    writes on the record. The laboratory row's hover once read te_pa_r_lab_tp, which only the firm's row had, and showed
+    +0%."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = src(GUI).read_text(encoding="utf-8-sig")
+        cls.gui_all = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted(src("gui").glob("te_*.gui")))
+        cls.loc = {}
+        for path in sorted(src("localization/english").rglob("*_l_english.yml")):
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                m = re.match(r'\s+([\w.\-]+):\d*\s+"(.*)"\s*$', line)
+                if m:
+                    cls.loc[m.group(1)] = m.group(2)
+        cls.texts = {}
+        for folder in ("common/script_values", "common/scripted_triggers", "common/scripted_guis"):
+            for path in sorted(src(folder).glob("te_pa_*.txt")):
+                text = path.read_text(encoding="utf-8-sig")
+                for m in re.finditer(r"^(\w+)\s*=\s*\{", text, re.M):
+                    cls.texts.setdefault(folder, {})[m.group(1)] = braced(text, m.start())
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.gui = cls.gui_all = cls.loc = cls.texts = None
+
+    def row_text(self, h):
+        """A record row of kind h: the item under the card's te_pa_hh_rows list, with the bodies of the types and
+        templates it uses."""
+        card = braced(self.gui, self.gui.index(f"type te_pa_card_{h} = "))
+        row = braced(card, card.index("item = {", card.index("GetList('te_pa_hh_rows')")))
+        out, seen, todo = [row], set(), [row]
+        while todo:
+            text = todo.pop()
+            for name in set(re.findall(r"\b(\w+)\s*=\s*\{", text)) | set(re.findall(r"using\s*=\s*(\w+)", text)):
+                m = re.search(rf"^\s*(?:type\s+{name}\s*=\s*\w+|template\s+{name})\s*\{{", self.gui_all, re.M)
+                if m and name not in seen:
+                    seen.add(name)
+                    body = braced(self.gui_all, m.start())
+                    out.append(body)
+                    todo.append(body)
+        return "\n".join(out)
+
+    def value_reads(self, name, seen):
+        """The variables a script value reads in its own scope, through the values it names."""
+        body = self.texts["common/script_values"].get(name)
+        if body is None or name in seen:
+            return set()
+        seen.add(name)
+        reads = set(re.findall(r"(?<![\w.:])var:(\w+)", body)) | set(re.findall(r"has_variable\s*=\s*(\w+)", body))
+        for other in set(re.findall(r"\b(te_\w+)\b", body)):
+            reads |= self.value_reads(other, seen)
+        return reads
+
+    def sgui_row_reads(self, name):
+        """What a scripted GUI reads from scope:te_pa_row, in its body and the scripted triggers it names."""
+        texts = [self.texts["common/scripted_guis"][name]]
+        seen, reads = set(), set()
+        while texts:
+            text = texts.pop()
+            reads |= set(ROW_READ.findall(text))
+            for other in set(re.findall(r"\b(te_\w+)\s*=", text)):
+                if other in self.texts["common/scripted_triggers"] and other not in seen:
+                    seen.add(other)
+                    texts.append(self.texts["common/scripted_triggers"][other])
+        return reads
+
+    def reads(self, h):
+        """Every name a record row of kind h reads on the record."""
+        text = self.row_text(h)
+        reads, values, done = set(SC_READ.findall(text)), set(SC_VALUE.findall(text)), set()
+        if ROW_SCOPE in text:
+            for name in SGUI.findall(text):
+                reads |= self.sgui_row_reads(name)
+        todo = [k for k in re.findall(r"""["']([A-Za-z_]\w*)["']""", text) if k in self.loc]
+        while todo:
+            key = todo.pop()
+            if key in done or key.startswith("concept_"):
+                continue
+            done.add(key)
+            body = self.loc[key]
+            reads |= set(SC_READ.findall(body))
+            values |= set(SC_VALUE.findall(body))
+            todo +=[k for k in re.findall(r"""[$']([A-Za-z_]\w*)[$']""", body) if k in self.loc]
+        seen = set()
+        for value in values:
+            reads |= self.value_reads(value, seen)
+        return reads
+
+    def shown(self, h):
+        """What te_pa_hh_show writes on a record of kind h, run on a firm with every figure and a row."""
+        world = World().old_figures()
+        run = runner(world)
+        rec = Obj("container", "probe", tags=("te_pa_hh", f"te_pa_hh_{h}"))
+        run.saved["te_pa_hh_firm"] = world.firm
+        run.run(f"te_pa_hh_show = {{ H = {h} }}", rec)
+        return set(rec.vars)
+
+    def test_every_figure_a_record_row_reads_is_on_the_record(self):
+        for h in KINDS:
+            with self.subTest(kind=h):
+                reads = self.reads(h)
+                # the walk found the row's figures, its hover's and the ceiling breakdown's (not vacuous)
+                for name in (f"te_pa_r_{h}", f"te_pa_r_{h}_state", f"te_pa_r_{h}_ceil", f"te_pa_r_ct_{h}_base",
+                             f"te_pa_r_{h}_dy", "te_pa_hh_firm"):
+                    self.assertIn(name, reads)
+                missing = reads - self.shown(h) - set(NOT_SHOWN)
+                self.assertFalse(missing, f"a record row of kind {h} reads what te_pa_hh_show does not write on the "
+                                          f"record: {sorted(missing)}")
+        # Break the Town is given the record as te_pa_row, and its scripted GUI reads the firm from it
+        self.assertIn("te_pa_r_firm", self.reads("town"))
 
 
 if __name__ == "__main__":
