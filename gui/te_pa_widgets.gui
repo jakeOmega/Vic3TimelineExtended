@@ -8382,6 +8382,13 @@ blockoverride "link_own" {
 			tooltip = "te_pa_org_goal_tt"
 			text = "te_pa_org_page_goal"
 		}
+		### The follow-up of 2026-12-04: an organization that has taken its turn and has no
+		### Demand (te_pa_r_odemand unset: every law of its cause is already the best it could
+		### ask for, te_pa_gen_od_best) says so in a sentence, rather than leaving a blank.
+		te_pa_line = {
+			visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_odemand'), '(CFixedPoint)0' ) ) )]"
+			text = "te_pa_org_page_no_demand"
+		}
 		flowcontainer = {
 			direction = horizontal
 			ignoreinvisible = yes

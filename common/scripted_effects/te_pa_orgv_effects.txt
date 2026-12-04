@@ -75,7 +75,7 @@ te_pa_orgv_turn = {
 		else = {
 			te_pa_drop = { VAR = te_pa_org_demand }
 		}
-		# The review of 2026-12-04: it has no Demand this turn where its country could not move to the law
+		# The review of 2026-12-04: its movement's law is not its Demand where its country could not move to the law
 		# (te_pa_gen_od_open), its type never asks for it, or it would move the country against its type's way on
 		# citizenship or minority rights (te_pa_gen_od_barred: a minority's organization asks only for a broader law, one
 		# whose program ranks peoples only for a narrower one). The Demand's pressure reads what is left.
@@ -89,6 +89,19 @@ te_pa_orgv_turn = {
 			}
 			te_pa_drop = { VAR = te_pa_org_demand }
 		}
+		# The follow-up of 2026-12-04: where its movement's most desired law does not count, its Demand is the law of its
+		# cause that its ideology rates highest above the law in force (te_pa_gen_od_best: one its country could move to,
+		# its type's way on a ladder). None where every law of its cause is already the best it could ask for: the page
+		# says it has no Demand (te_pa_org_page_no_demand).
+		if = {
+			limit = { NOT = { has_variable = te_pa_org_demand } }
+			set_variable = { name = te_pa_org_demand value = te_pa_gen_od_best }
+			if = {
+				limit = { var:te_pa_org_demand < 1 }
+				te_pa_drop = { VAR = te_pa_org_demand }
+			}
+		}
+		te_pa_orgv_od_selfcheck = yes
 		# Slice C: the National organization's Autonomy reading and its Parallel Administration's income
 		# (te_pa_orgv_c_effects.txt).
 		if = {
@@ -100,6 +113,32 @@ te_pa_orgv_turn = {
 		# Slice B1 (§ 10.9): the Paramilitary's March, at a Militant turn whose verb was Rally or Street Fight.
 		te_pa_orgv_march_turn = yes
 		clear_saved_scope = te_pa_orgv_foe
+	}
+}
+
+# The od_movement_ideology self-check (the follow-up of 2026-12-04), once a game, at the first turn of an organization
+# whose type may hold more than one ideology (te_pa_gen_od_ideology_several: the cultural minority's four pluralist
+# ideologies, the socialist's, ...). te_pa_gen_od_best picks the Demand by the ideology the movement holds, read with
+# has_ideology on the movement, which no script here had read before. OK: one of its type's ideologies reads true and
+# the labor ideology, which no such type holds, does not. BROKEN otherwise: te_pa_gen_od_best then reads each such
+# type's own ideology (its last branch), the cultural minority's first pluralist ideology among them.
+te_pa_orgv_od_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_od_ideology }
+			te_pa_gen_od_ideology_several = yes
+		}
+		set_global_variable = { name = te_pa_sc_od_ideology value = 1 }
+		if = {
+			limit = {
+				te_pa_gen_od_ideology_read = yes
+				NOT = { has_ideology = ideology:ideology_labor_movement }
+			}
+			debug_log = "TE_SELF_CHECK OK od_movement_ideology (has_ideology on a political movement reads true for one of its type's ideologies and false for the labor ideology; the Demand's fallback reads the ideology the movement holds) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN od_movement_ideology (has_ideology on a political movement read false for every ideology its type may hold, or true for the labor ideology. Fallback, built: te_pa_gen_od_best reads each such type's own ideology, its last branch; the cultural minority then asks by its first pluralist ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 	}
 }
 

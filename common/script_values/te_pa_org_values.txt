@@ -233,11 +233,12 @@ te_pa_ml_share_value = {
 	if = { limit = { var:te_pa_ig_gov ?= 1 } value = { value = te_pa_ml_share_pts multiply = -1 } }
 }
 
-# demand: -15 while its movement has no most desired law (what it wants is in force).
+# demand: -15 while it asks for nothing (te_pa_org_content: no Demand, or its Demand passed; its movement's most
+# desired law before its first turn).
 te_pa_ml_demand_pts = 15
 te_pa_ml_demand_value = {
 	value = 0
-	if = { limit = { NOT = { exists = most_desired_law } } value = { value = te_pa_ml_demand_pts multiply = -1 } }
+	if = { limit = { te_pa_org_content = yes } value = { value = te_pa_ml_demand_pts multiply = -1 } }
 }
 
 # recog: -15 while recognized (te_pa_org_recog: A1b's Recognize).
