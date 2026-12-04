@@ -64484,21 +64484,21 @@ te_pa_gen_mvm_quarter = {
 	}
 	te_pa_mvm_quarter_one = { MV = movement_transhumanist }
 	remove_modifier = te_pa_mvmoney_movement_transhumanist
-	te_pa_debug_camp_mv_arm = { MV = movement_transhumanist N = 44 }
+	te_pa_debug_camp_mv_arm = { MV = movement_transhumanist N = 43 }
 	if = {
 		limit = { has_variable = te_pa_mvx_movement_transhumanist }
 		add_modifier = { name = te_pa_mvmoney_movement_transhumanist multiplier = var:te_pa_mvx_movement_transhumanist }
 	}
 	te_pa_mvm_quarter_one = { MV = movement_utilitarian }
 	remove_modifier = te_pa_mvmoney_movement_utilitarian
-	te_pa_debug_camp_mv_arm = { MV = movement_utilitarian N = 45 }
+	te_pa_debug_camp_mv_arm = { MV = movement_utilitarian N = 44 }
 	if = {
 		limit = { has_variable = te_pa_mvx_movement_utilitarian }
 		add_modifier = { name = te_pa_mvmoney_movement_utilitarian multiplier = var:te_pa_mvx_movement_utilitarian }
 	}
 	te_pa_mvm_quarter_one = { MV = movement_yugoslav_national }
 	remove_modifier = te_pa_mvmoney_movement_yugoslav_national
-	te_pa_debug_camp_mv_arm = { MV = movement_yugoslav_national N = 46 }
+	te_pa_debug_camp_mv_arm = { MV = movement_yugoslav_national N = 45 }
 	if = {
 		limit = { has_variable = te_pa_mvx_movement_yugoslav_national }
 		add_modifier = { name = te_pa_mvmoney_movement_yugoslav_national multiplier = var:te_pa_mvx_movement_yugoslav_national }
@@ -64948,9 +64948,9 @@ te_pa_gen_mv_view_rebuild = {
 	te_pa_mv_view_one = { MV = movement_royalist_constitutional N = 39 }
 	te_pa_mv_view_one = { MV = movement_slave_revolt N = 40 }
 	te_pa_mv_view_one = { MV = movement_socialist N = 41 }
-	te_pa_mv_view_one = { MV = movement_transhumanist N = 44 }
-	te_pa_mv_view_one = { MV = movement_utilitarian N = 45 }
-	te_pa_mv_view_one = { MV = movement_yugoslav_national N = 46 }
+	te_pa_mv_view_one = { MV = movement_transhumanist N = 43 }
+	te_pa_mv_view_one = { MV = movement_utilitarian N = 44 }
+	te_pa_mv_view_one = { MV = movement_yugoslav_national N = 45 }
 }
 
 # Scope: a company (te_pa_do_expand, Dominance's verb below the cartel's share, § 6.1 stage 1: the firm builds in
@@ -107051,11 +107051,11 @@ te_pa_gen_ma_type_do = {
 	else_if = { limit = { is_political_movement_type = movement_royalist_absolutist } $DO$ = { MV = movement_royalist_absolutist } }
 	else_if = { limit = { is_political_movement_type = movement_royalist_constitutional } $DO$ = { MV = movement_royalist_constitutional } }
 	else_if = { limit = { is_political_movement_type = movement_socialist } $DO$ = { MV = movement_socialist } }
-	else_if = { limit = { is_political_movement_type = movement_technocratic } $DO$ = { MV = movement_technocratic } }
 	else_if = { limit = { is_political_movement_type = movement_tokugawa_loyalist } $DO$ = { MV = movement_tokugawa_loyalist } }
 	else_if = { limit = { is_political_movement_type = movement_transhumanist } $DO$ = { MV = movement_transhumanist } }
 	else_if = { limit = { is_political_movement_type = movement_utilitarian } $DO$ = { MV = movement_utilitarian } }
 	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } $DO$ = { MV = movement_yugoslav_national } }
+	else_if = { limit = { is_political_movement_type = movement_technocratic } $DO$ = { MV = movement_technocratic } }
 	else_if = {
 		limit = { te_pa_gen_ma_slot_type = yes }
 		if = { limit = { var:te_pa_org_slot ?= 1 } $DO$ = { MV = i1 } }
@@ -107103,11 +107103,11 @@ te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_royalist_absolutist }
 	$DO$ = { MV = movement_royalist_constitutional }
 	$DO$ = { MV = movement_socialist }
-	$DO$ = { MV = movement_technocratic }
 	$DO$ = { MV = movement_tokugawa_loyalist }
 	$DO$ = { MV = movement_transhumanist }
 	$DO$ = { MV = movement_utilitarian }
 	$DO$ = { MV = movement_yugoslav_national }
+	$DO$ = { MV = movement_technocratic }
 	$DO$ = { MV = i1 }
 	$DO$ = { MV = i2 }
 	$DO$ = { MV = i3 }

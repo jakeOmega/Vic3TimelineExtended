@@ -27380,11 +27380,11 @@ te_pa_gen_mv_n = {
 	else_if = { limit = { is_political_movement_type = movement_royalist_constitutional } value = 39 }
 	else_if = { limit = { is_political_movement_type = movement_slave_revolt } value = 40 }
 	else_if = { limit = { is_political_movement_type = movement_socialist } value = 41 }
-	else_if = { limit = { is_political_movement_type = movement_technocratic } value = 42 }
-	else_if = { limit = { is_political_movement_type = movement_tokugawa_loyalist } value = 43 }
-	else_if = { limit = { is_political_movement_type = movement_transhumanist } value = 44 }
-	else_if = { limit = { is_political_movement_type = movement_utilitarian } value = 45 }
-	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 46 }
+	else_if = { limit = { is_political_movement_type = movement_tokugawa_loyalist } value = 42 }
+	else_if = { limit = { is_political_movement_type = movement_transhumanist } value = 43 }
+	else_if = { limit = { is_political_movement_type = movement_utilitarian } value = 44 }
+	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 45 }
+	else_if = { limit = { is_political_movement_type = movement_technocratic } value = 46 }
 }
 
 # Scope: a state. The pop-support modifier (modifier:state_pop_support_<type>_mult) of the movement type
@@ -27421,9 +27421,9 @@ te_pa_gen_mv_state_support = {
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 39 } value = modifier:state_pop_support_movement_royalist_constitutional_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 40 } value = modifier:state_pop_support_movement_slave_revolt_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 41 } value = modifier:state_pop_support_movement_socialist_mult }
-	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_transhumanist_mult }
-	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_utilitarian_mult }
-	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 46 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 43 } value = modifier:state_pop_support_movement_transhumanist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_utilitarian_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
 }
 
 # Scope: a political movement, a movement actor, inside its turn (the chassis design § 7.2,

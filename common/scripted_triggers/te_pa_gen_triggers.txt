@@ -10213,11 +10213,11 @@ te_pa_gen_ma_hosted = {
 				is_political_movement_type = movement_royalist_constitutional
 				is_political_movement_type = movement_slave_revolt
 				is_political_movement_type = movement_socialist
-				is_political_movement_type = movement_technocratic
 				is_political_movement_type = movement_tokugawa_loyalist
 				is_political_movement_type = movement_transhumanist
 				is_political_movement_type = movement_utilitarian
 				is_political_movement_type = movement_yugoslav_national
+				is_political_movement_type = movement_technocratic
 			}
 		}
 	}
@@ -10359,9 +10359,6 @@ te_pa_gen_ma_listed_movement_royalist_constitutional = {
 te_pa_gen_ma_listed_movement_socialist = {
 	always = yes
 }
-te_pa_gen_ma_listed_movement_technocratic = {
-	always = no
-}
 te_pa_gen_ma_listed_movement_tokugawa_loyalist = {
 	always = yes
 }
@@ -10373,6 +10370,9 @@ te_pa_gen_ma_listed_movement_utilitarian = {
 }
 te_pa_gen_ma_listed_movement_yugoslav_national = {
 	always = yes
+}
+te_pa_gen_ma_listed_movement_technocratic = {
+	always = no
 }
 te_pa_gen_ma_listed_i1 = {
 	OR = {
@@ -10519,9 +10519,6 @@ te_pa_gen_ma_of_movement_royalist_constitutional = {
 te_pa_gen_ma_of_movement_socialist = {
 	is_political_movement_type = movement_socialist
 }
-te_pa_gen_ma_of_movement_technocratic = {
-	is_political_movement_type = movement_technocratic
-}
 te_pa_gen_ma_of_movement_tokugawa_loyalist = {
 	is_political_movement_type = movement_tokugawa_loyalist
 }
@@ -10533,6 +10530,9 @@ te_pa_gen_ma_of_movement_utilitarian = {
 }
 te_pa_gen_ma_of_movement_yugoslav_national = {
 	is_political_movement_type = movement_yugoslav_national
+}
+te_pa_gen_ma_of_movement_technocratic = {
+	is_political_movement_type = movement_technocratic
 }
 te_pa_gen_ma_of_i1 = {
 	var:te_pa_org_slot ?= 1
@@ -10656,9 +10656,6 @@ te_pa_gen_ma_won_movement_royalist_constitutional = {
 te_pa_gen_ma_won_movement_socialist = {
 	var:te_cw_type ?= movement_type:movement_socialist
 }
-te_pa_gen_ma_won_movement_technocratic = {
-	var:te_cw_type ?= movement_type:movement_technocratic
-}
 te_pa_gen_ma_won_movement_tokugawa_loyalist = {
 	var:te_cw_type ?= movement_type:movement_tokugawa_loyalist
 }
@@ -10670,6 +10667,9 @@ te_pa_gen_ma_won_movement_utilitarian = {
 }
 te_pa_gen_ma_won_movement_yugoslav_national = {
 	var:te_cw_type ?= movement_type:movement_yugoslav_national
+}
+te_pa_gen_ma_won_movement_technocratic = {
+	var:te_cw_type ?= movement_type:movement_technocratic
 }
 te_pa_gen_ma_won_i1 = {
 	OR = {

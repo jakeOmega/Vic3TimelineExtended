@@ -159,6 +159,51 @@ class MappingTest(unittest.TestCase):
         self.assertEqual(len(gen.ma_debug_hosted(plan())), 45)
 
 
+# The movement types' numbers on 2026-12-04, before MOVEMENT_NUMBER_ORDER (the types in key order). A saved ledger line
+# names its movement by this number (te_pa_l_mvn), so none may move.
+NUMBERED_2026_12_04 = (
+    "movement_anarchist", "movement_anti_communist", "movement_anti_slavery", "movement_anti_war",
+    "movement_bonapartist", "movement_carlist", "movement_civil_rights", "movement_communist", "movement_corporatist",
+    "movement_cossack", "movement_cultural_majority", "movement_cultural_minority", "movement_dominican_national",
+    "movement_environmental", "movement_fascist", "movement_feminist", "movement_german_national",
+    "movement_hindu_nationalist", "movement_india_pan_national", "movement_italian_national", "movement_labor",
+    "movement_land_reform", "movement_legitimist", "movement_liberal", "movement_meiji_restorationist",
+    "movement_miguelist", "movement_minority_rights", "movement_modernizer", "movement_muslim_nationalist",
+    "movement_nihilist", "movement_orleanist", "movement_positivist", "movement_pro_slavery", "movement_radical",
+    "movement_reactionary", "movement_religious_majority", "movement_religious_minority",
+    "movement_royalist_absolutist", "movement_royalist_constitutional", "movement_slave_revolt", "movement_socialist",
+    "movement_tokugawa_loyalist", "movement_transhumanist", "movement_utilitarian", "movement_yugoslav_national",
+)
+
+
+class MovementNumberTest(unittest.TestCase):
+    """te_pa_gen_mv_n is append-only: MOVEMENT_NUMBER_ORDER keeps the first 45 types at their numbers of 2026-12-04,
+    a new type goes at its end, and no listed type is dropped."""
+
+    def test_the_first_45_keep_their_numbers(self):
+        self.assertEqual(len(NUMBERED_2026_12_04), 45)
+        self.assertEqual(tuple(cfg.MOVEMENT_NUMBER_ORDER[:45]), NUMBERED_2026_12_04,
+                         "a type moved or was removed: append a new type at the end instead")
+
+    def test_append_only_and_complete(self):
+        order = cfg.MOVEMENT_NUMBER_ORDER
+        self.assertEqual(len(order), len(set(order)), "a type listed twice")
+        self.assertEqual(order[45], "movement_technocratic")
+        self.assertLessEqual(set(order), set(plan().movements),
+                             "a listed type is gone from the data, which renumbers the types after it")
+        self.assertEqual(plan().movements[:len(order)], tuple(order))
+        self.assertEqual(set(plan().movements) - set(order), set(),
+                         "a type the list lacks is numbered by key after the list: append it")
+
+    def test_the_generated_numbers_follow_the_order(self):
+        values = text("common/script_values/te_pa_gen_values.txt")
+        block = values[values.index("te_pa_gen_mv_n = {"):]
+        block = block[:block.index("\n}")]
+        numbered = dict(re.findall(r"is_political_movement_type = (\w+) \} value = (\d+)", block))
+        self.assertEqual({m: int(n) for m, n in numbered.items()},
+                         {m: n for n, m in enumerate(cfg.MOVEMENT_NUMBER_ORDER, 1)})
+
+
 # ---------------------------------------------------------------------------
 # The organization gate (§ 21.3)
 # ---------------------------------------------------------------------------
