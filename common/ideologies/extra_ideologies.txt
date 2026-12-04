@@ -694,6 +694,37 @@ ideology_optimist_transhumanist = {
 	}
 }
 
+# The Technocratic Movement's ideology (movement_technocratic,
+# new_ideological_movements.txt; owner's play-test note of 2026-12-04). It wants
+# the state run by trained experts: Technocracy first, rule by algorithm next
+# (approve, so under Technocracy it never pushes on to Algorithmic Governance).
+# It distrusts the throne, the old elites and the ballot box alike, and most
+# of all government by everyone at once (Anarchy, Liquid Democracy). A
+# one-party state of planners is neutral. Technocracy unlocks with Central
+# Archives, the technology the movement needs to form, so every law it
+# disapproves of has an answer from the movement's first day
+# (test_movement_stance_guard.py). Icon: vanilla's Technocratic ideology's,
+# shared until the mod has art of its own (duplicate_image_allowlist.yml).
+ideology_technocratic_movement = {
+	icon = "gfx/interface/icons/ideology_icons/technocratic.dds"
+
+	lawgroup_distribution_of_power = {
+		law_technocracy = strongly_approve
+		law_algorithmic_governance = approve
+		law_single_party_state = neutral
+		law_autocracy = disapprove
+		law_oligarchy = disapprove
+		law_elder_council = disapprove
+		law_landed_voting = disapprove
+		law_wealth_voting = disapprove
+		law_census_voting = disapprove
+		law_universal_suffrage = disapprove
+		law_labour_suffrage = disapprove
+		law_liquid_democracy = strongly_disapprove
+		law_anarchy = strongly_disapprove
+	}
+}
+
 ideology_islamic_inheritance = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_islamic_inheritance.dds"
 

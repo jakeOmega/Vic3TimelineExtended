@@ -1,0 +1,34 @@
+﻿# The Technocratic Movement (movement_technocratic,
+# common/political_movements/new_ideological_movements.txt). The figures are in
+# common/script_values/te_technocratic_movement_values.txt;
+# docs/systems/mod_systems/cultural_hegemony.md § The Technocratic Movement.
+
+# Country scope. The movement's demand is met: Technocracy, or Algorithmic
+# Governance, which the cultural hegemony census counts as the same model
+# (ch_set_political_model, code 13). It does not form then, and one that exists
+# disbands.
+te_tcm_demand_met = {
+	OR = {
+		has_law_or_variant = law_type:law_technocracy
+		has_law_or_variant = law_type:law_algorithmic_governance
+	}
+}
+
+# Country scope. The Technocratic model holds enough of world culture to count
+# for this country: the country holds the cultural hegemony journal entry (so
+# nothing counts with the Cultural Hegemony rule off, when the census globals
+# stop updating), and the model's share at the last recount is at least
+# te_tcm_min_share.
+te_tcm_model_counts = {
+	has_journal_entry = je_cultural_hegemony
+	has_global_variable = ch_ideology_technocratic_share
+	global_var:ch_ideology_technocratic_share >= te_tcm_min_share
+}
+
+# Country scope. The world's leading cultural power runs the Technocratic model
+# and this country trails it (it carries the Foreign Cultural Benchmark,
+# ch_trails_hegemon), so the leader's pull on this country counts too.
+te_tcm_leader_pull_counts = {
+	global_var:ch_rank_1_ideology ?= 13
+	ch_trails_hegemon = yes
+}

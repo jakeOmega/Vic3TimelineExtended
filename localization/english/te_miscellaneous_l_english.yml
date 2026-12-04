@@ -1218,6 +1218,7 @@
  TE_STATE_WEALTH_ROW_SCORE_TT:0 "#b [concept_inheritance_concentration]#!\nThis state's score now, and the target it is heading for: it moves 3% of the way each year. The further the score is from 50, either way, the stronger its effects."
  TE_STATE_WEALTH_STATUS:0 "[concept_inheritance_concentration]"
  TE_STATE_WEALTH_TT:0 "#bold [concept_inheritance_concentration]#!\nWhat this state's own score and its country's inheritance law do here. Above 50 the state has $inh_concentrated_property$ and, in farming country, $inh_land_hunger$; below 50, $inh_dispersed_property$. $law_equal_inheritance$, $law_primogeniture$ and $amendment_undivided_farm_succession$ each add one more, scaled by the state's share of Peasants and Farmers: $inh_forced_heirship_rural$, $inh_primogeniture_rural$ and $inh_undivided_farm_rural$. Hover one for its effects; the state's modifier icons leave them out."
+ TE_TECHNOCRATIC_MODEL_ABROAD:0 "$ch_model_technocratic$ Model's Share of World Culture"
  TE_TREATY_DRAFT_SELECTED_QUANTITY:0 "#v [ArticleDraft.GetQuantity|0]#!"
  TE_TREATY_SELECTED_QUANTITY:0 "#v [Article.GetQuantity|0]#!"
  UN_ARMS_CONTROL_DESC:0 "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight]."

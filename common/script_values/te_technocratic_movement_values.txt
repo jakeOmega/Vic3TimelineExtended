@@ -1,0 +1,111 @@
+﻿# The Technocratic Movement (movement_technocratic,
+# common/political_movements/new_ideological_movements.txt): its creation
+# weight, the example abroad on its pop support, and its activism under
+# Hereditary Bureaucrats. Owner's play-test note of 2026-12-04: "We might want
+# to make a Technocracy movement that is likely to spawn if there are cultural
+# hegemons with that model - else not much can push it".
+#
+# A soft cap, not a gate (CLAUDE.md § Design defaults): every country with
+# Central Archives can form it at a low weight, and the Technocratic model's
+# share of world culture makes it likely. A peer weighs 100 (most of vanilla's
+# ideological movements and the mod's other four; vanilla's positivists 10 to
+# 100 in a Catholic country and 0 or less elsewhere). The engine picks a movement type to try by these weights among the
+# types a country can form, and the try succeeds when the type's pop support
+# reaches MOVEMENT_DEFAULT_MIN_SUPPORT_TO_CREATE (2.5%).
+#
+#   weight = (te_tcm_base_weight
+#             + te_tcm_weight_per_share_point x the model's share, from
+#               te_tcm_min_share to te_tcm_max_share percent
+#             + te_tcm_weight_per_benchmark x var:ch_benchmark_applied, while
+#               the leading cultural power runs the model and this country
+#               trails it)
+#            x te_tcm_tech_mult
+#
+# No technocratic power (share under 5%): 5, up to 8.75 with the three
+# technologies. One leader at 30% of world culture running the model, this
+# country at 1% (benchmark (30 - 1) / 100 x 3 = 0.87), two technologies:
+# (5 + 150 + 87) x 1.5 = 363. Worked in the PR and in
+# docs/systems/mod_systems/cultural_hegemony.md § The Technocratic Movement.
+
+# The weight every country starts from (a twentieth of a peer's).
+te_tcm_base_weight = 5
+
+# The Technocratic model's share of world culture (percent, weighted by
+# cultural pull: global_var:ch_ideology_technocratic_share, written at each
+# cultural hegemony recount) counts from this share. Below it, a few small
+# technocracies move nothing.
+te_tcm_min_share = 5
+# It counts up to this share.
+te_tcm_max_share = 60
+# Weight for each point of that share.
+te_tcm_weight_per_share_point = 5
+
+# Weight for each unit of the Foreign Cultural Benchmark this country carries
+# (var:ch_benchmark_applied: the leader's lead over this country in share of
+# world culture, x 3, at least 0.1 and at most 3; less where the country resists
+# foreign ideology), counted while the leader runs the Technocratic model.
+te_tcm_weight_per_benchmark = 100
+
+# Each theme technology researched adds this to the multiplier (1 with none):
+# Philosophical Pragmatism (era 3, the science of society), Modern Management
+# Techniques (era 6, scientific management) and Computing Machines (era 6, the
+# planners' machines).
+te_tcm_tech_step = 0.25
+
+# Activism while Hereditary Bureaucrats is in force (the movement's one
+# additional factor).
+te_tcm_hereditary_bureaucrats_activism = 0.1
+
+# Country scope. The movement's creation weight (the formula above).
+te_tcm_creation_weight = {
+	value = te_tcm_base_weight
+	if = {
+		limit = { te_tcm_model_counts = yes }
+		add = {
+			value = global_var:ch_ideology_technocratic_share
+			max = te_tcm_max_share
+			multiply = te_tcm_weight_per_share_point
+		}
+	}
+	if = {
+		limit = { te_tcm_leader_pull_counts = yes }
+		add = {
+			value = var:ch_benchmark_applied
+			multiply = te_tcm_weight_per_benchmark
+		}
+	}
+	multiply = te_tcm_tech_mult
+}
+
+# Country scope. The technologies' multiplier: 1, plus te_tcm_tech_step for each.
+te_tcm_tech_mult = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = philosophical_pragmatism }
+		add = te_tcm_tech_step
+	}
+	if = {
+		limit = { has_technology_researched = modern_management_techniques }
+		add = te_tcm_tech_step
+	}
+	if = {
+		limit = { has_technology_researched = computing_machines }
+		add = te_tcm_tech_step
+	}
+}
+
+# Country scope. The example abroad on the movement's pop support: 1 plus the
+# Technocratic model's share of world culture as a fraction, up to
+# te_tcm_max_share (x1.3 at 30%, x1.6 at most). Read only while
+# te_tcm_model_counts holds; 1 otherwise.
+te_tcm_pop_example_mult = {
+	value = 1
+	if = {
+		limit = { te_tcm_model_counts = yes }
+		add = {
+			value = global_var:ch_ideology_technocratic_share
+			max = te_tcm_max_share
+			divide = 100
+		}
+	}
+}

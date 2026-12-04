@@ -232,7 +232,8 @@ ideologies:
   entities:
   - ideology_custom_religion_technocratic_governance
   - ideology_technocratic
-  reason: custom-religion variants keep their base ideology's icon, as vanilla's variants do (papal_paternalistic on paternalistic.dds); reviewed 2026-10-11
+  - ideology_technocratic_movement
+  reason: custom-religion variants keep their base ideology's icon, as vanilla's variants do (papal_paternalistic on paternalistic.dds); reviewed 2026-10-11. The Technocratic Movement's ideology borrows it until it has art of its own (2026-12-04)
 interest_group_traits:
 - image: gfx/interface/icons/ig_trait_icons/be_fruitful_and_multiply.dds
   entities:
