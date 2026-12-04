@@ -914,6 +914,7 @@ amendments; the AI keeps it.
 | Civil Rights Movement | Civil Rights Movement technology, or Cultural Unity at tier III or higher in your power bloc | Universal Citizenship and Affirmative Action | Strongest among discriminated pops |
 | Anti-War Movement | Anti-War Movement technology | Pacifist policy; its leaders may be Anti-Colonialist | Grows with casualties and while at war; never starts a revolution or secession, and never disbands |
 | Transhumanist Movement | Brain-Computer Interfaces researched, without Unrestricted Augmentation | Unrestricted Augmentation | Radicalized by Human Purity and bans on genetic modification; never disbands |
+| Technocratic Movement | Central Archives researched, without Technocracy or Algorithmic Governance | Technocracy | Rare unless the Technocratic political model holds a large share of world culture or the leading cultural power runs it (see [Political models of the world](11-influence.md#political-models-of-the-world)); disbands once either law passes |
 
 The Anti-War and Transhumanist Movements bring events of their own. The Anti-War
 Movement's come mostly in wartime: Draft Resistance, Veterans Speak Against the
