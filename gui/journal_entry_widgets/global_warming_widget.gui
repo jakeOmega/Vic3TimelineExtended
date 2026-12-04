@@ -1491,7 +1491,9 @@ types global_warming_widget_types
 
 	### Top Emitters: the five countries emitting most, largest first, with
 	### their annual and cumulative emissions and their share of the world's;
-	### "+N more" lists the next 25 on hover; a line says where our own country
+	### "+N more" lists the next 25 on hover; Show More (2026-12-04, the
+	### client-side flag gw_emitters_more_open) draws those as rows too, from
+	### the viewer's gw_te_more list; a line says where our own country
 	### stands when it is not among the five. The rows are a datamodel over the
 	### viewer's gw_te_top list (gw_top_emitters_refresh,
 	### global_warming_effects.txt, monthly, players only); the figures on a
@@ -1559,11 +1561,55 @@ types global_warming_widget_types
 						}
 					}
 				}
+				# Show More's rows: the emitters ranked six to gw_te_list_rows
+				# (25), the viewer's gw_te_more list, while the client-side
+				# flag gw_emitters_more_open is set (closed by default).
+				flowcontainer = {
+					visible = "[GetVariableSystem.Exists('gw_emitters_more_open')]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+					datamodel = "[JournalEntry.GetCountry.MakeScope.GetList('gw_te_more')]"
+
+					item = {
+						gw_emitter_row = {
+							datacontext = "[Scope.GetState]"
+						}
+					}
+				}
+				# "+N more countries": below the five while closed, with the
+				# next 25 on hover; below the open list while open, with no
+				# hover (its rows are the hover's).
 				gw_text = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_emitters_total'), '(CFixedPoint)6' )]"
+					visible = "[And( Not( GetVariableSystem.Exists('gw_emitters_more_open') ), GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_emitters_total'), '(CFixedPoint)6' ) )]"
 					align = hcenter|nobaseline
 					text = "gw_te_more"
 					tooltip = "[GetScriptedGui('gw_top_emitters_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.GetCapital.MakeScope ).End )]"
+				}
+				gw_text = {
+					visible = "[And( GetVariableSystem.Exists('gw_emitters_more_open'), GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_emitters_past_list'), '(CFixedPoint)0' ) )]"
+					align = hcenter|nobaseline
+					text = "gw_te_more_past"
+				}
+				widget = {
+					visible = "[Not( IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('gw_te_more') ) )]"
+					size = { 480 32 }
+
+					button = {
+						using = default_button_action
+						size = { 156 28 }
+						parentanchor = center
+						onclick = "[GetVariableSystem.Toggle('gw_emitters_more_open')]"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 148
+							using = gw_fontsize_row
+							text = "[SelectLocalization( GetVariableSystem.Exists('gw_emitters_more_open'), 'gw_te_show_less', 'gw_te_show_more' )]"
+						}
+					}
 				}
 				# Our own market, when it is not among the five rows.
 				gw_text = {

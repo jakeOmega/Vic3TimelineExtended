@@ -1647,6 +1647,8 @@ te_demog_note_war_dead = {
 			set_variable = { name = te_dg_war_in value = 0 }
 		}
 		change_variable = { name = te_dg_war_in add = $VALUE$ }
+		# the History charts' war pip counts them with the owner's war dead (te_demog_history_effects.txt; 2026-12-04)
+		owner = { te_demog_history_note_war = { VALUE = $VALUE$ } }
 	}
 }
 
@@ -1699,6 +1701,11 @@ te_demog_country_monthly = {
 	}
 	change_variable = { name = te_dg_war_year add = local_var:te_dg_rise }
 	set_variable = { name = te_dg_war_seen value = local_var:te_dg_dead }
+	# the History charts' war pip: the calendar year's war dead (te_demog_history_effects.txt; 2026-12-04)
+	if = {
+		limit = { local_var:te_dg_rise > 0 }
+		te_demog_history_note_war = { VALUE = local_var:te_dg_rise }
+	}
 	if = {
 		limit = {
 			te_demog_cohorts_run = yes

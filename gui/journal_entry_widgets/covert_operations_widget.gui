@@ -2342,6 +2342,8 @@ types covert_operations_widget_types
 				}
 			}
 			covert_levels_row = {
+				# Black Budget and Deep State hold idle Tradecraft (covert_tradecraft_hold_funding_level; 2026-12-04)
+				tooltip = "je_iw_fund_tbl_row_hold_tt"
 				blockoverride "row_current" {
 					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display'), '(CFixedPoint)4' )]"
 				}
@@ -2359,6 +2361,8 @@ types covert_operations_widget_types
 				}
 			}
 			covert_levels_row = {
+				# Black Budget and Deep State hold idle Tradecraft (covert_tradecraft_hold_funding_level; 2026-12-04)
+				tooltip = "je_iw_fund_tbl_row_hold_tt"
 				blockoverride "row_current" {
 					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display'), '(CFixedPoint)5' )]"
 				}

@@ -655,6 +655,14 @@ covert_tradecraft_unlocks_severe_ops = {
 	covert_tradecraft_tier_3 = yes
 }
 
+# Funding at Black Budget or Deep State (covert_tradecraft_hold_funding_level
+# and up) holds idle Tradecraft where it is: covert_tradecraft_monthly skips the
+# drift (owner's play-test note, 2026-12-04). Decay 0, not growth.
+covert_tradecraft_held_by_funding = {
+	has_variable = iw_funding_level
+	var:iw_funding_level >= covert_tradecraft_hold_funding_level
+}
+
 # Veteran: one more operation of each type (covert_ops_max_per_type).
 covert_tradecraft_unlocks_extra_per_type = {
 	covert_tradecraft_tier_4 = yes
