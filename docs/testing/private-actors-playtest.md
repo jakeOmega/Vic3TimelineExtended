@@ -135,6 +135,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_slots_largest` (C, § 14) | armed by the first challenge that carries with no other unslotted movement past the target too (a queue of challengers would read BROKEN), read after the refill | the largest unslotted movement no longer beats the smallest slotted one by both margins (`smallest`, `largest_unslotted`; a waiting slot reads 0) | it still does: the ranking's `ordered_political_movement` by `te_pa_ma_support_value` did not take the largest | rank by support read afresh at the ranking into a variable, as the check itself reads it |
 | `org_victims_by_standing` (B2, § 21.19 "Pairs") | the first deed in a game whose state holds 1,000 or more people below the victims' line and at least one pop at or above it (`te_pa_orgv_selfcheck_deed`, at the end of `te_pa_orgv_d_strike`), read within the deed's own effect: the victims and the spared before the kills (`v0`, `s0`) and after them (`v1`, `s1`) | the spared kept 99.9% or more of their number and the victims fell to 99.6% or less (`TE_SELF_CHECK OK org_victims_by_standing state=… victims=a->b spared=c->d`): culture and religion passed together to `kill_population_percent_in_state` act as AND, so only the victim pairs died | BROKEN: the spared fell by more than 0.1%, or the victims did not fall | pass the culture alone, and only for a culture with no pop at or above the line in the state (checked by `any_scope_pop` first), so no accepted pop can be hit; a smaller state reads no verdict and the next deed arms it. Read at once, not a week later as the design wrote: a pop's size moves within the effect, and a census a week on has moved for other reasons |
 | `org_flight_abroad` (B2, § 4.3) | the first deed in a game whose victims with a destination number 1,000 or more (`mv`), read within the deed's effect after the moves | the victims fell by 2.5% or more of `mv` after the kills (`TE_SELF_CHECK OK org_flight_abroad … movable= fled= need=`): `move_partial_pop` moves a pop abroad | BROKEN: they fell by less | no flight, and D1 counts the deaths alone (the kin from the victims' cultures, no receiving country) |
+| `pa_ties_ranked` (playtest notes U1, 2026-12-04) | the first row sync of a firm the Politics section names as a group's largest patron (`te_pa_pv_f1`), giving half the group's patronage or more (`te_pa_pv_u1` 0.5) of a group whose multiplier is 0.1 or more, so its record is far above the floor a quarter's fade could take it under | `n` 1 or more: the Political Ties' `ordered_interest_group` reads the firm's records through `te_pa_gen_tie_pu` and `scope:te_pa_tie_firm` | `n` 0: the value reads nothing through the saved scope, and every firm's page says it gives no patronage | a generated `if` chain a group on the firm, writing each group's record onto the row and ranking there |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -4014,3 +4015,57 @@ country once a fascist or cultural majority movement passes 3% (set its support 
      socialist's state atheism, a fascist's police or army law), which leaves it without a Demand for good. If that is
      common, the fix is to pick the Demand from the type's own groups by its ideologies' stances instead of
      `most_desired_law`.
+
+
+### The play-test notes of 2026-12-03: P6's second step and U1, the orders' exemption and Political Ties (items 637 to 648; 2026-12-04)
+
+The per-actor override of the standing orders (the plan's decision P-f: Follow / Exempt, read by both orders) and a
+firm's Political Ties (display only). A plain build serves: a country with an Electoral Finance law that allows open
+money, several firms (one with a cartel the law forbids), and an organization; set postures and orders from the tab
+and the pages, and let a few months pass.
+
+637. **The row on a firm's page.** Under the posture: "Standing Orders: Follow" at the left in the posture's cell, then
+     Follow Orders and Exempt, 140 each, under the posture's three buttons; Follow Orders grayed (in force). Nothing
+     elides at 100% UI scale; at a smaller scale "Standing Orders: Exempt" shrinks before it cuts off. Another
+     country's firm, read-only, shows the label and no buttons; an observer sees no buttons.
+638. **Exempt from Oversight.** Oversight On and a Restrained firm with no inquiry: click Exempt. The label reads
+     "Standing Orders: Exempt" at once (read live, not at the next quarter), Exempt grays and Follow Orders lights.
+     At the next month no inquiry opens on it and no audit is made; its Inquiry button is no longer grayed, and opens
+     one by hand at its usual price.
+639. **Exempt from Bring Suits.** Bring Suits At 60% and a firm whose chance in court is above 60%: Exempt it before the
+     month turns. No suit is brought against it; a suit already in court runs on to its verdict.
+640. **Back to Follow.** Click Follow Orders: from the next month each order acts on it again, but only where its
+     button's own test passes. An inquiry opened by hand while it was exempt runs its year and is not opened twice;
+     the audit waits its year. Toggling Exempt and Follow back and forth in one month opens and pays for nothing.
+641. **The label's hover.** Hover "Standing Orders": the rule and the exception in sentences, then one line read live:
+     exempt; Restrained under Oversight, so its Inquiry is closed; Oversight in force but the firm not Restrained;
+     or Oversight off. Set each case and check the line follows at once.
+642. **An organization.** On a Restrained organization's page the same row sits under its posture's buttons, with the
+     organization's own words (no "firm" in its text or its buttons' hovers). Exempt it with Oversight On: no inquiry
+     opens on it at the next month, and its Inquiry opens again. A movement actor with no organization record (no
+     stage) shows no row.
+643. **The exemption keeps.** Exempt an organization, then let it disband (or switch the rule off): when it re-forms
+     (or the rule comes back on) it is still exempt, and the tab's count still holds it. Through a revolution the
+     winner's firms and organizations keep their settings. A firm that is wound up takes its setting with it; an
+     organization displaced from its identity slot comes back as a new one, at Follow.
+644. **The tab's count.** With any exempt, the Standing Orders panel shows "Exempt on Their Pages: N" under the two
+     orders, N the exempt firms and organizations together, changing the moment a page's button is clicked; with
+     none, no line. The AI's countries never show one (the AI sets none).
+645. **Political Ties on a firm's page.** In the right column under Holdings: "Executive's Group" and "Owners' Group",
+     each naming a group (hover: whether the group is in the government now, read live), or "none" where a firm has no
+     executive or no headquarters' owners. A firm whose goal is A Friendly Law shows "Its Law" with the law its goal
+     line names, and the hover gives the goal's reason.
+646. **Its Patronage.** Outside an election, a firm that has paid patronage in the open: up to three lines, the largest
+     first, each "<group>: +x% political strength". Hover one: the firm's share of all the group's patronage, the
+     group's whole figure from patronage and the firm's part, which equals the share times the whole, and why its
+     last spend went there (its law's side, its owners', its executive's, the government's side, or earlier money,
+     fading). The whole figure matches that group's row in the tab's Politics section, and the firm's share there in
+     the row's hover. A firm with none reads "The firm's open money gives no patronage now."
+647. **Secret money stays hidden.** Under Donation Limits, a bold firm that gives in secret: its secret part adds to no
+     line on its page (the group's whole figure rises; the firm's part does not), and a wager placed by a spend made
+     all in secret shows no "Its Wager" line. After an open spend, "Its Wager" names the group, and its hover gives
+     when it is settled and the Connections at stake; it goes when the wager is settled.
+648. **An organization's group.** An organization's page reads "Its Group:" and the group its movement influences most,
+     under its voice; the hover says whether the group is in the government now and that its campaign money goes
+     there unless a request of the government sends it elsewhere. Self-check `pa_ties_ranked` (§ Self-checks): one
+     line in `debug.log` once a firm patronizes a group heavily; BROKEN means every firm's Political Ties read empty.

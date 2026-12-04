@@ -507,7 +507,9 @@ refused waits five years to ask again.
 ### Answering an organization
 
 Its page holds your posture toward it (Favored, Tolerated or Restrained, as for
-a firm), the requests you can buy with its Favor, and the state's actions. Each
+a firm), whether your Oversight order acts on it (Follow Orders or Exempt, as
+for a firm), the interest group it speaks for, the requests you can buy with
+its Favor, and the state's actions. Each
 button is grayed with its reason and priced in its hover; the figures are in
 [Organization details](18-appendix-social-movements.md#organization-details).
 

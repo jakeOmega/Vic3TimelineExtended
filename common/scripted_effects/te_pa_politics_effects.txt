@@ -1457,6 +1457,7 @@ te_pa_ties_row = {
 	te_pa_ties_slot = { K = 1 POS = 0 }
 	te_pa_ties_slot = { K = 2 POS = 1 }
 	te_pa_ties_slot = { K = 3 POS = 2 }
+	te_pa_ties_selfcheck = yes
 	te_pa_drop = { VAR = te_pa_r_bet_ig }
 	te_pa_drop = { VAR = te_pa_r_bet_form }
 	if = {
@@ -1516,6 +1517,42 @@ te_pa_ties_slot = {
 		te_pa_ties_mark = { K = $K$ P = c }
 	}
 	clear_saved_scope = te_pa_tie_firm
+}
+
+# Container scope, te_pa_ties_row. pa_ties_ranked (playtest notes U1), once a game: the ties' ranking of the groups by
+# the firm's records (ordered_interest_group by te_pa_gen_tie_pu, which reads the firm through a saved scope) against
+# the Politics section's own ranking of the firms by the same records (te_pa_pv_slot, ordered_company). Judged only
+# for a firm the Politics section names as the largest patron of a group whose multiplier is 0.1 or more, giving half
+# of the group's patronage or more: its record for the group is then 0.5 units or more, far above the floor a
+# quarter's fade could take it under before the section is made again. OK when the ties find a group (te_pa_r_tie_n 1
+# or more); BROKEN at 0: the value reads nothing through the saved scope, and the page says the firm gives none.
+te_pa_ties_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_ties_done }
+			scope:te_pa_sync_firm = {
+				owner ?= {
+					any_in_list = {
+						variable = te_pa_pol_view
+						var:te_pa_pv_f1 ?= scope:te_pa_sync_firm
+						has_variable = te_pa_pv_u1
+						var:te_pa_pv_u1 >= 0.5
+						var:te_pa_pv_mult >= 0.1
+					}
+				}
+			}
+		}
+		set_global_variable = { name = te_pa_sc_ties_done value = 1 }
+		set_global_variable = { name = te_pa_sc_ties_n value = var:te_pa_r_tie_n }
+		if = {
+			limit = { var:te_pa_r_tie_n > 0 }
+			debug_log = "TE_SELF_CHECK OK pa_ties_ranked n=[GetGlobalVariable('te_pa_sc_ties_n').GetValue|0] (a firm the Politics section names as a group's largest patron has that group among its Political Ties: ordered_interest_group reads the firm's records through te_pa_gen_tie_pu) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN pa_ties_ranked n=[GetGlobalVariable('te_pa_sc_ties_n').GetValue|0] (the Politics section names the firm as a group's largest patron, yet its Political Ties find no group: te_pa_gen_tie_pu reads nothing through scope:te_pa_tie_firm, and the page says the firm gives no patronage; fallback: a generated if chain a group on the firm, writing each group's record onto the row and ranking there) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_sc_ties_n
+	}
 }
 
 # Container scope, te_pa_ties_slot: where part P of the firm's last patronage spend went to place K's group, that
