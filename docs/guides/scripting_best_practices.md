@@ -2359,6 +2359,10 @@ Wrap the iterator in a `custom_tooltip = { text = TT_KEY  every_X = { ... } }`. 
 
 Note that an event's `after` block runs regardless of which option the player picks, so its effects appear in EVERY option's tooltip preview. Heavy iterators placed in `after` have outsized tooltip cost — gate them with `custom_tooltip` or move per-option-specific iterators into the option body where only that option's preview is affected.
 
+## A Once-Per-Culture Guard Inside a Pop Walk Holds When the Effect Runs, Not in Its Tooltip
+
+A pop walk that does something once a culture keeps the cultures it has done in a variable list (`is_target_in_variable_list`, then `add_to_variable_list`). The guard holds when the effect runs. The tooltip walk writes no variable (§ "An Option's Tooltip Walks Its Effects" below), so in the tooltip every pop passes the guard and the line prints once a pop. Land Disputes (`resettlement.8`) listed "5% of X pops in Y become more Loyalist" once for each pop of each culture there, and the owner read it as the effect applied many times (2026-12-04). Wrap such a call in an event option in a `custom_tooltip` with one summary line (`resettlement_8_inhabitants_loyalists_tt`). The effect runs unchanged.
+
 ## An Option's Tooltip Walks Its Effects — Put Heavy Work Behind a Click-Only Guard
 
 `custom_tooltip` replaces an option's text, not the walk behind it. While an event is open the engine renders each option's tooltip over and over, walking the option's effects with every `limit` tested against the current state and nothing written (the button case above). `te_debug_demog.1`'s benchmark option steps every census three times. Its tooltip walk wrote about 1,200 `Value of wrong type … Got value of type 'none'` lines a second to `debug.log` from inside the census step, while the event was open. That rolled `debug.log` over four times in 12 seconds, and the replay option's walk added `Failed to fetch variable` lines to `game.log` (2026-10-09). A console option that runs that much work now sets a marker first and does the work only under it:

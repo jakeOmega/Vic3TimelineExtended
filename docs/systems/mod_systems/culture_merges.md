@@ -96,7 +96,7 @@ Each merge's own historical precondition (owner, 2026-11-09), beyond the gates e
 
 - **Where:** `Gate(trigger, milestone, clause, why)` in the roster, on a `Merge` or on an optional `Part`; each trigger is hand-written, country scope, in `common/scripted_triggers/te_culture_merge_gate_triggers.txt`, with its history in a comment. `clause` and `why` are player text (names spliced, no digit). The names-not-spelled test matches any result's name as a substring, so "Germany" or "Arabic" fails it: splice `$GER$`. A spliced vanilla name reads as a proper noun ("no $je_acw_war$ under way" shows "no The American Civil War under way"), so word around it.
 - **Milestone** (a formation, Meiji): `te_cmg_<m>_gate_ok` = the trigger, or the country variable `te_cm_gate_met_<m>`, which the census (`te_cmg_census_<m>_country`) and the start set while it holds, so a later formation (Germany into United Europe) or a civil war's winner keeps it. Read in `can_start` only.
-- **Standing** (a law, independence): `te_cmg_<m>_gate_ok` = the trigger. Read in `can_start`, in `join_ready`'s guard and, on the starter, in the yearly conversion's whole-merge test, in both states: while it fails no culture joins and none converts, complete or not. The entry's `paused` row (after `complete`, before `late`) says so.
+- **Standing** (a law, schooling): `te_cmg_<m>_gate_ok` = the trigger. Read in `can_start`, in `join_ready`'s guard and, on the starter, in the yearly conversion's whole-merge test, in both states: while it fails no culture joins and none converts, complete or not. The entry's `paused` row (after `complete`, before `late`) says so.
 - **A part's gate** (optional parts only, standing only; `validate` refuses the rest): the trigger joins that culture's `can_join` and its conversion limit, read on the starter.
 - **Shown:** a `can_start` line `te_cmg_<m>_gate_tt` after the technology, a status row `je_te_cm_<m>_status_gate` (the `why`) after the components and before the slots, so the formation isn't hidden behind a hold row, and a sentence in the entry's reason.
 
@@ -112,11 +112,12 @@ Each merge's own historical precondition (owner, 2026-11-09), beyond the gates e
 | American | not in `je_acw_war`, and Slavery Banned with `je_acw_countdown` closed, or Slave Trade or Debt Slavery (Legacy and Colonial Slavery keep it shut; owner, 2026-11-09) | standing |
 | Anglophone | Slavery Banned | standing |
 | French, Chinese | Public Schools, or `literacy_rate >= te_cm_gate_literacy` (0.60, the bar of vanilla's `je_filipino_ethnogenesis`) under any school law (owner, 2026-11-23: State Religion disallows Public Schools, so until then a State Religion country, nearly every theocracy among them, could never start these merges; no looser closing value, and the national figure, colonies included) | standing |
-| Hindustani, Filipino | `is_subject = no` | standing |
-| Arab, East African | `is_subject = no`, and Public Schools or literacy as for French (Arab: in place of an Arabia formation, whose states leave out the Maghreb; owner, 2026-11-09) | standing |
+| Arab, East African | Public Schools or literacy as for French, with a reason of their own (the schools and national broadcasts; Arab: in place of an Arabia formation, whose states leave out the Maghreb; owner, 2026-11-09). Until 2026-12-04 also `is_subject = no` | standing |
 | Afro-American (American), Afro-Brazilian (Brazilian) | Slavery Banned, as a part's gate | standing |
 
-No gate, the existing gates already carrying the history: East Slavic (the renaissance waits, Russification), Hungarian (the hold needs Transylvania in Hungary's sphere), Dutch, Finnish, British, Persian, Oghuz Turkic, Nguni, and the four tier-2 merges (components, 50 years, holdings that take a bloc or an empire).
+No gate reads whether a country is a subject (owner, 2026-12-04: "I don't think cultural merges should gate on being a subject/independent"). Hindustani and Filipino had `is_subject = no` alone as their gate, so they now have none, and a subject starter's sphere is itself and its own subjects, so its overlord's pops of the same cultures don't convert.
+
+No gate, the existing gates already carrying the history: Hindustani and Filipino (above), East Slavic (the renaissance waits, Russification), Hungarian (the hold needs Transylvania in Hungary's sphere), Dutch, Finnish, British, Persian, Oghuz Turkic, Nguni, and the four tier-2 merges (components, 50 years, holdings that take a bloc or an empire).
 
 ## Conversion
 
