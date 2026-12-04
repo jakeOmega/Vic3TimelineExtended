@@ -1111,18 +1111,17 @@ wanted, done without its asking:
 | A monopoly charter granted unasked | 15 |
 | A suit against the cartel that sells it an input | 5 |
 | A new export market: another country grants you trade privileges or a treaty port and imports what the firm sells, or agrees to set no tariffs on it | 12 |
-| A technology it wanted researched, while it seeks A Technical Lead | 12 |
+| A technology it wanted researched, while it seeks A Technical Lead (one you were not researching when it named it) | 12 |
 | Investment rights (or that country as your subject or in your power bloc) where it holds a concession on a weaker legal basis | 12 |
 
 A law earns once per law group in ten years, a tariff once per good and a
 charter or a suit once in ten years, so toggling a law or a tariff earns
-nothing more. A market earns once per country and at most once in five years,
-and investment rights once per country, so a treaty signed again earns nothing
-more either. The **What Our Firms Want** section of the Private Actors tab,
-under Standing Orders, lists each firm that wants one of these now: the law it
-is for, the legal basis it asks, the investment rights its concession lacks,
-the good it exports and the technology it seeks. Each line's tooltip names the
-action and what it pays, and a firm's Favors card shows the same lines. Meeting a firm's own petition pays **twice** what the same thing
+nothing more. A market earns once per country and at most once in five years
+(one opened within those years counts when they end, so a treaty can pay years
+after it was signed, and one treaty pays every firm that exports a good the
+other country imports). A technology earns at most once in three years, and
+investment rights once per country, so a treaty signed again earns nothing more
+either. Meeting a firm's own petition pays **twice** what the same thing
 earns unasked, once the pledge is kept: 30 or 60 for a law when it comes into
 force, 10 for a tariff held its five years, 40 for a rescue or a relief line
 that runs its course and for Back abroad kept ten years with the concession
@@ -1132,6 +1131,12 @@ once. Each answer's tooltip says what is at stake. A refusal costs 10, a
 broken pledge 30 and each action against the firm (Bring Suit, Levy on Rents,
 Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
 changes nothing.
+
+The **What Our Firms Want** section of the Private Actors tab, under Standing
+Orders, lists each firm that wants one of these now: the law it is for, the
+legal basis it asks, the investment rights its concession lacks, the good it
+exports and the technology it seeks. Each line's tooltip names the action and
+what it pays, and a firm's Favors card shows the same lines.
 
 You spend Favor on the Favors card of a firm's page. A firm with the Favor
 does what you ask; nothing is rolled. Each request's hover gives its price
