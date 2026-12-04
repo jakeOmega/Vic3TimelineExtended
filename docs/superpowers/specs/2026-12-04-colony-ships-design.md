@@ -1,6 +1,6 @@
 # Colony ships: colony fleets as real fleets
 
-Status: design for the owner's approval, 2026-12-04. Nothing is built. It answers package S3 of the play-test notes plan (`docs/superpowers/plans/2026-12-03-playtest-notes.md`) and the plan's decision S-a. It covers Full Colonies only: Simple Colonies and Races Only keep today's colony fleets (§ 4).
+Status: design, 2026-12-04, with the owner's answers to its ten decisions the same day (on PR #2339; § 13 quotes each, and the body follows them). Nothing is built. It answers package S3 of the play-test notes plan (`docs/superpowers/plans/2026-12-03-playtest-notes.md`) and the plan's decision S-a. It covers Full Colonies only: Simple Colonies and Races Only keep today's colony fleets (§ 4).
 
 Builds on the colony fleets of the population and transit design (`docs/superpowers/specs/2026-10-25-solar-colonization-population-and-transit-design.md`, slices 2 and 3), the fleets design (`docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md`), the fleets' clock and battles (`docs/superpowers/specs/2026-11-25-space-fleet-clock-and-battles-design.md`), space forces personnel (`docs/superpowers/specs/2026-11-24-space-forces-personnel-design.md`) and `docs/systems/mod_systems/space_race.md` §§ Colony fleets and Fleets, Space Command and combat.
 
@@ -50,7 +50,12 @@ The plan's "what the script does now" holds: six abstract slots (`sr_cf_<n>_site
 
 ## 2. The choice: a counted cargo, shown as a ship type
 
-A colony ship is a **counted cargo** of a fleet slot, `sr_fl_<n>_colony` (whole ships), as marines are `sr_fl_<n>_marines`. On the fleet card and in the Fleets window it is drawn as a ship type of its own, Colony Ships, with its own icon beside the five roles, so the player sees the "special 'colony' ship type" the note asks for.
+What the player sees, the two conditions on which the owner accepted this choice (C-2):
+
+- **A colony ship is displayed as a ship type.** On the fleet card and in the Fleets window it is drawn as a ship type of its own, Colony Ships, with its own icon beside the five roles: the "special 'colony' ship type" the note asks for.
+- **A fleet of colony ships alone is allowed.** A fleet may hold one or more colony ships and no warships. Such a fleet moves, founds and can be caught like any other fleet (§ 3.6).
+
+In script a colony ship is a **counted cargo** of a fleet slot, `sr_fl_<n>_colony` (whole ships), as marines are `sr_fl_<n>_marines`.
 
 Why not a sixth role:
 
@@ -66,7 +71,7 @@ A colony ship has **no strength, no fire, no crew and no upkeep**. It carries on
 
 A colony ship is built from the bar, as a colony fleet is today, in one of two modes, chosen in Colony Fleets by a new control, **Dispatch: Automatic / By hand** (`sr_cf_by_hand`, a country variable; absent means Automatic, the default; `sr_cf_dispatch_mode_sgui`, `ai_is_valid = no`).
 
-- **Automatic (the default, and the AI's).** Nothing changes in when a ship is built or what it costs. The month's launch keeps its pick, its target, its window gate, its premium and the approach's judgment of an off-window launch: the price is still `sr_cf_cost_<key>`. What changes is where the result goes: under Full, `sr_cf_store_new` puts a colony fleet into the lowest empty fleet slot instead of one of the six abstract slots (§ 3.3). `sr_cf_has_free_slot` reads a free fleet slot under Full. One more hold joins the launch under Full: no colony ship goes up while a fleet of a power at war with us is at Earth (`sr_earth_hostile_present`), as the reserve's Auto-launch already waits, since a ship alone there would be caught at once (§ 3.5).
+- **Automatic (the default, and the AI's).** Today's rule decides when a ship is built and what it costs: the pick, the target, the window gate, the premium and the approach's judgment of an off-window launch, at `sr_cf_cost_<key>`. One condition joins it (the owner, C-7): the trip must be one the fleets' delta-v rule allows a fleet of that colony ship alone, so Automatic never launches a trip that would be impossible by hand. The test is the leg's delta-v this month at the country's drive against that drive's propellant (`sr_leg_dv_<drive>_earth_<loc>` at most `sr_fl_capacity_<drive>`; a generated trigger a location, `sr_cf_reach_<loc>`), in each world's `sr_cf_eligible_<key>` and in its arm of `sr_cf_target_ready`. A lunar world has no leg and needs none. § 3.3 gives what the condition changes. What changes besides is where the ship goes: under Full, `sr_cf_store_new` puts a colony fleet into the lowest empty fleet slot instead of one of the six abstract slots (§ 3.3). `sr_cf_has_free_slot` reads a free fleet slot under Full. One more hold joins the launch under Full: no colony ship goes up while a fleet of a power at war with us is at Earth (`sr_earth_hostile_present`), as the reserve's Auto-launch already waits, since a ship alone there would be caught at once (§ 3.5).
 - **By hand.** The programme builds a colony ship once progress covers its destination's stage goal, the target's or, with no target, the lowest stage with a site we may target (`sr_cf_targetable_<key>`). It pays the stage goal alone (`sr_colonization_goal_stage_<n>`), with no premium: a fleet that leaves outside a window pays in propellant (§ 3.3). The Moon Landing's discount on one lunar site comes back at Found, through the refund (§ 3.4). The ship goes up into our colony fleet of that stage waiting at Earth, or else the lowest empty slot, at Earth with no orders. The same holds as Automatic apply (launches barred, an enemy fleet at Earth, no slot free); while one holds, progress stays staged.
 
 At most one colony ship a month in either mode, as today. Switching modes changes only what the programme does next: ships already up keep their mode.
@@ -77,12 +82,34 @@ Colony ships are always in a fleet; there is no ground reserve for them. To esco
 
 ### 3.3 Travel: propellant, supply, pace and orders
 
-- **A programme-dispatched fleet** (Automatic) is one colony ship in a fleet of its own, in flight from the month it is built: `_dest` its site's location, `_depart` the tick, `_arrive` the tick of today's landing month (`sr_cf_arrival_<key>` × 4, the 1st of the month today's fleet would land), `_drive` the nation's drive, stance Avoid, `_colony` 1, `_colony_stage` its site's stage, `_colony_site` its site. Its first leg costs no propellant: its price paid for that leg, through the premium outside a window, as it does today. So it reaches exactly the worlds today's colony fleets reach, on today's dates, and the windows, Nuclear Thermal Propulsion, the depots and the approach keep their present effect. It is a fleet like any other in every other way: it shows on the Fleets tab and the system map, it lands on the fleets' clock, and it can be caught where it lands (§ 3.5).
+- **A programme-dispatched fleet** (Automatic) is one colony ship in a fleet of its own, in flight from the month it is built: `_dest` its site's location, `_depart` the tick, `_arrive` the tick of today's landing month (`sr_cf_arrival_<key>` × 4, the 1st of the month today's fleet would land), `_drive` the nation's drive, stance Avoid, `_colony` 1, `_colony_stage` its site's stage, `_colony_site` its site. It leaves Earth with full propellant, and its leg spends the leg's delta-v as any fleet's does; § 3.1's condition made sure the leg fits. It lands on the date today's colony fleet would. It is a fleet like any other in every other way: it shows on the Fleets tab and the system map, it lands on the fleets' clock, and it can be caught where it lands (§ 3.5).
 - **A fleet the player orders** follows the fleets' rules: Go, the leg in quarters, its delta-v from the fleet's propellant. Colony ships add nothing to a fleet's strength, so they don't change its tenders' share, its propellant or its endurance: an escort carries colony ships at its own range. A fleet of colony ships alone has the propellant of its drive's capacity (`sr_fl_capacity_<drive>`), refilled at Earth like any fleet's.
 - **Supply.** A colony ship draws no supply: its settlers' provisions were part of its price. A fleet of colony ships alone shows no supply figure and takes no attrition. An escort draws its own supply, under whatever rule the space-rules track builds (§ 9).
 - **Pace.** A fleet carrying colony ships flies at its drive, never one ahead: `sr_fl_<n>_all_rapid` adds "no colony ships aboard".
 - **Space Command.** A fleet of colony ships alone may depart without an operational Space Command: in `may_depart` the term becomes `OR = { sr_sc_operational = yes  sr_fl_<n>_colony_alone = yes }`. The colony ships are the Space Program's, not the military's. A fleet with any warship strength still needs one. A fleet of colony ships alone never refits (its drive is the one it was built with) and has no posture, target, stance or pursuit order.
 - **Launches barred.** `sr_launches_barred` stops a fleet carrying colony ships leaving Earth, as it stops every fleet.
+
+**What the delta-v condition changes (C-7).** The condition binds only on chemical rockets. Every fusion leg from Earth is planned within 30 km/s against a fusion fleet's 60, and the torch's and antimatter's legs are within their capacities, so from Fusion Power on, Automatic launches exactly as today. A chemical fleet carries 12 km/s (`sr_fl_capacity_chemical`). The chemical legs from Earth, by months from the window's optimum (from `gen_launch_windows.plan_legs`, the table behind `docs/engine/launch_windows_report.md`; a window is the optimum and the month on either side):
+
+| From Earth to | Delta-v at the optimum, km/s | Months in which 12 km/s covers the leg |
+|---|---|---|
+| Mercury and Venus | 4.7 | Every month |
+| Mars | 4.4 | Every month but 13 and 14 after the optimum |
+| The Asteroid Belt | 12.6 (12.5 the month after) | None |
+| Jupiter | 8.2 | From 2 before to 5 after |
+| Saturn, Uranus, Neptune | 9.0 to 9.6 | From 1 before to 4 after |
+| The Kuiper Belt | 15.0 | None |
+
+So, under Full Colonies with Automatic:
+
+- **The Asteroid Belt and the Kuiper Belt wait for Fusion Power.** A chemical programme settles the Moon, Mars, Venus, Mercury, Jupiter and Saturn; Uranus and Neptune lie past the pick's 15-year reach by chemical rocket, as today. Today a chemical programme also settles the asteroids. By hand, a player can reach the Belt sooner with tenders in the escort: a tender share of 5% lifts 12 km/s to 12.6.
+- **Cislunar Infrastructure** (launches in a window only) works as today everywhere else, since every window month fits.
+- **Asteroid Mining and Shackleton's Propellant Depot** (launches outside a window at a premium) still let a fleet leave outside a window at today's premium. For the outer planets that holds only as far from the window as the leg fits: Jupiter up to 5 months after its optimum and 2 before, Saturn to Neptune up to 4 after and 1 before. For Mars, Venus and Mercury they work as today.
+- **Nuclear Thermal Propulsion** keeps its smaller premium in the same months. It doesn't raise the propellant a fleet carries.
+- **Fusion Power, Compact Fusion Reactors and Antimatter Production** work as today.
+- **The approach** (Safe, Standard, Ambitious) judges an off-window launch as today, among the months the leg fits.
+
+One lever exists if the owner wants the Belt open to chemical programmes as today: `sr_fl_capacity_chemical` from 12 to 13 km/s. It is every fleet's figure, so warfleets would reach the Belt without tenders too. This design leaves it at 12.
 
 ### 3.4 Found
 
@@ -94,20 +121,19 @@ Colony ships are always in a fleet; there is no ground reserve for them. To esco
 
 Found takes one colony ship, founds the site (`sr_site_found_<key>`, `sr_cf_after_found`: the claim, the founding event, the charter, the stage) and puts back into the bar the difference when the site's own goal (`sr_cf_goal_<key>`, which carries the Moon Landing's discount) is lower than the ship's stage goal, so a stage 3 ship spent on a stage 2 site wastes nothing (`sr_cf_found_refund`). A programme-dispatched fleet paid its own site's cost, so it gets no refund there. The popup stays open, so a fleet of three ships can found three sites. A fleet left with no colony ships and below the minimum strength is cleared.
 
-**A programme-dispatched fleet founds by itself on landing** (`sr_fl_arrive_at` → `sr_fl_cf_land_at`), with no click: its site if Found is possible there, else another free site at the same location within its stage (any of the location's sites, not only its launch-window body's as today), one a ship. If nothing at the location can be founded:
+**A programme-dispatched fleet founds by itself on landing** (`sr_fl_arrive_at` → `sr_fl_cf_land_at`), with no click: its site if Found is possible there, else another free site at the same location within its stage (any of the location's sites, not only its launch-window body's as today), one a ship. With an enemy fleet there, it waits and founds once the location is clear (it may be caught first, § 3.5).
 
-- with an enemy fleet there, it waits, and founds once the location is clear (it may be caught first, § 3.5);
-- with no site free, it goes on to the best free site of its stage it can reach from where it is (the automatic pick's score, read on the fleets' leg from its location, within its propellant), and with none it comes home to Earth and waits there. Today's fleet is lost with its progress in this case; nothing is lost now (the owner's design default against waste).
+**With no site there it may found, it stays at that location as an ordinary fleet** (the owner, C-9): `_colony_site` is cleared and a player hears of it (`.92`). The fleet then takes orders like any other fleet. The player can pick another site there from the Found popup once one frees, or give it a destination and Go to another location or home to Earth. Today's fleet is lost with its progress in this case. The AI has no hands for this, so its review gives such a fleet orders (§ 5).
 
 Interdiction doesn't bar Found: it is a posture at peace, and no battle happens at peace. A site founded where another power interdicts us is blockaded by the interdiction rules that already exist.
 
 ### 3.5 Battles: beaten or intercepted
 
-Colony ships can be lost in battle, which today's colony fleets never are (the plan's S-a recommendation).
+Colony ships can be lost in battle, which today's colony fleets never are (the plan's S-a recommendation, which the owner took: C-4).
 
 - **Escorted.** A fleet that carries colony ships and fights loses the same share of its colony ships as of its strength in the battle: ships × (1 − its strength at the end ÷ what it brought), times `sr_cf_battle_loss_mult` (1), rounded to the nearest ship, and every ship when the fleet is destroyed. Damage counts as well as destruction, since a colony ship has no armor. So an escort that breaks at half its strength under Engage loses one ship in two, and one that breaks at three quarters under Hit and Run loses one in four. A broken escort retreats with what it has left. A fleet whose military strength falls below the minimum keeps its surviving colony ships as a fleet of their own: its roles are cleared and their crews booked dead, as today.
 - **Alone: caught or not.** A fleet of colony ships alone never fights. After each tick's battles, at every location where powers at war meet, it is **caught** when an enemy unit there engages and is at least as fast, or the colony fleet is tied to the location (a colony of its owner's there; Earth always), which is the battle's own pairing rule (`sr_bt_paired`) with the colony fleet as an Avoid unit at its drive's pace. A caught fleet loses every colony ship (`sr_cf_caught_at = { LOC CODE }`). One that isn't caught, because its drive is faster, survives and waits. A fleet that flies a better drive than the enemy's can therefore slip past; a slower one needs an escort.
-- **Destroyed, not captured.** The ships are lost. No one gains them, and no people are booked dead: a colony ship carries an outpost's crew, and a colony's people come later, by emigration.
+- **Destroyed, not captured.** The ships are lost. No one gains them, and no people are booked dead. A colony starts with no people, so a colony ship is best read as an automated system that sets up the colony's infrastructure (the owner, C-4); a colony's people come later, by emigration.
 - **Told.** The battle report (`.101`) gains a line for colony ships lost; a fleet of colony ships alone caught gets a notice of its own (the `.92` pattern: the site, the location, the enemy).
 
 ### 3.6 A fleet of colony ships alone
@@ -149,13 +175,13 @@ Every way a real-fleet colony ship could strand the AI's colonization, and the g
 | Risk | Guard |
 |---|---|
 | No Space Command (most AI powers have none) | A fleet of colony ships alone needs none (§ 3.3) |
-| Out of propellant or supply for the leg (e.g. the Asteroid Belt's 12.6 km/s against a chemical fleet's 12) | The dispatched fleet's first leg is paid by its price, as today; colony ships draw no supply |
+| A site out of a lone colony ship's reach (on chemical rockets, the Asteroid Belt's 12.6 km/s against 12; § 3.3) | The pick passes over it and takes the best site in reach. With none in reach, the bar stays staged, as it does while windows are closed. This can't strand the programme: the Moon needs no leg, Mars, Venus and Mercury are within 12 km/s in nearly every month, and Fusion Power (era 11) brings every leg within reach. Only the Belt's five sites and the Kuiper Belt's five wait for it. Colony ships draw no supply |
 | Personnel short | Colony ships need no crews |
 | All nine fleet slots taken | The bar waits, as it does today with six fleets in flight. The AI's review then transfers its smallest idle fleet at Earth into another fleet there (`sr_fl_ai_free_slot`, `sr_fl_transfer_into`), so a slot frees within a month. A lunar site takes no slot |
 | Its own fleet orders pick a colony fleet (defend, attack, garrisons, bring home) | Every AI picker reads `sr_fl_<n>_ai_military` (strength at least the minimum and no colony ships aboard) |
-| The site taken first, or every site at the location taken | Another free site there, else the next reachable site of its stage, else home to wait (§ 3.4) |
+| The site taken first, or every site at the location taken | Another free site there if one is; else the fleet stays there with no orders (§ 3.4), and the next row applies |
 | A war: caught where it lands, or an enemy at Earth | The automatic pick skips a site whose location holds an enemy fleet or has one on its way (`sr_loc_ai_enemy_fleets_<loc>`, `sr_loc_hostile_inbound_strength_<loc>`), and no ship goes up while an enemy fleet is at Earth (§ 3.1). For a player's target the same holds, with a reason line |
-| A colony fleet with no orders (a player's, inherited by an AI) | The AI's review gives it Automatic's orders: `_colony_site` the best site of its stage the pick would take from where it is |
+| A colony fleet with no orders (one that found nothing to found, or a player's inherited by an AI) | The AI's review, each month (`sr_fl_ai_cf_orders_at`): Found a site there it may found; else send the fleet to the best site of its stage that the pick would take and its propellant reaches from where it is (`_colony_site` set again); else bring it home to Earth, where it refuels and the next review tries again. A fleet left waiting holds back that fleet's ships alone, never the programme: the bar goes on building new ones |
 
 The skip at war is an automatic rule, the same for a player on Automatic; a player who wants to colonize through a contested location switches to By hand and escorts.
 
@@ -185,7 +211,7 @@ Under Full the section lists colony ships in fleets in place of the six slots, a
 - A row a fleet slot carrying colony ships (generated, `te_sr_cf_fleet_rows`): the fleet's number, its site (a programme-dispatched fleet) or its location, the ships and their stage, the weeks to landing or "awaiting orders", the transit track (`sr_disp_fl_<n>_transit_frac`), and the go-to arrow that opens the Fleets window on it (`fl_open`). "With escort" when the fleet has strength.
 - **Dispatch** is two buttons in vanilla's selected-tab look, as Space Command's modes. Each button's hover says what it does, in the owner's plain style of 2026-12-04, for example: "With Automatic dispatch, the Space Program sends each new colony ship to our target or to its own pick. The colony ship founds the colony when it lands." and "With By Hand dispatch, each new colony ship waits at Earth for our orders. We send it, escort it and found the colony ourselves."
 - The legacy rows (today's `sr_disp_cf_slot_<n>_*`) show under "Launched before the update" only while an abstract fleet is in flight (§ 7).
-- The reason line when a ship can't go up names the hold: no fleet slot free, an enemy fleet at Earth, Earth blockaded.
+- The reason line when a ship can't go up names the hold: no fleet slot free, an enemy fleet at Earth, Earth blockaded, or the target out of reach ("The trip to the Asteroid Belt needs 12.6 km/s this month. A colony ship carries 12 km/s."). For a target out of reach, the hover adds that By hand, with tenders in an escort, can make the trip.
 
 ### 6.2 The fleet card and the Fleets window's page
 
@@ -232,7 +258,7 @@ A `te_ui_popup`, instanced in `te_popups` after the Fleets window, as the four p
 
 - **Transfer**: the Colony Ships row (§ 3.2).
 - **Solar System's inbound cell** and the system map's dart read the inbound record, now rebuilt from fleet slots with `_colony_site` as well as the legacy slots, in months rounded up from ticks.
-- **Notices**: `.92` (a programme fleet diverted, gone on, come home or caught) and `.101`'s colony ships line.
+- **Notices**: `.92` (a programme fleet founded another site there, found nothing to found and waits for orders, or was caught) and `.101`'s colony ships line.
 - **Concepts**: `concept_sr_colony_fleet` rewritten for Full; a new `concept_sr_colony_ship`.
 
 ## 7. A game in progress
@@ -244,8 +270,8 @@ A `te_ui_popup`, instanced in `te_popups` after the Fleets window, as the four p
 
 ## 8. Cost to the script budget
 
-- **Scripted effects.** The mod has 6,095 of a measured budget of 68,117 (`scripted_effect_budget.py`, 2026-12-04). This design adds about 15: hand-written `sr_cf_store_fleet`, `sr_fl_found_pick_at`, `sr_fl_cf_land_at`, `sr_fl_cf_go_on_at`, `sr_fl_cf_new_at`, `sr_fl_cf_battle_loss_at`, `sr_cf_caught_at`, `sr_cf_found_refund`, `sr_fl_ai_free_slot` and the Transfer row's step; generated `sr_cf_found_from_fleet_by_index` (one chain over the sites) and `sr_cf_found_any_at_<loc>` (one a location with sites, eight). Each per-slot action is one effect called with `N`, through the dispatchers that exist (`SLOT_ACTIONS`).
-- **Triggers and values.** About ten a slot (`colony_value`, `colony_stage_value`, `colony_alone`, `carries_colony`, `can_found`, `ai_military`, the display values), ninety in all.
+- **Scripted effects.** The mod has 6,095 of a measured budget of 68,117 (`scripted_effect_budget.py`, 2026-12-04). This design adds about 15: hand-written `sr_cf_store_fleet`, `sr_fl_found_pick_at`, `sr_fl_cf_land_at`, `sr_fl_ai_cf_orders_at`, `sr_fl_cf_new_at`, `sr_fl_cf_battle_loss_at`, `sr_cf_caught_at`, `sr_cf_found_refund`, `sr_fl_ai_free_slot` and the Transfer row's step; generated `sr_cf_found_from_fleet_by_index` (one chain over the sites) and `sr_cf_found_any_at_<loc>` (one a location with sites, eight). Each per-slot action is one effect called with `N`, through the dispatchers that exist (`SLOT_ACTIONS`).
+- **Triggers and values.** About ten a slot (`colony_value`, `colony_stage_value`, `colony_alone`, `carries_colony`, `can_found`, `ai_military`, the display values), ninety in all, and the delta-v condition's `sr_cf_reach_<loc>`, one a location beyond the Moon (eight).
 - **GUI.** The Found popup is the Marines popup's size: nine bodies of a row a site. The card gains one cell. The Colony Fleets rows go from six to nine.
 - **Per month and per tick.** Building a ship replaces filling an abstract slot: the pick and its tests are unchanged. The caught pass runs only where powers at war meet (behind `sr_bt_here`) and reads only that location's slots. The legacy arrival step runs over at most six slots a country until they land. Battles gain one multiplication a fleet carrying colony ships. None of this is new per-country work every month.
 
@@ -262,7 +288,7 @@ That track gives rapid response hulls room for marines (1 battalion per 10 stren
 
 - `test_space_fleets.py`: the three slot variables in `SLOT_VARS`; `sr_fl_month_at` spares a slot with colony ships; `may_depart`'s strength and Space Command terms for a fleet of colony ships alone; `sr_fl_note_at` skips it; `all_rapid` reads the colony ships; every AI picker reads `ai_military`; Transfer's colony row and its stage refusal, and `TransferRunTest` with colony ships in fixed point.
 - `test_space_fleet_battle.py`, in fixed point: an escort's colony ships lost by its strength's share, rounded, and all when destroyed; a fleet of colony ships alone caught by an engaging enemy at least as fast, caught at Earth whatever the pace, and not caught by a slower one.
-- A new `test_colony_ships.py`: under Full the launch fills a fleet slot, never an abstract one, at today's price and landing tick; under Simple the abstract path is untouched (the generated dispatch's body, `gen_solar_sites.effect_body`); By hand's price is the stage goal; Found's gates match `sr_cf_targetable_<key>` and the stage; the refund; Automatic's landing founds its site, then another at the location, then goes on or comes home; the AI drops `sr_cf_by_hand`; the legacy slots still land under Full.
+- A new `test_colony_ships.py`: under Full the launch fills a fleet slot, never an abstract one, at today's price and landing tick; under Simple the abstract path is untouched (the generated dispatch's body, `gen_solar_sites.effect_body`); By hand's price is the stage goal; Found's gates match `sr_cf_targetable_<key>` and the stage; the refund; Automatic's landing founds its site, then another at the location, and with nothing to found stays with `_colony_site` cleared; the delta-v condition: a world is eligible only where `sr_leg_dv_<drive>_earth_<loc>` is at most `sr_fl_capacity_<drive>`, no Belt or Kuiper Belt world is ever eligible on chemical rockets, and every fusion leg is within reach (read from the generated legs table); the AI's review sends a waiting colony fleet on or home; the AI drops `sr_cf_by_hand`; the legacy slots still land under Full.
 - `test_space_fleet_window.py`: the window's pickers are five (`sr_found_<n>` added), the page's blocks include Found. `test_space_race_layout.py` and `test_space_race_labels.py`: the new rows' widths.
 - **Self-checks** (`docs/testing/solar-colonies-playtest.md`): `colony_ship_found` (OK on the first programme fleet that founds on landing; BROKEN if one sits at its location with a site it may found and no enemy there for two months) and `colony_ship_caught` (OK the first time a fleet of colony ships alone is caught, logging both paces).
 - **Play-test list**: a colony fleet shows on the Fleets tab and the map from the month it leaves, and lands on the date the old one would have; Found founds and the popup stays open; By hand stacks ships at Earth; an escort's ships lost in a battle; an AI programme without a Space Command keeps colonizing under Full (an observer run, counting AI colonies founded per decade against a run from before the change).
@@ -272,7 +298,8 @@ That track gives rapid response hulls room for marines (1 battalion per 10 stren
 `docs/player_guide/16-space.md`:
 
 - **Colonizing the solar system**: the opening paragraph's Full Colonies sentence (colony ships in fleets).
-- **Colony fleets in flight**: a Full Colonies part: colony ships as a ship type, Automatic and By hand, Found, escorts, the battle rule, the slots shared with warfleets. The Simple Colonies text stays as it is.
+- **Launch windows**: under Full Colonies, Automatic sends a colony ship only where a lone ship's propellant covers the leg, so on chemical rockets the Asteroid Belt and the Kuiper Belt wait for Fusion Power, and off-window launches to the outer planets stay within a few months of the window (§ 3.3).
+- **Colony fleets in flight**: a Full Colonies part: colony ships as a ship type, Automatic and By hand, Found, a fleet that finds nothing to found waiting for orders, escorts, the battle rule, the slots shared with warfleets. The sentence "So a chemical program settles Mars, the asteroids and Jupiter" gets a Full Colonies exception. The Simple Colonies text stays as it is.
 - **Moving fleets**: Found beside Land, and that a fleet of colony ships alone needs no Space Command.
 - **Battles in space**: a paragraph on colony ships lost and caught.
 - **How the AI races**: one sentence (the AI dispatches automatically and never escorts).
@@ -282,22 +309,19 @@ That track gives rapid response hulls room for marines (1 battalion per 10 stren
 
 Four PRs, each a merge on its own. Build after the space-rules track merges (§ 9).
 
-1. **Colony ships in the fleet record, Automatic only.** The three slot variables; the exemptions of § 3.6; under Full `sr_cf_store_new` fills a fleet slot; the programme fleet's landing, found, go on and come home; the inbound record from fleet slots; the legacy slots keep landing; the AI's exclusions and free slot; the card's Colony Ships cell and Colony Fleets' rows. After this PR the owner's idea holds for the default path: colony fleets are real fleets that travel and found on landing.
-2. **Battles.** The escort's share, the caught pass, Found barred under an enemy fleet, the pick's skip at war, the notices. Fixed-point tests.
-3. **By hand and Found.** The Dispatch control, By hand's build and stacking at Earth, Transfer's row, the Found popup and its handlers, the refund, the Fleets window's page.
-4. **Text and guide.** The concepts, the guide's sections (§ 11), the play-test list and the self-checks' rows; `space_race.md` § Colony fleets.
+1. **Colony ships in the fleet record, Automatic only.** The three slot variables; the exemptions of § 3.6; under Full `sr_cf_store_new` fills a fleet slot; the delta-v condition (`sr_cf_reach_<loc>`); the programme fleet's landing, found, or stay with no orders, and the AI's orders for such a fleet; the inbound record from fleet slots; the legacy slots keep landing; the AI's exclusions and free slot; the card's Colony Ships cell and Colony Fleets' rows. After this PR the owner's idea holds for the default path: colony fleets are real fleets that travel and found on landing## 13. Decisions (owner, 2026-12-04)
 
-## 13. Decisions for the owner
+The owner answered all ten on PR #2339. Each answer is quoted; the last column says what the spec does with it.
 
-| Id | Question | Recommendation |
-|---|---|---|
-| C-1 | Build this now, or after the space race's open work (the plan's S-a)? | After the change that gives Rapid Response ships marines and uses supply in transit (another track of this wave) merges; then PRs 1 to 4 |
-| C-2 | Colony ship as a counted cargo shown as a ship type, or a sixth role? | Counted cargo, as marines are (§ 2) |
-| C-3 | Simple Colonies and Races Only keep today's path? | Yes |
-| C-4 | Can colony ships be lost in battle, and how? | Yes: an escort's ships by its strength's share; ships alone, all, when caught by an enemy at least as fast; destroyed, not captured; no people booked dead |
-| C-5 | The AI's path | Dispatch only: Automatic, never By hand, never escorted, with the guards of § 5 |
-| C-6 | One fleet carrying marines and colony ships, to seize and settle in one trip? | Yes, at its drive's pace while colony ships are aboard |
-| C-7 | Automatic's launch: today's window, premium and dates, or the fleets' delta-v rule? | Today's: the AI's reach and every launch technology stay as they are; By hand uses the fleets' rule |
-| C-8 | A fleet of colony ships alone: no Space Command, crews, supply or upkeep? | Yes (§ 3.6) |
-| C-9 | A programme fleet that finds nothing to found: lost as today, or go on and come home? | Go on to the next reachable site of its stage, else come home and wait |
-| C-10 | Fleet slots: colony fleets share the nine, or more slots? | Share the nine; the bar waits when none is free; the AI frees one by merging idle fleets at Earth |
+| Id | Question | The owner's answer | In the spec |
+|---|---|---|---|
+| C-1 | Build this now, or after the space race's open work (the plan's S-a)? | "After is fine" | After the change that gives Rapid Response ships marines and uses supply in transit (another track of this wave) merges; then PRs 1 to 4 (§ 12) |
+| C-2 | Colony ship as a counted cargo shown as a ship type, or a sixth role? | "I think this is fine? It is still displayed as though it were a ship type and a fleet of only one or more colony ships is still allowed? If so, that's fine. If not, I think I need more info." | Both hold, stated at the head of § 2: a colony ship is displayed as a ship type, and a fleet of colony ships alone is allowed. Counted cargo |
+| C-3 | Simple Colonies and Races Only keep today's path? | "yes" | § 4 |
+| C-4 | Can colony ships be lost in battle, and how? | "as recommended (the colony starts with no people, so I think it is fair to think of it as an automated system that sets up the colony's infrastructure - no booked death makes sense in this case)" | An escort's ships by its strength's share; ships alone, all, when caught by an enemy at least as fast; destroyed, not captured; no people booked dead (§ 3.5) |
+| C-5 | The AI's path | "as recommended" | Dispatch only: Automatic, never By hand, never escorted, with the guards of § 5 |
+| C-6 | One fleet carrying marines and colony ships, to seize and settle in one trip? | "as recommended" | Yes, at its drive's pace while colony ships are aboard (§ 3.7) |
+| C-7 | Automatic's launch: today's window, premium and dates, or the fleets' delta-v rule? | "I'd lean towards today's rule, as long as the trip is possible with the fleets' delta-v - it shouldn't allow something that would be impossible By Hand" | Today's rule, plus the condition that a lone colony ship's propellant covers the leg (§ 3.1). It binds only on chemical rockets: the Belt and the Kuiper Belt wait for Fusion Power, and off-window launches to the outer planets stay near the window (§ 3.3). It can't strand the AI (§ 5) |
+| C-8 | A fleet of colony ships alone: no Space Command, crews, supply or upkeep? | "yes" | § 3.6 |
+| C-9 | A programme fleet that finds nothing to found: lost as today, or go on and come home? | "it should just be a fleet at that location - you can order it home, use a command like the land marines button to select a new site, etc. ideally" | It stays at the location as an ordinary fleet, with the Found popup and the usual orders (§ 3.4); the AI's review sends it on or home (§ 5) |
+| C-10 | Fleet slots: colony fleets share the nine, or more slots? | "share the 9" | Share the nine; the bar waits when none is free; the AI frees one by merging idle fleets at Earth (§ 5) |
