@@ -1194,7 +1194,7 @@ law_no_ip_protection = {
 		country_weekly_innovation_mult = 0.05
 		country_covert_defense_economic_add = -10
 		# Private Actors (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"), a first guess, as the
-		# laboratory's ceiling under the same three laws (te_pa_ceiling_lab_ip): a cartel's ceiling (te_pa_cartel_ip_term,
+		# laboratory's ceiling under the same three laws (te_pa_ceiling_lab_ip): a cartel's ceiling (te_pa_ct_cartel_ip_value,
 		# te_pa_trust_values.txt)
 		country_cartel_ceiling_add = -20
 	}
@@ -1226,7 +1226,7 @@ law_creative_commons = {
 		interest_group_ig_intelligentsia_pol_str_mult = 0.1
 		country_bureaucracy_mult = 0.05
 		# Private Actors (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"), a first guess: a
-		# cartel's ceiling (te_pa_cartel_ip_term)
+		# cartel's ceiling (te_pa_ct_cartel_ip_value)
 		country_cartel_ceiling_add = -20
 	}
 	ai_enact_weight_modifier = {
@@ -1337,7 +1337,7 @@ law_open_source_innovation = {
 		building_company_worker_dividends_add = 0.05
 		interest_group_ig_intelligentsia_pop_attraction_mult = 0.1
 		# Private Actors (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"), a first guess: a
-		# cartel's ceiling (te_pa_cartel_ip_term)
+		# cartel's ceiling (te_pa_ct_cartel_ip_value)
 		country_cartel_ceiling_add = -20
 	}
 	ai_enact_weight_modifier = {

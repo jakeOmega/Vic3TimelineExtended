@@ -241,6 +241,8 @@ class PrivilegesTests(unittest.TestCase):
         missing = []
         for path in _script_files():
             text = _read(path)
+            if "un_member_modifier" not in text:
+                continue  # nothing to find, and _block rescans the file per block (75 to 110 s in CI over them all)
             for m in _TOP.finditer(text):
                 body = _block(text, m.group(1))
                 if re.search(r"add_modifier\s*=\s*\{\s*name\s*=\s*un_member_modifier\b", body) \

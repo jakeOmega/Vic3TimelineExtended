@@ -1,8 +1,9 @@
-"""conftest.py's two hooks for the suite's memory (2026-12-04): a test class's attributes, and a test file's module
-globals, go back to what they were once its last test is done (and the file's lru_caches are cleared), and a passed
-subtest is counted, not kept. Each case runs pytest on a small file of its
-own in a temporary directory, with this repo's conftest.py loaded as a plugin (`-p conftest`), on its own and under
-pytest-xdist, where the hooks run in the workers and in the controller."""
+"""conftest.py's hooks for the suite's memory and time (2026-12-04): a test class's attributes, and a test file's module
+globals, go back to what they were once its last test is done (and the file's lru_caches are cleared); a passed
+unittest subtest is counted, never reported, and the summary still counts it; and --file-durations lists the slowest
+files. Each case runs pytest on a small file of its own in a temporary directory, with this repo's conftest.py loaded
+as a plugin (`-p conftest`), on its own and under pytest-xdist, where the hooks run in the workers and in the
+controller."""
 import os
 import subprocess
 import sys
@@ -111,12 +112,24 @@ class Sub(unittest.TestCase):
                 self.assertNotEqual(i, 1)
 '''
 
-# What the terminal reporter kept: the kinds of object in each category, written at the end of the run.
+# What the terminal reporter kept: the kinds of object in each category, written at the end of the run; and how many
+# subtest reports reached the controller's hooks, by outcome.
 KEPT = '''
+import collections
+
+REPORTED = collections.Counter()
+
+
+def pytest_runtest_logreport(report):
+    if type(report).__name__ == "SubtestReport":
+        REPORTED[report.outcome] += 1
+
+
 def pytest_terminal_summary(terminalreporter):
     for key in ("subtests passed", "failed"):
         kinds = sorted({type(r).__name__ for r in terminalreporter.stats.get(key, [])})
         terminalreporter.write_line(f"KEPT {key}: {kinds}")
+    terminalreporter.write_line(f"REPORTED subtests: {dict(sorted(REPORTED.items()))}")
 '''
 
 
@@ -156,6 +169,8 @@ class SubtestsTest(unittest.TestCase):
         self.assertRegex(out, r"SUBFAILED\(i='?1'?\) test_subtests.py::Sub::test_one_fails - AssertionError: 1 == 1")
         self.assertIn("KEPT subtests passed: ['_PassedSubtest']", out)
         self.assertIn("KEPT failed: ['SubtestReport']", out)
+        # a passed subtest is never reported at all (it cost a 291,000-subtest file half its time); a failed one is
+        self.assertIn("REPORTED subtests: {'failed': 1}", out)
 
     def test_a_passed_subtest_is_counted_not_kept(self):
         code, out = run_pytest({"test_subtests.py": SUBTESTS, "kept_probe.py": KEPT})
@@ -166,6 +181,58 @@ class SubtestsTest(unittest.TestCase):
         code, out = run_pytest({"test_subtests.py": SUBTESTS, "kept_probe.py": KEPT}, "-n", "2", "--dist", "loadfile")
         self.assertEqual(code, 1, out)
         self.check(out)
+
+
+SLOW = '''
+import time
+import unittest
+
+
+class Slow(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        time.sleep(0.3)
+
+    def test_one(self):
+        time.sleep(0.2)
+
+    def test_two(self):
+        pass
+'''
+
+FAST = '''
+import unittest
+
+
+class Fast(unittest.TestCase):
+    def test_one(self):
+        pass
+'''
+
+
+class FileDurationsTest(unittest.TestCase):
+    """--file-durations N (CI's preflight passes 40): the slowest files, setup, call and teardown summed per file."""
+
+    def check(self, *args):
+        code, out = run_pytest({"test_slow.py": SLOW, "test_fast.py": FAST, "kept_probe.py": KEPT},
+                               "--file-durations=1", *args)
+        self.assertEqual(code, 0, out)
+        self.assertIn("slowest 1 files (of 2, ", out)
+        line = next(ln for ln in out.splitlines() if ln.endswith("(2 tests)"))
+        self.assertIn("test_slow.py", line)
+        self.assertGreaterEqual(float(line.split("s", 1)[0]), 0.5, line)
+        self.assertNotIn("test_fast.py (1 tests)", out)
+
+    def test_the_slowest_files(self):
+        self.check()
+
+    def test_under_xdist_too(self):
+        self.check("-n", "2", "--dist", "loadfile")
+
+    def test_off_by_default(self):
+        code, out = run_pytest({"test_fast.py": FAST, "kept_probe.py": KEPT})
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("slowest", out)
 
 
 if __name__ == "__main__":

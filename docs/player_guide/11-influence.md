@@ -338,7 +338,8 @@ Detection Risk, and counterintelligence capacity:
 | 4 | Black Budget | −13 points | +15 intelligence capacity |
 | 5 | Deep State | −19 points | +20 intelligence capacity |
 
-From level 3, idle networks also decay half as fast.
+From level 3, idle networks also decay half as fast. From level 4, Tradecraft
+no longer drifts down while nothing runs.
 
 ### The covert operations
 
@@ -501,7 +502,8 @@ four operations, and gains slow above 50. An exposed operation costs 3
 (routine espionage or wartime sabotage), 6 (interference) or 9 (an attempt on a
 government). With no such operation running, Tradecraft drifts down by a
 quarter point a month; Counterintelligence Support adds nothing and doesn't stop
-the drift. Standing an operation down costs nothing.
+the drift. Funding at level 4 or 5 (Black Budget or Deep State) does stop it.
+Standing an operation down costs nothing.
 
 | Tier | Tradecraft | Unlocks |
 |---|---|---|

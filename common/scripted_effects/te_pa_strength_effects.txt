@@ -33,6 +33,7 @@
 #   te_pa_c<N>_ceil, _price, _upk, _st, the same four; its _st also reads 3, no legal
 #   basis this quarter (second pass § 6.5: no upkeep, no points, the unpaid rate's decay); and _sf, 1 where its
 #   privilege or frontier trade covers its upkeep (te_pa_cn_strength_step).
+#   te_pa_ct_<h>_<t>  each term of its ceiling (U3, § Ceiling terms below); a concession's te_pa_c<N>_ct_<t>
 # The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret regulator's as 0 (a cartel is always known, pa7).
 
 # ---------------------------------------------------------------------------
@@ -57,6 +58,8 @@ te_pa_strength_step = {
 	# The trend (te_pa_strength_trend, after the quarter's buying) measures from here.
 	set_variable = { name = te_pa_$H$_q0 value = te_pa_v_$H$ }
 	set_variable = { name = te_pa_$H$_ceil value = te_pa_$H$_ceiling_value }
+	# U3: the ceiling's terms, read in the same state, so they add up to it (§ Ceiling terms below).
+	te_pa_ct_terms_$H$ = { DO = write }
 	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
 	set_variable = { name = te_pa_$H$_upk value = te_pa_$H$_upkeep_value }
 	set_variable = { name = te_pa_$H$_st value = 0 }
@@ -326,6 +329,161 @@ te_pa_strength_drop_figures = {
 	te_pa_drop = { VAR = te_pa_$H$_st }
 	te_pa_drop = { VAR = te_pa_$H$_q0 }
 	te_pa_drop = { VAR = te_pa_$H$_dy }
+	# U3: its ceiling's terms.
+	te_pa_ct_terms_$H$ = { DO = drop }
+}
+
+# ---------------------------------------------------------------------------
+# Ceiling terms (the play-test notes' U3; the arithmetic is te_pa_strength_values.txt § Ceiling terms)
+# ---------------------------------------------------------------------------
+#
+# Each holding's list of its ceiling's terms, te_pa_ct_terms_<h> = { DO = write | copy | zero | drop }: one line a term,
+# which does DO to it.
+#   write  the strength step, the actor's scope: te_pa_ct_<h>_<t> from te_pa_ct_<h>_<t>_value, beside te_pa_<h>_ceil
+#   copy   te_pa_row_sync, the row's scope (scope:te_pa_sync_firm the actor): te_pa_r_ct_<h>_<t> from te_pa_ct_<h>_<t>
+#   zero   the same while the holding is secret (te_pa_st_hidden): te_pa_r_ct_<h>_<t> 0, as its ceiling reads
+#   drop   the holding has ended: te_pa_ct_<h>_<t> goes
+# A new term is its value (te_pa_ct_<h>_<t>_value, added to te_pa_ct_<h>_raw in the holding's values file), one line
+# here, and its line in the ceiling's hover (the loc key te_pa_ct_<h>_<t>, spliced into te_pa_aw_ceil_<h>_tt or, for an
+# organization's, te_pa_ct_<h>_list); an organization's also its name in ORG_CEILING_TERMS
+# (scripts/generators/private_actors_config.py: a movement actor's record fields are classed).
+# test_private_actors_ceiling_terms.py fails while any of them is missing.
+# The order here is the hover's.
+
+te_pa_ct_do_write = {
+	set_variable = { name = te_pa_ct_$H$_$T$ value = te_pa_ct_$H$_$T$_value }
+}
+te_pa_ct_do_copy = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_$H$_$T$ TO = te_pa_r_ct_$H$_$T$ }
+}
+te_pa_ct_do_zero = {
+	set_variable = { name = te_pa_r_ct_$H$_$T$ value = 0 }
+}
+te_pa_ct_do_drop = {
+	te_pa_drop = { VAR = te_pa_ct_$H$_$T$ }
+}
+
+# Container scope, a row, scope:te_pa_sync_firm its actor (te_pa_row_sync, te_pa_org_row_copy). Holding H's terms as
+# the state knows them: 0 while the holding is secret, as its ceiling reads (§ 4.6).
+te_pa_ct_row = {
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_st_hidden = { H = $H$ } } }
+		te_pa_ct_terms_$H$ = { DO = zero }
+	}
+	else = {
+		te_pa_ct_terms_$H$ = { DO = copy }
+	}
+}
+
+te_pa_ct_terms_cartel = {
+	te_pa_ct_do_$DO$ = { H = cartel T = power }
+	te_pa_ct_do_$DO$ = { H = cartel T = ru }
+	te_pa_ct_do_$DO$ = { H = cartel T = ip }
+	te_pa_ct_do_$DO$ = { H = cartel T = held }
+	te_pa_ct_do_$DO$ = { H = cartel T = rivals }
+}
+te_pa_ct_terms_reg = {
+	te_pa_ct_do_$DO$ = { H = reg T = base }
+	te_pa_ct_do_$DO$ = { H = reg T = posture }
+	te_pa_ct_do_$DO$ = { H = reg T = admin }
+	te_pa_ct_do_$DO$ = { H = reg T = conn }
+	te_pa_ct_do_$DO$ = { H = reg T = held }
+}
+te_pa_ct_terms_press = {
+	te_pa_ct_do_$DO$ = { H = press T = base }
+	te_pa_ct_do_$DO$ = { H = press T = posture }
+	te_pa_ct_do_$DO$ = { H = press T = protected }
+	te_pa_ct_do_$DO$ = { H = press T = assembly }
+	te_pa_ct_do_$DO$ = { H = press T = censorship }
+	te_pa_ct_do_$DO$ = { H = press T = stake }
+	te_pa_ct_do_$DO$ = { H = press T = held }
+	te_pa_ct_do_$DO$ = { H = press T = rivals }
+}
+te_pa_ct_terms_found = {
+	te_pa_ct_do_$DO$ = { H = found T = base }
+	te_pa_ct_do_$DO$ = { H = found T = posture }
+	te_pa_ct_do_$DO$ = { H = found T = patern }
+	te_pa_ct_do_$DO$ = { H = found T = literacy }
+	te_pa_ct_do_$DO$ = { H = found T = held }
+}
+te_pa_ct_terms_town = {
+	te_pa_ct_do_$DO$ = { H = town T = base }
+	te_pa_ct_do_$DO$ = { H = town T = posture }
+	te_pa_ct_do_$DO$ = { H = town T = employ }
+	te_pa_ct_do_$DO$ = { H = town T = law }
+	te_pa_ct_do_$DO$ = { H = town T = held }
+	te_pa_ct_do_$DO$ = { H = town T = rivals }
+}
+te_pa_ct_terms_lab = {
+	te_pa_ct_do_$DO$ = { H = lab T = base }
+	te_pa_ct_do_$DO$ = { H = lab T = posture }
+	te_pa_ct_do_$DO$ = { H = lab T = mos }
+	te_pa_ct_do_$DO$ = { H = lab T = strict }
+	te_pa_ct_do_$DO$ = { H = lab T = noedge }
+	te_pa_ct_do_$DO$ = { H = lab T = held }
+	te_pa_ct_do_$DO$ = { H = lab T = rivals }
+}
+# An organization's three (political movement scope; te_pa_org_values.txt).
+te_pa_ct_terms_org = {
+	te_pa_ct_do_$DO$ = { H = org T = base }
+	te_pa_ct_do_$DO$ = { H = org T = posture }
+	te_pa_ct_do_$DO$ = { H = org T = protected }
+	te_pa_ct_do_$DO$ = { H = org T = assembly }
+	te_pa_ct_do_$DO$ = { H = org T = censorship }
+	te_pa_ct_do_$DO$ = { H = org T = outlawed }
+	te_pa_ct_do_$DO$ = { H = org T = assoc_free }
+	te_pa_ct_do_$DO$ = { H = org T = assoc_corp }
+	te_pa_ct_do_$DO$ = { H = org T = assoc_strike }
+	te_pa_ct_do_$DO$ = { H = org T = assoc_banned }
+	te_pa_ct_do_$DO$ = { H = org T = recog }
+	te_pa_ct_do_$DO$ = { H = org T = stage }
+	te_pa_ct_do_$DO$ = { H = org T = held }
+	te_pa_ct_do_$DO$ = { H = org T = rivals }
+}
+te_pa_ct_terms_cell = {
+	te_pa_ct_do_$DO$ = { H = cell T = base }
+	te_pa_ct_do_$DO$ = { H = cell T = posture }
+	te_pa_ct_do_$DO$ = { H = cell T = mil }
+	te_pa_ct_do_$DO$ = { H = cell T = police }
+	te_pa_ct_do_$DO$ = { H = cell T = home }
+	te_pa_ct_do_$DO$ = { H = cell T = stage }
+	te_pa_ct_do_$DO$ = { H = cell T = held }
+	te_pa_ct_do_$DO$ = { H = cell T = rivals }
+}
+te_pa_ct_terms_arm = {
+	te_pa_ct_do_$DO$ = { H = arm T = base }
+	te_pa_ct_do_$DO$ = { H = arm T = posture }
+	te_pa_ct_do_$DO$ = { H = arm T = mil }
+	te_pa_ct_do_$DO$ = { H = arm T = police }
+	te_pa_ct_do_$DO$ = { H = arm T = stage }
+	te_pa_ct_do_$DO$ = { H = arm T = held }
+}
+
+# A concession's, on its slot N (te_pa_cn_strength_step: state scope, the slot loaded) and its Abroad row
+# (te_pa_ab_row_fill: the row's scope, scope:te_pa_ab_row_state the state), te_pa_ct_cn_terms = { DO N }:
+#   write  te_pa_c<N>_ct_<t> from te_pa_ct_cn_<t>_value (te_pa_abroad_values.txt)
+#   copy   te_pa_ab_ct_<t> from it, 0 while the slot has none, and 0 on a row kept quietly (te_pa_ab_quiet, written
+#          before it: P24 hides its basis's term, so none of them shows)
+#   drop   the slot's copy goes (te_pa_cn_slot_drop)
+te_pa_ct_cndo_write = {
+	set_variable = { name = te_pa_c$N$_ct_$T$ value = te_pa_ct_cn_$T$_value }
+}
+te_pa_ct_cndo_copy = {
+	set_variable = { name = te_pa_ab_ct_$T$ value = 0 }
+	if = {
+		limit = { NOT = { var:te_pa_ab_quiet ?= 1 } }
+		te_pa_ab_copy = { N = $N$ FROM = ct_$T$ TO = te_pa_ab_ct_$T$ }
+	}
+}
+te_pa_ct_cndo_drop = {
+	te_pa_drop = { VAR = te_pa_c$N$_ct_$T$ }
+}
+te_pa_ct_cn_terms = {
+	te_pa_ct_cndo_$DO$ = { N = $N$ T = base }
+	te_pa_ct_cndo_$DO$ = { N = $N$ T = posture }
+	te_pa_ct_cndo_$DO$ = { N = $N$ T = legal }
+	te_pa_ct_cndo_$DO$ = { N = $N$ T = interest }
+	te_pa_ct_cndo_$DO$ = { N = $N$ T = held }
 }
 
 # ---------------------------------------------------------------------------
@@ -389,6 +547,8 @@ te_pa_strength_rollover = {
 # retrenchment passes it over (te_pa_cn_weak_try, te_pa_cn_tally's te_pa_cn_paid_n).
 te_pa_cn_strength_step = {
 	set_variable = { name = te_pa_c$N$_ceil value = te_pa_cn_ceiling_value }
+	# U3: the ceiling's terms on the slot (§ Ceiling terms).
+	te_pa_ct_cn_terms = { DO = write N = $N$ }
 	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
 	set_variable = { name = te_pa_c$N$_st value = 0 }
 	set_variable = { name = te_pa_c$N$_sf value = 0 }

@@ -19,9 +19,10 @@ Pinned:
 - the reads: the firms' state term reads country_firm_secret_exposure_add and the courts, and no law or institution
   level; an organization's reads country_org_exposure_add alone; the captured regulator's roll alone reads
   country_captured_regulator_exposure_add, held to 0 to te_pa_expose_max; the cartel's ceiling reads
-  country_cartel_ceiling_add after Regulated Utilities' cap, held to 0 to 100; evaluated from the script against a
-  Python model written from the old ladders, law by law and level by level;
-- what the player reads: the cartel's ceiling hover names the term, the Help page names the ministry, the privacy laws
+  country_cartel_ceiling_add as a term of its breakdown (te_pa_ct_cartel_ip_value, U3's scheme) outside Regulated
+  Utilities' cap, held to 0 to 100, the breakdown's terms adding up to it; evaluated from the script against a Python
+  model written from the old ladders, law by law and level by level;
+- what the player reads: the cartel's ceiling breakdown lists the term, the Help page names the ministry, the privacy laws
   and the Right to Information laws, the organization's hover gives the laws' sum and names the type and the
   institutions, and the guide's figures are the carriers'.
 
@@ -259,7 +260,8 @@ class ReadTest(unittest.TestCase):
         self.assertIn("add = te_pa_osa_expose_laws", code(block(OSA, "te_pa_org_expose_value")))
         self.assertEqual(" ".join(code(block(TRUST, "te_pa_expose_reg_law_term")).split()),
                          f"value = 0 owner = {{ add = modifier:{REGULATOR} }}")
-        self.assertEqual(" ".join(code(block(TRUST, "te_pa_cartel_ip_country")).split()), f"value = modifier:{CEILING}")
+        self.assertEqual(" ".join(code(block(TRUST, "te_pa_ct_cartel_ip_value")).split()),
+                         f"value = 0 owner = {{ add = modifier:{CEILING} }}")
         # the regulator's term is its roll's alone: the cartel's and the shared chance never read it
         for name in ("te_pa_expose_chance_value", "te_pa_expose_cartel_value", "te_pa_expose_state_value",
                      "te_pa_expose_hook_value"):
@@ -268,10 +270,16 @@ class ReadTest(unittest.TestCase):
                 self.assertNotIn(REGULATOR, block(TRUST, name))
         self.assertEqual(int(re.search(r"^te_pa_expose_max = (\d+)", text(TRUST), re.M).group(1)), EXPOSE_MAX)
 
-    def test_the_ip_term_comes_after_the_utilities_cap(self):
-        ceiling = code(block(TRUST, "te_pa_cartel_ceiling_bare"))
-        self.assertLess(ceiling.index("te_pa_cartel_ru_cap_now"), ceiling.index("add = te_pa_cartel_ip_term"))
-        self.assertLess(ceiling.index("add = te_pa_cartel_ip_term"), ceiling.index("max = 100"))
+    def test_the_ip_term_is_a_ceiling_term_outside_the_utilities_cap(self):
+        # U3's four pieces (test_private_actors_ceiling_terms.py): the value, its add in the raw sum, its list line,
+        # its hover line; outside the cap: the cap's term is figured from Market Power alone
+        raw = code(block(TRUST, "te_pa_ct_cartel_raw"))
+        self.assertIn("add = te_pa_ct_cartel_ip_value", raw)
+        self.assertLess(raw.index("te_pa_ct_cartel_ru_value"), raw.index("te_pa_ct_cartel_ip_value"))
+        self.assertNotIn("ip", code(block(TRUST, "te_pa_ct_cartel_ru_value")))
+        terms = block("common/scripted_effects/te_pa_strength_effects.txt", "te_pa_ct_terms_cartel")
+        self.assertLess(terms.index("T = ru }"), terms.index("T = ip }"))
+        self.assertLess(terms.index("T = ip }"), terms.index("T = held }"))
 
 
 def chance_env(laws, police=0, ha=0, intel=0, ji=None, push=0.0, hook=0.0) -> dict:
@@ -361,20 +369,29 @@ class ArithmeticTest(unittest.TestCase):
                     laws = {ip}
                     env = {**chance_env(laws), "te_pa_v_power": power, "te_pa_cartel_ru_capped": capped,
                            "te_pa_cartel_ru_cap_now": cap}
+                    ev = OsaEval(env, laws)
                     want = power * 100
                     if capped:
                         want = min(want, cap)
                     want = max(0, min(100, want + law_sum(CEILING, laws)))
                     with self.subTest(law=ip, power=power, capped=capped, cap=cap):
-                        self.assertAlmostEqual(OsaEval(env, laws).value("te_pa_cartel_ceiling_bare"), want)
+                        self.assertAlmostEqual(ev.value("te_pa_cartel_ceiling_bare"), want)
+                        # the breakdown's terms add up to it: Market Power, the cap's, the IP law's, the bounds'
+                        terms = [ev.value(f"te_pa_ct_cartel_{t}_value") for t in ("power", "ru", "ip", "held")]
+                        self.assertAlmostEqual(sum(terms), want)
+                        self.assertEqual(terms[2], law_sum(CEILING, laws))
 
 
 class DisplayTest(unittest.TestCase):
-    def test_the_ceiling_hover_names_the_term(self):
+    def test_the_ceiling_breakdown_lists_the_term(self):
         keys = loc(LOC)
-        self.assertIn("'te_pa_ceil_cartel_ip_tt'", keys["te_pa_aw_ceil_cartel_tt"])
-        self.assertIn("te_pa_cartel_ip_country", keys["te_pa_aw_ceil_cartel_tt"])
-        self.assertIn("te_pa_cartel_ip_country", keys["te_pa_ceil_cartel_ip_tt"])
+        hover = keys["te_pa_aw_ceil_cartel_tt"]
+        self.assertIn("'te_pa_ct_cartel_ip'", hover)
+        self.assertLess(hover.index("'te_pa_ct_cartel_ru'"), hover.index("'te_pa_ct_cartel_ip'"))
+        self.assertLess(hover.index("'te_pa_ct_cartel_ip'"), hover.index("'te_pa_ct_cartel_held'"))
+        self.assertIn("te_pa_r_ct_cartel_ip", keys["te_pa_ct_cartel_ip"])
+        self.assertIn("$lawgroup_intellectual_property$", keys["te_pa_ct_cartel_ip"])
+        self.assertNotIn("te_pa_ceil_cartel_ip_tt", keys)
 
     def test_the_help_page_names_the_laws_and_the_ministry(self):
         holdings = loc(LOC)["te_pa_how_holdings"]

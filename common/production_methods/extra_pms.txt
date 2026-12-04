@@ -26082,6 +26082,10 @@ pm_public_housing_arcologies = {
 		advanced_structural_engineering
 	}
 
+	# Steel, glass and electronic components took the place of 5 Advanced Materials at the same bill (owner's
+	# play-test note, 2026-12-04): Advanced Structural Engineering is era 10, and Advanced Materials' fabricator comes
+	# with Modern Material Science in era 11, so the method needed a good almost nobody could make yet.
+
 	building_modifiers = {
 		level_scaled = {
 			building_employment_machinists_add = 300
@@ -26091,7 +26095,9 @@ pm_public_housing_arcologies = {
 		}
 		workforce_scaled = {
 			# Input goods
-			goods_input_advanced_materials_add = 5               # Price: 4000, Total cost: 20000.0 (66.89%)
+			goods_input_steel_add = 200                          # Price:   50, Total cost: 10000.0 (33.44%)
+			goods_input_glass_add = 100                          # Price:   40, Total cost:  4000.0 (13.38%)
+			goods_input_electronic_components_add = 75           # Price:   80, Total cost:  6000.0 (20.07%)
 			goods_input_electricity_add = 250                    # Price:   30, Total cost:  7500.0 (25.08%)
 			goods_input_robotics_add = 30                        # Price:   80, Total cost:  2400.0 (8.03%)
 			# Output goods

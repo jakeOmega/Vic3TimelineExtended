@@ -419,6 +419,22 @@ te_demog_war_dead_root = {
 	value = "num_country_dead(root)"
 }
 
+# The History charts' war pip (owner's play-test note, 2026-12-04): a calendar year is marked only when the country's
+# war dead that year, its soldiers in all its wars and the Spacers booked as war dead, pass this share of its people.
+# Until then the pip read the census's War and Devastation slice, so devastation in any state, from any cause (a
+# disaster, Violent Hostility, a weapons accident, or a war long over), marked a large country's years at peace.
+# 1 in 100,000: the United States' dead in Vietnam in their peak year, 1968, were about 8 in 100,000 Americans, while
+# the Falklands' 255 British dead were about 0.5 in 100,000 Britons. Raise it to mark only the heavier years.
+te_demog_hist_war_mark_share = { value = 0.00001 }
+
+# THIS = a country: the war dead a calendar year needs for its History pip (te_demog_history_note_war). The bareword
+# multiply, vanilla's form (country_urbanization_rate): total_population is a trigger, which a nested block may read
+# as nothing (scripting_best_practices.md, "state_population / total_population Are Triggers").
+te_demog_hist_war_mark_floor = {
+	value = te_demog_hist_war_mark_share
+	multiply = total_population
+}
+
 # State scope: how much of a migration is refugees (spec §2.5): devastation,
 # turmoil and the owner being at war. A state's devastation reads as a 0-1 share,
 # as turmoil does (vanilla compares devastation > 0.1, >= 0.5), though

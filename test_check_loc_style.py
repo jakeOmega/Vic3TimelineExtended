@@ -59,6 +59,117 @@ class RuleTests(unittest.TestCase):
     def test_every_rule_has_a_pattern_and_a_message(self):
         self.assertEqual(set(cls.RULES), set(cls._PATTERNS) | set(cls._SCOPED))
         self.assertFalse(set(cls._PATTERNS) & set(cls._SCOPED))
+        self.assertFalse(set(cls.RULES) & set(cls.REPORT_RULES))
+        self.assertEqual({rule for rule, _ in cls.report_hits(
+            "x_tt", "It pays; it waits. " + " ".join(["and it or they if their so its them it"] * 4) + ".",
+            "te_x_l_english.yml")}, set(cls.REPORT_RULES))
+
+
+def _scan_one(body):
+    """[(rule, key)] of a sample loc file, in a temporary folder."""
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "te_sample_l_english.yml").write_text("﻿l_english:\n" + body, encoding="utf-8")
+        return sorted((rule, key) for rule, key, *_ in cls.scan(Path(tmp)))
+
+
+class TooltipRuleTests(unittest.TestCase):
+    """The owner's note of 2026-12-04 (docs/guides/tooltip_style_guide.md): checked both ways, offenders that must
+    fail and legitimate text that must pass, as the repo asks of a protective check."""
+
+    FRONTED_OFFENDERS = (
+        "Moderate or Militant, it rallies for its [concept_political_movement].",
+        "An organization with this aim wants members. Armed, it attacks a state or sabotages a firm.",
+        r"Its open body is closed.\nUnderground, it works through secret cells.",
+        "Broken, its Favor falls by #v 5#! and its Grievance rises.",
+        "Docked, its supply refills each month.",
+        r"Terms:\n#bold Vetoed#!, it founds no court.",
+        "Moderate, Militant or Armed, they rally.",
+        "[concept_a] or [concept_b], it rallies.",
+    )
+    FRONTED_LEGITIMATE = (
+        "When at Moderate or Militant, the organization rallies for its movement.",
+        "While Armed, the organization attacks a state or sabotages a firm.",
+        "If banned or Militant, the organization goes underground.",
+        "Otherwise, it rallies.", "However, it costs more.", "Therefore, the firm pays twice.",
+        "Politically, they lean left.", "Each month, it rises #v 2#!.", "In [GetName], it pays more.",
+        "[GetName], it seems, has won.", "On the Moon, they build domes.", "Moderate organizations rally.",
+        "Reach, its freedom from the world price, is the largest of three.", "The firm, it is said, pays.",
+    )
+
+    def test_fronted_fragment_both_ways(self):
+        for i, value in enumerate(self.FRONTED_OFFENDERS):
+            self.assertIn(("fronted-fragment", f"x_{i}_tt"), _scan_one(f' x_{i}_tt:0 "{value}"\n'), value)
+        for i, value in enumerate(self.FRONTED_LEGITIMATE):
+            self.assertNotIn(("fronted-fragment", f"x_{i}_tt"), _scan_one(f' x_{i}_tt:0 "{value}"\n'), value)
+
+    def test_fronted_fragment_is_for_text_that_explains(self):
+        """A concept or a tooltip, not an event's narrative or an option, which is the ruler speaking."""
+        found = _scan_one(
+            ' concept_x_desc:0 "Armed, it attacks."\n'
+            ' x_modifier_desc:0 "Armed, it attacks."\n'
+            ' sample.1.d:0 "Armed, it attacks."\n'
+            ' sample.1.f:0 "Armed, it attacks."\n'
+            ' sample.1.a:0 "Free or not, they must return."\n'
+        )
+        self.assertEqual([k for r, k in found if r == "fronted-fragment"], ["concept_x_desc", "x_modifier_desc"])
+
+    RELATIVE_OFFENDERS = (
+        "The same ceilings are as much lower.", "Its Connections grow half again as fast.", "Half as much again.",
+        "Minting adds a fifth again.", "The levy cuts #v 50%#! more.", "Each step adds 5% more of it.",
+        "and as many more for each colony.", "It reduces 20% more.", "It costs as much again.",
+    )
+    RELATIVE_LEGITIMATE = (
+        "Military goods cost 5% more.", "Reduced by half.", "Raised to twice the base.",
+        "10% more at a Gini of 0.65.", "Each step adds 5% to the pull.", "It cuts the cost by 50%.",
+        "It loses half as many.", "It adds 1 more slot.", "Taxes rise 20% more slowly.", "Each ceiling is 20 lower.",
+        "Its Connections grow 50% faster.", "Once again, the firm pays.",
+    )
+
+    def test_relative_figure_both_ways(self):
+        for i, value in enumerate(self.RELATIVE_OFFENDERS):
+            self.assertIn(("relative-figure", f"x_{i}_tt"), _scan_one(f' x_{i}_tt:0 "{value}"\n'), value)
+        for i, value in enumerate(self.RELATIVE_LEGITIMATE):
+            self.assertNotIn(("relative-figure", f"x_{i}_tt"), _scan_one(f' x_{i}_tt:0 "{value}"\n'), value)
+
+    def test_gate_rules_quiet_on_vanilla(self):
+        """Vanilla's text that explains a rule (26,000 values) has none of the habits these two rules fail on."""
+        from scripts.analysis.loc_corpus import vanilla_texts
+        hits = [(rule, t.key) for t in vanilla_texts() if cls._explaining_text(t.key, t.file)
+                for rule in ("fronted-fragment", "relative-figure") if cls._SCOPED[rule][2].search(t.prose)]
+        self.assertEqual(hits, [])
+
+    def test_report_rules(self):
+        def hits(value, key="x_tt"):
+            return {rule for rule, _ in cls.report_hits(key, value, "te_x_l_english.yml")}
+        self.assertEqual(hits("The organization rallies. Therefore, its members march."), set())
+        self.assertEqual(hits("It rises 2 a month; it falls 1."), {"semicolon"})
+        self.assertEqual(hits(" ".join(["word"] * (cls.LONG_SENTENCE_WORDS + 1)) + "."), {"long-sentence"})
+        self.assertEqual(hits(" ".join(["word"] * cls.LONG_SENTENCE_WORDS) + "."), set())
+        self.assertEqual(hits("It wants it more if it is out, as it was when it began."), {"pronoun-pileup"})
+        self.assertEqual(hits("If it is banned or militant and out of government, unless recognized, which ends."),
+                         {"conjunction-pileup"})
+        # An event's narrative, an option and a name are not rules text that explains.
+        self.assertEqual(hits("We held; they ran.", key="sample.1.f"), set())
+        self.assertEqual(hits("We hold; they run.", key="sample.1.a"), set())
+        self.assertEqual(hits("Fuel; Food", key="x_label"), set())
+
+    def test_report_rules_never_fail_and_show_on_changed_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            loc = Path(tmp)
+            (loc / "te_sample_l_english.yml").write_text('﻿l_english:\n x_tt:0 "It rises; it falls."\n',
+                                                         encoding="utf-8")
+            baseline = loc / "baseline.txt"
+            baseline.write_text("", encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = cls.main(["--check", "--no-worth-a-look", "--loc-dir", str(loc), "--baseline", str(baseline)])
+            self.assertEqual(code, 0, out.getvalue())
+            self.assertEqual([(r, k) for r, k, *_ in cls.worth_a_look({"x_tt"}, loc)], [("semicolon", "x_tt")])
+            self.assertEqual(cls.worth_a_look({"other_tt"}, loc), [])
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(cls.main(["--report", "--loc-dir", str(loc)]), 0)
+            self.assertIn("x_tt: semicolon", out.getvalue())
 
 
 class ScanTests(unittest.TestCase):

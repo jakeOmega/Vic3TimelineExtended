@@ -4,7 +4,7 @@ description: Write or rewrite in-game text for the Vic3TimelineExtended mod to t
 
 # Writing in-game text
 
-The house style is `docs/guides/loc_style_guide.md`. Read it in full before writing; this skill is the order of work around it, not a summary of it. Event text is written by the strongest model available (owner, 2026-11-09): if you are a smaller model asked to write more than a few events, say so and offer to delegate.
+The house style is `docs/guides/loc_style_guide.md`. Read it in full before writing; this skill is the order of work around it, not a summary of it. For tooltips, concepts, button descriptions, modifier descriptions, journal entry text and "Label: value" lines, also read `docs/guides/tooltip_style_guide.md` (owner, 2026-12-04), which wins over the general guide on rules text: one idea a sentence, the subject named first, conditions as "When/While/If …", plain figures, short noun-phrase labels, a recurring qualification moved into a concept, transition words. Event text is written by the strongest model available (owner, 2026-11-09): if you are a smaller model asked to write more than a few events, say so and offer to delegate.
 
 ## The order of work
 
@@ -34,6 +34,7 @@ The house style is `docs/guides/loc_style_guide.md`. Read it in full before writ
 - **Restating a modifier's effects** as its description. Name what was done.
 - **A form growing its own formula:** every several-voices text ending on the pointed voice, every list ending on its sharpest item.
 - **Under-explaining.** The reader arrives cold. Say who is speaking and to whom in words that can mean one thing, and give each instruction in a list its reason.
+- **Rules text packed into one sentence.** A tooltip or concept that joins three facts with "and", ";" and "which", leans on "it", opens on a bare condition ("Militant, it …") or states a figure through another ("half again", "as much lower"). Split it and name the subject (`tooltip_style_guide.md`).
 - **Jokes on every option.** Options may be light, in the base game's manner; lean flat before quippy, and grave events get grave options.
 
 ## Mechanics
@@ -43,7 +44,7 @@ The house style is `docs/guides/loc_style_guide.md`. Read it in full before writ
 - **Keep every key and every scope reference** in a rewrite. A new gated variant (`first_valid`, a triggered `desc`) needs its script change and its loc key in the same change.
 - **Loc syntax:** `.claude/rules/localization.md`. One BOM, `\"` for a quote inside a value, `#b text#!` for bold, no text ending in `\n`.
 - **After editing loc:** `python3 organize_loc.py`, and commit everything it rewrote.
-- **The lints:** `python3 scripts/analysis/check_loc_style.py --check` and `python3 scripts/analysis/flavor_forms.py --check`. After rewriting old text both will report stale baseline entries: run each with `--update` and commit the smaller baseline. A word the lint flags that is meant takes `# REVIEWED YYYY-MM-DD (loc_style): why` trailing on the loc line.
+- **The lints:** `python3 scripts/analysis/check_loc_style.py --check` (its "worth a look" lines include the tooltip guide's report-only rules: long sentences, semicolons, conjunction and pronoun pileups) and `python3 scripts/analysis/flavor_forms.py --check`. After rewriting old text both will report stale baseline entries: run each with `--update` and commit the smaller baseline. A word the lint flags that is meant takes `# REVIEWED YYYY-MM-DD (loc_style): why` trailing on the loc line.
 - **The corpus check:** `python3 scripts/analysis/loc_corpus_tells.py --keys <the keys you wrote>` (about 10 s) lists the habits your text shares with the rest of the mod's text: a phrase, opening or closing that recurs across chains, or a chain leaning on kickers, three-item lists or taglines. Read each finding and vary the text where it is yours; it never fails anything. Preflight's `loc-style` line also shows "worth a look" notes from the report-only rules.
 - **Do not translate.** A rewritten key's German and Spanish go stale and ship English until the next translation pass; that is expected.
 - **Script bugs found while reading** (an option that does not do what its name says, a trigger that does not guarantee what the text needs) are reported as their own issues, not written around.
