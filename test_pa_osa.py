@@ -5,8 +5,10 @@ Each value is evaluated from the script (te_pa_osa_values.txt and the values it 
 and held to a Python model written from the design's own figures, so a builder of slice A2 who moves a term, a bound
 or a branch hears of it here. Pinned:
 
-- the organization's exposure chance (§ 10.5): every police, internal security, speech and privacy law, the Ministry
-  of Intelligence and Security's level (the owner, 2026-12-04), the action terms and support, held to 0 to 60; a Sweep's roll at +40, at most 100; every law it names exists;
+- the organization's exposure chance (§ 10.5): every police, internal security, speech and privacy law, Home Affairs'
+  and the Ministry of Intelligence and Security's level (the owner, 2026-12-04), read as the country's
+  country_org_exposure_add (their carriers: test_pa_secrets_laws.py), the action terms and support, held to 0 to 60;
+  the speech law as a firm's (the owner, 2026-12-04); a Sweep's roll at +40, at most 100; every law it names exists;
 - the three requests' prices (§ 10.2): base x (1 + militancy / 50 + Grievance / 10), never below half the base,
   rounded, 1 to 100, with no firms' law discount;
 - the ban's legitimacy (§ 10.5): by the speech law in force each month, for the two years after the ban, none while
@@ -156,26 +158,42 @@ def law_names() -> set:
 # Exposure (§ 10.5)
 # ---------------------------------------------------------------------------
 
-# The design's figures, law by law (§ 10.5, "Its exposure chance").
+# The design's figures, law by law (§ 10.5, "Its exposure chance"), each on its law or institution as
+# country_org_exposure_add since the owner's script-only types (2026-12-04; test_pa_secrets_laws.py pins the carriers
+# to these tables). The speech law runs as a firm's since the owner's note of 2026-12-04 (a free society is no harder
+# to watch: "That seems like a privacy law thing"); the design's was Outlawed Dissent +5, Censorship +3, Right of
+# Assembly -5, Protected Speech -10 (DESIGN_SPEECH, for the before-and-after test).
 POLICE = {"law_no_police": -5, "law_local_police": 0, "law_dedicated_police": 5, "law_militarized_police": 10}
 SECURITY = {"law_secret_police": 15, "law_shinsengumi": 15, "law_third_section": 15, "law_okhrana": 15,
             "law_extraordinary_commission": 15, "law_national_guard": 5, "law_no_home_affairs": 0,
             "law_guaranteed_liberties": -10}
-SPEECH = {"law_outlawed_dissent": 5, "law_censorship": 3, "law_right_of_assembly": -5, "law_protected_speech": -10}
+SPEECH = {"law_outlawed_dissent": -6, "law_censorship": -3, "law_right_of_assembly": 0, "law_protected_speech": 5}
+DESIGN_SPEECH = {"law_outlawed_dissent": 5, "law_censorship": 3, "law_right_of_assembly": -5,
+                 "law_protected_speech": -10}
 PRIVACY = {"law_intrusive_surveillance": 10, "law_strong_privacy_rights": -10, None: 0}
+# A level of investment (Home Affairs, § 10.5; the Ministry of Intelligence and Security, the owner, 2026-12-04:
+# secrets "more likely to come out with good intelligence ministries", a first guess).
+ORG_PER_LEVEL = {"institution_home_affairs": 3, "institution_ministry_of_intelligence_and_security": 3}
+
+
+def org_law_sum(laws, ha=0, intel=0) -> float:
+    """The country's country_org_exposure_add from the tables: each law in force, and each institution's figure a
+    level of investment."""
+    out = sum(table.get(law, 0) for table in (POLICE, SECURITY, SPEECH, PRIVACY) for law in laws)
+    return out + ORG_PER_LEVEL["institution_home_affairs"] * ha + ORG_PER_LEVEL[
+        "institution_ministry_of_intelligence_and_security"] * intel
 
 
 def expose_model(police, security, speech, privacy, ha=0, inquiry=False, em=False, restrained=False, decree=False,
                  support=0.0, intel=0) -> float:
-    # intel: the Ministry of Intelligence and Security's level, 3 a level (the owner, 2026-12-04: secrets "more likely
-    # to come out with good intelligence ministries"; te_pa_org_expose_intel, a first guess)
     out = 10 + POLICE[police] + 3 * ha + 3 * intel + SECURITY[security] + SPEECH[speech] + PRIVACY[privacy]
     out += 30 * inquiry + 20 * em + 10 * restrained + 10 * decree - 30 * support
     return paradox_round(min(60, max(0, out)))
 
 
-def expose_env(ha=0, inquiry=False, em=False, restrained=False, decree=False, support=0.0, intel=0) -> dict:
-    env = {"te_history_month_index": 1000, "te_pa_org_home_affairs_level": ha, "te_pa_osa_intel_level": intel,
+def expose_env(laws=(), ha=0, inquiry=False, em=False, restrained=False, decree=False, support=0.0, intel=0) -> dict:
+    env = {"te_history_month_index": 1000, "te_pa_org_home_affairs_level": ha,
+           "modifier:country_org_exposure_add": org_law_sum(laws, ha, intel),
            "te_pa_osa_under_inquiry": inquiry,
            "te_pa_osa_em_in_force": em, "te_pa_ma_support_value": support,
            "has_decree:decree_antiterrorism_campaign": decree, "var:te_pa_seat": 1}
@@ -199,24 +217,24 @@ class ExposureTest(unittest.TestCase):
         for police, security, speech, privacy in itertools.product(POLICE, SECURITY, SPEECH, PRIVACY):
             laws = {x for x in (police, security, speech, privacy) if x}
             for t in terms:
-                got = OsaEval(expose_env(**t), laws).value("te_pa_org_expose_value")
+                got = OsaEval(expose_env(laws, **t), laws).value("te_pa_org_expose_value")
                 want = expose_model(police, security, speech, privacy, **t)
                 self.assertEqual(got, want, (police, security, speech, privacy, t))
 
     def test_the_bounds(self):
-        top = OsaEval(expose_env(ha=5, inquiry=True, em=True, restrained=True, decree=True, intel=5),
-                      {"law_militarized_police", "law_secret_police", "law_outlawed_dissent",
-                       "law_intrusive_surveillance"})
+        laws = {"law_militarized_police", "law_secret_police", "law_protected_speech", "law_intrusive_surveillance"}
+        top = OsaEval(expose_env(laws, ha=5, inquiry=True, em=True, restrained=True, decree=True, intel=5), laws)
         self.assertEqual(top.value("te_pa_org_expose_value"), 60)
         self.assertEqual(top.value("te_pa_org_expose_sweep_value"), 100)
-        bottom = OsaEval(expose_env(support=1.0), {"law_no_police", "law_guaranteed_liberties",
-                                                    "law_protected_speech", "law_strong_privacy_rights"})
+        laws = {"law_no_police", "law_guaranteed_liberties", "law_outlawed_dissent", "law_strong_privacy_rights"}
+        bottom = OsaEval(expose_env(laws, support=1.0), laws)
         self.assertEqual(bottom.value("te_pa_org_expose_value"), 0)
         self.assertEqual(bottom.value("te_pa_org_expose_sweep_value"), 40)
 
     def test_a_sweep_rolls_at_forty_more(self):
         for t in (dict(), dict(inquiry=True), dict(support=0.5)):
-            ev = OsaEval(expose_env(**t), {"law_dedicated_police", "law_censorship"})
+            laws = {"law_dedicated_police", "law_censorship"}
+            ev = OsaEval(expose_env(laws, **t), laws)
             self.assertEqual(ev.value("te_pa_org_expose_sweep_value"),
                              min(100, ev.value("te_pa_org_expose_value") + 40))
 

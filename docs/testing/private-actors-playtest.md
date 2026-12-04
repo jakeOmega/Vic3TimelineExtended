@@ -3840,7 +3840,7 @@ organization of each built kind (set the stage from the console where a step nee
      opens again once that year is out.
 
 
-### The play-test notes of 2026-12-04: laws and institutions on secrets and cartels (items 593 to 597; 2026-12-04)
+### The play-test notes of 2026-12-04: laws and institutions on secrets and cartels (items 593 to 601; 2026-12-04)
 
 The owner's note: "Are secrets more likely to come out with good intelligence ministries and/or good freedom of speech
 laws? We should make both yes. Open government or freedom of information should increase it for regulators while
@@ -3866,6 +3866,30 @@ open, and a firm holding a cartel. Every figure is a first guess.
      proof against a cartel, says Moderate Data Privacy and Strong Privacy Rights make a firm's secrets harder to find,
      and says Freedom of Information and Open Government make a captured regulator likelier to be exposed and State
      Secrets less likely.
-597. **An organization's chance.** On an organization's page, the Chance of Exposure hover names the Ministry of
-     Intelligence and Security at 3 a level beside Home Affairs, and the page's yearly figure rises by 3 for each level
-     of investment once its next turn reads it.
+597. **An organization's chance.** On an organization's page, the Chance of Exposure hover gives "Our laws and
+     institutions give" a figure and names Home Affairs, the Ministry of Intelligence and Security and "Chance of
+     Exposing Organizations’ Secrets"; the figure is the sum of that line in the country's modifier breakdown, and the
+     page's yearly chance moves with it once the organization's next turn reads it.
+
+The owner's second note the same day: the other terms of the two chances "ideally these should be shown (e.g. by new
+script only modifier types)", and of an organization's speech law: "Is a free society, in this sense, harder to
+watch? That seems like a privacy law thing." The figures are the old ladders', moved to the laws and institutions
+(the vanilla ones by INJECT, `te_pa_secrets_law_injections.txt`), but an organization's speech law, which now runs as
+a firm's.
+
+598. **The speech laws.** Hover Outlawed Dissent, Censorship and Protected Speech in the law panel: each lists "Chance
+     of Exposing Firms’ Secrets" and "Chance of Exposing Organizations’ Secrets", both at −6, −3 and +5, beside the
+     laws' vanilla lines and the mod's other ones (the INJECT summed, not replaced: Protected Speech still shows its
+     legislative override and art lines). Right of Assembly lists neither.
+599. **The policing and internal security laws.** No Police, Dedicated Police and Militarized Police list "Chance of
+     Exposing Organizations’ Secrets" at −5, +5 and +10, Local Police none; Secret Police (and Shinsengumi, Third
+     Section, Okhrana, Extraordinary Commission where they show) +15, National Guard +5, Guaranteed Liberties −10, No
+     Home Affairs none. Intrusive Surveillance System lists it at +10 and Strong Privacy Rights at −10.
+600. **The institutions.** The police institution's panel lists "Chance of Exposing Firms’ Secrets" at +1 a level;
+     Home Affairs' lists it at +2 and "Chance of Exposing Organizations’ Secrets" at +3; the Ministry of Intelligence
+     and Security's lists +2 and +3. In the country's modifier breakdown each reads its figure times the level of
+     investment (the engine fact of `court_cartel_ministry`). Under Intrusive Surveillance System, which raises the
+     ministry's impact 20%, note whether the ministry's two lines read 20% more: either reading works, but say which.
+601. **The chance moves with a law.** With a firm holding a secret, enact Protected Speech from Censorship: the
+     breakdown's "Chance of Exposing Firms’ Secrets" rises 8 the day the law passes, and an organization's hover sum
+     rises 8 too (it fell 13 before the owner's note).

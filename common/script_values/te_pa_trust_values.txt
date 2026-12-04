@@ -363,13 +363,9 @@ te_pa_conn_after_stall = {
 # ---------------------------------------------------------------------------
 
 te_pa_expose_base = 10
-# The speech laws: the freer the press, the likelier.
-te_pa_expose_outlawed_dissent = -6
-te_pa_expose_censorship = -3
-te_pa_expose_protected_speech = 5
-# The policing and Home Affairs institutions, a level of investment each.
-te_pa_expose_police_per_level = 1
-te_pa_expose_home_affairs_per_level = 2
+# The speech law (the freer the press, the likelier), the police and Home Affairs (a level of investment each) are on
+# their carriers since the owner's script-only types (2026-12-04: "ideally these should be shown"):
+# country_firm_secret_exposure_add, read in te_pa_expose_state_value (te_pa_secrets_modifier_types.txt).
 # The courts: Judicial Independence (docs/systems/mod_systems/judiciary.md, 0-100) above or below the middle, a
 # tenth of a point each; the middle while the country has none.
 te_pa_expose_courts_neutral = 50
@@ -384,17 +380,13 @@ te_pa_v_judicial_independence = {
 	if = { limit = { has_variable = te_judicial_independence } value = var:te_judicial_independence }
 }
 
-# Country scope. What the state brings to a roll: its speech law, its policing and Home Affairs, its courts, and its
-# country_firm_secret_exposure_add (te_pa_secrets_modifier_types.txt; the owner, 2026-12-04): the Ministry of
-# Intelligence and Security's 2 a level, Moderate Data Privacy's -2 and Strong Privacy Rights' -5, first guesses on
-# their carriers.
+# Country scope. What the state brings to a roll: its courts, and its country_firm_secret_exposure_add
+# (te_pa_secrets_modifier_types.txt; the owner, 2026-12-04), each figure a first guess on its carrier: the speech law
+# (Outlawed Dissent -6, Censorship -3, Protected Speech +5), a level of investment in the police 1, in Home Affairs 2
+# and in the Ministry of Intelligence and Security 2, Moderate Data Privacy -2 and Strong Privacy Rights -5. The courts
+# stay a term here: Judicial Independence is a variable, which no law or institution carries.
 te_pa_expose_state_value = {
 	value = 0
-	if = { limit = { has_law = law_type:law_outlawed_dissent } add = te_pa_expose_outlawed_dissent }
-	else_if = { limit = { has_law = law_type:law_censorship } add = te_pa_expose_censorship }
-	else_if = { limit = { has_law = law_type:law_protected_speech } add = te_pa_expose_protected_speech }
-	add = { value = "institution_investment_level(institution_police)" multiply = te_pa_expose_police_per_level }
-	add = { value = "institution_investment_level(institution_home_affairs)" multiply = te_pa_expose_home_affairs_per_level }
 	add = {
 		value = te_pa_v_judicial_independence
 		subtract = te_pa_expose_courts_neutral

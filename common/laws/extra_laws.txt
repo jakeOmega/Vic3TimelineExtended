@@ -483,6 +483,10 @@ law_intrusive_surveillance = {
 		country_intelligence_capacity_add = 5
 		country_covert_operation_efficiency_mult = 0.10
 		country_legislative_override_capacity_add = 1
+		# Private Actors (§ 10.5 of the organizations' design; on its carrier since the owner's 2026-12-04 "ideally
+		# these should be shown"): the yearly chance that an organization's secret holdings are exposed
+		# (te_pa_osa_expose_laws). A firm's chance takes nothing here, as under Minimal Privacy Protection.
+		country_org_exposure_add = 10
 	}
 
 	ai_enact_weight_modifier = {
@@ -576,8 +580,10 @@ law_strong_privacy_rights = {
 		country_intelligence_capacity_add = -2
 		country_legislative_override_capacity_add = -2
 		# Private Actors (the owner, 2026-12-04: "Privacy rights should reduce it somewhat"), a first guess: the
-		# yearly chance that a firm's secrets are exposed (te_pa_expose_state_value)
+		# yearly chance that a firm's secrets are exposed (te_pa_expose_state_value); and an organization's
+		# (te_pa_osa_expose_laws, § 10.5 of the organizations' design, on its carrier since 2026-12-04)
 		country_firm_secret_exposure_add = -5
+		country_org_exposure_add = -10
 	}
 
 	ai_enact_weight_modifier = {

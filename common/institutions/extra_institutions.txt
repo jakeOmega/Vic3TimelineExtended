@@ -186,9 +186,11 @@ institution_ministry_of_intelligence_and_security = {
 		country_covert_operation_slot_add = 1
 		country_covert_operation_efficiency_mult = 0.05
 		# Private Actors (the owner, 2026-12-04: secrets "more likely to come out with good intelligence ministries"),
-		# a first guess, as Home Affairs' 2 a level (te_pa_expose_home_affairs_per_level): the yearly chance that a
-		# firm's secrets are exposed (te_pa_expose_state_value, te_pa_trust_values.txt)
+		# first guesses a level of investment, as Home Affairs' (INJECT:institution_home_affairs, below): the yearly
+		# chance that a firm's secrets are exposed (te_pa_expose_state_value, te_pa_trust_values.txt) and that an
+		# organization's are (te_pa_osa_expose_laws, te_pa_osa_values.txt)
 		country_firm_secret_exposure_add = 2
+		country_org_exposure_add = 3
 	}
 }
 
@@ -336,5 +338,20 @@ INJECT:institution_police = {
 		country_legislative_override_capacity_add = 0.1
 		# the census's deaths from violence and accidents sit on each police law's institution_modifier, a level of this
 		# Ministry (te_demog_law_injections.txt, extra_laws.txt): the cut depends on who polices
+		# Private Actors: a level of investment adds 1 to the yearly chance that a firm's secrets are exposed
+		# (te_pa_expose_state_value, te_pa_trust_values.txt; te_pa_secrets_modifier_types.txt). An organization's chance
+		# reads the policing law instead (te_pa_secrets_law_injections.txt).
+		country_firm_secret_exposure_add = 1
+	}
+}
+
+# Private Actors: a level of investment adds 2 to the yearly chance that a firm's secrets are exposed
+# (te_pa_expose_state_value, te_pa_trust_values.txt) and 3 to an organization's (te_pa_osa_expose_laws,
+# te_pa_osa_values.txt), the figures both chances read the level by until the owner's script-only types
+# (te_pa_secrets_modifier_types.txt, 2026-12-04: "ideally these should be shown").
+INJECT:institution_home_affairs = {
+	modifier = {
+		country_firm_secret_exposure_add = 2
+		country_org_exposure_add = 3
 	}
 }

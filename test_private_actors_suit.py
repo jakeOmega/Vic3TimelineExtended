@@ -560,12 +560,13 @@ class MinistryTest(unittest.TestCase):
                 self.assertIn(f"owner = {{ add = modifier:{field} }}", body)
                 self.assertNotIn("has_law", body)
                 self.assertNotIn("_level", body)
-        # the level by the quoted call form the exposure chance's police and Home Affairs terms use: the self-checks'
+        # the level by the quoted call form an organization's Home Affairs level uses (the firms' exposure chance used
+        # it for the police and Home Affairs until their carriers, 2026-12-04): the self-checks'
         for name, institution in (("te_pa_consumer_ministry_level", "institution_ministry_of_consumer_protection"),
                                   ("te_pa_labor_ministry_level", "institution_ministry_of_labor")):
             self.assertEqual(values[name], [("value", "=", f'"institution_investment_level({institution})"')])
-        self.assertIn('"institution_investment_level(institution_police)"',
-                      no_comments(block("common/script_values/te_pa_trust_values.txt", "te_pa_expose_state_value")))
+        self.assertIn('"institution_investment_level(institution_home_affairs)"',
+                      no_comments(block("common/script_values/te_pa_org_values.txt", "te_pa_org_home_affairs_level")))
         # the most each can reach, as the values' comment says
         self.assertEqual(ministry_max("ministry_of_consumer_protection"), 9, "update te_pa_actions_values.txt's note")
         self.assertEqual(ministry_max("ministry_of_labor"), 9, "update te_pa_actions_values.txt's note")

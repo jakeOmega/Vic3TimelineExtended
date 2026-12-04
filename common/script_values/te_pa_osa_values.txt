@@ -56,98 +56,28 @@ te_pa_osa_rally_end = { value = te_history_month_index add = te_pa_osa_rally_mon
 te_pa_osa_backlash_end = { value = te_history_month_index add = te_pa_osa_backlash_months }
 
 # ---------------------------------------------------------------------------
-# Its exposure chance (§ 10.5, § 21.7): te_pa_org_expose_value, its own, never the firms' te_pa_expose_chance_value
-# (which rises with a free press, because a free press exposes a firm; here the speech laws cut the other way: a free
-# society is harder to watch)
+# Its exposure chance (§ 10.5, § 21.7): te_pa_org_expose_value, its own, never the firms' te_pa_expose_chance_value.
+# The laws and institutions are on their carriers, country_org_exposure_add (te_pa_secrets_modifier_types.txt; the
+# owner, 2026-12-04: "ideally these should be shown (e.g. by new script only modifier types)"), at the design's
+# figures but the speech law's, which now runs as a firm's: the freer the press, the likelier (the owner, 2026-12-04,
+# on whether a free society is harder to watch: "That seems like a privacy law thing"; the privacy law carries it).
 # ---------------------------------------------------------------------------
 
 te_pa_org_expose_base = 10
-te_pa_org_expose_police_none = -5
-te_pa_org_expose_police_dedicated = 5
-te_pa_org_expose_police_militarized = 10
-te_pa_org_expose_home_affairs = 3
-te_pa_org_expose_secret_police = 15
-te_pa_org_expose_national_guard = 5
-te_pa_org_expose_liberties = -10
-te_pa_org_expose_outlawed = 5
-te_pa_org_expose_censorship = 3
-te_pa_org_expose_assembly = -5
-te_pa_org_expose_protected = -10
-te_pa_org_expose_surveillance = 10
-te_pa_org_expose_privacy = -10
 te_pa_org_expose_inquiry = 30
 te_pa_org_expose_emergency = 20
 te_pa_org_expose_restrained = 10
 te_pa_org_expose_decree = 10
 te_pa_org_expose_support = 30
 te_pa_org_expose_max = 60
-# The Ministry of Intelligence and Security, a level of investment (the owner, 2026-12-04: secrets "more likely to come
-# out with good intelligence ministries"): a first guess, as Home Affairs' te_pa_org_expose_home_affairs.
-te_pa_org_expose_intel = 3
 # A Sweep's roll at its start (§ 10.5).
 te_pa_org_expose_sweep = 40
 
-# Country scope: the laws' and Home Affairs' part, signed (the hover's figures read each).
-te_pa_osa_expose_police = {
-	value = 0
-	if = { limit = { has_law = law_type:law_no_police } value = te_pa_org_expose_police_none }
-	else_if = { limit = { has_law = law_type:law_dedicated_police } value = te_pa_org_expose_police_dedicated }
-	else_if = { limit = { has_law = law_type:law_militarized_police } value = te_pa_org_expose_police_militarized }
-}
-te_pa_osa_expose_ministry = {
-	value = te_pa_org_home_affairs_level
-	multiply = te_pa_org_expose_home_affairs
-}
-te_pa_osa_expose_security = {
-	value = 0
-	if = {
-		limit = {
-			OR = {
-				has_law = law_type:law_secret_police
-				has_law = law_type:law_shinsengumi
-				has_law = law_type:law_third_section
-				has_law = law_type:law_okhrana
-				has_law = law_type:law_extraordinary_commission
-			}
-		}
-		value = te_pa_org_expose_secret_police
-	}
-	else_if = { limit = { has_law = law_type:law_national_guard } value = te_pa_org_expose_national_guard }
-	else_if = { limit = { has_law = law_type:law_guaranteed_liberties } value = te_pa_org_expose_liberties }
-}
-te_pa_osa_expose_speech = {
-	value = 0
-	if = { limit = { has_law = law_type:law_outlawed_dissent } value = te_pa_org_expose_outlawed }
-	else_if = { limit = { has_law = law_type:law_censorship } value = te_pa_org_expose_censorship }
-	else_if = { limit = { has_law = law_type:law_right_of_assembly } value = te_pa_org_expose_assembly }
-	else_if = { limit = { has_law = law_type:law_protected_speech } value = te_pa_org_expose_protected }
-}
-te_pa_osa_expose_privacy = {
-	value = 0
-	if = { limit = { has_law = law_type:law_intrusive_surveillance } value = te_pa_org_expose_surveillance }
-	else_if = { limit = { has_law = law_type:law_strong_privacy_rights } value = te_pa_org_expose_privacy }
-}
-# Country scope. The Ministry of Intelligence and Security's level of investment, 0 without the institution (Home
-# Affairs' reader's form, te_pa_org_home_affairs_level), and its part of the chance.
-te_pa_osa_intel_level = {
-	value = 0
-	if = {
-		limit = { has_institution = institution_ministry_of_intelligence_and_security }
-		value = "institution_investment_level(institution_ministry_of_intelligence_and_security)"
-	}
-}
-te_pa_osa_expose_intel = {
-	value = te_pa_osa_intel_level
-	multiply = te_pa_org_expose_intel
-}
-te_pa_osa_expose_laws = {
-	value = te_pa_osa_expose_police
-	add = te_pa_osa_expose_ministry
-	add = te_pa_osa_expose_security
-	add = te_pa_osa_expose_speech
-	add = te_pa_osa_expose_privacy
-	add = te_pa_osa_expose_intel
-}
+# Country scope: the laws' and institutions' part, signed (the hover reads it): the police law, the internal security
+# law, the speech law, the privacy law, and a level of investment in Home Affairs and in the Ministry of Intelligence
+# and Security, each figure on its carrier (te_pa_secrets_law_injections.txt, extra_laws.txt,
+# extra_institutions.txt).
+te_pa_osa_expose_laws = { value = modifier:country_org_exposure_add }
 
 # Its own terms, signed: an inquiry open, Emergency Measures in force, Restrained (watched), the anti-terrorism decree in
 # its seat's state, and its support (a broad base hides its people).
