@@ -2548,14 +2548,19 @@ te_pa_debug_camp_mv_read = {
 # headquarters' weekly_profit and each regional headquarters' (every_scope_regional_hqs, the headquarters itself left
 # out), and the concession cap is 500 times its share of the world's GDP. The read of each piece is known to work (the
 # Company Headquarters map's hq_profit self-check read weekly_profit at headquarters; the concession search walks
-# every_scope_regional_hqs); what nobody has read is that their sum is the company's profit, the panel's figure, and
-# whether the engine lists the headquarters among its regional ones (main counts the regional headquarters that
-# compared equal to it and were left out). Over the twelve months from the first reading, the readings of firms of 20
-# levels or more (smaller ones can read 0 honestly): OK when some read a profit above 0 and none read a quarter of the
-# world's GDP or more; BROKEN when every one read 0 (weekly_profit at a headquarters reads nothing) or one read a
-# quarter of the world or more (a double count). It logs the largest share (per mille) and the largest cap, which in
-# a new game should be the East India Company's 2 (the owner's worked example; play-test item 659). Fallback if
-# BROKEN: size by the firm's owned levels' share of the world's levels, or the cap held at 2.
+# every_scope_regional_hqs); what nobody has read is that their sum is the company's profit, the panel's figure, on
+# which the owner's 500 rests, and whether the engine lists the headquarters among its regional ones (main counts the
+# regional headquarters that compared equal to it and were left out). Over the twelve months from the first reading,
+# the readings of firms of 20 levels or more (smaller ones can read 0 honestly); each firm is read once in them, at
+# its turn. In a game whose first reading comes in its first years (the world factor under te_pa_sc_size_early_wf),
+# the top reading is the East India Company's, far above every other firm's (July 1836: 16,572 to 29,567 a week, 2.1
+# to 3.8 per mille of the world's GDP; the next, John Cockerill's, 0.7): OK only when the top share per mille is
+# between te_pa_sc_size_early_low and te_pa_sc_size_early_high, so a read at twice or half the panel's figure is
+# BROKEN ("scale"). In a later game: OK when some read a profit above 0 and none read a quarter of the world's GDP or
+# more; BROKEN when every one read 0 (weekly_profit at a headquarters reads nothing) or one read a quarter of the world
+# or more (a double count). It logs the largest share (per mille) and the largest cap (a new game's should be 2, the
+# East India Company's; play-test item 659). Fallback if BROKEN: size by the firm's owned levels' share of the
+# world's levels, or the cap held at 2.
 te_pa_debug_size = {
 	if = {
 		limit = {
@@ -2570,6 +2575,11 @@ te_pa_debug_size = {
 			set_global_variable = { name = te_pa_sc_size_top value = 0 }
 			set_global_variable = { name = te_pa_sc_size_cap value = 0 }
 			set_global_variable = { name = te_pa_sc_size_until value = te_pa_sc_size_until_value }
+			set_global_variable = { name = te_pa_sc_size_early value = 0 }
+			if = {
+				limit = { te_pa_world_factor_value < te_pa_sc_size_early_wf }
+				set_global_variable = { name = te_pa_sc_size_early value = 1 }
+			}
 		}
 		change_global_variable = { name = te_pa_sc_size_n add = 1 }
 		if = {
@@ -2595,11 +2605,12 @@ te_pa_debug_size = {
 			limit = { te_history_month_index >= global_var:te_pa_sc_size_until }
 			set_global_variable = { name = te_pa_sc_size_done value = 1 }
 			if = {
-				limit = {
-					global_var:te_pa_sc_size_pos >= 1
-					global_var:te_pa_sc_size_top < te_pa_sc_size_top_line
-				}
-				debug_log = "TE_SELF_CHECK OK firm_size readings=[GetGlobalVariable('te_pa_sc_size_n').GetValue|0] above_zero=[GetGlobalVariable('te_pa_sc_size_pos').GetValue|0] main=[GetGlobalVariable('te_pa_sc_size_main').GetValue|0] top_share_per_mille=[GetGlobalVariable('te_pa_sc_size_top').GetValue|2] top_cap=[GetGlobalVariable('te_pa_sc_size_cap').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] (a firm's size reads its headquarters' profit; in a new game top_cap should be 2, the East India Company's) date=[TimeKeeper.GetCurrentDate.GetString]"
+				limit = { te_pa_sc_size_ok = yes }
+				debug_log = "TE_SELF_CHECK OK firm_size readings=[GetGlobalVariable('te_pa_sc_size_n').GetValue|0] above_zero=[GetGlobalVariable('te_pa_sc_size_pos').GetValue|0] main=[GetGlobalVariable('te_pa_sc_size_main').GetValue|0] top_share_per_mille=[GetGlobalVariable('te_pa_sc_size_top').GetValue|2] top_cap=[GetGlobalVariable('te_pa_sc_size_cap').GetValue|0] early=[GetGlobalVariable('te_pa_sc_size_early').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] (a firm's size reads its headquarters' profit; early=1: the top share sat in the East India Company's band, so the read is at the panel's scale) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = { global_var:te_pa_sc_size_early ?= 1 }
+				debug_log = "TE_SELF_CHECK BROKEN firm_size scale readings=[GetGlobalVariable('te_pa_sc_size_n').GetValue|0] above_zero=[GetGlobalVariable('te_pa_sc_size_pos').GetValue|0] main=[GetGlobalVariable('te_pa_sc_size_main').GetValue|0] top_share_per_mille=[GetGlobalVariable('te_pa_sc_size_top').GetValue|2] top_cap=[GetGlobalVariable('te_pa_sc_size_cap').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] (an early game's top share is outside the East India Company's 2 to 5 per mille: the headquarters' profit is not the panel's, about twice it above 5, half or less below 2; size the firm by its owned levels' share instead, or hold the cap at 2) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN firm_size readings=[GetGlobalVariable('te_pa_sc_size_n').GetValue|0] above_zero=[GetGlobalVariable('te_pa_sc_size_pos').GetValue|0] main=[GetGlobalVariable('te_pa_sc_size_main').GetValue|0] top_share_per_mille=[GetGlobalVariable('te_pa_sc_size_top').GetValue|2] top_cap=[GetGlobalVariable('te_pa_sc_size_cap').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] (above_zero=0: weekly_profit at a headquarters reads nothing; a top share of 250 per mille or more: a double count; size the firm by its owned levels' share instead, or hold the cap at 2) date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -2610,6 +2621,7 @@ te_pa_debug_size = {
 			remove_global_variable = te_pa_sc_size_top
 			remove_global_variable = te_pa_sc_size_cap
 			remove_global_variable = te_pa_sc_size_until
+			remove_global_variable = te_pa_sc_size_early
 		}
 	}
 }

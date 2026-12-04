@@ -391,7 +391,8 @@ hidden: the firm's ask is stored (`te_pa_cn_ask`, `te_pa_cn_ask_host`) but shown
 **What exists.** Invest Here (pa4) is the one request tied to a place: from a state's card, a firm's concession-family
 pull on its type in that state for ten years (`private_actors.md` § The State Card, "Invest Here"; § Favor). Each
 home holding is one variable on the firm (`te_pa_press`, `te_pa_found_state`, `te_pa_town_state`,
-`te_pa_lab_state`), and a firm holds at most two concessions (P4).
+`te_pa_lab_state`), and a firm holds at most two concessions (P4; note of 2026-12-04: since P4's first step the cap
+grows with the firm's profit, `private_actors.md` § Abroad, "Size and the cap").
 
 **Package: a design spec** (`docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md`), for the owner to approve,
 covering:

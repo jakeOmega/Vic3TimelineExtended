@@ -1261,9 +1261,3 @@ te_pa_size_after = {
 
 # Company scope. Its size (1836 pounds of profit a year, smoothed), 0 before its first reading.
 te_pa_v_size = { value = 0 if = { limit = { has_variable = te_pa_size } value = var:te_pa_size } }
-
-# Company scope. Its size as a share of the world's GDP (0 to 1): for the self-check and the hovers.
-te_pa_size_share = {
-	value = te_pa_v_size
-	divide = gm_world_gdp_1836
-}

@@ -48,6 +48,31 @@ te_pa_cn_holds_firm = {
 	}
 }
 
+# State scope, slot N (scope:te_pa_inv_to a country; issue #2171, P4 of the play-test notes of 2026-12-04): it holds a
+# concession whose Involvement goes to that country, as te_pa_cn_involve sends it: under the flag of a protector still
+# alive, to the protector; otherwise to its home. te_pa_inv_adders_at counts them.
+te_pa_cn_adds_to = {
+	has_variable = te_pa_c$N$_str
+	OR = {
+		AND = {
+			var:te_pa_c$N$_flag ?= 1
+			var:te_pa_c$N$_protector ?= {
+				is_country_alive = yes
+				this = scope:te_pa_inv_to
+			}
+		}
+		AND = {
+			NOT = {
+				AND = {
+					var:te_pa_c$N$_flag ?= 1
+					var:te_pa_c$N$_protector ?= { is_country_alive = yes }
+				}
+			}
+			var:te_pa_c$N$_home ?= scope:te_pa_inv_to
+		}
+	}
+}
+
 # Slot N stands on a legal basis (second pass § 6.5): the code its quarter read (te_pa_cn_basis_read), above 0. A slot
 # from the first version has none recorded until its first quarter, and reads as without one. What the basis licensed
 # goes with it: the Concessions track's privilege and draw read this.
@@ -365,16 +390,24 @@ te_pa_cn_expel_on = {
 # ---------------------------------------------------------------------------
 
 # Opening a concession (§ 7.1), opportunistic (te_pa_act, after the goal's verb): a firm seeking Cheaper Inputs or
-# Dominance, with room for another (fewer than its cap by size on a legal basis: te_pa_v_cn_based_n, te_pa_cn_max_firm), not retrenching, private ownership standing at home, the wait since its last
-# look over, and funds to spare for the cheapest site. The search is the effect's (te_pa_do_open_concession).
-# te_pa_can_open_concession in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
-# holds and te_pa_can_open_concession does not).
+# Dominance, not retrenching, private ownership standing at home, the wait since its last look over
+# (te_pa_cn_may_look), with room for another (fewer on a legal basis than its cap by size: te_pa_v_cn_based_n,
+# te_pa_cn_max_firm), and funds to spare for the cheapest site. The search is the effect's (te_pa_do_open_concession).
+# te_pa_can_open_concession in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds
+# when this holds and te_pa_can_open_concession does not).
 te_pa_can_open_concession_but_money = {
+	te_pa_cn_may_look = yes
+	te_pa_v_cn_based_n < te_pa_cn_max_firm
+}
+
+# Its goal and state allow a look abroad, room aside: the opening's and the petition for rights', which waives the room
+# for a concession the firm holds whose basis has gone (te_pa_can_declare_rights; P4 of the play-test notes of
+# 2026-12-04: a firm over a cap that fell keeps what it holds, so it may still ask to restore one).
+te_pa_cn_may_look = {
 	OR = {
 		var:te_pa_goal ?= 1
 		var:te_pa_goal ?= 5
 	}
-	te_pa_v_cn_based_n < te_pa_cn_max_firm
 	te_pa_retrenching = no
 	owner = { te_pa_private_ownership_ended = no }
 	te_pa_wait_over = { VAR = te_pa_cn_again }

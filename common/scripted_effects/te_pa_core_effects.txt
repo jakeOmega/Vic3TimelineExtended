@@ -1303,6 +1303,9 @@ te_pa_row_sync = {
 	# campaign, defiance and rivals. A movement actor's row is the else branch below.
 	if = {
 		limit = { te_pa_is_ma = no }
+		# P4 of the play-test notes of 2026-12-04: its concession cap by size, for the concessions card's head
+		# (te_pa_r_cn_cap; te_pa_r_size gives the hover its share of the world's GDP).
+		set_variable = { name = te_pa_cn_cap_shown value = te_pa_cn_max_firm }
 		# The holdings as the state knows them (Task 4, § 4.6: a secret holding shows nowhere under its firm's name, so
 		# its strength reads 0 on the row until it is exposed: the captured regulator; a cartel is always known, pa7,
 		# and the row copies its own figures), and whether the cartel is lawful.
@@ -1633,6 +1636,9 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst_trouble TO = te_pa_r_cn_trouble }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_rivals TO = te_pa_r_cn_rivals }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst TO = te_pa_r_cn_worst }
+			# P4 of the play-test notes of 2026-12-04: its cap by size and its size, for the card's "N of M" line.
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_cap_shown TO = te_pa_r_cn_cap }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_size TO = te_pa_r_size }
 			# Task 10: Boldness, defiance (and where), a protector countdown.
 			# Second pass § 6.7: Boldness as the state can know it and its nine terms in points, signed, which sum to it
 			# before its clamp (te_pa_bd_write; the cn term from the concessions its home sees).

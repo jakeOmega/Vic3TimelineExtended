@@ -5704,7 +5704,10 @@ types te_pa_widget_types
 	### neither, since its own row says it. Then each concession its home knows
 	### of (te_pa_ab_out, the firm's own and not kept quietly) with its own
 	### figures; defiance and a protector while either runs; Enforce the Order
-	### while the firm defies its government.
+	### while the firm defies its government. P4 of the play-test notes of
+	### 2026-12-04: first among its lines, how many it holds of its limit by
+	### size (te_pa_r_cn_cap, from its last row sync; the hover gives the rule
+	### and its share of the world's GDP).
 	type te_pa_card_cn = te_pa_holding_card {
 		blockoverride "card_icon" {
 			texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
@@ -5731,6 +5734,11 @@ types te_pa_widget_types
 			text = "te_pa_aw_cn_count"
 		}
 		blockoverride "card_effects" {
+			te_pa_card_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_cap'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_det_cn_cap_tt"
+				text = "te_pa_det_cn_cap"
+			}
 			te_pa_card_line = {
 				visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)2' )]"
 				tooltip = "te_pa_chip_concession_tt"

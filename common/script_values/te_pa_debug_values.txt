@@ -349,9 +349,16 @@ te_pa_sc_im_out_line = { value = te_pa_v_own_levels subtract = 0.5 }
 te_pa_sc_im_inv_value = { value = 0 if = { limit = { has_variable = te_pa_inv_levels } value = var:te_pa_inv_levels } }
 
 # firm_size (P4, te_pa_debug_size): the readings of firms of this many levels or more count; the verdict comes twelve
-# months after the first; a share of the world's GDP this high (per mille) or more is a double count.
+# months after the first; a share of the world's GDP this high (per mille) or more is a double count. A game whose
+# first reading comes while the world factor is below te_pa_sc_size_early_wf is read against the East India Company:
+# its top share per mille must lie from te_pa_sc_size_early_low to te_pa_sc_size_early_high (July 1836's fixture save:
+# 16,572 to 29,567 a week, 2.1 to 3.8 per mille; at twice the panel's figure it would read 4.3 to 7.6, at half 1.1
+# to 1.9; no game rule of the mod or vanilla starts without it, and the next firm reads 0.7).
 te_pa_sc_size_levels = 20
 te_pa_sc_size_top_line = 250
+te_pa_sc_size_early_wf = 1.3
+te_pa_sc_size_early_low = 2
+te_pa_sc_size_early_high = 5
 te_pa_sc_size_until_value = {
 	value = te_history_month_index
 	add = 12

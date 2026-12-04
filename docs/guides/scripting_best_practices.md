@@ -6738,9 +6738,11 @@ shape too, and reads right.
 No company-scope trigger or link reads a company's profit, but the company panel's own tooltip
 (`COMPANY_TREND_PROFIT_TOOLTIP`) says the profit is "due to company HQs" and lists each headquarters' balance
 (`COMPANY_HQ_PROFIT_ENTRY`, `REGIONAL_COMPANY_HQ_PROFIT_ENTRY`). So in company scope the profit a week is the main
-headquarters' `weekly_profit` (a `building_company_<type>` in its country, found with `random_scope_building`) plus
-`every_scope_regional_hqs = { add = weekly_profit }` (regional ones are `building_company_regional_headquarter`, a
-different type), and a year's is that times 52. The owner's "annual profit" figures are that: SAP's save trend, 83.2
+headquarters' `weekly_profit` (`building_<company type>`, such as `building_company_basic_fabrics`, in its country,
+found with `random_scope_building`) plus `every_scope_regional_hqs = { add = weekly_profit }` (regional ones are
+`building_regional_<company type>`, such as `building_regional_company_hbc`; never the templates
+`building_company_headquarter` and `building_company_regional_headquarter`, which no building in a game has: §§ "A
+Company's Headquarters Is a Building Type of Its Own"), and a year's is that times 52. The owner's "annual profit" figures are that: SAP's save trend, 83.2
 million a week, times 52 is the 4.3 billion the owner read off the panel (2026-12-04). `weekly_profit` at a
 headquarters reads above 0 (the Company Headquarters map's `hq_profit` self-check, 2026-11-11); that the sum equals the
 panel's figure is the Private Actors `firm_size` self-check's (P4, `te_pa_size_read`). In a binary save the company

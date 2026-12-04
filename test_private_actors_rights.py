@@ -115,7 +115,12 @@ class AskTest(unittest.TestCase):
         parts = [(k, o, v) for k, o, v in items(body)]
         self.assertEqual(parts[0], ("te_pa_move_open", "=", "yes"))
         flat = {(k, v) for k, _o, v in parts if isinstance(v, str)}
-        self.assertIn(("te_pa_can_open_concession_but_money", "yes"), flat)
+        # P4 of the play-test notes of 2026-12-04: the look's gates, and the cap by size waived for an ask to restore a
+        # concession the firm holds whose basis lapsed (test_private_actors_giants.py HeldAskTest).
+        self.assertIn(("te_pa_cn_may_look", "yes"), flat)
+        ors = [v for k, _o, v in parts if k == "OR"]
+        self.assertIn([("var:te_pa_cn_ask_held", "?=", "1"), ("te_pa_v_cn_based_n", "<", "te_pa_cn_max_firm")],
+                      [[(k, o, v) for k, o, v in items(n)] for n in ors])
         self.assertIn(("has_variable", "te_pa_cn_ask"), flat)
         nots = [v for k, _o, v in parts if k == "NOT"]
         self.assertIn([("has_variable", "te_pa_rp_state")], [[(k, v) for k, _o, v in items(n)] for n in nots])
