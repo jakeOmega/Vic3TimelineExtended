@@ -15,7 +15,7 @@ calls expanded from their own files and the owner's laws read in its country) ag
   already 0 there, a charter and Freedom of Contract notwithstanding;
 - the weight is still held to 0.5-1.5, and its worked figures (the PR's table) hold;
 - the weight is read in the firm's scope at its turn, after the readings and the AI's posture the trigger reads;
-- the Dominance concept says what the code does.
+- the Dominance concept says the antitrust law counts, and the weight moves both ways.
 
 Run: .venv/bin/python -m pytest test_private_actors_dom_law.py -q
 """
@@ -224,10 +224,10 @@ class ScopeTest(unittest.TestCase):
 class ConceptTest(unittest.TestCase):
     def test_the_concept_says_what_the_code_does(self):
         line = next(ln for ln in text(CONCEPTS).splitlines() if ln.startswith(" concept_te_pa_goal_dominance_desc:"))
-        self.assertIn("While the law or a monopoly charter lets the firm hold a cartel, the firm wants Dominance more.",
-                      line)
-        self.assertIn("While the law makes a cartel illegal for the firm, the firm wants Dominance less.", line)
-        self.assertIn("A cautious executive is put off by that law, and a bold executive hardly at all.", line)
+        # The goal concepts are held to 500 rendered characters (test_private_actors_window.GoalConceptTest), which left
+        # this one room for a sentence: the law's direction and the executive's part are the guide's (03-economy.md's
+        # goal table) and the system doc's.
+        self.assertTrue(line.rstrip().endswith('The antitrust law sways it too."'), line)
         self.assertGreater(fig("te_pa_w_dom_lawful"), 0)
         self.assertLess(fig("te_pa_w_dom_unlawful"), 0)
         cautious = DomEval({"te_pa_v_bold": -1}).num("te_pa_w_dom_timid_value")

@@ -4414,3 +4414,31 @@ concession abroad under investment rights.
 694. **A town left behind by the works.** A firm whose works (seat) moved, keeping its town in the old state: that town's
      ceiling term now reads the firm's share in the town's state, not 0. Note whether its strength settles where it
      should.
+
+### The play-test notes of 2026-12-04: Dominance's weight by the antitrust law (items 711 to 714; 2026-12-04)
+
+The owner, 2026-12-04: "could we also have Dominance's weight increased when cartels are legal and reduced when they
+are illegal (with the latter in inverse proportion to their boldness)". Where a firm may hold a cartel lawfully its
+Dominance weight is 0.2 higher; where a cartel is unlawful but not banned it is 0.3 × (1 − Boldness) ÷ 2 lower, so
+0.3 for the most cautious executive, 0.15 at Boldness 0 and nothing for the boldest (`docs/systems/mod_systems/private_actors.md`
+§ Goals, "Dominance and the antitrust law"). A plain build serves: a country with a dozen firms, the antitrust law
+set by console between turns, and each firm's Temperament hover (its Boldness) beside its Dominance goal's hover
+("weight N"). The weight moves only at the firm's next turn, once a year.
+
+711. **Lawful and unlawful.** For a firm neither prosperous nor in a boom or slump, the Dominance weight reads, at
+     Boldness −1, 0 and 1: 0.90, 1.20 and 1.50 under Freedom of Contract or Guilds and Chartered Monopolies; 0.50,
+     0.85 and 1.30 under Antitrust Enforcement; 0.70, 1.00 and 1.30 under Command or Cooperative Economy (where its
+     pressure, and so its score, is 0). A prosperous firm reads 0.15 more, a boom 0.2 more and a slump 0.2 less, the
+     whole held to 0.5 to 1.5.
+712. **Regulated Utilities and the charter.** Under Regulated Utilities a power or infrastructure firm reads the
+     unlawful weight and a firm of any other sector the lawful one. A chartered firm whose charter stands under
+     Antitrust Enforcement (grandfathered) reads the lawful weight.
+713. **Dirigiste Policy and the posture.** Under Dirigiste Policy, a Favored firm reads the lawful weight and a
+     Neutral or Restrained one the unlawful weight, at its next turn. The exploit lens: Favoring a firm just before its
+     turn and Restraining it after steers its goal toward Dominance for a year and earns the government nothing (no
+     Favor beyond Favored's usual point at the turn, no cheaper Ease the Cartel, no proof). Note any gain.
+714. **The goal choice and a standing cartel.** In a long AI game, count firms on Dominance by antitrust law (the AI
+     probe's Dominance count): under Antitrust Enforcement fewer cautious firms hold it. A firm that leaves Dominance
+     while it holds an unlawful cartel keeps the cartel (its upkeep paid, its points still bought, its cut still
+     taken) and turns to another goal, usually A Friendly Law. Its Ease the Cartel price falls (its goal no longer
+     counts against), and Leave Them Be is no longer doubled for Dominance. The Dominance concept ends "The antitrust law sways it too."
