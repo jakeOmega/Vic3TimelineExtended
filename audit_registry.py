@@ -324,7 +324,11 @@ AUDITS: tuple[Audit, ...] = (
         "`scaling_modifiers_while_active`). A state action's read of its own organization's people that decides only "
         "its availability or price flags like any other: the owner allowed it (2026-12-02), and the coordinator "
         "lists such a flag, after reading it against the module's checklist, resting on `availability_or_price`; a "
-        "builder never adds an entry.",
+        "builder never adds an entry. An organization may ask for a law of any group, in either direction: its "
+        "Demand, its petition and the government's pledge read a law, store its number and name it, and none of "
+        "that is a flag (the owner, 2026-12-04: the rule is that nothing targets a specific ethnic or religious "
+        "group, and a law names no people). Only a change of such a law, or of its enactment chance, by a state "
+        "action or the organizations' own script fails.",
         note="The owner's bar (2026-12-01): an action may target the organization, even tyrannically, but not the "
              "kind of people. A read of identity in a trigger or a value is allowed outside a state action. "
              "`test_pa_identity_audit.py` holds a fixture of each forbidden and each allowed form, and each evasion "

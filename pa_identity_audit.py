@@ -120,6 +120,20 @@ holds a type that acts by kind; and every group one of whose laws' script (`on_a
 `on_*`, and the scripted effects they call) acts on people by kind (#2262's review: slavery is found so from
 `enslave_discriminated_farm_workers`).
 
+**A law an organization asks for is general** (the owner, 2026-12-04, on the identity rule: "the rule I had ... was
+that you cannot deliberately target a specific ethnic or religious group - i.e. you cannot enact a 'expel the Jews'
+decision or destroy Mecca or the like. Having fascists unable to oppose minority protections is nonsensical at best
+and whitewashing at worst."). A law names no people. So an organization may ask for a law of any group, the groups
+above included, in either direction: its Demand (`most_desired_law`), its petition, the government's pledge and the
+AI's answer read a law (`has_law`, `is_enacting_law`, `law_is_available`, `law_stance`), store its number and name it
+in text, and none of that is a flag (test_pa_identity_audit.py's DemandRuleTest pins the forms both ways). What the
+law groups bind is script that changes a law (`activate_law`, `start_enactment`, `copy_laws`) or its enactment chance
+(a modifier): in a state action (b), which is aimed at one organization, often one people's, so a law it changed would
+answer that people with a law on everyone of their standing; and in the organizations' own doing (c), since no
+organization enacts a law (the country does, through its own enactment). Slices B1 and C of the organizations had
+read the law groups as a bar on what an organization may ask for and left those laws out of its Demand; the owner's
+note of 2026-12-04 corrected that over-strict reading.
+
 Not caught, and what guards it (#2287's residue too): a walk over the organizations made in a definition of theirs
 that nothing calls is read as a dispatcher's (each walked organization's own doing), as a country's quarter is; the row's
 builders and a stage event are trusted to fill `te_pa_r_firm` and `te_pa_org_ev_mv` from the organization they name,
@@ -3155,7 +3169,11 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
             f"{result.modifiers_read}",
             f"- entities started (a journal entry, a decree, a trait, ...): {result.entities_read}",
             f"- flags: {len(result.unreviewed)}", f"- reviewed: {len(result.exemptions)}", "",
-            "## Law groups that act by kind of people", ""]
+            "## Law groups that act by kind of people", "",
+            "A state action, or the organizations' own script, that changes a law of one of these groups or its "
+            "enactment chance fails. An organization may still ask for any of them, in either direction (its Demand, "
+            "its petition, the government's pledge): a law names no people, and the identity rule is that nothing "
+            "targets a specific ethnic or religious group (the owner, 2026-12-04).", ""]
     for group, why in sorted(result.law_groups.items()):
         out.append(f"- `{group}`: {why}")
     out.append("")
