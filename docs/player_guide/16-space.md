@@ -746,10 +746,13 @@ unclaimed site at the same location, of its ship's stage or an earlier one. If
 there is none, the fleet stays there with no site, and an event tells you once.
 A colony fleet of yours with no site founds nothing by itself: choose a site
 where it is with Found (see [Colony ships by hand](#colony-ships-by-hand)), send
-it to another location, or bring it home. A colony fleet waiting at Earth with
-no site goes out on your next automatic launch in place of a new colony fleet,
-so that launch takes no new slot and costs only its off-window premium. AI
-colony fleets still found where they can. Colony fleets that left before Full
+it to another location, or bring it home. A fleet the program sent is yours
+once you send it with Go: it gives up its site and founds only with Found. A
+single colony ship waiting at Earth with no site goes out on your next automatic
+launch in place of a new colony fleet. That launch takes no new slot, and the
+progress the waiting ship cost comes back to the bar, so you pay the site's
+cost once. A fleet of two or more colony ships at Earth waits for your orders.
+AI colony fleets still found where they can. Colony fleets that left before Full
 Colonies flew them in fleets land as they would have, listed under Launched
 before colony ships.
 
@@ -774,11 +777,13 @@ Automatic is the program described above. With By Hand, each new colony ship is
 built at Earth and waits there for your orders. A ship is of your target's
 stage, or else of the nearest stage with a site you can target. It costs its
 stage's progress, with no off-window premium, and at most one is built a month.
-Ships of the same stage wait together in one fleet at Earth, so only a new stage
-takes a fleet slot. No ship is built while an enemy fleet or an enemy's Orbital
-Battlestation is at Earth, or while every slot is taken with no fleet of that
-stage at Earth. The bar keeps its progress meanwhile, and Colony Fleets names
-the hold. AI programs always dispatch automatically.
+Ships of the same stage and drive wait together in one fleet at Earth, so only
+a new stage or a new drive takes a fleet slot. The bar's goal is the next ship's
+price. No ship is built while an enemy fleet or an enemy's Orbital Battlestation
+is at Earth, or while every slot is taken with no such fleet at Earth. The bar
+keeps its progress meanwhile, and Colony Fleets names the hold. Switching
+between Automatic and By Hand keeps the progress too. AI programs always
+dispatch automatically.
 
 You fly these fleets as any other. Go needs the propellant for the trip, so a
 fleet with tenders reaches farther than colony ships alone. Transfer moves
