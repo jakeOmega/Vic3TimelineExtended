@@ -1006,6 +1006,33 @@ te_pa_tip_sides_shown = {
 # second level names (te_pa_lawtip_name), which names them by it.
 te_pa_tip_power_points = { value = te_pa_v_power multiply = 100 }
 
+# Country scope. The first level's "and N more" under a side (te_pa_lawtip_enact_more_<side>, play-test notes U6):
+# the firms the side counts less those named above it, which are the spenders by their open money, or, while no
+# firm on the side has put money in, the three the second level names (3 is private_actors_config.LAW_TIP_NAMED;
+# test_law_effects_gui.py holds the two equal). Stored figures only: no pass over the companies.
+te_pa_tip_more_for = {
+	value = te_pa_pol_n_for
+	if = {
+		limit = { te_pa_pol_amt_for_1 > 0 }
+		subtract = 1
+		if = { limit = { te_pa_pol_amt_for_2 > 0 } subtract = 1 }
+		if = { limit = { te_pa_pol_amt_for_3 > 0 } subtract = 1 }
+	}
+	else = { subtract = 3 }
+	min = 0
+}
+te_pa_tip_more_against = {
+	value = te_pa_pol_n_against
+	if = {
+		limit = { te_pa_pol_amt_against_1 > 0 }
+		subtract = 1
+		if = { limit = { te_pa_pol_amt_against_2 > 0 } subtract = 1 }
+		if = { limit = { te_pa_pol_amt_against_3 > 0 } subtract = 1 }
+	}
+	else = { subtract = 3 }
+	min = 0
+}
+
 
 # ---------------------------------------------------------------------------
 # The petition for a law or a tariff (Task 5b; § 8.4): kind 3 on the declared-move frame. Every number is a first

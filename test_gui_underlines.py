@@ -16,10 +16,14 @@ whose line carries the hover (the Banking notes' "Banking Cycle").
 import glob
 import os
 import re
+import sys
 import unittest
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 LOC_DIR = os.path.join(REPO, "localization", "english")
+
+sys.path.insert(0, os.path.join(REPO, "scripts", "generators"))
+import gen_law_effects_gui as law_gen  # noqa: E402
 
 # Vanilla's own underlines in the mod's copies of its panels, left as vanilla
 # has them: the treaty acceptance lines, unused arable land, the government
@@ -28,6 +32,15 @@ VANILLA_OWN = {
     "gui/right_click_menu.gui": 2,
     "gui/states_panel_buildings.gui": 1,
     "gui/politics_panel_overview.gui": 1,
+}
+
+# A generated copy of vanilla's types, its changes each in a generator's
+# `### MOD: ...` / `### END MOD ###` block: vanilla's own underlines counted
+# outside the blocks, and the blocks held to the rule. The Enact button's
+# tooltip (RegularTooltip_LawEnactment): "and N more" movements, whose hover
+# opens the rest of the list in a nested tooltip.
+GENERATED_COPIES = {
+    "gui/00_te_law_effects.gui": (law_gen.MOD_OPENERS, law_gen.MOD_CLOSE, 1),
 }
 
 # A nested tooltip: the underline marks the one word that opens it.
@@ -61,6 +74,21 @@ def _code(text):
     return "\n".join(out)
 
 
+def _split_mod_blocks(text, openers, close):
+    """(vanilla's lines, the MOD blocks' lines) of a generated copy."""
+    vanilla, mod, depth = [], [], 0
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if stripped.startswith(openers):
+            depth += 1
+        (mod if depth else vanilla).append(line)
+        if stripped == close:
+            depth -= 1
+            assert depth >= 0, "an END MOD with no MOD block open"
+    assert depth == 0, "a MOD block left open"
+    return "\n".join(vanilla), "\n".join(mod)
+
+
 def _loc():
     out = {}
     for path in sorted(glob.glob(os.path.join(LOC_DIR, "**", "*.yml"), recursive=True)):
@@ -77,7 +105,14 @@ class GuiTest(unittest.TestCase):
             rel = os.path.relpath(path, REPO).replace(os.sep, "/")
             code = _code(_read(path))
             with self.subTest(file=rel):
-                if rel in VANILLA_OWN:
+                if rel in GENERATED_COPIES:
+                    openers, close, count = GENERATED_COPIES[rel]
+                    vanilla, mod = _split_mod_blocks(_read(path), openers, close)
+                    self.assertTrue(mod.strip(), "no MOD block found: the generator's markers changed")
+                    self.assertEqual(_code(vanilla).count("#tooltippable"), count,
+                                     "vanilla's count changed, or an underline added outside a MOD block")
+                    self.assertNotIn("#tooltippable", NESTED.sub("", _code(mod)))
+                elif rel in VANILLA_OWN:
                     self.assertEqual(code.count("#tooltippable"), VANILLA_OWN[rel],
                                      "an underline the mod added to vanilla's panel, or vanilla's count changed")
                 else:

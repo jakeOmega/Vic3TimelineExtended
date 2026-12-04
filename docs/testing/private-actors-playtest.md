@@ -4072,3 +4072,88 @@ serve; the figures below are read from them (the fixture save of July 1836 and `
      (Isolationism, Command Economy, an embargo), the host's Expel, two slots a state shared with the host's own firms'
      rivals, and the concession's ceiling (40, the posture's ±20, the basis's 0–20). If one host ends with more than
      ten of one firm's concessions, note the host and its laws.
+
+### The play-test notes of 2026-12-03: P5, technology gates for the bombings and their counters (items 631 to 636; 2026-12-04)
+
+The owner: "Need to gate some actions with tech (e.g. Terrorism and Antiterrorism)"; on the plan's table, P-e: "As the
+table" (`private_actors.md` § Organizations, "Technology gates"). Attack and the three Sabotages need Dynamite in the
+organization's own country; a Sweep needs Identification Documents; Terrorism and Antiterrorism halves the authority
+Protect the State holds; Mass Surveillance and Automated Surveillance each add 5 to an organization's chance of
+exposure. Use a game from 1836 with an Armed organization (a Union, a Vanguard or a National organization) before
+Dynamite, then console-research Dynamite and Identification Documents.
+
+631. **No bombing before Dynamite.** Before the country has Dynamite, an Armed organization's ledger shows no Attack,
+     Sabotage, infrastructure sabotage or concession sabotage line (codes 407, 408, 419 to 422, 441, 442), and no state
+     carries Sabotage, Sabotaged Infrastructure or an organization's attack modifier from it. Assassination attempts,
+     street fights, expropriations and parallel administrations still appear. After Dynamite is researched, the next
+     Armed turns may bomb again.
+632. **The fallback.** An Armed Legitimist, paramilitary or National organization before Dynamite whose aim is Power or
+     Autonomy, and an Armed Union whose aim is Labor's Share, fights in the streets where it has a foe, or else
+     petitions for terms (an alert and the "Petitions and Talks" section on its page), instead of doing nothing year
+     after year. Its aim on the page stays as it was.
+633. **The Sweep button and the events.** Before Identification Documents, the Sweep button on an Armed or Underground
+     organization's page is grayed, and its hover's first line reads "We have researched Identification Documents" in
+     red, with the other conditions in their own colors. In the "Under Arms" event and the regicide and attack events,
+     the Sweep option is grayed with the same red line first and the usual sentence below it in green where the rest
+     holds. An AI government in the same position Prosecutes or declares Emergency Measures instead (its ledger shows no
+     Sweep line, 378).
+634. **A Sweep under way.** A Sweep started in a country with Identification Documents runs its six months and its end
+     cut whatever happens. (No in-game way removes a technology; this checks that nothing ends a running Sweep early.)
+635. **Protect the State's authority.** In a country with Terrorism and Antiterrorism, Protect the State's button reads
+     "We have 25 authority free" as its test, the cost line "It holds 25 authority while it lasts", and the line
+     "Because we have researched Terrorism and Antiterrorism, the authority the guard holds is halved." The country's
+     States Under Guard modifier holds 25 a guarded state. Without the technology the figures are 50 and the line reads
+     "Once we have researched ...". A guard standing when the technology is researched holds 25 from the next month's
+     end.
+636. **Exposure and the text.** Mass Surveillance's and Automated Surveillance's tooltips in the technology panel each
+     list +5 Chance of Exposing Organizations' Secrets, and an organization's Chance of Exposure hover gives the laws',
+     institutions' and technologies' sum with them in it. Hover the Power, Resistance, Labor's Share and Autonomy aims
+     and the three kinds: "attack" and "sabotages" are links to the Bombing concept, whose hover says Dynamite is needed
+     and names the fallback; each but the Vanguard kind ends "Bombing needs Dynamite." and no hover runs past its box.
+
+### The play-test notes of 2026-12-03: U6, the law tooltip's Firms block in vanilla's style and the Enact button's summary (items 669 to 674; 2026-12-04)
+
+The owner's note: "Law enactment tooltips could use formatting to match others, Enact button tooltip and similar could
+use it added as well." The law tooltip's Firms block (private_actors.md § Politics at Home, "The law tooltip") now
+reads as vanilla's endorsement blocks beside it, and every Enact button's tooltip ends with a two-lines-a-side summary
+("The Enact button's summary"). The wording these items quote supersedes items 273 to 276's ("Your firms, by what it
+does to them:", "For: N", "Against: N, £X put in openly"); what those items check otherwise still holds. A 1900
+Germany, Britain or the United States with several firms in different sectors, the rule on, serves; the Antitrust,
+Labor Rights and Economic System groups split firms most often.
+
+669. **The Firms block looks like its neighbors.** Open the change-law panel of a covered group and hover a law you are
+     not enacting on which your firms stand on both sides. After "Movements and Agitators:" and its icons, a blank line,
+     then "Firms:" in the same title style as "Movements and Agitators:" (the word underlined as a concept link; its
+     hover is vanilla's Company concept). Under it "Firms in favor: N" behind the green approval tick and "Firms
+     opposed: N" behind the red disapproval mark, at the same indent as the movement icons, each with up to three
+     "Name (Market Power N)" lines indented one step further. **Screenshot**: the title's size and color match
+     vanilla's header, and the icons sit on the text's baseline at the size the "N Interest Groups endorse this law"
+     line uses.
+670. **"and N more", live.** On a law where four or more of your firms stand on one side, the side shows three names
+     and then "and N more", N being the count above less three (5 in favor: "and 2 more"). On a side of three or fewer
+     there is no such line. While a covered law is being enacted and its sides are open: "Firms in favor: N", then
+     "Money given openly: £X" while some money has been given, the spenders with their sums, and "and N more" with N
+     the count less the spenders listed; on a side where no firm has spent yet, the three with the most Market Power
+     and "and N more" with N the count less three. The figure must never read below 0 or show as "and 0 more".
+671. **The Enact button's summary.** Select a covered law you could enact and hover the Enact button. After the
+     tooltip's own content (the chances, the approval changes, the movements), a blank line, then "Firms in favor: N"
+     with "Leading firm: Name (Market Power N)" indented under it, and the same for "Firms opposed: N". A side with no
+     firm is left out; a law no firm of yours cares about shows nothing and no blank line. Check the same on an Enact
+     button in the interest group panel's list of laws (`law_enactment_controls`), which shares the tooltip. **If the
+     leading firm's line prints nothing or a raw key** while the law tooltip's names print, the `$MAX$`/`$LINE$`
+     parameters of `te_pa_gen_tip_names_<side>` are the part that fails: compare `te_pa_lawtip_lead_<side>_sgui` with
+     `te_pa_lawtip_<side>_sgui` in `te_pa_sguis.txt`.
+672. **Counts agree.** On the same law the summary's two counts equal the law tooltip's, and its leading firm is the
+     first name under that side in the law tooltip.
+673. **Hidden otherwise, and gone with the rule.** As item 276 for the summary: a law no firm stands on, a law of a group
+     the firms ignore, another country's law (no Enact button there; the law tooltip as item 276), and, after switching
+     the rule off mid-game, the Enact button of any covered law: its tooltip is vanilla's, ending with the movements,
+     with no blank line after them. Note `debug.log` and `error.log` while hovering: no line naming
+     `00_te_law_effects.gui`, `RegularTooltip_LawEnactment`, `te_pa_tip_law` or `te_pa_lawtip`. At load, gui.log's
+     "already registered" line for `RegularTooltip_LawEnactment` is the expected one (vanilla_known_bugs.md, the
+     `00_te_` prefix entry).
+674. **The cost.** In a large late-game country with many firms, hover a covered law with four or more firms on each
+     side, then its Enact button, and compare the frame rate with a hover over an uncovered law (item 276 read about 80
+     against 100 with the old block). The law tooltip's block now costs up to eleven passes over your firms a frame
+     (seven before), the Enact summary up to seven. If the drop is noticeable, the "and N more" lines are the four new
+     passes: say so, and the fix is to drop the level-2 "and N more" (the count above already gives the total).

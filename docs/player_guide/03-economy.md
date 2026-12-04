@@ -1165,7 +1165,9 @@ law's tooltip counts your firms for and against it and names the three with the
 most Market Power on each side. Once the sides of the law you are enacting
 open, soon after the enactment starts, its tooltip gives what each side has put
 in instead, naming the three that have put in most, or the three with the most
-Market Power on a side where no firm has paid yet. The tooltip of your trade
+Market Power on a side where no firm has paid yet. The tooltip of the Enact
+button gives the same two counts and the firm with the most Market Power on each
+side. The tooltip of your trade
 policy in force names no firms: firms weigh a trade policy as a change from the
 one in force, so a firm it burdens shows on the policies it would rather have. A
 firm whose goal is A Friendly Law puts money behind its side every year, and

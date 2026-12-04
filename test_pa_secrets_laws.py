@@ -64,8 +64,12 @@ CARRIERS = {
     REGULATOR: {"law_freedom_of_information": 5, "law_open_government": 10, "law_state_secrets": -10},
     CEILING: {"law_no_ip_protection": -20, "law_creative_commons": -20, "law_open_source_innovation": -20},
     ORG: {law: v for table in (osa.POLICE, osa.SECURITY, osa.SPEECH, osa.PRIVACY) for law, v in table.items()
-          if law and v} | osa.ORG_PER_LEVEL,
+          if law and v} | osa.ORG_PER_LEVEL | {
+        # P5 of the play-test notes of 2026-12-03 (the owner's P-e, "As the table": surveillance finds networks): two
+        # technologies, a first guess each; a technology counts as a law in force in the sums below
+        "mass_surveillance": 5, "automated_surveillance": 5},
 }
+ORG_TECHS = ("mass_surveillance", "automated_surveillance")
 INSTITUTIONS = (POLICE, HOME_AFFAIRS, INTEL)
 EXPOSE_MAX = 50
 RIGHT_TO_INFORMATION = ("law_state_secrets", "law_informal_government_secrecy", "law_freedom_of_information",
@@ -163,6 +167,11 @@ class CarrierTest(unittest.TestCase):
         self.assertEqual(sorted(named - laws), [])
         self.assertIn("institution_ministry_of_intelligence_and_security = {",
                       text("common/institutions/extra_institutions.txt"))
+        # P5: vanilla's Mass Surveillance and the mod's Automated Surveillance
+        import json
+        vanilla = json.loads((ROOT / "vanilla_parsed" / "common" / "technologies.json").read_text(encoding="utf-8"))
+        self.assertIn("mass_surveillance", vanilla)
+        self.assertRegex(text("common/technology/technologies/era_9.txt"), r"(?m)^automated_surveillance = \{")
 
     def test_an_injected_carrier_is_vanillas_alone(self):
         # INJECT reaches only a vanilla entity the mod neither defines nor REPLACEs (scripting_best_practices.md,
@@ -170,7 +179,8 @@ class CarrierTest(unittest.TestCase):
         import json
         snap = ROOT / "vanilla_parsed" / "common"
         vanilla = set(json.loads((snap / "laws.json").read_text(encoding="utf-8"))) | set(
-            json.loads((snap / "institutions.json").read_text(encoding="utf-8")))
+            json.loads((snap / "institutions.json").read_text(encoding="utf-8"))) | set(
+            json.loads((snap / "technologies.json").read_text(encoding="utf-8")))
         mod = "\n".join(source for _path, source in common_sources())
         injected = {}
         for field in CARRIERS:
@@ -182,7 +192,7 @@ class CarrierTest(unittest.TestCase):
                                          "law_no_police", "law_dedicated_police", "law_militarized_police",
                                          "law_secret_police", "law_shinsengumi", "law_third_section", "law_okhrana",
                                          "law_extraordinary_commission", "law_national_guard",
-                                         "law_guaranteed_liberties", POLICE, HOME_AFFAIRS})
+                                         "law_guaranteed_liberties", POLICE, HOME_AFFAIRS, "mass_surveillance"})
         for name in injected:
             with self.subTest(entity=name):
                 self.assertIn(name, vanilla)
@@ -404,7 +414,8 @@ class DisplayTest(unittest.TestCase):
     def test_the_organizations_hover_gives_the_laws_sum(self):
         hover = loc(LOC)["te_pa_osa_expose_tt"]
         self.assertIn("ScriptValue('te_pa_osa_expose_laws')|+0]", hover)
-        for name in (f"${ORG}$", "$institution_home_affairs$", "$institution_ministry_of_intelligence_and_security$"):
+        for name in (f"${ORG}$", "$institution_home_affairs$", "$institution_ministry_of_intelligence_and_security$",
+                     *(f"${tech}$" for tech in ORG_TECHS)):
             self.assertIn(name, hover)
         # each value it reads exists
         osa_values = set(parse(OSA))

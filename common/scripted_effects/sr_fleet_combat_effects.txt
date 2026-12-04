@@ -2292,7 +2292,10 @@ sr_fl_ws_refresh = {
 
 # ---- The AI's defence (design § 14, 6b) -------------------------------------------------------------
 # Country scope, an AI fleet power's month. At war the mix is warships 3,
-# siege 1, carriers 1, tenders 1; at peace the start mix. A fleet short of
+# siege 1, carriers 1, tenders 2 (1 until 2026-12-04, when a leg began to cost
+# supply: with 2 a war fleet carries about 33 months, enough for a trip to
+# Mars by chemical rocket or to Jupiter by fusion, there and back, with months
+# on station); at peace the start mix. A fleet short of
 # supply or of the propellant to come home is recalled first; then each
 # location where it holds colonies and an enemy fleet is present or on its way
 # gets its strongest available fleet, stationed, if that fleet arrives within
@@ -2305,7 +2308,7 @@ sr_fl_ai_defend = {
 		set_variable = { name = sr_sc_mix_war value = 3 }
 		set_variable = { name = sr_sc_mix_siege value = 1 }
 		set_variable = { name = sr_sc_mix_carrier value = 1 }
-		set_variable = { name = sr_sc_mix_tender value = 1 }
+		set_variable = { name = sr_sc_mix_tender value = 2 }
 		set_variable = { name = sr_sc_mix_rapid value = 0 }
 	}
 	else_if = {
@@ -2347,8 +2350,10 @@ sr_fl_ai_attack = {
 	}
 }
 
-# A fleet away and undocked, short of supply (under three months) or of the
-# propellant home with a margin, goes home now.
+# A fleet away and undocked, short of supply or of the propellant home with a
+# margin, goes home now. Short of supply is under the months of the leg home
+# and sr_fl_ai_supply_margin_months, since a leg costs supply (2026-12-04; under
+# three months until then, when it cost none).
 sr_fl_ai_recall_at = {
 	if = {
 		limit = {
@@ -2357,7 +2362,7 @@ sr_fl_ai_recall_at = {
 			NOT = { sr_fl_$N$_docked = yes }
 			sr_fl_$N$_may_depart_earth = yes
 			OR = {
-				sr_fl_$N$_supply_value < 3
+				sr_fl_$N$_supply_value < { value = sr_fl_$N$_leg_quarters_earth divide = 4 add = sr_fl_ai_supply_margin_months }
 				sr_fl_$N$_dv_value < { value = sr_fl_$N$_leg_dv_earth multiply = 1.25 }
 			}
 		}
