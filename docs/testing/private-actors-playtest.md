@@ -4414,3 +4414,29 @@ concession abroad under investment rights.
 694. **A town left behind by the works.** A firm whose works (seat) moved, keeping its town in the old state: that town's
      ceiling term now reads the firm's share in the town's state, not 0. Note whether its strength settles where it
      should.
+
+### Holding requests step 2: the town, foundation and laboratory as records (items 695 to 700; 2026-12-04)
+
+Build: `pn-pa-holdings` (`te_pa_hh_effects.txt`; `private_actors.md` § Strength, "Holding records"). Nothing a player
+sees changes but the three cards' layout; a test runs the script and holds every figure to main's.
+
+695. **The town's card.** Open the window on a firm with a company town. The card's head shows the icon, the name and
+     the status word, and no strength row of its own. Below it, one row: "Company Town: N, in <state>" with the go-to
+     arrow (click it: the map goes to the state), then the strength bar with the ceiling line and its figure, the
+     trend, and the next point's price and upkeep (or "not read yet" before the firm's first quarter). The ceiling's
+     hover lists its terms as before (#2347). Break the Town sits under the row, grayed with its reason on a mild town.
+     Note anything cut off at 464 wide.
+696. **The laboratory's and the foundation's cards.** The same for a firm with a laboratory and one with a foundation:
+     "In <state>" with the arrow, then the strength row and the money row. The effects lines (research, throughput;
+     education, mortality) stay on the card above the row.
+697. **A save from before the update.** Load a save made on an earlier build of this version with a firm holding a
+     town, a foundation or a laboratory. Until the first month passes the cards may show no row (the records are made
+     at the country's first monthly pulse on this build). After one month, each holding has its row with
+     the same strength, ceiling, price, upkeep and trend it had; a harsh town is still harsh (its icon, Break the Town
+     enabled). Nothing else on the page moves.
+698. **Break the Town from the row.** On a harsh town's row, click Break the Town: the town ends, its row and the
+     card go, the state card loses the town's line, and the ledger has its line, as before.
+699. **A move.** Ask a firm that has a town to found one in another state (Stage A's move): the row shows the new
+     state at once; the old state's card line goes at the next refresh, as before.
+700. **The rule off and on.** Switch the Private Actors rule off for a few months, then on: at the next month the cards
+     have their rows again, with the figures they had (records stay while the rule is off).

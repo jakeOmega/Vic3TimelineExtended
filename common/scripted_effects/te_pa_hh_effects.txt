@@ -1,5 +1,6 @@
-﻿# Private Actors, the home holdings' records (docs/systems/mod_systems/private_actors.md § Holding Records; spec
-# docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 4.1, build step 2, "Records, one of a kind").
+﻿# Private Actors, the home holdings' records (docs/systems/mod_systems/private_actors.md § Strength, "Holding
+# records"; spec docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 4.1, build step 2, "Records, one of
+# a kind").
 #
 # A firm's company town, foundation and laboratory are records: a script container each, tagged te_pa_hh and
 # te_pa_hh_<h> (h: found, town, lab), with its state as parent, so the record goes with the state. A firm holds at most
@@ -345,6 +346,22 @@ te_pa_hh_load_top = {
 			save_scope_as = te_pa_hh_cur
 		}
 		te_pa_hh_load = { H = $H$ }
+	}
+}
+
+# Country scope, te_pa_rows_check (the monthly pulse). Once a country (te_pa_hh_v), every firm's records are made from
+# its variables at once, so a save from an earlier build shows its cards' rows within a month rather than at each
+# firm's next turn or quarter. A firm's first sync is the save migration (te_pa_hh_sync); later ones change nothing.
+te_pa_hh_migrate = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_hh_v } }
+		set_variable = { name = te_pa_hh_v value = 1 }
+		every_company = {
+			limit = { has_variable = te_pa_init }
+			te_pa_hh_sync = { H = found }
+			te_pa_hh_sync = { H = town }
+			te_pa_hh_sync = { H = lab }
+		}
 	}
 }
 

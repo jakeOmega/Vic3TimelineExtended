@@ -1,5 +1,5 @@
 ﻿# Private Actors, the home holdings' records (te_pa_hh_effects.txt; docs/systems/mod_systems/private_actors.md
-# § Holding Records).
+# § Strength, "Holding records").
 
 # Container scope, a record: its strength, the order of te_pa_hh_load_top (the strongest loaded).
 te_pa_hh_s_value = {

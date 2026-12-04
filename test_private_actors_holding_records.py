@@ -376,6 +376,12 @@ class Run:
         if key == "destroy_container":
             scope.alive = False
             return
+        if key == "every_company":
+            lim = next((v for k, _o, v in val if k == "limit"), [])
+            for o in [self.w.firm]:
+                if self.cond(lim, o):
+                    self.effect([x for x in val if x[0] != "limit"], o)
+            return
         if key == "while":
             body = [x for x in val if x[0] not in ("limit", "count")]
             lim = next((v for k, _o, v in val if k == "limit"), None)
@@ -590,6 +596,20 @@ class RecordsTest(unittest.TestCase):
         for h in ("found", "town", "lab"):
             run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
         self.assertEqual(everything(), once, "a second run changed something")
+
+    def test_the_monthly_pulse_migrates_every_firm_once_a_country(self):
+        world = World().old_figures()
+        run = runner(world)
+        before = copy.deepcopy(world.snapshot())
+        run.run("te_pa_hh_migrate = yes", world.home)
+        self.assertEqual(len(live(world)), 3)
+        self.check_records(world)
+        self.assertEqual(world.snapshot(), before)
+        made = list(world.containers)
+        run.run("te_pa_hh_migrate = yes", world.home)
+        self.assertEqual(world.containers, made, "a second pulse made records again")
+        self.assertIn("te_pa_hh_migrate = yes",
+                      block_text("common/scripted_effects/te_pa_core_effects.txt", "te_pa_rows_check"))
 
     def test_the_clear_ends_every_record(self):
         world = World().old_figures()

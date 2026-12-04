@@ -5316,9 +5316,12 @@ types te_pa_widget_types
 		blockoverride "card_status" {
 			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_town'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
 		}
+		blockoverride "card_strength_shown" {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_n'), '(CFixedPoint)2' )]"
+		}
 		blockoverride "card_strength_text" {
 			tooltip = "te_pa_chip_town_tt"
-			text = "te_pa_aw_str_town"
+			text = "te_pa_aw_str_town_top"
 		}
 		blockoverride "card_strength_values" {
 			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_town') )]"
@@ -5335,9 +5338,8 @@ types te_pa_widget_types
 			}
 		}
 		blockoverride "card_ceiling_text" {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_ceil'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_aw_ceil_town_tt"
-			text = "te_pa_aw_ceil_town"
+			tooltip = "te_pa_chip_town_tt"
+			text = "te_pa_aw_town_count"
 		}
 		blockoverride "card_trend_text" {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_town_dy')]"
@@ -5436,88 +5438,174 @@ types te_pa_widget_types
 		}
 		blockoverride "card_money" {
 			flowcontainer = {
-				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_upk'), '(CFixedPoint)0' ) )]"
-				direction = horizontal
-				ignoreinvisible = yes
-				spacing = 8
-
-				te_pa_card_kv = {
-					blockoverride "kv_tooltip" {
-						tooltip = "te_pa_aw_price_tt"
-					}
-					blockoverride "kv_label" {
-						text = "te_pa_aw_l_point"
-					}
-					blockoverride "kv_value" {
-						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_town_price')|D0]"
-					}
-				}
-				te_pa_card_kv = {
-					blockoverride "kv_tooltip" {
-						tooltip = "te_pa_aw_upk_tt"
-					}
-					blockoverride "kv_label" {
-						text = "te_pa_aw_l_upkeep"
-					}
-					blockoverride "kv_value" {
-						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_town_upk')|D0]"
-					}
-				}
-			}
-			te_pa_card_line = {
-				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_upk'), '(CFixedPoint)0' ) ) )]"
-				default_format = "#lore"
-				tooltip = "te_pa_aw_not_read_tt"
-				text = "te_pa_aw_money_not_read"
-			}
-		}
-		blockoverride "card_lines" {
-			te_pa_linked_line = {
-				blockoverride "linked_width" {
-					minimumsize = { 440 -1 }
-					maximumsize = { 440 -1 }
-				}
-				blockoverride "linked_text" {
-					tooltip = "te_pa_chip_town_tt"
-					text = "te_pa_det_town"
-				}
-				blockoverride "linked_goto" {
-					widget = {
-						size = { 20 20 }
-						visible = "[ScriptContainer.HasVariable('te_pa_r_town_state')]"
-
-						te_pa_state_goto = {
-							datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_town_state').GetState]"
-						}
-					}
-				}
-			}
-		}
-		blockoverride "card_actions" {
-			flowcontainer = {
-				using = te_own_country_only
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetCountry]"
 				direction = vertical
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					visible = "[Not( GetMetaPlayer.IsObserver )]"
+					datamodel = "[Country.MakeScope.GetList('te_pa_hh_rows')]"
 					direction = vertical
 					ignoreinvisible = yes
-					spacing = 6
-					margin_top = 2
 
-					flowcontainer = {
-						direction = horizontal
-						ignoreinvisible = yes
-						spacing = 8
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[And( ScriptContainer.HasTag('te_pa_hh_town'), ScriptContainer.HasVariable('te_pa_hh_firm') )]"
+							direction = vertical
+							ignoreinvisible = yes
 
-						te_pa_card_button = {
-							datacontext = "[GetScriptedGui('te_pa_sa_break_town_sgui')]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-							tooltip = "te_pa_sa_break_town_btn_tt"
-							blockoverride "action_text" {
-								text = "te_pa_sa_break_town_btn"
+							flowcontainer = {
+								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_hh_firm').GetCompany.GetNameNoFormatting )]"
+								direction = vertical
+								ignoreinvisible = yes
+								spacing = 1
+								margin_bottom = 4
+
+
+								te_pa_linked_line = {
+									blockoverride "linked_width" {
+										minimumsize = { 440 -1 }
+										maximumsize = { 440 -1 }
+									}
+									blockoverride "linked_text" {
+										tooltip = "te_pa_chip_town_tt"
+										text = "te_pa_det_town"
+									}
+									blockoverride "linked_goto" {
+										widget = {
+											size = { 20 20 }
+											visible = "[ScriptContainer.HasVariable('te_pa_r_town_state')]"
+
+											te_pa_state_goto = {
+												datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_town_state').GetState]"
+											}
+										}
+									}
+								}
+								flowcontainer = {
+									direction = horizontal
+									ignoreinvisible = yes
+									spacing = 6
+
+									textbox = {
+										autoresize = yes
+										minimumsize = { 130 22 }
+										maximumsize = { 130 22 }
+										align = left|nobaseline
+										using = te_pa_fontsize_row
+										text = "te_pa_aw_str_town"
+									}
+									widget = {
+										size = { 136 22 }
+										gold_progressbar_horizontal = {
+											size = { 136 8 }
+											parentanchor = vcenter
+											blockoverride "values" {
+												min = 0
+												value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_town') )]"
+												max = 100
+											}
+										}
+
+										te_pa_page_mark = {
+											visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_ceil'), '(CFixedPoint)0' )]"
+											size = { 136 22 }
+											value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_town_ceil') )]"
+											max = 100
+											blockoverride "mark_tooltip" {
+												tooltip = "te_pa_aw_ceil_town_tt"
+											}
+										}
+									}
+									textbox = {
+
+										visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_ceil'), '(CFixedPoint)0' )]"
+										tooltip = "te_pa_aw_ceil_town_tt"
+										text = "te_pa_aw_ceil_town"
+										autoresize = yes
+										minimumsize = { 122 22 }
+										maximumsize = { 122 22 }
+										align = right|nobaseline
+										using = te_pa_fontsize_row
+									}
+									textbox = {
+
+										visible = "[ScriptContainer.HasVariable('te_pa_r_town_dy')]"
+										tooltip = "te_pa_aw_dy_tt"
+										text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_town' )]"
+										autoresize = yes
+										minimumsize = { 58 22 }
+										maximumsize = { 58 22 }
+										align = right|nobaseline
+										using = te_pa_fontsize_row
+									}
+								}
+
+								flowcontainer = {
+									visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_upk'), '(CFixedPoint)0' ) )]"
+									direction = horizontal
+									ignoreinvisible = yes
+									spacing = 8
+
+									te_pa_card_kv = {
+										blockoverride "kv_tooltip" {
+											tooltip = "te_pa_aw_price_tt"
+										}
+										blockoverride "kv_label" {
+											text = "te_pa_aw_l_point"
+										}
+										blockoverride "kv_value" {
+											raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_town_price')|D0]"
+										}
+									}
+									te_pa_card_kv = {
+										blockoverride "kv_tooltip" {
+											tooltip = "te_pa_aw_upk_tt"
+										}
+										blockoverride "kv_label" {
+											text = "te_pa_aw_l_upkeep"
+										}
+										blockoverride "kv_value" {
+											raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_town_upk')|D0]"
+										}
+									}
+								}
+								te_pa_card_line = {
+									visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_upk'), '(CFixedPoint)0' ) ) )]"
+									default_format = "#lore"
+									tooltip = "te_pa_aw_not_read_tt"
+									text = "te_pa_aw_money_not_read"
+								}
+
+								flowcontainer = {
+									using = te_own_country_only
+									direction = vertical
+									ignoreinvisible = yes
+
+									flowcontainer = {
+										visible = "[Not( GetMetaPlayer.IsObserver )]"
+										direction = vertical
+										ignoreinvisible = yes
+										spacing = 6
+										margin_top = 2
+
+										flowcontainer = {
+											direction = horizontal
+											ignoreinvisible = yes
+											spacing = 8
+
+											te_pa_card_button = {
+												datacontext = "[GetScriptedGui('te_pa_sa_break_town_sgui')]"
+												enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+												onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+												tooltip = "te_pa_sa_break_town_btn_tt"
+												blockoverride "action_text" {
+													text = "te_pa_sa_break_town_btn"
+												}
+											}
+										}
+									}
+								}
 							}
 						}
 					}
@@ -5538,9 +5626,12 @@ types te_pa_widget_types
 		blockoverride "card_status" {
 			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_lab'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
 		}
+		blockoverride "card_strength_shown" {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_n'), '(CFixedPoint)2' )]"
+		}
 		blockoverride "card_strength_text" {
 			tooltip = "te_pa_chip_lab_tt"
-			text = "te_pa_aw_str_lab"
+			text = "te_pa_aw_str_lab_top"
 		}
 		blockoverride "card_strength_values" {
 			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lab') )]"
@@ -5557,9 +5648,8 @@ types te_pa_widget_types
 			}
 		}
 		blockoverride "card_ceiling_text" {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_ceil'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_aw_ceil_lab_tt"
-			text = "te_pa_aw_ceil_lab"
+			tooltip = "te_pa_chip_lab_tt"
+			text = "te_pa_aw_lab_count"
 		}
 		blockoverride "card_trend_text" {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_lab_dy')]"
@@ -5605,58 +5695,145 @@ types te_pa_widget_types
 		}
 		blockoverride "card_money" {
 			flowcontainer = {
-				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_upk'), '(CFixedPoint)0' ) )]"
-				direction = horizontal
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetCountry]"
+				direction = vertical
 				ignoreinvisible = yes
-				spacing = 8
 
-				te_pa_card_kv = {
-					blockoverride "kv_tooltip" {
-						tooltip = "te_pa_aw_price_tt"
-					}
-					blockoverride "kv_label" {
-						text = "te_pa_aw_l_point"
-					}
-					blockoverride "kv_value" {
-						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lab_price')|D0]"
-					}
-				}
-				te_pa_card_kv = {
-					blockoverride "kv_tooltip" {
-						tooltip = "te_pa_aw_upk_tt"
-					}
-					blockoverride "kv_label" {
-						text = "te_pa_aw_l_upkeep"
-					}
-					blockoverride "kv_value" {
-						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lab_upk')|D0]"
-					}
-				}
-			}
-			te_pa_card_line = {
-				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_upk'), '(CFixedPoint)0' ) ) )]"
-				default_format = "#lore"
-				tooltip = "te_pa_aw_not_read_tt"
-				text = "te_pa_aw_money_not_read"
-			}
-		}
-		blockoverride "card_lines" {
-			te_pa_linked_line = {
-				blockoverride "linked_width" {
-					minimumsize = { 440 -1 }
-					maximumsize = { 440 -1 }
-				}
-				blockoverride "linked_text" {
-					tooltip = "te_pa_chip_lab_tt"
-					text = "te_pa_aw_where_lab"
-				}
-				blockoverride "linked_goto" {
-					widget = {
-						size = { 20 20 }
-						visible = "[ScriptContainer.HasVariable('te_pa_r_lab_state')]"
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_hh_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
 
-						te_pa_state_goto = {
-							datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_lab_state').GetState]"
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[And( ScriptContainer.HasTag('te_pa_hh_lab'), ScriptContainer.HasVariable('te_pa_hh_firm') )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							flowcontainer = {
+								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_hh_firm').GetCompany.GetNameNoFormatting )]"
+								direction = vertical
+								ignoreinvisible = yes
+								spacing = 1
+								margin_bottom = 4
+
+
+								te_pa_linked_line = {
+									blockoverride "linked_width" {
+										minimumsize = { 440 -1 }
+										maximumsize = { 440 -1 }
+									}
+									blockoverride "linked_text" {
+										tooltip = "te_pa_chip_lab_tt"
+										text = "te_pa_aw_where_lab"
+									}
+									blockoverride "linked_goto" {
+										widget = {
+											size = { 20 20 }
+											visible = "[ScriptContainer.HasVariable('te_pa_r_lab_state')]"
+
+											te_pa_state_goto = {
+												datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_lab_state').GetState]"
+											}
+										}
+									}
+								}
+								flowcontainer = {
+									direction = horizontal
+									ignoreinvisible = yes
+									spacing = 6
+
+									textbox = {
+										autoresize = yes
+										minimumsize = { 130 22 }
+										maximumsize = { 130 22 }
+										align = left|nobaseline
+										using = te_pa_fontsize_row
+										text = "te_pa_aw_str_lab"
+									}
+									widget = {
+										size = { 136 22 }
+										gold_progressbar_horizontal = {
+											size = { 136 8 }
+											parentanchor = vcenter
+											blockoverride "values" {
+												min = 0
+												value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lab') )]"
+												max = 100
+											}
+										}
+
+										te_pa_page_mark = {
+											visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_ceil'), '(CFixedPoint)0' )]"
+											size = { 136 22 }
+											value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lab_ceil') )]"
+											max = 100
+											blockoverride "mark_tooltip" {
+												tooltip = "te_pa_aw_ceil_lab_tt"
+											}
+										}
+									}
+									textbox = {
+
+										visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_ceil'), '(CFixedPoint)0' )]"
+										tooltip = "te_pa_aw_ceil_lab_tt"
+										text = "te_pa_aw_ceil_lab"
+										autoresize = yes
+										minimumsize = { 122 22 }
+										maximumsize = { 122 22 }
+										align = right|nobaseline
+										using = te_pa_fontsize_row
+									}
+									textbox = {
+
+										visible = "[ScriptContainer.HasVariable('te_pa_r_lab_dy')]"
+										tooltip = "te_pa_aw_dy_tt"
+										text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_lab' )]"
+										autoresize = yes
+										minimumsize = { 58 22 }
+										maximumsize = { 58 22 }
+										align = right|nobaseline
+										using = te_pa_fontsize_row
+									}
+								}
+
+								flowcontainer = {
+									visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_upk'), '(CFixedPoint)0' ) )]"
+									direction = horizontal
+									ignoreinvisible = yes
+									spacing = 8
+
+									te_pa_card_kv = {
+										blockoverride "kv_tooltip" {
+											tooltip = "te_pa_aw_price_tt"
+										}
+										blockoverride "kv_label" {
+											text = "te_pa_aw_l_point"
+										}
+										blockoverride "kv_value" {
+											raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lab_price')|D0]"
+										}
+									}
+									te_pa_card_kv = {
+										blockoverride "kv_tooltip" {
+											tooltip = "te_pa_aw_upk_tt"
+										}
+										blockoverride "kv_label" {
+											text = "te_pa_aw_l_upkeep"
+										}
+										blockoverride "kv_value" {
+											raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lab_upk')|D0]"
+										}
+									}
+								}
+								te_pa_card_line = {
+									visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_upk'), '(CFixedPoint)0' ) ) )]"
+									default_format = "#lore"
+									tooltip = "te_pa_aw_not_read_tt"
+									text = "te_pa_aw_money_not_read"
+								}
+							}
 						}
 					}
 				}
@@ -5676,9 +5853,12 @@ types te_pa_widget_types
 		blockoverride "card_status" {
 			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_found'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
 		}
+		blockoverride "card_strength_shown" {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_n'), '(CFixedPoint)2' )]"
+		}
 		blockoverride "card_strength_text" {
 			tooltip = "te_pa_chip_found_tt"
-			text = "te_pa_aw_str_found"
+			text = "te_pa_aw_str_found_top"
 		}
 		blockoverride "card_strength_values" {
 			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_found') )]"
@@ -5695,9 +5875,8 @@ types te_pa_widget_types
 			}
 		}
 		blockoverride "card_ceiling_text" {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_ceil'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_aw_ceil_found_tt"
-			text = "te_pa_aw_ceil_found"
+			tooltip = "te_pa_chip_found_tt"
+			text = "te_pa_aw_found_count"
 		}
 		blockoverride "card_trend_text" {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_found_dy')]"
@@ -5736,58 +5915,145 @@ types te_pa_widget_types
 		}
 		blockoverride "card_money" {
 			flowcontainer = {
-				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_upk'), '(CFixedPoint)0' ) )]"
-				direction = horizontal
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetCountry]"
+				direction = vertical
 				ignoreinvisible = yes
-				spacing = 8
 
-				te_pa_card_kv = {
-					blockoverride "kv_tooltip" {
-						tooltip = "te_pa_aw_price_tt"
-					}
-					blockoverride "kv_label" {
-						text = "te_pa_aw_l_point"
-					}
-					blockoverride "kv_value" {
-						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_found_price')|D0]"
-					}
-				}
-				te_pa_card_kv = {
-					blockoverride "kv_tooltip" {
-						tooltip = "te_pa_aw_upk_tt"
-					}
-					blockoverride "kv_label" {
-						text = "te_pa_aw_l_upkeep"
-					}
-					blockoverride "kv_value" {
-						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_found_upk')|D0]"
-					}
-				}
-			}
-			te_pa_card_line = {
-				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_upk'), '(CFixedPoint)0' ) ) )]"
-				default_format = "#lore"
-				tooltip = "te_pa_aw_not_read_tt"
-				text = "te_pa_aw_money_not_read"
-			}
-		}
-		blockoverride "card_lines" {
-			te_pa_linked_line = {
-				blockoverride "linked_width" {
-					minimumsize = { 440 -1 }
-					maximumsize = { 440 -1 }
-				}
-				blockoverride "linked_text" {
-					tooltip = "te_pa_chip_found_tt"
-					text = "te_pa_aw_where_found"
-				}
-				blockoverride "linked_goto" {
-					widget = {
-						size = { 20 20 }
-						visible = "[ScriptContainer.HasVariable('te_pa_r_found_state')]"
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_hh_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
 
-						te_pa_state_goto = {
-							datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_found_state').GetState]"
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[And( ScriptContainer.HasTag('te_pa_hh_found'), ScriptContainer.HasVariable('te_pa_hh_firm') )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							flowcontainer = {
+								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_hh_firm').GetCompany.GetNameNoFormatting )]"
+								direction = vertical
+								ignoreinvisible = yes
+								spacing = 1
+								margin_bottom = 4
+
+
+								te_pa_linked_line = {
+									blockoverride "linked_width" {
+										minimumsize = { 440 -1 }
+										maximumsize = { 440 -1 }
+									}
+									blockoverride "linked_text" {
+										tooltip = "te_pa_chip_found_tt"
+										text = "te_pa_aw_where_found"
+									}
+									blockoverride "linked_goto" {
+										widget = {
+											size = { 20 20 }
+											visible = "[ScriptContainer.HasVariable('te_pa_r_found_state')]"
+
+											te_pa_state_goto = {
+												datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_found_state').GetState]"
+											}
+										}
+									}
+								}
+								flowcontainer = {
+									direction = horizontal
+									ignoreinvisible = yes
+									spacing = 6
+
+									textbox = {
+										autoresize = yes
+										minimumsize = { 130 22 }
+										maximumsize = { 130 22 }
+										align = left|nobaseline
+										using = te_pa_fontsize_row
+										text = "te_pa_aw_str_found"
+									}
+									widget = {
+										size = { 136 22 }
+										gold_progressbar_horizontal = {
+											size = { 136 8 }
+											parentanchor = vcenter
+											blockoverride "values" {
+												min = 0
+												value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_found') )]"
+												max = 100
+											}
+										}
+
+										te_pa_page_mark = {
+											visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_ceil'), '(CFixedPoint)0' )]"
+											size = { 136 22 }
+											value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_found_ceil') )]"
+											max = 100
+											blockoverride "mark_tooltip" {
+												tooltip = "te_pa_aw_ceil_found_tt"
+											}
+										}
+									}
+									textbox = {
+
+										visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_ceil'), '(CFixedPoint)0' )]"
+										tooltip = "te_pa_aw_ceil_found_tt"
+										text = "te_pa_aw_ceil_found"
+										autoresize = yes
+										minimumsize = { 122 22 }
+										maximumsize = { 122 22 }
+										align = right|nobaseline
+										using = te_pa_fontsize_row
+									}
+									textbox = {
+
+										visible = "[ScriptContainer.HasVariable('te_pa_r_found_dy')]"
+										tooltip = "te_pa_aw_dy_tt"
+										text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_found' )]"
+										autoresize = yes
+										minimumsize = { 58 22 }
+										maximumsize = { 58 22 }
+										align = right|nobaseline
+										using = te_pa_fontsize_row
+									}
+								}
+
+								flowcontainer = {
+									visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_upk'), '(CFixedPoint)0' ) )]"
+									direction = horizontal
+									ignoreinvisible = yes
+									spacing = 8
+
+									te_pa_card_kv = {
+										blockoverride "kv_tooltip" {
+											tooltip = "te_pa_aw_price_tt"
+										}
+										blockoverride "kv_label" {
+											text = "te_pa_aw_l_point"
+										}
+										blockoverride "kv_value" {
+											raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_found_price')|D0]"
+										}
+									}
+									te_pa_card_kv = {
+										blockoverride "kv_tooltip" {
+											tooltip = "te_pa_aw_upk_tt"
+										}
+										blockoverride "kv_label" {
+											text = "te_pa_aw_l_upkeep"
+										}
+										blockoverride "kv_value" {
+											raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_found_upk')|D0]"
+										}
+									}
+								}
+								te_pa_card_line = {
+									visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_upk'), '(CFixedPoint)0' ) ) )]"
+									default_format = "#lore"
+									tooltip = "te_pa_aw_not_read_tt"
+									text = "te_pa_aw_money_not_read"
+								}
+							}
 						}
 					}
 				}

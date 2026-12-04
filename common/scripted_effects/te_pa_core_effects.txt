@@ -2106,6 +2106,9 @@ te_pa_rows_check = {
 			te_pa_row_sync = yes
 		}
 	}
+	# Step 2 of the holding requests: once a country, every firm's records made from a save's variables
+	# (te_pa_hh_effects.txt).
+	te_pa_hh_migrate = yes
 }
 
 # Country scope. A row whose firm no longer resolves, or holds no record, goes: a company removed without
