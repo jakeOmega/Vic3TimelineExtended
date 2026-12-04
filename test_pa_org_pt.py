@@ -8,9 +8,17 @@ hears of it here. Pinned:
 
 - the Demand's law list: append-only (a save holds a law's number), each law real; the Union's five in a labor group
   its ideology approves of, each later one approved by a hosted type's movement ideology (its `ideology` or a core
-  ideology its definition sets), and every law another hosted type wants listed, the groups that act by kind of
-  people included (the owner, 2026-12-04: a law names no people, so a Demand for one targets nobody), with the
-  direction each kind of movement pushes read from its ideology; the generated reading names each in order;
+  ideology its definition sets), and every law a hosted type wants in its cause's groups listed, the groups that act
+  by kind of people included (the owner, 2026-12-04: a law names no people, so a Demand for one targets nobody), with
+  the direction each kind of movement pushes read from its ideology; the generated reading names each in order;
+- the causes (the owner's ruling of 2026-12-04: an organization petitions only for laws that bear on the people it
+  speaks for): every hosted type has its groups and a reason, the Union's are work and welfare, no religious
+  organization asks for women's rights or inheritance, the caste laws only the Hindu nationalists'; the generated bar
+  holds each type to its groups and fails closed for a type without an entry;
+- the breadth gate (the review of 2026-12-04): the citizenship and minority-rights ladders hold every law of both
+  groups in their progressiveness order, the widening and narrowing types follow their ideologies' stances, and the
+  generated bar, evaluated, drops a minority's narrower law and a supremacist's broader one; the turn writes only a
+  Demand that counts (open and not barred), and the Demand's pressure reads what it wrote;
 - the petition's kind on the firms' frame: its own code (7), its own country references (no firm reader compares a
   movement with a company), the frame's steps branch on them, and the firms' six kinds are untouched;
 - an AI government's answer (the lean) for each ask, and that it never pledges a law its governing groups do not want;
@@ -50,9 +58,43 @@ LOC_MISC = "localization/english/te_miscellaneous_l_english.yml"
 LOC_EVENTS = "localization/english/te_events_l_english.yml"
 LOC_NOTES = "localization/english/te_notifications_l_english.yml"
 
-# The list as this slice shipped it: a later slice appends, never reorders or removes (a record keeps the number).
-SHIPPED_DEMAND_LAWS = ("law_worker_protections", "law_compulsory_primary_school", "law_right_to_associate",
-                       "law_factory_councils", "law_pro_labor_ministry_of_labor")
+# The list as main shipped it before the owner's note of 2026-12-04 (a18414154: slices A2b, B1 and C, 120 laws): a later
+# change appends, never reorders or removes (a record keeps the number). The first five are the Union's, slice A2b's.
+SHIPPED_DEMAND_LAWS = (
+    "law_worker_protections", "law_compulsory_primary_school", "law_right_to_associate", "law_factory_councils",
+    "law_pro_labor_ministry_of_labor", "law_automation_dividend", "law_statutory_courts",
+    "law_command_cooperative_economy", "law_publicly_funded_elections", "law_revolutionary_guard",
+    "law_national_ai_licensing", "law_state_ai_monopoly", "law_international_ai_oversight", "law_open_weights",
+    "law_robot_tax", "law_human_labor_quotas", "law_local_police", "law_elected_bureaucrats",
+    "law_communal_administration", "law_regulated_utilities", "law_state_sponsored_family_planning",
+    "law_donation_limits", "law_equal_inheritance", "law_state_universal_heir", "law_council_republic",
+    "law_liquid_democracy", "law_universal_suffrage", "law_national_militia", "law_command_economy",
+    "law_cooperative_ownership", "law_graduated_taxation", "law_executive_tribunals", "law_communal_child_rearing",
+    "law_open_source_innovation", "law_algorithmic_jurisprudence", "law_no_ip_protection",
+    "law_state_intellectual_property", "law_labour_suffrage", "law_rehabilitation_focused_criminal_justice",
+    "law_direct_democracy", "law_anarchy", "law_protected_speech", "law_restorative_justice",
+    "law_no_ministry_of_thought_control", "law_no_ministry_of_propaganda", "law_no_police",
+    "law_right_of_assembly", "law_no_ministry_of_religion", "law_penal_labor_camps", "law_pro_natalist_subsidies",
+    "law_population_control_measures", "law_state_controlled_internet", "law_directed_credit_development_banks",
+    "law_ministry_of_propaganda", "law_corporate_state", "law_single_party_state", "law_mass_conscription",
+    "law_militarized_police", "law_outlawed_dissent", "law_punishment_focused_criminal_justice", "law_dirigisme",
+    "law_traditional_family_structure", "law_universal_banking_light_prudence", "law_state_owned_banking",
+    "law_unregulated_donations", "law_social_monarchy", "law_autocracy", "law_professional_army",
+    "law_dedicated_police", "law_oligarchy", "law_presidential_republic", "law_parliamentary_republic",
+    "law_census_voting", "law_contracted_administration", "law_no_home_affairs", "law_interventionism",
+    "law_anti_strike_laws", "law_ministry_of_intelligence_and_security", "law_migration_controls",
+    "law_no_ministry_of_refugee_affairs", "law_pro_capital_ministry_of_labor", "law_ministry_of_culture",
+    "law_unrestricted_extraction", "law_no_ministry_of_the_environment", "law_state_secrets", "law_monarchy",
+    "law_theocracy", "law_closed_borders", "law_private_policing", "law_landed_voting",
+    "law_hereditary_bureaucrats", "law_military_bureaucrats", "law_appointed_bureaucrats", "law_traditionalism",
+    "law_primogeniture", "law_censorship", "law_guild_system", "law_laissez_faire", "law_free_trade",
+    "law_partible", "law_wealth_voting", "law_combination_acts", "law_auxiliary_fleet", "law_professional_navy",
+    "law_diplomatic_navy", "law_corporatized_unions", "law_agrarianism", "law_peasant_levies",
+    "law_littoral_defense", "law_merchant_navy", "law_secret_police", "law_jeune_ecole", "law_isolationism",
+    "law_peasant_proprietorship", "law_collectivized_agriculture", "law_ministry_of_religion",
+    "law_free_testation", "law_national_guard", "law_guaranteed_liberties", "law_public_schools",
+)
+UNION_DEMAND_LAWS = SHIPPED_DEMAND_LAWS[:5]
 
 _CACHE: dict = {}
 
@@ -150,6 +192,82 @@ def hosted_ideology_wants(movements=None) -> set:
     return out
 
 
+def _law_field(law: str, field: str):
+    import test_pa_org as org
+    law_groups()
+    return org.gen._unwrap(org.gen._body(_CACHE["data"].laws, law).get(field))
+
+
+def law_parent(law: str):
+    """The law a variant takes its stances from (`parent`), or None."""
+    return _law_field(law, "parent")
+
+
+def law_progressiveness(law: str) -> float:
+    """A law's progressiveness, the mod's over vanilla's (a REPLACE: included)."""
+    return float(_law_field(law, "progressiveness"))
+
+
+def may_ask(movement: str, group) -> bool:
+    """Whether the causes table lets a type's Demand name a law of the group (ORG_DEMAND_GROUPS; a type without an
+    entry, none)."""
+    return group in cfg.ORG_DEMAND_GROUPS.get(movement, ((), ""))[0]
+
+
+_STANCE = {"strongly_approve": 2, "approve": 1, "neutral": 0, "disapprove": -1, "strongly_disapprove": -2}
+
+
+def ladder_lean(ideology: str, group: str):
+    """Which way an ideology leans on a breadth ladder (cfg.ORG_DEMAND_LADDERS): the sum over the ladder laws it rates
+    of stance x (the law's rung - the mean rung of those laws), above 0 widening, below 0 narrowing; None where it rates
+    none."""
+    rung = {law: r for r, laws in enumerate(cfg.ORG_DEMAND_LADDERS[group]) for law in laws}
+    rated = {law: _STANCE[s] for law, s in ideology_stances(ideology).items() if law in rung}
+    if not rated:
+        return None
+    mean = sum(rung[law] for law in rated) / len(rated)
+    return sum(s * (rung[law] - mean) for law, s in rated.items())
+
+
+def barred(movement: str, law: str, in_force: set) -> bool:
+    """te_pa_gen_od_barred as generated, evaluated for an organization of the type whose Demand is the law, in a country
+    with the laws in force: its forms are AND, OR, a NOT of one OR, has_variable, is_political_movement_type,
+    `var:$VAR$ ?= n` and `owner = { ... has_law ... }`."""
+    from paradox_file_parser import ParadoxFileParser
+    if "barred" not in _CACHE:
+        p = ParadoxFileParser()
+        src = block("common/scripted_triggers/te_pa_gen_triggers.txt", "te_pa_gen_od_barred")
+        _CACHE["barred"] = p.parse_object(p.tokenize("{" + src + "}"))[0]
+    n = cfg.ORG_DEMAND_LAWS.index(law) + 1
+
+    def holds(node) -> bool:
+        for key, op, v in items(node):
+            if key == "AND":
+                ok = holds(v)
+            elif key == "OR":
+                ok = any(holds({k: (o, x)}) for k, o, x in items(v))
+            elif key == "NOT":
+                assert len(list(items(v))) == 1, "a NOT of one trigger"
+                ok = not holds(v)
+            elif key == "has_variable":
+                ok = v == "$VAR$"
+            elif key == "is_political_movement_type":
+                ok = v == movement
+            elif key == "var:$VAR$" and op == "?=":
+                ok = int(v) == n
+            elif key == "owner":
+                ok = holds(v)
+            elif key == "has_law":
+                ok = v.removeprefix("law_type:") in in_force
+            else:
+                raise AssertionError(f"unmodeled {key} {op} {v}")
+            if not ok:
+                return False
+        return True
+
+    return holds(_CACHE["barred"])
+
+
 class DemandLawsTest(unittest.TestCase):
     def test_append_only(self):
         self.assertEqual(tuple(cfg.ORG_DEMAND_LAWS[:len(SHIPPED_DEMAND_LAWS)]), SHIPPED_DEMAND_LAWS)
@@ -159,7 +277,7 @@ class DemandLawsTest(unittest.TestCase):
         # the Union's five, as slice A2b shipped them
         stances = labor_ideology_stances()
         laws = osa.law_names()
-        for law in SHIPPED_DEMAND_LAWS:
+        for law in UNION_DEMAND_LAWS:
             with self.subTest(law=law):
                 self.assertIn(law, laws)
                 group, stance = stances[law]
@@ -167,25 +285,110 @@ class DemandLawsTest(unittest.TestCase):
                 self.assertIn(stance, ("approve", "strongly_approve"))
 
     def test_each_later_one_is_wanted_by_a_hosted_type(self):
-        # slice B's: each law some hosted type's movement ideology approves or strongly approves (§ 21.5)
+        # slice B's: each law some hosted type's movement ideology approves or strongly approves (§ 21.5), or a variant
+        # of one, which takes its parent's stances (Official Nationality, Subjecthood's)
         wanted = hosted_ideology_wants()
         laws = osa.law_names()
-        for law in cfg.ORG_DEMAND_LAWS[len(SHIPPED_DEMAND_LAWS):]:
+        for law in cfg.ORG_DEMAND_LAWS[len(UNION_DEMAND_LAWS):]:
             with self.subTest(law=law):
                 self.assertIn(law, laws)
-                self.assertIn(law, wanted)
+                self.assertTrue(law in wanted or law_parent(law) in wanted, law)
 
     def test_every_law_a_hosted_type_wants_is_listed(self):
         # The owner, 2026-12-04: no rule may keep an organization from asking for a general law; the identity rule is
-        # that nothing targets a specific ethnic or religious group. So every law a hosted type other than the Union
-        # wants is listed, in every group; the Union's are its labor groups' (slice A2b's rule, § 21.5).
+        # that nothing targets a specific ethnic or religious group. So every law a hosted type wants in its cause's
+        # groups (ORG_DEMAND_GROUPS: the owner's ruling of the same day, relevance and not prohibition) is listed.
         groups = law_groups()
-        union = {law for law in hosted_ideology_wants(["movement_labor"]) if groups.get(law) in cfg.LABOR_LAW_GROUPS}
-        others = hosted_ideology_wants([m for m in cfg.MA_HOSTED if m != "movement_labor"])
         listed = set(cfg.ORG_DEMAND_LAWS)
-        self.assertEqual(sorted((union | others) - listed), [])
-        # and no group is held out of the list again
+        for movement in cfg.MA_HOSTED:
+            wants = {law for law in hosted_ideology_wants([movement]) if may_ask(movement, groups.get(law))}
+            with self.subTest(movement=movement):
+                self.assertEqual(sorted(wants - listed), [])
+        # and no group is held out of the list for every type again
         self.assertFalse(hasattr(cfg, "ORG_DEMAND_KIND_GROUPS"))
+
+    def test_the_causes(self):
+        # The owner's ruling of 2026-12-04, on a religious minority's Legal Guardianship: "it is orthogonal to the
+        # reason for the organization". Every hosted type has an entry, each group real, each with a reason; the
+        # Union's are its work and welfare; no religious or cultural organization asks for women's rights, inheritance
+        # or the economy; the caste laws are the Hindu nationalists' alone.
+        groups = set(law_groups().values())
+        self.assertEqual(set(cfg.ORG_DEMAND_GROUPS), set(cfg.MA_HOSTED))
+        for movement, (allowed, why) in cfg.ORG_DEMAND_GROUPS.items():
+            with self.subTest(movement=movement):
+                self.assertTrue(allowed)
+                self.assertEqual(sorted(set(allowed) - groups), [])
+                self.assertEqual(len(allowed), len(set(allowed)))
+                self.assertGreater(len(why.split()), 5)
+        union = set(cfg.ORG_DEMAND_GROUPS["movement_labor"][0])
+        self.assertTrue(set(cfg.LABOR_LAW_GROUPS) <= union)
+        self.assertIn("lawgroup_welfare", union)
+        self.assertNotIn("lawgroup_distribution_of_power", union)
+        people = ("movement_cultural_minority", "movement_slave_revolt", "movement_religious_minority",
+                  "movement_muslim_nationalist", "movement_hindu_nationalist", "movement_cultural_majority")
+        for movement in people:
+            for group in ("lawgroup_rights_of_women", "lawgroup_inheritance", "lawgroup_economic_system",
+                          "lawgroup_taxation", "lawgroup_frontier_ai_control"):
+                with self.subTest(movement=movement, group=group):
+                    self.assertFalse(may_ask(movement, group))
+        for movement in ("movement_cultural_minority", "movement_cultural_majority", "movement_fascist"):
+            for group in cfg.ORG_DEMAND_LADDERS:
+                self.assertTrue(may_ask(movement, group), (movement, group))
+        for movement in ("movement_religious_minority", "movement_muslim_nationalist", "movement_hindu_nationalist"):
+            self.assertTrue(may_ask(movement, "lawgroup_church_and_state"))
+        self.assertEqual([m for m in cfg.MA_HOSTED if may_ask(m, "lawgroup_caste_hegemony")],
+                         ["movement_hindu_nationalist"])
+        self.assertIn("law_hindu_caste_enforced", hosted_ideology_wants(["movement_hindu_nationalist"]))
+        # the old tables are gone: one table says what each type may ask for
+        self.assertFalse(hasattr(cfg, "ORG_DEMAND_ONLY") or hasattr(cfg, "ORG_DEMAND_NEVER"))
+
+    def test_each_cause_leaves_a_demand(self):
+        # each hosted type still wants some listed law of its cause's groups, so none is left without a Demand by the
+        # table alone
+        groups = law_groups()
+        listed = set(cfg.ORG_DEMAND_LAWS)
+        for movement in cfg.MA_HOSTED:
+            with self.subTest(movement=movement):
+                self.assertTrue({law for law in hosted_ideology_wants([movement])
+                                 if law in listed and may_ask(movement, groups.get(law))})
+
+    def test_the_ladders_hold_every_law_in_the_laws_order(self):
+        # the review of 2026-12-04: every citizenship and minority-rights law, the mod's included, on one rung, the
+        # rungs in rising progressiveness and a rung's laws of one progressiveness
+        groups = law_groups()
+        for group, rungs in cfg.ORG_DEMAND_LADDERS.items():
+            on = [law for rung in rungs for law in rung]
+            with self.subTest(group=group):
+                self.assertEqual(len(on), len(set(on)))
+                self.assertEqual(sorted(on), sorted(law for law, g in groups.items() if g == group))
+                levels = [{law_progressiveness(law) for law in rung} for rung in rungs]
+                self.assertTrue(all(len(level) == 1 for level in levels), levels)
+                order = [level.pop() for level in levels]
+                self.assertEqual(order, sorted(set(order)), order)
+
+    def test_the_directions_follow_the_ideologies(self):
+        # Derived from the stances: an ideology widens a ladder where its stances rise with the rung (the stance-weighted
+        # sum of each rung's distance from the mean of the rungs it rates is above 0), narrows where they fall. Every
+        # ideology of a widening type that rates a ladder law widens it; every one of a narrowing type narrows it.
+        # Other types are not gated: their ideologies' stances stand, in either direction.
+        self.assertTrue(set(cfg.ORG_DEMAND_WIDENS) <= set(cfg.MA_HOSTED))
+        self.assertTrue(set(cfg.ORG_DEMAND_NARROWS) <= set(cfg.MA_HOSTED))
+        self.assertFalse(set(cfg.ORG_DEMAND_WIDENS) & set(cfg.ORG_DEMAND_NARROWS))
+        seen = set()
+        for movements, sign in ((cfg.ORG_DEMAND_WIDENS, 1), (cfg.ORG_DEMAND_NARROWS, -1)):
+            for movement in movements:
+                for ideology in movement_ideologies(movement):
+                    for group in cfg.ORG_DEMAND_LADDERS:
+                        lean = ladder_lean(ideology, group)
+                        if lean is None:
+                            continue
+                        seen.add((movement, group))
+                        with self.subTest(movement=movement, ideology=ideology, group=group):
+                            self.assertGreater(lean * sign, 0)
+        # the cases the review named rate both ladders
+        for movement in ("movement_cultural_minority", "movement_cultural_majority", "movement_fascist"):
+            for group in cfg.ORG_DEMAND_LADDERS:
+                self.assertIn((movement, group), seen)
 
     def test_the_identity_groups_are_open_both_ways(self):
         # citizenship, church and state, minority rights and language policy: the wider law and the narrower one
@@ -252,10 +455,94 @@ class DemandLawsTest(unittest.TestCase):
         got = re.findall(r"this = law_type:(law_[\w-]+) \} add = (\d+)", gen)
         self.assertEqual(got, [(law, str(n)) for n, law in enumerate(cfg.ORG_DEMAND_LAWS, 1)])
 
-    def test_the_demand_pressure_needs_a_listed_law(self):
-        # § 10.6's Demand reads 0 where its movement's most desired law is not one it may petition for
+    def test_the_demand_pressure_needs_a_demand_that_counts(self):
+        # § 10.6's Demand reads 0 where the turn wrote no Demand (its movement's most desired law unlisted, closed or
+        # barred to its type: the review of 2026-12-04), or its law has closed since
         body = one_line(ORGV_VALUES, "te_pa_p_o_demand_value")
-        self.assertIn("te_pa_gen_od_law_n > 0", body)
+        self.assertIn("limit = { has_variable = te_pa_org_demand te_pa_gen_od_open = { VAR = te_pa_org_demand } }", body)
+        self.assertNotIn("te_pa_gen_od_law_n", body)
+
+    def test_the_turn_writes_only_a_demand_that_counts(self):
+        # te_pa_orgv_turn: the number, then dropped where the law is not open or the type is barred from it, before the
+        # goal is chosen (the pressure reads what is left)
+        turn = one_line(ORGV_EFFECTS, "te_pa_orgv_turn")
+        write = turn.index("set_variable = { name = te_pa_org_demand value = te_pa_gen_od_law_n }")
+        gate = turn.index("limit = { has_variable = te_pa_org_demand OR = { NOT = { te_pa_gen_od_open = { VAR = "
+                          "te_pa_org_demand } } te_pa_gen_od_barred = { VAR = te_pa_org_demand } } } "
+                          "te_pa_drop = { VAR = te_pa_org_demand }")
+        self.assertLess(write, gate)
+        self.assertLess(gate, turn.index("te_pa_orgv_choose_goal = yes"))
+
+    def test_the_breadth_gate(self):
+        # The review of 2026-12-04's case: in a country at Universal Citizenship with Protection, a minority's
+        # organization whose movement most desires Racialized Citizenship (vanilla's pluralist ideologies approve the
+        # one level that accepts the culture and rate broader ones neutral) has no Demand; a broader law counts.
+        universal = {"law_multicultural", "law_minority_rights_protection"}
+        austria = {"law_subjecthood", "law_minority_rights_discrimination"}
+        ancestral = {"law_ethnostate", "law_minority_rights_violent_hostility"}
+        for movement in cfg.ORG_DEMAND_WIDENS:
+            with self.subTest(movement=movement):
+                self.assertTrue(barred(movement, "law_racial_segregation", universal))
+                self.assertTrue(barred(movement, "law_minority_rights_indifference", universal))
+                self.assertFalse(barred(movement, "law_minority_rights_affirmative_action", universal))
+                # Subjecthood and National Supremacy share a rung: neither is broader
+                self.assertTrue(barred(movement, "law_national_supremacy", austria))
+                self.assertFalse(barred(movement, "law_racial_segregation", austria))
+                self.assertFalse(barred(movement, "law_minority_rights_indifference", austria))
+                self.assertFalse(barred(movement, "law_national_supremacy", ancestral))
+                self.assertTrue(barred(movement, "law_ethnostate", ancestral | universal))
+        for movement in cfg.ORG_DEMAND_NARROWS:
+            with self.subTest(movement=movement):
+                if not may_ask(movement, "lawgroup_citizenship"):
+                    # the pro-slavery movement's cause is slavery and the colonies: no ladder law either way
+                    self.assertTrue(barred(movement, "law_ethnostate", universal))
+                    self.assertTrue(barred(movement, "law_multicultural", ancestral))
+                    continue
+                self.assertFalse(barred(movement, "law_ethnostate", universal))
+                self.assertFalse(barred(movement, "law_minority_rights_violent_hostility", universal))
+                self.assertTrue(barred(movement, "law_national_supremacy", ancestral))
+                self.assertTrue(barred(movement, "law_minority_rights_ghettoization", ancestral))
+                self.assertTrue(barred(movement, "law_multicultural", austria))
+        # a type with no direction follows its ideology either way; a law off the ladders is never gated by direction
+        for movement in ("movement_reactionary", "movement_german_national", "movement_carlist"):
+            with self.subTest(movement=movement):
+                self.assertFalse(barred(movement, "law_national_supremacy", ancestral))
+                self.assertFalse(barred(movement, "law_national_supremacy", universal))
+        self.assertFalse(barred("movement_religious_minority", "law_total_separation", universal))
+        self.assertFalse(barred("movement_fascist", "law_universal_suffrage", universal))
+
+    def test_the_causes_are_generated(self):
+        # te_pa_gen_od_barred holds each hosted type to its cause's groups (off the ladders, where the direction does
+        # not apply): the Union to its work and welfare, the caste laws to the Hindu nationalists, women's rights and
+        # inheritance to none of the religious organizations; a type without an entry is barred from every Demand
+        groups = law_groups()
+        ladders = {law for rungs in cfg.ORG_DEMAND_LADDERS.values() for rung in rungs for law in rung}
+        for movement in cfg.MA_HOSTED:
+            for law in cfg.ORG_DEMAND_LAWS:
+                if law in ladders:
+                    continue
+                with self.subTest(movement=movement, law=law):
+                    self.assertEqual(barred(movement, law, set()), not may_ask(movement, groups[law]))
+        for law in ("law_hindu_caste_enforced", "law_hindu_caste_codified"):
+            for movement in ("movement_religious_minority", "movement_muslim_nationalist"):
+                self.assertTrue(barred(movement, law, set()))
+            self.assertFalse(barred("movement_hindu_nationalist", law, set()))
+        for movement in ("movement_religious_minority", "movement_muslim_nationalist", "movement_hindu_nationalist"):
+            for law in ("law_no_womens_rights", "law_primogeniture"):
+                self.assertTrue(barred(movement, law, set()), (movement, law))
+            self.assertFalse(barred(movement, "law_devolution", set()))
+        for law in ("law_universal_suffrage", "law_graduated_taxation", "law_state_ai_monopoly"):
+            self.assertTrue(barred("movement_labor", law, set()), law)
+        for law in ("law_worker_protections", "law_universal_basic_income", "law_robot_tax"):
+            self.assertFalse(barred("movement_labor", law, set()), law)
+        for law in ("law_worker_protections", "law_total_separation", "law_ethnostate"):
+            self.assertTrue(barred("movement_reform_league_unhosted", law, set()), law)
+
+    def test_the_gate_reads_no_people(self):
+        # the bar reads a type and the laws in force: no culture, religion or acceptance
+        gen = block("common/scripted_triggers/te_pa_gen_triggers.txt", "te_pa_gen_od_barred")
+        reads = re.sub(r"law_type:law_[\w-]+|is_political_movement_type = movement_\w+", "", gen)
+        self.assertIsNone(re.search(r"\b(?:cu|rel):|culture|religion|acceptance|homeland", reads))
 
 
 # ---------------------------------------------------------------------------
@@ -549,6 +836,31 @@ class TalksTest(unittest.TestCase):
         for piece in ("te_pa_org_pl_take = { LAW = te_pa_org_demand }", "te_pa_org_talks_close = yes"):
             self.assertIn(piece, settle)
 
+    def test_a_terms_petition_names_the_law_it_pledges(self):
+        # The review of 2026-12-04: Grant's tooltip and the petition's event name the law the settlement pledges (its
+        # Demand, te_pa_org_tk_set's te_pa_org_talks_ask_demand), as the talks' event does; without one, they say so
+        grant = one_line(PT_EFFECTS, "te_pa_org_pt_grant")
+        self.assertIn("if = { limit = { te_pa_org_talks_ask_demand > 0 } custom_tooltip = { text = "
+                      "te_pa_org_pt_grant_terms_tt te_pa_org_terms_settle = yes } } else = { custom_tooltip = { text = "
+                      "te_pa_org_pt_grant_terms_nolaw_tt te_pa_org_terms_settle = yes } }", grant)
+        self.assertIn("limit = { te_pa_org_talks_ask_demand > 0 } set_local_variable = { name = te_pa_org_tk_1 value = 1 }",
+                      one_line(PT_EFFECTS, "te_pa_org_tk_set"))
+        loc = {key: re.search(rf"(?m)^ {re.escape(key)}:0 \"(.*)\"$", text(rel)).group(1) for key, rel in (
+            ("te_pa_org_pt_grant_terms_tt", LOC_MISC), ("te_pa_org_pt_grant_terms_nolaw_tt", LOC_MISC),
+            ("te_pa_org.5.d_terms_law", LOC_EVENTS), ("te_pa_org.10.ask_demand", LOC_EVENTS))}
+        self.assertIn("[GetPlayer.GetCustom('te_pa_od_law_cn')] will be in force", loc["te_pa_org_pt_grant_terms_tt"])
+        self.assertIn("our pledge to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]", loc["te_pa_org.5.d_terms_law"])
+        self.assertIn("[ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]", loc["te_pa_org.10.ask_demand"])
+        self.assertNotIn("te_pa_od_law_cn", loc["te_pa_org_pt_grant_terms_nolaw_tt"])
+        # the event's text picks the law's version on the same reading, before the plain one
+        event = one_line(EVENTS, "te_pa_org.5")
+        self.assertLess(event.index("trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_talks_ask_demand > 0 } } "
+                                    "desc = te_pa_org.5.d_terms_law"), event.index("desc = te_pa_org.5.d_terms }"))
+        # the law is staged from its Demand for a Terms petition (no petition law)
+        stage = one_line(PT_EFFECTS, "te_pa_org_ev_stage")
+        self.assertIn("else_if = { limit = { scope:$MV$ ?= { has_variable = te_pa_org_demand } } set_variable = { name = "
+                      "te_pa_od_stage value = scope:$MV$.var:te_pa_org_demand } }", stage)
+
 
 # ---------------------------------------------------------------------------
 # Call Off the Strike (§ 10.2)
@@ -784,7 +1096,8 @@ class NoticeNameTest(unittest.TestCase):
             ("notification_te_pa_org_assn_failed_desc", LOC_NOTES), ("alert_te_pa_org_pt_due_desc", LOC_NOTES),
             ("alert_te_pa_org_pt_pending_desc", LOC_NOTES), ("te_pa_org.5.d_demand", LOC_EVENTS),
             ("te_pa_org.5.d_demand_mil", LOC_EVENTS), ("te_pa_org.5.d_recog", LOC_EVENTS),
-            ("te_pa_org.5.d_terms", LOC_EVENTS), ("te_pa_org.10.d", LOC_EVENTS), ("te_pa_org.11.d", LOC_EVENTS))
+            ("te_pa_org.5.d_terms", LOC_EVENTS), ("te_pa_org.5.d_terms_law", LOC_EVENTS), ("te_pa_org.10.d", LOC_EVENTS),
+            ("te_pa_org.11.d", LOC_EVENTS))
 
     def test_the_organization_by_its_own_name(self):
         for key, rel in self.KEYS:
@@ -813,6 +1126,19 @@ class PlaytestTest(unittest.TestCase):
                 self.assertIsNotNone(entry)
                 self.assertIn(words, entry.group(1))
         self.assertIn("org_assassin_exec", source)
+
+    def test_the_demand_review_items_are_listed(self):
+        # the review of 2026-12-04: the breadth gate, the open gate, the causes and the Terms text
+        source = text("docs/testing/private-actors-playtest.md")
+        self.assertIn("(items 593 to 603; 2026-12-04)", source)
+        for item, words in ((593, "Indifference"), (594, "breadth gate"), (596, "te_pa_gen_od_open"),
+                            (600, "Universal Suffrage"), (601, "our pledge to enact"), (602, "Official Nationality"),
+                            (603, "ORG_DEMAND_GROUPS")):
+            with self.subTest(item=item):
+                entry = re.search(rf"(?ms)^{item}\. (.*?)(?=^\d+\. |^#|\Z)", source)
+                self.assertIsNotNone(entry)
+                self.assertIn(words, entry.group(1))
+        self.assertNotIn("law_enactment_stance = { law = law_type:<law> value > neutral }", source)
 
 
 # ---------------------------------------------------------------------------

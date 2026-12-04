@@ -573,6 +573,19 @@ minority_like = [
     ("law_minority_rights_protection", "approve"),
     ("law_minority_rights_affirmative_action", "neutral"),
 ]
+# A cultural minority's first three pluralist ideologies (the review of 2026-12-04): minority_like with Affirmative
+# Action approved, so the broadest minority law is one the movement wants above the narrower ones it already rates
+# approve, and a Private Actors organization of a minority in a country at Protection may ask for it (its Demand counts
+# only on a broader law: private_actors_config.ORG_DEMAND_LADDERS). The fourth's is minority_love.
+minority_pluralist = [
+    ("law_minority_rights_violent_hostility", "strongly_disapprove"),
+    ("law_minority_rights_ghettoization", "disapprove"),
+    ("law_minority_rights_cultural_assimilation", "neutral"),
+    ("law_minority_rights_discrimination", "disapprove"),
+    ("law_minority_rights_indifference", "approve"),
+    ("law_minority_rights_protection", "approve"),
+    ("law_minority_rights_affirmative_action", "approve"),
+]
 minority_love = [
     ("law_minority_rights_violent_hostility", "strongly_disapprove"),
     ("law_minority_rights_ghettoization", "strongly_disapprove"),
@@ -3800,13 +3813,13 @@ modifications = {
         "lawgroup_minority_rights": minority_hate,
     },
     "ideology_pluralist_movement_1": {
-        "lawgroup_minority_rights": minority_like,
+        "lawgroup_minority_rights": minority_pluralist,
     },
     "ideology_pluralist_movement_2": {
-        "lawgroup_minority_rights": minority_like,
+        "lawgroup_minority_rights": minority_pluralist,
     },
     "ideology_pluralist_movement_3": {
-        "lawgroup_minority_rights": minority_like,
+        "lawgroup_minority_rights": minority_pluralist,
         "lawgroup_ministry_of_refugee_affairs": ministry_constructor(
             "ministry_of_refugee_affairs", "+"
         ),

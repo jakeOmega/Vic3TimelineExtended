@@ -28038,6 +28038,7 @@ te_pa_gen_od_law_n = {
 		else_if = { limit = { this = law_type:law_universal_basic_income } add = 169 }
 		else_if = { limit = { this = law_type:law_wage_subsidies } add = 170 }
 		else_if = { limit = { this = law_type:law_ministry_of_refugee_affairs } add = 171 }
+		else_if = { limit = { this = law_type:law_official_nationality } add = 172 }
 	}
 }
 
@@ -34030,6 +34031,41 @@ te_pa_gen_od_gov_stance = {
 					is_in_government = yes
 					law_stance = { law = law_type:law_ministry_of_refugee_affairs value < neutral }
 					law_stance = { law = law_type:law_ministry_of_refugee_affairs value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 172 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_official_nationality value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_official_nationality value > neutral }
+					law_stance = { law = law_type:law_official_nationality value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_official_nationality value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_official_nationality value < neutral }
+					law_stance = { law = law_type:law_official_nationality value >= disapprove }
 				}
 				add = -1
 			}

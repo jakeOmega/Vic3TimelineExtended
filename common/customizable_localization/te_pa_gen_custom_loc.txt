@@ -9266,6 +9266,10 @@ te_pa_od_law_c = {
 		localization_key = law_ministry_of_refugee_affairs
 	}
 	text = {
+		trigger = { var:te_pa_l_olaw ?= 172 }
+		localization_key = law_official_nationality
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -9957,6 +9961,10 @@ te_pa_od_law_rpt = {
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 171 }
 		localization_key = law_ministry_of_refugee_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 172 }
+		localization_key = law_official_nationality
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -10652,6 +10660,10 @@ te_pa_od_law_rpl = {
 		localization_key = law_ministry_of_refugee_affairs
 	}
 	text = {
+		trigger = { var:te_pa_r_opl_law ?= 172 }
+		localization_key = law_official_nationality
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -11345,6 +11357,10 @@ te_pa_od_law_rdm = {
 		localization_key = law_ministry_of_refugee_affairs
 	}
 	text = {
+		trigger = { var:te_pa_r_odemand ?= 172 }
+		localization_key = law_official_nationality
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -12036,6 +12052,10 @@ te_pa_od_law_cn = {
 	text = {
 		trigger = { var:te_pa_od_stage ?= 171 }
 		localization_key = law_ministry_of_refugee_affairs
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 172 }
+		localization_key = law_official_nationality
 	}
 	text = {
 		localization_key = te_pa_od_law_none

@@ -778,23 +778,29 @@ ORG_WHO_NAMES = {"movement_india_pan_national": "Indian", "movement_german_natio
 # (vanilla's most_desired_law) where that law is listed here, numbered from 1 in this order (te_pa_gen_od_law_n): the
 # record keeps the number of a petition's law and of a pledge's (te_pa_org_pt_law, te_pa_org_pl_law), so the list is
 # APPEND-ONLY (test_pa_org_pt.py holds it to the names a save may hold). A movement whose most desired law is not
-# listed declares no Demand; its aim passes to the next verb. The Union's (slice A2b): every law its type's ideology
-# approves or strongly approves in the four labor groups the firms' labor pick reads (LABOR_LAW_GROUPS; § 21.5: "the
-# groups the Union's ideology ranks", the mod's ideology_labor_movement in common/ideologies/modified.txt). Every other
-# hosted type's: each law its movement's ideology approves or strongly approves, in any group (the rule below).
+# listed declares no Demand; its aim passes to the next verb. The Union's first five (slice A2b): every law its type's
+# ideology approves or strongly approves in the four labor groups the firms' labor pick reads (LABOR_LAW_GROUPS; § 21.5:
+# "the groups the Union's ideology ranks", the mod's ideology_labor_movement in common/ideologies/modified.txt). Every
+# later one: a law some hosted type's movement ideology approves or strongly approves (the rule below). Which of them a
+# type's Demand may name is its cause's (ORG_DEMAND_GROUPS, after LABOR_LAW_GROUPS: an organization petitions only for
+# laws that bear on the people it speaks for), and on citizenship and minority rights its direction's
+# (ORG_DEMAND_LADDERS).
 #
 # A Demand may name a law of ANY group, citizenship, church and state, minority rights and language policy included,
 # in either direction. The owner, 2026-12-04, on the identity rule: "the rule I had ... was that you cannot
 # deliberately target a specific ethnic or religious group - i.e. you cannot enact a 'expel the Jews' decision or
 # destroy Mecca or the like. Having fascists unable to oppose minority protections is nonsensical at best and
 # whitewashing at worst." A law is general: it names no people, so asking for one targets nobody. Which way an
-# organization pushes is its movement's own ideology's (most_desired_law reads it): a cultural minority's pluralist
-# ideology (vanilla sets it at creation to the citizenship law that would accept the movement's culture) wants wider
-# citizenship and Minority Protection; the ethno-nationalist, fascist and reactionary ideologies want Ethnostate and
-# harsher minority laws; the religious minority's wants Total Separation; the Carlist's and the Legitimist's want State
-# Religion. Slices B1 and C had left out every group the identity audit lists as acting by kind of people, reading the
-# audit's bar on what a state action may DO as a bar on what an organization may ASK; the owner's note of 2026-12-04
-# reopened them, and test_pa_org_pt.py now holds the opposite rule (every law a hosted type wants is listed).
+# organization pushes is its movement's own ideology's (most_desired_law reads it), held to its type's direction on
+# citizenship and minority rights (ORG_DEMAND_LADDERS): a cultural minority's pluralist ideology approves the
+# citizenship law that would accept the movement's culture, and Indifference and Protection; the ethno-nationalist,
+# fascist and reactionary ideologies approve Ethnostate and the harsher minority laws; the religious minority's
+# strongly approves Devolved Administration and Primogeniture and approves Total Separation; the Carlist's and the
+# Legitimist's approve State Religion. Slices B1 and C had left out every group the identity audit lists as acting by
+# kind of people, reading the audit's bar on what a state action may DO as a bar on what an organization may ASK; the
+# owner's note of 2026-12-04 reopened them, and test_pa_org_pt.py now holds the opposite rule (every law a hosted type
+# wants in its cause's groups is listed). A law listed here that no type's cause now covers stays, unused: the list is
+# append-only.
 ORG_DEMAND_LAWS: tuple = (
     "law_worker_protections", "law_compulsory_primary_school", "law_right_to_associate", "law_factory_councils",
     "law_pro_labor_ministry_of_labor",
@@ -858,8 +864,45 @@ ORG_DEMAND_LAWS: tuple = (
     # type's `ideology`, had missed. These are the ones in groups the slices did not leave out.
     "law_post-scarcity", "law_old_age_pension", "law_proportional_taxation", "law_public_health_insurance",
     "law_regulatory_bodies", "law_universal_basic_income", "law_wage_subsidies", "law_ministry_of_refugee_affairs",
+    # The review of 2026-12-04: Russia's Official Nationality, a variant of Subjecthood that takes its parent's stances
+    # (common/laws/modified.txt: "Inherits ideological stances from parent"), so a movement that approves Subjecthood
+    # may most desire it where it is open.
+    "law_official_nationality",
 )
 
+# The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
+# broadest, a rung each progressiveness value, the laws' own order (vanilla's AI reads it to tell a broader citizenship
+# law: `scope:law.type.progressiveness > active_law:lawgroup_citizenship.type.progressiveness`, common/laws/
+# modified.txt). Subjecthood, Official Nationality and National Supremacy share a rung: none is broader than another.
+# test_pa_org_pt.py holds every law of both groups to a rung and the rungs to the laws' progressiveness.
+ORG_DEMAND_LADDERS: dict = {
+    "lawgroup_citizenship": (
+        ("law_ethnostate",),                                                          # -75
+        ("law_national_supremacy", "law_subjecthood", "law_official_nationality"),    # -25
+        ("law_racial_segregation",),                                                  # 0
+        ("law_cultural_exclusion",),                                                  # 25
+        ("law_multicultural",),                                                       # 75
+    ),
+    "lawgroup_minority_rights": (
+        ("law_minority_rights_violent_hostility",),                                   # 0
+        ("law_minority_rights_ghettoization",),                                       # 5
+        ("law_minority_rights_discrimination",),                                      # 20
+        ("law_minority_rights_cultural_assimilation",),                               # 25
+        ("law_minority_rights_indifference",),                                        # 30
+        ("law_minority_rights_protection",),                                          # 45
+        ("law_minority_rights_affirmative_action",),                                  # 60
+    ),
+}
+# The breadth gate (the review of 2026-12-04): a Demand on a ladder law counts (it is written, sets the Demand's
+# pressure and can be petitioned for) only where it moves the country the type's way. A minority's organization asks
+# only for a law on a broader rung than the law in force: vanilla's pluralist ideologies approve the one citizenship law
+# that would accept the movement's culture and rate every broader one only neutral, so in a country at Universal
+# Citizenship a minority's movement most desired Racialized Citizenship. An organization whose program ranks peoples
+# (ORG_CIVILIAN_VIOLENCE) asks only for a narrower one. Any other type follows its ideology's stances either way. A
+# Demand gated out leaves the organization with no Demand that turn (te_pa_gen_od_barred). test_pa_org_pt.py derives
+# each type's direction from its ideologies' stances and holds these two lists to it.
+ORG_DEMAND_WIDENS: tuple = ("movement_cultural_minority", "movement_religious_minority")
+ORG_DEMAND_NARROWS: tuple = ORG_CIVILIAN_VIOLENCE
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
 # replace it (docs/testing/private-actors-playtest.md). The mod's own buildings keep their pull either way.
@@ -1108,6 +1151,98 @@ LABOR_LAW_GROUPS = (
     "lawgroup_labour_associations",
     "lawgroup_ministry_of_labor",
 )
+# The causes (the owner, 2026-12-04, on a religious minority asking for Legal Guardianship, which its ideology approves:
+# "Hmm, maybe we should exclude it - not because that demand is something we shouldn't allow, but because it is
+# orthogonal to the reason for the organization. It'd feel odd for them to demand that instead of something for their
+# constituents?"). An organization petitions only for laws that bear on the people it speaks for: each hosted type's
+# Demand counts only in the law groups listed here, with the reason. A law outside them is still its movement's to want
+# (most_desired_law reads the whole ideology), but the organization has no Demand that turn and pursues another aim
+# (te_pa_gen_od_barred; te_pa_orgv_turn drops it). A hosted type missing here has no Demand at all (the generated bar
+# fails closed), and test_pa_org_pt.py holds every hosted type to an entry. The Union's were slice A2b's four labor
+# groups; slice B1 appended suffrage, tax and AI laws for the Vanguard's types to the one shared list, which let the
+# Union ask for them too (the review of 2026-12-04), so its entry names its groups.
+_OD_WORK = (*LABOR_LAW_GROUPS, "lawgroup_welfare", "lawgroup_health_system", "lawgroup_automation_policy")
+_OD_OWNERSHIP = ("lawgroup_economic_system", "lawgroup_antitrust", "lawgroup_taxation", "lawgroup_land_reform")
+_OD_RULE = ("lawgroup_distribution_of_power", "lawgroup_governance_principles")
+_OD_BELONGING = ("lawgroup_citizenship", "lawgroup_minority_rights")
+_OD_FAITH = ("lawgroup_church_and_state", "lawgroup_ministry_of_religion")
+_OD_NATION = ("lawgroup_citizenship", "lawgroup_language_policy", "lawgroup_education_system",
+              "lawgroup_distribution_of_power", "lawgroup_free_speech", "lawgroup_internal_security",
+              "lawgroup_state_power")
+ORG_DEMAND_GROUPS: dict = {
+    "movement_labor": (_OD_WORK, "the Union bargains for its members: their work, pay and conditions, their welfare "
+                                 "and their jobs against the machine"),
+    "movement_socialist": ((*_OD_WORK, *_OD_OWNERSHIP, *_OD_RULE), "the working class: its work and welfare, who "
+                                                                  "owns and who is taxed, and its share of rule"),
+    "movement_communist": ((*_OD_WORK, *_OD_OWNERSHIP, *_OD_RULE), "the working class: its work and welfare, common "
+                                                                  "ownership, and rule by the councils"),
+    "movement_anarchist": ((*_OD_WORK, "lawgroup_economic_system", "lawgroup_antitrust", *_OD_RULE,
+                            "lawgroup_free_speech", "lawgroup_policing"),
+                           "free workers without masters: their work, common ownership, self-rule, and freedom from "
+                           "the censor and the police"),
+    "movement_nihilist": ((*_OD_RULE, *_OD_FAITH), "against every authority over the people: the crown, the church and "
+                                                   "who rules"),
+    "movement_fascist": ((*_OD_BELONGING, "lawgroup_migration", "lawgroup_language_policy", "lawgroup_church_and_state",
+                          *_OD_RULE, "lawgroup_labour_associations", "lawgroup_state_power"),
+                         "the nation as it ranks it, under one rule: who belongs, the minorities' and migrants' place, "
+                         "the national tongue and faith, the corporate unions and a unitary state"),
+    "movement_anti_communist": ((*_OD_OWNERSHIP, "lawgroup_labour_associations", *_OD_RULE),
+                                "property and order against the left: who owns, the unions and who rules"),
+    "movement_reactionary": ((*_OD_RULE, "lawgroup_church_and_state", *_OD_BELONGING, "lawgroup_migration"),
+                             "the old order: the throne, the altar and the old ranks of who belongs and who may come"),
+    "movement_pro_slavery": (("lawgroup_slavery", "lawgroup_colonization"),
+                             "the slaveholders: their property in people and the colonies it works"),
+    "movement_royalist_absolutist": ((*_OD_RULE, "lawgroup_church_and_state", "lawgroup_bureaucracy",
+                                      "lawgroup_citizenship"),
+                                     "the crown's unchecked rule: the form of government, who votes, the throne's "
+                                     "church, the officials who serve it and who are its subjects"),
+    "movement_legitimist": ((*_OD_RULE, "lawgroup_church_and_state"), "the senior line's throne and the altar beside "
+                                                                      "it"),
+    "movement_orleanist": (_OD_RULE, "a citizen king under a charter, and the propertied franchise that seats him"),
+    "movement_bonapartist": ((*_OD_RULE, "lawgroup_army_model"), "an emperor by plebiscite, and the army that "
+                                                                 "made him"),
+    "movement_carlist": ((*_OD_RULE, "lawgroup_church_and_state", "lawgroup_state_power", "lawgroup_citizenship"),
+                         "the pretender's throne, the Church, the old local charters (the fueros) and who are the "
+                         "crown's subjects"),
+    "movement_miguelist": ((*_OD_RULE, "lawgroup_church_and_state", "lawgroup_citizenship"),
+                           "the pretender's throne, the Church beside it and who are the crown's subjects"),
+    "movement_tokugawa_loyalist": ((*_OD_RULE, "lawgroup_edo_social_system"), "the shogunate and the social order it "
+                                                                             "kept"),
+    "movement_meiji_restorationist": ((*_OD_RULE, "lawgroup_edo_social_system"), "the emperor's restoration and the end "
+                                                                                "of the shogun's order"),
+    "movement_cultural_majority": ((*_OD_BELONGING, "lawgroup_migration", "lawgroup_language_policy"),
+                                   "the majority above the country's other peoples: who belongs, the minorities' "
+                                   "place, who may come and the national tongue"),
+    "movement_cultural_minority": ((*_OD_BELONGING, "lawgroup_language_policy", "lawgroup_education_system",
+                                    "lawgroup_state_power"),
+                                   "its people: their citizenship and rights, their language and schools, and "
+                                   "self-rule in their homeland"),
+    "movement_slave_revolt": (("lawgroup_slavery", *_OD_BELONGING, "lawgroup_land_reform"),
+                              "the enslaved: their freedom, citizenship and rights once freed, and land to live on"),
+    "movement_religious_minority": ((*_OD_FAITH, *_OD_BELONGING, "lawgroup_education_system", "lawgroup_state_power"),
+                                    "its faithful: the state's hand in religion, their standing and schools, and "
+                                    "self-rule where they live"),
+    "movement_muslim_nationalist": ((*_OD_FAITH, *_OD_BELONGING, "lawgroup_education_system", "lawgroup_state_power"),
+                                    "Muslims as a community: the state's hand in religion, their standing and schools, "
+                                    "and self-rule where they live"),
+    "movement_hindu_nationalist": ((*_OD_FAITH, "lawgroup_caste_hegemony", "lawgroup_citizenship",
+                                    "lawgroup_education_system", "lawgroup_state_power"),
+                                   "a Hindu order: the faith's place in the state, its caste law, who belongs, its "
+                                   "schools and self-rule"),
+    "movement_india_pan_national": ((*_OD_NATION, "lawgroup_minority_rights"),
+                                    "one India: who belongs, its tongues and schools, the people's vote, voice and "
+                                    "liberties, and how its provinces are joined"),
+    "movement_german_national": (_OD_NATION, "one nation in one state (the 1848 program): who belongs, its tongue and "
+                                             "schools, the people's vote, voice, liberties and guard, and how the "
+                                             "states are joined"),
+    "movement_italian_national": (_OD_NATION, "Italy's unification, on the German national movement's program"),
+    "movement_yugoslav_national": (_OD_NATION, "the South Slavs' union, on the German national movement's program"),
+    "movement_dominican_national": (_OD_NATION, "a Dominican state, on the German national movement's program"),
+    "movement_cossack": (("lawgroup_state_power", "lawgroup_church_and_state", "lawgroup_colonization",
+                          "lawgroup_land_reform", "lawgroup_army_model"),
+                         "a host's self-rule, land and service: its autonomy, the Orthodox faith, the frontier it "
+                         "settles and the army it rides for"),
+}
 
 LAW_TABLE = {
     "lawgroup_economic_system": {
