@@ -593,6 +593,30 @@ class ReadingsTests(unittest.TestCase):
         self.assertEqual(dict(zip(pss.FIRM_HEADER, next(r for r in rows if r[0] == "t6")))["reg"], "10*")
         self.assertEqual(pss.firm_rows(self.data, "CCC", {}), [])
 
+    def test_the_power_table(self):
+        """P1 of the 2026-12-03 play-test notes: a firm's Market Power parts and its eight goals' pressure x weight."""
+        data = hand_built()
+        data["companies"]["0"]["vars"].update({
+            "te_pa_own_levels": 150.0, "te_pa_held_levels": 100.0, "te_pa_mkt_levels": 200.0, "te_pa_hold_capped": 1.0,
+            "te_pa_hold_shared": 0.0, "te_pa_imp_share": 0.0, "te_pa_reach_world": 0.5, "te_pa_world_share": 0.25,
+            "te_pa_p_dominance": 50.0, "te_pa_w_dominance": 1.15, "te_pa_s_dominance": 72.5,
+            "te_pa_p_law": 60.0, "te_pa_w_law": 1.2, "te_pa_s_law": 72.0})
+        rows = pss.power_rows(data, "AAA")
+        self.assertEqual(len(rows), 15)
+        self.assertEqual(len(rows[0]), len(pss.POWER_HEADER))
+        first = dict(zip(pss.POWER_HEADER, rows[0]))
+        self.assertEqual((first["firm"], first["goal"]), ("t0", "Dominance"))
+        self.assertEqual((first["own"], first["held"], first["mkt"], first["capped"]), ("150", "100", "200", "1"))
+        self.assertEqual((first["hold"], first["power"], first["reach"]), ("0.10", "0.10", "1.00"))
+        self.assertEqual(first["world (share)"], "0.50 (0.250)")
+        self.assertEqual(first["adv (raw)"], "- (-)")
+        self.assertEqual(first["dom"], "50x1.15=72")
+        self.assertEqual(first["law"], "60x1.20=72")
+        self.assertEqual(first["inp"], "-")
+        # a save from before P1 holds no held levels
+        self.assertEqual(dict(zip(pss.POWER_HEADER, rows[1]))["held"], "-")
+        self.assertEqual(pss.power_rows(data, "CCC"), [])
+
     def test_csv_rows(self):
         header, rows = pss.csv_rows([("a", self.data), ("b", self.data)])
         self.assertEqual(header[:4], ["save", "id", "tag", "type"])
@@ -612,6 +636,15 @@ class CommandTests(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             code = pss.main([str(a) for a in argv])
         return code, out.getvalue()
+
+    def test_power_needs_a_tag(self):
+        code, text = self.run_main(self.path, "--tag", "AAA", "--power")
+        self.assertEqual(code, 0)
+        self.assertIn("AAA's Market Power and goals in hand", text)
+        self.assertIn("held", text)
+        code, text = self.run_main(self.path, "--power")
+        self.assertEqual(code, 0)
+        self.assertNotIn("Market Power and goals", text)
 
     def test_labels_tag_and_csv(self):
         out_csv = Path(_DIR.name) / "firms.csv"
