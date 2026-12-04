@@ -35,7 +35,7 @@ Conventions
   ``te_cm_wait_cap_years`` (20) years. Two core parts that wait on the same entry share one start
   condition and one status row.
 * A merge's ``gate`` is its own historical precondition (owner, 2026-11-09): Germany formed, slavery settled, Public
-  Schools, independence. A milestone gate opens the start for good once met; a standing one also pauses a running
+  Schools or literacy. No gate reads whether the country is a subject (owner, 2026-12-04). A milestone gate opens the start for good once met; a standing one also pauses a running
   merge while it fails. An optional part can carry a standing gate of its own (Afro-American and Afro-Brazilian pops
   join only once slavery is banned). See ``Gate``.
 * **Tiers** are numbers: 1 = same language and heritage, 2 = same language
@@ -62,7 +62,7 @@ _MAX_RESULT_CHAIN = 8
 @dataclass(frozen=True)
 class Gate:
     """A merge's own historical precondition (owner, 2026-11-09): what had to be settled before these peoples could
-    become one, beyond the gates every merge has. A formation (Germany), a law (slavery), independence.
+    become one, beyond the gates every merge has. A formation (Germany), a law (slavery), schooling.
 
     ``trigger`` is a hand-written country-scope scripted trigger in
     ``common/scripted_triggers/te_culture_merge_gate_triggers.txt``, read on the candidate or the starter.
@@ -216,18 +216,15 @@ GATE_SCHOOLING = Gate(
     "Spoken languages this far apart gave way to one only once schools taught the national standard in every village, "
     "whoever ran them. The merge begins once the $law_public_schools$ law is in force or our literacy is at least %s."
     % _LITERACY_BAR)
-GATE_INDEPENDENT = Gate(
-    "te_cm_gate_independent", False,
-    "we are not a subject of another country",
-    "A national culture here was the work of the independence movement and the state it won, not of foreign rule. The "
-    "merge begins once we are not a subject of another country.")
-GATE_INDEPENDENT_SCHOOLING = Gate(
-    "te_cm_gate_independent_schooling", False,
-    "we are not a subject of another country, and the $law_public_schools$ law is in force or our literacy is at "
-    "least %s" % _LITERACY_BAR,
-    "The shared standard language spread through the schools, whoever ran them, and the broadcasts of independent "
-    "states, not under foreign rule. The merge begins once we are not a subject of another country, and once the "
-    "$law_public_schools$ law is in force or our literacy is at least %s." % _LITERACY_BAR)
+# Arab and East African read the schooling gate with a reason of their own. Until 2026-12-04 both also needed the
+# starter to be no subject, and Hindustani and Filipino needed that alone; the owner: "I don't think cultural merges
+# should gate on being a subject/independent". A subject's sphere is itself and its own subjects, so a subject
+# starter converts only its own pops and its subjects'.
+GATE_SCHOOLING_STANDARD = Gate(
+    "te_cm_gate_schooling", False,
+    GATE_SCHOOLING.clause,
+    "The shared standard language spread through the schools, whoever ran them, and through national broadcasts. The "
+    "merge begins once the $law_public_schools$ law is in force or our literacy is at least %s." % _LITERACY_BAR)
 
 
 MERGES: tuple[Merge, ...] = (
@@ -344,7 +341,7 @@ MERGES: tuple[Merge, ...] = (
         "arab", "cm_arab", _new("Arab", 30, 112, 70),
         core=(_p("maghrebi"), _p("misri"), _p("mashriqi"), _p("bedouin"), _p("yemenite")),
         optional=(_p("sudanese"), _p("haratin"), _p("bidan")),
-        gate=GATE_INDEPENDENT_SCHOOLING,
+        gate=GATE_SCHOOLING_STANDARD,
     ),
     Merge(
         "persian", "persian", None,
@@ -363,7 +360,6 @@ MERGES: tuple[Merge, ...] = (
     Merge(
         "hindustani", "hindustani", None,
         core=(_p("hindustani"), _p("avadhi"), _p("bundeli"), _p("chhattisgarhi"), _p("bageli")),
-        gate=GATE_INDEPENDENT,
     ),
     Merge(
         "dravidian", "cm_dravidian", _new("Dravidian", 156, 92, 34),
@@ -381,7 +377,6 @@ MERGES: tuple[Merge, ...] = (
     Merge(
         "filipino", "filipino", None,
         core=(_p("filipino"), _p("visayan"), _p("tagalog"), _p("ilocano")),
-        gate=GATE_INDEPENDENT,
     ),
     Merge(
         "nguni", "cm_nguni", _new("Greater Nguni", 110, 70, 40),
@@ -419,7 +414,7 @@ MERGES: tuple[Merge, ...] = (
         # Tier 3 with no tier-1 merge to wait for (owner's ruling).
         core=(_p("swahili"), _p("nyamwezi"), _p("sukuma")),
         optional=(_p("yao"), _p("makua"), _p("lacustrine_bantu"), _p("kikuyu")),
-        gate=GATE_INDEPENDENT_SCHOOLING,
+        gate=GATE_SCHOOLING_STANDARD,
     ),
 )
 
