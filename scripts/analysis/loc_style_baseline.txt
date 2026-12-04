@@ -149,7 +149,6 @@ ellipsis-end	je_un_act_leave_label
 ellipsis-end	je_un_chamber_vote_veto_label
 fronted-fragment	concept_te_pa_org_goal_auton_desc
 fronted-fragment	concept_te_pa_org_goal_defend_desc
-fronted-fragment	concept_te_pa_org_goal_demand_desc
 fronted-fragment	concept_te_pa_org_goal_growth_desc
 fronted-fragment	concept_te_pa_org_goal_recog_desc
 fronted-fragment	concept_te_pa_org_goal_resist_desc

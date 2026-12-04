@@ -501,8 +501,13 @@ or an organization's, runs at a time. It asks for one of three things:
 - Its Demand: your pledge that the law its movement most wants will be in
   force within two years. Nothing enacts the law for you; a kept pledge earns
   its Favor, a broken one costs Favor and Grievance. An organization petitions
-  only for laws that bear on the people it speaks for: while its movement most
-  wants some other law, it has no Demand and pursues another aim.
+  only for laws that bear on the people it speaks for. While its movement most
+  wants some other law, the organization asks instead for a law of its cause,
+  in the order of the cause's concerns. A minority's rights and citizenship
+  come first, as do a faith's place in the state and a union's right to
+  organize. A minority asks only for broader citizenship or minority rights, a
+  supremacist only for narrower. An organization with every such law already
+  where it wants it has no Demand, and its page says so.
 - Recognition, while it is Moderate or Militant.
 - Terms, while it is Underground or Armed: it disarms under a five-year amnesty,
   with its Demand pledged and recognition given where they can be.
@@ -515,7 +520,9 @@ refused waits five years to ask again.
 ### Answering an organization
 
 Its page holds your posture toward it (Favored, Tolerated or Restrained, as for
-a firm), the requests you can buy with its Favor, and the state's actions. Each
+a firm), whether your Oversight order acts on it (Follow Orders or Exempt, as
+for a firm), the interest group it speaks for, the requests you can buy with
+its Favor, and the state's actions. Each
 button is grayed with its reason and priced in its hover; the figures are in
 [Organization details](18-appendix-social-movements.md#organization-details).
 

@@ -131,7 +131,8 @@ te_pa_p_o_resist_value = {
 	max = te_pa_pressure_max
 }
 # 306 Labor's Share (§ 10.6, § 11.1): 10 a harsh company town at home (A1a's count, te_pa_org_harsh_towns), 20 while its
-# movement's most desired law is a labor law (one of the four groups the firms' labor pick reads, LABOR_LAW_GROUPS), 30
+# Demand is a labor law (one of the four groups the firms' labor pick reads, LABOR_LAW_GROUPS, te_pa_gen_od_labor; the
+# follow-up of 2026-12-04, where it read its movement's raw most desired law), 30
 # while vanilla's Strike entry runs; the Union's alone (0 for the Vanguard or paramilitary, slice B1).
 te_pa_p_o_share_town = 10
 te_pa_p_o_share_law = 20
@@ -143,7 +144,7 @@ te_pa_p_o_share_value = {
 		value = te_pa_org_harsh_towns
 		multiply = te_pa_p_o_share_town
 		if = {
-			limit = { most_desired_law ?= { te_pa_orgv_labor_law = yes } }
+			limit = { te_pa_gen_od_labor = { VAR = te_pa_org_demand } }
 			add = te_pa_p_o_share_law
 		}
 		if = {
