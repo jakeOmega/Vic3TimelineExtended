@@ -111,6 +111,7 @@ widget = {
 	te_sr_ftarget_popup = {}
 	te_sr_xfer_popup = {}
 	te_sr_land_popup = {}
+	te_sr_found_popup = {}
 	### The Private Actors window (the second pass, Task W2).
 	te_pa_actor_popup = {}
 

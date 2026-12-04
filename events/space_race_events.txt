@@ -4611,14 +4611,15 @@ space_race_events.91 = {
 # and waits for orders (colony ships design § 3.4, sr_fl_cf_note_waiting), and a
 # fleet of colony ships alone caught by an enemy fleet loses every ship
 # (§ 3.5, sr_cf_caught_at: the site if the programme sent it, the location,
-# the enemy; with two or more caught before it is read, the totals).
+# the enemy; with two or more caught before it is read, the totals). The
+# caught notice keeps variables of its own (Stage 3), so each notice shows once.
 space_race_events.92 = {
 	type = country_event
 	placement = root
 
 	# Caught: mission control's lost signal (the flavor's telemetry), not a colony.
 	event_image = {
-		trigger = { has_variable = sr_cf_notice_caught }
+		trigger = { exists = scope:sr_cf_show_caught }
 		texture = "gfx/event_pictures/deep_space_silence.dds"
 	}
 	event_image = { texture = "gfx/event_pictures/colony_valles_marineris.dds" }
@@ -4628,7 +4629,7 @@ space_race_events.92 = {
 	title = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { has_variable = sr_cf_notice_caught }
+				trigger = { exists = scope:sr_cf_show_caught }
 				desc = space_race_events.92.t_caught
 			}
 			triggered_desc = {
@@ -4649,6 +4650,7 @@ space_race_events.92 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					exists = scope:sr_cf_show_caught
 					has_variable = sr_cf_notice_caught_fleets
 					var:sr_cf_notice_caught_fleets >= 2
 				}
@@ -4656,13 +4658,13 @@ space_race_events.92 = {
 			}
 			triggered_desc = {
 				trigger = {
-					has_variable = sr_cf_notice_caught
-					has_variable = sr_cf_notice_target
+					exists = scope:sr_cf_show_caught
+					has_variable = sr_cf_notice_caught_target
 				}
 				desc = space_race_events.92.d_caught
 			}
 			triggered_desc = {
-				trigger = { has_variable = sr_cf_notice_caught }
+				trigger = { exists = scope:sr_cf_show_caught }
 				desc = space_race_events.92.d_caught_here
 			}
 			triggered_desc = {
@@ -4682,7 +4684,7 @@ space_race_events.92 = {
 	flavor = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { has_variable = sr_cf_notice_caught }
+				trigger = { exists = scope:sr_cf_show_caught }
 				desc = space_race_events.92.f_caught
 			}
 			triggered_desc = {
@@ -4701,10 +4703,22 @@ space_race_events.92 = {
 		}
 	}
 
+	# Which notice this one shows (Stage 3): the caught notice's variables are its
+	# own, and the .92 its first caught fleet triggered shows them
+	# (sr_cf_notice_caught_due, taken here), so a caught notice and a waiting or
+	# diverted one pending together each show once, whichever fires first.
 	immediate = {
 		if = {
-			limit = { has_variable = sr_cf_notice_enemy }
-			var:sr_cf_notice_enemy = { save_scope_as = sr_cf_enemy }
+			limit = {
+				has_variable = sr_cf_notice_caught_due
+				has_variable = sr_cf_notice_caught
+			}
+			remove_variable = sr_cf_notice_caught_due
+			save_scope_value_as = { name = sr_cf_show_caught value = yes }
+			if = {
+				limit = { has_variable = sr_cf_notice_enemy }
+				var:sr_cf_notice_enemy = { save_scope_as = sr_cf_enemy }
+			}
 		}
 	}
 
@@ -4712,7 +4726,7 @@ space_race_events.92 = {
 		name = space_race_events.92.a
 		default_option = yes
 		if = {
-			limit = { has_variable = sr_cf_notice_caught }
+			limit = { exists = scope:sr_cf_show_caught }
 			custom_tooltip = sr_cf_notice_caught_tt
 		}
 		else = {
@@ -4721,7 +4735,13 @@ space_race_events.92 = {
 	}
 
 	after = {
-		sr_cf_clear_notice = yes
+		if = {
+			limit = { exists = scope:sr_cf_show_caught }
+			sr_cf_clear_notice_caught = yes
+		}
+		else = {
+			sr_cf_clear_notice = yes
+		}
 	}
 }
 
