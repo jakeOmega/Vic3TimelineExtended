@@ -350,6 +350,10 @@ automated_surveillance = {
 		country_auto_surveillance_pb_principles_bool = yes
 		character_coup_strength_mult = -0.10
 		country_legislative_override_capacity_add = 1
+		# Private Actors (P5 of the play-test notes of 2026-12-03, the owner's P-e: "As the table"): automated
+		# surveillance finds networks, so an organization's yearly chance of exposure is 5 points higher, on top of Mass
+		# Surveillance's 5 (te_pa_osa_expose_laws reads the type; a first guess)
+		country_org_exposure_add = 5
 		# Colonial empire: a garrison that watches dissent (see globalization).
 		country_colonial_garrison_effectiveness_add = 0.25
 	}

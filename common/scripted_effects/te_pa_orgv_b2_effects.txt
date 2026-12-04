@@ -536,6 +536,14 @@ te_pa_osa_protect = {
 		set_variable = { name = te_pa_c_deed_acted value = 1 }
 	}
 	custom_tooltip = te_pa_osa_protect_cost_tt
+	# P5: the modern doctrine's share of the authority (te_pa_osa_protect_tech_mult), said either way
+	if = {
+		limit = { te_pa_osa_protect_tech = yes }
+		custom_tooltip = te_pa_osa_protect_tech_has_tt
+	}
+	else = {
+		custom_tooltip = te_pa_osa_protect_tech_lacks_tt
+	}
 	hidden_effect = {
 		random_political_movement = {
 			limit = { te_pa_org_d_author = yes }

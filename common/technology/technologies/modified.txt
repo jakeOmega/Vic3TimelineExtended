@@ -87,6 +87,10 @@ INJECT:mass_surveillance = {
 	modifier = {
 		country_mass_surveillance_pb_principles_bool = yes
 		country_legislative_override_capacity_add = 1
+		# Private Actors (P5 of the play-test notes of 2026-12-03, the owner's P-e: "As the table"): surveillance finds
+		# networks, so an organization's yearly chance of exposure is 5 points higher (te_pa_osa_expose_laws reads the
+		# type; a first guess beside a level of Home Affairs' 3 and a secret police law's 15)
+		country_org_exposure_add = 5
 	}
 }
 
