@@ -11,9 +11,14 @@ its states, or open a concession in a foreign state where its home holds a legal
   (GateTest);
 - a move: the old holding ends at once with no line of its own, the new one keeps half the old strength, never less
   than the kind's start, and the firm pays half the founding cost (MoveTest);
-- an AI government asks rarely, through the buttons' own effect and gates, a foundation or a mild town only (AITest);
-- the ledger's seven verbs and two reasons, each with its text and its probe tier (LedgerTest);
-- the state card's kinds and the Ask button in What Our Firms Want (GuiTest).
+- a move pays no welfare yield, and a firm is asked for one kind at most once in te_pa_hr_wait_months, so moving a
+  holding back and forth only loses (worked runs of the effects and the gate: RunTest, WaitTest);
+- an AI government asks rarely, through the buttons' own effect and gates, a foundation or a mild town only, of a firm
+  with none of that kind, and a town only of a firm whose executive would not break strikes (AITest);
+- the ledger's seven verbs and two reasons, each with its text and its probe tier, and no code twice (LedgerTest);
+- the state card's kinds and the Ask button in What Our Firms Want (GuiTest);
+- a hover figure that reads the request's saved scopes is read through SCOPE, never through GetPlayer.MakeScope, which
+  carries none (ScopeReadTest, over all of the Private Actors loc).
 
 Run: .venv/bin/python -m pytest test_private_actors_holding_requests.py -q
 """
@@ -53,6 +58,88 @@ class Engine(FavorEngine):
         if key == "te_pa_wait_over":
             return bool(s.values.get("wait_over", 1)) == (op == "=")
         return super().one(key, op, arg, s)
+
+
+class GateEngine(Engine):
+    """Engine with the gate's own forms: a reason (custom_tooltip, its text left out), trigger_if, and a scripted
+    trigger called with arguments (its body, the arguments put in). te_pa_wait_over is read from its script here."""
+
+    def one(self, key, op, arg, s):
+        if key == "custom_tooltip":
+            return self.trig([p for p in arg if p[0] != "text"], s)
+        if key == "trigger_if":
+            limit = next((a for k, _o, a in arg if k == "limit"), [])
+            return not self.trig(limit, s) or self.trig([p for p in arg if p[0] != "limit"], s)
+        if isinstance(arg, list) and key in self.TRIGGERS and not key.startswith("scope:"):
+            return self.trig(self.substitute(self.TRIGGERS[key], {k: a for k, _o, a in arg}), s)
+        return super().one(key, op, arg, s)
+
+
+class RunEngine(Engine):
+    """Engine that runs a request's effect: the engine's effects and the helpers outside the request recorded, not run
+    (te_pa_spend_funds spends, as the gate ensured it can); a variable set to a saved scope; a variable's scope
+    entered (var:X ?= { ... })."""
+
+    STUBS = {"te_pa_spend_funds", "te_pa_strength_drop", "te_pa_strength_drop_figures", "te_pa_town_write_state",
+             "te_pa_found_write_state", "te_pa_org_hit", "te_pa_stand_set", "te_pa_strike_ease",
+             "add_loyalists_in_state", "add_to_global_variable_list"}
+
+    def __init__(self):
+        super().__init__()
+        self.calls = []
+
+    def one(self, key, op, arg, s):
+        if key == "is_target_in_global_variable_list":
+            return True
+        return super().one(key, op, arg, s)
+
+    def run(self, pairs, s):
+        rest = []
+        for pair in pairs:
+            key, op, arg = pair
+            value = dict((k, a) for k, _o, a in arg) if isinstance(arg, list) else {}
+            if key in self.STUBS:
+                super().run(rest, s)
+                rest = []
+                self.calls.append((key, s))
+                if key == "te_pa_spend_funds":
+                    s.vars["te_pa_spent"] = 1
+            elif key.startswith("var:") and op == "?=":
+                super().run(rest, s)
+                rest = []
+                target = s.vars.get(key[4:])
+                if isinstance(target, Scope):
+                    self.run(arg, target)
+            elif key == "set_variable" and str(value.get("value", "")).startswith("scope:"):
+                super().run(rest, s)
+                rest = []
+                s.vars[value["name"]] = self.saved[value["value"][6:]]
+            else:
+                rest.append(pair)
+        super().run(rest, s)
+
+    def called(self, name, scope=None):
+        return any(k == name and (scope is None or s is scope) for k, s in self.calls)
+
+
+def run_request(req, held=0.0, harsh=False):
+    """The effect of a request for REQ run on a firm, a new state asked; held, the strength of the holding of that kind
+    it keeps in an old state (0: none). Returns the engine, the firm, the old state and the new."""
+    e = RunEngine()
+    home = Scope("country")
+    f = firm(home)
+    old, new = Scope("state"), Scope("state")
+    e.saved.update({"te_pa_fv_inv_st": new, "te_pa_home": home})
+    kind = {"htown": "town", "hfound": "found", "hlab": "lab"}[req]
+    if held:
+        f.vars[f"te_pa_{kind}"] = held
+        f.vars[f"te_pa_{kind}_state"] = old
+        if kind != "lab":
+            old.vars[f"te_pa_st_{kind}_str"] = held
+        if harsh:
+            f.vars["te_pa_town_harsh"] = 1
+    e.run(e.EFFECTS[f"te_pa_hr_do_{req}"], f)
+    return e, f, old, new
 
 
 def asked(req, *, wants=False, here=0.0, seat=10.0, incorporated=True, held=0.0, harsh=False, griev=0.0, laws=(),
@@ -222,14 +309,15 @@ class MoveTest(unittest.TestCase):
 
     def test_the_firm_pays_first_and_the_old_one_ends_quietly(self):
         for req, use in (("htown", "labor"), ("hfound", "found"), ("hlab", "found"), ("hcn", "abroad")):
-            do = flat(block(HFX, f"te_pa_hr_do_{req}"))
+            # a town's body is te_pa_hr_town_req, run under the one hover text that fits the case
+            do = flat(block(HFX, "te_pa_hr_town_req" if req == "htown" else f"te_pa_hr_do_{req}"))
             with self.subTest(request=req):
                 self.assertIn(f"te_pa_spend_funds = {{ AMOUNT = te_pa_hr_cost_{req}_value USE = {use} }}", do)
                 self.assertLess(do.index("te_pa_spend_funds"), do.index("limit = { var:te_pa_spent ?= 1 }"))
                 # no ledger line for the old holding's end: the request's own line says "moves"
                 self.assertNotIn("te_pa_ledger_add", do)
                 self.assertNotIn("_end = {", do)
-        town = flat(block(HFX, "te_pa_hr_do_htown"))
+        town = flat(block(HFX, "te_pa_hr_town_req"))
         self.assertLess(town.index("te_pa_hr_kept_town"), town.index("te_pa_town_drop = yes"))
         self.assertIn("te_pa_strength_drop = { H = town }", town)
         # requests found mild towns only (§ 9 decision 15): nothing here sets the town harsh
@@ -238,6 +326,117 @@ class MoveTest(unittest.TestCase):
         self.assertLess(req.index("te_pa_fv_pay = { REQ = $REQ$ }"), req.index("te_pa_hr_do_$REQ$ = yes"))
         self.assertIn("if = { limit = { var:te_pa_hr_moved ?= 1 } te_pa_fv_req_line = { VERB = $MOVE$ } } "
                       "else = { te_pa_fv_req_line = { VERB = $VERB$ } }", req)
+        # the hover: one text a case, a move's its own (no welfare)
+        self.assertEqual(flat(block(HFX, "te_pa_hr_do_htown")),
+                         "if = { limit = { te_pa_v_town > 0 } custom_tooltip = { text = te_pa_hr_does_htown_move_tt "
+                         "te_pa_hr_town_req = yes } } else = { custom_tooltip = { text = te_pa_hr_does_htown_tt "
+                         "te_pa_hr_town_req = yes } }")
+
+
+class RunTest(unittest.TestCase):
+    """The request's effect run (RunEngine): a new holding, and a move, which ends the old one at once, its state's
+    record set to 0 for the state pulse, and brings no welfare yield."""
+
+    YIELD = ("add_loyalists_in_state", "te_pa_stand_set", "te_pa_strike_ease", "te_pa_org_hit")
+
+    def test_a_new_town_pays_the_welfare_yield(self):
+        e, f, _old, new = run_request("htown")
+        self.assertTrue(e.called("te_pa_spend_funds", f))
+        self.assertTrue(e.called("add_loyalists_in_state", new), "loyalists in the asked state")
+        for name in self.YIELD:
+            self.assertTrue(e.called(name), name)
+        self.assertEqual(f.vars["te_pa_town"], 10)
+        self.assertIs(f.vars["te_pa_town_state"], new)
+        self.assertNotIn("te_pa_hr_moved", f.vars)
+        self.assertNotIn("te_pa_town_harsh", f.vars)
+
+    def test_a_moved_town_pays_no_welfare_and_ends_the_old_one(self):
+        for held, harsh, kept in ((30, True, 15), (12, False, 10)):
+            e, f, old, new = run_request("htown", held=held, harsh=harsh)
+            with self.subTest(held=held, harsh=harsh):
+                self.assertTrue(e.called("te_pa_spend_funds", f))
+                for name in self.YIELD:
+                    self.assertFalse(e.called(name), f"a move pays no {name}")
+                self.assertEqual(old.vars["te_pa_st_town_str"], 0, "the old state's record ends at once")
+                self.assertEqual(f.vars["te_pa_town"], kept)
+                self.assertIs(f.vars["te_pa_town_state"], new)
+                self.assertNotIn("te_pa_town_harsh", f.vars, "a town on request is mild")
+                self.assertEqual(f.vars["te_pa_hr_moved"], 1)
+
+    def test_a_moved_foundation_ends_the_old_one(self):
+        e, f, old, new = run_request("hfound", held=40)
+        self.assertEqual(old.vars["te_pa_st_found_str"], 0, "the old state's record ends at once")
+        self.assertEqual(f.vars["te_pa_found"], 20)
+        self.assertIs(f.vars["te_pa_found_state"], new)
+        self.assertEqual(f.vars["te_pa_hr_moved"], 1)
+        e, f, _old, new = run_request("hfound")
+        self.assertEqual(f.vars["te_pa_found"], 5)
+        self.assertNotIn("te_pa_hr_moved", f.vars)
+
+    def test_the_funds_gate_and_the_spend_test_the_same_thing(self):
+        """The request charges Favor before the Funds spend (te_pa_hr_req), which is sound only while the gate's
+        te_pa_can_afford and te_pa_spend_funds's own test agree, on the same amount."""
+        afford = flat(block("common/scripted_triggers/te_pa_trust_triggers.txt", "te_pa_can_afford"))
+        spend = flat(block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_spend_funds"))
+        self.assertTrue(spend.startswith("set_variable = { name = te_pa_spend_amt value = $AMOUNT$ } if = { limit = { "))
+        limit = spend[spend.index("limit = { ") + len("limit = { "):spend.index(" }", spend.index("limit = { "))]
+        self.assertEqual(limit.replace("var:te_pa_spend_amt", "$AMOUNT$"), afford)
+        can = flat(block(HTR, "te_pa_hr_can"))
+        self.assertIn("te_pa_can_afford = { AMOUNT = te_pa_hr_cost_$REQ$_value }", can)
+        for req in REQS:
+            body = flat(block(HFX, "te_pa_hr_town_req" if req == "htown" else f"te_pa_hr_do_{req}"))
+            with self.subTest(request=req):
+                self.assertIn(f"te_pa_spend_funds = {{ AMOUNT = te_pa_hr_cost_{req}_value ", body)
+
+
+class WaitTest(unittest.TestCase):
+    """A firm asked for one kind is not asked for it again for te_pa_hr_wait_months (te_pa_hr_<req>_until): the gate
+    every request and an AI government's ask pass (te_pa_hr_can), worked; the stamp; its clear and its resume."""
+
+    MONTH = 22000
+
+    def gate(self, req, until=None, fits=True):
+        e = GateEngine(te_history_month_index=self.MONTH)
+        home = country()
+        f = firm(home, fv=100)
+        f.values.update({"te_pa_retrenching": 0, f"te_pa_hr_cost_{req}_value": 10, "te_pa_v_funds": 100,
+                         f"te_pa_fv_price_{req}": 20})
+        e.overrides.update({f"te_pa_hr_fits_{req}": 1 if fits else 0, f"te_pa_hr_state_ok_{req}": 1})
+        if until is not None:
+            f.vars[f"te_pa_hr_{req}_until"] = until
+        e.saved["te_pa_fv_inv_firm"] = f
+        body = e.substitute(e.TRIGGERS["te_pa_hr_can"], {"REQ": req})
+        return e.trig(body, home)
+
+    def test_the_gate(self):
+        self.assertEqual(numbers(HV)["te_pa_hr_wait_months"], 12)
+        for req in REQS:
+            with self.subTest(request=req):
+                self.assertTrue(self.gate(req))  # never asked
+                self.assertFalse(self.gate(req, until=self.MONTH + 5))  # asked seven months ago
+                self.assertTrue(self.gate(req, until=self.MONTH))  # asked a year ago
+                # the click-time recheck of the list's own gate (a firm that no longer fits is refused)
+                self.assertFalse(self.gate(req, fits=False))
+
+    def test_the_stamp_its_reason_its_clear_and_its_resume(self):
+        req = flat(block(HFX, "te_pa_hr_req"))
+        self.assertLess(req.index("te_pa_hr_do_$REQ$ = yes"),
+                        req.index("set_variable = { name = te_pa_hr_$REQ$_until value = te_pa_hr_wait_until }"))
+        self.assertEqual(flat(block(HV, "te_pa_hr_wait_until")),
+                         "value = te_history_month_index add = te_pa_hr_wait_months")
+        can = flat(block(HTR, "te_pa_hr_can"))
+        self.assertIn("trigger_if = { limit = { scope:te_pa_fv_inv_firm ?= { NOT = { te_pa_wait_over = { VAR = "
+                      "te_pa_hr_$REQ$_until } } } } custom_tooltip = { text = te_pa_hr_wait_$REQ$_tt always = no } }",
+                      can)
+        strings = loc()
+        clear = flat(block(FX, "te_pa_favor_clear"))
+        resume = flat(block(FX, "te_pa_favor_resume"))
+        for r in REQS:
+            with self.subTest(request=r):
+                self.assertIn(f"te_pa_hr_wait_left_{r}", strings[f"te_pa_hr_wait_{r}_tt"])
+                self.assertIn(f"has_variable = te_pa_hr_{r}_until", flat(block(HV, f"te_pa_hr_wait_left_{r}")))
+                self.assertIn(f"te_pa_drop = {{ VAR = te_pa_hr_{r}_until }}", clear)
+                self.assertIn(f"te_pa_month_shift = {{ VAR = te_pa_hr_{r}_until }}", resume)
 
 
 class AITest(unittest.TestCase):
@@ -250,13 +449,33 @@ class AITest(unittest.TestCase):
         self.assertIn("te_pa_fv_ai_since >= te_pa_fv_ai_calm_months", ai)
         self.assertIn("root = { te_pa_hr_ai_ok = { REQ = hfound } }", ai)
         self.assertIn("root = { te_pa_hr_ai_ok = { REQ = htown } }", ai)
-        self.assertIn("te_pa_v_fv >= te_pa_fv_ai_inv_favor", ai)
+        # both firm limits of each branch read the firm's own test
+        self.assertEqual(ai.count("te_pa_hr_ai_found_firm = yes root = { te_pa_hr_ai_ok = { REQ = hfound } }"), 2)
+        self.assertEqual(ai.count("te_pa_hr_ai_town_firm = yes root = { te_pa_hr_ai_ok = { REQ = htown } }"), 2)
         self.assertLess(ai.index("value = 464"), ai.index("value = 463"))
         self.assertIn("set_variable = { name = te_pa_ai_fv_last value = te_history_month_index }", ai)
         self.assertNotRegex(ai, r"REQ = h(lab|cn)")
         ok = flat(block(HTR, "te_pa_hr_ai_ok"))
         self.assertIn("te_pa_hr_fits = { REQ = $REQ$ } te_pa_hr_can = { REQ = $REQ$ }", ok)
-        self.assertIn("te_pa_wf_ai_breaks = no", flat(block(HTR, "te_pa_hr_ai_town_firm")))
+
+    def test_it_asks_only_firms_with_none_of_that_kind(self):
+        """The review of 2026-12-04, finding 2: an ask of a firm that keeps one would move it, so a poor country's one
+        foundation went back and forth between its two least literate states, and a seat's town moved away and back.
+        Finding 6: a town only of a firm whose executive would not break strikes, as the large firm diversifying
+        reads it, since an open strikebreaking turns its town harsh."""
+        e = Engine()
+        for fv, found, ok in ((50, 0, True), (50, 20, False), (40, 0, False), (45, 0, True)):
+            f = firm(country(), fv=fv)
+            f.values["te_pa_v_found"] = found
+            with self.subTest(favor=fv, foundation=found):
+                self.assertEqual(e.trig(e.TRIGGERS["te_pa_hr_ai_found_firm"], f), ok)
+        for town, patern, sb_open, ok in ((0, 0.2, 1, True), (0, -0.3, 0, True), (0, -0.3, 1, False),
+                                           (25, 0.2, 0, False), (10, 0.0, 1, False)):
+            f = firm(country())
+            f.values.update({"te_pa_v_town": town, "te_pa_v_patern": patern,
+                             "te_pa_can_strikebreak_but_money": sb_open})
+            with self.subTest(town=town, paternalism=patern, strikebreaking_open=sb_open):
+                self.assertEqual(e.trig(e.TRIGGERS["te_pa_hr_ai_town_firm"], f), ok)
 
 
 class LedgerTest(unittest.TestCase):
@@ -276,6 +495,24 @@ class LedgerTest(unittest.TestCase):
                 self.assertIn(f"trigger = {{ var:te_pa_l_why ?= {n} }}", custom)
                 self.assertIn(f"te_pa_why_{n}", strings)
 
+    def test_no_code_twice(self):
+        """PA_LEDGER is a dict literal, so a second row for a code would overwrite the first without a word; and a
+        second plain branch for a code in the line's custom loc would never be read. (P2 and P3 took 460 to 469 from
+        the organizations' block, which kept 450 to 459.)"""
+        probe = read(PROBE)
+        table = probe[probe.index("\nPA_LEDGER = {"):]
+        table = table[:table.index("\n}\n")]
+        codes = re.findall(r"(?m)^\s+(\d+):", table)
+        self.assertGreater(len(codes), 250)
+        self.assertEqual(sorted(c for c in set(codes) if codes.count(c) > 1), [])
+        custom = code(read(CUSTOM_LOC))
+        line = custom[custom.index("te_pa_ledger_line = {"):]
+        line = line[:line.index("\n}\n")]
+        plain = re.findall(r"trigger = \{ var:te_pa_l_verb \?= (\d+) \}", line)
+        self.assertGreater(len(plain), 250)
+        self.assertEqual(sorted(c for c in set(plain) if plain.count(c) > 1), [])
+        self.assertIn("if 450 <= code <= 459]", probe)
+
 
 class GuiTest(unittest.TestCase):
 
@@ -289,6 +526,10 @@ class GuiTest(unittest.TestCase):
         kind = inv[inv.index("type te_state_pa_kind_button"):]
         self.assertIn("size = { 124 28 }", kind)
         self.assertEqual(4 * 124 + 3 * 4, 508)
+        # the holding kinds show only while the requests are on (te_pa_hr_sgui's is_shown); Invest while its own is
+        self.assertEqual(inv.count("visible = \"[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_hr_on'), "
+                                   "'(CFixedPoint)0' )]\""), 4)
+        self.assertEqual(inv.count("GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_on')"), 1)
         line = gui[gui.index("type te_state_pa_inv_line = "):]
         self.assertIn("datacontext = \"[GetScriptedGui('te_pa_hr_sgui')]\"", line)
         self.assertIn("te_pa_hr_line_moves", line)
@@ -301,6 +542,151 @@ class GuiTest(unittest.TestCase):
         self.assertIn("InformationPanelBar.OpenStatePanel( State.AccessSelf )", slot)
         self.assertIn("Var('te_pa_r_seat').GetState", slot)
         self.assertIn("Not( GetMetaPlayer.IsObserver )", slot)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The lint: a hover's figure read through GetPlayer.MakeScope sees no saved scope
+# ---------------------------------------------------------------------------------------------------------------------
+
+# The keys of a script value's body that keep its scope: anything else with a block is a scope change.
+SCOPE_KEEPING = {"value", "add", "subtract", "multiply", "divide", "min", "max", "if", "else_if", "else", "limit",
+                 "AND", "OR", "NOT", "NOR", "NAND", "round", "floor", "ceiling", "modulo", "save_temporary_value_as",
+                 "fixed_range", "integer_range", "desc", "trigger_if", "trigger_else", "trigger_else_if"}
+GP_READ = re.compile(r"GetPlayer\.MakeScope\.ScriptValue\('([^']+)'\)")
+
+
+def script_values(root: Path = ROOT):
+    """{name: (body, the comment lines straight above it)} for every top-level script value of the mod."""
+    out = {}
+    for path in sorted((root / "common" / "script_values").glob("*.txt")):
+        text = path.read_text(encoding="utf-8-sig")
+        lines = text.split("\n")
+        for m in re.finditer(r"(?m)^(\w+)\s*=\s*", text):
+            i = m.end()
+            if text[i:i + 1] == "{":
+                depth, j = 0, i
+                while True:
+                    depth += {"{": 1, "}": -1}.get(text[j], 0)
+                    j += 1
+                    if depth == 0:
+                        break
+                body = text[i:j]
+            else:
+                body = text[i:text.find("\n", i)]
+            n = text.count("\n", 0, m.start()) - 1
+            above = []
+            while n >= 0 and lines[n].startswith("#"):
+                above.insert(0, lines[n])
+                n -= 1
+            out[m.group(1)] = (code(body), " ".join(above))
+    return out
+
+
+def own_scope(body: str) -> str:
+    """A body with every block that changes scope taken out (what is read in the value's own scope)."""
+    out, i = [], 0
+    pattern = re.compile(r"([\w:.$@]+)\s*\??=\s*\{")
+    while True:
+        m = pattern.search(body, i)
+        if not m:
+            out.append(body[i:])
+            return "".join(out)
+        out.append(body[i:m.start()])
+        depth, j = 1, m.end()
+        while depth:
+            depth += {"{": 1, "}": -1}.get(body[j], 0)
+            j += 1
+        if m.group(1) in SCOPE_KEEPING:
+            out.append(f"{m.group(1)} = {{ {own_scope(body[m.end():j - 1])} }}")
+        i = j
+
+
+def reads_saved_scope(values: dict, name: str, seen: set) -> bool:
+    """The value, or one it reads anywhere in its body, reads a saved scope (the review's gp_scope.py)."""
+    if name in seen or name not in values:
+        return False
+    seen.add(name)
+    body = values[name][0]
+    if "scope:" in body:
+        return True
+    return any(reads_saved_scope(values, t, seen) for t in re.findall(r"\b(te_\w+)\b", body) if t != name)
+
+
+def reads_company(values: dict, name: str, seen: set):
+    """The first value, this one or one read in its own scope, written as a company's (a block under a comment that
+    says "Company scope"): read on the player's country it reads the country's variables, not the firm's."""
+    if name in seen or name not in values:
+        return None
+    seen.add(name)
+    body, above = values[name]
+    if (body.startswith("{") and re.search(r"\bCompany scope\b", above, re.I)
+            and not re.search(r"\b(Country|State|Container) scope\b", above, re.I)):
+        return name
+    for t in re.findall(r"\b(te_\w+)\b", own_scope(body[1:-1] if body.startswith("{") else body)):
+        if t != name:
+            found = reads_company(values, t, seen)
+            if found:
+                return found
+    return None
+
+
+def gp_findings(texts: dict, values: dict) -> list:
+    out = []
+    for key, text in sorted(texts.items()):
+        if "pa_" not in key:
+            continue
+        for name in GP_READ.findall(text):
+            if reads_saved_scope(values, name, set()):
+                out.append((key, name, "a saved scope"))
+            else:
+                company = reads_company(values, name, set())
+                if company:
+                    out.append((key, name, f"a company's value ({company})"))
+    return out
+
+
+class ScopeReadTest(unittest.TestCase):
+    """The review of 2026-12-04, finding 1: fourteen of the requests' hover figures read
+    GetPlayer.MakeScope.ScriptValue('te_pa_hr_act_*'), whose values read scope:te_pa_act_firm. A fresh MakeScope
+    carries no saved scope, so each read 0 in game ("a mild company town there, at 0 strength"); and the foundation's
+    will line read te_pa_found_stand_line, a company value, on the country (always 60). The mod's form is
+    SCOPE.ScriptValue, which sees the request's saved scopes. This fails on a GetPlayer read, in any Private Actors
+    key, of a value that reads a saved scope anywhere in its body, or that is (or reads in its own scope) a value
+    written as a company's: a block under a "Company scope" comment. A value under no such comment is not seen, so a
+    company value written without one escapes; the PA files write the comment."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = script_values()
+        cls.texts = loc()
+
+    def test_no_pa_key_reads_a_saved_scope_or_a_firm_through_the_player(self):
+        self.assertEqual(gp_findings(self.texts, self.values), [])
+
+    def test_the_rule_finds_what_the_review_found(self):
+        planted = {
+            "te_pa_hr_does_htown_tt": "at [GetPlayer.MakeScope.ScriptValue('te_pa_hr_act_kept_town')|0]",
+            "te_pa_hr_t_will_hfound_tt": "is [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_line')|0]",
+            # a constant under a company comment, a country value, a constant: none is a finding
+            "te_pa_how_abroad": "[GetPlayer.MakeScope.ScriptValue('te_pa_cn_cap_step_share')|%1]",
+            "te_pa_move_x_tt": "[GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]",
+            "te_pa_hr_t_base_htown_tt": "[GetPlayer.MakeScope.ScriptValue('te_pa_fv_htown_base')|0]",
+            # not a Private Actors key
+            "te_other_tt": "[GetPlayer.MakeScope.ScriptValue('te_pa_hr_act_kept_town')|0]",
+        }
+        self.assertEqual(gp_findings(planted, self.values), [
+            ("te_pa_hr_does_htown_tt", "te_pa_hr_act_kept_town", "a saved scope"),
+            ("te_pa_hr_t_will_hfound_tt", "te_pa_found_stand_line", "a company's value (te_pa_found_stand_line)"),
+        ])
+
+    def test_the_requests_read_their_figures_through_scope(self):
+        strings = self.texts
+        self.assertIn("SCOPE.ScriptValue('te_pa_hr_act_stand_line')", strings["te_pa_hr_t_will_hfound_tt"])
+        self.assertEqual(flat(block(HV, "te_pa_hr_act_stand_line")),
+                         "value = 0 scope:te_pa_act_firm ?= { add = te_pa_found_stand_line }")
+        reads = [name for key, text in strings.items() if key.startswith("te_pa_hr_")
+                 for name in re.findall(r"SCOPE\.ScriptValue\('(te_pa_hr_act_\w+)'\)", text)]
+        self.assertGreaterEqual(len(reads), 19)
 
 
 if __name__ == "__main__":

@@ -212,11 +212,23 @@ te_pa_hr_can_line = {
 }
 
 # Country scope, the scopes saved: every gate of REQ past the firm's ownership and the economic system law, a reason a
-# condition. An AI government's ask reads it too (te_pa_hr_ai_*).
+# condition. An AI government's ask reads it too (te_pa_hr_ai_*). The wait after the firm's last request of this kind
+# (te_pa_hr_<req>_until, te_pa_hr_wait_months) shows only while it runs, its reason giving the months left.
 te_pa_hr_can = {
 	custom_tooltip = {
 		text = te_pa_hr_fits_$REQ$_tt
 		te_pa_hr_fits_$REQ$ = yes
+	}
+	trigger_if = {
+		limit = {
+			scope:te_pa_fv_inv_firm ?= {
+				NOT = { te_pa_wait_over = { VAR = te_pa_hr_$REQ$_until } }
+			}
+		}
+		custom_tooltip = {
+			text = te_pa_hr_wait_$REQ$_tt
+			always = no
+		}
 	}
 	te_pa_hr_state_ok_$REQ$ = yes
 	custom_tooltip = {
@@ -293,10 +305,26 @@ te_pa_hr_ai_town_state = {
 	te_pa_hr_st_unrest >= te_pa_wf_ai_unrest_line
 }
 
-# A firm a town is asked of: not one whose harsh town a Trade Unions government means to break (asking it to found a
-# mild town would move that town, which the government means to break instead).
+# Company scope. A firm a foundation is asked of: Favor at Invest Here's line, and no foundation of its own, so the ask
+# founds one rather than moving the one it keeps (a move would carry a poor country's one foundation back and forth
+# between its least literate states, one ask a year).
+te_pa_hr_ai_found_firm = {
+	te_pa_v_fv >= te_pa_fv_ai_inv_favor
+	te_pa_v_found <= 0
+}
+
+# Company scope. A firm a town is asked of: no town of its own, so the ask founds one rather than moving it (which would
+# move a seat's town away and back, turning a harsh one mild; and a firm whose harsh town a Trade Unions government
+# means to break holds one, so it is never asked). Its executive would not break strikes, as the large firm diversifying
+# reads it (te_pa_dv_can_town): its Paternalism leans to welfare, or strikebreaking is closed to it by the law, a court
+# or Keep the Peace. The firm's next open strikebreaking would turn the town harsh (te_pa_town_from_strikebreak), which
+# would defeat the ask's reason, a town against turmoil.
 te_pa_hr_ai_town_firm = {
-	te_pa_wf_ai_breaks = no
+	te_pa_v_town <= 0
+	OR = {
+		te_pa_v_patern >= 0
+		te_pa_can_strikebreak_but_money = no
+	}
 }
 
 # State scope (ROOT the country whose list it is), the monthly pulse (te_pa_fv_inv_list_monthly): the list open on this

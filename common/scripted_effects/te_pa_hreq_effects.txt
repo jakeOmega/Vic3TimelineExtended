@@ -9,10 +9,15 @@
 # While a firm holds one of each home holding (the storage of 2026-12-04), a request for a kind it holds moves it
 # (§ 3.4): the old one ends at once, with no line of its own and no five years' wait for a laboratory; the new one
 # starts at te_pa_hr_move_keep of the old strength, never below the kind's start; the firm pays te_pa_hr_move_cost of
-# the founding cost. Requests found mild towns only.
+# the founding cost. Requests found mild towns only. A moved town brings no welfare yield (a new one's year of welfare
+# is paid in the asked state; a move pays only to move), and a firm is asked for one kind at most once in
+# te_pa_hr_wait_months (te_pa_hr_<req>_until, the gate te_pa_hr_can reads): so moving a holding back and forth only
+# loses strength, Favor and Funds (the owner's default that nothing rewards a toggle, CLAUDE.md § Design defaults).
 #
 # On the firm, for one request only (dropped at its end): te_pa_hr_from (the strength a moved holding keeps, 0 for a
-# new one), te_pa_hr_moved (1: it moved one). On the firm for good:
+# new one), te_pa_hr_moved (1: it moved one). On the firm for good: te_pa_hr_htown_until, _hfound_until,
+# _hlab_until, _hcn_until (the month it may be asked for that kind again; dropped with the firm, te_pa_favor_clear, and
+# moved on by the months the rule was off, te_pa_favor_resume);
 # te_pa_cn_best_ord (the best site order its last concession search found, te_pa_abroad_effects.txt; the concession's
 # price reads it). On a line of the state card's list (te_pa_fv_inv containers, te_pa_favor_effects.txt): te_pa_ih_kind
 # (1 Invest Here, 2 company town, 3 foundation, 4 laboratory, 5 concession) and the figures its site term reads, stored
@@ -50,6 +55,8 @@ te_pa_hr_req = {
 		te_pa_hr_terms_tt = { REQ = $REQ$ }
 		te_pa_fv_pay = { REQ = $REQ$ }
 		te_pa_hr_do_$REQ$ = yes
+		# The wait before it is asked for this kind again (te_pa_hr_can's reason).
+		set_variable = { name = te_pa_hr_$REQ$_until value = te_pa_hr_wait_until }
 		scope:te_pa_fv_inv_st ?= { save_scope_as = te_pa_l_target }
 		if = {
 			limit = { var:te_pa_hr_moved ?= 1 }
@@ -157,36 +164,54 @@ te_pa_hr_terms_hcn = {
 # and founds the new one.
 # ---------------------------------------------------------------------------
 
-# A company town (mild): a year's welfare paid in the state (the welfare verb's cost, and its yield there: loyalists in
-# the state, Standing, vanilla's Strike entry eased, the Union's answer), and a mild town founded there.
+# A company town (mild). A new one: a year's welfare paid in the state (the welfare verb's cost, and its yield there:
+# loyalists in the state, Standing, vanilla's Strike entry eased, the Union's answer), and a mild town founded there.
+# A move: half that cost, the old town ended and a mild one founded at half its strength, and no welfare yield
+# (te_pa_hr_moved skips it), so a move pays nothing a new town pays. The hover says which (one text a case).
 te_pa_hr_do_htown = {
-	custom_tooltip = {
-		text = te_pa_hr_does_htown_tt
-		set_variable = { name = te_pa_hr_from value = 0 }
-		te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_htown_value USE = labor }
+	if = {
+		limit = { te_pa_v_town > 0 }
+		custom_tooltip = {
+			text = te_pa_hr_does_htown_move_tt
+			te_pa_hr_town_req = yes
+		}
+	}
+	else = {
+		custom_tooltip = {
+			text = te_pa_hr_does_htown_tt
+			te_pa_hr_town_req = yes
+		}
+	}
+}
+te_pa_hr_town_req = {
+	set_variable = { name = te_pa_hr_from value = 0 }
+	te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_htown_value USE = labor }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
 		if = {
-			limit = { var:te_pa_spent ?= 1 }
-			if = {
-				limit = { te_pa_v_town > 0 }
-				set_variable = { name = te_pa_hr_from value = te_pa_hr_kept_town }
-				set_variable = { name = te_pa_hr_moved value = 1 }
-				# The old town ends at once: its state reads strength 0, so the state pulse takes its modifier off.
-				var:te_pa_town_state ?= { set_variable = { name = te_pa_st_town_str value = 0 } }
-				te_pa_town_drop = yes
-				te_pa_strength_drop = { H = town }
-			}
+			limit = { te_pa_v_town > 0 }
+			set_variable = { name = te_pa_hr_from value = te_pa_hr_kept_town }
+			set_variable = { name = te_pa_hr_moved value = 1 }
+			# The old town ends at once: its state reads strength 0, so the state pulse takes its modifier off.
+			var:te_pa_town_state ?= { set_variable = { name = te_pa_st_town_str value = 0 } }
+			te_pa_town_drop = yes
+			te_pa_strength_drop = { H = town }
+		}
+		# The welfare's yield comes with a new town only, never with a move.
+		if = {
+			limit = { NOT = { var:te_pa_hr_moved ?= 1 } }
 			scope:te_pa_fv_inv_st = { add_loyalists_in_state = { value = te_pa_welfare_loyalists } }
 			te_pa_stand_set = { TO = te_pa_stand_after_welfare }
 			scope:te_pa_home = { te_pa_strike_ease = yes }
 			te_pa_org_hit = { WHAT = welfare }
-			set_variable = { name = te_pa_town value = te_pa_town_start }
-			if = {
-				limit = { var:te_pa_hr_from > te_pa_town_start }
-				set_variable = { name = te_pa_town value = var:te_pa_hr_from }
-			}
-			set_variable = { name = te_pa_town_state value = scope:te_pa_fv_inv_st }
-			te_pa_town_write_state = yes
 		}
+		set_variable = { name = te_pa_town value = te_pa_town_start }
+		if = {
+			limit = { var:te_pa_hr_from > te_pa_town_start }
+			set_variable = { name = te_pa_town value = var:te_pa_hr_from }
+		}
+		set_variable = { name = te_pa_town_state value = scope:te_pa_fv_inv_st }
+		te_pa_town_write_state = yes
 	}
 }
 
@@ -273,11 +298,15 @@ te_pa_hr_do_hcn = {
 # Invest Here keeps; a request here stamps it too), and only through the buttons' own effect and gates:
 #   1. Endow a Foundation Here in its incorporated state with the lowest literacy and no foundation, where that
 #      literacy is under te_pa_hr_ai_lit_line, from the firm with the most Favor among those at te_pa_fv_ai_inv_favor
-#      or more that can (why 464);
+#      or more, with no foundation of their own, that can (te_pa_hr_ai_found_firm; why 464);
 #   2. else Found a Company Town Here in its incorporated state with the most turmoil, where turmoil and radicals
 #      average te_pa_wf_ai_unrest_line or more and no town stands, from the firm with the most of its building levels
-#      there among those that can, not one whose harsh town a Trade Unions government means to break (why 463).
-# It asks no laboratory and no concession. Nothing here reads is_ai: the quarter that calls it is the AI's.
+#      there among those with no town of their own and an executive that would not break strikes, that can
+#      (te_pa_hr_ai_town_firm; why 463).
+# It asks only firms with none of that kind, so its ask founds a holding and never moves one: asked of a firm that
+# kept one, the ask would move it, and a poor country's one foundation would go back and forth between its two least
+# literate states. It asks no laboratory and no concession. Nothing here reads is_ai: the quarter that calls it is the
+# AI's.
 # ---------------------------------------------------------------------------
 
 te_pa_hr_ai = {
@@ -303,7 +332,7 @@ te_pa_hr_ai = {
 				any_company = {
 					save_temporary_scope_as = te_pa_fv_inv_firm
 					save_temporary_scope_as = te_pa_cn_firm
-					te_pa_v_fv >= te_pa_fv_ai_inv_favor
+					te_pa_hr_ai_found_firm = yes
 					root = { te_pa_hr_ai_ok = { REQ = hfound } }
 				}
 			}
@@ -311,7 +340,7 @@ te_pa_hr_ai = {
 				limit = {
 					save_temporary_scope_as = te_pa_fv_inv_firm
 					save_temporary_scope_as = te_pa_cn_firm
-					te_pa_v_fv >= te_pa_fv_ai_inv_favor
+					te_pa_hr_ai_found_firm = yes
 					root = { te_pa_hr_ai_ok = { REQ = hfound } }
 				}
 				order_by = te_pa_v_fv

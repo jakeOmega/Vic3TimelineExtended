@@ -65,6 +65,65 @@ te_pa_hr_move = 0.25
 te_pa_hr_move_harsh = 0.5
 
 # ---------------------------------------------------------------------------
+# The wait (the review of 2026-12-04, the coordinator's decision on the owner's behalf): a firm asked for one kind is
+# not asked for that kind again for this many months (te_pa_hr_<req>_until on the firm, te_pa_hr_can's reason; an AI
+# government's ask passes the same gate). With a move's lost strength and no welfare yield on a move, it keeps a
+# holding from being moved back and forth for what each move pays (the owner's default that nothing rewards a toggle).
+# ---------------------------------------------------------------------------
+te_pa_hr_wait_months = 12
+# Country or company scope: the month a request made now lets the firm be asked for that kind again.
+te_pa_hr_wait_until = {
+	value = te_history_month_index
+	add = te_pa_hr_wait_months
+}
+# Country scope (ROOT the player; scope:te_pa_fv_inv_firm, a line's firm, saved by te_pa_hr_line_scopes): the months
+# left of the firm's wait for each kind, 0 with none (the reason's figure, read through SCOPE).
+te_pa_hr_wait_left_htown = {
+	value = 0
+	scope:te_pa_fv_inv_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_hr_htown_until }
+			add = var:te_pa_hr_htown_until
+			subtract = te_history_month_index
+		}
+	}
+	min = 0
+}
+te_pa_hr_wait_left_hfound = {
+	value = 0
+	scope:te_pa_fv_inv_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_hr_hfound_until }
+			add = var:te_pa_hr_hfound_until
+			subtract = te_history_month_index
+		}
+	}
+	min = 0
+}
+te_pa_hr_wait_left_hlab = {
+	value = 0
+	scope:te_pa_fv_inv_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_hr_hlab_until }
+			add = var:te_pa_hr_hlab_until
+			subtract = te_history_month_index
+		}
+	}
+	min = 0
+}
+te_pa_hr_wait_left_hcn = {
+	value = 0
+	scope:te_pa_fv_inv_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_hr_hcn_until }
+			add = var:te_pa_hr_hcn_until
+			subtract = te_history_month_index
+		}
+	}
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
 # The AI government (§ 3.6): a foundation where an incorporated state's literacy is under this, and a mild town where
 # a state's turmoil and radicals average te_pa_wf_ai_unrest_line or more (the labor action's line).
 # ---------------------------------------------------------------------------
@@ -382,7 +441,9 @@ te_pa_hr_kept_lab = {
 
 # ---------------------------------------------------------------------------
 # The hovers' figures: the firm a request acts on (scope:te_pa_act_firm), its price, its cost, the figures its site
-# term reads; and a line's (container scope: te_pa_ih_firm, and what the list stored when it was made).
+# term reads; and a line's (container scope: te_pa_ih_firm, and what the list stored when it was made). The loc reads
+# each through SCOPE.ScriptValue, which sees the request's saved scopes; GetPlayer.MakeScope carries none, so a read
+# there would fall through to 0 (test_private_actors_holding_requests.py, ScopeReadTest).
 # ---------------------------------------------------------------------------
 te_pa_fv_act_price_htown = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_htown } }
 te_pa_fv_act_price_hfound = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_hfound } }
@@ -415,6 +476,9 @@ te_pa_hr_act_cn_n = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_v_cn_based
 te_pa_hr_act_cn_max = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_cn_max_firm } }
 te_pa_hr_act_cn_best = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cn_best } }
 te_pa_hr_act_cn_here = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cn_order_here } }
+# The firm's own Standing line for a foundation (te_pa_found_stand_line reads its executive's Paternalism, so it is read
+# on the firm: the hover's will line).
+te_pa_hr_act_stand_line = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_found_stand_line } }
 
 # Container scope, a line of the state card's list: 1 where its firm holds the line's kind already, so its request
 # moves it (the button's label reads it live: whether the firm holds one decides what the click does).

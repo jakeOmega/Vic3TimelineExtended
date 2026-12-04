@@ -473,14 +473,29 @@ class RuleClearAndSurfacesTest(unittest.TestCase):
 
 
 class TownEmploymentTest(unittest.TestCase):
-    """§ 3: +20 x min(share / 0.5, 1), share the firm's levels at its seat over the seat's levels."""
+    """§ 3: +20 x min(share / 0.5, 1), share the firm's levels in the state its town stands in over that state's
+    levels: the seat's share for a town at its seat, as before; its share where it stands for a town elsewhere (P3, the
+    holding requests' design § 3.8)."""
 
     def test_the_term(self):
         n = numbers(WF_VA)
         self.assertEqual((n["te_pa_town_employ_max"], n["te_pa_town_employ_full"]), (20, 0.5))
         value = flat(block(WF_VA, "te_pa_town_employ_value"))
-        self.assertEqual(value, "value = te_pa_gen_seat_own_levels divide = { value = te_pa_sn_seat_levels min = 1 } "
+        self.assertEqual(value, "value = te_pa_gen_town_own_levels divide = { value = te_pa_town_st_levels min = 1 } "
                                 "divide = te_pa_town_employ_full min = 0 max = 1 multiply = te_pa_town_employ_max")
+        # the town's state counted as Standing counts the seat (te_pa_sn_seat_levels), so a town at its seat reads
+        # what it read before: the same walk, the same buildings left out, on the town's state for the seat
+        town_levels = flat(block(WF_VA, "te_pa_town_st_levels"))
+        seat_levels = flat(block("common/script_values/te_pa_core_values.txt", "te_pa_sn_seat_levels"))
+        self.assertEqual(town_levels.replace("var:te_pa_town_state ?=", "var:te_pa_seat ?="), seat_levels)
+        gen = read("common/script_values/te_pa_gen_values.txt")
+        own = gen[gen.index("te_pa_gen_seat_own_levels = {"):]
+        own = own[:own.index("\n}") + 2]
+        town = gen[gen.index("te_pa_gen_town_own_levels = {"):]
+        town = town[:town.index("\n}") + 2]
+        self.assertEqual(town.replace("var:te_pa_town_state ?=", "var:te_pa_seat ?=").replace("te_pa_gen_town_own",
+                                                                                               "te_pa_gen_seat_own"),
+                         own)
         # the ceiling is its bare ceiling less its rivals' pressure (issue #2160, te_pa_rv_cut_town); the term is one of
         # the bare ceiling's terms (U3), and the law's cap takes what the others, the term included, bring above it, so
         # a capped harsh town stays capped
@@ -494,9 +509,8 @@ class TownEmploymentTest(unittest.TestCase):
         quarter = flat(block(WF_FX, "te_pa_town_quarter"))
         self.assertLess(quarter.index("name = te_pa_town_emp value = te_pa_town_employ_value"),
                         quarter.index("te_pa_strength_step = { H = town }"))
-        # the review's finding 4: the seat compared as a saved scope, the mod's settled form, not a var: on the right
-        self.assertIn("limit = { var:te_pa_seat ?= { save_temporary_scope_as = te_pa_town_seat_t } "
-                      "var:te_pa_town_state ?= scope:te_pa_town_seat_t }", quarter)
+        # written for every town, wherever it stands (the holding requests' review, finding 5): no test of the seat
+        self.assertNotIn("te_pa_town_seat_t", quarter)
         self.assertNotRegex(quarter, r"\?= var:")
         self.assertIn("te_pa_drop = { VAR = te_pa_town_emp }", flat(block(WF_FX, "te_pa_town_drop")))
         # the hover reads it as the ceiling's employment term (U3), so the row no longer copies te_pa_town_emp itself

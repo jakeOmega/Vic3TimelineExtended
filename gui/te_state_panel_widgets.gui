@@ -1283,8 +1283,9 @@ types te_state_panel_widget_types
 				}
 			}
 		}
-		### The kinds on our own state: Invest (while the request is on), Company
-		### Town, Foundation, Laboratory.
+		### The kinds on our own state: Invest (while that request is on), Company
+		### Town, Foundation, Laboratory (while the holding requests are on,
+		### te_pa_hr_on, as te_pa_hr_sgui's is_shown reads it).
 		flowcontainer = {
 			visible = "[ObjectsEqual( State.GetOwner, GetPlayer.Self )]"
 			direction = horizontal
@@ -1301,6 +1302,7 @@ types te_state_panel_widget_types
 				}
 			}
 			te_state_pa_kind_button = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_hr_on'), '(CFixedPoint)0' )]"
 				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)2' ) ) )]"
 				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 				tooltip = "te_state_pa_kind_htown_tt"
@@ -1309,6 +1311,7 @@ types te_state_panel_widget_types
 				}
 			}
 			te_state_pa_kind_button = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_hr_on'), '(CFixedPoint)0' )]"
 				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)3' ) ) )]"
 				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 				tooltip = "te_state_pa_kind_hfound_tt"
@@ -1317,6 +1320,7 @@ types te_state_panel_widget_types
 				}
 			}
 			te_state_pa_kind_button = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_hr_on'), '(CFixedPoint)0' )]"
 				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)4' ) ) )]"
 				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "te_state_pa_kind_hlab_tt"
@@ -1333,6 +1337,7 @@ types te_state_panel_widget_types
 			spacing = 4
 
 			te_state_pa_kind_button = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_hr_on'), '(CFixedPoint)0' )]"
 				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)5' ) ) )]"
 				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
 				tooltip = "te_state_pa_kind_hcn_tt"

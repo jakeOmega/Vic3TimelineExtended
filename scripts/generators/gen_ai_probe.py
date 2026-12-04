@@ -810,7 +810,8 @@ PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage",
                        "assn_failed"]
 PA_ORG_B1_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 416 <= code <= 435]
 PA_ORG_C_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 436 <= code <= 449]
-PA_ORG_B2_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 450 <= code <= 469]
+# B2's block is 450 to 459 (454 to 459 free for the deed); 460 to 469 are Favor's (P2's 460-462, P3's 463-469).
+PA_ORG_B2_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 450 <= code <= 459]
 # Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs, Z6 (A2b) the petitions,
 # the talks, Call Off the Strike and the armed verbs, Z7 (B1) the Vanguard or paramilitary's verbs and the March, Z8 (C)
 # the National organization's verbs, Z9 (B2) the attack on civilians and its answers (the split above).

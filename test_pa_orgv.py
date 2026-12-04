@@ -479,8 +479,9 @@ HOOK_SITES = [
     (WF_EFFECTS, "te_pa_sa_break_town", "break"),
     (WF_EFFECTS, "te_pa_labor_case_verdict", "case_won"),
     (FV_EFFECTS, "te_pa_fv_req_peace", "peace"),
-    # P3: a company town on request pays a year's welfare in the asked state, the welfare verb's yield
-    ("common/scripted_effects/te_pa_hreq_effects.txt", "te_pa_hr_do_htown", "welfare"),
+    # P3: a new company town on request pays a year's welfare in the asked state, the welfare verb's yield (a move
+    # pays none)
+    ("common/scripted_effects/te_pa_hreq_effects.txt", "te_pa_hr_town_req", "welfare"),
 ]
 
 

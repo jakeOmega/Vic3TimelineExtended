@@ -1384,6 +1384,11 @@ te_pa_favor_resume = {
 		# P2 of the 2026-12-03 play-test notes: the export market's span and the technology's.
 		te_pa_month_shift = { VAR = te_pa_fv_mk_month }
 		te_pa_month_shift = { VAR = te_pa_fv_tw_month }
+		# P3: the wait before a firm is asked for a holding of the same kind again (te_pa_hreq_effects.txt).
+		te_pa_month_shift = { VAR = te_pa_hr_htown_until }
+		te_pa_month_shift = { VAR = te_pa_hr_hfound_until }
+		te_pa_month_shift = { VAR = te_pa_hr_hlab_until }
+		te_pa_month_shift = { VAR = te_pa_hr_hcn_until }
 	}
 }
 
@@ -1429,8 +1434,13 @@ te_pa_favor_clear = {
 	te_pa_drop = { VAR = te_pa_fv_leave_until }
 	# P2 of the 2026-12-03 play-test notes: its wants and the three routes' memory.
 	te_pa_fv_p2_clear = yes
-	# P3: the best site order its last concession search found, which a concession's price reads.
+	# P3: the best site order its last concession search found, which a concession's price reads, and the wait before
+	# it is asked for a holding of the same kind again.
 	te_pa_drop = { VAR = te_pa_cn_best_ord }
+	te_pa_drop = { VAR = te_pa_hr_htown_until }
+	te_pa_drop = { VAR = te_pa_hr_hfound_until }
+	te_pa_drop = { VAR = te_pa_hr_hlab_until }
+	te_pa_drop = { VAR = te_pa_hr_hcn_until }
 }
 
 te_pa_fv_tariff_clear = {
