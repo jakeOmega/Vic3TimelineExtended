@@ -854,7 +854,7 @@ GUI_PATH = "gui/te_pa_widgets.gui"
 CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
 LEFT = ["te_pa_page_header", "te_pa_page_petition", "te_pa_page_currencies", "te_pa_page_power",
         "te_pa_page_boldness", "te_pa_page_goals"]
-RIGHT = ["te_pa_page_holdings", "te_pa_page_property", "te_pa_page_recent"]
+RIGHT = ["te_pa_page_holdings", "te_pa_page_ties", "te_pa_page_property", "te_pa_page_recent"]
 # Where each of the state's actions sits (spec § 6.6, "grouped under the holding each acts on"): the card of the
 # holding it acts on, or the firm's own group for an action on the firm. An Inquiry and an Audit look for what the
 # state cannot see (a secret holding draws no card), and the workforce's two act on the firm's workers at its seat.

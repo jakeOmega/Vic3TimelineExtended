@@ -352,6 +352,18 @@ te_pa_osa_posture_row = {
 	}
 }
 
+# Playtest notes P6, the second step: the standing orders' override on an organization's page (te_pa_osa_ord_follow_sgui,
+# te_pa_osa_ord_exempt_sgui; the firms' te_pa_ord_follow_row and _exempt_row, with the organization's own words): one
+# of our organizations, its uprising not running, and the setting not in force already.
+te_pa_osa_ord_follow_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_ord_exempt_now TT = te_pa_osa_ord_now_exempt_tt }
+}
+te_pa_osa_ord_exempt_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_ord_exempt_now TT = te_pa_osa_ord_now_follows_tt }
+}
+
 # Single-token forms of the record's tests, for te_pa_osa_row_is.
 te_pa_osa_banned_now = {
 	has_variable = te_pa_org_banned

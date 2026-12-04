@@ -452,6 +452,9 @@ WALKS = {
     "te_pa_k_post_line": {"random_company": ["firm"]},
     "te_pa_mvm_quarter_one": {"every_company": ["firm"]},
     "te_pa_orders_month": {"every_company": ["firm"]},
+    # playtest notes P6, the second step: the tab's count of firms and organizations exempt from the standing orders
+    # (its organizations' walk beside it)
+    "te_pa_ord_exempt_n": {"every_company": ["firm"]},
     "te_pa_press_month": {"every_company": ["firm"]},
     "te_pa_press_total_value": {"every_company": ["firm"]},
     "te_pa_protect_resume": {"every_company": ["firm"]},

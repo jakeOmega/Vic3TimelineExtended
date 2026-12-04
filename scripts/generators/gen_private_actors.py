@@ -4445,7 +4445,36 @@ def render_politics_values(plan: Plan) -> str:
     for n, ig in enumerate(plan.igs, 1):
         keyword = "if" if n == 1 else "else_if"
         index.append(f"\t{keyword} = {{ limit = {{ is_interest_group_type = {ig} }} value = {n} }}")
-    return _block(stance + ["}"]) + "\n" + _block(index + ["}"])
+    return (_block(stance + ["}"]) + "\n" + _block(index + ["}"]) + "\n"
+            + "\n".join(_tie_value(plan, *spec) for spec in TIE_VALUES))
+
+
+# Playtest notes U1 (2026-12-03): a firm's page's Political Ties (te_pa_ties_row) ranks the groups by what the firm's
+# open money gave each, and reads each group's patronage figures. Each is an interest group's value read from a record
+# kept per group: (its name, the record's holder, the record's name before the group's key, its comment).
+TIE_VALUES = (
+    ("te_pa_gen_tie_pu", "scope:te_pa_tie_firm", "te_pa_pu_",
+     ["# Scope: an interest group, with scope:te_pa_tie_firm a firm: the patronage the firm's open money gave the group",
+      "# (te_pa_pu_<group>, units, fading as the group's total does), 0 with none."]),
+    ("te_pa_gen_tie_pat", "owner", "te_pa_pat_",
+     ["# Scope: an interest group: its patronage on its country (te_pa_pat_<group>, units, from every firm and",
+      "# organization, open and secret), 0 with none."]),
+    ("te_pa_gen_tie_pm", "owner", "te_pa_pm_",
+     ["# Scope: an interest group: its patronage modifier's multiplier (te_pa_pm_<group>, 0 to 1), 0 with none."]),
+)
+
+
+def _tie_value(plan: Plan, name: str, holder: str, prefix: str, comment: list[str]) -> str:
+    lines = comment + [f"{name} = {{", "\tvalue = 0"]
+    for n, ig in enumerate(plan.igs, 1):
+        keyword = "if" if n == 1 else "else_if"
+        lines += [
+            f"\t{keyword} = {{",
+            f"\t\tlimit = {{ is_interest_group_type = {ig} {holder} ?= {{ has_variable = {prefix}{ig} }} }}",
+            f"\t\tvalue = {holder}.var:{prefix}{ig}",
+            "\t}",
+        ]
+    return _block(lines + ["}"])
 
 
 # ---------------------------------------------------------------------------
