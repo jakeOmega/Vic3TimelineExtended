@@ -281,12 +281,12 @@ articles (a company disbanded or seized, cultural property, a monument, `te_cede
 
 **Steps.**
 
-- [ ] Check `treaty_evaluation_scope_audit.py` (and its test) accepts `scope:treaty`, `scope:is_treaty_active`,
+- [x] Check `treaty_evaluation_scope_audit.py` (and its test) accepts `scope:treaty`, `scope:is_treaty_active`,
       `scope:source_country` and `scope:other_country` in `contextual_accept_score`; extend it if not.
-- [ ] Add the terms, reusing vanilla's script value for A rather than a copy, and vanilla's desc key.
-- [ ] A test (`test_treaty_length_ai.py`) holds each article in the table to its pattern, so a new ongoing article
+- [x] Add the terms, reusing vanilla's script value for A rather than a copy, and vanilla's desc key.
+- [x] A test (`test_treaty_length_ai.py`) holds each article in the table to its pattern, so a new ongoing article
       is a decision rather than an omission.
-- [ ] Extend `scripting_best_practices.md`'s scope list (lines 2429–2435) with `contextual_accept_score`'s scopes.
+- [x] Extend `scripting_best_practices.md`'s scope list (lines 2429–2435) with `contextual_accept_score`'s scopes.
 
 **Guide:** `09-diplomacy.md` already says how the AI weighs several articles (its treaty tables): one sentence
 there that the AI asks more for a longer commitment, and nothing per article.

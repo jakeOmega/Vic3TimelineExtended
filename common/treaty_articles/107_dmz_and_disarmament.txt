@@ -259,6 +259,15 @@ demilitarized_zone = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 				}
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the conceding source is bound, as in vanilla's law commitment.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 
 	wargoal = {
@@ -561,6 +570,15 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 						}
 					}
 				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the conceding source is bound, as in vanilla's law commitment.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
 			}
 		}
 	}
