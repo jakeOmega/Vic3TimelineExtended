@@ -253,6 +253,7 @@ The figures are shares of weekly GDP; the AI starts cutting at twice each (10% a
   - **BROKEN:** a tenth or more of the listed movements (and at least three) treated against their list, or none treated as listed while vanilla's entries are. The INJECT is ignored.
   - Otherwise it tries again the next year, up to 30 tries, and logs NO_VERDICT at the first and the last.
 - **With the third-party AI mod**, which INJECTs other fields into the same agendas, the lists merge; it REPLACEs none of them.
+- **What suppressing or bolstering does to the four movements** (2026-12-04). A government's suppression or bolstering moves a movement's support only through the block in its `pop_support_weight` that reads `is_being_suppressed` and `is_being_bolstered`. Until 2026-12-04 none of the four had that block, so acting on a list changed nothing in their support. The self-check above reads only whether the AI acts, so it could read OK while the AI's actions moved no support. They now carry vanilla's block ([`social_movements.md`](social_movements.md) § The Mod's Political Movements).
 
 **Proposals left for the owner (not built).**
 
