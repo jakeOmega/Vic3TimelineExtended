@@ -775,7 +775,7 @@ the group; money given in secret is not counted there. A Watch line under its go
 may bring: another goal close enough to take its goal's place, its cartel near
 the Market Power it ends below, a petition for relief coming, or a concession
 nearing Trouble 60, where the firm may petition you for protection. It names
-nothing the government doesn't know of. Its seat, where its laboratory and company town go, is
+nothing the government doesn't know of. Its seat, where its first laboratory and company town go, is
 the state with most of its buildings, which need not be where its headquarters
 stands; the page names one state when the two are the same. Each
 holding is a card with its strength against its ceiling, where the strength is
@@ -864,6 +864,23 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 The tooltip on a card's ceiling adds it up for that holding: the base, your
 posture, each law by name, the holding's own terms and any rivals' pressure, in
 figures.
+
+A firm may hold several company towns, foundations and laboratories, as many as
+its size allows: one laboratory for each 1% of the world's GDP that its yearly
+profit makes up, and one town and one foundation for each third of a percent,
+rounded up and at least one. Most firms hold one of each; the largest firms of a
+late game hold many. While it holds fewer than its size allows, a firm founds the
+next one by its own rule once every one of that kind it holds is full, in the state
+that rule would choose, never two of a kind in one state. A year of welfare grows a
+town the firm holds, a harsh one first, and founds a further town only when every
+town it holds is mild and full; arbitration's year never does. Each one makes all
+of its kind cost more: a point and the upkeep each quarter cost half as much again
+for each one after the first, so with three, each costs twice what one alone
+would. Its laboratories work together: the strongest counts in full and each other
+adds half its strength to the throughput they give, and the strongest alone makes
+its research count for more. The card for each kind heads its holdings with the
+strongest, how many it holds of how many its size allows, and the worst status
+among them, and lists each one with its own strength, ceiling and costs.
 
 A captured regulator is secret: it shows on no row or page until it is exposed,
 and its firm pays for it in secret. A cartel always shows.
@@ -955,7 +972,7 @@ Protected Speech, Law Enforcement, Home Affairs and Ministry of Intelligence and
 Security funding and independent courts raise, Outlawed Dissent, Censorship,
 Moderate Data Privacy and Strong Privacy Rights lower, an Inquiry raises by 30
 points, and firms that buy its good raise by paying for it. When it does, the
-ledger says so, and the firm loses 15 Standing and its foundation 20 strength.
+ledger says so, and the firm loses 15 Standing and each of its foundations 20 strength.
 A cartel your law allows is proven, and stays proven when a new law makes it
 illegal. Under Dirigiste Policy, Favoring a firm makes its cartel legal but
 proves nothing, so Restraining it afterwards leaves the cartel unproven.
@@ -1158,7 +1175,7 @@ hold:
 | Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15; half again if its executive leans against paternalism, half again where your Labor Associations law lets strikes be broken openly, a quarter less where only in secret or a court bars it |
 | Invest Here | Asked from a state's own card, where Ask a Firm's Invest button lists your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20; half again where the state has none of its buildings or the resources they need, half again under Laissez-Faire, a quarter less under Interventionism or Dirigiste Policy |
 | Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
-| A company town, a foundation or a laboratory on request | Asked from a state's own card, where Ask a Firm lists your firms for each kind. The firm founds the holding there and pays the cost from its own Funds; a town is always mild, and a new one comes with a year's welfare for its workers there. A town needs some of the firm's buildings in the state, and a state holds one town and one foundation. A firm that already keeps one of that kind moves it: the old one ends, and the new one starts at half its strength, with no welfare. A firm can be asked for each kind once a year | 10 for a town or a foundation, 12 for a laboratory. Each of these adds a share of that base: 50% if the firm would not found one now on its own; up to 100% the fewer of its buildings the state has against the state of its works (for a foundation, the smaller of that and how far the state's literacy is above your least literate state without one; for a laboratory, half of it); 50% outside an incorporated state; 25% for a move, and 50% more to give up a harsh town |
+| A company town, a foundation or a laboratory on request | Asked from a state's own card, where Ask a Firm lists your firms for each kind. The firm founds the holding there and pays the cost from its own Funds; a town is always mild, and a new one comes with a year's welfare for its workers there. A town needs some of the firm's buildings in the state, and a state holds one town and one foundation. A firm that already keeps one of that kind founds another beside it. A firm can be asked for each kind once a year | 10 for a town or a foundation, 12 for a laboratory. Each of these adds a share of that base: 50% if the firm would not found one now on its own; up to 100% the fewer of its buildings the state has against the state of its works (for a foundation, the smaller of that and how far the state's literacy is above your least literate state without one; for a laboratory, half of it); 50% outside an incorporated state; 50% for each one of that kind the firm keeps at or above the number its size allows |
 | A concession on request | Asked from a foreign state's card, where your country holds a legal basis for the firm (investment rights, a subject, your power bloc, the open world, a frontier, or a Corporate Concessions article). The firm opens a concession there and pays the opening cost | 15. Each of these adds a share of that base: 50% if it would not open one now on its own; up to 100% the poorer the site against the best its own search has found; 50% where the state has none of the buildings it looks for; 50% for each concession on a legal basis at or over its size's limit |
 
 The money in Back This Law and Back the Groups in Government follows your
@@ -1386,7 +1403,8 @@ Bloodshed radicalizes the seat, costs the firm 20 Standing and 20 of its
 foundation's strength, halves a harsh town and exposes a secret strikebreaking.
 You get a notification. If you favor the firm, the Trade Unions blame you too.
 
-A company town sits in the firm's seat, one town to a state. It starts at
+A company town sits in the firm's seat, or in another state where it works when a
+town already stands there; a state holds one town. It starts at
 strength 10, and each welfare or broken strike adds 5. At
 strength 100, in proportion below:
 
@@ -1407,7 +1425,7 @@ company town's card:
 | Action | Needs | Does |
 |---|---|---|
 | Send Troops | Labor Peace at 20 or more, and a law that allows strikebreaking | Breaks the strike at the firm's seat for a year, at no Standing and no risk of bloodshed for the firm. The Trade Unions lose 3 approval and the Industrialists gain 3, for five years, and the seat gains radicals |
-| Arbitrate | Labor Peace at 20 or more | The firm pays a year of welfare at its next quarter, and its Labor Peace scores 0 for two years. It loses 5 Connections, none if Favored |
+| Arbitrate | Labor Peace at 20 or more | The firm pays a year of welfare at its next quarter, and its Labor Peace scores 0 for two years. The year grows one of its towns, or founds its first at its seat where no town stands, never a further one. It loses 5 Connections, none if Favored |
 | Break the Town | A harsh company town | Ends the town; costs as Bring Suit does, by the firm's Standing |
 
 AI governments take one of these where a firm's seat is in turmoil: they send
@@ -1429,8 +1447,8 @@ militancy](07-social-movements.md#organizations-and-militancy)).
 ### Relief for a failing firm
 
 A firm whose goal is Survival retrenches: it stops paying for what it can live
-without, in a fixed order, one a quarter: its press, its foundation, its
-laboratory, its weakest concession. Each decays while unpaid, the ledger says so, and its page shows
+without, in a fixed order, one a quarter: its press, its foundations, its
+laboratories (the weakest of a kind first), its weakest concession. Each decays while unpaid, the ledger says so, and its page shows
 how far it has cut. It founds nothing new meanwhile. Once Survival is no longer
 its goal it pays again, and buys strength for what is left.
 

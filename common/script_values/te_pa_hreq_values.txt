@@ -54,21 +54,71 @@ te_pa_hr_cn_bare = 0.5
 te_pa_hr_cn_over = 0.5
 
 # ---------------------------------------------------------------------------
-# A move (§ 3.4: while a firm holds one of each home holding, a request for a kind it holds moves it). The old one ends
-# at once; the new one starts at this share of the old strength, never below the kind's starting strength; the firm
-# pays this share of the founding cost; and the price gains te_pa_hr_move (it gives up what it built), and a harsh
-# town moved te_pa_hr_move_harsh more (requests found mild towns only, § 9 decision 15).
+# Past the cap by size (step 3 of the holding requests, § 4.2): a request for a company town, a foundation or a
+# laboratory founds a further one beside those the firm holds; for each one of the kind it holds at or above its cap
+# (te_pa_rec_max_<h>, te_pa_rec_values.txt) the price gains this, as a concession's does past its cap
+# (te_pa_hr_cn_over). One at the cap: +0.5; one over it: +1. Priced, not refused: the owner's default of soft caps.
+# (The move of § 3.4, which ended the one a firm held, is retired with it.)
 # ---------------------------------------------------------------------------
-te_pa_hr_move_keep = 0.5
-te_pa_hr_move_cost = 0.5
-te_pa_hr_move = 0.25
-te_pa_hr_move_harsh = 0.5
+te_pa_hr_rec_over = 0.5
+# Company scope. How many of the kind it holds at or above its cap: n - cap + 1, at least 0 (n the kind's count,
+# te_pa_<h>_n; 1 for one held on a save from before the records, until its first month).
+te_pa_hr_n_htown = {
+	value = 0
+	if = {
+		limit = { te_pa_v_town > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_town_n }
+			value = var:te_pa_town_n
+		}
+	}
+}
+te_pa_hr_n_hfound = {
+	value = 0
+	if = {
+		limit = { te_pa_v_found > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_found_n }
+			value = var:te_pa_found_n
+		}
+	}
+}
+te_pa_hr_n_hlab = {
+	value = 0
+	if = {
+		limit = { te_pa_v_lab > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_lab_n }
+			value = var:te_pa_lab_n
+		}
+	}
+}
+te_pa_hr_over_htown_n = {
+	value = te_pa_hr_n_htown
+	subtract = te_pa_rec_max_town
+	add = 1
+	min = 0
+}
+te_pa_hr_over_hfound_n = {
+	value = te_pa_hr_n_hfound
+	subtract = te_pa_rec_max_found
+	add = 1
+	min = 0
+}
+te_pa_hr_over_hlab_n = {
+	value = te_pa_hr_n_hlab
+	subtract = te_pa_rec_max_lab
+	add = 1
+	min = 0
+}
 
 # ---------------------------------------------------------------------------
 # The wait (the review of 2026-12-04, the coordinator's decision on the owner's behalf): a firm asked for one kind is
 # not asked for that kind again for this many months (te_pa_hr_<req>_until on the firm, te_pa_hr_can's reason; an AI
-# government's ask passes the same gate). With a move's lost strength and no welfare yield on a move, it keeps a
-# holding from being moved back and forth for what each move pays (the owner's default that nothing rewards a toggle).
+# government's ask passes the same gate).
 # ---------------------------------------------------------------------------
 te_pa_hr_wait_months = 12
 # Country or company scope: the month a request made now lets the firm be asked for that kind again.
@@ -201,13 +251,9 @@ te_pa_fv_htown_against = {
 		limit = { scope:te_pa_fv_inv_st ?= { is_incorporated = no } }
 		add = te_pa_hr_unincorporated
 	}
-	if = {
-		limit = { te_pa_v_town > 0 }
-		add = te_pa_hr_move
-		if = {
-			limit = { var:te_pa_town_harsh ?= 1 }
-			add = te_pa_hr_move_harsh
-		}
+	add = {
+		value = te_pa_hr_over_htown_n
+		multiply = te_pa_hr_rec_over
 	}
 	add = te_pa_fv_griev_against
 }
@@ -243,9 +289,9 @@ te_pa_fv_hfound_against = {
 		limit = { scope:te_pa_fv_inv_st ?= { is_incorporated = no } }
 		add = te_pa_hr_unincorporated
 	}
-	if = {
-		limit = { te_pa_v_found > 0 }
-		add = te_pa_hr_move
+	add = {
+		value = te_pa_hr_over_hfound_n
+		multiply = te_pa_hr_rec_over
 	}
 	add = te_pa_fv_griev_against
 }
@@ -280,9 +326,9 @@ te_pa_fv_hlab_against = {
 		limit = { NOT = { te_pa_wait_over = { VAR = te_pa_lab_again } } }
 		add = te_pa_hr_lab_wait
 	}
-	if = {
-		limit = { te_pa_v_lab > 0 }
-		add = te_pa_hr_move
+	add = {
+		value = te_pa_hr_over_hlab_n
+		multiply = te_pa_hr_rec_over
 	}
 	add = te_pa_fv_griev_against
 }
@@ -392,51 +438,22 @@ te_pa_fv_by_hcn = { value = te_pa_fv_price_hcn multiply = -1 }
 
 # ---------------------------------------------------------------------------
 # What the firm pays (company scope; scope:te_pa_fv_inv_st the state): the kind's founding cost from its own Funds
-# (§ 9 decision 3: the firm's Funds, the request grayed without them), half of it for a move. A town's is a year's
+# (§ 9 decision 3: the firm's Funds, the request grayed without them). A town's is a year's
 # welfare (te_pa_welfare_cost_value), paid in the asked state; a concession's its opening cost there with the site's
 # soft caps (te_pa_cn_open_base x te_pa_cn_site_factor; scope:te_pa_home saved).
 # ---------------------------------------------------------------------------
 te_pa_hr_cost_htown_value = {
 	value = te_pa_welfare_cost_value
-	if = {
-		limit = { te_pa_v_town > 0 }
-		multiply = te_pa_hr_move_cost
-	}
 }
 te_pa_hr_cost_hfound_value = {
 	value = te_pa_found_cost_value
-	if = {
-		limit = { te_pa_v_found > 0 }
-		multiply = te_pa_hr_move_cost
-	}
 }
 te_pa_hr_cost_hlab_value = {
 	value = te_pa_lab_cost_value
-	if = {
-		limit = { te_pa_v_lab > 0 }
-		multiply = te_pa_hr_move_cost
-	}
 }
 te_pa_hr_cost_hcn_value = {
 	value = te_pa_cn_open_base
 	scope:te_pa_fv_inv_st ?= { multiply = te_pa_cn_site_factor }
-}
-
-# Company scope. The strength a holding it moves starts at: te_pa_hr_move_keep of the old, never below the kind's start.
-te_pa_hr_kept_town = {
-	value = te_pa_v_town
-	multiply = te_pa_hr_move_keep
-	min = te_pa_town_start
-}
-te_pa_hr_kept_found = {
-	value = te_pa_v_found
-	multiply = te_pa_hr_move_keep
-	min = te_pa_found_start
-}
-te_pa_hr_kept_lab = {
-	value = te_pa_v_lab
-	multiply = te_pa_hr_move_keep
-	min = te_pa_lab_start
 }
 
 # ---------------------------------------------------------------------------
@@ -453,9 +470,34 @@ te_pa_hr_act_cost_htown = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_c
 te_pa_hr_act_cost_hfound = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cost_hfound_value } }
 te_pa_hr_act_cost_hlab = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cost_hlab_value } }
 te_pa_hr_act_cost_hcn = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cost_hcn_value } }
-te_pa_hr_act_kept_town = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_kept_town } }
-te_pa_hr_act_kept_found = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_kept_found } }
-te_pa_hr_act_kept_lab = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_kept_lab } }
+# The past-the-cap term (step 3): how many of the kind the firm holds, its cap by size, and the term.
+te_pa_hr_act_n_htown = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_n_htown } }
+te_pa_hr_act_n_hfound = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_n_hfound } }
+te_pa_hr_act_n_hlab = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_n_hlab } }
+te_pa_hr_act_max_htown = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_rec_max_town } }
+te_pa_hr_act_max_hfound = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_rec_max_found } }
+te_pa_hr_act_max_hlab = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_rec_max_lab } }
+te_pa_hr_act_over_htown = {
+	value = 0
+	scope:te_pa_act_firm ?= {
+		add = te_pa_hr_over_htown_n
+		multiply = te_pa_hr_rec_over
+	}
+}
+te_pa_hr_act_over_hfound = {
+	value = 0
+	scope:te_pa_act_firm ?= {
+		add = te_pa_hr_over_hfound_n
+		multiply = te_pa_hr_rec_over
+	}
+}
+te_pa_hr_act_over_hlab = {
+	value = 0
+	scope:te_pa_act_firm ?= {
+		add = te_pa_hr_over_hlab_n
+		multiply = te_pa_hr_rec_over
+	}
+}
 # The terms, each as the hover's line gives it (a share of the base, signed).
 te_pa_hr_act_works = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_works_measure } }
 te_pa_hr_act_lab_site = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_lab_site } }
@@ -479,39 +521,6 @@ te_pa_hr_act_cn_here = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cn_o
 # The firm's own Standing line for a foundation (te_pa_found_stand_line reads its executive's Paternalism, so it is read
 # on the firm: the hover's will line).
 te_pa_hr_act_stand_line = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_found_stand_line } }
-
-# Container scope, a line of the state card's list: 1 where its firm holds the line's kind already, so its request
-# moves it (the button's label reads it live: whether the firm holds one decides what the click does).
-te_pa_hr_line_moves = {
-	value = 0
-	if = {
-		limit = { var:te_pa_ih_kind ?= 2 }
-		var:te_pa_ih_firm ?= {
-			if = {
-				limit = { te_pa_v_town > 0 }
-				add = 1
-			}
-		}
-	}
-	else_if = {
-		limit = { var:te_pa_ih_kind ?= 3 }
-		var:te_pa_ih_firm ?= {
-			if = {
-				limit = { te_pa_v_found > 0 }
-				add = 1
-			}
-		}
-	}
-	else_if = {
-		limit = { var:te_pa_ih_kind ?= 4 }
-		var:te_pa_ih_firm ?= {
-			if = {
-				limit = { te_pa_v_lab > 0 }
-				add = 1
-			}
-		}
-	}
-}
 
 # ---------------------------------------------------------------------------
 # The AI government (§ 3.6). State scope: the turmoil and radicals averaged, as te_pa_seat_unrest reads a seat.

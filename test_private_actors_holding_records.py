@@ -8,12 +8,17 @@ its name and of the firm's figures at the time. Two firms start from the same fi
 main did (each kind's quarter called directly: OLD_CALLS, the lines main's te_pa_trust_quarter, te_pa_tech_firm_quarter
 and te_pa_workforce_firm_quarter held), the other through the records' walk the callers hold now. Every figure of the
 firm, its country, its states and the world, and every logged engine call, must match after each quarter, with the
-same outside changes made to both between quarters (an exposure's taint, Stage A's move of the town, the laboratory's
+same outside changes made to both between quarters (an exposure's taint, bloodshed halving the town, the laboratory's
 state lost, the town turned mild). The records' own bookkeeping (BOOKKEEPING) is left out of the comparison and held
 to its rules instead: one live record a kind held, on the firm's list, its country's rows and the global index, its
 fields the firm's, and its card's copy (te_pa_rec_show) what te_pa_row_sync's own lines write on the firm's row. A GUI
 check (RecordRowsReadTest) holds every figure the three cards' record rows read, through their loc, script values and
 scripted GUI, to a write of te_pa_rec_show.
+
+Step 3a (SeveralRecordsTest): a firm with two records of a kind. Each outside writer walks them (buying weakest first,
+the trend, the taint, relief's scaling, bloodshed, retrenchment one a step) or takes the one its caller names (Break the
+Town); the firm-level work of a kind's quarter (the laboratory's modifier, the town's Connection) runs once; the
+laboratories' multiplier is the strongest's and half of the rest's, held to its cap; a lost list comes back whole.
 
 TE_HH_ROOT points the test at another copy of the tree: the mutation checks in the PR's scratch run it on mutated
 copies (a field not saved back, the migration dropping the harsh flag, the clear leaving a record, a figure of the
@@ -23,6 +28,7 @@ card's copy not written) and need it to fail.
 import collections
 import copy
 import hashlib
+import math
 import os
 import re
 import sys
@@ -52,6 +58,9 @@ FIELDS = {"found": {"te_pa_found": "te_pa_rec_s", "te_pa_found_state": "te_pa_re
                    "te_pa_town_harsh": "te_pa_rec_harsh", "te_pa_town_harsh_q": "te_pa_rec_harsh_q",
                    "te_pa_town_welfare_n": "te_pa_rec_welfare_n", "te_pa_town_emp": "te_pa_rec_emp"},
           "lab": {"te_pa_lab": "te_pa_rec_s", "te_pa_lab_state": "te_pa_rec_state", "te_pa_lab_mark": "te_pa_rec_mark"}}
+# step 3: retrenchment's mark on one of several records it cuts one a step (te_pa_retrench_cut_rec)
+FIELDS["found"]["te_pa_found_cut"] = "te_pa_rec_cut"
+FIELDS["lab"]["te_pa_lab_cut"] = "te_pa_rec_cut"
 for _h in KINDS:
     FIELDS[_h].update({f"te_pa_{_h}_{f}": f"te_pa_rec_{f}" for f in ("ceil", "price", "upk", "st", "q0", "dy")})
 TERMS = {"found": ("base", "posture", "patern", "literacy", "held"),
@@ -79,6 +88,8 @@ def defs(folder):
         for key, _op, value in items_of(path.relative_to(ROOT)):
             if isinstance(value, list):
                 out[key] = value
+            elif folder.endswith("script_values") and re.fullmatch(r"-?\d+(\.\d+)?", value):
+                out[key] = [("value", "=", value)]          # a constant: te_pa_rec_lab_more = 0.5
     return out
 
 
@@ -114,6 +125,8 @@ class Run:
         # by every iteration (False), or visited as a scope with no tag and no variable (True). Either way no effect
         # can name it (resolve gives None), and destroying it again is an error.
         self.visit_dead, self.errors = False, []
+        self.on_call = None                     # a test's hook, run before each scripted effect: (name, params, scope)
+        self.on_opaque = None                   # and before each logged one (a generated effect): (name, value, scope)
 
     # -- scopes and values ------------------------------------------------------------------------------------------
     def resolve(self, ref, scope):
@@ -208,8 +221,17 @@ class Run:
                 acc = max(acc, self.num(val, scope))
             elif key == "max":
                 acc = min(acc, self.num(val, scope))
+            elif key == "ceiling" and val == "yes":
+                acc = float(math.ceil(round(acc, 9)))
+            elif key == "floor" and val == "yes":
+                acc = float(math.floor(round(acc, 9)))
             elif key in ("desc", "format"):
                 continue
+            elif key.startswith(("var:", "scope:")) and isinstance(val, list):
+                # a scope change inside a value (var:te_pa_rec_firm ?= { add = ... }): its ops run on the same sum
+                target = self.resolve(key, scope)
+                if isinstance(target, Obj):
+                    acc = self.apply_ops(acc, val, target)
             else:
                 raise Unsupported(key)
         return acc
@@ -281,6 +303,11 @@ class Run:
                 body = substitute(self.triggers[key], {k: v for k, _o, v in val})
                 return self.cond(body, scope)
             return self.cond(self.triggers[key], scope) == (val == "yes")
+        if op in ("<", ">", "<=", ">=") and isinstance(val, list):        # a comparison with an inline value
+            lhs, rhs = self.value(key, scope), self.inline(val, scope)
+            if not isinstance(lhs, (int, float)):
+                return False
+            return {"<": lhs < rhs, ">": lhs > rhs, "<=": lhs <= rhs, ">=": lhs >= rhs}[op]
         if isinstance(val, list) and (key.startswith(("scope:", "var:", "owner")) or key == "this"):
             target = self.resolve(key, scope)
             return target is not None and self.cond(val, target)
@@ -419,9 +446,15 @@ class Run:
                                                   "min", "check_range_bounds")]
             got = [o for o in got if isinstance(o, Obj) and (o.alive or self.visit_dead) and self.cond(lim, o)]
             if key == "ordered_in_list":
+                # highest first, stable on ties as the list stands; position, or min to max (check_range_bounds = no:
+                # a range past the list's end walks what there is)
                 got = sorted(got, key=lambda o: -self.num(fl["order_by"], o))
-                pos = int(fl.get("position", "0"))
-                got = got[pos:pos + 1]
+                if "position" in fl or "max" not in fl:
+                    pos = int(self.num(fl.get("position", "0"), scope))
+                    got = got[pos:pos + 1]
+                else:
+                    lo, hi = int(self.num(fl.get("min", "0"), scope)), int(self.num(fl["max"], scope))
+                    got = got[lo:hi + 1]
             for o in got:
                 self.effect(body, o)
             return
@@ -433,10 +466,14 @@ class Run:
                 self.log.append(("unresolved", key, scope.name))
             return
         if key.startswith(OPAQUE) or key not in self.effects:
+            if self.on_opaque:
+                self.on_opaque(key, val, scope)
             self.log.append((key, repr(val), getattr(scope, "name", None)))
             return
         params = {k: v for k, _o, v in val} if isinstance(val, list) else {}
         self.calls[key] += 1
+        if self.on_call:
+            self.on_call(key, params, scope)
         self.depth += 1
         if self.depth > 60:
             raise RecursionError(key)
@@ -555,12 +592,20 @@ def outside_change(world, quarter):
     f = world.firm.vars
     if quarter == 2 and f.get("te_pa_found", 0) > 0:                      # an exposure's taint halves the foundation
         f["te_pa_found"] = round(f["te_pa_found"] / 2, 6)
-    if quarter == 3 and "te_pa_town_state" in f:                           # Stage A's move: the town to state C
-        f["te_pa_town_state"] = world.states["C"]
+    # Step 3 retired Stage A's move (the town to state C at quarter 3), the one outside change that wrote a held kind's
+    # state; a loaded record in another state is now a founding that skipped its detach, kept rather than ended (the
+    # review of PR #2385, D4; FoundingKeepsTest). Bloodshed's halving of the harsh town stands in its place.
+    if quarter == 3 and f.get("te_pa_town", 0) > 0:                       # bloodshed halves the harsh town
+        f["te_pa_town"] = round(f["te_pa_town"] / 2, 6)
     if quarter == 4:                                                      # the town turned mild
         f.pop("te_pa_town_harsh", None)
     if quarter == 5 and "te_pa_lab_state" in f:                           # the laboratory's state lost abroad
+        # the state the laboratory stands in is now another country's: on the records' side its record stands there
+        # too (a record's parent is its state), so the record's state and the firm's stay one
         f["te_pa_lab_state"] = world.states["D"]
+        rec = f.get("te_pa_lab_rec")
+        if rec is not None:
+            rec.vars["te_pa_rec_state"] = rec.parent = world.states["D"]
 
 
 def quarter(world, run, *, records, after_walk=None):
@@ -649,9 +694,10 @@ class RecordsTest(unittest.TestCase):
                 self.assertEqual(new.snapshot(), old.snapshot())
                 self.assertEqual(run_new.log, run_old.log)
                 self.check_records(new)
-        # the scenario reached what it means to test: the move made a second town record and ended the first, the
-        # laboratory ended abroad, and something stayed held to the end
-        self.assertGreaterEqual(len([c for c in new.containers if "te_pa_rec_town" in c.tags]), 2)
+        # the scenario reached what it means to test: the town, halved and turned mild, stood on its one record to the
+        # end, the laboratory ended abroad, and something stayed held to the end
+        (town,) = [c for c in new.containers if "te_pa_rec_town" in c.tags]
+        self.assertTrue(town.alive and "te_pa_rec_harsh" not in town.vars)
         self.assertEqual(live(new, "lab"), [])
         self.assertTrue(live(new), "no record outlived the quarters: the scenario tests nothing at the end")
 
@@ -908,15 +954,848 @@ class RecordsTest(unittest.TestCase):
                 self.assertEqual(run.errors, [])
 
     def test_the_yearly_sweep_ends_a_record_no_firm_holds(self):
+        # Step 3: the sweep reads the firm's list, since a firm with several records of a kind points to one. A record
+        # its firm neither lists nor points to ends; one it lists stays without the pointer.
         world = World().old_figures()
         run = runner(world)
         quarter(world, run, records=True)
         (town,) = live(world, "town")
         world.firm.vars.pop("te_pa_town_rec")
         run.run("te_pa_rec_sweep = yes", world.glob)
+        self.assertTrue(town.alive, "the sweep ended a record its firm lists")
+        world.firm.lists["te_pa_rec_list"].remove(town)
+        run.run("te_pa_rec_sweep = yes", world.glob)
         self.assertFalse(town.alive)
         self.assertNotIn(town, world.firm.lists.get("te_pa_rec_list", []))
         self.assertEqual(len(live(world)), 2)
+
+    def test_a_sync_scans_the_lists_only_where_a_record_may_be_missing(self):
+        # The review of PR #2385, C1: a sync scanned its country's rows for its record every time (some 300 entries a
+        # scan at every cap, about 150 syncs a quarter for the largest firm). Now only where the record may be
+        # missing: made by the sync, or not on the rows of the country its firm is now in, as it last saw them.
+        world, run = self.migrated()
+        home = world.home
+        recs = live(world)
+        run.calls.clear()
+        for h in KINDS:
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_list_in"], 0, "a sync of a listed record scanned the lists")
+        # the rule switched off and on: the rows went, so each sync lists its record again
+        run.run("te_pa_rec_teardown = yes", home)
+        self.assertFalse(home.lists.get("te_pa_rec_rows"))
+        for h in KINDS:
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertEqual(sorted(r.uid for r in home.lists["te_pa_rec_rows"]), sorted(r.uid for r in recs))
+        # the firm now another country's (a revolution's winner, which inherits no lists): its records go on the new
+        # country's rows at their next sync, and the old country's quarter sweep drops them and their note
+        winner = Obj("country", "WIN")
+        world.firm.owner = winner
+        for h in KINDS:
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertEqual(sorted(r.uid for r in winner.lists["te_pa_rec_rows"]), sorted(r.uid for r in recs))
+        world.firm.owner = home
+        run.run("te_pa_rec_rows_sweep = yes", winner)
+        self.assertFalse(winner.lists.get("te_pa_rec_rows"))
+        self.assertTrue(all("te_pa_rec_rows_of" not in r.vars for r in recs), "a record dropped from rows kept its note")
+        run.calls.clear()
+        for h in KINDS:
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_list_in"], 3)
+        self.assertEqual(sorted(r.uid for r in home.lists["te_pa_rec_rows"]), sorted(r.uid for r in recs))
+
+
+class SeveralRecordsTest(unittest.TestCase):
+    """Step 3a: a firm holding two records of a kind. Each outside writer walks them or takes the one its caller names;
+    the firm-level work of a kind's quarter runs once; the strongest is loaded after each walk."""
+
+    OTHER = {"found": "C", "town": "C", "lab": "B"}      # the second record's state, apart from the firm's own
+
+    @staticmethod
+    def two(h, own_s, other_s, **fields):
+        """The migrated firm with a second record of kind h, of strength other_s, its own set to own_s; fields set on
+        the second record by its record names. Synced, so the kind's count is 2 and the strongest loaded."""
+        world, run = RecordsTest.migrated()
+        own = world.firm.vars[f"te_pa_{h}_rec"]
+        world.firm.vars[f"te_pa_{h}"] = own_s
+        # uncut and mild unless fields say so (hand_record gives every field a value of its own)
+        unset = [r for r in ("te_pa_rec_cut", "te_pa_rec_harsh") if r in FIELDS[h].values()]
+        other = hand_record(world, h, world.states[SeveralRecordsTest.OTHER[h]], other_s, unset=unset)
+        other.vars.update(fields)
+        run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        return world, run, own, other
+
+    def strength(self, rec, world, h):
+        """A record's strength: the firm's own figure while it is loaded, else the record's."""
+        return world.firm.vars[f"te_pa_{h}"] if world.firm.vars.get(f"te_pa_{h}_rec") is rec else rec.vars["te_pa_rec_s"]
+
+    def test_the_count_is_two_and_the_strongest_is_loaded(self):
+        for h in ("found", "town", "lab"):
+            with self.subTest(kind=h):
+                world, run, own, other = self.two(h, 20.0, 70.0)
+                self.assertEqual(world.firm.vars[f"te_pa_{h}_n"], 2.0)
+                run.run(f"te_pa_rec_load_top = {{ H = {h} }}", world.firm)
+                self.assertIs(world.firm.vars[f"te_pa_{h}_rec"], other)
+                self.assertEqual(own.vars["te_pa_rec_s"], 20.0)
+
+    def test_each_record_steps_once_and_the_firm_level_work_runs_once(self):
+        # the laboratory's modifier (te_pa_gen_lab_apply) and the town's Connection are the firm's: once a quarter, at
+        # the walk's end, however many records the kind has
+        counts = {}
+        for n in (1, 2):
+            for h in ("lab", "town"):
+                if n == 1:
+                    world, run = RecordsTest.migrated()
+                else:
+                    world, run, _own, _other = self.two(h, 60.0, 30.0)
+                before = (len([x for x in run.log if x[0] == "te_pa_gen_lab_apply"]), run.calls["te_pa_conn_set"],
+                          run.calls[f"te_pa_rec_q_{h}"])
+                RecordsTest.quarter_of(world, run, h)
+                after = (len([x for x in run.log if x[0] == "te_pa_gen_lab_apply"]), run.calls["te_pa_conn_set"],
+                         run.calls[f"te_pa_rec_q_{h}"])
+                counts[n, h] = tuple(b - a for a, b in zip(before, after))
+        self.assertEqual(counts[1, "lab"][0], 1)
+        self.assertEqual(counts[2, "lab"][0], 1, "the laboratory's modifier was applied once a record")
+        self.assertEqual(counts[2, "town"][1], counts[1, "town"][1], "the town's Connection was set once a record")
+        self.assertGreater(counts[1, "town"][1], 0)
+        self.assertEqual((counts[2, "lab"][2], counts[2, "town"][2]), (2, 2), "each record steps once")
+
+    def test_the_laboratories_multiplier_is_the_strongest_and_half_of_the_rest(self):
+        world, run, own, other = self.two("lab", 60.0, 10.0)
+        firm = world.firm
+        run.run("te_pa_rec_load_top = { H = lab }", firm)
+        firm.vars.update({"te_pa_lab_n": 1.0})
+        firm.vars.pop("te_pa_rec_lab_sum", None)
+        one = run.value("te_pa_lab_mult_value", firm)
+        self.assertGreater(one, 0, "the laboratory's multiplier is 0: the test reads nothing")
+        ip = one / 0.6
+        # The owner, 2026-12-04 (O1): no ceiling on the sum ("maybe we just leave this off"), so seven at 60, a sum of
+        # 420, give 60 + 0.5 × 360 = 240 over 100, past the first build's 1.5
+        for total, want in ((100.0, (60 + 0.5 * 40) / 100), (60.0, 0.6), (400.0, (60 + 0.5 * 340) / 100),
+                            (420.0, 2.4)):
+            with self.subTest(sum=total):
+                firm.vars.update({"te_pa_lab_n": 2.0, "te_pa_rec_lab_sum": total})
+                self.assertAlmostEqual(run.value("te_pa_lab_mult_value", firm), round(want * ip, 6), places=5)
+        values = defs("common/script_values")
+        self.assertEqual(values["te_pa_rec_lab_more"], [("value", "=", "0.5")])
+        self.assertNotIn("te_pa_rec_lab_max", values, "the laboratories' ceiling is back")
+        self.assertNotIn("max", [k for k, _o, _v in values["te_pa_lab_mult_value"]])
+        # the walk's tally writes the sum of every record's strength
+        RecordsTest.quarter_of(world, run, "lab")
+        recs = live(world, "lab")
+        self.assertEqual(len(recs), 2, "a laboratory ended: the scenario tests nothing")
+        self.assertAlmostEqual(firm.vars["te_pa_rec_lab_sum"], sum(self.strength(r, world, "lab") for r in recs),
+                               places=5)
+
+    def test_the_yearly_sweep_keeps_every_listed_record(self):
+        world, run, own, other = self.two("town", 35.0, 20.0)
+        run.run("te_pa_rec_sweep = yes", world.glob)
+        self.assertTrue(own.alive and other.alive)
+        self.assertEqual(len(live(world, "town")), 2)
+
+    def test_the_taint_hits_each_foundation(self):
+        world, run, own, other = self.two("found", 42.0, 30.0)
+        before = run.calls["te_pa_rec_do_taint"]
+        run.run("te_pa_taint_found = yes", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_do_taint"] - before, 2)
+        for rec, was in ((own, 42.0), (other, 30.0)):
+            self.assertLess(self.strength(rec, world, "found") if rec.alive else 0.0, was)
+
+    def test_buying_walks_each_kinds_weakest_record_first(self):
+        world, run, own, other = self.two("found", 42.0, 10.0)
+        seen = []
+        run.on_call = lambda key, params, scope: seen.append(world.firm.vars.get("te_pa_found_rec")) \
+            if key == "te_pa_strength_buy" and params.get("H") == "found" else None
+        run.run("te_pa_rec_buy = { H = found N = te_pa_buy_points_quarter }", world.firm)
+        self.assertEqual(seen, [other, own])
+        self.assertIs(world.firm.vars["te_pa_found_rec"], max(live(world, "found"),
+                                                                key=lambda r: self.strength(r, world, "found")))
+
+    def test_the_trend_is_each_records_own(self):
+        world, run, own, other = self.two("found", 42.0, 10.0)
+        RecordsTest.quarter_of(world, run, "found")
+        q0 = {r.name: r.vars.get("te_pa_rec_q0") for r in (own, other)}
+        self.assertEqual(q0, {own.name: 42.0, other.name: 10.0})
+        before = run.calls["te_pa_rec_do_trend_found"]
+        run.run("te_pa_rec_trend = { H = found }", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_do_trend_found"] - before, 2)
+        for rec in (own, other):
+            self.assertNotIn("te_pa_rec_q0", rec.vars)
+        self.assertNotIn("te_pa_found_q0", world.firm.vars)
+
+    def test_retrenchment_cuts_the_weakest_first_and_reaches_the_stage_with_the_last(self):
+        for h, stage in (("found", 2.0), ("lab", 3.0)):
+            with self.subTest(kind=h):
+                world, run, own, other = self.two(h, 40.0, 12.0)
+                firm = world.firm.vars
+                firm["te_pa_retrench"] = stage - 1
+                verb = {"found": 101, "lab": 102}[h]
+                call = f"te_pa_retrench_cut_rec = {{ H = {h} STAGE = te_pa_retrench_{h} VERB = {verb} }}"
+                run.run(call, world.firm)
+                self.assertEqual(other.vars.get("te_pa_rec_cut"), 1.0)
+                self.assertNotIn("te_pa_rec_cut", own.vars)
+                self.assertEqual(firm["te_pa_retrench"], stage - 1, "the stage came before its last record was cut")
+                upkeep = f"te_pa_{h}_upkeep_value"
+                run.saved["te_pa_rec_cur"] = other
+                run.run(f"te_pa_rec_load = {{ H = {h} }}", world.firm)
+                self.assertEqual(run.value(upkeep, world.firm), 0.0)
+                run.saved["te_pa_rec_cur"] = own
+                run.run(f"te_pa_rec_load = {{ H = {h} }}", world.firm)
+                self.assertNotEqual(run.value(upkeep, world.firm), 0.0, "an uncut record pays no upkeep")
+                run.run(call, world.firm)
+                self.assertEqual(firm["te_pa_retrench"], stage)
+                self.assertEqual(firm.get(f"te_pa_{h}_cut"), 1.0)
+                # the next retrenchment starts with every record paid for again, and its first step cuts the weakest
+                # foundation (the firm holds no press): of two, the stage waits for the second; of one, it is reached
+                run.run("te_pa_retrench_begin = yes", world.firm)
+                self.assertEqual(firm["te_pa_retrench"], 0.0 if h == "found" else 2.0)
+                self.assertNotIn(f"te_pa_{h}_cut", firm)
+                self.assertNotIn("te_pa_rec_cut", own.vars)
+                self.assertEqual(other.vars.get("te_pa_rec_cut"), 1.0 if h == "found" else None)
+
+    def test_relief_scales_each_record(self):
+        for h in ("found", "town", "lab"):
+            with self.subTest(kind=h):
+                world, run, own, other = self.two(h, 40.0, 12.0)
+                run.run("te_pa_holdings_scale = { KEEP = 0.5 }", world.firm)
+                self.assertEqual(sorted(self.strength(r, world, h) for r in (own, other)), [6.0, 20.0])
+                self.assertNotIn("te_pa_rec_keep_by", world.firm.vars)
+
+    def test_bloodshed_and_the_verdict_reach_each_harsh_town(self):
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0)
+        before = run.calls["te_pa_rec_do_bloodshed"]
+        run.run("te_pa_rec_walk = { H = town DO = bloodshed ORDER = made }", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_do_bloodshed"] - before, 2)
+        factor = run.value("te_pa_town_bloodshed_factor", world.firm)
+        for rec, was in ((own, 35.0), (other, 20.0)):
+            self.assertAlmostEqual(self.strength(rec, world, "town"), round(was * factor, 6), places=5)
+
+    def test_labor_peace_reads_a_harsh_town_though_the_loaded_one_is_mild(self):
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0, te_pa_rec_harsh_q=9.0)
+        world.firm.vars.pop("te_pa_town_harsh", None)        # the loaded (the firm's own, strongest) turned mild
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        run.run("te_pa_rec_tally = { H = town }", world.firm)
+        self.assertIs(world.firm.vars["te_pa_town_rec"], own)
+        self.assertTrue(run.cond([("te_pa_holds_harsh_town", "=", "yes")], world.firm))
+        self.assertEqual(run.value("te_pa_rec_harsh_q_value", world.firm), 9.0)
+
+    def test_break_the_town_ends_the_town_its_row_names(self):
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0)
+        run.saved.update({"te_pa_row": other, "te_pa_act_firm": world.firm})
+        run.run("te_pa_sa_break_town = yes", world.home)
+        self.assertFalse(other.alive, "the town the row names stands")
+        self.assertTrue(own.alive)
+        self.assertIs(world.firm.vars["te_pa_town_rec"], own)
+        self.assertEqual(world.firm.vars["te_pa_town_n"], 1.0)
+
+    def test_break_the_town_from_the_firms_row_ends_a_harsh_town(self):
+        # an AI government's action names the firm, not a town: its strongest harsh town ends, the mild one stands
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0)
+        world.firm.vars.pop("te_pa_town_harsh", None)
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        run.saved.update({"te_pa_row": world.row, "te_pa_act_firm": world.firm})
+        run.run("te_pa_sa_break_town = yes", world.home)
+        self.assertFalse(other.alive)
+        self.assertTrue(own.alive)
+
+    def test_ending_one_town_keeps_the_rivals_pressure_on_the_others(self):
+        # The review of PR #2385, B1: a rival's pressure is one number a kind on the firm. Break the Town on one of two
+        # towns leaves it on the other; breaking the last town takes it off.
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0)
+        press = {"te_pa_rv_town": 30.0, "te_pa_rv_town_by": world.abroad, "te_pa_rv_town_known": 0.0}
+        world.firm.vars.update(press)
+        run.saved.update({"te_pa_row": other, "te_pa_act_firm": world.firm})
+        run.run("te_pa_sa_break_town = yes", world.home)
+        self.assertFalse(other.alive, "the town the row names stands: the scenario tests nothing")
+        self.assertTrue(own.alive)
+        for name, value in press.items():
+            self.assertEqual(world.firm.vars.get(name), value, f"one town broken of two took {name}")
+        self.assertEqual(world.firm.vars.get("te_pa_town_harsh"), 1.0, "the last town is not harsh: no second break")
+        run.saved.update({"te_pa_row": world.row})
+        run.run("te_pa_sa_break_town = yes", world.home)
+        self.assertEqual(live(world, "town"), [])
+        for name in press:
+            self.assertNotIn(name, world.firm.vars, f"the last town broken left {name}")
+
+    def test_ending_one_laboratory_keeps_the_rivals_pressure_on_the_others(self):
+        # B1: the weaker laboratory's state leaves the country, so its quarter ends it inside the walk; the pressure
+        # stays on the other. The last one lost takes it off.
+        world, run, own, other = self.two("lab", 60.0, 20.0)
+        world.firm.vars.update({"te_pa_rv_lab": 30.0, "te_pa_rv_lab_by": world.abroad})
+        other.vars["te_pa_rec_state"] = world.states["D"]
+        other.parent = world.states["D"]
+        RecordsTest.quarter_of(world, run, "lab")
+        self.assertFalse(other.alive, "the laboratory abroad stands: the scenario tests nothing")
+        self.assertEqual(live(world, "lab"), [own])
+        self.assertEqual((world.firm.vars.get("te_pa_rv_lab"), world.firm.vars.get("te_pa_rv_lab_by")),
+                         (30.0, world.abroad), "one laboratory lost of two took the pressure off the other")
+        own.vars["te_pa_rec_state"] = own.parent = world.firm.vars["te_pa_lab_state"] = world.states["D"]
+        RecordsTest.quarter_of(world, run, "lab")
+        self.assertEqual(live(world, "lab"), [])
+        self.assertNotIn("te_pa_rv_lab", world.firm.vars, "the last laboratory lost left its pressure")
+        self.assertNotIn("te_pa_rv_lab_by", world.firm.vars)
+
+    def test_a_lost_list_is_rebuilt_with_every_record(self):
+        world, run, own, other = self.two("found", 42.0, 30.0)
+        world.firm.lists.pop("te_pa_rec_list")
+        for h in ("found", "town", "lab"):
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertIn(other, world.firm.lists["te_pa_rec_list"])
+        self.assertIn(own, world.firm.lists["te_pa_rec_list"])
+        self.assertEqual(len(world.firm.lists["te_pa_rec_list"]), 4)
+        self.assertEqual(world.firm.vars["te_pa_found_n"], 2.0)
+
+    def test_the_state_card_draws_a_line_for_each_record(self):
+        lines = block_text("common/scripted_effects/te_pa_card_effects.txt", "te_pa_k_firm_lines")
+        for h in ("found", "town", "lab"):
+            self.assertIn(f"has_tag = te_pa_rec_{h}", lines)
+            self.assertIn(f"var:te_pa_rec_state ?= {{ te_pa_k_{h}_line = yes }}", lines)
+
+
+def self_strength(world, rec, h):
+    """A record's strength: the firm's own figure while it is loaded, else the record's."""
+    return world.firm.vars[f"te_pa_{h}"] if world.firm.vars.get(f"te_pa_{h}_rec") is rec else rec.vars["te_pa_rec_s"]
+
+
+class CapsAndSpanTest(unittest.TestCase):
+    """Step 3b: how many of a kind a firm founds by its own rule (the caps by size), what each costs (the span), and
+    where its own verb founds the next one."""
+
+    WORLD_GDP = 404100000.0          # gm_world_gdp_1836 (gm_values.txt, not a te_pa_ file the interpreter reads)
+
+    def run_for(self, world):
+        run = runner(world)
+        run.values = dict(run.values)
+        run.values["gm_world_gdp_1836"] = [("value", "=", str(self.WORLD_GDP))]
+        return run
+
+    def sized(self, share):
+        world, _run = RecordsTest.migrated()
+        run = self.run_for(world)
+        world.firm.vars["te_pa_size"] = share * self.WORLD_GDP
+        return world, run
+
+    def test_the_caps_are_the_owners_by_size(self):
+        # SAP in the owner's 2020 save: 31 concessions at 500, so a share just over 6%; the East India Company in 1836,
+        # a profit of about £900,000 against a world of £404 million; any other firm of 1836
+        for share, want in ((0.0605, (31, 7, 19, 19)), (900000 / 404100000, (2, 1, 1, 1)), (0.0001, (1, 1, 1, 1)),
+                            (0.0, (1, 1, 1, 1))):
+            with self.subTest(share=share):
+                world, run = self.sized(share)
+                got = tuple(int(run.value(n, world.firm)) for n in
+                            ("te_pa_cn_max_firm", "te_pa_rec_max_lab", "te_pa_rec_max_town", "te_pa_rec_max_found"))
+                self.assertEqual(got, want)
+        values = defs("common/script_values")
+        self.assertEqual({k: values[k] for k in ("te_pa_rec_max_lab_factor", "te_pa_rec_max_town_factor",
+                                                 "te_pa_rec_max_found_factor", "te_pa_rec_span")},
+                         {"te_pa_rec_max_lab_factor": [("value", "=", "100")],
+                          "te_pa_rec_max_town_factor": [("value", "=", "300")],
+                          "te_pa_rec_max_found_factor": [("value", "=", "300")],
+                          "te_pa_rec_span": [("value", "=", "0.5")]})
+
+    def test_under_the_cap_it_founds_and_over_it_it_keeps(self):
+        world, run = self.sized(0.0)                   # a cap of 1 of each
+        firm = world.firm
+        under = [("te_pa_rec_under_cap", "=", [("H", "=", "found")])]
+        self.assertFalse(run.cond(under, firm), "a firm with one foundation and a cap of 1 founds another")
+        firm.vars["te_pa_size"] = 0.0605 * self.WORLD_GDP
+        self.assertTrue(run.cond(under, firm))
+        firm.vars["te_pa_found_n"] = 19.0
+        self.assertFalse(run.cond(under, firm), "a firm at its cap of 19 founds another")
+        firm.vars["te_pa_found_n"] = 18.0
+        self.assertTrue(run.cond(under, firm))
+        # one that holds none may always found one
+        firm.vars["te_pa_size"] = 0.0
+        firm.vars.pop("te_pa_found")
+        self.assertTrue(run.cond(under, firm))
+        # over a cap that fell, it keeps both and founds no more
+        world, run, own, other = SeveralRecordsTest.two("found", 42.0, 30.0)
+        run = self.run_for(world)
+        world.firm.vars["te_pa_size"] = 0.0
+        self.assertFalse(run.cond(under, world.firm))
+        self.assertFalse(run.cond([("te_pa_can_endow_but_money", "=", "yes")], world.firm))
+        RecordsTest.quarter_of(world, run, "found")
+        self.assertEqual(len(live(world, "found")), 2)
+
+    def test_the_span_multiplies_each_records_price_and_upkeep(self):
+        for h in ("found", "town", "lab"):
+            for name in (f"te_pa_{h}_price_value", f"te_pa_{h}_upkeep_value"):
+                with self.subTest(value=name):
+                    world, run = RecordsTest.migrated()
+                    firm = world.firm.vars
+                    firm.pop("te_pa_retrench", None)
+                    at = {}
+                    for n in (1.0, 2.0, 4.0, 19.0):
+                        firm[f"te_pa_{h}_n"] = n
+                        at[n] = run.value(name, world.firm)
+                    self.assertGreater(at[1.0], 0, "the value is 0: the test reads nothing")
+                    for n, factor in ((2.0, 1.5), (4.0, 2.5), (19.0, 10.0)):
+                        self.assertAlmostEqual(at[n] / at[1.0], factor, places=4)
+                    firm.pop(f"te_pa_{h}_n")
+                    self.assertAlmostEqual(run.value(name, world.firm), at[1.0], places=4)
+
+    def pick_first(self, world, run, seen):
+        """The generated te_pa_gen_next_pick, modelled: the firm's home's states in order, the first its limit
+        (te_pa_rec_pick_ok) allows; the states marked while it runs are noted in seen."""
+        def hook(key, _val, scope):
+            if key != "te_pa_gen_next_pick":
+                return
+            seen.append(sorted(s.name for s in world.states.values() if "te_pa_rec_mine" in s.vars))
+            for s in world.states.values():
+                if s.owner is world.home and run.cond([("te_pa_rec_pick_ok", "=", "yes")], s):
+                    run.saved["te_pa_rec_pick"] = s
+                    return
+        run.on_opaque = hook
+
+    def test_a_further_laboratory_goes_where_it_holds_none(self):
+        world, run = self.sized(0.0605)
+        firm = world.firm.vars
+        firm.update({"te_pa_seat": world.states["A"], "te_pa_goal": 7.0})
+        # its own laboratory stands at its seat, A; another firm's at B does not keep it out
+        seen = []
+        self.pick_first(world, run, seen)
+        run.saved["te_pa_firm"] = world.firm
+        run.run("te_pa_lab_pick_next = yes", world.firm)
+        self.assertEqual(seen, [["A"]], "its laboratory's state was not marked for the pick, or not alone")
+        self.assertIs(run.saved.get("te_pa_lab_pick"), world.states["B"])
+        self.assertFalse([s.name for s in world.states.values() if "te_pa_rec_mine" in s.vars], "a mark was left")
+        # with the seat free of its own, the seat
+        world2, run2 = self.sized(0.0605)
+        world2.firm.vars.update({"te_pa_seat": world2.states["C"]})
+        self.pick_first(world2, run2, [])
+        run2.run("te_pa_lab_pick_next = yes", world2.firm)
+        self.assertIs(run2.saved.get("te_pa_lab_pick"), world2.states["C"])
+
+    def test_the_laboratory_founds_its_record_where_the_pick_names(self):
+        world, run = self.sized(0.0605)
+        world.firm.vars.update({"te_pa_seat": world.states["A"]})
+        self.pick_first(world, run, [])
+        run.run("te_pa_do_found_lab = yes", world.firm)
+        if world.firm.vars.get("te_pa_spent") != 1.0:
+            self.skipTest("te_pa_spend_funds did not spend in the model firm")
+        labs = live(world, "lab")
+        self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in labs), ["A", "B"])
+        self.assertEqual(world.firm.vars["te_pa_lab_n"], 2.0)
+
+    # The review of PR #2385, D2 and O2: welfare's year goes to a town the firm holds first, as it did for its one town
+    # before step 3; it founds a further town only when every town it holds is mild and full, at its seat where no
+    # town stands, else in its next state; arbitration's year never founds a further one.
+    def welfare_firm(self, share, mild=True, full=True):
+        """The migrated firm sized to share, its town at its seat B; mild and at its ceiling unless told. Another firm's
+        town stands at A, the first home state the pick would reach (T4: the pick's town clause is what keeps it out),
+        so a further town goes to C."""
+        world, run = self.sized(share)
+        firm = world.firm.vars
+        firm.update({"te_pa_seat": world.states["B"], "te_pa_g_type": 1.0, "te_pa_funds": 1e12})
+        world.states["B"].vars["te_pa_st_town_str"] = 35.0       # its own town, at its seat
+        world.states["A"].vars["te_pa_st_town_str"] = 20.0       # another firm's
+        if mild:
+            for k in ("te_pa_town_harsh", "te_pa_town_harsh_q", "te_pa_town_welfare_n"):
+                firm.pop(k, None)
+        firm["te_pa_town_ceil"] = firm["te_pa_town"] if full else firm["te_pa_town"] + 20.0
+        run.saved["te_pa_home"] = world.home
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        self.pick_first(world, run, [])
+        return world, run
+
+    def test_welfare_founds_a_further_town_only_when_every_town_is_mild_and_full(self):
+        for share, founds in ((0.0605, True), (0.0, False)):
+            with self.subTest(share=share):
+                world, run = self.welfare_firm(share)
+                firm = world.firm.vars
+                (seat_town,) = live(world, "town")
+                run.run("te_pa_town_from_welfare = yes", world.firm)
+                towns = live(world, "town")
+                if founds:
+                    self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in towns), ["B", "C"])
+                    new = next(r for r in towns if r is not seat_town)
+                    self.assertNotIn("te_pa_rec_harsh", new.vars)
+                else:
+                    self.assertEqual(towns, [seat_town], "a firm at its cap of 1 founded a second town")
+                self.assertEqual(firm["te_pa_town_n"], 2.0 if founds else 1.0)
+
+    def test_welfare_grows_a_town_with_room_before_it_founds_another(self):
+        world, run = self.welfare_firm(0.0605, full=False)
+        firm = world.firm.vars
+        (seat_town,) = live(world, "town")
+        was = firm["te_pa_town"]
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        self.assertEqual(live(world, "town"), [seat_town], "welfare founded a town while its town had room")
+        self.assertEqual(firm["te_pa_town"], was + 5.0)
+
+    def test_welfare_softens_a_harsh_town_before_it_founds_another(self):
+        # the seat's harsh town, full: the old path's year (a year nearer mild, grown to its ceiling), no founding
+        world, run = self.welfare_firm(0.0605, mild=False)
+        firm = world.firm.vars
+        (seat_town,) = live(world, "town")
+        self.assertEqual(firm["te_pa_town_harsh"], 1.0)
+        n = firm["te_pa_town_welfare_n"]
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        self.assertEqual(live(world, "town"), [seat_town], "welfare founded a town while its town was harsh")
+        self.assertEqual(firm["te_pa_town_welfare_n"], n + 1)
+
+    def test_welfare_goes_to_the_harsh_town_nearest_mild_then_the_weakest_with_room(self):
+        # three towns: the loaded one at B (mild, 60, room), C harsh (30, two years toward mild), D's place taken by a
+        # weaker harsh one at A (20, one year). The year goes to C; with no harsh town, to the weakest with room.
+        world, run, own, other = SeveralRecordsTest.two("town", 60.0, 30.0, te_pa_rec_harsh=1.0, te_pa_rec_harsh_q=4.0,
+                                                        te_pa_rec_welfare_n=2.0, te_pa_rec_ceil=30.0)
+        run = self.run_for(world)
+        firm = world.firm.vars
+        for k in ("te_pa_town_harsh", "te_pa_town_harsh_q", "te_pa_town_welfare_n"):
+            firm.pop(k, None)
+        firm.update({"te_pa_town_ceil": 80.0, "te_pa_seat": world.states["B"], "te_pa_size": 0.0})
+        third = hand_record(world, "town", world.states["A"], 20.0)
+        third.vars.update({"te_pa_rec_harsh": 1.0, "te_pa_rec_welfare_n": 1.0, "te_pa_rec_ceil": 40.0})
+        run.saved["te_pa_home"] = world.home
+        run.run("te_pa_rec_settle = { H = town }", world.firm)
+        self.assertEqual(firm["te_pa_town_n"], 3.0)
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        self.assertEqual(other.vars.get("te_pa_rec_welfare_n"), 3.0, "the harsh town nearest mild did not take the year")
+        self.assertEqual(third.vars.get("te_pa_rec_welfare_n"), 1.0)
+        self.assertEqual(self_strength(world, own, "town"), 60.0)
+        # no harsh town: the weakest with room (A's, 20 under 40), not the loaded one with room (60 under 80)
+        for rec in (other, third):
+            for k in ("te_pa_rec_harsh", "te_pa_rec_harsh_q", "te_pa_rec_welfare_n"):
+                rec.vars.pop(k, None)
+        run.run("te_pa_rec_settle = { H = town }", world.firm)
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        self.assertEqual(self_strength(world, third, "town"), 25.0)
+        self.assertEqual(self_strength(world, own, "town"), 60.0)
+        self.assertEqual(len(live(world, "town")), 3)
+
+    def test_arbitration_founds_no_further_town(self):
+        world, run = self.welfare_firm(0.0605)
+        (seat_town,) = live(world, "town")
+        world.firm.vars["te_pa_arb_paying"] = 1.0
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        self.assertEqual(live(world, "town"), [seat_town], "arbitration founded a further town")
+        # a firm with no town: the first at its seat where no town stands, as before step 3; with the seat taken, none
+        for seat_free in (True, False):
+            with self.subTest(seat_free=seat_free):
+                world, run = self.welfare_firm(0.0605)
+                firm = world.firm.vars
+                run.run("te_pa_town_end = yes", world.firm)
+                run.run("te_pa_rec_sync = { H = town }", world.firm)
+                self.assertEqual(live(world, "town"), [])
+                world.states["B"].vars.pop("te_pa_st_town_str", None)
+                if not seat_free:
+                    world.states["B"].vars["te_pa_st_town_str"] = 50.0
+                firm["te_pa_arb_paying"] = 1.0
+                run.run("te_pa_town_from_welfare = yes", world.firm)
+                self.assertEqual([r.vars["te_pa_rec_state"].name for r in live(world, "town")],
+                                 ["B"] if seat_free else [])
+
+    def test_its_own_verb_builds_one_up_before_it_founds_the_next(self):
+        # D1: a firm's own founding verbs (Found a Laboratory, Endow a Foundation) found the next of the kind only
+        # when every one it holds is full, as diversifying does; at a count of 1 and of 2.
+        def gate(run, name):
+            # the lines the interpreter cannot read (the wait, the country's states) held true
+            run.triggers = dict(run.triggers)
+            run.triggers[name] = [("always", "=", "yes") if k in ("owner", "te_pa_wait_over") else (k, o, v)
+                                  for k, o, v in run.triggers[name]]
+            return [(name, "=", "yes")]
+        for h, name in (("lab", "te_pa_can_found_lab_but_money"), ("found", "te_pa_can_endow_but_money")):
+            with self.subTest(kind=h, count=1):
+                world, run = self.sized(0.0605)
+                firm = world.firm.vars
+                firm.update({"te_pa_goal": 7.0, "te_pa_seat": world.states["A"]})
+                run.saved["te_pa_home"] = world.home
+                g = gate(run, name)
+                firm[f"te_pa_{h}_ceil"] = firm[f"te_pa_{h}"] + 10.0
+                self.assertFalse(run.cond(g, world.firm), "its one had room, and it founded the next")
+                firm[f"te_pa_{h}_ceil"] = firm[f"te_pa_{h}"]
+                self.assertTrue(run.cond(g, world.firm), "its one full, it founded none: the scenario tests nothing")
+            with self.subTest(kind=h, count=2):
+                world, run, own, other = SeveralRecordsTest.two(h, 60.0, 20.0, te_pa_rec_ceil=50.0)
+                run = self.run_for(world)
+                firm = world.firm.vars
+                firm.update({"te_pa_goal": 7.0, "te_pa_seat": world.states["A"], "te_pa_size": 0.0605 * self.WORLD_GDP,
+                             f"te_pa_{h}_ceil": 60.0})
+                run.saved["te_pa_home"] = world.home
+                g = gate(run, name)
+                run.run(f"te_pa_rec_settle = {{ H = {h} }}", world.firm)
+                self.assertIs(firm[f"te_pa_{h}_rec"], own)
+                self.assertFalse(run.cond(g, world.firm), "its other had room, and it founded the next")
+                other.vars["te_pa_rec_s"] = 49.5
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertTrue(run.cond(g, world.firm), "both full, it founded none: the scenario tests nothing")
+
+    def test_diversifying_waits_until_every_record_of_a_kind_is_full(self):
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
+        firm = world.firm.vars
+        full = [("te_pa_dv_full_h", "=", [("H", "=", "lab")])]
+        firm["te_pa_lab_ceil"] = 60.5
+        other.vars["te_pa_rec_ceil"] = 50.0
+        run.run("te_pa_rec_sync = { H = lab }", world.firm)
+        run.run("te_pa_rec_tally = { H = lab }", world.firm)
+        self.assertEqual(firm["te_pa_rec_lab_open"], 1.0)
+        self.assertFalse(run.cond(full, world.firm), "a weaker laboratory with room left the kind full")
+        other.vars["te_pa_rec_s"] = 49.5
+        run.run("te_pa_rec_tally = { H = lab }", world.firm)
+        self.assertTrue(run.cond(full, world.firm))
+
+    def test_a_record_with_no_ceiling_yet_has_room_at_every_count(self):
+        # The review of PR #2385, B2: a holding founded since its kind's last quarter has no ceiling yet. At a count of
+        # 1 te_pa_dv_full_h reads it as not full; at 2 and 3 the tally counts it open, so a large firm neither
+        # diversifies nor (D1) founds the next of the kind in the turn it founded one.
+        full = [("te_pa_dv_full_h", "=", [("H", "=", "lab")])]
+        none_open = [("te_pa_rec_none_open", "=", [("H", "=", "lab")])]
+        world, run = RecordsTest.migrated()
+        world.firm.vars.pop("te_pa_lab_ceil")
+        self.assertFalse(run.cond(full, world.firm), "count 1: a laboratory with no ceiling yet reads full")
+        for n in (2, 3):
+            with self.subTest(count=n):
+                world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 5.0)
+                firm = world.firm.vars
+                firm["te_pa_lab_ceil"] = 60.0
+                if n == 3:
+                    hand_record(world, "lab", world.states["C"], 40.0).vars["te_pa_rec_ceil"] = 40.0
+                other.vars.pop("te_pa_rec_ceil", None)
+                run.run("te_pa_rec_settle = { H = lab }", world.firm)
+                self.assertEqual(firm["te_pa_lab_n"], float(n))
+                self.assertIs(firm["te_pa_lab_rec"], own, "the full one is not loaded: the scenario tests nothing")
+                self.assertEqual(firm["te_pa_rec_lab_open"], 1.0)
+                self.assertFalse(run.cond(full, world.firm), f"count {n}: a new laboratory reads full")
+                self.assertFalse(run.cond(none_open, world.firm))
+                # its first quarter writes its ceiling: at it, the kind is full
+                other.vars.update({"te_pa_rec_ceil": 5.0})
+                run.run("te_pa_rec_tally = { H = lab }", world.firm)
+                self.assertTrue(run.cond(full, world.firm))
+
+    def test_a_founding_leaves_the_kind_open_for_the_turns_diversifying(self):
+        # B2 through the turn's own order: a large firm whose one laboratory is full founds a second; the kind no
+        # longer reads full, so te_pa_can_diversify, later in the same turn, cannot found another holding off it.
+        world, run = self.sized(0.0605)
+        firm = world.firm.vars
+        firm.update({"te_pa_seat": world.states["A"], "te_pa_lab_ceil": firm["te_pa_lab"]})
+        full = [("te_pa_dv_full_h", "=", [("H", "=", "lab")])]
+        self.assertTrue(run.cond(full, world.firm), "the laboratory is not full: the scenario tests nothing")
+        self.pick_first(world, run, [])
+        run.run("te_pa_do_found_lab = yes", world.firm)
+        if firm.get("te_pa_spent") != 1.0:
+            self.skipTest("te_pa_spend_funds did not spend in the model firm")
+        self.assertEqual(firm["te_pa_lab_n"], 2.0)
+        self.assertFalse(run.cond(full, world.firm), "the laboratory founded this turn left the kind full")
+
+
+class FoundingKeepsTest(unittest.TestCase):
+    """The review of PR #2385, D4. With Stage A's move retired, only a founding writes a held kind's state, and each
+    sets the loaded record aside first (te_pa_rec_detach). The sync no longer ends a loaded record whose state the
+    firm's variables left: it lets it go as last saved and logs one line (TE_PA_REC_UNDETACHED), so a founding that
+    skipped its detach costs nothing but that line. Each founding verb is run here on a firm that holds one of the
+    kind: both records stand after, the first as it was, and no line was logged (so each verb does detach)."""
+
+    def firm(self):
+        c = CapsAndSpanTest()
+        world, run = c.sized(0.0605)
+        firm = world.firm.vars
+        firm.update({"te_pa_seat": world.states["A"], "te_pa_funds": 1e12, "te_pa_g_type": 1.0, "te_pa_goal": 7.0})
+        run.saved["te_pa_home"] = world.home
+        run.triggers = dict(run.triggers)
+        return c, world, run
+
+    @staticmethod
+    def hold(run, **truths):
+        """Triggers the interpreter cannot read (laws, dates, the country's states), held to a value."""
+        for name, yes in truths.items():
+            run.triggers[name] = [("always", "=", "yes" if yes else "no")]
+
+    def founds_beside(self, world, run, h, do, where):
+        (first,) = live(world, h)
+        was = (first.vars["te_pa_rec_state"], first.vars["te_pa_rec_s"])
+        run.run(do, world.firm)
+        recs = live(world, h)
+        self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in recs), sorted([was[0].name, where]),
+                         f"{do}: the second founding did not leave both records")
+        self.assertTrue(first.alive)
+        self.assertEqual((first.vars["te_pa_rec_state"], first.vars["te_pa_rec_s"]), was)
+        self.assertEqual(world.firm.vars[f"te_pa_{h}_n"], 2.0)
+        self.assertEqual([e for e in run.log if e[0] == "debug_log"], [], f"{do} founded with its record loaded")
+
+    def test_the_sync_lets_an_undetached_record_go_and_logs_it(self):
+        for h, to in (("found", "C"), ("town", "C"), ("lab", "B")):
+            with self.subTest(kind=h):
+                world, run = RecordsTest.migrated()
+                (first,) = live(world, h)
+                was = dict(first.vars)
+                world.firm.vars[f"te_pa_{h}_state"] = world.states[to]
+                world.firm.vars[f"te_pa_{h}"] = 10.0
+                run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+                recs = live(world, h)
+                self.assertEqual(len(recs), 2, "the record the firm's state left was ended")
+                self.assertTrue(first.alive)
+                self.assertEqual(first.vars, was, "the record let go was written after it was let go")
+                self.assertIsNot(world.firm.vars[f"te_pa_{h}_rec"], first)
+                (line,) = [e for e in run.log if e[0] == "debug_log"]
+                self.assertIn(f"TE_PA_REC_UNDETACHED kind={h} ", line[1])
+                self.assertIn(first, world.firm.lists["te_pa_rec_list"])
+
+    def test_a_laboratory(self):
+        c, world, run = self.firm()
+        world.firm.vars["te_pa_lab_ceil"] = world.firm.vars["te_pa_lab"]
+        c.pick_first(world, run, [])
+        self.hold(run, te_pa_wait_over=True)
+        run.run("te_pa_do_found_lab = yes", world.firm)
+        self.assertEqual(world.firm.vars.get("te_pa_spent"), 1.0)
+        self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in live(world, "lab")), ["A", "B"])
+        self.assertEqual([e for e in run.log if e[0] == "debug_log"], [])
+
+    def test_an_endowment(self):
+        c, world, run = self.firm()
+        world.states["C"].vars.pop("te_pa_st_found_str", None)
+
+        def hook(key, _val, scope):
+            if key == "te_pa_gen_found_pick":
+                run.saved["te_pa_found_pick"] = world.states["C"]
+        run.on_opaque = hook
+        self.founds_beside(world, run, "found", "te_pa_do_endow = yes", "C")
+        self.assertEqual(world.firm.vars.get("te_pa_spent"), 1.0)
+
+    def test_a_town_founded_at_a_state(self):
+        c, world, run = self.firm()
+        run.saved["te_pa_town_pick"] = world.states["C"]
+        self.founds_beside(world, run, "town", "te_pa_town_found_at = { VERB = 64 } te_pa_rec_settle = { H = town }",
+                           "C")
+
+    def test_welfare(self):
+        c = CapsAndSpanTest()
+        world, run = c.welfare_firm(0.0605)
+        self.founds_beside(world, run, "town", "te_pa_town_from_welfare = yes", "C")
+
+    def test_strikebreaking(self):
+        # its town at B, its seat A free: a harsh town founded at the seat (O2: strikebreaking's town stays there)
+        c, world, run = self.firm()
+        world.states["A"].vars.pop("te_pa_st_town_str", None)
+        self.hold(run, te_pa_fv_peace_free=True, te_pa_no_harsh_town_law=False)
+        self.founds_beside(world, run, "town", "te_pa_town_from_strikebreak = yes", "A")
+        (new,) = [r for r in live(world, "town") if r.vars["te_pa_rec_state"] is world.states["A"]]
+        self.assertEqual(new.vars.get("te_pa_rec_harsh", world.firm.vars.get("te_pa_town_harsh")), 1.0)
+
+    def test_diversifying(self):
+        c, world, run = self.firm()
+        world.firm.vars["te_pa_lab_ceil"] = world.firm.vars["te_pa_lab"]
+        c.pick_first(world, run, [])
+        self.hold(run, te_pa_wait_over=True, te_pa_dv_can_concession=False)
+        self.founds_beside(world, run, "lab", "te_pa_do_diversify = yes", "B")
+
+    def test_the_three_requests(self):
+        for h, do, where in (("town", "te_pa_hr_town_req = yes", "C"), ("found", "te_pa_hr_do_hfound = yes", "C"),
+                             ("lab", "te_pa_hr_do_hlab = yes", "B")):
+            with self.subTest(request=do):
+                c, world, run = self.firm()
+                world.states[where].vars.pop("te_pa_st_found_str", None)
+                run.saved["te_pa_fv_inv_st"] = world.states[where]
+                self.founds_beside(world, run, h, do, where)
+                self.assertEqual(world.firm.vars.get("te_pa_spent"), 1.0)
+
+
+class ReviewGapsTest(unittest.TestCase):
+    """The review of PR #2385, T1, T2 and T5 to T7: what the reviewer's mutations got past (M1, M7, M4, M8, M10)."""
+
+    def test_the_survivor_is_loaded_whole_when_the_loaded_laboratory_ends_outside_a_walk(self):
+        # T1 (M1): a robbery takes the loaded laboratory to 0 between quarters; the next sync ends its record and
+        # loads the other, every field of it
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0, te_pa_rec_ceil=50.0, te_pa_rec_mark=0.0)
+        firm = world.firm.vars
+        self.assertIs(firm["te_pa_lab_rec"], own)
+        want = dict(other.vars)
+        run.saved["te_pa_home"] = world.home
+        run.run("te_pa_lab_end = yes", world.firm)
+        run.run("te_pa_rec_sync = { H = lab }", world.firm)
+        self.assertFalse(own.alive)
+        self.assertIs(firm.get("te_pa_lab_rec"), other, "no survivor was loaded")
+        self.assertEqual(firm["te_pa_lab_n"], 1.0)
+        for firm_name, rec_name in FIELDS["lab"].items():
+            with self.subTest(field=firm_name):
+                self.assertEqual(firm.get(firm_name), want.get(rec_name))
+
+    def test_the_laboratories_modifier_stays_until_the_last_ends(self):
+        # T2 (M7): one of two ending leaves the country's modifier to the walk's end; the last takes it off
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
+        run.saved["te_pa_home"] = world.home
+        removed = lambda: [e for e in run.log if e[0] == "te_pa_gen_lab_remove"]
+        run.run("te_pa_lab_end = yes", world.firm)
+        self.assertEqual(removed(), [], "one laboratory of two ending took the firm's modifier off")
+        run.run("te_pa_rec_sync = { H = lab }", world.firm)
+        self.assertIs(world.firm.vars["te_pa_lab_rec"], other)
+        run.run("te_pa_lab_end = yes", world.firm)
+        self.assertEqual(len(removed()), 1, "the last laboratory ending left the firm's modifier on")
+
+    def test_the_reserve_holds_every_records_upkeep(self):
+        # T5 (M4): with several of a kind, the reserve reads the kind's sum, not the loaded record's
+        for h in ("found", "town", "lab"):
+            with self.subTest(kind=h):
+                world, run, own, other = SeveralRecordsTest.two(h, 60.0, 20.0, te_pa_rec_upk=3.0)
+                firm = world.firm.vars
+                firm[f"te_pa_{h}_upk"] = 5.0
+                run.run(f"te_pa_rec_settle = {{ H = {h} }}", world.firm)
+                self.assertEqual(run.value(f"te_pa_rec_upk_{h}_value", world.firm), 8.0)
+                one = run.value("te_pa_st_reserve_value", world.firm)
+                other.vars["te_pa_rec_upk"] = 4.0
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertGreater(run.value("te_pa_st_reserve_value", world.firm), one,
+                                   "the reserve did not move with a record that is not loaded")
+
+    def test_the_quarter_drops_a_removed_records_entry_with_several(self):
+        # T6 (M8): three towns, the engine removes one that is not loaded; the kind's quarter rebuilds the list
+        for visit_dead in (False, True):
+            with self.subTest(visit_dead=visit_dead):
+                world, run, own, other = SeveralRecordsTest.two("town", 60.0, 20.0)
+                run.visit_dead = visit_dead
+                third = hand_record(world, "town", world.states["A"], 30.0)
+                run.run("te_pa_rec_settle = { H = town }", world.firm)
+                self.assertEqual(world.firm.vars["te_pa_town_n"], 3.0)
+                World.cull(third)
+                run.saved["te_pa_home"] = world.home
+                run.run("te_pa_rec_quarter = { H = town }", world.firm)
+                self.assertTrue(all(o.alive for o in world.firm.lists["te_pa_rec_list"]),
+                                "the quarter left a removed record's entry on the firm's list")
+                self.assertEqual(len(live(world, "town")), 2)
+
+    def test_a_firm_not_counted_yet_founds_a_second_only_with_a_cap_above_one(self):
+        # T7 (M10): a firm whose records are not counted yet (a save from before them, until its first month) holds
+        # one of each; it may found another only where its cap by size is above 1
+        c = CapsAndSpanTest()
+        under = [("te_pa_rec_under_cap", "=", [("H", "=", "lab")])]
+        for share, ok in ((0.0, False), (0.0605, True)):
+            with self.subTest(share=share):
+                world, run = c.sized(share)
+                world.firm.vars.pop("te_pa_lab_n")
+                self.assertEqual(run.cond(under, world.firm), ok)
+
+
+class SeveralShownTest(unittest.TestCase):
+    """Step 3d: what the cards, the Map Room and the hovers read with several of a kind."""
+
+    def test_the_tally_keeps_the_worst_status(self):
+        for h in ("found", "town", "lab"):
+            with self.subTest(kind=h):
+                world, run, own, other = SeveralRecordsTest.two(h, 60.0, 20.0, te_pa_rec_st=1.0)
+                firm = world.firm.vars
+                firm[f"te_pa_{h}_st"] = 0.0
+                run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertEqual(firm[f"te_pa_rec_{h}_worst"], 1.0, "an unpaid weaker record shows on the head")
+                other.vars["te_pa_rec_st"] = 2.0
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertEqual(firm[f"te_pa_rec_{h}_worst"], 2.0)
+                run.run(f"te_pa_rec_untally = {{ H = {h} }}", world.firm)
+                self.assertNotIn(f"te_pa_rec_{h}_worst", firm)
+
+    def test_the_map_marks_every_laboratory(self):
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
+        run.run("te_pa_cn_map_marks = yes", world.firm)
+        marked = [s for s in world.states.values() if "te_pa_st_lab" in s.vars]
+        self.assertEqual(len(marked), 2, "both laboratories' states")
+        self.assertIn(other.vars["te_pa_rec_state"], marked)
+
+    def test_a_record_row_reads_its_firms_span_and_count(self):
+        world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
+        self.assertEqual(run.value("te_pa_page_rec_span", other), 1.5)
+        self.assertEqual(run.value("te_pa_page_rec_n", other), 2.0)
+        # the research figure on a weaker laboratory's row is the strongest's, as the firm's research reads it
+        self.assertEqual(run.value("te_pa_row_lab_research", other), 0.6)
 
 
 GUI = "gui/te_pa_widgets.gui"
@@ -926,7 +1805,9 @@ SGUI = re.compile(r"GetScriptedGui\(\s*'(\w+)'\s*\)")
 ROW_SCOPE = "AddScope( 'te_pa_row', ScriptContainer.MakeScope )"
 ROW_READ = re.compile(r"scope:te_pa_row(?:\s*\??=\s*\{\s*|\.)var:(\w+)")
 # Read on a record row and not written by te_pa_rec_show, each with its writer.
-NOT_SHOWN = {"te_pa_rec_firm": "te_pa_rec_make writes it; the rows' filter reads it to show the page's firm's records"}
+NOT_SHOWN = {"te_pa_rec_firm": "te_pa_rec_make writes it; the rows' filter reads it to show the page's firm's records",
+             **{f"te_pa_r_{h}_n": "the holding's hover names the firm row's count; on a record it reads 0 and its line "
+                                  "stays hidden (te_pa_chip_<h>_many)" for h in ("found", "town", "lab")}}
 
 
 def src(rel):
@@ -998,6 +1879,8 @@ class RecordRowsReadTest(unittest.TestCase):
         if body is None or name in seen:
             return set()
         seen.add(name)
+        # what a block in another scope reads (var:te_pa_rec_firm ?= { ... }, the firm's) is not the record's
+        body = re.sub(r"var:\w+ \?= \{[^{}]*\}", "", " ".join(body.split()))
         reads = set(re.findall(r"(?<![\w.:])var:(\w+)", body)) | set(re.findall(r"has_variable\s*=\s*(\w+)", body))
         for other in set(re.findall(r"\b(te_\w+)\b", body)):
             reads |= self.value_reads(other, seen)

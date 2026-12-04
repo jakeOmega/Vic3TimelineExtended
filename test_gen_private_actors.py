@@ -1660,7 +1660,9 @@ class AuditsTest(unittest.TestCase):
               "common/script_values/te_pa_campaign_values.txt",
               # The actor chassis S4: the kind test and the suspend a revolution's restore calls (te_pa_gen_ma_cw_restore)
               "common/scripted_triggers/te_pa_core_triggers.txt",
-              "common/scripted_effects/te_pa_ma_effects.txt")
+              "common/scripted_effects/te_pa_ma_effects.txt",
+              # Step 3 of the holding requests: the next town's or laboratory's state test (te_pa_gen_next_pick)
+              "common/scripted_triggers/te_pa_rec_triggers.txt")
 
     @classmethod
     def setUpClass(cls):

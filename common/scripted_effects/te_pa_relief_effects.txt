@@ -101,6 +101,9 @@ te_pa_relief_turn = {
 
 # Company scope. Retrenchment begins with its first cut.
 te_pa_retrench_begin = {
+	# Step 3: the last retrenchment's marks on single records go (te_pa_retrench_cut_rec).
+	te_pa_rec_walk = { H = found DO = uncut_found ORDER = made }
+	te_pa_rec_walk = { H = lab DO = uncut_lab ORDER = made }
 	set_variable = { name = te_pa_retrench value = 0 }
 	te_pa_retrench_step = yes
 }
@@ -121,14 +124,14 @@ te_pa_retrench_step = {
 			var:te_pa_retrench < te_pa_retrench_found
 			te_pa_v_found > 0
 		}
-		te_pa_retrench_cut = { STAGE = te_pa_retrench_found VERB = 101 }
+		te_pa_retrench_cut_rec = { H = found STAGE = te_pa_retrench_found VERB = 101 }
 	}
 	else_if = {
 		limit = {
 			var:te_pa_retrench < te_pa_retrench_lab
 			te_pa_v_lab > 0
 		}
-		te_pa_retrench_cut = { STAGE = te_pa_retrench_lab VERB = 102 }
+		te_pa_retrench_cut_rec = { H = lab STAGE = te_pa_retrench_lab VERB = 102 }
 	}
 	else_if = {
 		limit = {
@@ -138,6 +141,62 @@ te_pa_retrench_step = {
 		te_pa_retrench_cut = { STAGE = te_pa_retrench_concession VERB = 103 }
 		te_pa_retrench_concession = yes
 	}
+}
+
+# Company scope. Step 3 of the holding requests (§ 4.4: "retrenchment cuts each stage's weakest record first"): with one
+# record of kind H, the cut to STAGE as before. With several, a step cuts the weakest it still pays for (its mark,
+# te_pa_<h>_cut on the record, logged VERB once a record), and the stage is reached with the last of them, so the next
+# stage waits until every record of the kind is cut. The marks go at the next retrenchment's start (te_pa_retrench_begin).
+te_pa_retrench_cut_rec = {
+	if = {
+		limit = { te_pa_rec_many = { H = $H$ } }
+		te_pa_rec_sync = { H = $H$ }
+		clear_saved_scope = te_pa_rec_cur
+		ordered_in_list = {
+			variable = te_pa_rec_list
+			limit = {
+				has_tag = te_pa_rec_$H$
+				NOT = { var:te_pa_rec_cut ?= 1 }
+			}
+			order_by = te_pa_rec_weak_order
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_rec_cur
+		}
+		if = {
+			limit = { exists = scope:te_pa_rec_cur }
+			if = {
+				limit = { NOT = { var:te_pa_$H$_rec ?= scope:te_pa_rec_cur } }
+				te_pa_rec_load = { H = $H$ }
+			}
+			set_variable = { name = te_pa_$H$_cut value = 1 }
+			set_variable = { name = te_pa_retrench_month value = te_history_month_index }
+			te_pa_ledger_firm = { VERB = $VERB$ }
+			te_pa_rec_settle = { H = $H$ }
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_in_list = {
+						variable = te_pa_rec_list
+						has_tag = te_pa_rec_$H$
+						NOT = { var:te_pa_rec_cut ?= 1 }
+					}
+				}
+			}
+			set_variable = { name = te_pa_retrench value = $STAGE$ }
+		}
+	}
+	else = {
+		te_pa_retrench_cut = { STAGE = $STAGE$ VERB = $VERB$ }
+	}
+}
+
+te_pa_rec_do_uncut_found = {
+	te_pa_drop = { VAR = te_pa_found_cut }
+}
+te_pa_rec_do_uncut_lab = {
+	te_pa_drop = { VAR = te_pa_lab_cut }
 }
 
 # Company scope. The cut to STAGE, logged (VERB).
@@ -573,9 +632,23 @@ te_pa_holdings_scale = {
 	te_pa_holding_scale_one = { H = cartel KEEP = $KEEP$ }
 	te_pa_holding_scale_one = { H = reg KEEP = $KEEP$ }
 	te_pa_holding_scale_one = { H = press KEEP = $KEEP$ }
-	te_pa_holding_scale_one = { H = town KEEP = $KEEP$ }
-	te_pa_holding_scale_one = { H = lab KEEP = $KEEP$ }
-	te_pa_holding_scale_one = { H = found KEEP = $KEEP$ }
+	# Step 3 of the holding requests: each of its towns, laboratories and foundations (te_pa_rec_walk), KEEP staged on
+	# the firm for the walk's effects, which take no parameter, and read through te_pa_rec_keep_value (1 where unset: a
+	# tooltip's walk of the relief's button writes no variable).
+	set_variable = { name = te_pa_rec_keep_by value = $KEEP$ }
+	te_pa_rec_walk = { H = town DO = scale_town ORDER = made }
+	te_pa_rec_walk = { H = lab DO = scale_lab ORDER = made }
+	te_pa_rec_walk = { H = found DO = scale_found ORDER = made }
+	remove_variable = te_pa_rec_keep_by
+}
+te_pa_rec_do_scale_town = {
+	te_pa_holding_scale_one = { H = town KEEP = te_pa_rec_keep_value }
+}
+te_pa_rec_do_scale_lab = {
+	te_pa_holding_scale_one = { H = lab KEEP = te_pa_rec_keep_value }
+}
+te_pa_rec_do_scale_found = {
+	te_pa_holding_scale_one = { H = found KEEP = te_pa_rec_keep_value }
 	if = {
 		limit = { te_pa_v_found > 0 }
 		te_pa_found_write_state = yes

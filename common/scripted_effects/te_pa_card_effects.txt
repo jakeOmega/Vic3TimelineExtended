@@ -235,50 +235,87 @@ te_pa_k_firm_lines = {
 			}
 		}
 	}
-	var:te_pa_found_state ?= {
+	# Step 3 of the holding requests: a line for each of its records, its foundations first, then its towns, then its
+	# laboratories, so its lines in one state keep their order. A firm with no record list yet (a save from before the
+	# records, until its first month) draws its three holdings from its own variables, as before.
+	clear_saved_scope = te_pa_k_line_rec
+	if = {
+		limit = { has_variable_list = te_pa_rec_list }
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_found }
+			var:te_pa_rec_state ?= { te_pa_k_found_line = yes }
+		}
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_town }
+			var:te_pa_rec_state ?= { te_pa_k_town_line = yes }
+		}
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = { has_tag = te_pa_rec_lab }
+			save_scope_as = te_pa_k_line_rec
+			var:te_pa_rec_state ?= { te_pa_k_lab_line = yes }
+		}
+		clear_saved_scope = te_pa_k_line_rec
+	}
+	else = {
+		var:te_pa_found_state ?= { te_pa_k_found_line = yes }
+		var:te_pa_town_state ?= { te_pa_k_town_line = yes }
+		var:te_pa_lab_state ?= { te_pa_k_lab_line = yes }
+	}
+}
+
+# State scope, a state where te_pa_k_firm_lines' firm (scope:te_pa_k_line_firm) holds a foundation: its line, while
+# the country holds the state and the state pulse reads the foundation.
+te_pa_k_found_line = {
+	if = {
+		limit = {
+			owner ?= scope:te_pa_k_c
+			has_variable = te_pa_st_found_str
+			var:te_pa_st_found_str > 0
+		}
+		te_pa_k_add = {
+			KIND = 2 STR = te_pa_k_found_str V1 = te_pa_k_found_v1 V2 = te_pa_k_found_v2 TROUBLE = 0
+			HEAD = te_pa_k_head_found
+		}
+	}
+}
+
+# State scope, the same for a company town: harsh (4) or mild (3), as the state records it.
+te_pa_k_town_line = {
+	if = {
+		limit = {
+			owner ?= scope:te_pa_k_c
+			has_variable = te_pa_st_town_str
+			var:te_pa_st_town_str > 0
+		}
 		if = {
-			limit = {
-				owner ?= scope:te_pa_k_c
-				has_variable = te_pa_st_found_str
-				var:te_pa_st_found_str > 0
-			}
+			limit = { var:te_pa_st_town_harsh ?= 1 }
 			te_pa_k_add = {
-				KIND = 2 STR = te_pa_k_found_str V1 = te_pa_k_found_v1 V2 = te_pa_k_found_v2 TROUBLE = 0
-				HEAD = te_pa_k_head_found
+				KIND = 4 STR = te_pa_k_town_str V1 = te_pa_k_town_tp V2 = 0 TROUBLE = 0 HEAD = te_pa_k_head_town
+			}
+		}
+		else = {
+			te_pa_k_add = {
+				KIND = 3 STR = te_pa_k_town_str V1 = te_pa_k_town_sol V2 = te_pa_k_town_migration TROUBLE = 0
+				HEAD = te_pa_k_head_town
 			}
 		}
 	}
-	var:te_pa_town_state ?= {
-		if = {
-			limit = {
-				owner ?= scope:te_pa_k_c
-				has_variable = te_pa_st_town_str
-				var:te_pa_st_town_str > 0
-			}
-			if = {
-				limit = { var:te_pa_st_town_harsh ?= 1 }
-				te_pa_k_add = {
-					KIND = 4 STR = te_pa_k_town_str V1 = te_pa_k_town_tp V2 = 0 TROUBLE = 0 HEAD = te_pa_k_head_town
-				}
-			}
-			else = {
-				te_pa_k_add = {
-					KIND = 3 STR = te_pa_k_town_str V1 = te_pa_k_town_sol V2 = te_pa_k_town_migration TROUBLE = 0
-					HEAD = te_pa_k_head_town
-				}
-			}
+}
+
+# State scope, the same for a laboratory (scope:te_pa_k_line_rec its record, where the firm has records): its strength
+# is the record's (te_pa_k_lab_str).
+te_pa_k_lab_line = {
+	if = {
+		limit = {
+			owner ?= scope:te_pa_k_c
+			te_pa_k_lab_str > 0
 		}
-	}
-	var:te_pa_lab_state ?= {
-		if = {
-			limit = {
-				owner ?= scope:te_pa_k_c
-				scope:te_pa_k_line_firm = { te_pa_v_lab > 0 }
-			}
-			te_pa_k_add = {
-				KIND = 5 STR = te_pa_k_lab_str V1 = te_pa_k_lab_tp V2 = te_pa_k_lab_research TROUBLE = 0
-				HEAD = te_pa_k_head_lab
-			}
+		te_pa_k_add = {
+			KIND = 5 STR = te_pa_k_lab_str V1 = te_pa_k_lab_tp V2 = te_pa_k_lab_research TROUBLE = 0
+			HEAD = te_pa_k_head_lab
 		}
 	}
 }

@@ -78,7 +78,12 @@ te_pa_k_town_tp = {
 # its strength over 100, as the tab's te_pa_row_lab_research reads it.
 te_pa_k_lab_str = {
 	value = 0
+	# Step 3 of the holding requests: the line's own laboratory, a record (te_pa_k_firm_lines), else the firm's one.
 	if = {
+		limit = { scope:te_pa_k_line_rec ?= { has_variable = te_pa_rec_s } }
+		value = scope:te_pa_k_line_rec.var:te_pa_rec_s
+	}
+	else_if = {
 		limit = { scope:te_pa_k_line_firm ?= { has_variable = te_pa_lab } }
 		value = scope:te_pa_k_line_firm.var:te_pa_lab
 	}

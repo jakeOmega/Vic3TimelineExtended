@@ -822,8 +822,11 @@ te_pa_exposure_costs = {
 }
 
 # Company scope. The foundation's taint (§ 5.5): an exposure of its founder, or a strike it broke with blood (Task 6,
-# te_pa_bloodshed).
+# te_pa_bloodshed). Step 3 of the holding requests: it hits each of the firm's foundations (te_pa_rec_walk).
 te_pa_taint_found = {
+	te_pa_rec_walk = { H = found DO = taint ORDER = made }
+}
+te_pa_rec_do_taint = {
 	if = {
 		limit = { te_pa_v_found > 0 }
 		set_variable = { name = te_pa_found value = te_pa_found_after_taint }
@@ -906,10 +909,13 @@ te_pa_do_endow = {
 		te_pa_spend_funds = { AMOUNT = te_pa_found_cost_value USE = found }
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
+			# Step 3: a new record, beside any it holds (te_pa_rec_detach, then te_pa_rec_settle).
+			te_pa_rec_detach = { H = found }
 			set_variable = { name = te_pa_found value = te_pa_found_start }
 			set_variable = { name = te_pa_found_state value = scope:te_pa_found_pick }
 			add_to_global_variable_list = { name = te_pa_found_states target = scope:te_pa_found_pick }
 			te_pa_found_write_state = yes
+			te_pa_rec_settle = { H = found }
 			save_scope_as = te_pa_l_actor
 			scope:te_pa_found_pick = { save_scope_as = te_pa_l_target }
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 27 KNOWN = 1 } }
@@ -971,6 +977,7 @@ te_pa_found_end = {
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 28 KNOWN = 1 } }
 	te_pa_drop = { VAR = te_pa_found }
 	te_pa_drop = { VAR = te_pa_found_state }
+	te_pa_drop = { VAR = te_pa_found_cut }
 	te_pa_strength_drop_figures = { H = found }
 }
 

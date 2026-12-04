@@ -2521,6 +2521,17 @@ def render_found_pick(plan: Plan) -> str:
     )
 
 
+def render_next_picks(plan: Plan) -> str:
+    """Step 3 of the holding requests (several of a kind): where a firm's own verb founds its next town or laboratory."""
+    return (
+        "# Step 3 of the holding requests (several of a kind). Scope: a company founding a further company town away\n"
+        "# from its seat or a further laboratory (te_pa_rec_pick_next): the incorporated home state with the most levels\n"
+        "# of its building types that te_pa_rec_pick_ok allows (none of its own of the kind, and for a town no town at\n"
+        "# all), as the seat is picked, saved as scope:te_pa_rec_pick (unset when there is none).\n"
+        + render_seat_pick(plan, "te_pa_gen_next_pick", "te_pa_rec_pick", ("te_pa_rec_pick_ok = yes",))
+    )
+
+
 TOWN_PREAMBLE = """\
 # The company town (Task 6, spec § 9.3; te_pa_workforce_effects.txt calls these). A firm type's two modifiers
 # (te_pa_gen_modifiers.txt), one a kind: te_pa_town_mild_<type>, "<company> Company Town", fewer radicals and
@@ -5524,6 +5535,7 @@ def render_effects(plan: Plan) -> str:
         CUT_PREAMBLE + render_cut_effects(plan),
         FOUND_PREAMBLE + render_found_effects(plan),
         render_found_pick(plan),
+        render_next_picks(plan),
         TOWN_PREAMBLE + render_town_effects(plan),
         LABOR_PICK_PREAMBLE + render_labor_law_pick(plan),
         CAMPAIGN_PREAMBLE + render_campaign_effects(plan),

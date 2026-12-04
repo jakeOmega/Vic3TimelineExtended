@@ -111,7 +111,7 @@ te_pa_row_holding_rank_town = {
 		limit = { has_variable = te_pa_r_town var:te_pa_r_town > 0 }
 		value = 1
 		if = {
-			limit = { has_variable = te_pa_r_town_st var:te_pa_r_town_st >= 1 }
+			limit = { te_pa_page_town_st_worst >= 1 }
 			value = 2
 		}
 		if = {
@@ -131,7 +131,7 @@ te_pa_row_holding_rank_lab = {
 		limit = { has_variable = te_pa_r_lab var:te_pa_r_lab > 0 }
 		value = 1
 		if = {
-			limit = { has_variable = te_pa_r_lab_st var:te_pa_r_lab_st >= 1 }
+			limit = { te_pa_page_lab_st_worst >= 1 }
 			value = 2
 		}
 	}
@@ -143,10 +143,109 @@ te_pa_row_holding_rank_found = {
 		limit = { has_variable = te_pa_r_found var:te_pa_r_found > 0 }
 		value = 1
 		if = {
-			limit = { has_variable = te_pa_r_found_st var:te_pa_r_found_st >= 1 }
+			limit = { te_pa_page_found_st_worst >= 1 }
 			value = 2
 		}
 	}
+}
+
+# Step 3 of the holding requests (several of a kind). A firm row: the worst status among its records of the kind (the
+# firm's tally te_pa_rec_<h>_worst, set while it holds two or more; else the row's own, the loaded record's), for the
+# card's head and its order; its cap of the kind by size, for the head's "N of M held", and the span its holdings of the
+# kind carry, for the head's hover. Read live: the cap reads the firm's size as the concessions' does, a few figures and
+# no walk.
+te_pa_page_town_st_worst = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { has_variable = te_pa_rec_town_worst } }
+		var:te_pa_r_firm = { add = var:te_pa_rec_town_worst }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_r_town_st }
+		add = var:te_pa_r_town_st
+	}
+}
+te_pa_page_lab_st_worst = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { has_variable = te_pa_rec_lab_worst } }
+		var:te_pa_r_firm = { add = var:te_pa_rec_lab_worst }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_r_lab_st }
+		add = var:te_pa_r_lab_st
+	}
+}
+te_pa_page_found_st_worst = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { has_variable = te_pa_rec_found_worst } }
+		var:te_pa_r_firm = { add = var:te_pa_rec_found_worst }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_r_found_st }
+		add = var:te_pa_r_found_st
+	}
+}
+te_pa_page_rec_max_town = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_rec_max_town }
+}
+te_pa_page_rec_max_lab = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_rec_max_lab }
+}
+te_pa_page_rec_max_found = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_rec_max_found }
+}
+te_pa_page_rec_span_town = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_rec_span_town_value }
+	min = 1
+}
+te_pa_page_rec_span_lab = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_rec_span_lab_value }
+	min = 1
+}
+te_pa_page_rec_span_found = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_rec_span_found_value }
+	min = 1
+}
+# A record row of the three cards (the record's container): how many of its kind its firm holds, and the span its
+# price and upkeep carry (te_pa_rec_span_<h>_value, 1 for one alone), for the price's and upkeep's hovers.
+te_pa_page_rec_n = {
+	value = 0
+	if = {
+		limit = { has_tag = te_pa_rec_town }
+		var:te_pa_rec_firm ?= { add = te_pa_hr_n_htown }
+	}
+	else_if = {
+		limit = { has_tag = te_pa_rec_found }
+		var:te_pa_rec_firm ?= { add = te_pa_hr_n_hfound }
+	}
+	else_if = {
+		limit = { has_tag = te_pa_rec_lab }
+		var:te_pa_rec_firm ?= { add = te_pa_hr_n_hlab }
+	}
+}
+te_pa_page_rec_span = {
+	value = 0
+	if = {
+		limit = { has_tag = te_pa_rec_town }
+		var:te_pa_rec_firm ?= { add = te_pa_rec_span_town_value }
+	}
+	else_if = {
+		limit = { has_tag = te_pa_rec_found }
+		var:te_pa_rec_firm ?= { add = te_pa_rec_span_found_value }
+	}
+	else_if = {
+		limit = { has_tag = te_pa_rec_lab }
+		var:te_pa_rec_firm ?= { add = te_pa_rec_span_lab_value }
+	}
+	min = 1
 }
 
 # The concessions, one card for them all (as their chip is): the count its home sees (te_pa_r_cn_n leaves out one kept

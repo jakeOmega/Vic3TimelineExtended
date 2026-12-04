@@ -1,4 +1,4 @@
-"""Private Actors, the workforce (docs/systems/mod_systems/private_actors.md § The Workforce; plan Task 6).
+﻿"""Private Actors, the workforce (docs/systems/mod_systems/private_actors.md § The Workforce; plan Task 6).
 
 What is pinned here:
 
@@ -402,7 +402,9 @@ class VerbTest(unittest.TestCase):
         self.assertNotIn("KNOWN = 0", block(WF_EFFECTS, "te_pa_town_found"))
         # bloodshed exposes before it halves a harsh town, so the town a secret one owed is halved as an open one's
         blood = block(WF_EFFECTS, "te_pa_bloodshed")
-        self.assertLess(blood.index("te_pa_expose_sb = yes"), blood.index("te_pa_town_after_bloodshed"))
+        # (step 3 of the holding requests: each harsh town, through the records' walk)
+        self.assertLess(blood.index("te_pa_expose_sb = yes"), blood.index("te_pa_rec_walk = { H = town DO = bloodshed"))
+        self.assertIn("te_pa_town_after_bloodshed", block(WF_EFFECTS, "te_pa_rec_do_bloodshed"))
         # a forgotten secret owes nothing, and the clear drops the debt
         self.assertIn("te_pa_sb_secret_open = no", block(WF_EFFECTS, "te_pa_workforce_turn"))
         self.assertIn("te_pa_drop = { VAR = te_pa_sb_town_owed }", block(WF_EFFECTS, "te_pa_workforce_clear"))
@@ -428,7 +430,9 @@ class PressureTest(unittest.TestCase):
 
     def test_the_harsh_town_rises_with_its_years_and_is_capped(self):
         harsh = block(WF_VALUES, "te_pa_p_labor_harsh")
-        self.assertIn("te_pa_v_town_harsh_q", harsh)
+        # step 3 of the holding requests: the longest-standing harsh town's quarters, the loaded one's with one town
+        self.assertIn("te_pa_rec_harsh_q_value", harsh)
+        self.assertIn("te_pa_v_town_harsh_q", block("common/script_values/te_pa_rec_values.txt", "te_pa_rec_harsh_q_value"))
         self.assertIn("max = te_pa_p_labor_harsh_max", harsh)
 
 

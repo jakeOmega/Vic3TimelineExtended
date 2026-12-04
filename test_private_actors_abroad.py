@@ -528,7 +528,10 @@ class MapTest(unittest.TestCase):
 
     def test_the_home_marks_lapse_by_themselves(self):
         body = block(text(EFFECTS), "te_pa_cn_map_marks")
-        self.assertEqual(body.count("days = te_pa_cn_mark_days"), 2)
+        # the seat, and the laboratories: each record's state with several (step 3), else the one's
+        self.assertEqual(body.count("days = te_pa_cn_mark_days"), 3)
+        self.assertIn("every_in_list = { variable = te_pa_rec_list limit = { has_tag = te_pa_rec_lab } "
+                      "var:te_pa_rec_state ?= {", " ".join(body.split()))
         self.assertIn("te_pa_cn_map_marks = yes", block(text(EFFECTS), "te_pa_abroad_firm_quarter"))
 
 

@@ -1,4 +1,4 @@
-"""Private Actors, second pass: scales, the ledger and the remaining row fields (spec
+﻿"""Private Actors, second pass: scales, the ledger and the remaining row fields (spec
 docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.7; plan
 docs/superpowers/plans/2026-11-28-private-actors-second-pass.md Task R4).
 
@@ -217,7 +217,8 @@ class StandingAnchorTest(unittest.TestCase):
         cartel = values["te_pa_sn_cartel_value"]
         ordered(cartel, "value = te_pa_v_cartel", "multiply = te_pa_stand_cartel_part", "multiply = -1")
         town = values["te_pa_sn_town_value"]
-        for needed in ("te_pa_v_town > 0", "var:te_pa_town_harsh ?= 1", "value = te_pa_stand_town_harsh",
+        # step 3 of the holding requests: harsh if any of its towns is (te_pa_holds_harsh_town)
+        for needed in ("te_pa_v_town > 0", "te_pa_holds_harsh_town = yes", "value = te_pa_stand_town_harsh",
                        "value = te_pa_stand_town_mild"):
             self.assertIn(needed, town)
         climate = values["te_pa_sn_climate_value"]

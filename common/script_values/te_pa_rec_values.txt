@@ -9,3 +9,177 @@ te_pa_rec_s_value = {
 		value = var:te_pa_rec_s
 	}
 }
+
+# Container scope, a record: its strength negated, the order of a walk weakest first (te_pa_rec_wk_fill_weak: an
+# ordered walk runs from its highest value down).
+te_pa_rec_weak_order = {
+	value = 0
+	subtract = te_pa_rec_s_value
+}
+
+# Container scope, a harsh town's record: welfare's order among its firm's harsh towns (te_pa_rec_load_welfare), the
+# most years of welfare toward mild first (te_pa_rec_welfare_n, times a step above any strength), the weakest among
+# equals, so its harsh towns turn mild one by one.
+te_pa_rec_mild_order = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_rec_welfare_n }
+		value = var:te_pa_rec_welfare_n
+		multiply = te_pa_rec_mild_order_step
+	}
+	add = te_pa_rec_weak_order
+}
+te_pa_rec_mild_order_step = 1000
+
+# The most records an ordered walk visits (te_pa_rec_wk_fill_weak; check_range_bounds = no, so a shorter list is
+# walked whole). Above every cap a firm can reach (step 3: 300 times a share of world GDP, so a firm with a third of
+# the world's GDP as profit).
+te_pa_rec_walk_max = 100
+
+# Company scope. A kind's upkeep a quarter for the reserve (te_pa_st_reserve_value): every record's (te_pa_rec_<h>_upk,
+# the sum te_pa_rec_tally writes after each walk while the firm holds several), else the loaded record's.
+te_pa_rec_upk_found_value = {
+	value = te_pa_v_found_upk
+	if = {
+		limit = { has_variable = te_pa_rec_found_upk }
+		value = var:te_pa_rec_found_upk
+	}
+}
+te_pa_rec_upk_town_value = {
+	value = te_pa_v_town_upk
+	if = {
+		limit = { has_variable = te_pa_rec_town_upk }
+		value = var:te_pa_rec_town_upk
+	}
+}
+te_pa_rec_upk_lab_value = {
+	value = te_pa_v_lab_upk
+	if = {
+		limit = { has_variable = te_pa_rec_lab_upk }
+		value = var:te_pa_rec_lab_upk
+	}
+}
+
+# Company scope. The quarters its longest-standing harsh town has stood harsh (Labor Peace's rise, te_pa_p_labor_harsh):
+# with several towns the tally (te_pa_rec_town_harsh_q), else the loaded town's.
+te_pa_rec_harsh_q_value = {
+	value = te_pa_v_town_harsh_q
+	if = {
+		limit = { has_variable = te_pa_rec_town_harsh_q }
+		min = var:te_pa_rec_town_harsh_q
+	}
+}
+
+# Company scope, relief's scaling of each record (te_pa_holdings_scale): the share it keeps, staged on the firm for the
+# walk; 1 where unset (a tooltip's walk writes no variable).
+te_pa_rec_keep_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_rec_keep_by }
+		value = var:te_pa_rec_keep_by
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Step 3 of the holding requests: how many of a kind, and the span
+# ---------------------------------------------------------------------------
+
+# Company scope. The most company towns, foundations and laboratories of its own a firm founds, by its size as the
+# concession cap reads it (te_pa_cn_max_firm, te_pa_abroad_values.txt): the factor times its profit's share of the
+# world's GDP, rounded up, at least 1. The owner, 2026-12-04: laboratories at 100, towns and foundations at 300 (SAP
+# in the owner's 2020 save, a share of about 6%: 7 laboratories and 19 of each of the others, against 31 concessions;
+# every firm of 1836 but the largest 1 of each). Only founding reads it (te_pa_rec_under_cap): a firm over a cap that
+# fell keeps every one it holds and founds no more until it is under the cap again.
+te_pa_rec_max_lab_factor = 100
+te_pa_rec_max_town_factor = 300
+te_pa_rec_max_found_factor = 300
+te_pa_rec_max_min = 1
+te_pa_rec_max_lab = {
+	value = te_pa_v_size
+	multiply = te_pa_rec_max_lab_factor
+	divide = gm_world_gdp_1836
+	ceiling = yes
+	min = te_pa_rec_max_min
+}
+te_pa_rec_max_town = {
+	value = te_pa_v_size
+	multiply = te_pa_rec_max_town_factor
+	divide = gm_world_gdp_1836
+	ceiling = yes
+	min = te_pa_rec_max_min
+}
+te_pa_rec_max_found = {
+	value = te_pa_v_size
+	multiply = te_pa_rec_max_found_factor
+	divide = gm_world_gdp_1836
+	ceiling = yes
+	min = te_pa_rec_max_min
+}
+
+# The share of the world's GDP a year that each holding of a kind's cap stands for (the caps' hovers,
+# te_pa_aw_rec_cap_<h>_tt): 1% for a laboratory, a third of that for a town or a foundation.
+te_pa_rec_max_lab_step = {
+	value = 1
+	divide = te_pa_rec_max_lab_factor
+}
+te_pa_rec_max_town_step = {
+	value = 1
+	divide = te_pa_rec_max_town_factor
+}
+te_pa_rec_max_found_step = {
+	value = 1
+	divide = te_pa_rec_max_found_factor
+}
+
+# Company scope. The span (spec § 4.3; the owner, 2026-12-04, decision 10: "perhaps, I may want to see in practice how
+# that looks"): each of n holdings of a kind costs 1 + te_pa_rec_span × (n - 1) times as much, in its points' price and
+# its upkeep, so the fourth makes each of the four cost 2.5 times as much. n is the kind's count (te_pa_<h>_n, every
+# sync); 1 with one or none, so a firm with one of a kind pays as before. Read by te_pa_<h>_price_value and
+# te_pa_<h>_upkeep_value, the loaded record's, which buying and the quarter's upkeep read for each record in turn.
+te_pa_rec_span = 0.5
+te_pa_rec_span_found_value = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_pa_found_n
+			var:te_pa_found_n > 1
+		}
+		add = {
+			value = var:te_pa_found_n
+			subtract = 1
+			multiply = te_pa_rec_span
+		}
+	}
+}
+te_pa_rec_span_town_value = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_pa_town_n
+			var:te_pa_town_n > 1
+		}
+		add = {
+			value = var:te_pa_town_n
+			subtract = 1
+			multiply = te_pa_rec_span
+		}
+	}
+}
+te_pa_rec_span_lab_value = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_pa_lab_n
+			var:te_pa_lab_n > 1
+		}
+		add = {
+			value = var:te_pa_lab_n
+			subtract = 1
+			multiply = te_pa_rec_span
+		}
+	}
+}
+
+# te_pa_rec_pick_next's kind, for te_pa_rec_pick_ok.
+te_pa_rec_pick_h_town = 1
+te_pa_rec_pick_h_lab = 2

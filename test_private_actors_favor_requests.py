@@ -1,4 +1,4 @@
-"""Private Actors, pa4's two more Favor requests and the company town's employment term
+﻿"""Private Actors, pa4's two more Favor requests and the company town's employment term
 (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md).
 
 What is pinned here:
@@ -362,6 +362,12 @@ class KeepThePeaceTest(unittest.TestCase):
         self.assertEqual(gate["limit"], {"te_pa_fv_peace_free": ("=", "yes")})
         inner = flat(block(WF_FX, "te_pa_town_from_strikebreak"))
         inner = inner[inner.index("limit = { te_pa_fv_peace_free = yes }"):]
+        # step 3 of the holding requests: a town it holds is hardened and grown by te_pa_town_grow_strikebreak, called
+        # only inside the gate
+        self.assertEqual((Path(__file__).resolve().parent / WF_FX).read_text(encoding="utf-8-sig")
+                         .count("te_pa_town_grow_strikebreak = yes"), 2)
+        self.assertIn("te_pa_town_grow_strikebreak = yes", inner)
+        inner += " " + flat(block(WF_FX, "te_pa_town_grow_strikebreak"))
         for verb in ("te_pa_town_make_harsh = yes te_pa_ledger_firm = { VERB = 66 }",
                      "te_pa_town_make_harsh = yes te_pa_town_found = { VERB = 65 }",
                      "te_pa_drop = { VAR = te_pa_town_welfare_n }",

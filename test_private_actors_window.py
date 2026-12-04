@@ -1698,7 +1698,9 @@ class WindowWidthTest(unittest.TestCase):
             strength = re.search(r'blockoverride "card_strength_text" \{\s*tooltip = "\w+"\s*text = "(\w+)"', body)
             self.fits(strength.group(1), 130, number="100")
             ceiling = re.search(r'blockoverride "card_ceiling_text" \{[^{}]*text = "(\w+)"', body)
-            self.fits(ceiling.group(1), 122, number="100")
+            # a home holding's "N of M held" (step 3) at two figures: a cap of 100 would need a third of the world's
+            # GDP in one firm's profit for towns and foundations, all of it for laboratories (te_pa_rec_max_<h>)
+            self.fits(ceiling.group(1), 122, number="99" if h in ("town", "lab", "found") else "100")
         for key in ("te_pa_aw_status_action", "te_pa_aw_status_trouble", "te_pa_aw_status_above",
                     "te_pa_aw_status_unpaid"):
             self.fits(key, 150)

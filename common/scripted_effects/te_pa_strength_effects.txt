@@ -152,9 +152,9 @@ te_pa_strength_buy_quarter = {
 		te_pa_strength_trend = { H = cartel }
 		te_pa_strength_trend = { H = reg }
 		te_pa_strength_trend = { H = press }
-		te_pa_strength_trend = { H = found }
-		te_pa_strength_trend = { H = town }
-		te_pa_strength_trend = { H = lab }
+		te_pa_rec_trend = { H = found }
+		te_pa_rec_trend = { H = town }
+		te_pa_rec_trend = { H = lab }
 	}
 	te_pa_debug_strength = yes
 }
@@ -190,7 +190,8 @@ te_pa_strength_trend = {
 # Company scope. Each holding paid in Funds buys up to N points (te_pa_strength_buy), the holding that serves the
 # firm's goal first (§ 6.3): the cartel for A Protected Market and Dominance, the press for A Friendly Law, the company
 # town for Labor Peace, the laboratory for A Technical Lead; then the others in a fixed order (the cartel, the
-# foundation, the press, the laboratory, the town). Its concessions buy on their slots, after these
+# foundation, the press, the laboratory, the town). A town, a foundation and a laboratory buy on each record of the
+# kind, weakest first (te_pa_rec_buy; step 3 of the holding requests). Its concessions buy on their slots, after these
 # (te_pa_cn_strength_step).
 te_pa_strength_buy_order = {
 	# Organizations A1a (§ 21.1): a movement actor buys an organization's holdings in its stage's order (te_pa_org_buy).
@@ -202,32 +203,32 @@ te_pa_strength_buy_order = {
 		limit = { var:te_pa_goal ?= 4 }
 		te_pa_strength_buy = { H = press N = $N$ }
 		te_pa_strength_buy = { H = cartel N = $N$ }
-		te_pa_strength_buy = { H = found N = $N$ }
-		te_pa_strength_buy = { H = lab N = $N$ }
-		te_pa_strength_buy = { H = town N = $N$ }
+		te_pa_rec_buy = { H = found N = $N$ }
+		te_pa_rec_buy = { H = lab N = $N$ }
+		te_pa_rec_buy = { H = town N = $N$ }
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 6 }
-		te_pa_strength_buy = { H = town N = $N$ }
+		te_pa_rec_buy = { H = town N = $N$ }
 		te_pa_strength_buy = { H = cartel N = $N$ }
-		te_pa_strength_buy = { H = found N = $N$ }
+		te_pa_rec_buy = { H = found N = $N$ }
 		te_pa_strength_buy = { H = press N = $N$ }
-		te_pa_strength_buy = { H = lab N = $N$ }
+		te_pa_rec_buy = { H = lab N = $N$ }
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 7 }
-		te_pa_strength_buy = { H = lab N = $N$ }
+		te_pa_rec_buy = { H = lab N = $N$ }
 		te_pa_strength_buy = { H = cartel N = $N$ }
-		te_pa_strength_buy = { H = found N = $N$ }
+		te_pa_rec_buy = { H = found N = $N$ }
 		te_pa_strength_buy = { H = press N = $N$ }
-		te_pa_strength_buy = { H = town N = $N$ }
+		te_pa_rec_buy = { H = town N = $N$ }
 	}
 	else = {
 		te_pa_strength_buy = { H = cartel N = $N$ }
-		te_pa_strength_buy = { H = found N = $N$ }
+		te_pa_rec_buy = { H = found N = $N$ }
 		te_pa_strength_buy = { H = press N = $N$ }
-		te_pa_strength_buy = { H = lab N = $N$ }
-		te_pa_strength_buy = { H = town N = $N$ }
+		te_pa_rec_buy = { H = lab N = $N$ }
+		te_pa_rec_buy = { H = town N = $N$ }
 	}
 }
 
