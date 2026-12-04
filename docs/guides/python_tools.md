@@ -260,9 +260,12 @@ the exact comment that suppresses an intended one.
 Two more checks in the `content` group hold new in-game text to `loc_style_guide.md`, both as ratchets against a
 committed baseline, so the mod's older text passes and only new text is judged. `scripts/analysis/check_loc_style.py`
 (`--check`, `--update`, `--rule`, `--key`) flags stock metaphors, verdict words, the player-guide lint's inflated
-words and phrases, ` - ` as a dash and a text ending in an ellipsis or `\n`; its baseline is
+words and phrases, ` - ` as a dash and a text ending in an ellipsis or `\n`, and in rules text the habits of
+`tooltip_style_guide.md` a pattern can see (`but-except`, `relative-figure`, `fronted-fragment`); its baseline is
 `scripts/analysis/loc_style_baseline.txt` (`rule<TAB>key`), and a baseline line whose finding is gone also fails, so
-the file only shrinks. It also runs the vendored Vale packages of AI-writing tells
+the file only shrinks. Its own report-only rules (`REPORT_RULES`: `long-sentence`, `semicolon`, `conjunction-pileup`,
+`pronoun-pileup`, each with its threshold as a named constant) never fail and join the Vale `report` rules below;
+`--report` lists every report-only hit in the mod, the queue for a rewrite pass. It also runs the vendored Vale packages of AI-writing tells
 (`scripts/analysis/vale_styles/`, loaded by `vale_rules.py`): `scripts/analysis/loc_style_rules.json` puts each rule
 at `gate` (reported as `vale:<package>.<rule>`, on the same baseline and `# REVIEWED` comment; a comment
 that names rules, `(loc_style: <rule>, …)`, excuses only those), `report` (never
