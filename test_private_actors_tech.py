@@ -262,13 +262,13 @@ class LaboratoryModifiersTest(unittest.TestCase):
         self.assertEqual(callers, {"te_pa_lab_quarter"})
         _removed, seen = self.reached("te_pa_quarter")
         # Step 2 of the holding requests: the quarter reaches it through the records' walk, which runs it once a record
-        # (te_pa_hh_quarter = { H = lab } calls te_pa_hh_q_lab, which calls it)
-        self.assertIn("te_pa_hh_quarter", seen)
+        # (te_pa_rec_quarter = { H = lab } calls te_pa_rec_q_lab, which calls it)
+        self.assertIn("te_pa_rec_quarter", seen)
         tech = (ROOT / TECH_EFFECTS).read_text(encoding="utf-8-sig")
-        self.assertIn("te_pa_hh_quarter = { H = lab }", block(tech, "te_pa_tech_firm_quarter"))
-        hh = (ROOT / "common/scripted_effects/te_pa_hh_effects.txt").read_text(encoding="utf-8-sig")
-        self.assertEqual(block(hh, "te_pa_hh_quarter").count("te_pa_hh_q_$H$ = yes"), 2)
-        self.assertIn("te_pa_lab_quarter = yes", block(hh, "te_pa_hh_q_lab"))
+        self.assertIn("te_pa_rec_quarter = { H = lab }", block(tech, "te_pa_tech_firm_quarter"))
+        hh = (ROOT / "common/scripted_effects/te_pa_rec_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertEqual(block(hh, "te_pa_rec_quarter").count("te_pa_rec_q_$H$ = yes"), 2)
+        self.assertIn("te_pa_lab_quarter = yes", block(hh, "te_pa_rec_q_lab"))
         added = {dict(items(v))["name"] for k, v in walk(self.effects["te_pa_gen_lab_apply"][1]) if k == "add_modifier"}
         self.assertEqual(added, {f"te_pa_lab_{s.company}" for s in plan().sectors})
 

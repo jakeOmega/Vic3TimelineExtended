@@ -1378,10 +1378,10 @@ te_pa_row_sync = {
 		# Issue #2160: the pressure on its holdings as the state knows it (te_pa_rivals_effects.txt).
 		te_pa_rv_row_prep = yes
 		# Step 2 of the holding requests: each home holding's record into step with the firm, and its count
-		# (te_pa_hh_effects.txt). The record is the Holdings card's row for it.
-		te_pa_hh_sync = { H = found }
-		te_pa_hh_sync = { H = town }
-		te_pa_hh_sync = { H = lab }
+		# (te_pa_rec_effects.txt). The record is the Holdings card's row for it.
+		te_pa_rec_sync = { H = found }
+		te_pa_rec_sync = { H = town }
+		te_pa_rec_sync = { H = lab }
 		var:te_pa_row ?= {
 			set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
 			# Task 8: the relief line and retrenchment, for the detail's lines and the End the Relief Line button.
@@ -2107,8 +2107,8 @@ te_pa_rows_check = {
 		}
 	}
 	# Step 2 of the holding requests: once a country, every firm's records made from a save's variables
-	# (te_pa_hh_effects.txt).
-	te_pa_hh_migrate = yes
+	# (te_pa_rec_effects.txt).
+	te_pa_rec_migrate = yes
 }
 
 # Country scope. A row whose firm no longer resolves, or holds no record, goes: a company removed without
@@ -2147,8 +2147,8 @@ te_pa_rows_sweep = {
 		}
 	}
 	# Step 2 of the holding requests: a record of a firm gone or now another country's leaves this country's list of
-	# records (te_pa_hh_effects.txt).
-	te_pa_hh_rows_sweep = yes
+	# records (te_pa_rec_effects.txt).
+	te_pa_rec_rows_sweep = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -2325,8 +2325,8 @@ te_pa_teardown = {
 		clear_variable_list = te_pa_rows
 	}
 	# Step 2 of the holding requests: the Holdings cards' list of records goes with the rows; the records stay
-	# (te_pa_hh_effects.txt).
-	te_pa_hh_teardown = yes
+	# (te_pa_rec_effects.txt).
+	te_pa_rec_teardown = yes
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		if = {
@@ -2541,8 +2541,8 @@ te_pa_clear_firm = {
 	te_pa_tech_clear = yes
 	# Task 6: its company town (which goes with it) and its labor marks (te_pa_workforce_effects.txt).
 	te_pa_workforce_clear = yes
-	# Step 2 of the holding requests: every record of its town, foundation and laboratory ends (te_pa_hh_effects.txt).
-	te_pa_hh_clear = yes
+	# Step 2 of the holding requests: every record of its town, foundation and laboratory ends (te_pa_rec_effects.txt).
+	te_pa_rec_clear = yes
 	# Task 9: its concessions abroad, which end with it (te_pa_abroad_effects.txt).
 	te_pa_abroad_clear = yes
 	# Task 10: its defiance, a protector countdown or a redress of its (te_pa_protect_effects.txt).

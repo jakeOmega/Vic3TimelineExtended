@@ -464,7 +464,7 @@ WALKS = {
     "te_pa_fw_firms_n": {"every_company": ["firm"]},
     "te_pa_gen_ver_state": {"random_company": ["firm", "firm", "firm"]},
     # step 2 of the holding requests: each firm's records made once a country from a save's variables
-    "te_pa_hh_migrate": {"every_company": ["firm"]},
+    "te_pa_rec_migrate": {"every_company": ["firm"]},
     "te_pa_holds_cartels": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_k_found_claimed": {"any_company": ["firm"]},
     "te_pa_k_post_line": {"random_company": ["firm"]},

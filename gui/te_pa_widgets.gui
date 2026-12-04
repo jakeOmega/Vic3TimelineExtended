@@ -5443,19 +5443,19 @@ types te_pa_widget_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_hh_rows')]"
+					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
 					direction = vertical
 					ignoreinvisible = yes
 
 					item = {
 						flowcontainer = {
 							datacontext = "[Scope.GetScriptContainer]"
-							visible = "[And( ScriptContainer.HasTag('te_pa_hh_town'), ScriptContainer.HasVariable('te_pa_hh_firm') )]"
+							visible = "[And( ScriptContainer.HasTag('te_pa_rec_town'), ScriptContainer.HasVariable('te_pa_rec_firm') )]"
 							direction = vertical
 							ignoreinvisible = yes
 
 							flowcontainer = {
-								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_hh_firm').GetCompany.GetNameNoFormatting )]"
+								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_rec_firm').GetCompany.GetNameNoFormatting )]"
 								direction = vertical
 								ignoreinvisible = yes
 								spacing = 1
@@ -5700,19 +5700,19 @@ types te_pa_widget_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_hh_rows')]"
+					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
 					direction = vertical
 					ignoreinvisible = yes
 
 					item = {
 						flowcontainer = {
 							datacontext = "[Scope.GetScriptContainer]"
-							visible = "[And( ScriptContainer.HasTag('te_pa_hh_lab'), ScriptContainer.HasVariable('te_pa_hh_firm') )]"
+							visible = "[And( ScriptContainer.HasTag('te_pa_rec_lab'), ScriptContainer.HasVariable('te_pa_rec_firm') )]"
 							direction = vertical
 							ignoreinvisible = yes
 
 							flowcontainer = {
-								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_hh_firm').GetCompany.GetNameNoFormatting )]"
+								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_rec_firm').GetCompany.GetNameNoFormatting )]"
 								direction = vertical
 								ignoreinvisible = yes
 								spacing = 1
@@ -5920,19 +5920,19 @@ types te_pa_widget_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_hh_rows')]"
+					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
 					direction = vertical
 					ignoreinvisible = yes
 
 					item = {
 						flowcontainer = {
 							datacontext = "[Scope.GetScriptContainer]"
-							visible = "[And( ScriptContainer.HasTag('te_pa_hh_found'), ScriptContainer.HasVariable('te_pa_hh_firm') )]"
+							visible = "[And( ScriptContainer.HasTag('te_pa_rec_found'), ScriptContainer.HasVariable('te_pa_rec_firm') )]"
 							direction = vertical
 							ignoreinvisible = yes
 
 							flowcontainer = {
-								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_hh_firm').GetCompany.GetNameNoFormatting )]"
+								visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_rec_firm').GetCompany.GetNameNoFormatting )]"
 								direction = vertical
 								ignoreinvisible = yes
 								spacing = 1

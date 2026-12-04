@@ -328,9 +328,9 @@ te_pa_lab_end = {
 # ---------------------------------------------------------------------------
 
 # Company scope, the quarter (te_pa_quarter's walk of the firms): its laboratory, once a record (step 2 of the holding
-# requests, te_pa_hh_effects.txt).
+# requests, te_pa_rec_effects.txt).
 te_pa_tech_firm_quarter = {
-	te_pa_hh_quarter = { H = lab }
+	te_pa_rec_quarter = { H = lab }
 }
 
 # Country scope, te_pa_teardown (the rule switched off). Every firm type's laboratory modifier off the country, which

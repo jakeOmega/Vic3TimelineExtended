@@ -51,8 +51,8 @@ te_pa_yearly_on_action = {
 		set_global_variable = { name = te_pa_world_factor value = te_pa_world_factor_now }
 		set_global_variable = { name = te_pa_world_cached value = te_pa_gen_version }
 		# Step 2 of the holding requests: a town's, foundation's or laboratory's record no firm holds ends
-		# (te_pa_hh_effects.txt).
-		te_pa_hh_sweep = yes
+		# (te_pa_rec_effects.txt).
+		te_pa_rec_sweep = yes
 	}
 }
 

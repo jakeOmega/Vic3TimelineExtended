@@ -4417,7 +4417,7 @@ concession abroad under investment rights.
 
 ### Holding requests step 2: the town, foundation and laboratory as records (items 695 to 700; 2026-12-04)
 
-Build: `pn-pa-holdings` (`te_pa_hh_effects.txt`; `private_actors.md` § Strength, "Holding records"). Nothing a player
+Build: `pn-pa-holdings` (`te_pa_rec_effects.txt`; `private_actors.md` § Strength, "Holding records"). Nothing a player
 sees changes but the three cards' layout; a test runs the script and holds every figure to main's.
 
 695. **The town's card.** Open the window on a firm with a company town. The card's head shows the icon, the name and

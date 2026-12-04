@@ -1,5 +1,5 @@
 """Step 2 of the holding requests (docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 8): a firm's
-town, foundation and laboratory as records (common/scripted_effects/te_pa_hh_effects.txt), with the count still 1.
+town, foundation and laboratory as records (common/scripted_effects/te_pa_rec_effects.txt), with the count still 1.
 
 The script is run, not read: a small interpreter executes the mod's own scripted effects, triggers and script values in
 file order on a model firm, its country and four states. Engine effects it does not model (modifiers, the ledger, the
@@ -11,9 +11,9 @@ firm, its country, its states and the world, and every logged engine call, must 
 same outside changes made to both between quarters (an exposure's taint, Stage A's move of the town, the laboratory's
 state lost, the town turned mild). The records' own bookkeeping (BOOKKEEPING) is left out of the comparison and held
 to its rules instead: one live record a kind held, on the firm's list, its country's rows and the global index, its
-fields the firm's, and its card's copy (te_pa_hh_show) what te_pa_row_sync's own lines write on the firm's row. A GUI
+fields the firm's, and its card's copy (te_pa_rec_show) what te_pa_row_sync's own lines write on the firm's row. A GUI
 check (RecordRowsReadTest) holds every figure the three cards' record rows read, through their loc, script values and
-scripted GUI, to a write of te_pa_hh_show.
+scripted GUI, to a write of te_pa_rec_show.
 
 TE_HH_ROOT points the test at another copy of the tree: the mutation checks in the PR's scratch run it on mutated
 copies (a field not saved back, the migration dropping the harsh flag, the clear leaving a record, a figure of the
@@ -34,31 +34,33 @@ sys.path.insert(0, str(HERE))
 from test_batch_investment import parse_block, substitute, tokenize  # noqa: E402
 
 ROOT = Path(os.environ.get("TE_HH_ROOT", HERE))
-HH = "common/scripted_effects/te_pa_hh_effects.txt"
+HH = "common/scripted_effects/te_pa_rec_effects.txt"
 KINDS = ("found", "lab", "town")          # the quarter's order: te_pa_trust_quarter, te_pa_tech_, te_pa_workforce_
 CALLERS = {"found": ("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_trust_quarter"),
            "lab": ("common/scripted_effects/te_pa_tech_effects.txt", "te_pa_tech_firm_quarter"),
            "town": ("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_workforce_firm_quarter")}
-# The frozen fixture: what each caller held on main before step 2, in place of its te_pa_hh_quarter line.
+# The frozen fixture: what each caller held on main before step 2, in place of its te_pa_rec_quarter line.
 OLD_CALLS = {"found": "te_pa_found_quarter = yes", "lab": "te_pa_lab_quarter = yes", "town": "te_pa_town_quarter = yes"}
-NEW_CALLS = {h: f"te_pa_hh_quarter = {{ H = {h} }}" for h in KINDS}
+NEW_CALLS = {h: f"te_pa_rec_quarter = {{ H = {h} }}" for h in KINDS}
 # Run as logged calls, not executed: the generated effects, the ledger and the debug lines.
 OPAQUE = ("te_pa_gen_", "te_pa_ledger_", "te_pa_debug_")
-BOOKKEEPING = re.compile(r"^te_pa_hh_|^te_pa_(found|town|lab)_(rec|n)$")
-FIELDS = {"found": {"te_pa_found": "te_pa_hh_s", "te_pa_found_state": "te_pa_hh_state"},
-          "town": {"te_pa_town": "te_pa_hh_s", "te_pa_town_state": "te_pa_hh_state",
-                   "te_pa_town_harsh": "te_pa_hh_harsh", "te_pa_town_harsh_q": "te_pa_hh_harsh_q",
-                   "te_pa_town_welfare_n": "te_pa_hh_welfare_n", "te_pa_town_emp": "te_pa_hh_emp"},
-          "lab": {"te_pa_lab": "te_pa_hh_s", "te_pa_lab_state": "te_pa_hh_state", "te_pa_lab_mark": "te_pa_hh_mark"}}
+# The records' own names, left out of the comparison with main (te_pa_rec_ is theirs alone, so Hold by type's counts,
+# te_pa_hh_<building type>, are compared with the rest).
+BOOKKEEPING = re.compile(r"^te_pa_rec_|^te_pa_(found|town|lab)_(rec|n)$")
+FIELDS = {"found": {"te_pa_found": "te_pa_rec_s", "te_pa_found_state": "te_pa_rec_state"},
+          "town": {"te_pa_town": "te_pa_rec_s", "te_pa_town_state": "te_pa_rec_state",
+                   "te_pa_town_harsh": "te_pa_rec_harsh", "te_pa_town_harsh_q": "te_pa_rec_harsh_q",
+                   "te_pa_town_welfare_n": "te_pa_rec_welfare_n", "te_pa_town_emp": "te_pa_rec_emp"},
+          "lab": {"te_pa_lab": "te_pa_rec_s", "te_pa_lab_state": "te_pa_rec_state", "te_pa_lab_mark": "te_pa_rec_mark"}}
 for _h in KINDS:
-    FIELDS[_h].update({f"te_pa_{_h}_{f}": f"te_pa_hh_{f}" for f in ("ceil", "price", "upk", "st", "q0", "dy")})
+    FIELDS[_h].update({f"te_pa_{_h}_{f}": f"te_pa_rec_{f}" for f in ("ceil", "price", "upk", "st", "q0", "dy")})
 TERMS = {"found": ("base", "posture", "patern", "literacy", "held"),
          "town": ("base", "posture", "employ", "law", "held", "rivals"),
          "lab": ("base", "posture", "mos", "strict", "noedge", "held", "rivals")}
 for _h, _ts in TERMS.items():
-    FIELDS[_h].update({f"te_pa_ct_{_h}_{t}": f"te_pa_hh_ct_{t}" for t in _ts})
-# The card's copy on a record (te_pa_hh_show), under the firm row's names: each must equal what te_pa_row_sync writes on
-# the firm's row, read by running the row sync's own lines for these names (firm_row_copy).
+    FIELDS[_h].update({f"te_pa_ct_{_h}_{t}": f"te_pa_rec_ct_{t}" for t in _ts})
+# The card's copy on a record (te_pa_rec_show), under the firm row's names: each must equal what te_pa_row_sync writes
+# on the firm's row, read by running the row sync's own lines for these names (firm_row_copy).
 CARD = {h: [f"te_pa_r_{h}"] + [f"te_pa_r_{h}_{f}" for f in ("state", "ceil", "price", "upk", "st", "dy")]
         + [f"te_pa_r_ct_{h}_{t}" for t in TERMS[h]] + ["te_pa_r_firm"] for h in KINDS}
 CARD["town"].append("te_pa_r_town_harsh")
@@ -573,28 +575,28 @@ def quarter(world, run, *, records, after_walk=None):
     run.run("te_pa_strength_buy_quarter = yes", world.firm)
     if records:
         for h in ("found", "town", "lab"):          # te_pa_row_sync's three syncs at the quarter's end
-            run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
 
 
 def live(world, kind=None):
-    return [c for c in world.containers if c.alive and (kind is None or f"te_pa_hh_{kind}" in c.tags)]
+    return [c for c in world.containers if c.alive and (kind is None or f"te_pa_rec_{kind}" in c.tags)]
 
 
 def hand_record(world, h, state, strength, unset=()):
     """A record of kind h built by hand, as step 3 will hold beside the loaded one: in state, of strength, every other
     field of its own (the firm's figures plus 1, so none matches the firm's), the fields named in unset left unset; on
     the firm's list, its country's rows and the global index, after the firm's own records."""
-    rec = Obj("container", f"hand{Obj._n + 1}", tags=("te_pa_hh", f"te_pa_hh_{h}"))
+    rec = Obj("container", f"hand{Obj._n + 1}", tags=("te_pa_rec", f"te_pa_rec_{h}"))
     rec.parent = state
-    rec.vars["te_pa_hh_firm"] = world.firm
+    rec.vars["te_pa_rec_firm"] = world.firm
     for f_name, r_name in FIELDS[h].items():
         mine = world.firm.vars.get(f_name)
         rec.vars[r_name] = mine + 1 if isinstance(mine, float) else (mine if mine is not None else 1.0)
-    rec.vars.update({"te_pa_hh_s": strength, "te_pa_hh_state": state})
+    rec.vars.update({"te_pa_rec_s": strength, "te_pa_rec_state": state})
     for r_name in unset:
         rec.vars.pop(r_name)
     world.containers.append(rec)
-    for o, name in ((world.firm, "te_pa_hh_list"), (world.home, "te_pa_hh_rows"), (world.glob, "te_pa_hh_all")):
+    for o, name in ((world.firm, "te_pa_rec_list"), (world.home, "te_pa_rec_rows"), (world.glob, "te_pa_rec_all")):
         o.lists.setdefault(name, []).append(rec)
     return rec
 
@@ -604,7 +606,7 @@ class RecordsTest(unittest.TestCase):
 
     def check_records(self, world):
         firm = world.firm
-        listed = firm.lists.get("te_pa_hh_list", [])
+        listed = firm.lists.get("te_pa_rec_list", [])
         for o in (firm, world.home, world.glob):
             for name, lst in o.lists.items():
                 self.assertTrue(all(isinstance(x, Obj) and x.alive for x in lst), f"a dead entry on {o.name}.{name}")
@@ -620,16 +622,16 @@ class RecordsTest(unittest.TestCase):
                 rec = recs[0]
                 self.assertIs(firm.vars[f"te_pa_{h}_rec"], rec)
                 self.assertIs(rec.parent, firm.vars[f"te_pa_{h}_state"])
-                self.assertIs(rec.vars["te_pa_hh_firm"], firm)
+                self.assertIs(rec.vars["te_pa_rec_firm"], firm)
                 self.assertIn(rec, listed)
-                self.assertIn(rec, world.home.lists.get("te_pa_hh_rows", []))
-                self.assertIn(rec, world.glob.lists.get("te_pa_hh_all", []))
+                self.assertIn(rec, world.home.lists.get("te_pa_rec_rows", []))
+                self.assertIn(rec, world.glob.lists.get("te_pa_rec_all", []))
                 for f_name, r_name in FIELDS[h].items():
                     self.assertEqual(Run.show(rec.vars.get(r_name)), Run.show(firm.vars.get(f_name)), r_name)
                 self.assertEqual(rec.vars["te_pa_r_" + h], firm.vars[f"te_pa_{h}"])
-                # the card's copy (te_pa_hh_show) is what the row sync writes on the firm's row, name by name, set or
-                # unset alike: the record row's strength, state, ceiling and its terms, price, upkeep, status, trend, the
-                # firm (Break the Town), a town's harshness and a laboratory's throughput
+                # the card's copy (te_pa_rec_show) is what the row sync writes on the firm's row, name by name, set or
+                # unset alike: the record row's strength, state, ceiling and its terms, price, upkeep, status, trend,
+                # the firm (Break the Town), a town's harshness and a laboratory's throughput
                 row = firm_row_copy(world)
                 for name in CARD[h]:
                     self.assertEqual(Run.show(rec.vars.get(name)), Run.show(row.vars.get(name)), name)
@@ -649,7 +651,7 @@ class RecordsTest(unittest.TestCase):
                 self.check_records(new)
         # the scenario reached what it means to test: the move made a second town record and ended the first, the
         # laboratory ended abroad, and something stayed held to the end
-        self.assertGreaterEqual(len([c for c in new.containers if "te_pa_hh_town" in c.tags]), 2)
+        self.assertGreaterEqual(len([c for c in new.containers if "te_pa_rec_town" in c.tags]), 2)
         self.assertEqual(live(new, "lab"), [])
         self.assertTrue(live(new), "no record outlived the quarters: the scenario tests nothing at the end")
 
@@ -661,12 +663,12 @@ class RecordsTest(unittest.TestCase):
         run = runner(world)
         for q in range(1, self.QUARTERS + 1):
             outside_change(world, q)
-            before = {h: run.calls[f"te_pa_hh_q_{h}"] for h in KINDS}
+            before = {h: run.calls[f"te_pa_rec_q_{h}"] for h in KINDS}
             quarter(world, run, records=True)
             for h in KINDS:
                 with self.subTest(quarter=q, kind=h):
-                    self.assertEqual(run.calls[f"te_pa_hh_q_{h}"] - before[h], 1)
-                    on_list = [x for x in world.firm.lists.get("te_pa_hh_list", []) if f"te_pa_hh_{h}" in x.tags]
+                    self.assertEqual(run.calls[f"te_pa_rec_q_{h}"] - before[h], 1)
+                    on_list = [x for x in world.firm.lists.get("te_pa_rec_list", []) if f"te_pa_rec_{h}" in x.tags]
                     rec = world.firm.vars.get(f"te_pa_{h}_rec")
                     self.assertEqual(on_list, [rec] if rec is not None else [])
 
@@ -676,7 +678,7 @@ class RecordsTest(unittest.TestCase):
                 body = block_text(path, name)
                 self.assertIn(NEW_CALLS[h], body)
                 self.assertNotIn(OLD_CALLS[h], body)
-                self.assertIn(OLD_CALLS[h], block_text(HH, f"te_pa_hh_q_{h}"))
+                self.assertIn(OLD_CALLS[h], block_text(HH, f"te_pa_rec_q_{h}"))
         self.assertIn("te_pa_strength_step = { H = found }", block_text(
             "common/scripted_effects/te_pa_trust_effects.txt", "te_pa_found_quarter"))
 
@@ -686,14 +688,14 @@ class RecordsTest(unittest.TestCase):
         figures = {k: Run.show(v) for k, v in world.firm.vars.items()}
         run = runner(world)
         for h in ("found", "town", "lab"):
-            run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
         self.assertEqual(world.snapshot(), before, "the migration changed a figure")
         for h in ("found", "town", "lab"):
             (rec,) = live(world, h)
             for f_name, r_name in FIELDS[h].items():
                 with self.subTest(field=f_name):
                     self.assertEqual(Run.show(rec.vars.get(r_name)), figures.get(f_name))
-        self.assertEqual(live(world, "town")[0].vars["te_pa_hh_harsh"], 1.0)
+        self.assertEqual(live(world, "town")[0].vars["te_pa_rec_harsh"], 1.0)
         self.check_records(world)
 
         def everything():
@@ -703,7 +705,7 @@ class RecordsTest(unittest.TestCase):
             return world.snapshot(), recs, lists, {k: Run.show(v) for k, v in world.firm.vars.items()}
         once = copy.deepcopy(everything())
         for h in ("found", "town", "lab"):
-            run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
         self.assertEqual(everything(), once, "a second run changed something")
 
     def test_the_card_copy_is_the_firm_rows_name_by_name(self):
@@ -716,25 +718,25 @@ class RecordsTest(unittest.TestCase):
                     self.assertIn(name, row.vars)
         run = runner(world)
         for h in ("found", "town", "lab"):
-            run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
         self.check_records(world)
 
     def test_the_monthly_pulse_migrates_every_firm_once_a_country(self):
         world = World().old_figures()
         run = runner(world)
         before = copy.deepcopy(world.snapshot())
-        run.run("te_pa_hh_migrate = yes", world.home)
+        run.run("te_pa_rec_migrate = yes", world.home)
         self.assertEqual(len(live(world)), 3)
         self.check_records(world)
         self.assertEqual(world.snapshot(), before)
         made = list(world.containers)
-        self.assertEqual(run.calls["te_pa_hh_sync"], 3)
-        # the next month's pulse runs no pass again: te_pa_hh_v marks the country
+        self.assertEqual(run.calls["te_pa_rec_sync"], 3)
+        # the next month's pulse runs no pass again: te_pa_rec_v marks the country
         world.month += 1
-        run.run("te_pa_hh_migrate = yes", world.home)
+        run.run("te_pa_rec_migrate = yes", world.home)
         self.assertEqual(world.containers, made, "a second pulse made records again")
-        self.assertEqual(run.calls["te_pa_hh_sync"], 3, "a second pulse synced every firm again")
-        self.assertIn("te_pa_hh_migrate = yes",
+        self.assertEqual(run.calls["te_pa_rec_sync"], 3, "a second pulse synced every firm again")
+        self.assertIn("te_pa_rec_migrate = yes",
                       block_text("common/scripted_effects/te_pa_core_effects.txt", "te_pa_rows_check"))
 
     def test_the_clear_ends_every_record(self):
@@ -742,13 +744,13 @@ class RecordsTest(unittest.TestCase):
         run = runner(world)
         quarter(world, run, records=True)
         self.assertTrue(live(world))
-        run.run("te_pa_hh_clear = yes", world.firm)
+        run.run("te_pa_rec_clear = yes", world.firm)
         self.assertEqual(live(world), [])
         for o in (world.firm, world.home, world.glob):
-            self.assertFalse(any(o.lists.get(n) for n in ("te_pa_hh_list", "te_pa_hh_rows", "te_pa_hh_all",
-                                                         "te_pa_hh_walk")), o.name)
+            self.assertFalse(any(o.lists.get(n) for n in ("te_pa_rec_list", "te_pa_rec_rows", "te_pa_rec_all",
+                                                         "te_pa_rec_walk")), o.name)
         self.assertFalse([k for k in world.firm.vars if re.match(r"te_pa_(found|town|lab)_(rec|n)$", k)])
-        self.assertIn("te_pa_hh_clear = yes",
+        self.assertIn("te_pa_rec_clear = yes",
                       block_text("common/scripted_effects/te_pa_core_effects.txt", "te_pa_clear_firm"))
 
     def test_the_teardown_keeps_the_records_and_a_lost_list_is_rebuilt(self):
@@ -756,15 +758,15 @@ class RecordsTest(unittest.TestCase):
         run = runner(world)
         quarter(world, run, records=True)
         recs = live(world)
-        run.run("te_pa_hh_teardown = yes", world.home)
+        run.run("te_pa_rec_teardown = yes", world.home)
         self.assertEqual(live(world), recs, "the teardown ended a record")
-        self.assertFalse(world.home.lists.get("te_pa_hh_rows"))
-        self.assertIn("te_pa_hh_teardown = yes",
+        self.assertFalse(world.home.lists.get("te_pa_rec_rows"))
+        self.assertIn("te_pa_rec_teardown = yes",
                       block_text("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         # a revolution's winner inherits no lists: the firm's and the country's come back at the next sync
-        world.firm.lists.pop("te_pa_hh_list", None)
+        world.firm.lists.pop("te_pa_rec_list", None)
         for h in ("found", "town", "lab"):
-            run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
         self.assertEqual(live(world), recs)
         self.check_records(world)
 
@@ -773,7 +775,7 @@ class RecordsTest(unittest.TestCase):
         world = World().old_figures()
         run = runner(world)
         for h in ("found", "town", "lab"):
-            run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
         return world, run
 
     def assert_loaded(self, world, h, rec):
@@ -792,9 +794,9 @@ class RecordsTest(unittest.TestCase):
         gone = ("te_pa_lab_dy", "te_pa_lab_mark", "te_pa_ct_lab_posture")
         self.assertTrue(all(f in firm for f in gone) and "te_pa_lab_q0" not in firm)
         rec = hand_record(world, "lab", world.states["C"], 77.0,
-                          unset=("te_pa_hh_dy", "te_pa_hh_mark", "te_pa_hh_ct_posture"))
-        run.saved["te_pa_hh_cur"] = rec
-        run.run("te_pa_hh_load = { H = lab }", world.firm)
+                          unset=("te_pa_rec_dy", "te_pa_rec_mark", "te_pa_rec_ct_posture"))
+        run.saved["te_pa_rec_cur"] = rec
+        run.run("te_pa_rec_load = { H = lab }", world.firm)
         self.assert_loaded(world, "lab", rec)
         self.assertEqual(firm["te_pa_lab"], 77.0)
         self.assertIs(firm["te_pa_lab_state"], world.states["C"])
@@ -808,8 +810,8 @@ class RecordsTest(unittest.TestCase):
             with self.subTest(order=strengths):
                 world, run = self.migrated()          # the firm's own foundation, 42, first on its list
                 made = [hand_record(world, "found", world.states[s], v) for s, v in zip("BC", strengths)]
-                top = max(made, key=lambda r: r.vars["te_pa_hh_s"])
-                run.run("te_pa_hh_load_top = { H = found }", world.firm)
+                top = max(made, key=lambda r: r.vars["te_pa_rec_s"])
+                run.run("te_pa_rec_load_top = { H = found }", world.firm)
                 self.assert_loaded(world, "found", top)
                 self.assertEqual(world.firm.vars["te_pa_found"], 80.0)
 
@@ -822,20 +824,20 @@ class RecordsTest(unittest.TestCase):
         self.quarter_of(world, run, "lab")
         recs = live(world, "lab")
         self.assertEqual(len(recs), 2, "a laboratory ended in the quarter: the scenario tests nothing")
-        top = max(recs, key=lambda r: r.vars["te_pa_hh_s"])
+        top = max(recs, key=lambda r: r.vars["te_pa_rec_s"])
         self.assertIsNot(top, weak, "the last record walked is the strongest: the scenario tests nothing")
-        self.assertEqual(world.firm.lists["te_pa_hh_list"][-1], weak)
+        self.assertEqual(world.firm.lists["te_pa_rec_list"][-1], weak)
         self.assert_loaded(world, "lab", top)
         self.assertEqual(world.firm.vars["te_pa_lab_n"], 2.0)
         # each took its own step, from its own strength (the step's te_pa_<h>_q0, saved on the record)
-        self.assertEqual((own.vars["te_pa_hh_q0"], weak.vars["te_pa_hh_q0"]), (58.0, 15.0))
+        self.assertEqual((own.vars["te_pa_rec_q0"], weak.vars["te_pa_rec_q0"]), (58.0, 15.0))
 
     @staticmethod
     def quarter_of(world, run, h):
         world.month += 3
         run.run("te_pa_strength_quarter_start = yes", world.firm)
         world.firm.vars["te_pa_st_budget"] = 90000.0
-        run.run(f"te_pa_hh_quarter = {{ H = {h} }}", world.firm)
+        run.run(f"te_pa_rec_quarter = {{ H = {h} }}", world.firm)
 
     def test_the_quarter_saves_the_loaded_record_before_the_walk_loads_another(self):
         # The loaded laboratory is the second in founding order, and an outside change (an exposure's taint) halved
@@ -845,12 +847,12 @@ class RecordsTest(unittest.TestCase):
         world, run = self.migrated()
         own = world.firm.vars["te_pa_lab_rec"]
         second = hand_record(world, "lab", world.states["B"], 30.0)
-        run.saved["te_pa_hh_cur"] = second
-        run.run("te_pa_hh_load = { H = lab }", world.firm)
+        run.saved["te_pa_rec_cur"] = second
+        run.run("te_pa_rec_load = { H = lab }", world.firm)
         world.firm.vars["te_pa_lab"] = 15.0
         self.quarter_of(world, run, "lab")
         self.assertEqual(live(world, "lab"), [own, second], "a laboratory ended: the scenario tests nothing")
-        self.assertEqual((own.vars["te_pa_hh_q0"], second.vars["te_pa_hh_q0"]), (58.0, 15.0))
+        self.assertEqual((own.vars["te_pa_rec_q0"], second.vars["te_pa_rec_q0"]), (58.0, 15.0))
 
     def assert_no_dead_entry(self, *objs):
         for o in objs:
@@ -868,12 +870,12 @@ class RecordsTest(unittest.TestCase):
                 # the firm's next sync lets the pointer go, and the dead entry leaves the firm's list and its
                 # country's rows; the town, still the firm's, gets a new record
                 for h in ("found", "town", "lab"):
-                    run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+                    run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
                 self.assert_no_dead_entry(world.firm, world.home)
-                self.assertNotIn(town, world.firm.lists["te_pa_hh_list"])
+                self.assertNotIn(town, world.firm.lists["te_pa_rec_list"])
                 self.assertEqual(len(live(world, "town")), 1)
                 # the global index keeps it until the year's sweep, which drops it and destroys nothing twice
-                run.run("te_pa_hh_sweep = yes", world.glob)
+                run.run("te_pa_rec_sweep = yes", world.glob)
                 self.check_records(world)
                 self.assertEqual(run.errors, [])
 
@@ -886,12 +888,12 @@ class RecordsTest(unittest.TestCase):
                 run.visit_dead = visit_dead
                 World.cull(world.firm.vars["te_pa_lab_rec"])
                 del world.firm.vars["te_pa_init"]
-                run.run("te_pa_hh_rows_sweep = yes", world.home)
-                self.assertFalse(world.home.lists.get("te_pa_hh_rows"))
-                run.run("te_pa_hh_sweep = yes", world.glob)
+                run.run("te_pa_rec_rows_sweep = yes", world.home)
+                self.assertFalse(world.home.lists.get("te_pa_rec_rows"))
+                run.run("te_pa_rec_sweep = yes", world.glob)
                 self.assertEqual(live(world), [], "the year's sweep left a record no firm holds")
                 self.assert_no_dead_entry(world.home, world.glob)
-                self.assertFalse(world.glob.lists.get("te_pa_hh_all"))
+                self.assertFalse(world.glob.lists.get("te_pa_rec_all"))
                 self.assertEqual(run.errors, [])
 
     def test_the_clear_drops_a_removed_records_entry(self):
@@ -900,8 +902,8 @@ class RecordsTest(unittest.TestCase):
                 world, run = self.migrated()
                 run.visit_dead = visit_dead
                 World.cull(world.firm.vars["te_pa_found_rec"])
-                run.run("te_pa_hh_clear = yes", world.firm)
-                self.assertFalse(world.firm.lists.get("te_pa_hh_list"))
+                run.run("te_pa_rec_clear = yes", world.firm)
+                self.assertFalse(world.firm.lists.get("te_pa_rec_list"))
                 self.assertEqual(live(world), [])
                 self.assertEqual(run.errors, [])
 
@@ -911,9 +913,9 @@ class RecordsTest(unittest.TestCase):
         quarter(world, run, records=True)
         (town,) = live(world, "town")
         world.firm.vars.pop("te_pa_town_rec")
-        run.run("te_pa_hh_sweep = yes", world.glob)
+        run.run("te_pa_rec_sweep = yes", world.glob)
         self.assertFalse(town.alive)
-        self.assertNotIn(town, world.firm.lists.get("te_pa_hh_list", []))
+        self.assertNotIn(town, world.firm.lists.get("te_pa_rec_list", []))
         self.assertEqual(len(live(world)), 2)
 
 
@@ -923,8 +925,8 @@ SC_VALUE = re.compile(r"ScriptContainer\.MakeScope\.ScriptValue\(\s*'(\w+)'\s*\)
 SGUI = re.compile(r"GetScriptedGui\(\s*'(\w+)'\s*\)")
 ROW_SCOPE = "AddScope( 'te_pa_row', ScriptContainer.MakeScope )"
 ROW_READ = re.compile(r"scope:te_pa_row(?:\s*\??=\s*\{\s*|\.)var:(\w+)")
-# Read on a record row and not written by te_pa_hh_show, each with its writer.
-NOT_SHOWN = {"te_pa_hh_firm": "te_pa_hh_make writes it; the rows' filter reads it to show the page's firm's records"}
+# Read on a record row and not written by te_pa_rec_show, each with its writer.
+NOT_SHOWN = {"te_pa_rec_firm": "te_pa_rec_make writes it; the rows' filter reads it to show the page's firm's records"}
 
 
 def src(rel):
@@ -948,7 +950,7 @@ def braced(text, start):
 
 class RecordRowsReadTest(unittest.TestCase):
     """Every figure the town's, foundation's and laboratory's record rows read, in the GUI, in the loc of their texts
-    and hovers, in the script values those call and in the scripted GUI they pass the record to, is one te_pa_hh_show
+    and hovers, in the script values those call and in the scripted GUI they pass the record to, is one te_pa_rec_show
     writes on the record. The laboratory row's hover once read te_pa_r_lab_tp, which only the firm's row had, and showed
     +0%."""
 
@@ -974,10 +976,10 @@ class RecordRowsReadTest(unittest.TestCase):
         cls.gui = cls.gui_all = cls.loc = cls.texts = None
 
     def row_text(self, h):
-        """A record row of kind h: the item under the card's te_pa_hh_rows list, with the bodies of the types and
+        """A record row of kind h: the item under the card's te_pa_rec_rows list, with the bodies of the types and
         templates it uses."""
         card = braced(self.gui, self.gui.index(f"type te_pa_card_{h} = "))
-        row = braced(card, card.index("item = {", card.index("GetList('te_pa_hh_rows')")))
+        row = braced(card, card.index("item = {", card.index("GetList('te_pa_rec_rows')")))
         out, seen, todo = [row], set(), [row]
         while todo:
             text = todo.pop()
@@ -1037,12 +1039,12 @@ class RecordRowsReadTest(unittest.TestCase):
         return reads
 
     def shown(self, h):
-        """What te_pa_hh_show writes on a record of kind h, run on a firm with every figure and a row."""
+        """What te_pa_rec_show writes on a record of kind h, run on a firm with every figure and a row."""
         world = World().old_figures()
         run = runner(world)
-        rec = Obj("container", "probe", tags=("te_pa_hh", f"te_pa_hh_{h}"))
-        run.saved["te_pa_hh_firm"] = world.firm
-        run.run(f"te_pa_hh_show = {{ H = {h} }}", rec)
+        rec = Obj("container", "probe", tags=("te_pa_rec", f"te_pa_rec_{h}"))
+        run.saved["te_pa_rec_firm"] = world.firm
+        run.run(f"te_pa_rec_show = {{ H = {h} }}", rec)
         return set(rec.vars)
 
     def test_every_figure_a_record_row_reads_is_on_the_record(self):
@@ -1051,10 +1053,10 @@ class RecordRowsReadTest(unittest.TestCase):
                 reads = self.reads(h)
                 # the walk found the row's figures, its hover's and the ceiling breakdown's (not vacuous)
                 for name in (f"te_pa_r_{h}", f"te_pa_r_{h}_state", f"te_pa_r_{h}_ceil", f"te_pa_r_ct_{h}_base",
-                             f"te_pa_r_{h}_dy", "te_pa_hh_firm"):
+                             f"te_pa_r_{h}_dy", "te_pa_rec_firm"):
                     self.assertIn(name, reads)
                 missing = reads - self.shown(h) - set(NOT_SHOWN)
-                self.assertFalse(missing, f"a record row of kind {h} reads what te_pa_hh_show does not write on the "
+                self.assertFalse(missing, f"a record row of kind {h} reads what te_pa_rec_show does not write on the "
                                           f"record: {sorted(missing)}")
         # Break the Town is given the record as te_pa_row, and its scripted GUI reads the firm from it
         self.assertIn("te_pa_r_firm", self.reads("town"))

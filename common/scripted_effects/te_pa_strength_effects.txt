@@ -343,9 +343,9 @@ te_pa_strength_drop_figures = {
 #   copy   te_pa_row_sync, the row's scope (scope:te_pa_sync_firm the actor): te_pa_r_ct_<h>_<t> from te_pa_ct_<h>_<t>
 #   zero   the same while the holding is secret (te_pa_st_hidden): te_pa_r_ct_<h>_<t> 0, as its ceiling reads
 #   drop   the holding has ended: te_pa_ct_<h>_<t> goes
-#   hh_save, hh_load  a town's, foundation's or laboratory's record (te_pa_hh_effects.txt): te_pa_hh_ct_<t> onto it,
+#   hh_save, hh_load  a town's, foundation's or laboratory's record (te_pa_rec_effects.txt): te_pa_rec_ct_<t> onto it,
 #          and back
-#   hh_copy  the same record's card copy, te_pa_r_ct_<h>_<t>, as copy writes the row's (scope:te_pa_hh_firm the firm)
+#   hh_copy  the same record's card copy, te_pa_r_ct_<h>_<t>, as copy writes the row's (scope:te_pa_rec_firm the firm)
 # A new term is its value (te_pa_ct_<h>_<t>_value, added to te_pa_ct_<h>_raw in the holding's values file), one line
 # here, and its line in the ceiling's hover (the loc key te_pa_ct_<h>_<t>, spliced into te_pa_aw_ceil_<h>_tt or, for an
 # organization's, te_pa_ct_<h>_list); an organization's also its name in ORG_CEILING_TERMS
@@ -365,16 +365,16 @@ te_pa_ct_do_zero = {
 te_pa_ct_do_drop = {
 	te_pa_drop = { VAR = te_pa_ct_$H$_$T$ }
 }
-# Step 2 of the holding requests (te_pa_hh_effects.txt): a home holding's terms onto its record (te_pa_hh_ct_<t>) and
+# Step 2 of the holding requests (te_pa_rec_effects.txt): a home holding's terms onto its record (te_pa_rec_ct_<t>) and
 # back, each kept unset where it is unset; and onto the record's card copy.
 te_pa_ct_do_hh_save = {
-	te_pa_hh_fld_save = { FROM = te_pa_ct_$H$_$T$ TO = te_pa_hh_ct_$T$ }
+	te_pa_rec_fld_save = { FROM = te_pa_ct_$H$_$T$ TO = te_pa_rec_ct_$T$ }
 }
 te_pa_ct_do_hh_load = {
-	te_pa_hh_fld_load = { FROM = te_pa_ct_$H$_$T$ TO = te_pa_hh_ct_$T$ }
+	te_pa_rec_fld_load = { FROM = te_pa_ct_$H$_$T$ TO = te_pa_rec_ct_$T$ }
 }
 te_pa_ct_do_hh_copy = {
-	te_pa_copy_from = { FIRM = te_pa_hh_firm FROM = te_pa_ct_$H$_$T$ TO = te_pa_r_ct_$H$_$T$ }
+	te_pa_copy_from = { FIRM = te_pa_rec_firm FROM = te_pa_ct_$H$_$T$ TO = te_pa_r_ct_$H$_$T$ }
 }
 
 # Container scope, a row, scope:te_pa_sync_firm its actor (te_pa_row_sync, te_pa_org_row_copy). Holding H's terms as
