@@ -784,24 +784,17 @@
   "signs-of-ai-writing.Transitions": {
    "state": "report",
    "kinds": [
-    "concept_desc",
     "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
-    "je_text",
-    "law_desc",
-    "modifier_desc",
-    "notification",
-    "setting_desc",
-    "tech_desc",
-    "tooltip"
+    "tech_desc"
    ],
    "upstream_blob": "0653b4da856b95fe971c7bb5113e6e0682ef974d",
-   "vanilla_per_1000": 5.0,
-   "mod_per_1000": 0.3,
-   "why": "Report. Vanilla opens a sentence on 'However,' in over a hundred texts.",
-   "decided": "2026-12-01"
+   "vanilla_per_1000": 5.3,
+   "mod_per_1000": 0.2,
+   "why": "Report, in narrative and world descriptions only. Rules text (a tooltip, a concept, a journal entry) should carry its transition words: the owner, 2026-12-04, 'include transition words (\"therefore\" or the like)'; docs/guides/tooltip_style_guide.md. Vanilla opens a sentence on 'However,' in over a hundred texts.",
+   "decided": "2026-12-04"
   },
   "signs-of-ai-writing.UTMParameters": {
    "state": "off",

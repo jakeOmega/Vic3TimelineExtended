@@ -5,6 +5,7 @@
     python3 scripts/analysis/check_loc_style.py --check    # fail on a NEW one
     python3 scripts/analysis/check_loc_style.py --update   # rewrite the baseline
     python3 scripts/analysis/check_loc_style.py --key banking_cycle_events.3.d
+    python3 scripts/analysis/check_loc_style.py --report   # the report-only rules' hits, every key
 
 It checks what a word list can check: stock metaphors, verdict words, the
 machine-writing words and phrases the player guide's lint already bans (shared
@@ -13,10 +14,18 @@ an ellipsis or a line break, and a technology description that lists what the
 technology unlocks (the technology panel lists that itself). In rules text (every
 key except an event's title, description and flavor) it also fails "but" meaning
 "except" and a figure given by its relation to another ("as much lower", "half
-again"), which a player reading a tooltip misreads (the play-test notes of
-2026-12-03, U5). The judgment in the guide (is this sentence
-particular, could a game make it false, does it end on a kicker) is not here
-and cannot be.
+again", "cuts 50% more"), which a player reading a tooltip misreads (the
+play-test notes of 2026-12-03, U5), and, in text that explains a rule, a
+sentence that opens on a bare word or list before its subject ("Moderate or
+Militant, it rallies"; the owner's note of 2026-12-04, which
+docs/guides/tooltip_style_guide.md answers). The judgment in the guides (is this
+sentence particular, could a game make it false, does it end on a kicker) is not
+here and cannot be.
+
+Four more rules never fail (REPORT_RULES: a long sentence, a semicolon, a pile of
+conjunctions or of pronouns in one sentence, each rare in vanilla's tooltips):
+`--check` lists their hits on the text a branch changed under "worth a look",
+and `--report` lists them all.
 
 The mod's older text has several hundred findings, and rewriting them is its
 own work (#1539). So `--check` compares with a baseline,
@@ -51,7 +60,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts" / "analysis"))
 
 import vale_rules  # noqa: E402
 from check_player_guide_style import AI_PHRASES, AI_WORDS, _NEG_PARALLEL  # noqa: E402
-from loc_corpus import _SKIP_KEY, Text, chain_of, kind_of, loc_files, prose  # noqa: E402
+from loc_corpus import _SKIP_KEY, Text, chain_of, kind_of, loc_files, prose, sentences, words  # noqa: E402
 from mod_state import split_loc_line  # noqa: E402
 
 LOC_DIR = REPO_ROOT / "localization" / "english"
@@ -100,9 +109,29 @@ RULES = {
     "tech-unlocks": "a technology description lists what it unlocks: the panel shows that; keep the description to the world",
     "but-except": "'but' meaning 'except' in rules text ('every ceiling but a cartel's'): write 'except', which can't "
                   "be read as a contrast",
-    "relative-figure": "a figure given by its relation to another in rules text ('as much lower', 'half again'): "
-                       "give the figure ('20 lower', '50% faster')",
+    "relative-figure": "a figure given by its relation to another in rules text ('as much lower', 'half again', "
+                       "'cuts 50% more', '5% more of it'): give the figure ('20 lower', '50% faster', 'reduced by half')",
+    "fronted-fragment": "a sentence in rules text opens on a bare word or list before its subject ('Moderate or Militant, "
+                        "it rallies'): give the condition a verb and name the subject ('When at Moderate or Militant, "
+                        "the organization rallies')",
 }
+
+# Rules that never fail. Each is a habit vanilla's rules text almost never has, but a sentence may have it for a
+# reason, so it asks for a second read: `--check` (outside CI) and preflight list its hits on the text a branch
+# changed, under "worth a look", and `--report` lists every hit. Rates and rules: docs/guides/tooltip_style_guide.md.
+LONG_SENTENCE_WORDS = 35   # vanilla: no tooltip sentence over 35 words, and 4 of 1,842 concept sentences
+CONJUNCTION_PILEUP = 5     # vanilla: no tooltip sentence with 5 conjunctions, and 8 of 1,842 concept sentences
+PRONOUN_PILEUP = 5         # vanilla: no tooltip sentence with 5 of it/its/they/their/them, and 3 concept sentences
+REPORT_RULES = {
+    "long-sentence": f"a sentence of more than {LONG_SENTENCE_WORDS} words in rules text: split it, one idea a sentence",
+    "semicolon": "a semicolon in rules text (vanilla's tooltips and concepts have almost none): use a full stop",
+    "conjunction-pileup": f"{CONJUNCTION_PILEUP} or more conjunctions in one sentence of rules text: split it",
+    "pronoun-pileup": f"{PRONOUN_PILEUP} or more of it/its/they/their/them in one sentence of rules text: name the "
+                      "subject ('the organization', 'the firm')",
+}
+_CONJUNCTIONS = frozenset({"and", "or", "but", "while", "which", "so", "unless", "until", "whose", "where", "because",
+                           "since", "though", "although", "if", "when", "once"})
+_PRONOUNS = frozenset({"it", "its", "they", "their", "them"})
 
 _PATTERNS = {
     "stock-metaphor": [_alternation(STOCK_METAPHORS)],
@@ -124,6 +153,42 @@ def _rules_text(key: str, file: str) -> bool:
     return kind_of(key, file) not in _NARRATIVE
 
 
+def _explaining_text(key: str, file: str) -> bool:
+    """Rules text that explains (a tooltip, a concept, a modifier's or a law's description...): not an event option,
+    which is the ruler speaking ("Free or not, they must return"), a name or a technology's description."""
+    return kind_of(key, file) not in _NARRATIVE + ("event_option", "name", "tech_desc")
+
+
+_TRANSITION_OPENERS = frozenset({
+    "however", "therefore", "thus", "hence", "meanwhile", "instead", "otherwise", "then", "so", "also", "still", "soon",
+    "now", "once", "later", "yes", "no", "well", "again", "finally", "first", "second", "third", "next", "besides",
+    "nevertheless", "nonetheless", "likewise", "conversely", "here", "there", "today", "moreover", "furthermore",
+    "consequently", "accordingly", "indeed", "overall", "afterward", "afterwards", "eventually", "meantime", "together",
+    "abroad", "elsewhere", "altogether", "anyway", "regardless", "yet", "too",
+})
+# A word of the opener may be formatted, "#b Vetoed#!", which prose() makes "X Vetoed X".
+_OPENER_WORD = r"(?:X [\w'-]+ X|[\w'-]+)"
+_FRONTED = re.compile(
+    r"(?:^|(?<=[.!?:] )|(?<=\\n))\s*((?=X [A-Z]|[A-Z])" + _OPENER_WORD + r"(?:(?:,| or| and|, or|, and) "
+    + _OPENER_WORD + r")*), (?:it|they|he|she|(?:its|their)\b(?![^,.;:]{1,60}, (?:is|are|was|were)\b))\b")
+
+
+class _FrontedFragment:
+    """Searched on prose with its markup tokens' spacing closed up ("#b Armed#!, it" is " X Armed X , it")."""
+
+    @staticmethod
+    def search(text: str):
+        flat = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", text))
+        for match in _FRONTED.finditer(flat):
+            opener = match.group(1)
+            core = [w.lower() for w in re.sub(r"\bX\b", " ", opener).split()]
+            listed = re.search(r",| or | and ", f" {opener} ")
+            if not listed and (not core or core[0] in _TRANSITION_OPENERS or core[0].endswith("ly")):
+                continue  # a spliced name, or one transition word or adverb: "Otherwise, it", "Politically, they"
+            return match
+        return None
+
+
 # Rules that hold for one kind of key only: rule -> (loc file, or None for any, key test (key, file), pattern).
 _SCOPED = {
     "tech-unlocks": ("te_technologies_l_english.yml", lambda key, file: key.endswith("_desc"),
@@ -133,11 +198,39 @@ _SCOPED = {
     "but-except": (None, _rules_text,
                    re.compile(r"\b(?:every|each)\s[^.;:,()]{1,60}?\sbut\s(?:a|an|its|the|one)\s"
                               r"|\bbut (?:a|an) [\w-]+'s\b", re.IGNORECASE)),
-    # "ceilings as much lower", "grow half again as fast", "half as much again".
+    # "ceilings as much lower", "grow half again as fast", "half as much again", "a fifth again", "as many more",
+    # "cuts 50% more" (more than what?), "adds 5% more of it". A markup token (X) may sit around the figure.
     "relative-figure": (None, _rules_text,
-                        re.compile(r"\bas much (?:higher|lower|more|less|larger|smaller|faster|slower)\b"
-                                   r"|\bhalf (?:as much )?again\b", re.IGNORECASE)),
+                        re.compile(r"\bas (?:much|many) (?:higher|lower|more|less|fewer|larger|smaller|faster|slower)\b"
+                                   r"|\b(?:(?:half|a third|a quarter|a fifth|a tenth|\d+(?:\.\d+)?\s?%)\s+"
+                                   r"(?:as (?:much|many)\s+)?|as (?:much|many)\s+)again\b"
+                                   r"|\b(?:cut|reduc|lower|rais|increas|decreas|add)(?:s|es|e|ed|ing)?\s+(?:X\s+)?"
+                                   r"\d+(?:\.\d+)?\s?%\s*(?:X\s+)?(?:more|less|fewer)\b"
+                                   r"|\b\d+(?:\.\d+)?\s?%\s*(?:X\s+)?(?:more|less|fewer) of (?:it|them|this|that)\b",
+                                   re.IGNORECASE)),
+    # "Moderate or Militant, it rallies", "Armed, it attacks", "Broken, its Favor falls": a sentence that opens on a
+    # bare adjective, participle or list of them, then a comma and a pronoun subject. An adverb ("Politically, it"),
+    # a transition word ("Otherwise, it") and an appositive ("Reach, its freedom from the world price, is") pass.
+    "fronted-fragment": (None, _explaining_text, _FrontedFragment()),
 }
+
+
+def report_hits(key: str, value: str, file: str) -> list:
+    """[(rule, matched)] of the report-only rules (REPORT_RULES) for one loc value, in text that explains a rule."""
+    if not _explaining_text(key, file):
+        return []
+    text = prose(value)
+    found = []
+    if ";" in text:
+        found.append(("semicolon", text[max(0, text.index(";") - 30):text.index(";") + 1].strip()))
+    for rule, test in (("long-sentence", lambda ws: len(ws) > LONG_SENTENCE_WORDS),
+                       ("conjunction-pileup", lambda ws: sum(w in _CONJUNCTIONS for w in ws) >= CONJUNCTION_PILEUP),
+                       ("pronoun-pileup", lambda ws: sum(w in _PRONOUNS for w in ws) >= PRONOUN_PILEUP)):
+        for sentence in sentences(text):
+            if test(words(sentence)):
+                found.append((rule, sentence[:80].strip()))
+                break
+    return found
 
 _REVIEWED = re.compile(r"#\s*REVIEWED\s+\d{4}-\d{2}-\d{2}\s*\(loc_style(?::\s*([^)]*))?\)\s*:\s*\S")
 
@@ -193,6 +286,8 @@ def vale_rules_in(state: str, table: dict | None = None) -> list:
 def describe(rule: str) -> str:
     if rule in RULES:
         return RULES[rule]
+    if rule in REPORT_RULES:
+        return REPORT_RULES[rule] + " (report only)"
     vendored = _vendored().get(rule[len(VALE_PREFIX):])
     message = vendored.message.replace("'%s'", "").replace("%s", "").strip() if vendored else ""
     return f"{message} (vendored Vale rule; scripts/analysis/loc_style_rules.json)"
@@ -267,14 +362,16 @@ def changed_keys(base: str = "origin/main", loc_dir=LOC_DIR) -> set | None:
     return changed
 
 
-def worth_a_look(keys: set, loc_dir=LOC_DIR, table: dict | None = None) -> list:
-    """The `report` rules' hits on these keys: (rule, key, matched, file, line)."""
+def worth_a_look(keys: set | None, loc_dir=LOC_DIR, table: dict | None = None) -> list:
+    """The report-only rules' hits on these keys (every key, for None): the native REPORT_RULES and the Vale rules
+    the table puts at `report`, as (rule, key, matched, file, line)."""
     reports = vale_rules_in("report", table)
     out = []
     for path in loc_files(loc_dir):
         for key, value, trailing, number in _lines(path):
-            if key in keys:
-                for rule, matched in _vale_hits(reports, key, value, path.name, number, trailing):
+            if keys is None or key in keys:
+                hits = report_hits(key, value, path.name) + _vale_hits(reports, key, value, path.name, number, trailing)
+                for rule, matched in hits:
                     if not reviewed_for(trailing, rule):
                         out.append((rule, key, matched, path.name, number))
     return out
@@ -324,6 +421,8 @@ def main(argv=None) -> int:
     mode.add_argument("--update", action="store_true", help="Rewrite the baseline. It may only shrink, unless --grow.")
     mode.add_argument("--worth-a-look", action="store_true",
                       help="Only the report-only rules' hits on keys this branch changed (preflight shows it as a note).")
+    mode.add_argument("--report", action="store_true",
+                      help="The report-only rules' hits on every key (a rewrite queue); never fails.")
     parser.add_argument("--grow", action="store_true", help="With --update: allow new findings into the baseline.")
     parser.add_argument("--key", help="Show the findings for keys containing this text.")
     parser.add_argument("--rule", help="Show one rule's findings (a native rule, or vale:<package>.<rule>).")
@@ -339,6 +438,17 @@ def main(argv=None) -> int:
     table = vale_rules.load_table(args.table)
     if args.worth_a_look:
         _print_worth_a_look(args.base, args.loc_dir, table)
+        return 0
+    if args.report:
+        hits = [h for h in worth_a_look(None, args.loc_dir, table)
+                if (not args.key or args.key in h[1]) and (not args.rule or args.rule == h[0])]
+        for rule, key, matched, name, number in hits:
+            print(f"{name}:{number}: {key}: {rule}: \"{matched}\"")
+        counts = Counter(h[0] for h in hits)
+        print()
+        for rule in sorted(counts):
+            print(f"{counts[rule]:5}  {rule}: {describe(rule)}")
+        print(f"{len(hits):5}  total, in {len({h[1] for h in hits})} keys")
         return 0
     findings = scan(args.loc_dir, table)
     current = {(rule, key) for rule, key, *_ in findings}
