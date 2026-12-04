@@ -3864,3 +3864,59 @@ body. A save from before this build shows "The ceiling's terms show from the hol
      stage" where its stage shuts the holding, the whole sum taken off. A holding it doesn't hold shows no list.
 598. **Secrets.** A captured regulator the state doesn't know, and an organization's network kept secret, show no
      card and no list. Expose the regulator: its card's hover lists its terms after the next sync.
+
+### The play-test notes of 2026-12-04: laws and institutions on secrets and cartels (items 599 to 607; 2026-12-04)
+
+The owner's note: "Are secrets more likely to come out with good intelligence ministries and/or good freedom of speech
+laws? We should make both yes. Open government or freedom of information should increase it for regulators while
+state secrets should reduce it. Privacy rights should reduce it somewhat. Less strict IP laws should weaken cartels."
+(`private_actors.md` § The Trust, "Laws and institutions on secrets and cartels"). A late-game build serves: a country
+with the Ministry of Intelligence and Security, the Right to Information, Privacy Rights and Intellectual Property laws
+open, and a firm holding a cartel. Every figure is a first guess.
+
+599. **The law tooltips.** Hover Freedom of Information, Open Government and State Secrets in the law panel: each lists
+     "Chance of Exposing a Captured Regulator" at +5, +10 and −10, green for the two rises and red for State Secrets.
+     Moderate Data Privacy and Strong Privacy Rights list "Chance of Exposing Firms’ Secrets" at −2 and −5, red. No IP
+     Protection, Creative Commons and Open Source Innovation list "Cartel Ceiling" at −20, green. Each name's hover gives
+     its description, with no raw key.
+600. **The ministry's panel.** The Ministry of Intelligence and Security's institution panel lists "Chance of Exposing
+     Firms’ Secrets" at +2 a level of investment, and the country's modifier breakdown shows it at 2 times the level
+     (the same engine fact as the self-check `court_cartel_ministry`: an institution's script-only line reaches the
+     country's sum scaled by its level; until that check reads OK, read this one by hand).
+601. **The cartel's ceiling.** Enact No IP Protection with a firm holding a cartel: at the firm's next quarter its
+     cartel card's ceiling is 20 lower than its Market Power. The ceiling's breakdown (item 593) lists "Intellectual
+     Property law: −20" after the Regulated Utilities cap's line, and the lines add up to the ceiling. Under Regulated
+     Utilities the cap's line and this one both show: the law takes its 20 off the capped figure. Under Traditional or
+     Strict IP Protection the line is gone. A cartel above its new ceiling wears down 5 a year toward it.
+602. **The Help page.** The tab's Help, "Holdings", names the Ministry of Intelligence and Security among what finds
+     proof against a cartel, says Moderate Data Privacy and Strong Privacy Rights make a firm's secrets harder to find,
+     and says Freedom of Information and Open Government make a captured regulator likelier to be exposed and State
+     Secrets less likely.
+603. **An organization's chance.** On an organization's page, the Chance of Exposure hover gives "Our laws and
+     institutions give" a figure and names Home Affairs, the Ministry of Intelligence and Security and "Chance of
+     Exposing Organizations’ Secrets"; the figure is the sum of that line in the country's modifier breakdown, and the
+     page's yearly chance moves with it once the organization's next turn reads it.
+
+The owner's second note the same day: the other terms of the two chances "ideally these should be shown (e.g. by new
+script only modifier types)", and of an organization's speech law: "Is a free society, in this sense, harder to
+watch? That seems like a privacy law thing." The figures are the old ladders', moved to the laws and institutions
+(the vanilla ones by INJECT, `te_pa_secrets_law_injections.txt`), but an organization's speech law, which now runs as
+a firm's.
+
+604. **The speech laws.** Hover Outlawed Dissent, Censorship and Protected Speech in the law panel: each lists "Chance
+     of Exposing Firms’ Secrets" and "Chance of Exposing Organizations’ Secrets", both at −6, −3 and +5, beside the
+     laws' vanilla lines and the mod's other ones (the INJECT summed, not replaced: Protected Speech still shows its
+     legislative override and art lines). Right of Assembly lists neither.
+605. **The policing and internal security laws.** No Police, Dedicated Police and Militarized Police list "Chance of
+     Exposing Organizations’ Secrets" at −5, +5 and +10, Local Police none; Secret Police (and Shinsengumi, Third
+     Section, Okhrana, Extraordinary Commission where they show) +15, National Guard +5, Guaranteed Liberties −10, No
+     Home Affairs none. Intrusive Surveillance System lists it at +10 and Strong Privacy Rights at −10.
+606. **The institutions.** The police institution's panel lists "Chance of Exposing Firms’ Secrets" at +1 a level;
+     Home Affairs' lists it at +2 and "Chance of Exposing Organizations’ Secrets" at +3; the Ministry of Intelligence
+     and Security's lists +2 and +3. In the country's modifier breakdown each reads its figure times the level of
+     investment (the engine fact of `court_cartel_ministry`). Under Intrusive Surveillance System, which raises the
+     ministry's impact by 20%, the ministry's two lines may read 20% higher (2.4 and 3.6 a level). The owner, 2026-12-04:
+     "I think it does, but that's fine". Either reading is accepted, so note which one shows; neither is a defect.
+607. **The chance moves with a law.** With a firm holding a secret, enact Protected Speech from Censorship: the
+     breakdown's "Chance of Exposing Firms’ Secrets" rises 8 the day the law passes, and an organization's hover sum
+     rises 8 too (it fell 13 before the owner's note).

@@ -483,6 +483,10 @@ law_intrusive_surveillance = {
 		country_intelligence_capacity_add = 5
 		country_covert_operation_efficiency_mult = 0.10
 		country_legislative_override_capacity_add = 1
+		# Private Actors (§ 10.5 of the organizations' design; on its carrier since the owner's 2026-12-04 "ideally
+		# these should be shown"): the yearly chance that an organization's secret holdings are exposed
+		# (te_pa_osa_expose_laws). A firm's chance takes nothing here, as under Minimal Privacy Protection.
+		country_org_exposure_add = 10
 	}
 
 	ai_enact_weight_modifier = {
@@ -533,6 +537,9 @@ law_moderate_data_privacy = {
 		state_bureaucracy_population_base_cost_factor_mult = -0.05
 		goods_output_tourism_mult = 0.05
 		country_legislative_override_capacity_add = -1
+		# Private Actors (the owner, 2026-12-04: "Privacy rights should reduce it somewhat"), a first guess: the
+		# yearly chance that a firm's secrets are exposed (te_pa_expose_state_value)
+		country_firm_secret_exposure_add = -2
 	}
 
 	ai_enact_weight_modifier = {
@@ -572,6 +579,11 @@ law_strong_privacy_rights = {
 		goods_output_tourism_mult = 0.10
 		country_intelligence_capacity_add = -2
 		country_legislative_override_capacity_add = -2
+		# Private Actors (the owner, 2026-12-04: "Privacy rights should reduce it somewhat"), a first guess: the
+		# yearly chance that a firm's secrets are exposed (te_pa_expose_state_value); and an organization's
+		# (te_pa_osa_expose_laws, § 10.5 of the organizations' design, on its carrier since 2026-12-04)
+		country_firm_secret_exposure_add = -5
+		country_org_exposure_add = -10
 	}
 
 	ai_enact_weight_modifier = {
@@ -1181,6 +1193,10 @@ law_no_ip_protection = {
 	modifier = {
 		country_weekly_innovation_mult = 0.05
 		country_covert_defense_economic_add = -10
+		# Private Actors (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"), a first guess, as the
+		# laboratory's ceiling under the same three laws (te_pa_ceiling_lab_ip): a cartel's ceiling (te_pa_ct_cartel_ip_value,
+		# te_pa_trust_values.txt)
+		country_cartel_ceiling_add = -20
 	}
 
 	ai_enact_weight_modifier = {
@@ -1209,6 +1225,9 @@ law_creative_commons = {
 		country_academics_pol_str_mult = 0.1
 		interest_group_ig_intelligentsia_pol_str_mult = 0.1
 		country_bureaucracy_mult = 0.05
+		# Private Actors (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"), a first guess: a
+		# cartel's ceiling (te_pa_ct_cartel_ip_value)
+		country_cartel_ceiling_add = -20
 	}
 	ai_enact_weight_modifier = {
 		value = 100
@@ -1317,6 +1336,9 @@ law_open_source_innovation = {
 		country_tech_spread_mult = 0.1
 		building_company_worker_dividends_add = 0.05
 		interest_group_ig_intelligentsia_pop_attraction_mult = 0.1
+		# Private Actors (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"), a first guess: a
+		# cartel's ceiling (te_pa_ct_cartel_ip_value)
+		country_cartel_ceiling_add = -20
 	}
 	ai_enact_weight_modifier = {
 		value = 200
@@ -1659,6 +1681,9 @@ law_state_secrets = {
 		country_cultural_pull_mult = -0.08
 		country_war_support_battles_increase_mult = -0.05
 		country_war_support_battles_decrease_mult = -0.05
+		# Private Actors (the owner, 2026-12-04: "state secrets should reduce it"), a first guess: the yearly chance
+		# that a captured regulator is exposed (te_pa_expose_reg_value, te_pa_trust_values.txt)
+		country_captured_regulator_exposure_add = -10
 	}
 
 	ai_enact_weight_modifier = {
@@ -1714,6 +1739,10 @@ law_freedom_of_information = {
 		country_cultural_pull_mult = 0.03
 		country_war_support_battles_increase_mult = 0.05
 		country_war_support_battles_decrease_mult = 0.05
+		# Private Actors (the owner, 2026-12-04: "Open government or freedom of information should increase it for
+		# regulators"), a first guess, half Open Government's: the yearly chance that a captured regulator is exposed
+		# (te_pa_expose_reg_value)
+		country_captured_regulator_exposure_add = 5
 	}
 
 	ai_enact_weight_modifier = {
@@ -1747,6 +1776,9 @@ law_open_government = {
 		country_cultural_pull_mult = 0.05
 		country_war_support_battles_increase_mult = 0.1
 		country_war_support_battles_decrease_mult = 0.1
+		# Private Actors (the owner, 2026-12-04: "Open government or freedom of information should increase it for
+		# regulators"), a first guess: the yearly chance that a captured regulator is exposed (te_pa_expose_reg_value)
+		country_captured_regulator_exposure_add = 10
 	}
 
 	ai_enact_weight_modifier = {

@@ -378,6 +378,7 @@ te_pa_ct_row = {
 te_pa_ct_terms_cartel = {
 	te_pa_ct_do_$DO$ = { H = cartel T = power }
 	te_pa_ct_do_$DO$ = { H = cartel T = ru }
+	te_pa_ct_do_$DO$ = { H = cartel T = ip }
 	te_pa_ct_do_$DO$ = { H = cartel T = held }
 	te_pa_ct_do_$DO$ = { H = cartel T = rivals }
 }
