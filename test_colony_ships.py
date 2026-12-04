@@ -700,7 +700,7 @@ class AiFreeSlotRuleTest(unittest.TestCase):
         table = {f"sr_fl_{n}_strength": x for n, x in strength.items()}
         table.update({"sr_fl_has_free_slot": False, "sr_solar_colonization_running": True,
                       "sr_progress_solar_colonization_value": 1000, "sr_colonization_goal_stage_1": 10,
-                      "te_history_month_index": 100, "sr_cf_any_wants_slot": True})
+                      "te_history_month_index": 100, "sr_cf_any_wants_slot": True, "sr_colonies_full_enabled": True})
         w = World(vars, over=_readings(table), stub="sr_fl_ai_merge_all").run("sr_fl_ai_free_slot")
         self.assertEqual(w.called("sr_fl_ai_merge_all"), [{"N": "2", "M": "3"}])
         # a free slot: nothing merges
@@ -786,7 +786,8 @@ class FoundRuleTest(unittest.TestCase):
 class MonthRuleTest(unittest.TestCase):
     def _month(self, docked, fully, loc="mars", site=None, level=0, drive=0):
         table = {"sr_fl_1_strength_full": 0, "sr_fl_1_marines_value": 0, "sr_fl_1_docked": docked,
-                 "sr_fl_1_refills_fully": fully, "sr_fl_1_dv_capacity": 10, "sr_drive_level": level}
+                 "sr_fl_1_refills_fully": fully, "sr_fl_1_dv_capacity": 10, "sr_drive_level": level,
+                 "sr_colonies_full_enabled": True}
         w = World(_fleet(1, loc, strength=450, site=site, dv=2, drive=drive), over=_readings(table),
                   stub="sr_fl_strip_military_at|sr_pers_note_lost|sr_cf_ship_wait_check|sr_cf_caught_check")
         return w.run("sr_fl_cf_month_at", N=1)
@@ -974,11 +975,86 @@ class FundsRuleTest(unittest.TestCase):
         vars = {"sr_progress_solar_colonization": 120, **_fleet(1, "earth", strength=200),
                 **_fleet(2, "earth", strength=300), **_fleet(3, "earth", strength=999, site="ceres"),
                 **_fleet(4, "mars", strength=999), **_fleet(5, "earth", strength=999)}
-        w = World(vars, over=_readings({"sr_fl_5_strength": 2}))
+        w = World(vars, over=_readings({"sr_fl_5_strength": 2, "sr_colonies_full_enabled": True}))
         self.assertEqual(w.num("sr_cf_store_total"), 500)
         self.assertEqual(w.num("sr_cf_funds"), 620)
         self.assertEqual(w.num("sr_cf_first_store_value"), 200)
-        self.assertEqual(World({}, over=_readings({})).num("sr_cf_first_store_value"), 0)
+        self.assertEqual(World({}, over=_readings({"sr_colonies_full_enabled": True})).num("sr_cf_first_store_value"), 0)
+
+    def test_simple_counts_no_store(self):
+        """The review of § 14 (F1): stores exist only under Full Colonies. A
+        fleet left waiting at Earth when the rule goes to Simple is no store
+        there: the funds are the bar alone, as the spend draws no store under
+        Simple. Otherwise the funds counted the store, a launch went ahead and
+        the bar paid it all, falling below 0."""
+        vars = {"sr_progress_solar_colonization": 0, **_fleet(2, "earth", strength=1000)}
+        for full, store in ((True, 1000), (False, 0)):
+            w = World(vars, over=_readings({"sr_colonies_full_enabled": full}))
+            with self.subTest(full=full):
+                self.assertFalse(w.call_trigger("sr_fl_2_cf_store") and not full)
+                self.assertEqual(w.num("sr_cf_store_total"), store)
+                self.assertEqual(w.num("sr_cf_funds"), store)
+                self.assertEqual(w.num("sr_cf_first_store_value"), store)
+                self.assertEqual(w.call_trigger("sr_fl_cf_any_store"), full)
+
+    def test_a_launch_never_takes_the_bar_below_zero(self):
+        """Every launch the funds allow (each world's eligibility and its arm of
+        sr_cf_target_ready test sr_cf_funds >= sr_cf_cost_<key>) leaves the bar
+        at 0 or more, under Full and under Simple, whatever waits at Earth."""
+        stores = ({}, _fleet(2, "earth", strength=1000), {**_fleet(1, "earth", strength=200), **_fleet(4, "earth", strength=151)},
+                  _fleet(3, "earth", strength=300, strength_full=1))
+        for full in (True, False):
+            for vars in stores:
+                for bar in (0, 70, 450, 1000.5):
+                    for cost in (225, 300, 450, 450.4, 630, 1350.7):
+                        w = World({**vars, "sr_progress_solar_colonization": bar}, lvars={"sr_cf_spend_amt": cost},
+                                  over=_readings({"sr_colonies_full_enabled": full,
+                                                  "sr_fl_3_strength": 2 if "sr_fl_3_strength_full" in vars else 0}),
+                                  stub="sr_fl_clear_at")
+                        if w.num("sr_cf_funds") < cost:
+                            continue
+                        w.run("sr_cf_spend")
+                        with self.subTest(full=full, stores=sorted(vars), bar=bar, cost=cost):
+                            self.assertGreaterEqual(w.vars["sr_progress_solar_colonization"], -1e-9)
+
+    def test_a_store_waits_out_simple_and_pays_when_full_returns(self):
+        """Game rules change mid-game (the owner: off pauses, on resumes): under
+        Simple a store at Earth keeps its strength and a launch takes the bar
+        alone; when Full returns the store pays the next launch first."""
+        w = World({"sr_progress_solar_colonization": 500, **_fleet(2, "earth", strength=1000)},
+                  lvars={"sr_cf_spend_amt": 450}, over=_readings({"sr_colonies_full_enabled": False}),
+                  stub="sr_fl_clear_at")
+        self.assertEqual(w.num("sr_cf_funds"), 500)
+        w.run("sr_cf_spend")
+        self.assertEqual((w.vars["sr_fl_2_colony_strength"], w.vars["sr_progress_solar_colonization"]), (1000, 50))
+        w.over = _readings({"sr_colonies_full_enabled": True})
+        self.assertEqual(w.num("sr_cf_funds"), 1050)
+        w.run("sr_cf_spend")
+        self.assertEqual((w.vars["sr_fl_2_colony_strength"], w.vars["sr_progress_solar_colonization"]), (550, 50))
+
+
+class EtaRuleTest(unittest.TestCase):
+    """Colony Fleets' arrival estimate (sr_eta_months_solar_colonization): the
+    months until the bar's goal is paid. Under Full's Automatic dispatch our
+    stores at Earth count, since the next launch draws them first; under By
+    Hand the goal is the next load, which the stores don't fill; under Simple
+    no fleet is a store (the review of § 14, F1)."""
+
+    def _eta(self, full, hand, bar=100, store=200):
+        vars = {"sr_progress_solar_colonization": bar, **_fleet(2, "earth", strength=store)}
+        if hand:
+            vars["sr_cf_by_hand"] = 1
+        w = World(vars, over=_readings({"sr_colonies_full_enabled": full, "sr_solar_colonization_goal": 450,
+                                        "sr_pace_rate_solar_colonization": 10}))
+        return w.num("sr_eta_months_solar_colonization")
+
+    def test_the_stores_count_under_automatic_alone(self):
+        self.assertEqual(self._eta(full=True, hand=False), (450 - 100 - 200) / 10)
+        self.assertEqual(self._eta(full=True, hand=True), (450 - 100) / 10)
+        self.assertEqual(self._eta(full=False, hand=False), (450 - 100) / 10)
+        self.assertEqual(self._eta(full=False, hand=True), (450 - 100) / 10)
+        # a store past the goal: nothing left to wait for
+        self.assertEqual(self._eta(full=True, hand=False, store=900), 0)
 
 
 class LandRuleTest(unittest.TestCase):
@@ -1319,7 +1395,7 @@ class HoldRuleTest(unittest.TestCase):
                                       ("a programme fleet", _fleet(4, "earth", strength=450, site="ceres"), False, False),
                                       ("a store away", _fleet(4, "mars", strength=450), False, False)):
             with self.subTest(room=why):
-                w = World(vars, over=_readings({"sr_fl_has_free_slot": free}))
+                w = World(vars, over=_readings({"sr_fl_has_free_slot": free, "sr_colonies_full_enabled": True}))
                 self.assertEqual(w.call_trigger("sr_cf_load_room"), room)
 
     def test_the_line_names_each_hold(self):
@@ -1635,7 +1711,7 @@ class ByHandRuleTest(unittest.TestCase):
 
     def _world(self, progress, vars=None, goal=450, hostile=False, free=True, targetable=True, **over):
         table = {"sr_solar_colonization_goal": goal, "sr_cf_earth_hostile": hostile, "sr_fl_has_free_slot": free,
-                 "sr_cf_any_targetable": targetable, "sr_drive_level": 0,
+                 "sr_cf_any_targetable": targetable, "sr_drive_level": 0, "sr_colonies_full_enabled": True,
                  **{f"sr_fl_{n}_dv_capacity": 10 for n in range(1, 10)}, **over}
         created = {"sr_fl_create": lambda w, a: w.vars.update({f"sr_fl_{a['N']}_loc": int(a["CODE"]),
                                                                 f"sr_fl_{a['N']}_drive": table["sr_drive_level"]})}
@@ -1655,7 +1731,7 @@ class ByHandRuleTest(unittest.TestCase):
         w.vars["sr_progress_solar_colonization"] = 450
         w.over = _readings({"sr_solar_colonization_goal": 450, "sr_cf_earth_hostile": False,
                             "sr_fl_has_free_slot": False, "sr_cf_any_targetable": True, "sr_drive_level": 0,
-                            "sr_fl_1_dv_capacity": 10})
+                            "sr_fl_1_dv_capacity": 10, "sr_colonies_full_enabled": True})
         w.run("sr_cf_build_by_hand")
         self.assertEqual((w.vars["sr_fl_1_colony_strength"], w.vars["sr_progress_solar_colonization"]), (1350, 0))
         self.assertNotIn("sr_fl_2_loc", w.vars)
@@ -1726,7 +1802,7 @@ class ByHandRuleTest(unittest.TestCase):
     def test_the_month_and_the_ai(self):
         """The launch month builds by hand under Full alone, after the bar; the AI
         never uses By Hand and drops it if it inherits it."""
-        stub = "sr_cf_build_by_hand|sr_cf_dispatch_target|sr_launch_note_held|sr_cf_pick_auto"
+        stub = "sr_cf_build_by_hand|sr_cf_dispatch_target|sr_launch_note_held|sr_cf_pick_auto|sr_fl_cf_points_migrate"
         for ai, full, built in ((False, True, True), (False, False, False), (True, True, False)):
             w = World({"sr_cf_by_hand": 1, "sr_cf_target": 1}, stub=stub,
                       over=_readings({"is_ai": ai, "sr_colonies_full_enabled": full, "sr_launches_barred": False,
@@ -1748,7 +1824,8 @@ class ByHandDisplayRuleTest(unittest.TestCase):
 
     def _when(self, vars, n=1, **table):
         body = _parse(_block(_strip(_raw(self.CUSTOM)), f"sr_fl_{n}_cf_when"))
-        w = World(vars, over=_readings({"is_ai": False, f"sr_fl_{n}_has_site_here": False, **table}))
+        w = World(vars, over=_readings({"is_ai": False, f"sr_fl_{n}_has_site_here": False,
+                                        "sr_colonies_full_enabled": True, **table}))
         for key, _op, v in body:
             if key != "text":
                 continue
@@ -2022,6 +2099,80 @@ class MigrationRuleTest(unittest.TestCase):
         w.run("sr_fl_cf_points_migrate")
         self.assertEqual(self._logs(w), [])
         self.assertEqual(w.gvars["sr_cf_points_migrated"], 100)
+
+    def test_a_count_of_none_leaves_no_strength(self):
+        """A slot whose count is 0 carries no strength after: every reader tests
+        at least 1, so a 0 left behind would do nothing, but the slot's record
+        stays clean (the review's mutation U)."""
+        w = self._world({"sr_fl_5_colony": 0, "sr_fl_5_colony_stage": 2, "sr_fl_5_loc": 1})
+        w.run("sr_fl_cf_points_migrate")
+        for name in ("colony", "colony_stage", "colony_strength"):
+            self.assertNotIn(f"sr_fl_5_{name}", w.vars)
+
+    LEGACY = {"sr_fl_1_loc": 1, "sr_fl_1_colony": 2, "sr_fl_1_colony_stage": 1, "sr_fl_1_drive": 1, "sr_fl_1_dv": 5}
+
+    def _slot_world(self, vars, table, stub):
+        """A world where every_in_global_list walks our country alone, and
+        sr_fl_each_slot's month runs slot 1's (the others are empty)."""
+        cleared = []
+
+        def each_slot(world, a):
+            if a["DO"] == "month":
+                world.effect("sr_fl_month_at", "=", [("N", "=", "1")])
+            else:
+                world.effects(world.script.body("effect", "sr_fl_each_slot", (("DO", a["DO"]),)))
+        on_call = {"every_in_global_list": lambda world, a: world.effect("sr_fl_each_slot", "=", a["sr_fl_each_slot"]),
+                   "sr_fl_each_slot": each_slot,
+                   "sr_fl_clear_at": lambda world, a: cleared.append(a["N"])}
+        over = _readings({"te_history_month_index": 100, "sr_fl_minimum_strength": 0.05, "sr_fl_1_strength_full": 0,
+                          "sr_pers_per_point": 1, "sr_pers_per_battalion": 1, "sr_fl_1_marines_value": 0,
+                          "sr_fl_1_marine_capacity": 0, "any_in_global_list": False, **table})
+        return World(vars, over=over, stub=stub, on_call=on_call), cleared
+
+    def test_a_country_month_before_the_fleets_month_keeps_an_old_slot(self):
+        """The review of § 14 (F2): a country's monthly pulse runs on its own
+        30-day timer, so after loading it can come before the fleets' first
+        month or tick, the migration's other two call sites. An old slot (a
+        count and a stage, no strength) read as no colony ships and below the
+        minimum strength, and its month cleared it. The country month now
+        migrates first, so the slot is a fleet of colony ships alone."""
+        stub = ("sr_sc_one_per_nation|sr_fl_join_powers|sr_pers_migrate_once|sr_sc_month|sr_reserve_auto_step"
+                "|sr_fl_upkeep_refresh|sr_fl_ws_refresh|sr_orbital_superiority_refresh|sr_pers_close"
+                "|sr_loc_refresh_snapshot|sr_fl_leave_powers|sr_fl_cf_month_at|sr_pers_note_lost")
+        w, cleared = self._slot_world(dict(self.LEGACY), {"sr_pers_marines_first_on": False, "is_ai": False,
+                                                          "is_player": False, "sr_fleet_power": True,
+                                                          "sr_colonies_full_enabled": True}, stub)
+        w.run("sr_fl_country_month")
+        self.assertEqual(cleared, [])
+        self.assertEqual(w.vars["sr_fl_1_colony_strength"], 2 * GOAL[1])
+        self.assertNotIn("sr_fl_1_colony", w.vars)
+        self.assertEqual(w.called("sr_fl_cf_month_at"), [{"N": "1"}])
+        names = [k for k, _a in w.calls]
+        self.assertLess(names.index("sr_fl_join_powers"), names.index("sr_fl_cf_points_migrate"))
+        self.assertLess(names.index("sr_fl_cf_points_migrate"), names.index("sr_reserve_auto_step"))
+        self.assertIn("TE_SELF_CHECK OK colony_points_migrated", self._logs(w)[0])
+
+    def test_the_launch_month_migrates_before_a_load(self):
+        """The programme's month reads our stores (By Hand's load, Automatic's
+        draw): under Full it migrates first, so an old By Hand stack takes the
+        month's load rather than a new store starting beside it. Under Simple
+        it waits for Full (the fleets are paused there)."""
+        table = {"is_ai": False, "sr_launches_barred": False, "sr_solar_colonization_goal": 450,
+                 "sr_cf_earth_hostile": False, "sr_fl_has_free_slot": True, "sr_cf_any_targetable": True,
+                 "sr_drive_level": 1, "sr_cf_best_score": 0, "sr_cf_no_score": 0,
+                 **{f"sr_fl_{n}_dv_capacity": 10 for n in range(1, 10)}}
+        for full in (True, False):
+            vars = {**self.LEGACY, "sr_cf_by_hand": 1, "sr_progress_solar_colonization": 450}
+            w, _cleared = self._slot_world(vars, {**table, "sr_colonies_full_enabled": full},
+                                           "sr_fl_strip_military_at|sr_launch_note_held|sr_fl_create")
+            w.run("sr_cf_launch_month")
+            with self.subTest(full=full):
+                if full:
+                    self.assertEqual(w.vars["sr_fl_1_colony_strength"], 2 * GOAL[1] + 450)
+                    self.assertEqual(w.called("sr_fl_create"), [])
+                else:
+                    self.assertEqual((w.vars["sr_fl_1_colony"], w.vars["sr_progress_solar_colonization"]), (2, 450))
+                    self.assertNotIn("sr_cf_points_migrated", w.gvars)
 
 
 class LegacyNamesTest(unittest.TestCase):

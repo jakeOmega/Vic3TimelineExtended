@@ -889,10 +889,16 @@ sr_fl_clock_self_check = {
 # default, launches before the slots refill their marines; marines first the
 # other way round), the upkeep, war support's records, orbital fire support
 # (6d), the AI's review and its pause, the crewed share and the dead, a
-# player's Locations snapshot.
+# player's Locations snapshot. An old save's colony ships are converted to
+# colony ship strength before any slot is read (sr_fl_cf_points_migrate, once
+# a game, after this country joins the fleet powers it walks): a country's
+# pulse runs on its own 30-day timer, so after loading it can come before the
+# fleets' first month or tick, and a slot's month cleared an old fleet of
+# colony ships it read as empty (the review of colony ships § 14).
 sr_fl_country_month = {
 	sr_sc_one_per_nation = yes
 	sr_fl_join_powers = yes
+	sr_fl_cf_points_migrate = yes
 	sr_pers_migrate_once = yes
 	sr_sc_month = yes
 	if = {

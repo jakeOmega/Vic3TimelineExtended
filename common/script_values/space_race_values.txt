@@ -887,8 +887,9 @@ sr_eta_months_interstellar_probe = {
 }
 # Under Full Colonies' Automatic dispatch our stores at Earth pay a launch first
 # (sr_cf_spend; colony ships design § 14), so they count toward the next one
-# (sr_cf_store_total, 0 under the other settings). Under By Hand the bar's goal
-# is the next load, which the stores don't fill.
+# (sr_cf_store_total, 0 under the other settings: a fleet is a store only under
+# Full, sr_fl_<n>_cf_store). Under By Hand the bar's goal is the next load,
+# which the stores don't fill.
 sr_eta_months_solar_colonization = {
 	value = sr_solar_colonization_goal
 	if = { limit = { has_variable = sr_progress_solar_colonization } subtract = var:sr_progress_solar_colonization }

@@ -1853,8 +1853,11 @@ class EarthBlockadeTest(unittest.TestCase):
 
     def test_every_departure_reads_the_one_test(self):
         launch = _block(_strip(_raw(COLONY_FLEET_EFFECTS)), "sr_cf_launch_month")
-        # after the AI drops By Hand, which it never uses (colony ships Stage 3, § 5)
-        self.assertRegex(launch, r"^\s*if = \{\s*limit = \{\s*is_ai = yes\s*has_variable = sr_cf_by_hand\s*\}\s*"
+        # after an old save's colony ships are converted (the review of colony
+        # ships § 14) and the AI drops By Hand, which it never uses (Stage 3, § 5)
+        self.assertRegex(launch, r"^\s*if = \{\s*limit = \{ sr_colonies_full_enabled = yes \}\s*"
+                                 r"sr_fl_cf_points_migrate = yes\s*\}\s*"
+                                 r"if = \{\s*limit = \{\s*is_ai = yes\s*has_variable = sr_cf_by_hand\s*\}\s*"
                                  r"remove_variable = sr_cf_by_hand\s*\}\s*"
                                  r"if = \{\s*limit = \{ sr_launches_barred = yes \}\s*sr_launch_note_held = yes")
         step = _block(_strip(_raw(MODULE_EFFECTS)), "sr_ms_step_slot")

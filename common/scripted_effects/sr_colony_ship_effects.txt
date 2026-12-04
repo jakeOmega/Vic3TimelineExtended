@@ -988,8 +988,12 @@ sr_fl_cf_xf_after = {
 }
 
 # ---- Migration: ships to colony ship strength (§ 14) -------------------------------------------
-# Global scope, at the head of the fleets' month and each tick (sr_fl_global_month,
-# sr_fl_tick_step), once a game (sr_cf_points_migrated, the month it ran): a
+# Any scope, at the head of each entry point that reads a slot: the fleets'
+# month and each tick (sr_fl_global_month, sr_fl_tick_step), a fleet power's
+# month (sr_fl_country_month, after it joins sr_fleet_powers) and the
+# programme's month under Full (sr_cf_launch_month), since a country's pulses
+# run on their own timers and can come first after loading (the review of
+# § 14). Once a game (sr_cf_points_migrated, the month it ran): a
 # game saved between #2374 and § 14 holds colony ships as a count and a stage
 # (sr_fl_<n>_colony, _colony_stage). Each such slot of every fleet power
 # carries the count times its stage's goal from now on (sr_fl_cf_migrate_at),

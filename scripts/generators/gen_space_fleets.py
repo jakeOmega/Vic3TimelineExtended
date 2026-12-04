@@ -932,8 +932,15 @@ def render_colony_slot_triggers(n: int) -> list[str]:
             "# The next Automatic launch draws its strength first (sr_cf_spend), for a player",
             "# as for the AI; under By Hand the month's load goes into the lowest one",
             "# (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).",
-            f"{var(n, 'cf_store')} = {{ {var(n, 'at_earth')} = yes {var(n, 'colony_alone')} = yes "
-            f"NOT = {{ has_variable = {var(n, 'colony_site')} }} }}",
+            "# Only under Full Colonies, the one setting whose launch draws a store: a fleet",
+            "# left waiting at Earth when the rule goes to Simple keeps its strength and is",
+            "# a store again when Full returns (game rules change mid-game: off pauses, on",
+            "# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,",
+            "# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the",
+            "# review of § 14 found Simple's funds counting a store its spend never drew,",
+            "# so the bar paid the whole launch and fell below 0.",
+            f"{var(n, 'cf_store')} = {{ sr_colonies_full_enabled = yes {var(n, 'at_earth')} = yes "
+            f"{var(n, 'colony_alone')} = yes NOT = {{ has_variable = {var(n, 'colony_site')} }} }}",
             "# The leg home can never fit its propellant (colony ships design § 5, the",
             "# owner's rule for the AI: \"'neither is possible' means never possible\"): away",
             "# from Earth with no Spaceport of ours there to refuel it, and less propellant",

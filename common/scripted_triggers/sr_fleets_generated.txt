@@ -1047,7 +1047,14 @@ sr_fl_1_can_found = { sr_fl_1_has_site_here = yes NOT = { sr_fl_1_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_1_cf_store = { sr_fl_1_at_earth = yes sr_fl_1_colony_alone = yes NOT = { has_variable = sr_fl_1_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_1_cf_store = { sr_colonies_full_enabled = yes sr_fl_1_at_earth = yes sr_fl_1_colony_alone = yes NOT = { has_variable = sr_fl_1_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -2179,7 +2186,14 @@ sr_fl_2_can_found = { sr_fl_2_has_site_here = yes NOT = { sr_fl_2_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_2_cf_store = { sr_fl_2_at_earth = yes sr_fl_2_colony_alone = yes NOT = { has_variable = sr_fl_2_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_2_cf_store = { sr_colonies_full_enabled = yes sr_fl_2_at_earth = yes sr_fl_2_colony_alone = yes NOT = { has_variable = sr_fl_2_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -3311,7 +3325,14 @@ sr_fl_3_can_found = { sr_fl_3_has_site_here = yes NOT = { sr_fl_3_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_3_cf_store = { sr_fl_3_at_earth = yes sr_fl_3_colony_alone = yes NOT = { has_variable = sr_fl_3_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_3_cf_store = { sr_colonies_full_enabled = yes sr_fl_3_at_earth = yes sr_fl_3_colony_alone = yes NOT = { has_variable = sr_fl_3_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -4443,7 +4464,14 @@ sr_fl_4_can_found = { sr_fl_4_has_site_here = yes NOT = { sr_fl_4_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_4_cf_store = { sr_fl_4_at_earth = yes sr_fl_4_colony_alone = yes NOT = { has_variable = sr_fl_4_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_4_cf_store = { sr_colonies_full_enabled = yes sr_fl_4_at_earth = yes sr_fl_4_colony_alone = yes NOT = { has_variable = sr_fl_4_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -5575,7 +5603,14 @@ sr_fl_5_can_found = { sr_fl_5_has_site_here = yes NOT = { sr_fl_5_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_5_cf_store = { sr_fl_5_at_earth = yes sr_fl_5_colony_alone = yes NOT = { has_variable = sr_fl_5_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_5_cf_store = { sr_colonies_full_enabled = yes sr_fl_5_at_earth = yes sr_fl_5_colony_alone = yes NOT = { has_variable = sr_fl_5_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -6707,7 +6742,14 @@ sr_fl_6_can_found = { sr_fl_6_has_site_here = yes NOT = { sr_fl_6_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_6_cf_store = { sr_fl_6_at_earth = yes sr_fl_6_colony_alone = yes NOT = { has_variable = sr_fl_6_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_6_cf_store = { sr_colonies_full_enabled = yes sr_fl_6_at_earth = yes sr_fl_6_colony_alone = yes NOT = { has_variable = sr_fl_6_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -7839,7 +7881,14 @@ sr_fl_7_can_found = { sr_fl_7_has_site_here = yes NOT = { sr_fl_7_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_7_cf_store = { sr_fl_7_at_earth = yes sr_fl_7_colony_alone = yes NOT = { has_variable = sr_fl_7_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_7_cf_store = { sr_colonies_full_enabled = yes sr_fl_7_at_earth = yes sr_fl_7_colony_alone = yes NOT = { has_variable = sr_fl_7_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -8971,7 +9020,14 @@ sr_fl_8_can_found = { sr_fl_8_has_site_here = yes NOT = { sr_fl_8_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_8_cf_store = { sr_fl_8_at_earth = yes sr_fl_8_colony_alone = yes NOT = { has_variable = sr_fl_8_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_8_cf_store = { sr_colonies_full_enabled = yes sr_fl_8_at_earth = yes sr_fl_8_colony_alone = yes NOT = { has_variable = sr_fl_8_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -10103,7 +10159,14 @@ sr_fl_9_can_found = { sr_fl_9_has_site_here = yes NOT = { sr_fl_9_enemy_here = y
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
 # as for the AI; under By Hand the month's load goes into the lowest one
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
-sr_fl_9_cf_store = { sr_fl_9_at_earth = yes sr_fl_9_colony_alone = yes NOT = { has_variable = sr_fl_9_colony_site } }
+# Only under Full Colonies, the one setting whose launch draws a store: a fleet
+# left waiting at Earth when the rule goes to Simple keeps its strength and is
+# a store again when Full returns (game rules change mid-game: off pauses, on
+# resumes). Every reader takes it so (sr_cf_store_total and so sr_cf_funds,
+# the arrival estimate, the Waiting at Earth tile, Colony Fleets' rows); the
+# review of § 14 found Simple's funds counting a store its spend never drew,
+# so the bar paid the whole launch and fell below 0.
+sr_fl_9_cf_store = { sr_colonies_full_enabled = yes sr_fl_9_at_earth = yes sr_fl_9_colony_alone = yes NOT = { has_variable = sr_fl_9_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
