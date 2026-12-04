@@ -52,7 +52,10 @@ SOURCES = {
         # (society_technology_events.11) is the intelligence ministry's work.
         "covert": ("Covert Actions", ("covert_operation_funding_cost", "ste_terror_security_state_cost")),
         "culture": ("Cultural Hegemony", ("ch_cultural_program_funding_cost", "ch_world_exposition_cost")),
-        "colonial": ("Colonial Development", ("colonial_development_investment_expense_modifier",)),
+        # Support Colonial Empire's upkeep (decol_support_modifiers.txt) is an
+        # overlord's colonial spending beside its own programmes'.
+        "colonial": ("Colonial Development", ("colonial_development_investment_expense_modifier",
+                                              "decol_support_upkeep_modifier")),
         "un": ("United Nations", (
             "un_peacekeeping_contributor_cost",
             "un_development_contributor_cost", "un_humanitarian_aid_cost", "un_humanitarian_token_cost",

@@ -56,6 +56,12 @@ ce_release_colonial_territory = {
 			limit = { country_rank >= rank_value:great_power }
 			add = -20
 		}
+		# Half as likely while our overlord pays to hold our empire together
+		# (Support Colonial Empire, decol_support_received, 2026-12-04)
+		if = {
+			limit = { decol_support_received = yes }
+			multiply = decol_support_ai_release_factor
+		}
 		# Not while a request is with our overlord, or for two years after it
 		# forbade one (decol_overlord_holds_releases, 2026-12-04)
 		if = {
@@ -128,6 +134,12 @@ ce_planned_decolonization = {
 			limit = { colonial_high_acceptance_count >= 2 }
 			add = -100
 		}
+		# Half as likely while our overlord pays to hold our empire together
+		# (Support Colonial Empire, decol_support_received, 2026-12-04)
+		if = {
+			limit = { decol_support_received = yes }
+			multiply = decol_support_ai_release_factor
+		}
 		# Not while a request is with our overlord, or for two years after it
 		# forbade one (decol_overlord_holds_releases, 2026-12-04)
 		if = {
@@ -196,6 +208,12 @@ ce_round_table_conference = {
 				}
 			}
 			add = 20
+		}
+		# Half as likely while our overlord pays to hold our empire together
+		# (Support Colonial Empire, decol_support_received, 2026-12-04)
+		if = {
+			limit = { decol_support_received = yes }
+			multiply = decol_support_ai_release_factor
 		}
 		# Not while a request is with our overlord, or for two years after it
 		# forbade one (decol_overlord_holds_releases, 2026-12-04)

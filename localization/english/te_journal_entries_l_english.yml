@@ -297,6 +297,8 @@
  je_colonial_empire_drift_policies_tt_theirs:0 "What the country's running programs add, each shown on its row under Colonial Programs."
  je_colonial_empire_drift_rank:0 "Rank"
  je_colonial_empire_drift_rank_tt:0 "A [concept_great_power] holds its colonies more easily than a lesser power."
+ je_colonial_empire_drift_support:0 "Overlord support"
+ je_colonial_empire_drift_support_tt:0 "#header $decol_support_colonial_empire$#!\nAn [concept_overlord] can back the colonial empire of its [concept_subject] through the $decol_support_colonial_empire$ pact. The subject's [concept_colonial_stability] rises by up to #P [Country.MakeScope.ScriptValue('decol_support_full_term')|=+2]#! a month. The overlord's own [concept_colonial_stability] falls by #N [Country.MakeScope.ScriptValue('decol_support_given_term_display')|2]#! a month for each colonial empire it supports."
  je_colonial_empire_drift_total:0 "#bold Projected change#!"
  je_colonial_empire_drift_total_tt:0 "What the bar moves by this month: the rows above, after the monthly limit."
  je_colonial_empire_endures_conclusion_desc:0 "The $concept_journal_entry$ concluded with our empire #b secured#!"

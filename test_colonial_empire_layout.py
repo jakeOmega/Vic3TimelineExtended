@@ -78,7 +78,7 @@ RETIRED_KEYS = ["je_colonial_empire_status_summary", "je_colonial_empire_ov_pie_
                 "je_colonial_empire_pressure_quiet_tt", "je_colonial_empire_ov_legend_note",
                 "je_colonial_empire_ov_held", "je_colonial_empire_cost_invest",
                 "je_colonial_empire_cost_garrison", "je_colonial_empire_cost_assimilation"]
-# The nine drift groups, the monthly limit and the total, and where each reads.
+# The ten drift groups, the monthly limit and the total, and where each reads.
 # The three that iterate read the snapshot through guarded values.
 TABLE = [("base", "ScriptValue('colonial_stability_drift_base')"),
          ("laws", "ScriptValue('colonial_stability_drift_laws')"),
@@ -86,14 +86,15 @@ TABLE = [("base", "ScriptValue('colonial_stability_drift_base')"),
          ("rank", "ScriptValue('colonial_stability_drift_rank')"),
          ("policies", "ScriptValue('colonial_stability_drift_policies')"),
          ("domestic", "ScriptValue('colonial_stability_drift_domestic')"),
+         ("support", "ScriptValue('colonial_stability_drift_support')"),
          ("overreach", "ScriptValue('colonial_empire_disp_d_overreach')"),
          ("gp", "ScriptValue('colonial_empire_disp_d_gp')"),
          ("acceptance", "ScriptValue('colonial_empire_disp_d_acceptance')"),
          ("cap", "ScriptValue('colonial_stability_drift_cap_display')"),
          ("total", "ScriptValue('colonial_stability_drift_total_display')")]
-# The eight terms drawn as pillar bars; the base decline is a constant, and the
+# The nine terms drawn as pillar bars; the base decline is a constant, and the
 # monthly limit and the total are sums, so those three rows have no bar.
-PILLARS = ["laws", "igs", "rank", "policies", "domestic", "overreach", "gp", "acceptance"]
+PILLARS = ["laws", "igs", "rank", "policies", "domestic", "support", "overreach", "gp", "acceptance"]
 READY = "GetScriptedGui('colonial_empire_display_ready').IsShown"
 
 
@@ -452,7 +453,7 @@ class DisplayScriptTest(unittest.TestCase):
     def test_display_values_guard_every_variable(self):
         values = _read(VALUES)
         names = re.findall(r"(?m)^(colonial_empire_disp_\w+) = \{", values)
-        self.assertEqual(len(names), 44)
+        self.assertEqual(len(names), 46)
         panel = _read(GUI) + "\n".join(v for k, v in _loc().items() if k.startswith("je_colonial_empire_"))
         for name in names:
             with self.subTest(value=name):
@@ -2043,7 +2044,7 @@ class PrivateTest(unittest.TestCase):
         ("te_ce_sec_holdings", "te_ce_war_row = {", 3),
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_territories"', 1),   # the count
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_subjects"', 1),
-        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 11),
+        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 12),
         ("te_ce_sec_pressure", "te_ce_escalation_row = {", 2),
         ("te_ce_sec_programmes", "colonial_empire_policy_row = {", 3),
         ("te_ce_sec_stance", "te_ce_stance_line = {", 4),
@@ -2065,7 +2066,7 @@ class PrivateTest(unittest.TestCase):
             "holdings_wars", "holdings_territories", "holdings_subjects", "holdings_territories_tt_theirs",
             "rows_own_only_ni",
             "drift_base", "drift_laws", "drift_igs", "drift_rank", "drift_policies", "drift_domestic",
-            "drift_overreach", "drift_gp", "drift_acceptance", "drift_cap", "drift_total",
+            "drift_support", "drift_overreach", "drift_gp", "drift_acceptance", "drift_cap", "drift_total",
             "pressure_header", "pressure_isolation", "pressure_consensus", "pressure_none", "pressure_none_theirs",
             "gp_head_share", "gp_head_share_tt_theirs", "gp_head_stance_tt_theirs",
             "programmes_header", "term_invest", "term_garrison", "term_assimilation", "level_invest",

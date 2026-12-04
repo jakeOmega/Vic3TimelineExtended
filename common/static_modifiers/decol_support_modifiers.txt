@@ -1,0 +1,26 @@
+﻿# ============================================================================
+# SUPPORT COLONIAL EMPIRE: THE OVERLORD'S COSTS (2026-12-04)
+# Added only by decol_support_refresh (decol_support_effects.txt), the
+# overlord's monthly pass, which removes both first and adds each with a
+# multiplier: the dynamic-modifier pattern, one refresh site. The values are
+# units. Design: docs/systems/mod_systems/decolonization.md § Support
+# Colonial Empire.
+# ============================================================================
+
+# £1 a week; the multiplier is the weekly cost summed over the empires
+# supported (decol_support_weekly_cost). Listed in the Budget breakdown's
+# Colonial Development row (gen_budget_breakdown.py), as the colonial
+# programmes' own spending is.
+decol_support_upkeep_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_colonial_add = 1
+}
+
+# 1% slower infamy decay; the multiplier is decol_support_infamy_decay_pct for
+# each empire supported. A world that watches us prop up another's colonial
+# rule forgets our conquests more slowly.
+decol_support_reputation_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_infamy_decay_mult = -0.01
+}
