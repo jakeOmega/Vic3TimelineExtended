@@ -67,7 +67,9 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   the most Market Power, walked only by ``ExecuteTooltip``).
 * Favor (the third pass, ``render_favor``): ``te_pa_gen_fv_law_group`` (country scope, the law group's number of the
   law its ``te_pa_fv_law`` numbers), and for a firm's once-per-group span the effects ``te_pa_gen_fv_lg_stamp``,
-  ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``).
+  ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``);
+  its three more routes (P2 of the 2026-12-03 play-test notes, ``render_favor_route_triggers``): the triggers
+  ``te_pa_gen_fv_tech_held``, ``te_pa_gen_fv_mk_buys``, ``te_pa_gen_fv_mk_good`` and ``te_pa_gen_fv_mk_any_good``.
 * Movement actors (the chassis design, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1, 7.2):
   the values ``te_pa_gen_ma_temper_<axis>`` (a political movement's scope, its voice saved as
   ``scope:te_pa_exec_now``: the firms' temperament tables read off the voice) and the trigger
@@ -5074,6 +5076,42 @@ def render_favor_invest_triggers(plan: Plan) -> str:
     return FAVOR_INVEST_PREAMBLE + "\n".join(out)
 
 
+FAVOR_ROUTES_PREAMBLE = """\
+# Favor's three more routes (P2 of the 2026-12-03 play-test notes; te_pa_favor_effects.txt § P2, private_actors.md
+# § Favor). Each reads what the firm wants by the number its readings carry:
+#   te_pa_gen_fv_tech_held     company scope: the technology it named (te_pa_fv_tw, a research index: one of its
+#                              type's technologies, Sector.techs) is researched by its country
+#   te_pa_gen_fv_mk_buys       company scope, scope:te_pa_fv_mk_p a country: that country's market imports its main
+#                              output (te_pa_g_out_good: a traded output, Plan.reach_goods)
+#   te_pa_gen_fv_mk_good       treaty article scope, scope:te_pa_fv_mk_firm a firm: the article's good is its main
+#                              output (no tariffs; input_goods = g:<good>, as te_bulk_tariff_barred reads it)
+#   te_pa_gen_fv_mk_any_good   treaty article scope: the article's good is one of the goods (the self-check
+#                              favor_market_goods: input_goods reads at all)
+"""
+
+
+def render_favor_route_triggers(plan: Plan) -> str:
+    """Favor's three more routes' generated readers (FAVOR_ROUTES_PREAMBLE)."""
+    techs = sorted({t for s in plan.sectors for t in s.techs}, key=plan.research_index)
+    held = ["te_pa_gen_fv_tech_held = {", "\tOR = {"]
+    held += [f"\t\tAND = {{ var:te_pa_fv_tw ?= {plan.research_index(t)} owner = {{ has_technology_researched = {t} }} }}"
+             for t in techs]
+    held += ["\t\talways = no", "\t}", "}"]
+    goods = plan.reach_goods()
+    buys = ["te_pa_gen_fv_mk_buys = {", "\tOR = {"]
+    buys += [f"\t\tAND = {{ var:te_pa_g_out_good ?= {plan.good_index(g)}"
+             f" scope:te_pa_fv_mk_p = {{ market ?= {{ mg:{g} ?= {{ market_goods_imports > 0 }} }} }} }}" for g in goods]
+    buys += ["\t\talways = no", "\t}", "}"]
+    good = ["te_pa_gen_fv_mk_good = {", "\tOR = {"]
+    good += [f"\t\tAND = {{ scope:te_pa_fv_mk_firm = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }}"
+             f" input_goods = g:{g} }}" for g in goods]
+    good += ["\t\talways = no", "\t}", "}"]
+    every = ["te_pa_gen_fv_mk_any_good = {", "\tOR = {"]
+    every += [f"\t\tinput_goods = g:{g}" for g in plan.goods if g not in plan.untradeable]
+    every += ["\t}", "}"]
+    return FAVOR_ROUTES_PREAMBLE + "\n".join(_block(b) for b in (held, buys, good, every))
+
+
 RIVAL_PREAMBLE = """\
 # Rivals (private_actors.md § Rivals; pa5-rivals): who is a competitor (te_pa_rv_competitor). Company scope, THIS the
 # candidate and scope:te_pa_firm the attacker at its turn, each read by its type's number (te_pa_g_type, which its turn
@@ -5271,6 +5309,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_favor(plan)[2])
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_triggers(plan))
     parts.append(render_favor_invest_triggers(plan))
+    parts.append(render_favor_route_triggers(plan))
     parts.append(render_rival_triggers(plan))
     parts.append(render_ma_triggers(plan))
     parts.append(render_org_triggers(plan))

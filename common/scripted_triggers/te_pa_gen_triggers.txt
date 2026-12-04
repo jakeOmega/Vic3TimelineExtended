@@ -9142,6 +9142,363 @@ te_pa_gen_fv_inv_holds = {
 	}
 }
 
+# Favor's three more routes (P2 of the 2026-12-03 play-test notes; te_pa_favor_effects.txt § P2, private_actors.md
+# § Favor). Each reads what the firm wants by the number its readings carry:
+#   te_pa_gen_fv_tech_held     company scope: the technology it named (te_pa_fv_tw, a research index: one of its
+#                              type's technologies, Sector.techs) is researched by its country
+#   te_pa_gen_fv_mk_buys       company scope, scope:te_pa_fv_mk_p a country: that country's market imports its main
+#                              output (te_pa_g_out_good: a traded output, Plan.reach_goods)
+#   te_pa_gen_fv_mk_good       treaty article scope, scope:te_pa_fv_mk_firm a firm: the article's good is its main
+#                              output (no tariffs; input_goods = g:<good>, as te_bulk_tariff_barred reads it)
+#   te_pa_gen_fv_mk_any_good   treaty article scope: the article's good is one of the goods (the self-check
+#                              favor_market_goods: input_goods reads at all)
+te_pa_gen_fv_tech_held = {
+	OR = {
+		AND = { var:te_pa_fv_tw ?= 5 owner = { has_technology_researched = additive_manufacturing } }
+		AND = { var:te_pa_fv_tw ?= 8 owner = { has_technology_researched = advanced_assembly_lines } }
+		AND = { var:te_pa_fv_tw ?= 10 owner = { has_technology_researched = advanced_fission } }
+		AND = { var:te_pa_fv_tw ?= 11 owner = { has_technology_researched = advanced_materials_armor } }
+		AND = { var:te_pa_fv_tw ?= 12 owner = { has_technology_researched = advanced_military_aircraft } }
+		AND = { var:te_pa_fv_tw ?= 13 owner = { has_technology_researched = advanced_nanofabrication } }
+		AND = { var:te_pa_fv_tw ?= 15 owner = { has_technology_researched = advanced_submarine_technology } }
+		AND = { var:te_pa_fv_tw ?= 16 owner = { has_technology_researched = advanced_workflow_optimization } }
+		AND = { var:te_pa_fv_tw ?= 17 owner = { has_technology_researched = ai_agents } }
+		AND = { var:te_pa_fv_tw ?= 19 owner = { has_technology_researched = aluminum_mass_production } }
+		AND = { var:te_pa_fv_tw ?= 22 owner = { has_technology_researched = aneutronic_fusion } }
+		AND = { var:te_pa_fv_tw ?= 27 owner = { has_technology_researched = antibiotic_mass_production } }
+		AND = { var:te_pa_fv_tw ?= 28 owner = { has_technology_researched = antibiotics } }
+		AND = { var:te_pa_fv_tw ?= 30 owner = { has_technology_researched = arc_welding } }
+		AND = { var:te_pa_fv_tw ?= 32 owner = { has_technology_researched = art_deco_architecture } }
+		AND = { var:te_pa_fv_tw ?= 34 owner = { has_technology_researched = artificial_intelligence } }
+		AND = { var:te_pa_fv_tw ?= 35 owner = { has_technology_researched = artillery } }
+		AND = { var:te_pa_fv_tw ?= 36 owner = { has_technology_researched = asteroid_mining } }
+		AND = { var:te_pa_fv_tw ?= 37 owner = { has_technology_researched = atmospheric_engine } }
+		AND = { var:te_pa_fv_tw ?= 40 owner = { has_technology_researched = automatic_bottle_blowers } }
+		AND = { var:te_pa_fv_tw ?= 41 owner = { has_technology_researched = automatic_machine_guns } }
+		AND = { var:te_pa_fv_tw ?= 42 owner = { has_technology_researched = autonomous_vehicles } }
+		AND = { var:te_pa_fv_tw ?= 44 owner = { has_technology_researched = baking_powder } }
+		AND = { var:te_pa_fv_tw ?= 50 owner = { has_technology_researched = bergius_process } }
+		AND = { var:te_pa_fv_tw ?= 51 owner = { has_technology_researched = bessemer_process } }
+		AND = { var:te_pa_fv_tw ?= 53 owner = { has_technology_researched = biohacking_and_human_augmentation } }
+		AND = { var:te_pa_fv_tw ?= 55 owner = { has_technology_researched = biotechnology } }
+		AND = { var:te_pa_fv_tw ?= 56 owner = { has_technology_researched = bolt_action_rifles } }
+		AND = { var:te_pa_fv_tw ?= 58 owner = { has_technology_researched = brain_computer_interfaces } }
+		AND = { var:te_pa_fv_tw ?= 59 owner = { has_technology_researched = breech_loading_artillery } }
+		AND = { var:te_pa_fv_tw ?= 60 owner = { has_technology_researched = camera } }
+		AND = { var:te_pa_fv_tw ?= 61 owner = { has_technology_researched = canneries } }
+		AND = { var:te_pa_fv_tw ?= 62 owner = { has_technology_researched = carbon_capture_and_storage } }
+		AND = { var:te_pa_fv_tw ?= 64 owner = { has_technology_researched = cellular_networks } }
+		AND = { var:te_pa_fv_tw ?= 69 owner = { has_technology_researched = chemical_bleaching } }
+		AND = { var:te_pa_fv_tw ?= 74 owner = { has_technology_researched = clean_energy_technologies } }
+		AND = { var:te_pa_fv_tw ?= 75 owner = { has_technology_researched = cloud_computing } }
+		AND = { var:te_pa_fv_tw ?= 78 owner = { has_technology_researched = combustion_engine } }
+		AND = { var:te_pa_fv_tw ?= 80 owner = { has_technology_researched = compact_fusion_reactors } }
+		AND = { var:te_pa_fv_tw ?= 81 owner = { has_technology_researched = compression_ignition } }
+		AND = { var:te_pa_fv_tw ?= 82 owner = { has_technology_researched = computer_aided_design } }
+		AND = { var:te_pa_fv_tw ?= 83 owner = { has_technology_researched = computer_networks } }
+		AND = { var:te_pa_fv_tw ?= 85 owner = { has_technology_researched = concrete_dockyards } }
+		AND = { var:te_pa_fv_tw ?= 88 owner = { has_technology_researched = containerization } }
+		AND = { var:te_pa_fv_tw ?= 90 owner = { has_technology_researched = conveyors } }
+		AND = { var:te_pa_fv_tw ?= 96 owner = { has_technology_researched = crystal_glass } }
+		AND = { var:te_pa_fv_tw ?= 100 owner = { has_technology_researched = decline_of_organized_religion } }
+		AND = { var:te_pa_fv_tw ?= 107 owner = { has_technology_researched = digital_entertainment } }
+		AND = { var:te_pa_fv_tw ?= 108 owner = { has_technology_researched = digital_telecommunications } }
+		AND = { var:te_pa_fv_tw ?= 110 owner = { has_technology_researched = directed_energy_weapons } }
+		AND = { var:te_pa_fv_tw ?= 111 owner = { has_technology_researched = distillation } }
+		AND = { var:te_pa_fv_tw ?= 112 owner = { has_technology_researched = dough_rollers } }
+		AND = { var:te_pa_fv_tw ?= 115 owner = { has_technology_researched = dynamite } }
+		AND = { var:te_pa_fv_tw ?= 116 owner = { has_technology_researched = e-commerce } }
+		AND = { var:te_pa_fv_tw ?= 117 owner = { has_technology_researched = early_nanotechnology } }
+		AND = { var:te_pa_fv_tw ?= 119 owner = { has_technology_researched = electric_arc_process } }
+		AND = { var:te_pa_fv_tw ?= 120 owner = { has_technology_researched = electric_railway } }
+		AND = { var:te_pa_fv_tw ?= 122 owner = { has_technology_researched = electric_vehicles } }
+		AND = { var:te_pa_fv_tw ?= 123 owner = { has_technology_researched = electrical_capacitors } }
+		AND = { var:te_pa_fv_tw ?= 124 owner = { has_technology_researched = electrical_generation } }
+		AND = { var:te_pa_fv_tw ?= 132 owner = { has_technology_researched = fiber_optics } }
+		AND = { var:te_pa_fv_tw ?= 133 owner = { has_technology_researched = field_works } }
+		AND = { var:te_pa_fv_tw ?= 134 owner = { has_technology_researched = film } }
+		AND = { var:te_pa_fv_tw ?= 136 owner = { has_technology_researched = flash_freezing } }
+		AND = { var:te_pa_fv_tw ?= 137 owner = { has_technology_researched = floating_harbor } }
+		AND = { var:te_pa_fv_tw ?= 139 owner = { has_technology_researched = fractional_distillation } }
+		AND = { var:te_pa_fv_tw ?= 140 owner = { has_technology_researched = fusion_batteries } }
+		AND = { var:te_pa_fv_tw ?= 142 owner = { has_technology_researched = gantry_cranes } }
+		AND = { var:te_pa_fv_tw ?= 145 owner = { has_technology_researched = generative_ai } }
+		AND = { var:te_pa_fv_tw ?= 146 owner = { has_technology_researched = genetic_engineering } }
+		AND = { var:te_pa_fv_tw ?= 148 owner = { has_technology_researched = globalization } }
+		AND = { var:te_pa_fv_tw ?= 149 owner = { has_technology_researched = green_revolution } }
+		AND = { var:te_pa_fv_tw ?= 150 owner = { has_technology_researched = guided_missiles } }
+		AND = { var:te_pa_fv_tw ?= 154 owner = { has_technology_researched = humanoid_robotics } }
+		AND = { var:te_pa_fv_tw ?= 155 owner = { has_technology_researched = hydraulic_cranes } }
+		AND = { var:te_pa_fv_tw ?= 156 owner = { has_technology_researched = hydraulic_fracturing } }
+		AND = { var:te_pa_fv_tw ?= 159 owner = { has_technology_researched = improved_fertilizer } }
+		AND = { var:te_pa_fv_tw ?= 163 owner = { has_technology_researched = integrated_circuits } }
+		AND = { var:te_pa_fv_tw ?= 164 owner = { has_technology_researched = intensive_agriculture } }
+		AND = { var:te_pa_fv_tw ?= 165 owner = { has_technology_researched = intergovernmental_organizations } }
+		AND = { var:te_pa_fv_tw ?= 169 owner = { has_technology_researched = internet_of_things } }
+		AND = { var:te_pa_fv_tw ?= 178 owner = { has_technology_researched = knowledge_economy } }
+		AND = { var:te_pa_fv_tw ?= 182 owner = { has_technology_researched = laser_technology } }
+		AND = { var:te_pa_fv_tw ?= 183 owner = { has_technology_researched = lathe } }
+		AND = { var:te_pa_fv_tw ?= 188 owner = { has_technology_researched = machine_learning } }
+		AND = { var:te_pa_fv_tw ?= 190 owner = { has_technology_researched = mainframe_computers } }
+		AND = { var:te_pa_fv_tw ?= 194 owner = { has_technology_researched = marketing_research } }
+		AND = { var:te_pa_fv_tw ?= 196 owner = { has_technology_researched = mass_media } }
+		AND = { var:te_pa_fv_tw ?= 199 owner = { has_technology_researched = mechanical_tools } }
+		AND = { var:te_pa_fv_tw ?= 200 owner = { has_technology_researched = mechanized_farming } }
+		AND = { var:te_pa_fv_tw ?= 201 owner = { has_technology_researched = mechanized_workshops } }
+		AND = { var:te_pa_fv_tw ?= 204 owner = { has_technology_researched = microprocessor } }
+		AND = { var:te_pa_fv_tw ?= 211 owner = { has_technology_researched = mobile_armor } }
+		AND = { var:te_pa_fv_tw ?= 212 owner = { has_technology_researched = modern_automotive_technology } }
+		AND = { var:te_pa_fv_tw ?= 213 owner = { has_technology_researched = modern_chemical_processes } }
+		AND = { var:te_pa_fv_tw ?= 215 owner = { has_technology_researched = modern_management_techniques } }
+		AND = { var:te_pa_fv_tw ?= 216 owner = { has_technology_researched = modern_material_science } }
+		AND = { var:te_pa_fv_tw ?= 217 owner = { has_technology_researched = modern_materials } }
+		AND = { var:te_pa_fv_tw ?= 219 owner = { has_technology_researched = modern_pharmaceuticals } }
+		AND = { var:te_pa_fv_tw ?= 221 owner = { has_technology_researched = modern_skyscrapers } }
+		AND = { var:te_pa_fv_tw ?= 222 owner = { has_technology_researched = modern_tools } }
+		AND = { var:te_pa_fv_tw ?= 223 owner = { has_technology_researched = modern_urban_planning } }
+		AND = { var:te_pa_fv_tw ?= 225 owner = { has_technology_researched = molecular_assemblers } }
+		AND = { var:te_pa_fv_tw ?= 229 owner = { has_technology_researched = mrna_therapeutics } }
+		AND = { var:te_pa_fv_tw ?= 238 owner = { has_technology_researched = network_centric_warfare } }
+		AND = { var:te_pa_fv_tw ?= 239 owner = { has_technology_researched = neural_lace } }
+		AND = { var:te_pa_fv_tw ?= 240 owner = { has_technology_researched = nitrogen_fixation } }
+		AND = { var:te_pa_fv_tw ?= 241 owner = { has_technology_researched = nitroglycerin } }
+		AND = { var:te_pa_fv_tw ?= 245 owner = { has_technology_researched = oil_turbine } }
+		AND = { var:te_pa_fv_tw ?= 246 owner = { has_technology_researched = open_hearth_process } }
+		AND = { var:te_pa_fv_tw ?= 247 owner = { has_technology_researched = orbital_manufacturing } }
+		AND = { var:te_pa_fv_tw ?= 252 owner = { has_technology_researched = pasteurization } }
+		AND = { var:te_pa_fv_tw ?= 255 owner = { has_technology_researched = personal_appliances } }
+		AND = { var:te_pa_fv_tw ?= 256 owner = { has_technology_researched = personal_computers } }
+		AND = { var:te_pa_fv_tw ?= 257 owner = { has_technology_researched = personalized_medicine } }
+		AND = { var:te_pa_fv_tw ?= 261 owner = { has_technology_researched = plastic_mass_production } }
+		AND = { var:te_pa_fv_tw ?= 262 owner = { has_technology_researched = plastics } }
+		AND = { var:te_pa_fv_tw ?= 265 owner = { has_technology_researched = pollution_control } }
+		AND = { var:te_pa_fv_tw ?= 272 owner = { has_technology_researched = precision_guided_munitions } }
+		AND = { var:te_pa_fv_tw ?= 274 owner = { has_technology_researched = prefabricated_construction } }
+		AND = { var:te_pa_fv_tw ?= 275 owner = { has_technology_researched = programmable_matter } }
+		AND = { var:te_pa_fv_tw ?= 279 owner = { has_technology_researched = public_works_programs } }
+		AND = { var:te_pa_fv_tw ?= 280 owner = { has_technology_researched = pumpjacks } }
+		AND = { var:te_pa_fv_tw ?= 281 owner = { has_technology_researched = quantum_communications } }
+		AND = { var:te_pa_fv_tw ?= 282 owner = { has_technology_researched = quantum_computing } }
+		AND = { var:te_pa_fv_tw ?= 283 owner = { has_technology_researched = quantum_materials } }
+		AND = { var:te_pa_fv_tw ?= 286 owner = { has_technology_researched = radio } }
+		AND = { var:te_pa_fv_tw ?= 287 owner = { has_technology_researched = railways } }
+		AND = { var:te_pa_fv_tw ?= 290 owner = { has_technology_researched = realism } }
+		AND = { var:te_pa_fv_tw ?= 294 owner = { has_technology_researched = repeaters } }
+		AND = { var:te_pa_fv_tw ?= 295 owner = { has_technology_researched = reusable_rocketry } }
+		AND = { var:te_pa_fv_tw ?= 296 owner = { has_technology_researched = rifling } }
+		AND = { var:te_pa_fv_tw ?= 297 owner = { has_technology_researched = robotics } }
+		AND = { var:te_pa_fv_tw ?= 298 owner = { has_technology_researched = rocketry } }
+		AND = { var:te_pa_fv_tw ?= 300 owner = { has_technology_researched = rotary_valve_engine } }
+		AND = { var:te_pa_fv_tw ?= 303 owner = { has_technology_researched = satellite_communications } }
+		AND = { var:te_pa_fv_tw ?= 304 owner = { has_technology_researched = screw_frigate } }
+		AND = { var:te_pa_fv_tw ?= 310 owner = { has_technology_researched = semiautomatic_rifle } }
+		AND = { var:te_pa_fv_tw ?= 313 owner = { has_technology_researched = shell_gun } }
+		AND = { var:te_pa_fv_tw ?= 315 owner = { has_technology_researched = smart_grids } }
+		AND = { var:te_pa_fv_tw ?= 317 owner = { has_technology_researched = social_media } }
+		AND = { var:te_pa_fv_tw ?= 321 owner = { has_technology_researched = space_colonization } }
+		AND = { var:te_pa_fv_tw ?= 322 owner = { has_technology_researched = space_elevator } }
+		AND = { var:te_pa_fv_tw ?= 323 owner = { has_technology_researched = space_exploration } }
+		AND = { var:te_pa_fv_tw ?= 325 owner = { has_technology_researched = stainless_steel_mass_production } }
+		AND = { var:te_pa_fv_tw ?= 328 owner = { has_technology_researched = steam_donkey } }
+		AND = { var:te_pa_fv_tw ?= 329 owner = { has_technology_researched = steam_turbine } }
+		AND = { var:te_pa_fv_tw ?= 330 owner = { has_technology_researched = steel_frame_buildings } }
+		AND = { var:te_pa_fv_tw ?= 331 owner = { has_technology_researched = steel_railway_cars } }
+		AND = { var:te_pa_fv_tw ?= 332 owner = { has_technology_researched = steelworking } }
+		AND = { var:te_pa_fv_tw ?= 336 owner = { has_technology_researched = supersonic_aircraft } }
+		AND = { var:te_pa_fv_tw ?= 337 owner = { has_technology_researched = supply_chain_management } }
+		AND = { var:te_pa_fv_tw ?= 338 owner = { has_technology_researched = swarm_technology } }
+		AND = { var:te_pa_fv_tw ?= 339 owner = { has_technology_researched = synthetic_biology } }
+		AND = { var:te_pa_fv_tw ?= 343 owner = { has_technology_researched = telepathic_communities } }
+		AND = { var:te_pa_fv_tw ?= 345 owner = { has_technology_researched = television } }
+		AND = { var:te_pa_fv_tw ?= 346 owner = { has_technology_researched = television_broadcasting } }
+		AND = { var:te_pa_fv_tw ?= 349 owner = { has_technology_researched = threshing_machine } }
+		AND = { var:te_pa_fv_tw ?= 350 owner = { has_technology_researched = transistors } }
+		AND = { var:te_pa_fv_tw ?= 356 owner = { has_technology_researched = urban_planning } }
+		AND = { var:te_pa_fv_tw ?= 358 owner = { has_technology_researched = vactrains } }
+		AND = { var:te_pa_fv_tw ?= 359 owner = { has_technology_researched = vacuum_canning } }
+		AND = { var:te_pa_fv_tw ?= 360 owner = { has_technology_researched = video_games } }
+		AND = { var:te_pa_fv_tw ?= 361 owner = { has_technology_researched = virtual_reality } }
+		AND = { var:te_pa_fv_tw ?= 362 owner = { has_technology_researched = von_neumann_machines } }
+		AND = { var:te_pa_fv_tw ?= 363 owner = { has_technology_researched = vulcanization } }
+		AND = { var:te_pa_fv_tw ?= 366 owner = { has_technology_researched = watertube_boiler } }
+		AND = { var:te_pa_fv_tw ?= 367 owner = { has_technology_researched = wireless_internet } }
+		AND = { var:te_pa_fv_tw ?= 368 owner = { has_technology_researched = world_wide_web } }
+		always = no
+	}
+}
+
+te_pa_gen_fv_mk_buys = {
+	OR = {
+		AND = { var:te_pa_g_out_good ?= 1 scope:te_pa_fv_mk_p = { market ?= { mg:advanced_materials ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 2 scope:te_pa_fv_mk_p = { market ?= { mg:aeroplanes ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 3 scope:te_pa_fv_mk_p = { market ?= { mg:ammunition ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 4 scope:te_pa_fv_mk_p = { market ?= { mg:artillery ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 5 scope:te_pa_fv_mk_p = { market ?= { mg:automobiles ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 6 scope:te_pa_fv_mk_p = { market ?= { mg:clippers ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 7 scope:te_pa_fv_mk_p = { market ?= { mg:clothes ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 8 scope:te_pa_fv_mk_p = { market ?= { mg:coal ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 11 scope:te_pa_fv_mk_p = { market ?= { mg:consumer_appliances ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 12 scope:te_pa_fv_mk_p = { market ?= { mg:copper ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 14 scope:te_pa_fv_mk_p = { market ?= { mg:digital_assets ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 15 scope:te_pa_fv_mk_p = { market ?= { mg:dye ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 17 scope:te_pa_fv_mk_p = { market ?= { mg:electronic_components ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 18 scope:te_pa_fv_mk_p = { market ?= { mg:engines ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 19 scope:te_pa_fv_mk_p = { market ?= { mg:explosives ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 20 scope:te_pa_fv_mk_p = { market ?= { mg:fabric ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 21 scope:te_pa_fv_mk_p = { market ?= { mg:fertilizer ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 22 scope:te_pa_fv_mk_p = { market ?= { mg:fine_art ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 24 scope:te_pa_fv_mk_p = { market ?= { mg:fruit ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 25 scope:te_pa_fv_mk_p = { market ?= { mg:furniture ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 26 scope:te_pa_fv_mk_p = { market ?= { mg:glass ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 28 scope:te_pa_fv_mk_p = { market ?= { mg:grain ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 30 scope:te_pa_fv_mk_p = { market ?= { mg:groceries ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 32 scope:te_pa_fv_mk_p = { market ?= { mg:iron ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 34 scope:te_pa_fv_mk_p = { market ?= { mg:launch_capacity ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 41 scope:te_pa_fv_mk_p = { market ?= { mg:meat ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 42 scope:te_pa_fv_mk_p = { market ?= { mg:merchant_marine ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 44 scope:te_pa_fv_mk_p = { market ?= { mg:oil ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 45 scope:te_pa_fv_mk_p = { market ?= { mg:opium ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 46 scope:te_pa_fv_mk_p = { market ?= { mg:paper ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 48 scope:te_pa_fv_mk_p = { market ?= { mg:radios ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 49 scope:te_pa_fv_mk_p = { market ?= { mg:robotics ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 50 scope:te_pa_fv_mk_p = { market ?= { mg:rubber ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 52 scope:te_pa_fv_mk_p = { market ?= { mg:silk ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 53 scope:te_pa_fv_mk_p = { market ?= { mg:small_arms ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 55 scope:te_pa_fv_mk_p = { market ?= { mg:steel ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 56 scope:te_pa_fv_mk_p = { market ?= { mg:sugar ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 57 scope:te_pa_fv_mk_p = { market ?= { mg:sulfur ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 59 scope:te_pa_fv_mk_p = { market ?= { mg:tea ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 61 scope:te_pa_fv_mk_p = { market ?= { mg:telephones ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 62 scope:te_pa_fv_mk_p = { market ?= { mg:tobacco ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 63 scope:te_pa_fv_mk_p = { market ?= { mg:tools ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 64 scope:te_pa_fv_mk_p = { market ?= { mg:tourism ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 66 scope:te_pa_fv_mk_p = { market ?= { mg:wine ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 67 scope:te_pa_fv_mk_p = { market ?= { mg:wood ?= { market_goods_imports > 0 } } } }
+		always = no
+	}
+}
+
+te_pa_gen_fv_mk_good = {
+	OR = {
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 1 } input_goods = g:advanced_materials }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 2 } input_goods = g:aeroplanes }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 3 } input_goods = g:ammunition }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 4 } input_goods = g:artillery }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 5 } input_goods = g:automobiles }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 6 } input_goods = g:clippers }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 7 } input_goods = g:clothes }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 8 } input_goods = g:coal }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 11 } input_goods = g:consumer_appliances }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 12 } input_goods = g:copper }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 14 } input_goods = g:digital_assets }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 15 } input_goods = g:dye }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 17 } input_goods = g:electronic_components }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 18 } input_goods = g:engines }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 19 } input_goods = g:explosives }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 20 } input_goods = g:fabric }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 21 } input_goods = g:fertilizer }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 22 } input_goods = g:fine_art }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 24 } input_goods = g:fruit }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 25 } input_goods = g:furniture }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 26 } input_goods = g:glass }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 28 } input_goods = g:grain }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 30 } input_goods = g:groceries }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 32 } input_goods = g:iron }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 34 } input_goods = g:launch_capacity }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 41 } input_goods = g:meat }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 42 } input_goods = g:merchant_marine }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 44 } input_goods = g:oil }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 45 } input_goods = g:opium }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 46 } input_goods = g:paper }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 48 } input_goods = g:radios }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 49 } input_goods = g:robotics }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 50 } input_goods = g:rubber }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 52 } input_goods = g:silk }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 53 } input_goods = g:small_arms }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 55 } input_goods = g:steel }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 56 } input_goods = g:sugar }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 57 } input_goods = g:sulfur }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 59 } input_goods = g:tea }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 61 } input_goods = g:telephones }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 62 } input_goods = g:tobacco }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 63 } input_goods = g:tools }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 64 } input_goods = g:tourism }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 66 } input_goods = g:wine }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 67 } input_goods = g:wood }
+		always = no
+	}
+}
+
+te_pa_gen_fv_mk_any_good = {
+	OR = {
+		input_goods = g:advanced_materials
+		input_goods = g:aeroplanes
+		input_goods = g:ammunition
+		input_goods = g:artillery
+		input_goods = g:automobiles
+		input_goods = g:clippers
+		input_goods = g:clothes
+		input_goods = g:coal
+		input_goods = g:coffee
+		input_goods = g:construction
+		input_goods = g:consumer_appliances
+		input_goods = g:copper
+		input_goods = g:digital_access
+		input_goods = g:digital_assets
+		input_goods = g:dye
+		input_goods = g:electricity
+		input_goods = g:electronic_components
+		input_goods = g:engines
+		input_goods = g:explosives
+		input_goods = g:fabric
+		input_goods = g:fertilizer
+		input_goods = g:fine_art
+		input_goods = g:fish
+		input_goods = g:fruit
+		input_goods = g:furniture
+		input_goods = g:glass
+		input_goods = g:grain
+		input_goods = g:groceries
+		input_goods = g:hardwood
+		input_goods = g:iron
+		input_goods = g:ironclads
+		input_goods = g:launch_capacity
+		input_goods = g:lead
+		input_goods = g:liquor
+		input_goods = g:luxury_clothes
+		input_goods = g:luxury_furniture
+		input_goods = g:magnetic_drive_ships
+		input_goods = g:manowars
+		input_goods = g:meat
+		input_goods = g:merchant_marine
+		input_goods = g:motor_ships
+		input_goods = g:oil
+		input_goods = g:opium
+		input_goods = g:paper
+		input_goods = g:porcelain
+		input_goods = g:radios
+		input_goods = g:robotics
+		input_goods = g:rubber
+		input_goods = g:services
+		input_goods = g:silk
+		input_goods = g:small_arms
+		input_goods = g:steamers
+		input_goods = g:steel
+		input_goods = g:sugar
+		input_goods = g:sulfur
+		input_goods = g:tanks
+		input_goods = g:tea
+		input_goods = g:tech_metals
+		input_goods = g:telephones
+		input_goods = g:tobacco
+		input_goods = g:tools
+		input_goods = g:tourism
+		input_goods = g:transportation
+		input_goods = g:wine
+		input_goods = g:wood
+	}
+}
+
 # Rivals (private_actors.md § Rivals; pa5-rivals): who is a competitor (te_pa_rv_competitor). Company scope, THIS the
 # candidate and scope:te_pa_firm the attacker at its turn, each read by its type's number (te_pa_g_type, which its turn
 # writes: a firm not yet read has none and competes with no one). Two firms of a country compete where one works a

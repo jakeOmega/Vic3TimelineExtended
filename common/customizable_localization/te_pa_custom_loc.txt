@@ -1118,6 +1118,19 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 453 }
 		localization_key = te_pa_ledger_verb_453
 	}
+	# P2 of the 2026-12-03 play-test notes: Favor's three more routes (te_pa_favor_effects.txt § P2).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 460 }
+		localization_key = te_pa_ledger_verb_460
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 461 }
+		localization_key = te_pa_ledger_verb_461
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 462 }
+		localization_key = te_pa_ledger_verb_462
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

@@ -1710,6 +1710,8 @@ te_pa_row_sync = {
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_state TO = te_pa_r_fv_inv_state }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_until TO = te_pa_r_fv_inv_until }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_peace_until TO = te_pa_r_fv_peace_until }
+			# P2 of the 2026-12-03 play-test notes: the names What Our Firms Want gives (te_pa_favor_effects.txt).
+			te_pa_fw_row_sync = yes
 		}
 	}
 	else = {

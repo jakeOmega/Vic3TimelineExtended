@@ -955,6 +955,9 @@ te_pa_cn_basis_read = {
 		}
 		te_pa_cn_log_both = { N = $N$ VERB = 161 KNOWN = 1 }
 	}
+	# P2 of the 2026-12-03 play-test notes: a basis that licenses investment where it held a weaker one earns its
+	# home Favor (te_pa_favor_effects.txt).
+	te_pa_fv_rights_read = { N = $N$ }
 	set_variable = { name = te_pa_cn_w_basis value = var:te_pa_cn_basis_now }
 	remove_variable = te_pa_cn_basis_now
 }

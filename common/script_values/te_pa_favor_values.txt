@@ -877,3 +877,74 @@ te_pa_fv_row_leave_left = {
 	}
 	min = 0
 }
+
+# ===========================================================================
+# P2 of the 2026-12-03 play-test notes, "Favor is hard to earn" (private_actors.md § Favor, "Three more routes" and
+# "What Our Firms Want"; te_pa_favor_effects.txt § P2): three more routes, each at the legal basis's 12 (first
+# guesses), and the readers of the tab's What Our Firms Want block and the Favors card's lines. Company scope unless
+# noted.
+# ===========================================================================
+
+# An export market opened for its output (ledger 460): a country grants us trade privileges or a treaty port while its
+# market imports the good, or agrees to set no tariffs on the good. Each country once for good, and at most once in
+# te_pa_fv_market_years.
+te_pa_favor_market = 12
+te_pa_fv_market_years = 5
+# A technology it wanted researched (ledger 461): one that unlocks a production method of its building types, named
+# at its turn while it seeks A Technical Lead. 1 here: named whatever it seeks (the switch the owner may turn).
+te_pa_favor_tech = 12
+te_pa_fv_tech_any_goal = 0
+# A legal basis that licenses investment (investment rights, our subject, our power bloc) where it holds a concession
+# on a weaker one (the host's law, the open world) (ledger 462): once a host for good.
+te_pa_favor_rights = 12
+
+# Any scope: the month the export market's span began (a stamp after it is within the span).
+te_pa_fv_market_cut = {
+	value = te_history_month_index
+	subtract = { value = te_pa_fv_market_years multiply = 12 }
+}
+te_pa_fv_market_months = { value = te_pa_fv_market_years multiply = 12 }
+
+# What the law it names would pay when it comes into force: its side, a point of stance (te_pa_fv_law_earn's rule).
+te_pa_fv_wl_pts_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_g_law_best }
+		value = var:te_pa_g_law_best
+		multiply = te_pa_favor_law_point
+	}
+	min = 0
+}
+te_pa_fv_v_wl_pts = { value = 0 if = { limit = { has_variable = te_pa_fv_wl_pts } value = var:te_pa_fv_wl_pts } }
+
+# How many of the five wants are open now (te_pa_favor_triggers.txt § P2): the block shows a firm while this is above
+# 0. Read live (a call to action reads live).
+te_pa_fw_firm_n = {
+	value = 0
+	if = { limit = { te_pa_fw_law_open = yes } add = 1 }
+	if = { limit = { te_pa_fw_ask_open = yes } add = 1 }
+	if = { limit = { te_pa_fw_held_open = yes } add = 1 }
+	if = { limit = { te_pa_fw_mk_open = yes } add = 1 }
+	if = { limit = { te_pa_fw_tech_open = yes } add = 1 }
+}
+
+# Container scope, a firm's row (the block and the Favors card): each want open now, read live from the firm.
+te_pa_fw_n = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fw_firm_n } }
+te_pa_fw_law_on = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fw_law_open = yes } add = 1 } } }
+te_pa_fw_ask_on = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fw_ask_open = yes } add = 1 } } }
+te_pa_fw_held_on = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fw_held_open = yes } add = 1 } } }
+te_pa_fw_mk_on = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fw_mk_open = yes } add = 1 } } }
+te_pa_fw_tech_on = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fw_tech_open = yes } add = 1 } } }
+te_pa_fw_law_pts = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_v_wl_pts } }
+
+# Country scope: how many of its firms want something now that would earn Favor (the block's header).
+te_pa_fw_firms_n = {
+	value = 0
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_fw_firm_n > 0
+		}
+		add = 1
+	}
+}

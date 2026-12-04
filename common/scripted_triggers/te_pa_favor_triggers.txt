@@ -632,3 +632,122 @@ te_pa_fv_can_leave_row = {
 		}
 	}
 }
+
+# ===========================================================================
+# P2 of the 2026-12-03 play-test notes, "Favor is hard to earn" (te_pa_favor_effects.txt § P2; private_actors.md
+# § Favor): the three routes' tests and the five wants the block shows. Company scope, the firm, unless noted.
+# ===========================================================================
+
+# The export market: its output is a good its market exports (its last turn's reading, te_pa_gen_assess) and not a
+# local one. Read through guarded readers, since te_pa_fv_mk_meet negates it.
+te_pa_fv_mk_wants = {
+	te_pa_v_out_good > 0
+	var:te_pa_g_out_exported ?= 1
+	NOT = { var:te_pa_g_out_local ?= 1 }
+}
+
+# Its export market's span is free: it earned for one more than te_pa_fv_market_years ago, or never.
+te_pa_fv_mk_free = {
+	trigger_if = {
+		limit = { has_variable = te_pa_fv_mk_month }
+		var:te_pa_fv_mk_month <= te_pa_fv_market_cut
+	}
+}
+
+# Article scope, a treaty article in force (scope:te_pa_home the firm's country, scope:te_pa_fv_mk_firm the firm): one
+# that opens a market to us. Trade privileges or a treaty port granted to us by another country (any good: the market
+# test is the firm's, te_pa_gen_fv_mk_buys), or that country's promise to set no tariffs on the firm's output.
+te_pa_fv_mk_article = {
+	target_country = scope:te_pa_home
+	NOT = { source_country = scope:te_pa_home }
+	OR = {
+		has_type = trade_privilege
+		has_type = treaty_port
+		AND = {
+			has_type = no_tariffs
+			te_pa_gen_fv_mk_good = yes
+		}
+	}
+}
+
+# A held concession's want of investment rights (HOST and STATE the names of saved scopes: its host and its state): no
+# legal basis in that host has paid it before (te_pa_fv_hosts, the list the legal basis's route keeps, so a host pays
+# 12 once whichever route reads it first, and 24 in all with a petition kept, te_pa_fv_pts_basis_due), no pledge of
+# rights for that host waits (a pledge pays for itself, te_pa_fv_rights_kept), and the state is not its ask (the
+# legal basis's route pays there, te_pa_fv_basis_check).
+te_pa_fv_rt_open = {
+	trigger_if = {
+		limit = { has_variable_list = te_pa_fv_hosts }
+		NOT = { is_target_in_variable_list = { name = te_pa_fv_hosts target = scope:$HOST$ } }
+	}
+	NOT = {
+		AND = {
+			has_variable = te_pa_rp_host
+			var:te_pa_rp_host = scope:$HOST$
+		}
+	}
+	NOT = {
+		AND = {
+			has_variable = te_pa_cn_ask
+			var:te_pa_cn_ask = scope:$STATE$
+		}
+	}
+	scope:$HOST$ = { NOT = { is_country_type = decentralized } }
+}
+
+# ---------------------------------------------------------------------------
+# What Our Firms Want: the five wants, each open now (read live from the firm: te_pa_fw_firm_n and the row's
+# te_pa_fw_*_on). The scopes saved here are temporary and named for this block alone (te_pa_fw_*), so no caller's
+# permanent scope of the name can block them.
+# ---------------------------------------------------------------------------
+
+# A law: the law it names, its group unpaid for te_pa_favor_again_years (written at its turn, te_pa_fv_wants_turn; gone
+# once the law comes into force, te_pa_fv_law_settled).
+te_pa_fw_law_open = {
+	has_variable = te_pa_fv_wl_law
+	te_pa_fv_v_wl_pts > 0
+}
+
+# A legal basis where it asks to invest: the route te_pa_fv_basis_check pays, open while the host has not paid it, no
+# pledge or petition of rights waits, the host is not decentralized and we hold no investment rights there yet.
+te_pa_fw_ask_open = {
+	has_variable = te_pa_cn_ask
+	has_variable = te_pa_cn_ask_host
+	NOT = { has_variable = te_pa_rp_state }
+	NOT = { te_pa_fv_rights_asked = yes }
+	var:te_pa_cn_ask_host ?= { save_temporary_scope_as = te_pa_fw_host }
+	owner = { save_temporary_scope_as = te_pa_fw_home }
+	var:te_pa_cn_ask ?= { owner ?= scope:te_pa_fw_host }
+	trigger_if = {
+		limit = { has_variable_list = te_pa_fv_hosts }
+		NOT = { is_target_in_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_fw_host } }
+	}
+	scope:te_pa_fw_host = { NOT = { is_country_type = decentralized } }
+	NOT = { te_pa_cn_rights_held = { HOST = scope:te_pa_fw_host HOME = scope:te_pa_fw_home } }
+}
+
+# Investment rights where it holds a concession on a weaker basis (te_pa_fv_rw_*, its quarter's, te_pa_fv_rights_read):
+# open while the route would still pay there and we hold no investment rights in the host yet.
+te_pa_fw_held_open = {
+	has_variable = te_pa_fv_rw_host
+	has_variable = te_pa_fv_rw_state
+	var:te_pa_fv_rw_host ?= { save_temporary_scope_as = te_pa_fw_rw_host }
+	var:te_pa_fv_rw_state ?= { save_temporary_scope_as = te_pa_fw_rw_state }
+	owner = { save_temporary_scope_as = te_pa_fw_home }
+	te_pa_fv_rt_open = { HOST = te_pa_fw_rw_host STATE = te_pa_fw_rw_state }
+	NOT = { te_pa_cn_rights_held = { HOST = scope:te_pa_fw_rw_host HOME = scope:te_pa_fw_home } }
+}
+
+# An export market: it exports its output, its first look at its country's treaties is made (te_pa_fv_mk_seeded), and its
+# span is free.
+te_pa_fw_mk_open = {
+	has_variable = te_pa_fv_mk_seeded
+	te_pa_fv_mk_wants = yes
+	te_pa_fv_mk_free = yes
+}
+
+# A technology: the one it named at its turn, not yet researched.
+te_pa_fw_tech_open = {
+	has_variable = te_pa_fv_tw
+	te_pa_gen_fv_tech_held = no
+}
