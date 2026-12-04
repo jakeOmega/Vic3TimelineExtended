@@ -31,7 +31,7 @@ Pinned:
 - its own verb (OwnVerbTest): at its turn, while open, under its cap and with half a year's dues, it opens a local for a
   quarter's dues in the incorporated state with a harsh company town and the most turmoil, else the most populous
   incorporated state, never a second of its own in one state; its first local must be full before its second, and from
-  two on fewer than te_pa_lc_build_at_once may still be building; a local worn to 0 writes its closing line;
+  two on fewer than te_pa_rec_build_at_once (2) may still be building; a local worn to 0 writes its closing line;
 - the self-check org_local_modifier (SelfCheckTest): armed once at the first local to take its modifier, read at that
   state's next pulse: OK where both sums moved by the lines times the multiplier, BROKEN where the engine applied
   nothing, never armed at a multiplier of 0, and once a game;

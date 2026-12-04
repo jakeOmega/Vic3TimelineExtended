@@ -1824,7 +1824,9 @@ class TwoAtOnceTest(unittest.TestCase):
                 if "te_pa_rec_build_at_once" in line and not line.lstrip().startswith("#"):
                     readers.add((path.name, line.strip()))
         self.assertEqual(readers, {("te_pa_rec_values.txt", "te_pa_rec_build_at_once = 2"),
-                                   ("te_pa_rec_triggers.txt", "var:te_pa_rec_$H$_open < te_pa_rec_build_at_once")})
+                                   ("te_pa_rec_triggers.txt", "var:te_pa_rec_$H$_open < te_pa_rec_build_at_once"),
+                                   # an organization's locals take the same two at once (test_pa_locals.py)
+                                   ("te_pa_lc_triggers.txt", "te_pa_v_lc_open_n < te_pa_rec_build_at_once")})
         # every path that founds a further one of a kind by the firm's own rule reads it through te_pa_rec_built_up
         for path, name, kinds in (("common/scripted_triggers/te_pa_tech_triggers.txt",
                                    "te_pa_can_found_lab_but_money", ["lab"]),

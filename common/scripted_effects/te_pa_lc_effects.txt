@@ -478,7 +478,7 @@ te_pa_lc_rv_fade_one = {
 # ---------------------------------------------------------------------------
 
 # While its open body is open, under its cap (te_pa_lc_cap_value), with half a year's dues in Funds, and its locals built
-# up (te_pa_lc_built_up: its first full before its second, then fewer than te_pa_lc_build_at_once still building), it
+# up (te_pa_lc_built_up: its first full before its second, then fewer than te_pa_rec_build_at_once still building), it
 # opens a local in the state its archetype picks (te_pa_lc_pick), for a quarter's dues. A local closes only by wearing
 # down: at Underground and Armed, and while banned, its ceiling is 0 (te_pa_lc_ceiling_value), and unpaid it loses
 # strength; at 0 it ends (te_pa_lc_step_one, its line 471).

@@ -47,7 +47,8 @@ te_pa_lc_building = {
 	}
 }
 # Political movement scope, after te_pa_lc_count: its locals are built up enough for its own verb to open another. None
-# yet; or one, full; or two or more, fewer than te_pa_lc_build_at_once still building.
+# yet; or one, full; or two or more, fewer than the firms' te_pa_rec_build_at_once (2, the owner's two at once of
+# 2026-12-04) still building.
 te_pa_lc_built_up = {
 	OR = {
 		te_pa_v_lc_n <= 0
@@ -57,7 +58,7 @@ te_pa_lc_built_up = {
 		}
 		AND = {
 			te_pa_v_lc_n >= 2
-			te_pa_v_lc_open_n < te_pa_lc_build_at_once
+			te_pa_v_lc_open_n < te_pa_rec_build_at_once
 		}
 	}
 }

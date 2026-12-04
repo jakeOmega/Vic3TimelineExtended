@@ -141,10 +141,6 @@ te_pa_lc_open_funds_value = {
 	value = te_pa_funds_year
 	multiply = te_pa_lc_open_funds_share
 }
-# How many of its locals may still be building when it opens another, from its second on (its first must be full
-# first): the firms' te_pa_rec_build_at_once, 2 (the owner's decision of 2026-12-04, built on the pa-fillpace branch at
-# the same time), in a name of the locals' own until that lands.
-te_pa_lc_build_at_once = 2
 # Its locals still building, as its last count found them (te_pa_lc_count: no ceiling yet, or below it).
 te_pa_v_lc_open_n = { value = 0 if = { limit = { has_variable = te_pa_lc_open_n } value = var:te_pa_lc_open_n } }
 # State scope: its population, the order of the fallback pick (the most populous incorporated state).
