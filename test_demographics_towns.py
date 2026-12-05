@@ -268,6 +268,16 @@ class RowsTest(unittest.TestCase):
                                            rf"\{{ tooltip = \"te_demog_town_tt_{kind}\" }}\s*blockoverride \"town_name\" "
                                            rf"\{{ text = \"\[State\.{accessor}\]\" }}")
 
+    def test_a_slot_whose_state_is_gone_hides(self):
+        """Issue #2392: a slot can name a state the engine has destroyed (merged or split) until the lists' next draw,
+        each month; its container hides then, in vanilla's form (battle.gui: the state as the datacontext, State.IsValid
+        beside it), so its rows read nothing from NULL_STATE."""
+        slots = re.split(r"(?=flowcontainer = \{\s*datamodel)", self.rows)[1:]
+        self.assertEqual(len(slots), gen.SLOTS)
+        for i, slot in enumerate(slots, start=1):
+            with self.subTest(slot=i):
+                self.assertRegex(slot, r'datacontext = "\[Scope\.GetState\]"\s*visible = "\[State\.IsValid\]"')
+
     def test_three_shown_and_the_rest_under_show_all(self):
         flag = self.rows.index("GetVariableSystem.Exists('te_demog_towns_all_open')")
         self.assertLess(self.rows.index("te_dg_tw_l3"), flag)

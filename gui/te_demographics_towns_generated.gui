@@ -3,8 +3,9 @@
 # the country census fills (te_demog_town_country, te_demog_place_effects.txt), largest first. Each slot is a
 # one-state list, so an empty slot draws nothing; its row is one of six, by the town's kind (te_dg_tw<i>_c: 1
 # the capital, 2 the port, 3 the mining, 4 the farming, 5 the logging town, 0 the state's own name), read
-# on the country shown, which wrote the slot (a state that changed hands since has another owner). The first
-# three always; the rest under Show All (te_demog_towns_all_open).
+# on the country shown, which wrote the slot (a state that changed hands since has another owner). A slot whose
+# state the engine has destroyed since (merged or split) hides; the lists' next draw, each month, drops it (#2392).
+# The first three always; the rest under Show All (te_demog_towns_all_open).
 types te_demog_towns_generated
 {
 	type te_demog_town_rows = flowcontainer {
@@ -20,6 +21,7 @@ types te_demog_towns_generated
 			item = {
 				flowcontainer = {
 					datacontext = "[Scope.GetState]"
+					visible = "[State.IsValid]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -70,6 +72,7 @@ types te_demog_towns_generated
 			item = {
 				flowcontainer = {
 					datacontext = "[Scope.GetState]"
+					visible = "[State.IsValid]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -120,6 +123,7 @@ types te_demog_towns_generated
 			item = {
 				flowcontainer = {
 					datacontext = "[Scope.GetState]"
+					visible = "[State.IsValid]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -176,6 +180,7 @@ types te_demog_towns_generated
 				item = {
 					flowcontainer = {
 						datacontext = "[Scope.GetState]"
+						visible = "[State.IsValid]"
 						direction = vertical
 						ignoreinvisible = yes
 
@@ -226,6 +231,7 @@ types te_demog_towns_generated
 				item = {
 					flowcontainer = {
 						datacontext = "[Scope.GetState]"
+						visible = "[State.IsValid]"
 						direction = vertical
 						ignoreinvisible = yes
 
@@ -276,6 +282,7 @@ types te_demog_towns_generated
 				item = {
 					flowcontainer = {
 						datacontext = "[Scope.GetState]"
+						visible = "[State.IsValid]"
 						direction = vertical
 						ignoreinvisible = yes
 
@@ -326,6 +333,7 @@ types te_demog_towns_generated
 				item = {
 					flowcontainer = {
 						datacontext = "[Scope.GetState]"
+						visible = "[State.IsValid]"
 						direction = vertical
 						ignoreinvisible = yes
 
@@ -376,6 +384,7 @@ types te_demog_towns_generated
 				item = {
 					flowcontainer = {
 						datacontext = "[Scope.GetState]"
+						visible = "[State.IsValid]"
 						direction = vertical
 						ignoreinvisible = yes
 
@@ -426,6 +435,7 @@ types te_demog_towns_generated
 				item = {
 					flowcontainer = {
 						datacontext = "[Scope.GetState]"
+						visible = "[State.IsValid]"
 						direction = vertical
 						ignoreinvisible = yes
 
@@ -476,6 +486,7 @@ types te_demog_towns_generated
 				item = {
 					flowcontainer = {
 						datacontext = "[Scope.GetState]"
+						visible = "[State.IsValid]"
 						direction = vertical
 						ignoreinvisible = yes
 
