@@ -95,24 +95,30 @@ covert_ops_funding_defense_ic_per_level = 5
 # The target's own funding counts against every operation run against it
 # (#2397, 2026-12-04): the same cumulative table as the operator's stealth
 # above, read at the target's level (+3 / +8 / +13 / +19 at levels 2-5) and
-# added to the raw score, times this share. 0.5 (the owner, 2026-12-04: "I
-# might do defender at half"): +1.5 / +4 / +6.5 / +9.5. Funding stays worth
-# twice as much to the operator as to the target, so equal funding no longer
-# cancels: two services both at 5 are nearly blind to each other (10 - 19 +
-# 9.5 = 0.5 % before counterintelligence and efficiency), and matching a
-# rival's funding does not restore the base. A target that outspends the
-# operator still raises the risk, and one that funds nothing adds nothing.
-# 1, the alternative (the independent review's recommendation), is a full
-# mirror: at equal funding the two cancel and the base stands. 0 is main
-# before #2397, where the target's funding counted only through the capacity
-# iw_funding_defense adds (+20 at level 5, about 1.5 points against a rival of
-# ~200 capacity). Tables: covert_warfare.md § Detection.
-# The counter's figures print one decimal (|1) where a half shows: in
+# added to the raw score, times this share. Two thirds since 2026-12-05:
+# +2 / +5.3 / +8.7 / +12.7. It shipped at 0.5 (the owner, 2026-12-04: "I
+# might do defender at half": +1.5 / +4 / +6.5 / +9.5); told that at half two
+# services both at 5 are close to blind to each other (10 - 19 + 9.5 = 0.5 %
+# before counterintelligence and efficiency, 0.1 % with a full network), the
+# owner asked on 2026-12-05: "What about defender at 2/3rds?". Funding still
+# counts for more to the operator than to the target, so equal funding does
+# not cancel: both at 5 is 10 - 19 + 12.7 = 3.7 % at equal efficiency (before
+# counterintelligence), and an operator at 5 with
+# a full network against a defender at 5 still sits at the 0.1 % floor. A
+# target that outspends the operator raises the risk, and one that funds
+# nothing adds nothing. 1 is the full mirror (the independent review's
+# recommendation): at equal funding the two cancel and the base stands. 0 is
+# main before #2397, where the target's funding counted only through the
+# capacity iw_funding_defense adds (+20 at level 5, about 1.5 points against
+# a rival of ~200 capacity). Tables: covert_warfare.md § Detection.
+# 0.66667 is the nearest value to two thirds: script values hold five
+# decimals, and a literal keeps them exactly.
+# The counter's figures print one decimal (|1), since thirds show: in
 # je_iw_op_row_det_table (iw_det_tgt_fund), je_iw_ci_counter,
 # je_iw_ci_counter_tt, iw_increase_funding_effect_tt,
 # iw_decrease_funding_effect_tt, concept_funding_stealth_desc and
 # concept_operation_detection_desc (covert_funding_counter_at_5).
-covert_ops_defender_funding_share = 0.5
+covert_ops_defender_funding_share = 0.66667
 
 # Target counterintelligence: detection penalty from target IC advantage
 covert_ops_target_ic_factor = 15
@@ -383,9 +389,10 @@ covert_ai_spare_reserves_ratio = 0.5
 covert_ai_influence_floor = 300
 # The AI against a better-funded service (PR #2405's review, 2026-12-04).
 # Since #2397 a target's own funding counts against every operation run
-# against it (covert_target_funding_counter): an AI at funding 1 against a
-# service at 5 is caught about two months in five, and a great power at 3
-# against one at 5 about one in six (at a defender share of 1: the 50 %
+# against it (covert_target_funding_counter): at the review's 2029 capacities
+# an AI at funding 1 against a service at 5 is caught about 44 % a month, and
+# a great power at 3 against one at 5 about one month in five (at the half
+# share of 2026-12-04: 40 % and one in six; at a defender share of 1: the 50 %
 # ceiling and one in four). Against a target that funds its
 # own service covert_ai_outspent_levels or more above ours, the AI launches a
 # hostile operation only in a month whose roll passed (iw_ai_dares_outspent,

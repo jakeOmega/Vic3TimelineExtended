@@ -337,20 +337,20 @@ stealth and capacity follow the new level. A line under the stepper
 says so while it lasts.
 
 Funding from level 2 up gives Funding Stealth, points off every operation's
-Detection Risk, and counterintelligence capacity. It also adds half as many
-points to the Detection Risk of every foreign operation against you. Funding is
-worth twice as much to the operator as to the target, so matching a rival's
-funding doesn't bring its risk back to the base: two services that both fund
-at 5 are close to blind to each other.
+Detection Risk, and counterintelligence capacity. It also adds two thirds as
+many points to the Detection Risk of every foreign operation against you.
+Funding therefore counts for more to the operator than to the target, so
+matching a rival's funding doesn't bring its risk back to the base (see
+[Detection and exposure](#detection-and-exposure)).
 
 | Level | Name | Funding Stealth | Against operations on you | Counterintelligence |
 |---|---|---|---|---|
 | 0 | Dormant | Nothing can run | None | None |
 | 1 | Operational | None | None | None |
-| 2 | Professional | −3 points | +1.5 points | +5 intelligence capacity |
-| 3 | Covert Network | −8 points | +4 points | +10 intelligence capacity |
-| 4 | Black Budget | −13 points | +6.5 points | +15 intelligence capacity |
-| 5 | Deep State | −19 points | +9.5 points | +20 intelligence capacity |
+| 2 | Professional | −3 points | +2 points | +5 intelligence capacity |
+| 3 | Covert Network | −8 points | +5.3 points | +10 intelligence capacity |
+| 4 | Black Budget | −13 points | +8.7 points | +15 intelligence capacity |
+| 5 | Deep State | −19 points | +12.7 points | +20 intelligence capacity |
 
 From level 3, idle networks also decay half as fast. From level 4, Tradecraft
 no longer drifts down while nothing runs.
@@ -535,17 +535,17 @@ networks grow 15% faster. Falling below a tier never ends a running operation.
 Each operation against another country has its own monthly Detection Risk,
 shown on its row (hover it for how it is made up). It starts at 10%, falls with
 your Funding Stealth and your network in the target, and rises with priority,
-with the target's own funding (half the points of your stealth, read at its
-level), with the target's counterintelligence (its capacity plus its defense
-against that kind of operation, compared to yours; up to +20 points) and with
-any network the target holds inside your country (up to +10 points). Then the
-Efficiency Factor scales the sum. It compares your Covert Operation Efficiency,
+with the target's own funding (two thirds of the points of your stealth, read
+at its level), with the target's counterintelligence (its capacity plus its
+defense against that kind of operation, compared to yours; up to +20 points)
+and with any network the target holds inside your country (up to +10 points).
+Then the Efficiency Factor scales the sum. It compares your Covert Operation Efficiency,
 which technologies, laws and the Ministry of Intelligence and Security give,
 with the target's own: at the same efficiency it is ×1, a lead of yours
 lowers it to as little as ×0.2, and a lead of the target's raises it to as
 much as ×1.5. The risk stays within a range of 0.1% to 50%. Two services at
 the same efficiency that both fund at 1 catch an operation at about 10% a
-month, about ten months on average; both at 3, about 6%; both at 5, 0.5%.
+month, about ten months on average; both at 3, about 7%; both at 5, about 4%.
 The Operations section lists the base risk, your Funding Stealth and your
 Covert Operation Efficiency above the rows, and each row's hover gives its
 Efficiency Factor. Each operation rolls
@@ -659,7 +659,7 @@ an operation that is hurting you.
 Each unused slot becomes Domestic Intelligence Focus: +2 intelligence capacity,
 more separatism and coup resistance, calmer movements and better colonial
 garrisons. Your funding adds points to the Detection Risk of every foreign
-operation against you (+9.5 at level 5; see [Covert funding
+operation against you (+12.7 at level 5; see [Covert funding
 levels](#covert-funding-levels)). You also have three covert defenses, economic, military and
 ideological, each added to your capacity against operations of its kind. Strict
 IP Protection, Central Bank Independence and State Monopoly (Frontier AI
