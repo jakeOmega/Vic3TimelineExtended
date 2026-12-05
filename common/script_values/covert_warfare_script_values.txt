@@ -371,6 +371,37 @@ covert_ai_spare_reserves_ratio = 0.5
 # (covert_ai_can_spare_influence): above a great power's severe-tier cost of
 # 200 (a pact cost of 100, doubled for its rank), with 100 to spare.
 covert_ai_influence_floor = 300
+# The AI against a better-funded service (PR #2405's review, 2026-12-04).
+# Since #2397 a target's own funding counts against every operation run
+# against it (covert_target_funding_counter): an AI at funding 1 against a
+# service at 5 sits near the 50 % ceiling, and a great power at 3 against one
+# at 5 is caught about a quarter of months. Against a target that funds its
+# own service covert_ai_outspent_levels or more above ours, the AI launches a
+# hostile operation only in a month whose roll passed (iw_ai_dares_outspent,
+# rolled at covert_ai_outspent_weight in je_covert_warfare's monthly pulse;
+# covert_ai_dares_target in every hostile will_propose), so its launches
+# there are weighted by a fifth. A weight, not a test: a well-funded player
+# still sees the odd attempt. It sits in will_propose because the engine's
+# evaluation_chance sees no target (vanilla's diplomatic_action.md) and
+# propose_score orders the AI's choices rather than setting how often it
+# acts. An operation already running is left to run: will_break does not read
+# it. 1 turns the weight off; 0 makes it a test.
+covert_ai_outspent_levels = 2
+covert_ai_outspent_weight = 0.2
+# The month's roll, a percent (random's chance).
+covert_ai_outspent_roll_pct = {
+	value = covert_ai_outspent_weight
+	multiply = 100
+}
+# The lowest target funding level the weight applies to: ours plus
+# covert_ai_outspent_levels. Scope: country (the operator)
+covert_ai_outspent_level = {
+	value = covert_ai_outspent_levels
+	if = {
+		limit = { has_variable = iw_funding_level }
+		add = var:iw_funding_level
+	}
+}
 # ---- Watching a caught operation (starting figures, to tune in play) ----
 # Each operation a defender watches grows its network inside the attacker by
 # this much a month, as an operation of its own would but more (a busy

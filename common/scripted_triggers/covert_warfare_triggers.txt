@@ -760,6 +760,32 @@ covert_ai_target_worth_the_upkeep = {
 	}
 }
 
+# $TARGET$ funds its own covert service covert_ai_outspent_levels (2) or more
+# above our level: every operation of ours there faces its funding counter
+# with too little stealth to answer it (covert_target_funding_counter).
+# Parameters: $TARGET$ = country (a scope: reference)
+# Scope: country (the operator)
+covert_ai_outspent_by = {
+	$TARGET$ = { has_variable = iw_funding_level }
+	$TARGET$.var:iw_funding_level >= covert_ai_outspent_level
+}
+
+# The AI's weight against a better-funded service (covert_ai_outspent_weight,
+# covert_warfare_script_values.txt), in every hostile operation's will_propose:
+# true for a target that does not outspend us by covert_ai_outspent_levels,
+# and for one that does only in a month our roll passed (iw_ai_dares_outspent,
+# je_covert_warfare's monthly pulse). The target's funding counts the same for
+# every operator; this only weighs the AI's choice. test_covert_ai_targets.py
+# holds the list.
+# Parameters: $TARGET$ = country (a scope: reference)
+# Scope: country (the operator)
+covert_ai_dares_target = {
+	OR = {
+		has_variable = iw_ai_dares_outspent
+		NOT = { covert_ai_outspent_by = { TARGET = $TARGET$ } }
+	}
+}
+
 # Every operation but the two wartime ones costs influence (its pact cost,
 # covert_operations.txt § INFLUENCE). The AI launches one only when it can pay
 # it and still holds covert_ai_influence_floor, more than any operation costs

@@ -261,6 +261,22 @@ je_covert_warfare = {
 				remove_variable = iw_opened_early
 			}
 
+			# ---- The AI's weight against a better-funded service ----
+			# One roll a month (covert_ai_outspent_weight): in a month it
+			# passes, this AI may launch against a target that funds its own
+			# service covert_ai_outspent_levels or more above ours
+			# (covert_ai_dares_target, in every hostile will_propose). Who
+			# decides, not the rule: the target's funding counts the same for
+			# every operator.
+			if = {
+				limit = { is_player = no }
+				remove_variable = iw_ai_dares_outspent
+				random = {
+					chance = covert_ai_outspent_roll_pct
+					set_variable = iw_ai_dares_outspent
+				}
+			}
+
 			# ---- The world's best intelligence capacity, for the panel ----
 			# Display only: intelligence_capacity_relative turns it into the
 			# standing tier, the capacity bar and the overview tooltip. It is a
