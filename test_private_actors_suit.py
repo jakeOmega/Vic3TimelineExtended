@@ -1463,7 +1463,7 @@ class HoverTest(unittest.TestCase):
                 self.assertIn("$institution_ministry_of_labor$", self.value(key))
         # the buttons' "adds" is an upper bound now the ceiling can take some of it
         for key in ("te_pa_press_on_does_tt", "te_pa_press_heavy_does_tt"):
-            self.assertIn("this adds up to", self.value(key))
+            self.assertIn("start adds up to", self.value(key))
         self.assertIn("ScriptValue('te_pa_case_max')", self.value("te_pa_press_at_ceiling_tt"))
 
     def test_each_hover_under_the_long_tooltip_audits_500(self):
