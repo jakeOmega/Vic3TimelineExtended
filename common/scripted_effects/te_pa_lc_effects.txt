@@ -350,7 +350,8 @@ te_pa_lc_state_one = {
 # Political movement scope, scope:te_pa_home its country: the fall (the review's F1, the coordinator's decision of
 # 2026-12-04). Its open body zeroed as it falls from the open stages to Underground or Armed (te_pa_org_holdings_move,
 # the same moment and place), or banned (te_pa_osa_ban: a ban its movement's uprising keeps from moving its stage closes
-# its open body too), every local it holds ends at once, each with its line (471), wherever it stands: in its country's
+# its open body too), every local it holds ends at once, each with its line (473, or 474 where it goes over to the
+# organization's secret cells: te_pa_lc_fall_one), wherever it stands: in its country's
 # state, in a state the uprising against its country holds (no local of a fallen organization outlives a civil war), or
 # in a state another country took before the state pulse ended it. The § 4.6 locals "close as the organization is".
 # Its count, its open count and its upkeep's sum are 0 at once (te_pa_lc_count). The Map Room reads the state's own
@@ -386,13 +387,43 @@ te_pa_lc_fall_mv = {
 					var:te_pa_st_lc_$MV$_by ?= scope:te_pa_lc_home
 				}
 				save_scope_as = te_pa_lc_st
-				scope:te_pa_lc_mv = { te_pa_lc_line = { VERB = 471 } }
+				scope:te_pa_lc_mv = { te_pa_lc_fall_one = { MV = $MV$ } }
 				te_pa_lc_end = { MV = $MV$ }
 			}
 			clear_variable_list = te_pa_lc_wk
 		}
 	}
 	te_pa_lc_count = { MV = $MV$ }
+}
+# Political movement scope, scope:te_pa_lc_st the state of one local in the fall's walk, before its end drops its
+# figures (the owner, 2026-12-05: "perhaps locals should have a chance of spawning the cells"). While the
+# organization's secret cells are open (always after a fall to Underground or Armed, where its holdings' move has just
+# opened them; for a ban while its uprising holds the stage, only where its kind keeps cells from Militant), the local
+# goes over to them on a roll of te_pa_lc_fall_cell_chance: the cells gain te_pa_lc_fall_cell_share of its strength,
+# never past their ceiling (te_pa_lc_fall_cell_after, written by te_pa_org_cell_take_local, as the organizations'
+# files write every holding of theirs), and its line says so (474). Otherwise it closes (473). Each roll is the local's
+# own, so a fall of five locals sends over between none and five. No walk of its own: it runs inside
+# te_pa_lc_fall_mv's, once a local.
+te_pa_lc_fall_one = {
+	te_pa_drop = { VAR = te_pa_lc_fall_over }
+	if = {
+		limit = { te_pa_org_h_open = { H = cell } }
+		random = {
+			chance = te_pa_lc_fall_cell_chance
+			set_variable = te_pa_lc_fall_over
+		}
+	}
+	if = {
+		limit = { has_variable = te_pa_lc_fall_over }
+		remove_variable = te_pa_lc_fall_over
+		set_variable = { name = te_pa_lc_fall_str value = scope:te_pa_lc_st.var:te_pa_st_lc_$MV$_str }
+		te_pa_org_cell_take_local = yes
+		remove_variable = te_pa_lc_fall_str
+		te_pa_lc_line = { VERB = 474 }
+	}
+	else = {
+		te_pa_lc_line = { VERB = 473 }
+	}
 }
 # Political movement scope, A1b's Ban (te_pa_osa_ban): the fall behind a click-only marker, as te_pa_osa_stage_click is
 # (a button's hover walks its effect writing nothing, so the walk would read the index unset every frame). Where the
@@ -659,8 +690,8 @@ te_pa_lc_unname_one = {
 # While its open body is open, under its cap (te_pa_lc_cap_value), with half a year's dues in Funds, and its locals built
 # up (te_pa_lc_built_up: its first full before its second, then fewer than te_pa_rec_build_at_once still building), it
 # opens a local in the state its archetype picks (te_pa_lc_pick), for a quarter's dues. A local ends at its
-# organization's fall to Underground or Armed or a ban (te_pa_lc_fall, its line 471), in a state another country takes
-# (te_pa_lc_state_one), or worn to 0, unpaid or above a lowered ceiling (te_pa_lc_step_one, its line 471).
+# organization's fall to Underground or Armed or a ban (te_pa_lc_fall, its line 473 or 474), in a state another
+# country takes (te_pa_lc_state_one), or worn to 0, unpaid or above a lowered ceiling (te_pa_lc_step_one, its line 471).
 te_pa_lc_turn = {
 	if = {
 		limit = {
@@ -769,7 +800,7 @@ te_pa_lc_open_at = {
 
 # Political movement scope: a local's line, the organization its actor. te_pa_lc_line_at: at the state just picked
 # (scope:te_pa_lc_pick), with what it paid (470, 472); te_pa_lc_line: at the local loaded in a walk (scope:te_pa_lc_st;
-# 471, it closes).
+# 471, it closes; 473 and 474, it closes at the fall).
 te_pa_lc_line_at = {
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_lc_pick = { save_scope_as = te_pa_l_target }

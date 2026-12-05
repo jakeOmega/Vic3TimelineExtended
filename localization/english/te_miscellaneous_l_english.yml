@@ -12361,6 +12361,8 @@
  te_pa_ledger_verb_470:0 "opens a local in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] for @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!"
  te_pa_ledger_verb_471:0 "closes its local in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName], worn down to nothing"
  te_pa_ledger_verb_472:0 "opens a local in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] at its government's request, for #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! [concept_te_pa_favor]"
+ te_pa_ledger_verb_473:0 "closes its local in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] as it goes underground"
+ te_pa_ledger_verb_474:0 "folds its local in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] into its secret cells as it goes underground"
  te_pa_ledger_verb_48:0 "no longer keeps a press"
  te_pa_ledger_verb_49:0 "has its press closed by the government"
  te_pa_ledger_verb_5:0 "now seeks $te_pa_goal_5$: [ScriptContainer.GetCustom('te_pa_reason_text')]"
