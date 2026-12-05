@@ -2243,6 +2243,13 @@ types covert_operations_widget_types
 				text = "je_iw_funding_state"
 			}
 			covert_cc_funding_stepper = { }
+			# The funding hold (covert_funding_hold_days): only while upkeep is
+			# still charged at a higher level raised to within the hold, which
+			# level and for how many more days.
+			covert_text = {
+				visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_charged_level'), JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display') )]"
+				text = "je_iw_funding_hold"
+			}
 
 			### The six levels as a table (owner, round 3): what each buys and
 			### what it costs a week now, the level in force tinted. The costs

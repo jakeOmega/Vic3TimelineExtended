@@ -2951,9 +2951,82 @@ covert_refresh_funding_state = {
 	covert_ops_sync_all = yes
 }
 
+# ---- The funding hold (covert_funding_hold_days, covert_warfare_script_values.txt) ----
+# A raise is paid for at least the hold: upkeep is charged at the higher of the
+# level and the highest one raised to within it (covert_funding_charged_level).
+# One rule for every writer that can raise iw_funding_level: stage the old
+# level first (covert_funding_stage_raise), write, then call
+# covert_funding_record_if_raised, which stamps the new level with today's date
+# if it went up. The increase stepper below does; so does the AI's monthly
+# branch in je_covert_warfare.txt, whose record follows the early unlock's cap,
+# so a level the cap takes back in the same pulse is never stamped. A cut
+# stamps nothing. covert_stop_for_rule clears the stamps (covert_funding_clear_hold).
+# Scope: country
+covert_funding_stage_raise = {
+	set_variable = { name = iw_funding_level_before value = 0 }
+	if = {
+		limit = { has_variable = iw_funding_level }
+		set_variable = { name = iw_funding_level_before value = var:iw_funding_level }
+	}
+}
+
+covert_funding_record_if_raised = {
+	if = {
+		limit = {
+			has_variable = iw_funding_level_before
+			has_variable = iw_funding_level
+			var:iw_funding_level > var:iw_funding_level_before
+		}
+		covert_funding_record_raise = yes
+	}
+	remove_variable = iw_funding_level_before
+}
+
+# Stamp the level now held with today's date (game_date, a day count). The
+# remove first restarts the engine's timer for certain; the rule itself reads
+# the date (covert_funding_held_level). One branch a level up to
+# iw_funding_level_max (5); a raise to a level stamps that level only, as the
+# highest live stamp is the one charged.
+covert_funding_record_raise = {
+	if = {
+		limit = { var:iw_funding_level >= 5 }
+		remove_variable = iw_funding_raised_5
+		set_variable = { name = iw_funding_raised_5 value = game_date days = covert_funding_hold_days }
+	}
+	else_if = {
+		limit = { var:iw_funding_level >= 4 }
+		remove_variable = iw_funding_raised_4
+		set_variable = { name = iw_funding_raised_4 value = game_date days = covert_funding_hold_days }
+	}
+	else_if = {
+		limit = { var:iw_funding_level >= 3 }
+		remove_variable = iw_funding_raised_3
+		set_variable = { name = iw_funding_raised_3 value = game_date days = covert_funding_hold_days }
+	}
+	else_if = {
+		limit = { var:iw_funding_level >= 2 }
+		remove_variable = iw_funding_raised_2
+		set_variable = { name = iw_funding_raised_2 value = game_date days = covert_funding_hold_days }
+	}
+	else_if = {
+		limit = { var:iw_funding_level >= 1 }
+		remove_variable = iw_funding_raised_1
+		set_variable = { name = iw_funding_raised_1 value = game_date days = covert_funding_hold_days }
+	}
+}
+
+covert_funding_clear_hold = {
+	remove_variable = iw_funding_raised_1
+	remove_variable = iw_funding_raised_2
+	remove_variable = iw_funding_raised_3
+	remove_variable = iw_funding_raised_4
+	remove_variable = iw_funding_raised_5
+}
+
 covert_effect_increase_funding = {
 	custom_tooltip = iw_increase_funding_effect_tt
 	hidden_effect = {
+		covert_funding_stage_raise = yes
 		if = {
 			limit = { NOT = { has_variable = iw_funding_level } }
 			set_variable = { name = iw_funding_level value = 1 }
@@ -2962,6 +3035,7 @@ covert_effect_increase_funding = {
 			change_variable = { name = iw_funding_level add = 1 }
 			clamp_variable = { name = iw_funding_level min = 0 max = iw_funding_level_max }
 		}
+		covert_funding_record_if_raised = yes
 		covert_refresh_funding_state = yes
 	}
 }
@@ -3015,9 +3089,12 @@ covert_effect_stand_down = {
 # event. The agent networks go too, as the monthly reap takes one: Space
 # Race intelligence (sr_has_intel_tier), loose material's leads and the map
 # read them. Tradecraft and the exposure records stay; the operations'
-# own modifiers last three months and lapse.
+# own modifiers last three months and lapse. The funding hold's stamps go
+# (covert_funding_clear_hold): the entry's upkeep ends with it, and a service
+# the rule's return reopens starts at 0 with nothing held.
 covert_stop_for_rule = {
 	set_variable = { name = iw_funding_level value = 0 }
+	covert_funding_clear_hold = yes
 	if = {
 		limit = { has_variable_list = iw_nets }
 		every_in_list = {

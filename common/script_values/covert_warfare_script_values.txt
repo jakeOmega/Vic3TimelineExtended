@@ -180,6 +180,22 @@ covert_agency_funding_cap = 2
 # war_support_from_looming_bankruptcy does).
 iw_ai_funding_bankruptcy_weeks = 26
 
+# ---- The funding hold (PR #2405's review, 2026-12-04) ----
+# A raise in covert funding is paid for at least this many days, even if
+# funding is cut again sooner. The monthly pulse reads funding on the 1st (every
+# operation's detection, the target's counter included, our own stealth, the
+# Tradecraft hold and the networks' slower decay), while upkeep follows the
+# level within a few days: without the hold a service could sit at level 1,
+# step to 5 the day before the pulse and back the day after, and buy the full
+# level for a few days' upkeep. Each raise stamps its level with the day
+# (iw_funding_raised_<N>, covert_funding_record_raise, covert_warfare_effects.txt);
+# upkeep is charged at the current level or the highest one raised to within
+# the hold, whichever is higher (covert_funding_charged_level). A cut long
+# after the last raise lowers upkeep at once. Days, a bare number: the stamps'
+# set_variable reads it as their lifetime. 0 turns the hold off (no stamp is
+# ever live).
+covert_funding_hold_days = 30
+
 # ---- Per-operation priority (slice 3) ----
 # An operation's priority (iw_priority on its container, 1 when missing)
 # multiplies what it does, what it costs and how exposed it is, and it fills
@@ -575,22 +591,132 @@ covert_operations_cost_scale = {
 	multiply = 0.00005 # small, but multiplied by funding level and number of ops, so it adds up for big economies
 }
 
+# ---- The funding hold (covert_funding_hold_days, Section 1) ----
+# The first day still inside the hold: a raise stamped after it is live.
+# game_date is a day count (scripting_best_practices.md, `days` vs `months`).
+covert_funding_hold_cutoff = {
+	value = game_date
+	subtract = covert_funding_hold_days
+}
+
+# The highest level funding was raised to within covert_funding_hold_days, 0
+# if none (a save from before the hold has no stamps). The engine also drops
+# each stamp after the hold (its set_variable's days); the date test keeps the
+# rule true where a timer is not carried over (a revolution's winner inherits
+# the loser's variables, scripting_best_practices.md, and whether with their
+# timers is unverified). One branch a level up to iw_funding_level_max (5).
+# Scope: country
+covert_funding_held_level = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = iw_funding_raised_5
+			var:iw_funding_raised_5 > covert_funding_hold_cutoff
+		}
+		value = 5
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_funding_raised_4
+			var:iw_funding_raised_4 > covert_funding_hold_cutoff
+		}
+		value = 4
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_funding_raised_3
+			var:iw_funding_raised_3 > covert_funding_hold_cutoff
+		}
+		value = 3
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_funding_raised_2
+			var:iw_funding_raised_2 > covert_funding_hold_cutoff
+		}
+		value = 2
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_funding_raised_1
+			var:iw_funding_raised_1 > covert_funding_hold_cutoff
+		}
+		value = 1
+	}
+}
+
+# Days until covert_funding_held_level's stamp runs out (30 on the day of the
+# raise), for the funding row and the decrease stepper's hover. The same
+# ladder, so it reads the stamp that sets the held level.
+# Scope: country
+covert_funding_hold_days_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = iw_funding_raised_5
+			var:iw_funding_raised_5 > covert_funding_hold_cutoff
+		}
+		value = var:iw_funding_raised_5
+		subtract = covert_funding_hold_cutoff
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_funding_raised_4
+			var:iw_funding_raised_4 > covert_funding_hold_cutoff
+		}
+		value = var:iw_funding_raised_4
+		subtract = covert_funding_hold_cutoff
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_funding_raised_3
+			var:iw_funding_raised_3 > covert_funding_hold_cutoff
+		}
+		value = var:iw_funding_raised_3
+		subtract = covert_funding_hold_cutoff
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_funding_raised_2
+			var:iw_funding_raised_2 > covert_funding_hold_cutoff
+		}
+		value = var:iw_funding_raised_2
+		subtract = covert_funding_hold_cutoff
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_funding_raised_1
+			var:iw_funding_raised_1 > covert_funding_hold_cutoff
+		}
+		value = var:iw_funding_raised_1
+		subtract = covert_funding_hold_cutoff
+	}
+}
+
+# The level upkeep is charged at: the current level, or the held level when
+# that is higher. Scope: country
+covert_funding_charged_level = {
+	value = 0
+	if = {
+		limit = { has_variable = iw_funding_level }
+		add = var:iw_funding_level
+	}
+	min = covert_funding_held_level
+}
+
 # Funding cost: strength of the covert_operation_funding_cost modifier, declared
-# on je_covert_warfare (0 at funding 0, where the old pulse removed it).
-# Scales with the priority-weighted operation count + 1 (base maintenance) and funding level
+# on je_covert_warfare (0 at funding 0 with no raise held, where the old pulse
+# removed it).
+# Scales with the priority-weighted operation count + 1 (base maintenance) and
+# the funding level charged (covert_funding_charged_level: the level, or one
+# raised to within covert_funding_hold_days when higher)
 covert_operation_cost_mult = {
 	value = 0
 	owner = {
 		add = covert_priority_cost_units
 		add = 1 # base maintenance — you pay for defensive benefits even with no ops
-		# Scale by funding level (0-5); 0 means no cost
-		multiply = {
-			value = 0
-			if = {
-				limit = { has_variable = iw_funding_level }
-				add = var:iw_funding_level
-			}
-		}
+		# Scale by the funding level charged (0-5); 0 means no cost
+		multiply = covert_funding_charged_level
 		# Scale with GDP so big economies pay proportionally
 		multiply = covert_operations_cost_scale
 	}
@@ -957,14 +1083,11 @@ covert_operation_cost_display = {
 
 # What one more operation at priority 1 adds to the weekly covert budget, for
 # the launch summary (COV-2, covert_op_launch_summary): one more unit in
-# covert_operation_cost_mult, at the funding level now.
+# covert_operation_cost_mult, at the funding level charged now (the funding
+# hold, covert_funding_charged_level).
 # Scope: country
 covert_launch_added_upkeep = {
-	value = 0
-	if = {
-		limit = { has_variable = iw_funding_level }
-		add = var:iw_funding_level
-	}
+	value = covert_funding_charged_level
 	multiply = covert_operations_cost_scale
 	round = yes
 }
@@ -1000,26 +1123,40 @@ covert_funding_next_level_down = {
 	round = yes
 }
 
+# The level charged after a step up or down: the new level, or a higher one
+# raised to within the funding hold (covert_funding_held_level). A raise is
+# stamped, so after a step up it is the new level unless a higher stamp runs.
+covert_funding_charged_at_next_up = {
+	value = covert_funding_next_level_up
+	min = covert_funding_held_level
+}
+
+covert_funding_charged_at_next_down = {
+	value = covert_funding_next_level_down
+	min = covert_funding_held_level
+}
+
 # Cost at the next-up funding level
 covert_operation_cost_at_next_up = {
 	value = 0
 	owner = {
 		add = covert_priority_cost_units
 		add = 1
-		multiply = covert_funding_next_level_up
+		multiply = covert_funding_charged_at_next_up
 		multiply = covert_operations_cost_scale
 	}
 	min = 0
 	round = yes
 }
 
-# Cost at the next-down funding level
+# Cost at the next-down funding level: still the held level's while the
+# funding hold runs (covert_funding_charged_at_next_down)
 covert_operation_cost_at_next_down = {
 	value = 0
 	owner = {
 		add = covert_priority_cost_units
 		add = 1
-		multiply = covert_funding_next_level_down
+		multiply = covert_funding_charged_at_next_down
 		multiply = covert_operations_cost_scale
 	}
 	min = 0

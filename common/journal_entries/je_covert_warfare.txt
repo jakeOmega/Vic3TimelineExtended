@@ -135,6 +135,10 @@ je_covert_warfare = {
 				limit = {
 					is_player = no
 				}
+				# The funding hold (covert_funding_hold_days): the level before
+				# this branch, so the record after the cap below stamps a raise
+				# as the increase stepper's does.
+				covert_funding_stage_raise = yes
 				# In default or severe financial trouble: cut funding
 				# But if we have active ops, drop to 1 instead of 0 to avoid
 				# auto-cancelling all operations (which wastes the setup investment)
@@ -244,6 +248,11 @@ je_covert_warfare = {
 				}
 				set_variable = { name = iw_funding_level value = covert_agency_funding_cap }
 			}
+			# The AI's raise, if its branch above raised the level, held for
+			# covert_funding_hold_days like a stepper's. After the cap, so a
+			# level the cap takes back is never stamped. Nothing is staged for
+			# a player: a no-op.
+			covert_funding_record_if_raised = yes
 			if = {
 				limit = {
 					has_variable = iw_opened_early
