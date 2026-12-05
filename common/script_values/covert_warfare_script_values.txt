@@ -55,6 +55,16 @@ covert_ops_detection_floor = 0.1
 # constant so the operation row's breakdown can print it.
 covert_ops_detection_ceiling = 50
 
+# Covert efficiency as a lead (#2397, covert_detection_efficiency_factor):
+# how much of the target's own efficiency counts against ours (1: all of it,
+# so equal technology gives x1; 0: main before #2397, our efficiency alone),
+# and the factor's floor and cap. The floor, a fifth, is the old floor, now
+# reached at a lead of 0.8 (era 11 against era 7). The cap holds a laggard's
+# operation against a leader to at most 1.5 times the raw score.
+covert_detection_target_efficiency_share = 1
+covert_detection_efficiency_factor_min = 0.2
+covert_detection_efficiency_factor_max = 1.5
+
 # The top-bar alert iw_detection_high (common/alert_types/te_system_alerts.txt;
 # owner, 2026-11-30): an operation against another country at this monthly
 # Detection Risk or more, twice the base: about half are caught within three
@@ -81,6 +91,18 @@ covert_alert_ops_high = {
 
 # Counterintelligence IC bonus per funding level above 1 (applied via iw_funding_defense modifier)
 covert_ops_funding_defense_ic_per_level = 5
+
+# The target's own funding counts against every operation run against it
+# (#2397, 2026-12-04): the same cumulative table as the operator's stealth
+# above, read at the target's level (+3 / +8 / +13 / +19 at levels 2-5) and
+# added to the raw score, times this share. 1 is a full mirror: at equal
+# funding the two cancel and the base stands, a target that outspends the
+# operator raises the risk, and one that funds nothing adds nothing. 0 is
+# main before #2397, where the target's funding counted only through the
+# capacity iw_funding_defense adds (+20 at level 5, about 1.5 points against a
+# rival of ~200 capacity). 0.5 would leave funding worth twice as much to the
+# operator as to the target. Tables: covert_warfare.md § Detection.
+covert_ops_defender_funding_share = 1
 
 # Target counterintelligence: detection penalty from target IC advantage
 covert_ops_target_ic_factor = 15
@@ -576,9 +598,10 @@ covert_operation_cost_mult = {
 }
 
 # Detection chance per month for active operations
-# Factors: base risk, funding reduction, target counterintelligence (IC + type defense), operation priority, attacker efficiency
-# Formula: raw = base - funding_reduction - network + target_defense_penalty + their_network + priority_penalty, final = raw × (1 - efficiency), clamped [covert_ops_detection_floor, covert_ops_detection_ceiling]
-# var:target_max_ic and var:target_type_defense must be set before evaluating.
+# Factors: base risk, funding reduction, the target's funding counter, target counterintelligence (IC + type defense), operation priority, efficiency lead
+# Formula: raw = base - funding_reduction + target_funding_counter - network + target_defense_penalty + their_network + priority_penalty,
+# final = raw × covert_detection_efficiency_factor (1 - (our efficiency - theirs), 0.2 to 1.5), clamped [covert_ops_detection_floor, covert_ops_detection_ceiling]
+# var:target_max_ic, var:target_type_defense, var:iw_tgt_funding_staging and var:iw_tgt_eff_staging must be set before evaluating.
 covert_operation_detection_chance = {
 	value = covert_ops_detection_base
 	# Higher funding reduces detection risk (better tradecraft)
@@ -610,6 +633,9 @@ covert_operation_detection_chance = {
 		}
 		subtract = covert_ops_detection_funding_5_reduction
 	}
+	# The target's own funding, the same table read at its level (#2397).
+	# Staged per operation by covert_op_refresh_detection; 0 without one.
+	add = covert_target_funding_counter
 	# A network inside the target hides the operation (slice 4). Staged per
 	# operation by covert_op_refresh_detection; 0 without a network.
 	subtract = covert_net_detect_reduction
@@ -622,7 +648,8 @@ covert_operation_detection_chance = {
 	# Priority: a busier operation is more exposed (before efficiency, so
 	# better tradecraft still hides most of it)
 	add = covert_op_priority_detect_penalty
-	# Attacker's efficiency reduces detection: multiply by (1 - eff_mult), floor 0.2
+	# Our efficiency against the target's: 1 at a level, lower for a lead of
+	# ours, higher for one of theirs (covert_detection_efficiency_factor)
 	multiply = covert_detection_efficiency_factor
 	# Per-operation roll scale (Section 1) applied here so the widget row and
 	# the roll (covert_op_roll_chance) read the exact same number.
@@ -631,14 +658,76 @@ covert_operation_detection_chance = {
 	max = covert_ops_detection_ceiling
 }
 
-# What the attacker's efficiency leaves of the raw detection score: (1 - eff_mult),
-# never below 0.2. Its own value so the operation row's breakdown (COV-5) prints
-# the factor the chance used.
+# What covert efficiency does to the raw detection score: our efficiency
+# counted as a lead over the target's own (#2397, 2026-12-04), 1 - (ours -
+# covert_detection_target_efficiency_share × theirs), held between
+# covert_detection_efficiency_factor_min and _max. The technologies that grant
+# it (cryptography to quantum communications) serve counterintelligence as
+# well, and both sides research them: at a level the factor is 1 and the
+# raw score stands, a lead of 0.4 makes it 0.6, a lead of 0.8 or more reaches
+# the floor of 0.2, and a target ahead by 0.5 or more raises it to 1.5. On
+# main before #2397 the target's efficiency did not count (share 0), so the
+# era 10 and 11 technologies alone took most advanced countries to the floor
+# and cut every detection to a fifth, whatever the target spent. The
+# target's efficiency is staged per operation by covert_op_refresh_detection
+# (iw_tgt_eff_staging); missing, it reads as 0, the old level form. Its own
+# value so the operation row's breakdown (COV-5) prints the factor the chance
+# used.
 # Scope: operator country
 covert_detection_efficiency_factor = {
 	value = 1
 	subtract = modifier:country_covert_operation_efficiency_mult
-	min = 0.2
+	if = {
+		limit = { has_variable = iw_tgt_eff_staging }
+		add = {
+			value = var:iw_tgt_eff_staging
+			multiply = covert_detection_target_efficiency_share
+		}
+	}
+	min = covert_detection_efficiency_factor_min
+	max = covert_detection_efficiency_factor_max
+}
+
+# The target's funding counter (#2397): covert_ops_detection_funding_N_reduction
+# summed to the target's level, times covert_ops_defender_funding_share, raw
+# points added before efficiency. var:iw_tgt_funding_staging is the target's
+# iw_funding_level, staged per operation by covert_op_refresh_detection (0 for
+# a target with no covert service).
+# Scope: operator country
+covert_target_funding_counter = {
+	value = 0
+	if = {
+		limit = { has_variable = iw_tgt_funding_staging }
+		if = {
+			limit = { var:iw_tgt_funding_staging >= 2 }
+			add = covert_ops_detection_funding_2_reduction
+		}
+		if = {
+			limit = { var:iw_tgt_funding_staging >= 3 }
+			add = covert_ops_detection_funding_3_reduction
+		}
+		if = {
+			limit = { var:iw_tgt_funding_staging >= 4 }
+			add = covert_ops_detection_funding_4_reduction
+		}
+		if = {
+			limit = { var:iw_tgt_funding_staging >= 5 }
+			add = covert_ops_detection_funding_5_reduction
+		}
+		multiply = covert_ops_defender_funding_share
+	}
+}
+
+# The target's covert efficiency as a whole percent, for the operation row's
+# breakdown (iw_tgt_eff on the container). Staged like the factor.
+# Scope: operator country
+covert_target_efficiency_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = iw_tgt_eff_staging }
+		add = var:iw_tgt_eff_staging
+		multiply = 100
+	}
 }
 
 # Target counterintelligence: penalty based on target's total defense vs yours.
@@ -787,52 +876,12 @@ covert_funding_level_display = {
 }
 
 covert_detection_efficiency_pct_display = {
-	# Shows efficiency as percentage reduction (e.g., 15 means 15% efficiency = detection × 0.85)
+	# Our covert efficiency as a whole percent (15 means 0.15). Since #2397 each
+	# operation measures it against its target's (covert_detection_efficiency_factor).
 	value = 0
 	owner = {
 		add = modifier:country_covert_operation_efficiency_mult
 		multiply = 100
-	}
-	round = yes
-}
-
-# Absolute detection reduction from efficiency, for additive display
-# = raw_risk × efficiency_mult
-covert_detection_efficiency_reduction = {
-	value = 0
-	owner = {
-		add = covert_ops_detection_base
-		if = {
-			limit = {
-				has_variable = iw_funding_level
-				var:iw_funding_level >= 2
-			}
-			subtract = covert_ops_detection_funding_2_reduction
-		}
-		if = {
-			limit = {
-				has_variable = iw_funding_level
-				var:iw_funding_level >= 3
-			}
-			subtract = covert_ops_detection_funding_3_reduction
-		}
-		if = {
-			limit = {
-				has_variable = iw_funding_level
-				var:iw_funding_level >= 4
-			}
-			subtract = covert_ops_detection_funding_4_reduction
-		}
-		if = {
-			limit = {
-				has_variable = iw_funding_level
-				var:iw_funding_level >= 5
-			}
-			subtract = covert_ops_detection_funding_5_reduction
-		}
-		add = target_counterintelligence_penalty
-		multiply = modifier:country_covert_operation_efficiency_mult
-		min = 0
 	}
 	round = yes
 }
@@ -1037,6 +1086,84 @@ covert_funding_ci_ic_at_4 = {
 covert_funding_ci_ic_at_5 = {
 	value = covert_ops_funding_defense_ic_per_level
 	multiply = 4
+}
+
+# What our funding adds to the Detection Risk of every foreign operation
+# against us (#2397): covert_target_funding_counter, read from our side. At
+# each level for the Counterintelligence row's hover, at ours for the row,
+# and one level up or down for the funding stepper's hover.
+covert_funding_counter_at_2 = {
+	value = covert_funding_detect_reduction_at_2
+	multiply = covert_ops_defender_funding_share
+}
+
+covert_funding_counter_at_3 = {
+	value = covert_funding_detect_reduction_at_3
+	multiply = covert_ops_defender_funding_share
+}
+
+covert_funding_counter_at_4 = {
+	value = covert_funding_detect_reduction_at_4
+	multiply = covert_ops_defender_funding_share
+}
+
+covert_funding_counter_at_5 = {
+	value = covert_funding_detect_reduction_at_5
+	multiply = covert_ops_defender_funding_share
+}
+
+covert_funding_counter_display = {
+	value = 0
+	owner = {
+		add = covert_ops_funding_detection_reduction_display
+		multiply = covert_ops_defender_funding_share
+	}
+}
+
+covert_funding_counter_at_next_up = {
+	value = 0
+	owner = {
+		if = {
+			limit = { covert_funding_next_level_up >= 2 }
+			add = covert_ops_detection_funding_2_reduction
+		}
+		if = {
+			limit = { covert_funding_next_level_up >= 3 }
+			add = covert_ops_detection_funding_3_reduction
+		}
+		if = {
+			limit = { covert_funding_next_level_up >= 4 }
+			add = covert_ops_detection_funding_4_reduction
+		}
+		if = {
+			limit = { covert_funding_next_level_up >= 5 }
+			add = covert_ops_detection_funding_5_reduction
+		}
+		multiply = covert_ops_defender_funding_share
+	}
+}
+
+covert_funding_counter_at_next_down = {
+	value = 0
+	owner = {
+		if = {
+			limit = { covert_funding_next_level_down >= 2 }
+			add = covert_ops_detection_funding_2_reduction
+		}
+		if = {
+			limit = { covert_funding_next_level_down >= 3 }
+			add = covert_ops_detection_funding_3_reduction
+		}
+		if = {
+			limit = { covert_funding_next_level_down >= 4 }
+			add = covert_ops_detection_funding_4_reduction
+		}
+		if = {
+			limit = { covert_funding_next_level_down >= 5 }
+			add = covert_ops_detection_funding_5_reduction
+		}
+		multiply = covert_ops_defender_funding_share
+	}
 }
 
 # The base monthly detection rate, for the detection-factors block. A thin

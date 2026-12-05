@@ -2426,6 +2426,18 @@ types covert_operations_widget_types
 					text = "je_iw_ci_funding"
 				}
 			}
+			# What our funding adds to the Detection Risk of every foreign
+			# operation against us (#2397): the operator's stealth table read
+			# at our level (covert_target_funding_counter).
+			covert_value_row = {
+				tooltip = "je_iw_ci_counter_tt"
+				blockoverride "row_label" {
+					text = "je_iw_ci_counter_label"
+				}
+				blockoverride "row_value" {
+					text = "je_iw_ci_counter"
+				}
+			}
 			covert_value_row = {
 				tooltip = "je_iw_ci_economic_tt"
 				blockoverride "row_label" {
