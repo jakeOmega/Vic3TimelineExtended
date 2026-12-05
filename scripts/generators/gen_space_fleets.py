@@ -709,7 +709,7 @@ def render_slot_triggers(n: int) -> list[str]:
     out += ["\t}", "}",
             "# It can never leave (review of #2355): away from a dock, out of supply, and",
             "# with less propellant than the cheapest leg out of where it is at any phase,",
-            "# on its drive (a fleet of rapid response alone short of its own leg flies its",
+            "# by its drive, rapid response alone too (short of its own leg it flies its",
             "# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).",
             f"{var(n, 'stranded')} = {{",
             f"\thas_variable = {loc}",
@@ -717,9 +717,10 @@ def render_slot_triggers(n: int) -> list[str]:
             f"\t{var(n, 'supply_value')} <= 0",
             "\tOR = {"]
     for lc in LOCATIONS[1:]:
-        for pace, reader in PACE_LEGS.items():
-            out.append(f"\t\tAND = {{ var:{loc} = {lc.code} {var(n, 'pace')} = {pace} "
-                       f"{var(n, 'dv_value')} < sr_leg_dv_min_from_{reader.removeprefix('rapid_')}_{lc.key} }}")
+        for level, drive in enumerate(DRIVES):
+            drive_test = f"{var(n, 'drive_value')} >= {level}" if level == len(DRIVES) - 1 else f"{var(n, 'drive_value')} = {level}"
+            out.append(f"\t\tAND = {{ var:{loc} = {lc.code} {drive_test} "
+                       f"{var(n, 'dv_value')} < sr_leg_dv_min_from_{drive}_{lc.key} }}")
     out += ["\t}", "}"]
     for b in LOCATIONS:
         out += [f"{var(n, f'may_depart_{b.key}')} = {{",

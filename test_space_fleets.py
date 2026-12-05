@@ -4981,15 +4981,17 @@ class SupplyInTransitTest(unittest.TestCase):
                 self.assertEqual("sr_fl_1_loc" not in fx.vars, gone)
                 self.assertEqual(fx.calls.count("sr_fl_clear_at"), int(gone))
                 self.assertEqual(fx.calls.count("sr_fl_attrition_at"), int(not gone and supply == 0))
-        # The trigger covers every location but Earth (always a dock) at every pace, by the drive's
-        # cheapest leg: a fleet of rapid response alone short of its own leg flies its drive's
-        # (2026-12-05).
+        # The trigger covers every location but Earth (always a dock) on every drive, by the drive's
+        # cheapest leg, one line a drive: a fleet of rapid response alone short of its own leg flies
+        # its drive's (2026-12-05).
         stranded = _block(_strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT)), "sr_fl_1_stranded")
         for lc in gsf.LOCATIONS[1:]:
-            for pace, reader in gsf.PACE_LEGS.items():
-                self.assertIn(f"AND = {{ var:sr_fl_1_loc = {lc.code} sr_fl_1_pace = {pace} "
-                              f"sr_fl_1_dv_value < sr_leg_dv_min_from_{reader.removeprefix('rapid_')}_{lc.key} }}",
-                              stranded)
+            for level, name in enumerate(gsf.DRIVES):
+                op = ">=" if level == len(gsf.DRIVES) - 1 else "="
+                self.assertIn(f"AND = {{ var:sr_fl_1_loc = {lc.code} sr_fl_1_drive_value {op} {level} "
+                              f"sr_fl_1_dv_value < sr_leg_dv_min_from_{name}_{lc.key} }}", stranded)
+        self.assertEqual(stranded.count("AND = {"), (len(gsf.LOCATIONS) - 1) * len(gsf.DRIVES))
+        self.assertNotIn("_pace", stranded)
 
 
 class RapidResponseDeltaVTest(unittest.TestCase):
@@ -5029,14 +5031,14 @@ class RapidResponseDeltaVTest(unittest.TestCase):
     # Earth to Jupiter and home, by the reader: (quarters, delta-v). Its own leg is faster and dearer.
     LEGS = {"out": {"": (132, 8), "rapid_": (55, 12)}, "home": {"": (131, 5), "rapid_": (68, 8)}}
 
-    def _legs_fx(self, drive, dv, **roles):
+    def _legs_fx(self, drive, dv, legs=None, **roles):
         fx = SupplyInTransitTest._LegFx(op=1)
         fx.fleet(1, loc=1, drive=drive, **roles)
         fx.vars["sr_fl_1_dv"] = _fxn(dv)
         for name in gsf.DRIVES:
             for prefix in ("", "rapid_"):
                 for way, (a, b) in (("out", ("earth", "jupiter")), ("home", ("jupiter", "earth"))):
-                    q, d = self.LEGS[way][prefix]
+                    q, d = (legs or self.LEGS)[way][prefix]
                     fx.over[f"sr_leg_quarters_{prefix}{name}_{a}_{b}"] = q
                     fx.over[f"sr_leg_dv_{prefix}{name}_{a}_{b}"] = d
         return fx
@@ -5057,6 +5059,16 @@ class RapidResponseDeltaVTest(unittest.TestCase):
                                      tuple(_fxn(x) for x in self.LEGS["out"][out]))
                     self.assertEqual((fx.num("sr_fl_1_return_quarters_jupiter"), fx.num("sr_fl_1_return_dv_jupiter")),
                                      tuple(_fxn(x) for x in self.LEGS["home"][home]))
+            # Out on the ordinary leg (its own costs 30), home on its own: what the leg there leaves
+            # (20 - 8) covers the rapid leg home (8). Review of #2418: the cases above can't tell that
+            # threshold from the rapid leg out plus the rapid leg home (38 here).
+            dear = {"out": {"": (132, 8), "rapid_": (55, 30)}, "home": self.LEGS["home"]}
+            with self.subTest(drive=name, dv=20, rapid_out=30):
+                fx = self._legs_fx(drive, 20, legs=dear, rapid=(10, 10))
+                self.assertEqual((fx.num("sr_fl_1_leg_quarters_jupiter"), fx.num("sr_fl_1_leg_dv_jupiter")),
+                                 (_fxn(132), _fxn(8)))
+                self.assertEqual((fx.num("sr_fl_1_return_quarters_jupiter"), fx.num("sr_fl_1_return_dv_jupiter")),
+                                 (_fxn(68), _fxn(8)))
             with self.subTest(drive=name, roles="rapid and a warship"):
                 fx = self._legs_fx(drive, 20, rapid=(10, 10), war=(1, 1))
                 self.assertEqual(fx.num("sr_fl_1_leg_quarters_jupiter"), _fxn(132))
@@ -5072,10 +5084,21 @@ class RapidResponseDeltaVTest(unittest.TestCase):
             self.assertLess(dispatch.index(f"set_local_variable = {{ name = {local} value = "), spend, local)
 
     def test_a_stranded_rapid_fleet_reads_its_drive_s_cheapest_leg(self):
-        stranded = _block(_strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT)), "sr_fl_1_stranded")
-        for name in gsf.DRIVES:
-            self.assertIn(f"sr_fl_1_dv_value < sr_leg_dv_min_from_{name}_jupiter", stranded)
+        """At every pace, rapid response alone or not: away from a dock, out of supply, stranded below
+        its drive's cheapest leg out of where it is, and not at it."""
         self.assertNotIn("min_from_rapid", _raw(gsf.ROOT / gsf.TRIGGERS_OUT))
+        for pace, reader in gsf.PACE_LEGS.items():
+            drive = gsf.DRIVES.index(reader.removeprefix("rapid_"))
+            roles = {"rapid": (10, 10)} if reader.startswith("rapid_") else {"war": (10, 10)}
+            for dv, stranded in ((2.4, True), (2.5, False)):
+                with self.subTest(pace=pace, dv=dv):
+                    fx = SupplyInTransitTest._LegFx(op=1)
+                    fx.fleet(1, loc=5, drive=drive, **roles)
+                    self.assertEqual(fx.num("sr_fl_1_pace"), _fxn(pace))
+                    fx.over = {f"sr_leg_dv_min_from_{d}_jupiter": (2.5 if d == gsf.DRIVES[drive] else 99)
+                               for d in gsf.DRIVES}
+                    fx.vars["sr_fl_1_dv"], fx.vars["sr_fl_1_supply"] = _fxn(dv), 0
+                    self.assertEqual(fx.cond("sr_fl_1_stranded", "=", "yes"), stranded)
 
     class _DockFx(SupplyInTransitTest._MonthFx):
         """A month at Earth with Space Command running: the repair brings every role back to full
