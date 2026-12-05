@@ -692,8 +692,17 @@ te_pa_lc_turn_mv = {
 te_pa_lc_pick = {
 	clear_saved_scope = te_pa_lc_pick
 	scope:te_pa_home = {
+		# Each ordered pick behind a count of its own conditions: position 0 of an empty list logs "Given position was
+		# bigger than the list" (te_pa_side_top_one's guard; the harsh-town list is empty in most countries).
 		if = {
-			limit = { scope:te_pa_lc_mv = { te_pa_gen_org_arch = 1 } }
+			limit = {
+				scope:te_pa_lc_mv = { te_pa_gen_org_arch = 1 }
+				any_scope_state = {
+					is_incorporated = yes
+					var:te_pa_st_town_harsh ?= 1
+					NOT = { has_variable = te_pa_st_lc_$MV$_str }
+				}
+			}
 			ordered_scope_state = {
 				limit = {
 					is_incorporated = yes
@@ -707,7 +716,13 @@ te_pa_lc_pick = {
 			}
 		}
 		if = {
-			limit = { NOT = { exists = scope:te_pa_lc_pick } }
+			limit = {
+				NOT = { exists = scope:te_pa_lc_pick }
+				any_scope_state = {
+					is_incorporated = yes
+					NOT = { has_variable = te_pa_st_lc_$MV$_str }
+				}
+			}
 			ordered_scope_state = {
 				limit = {
 					is_incorporated = yes

@@ -81,6 +81,7 @@ class LRun(Run):
         self.pins = dict(PINS, **(pins or {}))
         self.engine_applies = True
         self.engine_skips = set()       # modifier lines the model engine leaves out of its sums (one line broken)
+        self.empty_orders = 0           # ordered walks run over an empty list
 
     def value(self, raw, scope):
         # a scope's modifier sum: its base (_base_<name>) and each copy's lines (UNITS) times its multiplier, unless the
@@ -125,6 +126,8 @@ class LRun(Run):
             return getattr(scope, "mvtype", None) == val
         if key == "has_modifier":
             return any(m[0] == val for m in mods(scope))
+        if key == "any_scope_state":
+            return any(o.owner is scope and self.cond(val, o) for o in self.w.states.values())
         if key == "is_incorporated":
             return (scope.vars.get("_inc", 1.0) == 1.0) == (val == "yes")
         return super().one(key, op, val, scope)
@@ -161,6 +164,8 @@ class LRun(Run):
             lim = next((v for k, _o, v in val if k == "limit"), [])
             got = [o for o in self.w.states.values() if o.owner is scope and self.cond(lim, o)]
             got = sorted(got, key=lambda o: -self.num(f["order_by"], o))[:1]
+            if not got:
+                self.empty_orders += 1          # the engine logs "Given position was bigger than the list"
             for o in got:
                 self.effect([x for x in val if x[0] not in ("limit", "order_by", "position", "check_range_bounds")], o)
             return
@@ -800,14 +805,15 @@ class OwnVerbTest(unittest.TestCase):
     def test_else_the_most_populous_incorporated_state(self):
         w = self.world()
         w.states["B"].vars["_inc"] = 0.0                              # the most populous, not incorporated
-        self.turn(w)
+        run, _lines = self.turn(w)
         self.assertEqual(self.opened(w), ["C"])
+        self.assertEqual(run.empty_orders, 0)                         # no harsh town: its ordered pick is not run
         # with every incorporated state holding one, none
         w = self.world()
         for n in ("A", "B", "C"):
             w.local(n, 70, ceil=70)
-        _run, lines = self.turn(w, {"te_pa_ma_support_value": 0.5})
-        self.assertEqual(lines, [])
+        run, lines = self.turn(w, {"te_pa_ma_support_value": 0.5})
+        self.assertEqual((lines, run.empty_orders), ([], 0))
 
     def test_the_gates(self):
         cases = (
@@ -963,6 +969,9 @@ class RequestTest(unittest.TestCase):
         self.assertEqual(self.price(w, "A"), 29.0)                                   # the sixth: + 0.5
         w.mv.vars["te_pa_lc_n"] = 6.0
         self.assertEqual(self.price(w, "A"), 36.0)                                   # the seventh: + 1.0
+        w = self.world()
+        w.mv.vars["te_pa_funds"] = 150.0                                             # a quarter's dues, not half a year's
+        self.assertEqual(self.price(w, "A"), 29.0)                                   # the own verb could not open one
         w = self.world(mil=0.0, griev=0.0)
         w.mv.vars["te_pa_griev"] = -20.0                                             # (a floor: never below half)
         self.assertEqual(self.price(w, "A"), 8.0)                                    # 15 x 0.5 = 7.5, rounded
