@@ -990,7 +990,6 @@ class FleetLegsTest(unittest.TestCase):
                                                places=6, msg=("rapid", drive.key, month))
         self.assertTrue(bodies)
 
-
     def test_the_fixed_legs_medians_lie_in_their_sampled_range(self):
         for p in legs():
             if p.kind != "fixed":
@@ -1133,21 +1132,28 @@ class RapidResponseLegsTest(unittest.TestCase):
         for d in glw.DRIVES:
             self.assertGreater(faster[d.key], 0, d.key)
 
-    def test_rapid_chemical_opens_every_month_an_ordinary_fleet_flies_and_more(self):
-        """A month an ordinary chemical fleet carries the cheapest transfer for, a full rapid response
-        fleet carries its own leg for; and its larger tank opens months the ordinary fleet can't fly
-        (the Asteroid Belt's, the Kuiper Belt's)."""
-        reach = glw.RAPID_DV_FACTOR * self.cap
+    def test_rapid_chemical_opens_every_month_its_tank_carries_an_ordinary_leg_for(self):
+        """On every leg, in every month whose ordinary chemical transfer a full rapid response fleet's
+        tank (RAPID_DV_FACTOR x 13) carries, its own leg fits the tank too: where its faster figure
+        doesn't, it takes the ordinary one (review of the rapid branch, 2026-12-05: at 1.5, ten cells,
+        Kuiper Belt to Mercury and Venus every month among them). And the larger tank opens months an
+        ordinary fleet can't fly, the Asteroid Belt's and the Kuiper Belt's among them."""
+        tank = glw.RAPID_DV_FACTOR * self.cap
+        chem = glw.DRIVES[0]
+        shown = lambda v: float(glw._dv_text(chem, v))  # noqa: E731
         more = 0
-        for b in ("inner", "mars", "asteroids", "jupiter", "saturn", "uranus", "neptune", "kuiper"):
-            p = self.by[("earth", b)]
-            ordinary = {o for o, v in p.dv["chemical"].items() if v <= self.cap}
-            rapid = {o for o, v in p.rapid_dv["chemical"].items() if float(glw._dv_text(glw.DRIVES[0], v)) <= reach}
-            with self.subTest(to=b):
-                self.assertLessEqual(ordinary, rapid)
-            more += len(rapid - ordinary)
+        for p in legs():
+            for off, v in p.dv["chemical"].items():
+                rapid = shown(p.rapid_dv["chemical"][off])
+                if shown(v) <= tank:
+                    with self.subTest(leg=(p.a, p.b), offset=off):
+                        self.assertLessEqual(rapid, tank)
+                more += shown(v) > self.cap and rapid <= tank
         self.assertGreater(more, 0)
-        self.assertTrue(any(v <= reach for v in self.by[("earth", "kuiper")].rapid_dv["chemical"].values()))
+        for b in ("asteroids", "kuiper"):
+            p = self.by[("earth", b)]
+            self.assertTrue(any(shown(p.dv["chemical"][o]) > self.cap and shown(v) <= tank
+                                for o, v in p.rapid_dv["chemical"].items()), b)
 
     def test_the_raid_on_jupiter(self):
         """Item 3's raid: by chemical rocket, a rapid response fleet reached Jupiter in about 8 months

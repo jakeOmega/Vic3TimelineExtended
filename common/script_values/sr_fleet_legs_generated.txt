@@ -2365,29 +2365,29 @@ sr_leg_dv_antimatter_earth_asteroids = {
 sr_leg_quarters_rapid_chemical_earth_asteroids = {
 	value = 0
 	if = {
-		limit = { sr_launch_offset_ceres < -1 }
+		limit = { sr_launch_offset_ceres < 0 }
 		if = {
-			limit = { sr_launch_offset_ceres < -4 }
+			limit = { sr_launch_offset_ceres < -3 }
 			if = {
-				limit = { sr_launch_offset_ceres < -5 }
-				value = 63 # offsets -9 to -6
+				limit = { sr_launch_offset_ceres < -4 }
+				value = 63 # offsets -9 to -5
 			}
 			else = {
-				value = 48 # offset -5
+				value = 43 # offset -4
 			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_ceres < -3 }
-				value = 43 # offset -4
+				limit = { sr_launch_offset_ceres < -2 }
+				value = 40 # offset -3
 			}
 			else = {
 				if = {
-					limit = { sr_launch_offset_ceres < -2 }
-					value = 40 # offset -3
+					limit = { sr_launch_offset_ceres < -1 }
+					value = 44 # offset -2
 				}
 				else = {
-					value = 44 # offset -2
+					value = 42 # offset -1
 				}
 			}
 		}
@@ -2396,17 +2396,11 @@ sr_leg_quarters_rapid_chemical_earth_asteroids = {
 		if = {
 			limit = { sr_launch_offset_ceres < 2 }
 			if = {
-				limit = { sr_launch_offset_ceres < 0 }
-				value = 42 # offset -1
+				limit = { sr_launch_offset_ceres < 1 }
+				value = 29 # offset +0
 			}
 			else = {
-				if = {
-					limit = { sr_launch_offset_ceres < 1 }
-					value = 29 # offset +0
-				}
-				else = {
-					value = 26 # offset +1
-				}
+				value = 26 # offset +1
 			}
 		}
 		else = {
@@ -2457,7 +2451,7 @@ sr_leg_dv_rapid_chemical_earth_asteroids = {
 				limit = { sr_launch_offset_ceres < -1 }
 				if = {
 					limit = { sr_launch_offset_ceres < -4 }
-					value = 27.3 # offset -5
+					value = 25.5 # offset -5
 				}
 				else = {
 					value = 26 # offsets -4 to -2
@@ -3586,51 +3580,45 @@ sr_leg_dv_antimatter_earth_saturn = {
 sr_leg_quarters_rapid_chemical_earth_saturn = {
 	value = 0
 	if = {
-		limit = { sr_launch_offset_saturn < -1 }
+		limit = { sr_launch_offset_saturn < 0 }
 		if = {
-			limit = { sr_launch_offset_saturn < -3 }
+			limit = { sr_launch_offset_saturn < -2 }
 			if = {
-				limit = { sr_launch_offset_saturn < -4 }
-				value = 292 # offsets -7 to -5
+				limit = { sr_launch_offset_saturn < -3 }
+				value = 292 # offsets -7 to -4
 			}
 			else = {
-				value = 171 # offset -4
+				value = 114 # offset -3
 			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_saturn < -2 }
-				value = 114 # offset -3
+				limit = { sr_launch_offset_saturn < -1 }
+				value = 99 # offset -2
 			}
 			else = {
-				value = 99 # offset -2
+				value = 95 # offset -1
 			}
 		}
 	}
 	else = {
 		if = {
-			limit = { sr_launch_offset_saturn < 1 }
+			limit = { sr_launch_offset_saturn < 2 }
 			if = {
-				limit = { sr_launch_offset_saturn < 0 }
-				value = 95 # offset -1
+				limit = { sr_launch_offset_saturn < 1 }
+				value = 89 # offset +0
 			}
 			else = {
-				value = 89 # offset +0
+				value = 96 # offset +1
 			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_saturn < 2 }
-				value = 96 # offset +1
+				limit = { sr_launch_offset_saturn < 3 }
+				value = 178 # offset +2
 			}
 			else = {
-				if = {
-					limit = { sr_launch_offset_saturn < 3 }
-					value = 178 # offset +2
-				}
-				else = {
-					value = 292 # offsets +3 to +7
-				}
+				value = 292 # offsets +3 to +7
 			}
 		}
 	}
@@ -3638,9 +3626,9 @@ sr_leg_quarters_rapid_chemical_earth_saturn = {
 sr_leg_dv_rapid_chemical_earth_saturn = {
 	value = 0
 	if = {
-		limit = { sr_launch_offset_saturn < 0 }
+		limit = { sr_launch_offset_saturn < 1 }
 		if = {
-			limit = { sr_launch_offset_saturn < -4 }
+			limit = { sr_launch_offset_saturn < -3 }
 			if = {
 				limit = { sr_launch_offset_saturn < -6 }
 				value = 14.3 # offset -7
@@ -3651,28 +3639,28 @@ sr_leg_dv_rapid_chemical_earth_saturn = {
 					value = 19 # offset -6
 				}
 				else = {
-					value = 25 # offset -5
+					value = 25 # offsets -5 to -4
 				}
 			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_saturn < -2 }
+				limit = { sr_launch_offset_saturn < -1 }
 				if = {
-					limit = { sr_launch_offset_saturn < -3 }
-					value = 26.9 # offset -4
+					limit = { sr_launch_offset_saturn < -2 }
+					value = 26 # offset -3
 				}
 				else = {
-					value = 26 # offset -3
+					value = 25.9 # offset -2
 				}
 			}
 			else = {
 				if = {
-					limit = { sr_launch_offset_saturn < -1 }
-					value = 25.9 # offset -2
+					limit = { sr_launch_offset_saturn < 0 }
+					value = 21.3 # offset -1
 				}
 				else = {
-					value = 21.3 # offset -1
+					value = 18.4 # offset +0
 				}
 			}
 		}
@@ -3682,13 +3670,7 @@ sr_leg_dv_rapid_chemical_earth_saturn = {
 			limit = { sr_launch_offset_saturn < 4 }
 			if = {
 				limit = { sr_launch_offset_saturn < 2 }
-				if = {
-					limit = { sr_launch_offset_saturn < 1 }
-					value = 18.4 # offset +0
-				}
-				else = {
-					value = 18.6 # offset +1
-				}
+				value = 18.6 # offset +1
 			}
 			else = {
 				if = {
@@ -4269,51 +4251,45 @@ sr_leg_dv_antimatter_earth_uranus = {
 sr_leg_quarters_rapid_chemical_earth_uranus = {
 	value = 0
 	if = {
-		limit = { sr_launch_offset_uranus < -1 }
+		limit = { sr_launch_offset_uranus < 0 }
 		if = {
-			limit = { sr_launch_offset_uranus < -3 }
+			limit = { sr_launch_offset_uranus < -2 }
 			if = {
-				limit = { sr_launch_offset_uranus < -4 }
-				value = 769 # offsets -7 to -5
+				limit = { sr_launch_offset_uranus < -3 }
+				value = 769 # offsets -7 to -4
 			}
 			else = {
-				value = 416 # offset -4
+				value = 267 # offset -3
 			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_uranus < -2 }
-				value = 267 # offset -3
+				limit = { sr_launch_offset_uranus < -1 }
+				value = 214 # offset -2
 			}
 			else = {
-				value = 214 # offset -2
+				value = 208 # offset -1
 			}
 		}
 	}
 	else = {
 		if = {
-			limit = { sr_launch_offset_uranus < 1 }
+			limit = { sr_launch_offset_uranus < 2 }
 			if = {
-				limit = { sr_launch_offset_uranus < 0 }
-				value = 208 # offset -1
+				limit = { sr_launch_offset_uranus < 1 }
+				value = 211 # offset +0
 			}
 			else = {
-				value = 211 # offset +0
+				value = 276 # offset +1
 			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_uranus < 2 }
-				value = 276 # offset +1
+				limit = { sr_launch_offset_uranus < 3 }
+				value = 582 # offset +2
 			}
 			else = {
-				if = {
-					limit = { sr_launch_offset_uranus < 3 }
-					value = 582 # offset +2
-				}
-				else = {
-					value = 769 # offsets +3 to +7
-				}
+				value = 769 # offsets +3 to +7
 			}
 		}
 	}
@@ -4343,7 +4319,7 @@ sr_leg_dv_rapid_chemical_earth_uranus = {
 				limit = { sr_launch_offset_uranus < -2 }
 				if = {
 					limit = { sr_launch_offset_uranus < -3 }
-					value = 27.5 # offset -4
+					value = 25.7 # offset -4
 				}
 				else = {
 					value = 26 # offset -3
@@ -4745,51 +4721,45 @@ sr_leg_dv_antimatter_earth_neptune = {
 sr_leg_quarters_rapid_chemical_earth_neptune = {
 	value = 0
 	if = {
-		limit = { sr_launch_offset_neptune < -1 }
+		limit = { sr_launch_offset_neptune < 0 }
 		if = {
-			limit = { sr_launch_offset_neptune < -3 }
+			limit = { sr_launch_offset_neptune < -2 }
 			if = {
-				limit = { sr_launch_offset_neptune < -4 }
-				value = 1477 # offsets -7 to -5
+				limit = { sr_launch_offset_neptune < -3 }
+				value = 1477 # offsets -7 to -4
 			}
 			else = {
-				value = 707 # offset -4
+				value = 436 # offset -3
 			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_neptune < -2 }
-				value = 436 # offset -3
+				limit = { sr_launch_offset_neptune < -1 }
+				value = 356 # offset -2
 			}
 			else = {
-				value = 356 # offset -2
+				value = 334 # offset -1
 			}
 		}
 	}
 	else = {
 		if = {
-			limit = { sr_launch_offset_neptune < 1 }
+			limit = { sr_launch_offset_neptune < 2 }
 			if = {
-				limit = { sr_launch_offset_neptune < 0 }
-				value = 334 # offset -1
+				limit = { sr_launch_offset_neptune < 1 }
+				value = 325 # offset +0
 			}
 			else = {
-				value = 325 # offset +0
+				value = 451 # offset +1
 			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_neptune < 2 }
-				value = 451 # offset +1
+				limit = { sr_launch_offset_neptune < 3 }
+				value = 1073 # offset +2
 			}
 			else = {
-				if = {
-					limit = { sr_launch_offset_neptune < 3 }
-					value = 1073 # offset +2
-				}
-				else = {
-					value = 1477 # offsets +3 to +7
-				}
+				value = 1477 # offsets +3 to +7
 			}
 		}
 	}
@@ -4819,7 +4789,7 @@ sr_leg_dv_rapid_chemical_earth_neptune = {
 				limit = { sr_launch_offset_neptune < -2 }
 				if = {
 					limit = { sr_launch_offset_neptune < -3 }
-					value = 27.6 # offset -4
+					value = 25.9 # offset -4
 				}
 				else = {
 					value = 26 # offset -3
@@ -5236,13 +5206,7 @@ sr_leg_quarters_rapid_chemical_earth_kuiper = {
 		limit = { sr_launch_offset_kuiper < 0 }
 		if = {
 			limit = { sr_launch_offset_kuiper < -2 }
-			if = {
-				limit = { sr_launch_offset_kuiper < -3 }
-				value = 2446 # offsets -7 to -4
-			}
-			else = {
-				value = 1593 # offset -3
-			}
+			value = 2446 # offsets -7 to -3
 		}
 		else = {
 			if = {
@@ -5304,7 +5268,7 @@ sr_leg_dv_rapid_chemical_earth_kuiper = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_kuiper < -2 }
-					value = 26.5 # offset -3
+					value = 24.2 # offset -3
 				}
 				else = {
 					value = 26 # offsets -2 to -1
@@ -6703,24 +6667,18 @@ sr_leg_dv_antimatter_inner_mars = {
 sr_leg_quarters_rapid_chemical_inner_mars = {
 	value = 0
 	if = {
-		limit = { sr_leg_phase_inner_mars < 647 }
+		limit = { sr_leg_phase_inner_mars < 250 }
 		if = {
-			limit = { sr_leg_phase_inner_mars < 150 }
-			if = {
-				limit = { sr_leg_phase_inner_mars < 50 }
-				value = 18 # offset +0
-			}
-			else = {
-				value = 15 # offset +1
-			}
+			limit = { sr_leg_phase_inner_mars < 50 }
+			value = 18 # offset +0
 		}
 		else = {
 			if = {
-				limit = { sr_leg_phase_inner_mars < 250 }
-				value = 21 # offset +2
+				limit = { sr_leg_phase_inner_mars < 150 }
+				value = 15 # offset +1
 			}
 			else = {
-				value = 29 # offsets +3 to -5
+				value = 21 # offset +2
 			}
 		}
 	}
@@ -6729,7 +6687,7 @@ sr_leg_quarters_rapid_chemical_inner_mars = {
 			limit = { sr_leg_phase_inner_mars < 947 }
 			if = {
 				limit = { sr_leg_phase_inner_mars < 747 }
-				value = 27 # offset -4
+				value = 29 # offsets +3 to -4
 			}
 			else = {
 				value = 18 # offsets -3, -2
@@ -6792,7 +6750,7 @@ sr_leg_dv_rapid_chemical_inner_mars = {
 			else = {
 				if = {
 					limit = { sr_leg_phase_inner_mars < 747 }
-					value = 26.8 # offset -4
+					value = 22.5 # offset -4
 				}
 				else = {
 					value = 25.9 # offset -3
@@ -7194,7 +7152,7 @@ sr_leg_quarters_rapid_chemical_inner_asteroids = {
 				value = 50 # offset -3
 			}
 			else = {
-				value = 40 # offset -2
+				value = 56 # offset -2
 			}
 		}
 		else = {
@@ -7252,7 +7210,7 @@ sr_leg_dv_rapid_chemical_inner_asteroids = {
 		else = {
 			if = {
 				limit = { sr_leg_phase_inner_asteroids < 702 }
-				value = 26.5 # offset -2
+				value = 21.3 # offset -2
 			}
 			else = {
 				if = {
@@ -7553,25 +7511,19 @@ sr_leg_dv_antimatter_inner_jupiter = {
 sr_leg_quarters_rapid_chemical_inner_jupiter = {
 	value = 0
 	if = {
-		limit = { sr_leg_phase_inner_jupiter < 529 }
+		limit = { sr_leg_phase_inner_jupiter < 150 }
 		if = {
 			limit = { sr_leg_phase_inner_jupiter < 50 }
 			value = 45 # offset +0
 		}
 		else = {
-			if = {
-				limit = { sr_leg_phase_inner_jupiter < 150 }
-				value = 83 # offset +1
-			}
-			else = {
-				value = 123 # offsets +2 to -3
-			}
+			value = 83 # offset +1
 		}
 	}
 	else = {
 		if = {
 			limit = { sr_leg_phase_inner_jupiter < 629 }
-			value = 63 # offset -2
+			value = 123 # offsets +2 to -2
 		}
 		else = {
 			if = {
@@ -7628,7 +7580,7 @@ sr_leg_dv_rapid_chemical_inner_jupiter = {
 		else = {
 			if = {
 				limit = { sr_leg_phase_inner_jupiter < 629 }
-				value = 26.9 # offset -2
+				value = 20.7 # offset -2
 			}
 			else = {
 				if = {

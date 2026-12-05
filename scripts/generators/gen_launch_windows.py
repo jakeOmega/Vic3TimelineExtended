@@ -1619,13 +1619,18 @@ def rapid_leg_figures(a: str, b: str, departures: np.ndarray, hohmann_days: floa
 
 
 def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray]], groups: np.ndarray,
-                  reduce=np.mean) -> None:
+                  chem_tank: float, reduce=np.mean) -> None:
     """Fill plan.rapid_quarters and rapid_dv from rapid_leg_figures, a figure per
     group (offset) by `reduce` over its departures (the mean; the median for a
     fixed leg). A rapid response fleet can always fly an ordinary fleet's
     transfer on its drive, so where that is no slower it takes it: its quarters
-    and its delta-v. A better drive is never slower, as the ordinary tables'
-    _never_slower holds."""
+    and its delta-v. It takes it too on chemical rockets where its own figure
+    costs more than its tank (chem_tank, RAPID_DV_FACTOR x the chemical
+    capacity) and the ordinary one doesn't: a departure with no transfer under
+    its budget takes the grid's cheapest, over the tank, and the offset's mean
+    can carry that over (review of the rapid branch, 2026-12-05: Kuiper Belt to
+    Mercury and Venus, every month). A better drive is never slower, as the
+    ordinary tables' _never_slower holds."""
     for drive in DRIVES:
         days, dv = figures[drive.key]
         q_table, dv_table = {}, {}
@@ -1634,10 +1639,11 @@ def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray
             if not mask.any():
                 continue  # a sliver of the phase no month reaches: the caller fills it
             q = quarters_of(float(reduce(days[mask])))
-            if plan.quarters[drive.key][off] <= q:
-                q_table[off], dv_table[off] = plan.quarters[drive.key][off], plan.dv[drive.key][off]
-            else:
-                q_table[off], dv_table[off] = q, min(LEG_DV_CAP, float(reduce(dv[mask])))
+            own = min(LEG_DV_CAP, float(reduce(dv[mask])))
+            ordinary = plan.quarters[drive.key][off], plan.dv[drive.key][off]
+            over = (drive.budget_kms is None and drive.accel_g is None
+                    and float(_dv_text(drive, own)) > chem_tank >= float(_dv_text(drive, ordinary[1])))
+            q_table[off], dv_table[off] = ordinary if ordinary[0] <= q or over else (q, own)
         plan.rapid_quarters[drive.key], plan.rapid_dv[drive.key] = q_table, dv_table
     _never_slower(plan.rapid_quarters)
 
@@ -1720,7 +1726,8 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
                 plan.quarters[drive.key][off] = plan.quarters[drive.key][near]
                 plan.dv[drive.key][off] = plan.dv[drive.key][near]
     _never_slower(plan.quarters)
-    _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity), groups)
+    _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity), groups,
+                  RAPID_DV_FACTOR * chem_capacity)
     for off in cycle_bounds(cycle):
         if off not in offsets:
             near = min(offsets, key=lambda o: (abs(o - off), abs(o)))
@@ -1748,7 +1755,7 @@ def plan_fixed_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
         plan.sampled_range[drive.key] = (min(samples), max(samples), float(np.min(dv)), float(np.max(dv)))
     _never_slower(plan.quarters)
     _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity),
-                  np.zeros(deps.size, dtype=int), reduce=np.median)
+                  np.zeros(deps.size, dtype=int), RAPID_DV_FACTOR * chem_capacity, reduce=np.median)
     return plan
 
 
@@ -1779,7 +1786,8 @@ def plan_exact_leg(b: str, body_plans: list[BodyPlan], chem_capacity: float) -> 
             plan.dv[drive.key] = {off: bp.chem_dv[off] for off in offsets}
             continue
         plan.dv[drive.key] = {off: min(LEG_DV_CAP, float(np.mean(dv[groups == off]))) for off in offsets}
-    _rapid_tables(plan, rapid_leg_figures("earth", body, deps, bp.hohmann_days, True, chem_capacity), groups)
+    _rapid_tables(plan, rapid_leg_figures("earth", body, deps, bp.hohmann_days, True, chem_capacity), groups,
+                  RAPID_DV_FACTOR * chem_capacity)
     return plan
 
 
