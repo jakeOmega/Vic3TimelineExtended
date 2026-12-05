@@ -369,15 +369,23 @@ class SlotsTest(unittest.TestCase):
         self.assertEqual(columns, [472, 480])
         self.assertLessEqual(caption + 4 + sum(postures) + 3 * 4, columns[1])
         # The widest of the other orders lines: a caption, the target's button and Seize.
-        buttons = [int(w) for w in re.findall(r"using = default_button_action\s*size = \{ (\d+) 26 \}", page)]
+        buttons = [int(w) for w in re.findall(r"using = default_button_action\s*size = \{ (\d+) 26 \}\s*parentanchor = vcenter\s*"
+                                               r"block \"(?!fp_disband_)", page)]
         self.assertEqual(sorted(buttons), [98, 190, 190])
         self.assertLessEqual(caption + 4 + max(buttons) + 4 + min(buttons), columns[1])
+        # Disband's line (#2387): its caption and Disband, or once armed Confirm Disband and Keep.
+        disband = {name: int(w) for w, name in re.findall(
+            r"using = default_button_action\s*size = \{ (\d+) 26 \}\s*parentanchor = vcenter\s*"
+            r"block \"fp_disband_(\w*?)_?button\"", page)}
+        self.assertEqual(sorted(disband), ["", "confirm", "keep"])
+        self.assertLessEqual(caption + 4 + max(disband[""], disband["confirm"] + 4 + disband["keep"]), columns[1])
         # A caption a line, in the order a fleet is used: Engage or Avoid first, the
         # one order it takes in flight too (2026-11-25 design § 2.9); then where to,
         # how it fights, what at, its marines.
         captions = re.findall(r'te_sr_fp_caption = \{\s*blockoverride "caption_text" \{\s*text = "je_space_race_widget_(\w+)"', page)
-        # ... and its colony ships' Found (colony ships Stage 3).
-        self.assertEqual(captions, ["fw_battle", "fw_destination", "fw_posture", "fw_target", "fl_col_marines", "fw_found_caption"])
+        # ... and its colony ships' Found (colony ships Stage 3), then Disband (#2387).
+        self.assertEqual(captions, ["fw_battle", "fw_destination", "fw_posture", "fw_target", "fl_col_marines", "fw_found_caption",
+                                    "fw_disband_caption"])
         # Locations, the panel's own strip, in the right column: its captions' column and a column a location.
         self.assertEqual(page.count("te_sr_location_cells = {}"), 1)
         cell = int(re.search(r"size = \{ (\d+) \d+ \}", _type_body(self.gui, "te_sr_location_cell")).group(1))

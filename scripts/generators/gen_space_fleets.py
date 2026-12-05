@@ -198,7 +198,8 @@ SLOT_ACTIONS = ("clear", "month", "arrive", "note", "new_at_earth", "take_marine
                 "cf_draw", "cf_load", "cf_new_store", "cf_unstore", "cf_migrate",
                 "ld_open_land", "ld_open_embark", "ld_step", "migrate_ticks",
                 "bt_setup", "bt_target", "bt_battery", "bt_ready", "bt_ai", "bt_snap", "bt_count", "bt_apply", "bt_left", "bt_end",
-                "retreat", "set_stance", "cycle_stance", "toggle_pursue", "ai_threat", "ai_guard", "fc_slot")
+                "retreat", "set_stance", "cycle_stance", "toggle_pursue", "ai_threat", "ai_guard", "fc_slot",
+                "disband")
 # A slot's battle figures (sr_fl_<n>_bt_*, 2026-11-25 design § 2;
 # sr_fleet_combat_effects.txt's sr_battle_at), cleared after each battle: in
 # the battle, pace, engaging, the share it keeps, pursuing (§ 6), tied, the
@@ -388,6 +389,26 @@ def render_slot_values(n: int) -> list[str]:
         out.append(f"\telse_if = {{ limit = {{ has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {loc.code} }} "
                    f"value = {{ value = sr_loc_port_level_{loc.key} multiply = sr_fl_repair_port_level max = 1 }} }}")
     out.append("}")
+    # Disband (#2387; the owner, 2026-12-05): what the order would do now, read by
+    # the order itself (sr_fl_disband_at) and by its ledger on the Fleets window's
+    # page. At Earth each role's sound hulls, its strength now in whole hulls,
+    # go back into the ground reserve, so disbanding is never a free repair; the
+    # damaged rest is scrapped, as every hull is anywhere else. Its crews and
+    # marines die away from a dock: _disband_crew the people at full crewing, as
+    # sr_pers_note_lost takes them, _disband_dead the people aboard (the crewed share).
+    for r in ROLES:
+        out.append(f"{var(n, r.key + '_sound')} = {{ value = {var(n, r.key + '_value')} add = 0.001 floor = yes "
+                   f"max = {var(n, r.key + '_full_value')} }}")
+    out += [f"{var(n, 'disband_reserve')} = {{", "\tvalue = 0", "\tif = {",
+            f"\t\tlimit = {{ {var(n, 'at_earth')} = yes }}",
+            *[f"\t\tadd = {var(n, r.key + '_sound')}" for r in ROLES], "\t}", "}",
+            f"{var(n, 'disband_scrapped')} = {{ value = {var(n, 'strength_full')} "
+            f"subtract = {var(n, 'disband_reserve')} min = 0 }}",
+            f"{var(n, 'disband_crew')} = {{", "\tvalue = 0", "\tif = {",
+            f"\t\tlimit = {{ NOT = {{ {var(n, 'docked')} = yes }} }}",
+            f"\t\tadd = {{ value = {var(n, 'strength_full')} multiply = sr_pers_per_point }}",
+            f"\t\tadd = {{ value = {var(n, 'marines_value')} multiply = sr_pers_per_battalion }}", "\t}", "}",
+            f"{var(n, 'disband_dead')} = {{ value = {var(n, 'disband_crew')} multiply = sr_pers_share_value }}"]
     # The leg home from each location, at its pace (the AI's return checks):
     # delta-v, and quarters (the AI's supply check, sr_fl_<n>_ai_supplied_<loc>).
     # The last line that holds wins. A rapid pace's leg home is its rapid leg
@@ -3565,6 +3586,12 @@ def fleet_flag(n: int) -> str:
 FLEET_FOCUS = "sr_fleet_focus"
 
 
+def disband_flag(n: int) -> str:
+    """The client-side flag that arms slot n's Disband on its Fleets window page
+    (#2387): set by Disband, cleared by Confirm Disband and Keep."""
+    return f"sr_fl_{n}_disband_armed"
+
+
 def _fleet_focus(n: int) -> str:
     return f"GetVariableSystem.HasValue('{FLEET_FOCUS}', '{n}')"
 
@@ -3812,6 +3839,26 @@ def _fleet_page(n: int) -> list[str]:
     # What we know of its target: the keys it picks read Country, so it is called
     # on the window's own Country (datacontext GetPlayer, te_sr_fleet_popup; #2393).
     out += _override("fp_intel", f"text = \"[Country.GetCustom('sr_fl_{n}_target_intel')]\"")
+    # Disband (#2387), under Orders on the page alone (the card's orders line is
+    # full): Disband arms the slot's flag, then Confirm Disband runs
+    # sr_fleet_disband_sgui and Keep clears it. Both greyed buttons say why
+    # (sr_fleet_disband_sgui's is_valid) and what it would do: the ledger
+    # (je_space_race_widget_fw_<n>_disband_ledger), then the order's words. While
+    # armed, the ledger in the open.
+    armed = f"GetVariableSystem.Exists('{disband_flag(n)}')"
+    disband_tt = f'tooltip = "je_space_race_widget_fw_{n}_disband_tt"'
+    out += _override("fp_disband_button", f'visible = "[Not( {armed} )]"',
+                     f'enabled = "{_op("sr_fleet_disband_sgui", "IsValid", n)}"',
+                     f"onclick = \"[GetVariableSystem.Set('{disband_flag(n)}', 'yes')]\"", disband_tt)
+    out += _override("fp_disband_confirm_button", f'visible = "[{armed}]"',
+                     f'enabled = "{_op("sr_fleet_disband_sgui", "IsValid", n)}"',
+                     f'onclick = "{_op("sr_fleet_disband_sgui", "Execute", n)}"',
+                     f"onclick = \"[GetVariableSystem.Clear('{disband_flag(n)}')]\"", disband_tt)
+    out += _override("fp_disband_keep_button", f'visible = "[{armed}]"',
+                     f"onclick = \"[GetVariableSystem.Clear('{disband_flag(n)}')]\"",
+                     'tooltip = "je_space_race_widget_fl_disband_keep_tt"')
+    out += _override("fp_disband_ledger", f'visible = "[{armed}]"',
+                     f'text = "je_space_race_widget_fw_{n}_disband_ledger"')
     return out + ["\t\t}"]
 
 

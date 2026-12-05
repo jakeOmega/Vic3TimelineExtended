@@ -152,6 +152,8 @@ The five roles sit side by side, lit or at 30%, so each has a silhouette and a c
 
 The roll-up and roll-down buttons at the right of a card's head are vanilla's `generic_icons/up_up.dds` (the module queue's move-up, already kept) and `generic_icons/down_down.dds`, in vanilla's round action button.
 
+Disband, under Orders in the Fleets window only (#2387), is vanilla's `military_icons/disband_formation.dds`, the base game's own Disband Formation, on Disband and on Confirm Disband; Keep has no icon.
+
 ## Locations and a card's world (2026-11-14)
 
 Locations is a strip (`te_sr_location_cell`, a column per location from Earth outward; owner, 2026-11-14; since 2026-12-05 eighteen locations on two lines of nine, Earth to Hygiea and Jupiter out, each line with its captions), and a fleet card's head shows the world of where the fleet is, or is bound. Both take a location's icon from `LOCATION_ICONS` in `scripts/generators/gen_space_fleets.py`: the kind-of-world icons above, by the worlds found there, at 30 px in the strip and 24 px on a card. Earth Orbit holds no colony, so it has an icon of its own (the Earth-orbit production method's embossed icon stood in at first).

@@ -466,7 +466,7 @@ BOUNDED_WORDS = {"je_space_race_widget_ovc_ebase_word_split": _ebase_split_bound
 MULTILINE = (r"je_space_race_widget_(how_\w+|profile_\w+|colonies_(?:brief_)?empty|solar_system_note"
              r"|powers_(?:more|pending|none)|free_empty|sc_blockaded_note|sc_site_lost_note|space_fleets_empty|space_fleets_no_sc|space_fleets_short"
              r"|howc_(?!sub_)\w+|win_none|win_beyond|tp_intro|tp_none|tp_gone|xf_intro|xf_gone|dp_why_\w+|dp_gone|ft_intro"
-             r"|eb_no_gain|cw_gone|ld_intro|fw_gone|fw_in_transit|cf_hold|fo_intro)")
+             r"|eb_no_gain|cw_gone|ld_intro|fw_gone|fw_in_transit|cf_hold|fo_intro|fw_\d_disband_ledger)")
 CELLS = {
     # (type, marker picking the textbox): patterns of the keys it shows
     "state, risk, first and stage (te_sr_ov_icon_label)": (
@@ -737,7 +737,12 @@ CELLS = {
         r"je_space_race_widget_fw_fleet"),
     "an orders line's caption on a fleet's page (te_sr_fp_caption)": (
         ("te_sr_fp_caption", 'block "caption_text"'),
-        r"je_space_race_widget_(fw_destination|fw_posture|fw_target|fw_battle|fl_col_marines|fw_found_caption)"),
+        r"je_space_race_widget_(fw_destination|fw_posture|fw_target|fw_battle|fl_col_marines|fw_found_caption"
+        r"|fw_disband_caption)"),
+    # Disband (#2387), and once armed Confirm Disband and Keep in its place.
+    **{f"a fleet's page, Disband{what} (te_sr_fleet_page)": (
+        ("te_sr_fleet_page", f'text = "je_space_race_widget_fl_disband{what}"'), f"je_space_race_widget_fl_disband{what}")
+       for what in ("", "_confirm", "_keep")},
     "the leg to the destination picked, on a fleet's page (te_sr_fleet_page)": (
         ("te_sr_fleet_page", 'block "fp_leg"'),
         r"je_space_race_widget_fw_\d_leg"),

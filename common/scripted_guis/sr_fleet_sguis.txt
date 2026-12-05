@@ -410,6 +410,75 @@ sr_fleet_transfer_sgui = {
 	}
 }
 
+# Disband (#2387): the fleet goes and its slot is freed, by the rule the AI's
+# two deletes share (sr_fl_disband_at: at Earth its sound hulls back into the
+# ground reserve, elsewhere every hull lost; its colony ship strength lost; its
+# crews and marines dead away from a dock). On the Fleets window's page, two
+# clicks: Disband arms it (a client flag a slot, sr_fl_<n>_disband_armed),
+# Confirm Disband runs this. Refused in flight, while a fleet of a power at war
+# with us is here (a battle on the next tick: at Earth the hulls would go back to
+# the ground out of its reach), and while it closes in on a world (the siege,
+# the only fighting that lasts past a tick). The location records are rebuilt
+# at once, as after a Transfer, so no blockade or forecast counts the fleet gone.
+sr_fleet_disband_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_full_enabled = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sr_fl_not_at_location_tt
+			sr_fl_op_check = { TEST = at_location }
+		}
+		custom_tooltip = {
+			text = sr_fl_disband_enemy_tt
+			NOT = { sr_fl_op_check = { TEST = enemy_here } }
+		}
+		custom_tooltip = {
+			text = sr_fl_disband_closing_tt
+			NOT = { sr_fl_op_check = { TEST = closing_in } }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { NOT = { sr_fl_op_check = { TEST = colony_alone } } }
+			if = {
+				limit = { sr_fl_op_check = { TEST = at_earth } }
+				custom_tooltip = sr_fl_disband_earth_tt
+				if = {
+					limit = { sr_reserve_auto_on = yes }
+					custom_tooltip = sr_fl_disband_auto_tt
+				}
+			}
+			else_if = {
+				limit = { sr_fl_op_check = { TEST = docked } }
+				custom_tooltip = sr_fl_disband_port_tt
+			}
+			else = {
+				custom_tooltip = sr_fl_disband_away_tt
+			}
+		}
+		if = {
+			limit = { sr_fl_op_check = { TEST = carries_colony } }
+			custom_tooltip = sr_fl_disband_colony_tt
+		}
+		custom_tooltip = sr_fl_disband_slot_tt
+		hidden_effect = {
+			sr_fl_by_op = { DO = disband }
+			sr_loc_rebuild = yes
+		}
+	}
+}
+
 # Land and Embark: the fleet card's buttons open the slot's Marines popup
 # (te_popup sr_land_<n>), as Transfer opens its own: the click sets the
 # amount, Land's to every marine aboard and Embark's to the room aboard, then

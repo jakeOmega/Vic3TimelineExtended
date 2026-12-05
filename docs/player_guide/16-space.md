@@ -787,7 +787,9 @@ it to another location, or bring it home. A fleet the program sent is yours
 once you send it with Go: it gives up its site and founds only with Found. Your
 next automatic launch draws first on the colony ship strength of your colony
 fleets waiting at Earth with no site, and the bar pays only the rest. A fleet
-drawn to nothing is gone, and its slot is free. AI colony fleets still found
+drawn to nothing is gone, and its slot is free. A colony fleet with nothing left
+to found holds its slot until you Disband it, which loses its colony ship
+strength (see [Moving fleets](#moving-fleets)). AI colony fleets still found
 where they can. Colony fleets that left before Full
 Colonies flew them in fleets land as they would have, listed under Launched
 before colony ships.
@@ -1713,7 +1715,7 @@ its page sets out Ships (each role now and at full, the drive, and Transfer)
 and Condition (the card's four bars, then the fleet's fire on fleets and on
 colony defenses as a battle counts it, its dock and the share of its damage
 the dock repairs each month) on the left, and on the right its Orders, the same
-buttons as on the card, with the trip to the destination chosen (its propellant
+buttons as on the card and Disband, with the trip to the destination chosen (its propellant
 in red when the fleet carries too little) and what you know of its target
 written out under them, over the Locations strip. Every fleet you have is
 listed down the window's left side: click one to see its page without closing
@@ -1729,6 +1731,7 @@ one brings you back to the fleet.
 | Pursue | In the Fleets window only, under the stances: whether the fleet keeps fighting an enemy fleet that breaks off, if it is faster (see [Battles in space](#battles-in-space)). A click turns it on or off, from the next week; a new fleet's is off |
 | Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the fleet has room for. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
 | Found | On a fleet carrying colony ships: opens Found a Colony, the sites at the fleet's location, each with its stage, its holder and the colony ship strength founding it uses, its goal. Found on a row founds that site; the rest stays aboard (see [Colony ships by hand](#colony-ships-by-hand)). It is grayed while an enemy fleet is there or the fleet carries less than the goal |
+| Disband | In the Fleets window only, under Orders: Disband, then Confirm Disband, or Keep to back out. Its hover and the line under the buttons say what it would do. At Earth the fleet's sound ships go back into the ground reserve, counted in whole ships, and its damaged ones are scrapped; anywhere else every ship is scrapped. Any colony ship strength aboard is lost. Its crews and marines stand down at Earth or at your colony with a Spaceport, and die anywhere else. The slot is free at once. The reserve costs the same upkeep as a fleet, so only the ships scrapped cut it, and with Auto-launch on the ships put back launch again the next month. It is grayed while the fleet flies, while an enemy fleet is there and while the fleet closes in on a colony |
 
 Your fleets take orders only while you have a Space Command level in a state
 you control; a fleet of colony ships alone needs none (see [Colony fleets in

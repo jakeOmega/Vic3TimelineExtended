@@ -337,15 +337,19 @@ class LossesTest(unittest.TestCase):
         cut = _block(self.fleet, "sr_fl_cut_role")
         self.assertLess(cut.index("name = sr_pers_full_was"), cut.index("sr_pers_note_lost = yes"))
         month = _block(self.fleet, "sr_fl_month_at")
-        # a slot cleared, an AI fleet that can never leave disbanded, and the marine
-        # trim; attrition, away or in flight, is damage since 2026-12-05 (the
-        # owner: "insufficient supply should damage ships, not destroy them"), and
-        # damage kills nobody
-        self.assertEqual(month.count("sr_pers_note_lost = yes"), 3)
-        self.assertEqual(month.count("sr_fl_clear_at = { N = $N$ }"), 2)
+        # a slot cleared and the marine trim; an AI fleet that can never leave is
+        # disbanded, whose dead the Disband order books (#2387); attrition, away
+        # or in flight, is damage since 2026-12-05 (the owner: "insufficient
+        # supply should damage ships, not destroy them"), and damage kills nobody
+        self.assertEqual(month.count("sr_pers_note_lost = yes"), 2)
+        self.assertEqual(month.count("sr_fl_clear_at = { N = $N$ }"), 1)
+        self.assertEqual(month.count("sr_fl_disband_at = { N = $N$ }"), 1)
         self.assertEqual(month.count("sr_fl_supply_month_at = { N = $N$ }"), 2)
         self.assertEqual(_block(self.fleet, "sr_fl_supply_month_at").count("sr_pers_note_lost = yes"), 0)
         self.assertLess(month.index("sr_pers_note_lost = yes"), month.index("sr_fl_clear_at = { N = $N$ }"))
+        disband = _block(self.fleet, "sr_fl_disband_at")
+        self.assertEqual(disband.count("sr_pers_note_lost = yes"), 1)
+        self.assertLess(disband.index("sr_pers_note_lost = yes"), disband.index("sr_fl_clear_at = { N = $N$ }"))
 
     def test_the_garrison_losses(self):
         for name in ("sr_site_occupy", "sr_site_liberate"):

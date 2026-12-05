@@ -2368,3 +2368,33 @@ debt from the files.
    already waiting there can be caught.
 7. **Events.** The Solar System Colonization flavor events that need some progress still fire under Full, where the
    bar stays near zero.
+
+## Disband (#2387, 2026-12-05)
+
+The owner: a player may disband any fleet of ours, colony fleets included. At Earth its sound ships go back into the
+ground reserve and its damaged ones are scrapped; anywhere else every ship is lost; colony ship strength is lost
+everywhere; crews and marines stand down at a dock and die away from one. Refused in flight, under an enemy fleet and
+while closing in. The AI's two deletes run the same order. No self-check: the rule runs on worked cases in
+`test_space_fleet_disband.py`; what only the game shows is below.
+
+1. **The row.** Open the Fleets window on a fleet at a location: under Orders, after Colony, a Fleet row with Disband.
+   Its hover lists what it would do (ships back into the reserve, scrapped, colony ship strength lost, people killed)
+   and the words of the order. The icon is vanilla's Disband Formation icon.
+2. **Two clicks.** Click Disband: Confirm Disband and Keep take its place and the same figures show under them. Keep
+   puts Disband back and changes nothing. Open another fleet's page: its own row shows Disband, not Confirm.
+3. **At Earth.** Damage a fleet in battle, bring it home, Disband it at once: Space Command's reserve grows by its
+   sound ships only (the hover's figure), the slot is free on the list, nobody is booked dead, and with Auto-launch on
+   the ships launch again the next month. With Auto-launch off they stay on the ground; upkeep is unchanged.
+4. **At a Spaceport of ours.** Disband a fleet docked at a colony with a Spaceport: the reserve doesn't grow, and the
+   census books no war dead.
+5. **Stranded.** Disband a fleet at a location with no dock of ours: the reserve doesn't grow, and the month's close
+   kills its crews and marines (the figure in the hover) in the Space Forces Bases' states.
+6. **Colony fleets.** Disband a colony fleet at Earth with nothing left to found: its colony ship strength is gone, the
+   bar doesn't rise, and the slot is free.
+7. **Refusals.** Disband is greyed with the reason in flight (the row is hidden with the other orders), while a fleet
+   of a country at war with us is at the fleet's location, and while it closes in on a colony.
+8. **Records.** At war, Disband the only fleet of ours at Earth: Earth's blockade and the Locations strip read it gone
+   the same day, not the next month.
+9. **The AI.** In a long AI run, an AI fleet stranded away from a dock, and an AI colony fleet at Earth with no world
+   left anywhere, are disbanded as before (its stranded crews booked dead, nothing returned to the reserve away from
+   Earth).
