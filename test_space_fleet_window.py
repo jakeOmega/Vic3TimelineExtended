@@ -272,7 +272,7 @@ class SlotsTest(unittest.TestCase):
             with self.subTest(slot=n):
                 for role in gsf.ROLES:
                     now, full = _sv(f"sr_fl_{n}_{role.key}_value"), _sv(f"sr_fl_{n}_{role.key}_full_value")
-                    self.assertIn(f'raw_text = "#v [{now}|0]#! / [{full}|0]"', _override(page, f"fp_role_{role.key}"))
+                    self.assertIn(f'raw_text = "#v [{now}|1]#! / [{full}|0]"', _override(page, f"fp_role_{role.key}"))
                 picked = f"GreaterThanOrEqualTo_CFixedPoint( {_sv(f'sr_disp_fl_{n}_pick')}, '(CFixedPoint)1' )"
                 self.assertIn(f'visible = "[{picked}]"', _override(page, "fp_leg_visible"))
                 # The leg's propellant is red while the fleet carries less: the destination popup's own comparison.

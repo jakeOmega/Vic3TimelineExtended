@@ -1594,11 +1594,15 @@ class FleetCardTest(unittest.TestCase):
         self.assertIn("alpha = 0.3", dim)
         for n, row in enumerate(self.rows, 1):
             for role in ("war", "rapid", "siege", "carrier", "tender"):
-                has = (f"GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_{n}_{role}_value'), "
+                # Lit by its hulls, not its strength now: a lone damaged hull at
+                # 0.675 is a ship (whole hulls, 2026-12-05), its figure "0.6".
+                has = (f"GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_{n}_{role}_full_value'), "
                        "'(CFixedPoint)1' )")
+                now = f"JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_{n}_{role}_value')"
                 with self.subTest(slot=n, role=role):
                     self.assertIn(f'blockoverride "fl_role_{role}_lit" {{\n\t\t\t\tvisible = "[{has}]"', row)
                     self.assertIn(f'blockoverride "fl_role_{role}_dim" {{\n\t\t\t\tvisible = "[Not( {has} )]"', row)
+                    self.assertIn(f'blockoverride "fl_role_{role}" {{\n\t\t\t\traw_text = "[{now}|1]"', row)
             self.assertEqual(row.count(f'tooltip = "je_space_race_widget_fl_{n}_roles_tt"'), 2)   # the cells, and the head's figure
 
     def test_each_cell_and_button_wears_its_own_icon(self):

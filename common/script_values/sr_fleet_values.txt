@@ -110,6 +110,10 @@ sr_fl_repair_least = { value = 0.01 }
 # A battle's losses: this share destroyed (strength now and at full both
 # fall), the rest damage (strength now falls; repair brings it back).
 sr_fl_loss_destroyed_share = { value = 0.5 }
+# Country scope, inside sr_fl_cut_role: the chance, in whole percent, that a
+# cut's fraction of a hull destroys one (sr_fl_wreck_pct, set and removed
+# around the roll; random's chance reads a named value, never a local).
+sr_fl_wreck_chance = { value = var:sr_fl_wreck_pct }
 # A slot whose strength falls below this is gone.
 sr_fl_minimum_strength = { value = 0.05 }
 

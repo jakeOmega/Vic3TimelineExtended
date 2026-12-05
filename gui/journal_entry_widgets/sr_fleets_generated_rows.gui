@@ -72,7 +72,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_1_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_1_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -94,52 +94,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_1_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_strength_frac') )]"
@@ -373,7 +373,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_2_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_2_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -395,52 +395,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_2_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_strength_frac') )]"
@@ -674,7 +674,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_3_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_3_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -696,52 +696,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_3_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_strength_frac') )]"
@@ -975,7 +975,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_4_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_4_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -997,52 +997,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_4_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_strength_frac') )]"
@@ -1276,7 +1276,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_5_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_5_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -1298,52 +1298,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_5_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_strength_frac') )]"
@@ -1577,7 +1577,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_6_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_6_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -1599,52 +1599,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_6_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_strength_frac') )]"
@@ -1878,7 +1878,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_7_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_7_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -1900,52 +1900,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_7_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_strength_frac') )]"
@@ -2179,7 +2179,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_8_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_8_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -2201,52 +2201,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_8_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_strength_frac') )]"
@@ -2480,7 +2480,7 @@ types sr_fleets_generated_rows_types
 				visible = "[GetVariableSystem.Exists('sr_panel_fleet_9_closed')]"
 			}
 			blockoverride "fl_strength_brief" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_9_roles_tt"
 			}
 			blockoverride "fl_roll_down" {
@@ -2502,52 +2502,52 @@ types sr_fleets_generated_rows_types
 				tooltip = "je_space_race_widget_fl_9_roles_tt"
 			}
 			blockoverride "fl_role_war_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_war_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_war" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value')|1]"
 			}
 			blockoverride "fl_role_rapid_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_rapid_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_rapid" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_value')|1]"
 			}
 			blockoverride "fl_role_siege_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_siege_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_siege" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_value')|1]"
 			}
 			blockoverride "fl_role_carrier_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_carrier_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_carrier" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_value')|1]"
 			}
 			blockoverride "fl_role_tender_lit" {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_value'), '(CFixedPoint)1' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_full_value'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "fl_role_tender_dim" {
-				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_value'), '(CFixedPoint)1' ) )]"
+				visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_full_value'), '(CFixedPoint)1' ) )]"
 			}
 			blockoverride "fl_role_tender" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_value')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_value')|1]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_strength_frac') )]"
@@ -3524,16 +3524,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -3563,16 +3563,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -3602,16 +3602,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -3641,16 +3641,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -3680,16 +3680,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -3719,16 +3719,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -3758,16 +3758,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -3797,16 +3797,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -3970,16 +3970,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4009,16 +4009,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4048,16 +4048,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4087,16 +4087,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4126,16 +4126,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4165,16 +4165,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4204,16 +4204,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4243,16 +4243,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -4416,16 +4416,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4455,16 +4455,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4494,16 +4494,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4533,16 +4533,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4572,16 +4572,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4611,16 +4611,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4650,16 +4650,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4689,16 +4689,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -4862,16 +4862,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4901,16 +4901,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4940,16 +4940,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4979,16 +4979,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5018,16 +5018,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5057,16 +5057,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5096,16 +5096,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5135,16 +5135,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -5308,16 +5308,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5347,16 +5347,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5386,16 +5386,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5425,16 +5425,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5464,16 +5464,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5503,16 +5503,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5542,16 +5542,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5581,16 +5581,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -5754,16 +5754,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5793,16 +5793,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5832,16 +5832,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5871,16 +5871,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5910,16 +5910,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5949,16 +5949,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -5988,16 +5988,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6027,16 +6027,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -6200,16 +6200,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6239,16 +6239,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6278,16 +6278,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6317,16 +6317,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6356,16 +6356,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6395,16 +6395,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6434,16 +6434,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6473,16 +6473,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -6646,16 +6646,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6685,16 +6685,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6724,16 +6724,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6763,16 +6763,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6802,16 +6802,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6841,16 +6841,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6880,16 +6880,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -6919,16 +6919,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -7092,16 +7092,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_war"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_war')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_war')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_war')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_war')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_war')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -7131,16 +7131,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_rapid"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_rapid')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_rapid')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_rapid')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_rapid')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_rapid')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -7170,16 +7170,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_siege"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_siege')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_siege')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_siege')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_siege')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_siege')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -7209,16 +7209,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_carrier"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_carrier')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_carrier')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_carrier')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_carrier')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_carrier')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -7248,16 +7248,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_tender"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_tender')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_tender')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_tender')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_tender')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_tender')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -7287,16 +7287,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_marines"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_marines_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_marines_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_marines')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_marines')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_marines')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_marines')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_marines')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -7326,16 +7326,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_colony_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_colony_strength_value')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_colony_strength_value')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_colony_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_colony_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_colony_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_colony_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_colony_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						enabled = "[GetScriptedGui('sr_fleet_xfer_step_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'step', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -7365,16 +7365,16 @@ types sr_fleets_generated_rows_types
 						text = "je_space_race_widget_xf_role_strength"
 					}
 					blockoverride "xf_now" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|1]"
 					}
 					blockoverride "xf_amount" {
-						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_strength')|0]#!"
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_strength')|1]#!"
 					}
 					blockoverride "xf_stay" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_stay_strength')|1]"
 					}
 					blockoverride "xf_there" {
-						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_strength')|0]"
+						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_xf_there_strength')|1]"
 					}
 					blockoverride "xf_less" {
 						visible = no
@@ -7414,7 +7414,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_1_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_1_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -8082,7 +8082,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_2_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_2_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -8750,7 +8750,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_3_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_3_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -9418,7 +9418,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_4_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_4_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -10086,7 +10086,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_5_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_5_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -10754,7 +10754,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_6_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_6_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -11422,7 +11422,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_7_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_7_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -12090,7 +12090,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_8_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_8_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -12758,7 +12758,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_9_where_name')]"
 			}
 			blockoverride "dp_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength_full')|0]#!"
 				tooltip = "je_space_race_widget_fl_9_roles_tt"
 			}
 			blockoverride "dp_dv" {
@@ -58432,7 +58432,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_1_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|1]"
 			}
 		}
 
@@ -58477,7 +58477,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_2_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|1]"
 			}
 		}
 
@@ -58522,7 +58522,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_3_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|1]"
 			}
 		}
 
@@ -58567,7 +58567,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_4_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|1]"
 			}
 		}
 
@@ -58612,7 +58612,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_5_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|1]"
 			}
 		}
 
@@ -58657,7 +58657,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_6_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|1]"
 			}
 		}
 
@@ -58702,7 +58702,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_7_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|1]"
 			}
 		}
 
@@ -58747,7 +58747,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_8_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|1]"
 			}
 		}
 
@@ -58792,7 +58792,7 @@ types sr_fleets_generated_rows_types
 				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_9_where_name')]"
 			}
 			blockoverride "switch_strength" {
-				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|0]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|1]"
 			}
 		}
 	}
@@ -58862,7 +58862,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_strength_frac') )]"
@@ -59088,19 +59088,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_fire_fleets')|1]"
@@ -59202,7 +59202,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_strength_frac') )]"
@@ -59428,19 +59428,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_fire_fleets')|1]"
@@ -59542,7 +59542,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_strength_frac') )]"
@@ -59768,19 +59768,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_fire_fleets')|1]"
@@ -59882,7 +59882,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_strength_frac') )]"
@@ -60108,19 +60108,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_fire_fleets')|1]"
@@ -60222,7 +60222,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_strength_frac') )]"
@@ -60448,19 +60448,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_fire_fleets')|1]"
@@ -60562,7 +60562,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_strength_frac') )]"
@@ -60788,19 +60788,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_fire_fleets')|1]"
@@ -60902,7 +60902,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_strength_frac') )]"
@@ -61128,19 +61128,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_fire_fleets')|1]"
@@ -61242,7 +61242,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_strength_frac') )]"
@@ -61468,19 +61468,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_fire_fleets')|1]"
@@ -61582,7 +61582,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_transit_frac') )]"
 			}
 			blockoverride "fl_strength" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength_full')|0]#!"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength')|1]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_strength_full')|0]#!"
 			}
 			blockoverride "fl_strength_frac" {
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_strength_frac') )]"
@@ -61808,19 +61808,19 @@ types sr_fleets_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_full_value')|0]"
 			}
 			blockoverride "fp_role_rapid" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_rapid_full_value')|0]"
 			}
 			blockoverride "fp_role_siege" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_siege_full_value')|0]"
 			}
 			blockoverride "fp_role_carrier" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_carrier_full_value')|0]"
 			}
 			blockoverride "fp_role_tender" {
-				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_full_value')|0]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_value')|1]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_tender_full_value')|0]"
 			}
 			blockoverride "fp_fire_fleets" {
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_fire_fleets')|1]"

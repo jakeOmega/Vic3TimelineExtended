@@ -1664,8 +1664,8 @@ crewed while the new levels hire.
 The Space Fleets section shows your fleets, up to nine, each as a card: where it
 is, its drive, its ships by role, and bars for its strength, its propellant in
 km/s, its months of supply and its marines, each now and at full. A role's
-figure at full is its number of ships, always whole; its strength now below
-that is damage. The arrow at
+figure at full is its number of ships, always whole; its strength now, shown to
+a tenth, falls below that with damage. The arrow at
 a card's right rolls it up to one line. A fleet on its way shows how much of
 the trip is behind it and the weeks until it lands, and a notice tells you where
 it has landed. A fleet can be at one of nine
@@ -1792,8 +1792,10 @@ Each fleet shares its fire among the enemy fleets it fights by their strength,
 and the fight goes on until no pair is left. Losses follow the square law: each
 side loses in proportion to the other's fire, so concentration pays. Warships
 and rapid response take the losses before the other roles, and half of every
-loss is damage a dock repairs; the other half destroys ships, counted in whole
-ships. A fleet breaks once it has lost its stance's
+loss is damage a dock repairs; the other half destroys ships. Ships are
+destroyed whole: where a step's share comes to part of a ship, a roll decides
+whether one is lost, so on average half of every loss is destroyed. A fleet
+breaks once it has lost its stance's
 share of the strength it brought to the battle: it drops out and heads for the
 nearest dock it can reach other than the one it is at, Earth or a location where
 you hold a Spaceport. One with no such dock in reach stays where it is and can be

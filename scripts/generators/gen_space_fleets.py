@@ -3566,7 +3566,9 @@ def _fleet_blocks(n: int) -> list[str]:
     the ones its type has (_FLEET_ROW_ONLY out), with its own (_fleet_page)."""
     closed = f"GetVariableSystem.Exists('{fleet_flag(n)}')"
     toggle = f"onclick = \"[GetVariableSystem.Toggle('{fleet_flag(n)}')]\""
-    strength = f'raw_text = "#v [{_sv(var(n, "strength"))}|0]/[{_sv(var(n, "strength_full"))}|0]#!"'
+    # Strength now to a tenth, beside full's whole hulls: |0 truncates, so a lone
+    # damaged hull at 0.675 read "0/1" (the owner, 2026-12-05).
+    strength = f'raw_text = "#v [{_sv(var(n, "strength"))}|1]/[{_sv(var(n, "strength_full"))}|0]#!"'
     roles_tt = f'tooltip = "je_space_race_widget_fl_{n}_roles_tt"'
     out = _override("fl_visible", f'visible = "[{_ge(f"sr_disp_fl_{n}", 1)}]"')
     # The head: the slot's number, where it is, its strength while the card is
@@ -3585,13 +3587,14 @@ def _fleet_blocks(n: int) -> list[str]:
     out += _override("fl_transit", f'text = "je_space_race_widget_fl_{n}_transit"')
     out += _override("fl_transit_frac", _frac(f"sr_disp_fl_{n}_transit_frac"))
     out += _override("fl_body_visible", f'visible = "[Not( {closed} )]"')
-    # Its ships by role: the icon lit with any, dimmed with none.
+    # Its ships by role: the icon lit with any hull, damaged or not, dimmed with
+    # none; the figure its strength now, to a tenth.
     out += _override("fl_roles_tooltip", roles_tt)
     for role in ROLES:
-        count = var(n, f"{role.key}_value")
-        out += _override(f"fl_role_{role.key}_lit", f'visible = "[{_ge(count, 1)}]"')
-        out += _override(f"fl_role_{role.key}_dim", f'visible = "[Not( {_ge(count, 1)} )]"')
-        out += _override(f"fl_role_{role.key}", f'raw_text = "[{_sv(count)}|0]"')
+        count, hulls = var(n, f"{role.key}_value"), var(n, f"{role.key}_full_value")
+        out += _override(f"fl_role_{role.key}_lit", f'visible = "[{_ge(hulls, 1)}]"')
+        out += _override(f"fl_role_{role.key}_dim", f'visible = "[Not( {_ge(hulls, 1)} )]"')
+        out += _override(f"fl_role_{role.key}", f'raw_text = "[{_sv(count)}|1]"')
     # The bars: now of full, the figure under each.
     out += _override("fl_strength", strength)
     out += _override("fl_strength_frac", _frac(f"sr_disp_fl_{n}_strength_frac"))
@@ -3767,7 +3770,7 @@ def _fleet_page(n: int) -> list[str]:
     out += _override("fp_pursue_off_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_pursue", 0)}]"')
     for role in ROLES:
         now, full = var(n, f"{role.key}_value"), var(n, f"{role.key}_full_value")
-        out += _override(f"fp_role_{role.key}", f'raw_text = "#v [{_sv(now)}|0]#! / [{_sv(full)}|0]"')
+        out += _override(f"fp_role_{role.key}", f'raw_text = "#v [{_sv(now)}|1]#! / [{_sv(full)}|0]"')
     for kind in ("fleets", "defences"):
         out += _override(f"fp_fire_{kind}", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_fire_{kind}")}|1]"')
     # The leg to the destination picked: its propellant in red while the fleet
@@ -3808,7 +3811,7 @@ def _fleet_switch_row(n: int) -> list[str]:
     out += _override("switch_number", f'raw_text = "{NUMERALS[n - 1]}"')
     out += _place_icons(n)
     out += _override("fl_where", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_where_name')]\"")
-    out += _override("switch_strength", f'raw_text = "[{_sv(var(n, "strength"))}|0]"')
+    out += _override("switch_strength", f'raw_text = "[{_sv(var(n, "strength"))}|1]"')
     return out + ["\t\t}"]
 
 
@@ -3903,10 +3906,10 @@ def _xf_role_row(n: int, k: str | None) -> list[str]:
     now = var(n, "strength") if k is None else var(n, f"{k}_value")
     out = ["\t\t\t\tte_sr_xf_role_row = {",
            *_xf_override("xf_name", f'text = "{name}"'),
-           *_xf_override("xf_now", f'raw_text = "[{_sv(now)}|0]"'),
-           *_xf_override("xf_amount", f'raw_text = "#v [{_sv(f"sr_disp_fl_{n}_xf_{key}")}|0]#!"'),
-           *_xf_override("xf_stay", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_xf_stay_{key}")}|0]"'),
-           *_xf_override("xf_there", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_xf_there_{key}")}|0]"')]
+           *_xf_override("xf_now", f'raw_text = "[{_sv(now)}|1]"'),
+           *_xf_override("xf_amount", f'raw_text = "#v [{_sv(f"sr_disp_fl_{n}_xf_{key}")}|1]#!"'),
+           *_xf_override("xf_stay", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_xf_stay_{key}")}|1]"'),
+           *_xf_override("xf_there", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_xf_there_{key}")}|1]"')]
     if k is None:
         out += _xf_override("xf_less", "visible = no") + _xf_override("xf_more", "visible = no")
     else:
@@ -4031,7 +4034,7 @@ def _dest_slot(n: int) -> list[str]:
     out += _override("dp_visible", f"visible = \"[GetVariableSystem.HasValue('te_popup', '{_popup_key('dest', n)}')]\"")
     out += _override("dp_here_visible", f'visible = "[{here}]"')
     out += _override("dp_where", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_where_name')]\"")
-    out += _override("dp_strength", f'raw_text = "#v [{_sv(var(n, "strength"))}|0]/[{_sv(var(n, "strength_full"))}|0]#!"',
+    out += _override("dp_strength", f'raw_text = "#v [{_sv(var(n, "strength"))}|1]/[{_sv(var(n, "strength_full"))}|0]#!"',
                      f'tooltip = "je_space_race_widget_fl_{n}_roles_tt"')
     out += _override("dp_dv", f'raw_text = "[{_sv(var(n, "dv_value"))}|1]"')
     out += _override("dp_supply", f'raw_text = "[{_sv(var(n, "supply_value"))}|0]"')
