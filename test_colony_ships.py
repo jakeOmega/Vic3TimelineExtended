@@ -383,12 +383,12 @@ class LaunchTest(Texts):
                 self.assertIn(f"set_local_variable = {{ name = sr_cf_new_goal value = sr_cf_goal_{site.key} }}", body)
                 self.assertNotIn("sr_cf_new_stage", body)
                 self.assertNotIn("STAGE", gss.cf_dispatch_call(site))
-                self.assertIn(f"sr_cf_store_new = {{ LOC = {site.location} "
-                              f"CODE = {gsf.LOCATIONS[[lc.key for lc in gsf.LOCATIONS].index(site.location)].code} }}",
+                self.assertIn(f"sr_cf_store_new = {{ LOC = {gss.fleet_location(site)} "
+                              f"CODE = {gsf.LOCATIONS[[lc.key for lc in gsf.LOCATIONS].index(gss.fleet_location(site))].code} }}",
                               body)
         # § 14: the cost is spent through the draw (our stores first), before the
         # new fleet takes a slot, so a store drawn to nothing frees its own
-        leg = _flat(_block(self.gen_effects, "sr_cf_dispatch_leg"))
+        leg = _flat(_block(self.gen_effects, "sr_cf_dispatch"))
         self.assertIn("set_local_variable = { name = sr_cf_spend_amt value = var:sr_goal_before_colony } "
                       "sr_cf_spend = yes", leg)
         self.assertLess(leg.index("sr_cf_spend = yes"), leg.index("sr_cf_store_new"))
@@ -420,6 +420,24 @@ class LaunchTest(Texts):
                     self.assertIn(f"sr_cf_slot_free_for = {{ COST = sr_cf_cost_{site.key} }}", eligible)
 
 
+class FleetLocationTablesTest(unittest.TestCase):
+    """gen_solar_sites' fleet locations, codes and leg bodies are gen_launch_windows.LOCATIONS',
+    which gen_space_fleets reads: the Belt's and the Kuiper Belt's worlds a location each
+    (2026-12-05), the rest the panel's groups."""
+
+    def test_the_sites_tables_are_the_legs(self):
+        self.assertEqual(gss.FLEET_LOCATIONS, tuple(lc.key for lc in glw.LOCATIONS))
+        self.assertEqual(gss.FLEET_CODES, {lc.key: lc.code for lc in glw.LOCATIONS})
+        self.assertEqual(gss.LEG_BODY, {lc.key: lc.body for lc in glw.LOCATIONS})
+        self.assertEqual(gsf.FLEET_LOCATIONS, gss.FLEET_LOCATIONS)
+        for site in gss.SITES:
+            with self.subTest(site=site.key):
+                loc = gss.fleet_location(site)
+                self.assertIn(loc, gss.FLEET_LOCATIONS)
+                if site.location in gss.SPLIT_LOCATIONS:
+                    self.assertEqual((loc, gss.LEG_BODY[loc]), (site.key, site.body))
+
+
 class ReachTest(Texts):
     """The owner's C-7: "today's rule, as long as the trip is possible with the
     fleets' delta-v". A world beyond the Moon is eligible under Full only while
@@ -446,8 +464,8 @@ class ReachTest(Texts):
     def test_every_world_beyond_the_moon_needs_the_reach_under_full(self):
         for site in gss.SITES:
             eligible = _flat(_block(self.gen_triggers, f"sr_cf_eligible_{site.key}"))
-            want = (f"OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} AND = {{ sr_cf_reach_{site.location} = yes "
-                    f"NOT = {{ sr_earth_hostile_present = yes }} sr_cf_war_clear_{site.location} = yes }} }}")
+            want = (f"OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} AND = {{ sr_cf_reach_{gss.fleet_location(site)} = yes "
+                    f"NOT = {{ sr_earth_hostile_present = yes }} sr_cf_war_clear_{gss.fleet_location(site)} = yes }} }}")
             with self.subTest(site=site.key):
                 self.assertEqual(want in eligible, site not in gss.LUNAR)
         ready = _flat(_block(self.gen_triggers, "sr_cf_target_ready"))
@@ -456,12 +474,12 @@ class ReachTest(Texts):
                 self.assertIn(f"var:sr_cf_target = {site.index} sr_cf_targetable_{site.key} = yes "
                               f"sr_cf_slot_free_for = {{ COST = sr_cf_cost_{site.key} }} "
                               f"OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} "
-                              f"AND = {{ sr_cf_reach_{site.location} = yes NOT = {{ sr_earth_hostile_present = yes }} "
-                              f"sr_cf_war_clear_{site.location} = yes }} }}",
+                              f"AND = {{ sr_cf_reach_{gss.fleet_location(site)} = yes NOT = {{ sr_earth_hostile_present = yes }} "
+                              f"sr_cf_war_clear_{gss.fleet_location(site)} = yes }} }}",
                               ready)
 
     def test_the_reach_compares_this_month_s_leg_with_the_drive_s_propellant(self):
-        for loc in gss.LOCATIONS[1:]:
+        for loc in gss.FLEET_LOCATIONS[1:]:
             reach = _flat(_block(self.gen_triggers, f"sr_cf_reach_{loc}"))
             with self.subTest(loc=loc):
                 for level, d in enumerate(self.DRIVES):
@@ -470,12 +488,14 @@ class ReachTest(Texts):
 
     def test_what_chemical_rockets_reach(self):
         """At 13 km/s (the space-rules track, #2355) chemical rockets never reach
-        the Kuiper Belt, and reach the Asteroid Belt only in some months: the
-        spec's "no Belt world on chemical" predates that track."""
+        Pluto, Eris, Makemake or Haumea, and reach Ceres only in some months: the
+        spec's "no Belt world on chemical" predates that track. Sedna's chemical
+        figures are its misplaced window's (test_launch_windows.MISPLACED_WINDOW)."""
         cap = self.capacity["chemical"]
         self.assertEqual(cap, 13)
-        self.assertGreater(min(self.dv[("chemical", "earth", "kuiper")]), cap)
-        belt = self.dv[("chemical", "earth", "asteroids")]
+        for loc in ("pluto", "eris", "makemake", "haumea"):
+            self.assertGreater(min(self.dv[("chemical", "earth", loc)]), cap, loc)
+        belt = self.dv[("chemical", "earth", "ceres")]
         self.assertLessEqual(min(belt), cap)
         self.assertGreater(max(belt), cap)
         for loc in ("inner", "mars", "jupiter", "saturn", "uranus", "neptune"):
@@ -483,12 +503,12 @@ class ReachTest(Texts):
                 self.assertLessEqual(min(self.dv[("chemical", "earth", loc)]), cap)
 
     def test_every_fusion_leg_is_within_reach(self):
-        for loc in gss.LOCATIONS[1:]:
+        for loc in gss.FLEET_LOCATIONS[1:]:
             with self.subTest(loc=loc):
                 self.assertLessEqual(max(self.dv[("fusion", "earth", loc)]), self.capacity["fusion"])
 
     def test_the_best_leg_home_and_out_is_the_month_s_minimum(self):
-        for loc in gss.LOCATIONS[1:]:
+        for loc in gss.FLEET_LOCATIONS[1:]:
             for d in self.DRIVES:
                 for a, b in ((loc, "earth"), ("earth", loc)):
                     with self.subTest(leg=(a, b), drive=d):
@@ -524,10 +544,10 @@ class LandingTest(Texts):
 
     def test_found_tries_its_own_world_first_then_the_location_s_in_order(self):
         # every location with worlds, Earth (the Moon's) included
-        self.assertEqual({lc.key for lc in gsf.CLOSE_IN_LOCATIONS}, {s.location for s in gss.SITES})
+        self.assertEqual({lc.key for lc in gsf.CLOSE_IN_LOCATIONS}, {gss.fleet_location(s) for s in gss.SITES})
         for lc in gsf.CLOSE_IN_LOCATIONS:
             loc = lc.key
-            sites = [s for s in gss.SITES if s.location == loc]
+            sites = [s for s in gss.SITES if gss.fleet_location(s) == loc]
             self.assertTrue(sites)
             body = _flat(_block(self.fl_effects, f"sr_cf_found_any_{loc}"))
             calls = re.findall(r"sr_fl_cf_found_site = \{ N = \$N\$ KEY = (\w+) INDEX = (\d+) \}", body)
@@ -604,7 +624,7 @@ class AiTest(Texts):
             never = _flat(_block(self.fl_triggers, f"sr_fl_{n}_cf_never_home"))
             with self.subTest(slot=n):
                 self.assertIn(f"NOT = {{ sr_fl_{n}_docked = yes }}", never)
-                for loc in gss.LOCATIONS[1:]:
+                for loc in gss.FLEET_LOCATIONS[1:]:
                     self.assertIn(f"sr_leg_dv_best_chemical_{loc}_earth", never)
 
     def test_every_ai_picker_skips_colony_fleets(self):
@@ -843,7 +863,7 @@ class NeverHomeRuleTest(unittest.TestCase):
 
     def test_each_drive_reads_its_own_best_leg_home(self):
         legs = _raw(LEGS)
-        for loc in gss.LOCATIONS[1:]:
+        for loc in gss.FLEET_LOCATIONS[1:]:
             for level, drive in self.LEVELS:
                 best = float(re.search(rf"(?m)^sr_leg_dv_best_{drive}_{loc}_earth = \{{ value = ([\d.]+) \}}",
                                        legs).group(1))
@@ -852,7 +872,7 @@ class NeverHomeRuleTest(unittest.TestCase):
                               over=_readings({"sr_fl_1_drive_value": level, "sr_fl_1_dv_value": dv}))
                     with self.subTest(loc=loc, level=level, dv=dv):
                         self.assertEqual(w.call_trigger("sr_fl_1_cf_never_home"), never)
-        w = World(_fleet(1, "kuiper", strength=450),
+        w = World(_fleet(1, "pluto", strength=450),
                   over=_readings({"sr_fl_1_drive_value": 0, "sr_fl_1_dv_value": 0, "sr_fl_1_docked": True}))
         self.assertFalse(w.call_trigger("sr_fl_1_cf_never_home"))
 
@@ -1024,7 +1044,7 @@ class DrawRuleTest(unittest.TestCase):
                   stub="sr_fl_create|sr_fl_cf_send")
         w.vars["sr_fl_3_depart"] = 100
         w.on_call["sr_fl_cf_send"] = lambda world, a: None
-        w.run("sr_fl_cf_launch", N=3, LOC="asteroids", CODE=LOC_CODE["asteroids"])
+        w.run("sr_fl_cf_launch", N=3, LOC="ceres", CODE=LOC_CODE["ceres"])
         self.assertEqual(w.vars["sr_fl_3_colony_strength"], 450)
 
 
@@ -1346,30 +1366,20 @@ class EligibilityRuleTest(unittest.TestCase):
         w = World(over=self._over(full=False, enemy=True))
         self.assertTrue(w.call_trigger("sr_cf_eligible_valles_marineris"))
 
-    def test_belt_worlds_off_the_location_s_leg_have_no_window_under_full(self):
-        riders = {s.key for s in gss.SITES if gss.rides_location_leg(s)}
-        self.assertEqual(riders, {"vesta", "psyche", "pallas", "hygiea"})
-        for key in sorted(riders | {"ceres"}):
+    def test_every_belt_world_flies_its_own_leg_through_its_own_window(self):
+        """The Belt's worlds a fleet location each (2026-12-05): a colony ship bound
+        for Vesta flies Vesta's legs, so under every setting its window binds, as
+        Ceres's does; none rides another world's leg (sr_cf_dispatch_leg is gone)."""
+        self.assertNotIn("sr_cf_dispatch_leg", _raw(ROOT / gss.EFFECTS_OUT))
+        for key in ("ceres", "vesta", "psyche", "pallas", "hygiea"):
+            self.assertEqual(gss.LEG_BODY[gss.fleet_location(SITE[key])], SITE[key].body)
             for full in (True, False):
                 over = _readings({"sr_colonies_full_enabled": full, f"sr_launch_target_cost_{key}": 99,
                                   "sr_launch_never": 99})
                 with self.subTest(site=key, full=full):
-                    self.assertEqual(World(over=over).call_trigger(f"sr_cf_departs_{key}"), full and key in riders)
-            if key not in riders:
-                continue
-            for full in (True, False):
-                table = {"sr_colonies_full_enabled": full, f"sr_cf_arrival_{key}": 30, f"sr_cf_goal_{key}": 40,
-                         f"sr_cf_cost_{key}": 40}
-                w = World({"sr_progress_solar_colonization": 100}, over=_readings(table),
-                          stub="sr_cf_store_new|sr_launch_window_gate_check")
-                call = re.search(rf"sr_cf_dispatch_leg = \{{ KEY = {key} [^}}]*\}}",
-                                 _raw(ROOT / gss.EFFECTS_OUT)).group(0)
-                args = dict(re.findall(r"(\w+) = (\w+)", call.split("{", 1)[1]))
-                w.run("sr_cf_dispatch_leg", **args)
-                with self.subTest(dispatch=key, full=full):
-                    self.assertEqual(len(w.called("sr_launch_window_gate_check")), 0 if full else 1)
-                    self.assertEqual(w.vars["sr_progress_solar_colonization"], 60)
-                    self.assertEqual(w.called("sr_cf_store_new"), [{"LOC": "asteroids", "CODE": str(LOC_CODE["asteroids"])}])
+                    self.assertFalse(World(over=over).call_trigger(f"sr_cf_departs_{key}"))
+            self.assertIn(f"sr_cf_dispatch = {{ KEY = {key} ", gss.cf_dispatch_call(SITE[key]))
+            self.assertIn(f"LOC = {key} CODE = {LOC_CODE[key]} }}", gss.cf_dispatch_call(SITE[key]))
 
 
 class HoldRuleTest(unittest.TestCase):
@@ -1403,12 +1413,12 @@ class HoldRuleTest(unittest.TestCase):
                 self.assertEqual(self._hold(free=False, vars=store), hold)
                 self.assertEqual(self._hold("valles_marineris", free=False, vars=store,
                                             sr_leg_dv_chemical_earth_mars=12), hold)
-        # chemical rockets: 13 km/s, the Kuiper Belt's best month 14.5
-        self.assertEqual(self._hold("sedna"), 3)
-        self.assertEqual(self._hold("sedna", sr_drive_level=1, sr_leg_dv_fusion_earth_kuiper=20), 0)
-        self.assertEqual(self._hold("sedna", sr_drive_level=1, sr_leg_dv_fusion_earth_kuiper=61), 4)
-        self.assertEqual(self._hold("ceres", sr_leg_dv_chemical_earth_asteroids=14), 4)
-        self.assertEqual(self._hold("ceres", sr_leg_dv_chemical_earth_asteroids=12), 0)
+        # chemical rockets: 13 km/s, Eris's best month 17.5
+        self.assertEqual(self._hold("eris"), 3)
+        self.assertEqual(self._hold("sedna", sr_drive_level=1, sr_leg_dv_fusion_earth_sedna=20), 0)
+        self.assertEqual(self._hold("sedna", sr_drive_level=1, sr_leg_dv_fusion_earth_sedna=61), 4)
+        self.assertEqual(self._hold("ceres", sr_leg_dv_chemical_earth_ceres=14), 4)
+        self.assertEqual(self._hold("ceres", sr_leg_dv_chemical_earth_ceres=12), 0)
         self.assertEqual(self._hold("valles_marineris", full=False, enemy=True, free=False), 0)
         # Stage 2 (§ 5): an enemy fleet at the target's location or bound there (5),
         # named after never in reach (3) and before out of reach this month (4)
@@ -1429,9 +1439,9 @@ class HoldRuleTest(unittest.TestCase):
         self.assertEqual(self._hold("valles_marineris", **{**fast, "is_at_war": False}), 0)
         self.assertEqual(self._hold("valles_marineris", **{**war, "sr_leg_dv_chemical_earth_mars": 14}), 4)
         self.assertEqual(self._hold("valles_marineris", **{**fast, "sr_leg_dv_chemical_earth_mars": 14}), 5)
-        kuiper = {"is_at_war": True, "sr_loc_ai_enemy_fleets_kuiper": 3, "sr_loc_hostile_inbound_strength_kuiper": 0,
-                  "sr_cf_fast_enemy_bound": True, "sr_loc_tied_kuiper": False}
-        self.assertEqual(self._hold("sedna", **kuiper), 3)
+        eris = {"is_at_war": True, "sr_loc_ai_enemy_fleets_eris": 3, "sr_loc_hostile_inbound_strength_eris": 0,
+                "sr_cf_fast_enemy_bound": True, "sr_loc_tied_eris": False}
+        self.assertEqual(self._hold("eris", **eris), 3)
         # the Moon: no fleet goes, so no hold (decision D2)
         self.assertEqual(self._hold("shackleton", **{**war, "sr_loc_ai_enemy_fleets_earth": 3}), 0)
 
@@ -1633,9 +1643,9 @@ class WantsSlotRuleTest(unittest.TestCase):
         self.assertFalse(World(over=self._over(sr_progress_solar_colonization_value=0)).call_trigger(
             "sr_cf_any_wants_slot"))
         self.assertFalse(World(over=self._over(sr_earth_hostile_present=True)).call_trigger("sr_cf_any_wants_slot"))
-        self.assertFalse(World(over=self._over(is_at_war=True, sr_loc_ai_enemy_fleets_asteroids=1,
-                                               sr_loc_hostile_inbound_strength_asteroids=0,
-                                               sr_cf_fast_enemy_bound=True, sr_loc_tied_asteroids=False)).call_trigger(
+        self.assertFalse(World(over=self._over(is_at_war=True, sr_loc_ai_enemy_fleets_ceres=1,
+                                               sr_loc_hostile_inbound_strength_ceres=0,
+                                               sr_cf_fast_enemy_bound=True, sr_loc_tied_ceres=False)).call_trigger(
             "sr_cf_any_wants_slot"))
         # The Moon's worlds take no slot: one only there wants none.
         over = _readings({"sr_colonies_full_enabled": True, "sr_progress_solar_colonization_value": 1000,
@@ -1672,13 +1682,13 @@ class WarGateRuleTest(unittest.TestCase):
 
     def test_each_location_reads_its_own_code(self):
         raw = Script.load().raw["trigger"]
-        for loc in gss.LOCATIONS[1:]:
+        for loc in gss.FLEET_LOCATIONS[1:]:
             with self.subTest(loc=loc):
                 self.assertIn(f"sr_cf_fast_enemy_bound = {{ CODE = {gss.location_code(loc)} }}",
                               _flat(raw[f"sr_cf_war_clear_{loc}"]))
 
     def test_every_location_beyond_earth_has_one(self):
-        for loc in gss.LOCATIONS[1:]:
+        for loc in gss.FLEET_LOCATIONS[1:]:
             with self.subTest(loc=loc):
                 self.assertIn(f"sr_cf_war_clear_{loc}", Script.load().raw["trigger"])
 
@@ -1981,7 +1991,7 @@ class FoundByHandRuleTest(unittest.TestCase):
             "one short: refused": (_fleet(1, "mars", strength=g - 1), {}, [], g - 1),
             "under an enemy fleet: refused": (_fleet(1, "mars", strength=g), {"enemy": True}, [], g),
             "a world not open to us: refused": (_fleet(1, "mars", strength=g), {"open_": False}, [], g),
-            "elsewhere: refused": (_fleet(1, "asteroids", strength=2 * g), {}, [], 2 * g),
+            "elsewhere: refused": (_fleet(1, "ceres", strength=2 * g), {}, [], 2 * g),
         }
         for why, (vars, kw, founded_want, left) in cases.items():
             with self.subTest(why=why):

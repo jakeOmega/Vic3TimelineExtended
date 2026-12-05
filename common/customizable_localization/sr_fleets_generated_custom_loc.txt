@@ -22,7 +22,23 @@ sr_fl_alert_loc_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 4 }
-		localization_key = sr_loc_name_asteroids
+		localization_key = sr_loc_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 10 }
+		localization_key = sr_loc_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 11 }
+		localization_key = sr_loc_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 12 }
+		localization_key = sr_loc_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 13 }
+		localization_key = sr_loc_name_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 5 }
@@ -42,7 +58,23 @@ sr_fl_alert_loc_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 9 }
-		localization_key = sr_loc_name_kuiper
+		localization_key = sr_loc_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 14 }
+		localization_key = sr_loc_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 15 }
+		localization_key = sr_loc_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 16 }
+		localization_key = sr_loc_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 17 }
+		localization_key = sr_loc_name_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -67,7 +99,23 @@ sr_battle_loc_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 4 }
-		localization_key = sr_loc_name_asteroids
+		localization_key = sr_loc_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 10 }
+		localization_key = sr_loc_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 11 }
+		localization_key = sr_loc_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 12 }
+		localization_key = sr_loc_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 13 }
+		localization_key = sr_loc_name_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 5 }
@@ -87,7 +135,23 @@ sr_battle_loc_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 9 }
-		localization_key = sr_loc_name_kuiper
+		localization_key = sr_loc_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 14 }
+		localization_key = sr_loc_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 15 }
+		localization_key = sr_loc_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 16 }
+		localization_key = sr_loc_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 17 }
+		localization_key = sr_loc_name_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -112,7 +176,23 @@ sr_icpt_alert_loc_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 4 }
-		localization_key = sr_loc_name_asteroids
+		localization_key = sr_loc_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 10 }
+		localization_key = sr_loc_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 11 }
+		localization_key = sr_loc_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 12 }
+		localization_key = sr_loc_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 13 }
+		localization_key = sr_loc_name_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 5 }
@@ -132,7 +212,23 @@ sr_icpt_alert_loc_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 9 }
-		localization_key = sr_loc_name_kuiper
+		localization_key = sr_loc_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 14 }
+		localization_key = sr_loc_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 15 }
+		localization_key = sr_loc_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 16 }
+		localization_key = sr_loc_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 17 }
+		localization_key = sr_loc_name_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -157,7 +253,23 @@ sr_cf_notice_loc_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 4 }
-		localization_key = sr_loc_name_asteroids
+		localization_key = sr_loc_name_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 10 }
+		localization_key = sr_loc_name_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 11 }
+		localization_key = sr_loc_name_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 12 }
+		localization_key = sr_loc_name_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 13 }
+		localization_key = sr_loc_name_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 5 }
@@ -177,7 +289,23 @@ sr_cf_notice_loc_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 9 }
-		localization_key = sr_loc_name_kuiper
+		localization_key = sr_loc_name_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 14 }
+		localization_key = sr_loc_name_eris
+	}
+	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 15 }
+		localization_key = sr_loc_name_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 16 }
+		localization_key = sr_loc_name_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 17 }
+		localization_key = sr_loc_name_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -202,7 +330,23 @@ sr_fl_1_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 5 }
@@ -222,7 +366,23 @@ sr_fl_1_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 }
@@ -238,7 +398,23 @@ sr_fl_1_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 }
@@ -258,7 +434,23 @@ sr_fl_1_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -443,7 +635,23 @@ sr_fl_1_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 5 }
@@ -463,7 +671,23 @@ sr_fl_1_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 }
@@ -479,7 +703,23 @@ sr_fl_1_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 }
@@ -499,7 +739,23 @@ sr_fl_1_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -561,7 +817,23 @@ sr_fl_1_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 5 }
@@ -581,7 +853,23 @@ sr_fl_1_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none
@@ -827,7 +1115,23 @@ sr_fl_2_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 5 }
@@ -847,7 +1151,23 @@ sr_fl_2_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 }
@@ -863,7 +1183,23 @@ sr_fl_2_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 }
@@ -883,7 +1219,23 @@ sr_fl_2_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -1068,7 +1420,23 @@ sr_fl_2_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 5 }
@@ -1088,7 +1456,23 @@ sr_fl_2_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 }
@@ -1104,7 +1488,23 @@ sr_fl_2_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 }
@@ -1124,7 +1524,23 @@ sr_fl_2_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -1186,7 +1602,23 @@ sr_fl_2_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 5 }
@@ -1206,7 +1638,23 @@ sr_fl_2_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none
@@ -1452,7 +1900,23 @@ sr_fl_3_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 5 }
@@ -1472,7 +1936,23 @@ sr_fl_3_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 }
@@ -1488,7 +1968,23 @@ sr_fl_3_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 }
@@ -1508,7 +2004,23 @@ sr_fl_3_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -1693,7 +2205,23 @@ sr_fl_3_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 5 }
@@ -1713,7 +2241,23 @@ sr_fl_3_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 }
@@ -1729,7 +2273,23 @@ sr_fl_3_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 }
@@ -1749,7 +2309,23 @@ sr_fl_3_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -1811,7 +2387,23 @@ sr_fl_3_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 5 }
@@ -1831,7 +2423,23 @@ sr_fl_3_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none
@@ -2077,7 +2685,23 @@ sr_fl_4_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 5 }
@@ -2097,7 +2721,23 @@ sr_fl_4_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 }
@@ -2113,7 +2753,23 @@ sr_fl_4_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 }
@@ -2133,7 +2789,23 @@ sr_fl_4_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -2318,7 +2990,23 @@ sr_fl_4_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 5 }
@@ -2338,7 +3026,23 @@ sr_fl_4_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 }
@@ -2354,7 +3058,23 @@ sr_fl_4_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 }
@@ -2374,7 +3094,23 @@ sr_fl_4_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -2436,7 +3172,23 @@ sr_fl_4_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 5 }
@@ -2456,7 +3208,23 @@ sr_fl_4_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none
@@ -2702,7 +3470,23 @@ sr_fl_5_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 5 }
@@ -2722,7 +3506,23 @@ sr_fl_5_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 }
@@ -2738,7 +3538,23 @@ sr_fl_5_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 }
@@ -2758,7 +3574,23 @@ sr_fl_5_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -2943,7 +3775,23 @@ sr_fl_5_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 5 }
@@ -2963,7 +3811,23 @@ sr_fl_5_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 }
@@ -2979,7 +3843,23 @@ sr_fl_5_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 }
@@ -2999,7 +3879,23 @@ sr_fl_5_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -3061,7 +3957,23 @@ sr_fl_5_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 5 }
@@ -3081,7 +3993,23 @@ sr_fl_5_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none
@@ -3327,7 +4255,23 @@ sr_fl_6_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 5 }
@@ -3347,7 +4291,23 @@ sr_fl_6_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 }
@@ -3363,7 +4323,23 @@ sr_fl_6_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 }
@@ -3383,7 +4359,23 @@ sr_fl_6_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -3568,7 +4560,23 @@ sr_fl_6_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 5 }
@@ -3588,7 +4596,23 @@ sr_fl_6_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 }
@@ -3604,7 +4628,23 @@ sr_fl_6_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 }
@@ -3624,7 +4664,23 @@ sr_fl_6_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -3686,7 +4742,23 @@ sr_fl_6_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 5 }
@@ -3706,7 +4778,23 @@ sr_fl_6_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none
@@ -3952,7 +5040,23 @@ sr_fl_7_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 5 }
@@ -3972,7 +5076,23 @@ sr_fl_7_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 }
@@ -3988,7 +5108,23 @@ sr_fl_7_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 }
@@ -4008,7 +5144,23 @@ sr_fl_7_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -4193,7 +5345,23 @@ sr_fl_7_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 5 }
@@ -4213,7 +5381,23 @@ sr_fl_7_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 }
@@ -4229,7 +5413,23 @@ sr_fl_7_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 }
@@ -4249,7 +5449,23 @@ sr_fl_7_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -4311,7 +5527,23 @@ sr_fl_7_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 5 }
@@ -4331,7 +5563,23 @@ sr_fl_7_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none
@@ -4577,7 +5825,23 @@ sr_fl_8_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 5 }
@@ -4597,7 +5861,23 @@ sr_fl_8_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 }
@@ -4613,7 +5893,23 @@ sr_fl_8_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 }
@@ -4633,7 +5929,23 @@ sr_fl_8_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -4818,7 +6130,23 @@ sr_fl_8_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 5 }
@@ -4838,7 +6166,23 @@ sr_fl_8_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 }
@@ -4854,7 +6198,23 @@ sr_fl_8_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 }
@@ -4874,7 +6234,23 @@ sr_fl_8_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -4936,7 +6312,23 @@ sr_fl_8_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 5 }
@@ -4956,7 +6348,23 @@ sr_fl_8_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none
@@ -5202,7 +6610,23 @@ sr_fl_9_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 5 }
@@ -5222,7 +6646,23 @@ sr_fl_9_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 }
@@ -5238,7 +6678,23 @@ sr_fl_9_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 }
@@ -5258,7 +6714,23 @@ sr_fl_9_where_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -5443,7 +6915,23 @@ sr_fl_9_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 5 }
@@ -5463,7 +6951,23 @@ sr_fl_9_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 }
@@ -5479,7 +6983,23 @@ sr_fl_9_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 }
-		localization_key = sr_loc_bound_asteroids
+		localization_key = sr_loc_bound_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 10 }
+		localization_key = sr_loc_bound_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 11 }
+		localization_key = sr_loc_bound_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 12 }
+		localization_key = sr_loc_bound_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 13 }
+		localization_key = sr_loc_bound_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 }
@@ -5499,7 +7019,23 @@ sr_fl_9_cf_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 }
-		localization_key = sr_loc_bound_kuiper
+		localization_key = sr_loc_bound_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 14 }
+		localization_key = sr_loc_bound_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 15 }
+		localization_key = sr_loc_bound_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 16 }
+		localization_key = sr_loc_bound_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 17 }
+		localization_key = sr_loc_bound_sedna
 	}
 	text = {
 		localization_key = sr_site_name_unknown
@@ -5561,7 +7097,23 @@ sr_fl_9_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 4 }
-		localization_key = sr_loc_short_asteroids
+		localization_key = sr_loc_short_ceres
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 10 }
+		localization_key = sr_loc_short_vesta
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 11 }
+		localization_key = sr_loc_short_psyche
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 12 }
+		localization_key = sr_loc_short_pallas
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 13 }
+		localization_key = sr_loc_short_hygiea
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 5 }
@@ -5581,7 +7133,23 @@ sr_fl_9_pick_name = {
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 9 }
-		localization_key = sr_loc_short_kuiper
+		localization_key = sr_loc_short_pluto
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 14 }
+		localization_key = sr_loc_short_eris
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 15 }
+		localization_key = sr_loc_short_makemake
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 16 }
+		localization_key = sr_loc_short_haumea
+	}
+	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 17 }
+		localization_key = sr_loc_short_sedna
 	}
 	text = {
 		localization_key = sr_fl_pick_none

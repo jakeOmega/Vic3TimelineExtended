@@ -17,9 +17,10 @@ strength of each role now and at full (``sr_fl_<n>_<role>``,
 ``_marines`` (battalions), ``_drive`` and ``_refit_until``, and from 6b
 ``_posture`` (1 station, 2 stand off, 3 close in; 6c 4 interdict), ``_target``
 (a world's index), ``_destroy`` and from 6c ``_icpt`` (the country it
-interdicts). A fleet is at one of nine locations (``FLEET_LOCATIONS``:
-Earth and the Moon, then the panel's eight; gen_launch_windows.LOCATIONS holds
-the bodies their legs are measured to).
+interdicts). A fleet is at one of seventeen locations (``LOCATIONS``, which is
+gen_launch_windows.LOCATIONS: Earth and the Moon, Mercury and Venus, Mars, each
+of the Belt's five worlds, the four giants' systems and each of the Kuiper Belt's
+five worlds; it holds the bodies their legs are measured to).
 
 Outputs (every block that enumerates slots, roles, locations or worlds; the
 arithmetic of one slot is hand-written, parameterized by ``$N$``, in
@@ -214,7 +215,7 @@ CB_WORLD_VARS = ("s3", "fd3", "mar", "dfd", "ld")
 
 
 def worlds_at(loc: str) -> list[gss.Site]:
-    return [s for s in gss.SITES if s.location == loc]
+    return [s for s in gss.SITES if gss.fleet_location(s) == loc]
 
 
 # Lunar colonization design § 8: the Moon's worlds sit at Earth, where every
@@ -837,7 +838,7 @@ def render_slot_triggers(n: int) -> list[str]:
             f"{var(n, 'pick_world_here')} = {{",
             f"\thas_variable = {loc}",
             "\tOR = {",
-            *[f"\t\tAND = {{ scope:pick = {w.index} var:{loc} = {CODE[w.location]} }}" for w in gss.SITES],
+            *[f"\t\tAND = {{ scope:pick = {w.index} var:{loc} = {CODE[gss.fleet_location(w)]} }}" for w in gss.SITES],
             "\t}",
             "}",
             "# The Land popup's pick (scope:pick, a world's index) is a world where it is",
@@ -845,7 +846,7 @@ def render_slot_triggers(n: int) -> list[str]:
             f"{var(n, 'pick_ours_here')} = {{",
             f"\thas_variable = {loc}",
             "\tOR = {",
-            *[f"\t\tAND = {{ scope:pick = {w.index} var:{loc} = {CODE[w.location]} "
+            *[f"\t\tAND = {{ scope:pick = {w.index} var:{loc} = {CODE[gss.fleet_location(w)]} "
               f"global_var:sr_site_holder_{w.key} ?= this NOT = {{ has_global_variable = sr_site_occupier_{w.key} }} }}"
               for w in gss.SITES],
             "\t}",
@@ -1907,7 +1908,7 @@ def render_location_effects() -> list[str]:
         inner += [(held(s), [f"sr_fl_land_marines = {{ N = $N$ KEY = {s.key} }}"]) for s in ws]
         cases.append((f"var:sr_fl_$N$_loc = {lc.code}", _chain(inner, 0)))
     out += _chain(cases)
-    ours_here = lambda s: (f"scope:pick = {s.index} var:sr_fl_$N$_loc = {CODE[s.location]} "  # noqa: E731
+    ours_here = lambda s: (f"scope:pick = {s.index} var:sr_fl_$N$_loc = {CODE[gss.fleet_location(s)]} "  # noqa: E731
                            f"global_var:sr_site_holder_{s.key} ?= this NOT = {{ has_global_variable = sr_site_occupier_{s.key} }}")
     out += ["}",
             "# The Marines popup (a player's Land and Embark): at the world whose index is",
@@ -2144,8 +2145,8 @@ def render_combat() -> list[str]:
     for n in range(1, SLOTS + 1):
         out += ["\tif = {",
                 f"\t\tlimit = {{ has_variable = {var(n, 'loc')} has_variable = {var(n, 'target')} {var(n, 'posture_value')} = 4 }}"]
-        out += _chain([(f"var:{var(n, 'loc')} = {CODE[w.location]} var:{var(n, 'target')} = {w.index}",
-                        [f"sr_icpt_note = {{ KEY = {w.key} LOC = {w.location} }}"])
+        out += _chain([(f"var:{var(n, 'loc')} = {CODE[gss.fleet_location(w)]} var:{var(n, 'target')} = {w.index}",
+                        [f"sr_icpt_note = {{ KEY = {w.key} LOC = {gss.fleet_location(w)} }}"])
                        # no interdiction at Earth (lunar colonization § 8.3): posture 4
                        # can't exist there, and sr_icpt_earth is never built
                        for w in gss.SITES if w.location != "earth"], 2)
@@ -2756,7 +2757,7 @@ def render_colony_effects() -> list[str]:
             "sr_fl_found_pick_at = {"]
     out += _chain([(f"scope:pick = {w.index}",
                     [f"sr_fl_cf_found_by_hand = {{ N = $N$ KEY = {w.key} INDEX = {w.index} "
-                     f"CODE = {CODE[w.location]} }}"]) for w in gss.SITES])
+                     f"CODE = {CODE[gss.fleet_location(w)]} }}"]) for w in gss.SITES])
     out += ["}", "",
             "# A colony ship of the programme's (Automatic, § 3.1) into the slot in",
             "# local_var:sr_fl_n, bound for the location LOC (code CODE).",
@@ -3102,8 +3103,8 @@ def render_display() -> str:
                 f"\tif = {{ limit = {{ has_global_variable = sr_loc_inbound_first_{k} }} value = global_var:sr_loc_inbound_first_{k} "
                 "subtract = sr_fl_tick_now }",
                 "\tmin = 0",
-                # The strip's cell is nine to a line, 50 wide: a chemical leg to
-                # Neptune or the Kuiper Belt runs past 999 weeks (#2068 review).
+                # The strip's cell is 50 wide: a chemical leg to Neptune or the
+                # Kuiper Belt's worlds runs past 999 weeks (#2068 review).
                 "\tmax = 999",
                 "}",
                 f"sr_disp_loc_inbound_ours_{k} = {{",
@@ -3455,11 +3456,16 @@ NUMERALS = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")
 # A location's world, in Locations and at the head of a fleet's card: the
 # colonies' kind-of-world icons, by the worlds found there, and for Earth
 # Orbit, where there is no colony, the Earth in its orbit ring
-# (space_race_gui_icons.md, "Locations"). te_sr_fleet_row's nine literal
+# (space_race_gui_icons.md, "Locations"). te_sr_fleet_row's seventeen literal
 # textures are these (test_space_race_layout.py holds the two equal).
 # The table is gen_solar_sites', which draws the same worlds on the system map.
 _SR_ICONS = gss._SR_ICONS
-LOCATION_ICONS = gss.LOCATION_ICONS
+LOCATION_ICONS = gss.FLEET_LOCATION_ICONS
+# Locations' two lines: the panel's column holds the captions' 26 and nine
+# cells of 50 (476 of 480), and there are seventeen locations. The inner system
+# to the Belt's last world, then Jupiter outward.
+_OUTER = next(i for i, lc in enumerate(LOCATIONS) if lc.key == "jupiter")
+LOCATION_LINES: tuple[tuple[glw.Location, ...], ...] = (LOCATIONS[:_OUTER], LOCATIONS[_OUTER:])
 
 
 def _frac(name: str) -> str:
@@ -3489,7 +3495,7 @@ def _open_fleet(n: int) -> str:
 
 
 def _place_icons(n: int) -> list[str]:
-    """The world of where slot n is, or is bound: nine icons taking turns."""
+    """The world of where slot n is, or is bound: seventeen icons taking turns."""
     out: list[str] = []
     for lc in LOCATIONS:
         out += _override(f"fl_place_{lc.key}", f'visible = "[{_eq(f"sr_disp_fl_{n}_place", lc.code)}]"')
@@ -3994,7 +4000,7 @@ def _ftarget_row(n: int, w: gss.Site) -> list[str]:
     k = w.key
     disp, target = f"sr_disp_site_{k}", f"sr_disp_fl_{n}_target"
     out = ["\t\t\t\tte_sr_ftarget_row = {"]
-    rows = _override("fr_visible", f'visible = "[{_eq(var(n, "loc_value"), CODE[w.location])}]"')
+    rows = _override("fr_visible", f'visible = "[{_eq(var(n, "loc_value"), CODE[gss.fleet_location(w)])}]"')
     rows += _override("fr_icon", f'texture = "gfx/interface/icons/space_race_icons/colony_{w.kind}.dds"')
     rows += _override("fr_name", f'text = "sr_site_name_{k}"', f'tooltip = "je_space_race_widget_ss_site_tt_{k}"')
     rows += _override("fr_ours_visible", f'visible = "[{_eq(disp, 1)}]"')
@@ -4032,7 +4038,7 @@ def _land_row(n: int, w: gss.Site) -> list[str]:
     is at w's location and w is ours, not occupied; the world, our marines
     there, its garrison order if one waits, Land and Embark."""
     k = w.key
-    shown = f"And( {_eq(var(n, 'loc_value'), CODE[w.location])}, {_eq(f'sr_disp_site_{k}', 1)} )"
+    shown = f"And( {_eq(var(n, 'loc_value'), CODE[gss.fleet_location(w)])}, {_eq(f'sr_disp_site_{k}', 1)} )"
     rows = _override("lr_visible", f'visible = "[{shown}]"')
     rows += _override("lr_icon", f'texture = "gfx/interface/icons/space_race_icons/colony_{w.kind}.dds"')
     rows += _override("lr_name", f'text = "sr_site_name_{k}"', f'tooltip = "je_space_race_widget_ss_site_tt_{k}"')
@@ -4091,7 +4097,7 @@ def _found_row(n: int, w: gss.Site) -> list[str]:
     open, so a fleet with strength left can found again."""
     k = w.key
     disp = f"sr_disp_site_{k}"
-    rows = _override("fo_visible", f'visible = "[{_eq(var(n, "loc_value"), CODE[w.location])}]"')
+    rows = _override("fo_visible", f'visible = "[{_eq(var(n, "loc_value"), CODE[gss.fleet_location(w)])}]"')
     rows += _override("fo_icon", f'texture = "gfx/interface/icons/space_race_icons/colony_{w.kind}.dds"')
     rows += _override("fo_name", f'text = "sr_site_name_{k}"', f'tooltip = "je_space_race_widget_ss_site_tt_{k}"')
     rows += _override("fo_stage", f'raw_text = "#v {w.stage}#!"')
@@ -4210,14 +4216,16 @@ def render_gui() -> str:
     for n in range(1, SLOTS + 1):
         out += [""] + _cf_fleet_row(n)
     out += ["\t}", "",
-            "\t### Locations, a strip: the captions' column, then a column per location,",
-            "\t### from Earth outward.",
+            "\t### Locations, a strip on two lines (LOCATION_LINES): on each the captions'",
+            "\t### column, then a column per location, from Earth outward.",
             "\ttype te_sr_location_cells = flowcontainer {",
-            "\t\tdirection = horizontal",
-            "",
-            "\t\tte_sr_location_captions = {}"]
-    for lc in LOCATIONS:
-        out += [""] + _location_row(lc)
+            "\t\tdirection = vertical",
+            "\t\tspacing = 4"]
+    for line in LOCATION_LINES:
+        out += ["", "\t\tflowcontainer = {", "\t\t\tdirection = horizontal", "", "\t\t\tte_sr_location_captions = {}"]
+        for lc in line:
+            out += [""] + ["\t" + row for row in _location_row(lc)]
+        out.append("\t\t}")
     out += ["\t}", "",
             "\t### The Transfer popup's content (UI pass design § 6; te_sr_xfer_popup in",
             "\t### space_race_widget.gui), one body a slot, each on its te_popup value.",

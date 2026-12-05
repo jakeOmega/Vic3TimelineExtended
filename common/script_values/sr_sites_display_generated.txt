@@ -10472,7 +10472,7 @@ sr_disp_aut_target_proteus = {
 	floor = yes
 }
 sr_disp_aut_people_pluto = { value = sr_site_pop_value_pluto divide = 10000 multiply = sr_aut_per_10k_people }
-sr_disp_aut_distance_pluto = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_distance_pluto = { value = sr_transit_months_pluto multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_pluto = {
 	value = 0
 	if = { limit = { sr_site_months_since_contact_pluto > sr_aut_no_contact_months } value = 1 }
@@ -10491,7 +10491,7 @@ sr_disp_aut_target_pluto = {
 	floor = yes
 }
 sr_disp_aut_people_eris = { value = sr_site_pop_value_eris divide = 10000 multiply = sr_aut_per_10k_people }
-sr_disp_aut_distance_eris = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_distance_eris = { value = sr_transit_months_eris multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_eris = {
 	value = 0
 	if = { limit = { sr_site_months_since_contact_eris > sr_aut_no_contact_months } value = 1 }
@@ -10510,7 +10510,7 @@ sr_disp_aut_target_eris = {
 	floor = yes
 }
 sr_disp_aut_people_makemake = { value = sr_site_pop_value_makemake divide = 10000 multiply = sr_aut_per_10k_people }
-sr_disp_aut_distance_makemake = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_distance_makemake = { value = sr_transit_months_makemake multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_makemake = {
 	value = 0
 	if = { limit = { sr_site_months_since_contact_makemake > sr_aut_no_contact_months } value = 1 }
@@ -10529,7 +10529,7 @@ sr_disp_aut_target_makemake = {
 	floor = yes
 }
 sr_disp_aut_people_haumea = { value = sr_site_pop_value_haumea divide = 10000 multiply = sr_aut_per_10k_people }
-sr_disp_aut_distance_haumea = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_distance_haumea = { value = sr_transit_months_haumea multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_haumea = {
 	value = 0
 	if = { limit = { sr_site_months_since_contact_haumea > sr_aut_no_contact_months } value = 1 }
@@ -10548,7 +10548,7 @@ sr_disp_aut_target_haumea = {
 	floor = yes
 }
 sr_disp_aut_people_sedna = { value = sr_site_pop_value_sedna divide = 10000 multiply = sr_aut_per_10k_people }
-sr_disp_aut_distance_sedna = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_distance_sedna = { value = sr_transit_months_sedna multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_sedna = {
 	value = 0
 	if = { limit = { sr_site_months_since_contact_sedna > sr_aut_no_contact_months } value = 1 }
@@ -12424,12 +12424,44 @@ sr_disp_win_state_neptune = {
 	else_if = { limit = { has_global_variable = sr_window_is_open_neptune } value = 1 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
-sr_disp_win_row_kuiper = { value = sr_window_reach_kuiper }
-sr_disp_win_premium_kuiper = { value = sr_window_premium_country_kuiper max = 9.99 }
-sr_disp_win_state_kuiper = {
+sr_disp_win_row_pluto = { value = sr_window_reach_pluto }
+sr_disp_win_premium_pluto = { value = sr_window_premium_country_pluto max = 9.99 }
+sr_disp_win_state_pluto = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
-	else_if = { limit = { has_global_variable = sr_window_is_open_kuiper } value = 1 }
+	else_if = { limit = { has_global_variable = sr_window_is_open_pluto } value = 1 }
+	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
+}
+sr_disp_win_row_eris = { value = sr_window_reach_eris }
+sr_disp_win_premium_eris = { value = sr_window_premium_country_eris max = 9.99 }
+sr_disp_win_state_eris = {
+	value = 2
+	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
+	else_if = { limit = { has_global_variable = sr_window_is_open_eris } value = 1 }
+	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
+}
+sr_disp_win_row_makemake = { value = sr_window_reach_makemake }
+sr_disp_win_premium_makemake = { value = sr_window_premium_country_makemake max = 9.99 }
+sr_disp_win_state_makemake = {
+	value = 2
+	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
+	else_if = { limit = { has_global_variable = sr_window_is_open_makemake } value = 1 }
+	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
+}
+sr_disp_win_row_haumea = { value = sr_window_reach_haumea }
+sr_disp_win_premium_haumea = { value = sr_window_premium_country_haumea max = 9.99 }
+sr_disp_win_state_haumea = {
+	value = 2
+	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
+	else_if = { limit = { has_global_variable = sr_window_is_open_haumea } value = 1 }
+	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
+}
+sr_disp_win_row_sedna = { value = sr_window_reach_sedna }
+sr_disp_win_premium_sedna = { value = sr_window_premium_country_sedna max = 9.99 }
+sr_disp_win_state_sedna = {
+	value = 2
+	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
+	else_if = { limit = { has_global_variable = sr_window_is_open_sedna } value = 1 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_shown = {
@@ -12447,7 +12479,11 @@ sr_disp_win_shown = {
 	if = { limit = { sr_disp_win_row_saturn = 1 } add = 1 }
 	if = { limit = { sr_disp_win_row_uranus = 1 } add = 1 }
 	if = { limit = { sr_disp_win_row_neptune = 1 } add = 1 }
-	if = { limit = { sr_disp_win_row_kuiper = 1 } add = 1 }
+	if = { limit = { sr_disp_win_row_pluto = 1 } add = 1 }
+	if = { limit = { sr_disp_win_row_eris = 1 } add = 1 }
+	if = { limit = { sr_disp_win_row_makemake = 1 } add = 1 }
+	if = { limit = { sr_disp_win_row_haumea = 1 } add = 1 }
+	if = { limit = { sr_disp_win_row_sedna = 1 } add = 1 }
 }
 sr_disp_win_beyond = {
 	value = 0
@@ -12464,7 +12500,11 @@ sr_disp_win_beyond = {
 	if = { limit = { sr_disp_win_row_saturn = 2 } add = 1 }
 	if = { limit = { sr_disp_win_row_uranus = 2 } add = 1 }
 	if = { limit = { sr_disp_win_row_neptune = 2 } add = 1 }
-	if = { limit = { sr_disp_win_row_kuiper = 2 } add = 1 }
+	if = { limit = { sr_disp_win_row_pluto = 2 } add = 1 }
+	if = { limit = { sr_disp_win_row_eris = 2 } add = 1 }
+	if = { limit = { sr_disp_win_row_makemake = 2 } add = 1 }
+	if = { limit = { sr_disp_win_row_haumea = 2 } add = 1 }
+	if = { limit = { sr_disp_win_row_sedna = 2 } add = 1 }
 }
 # 1 once the month's windows are worked out (the global monthly pulse).
 sr_disp_win_cached = {
@@ -12481,11 +12521,11 @@ sr_disp_cf_target_leg_dv_now = {
 	if = { limit = { var:sr_cf_target ?= 3 } value = sr_cf_leg_dv_now_mars }
 	if = { limit = { var:sr_cf_target ?= 4 } value = sr_cf_leg_dv_now_mars }
 	if = { limit = { var:sr_cf_target ?= 5 } value = sr_cf_leg_dv_now_mars }
-	if = { limit = { var:sr_cf_target ?= 6 } value = sr_cf_leg_dv_now_asteroids }
-	if = { limit = { var:sr_cf_target ?= 7 } value = sr_cf_leg_dv_now_asteroids }
-	if = { limit = { var:sr_cf_target ?= 8 } value = sr_cf_leg_dv_now_asteroids }
-	if = { limit = { var:sr_cf_target ?= 9 } value = sr_cf_leg_dv_now_asteroids }
-	if = { limit = { var:sr_cf_target ?= 10 } value = sr_cf_leg_dv_now_asteroids }
+	if = { limit = { var:sr_cf_target ?= 6 } value = sr_cf_leg_dv_now_ceres }
+	if = { limit = { var:sr_cf_target ?= 7 } value = sr_cf_leg_dv_now_vesta }
+	if = { limit = { var:sr_cf_target ?= 8 } value = sr_cf_leg_dv_now_psyche }
+	if = { limit = { var:sr_cf_target ?= 9 } value = sr_cf_leg_dv_now_pallas }
+	if = { limit = { var:sr_cf_target ?= 10 } value = sr_cf_leg_dv_now_hygiea }
 	if = { limit = { var:sr_cf_target ?= 11 } value = sr_cf_leg_dv_now_jupiter }
 	if = { limit = { var:sr_cf_target ?= 12 } value = sr_cf_leg_dv_now_jupiter }
 	if = { limit = { var:sr_cf_target ?= 13 } value = sr_cf_leg_dv_now_jupiter }
@@ -12505,11 +12545,11 @@ sr_disp_cf_target_leg_dv_now = {
 	if = { limit = { var:sr_cf_target ?= 27 } value = sr_cf_leg_dv_now_uranus }
 	if = { limit = { var:sr_cf_target ?= 28 } value = sr_cf_leg_dv_now_neptune }
 	if = { limit = { var:sr_cf_target ?= 29 } value = sr_cf_leg_dv_now_neptune }
-	if = { limit = { var:sr_cf_target ?= 30 } value = sr_cf_leg_dv_now_kuiper }
-	if = { limit = { var:sr_cf_target ?= 31 } value = sr_cf_leg_dv_now_kuiper }
-	if = { limit = { var:sr_cf_target ?= 32 } value = sr_cf_leg_dv_now_kuiper }
-	if = { limit = { var:sr_cf_target ?= 33 } value = sr_cf_leg_dv_now_kuiper }
-	if = { limit = { var:sr_cf_target ?= 34 } value = sr_cf_leg_dv_now_kuiper }
+	if = { limit = { var:sr_cf_target ?= 30 } value = sr_cf_leg_dv_now_pluto }
+	if = { limit = { var:sr_cf_target ?= 31 } value = sr_cf_leg_dv_now_eris }
+	if = { limit = { var:sr_cf_target ?= 32 } value = sr_cf_leg_dv_now_makemake }
+	if = { limit = { var:sr_cf_target ?= 33 } value = sr_cf_leg_dv_now_haumea }
+	if = { limit = { var:sr_cf_target ?= 34 } value = sr_cf_leg_dv_now_sedna }
 }
 sr_disp_cf_target_leg_dv_best = {
 	value = 0
@@ -12518,11 +12558,11 @@ sr_disp_cf_target_leg_dv_best = {
 	if = { limit = { var:sr_cf_target ?= 3 } value = sr_cf_leg_dv_best_mars }
 	if = { limit = { var:sr_cf_target ?= 4 } value = sr_cf_leg_dv_best_mars }
 	if = { limit = { var:sr_cf_target ?= 5 } value = sr_cf_leg_dv_best_mars }
-	if = { limit = { var:sr_cf_target ?= 6 } value = sr_cf_leg_dv_best_asteroids }
-	if = { limit = { var:sr_cf_target ?= 7 } value = sr_cf_leg_dv_best_asteroids }
-	if = { limit = { var:sr_cf_target ?= 8 } value = sr_cf_leg_dv_best_asteroids }
-	if = { limit = { var:sr_cf_target ?= 9 } value = sr_cf_leg_dv_best_asteroids }
-	if = { limit = { var:sr_cf_target ?= 10 } value = sr_cf_leg_dv_best_asteroids }
+	if = { limit = { var:sr_cf_target ?= 6 } value = sr_cf_leg_dv_best_ceres }
+	if = { limit = { var:sr_cf_target ?= 7 } value = sr_cf_leg_dv_best_vesta }
+	if = { limit = { var:sr_cf_target ?= 8 } value = sr_cf_leg_dv_best_psyche }
+	if = { limit = { var:sr_cf_target ?= 9 } value = sr_cf_leg_dv_best_pallas }
+	if = { limit = { var:sr_cf_target ?= 10 } value = sr_cf_leg_dv_best_hygiea }
 	if = { limit = { var:sr_cf_target ?= 11 } value = sr_cf_leg_dv_best_jupiter }
 	if = { limit = { var:sr_cf_target ?= 12 } value = sr_cf_leg_dv_best_jupiter }
 	if = { limit = { var:sr_cf_target ?= 13 } value = sr_cf_leg_dv_best_jupiter }
@@ -12542,11 +12582,11 @@ sr_disp_cf_target_leg_dv_best = {
 	if = { limit = { var:sr_cf_target ?= 27 } value = sr_cf_leg_dv_best_uranus }
 	if = { limit = { var:sr_cf_target ?= 28 } value = sr_cf_leg_dv_best_neptune }
 	if = { limit = { var:sr_cf_target ?= 29 } value = sr_cf_leg_dv_best_neptune }
-	if = { limit = { var:sr_cf_target ?= 30 } value = sr_cf_leg_dv_best_kuiper }
-	if = { limit = { var:sr_cf_target ?= 31 } value = sr_cf_leg_dv_best_kuiper }
-	if = { limit = { var:sr_cf_target ?= 32 } value = sr_cf_leg_dv_best_kuiper }
-	if = { limit = { var:sr_cf_target ?= 33 } value = sr_cf_leg_dv_best_kuiper }
-	if = { limit = { var:sr_cf_target ?= 34 } value = sr_cf_leg_dv_best_kuiper }
+	if = { limit = { var:sr_cf_target ?= 30 } value = sr_cf_leg_dv_best_pluto }
+	if = { limit = { var:sr_cf_target ?= 31 } value = sr_cf_leg_dv_best_eris }
+	if = { limit = { var:sr_cf_target ?= 32 } value = sr_cf_leg_dv_best_makemake }
+	if = { limit = { var:sr_cf_target ?= 33 } value = sr_cf_leg_dv_best_haumea }
+	if = { limit = { var:sr_cf_target ?= 34 } value = sr_cf_leg_dv_best_sedna }
 }
 
 # ---- The Bases view (Extraplanetary Base ground types design § 9.1), from

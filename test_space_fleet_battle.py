@@ -1071,7 +1071,7 @@ class PursuitTest(unittest.TestCase):
         a break); its hover says pursuit can cost more."""
         import gen_space_fleets as gsf
         loc = _raw(ROOT / "localization/english/te_journal_entries_l_english.yml")
-        self.assertEqual(len(gsf.LOCATIONS), 9)
+        self.assertEqual(len(gsf.LOCATIONS), 17)
         for lc in gsf.LOCATIONS:
             with self.subTest(location=lc.key):
                 line = next(l for l in loc.split("\n") if l.startswith(f" je_space_race_widget_fc_{lc.key}_tt:"))
@@ -1165,9 +1165,10 @@ class WiringTest(unittest.TestCase):
 
     def test_every_location_has_its_battle(self):
         tick = self.block(self.combat, "sr_battle_global_tick")
-        self.assertEqual(re.findall(r"sr_battle_at = \{ LOC = (\w+) CODE = (\d) \}", tick),
-                         [("earth", "1"), ("inner", "2"), ("mars", "3"), ("asteroids", "4"), ("jupiter", "5"),
-                          ("saturn", "6"), ("uranus", "7"), ("neptune", "8"), ("kuiper", "9")])
+        import gen_space_fleets as gsf
+        self.assertEqual(re.findall(r"sr_battle_at = \{ LOC = (\w+) CODE = (\d+) \}", tick),
+                         [(lc.key, str(lc.code)) for lc in gsf.LOCATIONS])
+        self.assertEqual(len(gsf.LOCATIONS), 17)
 
     def test_the_siege_has_no_fleet_against_fleet_losses(self):
         at = self.block(self.combat, "sr_combat_at")

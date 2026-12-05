@@ -41,12 +41,20 @@ sr_combat_global_monthly = {
 	sr_combat_at = { LOC = earth CODE = 1 }
 	sr_combat_at = { LOC = inner CODE = 2 }
 	sr_combat_at = { LOC = mars CODE = 3 }
-	sr_combat_at = { LOC = asteroids CODE = 4 }
+	sr_combat_at = { LOC = ceres CODE = 4 }
+	sr_combat_at = { LOC = vesta CODE = 10 }
+	sr_combat_at = { LOC = psyche CODE = 11 }
+	sr_combat_at = { LOC = pallas CODE = 12 }
+	sr_combat_at = { LOC = hygiea CODE = 13 }
 	sr_combat_at = { LOC = jupiter CODE = 5 }
 	sr_combat_at = { LOC = saturn CODE = 6 }
 	sr_combat_at = { LOC = uranus CODE = 7 }
 	sr_combat_at = { LOC = neptune CODE = 8 }
-	sr_combat_at = { LOC = kuiper CODE = 9 }
+	sr_combat_at = { LOC = pluto CODE = 9 }
+	sr_combat_at = { LOC = eris CODE = 14 }
+	sr_combat_at = { LOC = makemake CODE = 15 }
+	sr_combat_at = { LOC = haumea CODE = 16 }
+	sr_combat_at = { LOC = sedna CODE = 17 }
 }
 
 sr_combat_at = {
@@ -155,12 +163,20 @@ sr_battle_global_tick = {
 	sr_battle_at = { LOC = earth CODE = 1 }
 	sr_battle_at = { LOC = inner CODE = 2 }
 	sr_battle_at = { LOC = mars CODE = 3 }
-	sr_battle_at = { LOC = asteroids CODE = 4 }
+	sr_battle_at = { LOC = ceres CODE = 4 }
+	sr_battle_at = { LOC = vesta CODE = 10 }
+	sr_battle_at = { LOC = psyche CODE = 11 }
+	sr_battle_at = { LOC = pallas CODE = 12 }
+	sr_battle_at = { LOC = hygiea CODE = 13 }
 	sr_battle_at = { LOC = jupiter CODE = 5 }
 	sr_battle_at = { LOC = saturn CODE = 6 }
 	sr_battle_at = { LOC = uranus CODE = 7 }
 	sr_battle_at = { LOC = neptune CODE = 8 }
-	sr_battle_at = { LOC = kuiper CODE = 9 }
+	sr_battle_at = { LOC = pluto CODE = 9 }
+	sr_battle_at = { LOC = eris CODE = 14 }
+	sr_battle_at = { LOC = makemake CODE = 15 }
+	sr_battle_at = { LOC = haumea CODE = 16 }
+	sr_battle_at = { LOC = sedna CODE = 17 }
 }
 
 sr_battle_at = {

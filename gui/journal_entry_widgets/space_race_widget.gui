@@ -7788,7 +7788,31 @@ types space_race_widget_types
 					size = { 24 24 }
 					parentanchor = center
 					texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
-					block "fl_place_asteroids" {}
+					block "fl_place_ceres" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+					block "fl_place_vesta" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+					block "fl_place_psyche" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+					block "fl_place_pallas" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+					block "fl_place_hygiea" {}
 				}
 				icon = {
 					size = { 24 24 }
@@ -7818,7 +7842,31 @@ types space_race_widget_types
 					size = { 24 24 }
 					parentanchor = center
 					texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
-					block "fl_place_kuiper" {}
+					block "fl_place_pluto" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+					block "fl_place_eris" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+					block "fl_place_makemake" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+					block "fl_place_haumea" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+					block "fl_place_sedna" {}
 				}
 			}
 			widget = {
@@ -10092,9 +10140,11 @@ types space_race_widget_types
 		}
 	}
 
-	### Locations is a strip (owner, 2026-11-14): the nine locations from Earth
-	### outward, a column each (te_sr_location_cell), under their worlds' icons;
-	### this column, at their left, says what each line is, as an icon with its
+	### Locations is a strip (owner, 2026-11-14): the seventeen locations from
+	### Earth outward, on two lines (the inner system to the Belt's last world,
+	### then Jupiter outward), a column each (te_sr_location_cell), under their
+	### worlds' icons; this column, at the left of each line, says what each row
+	### of it is, as an icon with its
 	### word on hover: ours (the fleet's emblem), the strongest other power's
 	### (its flag, then the bare shield beside every other power's strength) and
 	### the warships on their way (the warship, audit SPC-16). The cells' heights
@@ -10151,7 +10201,8 @@ types space_race_widget_types
 	### ours), and from 6b its status as an icon, red where it is bad for us (a
 	### battle this month, our colonies there blockaded, our blockade of an
 	### enemy's; from 6c, our colonies interdicted, our interdiction; 6d, Earth's
-	### own), each with its hover. 50 wide: 26 + 9 × 50 = 476, in the column.
+	### own), each with its hover. 50 wide: 26 + 9 × 50 = 476, a line's most, in
+	### the column.
 	### Instances in te_sr_location_cells (sr_fleets_generated_rows.gui).
 	type te_sr_location_cell = flowcontainer {
 		direction = vertical
@@ -11250,7 +11301,27 @@ types space_race_widget_types
 			icon = {
 				size = { 100% 100% }
 				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
-				block "fl_place_asteroids" {}
+				block "fl_place_ceres" {}
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+				block "fl_place_vesta" {}
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+				block "fl_place_psyche" {}
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+				block "fl_place_pallas" {}
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+				block "fl_place_hygiea" {}
 			}
 			icon = {
 				size = { 100% 100% }
@@ -11275,7 +11346,27 @@ types space_race_widget_types
 			icon = {
 				size = { 100% 100% }
 				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
-				block "fl_place_kuiper" {}
+				block "fl_place_pluto" {}
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+				block "fl_place_eris" {}
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+				block "fl_place_makemake" {}
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+				block "fl_place_haumea" {}
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+				block "fl_place_sedna" {}
 			}
 		}
 		textbox = {
@@ -11473,7 +11564,27 @@ types space_race_widget_types
 					icon = {
 						size = { 100% 100% }
 						texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
-						block "fl_place_asteroids" {}
+						block "fl_place_ceres" {}
+					}
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+						block "fl_place_vesta" {}
+					}
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+						block "fl_place_psyche" {}
+					}
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+						block "fl_place_pallas" {}
+					}
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
+						block "fl_place_hygiea" {}
 					}
 					icon = {
 						size = { 100% 100% }
@@ -11498,7 +11609,27 @@ types space_race_widget_types
 					icon = {
 						size = { 100% 100% }
 						texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
-						block "fl_place_kuiper" {}
+						block "fl_place_pluto" {}
+					}
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+						block "fl_place_eris" {}
+					}
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+						block "fl_place_makemake" {}
+					}
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+						block "fl_place_haumea" {}
+					}
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
+						block "fl_place_sedna" {}
 					}
 				}
 				textbox = {

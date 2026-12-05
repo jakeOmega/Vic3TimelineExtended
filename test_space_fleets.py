@@ -1517,13 +1517,13 @@ class InterdictionTest(unittest.TestCase):
                               f"sr_fl_{n}_posture_value = 4 }}", body)
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                note = f"sr_icpt_note = {{ KEY = {site.key} LOC = {site.location} }}"
-                if site.location == "earth":
+                note = f"sr_icpt_note = {{ KEY = {site.key} LOC = {gss.fleet_location(site)} }}"
+                if gss.fleet_location(site) == "earth":
                     # no interdiction at Earth (lunar colonization § 8.3): posture 4 can't
                     # exist there, and no sr_icpt_earth list is built
                     self.assertNotIn(note, body)
                     continue
-                self.assertIn(f"var:sr_fl_1_loc = {gsf.CODE[site.location]} var:sr_fl_1_target = {site.index} }}\n"
+                self.assertIn(f"var:sr_fl_1_loc = {gsf.CODE[gss.fleet_location(site)]} var:sr_fl_1_target = {site.index} }}\n"
                               f"\t\t\t{note}", body)
         # Rebuilt with the location records, on each order and when one ends.
         self.assertIn("sr_icpt_rebuild = yes", _block(_strip(_raw(FLEET_EFFECTS)), "sr_loc_rebuild"))
@@ -2325,7 +2325,7 @@ class SharedWorldTest(unittest.TestCase):
                 for t in gss.world_mates(site):
                     self.assertIn(f"has_global_variable = sr_cb_c_{t.key} {self._shares(k, t.key)} }} add = global_var:sr_cb_c_{t.key}",
                                   total)
-                losses = _block(self.generated, f"sr_cb_def_losses_{site.location}")
+                losses = _block(self.generated, f"sr_cb_def_losses_{gss.fleet_location(site)}")
                 self.assertIn(f"multiply = var:sr_cb_s3_{k} divide = sr_cb_c_shared_{k} }}", losses)
                 self.assertNotIn(f"divide = global_var:sr_cb_c_{k}", losses)
 
@@ -5496,7 +5496,7 @@ class MarinesPopupTest(unittest.TestCase):
                 for w, r in zip(gss.panel_order(), rows):
                     self.assertEqual(_override_body(r, "lr_visible").strip(),
                                      f"visible = \"[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
-                                     f"'sr_fl_{n}_loc_value'), '(CFixedPoint){gsf.CODE[w.location]}' ), "
+                                     f"'sr_fl_{n}_loc_value'), '(CFixedPoint){gsf.CODE[gss.fleet_location(w)]}' ), "
                                      f"EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_{w.key}'), "
                                      f"'(CFixedPoint)1' ) )]\"")
 
@@ -5538,14 +5538,14 @@ class MarinesPopupTest(unittest.TestCase):
                 held = (f"global_var:sr_site_holder_{w.key} ?= this "
                         f"NOT = {{ has_global_variable = sr_site_occupier_{w.key} }}")
                 with self.subTest(effect=effect, world=w.key):
-                    self.assertRegex(body, rf"limit = \{{ scope:pick = {w.index} var:sr_fl_\$N\$_loc = {gsf.CODE[w.location]} "
+                    self.assertRegex(body, rf"limit = \{{ scope:pick = {w.index} var:sr_fl_\$N\$_loc = {gsf.CODE[gss.fleet_location(w)]} "
                                            rf"{re.escape(held)} \}}\s*{helper} = \{{ N = \$N\$ KEY = {w.key} \}}")
             self.assertEqual(body.count(helper), len(gss.SITES))
         for n in range(1, gsf.SLOTS + 1):
             pick = _block(self.gen_triggers, f"sr_fl_{n}_pick_ours_here")
             for w in gss.SITES:
                 with self.subTest(slot=n, world=w.key):
-                    self.assertIn(f"AND = {{ scope:pick = {w.index} var:sr_fl_{n}_loc = {gsf.CODE[w.location]} "
+                    self.assertIn(f"AND = {{ scope:pick = {w.index} var:sr_fl_{n}_loc = {gsf.CODE[gss.fleet_location(w)]} "
                                   f"global_var:sr_site_holder_{w.key} ?= this "
                                   f"NOT = {{ has_global_variable = sr_site_occupier_{w.key} }} }}", pick)
 
@@ -5606,7 +5606,7 @@ class TargetPopupTest(unittest.TestCase):
                 for w, r in zip(gss.panel_order(), rows):
                     self.assertEqual(_override_body(r, "fr_visible").strip(),
                                      f"visible = \"[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
-                                     f"'sr_fl_{n}_loc_value'), '(CFixedPoint){gsf.CODE[w.location]}' )]\"")
+                                     f"'sr_fl_{n}_loc_value'), '(CFixedPoint){gsf.CODE[gss.fleet_location(w)]}' )]\"")
 
     def test_each_row_passes_its_slot_and_world_and_closes(self):
         for n, slot in enumerate(self.slots, 1):
@@ -5652,7 +5652,7 @@ class TargetPopupTest(unittest.TestCase):
             here = _block(self.gen_triggers, f"sr_fl_{n}_pick_world_here")
             with self.subTest(slot=n):
                 self.assertEqual(re.findall(rf"scope:pick = (\d+) var:sr_fl_{n}_loc = (\d+)", here),
-                                 [(str(w.index), str(gsf.CODE[w.location])) for w in gss.SITES])
+                                 [(str(w.index), str(gsf.CODE[gss.fleet_location(w)])) for w in gss.SITES])
 
     def test_set_target_charges_its_price(self):
         body = _block(self.generated, "sr_fl_set_target_at")

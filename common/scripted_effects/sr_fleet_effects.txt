@@ -248,12 +248,20 @@ sr_fl_arrival_notice = {
 	if = { limit = { var:sr_fl_$N$_loc = 1 } post_notification = sr_fleet_arrived_earth_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 2 } post_notification = sr_fleet_arrived_inner_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 3 } post_notification = sr_fleet_arrived_mars_notice }
-	else_if = { limit = { var:sr_fl_$N$_loc = 4 } post_notification = sr_fleet_arrived_asteroids_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 4 } post_notification = sr_fleet_arrived_ceres_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 10 } post_notification = sr_fleet_arrived_vesta_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 11 } post_notification = sr_fleet_arrived_psyche_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 12 } post_notification = sr_fleet_arrived_pallas_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 13 } post_notification = sr_fleet_arrived_hygiea_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 5 } post_notification = sr_fleet_arrived_jupiter_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 6 } post_notification = sr_fleet_arrived_saturn_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 7 } post_notification = sr_fleet_arrived_uranus_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 8 } post_notification = sr_fleet_arrived_neptune_notice }
-	else_if = { limit = { var:sr_fl_$N$_loc = 9 } post_notification = sr_fleet_arrived_kuiper_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 9 } post_notification = sr_fleet_arrived_pluto_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 14 } post_notification = sr_fleet_arrived_eris_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 15 } post_notification = sr_fleet_arrived_makemake_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 16 } post_notification = sr_fleet_arrived_haumea_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 17 } post_notification = sr_fleet_arrived_sedna_notice }
 }
 
 # ---- A slot's month (the country step) ------------------------------------------------------

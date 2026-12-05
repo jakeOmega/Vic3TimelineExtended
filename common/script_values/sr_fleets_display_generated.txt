@@ -66,24 +66,40 @@ sr_disp_fl_1_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 1 } value = sr_fl_1_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 2 } value = sr_fl_1_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 3 } value = sr_fl_1_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 4 } value = sr_fl_1_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 4 } value = sr_fl_1_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 10 } value = sr_fl_1_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 11 } value = sr_fl_1_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 12 } value = sr_fl_1_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 13 } value = sr_fl_1_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 5 } value = sr_fl_1_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 6 } value = sr_fl_1_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 7 } value = sr_fl_1_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 8 } value = sr_fl_1_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 9 } value = sr_fl_1_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 9 } value = sr_fl_1_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 14 } value = sr_fl_1_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 15 } value = sr_fl_1_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 16 } value = sr_fl_1_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 17 } value = sr_fl_1_leg_quarters_sedna }
 }
 sr_disp_fl_1_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 1 } value = sr_fl_1_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 2 } value = sr_fl_1_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 3 } value = sr_fl_1_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 4 } value = sr_fl_1_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 4 } value = sr_fl_1_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 10 } value = sr_fl_1_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 11 } value = sr_fl_1_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 12 } value = sr_fl_1_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 13 } value = sr_fl_1_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 5 } value = sr_fl_1_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 6 } value = sr_fl_1_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 7 } value = sr_fl_1_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 8 } value = sr_fl_1_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 9 } value = sr_fl_1_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 9 } value = sr_fl_1_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 14 } value = sr_fl_1_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 15 } value = sr_fl_1_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 16 } value = sr_fl_1_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 17 } value = sr_fl_1_leg_dv_sedna }
 }
 sr_disp_fl_1_why = {
 	value = 0
@@ -224,24 +240,40 @@ sr_disp_fl_2_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 1 } value = sr_fl_2_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 2 } value = sr_fl_2_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 3 } value = sr_fl_2_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 4 } value = sr_fl_2_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 4 } value = sr_fl_2_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 10 } value = sr_fl_2_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 11 } value = sr_fl_2_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 12 } value = sr_fl_2_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 13 } value = sr_fl_2_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 5 } value = sr_fl_2_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 6 } value = sr_fl_2_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 7 } value = sr_fl_2_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 8 } value = sr_fl_2_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 9 } value = sr_fl_2_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 9 } value = sr_fl_2_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 14 } value = sr_fl_2_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 15 } value = sr_fl_2_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 16 } value = sr_fl_2_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 17 } value = sr_fl_2_leg_quarters_sedna }
 }
 sr_disp_fl_2_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 1 } value = sr_fl_2_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 2 } value = sr_fl_2_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 3 } value = sr_fl_2_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 4 } value = sr_fl_2_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 4 } value = sr_fl_2_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 10 } value = sr_fl_2_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 11 } value = sr_fl_2_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 12 } value = sr_fl_2_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 13 } value = sr_fl_2_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 5 } value = sr_fl_2_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 6 } value = sr_fl_2_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 7 } value = sr_fl_2_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 8 } value = sr_fl_2_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 9 } value = sr_fl_2_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 9 } value = sr_fl_2_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 14 } value = sr_fl_2_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 15 } value = sr_fl_2_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 16 } value = sr_fl_2_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 17 } value = sr_fl_2_leg_dv_sedna }
 }
 sr_disp_fl_2_why = {
 	value = 0
@@ -382,24 +414,40 @@ sr_disp_fl_3_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 1 } value = sr_fl_3_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 2 } value = sr_fl_3_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 3 } value = sr_fl_3_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 4 } value = sr_fl_3_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 4 } value = sr_fl_3_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 10 } value = sr_fl_3_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 11 } value = sr_fl_3_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 12 } value = sr_fl_3_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 13 } value = sr_fl_3_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 5 } value = sr_fl_3_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 6 } value = sr_fl_3_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 7 } value = sr_fl_3_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 8 } value = sr_fl_3_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 9 } value = sr_fl_3_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 9 } value = sr_fl_3_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 14 } value = sr_fl_3_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 15 } value = sr_fl_3_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 16 } value = sr_fl_3_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 17 } value = sr_fl_3_leg_quarters_sedna }
 }
 sr_disp_fl_3_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 1 } value = sr_fl_3_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 2 } value = sr_fl_3_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 3 } value = sr_fl_3_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 4 } value = sr_fl_3_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 4 } value = sr_fl_3_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 10 } value = sr_fl_3_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 11 } value = sr_fl_3_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 12 } value = sr_fl_3_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 13 } value = sr_fl_3_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 5 } value = sr_fl_3_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 6 } value = sr_fl_3_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 7 } value = sr_fl_3_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 8 } value = sr_fl_3_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 9 } value = sr_fl_3_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 9 } value = sr_fl_3_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 14 } value = sr_fl_3_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 15 } value = sr_fl_3_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 16 } value = sr_fl_3_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 17 } value = sr_fl_3_leg_dv_sedna }
 }
 sr_disp_fl_3_why = {
 	value = 0
@@ -540,24 +588,40 @@ sr_disp_fl_4_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 1 } value = sr_fl_4_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 2 } value = sr_fl_4_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 3 } value = sr_fl_4_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 4 } value = sr_fl_4_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 4 } value = sr_fl_4_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 10 } value = sr_fl_4_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 11 } value = sr_fl_4_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 12 } value = sr_fl_4_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 13 } value = sr_fl_4_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 5 } value = sr_fl_4_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 6 } value = sr_fl_4_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 7 } value = sr_fl_4_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 8 } value = sr_fl_4_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 9 } value = sr_fl_4_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 9 } value = sr_fl_4_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 14 } value = sr_fl_4_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 15 } value = sr_fl_4_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 16 } value = sr_fl_4_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 17 } value = sr_fl_4_leg_quarters_sedna }
 }
 sr_disp_fl_4_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 1 } value = sr_fl_4_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 2 } value = sr_fl_4_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 3 } value = sr_fl_4_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 4 } value = sr_fl_4_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 4 } value = sr_fl_4_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 10 } value = sr_fl_4_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 11 } value = sr_fl_4_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 12 } value = sr_fl_4_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 13 } value = sr_fl_4_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 5 } value = sr_fl_4_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 6 } value = sr_fl_4_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 7 } value = sr_fl_4_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 8 } value = sr_fl_4_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 9 } value = sr_fl_4_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 9 } value = sr_fl_4_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 14 } value = sr_fl_4_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 15 } value = sr_fl_4_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 16 } value = sr_fl_4_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 17 } value = sr_fl_4_leg_dv_sedna }
 }
 sr_disp_fl_4_why = {
 	value = 0
@@ -698,24 +762,40 @@ sr_disp_fl_5_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 1 } value = sr_fl_5_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 2 } value = sr_fl_5_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 3 } value = sr_fl_5_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 4 } value = sr_fl_5_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 4 } value = sr_fl_5_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 10 } value = sr_fl_5_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 11 } value = sr_fl_5_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 12 } value = sr_fl_5_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 13 } value = sr_fl_5_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 5 } value = sr_fl_5_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 6 } value = sr_fl_5_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 7 } value = sr_fl_5_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 8 } value = sr_fl_5_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 9 } value = sr_fl_5_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 9 } value = sr_fl_5_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 14 } value = sr_fl_5_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 15 } value = sr_fl_5_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 16 } value = sr_fl_5_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 17 } value = sr_fl_5_leg_quarters_sedna }
 }
 sr_disp_fl_5_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 1 } value = sr_fl_5_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 2 } value = sr_fl_5_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 3 } value = sr_fl_5_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 4 } value = sr_fl_5_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 4 } value = sr_fl_5_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 10 } value = sr_fl_5_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 11 } value = sr_fl_5_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 12 } value = sr_fl_5_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 13 } value = sr_fl_5_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 5 } value = sr_fl_5_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 6 } value = sr_fl_5_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 7 } value = sr_fl_5_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 8 } value = sr_fl_5_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 9 } value = sr_fl_5_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 9 } value = sr_fl_5_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 14 } value = sr_fl_5_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 15 } value = sr_fl_5_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 16 } value = sr_fl_5_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 17 } value = sr_fl_5_leg_dv_sedna }
 }
 sr_disp_fl_5_why = {
 	value = 0
@@ -856,24 +936,40 @@ sr_disp_fl_6_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 1 } value = sr_fl_6_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 2 } value = sr_fl_6_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 3 } value = sr_fl_6_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 4 } value = sr_fl_6_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 4 } value = sr_fl_6_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 10 } value = sr_fl_6_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 11 } value = sr_fl_6_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 12 } value = sr_fl_6_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 13 } value = sr_fl_6_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 5 } value = sr_fl_6_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 6 } value = sr_fl_6_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 7 } value = sr_fl_6_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 8 } value = sr_fl_6_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 9 } value = sr_fl_6_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 9 } value = sr_fl_6_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 14 } value = sr_fl_6_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 15 } value = sr_fl_6_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 16 } value = sr_fl_6_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 17 } value = sr_fl_6_leg_quarters_sedna }
 }
 sr_disp_fl_6_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 1 } value = sr_fl_6_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 2 } value = sr_fl_6_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 3 } value = sr_fl_6_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 4 } value = sr_fl_6_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 4 } value = sr_fl_6_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 10 } value = sr_fl_6_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 11 } value = sr_fl_6_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 12 } value = sr_fl_6_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 13 } value = sr_fl_6_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 5 } value = sr_fl_6_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 6 } value = sr_fl_6_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 7 } value = sr_fl_6_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 8 } value = sr_fl_6_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 9 } value = sr_fl_6_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 9 } value = sr_fl_6_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 14 } value = sr_fl_6_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 15 } value = sr_fl_6_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 16 } value = sr_fl_6_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 17 } value = sr_fl_6_leg_dv_sedna }
 }
 sr_disp_fl_6_why = {
 	value = 0
@@ -1014,24 +1110,40 @@ sr_disp_fl_7_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 1 } value = sr_fl_7_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 2 } value = sr_fl_7_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 3 } value = sr_fl_7_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 4 } value = sr_fl_7_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 4 } value = sr_fl_7_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 10 } value = sr_fl_7_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 11 } value = sr_fl_7_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 12 } value = sr_fl_7_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 13 } value = sr_fl_7_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 5 } value = sr_fl_7_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 6 } value = sr_fl_7_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 7 } value = sr_fl_7_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 8 } value = sr_fl_7_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 9 } value = sr_fl_7_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 9 } value = sr_fl_7_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 14 } value = sr_fl_7_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 15 } value = sr_fl_7_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 16 } value = sr_fl_7_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 17 } value = sr_fl_7_leg_quarters_sedna }
 }
 sr_disp_fl_7_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 1 } value = sr_fl_7_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 2 } value = sr_fl_7_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 3 } value = sr_fl_7_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 4 } value = sr_fl_7_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 4 } value = sr_fl_7_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 10 } value = sr_fl_7_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 11 } value = sr_fl_7_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 12 } value = sr_fl_7_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 13 } value = sr_fl_7_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 5 } value = sr_fl_7_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 6 } value = sr_fl_7_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 7 } value = sr_fl_7_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 8 } value = sr_fl_7_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 9 } value = sr_fl_7_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 9 } value = sr_fl_7_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 14 } value = sr_fl_7_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 15 } value = sr_fl_7_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 16 } value = sr_fl_7_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 17 } value = sr_fl_7_leg_dv_sedna }
 }
 sr_disp_fl_7_why = {
 	value = 0
@@ -1172,24 +1284,40 @@ sr_disp_fl_8_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 1 } value = sr_fl_8_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 2 } value = sr_fl_8_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 3 } value = sr_fl_8_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 4 } value = sr_fl_8_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 4 } value = sr_fl_8_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 10 } value = sr_fl_8_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 11 } value = sr_fl_8_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 12 } value = sr_fl_8_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 13 } value = sr_fl_8_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 5 } value = sr_fl_8_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 6 } value = sr_fl_8_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 7 } value = sr_fl_8_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 8 } value = sr_fl_8_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 9 } value = sr_fl_8_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 9 } value = sr_fl_8_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 14 } value = sr_fl_8_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 15 } value = sr_fl_8_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 16 } value = sr_fl_8_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 17 } value = sr_fl_8_leg_quarters_sedna }
 }
 sr_disp_fl_8_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 1 } value = sr_fl_8_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 2 } value = sr_fl_8_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 3 } value = sr_fl_8_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 4 } value = sr_fl_8_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 4 } value = sr_fl_8_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 10 } value = sr_fl_8_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 11 } value = sr_fl_8_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 12 } value = sr_fl_8_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 13 } value = sr_fl_8_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 5 } value = sr_fl_8_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 6 } value = sr_fl_8_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 7 } value = sr_fl_8_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 8 } value = sr_fl_8_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 9 } value = sr_fl_8_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 9 } value = sr_fl_8_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 14 } value = sr_fl_8_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 15 } value = sr_fl_8_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 16 } value = sr_fl_8_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 17 } value = sr_fl_8_leg_dv_sedna }
 }
 sr_disp_fl_8_why = {
 	value = 0
@@ -1330,24 +1458,40 @@ sr_disp_fl_9_leg_weeks = {
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 1 } value = sr_fl_9_leg_quarters_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 2 } value = sr_fl_9_leg_quarters_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 3 } value = sr_fl_9_leg_quarters_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 4 } value = sr_fl_9_leg_quarters_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 4 } value = sr_fl_9_leg_quarters_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 10 } value = sr_fl_9_leg_quarters_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 11 } value = sr_fl_9_leg_quarters_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 12 } value = sr_fl_9_leg_quarters_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 13 } value = sr_fl_9_leg_quarters_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 5 } value = sr_fl_9_leg_quarters_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 6 } value = sr_fl_9_leg_quarters_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 7 } value = sr_fl_9_leg_quarters_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 8 } value = sr_fl_9_leg_quarters_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 9 } value = sr_fl_9_leg_quarters_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 9 } value = sr_fl_9_leg_quarters_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 14 } value = sr_fl_9_leg_quarters_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 15 } value = sr_fl_9_leg_quarters_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 16 } value = sr_fl_9_leg_quarters_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 17 } value = sr_fl_9_leg_quarters_sedna }
 }
 sr_disp_fl_9_leg_dv = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 1 } value = sr_fl_9_leg_dv_earth }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 2 } value = sr_fl_9_leg_dv_inner }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 3 } value = sr_fl_9_leg_dv_mars }
-	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 4 } value = sr_fl_9_leg_dv_asteroids }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 4 } value = sr_fl_9_leg_dv_ceres }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 10 } value = sr_fl_9_leg_dv_vesta }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 11 } value = sr_fl_9_leg_dv_psyche }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 12 } value = sr_fl_9_leg_dv_pallas }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 13 } value = sr_fl_9_leg_dv_hygiea }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 5 } value = sr_fl_9_leg_dv_jupiter }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 6 } value = sr_fl_9_leg_dv_saturn }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 7 } value = sr_fl_9_leg_dv_uranus }
 	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 8 } value = sr_fl_9_leg_dv_neptune }
-	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 9 } value = sr_fl_9_leg_dv_kuiper }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 9 } value = sr_fl_9_leg_dv_pluto }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 14 } value = sr_fl_9_leg_dv_eris }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 15 } value = sr_fl_9_leg_dv_makemake }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 16 } value = sr_fl_9_leg_dv_haumea }
+	if = { limit = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 17 } value = sr_fl_9_leg_dv_sedna }
 }
 sr_disp_fl_9_why = {
 	value = 0
@@ -1640,56 +1784,240 @@ sr_disp_fc_loss_mars = {
 	value = 0
 	if = { limit = { has_variable = sr_fc_loss_mars } value = var:sr_fc_loss_mars multiply = 100 }
 }
-sr_disp_loc_ours_asteroids = {
+sr_disp_loc_ours_ceres = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_at_asteroids } value = var:sr_fl_at_asteroids }
+	if = { limit = { has_variable = sr_fl_at_ceres } value = var:sr_fl_at_ceres }
 }
-sr_disp_loc_others_asteroids = {
+sr_disp_loc_others_ceres = {
 	value = 0
-	if = { limit = { has_global_variable = sr_loc_strength_asteroids } value = global_var:sr_loc_strength_asteroids subtract = sr_disp_loc_ours_asteroids }
+	if = { limit = { has_global_variable = sr_loc_strength_ceres } value = global_var:sr_loc_strength_ceres subtract = sr_disp_loc_ours_ceres }
 	min = 0
 }
-sr_disp_loc_flag_asteroids = {
+sr_disp_loc_flag_ceres = {
 	value = 0
-	if = { limit = { has_variable = sr_ls_cap_asteroids sr_disp_loc_others_asteroids > 0 } value = 1 }
+	if = { limit = { has_variable = sr_ls_cap_ceres sr_disp_loc_others_ceres > 0 } value = 1 }
 }
-sr_disp_loc_inbound_asteroids = {
+sr_disp_loc_inbound_ceres = {
 	value = 0
-	if = { limit = { has_global_variable = sr_loc_inbound_asteroids } value = global_var:sr_loc_inbound_asteroids }
+	if = { limit = { has_global_variable = sr_loc_inbound_ceres } value = global_var:sr_loc_inbound_ceres }
 }
-sr_disp_loc_inbound_weeks_asteroids = {
+sr_disp_loc_inbound_weeks_ceres = {
 	value = 0
-	if = { limit = { has_global_variable = sr_loc_inbound_first_asteroids } value = global_var:sr_loc_inbound_first_asteroids subtract = sr_fl_tick_now }
+	if = { limit = { has_global_variable = sr_loc_inbound_first_ceres } value = global_var:sr_loc_inbound_first_ceres subtract = sr_fl_tick_now }
 	min = 0
 	max = 999
 }
-sr_disp_loc_inbound_ours_asteroids = {
+sr_disp_loc_inbound_ours_ceres = {
 	value = 0
-	if = { limit = { global_var:sr_loc_inbound_by_asteroids ?= this } value = 1 }
+	if = { limit = { global_var:sr_loc_inbound_by_ceres ?= this } value = 1 }
 }
-sr_disp_loc_worlds_asteroids = {
+sr_disp_loc_worlds_ceres = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_ceres ?= this } add = 1 }
+}
+sr_disp_fc_tier_ceres = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_tier_ceres } value = var:sr_fc_tier_ceres }
+}
+sr_disp_fc_os_ceres = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_os_ceres } value = var:sr_fc_os_ceres }
+}
+sr_disp_fc_ts_ceres = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_ts_ceres } value = var:sr_fc_ts_ceres }
+}
+sr_disp_fc_loss_ceres = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_loss_ceres } value = var:sr_fc_loss_ceres multiply = 100 }
+}
+sr_disp_loc_ours_vesta = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_at_vesta } value = var:sr_fl_at_vesta }
+}
+sr_disp_loc_others_vesta = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_strength_vesta } value = global_var:sr_loc_strength_vesta subtract = sr_disp_loc_ours_vesta }
+	min = 0
+}
+sr_disp_loc_flag_vesta = {
+	value = 0
+	if = { limit = { has_variable = sr_ls_cap_vesta sr_disp_loc_others_vesta > 0 } value = 1 }
+}
+sr_disp_loc_inbound_vesta = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_vesta } value = global_var:sr_loc_inbound_vesta }
+}
+sr_disp_loc_inbound_weeks_vesta = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_first_vesta } value = global_var:sr_loc_inbound_first_vesta subtract = sr_fl_tick_now }
+	min = 0
+	max = 999
+}
+sr_disp_loc_inbound_ours_vesta = {
+	value = 0
+	if = { limit = { global_var:sr_loc_inbound_by_vesta ?= this } value = 1 }
+}
+sr_disp_loc_worlds_vesta = {
+	value = 0
 	if = { limit = { global_var:sr_site_holder_vesta ?= this } add = 1 }
+}
+sr_disp_fc_tier_vesta = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_tier_vesta } value = var:sr_fc_tier_vesta }
+}
+sr_disp_fc_os_vesta = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_os_vesta } value = var:sr_fc_os_vesta }
+}
+sr_disp_fc_ts_vesta = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_ts_vesta } value = var:sr_fc_ts_vesta }
+}
+sr_disp_fc_loss_vesta = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_loss_vesta } value = var:sr_fc_loss_vesta multiply = 100 }
+}
+sr_disp_loc_ours_psyche = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_at_psyche } value = var:sr_fl_at_psyche }
+}
+sr_disp_loc_others_psyche = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_strength_psyche } value = global_var:sr_loc_strength_psyche subtract = sr_disp_loc_ours_psyche }
+	min = 0
+}
+sr_disp_loc_flag_psyche = {
+	value = 0
+	if = { limit = { has_variable = sr_ls_cap_psyche sr_disp_loc_others_psyche > 0 } value = 1 }
+}
+sr_disp_loc_inbound_psyche = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_psyche } value = global_var:sr_loc_inbound_psyche }
+}
+sr_disp_loc_inbound_weeks_psyche = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_first_psyche } value = global_var:sr_loc_inbound_first_psyche subtract = sr_fl_tick_now }
+	min = 0
+	max = 999
+}
+sr_disp_loc_inbound_ours_psyche = {
+	value = 0
+	if = { limit = { global_var:sr_loc_inbound_by_psyche ?= this } value = 1 }
+}
+sr_disp_loc_worlds_psyche = {
+	value = 0
 	if = { limit = { global_var:sr_site_holder_psyche ?= this } add = 1 }
+}
+sr_disp_fc_tier_psyche = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_tier_psyche } value = var:sr_fc_tier_psyche }
+}
+sr_disp_fc_os_psyche = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_os_psyche } value = var:sr_fc_os_psyche }
+}
+sr_disp_fc_ts_psyche = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_ts_psyche } value = var:sr_fc_ts_psyche }
+}
+sr_disp_fc_loss_psyche = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_loss_psyche } value = var:sr_fc_loss_psyche multiply = 100 }
+}
+sr_disp_loc_ours_pallas = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_at_pallas } value = var:sr_fl_at_pallas }
+}
+sr_disp_loc_others_pallas = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_strength_pallas } value = global_var:sr_loc_strength_pallas subtract = sr_disp_loc_ours_pallas }
+	min = 0
+}
+sr_disp_loc_flag_pallas = {
+	value = 0
+	if = { limit = { has_variable = sr_ls_cap_pallas sr_disp_loc_others_pallas > 0 } value = 1 }
+}
+sr_disp_loc_inbound_pallas = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_pallas } value = global_var:sr_loc_inbound_pallas }
+}
+sr_disp_loc_inbound_weeks_pallas = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_first_pallas } value = global_var:sr_loc_inbound_first_pallas subtract = sr_fl_tick_now }
+	min = 0
+	max = 999
+}
+sr_disp_loc_inbound_ours_pallas = {
+	value = 0
+	if = { limit = { global_var:sr_loc_inbound_by_pallas ?= this } value = 1 }
+}
+sr_disp_loc_worlds_pallas = {
+	value = 0
 	if = { limit = { global_var:sr_site_holder_pallas ?= this } add = 1 }
+}
+sr_disp_fc_tier_pallas = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_tier_pallas } value = var:sr_fc_tier_pallas }
+}
+sr_disp_fc_os_pallas = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_os_pallas } value = var:sr_fc_os_pallas }
+}
+sr_disp_fc_ts_pallas = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_ts_pallas } value = var:sr_fc_ts_pallas }
+}
+sr_disp_fc_loss_pallas = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_loss_pallas } value = var:sr_fc_loss_pallas multiply = 100 }
+}
+sr_disp_loc_ours_hygiea = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_at_hygiea } value = var:sr_fl_at_hygiea }
+}
+sr_disp_loc_others_hygiea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_strength_hygiea } value = global_var:sr_loc_strength_hygiea subtract = sr_disp_loc_ours_hygiea }
+	min = 0
+}
+sr_disp_loc_flag_hygiea = {
+	value = 0
+	if = { limit = { has_variable = sr_ls_cap_hygiea sr_disp_loc_others_hygiea > 0 } value = 1 }
+}
+sr_disp_loc_inbound_hygiea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_hygiea } value = global_var:sr_loc_inbound_hygiea }
+}
+sr_disp_loc_inbound_weeks_hygiea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_first_hygiea } value = global_var:sr_loc_inbound_first_hygiea subtract = sr_fl_tick_now }
+	min = 0
+	max = 999
+}
+sr_disp_loc_inbound_ours_hygiea = {
+	value = 0
+	if = { limit = { global_var:sr_loc_inbound_by_hygiea ?= this } value = 1 }
+}
+sr_disp_loc_worlds_hygiea = {
+	value = 0
 	if = { limit = { global_var:sr_site_holder_hygiea ?= this } add = 1 }
 }
-sr_disp_fc_tier_asteroids = {
+sr_disp_fc_tier_hygiea = {
 	value = 0
-	if = { limit = { has_variable = sr_fc_tier_asteroids } value = var:sr_fc_tier_asteroids }
+	if = { limit = { has_variable = sr_fc_tier_hygiea } value = var:sr_fc_tier_hygiea }
 }
-sr_disp_fc_os_asteroids = {
+sr_disp_fc_os_hygiea = {
 	value = 0
-	if = { limit = { has_variable = sr_fc_os_asteroids } value = var:sr_fc_os_asteroids }
+	if = { limit = { has_variable = sr_fc_os_hygiea } value = var:sr_fc_os_hygiea }
 }
-sr_disp_fc_ts_asteroids = {
+sr_disp_fc_ts_hygiea = {
 	value = 0
-	if = { limit = { has_variable = sr_fc_ts_asteroids } value = var:sr_fc_ts_asteroids }
+	if = { limit = { has_variable = sr_fc_ts_hygiea } value = var:sr_fc_ts_hygiea }
 }
-sr_disp_fc_loss_asteroids = {
+sr_disp_fc_loss_hygiea = {
 	value = 0
-	if = { limit = { has_variable = sr_fc_loss_asteroids } value = var:sr_fc_loss_asteroids multiply = 100 }
+	if = { limit = { has_variable = sr_fc_loss_hygiea } value = var:sr_fc_loss_hygiea multiply = 100 }
 }
 sr_disp_loc_ours_jupiter = {
 	value = 0
@@ -1892,56 +2220,240 @@ sr_disp_fc_loss_neptune = {
 	value = 0
 	if = { limit = { has_variable = sr_fc_loss_neptune } value = var:sr_fc_loss_neptune multiply = 100 }
 }
-sr_disp_loc_ours_kuiper = {
+sr_disp_loc_ours_pluto = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_at_kuiper } value = var:sr_fl_at_kuiper }
+	if = { limit = { has_variable = sr_fl_at_pluto } value = var:sr_fl_at_pluto }
 }
-sr_disp_loc_others_kuiper = {
+sr_disp_loc_others_pluto = {
 	value = 0
-	if = { limit = { has_global_variable = sr_loc_strength_kuiper } value = global_var:sr_loc_strength_kuiper subtract = sr_disp_loc_ours_kuiper }
+	if = { limit = { has_global_variable = sr_loc_strength_pluto } value = global_var:sr_loc_strength_pluto subtract = sr_disp_loc_ours_pluto }
 	min = 0
 }
-sr_disp_loc_flag_kuiper = {
+sr_disp_loc_flag_pluto = {
 	value = 0
-	if = { limit = { has_variable = sr_ls_cap_kuiper sr_disp_loc_others_kuiper > 0 } value = 1 }
+	if = { limit = { has_variable = sr_ls_cap_pluto sr_disp_loc_others_pluto > 0 } value = 1 }
 }
-sr_disp_loc_inbound_kuiper = {
+sr_disp_loc_inbound_pluto = {
 	value = 0
-	if = { limit = { has_global_variable = sr_loc_inbound_kuiper } value = global_var:sr_loc_inbound_kuiper }
+	if = { limit = { has_global_variable = sr_loc_inbound_pluto } value = global_var:sr_loc_inbound_pluto }
 }
-sr_disp_loc_inbound_weeks_kuiper = {
+sr_disp_loc_inbound_weeks_pluto = {
 	value = 0
-	if = { limit = { has_global_variable = sr_loc_inbound_first_kuiper } value = global_var:sr_loc_inbound_first_kuiper subtract = sr_fl_tick_now }
+	if = { limit = { has_global_variable = sr_loc_inbound_first_pluto } value = global_var:sr_loc_inbound_first_pluto subtract = sr_fl_tick_now }
 	min = 0
 	max = 999
 }
-sr_disp_loc_inbound_ours_kuiper = {
+sr_disp_loc_inbound_ours_pluto = {
 	value = 0
-	if = { limit = { global_var:sr_loc_inbound_by_kuiper ?= this } value = 1 }
+	if = { limit = { global_var:sr_loc_inbound_by_pluto ?= this } value = 1 }
 }
-sr_disp_loc_worlds_kuiper = {
+sr_disp_loc_worlds_pluto = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_pluto ?= this } add = 1 }
+}
+sr_disp_fc_tier_pluto = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_tier_pluto } value = var:sr_fc_tier_pluto }
+}
+sr_disp_fc_os_pluto = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_os_pluto } value = var:sr_fc_os_pluto }
+}
+sr_disp_fc_ts_pluto = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_ts_pluto } value = var:sr_fc_ts_pluto }
+}
+sr_disp_fc_loss_pluto = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_loss_pluto } value = var:sr_fc_loss_pluto multiply = 100 }
+}
+sr_disp_loc_ours_eris = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_at_eris } value = var:sr_fl_at_eris }
+}
+sr_disp_loc_others_eris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_strength_eris } value = global_var:sr_loc_strength_eris subtract = sr_disp_loc_ours_eris }
+	min = 0
+}
+sr_disp_loc_flag_eris = {
+	value = 0
+	if = { limit = { has_variable = sr_ls_cap_eris sr_disp_loc_others_eris > 0 } value = 1 }
+}
+sr_disp_loc_inbound_eris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_eris } value = global_var:sr_loc_inbound_eris }
+}
+sr_disp_loc_inbound_weeks_eris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_first_eris } value = global_var:sr_loc_inbound_first_eris subtract = sr_fl_tick_now }
+	min = 0
+	max = 999
+}
+sr_disp_loc_inbound_ours_eris = {
+	value = 0
+	if = { limit = { global_var:sr_loc_inbound_by_eris ?= this } value = 1 }
+}
+sr_disp_loc_worlds_eris = {
+	value = 0
 	if = { limit = { global_var:sr_site_holder_eris ?= this } add = 1 }
+}
+sr_disp_fc_tier_eris = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_tier_eris } value = var:sr_fc_tier_eris }
+}
+sr_disp_fc_os_eris = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_os_eris } value = var:sr_fc_os_eris }
+}
+sr_disp_fc_ts_eris = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_ts_eris } value = var:sr_fc_ts_eris }
+}
+sr_disp_fc_loss_eris = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_loss_eris } value = var:sr_fc_loss_eris multiply = 100 }
+}
+sr_disp_loc_ours_makemake = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_at_makemake } value = var:sr_fl_at_makemake }
+}
+sr_disp_loc_others_makemake = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_strength_makemake } value = global_var:sr_loc_strength_makemake subtract = sr_disp_loc_ours_makemake }
+	min = 0
+}
+sr_disp_loc_flag_makemake = {
+	value = 0
+	if = { limit = { has_variable = sr_ls_cap_makemake sr_disp_loc_others_makemake > 0 } value = 1 }
+}
+sr_disp_loc_inbound_makemake = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_makemake } value = global_var:sr_loc_inbound_makemake }
+}
+sr_disp_loc_inbound_weeks_makemake = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_first_makemake } value = global_var:sr_loc_inbound_first_makemake subtract = sr_fl_tick_now }
+	min = 0
+	max = 999
+}
+sr_disp_loc_inbound_ours_makemake = {
+	value = 0
+	if = { limit = { global_var:sr_loc_inbound_by_makemake ?= this } value = 1 }
+}
+sr_disp_loc_worlds_makemake = {
+	value = 0
 	if = { limit = { global_var:sr_site_holder_makemake ?= this } add = 1 }
+}
+sr_disp_fc_tier_makemake = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_tier_makemake } value = var:sr_fc_tier_makemake }
+}
+sr_disp_fc_os_makemake = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_os_makemake } value = var:sr_fc_os_makemake }
+}
+sr_disp_fc_ts_makemake = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_ts_makemake } value = var:sr_fc_ts_makemake }
+}
+sr_disp_fc_loss_makemake = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_loss_makemake } value = var:sr_fc_loss_makemake multiply = 100 }
+}
+sr_disp_loc_ours_haumea = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_at_haumea } value = var:sr_fl_at_haumea }
+}
+sr_disp_loc_others_haumea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_strength_haumea } value = global_var:sr_loc_strength_haumea subtract = sr_disp_loc_ours_haumea }
+	min = 0
+}
+sr_disp_loc_flag_haumea = {
+	value = 0
+	if = { limit = { has_variable = sr_ls_cap_haumea sr_disp_loc_others_haumea > 0 } value = 1 }
+}
+sr_disp_loc_inbound_haumea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_haumea } value = global_var:sr_loc_inbound_haumea }
+}
+sr_disp_loc_inbound_weeks_haumea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_first_haumea } value = global_var:sr_loc_inbound_first_haumea subtract = sr_fl_tick_now }
+	min = 0
+	max = 999
+}
+sr_disp_loc_inbound_ours_haumea = {
+	value = 0
+	if = { limit = { global_var:sr_loc_inbound_by_haumea ?= this } value = 1 }
+}
+sr_disp_loc_worlds_haumea = {
+	value = 0
 	if = { limit = { global_var:sr_site_holder_haumea ?= this } add = 1 }
+}
+sr_disp_fc_tier_haumea = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_tier_haumea } value = var:sr_fc_tier_haumea }
+}
+sr_disp_fc_os_haumea = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_os_haumea } value = var:sr_fc_os_haumea }
+}
+sr_disp_fc_ts_haumea = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_ts_haumea } value = var:sr_fc_ts_haumea }
+}
+sr_disp_fc_loss_haumea = {
+	value = 0
+	if = { limit = { has_variable = sr_fc_loss_haumea } value = var:sr_fc_loss_haumea multiply = 100 }
+}
+sr_disp_loc_ours_sedna = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_at_sedna } value = var:sr_fl_at_sedna }
+}
+sr_disp_loc_others_sedna = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_strength_sedna } value = global_var:sr_loc_strength_sedna subtract = sr_disp_loc_ours_sedna }
+	min = 0
+}
+sr_disp_loc_flag_sedna = {
+	value = 0
+	if = { limit = { has_variable = sr_ls_cap_sedna sr_disp_loc_others_sedna > 0 } value = 1 }
+}
+sr_disp_loc_inbound_sedna = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_sedna } value = global_var:sr_loc_inbound_sedna }
+}
+sr_disp_loc_inbound_weeks_sedna = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_inbound_first_sedna } value = global_var:sr_loc_inbound_first_sedna subtract = sr_fl_tick_now }
+	min = 0
+	max = 999
+}
+sr_disp_loc_inbound_ours_sedna = {
+	value = 0
+	if = { limit = { global_var:sr_loc_inbound_by_sedna ?= this } value = 1 }
+}
+sr_disp_loc_worlds_sedna = {
+	value = 0
 	if = { limit = { global_var:sr_site_holder_sedna ?= this } add = 1 }
 }
-sr_disp_fc_tier_kuiper = {
+sr_disp_fc_tier_sedna = {
 	value = 0
-	if = { limit = { has_variable = sr_fc_tier_kuiper } value = var:sr_fc_tier_kuiper }
+	if = { limit = { has_variable = sr_fc_tier_sedna } value = var:sr_fc_tier_sedna }
 }
-sr_disp_fc_os_kuiper = {
+sr_disp_fc_os_sedna = {
 	value = 0
-	if = { limit = { has_variable = sr_fc_os_kuiper } value = var:sr_fc_os_kuiper }
+	if = { limit = { has_variable = sr_fc_os_sedna } value = var:sr_fc_os_sedna }
 }
-sr_disp_fc_ts_kuiper = {
+sr_disp_fc_ts_sedna = {
 	value = 0
-	if = { limit = { has_variable = sr_fc_ts_kuiper } value = var:sr_fc_ts_kuiper }
+	if = { limit = { has_variable = sr_fc_ts_sedna } value = var:sr_fc_ts_sedna }
 }
-sr_disp_fc_loss_kuiper = {
+sr_disp_fc_loss_sedna = {
 	value = 0
-	if = { limit = { has_variable = sr_fc_loss_kuiper } value = var:sr_fc_loss_kuiper multiply = 100 }
+	if = { limit = { has_variable = sr_fc_loss_sedna } value = var:sr_fc_loss_sedna multiply = 100 }
 }
 
 # Per location, the viewer's status there (6b): 1 a battle this month or last,
@@ -1972,13 +2484,45 @@ sr_disp_loc_status_mars = {
 	else_if = { limit = { has_variable = sr_fl_at_mars OR = { AND = { has_global_variable = sr_site_blockaded_valles_marineris global_var:sr_site_holder_valles_marineris ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_olympus_mons global_var:sr_site_holder_olympus_mons ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_hellas_planitia global_var:sr_site_holder_hellas_planitia ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_utopia_planitia global_var:sr_site_holder_utopia_planitia ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_arcadia_planitia global_var:sr_site_holder_arcadia_planitia ?= { has_war_with = prev } } } } value = 3 }
 	else_if = { limit = { has_variable_list = sr_icpt_mars any_in_list = { variable = sr_icpt_mars is_country_alive = yes } } value = 5 }
 }
-sr_disp_loc_status_asteroids = {
+sr_disp_loc_status_ceres = {
 	value = 0
-	if = { limit = { has_global_variable = sr_loc_battle_asteroids global_var:sr_loc_battle_asteroids >= { value = te_history_month_index subtract = 1 } } value = 1 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_blockaded_ceres NOT = { has_global_variable = sr_site_interdicted_ceres } } AND = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_blockaded_vesta NOT = { has_global_variable = sr_site_interdicted_vesta } } AND = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_blockaded_psyche NOT = { has_global_variable = sr_site_interdicted_psyche } } AND = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_blockaded_pallas NOT = { has_global_variable = sr_site_interdicted_pallas } } AND = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_blockaded_hygiea NOT = { has_global_variable = sr_site_interdicted_hygiea } } } } value = 2 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_interdicted_ceres } AND = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_interdicted_vesta } AND = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_interdicted_psyche } AND = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_interdicted_pallas } AND = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_interdicted_hygiea } } } value = 4 }
-	else_if = { limit = { has_variable = sr_fl_at_asteroids OR = { AND = { has_global_variable = sr_site_blockaded_ceres global_var:sr_site_holder_ceres ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_vesta global_var:sr_site_holder_vesta ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_psyche global_var:sr_site_holder_psyche ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_pallas global_var:sr_site_holder_pallas ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_hygiea global_var:sr_site_holder_hygiea ?= { has_war_with = prev } } } } value = 3 }
-	else_if = { limit = { has_variable_list = sr_icpt_asteroids any_in_list = { variable = sr_icpt_asteroids is_country_alive = yes } } value = 5 }
+	if = { limit = { has_global_variable = sr_loc_battle_ceres global_var:sr_loc_battle_ceres >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_blockaded_ceres NOT = { has_global_variable = sr_site_interdicted_ceres } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_interdicted_ceres } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_ceres OR = { AND = { has_global_variable = sr_site_blockaded_ceres global_var:sr_site_holder_ceres ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_ceres any_in_list = { variable = sr_icpt_ceres is_country_alive = yes } } value = 5 }
+}
+sr_disp_loc_status_vesta = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_battle_vesta global_var:sr_loc_battle_vesta >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_blockaded_vesta NOT = { has_global_variable = sr_site_interdicted_vesta } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_interdicted_vesta } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_vesta OR = { AND = { has_global_variable = sr_site_blockaded_vesta global_var:sr_site_holder_vesta ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_vesta any_in_list = { variable = sr_icpt_vesta is_country_alive = yes } } value = 5 }
+}
+sr_disp_loc_status_psyche = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_battle_psyche global_var:sr_loc_battle_psyche >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_blockaded_psyche NOT = { has_global_variable = sr_site_interdicted_psyche } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_interdicted_psyche } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_psyche OR = { AND = { has_global_variable = sr_site_blockaded_psyche global_var:sr_site_holder_psyche ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_psyche any_in_list = { variable = sr_icpt_psyche is_country_alive = yes } } value = 5 }
+}
+sr_disp_loc_status_pallas = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_battle_pallas global_var:sr_loc_battle_pallas >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_blockaded_pallas NOT = { has_global_variable = sr_site_interdicted_pallas } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_interdicted_pallas } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_pallas OR = { AND = { has_global_variable = sr_site_blockaded_pallas global_var:sr_site_holder_pallas ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_pallas any_in_list = { variable = sr_icpt_pallas is_country_alive = yes } } value = 5 }
+}
+sr_disp_loc_status_hygiea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_battle_hygiea global_var:sr_loc_battle_hygiea >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_blockaded_hygiea NOT = { has_global_variable = sr_site_interdicted_hygiea } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_interdicted_hygiea } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_hygiea OR = { AND = { has_global_variable = sr_site_blockaded_hygiea global_var:sr_site_holder_hygiea ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_hygiea any_in_list = { variable = sr_icpt_hygiea is_country_alive = yes } } value = 5 }
 }
 sr_disp_loc_status_jupiter = {
 	value = 0
@@ -2012,13 +2556,45 @@ sr_disp_loc_status_neptune = {
 	else_if = { limit = { has_variable = sr_fl_at_neptune OR = { AND = { has_global_variable = sr_site_blockaded_triton global_var:sr_site_holder_triton ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_proteus global_var:sr_site_holder_proteus ?= { has_war_with = prev } } } } value = 3 }
 	else_if = { limit = { has_variable_list = sr_icpt_neptune any_in_list = { variable = sr_icpt_neptune is_country_alive = yes } } value = 5 }
 }
-sr_disp_loc_status_kuiper = {
+sr_disp_loc_status_pluto = {
 	value = 0
-	if = { limit = { has_global_variable = sr_loc_battle_kuiper global_var:sr_loc_battle_kuiper >= { value = te_history_month_index subtract = 1 } } value = 1 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_blockaded_pluto NOT = { has_global_variable = sr_site_interdicted_pluto } } AND = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_blockaded_eris NOT = { has_global_variable = sr_site_interdicted_eris } } AND = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_blockaded_makemake NOT = { has_global_variable = sr_site_interdicted_makemake } } AND = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_blockaded_haumea NOT = { has_global_variable = sr_site_interdicted_haumea } } AND = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_blockaded_sedna NOT = { has_global_variable = sr_site_interdicted_sedna } } } } value = 2 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_interdicted_pluto } AND = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_interdicted_eris } AND = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_interdicted_makemake } AND = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_interdicted_haumea } AND = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_interdicted_sedna } } } value = 4 }
-	else_if = { limit = { has_variable = sr_fl_at_kuiper OR = { AND = { has_global_variable = sr_site_blockaded_pluto global_var:sr_site_holder_pluto ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_eris global_var:sr_site_holder_eris ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_makemake global_var:sr_site_holder_makemake ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_haumea global_var:sr_site_holder_haumea ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_sedna global_var:sr_site_holder_sedna ?= { has_war_with = prev } } } } value = 3 }
-	else_if = { limit = { has_variable_list = sr_icpt_kuiper any_in_list = { variable = sr_icpt_kuiper is_country_alive = yes } } value = 5 }
+	if = { limit = { has_global_variable = sr_loc_battle_pluto global_var:sr_loc_battle_pluto >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_blockaded_pluto NOT = { has_global_variable = sr_site_interdicted_pluto } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_interdicted_pluto } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_pluto OR = { AND = { has_global_variable = sr_site_blockaded_pluto global_var:sr_site_holder_pluto ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_pluto any_in_list = { variable = sr_icpt_pluto is_country_alive = yes } } value = 5 }
+}
+sr_disp_loc_status_eris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_battle_eris global_var:sr_loc_battle_eris >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_blockaded_eris NOT = { has_global_variable = sr_site_interdicted_eris } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_interdicted_eris } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_eris OR = { AND = { has_global_variable = sr_site_blockaded_eris global_var:sr_site_holder_eris ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_eris any_in_list = { variable = sr_icpt_eris is_country_alive = yes } } value = 5 }
+}
+sr_disp_loc_status_makemake = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_battle_makemake global_var:sr_loc_battle_makemake >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_blockaded_makemake NOT = { has_global_variable = sr_site_interdicted_makemake } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_interdicted_makemake } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_makemake OR = { AND = { has_global_variable = sr_site_blockaded_makemake global_var:sr_site_holder_makemake ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_makemake any_in_list = { variable = sr_icpt_makemake is_country_alive = yes } } value = 5 }
+}
+sr_disp_loc_status_haumea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_battle_haumea global_var:sr_loc_battle_haumea >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_blockaded_haumea NOT = { has_global_variable = sr_site_interdicted_haumea } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_interdicted_haumea } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_haumea OR = { AND = { has_global_variable = sr_site_blockaded_haumea global_var:sr_site_holder_haumea ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_haumea any_in_list = { variable = sr_icpt_haumea is_country_alive = yes } } value = 5 }
+}
+sr_disp_loc_status_sedna = {
+	value = 0
+	if = { limit = { has_global_variable = sr_loc_battle_sedna global_var:sr_loc_battle_sedna >= { value = te_history_month_index subtract = 1 } } value = 1 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_blockaded_sedna NOT = { has_global_variable = sr_site_interdicted_sedna } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_interdicted_sedna } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_sedna OR = { AND = { has_global_variable = sr_site_blockaded_sedna global_var:sr_site_holder_sedna ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { has_variable_list = sr_icpt_sedna any_in_list = { variable = sr_icpt_sedna is_country_alive = yes } } value = 5 }
 }
 
 # Colony Defences (6b; the Colonies table's Defenses view), per world: 1 while ours

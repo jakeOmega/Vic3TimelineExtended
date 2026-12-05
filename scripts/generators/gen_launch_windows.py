@@ -20,7 +20,7 @@ them as month-index ranges against ``te_history_month_index``
   method is checked against, the Mars windows of era 11, the transit
   times, and the fleets' legs.
 * common/script_values/sr_fleet_legs_generated.txt -- the legs between the
-  nine fleet locations (solar colonization slice 6 design § 1.2,
+  seventeen fleet locations (solar colonization slice 6 design § 1.2,
   docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md): for
   every ordered pair and drive, ``sr_leg_quarters_<drive>_<a>_<b>`` (quarter-months,
   the fleets' clock: docs/superpowers/specs/2026-11-25-space-fleet-clock-and-battles-design.md
@@ -67,9 +67,12 @@ Sources:
 * Asteroids and the Kuiper Belt: JPL Small-Body Database osculating elements
   (heliocentric, ecliptic J2000), propagated two-body. Epoch JD 2460600.5
   (2024-10-17.0 TDB) for Ceres, Vesta, Psyche, Pallas and Hygiea; JD 2457588.5
-  (2016-07-31.0 TDB) for Pluto. Read 2026-10-16 through Wolfram|Alpha's
+  (2016-07-19.0 TDB) for Pluto. Read 2026-10-16 through Wolfram|Alpha's
   MinorPlanet data, which serves the SBDB's elements (ssd.jpl.nasa.gov was not
-  reachable from the session that wrote this).
+  reachable from the session that wrote this). Eris, Makemake, Haumea and
+  Sedna: epoch JD 2461200.5 (2026-06-09.0 TDB), read 2026-12-05 from the SBDB
+  API (https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=<name>&full-prec=1), which
+  also served Pluto's row above unchanged.
 
 Run ``python3 scripts/generators/gen_launch_windows.py [--dry-run | --check]``.
 No game install, mod state or running server is needed; full server reloads
@@ -145,7 +148,11 @@ SBDB = {
     "psyche": (2460600.5, 2.922468, 0.13412426, 3.09722930, 150.01901994, 229.58879023, 321.86558310),
     "pallas": (2460600.5, 2.770344, 0.23043838, 34.92186070, 172.90614170, 310.89224122, 126.06757522),
     "hygiea": (2460600.5, 3.141326, 0.11044365, 3.83161865, 283.14846307, 312.62998141, 145.93643921),
-    "kuiper": (2457588.5, 39.588629, 0.25183788, 17.14771141, 110.29238405, 113.70900152, 38.68366347),
+    "pluto": (2457588.5, 39.588629, 0.25183788, 17.14771141, 110.29238405, 113.70900152, 38.68366347),
+    "eris": (2461200.5, 67.933947, 0.43823853, 43.92582795, 36.00477044, 150.79492358, 211.77443428),
+    "makemake": (2461200.5, 45.570933, 0.15888900, 29.02785604, 79.29483382, 297.09227334, 169.93799620),
+    "haumea": (2461200.5, 43.060290, 0.19444301, 28.20847393, 121.78605613, 240.69054725, 223.21041188),
+    "sedna": (2461200.5, 543.719529, 0.85988246, 11.92527583, 144.50616627, 311.09877259, 358.59569440),
 }
 
 # Capture at the target: GM [km^3/s^2] and periapsis radius [km] of the loose
@@ -172,10 +179,12 @@ class Body:
 # Window bodies, in the order the panel lists them. Each colony site in
 # sr_establish_colony_effect (common/scripted_effects/space_race_effects.txt)
 # maps to one; the Moon, Mercury and the probes are not gated (spec § 5.2).
-# The Kuiper Belt is one window body on Pluto's orbit for all five stage-5
-# sites, Sedna (an inner Oort cloud object) included: each of them has a
-# synodic period within three days of a year, so one window a year is what
-# every one of them has, and the spec lists the Kuiper Belt as one body.
+# The five stage-5 worlds, Sedna (an inner Oort cloud object) included, are a
+# window body each on its own orbit (the owner, 2026-12-05: "it feels very odd
+# that a fleet at Pluto can defend Makemake or whatever, when those worlds are
+# much further than almost any pair of current locations"). Each has a synodic
+# period within three days of a year, so each has a window a year; until then
+# one body on Pluto's orbit stood for all five.
 BODIES = (
     Body("mars", "Mars", 1, ("valles_marineris", "olympus_mons", "hellas_planitia",
                              "utopia_planitia", "arcadia_planitia")),
@@ -189,7 +198,11 @@ BODIES = (
     Body("saturn", "Saturn system", 3, ("titan", "enceladus", "rhea", "mimas", "iapetus")),
     Body("uranus", "Uranus system", 4, ("titania", "oberon", "miranda", "ariel")),
     Body("neptune", "Neptune system", 4, ("triton", "proteus")),
-    Body("kuiper", "Kuiper Belt", 5, ("pluto", "eris", "makemake", "haumea", "sedna")),
+    Body("pluto", "Pluto", 5, ("pluto",)),
+    Body("eris", "Eris", 5, ("eris",)),
+    Body("makemake", "Makemake", 5, ("makemake",)),
+    Body("haumea", "Haumea", 5, ("haumea",)),
+    Body("sedna", "Sedna", 5, ("sedna",)),
 )
 
 # The debug lines' key to sr_window_body_code_<body>: a parameter can't be
@@ -1330,9 +1343,15 @@ def render_report(plans: list[BodyPlan], first: int, last: int, transit_plans: l
 # ---------------------------------------------------------------------------
 # Fleet legs (solar colonization slice 6 design §§ 1-2)
 # ---------------------------------------------------------------------------
-# The nine locations a fleet can be at, in the panel's order, each measured to
-# one body: Mercury is reached on Venus's legs, the four smaller asteroids on
-# Ceres's (design § 1.1; gen_space_fleets.FLEET_LOCATIONS reads this table).
+# The seventeen locations a fleet can be at, in the panel's order, each measured
+# to one body: Mercury is reached on Venus's legs (design § 1.1;
+# gen_space_fleets.FLEET_LOCATIONS reads this table). The Asteroid Belt's and
+# the Kuiper Belt's worlds are a location each (the owner, 2026-12-05: "it feels
+# very odd that a fleet at Pluto can defend Makemake or whatever"); until then
+# the Belt was one location on Ceres's legs and the Kuiper Belt one on Pluto's.
+# A fleet's location is a country variable holding the code, so a code keeps its
+# meaning: 4, the Belt's, is Ceres, and 9, the Kuiper Belt's, is Pluto; the
+# other eight take 10 to 17. The panel's order is the tuple's, not the codes'.
 @dataclass(frozen=True)
 class Location:
     key: str  # script token: sr_leg_quarters_<drive>_<a>_<b>, sr_fl_<n>_loc's code
@@ -1345,17 +1364,31 @@ LOCATIONS = (
     Location("earth", 1, "Earth and the Moon", "earth"),
     Location("inner", 2, "Mercury and Venus", "venus"),
     Location("mars", 3, "Mars", "mars"),
-    Location("asteroids", 4, "the Asteroid Belt", "ceres"),
+    Location("ceres", 4, "Ceres", "ceres"),
+    Location("vesta", 10, "Vesta", "vesta"),
+    Location("psyche", 11, "Psyche", "psyche"),
+    Location("pallas", 12, "Pallas", "pallas"),
+    Location("hygiea", 13, "Hygiea", "hygiea"),
     Location("jupiter", 5, "the Jupiter system", "jupiter"),
     Location("saturn", 6, "the Saturn system", "saturn"),
     Location("uranus", 7, "the Uranus system", "uranus"),
     Location("neptune", 8, "the Neptune system", "neptune"),
-    Location("kuiper", 9, "the Kuiper Belt", "kuiper"),
+    Location("pluto", 9, "Pluto", "pluto"),
+    Location("eris", 14, "Eris", "eris"),
+    Location("makemake", 15, "Makemake", "makemake"),
+    Location("haumea", 16, "Haumea", "haumea"),
+    Location("sedna", 17, "Sedna", "sedna"),
 )
 LOCATION = {loc.key: loc for loc in LOCATIONS}
 # The inner four, among which every leg has a mean-cycle window (design § 1.2:
-# "include it only where it matters most").
-CYCLE_LOCATIONS = ("inner", "mars", "asteroids", "jupiter")
+# "include it only where it matters most"): Mercury and Venus, Mars, Ceres (the
+# Belt's, when the Belt was one location on Ceres's legs) and Jupiter. The other
+# four of the Belt's worlds are fixed against them all. As cycle legs too
+# (2026-12-05) they took the legs file from about 41,000 lines to 83,000; and
+# among the Belt's worlds the mutual synodic periods run from 10 to 60 years
+# (Ceres and Pallas, all but the same period, 2,300), whose tables ran to
+# 463,000.
+CYCLE_LOCATIONS = ("inner", "mars", "ceres", "jupiter")
 # The script's phase counts months from here, so the dividend stays positive
 # from the game's start (1836) and its hundredths stay inside the script's
 # number range (about two million) to END_DATE: (2136 - 1800) x 1200 = 403,200.
@@ -1628,8 +1661,8 @@ def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray
     costs more than its tank (chem_tank, RAPID_DV_FACTOR x the chemical
     capacity) and the ordinary one doesn't: a departure with no transfer under
     its budget takes the grid's cheapest, over the tank, and the offset's mean
-    can carry that over (review of the rapid branch, 2026-12-05: Kuiper Belt to
-    Mercury and Venus, every month). A better drive is never slower, as the
+    can carry that over (review of the rapid branch, 2026-12-05: the Kuiper Belt,
+    now Pluto, to Mercury and Venus, every month). A better drive is never slower, as the
     ordinary tables' _never_slower holds."""
     for drive in DRIVES:
         days, dv = figures[drive.key]
@@ -1982,7 +2015,7 @@ def render_legs(plans: list[LegPlan]) -> str:
     return "\n".join(out)
 
 
-LEGS_PREAMBLE = """# The legs between the nine fleet locations (solar colonization slice 6 design
+LEGS_PREAMBLE = """# The legs between the seventeen fleet locations (solar colonization slice 6 design
 # §§ 1.2-2, docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md),
 # for every ordered pair and drive (chemical, fusion, torch, antimatter):
 #   sr_leg_quarters_<drive>_<a>_<b>  the quarter-months the leg takes, leaving
@@ -1999,7 +2032,7 @@ LEGS_PREAMBLE = """# The legs between the nine fleet locations (solar colonizati
 # Three kinds of leg:
 #   exact  Earth to a location: the body's own windows (sr_launch_offset_<body>),
 #          from the departures its colony fleets' transit is measured on
-#   cycle  back to Earth, and among Mercury and Venus, Mars, the Belt and Jupiter:
+#   cycle  back to Earth, and among Mercury and Venus, Mars, Ceres and Jupiter:
 #          the pair's mean synodic cycle, sr_leg_phase_<a>_<b> (hundredths of a
 #          month into it, from 1800 so the dividend is positive; a curve reads it
 #          directly, so no negative number is rounded)
@@ -2012,7 +2045,7 @@ LEGS_PREAMBLE = """# The legs between the nine fleet locations (solar colonizati
 
 def render_legs_report(plans: list[LegPlan]) -> list[str]:
     lines = ["", "## Fleets' legs", "",
-             "The legs between the nine fleet locations (solar colonization slice 6 design § 1.2), in "
+             "The legs between the seventeen fleet locations (solar colonization slice 6 design § 1.2), in "
              "`common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: "
              + ", ".join(f"{loc.name} to {loc.body.capitalize()}" for loc in LOCATIONS[1:]) + ". "
              "Departure from a planet's system starts in its loose capture orbit (eccentricity "

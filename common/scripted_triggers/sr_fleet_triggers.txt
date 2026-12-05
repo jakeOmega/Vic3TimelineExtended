@@ -709,12 +709,20 @@ sr_fl_cf_tied_here = {
 		var:sr_fl_$N$_loc = 1
 		AND = { var:sr_fl_$N$_loc = 2 sr_loc_tied_inner = yes }
 		AND = { var:sr_fl_$N$_loc = 3 sr_loc_tied_mars = yes }
-		AND = { var:sr_fl_$N$_loc = 4 sr_loc_tied_asteroids = yes }
+		AND = { var:sr_fl_$N$_loc = 4 sr_loc_tied_ceres = yes }
+		AND = { var:sr_fl_$N$_loc = 10 sr_loc_tied_vesta = yes }
+		AND = { var:sr_fl_$N$_loc = 11 sr_loc_tied_psyche = yes }
+		AND = { var:sr_fl_$N$_loc = 12 sr_loc_tied_pallas = yes }
+		AND = { var:sr_fl_$N$_loc = 13 sr_loc_tied_hygiea = yes }
 		AND = { var:sr_fl_$N$_loc = 5 sr_loc_tied_jupiter = yes }
 		AND = { var:sr_fl_$N$_loc = 6 sr_loc_tied_saturn = yes }
 		AND = { var:sr_fl_$N$_loc = 7 sr_loc_tied_uranus = yes }
 		AND = { var:sr_fl_$N$_loc = 8 sr_loc_tied_neptune = yes }
-		AND = { var:sr_fl_$N$_loc = 9 sr_loc_tied_kuiper = yes }
+		AND = { var:sr_fl_$N$_loc = 9 sr_loc_tied_pluto = yes }
+		AND = { var:sr_fl_$N$_loc = 14 sr_loc_tied_eris = yes }
+		AND = { var:sr_fl_$N$_loc = 15 sr_loc_tied_makemake = yes }
+		AND = { var:sr_fl_$N$_loc = 16 sr_loc_tied_haumea = yes }
+		AND = { var:sr_fl_$N$_loc = 17 sr_loc_tied_sedna = yes }
 	}
 }
 
@@ -760,12 +768,20 @@ sr_fl_cf_own_armed_here = {
 		AND = { var:sr_fl_$N$_loc = 1 has_variable = sr_fl_at_earth }
 		AND = { var:sr_fl_$N$_loc = 2 has_variable = sr_fl_at_inner }
 		AND = { var:sr_fl_$N$_loc = 3 has_variable = sr_fl_at_mars }
-		AND = { var:sr_fl_$N$_loc = 4 has_variable = sr_fl_at_asteroids }
+		AND = { var:sr_fl_$N$_loc = 4 has_variable = sr_fl_at_ceres }
+		AND = { var:sr_fl_$N$_loc = 10 has_variable = sr_fl_at_vesta }
+		AND = { var:sr_fl_$N$_loc = 11 has_variable = sr_fl_at_psyche }
+		AND = { var:sr_fl_$N$_loc = 12 has_variable = sr_fl_at_pallas }
+		AND = { var:sr_fl_$N$_loc = 13 has_variable = sr_fl_at_hygiea }
 		AND = { var:sr_fl_$N$_loc = 5 has_variable = sr_fl_at_jupiter }
 		AND = { var:sr_fl_$N$_loc = 6 has_variable = sr_fl_at_saturn }
 		AND = { var:sr_fl_$N$_loc = 7 has_variable = sr_fl_at_uranus }
 		AND = { var:sr_fl_$N$_loc = 8 has_variable = sr_fl_at_neptune }
-		AND = { var:sr_fl_$N$_loc = 9 has_variable = sr_fl_at_kuiper }
+		AND = { var:sr_fl_$N$_loc = 9 has_variable = sr_fl_at_pluto }
+		AND = { var:sr_fl_$N$_loc = 14 has_variable = sr_fl_at_eris }
+		AND = { var:sr_fl_$N$_loc = 15 has_variable = sr_fl_at_makemake }
+		AND = { var:sr_fl_$N$_loc = 16 has_variable = sr_fl_at_haumea }
+		AND = { var:sr_fl_$N$_loc = 17 has_variable = sr_fl_at_sedna }
 	}
 }
 

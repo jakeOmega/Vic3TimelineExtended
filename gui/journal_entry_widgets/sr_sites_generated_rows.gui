@@ -7069,18 +7069,18 @@ types sr_sites_generated_rows_types
 			blockoverride "site_window" {
 				te_sr_site_window_cell = {
 					blockoverride "win_any_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)0' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_pluto'), '(CFixedPoint)0' )]"
 					}
 					blockoverride "win_open_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_pluto'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "win_wait" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)2' )]"
-						text = "je_space_race_widget_win_wait_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_pluto'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_pluto"
 					}
 					blockoverride "win_paid" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)3' )]"
-						text = "je_space_race_widget_win_paid_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_pluto'), '(CFixedPoint)3' )]"
+						text = "je_space_race_widget_win_paid_pluto"
 					}
 				}
 			}
@@ -7176,18 +7176,18 @@ types sr_sites_generated_rows_types
 			blockoverride "site_window" {
 				te_sr_site_window_cell = {
 					blockoverride "win_any_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)0' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_eris'), '(CFixedPoint)0' )]"
 					}
 					blockoverride "win_open_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_eris'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "win_wait" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)2' )]"
-						text = "je_space_race_widget_win_wait_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_eris'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_eris"
 					}
 					blockoverride "win_paid" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)3' )]"
-						text = "je_space_race_widget_win_paid_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_eris'), '(CFixedPoint)3' )]"
+						text = "je_space_race_widget_win_paid_eris"
 					}
 				}
 			}
@@ -7283,18 +7283,18 @@ types sr_sites_generated_rows_types
 			blockoverride "site_window" {
 				te_sr_site_window_cell = {
 					blockoverride "win_any_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)0' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_makemake'), '(CFixedPoint)0' )]"
 					}
 					blockoverride "win_open_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_makemake'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "win_wait" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)2' )]"
-						text = "je_space_race_widget_win_wait_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_makemake'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_makemake"
 					}
 					blockoverride "win_paid" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)3' )]"
-						text = "je_space_race_widget_win_paid_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_makemake'), '(CFixedPoint)3' )]"
+						text = "je_space_race_widget_win_paid_makemake"
 					}
 				}
 			}
@@ -7390,18 +7390,18 @@ types sr_sites_generated_rows_types
 			blockoverride "site_window" {
 				te_sr_site_window_cell = {
 					blockoverride "win_any_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)0' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_haumea'), '(CFixedPoint)0' )]"
 					}
 					blockoverride "win_open_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_haumea'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "win_wait" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)2' )]"
-						text = "je_space_race_widget_win_wait_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_haumea'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_haumea"
 					}
 					blockoverride "win_paid" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)3' )]"
-						text = "je_space_race_widget_win_paid_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_haumea'), '(CFixedPoint)3' )]"
+						text = "je_space_race_widget_win_paid_haumea"
 					}
 				}
 			}
@@ -7497,18 +7497,18 @@ types sr_sites_generated_rows_types
 			blockoverride "site_window" {
 				te_sr_site_window_cell = {
 					blockoverride "win_any_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)0' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_sedna'), '(CFixedPoint)0' )]"
 					}
 					blockoverride "win_open_visible" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_sedna'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "win_wait" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)2' )]"
-						text = "je_space_race_widget_win_wait_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_sedna'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_sedna"
 					}
 					blockoverride "win_paid" {
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)3' )]"
-						text = "je_space_race_widget_win_paid_kuiper"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_sedna'), '(CFixedPoint)3' )]"
+						text = "je_space_race_widget_win_paid_sedna"
 					}
 				}
 			}
@@ -58026,27 +58026,131 @@ types sr_sites_generated_rows_types
 
 		te_sr_window_row = {
 			blockoverride "win_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_row_kuiper'), '(CFixedPoint)1' )]"
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_row_pluto'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "win_name" {
-				text = "sr_window_name_kuiper"
+				text = "sr_window_name_pluto"
 			}
 			blockoverride "win_any_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)0' )]"
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_pluto'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "win_open_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)1' )]"
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_pluto'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "win_wait" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)2' )]"
-				text = "je_space_race_widget_win_wait_kuiper"
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_pluto'), '(CFixedPoint)2' )]"
+				text = "je_space_race_widget_win_wait_pluto"
 			}
 			blockoverride "win_paid" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_kuiper'), '(CFixedPoint)3' )]"
-				text = "je_space_race_widget_win_paid_kuiper"
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_pluto'), '(CFixedPoint)3' )]"
+				text = "je_space_race_widget_win_paid_pluto"
 			}
 			blockoverride "win_transit" {
-				text = "je_space_race_widget_win_transit_kuiper"
+				text = "je_space_race_widget_win_transit_pluto"
+			}
+		}
+
+		te_sr_window_row = {
+			blockoverride "win_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_row_eris'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "win_name" {
+				text = "sr_window_name_eris"
+			}
+			blockoverride "win_any_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_eris'), '(CFixedPoint)0' )]"
+			}
+			blockoverride "win_open_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_eris'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "win_wait" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_eris'), '(CFixedPoint)2' )]"
+				text = "je_space_race_widget_win_wait_eris"
+			}
+			blockoverride "win_paid" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_eris'), '(CFixedPoint)3' )]"
+				text = "je_space_race_widget_win_paid_eris"
+			}
+			blockoverride "win_transit" {
+				text = "je_space_race_widget_win_transit_eris"
+			}
+		}
+
+		te_sr_window_row = {
+			blockoverride "win_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_row_makemake'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "win_name" {
+				text = "sr_window_name_makemake"
+			}
+			blockoverride "win_any_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_makemake'), '(CFixedPoint)0' )]"
+			}
+			blockoverride "win_open_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_makemake'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "win_wait" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_makemake'), '(CFixedPoint)2' )]"
+				text = "je_space_race_widget_win_wait_makemake"
+			}
+			blockoverride "win_paid" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_makemake'), '(CFixedPoint)3' )]"
+				text = "je_space_race_widget_win_paid_makemake"
+			}
+			blockoverride "win_transit" {
+				text = "je_space_race_widget_win_transit_makemake"
+			}
+		}
+
+		te_sr_window_row = {
+			blockoverride "win_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_row_haumea'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "win_name" {
+				text = "sr_window_name_haumea"
+			}
+			blockoverride "win_any_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_haumea'), '(CFixedPoint)0' )]"
+			}
+			blockoverride "win_open_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_haumea'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "win_wait" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_haumea'), '(CFixedPoint)2' )]"
+				text = "je_space_race_widget_win_wait_haumea"
+			}
+			blockoverride "win_paid" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_haumea'), '(CFixedPoint)3' )]"
+				text = "je_space_race_widget_win_paid_haumea"
+			}
+			blockoverride "win_transit" {
+				text = "je_space_race_widget_win_transit_haumea"
+			}
+		}
+
+		te_sr_window_row = {
+			blockoverride "win_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_row_sedna'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "win_name" {
+				text = "sr_window_name_sedna"
+			}
+			blockoverride "win_any_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_sedna'), '(CFixedPoint)0' )]"
+			}
+			blockoverride "win_open_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_sedna'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "win_wait" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_sedna'), '(CFixedPoint)2' )]"
+				text = "je_space_race_widget_win_wait_sedna"
+			}
+			blockoverride "win_paid" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_sedna'), '(CFixedPoint)3' )]"
+				text = "je_space_race_widget_win_paid_sedna"
+			}
+			blockoverride "win_transit" {
+				text = "je_space_race_widget_win_transit_sedna"
 			}
 		}
 	}

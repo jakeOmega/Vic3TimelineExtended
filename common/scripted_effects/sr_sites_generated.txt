@@ -1450,13 +1450,13 @@ sr_establish_colony_effect = {
 				trigger = {
 					NOT = { has_global_variable = sr_colony_pluto }
 					sr_colonization_beyond_moon = yes
-					sr_launch_site_departs = { BODY = kuiper }
+					sr_launch_site_departs = { BODY = pluto }
 					OR = { modifier:country_sr_deep_space_exploration_program_bool = yes sr_has_colony_beyond_moon = yes }
 				}
 				set_global_variable = { name = sr_colony_pluto value = yes }
 				set_global_variable = { name = sr_site_holder_pluto value = root }
 				sr_site_sync = { KEY = pluto }
-				sr_launch_window_gate_check = { BODY = kuiper }
+				sr_launch_window_gate_check = { BODY = pluto }
 				sr_seed_colony_discovery = { DISCOVERY = pluto_antifreeze }
 				trigger_event = { id = space_race_colony_events.30 }
 			}
@@ -1464,52 +1464,52 @@ sr_establish_colony_effect = {
 				trigger = {
 					NOT = { has_global_variable = sr_colony_eris }
 					sr_colonization_beyond_moon = yes
-					sr_launch_site_departs = { BODY = kuiper }
+					sr_launch_site_departs = { BODY = eris }
 					OR = { modifier:country_sr_deep_space_exploration_program_bool = yes sr_has_colony_beyond_moon = yes }
 				}
 				set_global_variable = { name = sr_colony_eris value = yes }
 				set_global_variable = { name = sr_site_holder_eris value = root }
 				sr_site_sync = { KEY = eris }
-				sr_launch_window_gate_check = { BODY = kuiper }
+				sr_launch_window_gate_check = { BODY = eris }
 				trigger_event = { id = space_race_colony_events.31 }
 			}
 			10 = {
 				trigger = {
 					NOT = { has_global_variable = sr_colony_makemake }
 					sr_colonization_beyond_moon = yes
-					sr_launch_site_departs = { BODY = kuiper }
+					sr_launch_site_departs = { BODY = makemake }
 					OR = { modifier:country_sr_deep_space_exploration_program_bool = yes sr_has_colony_beyond_moon = yes }
 				}
 				set_global_variable = { name = sr_colony_makemake value = yes }
 				set_global_variable = { name = sr_site_holder_makemake value = root }
 				sr_site_sync = { KEY = makemake }
-				sr_launch_window_gate_check = { BODY = kuiper }
+				sr_launch_window_gate_check = { BODY = makemake }
 				trigger_event = { id = space_race_colony_events.32 }
 			}
 			10 = {
 				trigger = {
 					NOT = { has_global_variable = sr_colony_haumea }
 					sr_colonization_beyond_moon = yes
-					sr_launch_site_departs = { BODY = kuiper }
+					sr_launch_site_departs = { BODY = haumea }
 					OR = { modifier:country_sr_deep_space_exploration_program_bool = yes sr_has_colony_beyond_moon = yes }
 				}
 				set_global_variable = { name = sr_colony_haumea value = yes }
 				set_global_variable = { name = sr_site_holder_haumea value = root }
 				sr_site_sync = { KEY = haumea }
-				sr_launch_window_gate_check = { BODY = kuiper }
+				sr_launch_window_gate_check = { BODY = haumea }
 				trigger_event = { id = space_race_colony_events.33 }
 			}
 			10 = {
 				trigger = {
 					NOT = { has_global_variable = sr_colony_sedna }
 					sr_colonization_beyond_moon = yes
-					sr_launch_site_departs = { BODY = kuiper }
+					sr_launch_site_departs = { BODY = sedna }
 					OR = { modifier:country_sr_deep_space_exploration_program_bool = yes sr_has_colony_beyond_moon = yes }
 				}
 				set_global_variable = { name = sr_colony_sedna value = yes }
 				set_global_variable = { name = sr_site_holder_sedna value = root }
 				sr_site_sync = { KEY = sedna }
-				sr_launch_window_gate_check = { BODY = kuiper }
+				sr_launch_window_gate_check = { BODY = sedna }
 				trigger_event = { id = space_race_colony_events.34 }
 			}
 			# Released worlds of the stages before
@@ -13908,27 +13908,27 @@ sr_cf_debug_dispatch_first = {
 	else_if = {
 		limit = { sr_cf_targetable_ceres = yes sr_cf_departs_ceres = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_ceres subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = ceres CODE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_vesta = yes sr_cf_departs_vesta = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_vesta subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch_leg = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = vesta CODE = 10 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_psyche = yes sr_cf_departs_psyche = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_psyche subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch_leg = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = psyche CODE = 11 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_pallas = yes sr_cf_departs_pallas = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_pallas subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch_leg = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = pallas CODE = 12 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_hygiea = yes sr_cf_departs_hygiea = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_hygiea subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch_leg = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = hygiea CODE = 13 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_io = yes sr_cf_departs_io = yes }
@@ -14028,27 +14028,27 @@ sr_cf_debug_dispatch_first = {
 	else_if = {
 		limit = { sr_cf_targetable_pluto = yes sr_cf_departs_pluto = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_pluto subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = pluto LOC = pluto CODE = 9 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_eris = yes sr_cf_departs_eris = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_eris subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = eris LOC = eris CODE = 14 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_makemake = yes sr_cf_departs_makemake = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_makemake subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = makemake LOC = makemake CODE = 15 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_haumea = yes sr_cf_departs_haumea = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_haumea subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = haumea LOC = haumea CODE = 16 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_sedna = yes sr_cf_departs_sedna = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_sedna subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = sedna LOC = sedna CODE = 17 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_shackleton = yes sr_cf_departs_shackleton = yes }
@@ -14448,24 +14448,6 @@ sr_cf_dispatch = {
 	set_local_variable = { name = sr_cf_spend_amt value = var:sr_goal_before_colony }
 	sr_cf_spend = yes
 	sr_launch_window_gate_check = { BODY = $BODY$ }
-	remove_variable = sr_goal_before_colony
-	sr_cf_store_new = { LOC = $LOC$ CODE = $CODE$ }
-}
-# A fleet leaves for the world KEY (index INDEX, its launch window BODY,
-# at the fleet location LOC of code CODE): its cost spent (sr_cf_spend: under
-# Full our stores at Earth first, then the bar; colony ships design § 14), a slot
-# filled (under Full Colonies a fleet slot: § 3.1), the world's inbound record.
-# A world that flies its location's leg under Full Colonies (rides_location_leg:
-# the four smaller asteroids): its window binds, and is checked, only under
-# Simple Colonies.
-sr_cf_dispatch_leg = {
-	set_local_variable = { name = sr_cf_new_site value = $INDEX$ }
-	set_local_variable = { name = sr_cf_new_arrive value = sr_cf_arrival_$KEY$ }
-	set_local_variable = { name = sr_cf_new_goal value = sr_cf_goal_$KEY$ }
-	set_variable = { name = sr_goal_before_colony value = sr_cf_cost_$KEY$ }
-	set_local_variable = { name = sr_cf_spend_amt value = var:sr_goal_before_colony }
-	sr_cf_spend = yes
-	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } sr_launch_window_gate_check = { BODY = $BODY$ } }
 	remove_variable = sr_goal_before_colony
 	sr_cf_store_new = { LOC = $LOC$ CODE = $CODE$ }
 }
@@ -15681,30 +15663,6 @@ sr_cf_arrive_pluto = {
 		sr_site_found_pluto = yes
 		sr_cf_after_found = { INDEX = 30 }
 	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_eris } }
-		sr_site_found_eris = yes
-		sr_cf_after_found = { INDEX = 31 }
-		sr_cf_note_diverted = { TARGET = 30 FOUNDED = 31 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_makemake } }
-		sr_site_found_makemake = yes
-		sr_cf_after_found = { INDEX = 32 }
-		sr_cf_note_diverted = { TARGET = 30 FOUNDED = 32 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_haumea } }
-		sr_site_found_haumea = yes
-		sr_cf_after_found = { INDEX = 33 }
-		sr_cf_note_diverted = { TARGET = 30 FOUNDED = 33 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_sedna } }
-		sr_site_found_sedna = yes
-		sr_cf_after_found = { INDEX = 34 }
-		sr_cf_note_diverted = { TARGET = 30 FOUNDED = 34 }
-	}
 	else = {
 		sr_cf_note_lost = { TARGET = 30 }
 	}
@@ -15726,30 +15684,6 @@ sr_cf_arrive_eris = {
 		limit = { NOT = { has_global_variable = sr_colony_eris } }
 		sr_site_found_eris = yes
 		sr_cf_after_found = { INDEX = 31 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_pluto } }
-		sr_site_found_pluto = yes
-		sr_cf_after_found = { INDEX = 30 }
-		sr_cf_note_diverted = { TARGET = 31 FOUNDED = 30 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_makemake } }
-		sr_site_found_makemake = yes
-		sr_cf_after_found = { INDEX = 32 }
-		sr_cf_note_diverted = { TARGET = 31 FOUNDED = 32 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_haumea } }
-		sr_site_found_haumea = yes
-		sr_cf_after_found = { INDEX = 33 }
-		sr_cf_note_diverted = { TARGET = 31 FOUNDED = 33 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_sedna } }
-		sr_site_found_sedna = yes
-		sr_cf_after_found = { INDEX = 34 }
-		sr_cf_note_diverted = { TARGET = 31 FOUNDED = 34 }
 	}
 	else = {
 		sr_cf_note_lost = { TARGET = 31 }
@@ -15773,30 +15707,6 @@ sr_cf_arrive_makemake = {
 		sr_site_found_makemake = yes
 		sr_cf_after_found = { INDEX = 32 }
 	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_pluto } }
-		sr_site_found_pluto = yes
-		sr_cf_after_found = { INDEX = 30 }
-		sr_cf_note_diverted = { TARGET = 32 FOUNDED = 30 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_eris } }
-		sr_site_found_eris = yes
-		sr_cf_after_found = { INDEX = 31 }
-		sr_cf_note_diverted = { TARGET = 32 FOUNDED = 31 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_haumea } }
-		sr_site_found_haumea = yes
-		sr_cf_after_found = { INDEX = 33 }
-		sr_cf_note_diverted = { TARGET = 32 FOUNDED = 33 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_sedna } }
-		sr_site_found_sedna = yes
-		sr_cf_after_found = { INDEX = 34 }
-		sr_cf_note_diverted = { TARGET = 32 FOUNDED = 34 }
-	}
 	else = {
 		sr_cf_note_lost = { TARGET = 32 }
 	}
@@ -15819,30 +15729,6 @@ sr_cf_arrive_haumea = {
 		sr_site_found_haumea = yes
 		sr_cf_after_found = { INDEX = 33 }
 	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_pluto } }
-		sr_site_found_pluto = yes
-		sr_cf_after_found = { INDEX = 30 }
-		sr_cf_note_diverted = { TARGET = 33 FOUNDED = 30 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_eris } }
-		sr_site_found_eris = yes
-		sr_cf_after_found = { INDEX = 31 }
-		sr_cf_note_diverted = { TARGET = 33 FOUNDED = 31 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_makemake } }
-		sr_site_found_makemake = yes
-		sr_cf_after_found = { INDEX = 32 }
-		sr_cf_note_diverted = { TARGET = 33 FOUNDED = 32 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_sedna } }
-		sr_site_found_sedna = yes
-		sr_cf_after_found = { INDEX = 34 }
-		sr_cf_note_diverted = { TARGET = 33 FOUNDED = 34 }
-	}
 	else = {
 		sr_cf_note_lost = { TARGET = 33 }
 	}
@@ -15864,30 +15750,6 @@ sr_cf_arrive_sedna = {
 		limit = { NOT = { has_global_variable = sr_colony_sedna } }
 		sr_site_found_sedna = yes
 		sr_cf_after_found = { INDEX = 34 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_pluto } }
-		sr_site_found_pluto = yes
-		sr_cf_after_found = { INDEX = 30 }
-		sr_cf_note_diverted = { TARGET = 34 FOUNDED = 30 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_eris } }
-		sr_site_found_eris = yes
-		sr_cf_after_found = { INDEX = 31 }
-		sr_cf_note_diverted = { TARGET = 34 FOUNDED = 31 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_makemake } }
-		sr_site_found_makemake = yes
-		sr_cf_after_found = { INDEX = 32 }
-		sr_cf_note_diverted = { TARGET = 34 FOUNDED = 32 }
-	}
-	else_if = {
-		limit = { NOT = { has_global_variable = sr_colony_haumea } }
-		sr_site_found_haumea = yes
-		sr_cf_after_found = { INDEX = 33 }
-		sr_cf_note_diverted = { TARGET = 34 FOUNDED = 33 }
 	}
 	else = {
 		sr_cf_note_lost = { TARGET = 34 }
@@ -16588,23 +16450,23 @@ sr_cf_dispatch_target = {
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 6 }
-		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = ceres CODE = 4 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 7 }
-		sr_cf_dispatch_leg = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = vesta CODE = 10 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 8 }
-		sr_cf_dispatch_leg = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = psyche CODE = 11 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 9 }
-		sr_cf_dispatch_leg = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = pallas CODE = 12 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 10 }
-		sr_cf_dispatch_leg = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = hygiea CODE = 13 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 11 }
@@ -16684,23 +16546,23 @@ sr_cf_dispatch_target = {
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 30 }
-		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = pluto LOC = pluto CODE = 9 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 31 }
-		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = eris LOC = eris CODE = 14 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 32 }
-		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = makemake LOC = makemake CODE = 15 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 33 }
-		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = haumea LOC = haumea CODE = 16 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 34 }
-		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = sedna LOC = sedna CODE = 17 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 35 }
@@ -16850,23 +16712,23 @@ sr_cf_found_target_now = {
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 30 }
-		sr_cf_found_now = { KEY = pluto BODY = kuiper }
+		sr_cf_found_now = { KEY = pluto BODY = pluto }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 31 }
-		sr_cf_found_now = { KEY = eris BODY = kuiper }
+		sr_cf_found_now = { KEY = eris BODY = eris }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 32 }
-		sr_cf_found_now = { KEY = makemake BODY = kuiper }
+		sr_cf_found_now = { KEY = makemake BODY = makemake }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 33 }
-		sr_cf_found_now = { KEY = haumea BODY = kuiper }
+		sr_cf_found_now = { KEY = haumea BODY = haumea }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 34 }
-		sr_cf_found_now = { KEY = sedna BODY = kuiper }
+		sr_cf_found_now = { KEY = sedna BODY = sedna }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 35 }
@@ -16937,23 +16799,23 @@ sr_cf_pick_auto = {
 	}
 	else_if = {
 		limit = { sr_cf_eligible_ceres = yes sr_cf_score_ceres >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = ceres CODE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_vesta = yes sr_cf_score_vesta >= local_var:sr_cf_best }
-		sr_cf_dispatch_leg = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = vesta CODE = 10 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_psyche = yes sr_cf_score_psyche >= local_var:sr_cf_best }
-		sr_cf_dispatch_leg = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = psyche CODE = 11 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_pallas = yes sr_cf_score_pallas >= local_var:sr_cf_best }
-		sr_cf_dispatch_leg = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = pallas CODE = 12 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_hygiea = yes sr_cf_score_hygiea >= local_var:sr_cf_best }
-		sr_cf_dispatch_leg = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 }
+		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = hygiea CODE = 13 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_io = yes sr_cf_score_io >= local_var:sr_cf_best }
@@ -17033,23 +16895,23 @@ sr_cf_pick_auto = {
 	}
 	else_if = {
 		limit = { sr_cf_eligible_pluto = yes sr_cf_score_pluto >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = pluto LOC = pluto CODE = 9 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_eris = yes sr_cf_score_eris >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = eris LOC = eris CODE = 14 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_makemake = yes sr_cf_score_makemake >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = makemake LOC = makemake CODE = 15 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_haumea = yes sr_cf_score_haumea >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = haumea LOC = haumea CODE = 16 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_sedna = yes sr_cf_score_sedna >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper LOC = kuiper CODE = 9 }
+		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = sedna LOC = sedna CODE = 17 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_shackleton = yes sr_cf_score_shackleton >= local_var:sr_cf_best }
