@@ -289,7 +289,7 @@ firm's included.
 |---|---|---|---|
 | Industrial Truce | Moderate, Militant | 20 | Three years with no strike or boycott |
 | Call Off the Strike | Militant, while its strike or your Strike journal entry runs | 15 | Ends its strike, moves the Strike entry six months away from a general strike, and no new strike for six months; once a year |
-| Open a Local Here | Moderate, Militant, in a state of yours where it holds no local | 15 | A Union's local in that state at once, at strength 10. It costs more in a state with fewer people (unless a harsh company town stands there), while the Union is Militant or short of a quarter's dues, and for each local past its limit |
+| Open a Local Here | Moderate, Militant, in a state of yours where it holds no local | 15 | A Union's local in that state at once, at strength 10. It costs more in a state with fewer people (unless a harsh company town stands there), while the Union is Militant or short of half a year's dues, and for each local past its limit. It closes with the rest if the Union goes Underground or Armed or is banned |
 | Stand Down | Moderate, Militant, against a law its movement opposes | 10 | No campaign money of its own while that law is being enacted |
 | Back This Law | Moderate, Militant | 15 | Stand Down, and a full campaign's spend from its Funds for the law being enacted, to the group or party that stands best for it |
 | Back the Groups in Government | Moderate, Militant | 15 | A full campaign's spend for the governing group or party with the most clout; once a year |
