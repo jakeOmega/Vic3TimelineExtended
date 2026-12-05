@@ -450,7 +450,7 @@ class DockTest(unittest.TestCase):
         values = _read(os.path.join(REPO, "common", "script_values", "sr_fleet_values.txt"))
         for value, figure, key in (("sr_fl_repair_earth = { value = 0.2 }", "#v 20%#! at Earth", "fw_repair_tt"),
                                    ("sr_fl_repair_port_level = { value = 0.1 }", "#v 10%#! a Spaceport level", "fw_repair_tt"),
-                                   ("sr_fl_attrition_share = { value = 0.05 }", "#v 5%#! of its strength in damage each month", "fw_dock_tt"),
+                                   ("sr_fl_attrition_share = { value = 0.05 }", "#v 5%#! of its strength in damage a month", "fw_dock_tt"),
                                    ("sr_fl_port_refill_share = { value = 0.25 }", "#v 25%#! of its capacity at any other Spaceport", "fw_dock_tt"),
                                    ("sr_fl_port_refill_share = { value = 0.25 }", "#v 25%#! of capacity a month at any other Spaceport", "fl_dv_tt")):
             with self.subTest(figure=figure):

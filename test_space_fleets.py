@@ -2988,6 +2988,14 @@ class TransferPopupTest(unittest.TestCase):
             for k in gsf.XF_KEYS:
                 with self.subTest(slot=n, key=k):
                     body = _block(self.values, f"sr_fl_{n}_xf_{k}")
+                    if k in {r.key for r in gsf.ROLES}:
+                        # A ship role's amount is whole unless it is all the role has
+                        # (review, 2026-12-05): the floor comes after the bounds.
+                        whole = (f"if = {{ limit = {{ has_variable = sr_det_amt_{k} }} if = {{ limit = {{ "
+                                 f"var:sr_det_amt_{k} < {{ value = sr_fl_{n}_{k}_value subtract = 0.001 }} }} "
+                                 f"floor = yes }} }}")
+                        self.assertTrue(body.rstrip().endswith(whole), body)
+                        body = re.sub(r"(?m)^\s*#.*\n", "", body.rstrip()[:-len(whole)])
                     # The marines between the room's bounds, which lie within 0 and all.
                     most, least = ((f"sr_fl_{n}_xf_marines_most", f"sr_fl_{n}_xf_marines_least") if k == "marines"
                                    else (f"sr_fl_{n}_{k}_value", "0"))
