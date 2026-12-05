@@ -22,6 +22,9 @@ with the reason. The patterns:
             the target +1, at most +25)
   A_target  the target commits: the mod's copy of A with the sides swapped
   B         mutual: the mod's copy of vanilla's alliance term
+  B_long    mutual, a link both sides would rather keep long (Grid
+            Interconnection; owner, 2026-12-05): both sides gain past five
+            years, as vanilla's A gives its target, at a named rate and cap
   C         a quantity given for the treaty's length: vanilla's money
             transfer factor times a rate per unit
   vanilla   the money transfer, vanilla's own article copied whole
@@ -47,14 +50,21 @@ DESC = '"DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"'
 VANILLA_A = "treaty_binding_period_commitment_acceptance"
 TARGET_A = "te_treaty_binding_period_target_commitment_acceptance"
 MUTUAL = "te_treaty_binding_period_mutual_acceptance"
+LONG = "te_treaty_binding_period_mutual_long_term_acceptance"
+LONG_RATE = "te_treaty_length_long_term_per_year"
+LONG_MAX = "te_treaty_length_long_term_max"
 FACTOR = "te_treaty_binding_period_quantity_factor"
-VALUE_OF = {"A": VANILLA_A, "A_target": TARGET_A, "B": MUTUAL}
+VALUE_OF = {"A": VANILLA_A, "A_target": TARGET_A, "B": MUTUAL, "B_long": LONG}
 
 AID = "the donor (source) commits its aid"
 RESTRICTION = "the conceding source is bound while the treaty stands, as in vanilla's law commitment"
 ONE_OFF = "one-off: its work is done at entry into force, as vanilla's transfers"
 CONCESSION = "a concession, as vanilla's treaty port, investment rights and trade privilege, which take none"
 LEASE = "the lessor gives up claims for the treaty's length; the licences built on them stay the lessee's"
+# Owner, 2026-12-05: "Grid Interconnection seems odd - ending it can be
+# disruptive (e.g. spiking or collapsing power prices in a state), so this one
+# I think they should perhaps *prefer* long terms on."
+GRID = "mutual, and ending it can spike or collapse power prices, so both sides prefer a long term"
 
 # Every article in common/treaty_articles/: (pattern, who commits or why none).
 PATTERNS = {
@@ -90,8 +100,9 @@ PATTERNS = {
     "intelligence_sharing_pact": ("B", "mutual"),
     "joint_military_exercises": ("B", "mutual"),
     "nuclear_arms_limitation": ("B", "mutual"),
-    "grid_interconnection_agreement": ("B", "mutual"),
     "cultural_exchange_program": ("B", "mutual"),
+    # B_long: both sides are bound, and both would rather keep it long.
+    "grid_interconnection_agreement": ("B_long", GRID),
     # C: a quantity given for the treaty's length.
     "te_seabed_lease_pacific": ("C", LEASE),
     "te_seabed_lease_atlantic": ("C", LEASE),
@@ -115,7 +126,7 @@ PATTERNS = {
     "archaeological_concession": ("none", CONCESSION),
     "excavation_permit": ("none", CONCESSION),
 }
-KINDS = {"A": "directed", "A_target": "directed", "B": "mutual", "C": "directed"}
+KINDS = {"A": "directed", "A_target": "directed", "B": "mutual", "B_long": "mutual", "C": "directed"}
 
 
 def read(path):
@@ -169,7 +180,7 @@ class ArticlePatternTest(unittest.TestCase):
                          "a new treaty article: give it a pattern in PATTERNS, or 'none' with the reason")
         self.assertEqual(set(PATTERNS) - set(self.articles), set(), "PATTERNS names an article that is gone")
         for name, (pattern, why) in PATTERNS.items():
-            self.assertIn(pattern, ("A", "A_target", "B", "C", "vanilla", "none"), name)
+            self.assertIn(pattern, ("A", "A_target", "B", "B_long", "C", "vanilla", "none"), name)
             self.assertTrue(why, name)
 
     def contextual(self, name):
@@ -230,7 +241,7 @@ class ArticlePatternTest(unittest.TestCase):
 
 
 class VanillaFiguresTest(unittest.TestCase):
-    """The mod's three values hold vanilla's figures, so a vanilla patch that
+    """The mod's values hold vanilla's figures, so a vanilla patch that
     changes them fails here rather than leaving the mod's articles behind."""
 
     @classmethod
@@ -268,6 +279,22 @@ class VanillaFiguresTest(unittest.TestCase):
         self.assertEqual([op for op, _ in ops], ["value", "divide", "multiply", "subtract", "max", "multiply"])
         self.assertEqual(ops[-1], ("multiply", "-1"))
 
+    def test_b_long_is_vanillas_target_gain_on_both_sides(self):
+        """B_long gives both sides the gain vanilla's A gives its target, at a
+        named rate and cap: no side test, no sign flip."""
+        gain = vanilla("script_values")[VANILLA_A][1]["if"][1]
+        mine = self.values[LONG][1]["if"][1]
+        self.assertEqual(mine["limit"], gain["limit"])
+        for op in ("value", "subtract", "divide"):
+            self.assertEqual(mine[op], gain["else"][1][op], op)
+        self.assertEqual(mine["multiply"], ["=", LONG_RATE])
+        self.assertEqual(mine["max"], ["=", LONG_MAX])
+        ops = re.findall(r"(?m)^\t\t(\w+) = ([^\s{]+)$", field(self.text, LONG))
+        self.assertEqual([op for op, _ in ops], ["value", "subtract", "divide", "multiply", "max"])
+        for name in (LONG_RATE, LONG_MAX):
+            with self.subTest(value=name):
+                self.assertGreater(float(self.values[name][1]), 0, "B_long must gain, not cost")
+
     def test_c_is_vanillas_money_transfer_factor(self):
         term = length_term(vanilla_contextual("money_transfer"))
         mine = self.values[FACTOR][1]["if"][1]
@@ -278,7 +305,7 @@ class VanillaFiguresTest(unittest.TestCase):
         self.assertEqual({op: mine[op] for op in ("value", "subtract", "divide", "max")}, factor)
 
     def test_each_value_weighs_only_a_proposal(self):
-        for name in (TARGET_A, MUTUAL, FACTOR):
+        for name in (TARGET_A, MUTUAL, LONG, FACTOR):
             with self.subTest(value=name):
                 self.assertEqual(self.values[name][1]["value"], ["=", "0"])
                 self.assertEqual(self.values[name][1]["if"][1]["limit"][1]["NOT"],
