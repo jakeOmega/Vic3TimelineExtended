@@ -759,9 +759,9 @@ te_construction_market_follow_rule = {
 				value = 0
 			}
 			te_direct_construction_convert_all = yes
-			te_construction_rule_set_methods = yes
 			te_direct_construction_switch_cost_scaling = yes
 			te_direct_construction_switch_self_check = yes
+			te_construction_rule_set_methods = yes
 		}
 		else_if = {
 			limit = {
