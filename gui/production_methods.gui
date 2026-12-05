@@ -132,8 +132,14 @@ types production_methods
 											tooltip = "BUILDING_TYPE_BULK_CHANGE_TOOLTIP"
 											using = tooltip_ne
 
+											# MOD (switch-all button): vanilla shows the button only while the country's list of the group's methods
+											# holds other than one. A method that hides when unavailable is in that list only while some building of
+											# the type runs it (inferred from two groups, docs/guides/scripting_best_practices.md, "The Switch-All
+											# Button Misses a Method That Hides When Unavailable"), so a group whose methods all hide lost its button
+											# whenever every building ran the same one: the Construction Site's tiers in a direct-construction game.
+											# The badge's count of available methods brings it back.
 											button = {
-												visible = "[NotEqualTo_int32( GetDataModelSize( ProductionMethodGroup.AccessCountryProductionMethods( GetPlayer.Self ) ), '(int32)1' )]"
+												visible = "[Or( NotEqualTo_int32( GetDataModelSize( ProductionMethodGroup.AccessCountryProductionMethods( GetPlayer.Self ) ), '(int32)1' ), GreaterThan_int32( ProductionMethodGroup.GetNumAvailableOptionsForBuildingType(BuildingBrowserBuildingTypeItem.GetBuildingType.AccessSelf), '(int32)1' ) )]"
 												distribute_visual_state = no
 												inherit_visual_state = no
 												using = expand_button_bg_dropdown
@@ -735,8 +741,14 @@ types production_methods
 											tooltip = "[BuildingProductionMethodsEntry.GetBulkChangeTooltip( ProductionMethodGroup.Self )]"
 											using = tooltip_above
 
+											# MOD (switch-all button): vanilla shows the button only while the country's list of the group's methods
+											# holds other than one. A method that hides when unavailable is in that list only while some building of
+											# the type runs it (inferred from two groups, docs/guides/scripting_best_practices.md, "The Switch-All
+											# Button Misses a Method That Hides When Unavailable"), so a group whose methods all hide lost its button
+											# whenever every building ran the same one: the Construction Site's tiers in a direct-construction game.
+											# The badge's count of available methods brings it back.
 											button = {
-												visible = "[NotEqualTo_int32( GetDataModelSize( ProductionMethodGroup.AccessCountryProductionMethods( GetPlayer.Self ) ), '(int32)1' )]"
+												visible = "[Or( NotEqualTo_int32( GetDataModelSize( ProductionMethodGroup.AccessCountryProductionMethods( GetPlayer.Self ) ), '(int32)1' ), GreaterThan_int32( ProductionMethodGroup.GetNumAvailableOptionsForBuildingType(BuildingProductionMethodsEntry.GetBuildingType), '(int32)1' ) )]"
 												distribute_visual_state = no
 												inherit_visual_state = no
 												using = expand_button_bg_dropdown

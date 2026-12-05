@@ -9,7 +9,10 @@
 # The game rule picks which methods can exist, through vanilla's rule-flag PM
 # lock (common/game_rules/extra_game_rules.txt, free_market_construction_rule):
 # `disable_<pm>` makes a method impossible to activate, `force_<pm>` makes it
-# the only one its group can hold. No script switches methods.
+# the only one its group can hold. The flags move a building only at the
+# engine's weekly tick, so script moves every building onto its setting's
+# methods on the day the setting takes effect (te_construction_rule_set_methods,
+# te_construction_market_direct_effects.txt).
 #
 #   rule enabled (market, the default)       rule disabled (direct)
 #   ---------------------------------------  --------------------------------------
@@ -17,7 +20,7 @@
 #     1 construction good -> 1 point          a Construction Sector tier's goods
 #     (script places and sizes the sites)     -> its construction as points; the
 #                                             site is the buildable sector
-#   pm_maintenance* (75 building types)     pm_no_maintenance (forced)
+#   pm_maintenance* (78 building types)     pm_no_maintenance (forced)
 #   pm_disney_world, pm_generic_industrial_ pm_<same>_direct (forced): the same
 #     city, pm_generic_monument_to_industry   recipe without the construction good
 #   pm_principle_engineering_and_logistics  pm_principle_engineering_and_logistics

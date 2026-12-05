@@ -47,10 +47,10 @@ what only the game can show.
 8. Building Registry (2026-11-24): with every Deep-Sea Mine on Deep-Sea Mining and Advanced Nanofabrication researched,
    click the Deep-Sea Mine group in the mine's Registry row. A dropdown opens that offers Advanced Deep-Sea Mining,
    and picking it switches every mine. Before the fix the group showed no dropdown until one mine had switched from
-   its own panel. Do it with a mine in a state without Digital Access too: the method is offered there as well. If
-   the dropdown still doesn't open, the cause isn't `required_input_goods` (`scripting_best_practices.md` § "A Method
-   That Hides When Unavailable Can't Require a Local Good"). The next thing to try is the other family's methods,
-   disabled by the game rule.
+   its own panel. Do it with a mine in a state without Digital Access too: the method is offered there as well.
+   Since 2026-12-05 the button also shows whenever the badge counts two methods or more, which brought back the
+   Construction Site's in a direct game (`scripting_best_practices.md` § "The Switch-All Button Misses a Method
+   That Hides When Unavailable"), so a missing dropdown here now means the badge reads 1.
 
 ## Seabed licences (§ 2)
 
