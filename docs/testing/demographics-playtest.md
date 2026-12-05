@@ -2064,3 +2064,27 @@ the count in the census's interpreter. No self-check: the count reads the same w
 3. **A token war.** A war joined with almost no fighting (a few hundred dead in a country of tens of millions): no pip.
 4. **The key's hover.** The key's War Dead hover reads the new text: 1 in 100,000, soldiers and Spacers, and why
    devastation doesn't count.
+
+## A state gone from the country's lists (#2392, 2026-12-04)
+
+The census drew the Demographics tab's lists of states once a year, so a state lost, merged or split since stayed on
+them. In the owner's 2029 game Byzantium's part of Yemen merged into Arabia's between January and April, and until the
+autumn census its rows in the Youth and Metropolis lists read NULL_STATE: hundreds of `has_variable` errors a second
+while the tab was open. Now each country's monthly pulse draws every list again from the states it holds, with the
+Youth row's count, and a row whose state is not valid hides until then (`State.IsValid`). Offline:
+`test_demographics_registry.py`'s `test_the_month_drops_a_state_gone_since_the_census`, `test_demographics_layout.py`'s
+`ListedStatesTest` and `test_demographics_towns.py`'s `test_a_slot_whose_state_is_gone_hides`. No self-check: the
+monthly draw is the census's own, which dropped this entry in the owner's game; whether `State.IsValid` reads false
+for a destroyed state's entry is unread, and item 1 reads it.
+
+1. **A merged state, before the month's draw.** Lose a state that is on the Youth or Metropolises list (or in the States
+   table or Largest Cities) to a country that already holds part of its region, so the engine merges the two. Pause
+   that day and open the country's Demographics tab: no blank row in any list, and while it is open debug.log and
+   error.log gain no `Scoped object of type 'state' is not valid (State NULL_STATE` line from a `te_demog_*` script
+   value. A blank row means `State.IsValid` reads true for the dead entry; the month's draw still removes it.
+2. **The month's draw.** A month later the lost state is on no list, and the Youth hover's count matches its rows
+   (past ten, the rows stop at ten).
+3. **A whole state ceded** (to a country with no part of its region, or released): it stays listed with its own
+   figures until the month's draw, then leaves the lists.
+4. **A state gained**: a conquered state that had a census under its old owner joins the lists at the month's draw,
+   before the next country census.

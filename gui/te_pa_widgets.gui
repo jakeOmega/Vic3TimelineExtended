@@ -8348,7 +8348,7 @@ blockoverride "link_own" {
 			### wraps after "Workers' Defense", 116.7). The hover's first line
 			### puts the Country's adjective before the part custom loc picks,
 			### which cannot read it (gui_modding_guide.md, "Text a Custom
-			### Localization Picks Sees Only What It Is Called On"), but not
+			### Localization Picks Reads a Data Context Only When Called Directly on It"), but not
 			### before a National organization's (archetype 3, slice C), whose
 			### part names its people or cause ("Irish People's Council"): that
 			### one takes the page's hover, the same words with no adjective.

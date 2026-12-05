@@ -947,6 +947,31 @@ Two habits that go with it:
 - **After an annexation merges two parts of a region, a variable naming the absorbed state can still resolve for a couple of game days, while its buildings already stand in the surviving state.** Observed once, not tested (2026-11-06, the 1.15 observer game): the East India Company annexed Dhundhar (JAI), and Dhundhar's part of Rajputana merged into the Company's. A Grand Monuments shadow's `exists = var:gm_tr_origin` still read true on a pass that already found Jantar Mantar's building in the Company's part with none of its records; two seconds later (about two game days) the same test read false. So a merge can't be told from a revolt's copy by whether the old state's link resolves on the day. Ask whether the part the copy would copy still stands with its building (`gm_state_region_original_stands`), and give a building no record describes a grace period before treating it as a copy. Seen again on 2026-11-08 (a new 1836 game, 1875): the monthly pass found a monument's absorbed origin state still resolving with **no owner**, so `owner = { … }` there logged `Event target link 'owner' returned an invalid object` and the writes inside it `Scoped object is not valid. Type: Country (4294967295)`. That gives the window a cheap test: `var:gm_tr_origin ?= { NOT = { exists = owner } }` (`gm_tr_origin_gone`, which `gm_tr_repair_places` and the listing now ask).
 - **A country that loses every state lives on until its war ends, and its country pulses keep firing.** Some effects then refuse it: `add_primary_culture` logs `non existing country <name>` (Baden, which owned no state in the 1 January 1897 autosave and was gone by 1898, logged it once a game month from the culture merges' monthly pass, 2026-11-08). Vanilla's treaty AI reads such a country's `market` unguarded (`vanilla_known_bugs.md`, the stateless-country entry). A per-country pulse that changes the country itself should ask `any_scope_state = { always = yes }` first, as `te_cm_monthly_on_action` does.
 
+## A Variable List Keeps a Destroyed State, and a GUI Row Reads It as NULL_STATE: Draw the List Again From the Live States
+
+Read from the owner's saves (2026-12-04, #2392). Byzantium held its part of Yemen, `state#33554462`, in the 1 October
+2028 and 1 January 2029 autosaves. Between 1 January and 1 April it went to Arabia, which held the rest of
+`STATE_YEMEN`, and the engine merged it into Arabia's `state#222` (40 provinces before, 87 by November). No save from
+April on has a record of `33554462`, yet Byzantium's `te_dg_mt_states` and `te_dg_yb_states` still named it in the
+1 April, 1 May, 28 May and 1 October saves. The engine leaves a destroyed state's entry on every variable list that
+held it.
+
+- **A GUI row over such a list reads `State NULL_STATE (x000000)`.** Each script value the row reads through
+  `State.MakeScope.ScriptValue(...)` logs `has_variable trigger [ Scoped object of type 'state' is not valid (State
+  NULL_STATE (x000000)) ]` every frame: 686 lines in four seconds from the Demographics tab's Youth and Metropolis
+  rows. The row's `State.GetNameNoFormatting` logged nothing.
+- **Clear the list and draw it again from the country's states.** The country census of autumn 2029 did exactly that
+  (`clear_variable_list`, then `ordered_scope_state`), and the 20 November save no longer names the dead state. Don't
+  filter the old entries instead: whether `every_in_list` visits a destroyed scope's entry is unread, as for
+  containers (§ "Script Containers", rule 16). Draw such a list on a pulse more often than it may go stale: the
+  Demographics lists are drawn each month (`te_demog_country_lists_monthly`).
+- **A whole state that changes hands keeps its object** (§ "Script Containers"), so it also stays on its old owner's
+  list, alive and someone else's, until the next draw.
+- **A row can hide a state that is gone.** Put `visible = "[State.IsValid]"` beside `datacontext = "[Scope.GetState]"`,
+  as vanilla's `battle.gui` does for its go-to button. Whether `IsValid` reads false for a destroyed state's list entry
+  is unread (`docs/testing/demographics-playtest.md`, #2392 item 1). A row that must also hide a state that changed
+  hands tests `ObjectsEqual( State.GetOwner, Country.Self )`, as the Power Grids stations do.
+
 ## `interest_group =` Parameter in Effects Requires `ig:` Prefix
 
 - In `add_radicals`, `add_loyalists`, and similar effects, the `interest_group` parameter requires the `ig:` prefix: `interest_group = ig:ig_devout`.
@@ -2411,6 +2436,12 @@ custom_tooltip = {
 The guard rests on the same rule as the parameter-preview gotcha below (§ "`$D$ = 1` Is Not a Trigger"): a preview tests a `limit` against the state as it stands. It held in game (2026-10-09). `te_debug_demog.1` sat open for eight seconds with nothing logged, and option a, clicked, still wrote its `TE_DEMOG_REPLAY` lines. Use it on console and debug events. On a player event it would also hide the effects' own tooltip lines.
 
 A saved scope is no such fence. The walk writes no variable, but `save_scope_as = x` on the current scope followed by `limit = { exists = scope:x }` let it through, so it must save a scope it can resolve. `nd_dispatch_strategic_strike` was fenced that way. While `nuclear_incident.50` sat open, the walk of its first-use option's `hidden_effect` went on into `nuclear_first_strike` and evaluated the `random_list` weights there. Both weights read `scope:target_state`, saved inside an `ordered_scope_state`, and both logged `Value of wrong type in '<file>:<weight line>'. Got value of type 'none'`: 1,606 lines in 16 seconds (2026-10-25). So the walk evidently enters that iterator with no state. Both dispatchers (strategic and tactical) now use the variable marker. `nd_crisis_close` kept the same fence, and a comment above `nd_crisis_open` still said the walk doesn't run `save_scope_as`. On 2026-11-06, while `nuclear_crisis.2` sat open, the walk of its Let It Go option went into the close and logged `Failed to fetch variable for 'nd_crisis_outcome_now'` and its two companion lines at every read of the outcome it had just "set", 6,725 `error.log` lines in two seconds. The October archives already held the same errors. Both effects now use the marker. When this section rules a pattern out, search for its other uses the same day. A scope saved inside `create_container` is different: the walk creates no container, so the scope stays unset and an `exists` guard on it holds (`nd_ledger_create`).
+
+## A Tooltip Walk Reads What the Object Already Holds: Guard a New Variable's Read Even When a Pulse Keeps It
+
+The walk writes nothing, so a read after a `set_variable` in a walked body reads the value the object already holds, from the last time the body ran for real. Where a pulse or a turn runs the same body and leaves the name set, that value is usually there. It is not there until the body has run on the object, and on a save made before the name existed it is not there at all. `te_pa_row_sync` copied `te_pa_r_held_levels` onto each firm's row through `te_pa_copy_from` and then compared it. The firm's own turn runs the sync, so every row holds the name once its firm has had a turn on that build. The owner's session of 2026-12-04 loaded a save from 28 May 2029, made before #2389 added the name. Hovering seven of the Private Actors buttons, Bring Suit and Levy among them, logged `Failed to fetch variable for 'te_pa_r_held_levels'` with its two companion lines 44 times between 15:11:20 and 15:11:41, about three minutes after loading. No later line in the session's twenty more minutes names it (`game.2.log` of that session's log snapshot; whether those buttons were hovered again is not known). #2391 guarded the read with `has_variable`, which is false in the walk until the row holds the name and true once the copy has run.
+
+So when you add a variable that a walked body writes and then reads, guard the read with `has_variable` (or read it with `?=`), even if a pulse keeps it set. The guard costs nothing, and the owner's play-test saves outlive the build that adds the name. `tooltip_walk_variable_audit` does not flag such a read, because a name other code keeps set is left out: flagging every one would add about 3,600 reads. `--root <scripted GUI>` lists them after its flags, each with the write that keeps it (`[kept by file:line]`), so a log line from a walk that no flag explains can be traced in one command (#2394).
 
 ## A Temporary Scope Saved Inside `hidden_trigger` Is Gone When the Engine Builds the Trigger's Tooltip
 

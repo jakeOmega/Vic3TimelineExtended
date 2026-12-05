@@ -3198,8 +3198,12 @@ ORG_WHO_READS = {("r", "culture"): "[ScriptContainer.MakeScope.Var('te_pa_r_who'
                  ("l", "culture"): "[ScriptContainer.MakeScope.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]",
                  ("l", "religion"): "[ScriptContainer.MakeScope.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]"}
 # The same people staged on the country for a notice or an event (te_pa_org_ev_stage), read by te_pa_org_name_cn.
-ORG_WHO_COUNTRY_READS = {"culture": "[Country.MakeScope.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]",
-                         "religion": "[Country.MakeScope.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]"}
+# Read as ROOT, the country the entry is called on: an event calls it as ROOT.GetCountry.GetCustom and a notice as
+# GetPlayer.GetCustom, and text a custom loc picks reads a data context (Country.) only when the call is made directly
+# on it, so Country. drew blank here; ROOT is vanilla's form in such text (coup_je_reason_text_1's ROOT.Var; #2393,
+# GUI guide, "Text a Custom Localization Picks Reads a Data Context Only When Called Directly on It").
+ORG_WHO_COUNTRY_READS = {"culture": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]",
+                         "religion": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]"}
 
 
 def org_who_kind(plan: Plan, movement: str) -> str:
@@ -3506,7 +3510,7 @@ def org_part_text(plan: Plan, part) -> str:
     loc (te_pa_org_short_c) where the template has one, or after its people or cause (te_pa_org_who_c) for the National
     organization's "who". Never the country's adjective: these keys are reached through custom loc (te_pa_org_name_c),
     whose text sees only the ScriptContainer it is called on, not the widget's Country (gui_modding_guide.md, "Text a
-    Custom Localization Picks Sees Only What It Is Called On"). A widget that shows the whole name puts
+    Custom Localization Picks Reads a Data Context Only When Called Directly on It"). A widget that shows the whole name puts
     [Country.GetAdjectiveNoFormatting] before it in its own key (te_pa_org_page_name), but not for the National
     organization (ORG_NO_ADJ_ARCH); a ledger line names it with the article alone (te_pa_ma_ledger_row_org)."""
     short = "[ScriptContainer.GetCustom('te_pa_org_short_c')]"
@@ -3597,9 +3601,10 @@ def org_loc_entries(plan: Plan) -> dict:
         # a petition's alerts read the country's petition (te_pa_move_org), whose movement's people no route reaches:
         # the country's one staged copy (te_pa_l_who) is a notice's, which a later notice writes over while the alert
         # lasts, and a movement read out of a variable gives its name and nothing further (gui_modding_guide.md, "A
-        # Movement Read Out of a Variable Is Const")
+        # Movement Read Out of a Variable Is Const"); read as ROOT, the country the alerts call the entry on
+        # (GetPlayer.GetCustom), as ORG_WHO_COUNTRY_READS
         entries[f"{ORG_WHO_PREFIX}pt"] = \
-            "0 \"[Country.MakeScope.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]'s organization\""
+            "0 \"[ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]'s organization\""
     for flat in org_flat_parts(plan):
         if flat.text is not None:
             entries[flat.key] = f'0 "{flat.text}"'

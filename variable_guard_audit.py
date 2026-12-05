@@ -183,10 +183,17 @@ class AuditResult(_AuditResult):
     files_audited: int = 0
 
 
-def load_scope_links(mod_path: str) -> set[str]:
+def load_scope_links(mod_path: str, objects_only: bool = False) -> set[str]:
     """Names of the engine's scope links that move to another object (every
     link but the ones that yield a value); empty if the catalog is absent, and
-    the audit then knows iterators and named scopes only."""
+    the audit then knows iterators and named scopes only.
+
+    `objects_only` also leaves out the four whose output is a value or a
+    boolean beside another type (`modifier`: value,boolean;
+    `named_script_value`: value,color; `yes`, `no`). As a block key,
+    `modifier = { add = … }` is a weight (a `random_list` branch's), not a
+    scope: tooltip_walk_variable_audit reads it so (#2394). This audit and
+    change_variable_init_audit keep the old reading for now."""
     path = os.path.join(mod_path, EVENT_TARGETS)
     links: set[str] = set()
     try:
@@ -198,6 +205,9 @@ def load_scope_links(mod_path: str) -> set[str]:
                 if len(parts) < 3:
                     continue
                 name, output = parts[1].strip(), parts[2].strip()
+                kinds = {k.strip() for k in output.split(",")}
+                if objects_only and kinds & {"value", "boolean"}:
+                    continue
                 if name and output != "value":
                     links.add(name)
     except OSError:
