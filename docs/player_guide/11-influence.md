@@ -333,7 +333,7 @@ even with nothing running). The section's Funding Levels table shows what each
 level costs you a week at your current operations, with your level's row shaded
 gold. A raise is paid for at least 30 days: cut funding again sooner and the
 weekly cost stays at the higher level until 30 days after the raise, while
-stealth and capacity follow the new level at once. A line under the stepper
+stealth and capacity follow the new level. A line under the stepper
 says so while it lasts.
 
 Funding from level 2 up gives Funding Stealth, points off every operation's
