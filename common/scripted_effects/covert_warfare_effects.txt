@@ -19,6 +19,7 @@
 #                              (JE display; covert_op_refresh_detection)
 #           iw_tgt_eff         the target's covert efficiency, a whole percent,
 #                              which iw_det_eff is measured against (JE display)
+#           iw_our_eff         ours, staged at the same refresh (JE display)
 #           iw_exposure_tier   1-4, the exposure tier its row names (JE display)
 #           iw_priority        1-3; multiplies effect, upkeep share and detection
 #                              (covert_warfare_script_values.txt, slice 3 section)
@@ -334,6 +335,9 @@ covert_op_refresh_detection = {
 			set_variable = { name = iw_det_tgt_fund_staging value = covert_target_funding_counter }
 			set_variable = { name = iw_det_eff_staging value = covert_detection_efficiency_factor }
 			set_variable = { name = iw_tgt_eff_pct_staging value = covert_target_efficiency_pct }
+			# Our own efficiency, staged with the rest so the row's "our X%
+			# against their Y%" and its factor come from the same pulse.
+			set_variable = { name = iw_our_eff_pct_staging value = covert_our_efficiency_pct }
 		}
 	}
 	set_variable = { name = iw_tgt_ic value = scope:iw_operator.var:target_max_ic }
@@ -352,6 +356,7 @@ covert_op_refresh_detection = {
 		set_variable = { name = iw_det_tgt_fund value = scope:iw_operator.var:iw_det_tgt_fund_staging }
 		set_variable = { name = iw_det_eff value = scope:iw_operator.var:iw_det_eff_staging }
 		set_variable = { name = iw_tgt_eff value = scope:iw_operator.var:iw_tgt_eff_pct_staging }
+		set_variable = { name = iw_our_eff value = scope:iw_operator.var:iw_our_eff_pct_staging }
 	}
 	scope:iw_operator = {
 		remove_variable = iw_detect_staging
@@ -368,6 +373,7 @@ covert_op_refresh_detection = {
 		remove_variable = iw_det_tgt_fund_staging
 		remove_variable = iw_det_eff_staging
 		remove_variable = iw_tgt_eff_pct_staging
+		remove_variable = iw_our_eff_pct_staging
 	}
 }
 

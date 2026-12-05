@@ -13,8 +13,8 @@ Now (covert_warfare_script_values.txt):
 
 The script values themselves are run here through a small evaluator (value, add, subtract, multiply, divide,
 min, max, round, if / else_if / else with has_variable and comparisons, owner = { } as a no-op hop from country
-scope), so these are the shipping figures, not a Python copy. `twin` is the formula from the PR's tables
-(/home/jakef/src/.vic3te-wave/scratch/notes1204/covert-detect/tables.py) and the two are held to each other.
+scope), so these are the shipping figures, not a Python copy. `twin` is the formula from the tables in the body of
+pull request #2405 (the pull request that closed #2397), and the two are held to each other.
 
 What is pinned: the counter's table, equal funding cancelling, the lead's factor and its two bounds, the chance's
 floor and ceiling, the owner's case (Russia at funding 3 with a full network against Byzantium at 5, 2029: 0.1% a
@@ -373,13 +373,52 @@ class StagingTests(unittest.TestCase):
         self.assertIn("name = iw_det_eff_staging value = covert_detection_efficiency_factor", self.block)
         self.assertIn("name = iw_tgt_eff_pct_staging value = covert_target_efficiency_pct", self.block)
 
+    def guard(self):
+        """The body of the `if` that copies the staged terms onto the container, and nothing after it."""
+        limit = "limit = { scope:iw_operator = { has_variable = iw_detect_staging } }"
+        start = self.block.rindex("if = {", 0, self.block.index(limit))
+        depth, i = 0, start
+        while True:
+            depth += {"{": 1, "}": -1}.get(self.block[i], 0)
+            i += 1
+            if depth == 0 and self.block[i - 1] == "}":
+                return self.block[start:i]
+
     def test_copies_and_removals(self):
-        guarded = self.block[self.block.index("limit = { scope:iw_operator = { has_variable = iw_detect_staging } }"):]
-        for var in ("iw_det_tgt_fund", "iw_tgt_eff"):
-            self.assertRegex(guarded, rf"name = {var} value = scope:iw_operator\.var:{var}(_pct)?_staging", var)
+        guarded = self.guard()
+        for var, staged in (("iw_det_tgt_fund", "iw_det_tgt_fund_staging"), ("iw_tgt_eff", "iw_tgt_eff_pct_staging"),
+                            ("iw_our_eff", "iw_our_eff_pct_staging"), ("iw_det_eff", "iw_det_eff_staging"),
+                            ("iw_det_fund", "iw_det_fund_staging"), ("iw_detect", "iw_detect_staging")):
+            line = f"set_variable = {{ name = {var} value = scope:iw_operator.var:{staged} }}"
+            # Inside the guard, and only there: a copy outside it reads an unset variable in the funding buttons'
+            # tooltip walk.
+            self.assertIn(line, guarded, var)
+            self.assertEqual(self.block.count(line), 1, var)
         for staged in ("iw_tgt_funding_staging", "iw_tgt_eff_staging", "iw_det_tgt_fund_staging",
-                       "iw_tgt_eff_pct_staging"):
+                       "iw_tgt_eff_pct_staging", "iw_our_eff_pct_staging"):
             self.assertIn(f"remove_variable = {staged}", self.block, staged)
+        self.assertIn("name = iw_our_eff_pct_staging value = covert_our_efficiency_pct", self.block)
+
+    def test_the_targets_efficiency_is_staged_whatever_its_funding(self):
+        """The efficiency read sits beside the funding `if`, not in it: a target with no covert service (no funding
+        variable) still has its efficiency counted, so the factor is the lead form, not our level alone."""
+        funding_if = self.block.index("limit = { scope:iw_det_tgt = { has_variable = iw_funding_level } }")
+        start = self.block.rindex("if = {", 0, funding_if)
+        depth, i = 0, start
+        while True:
+            depth += {"{": 1, "}": -1}.get(self.block[i], 0)
+            i += 1
+            if depth == 0 and self.block[i - 1] == "}":
+                break
+        inside = self.block[start:i]
+        staged = "name = iw_tgt_eff_staging value = PREV.modifier:country_covert_operation_efficiency_mult"
+        self.assertNotIn("iw_tgt_eff_staging", inside)
+        self.assertEqual(self.block.count(staged), 1)
+        # And what that buys: a target with efficiency but no service gives the lead form.
+        ev = Evaluator()
+        c = operator(funding=3, eff=0.8, target_eff=0.8, target_funding=0, target_ic=100)
+        self.assertAlmostEqual(ev.value("covert_detection_efficiency_factor", c), 1.0)
+        self.assertAlmostEqual(ev.value("covert_operation_detection_chance", c), 10 - 8)
 
     def test_breakdown_rows_recompose_the_chance(self):
         """The row's table: base - stealth + their funding - our network + ci + their network + priority, times the
@@ -408,10 +447,36 @@ class DisplayTests(unittest.TestCase):
         table = self.loc["je_iw_op_row_det_table"]
         self.assertIn("GetVariableValue('iw_det_tgt_fund')", table)
         self.assertIn("GetVariableValue('iw_tgt_eff')", table)
-        self.assertIn("ScriptValue('covert_detection_efficiency_pct_display')", table)
-        # A container refreshed before #2397 has iw_det_eff but no counter: it shows the pending text until the
-        # next refresh rather than a 0 that is not in its chance.
-        self.assertIn("HasVariable('iw_det_tgt_fund')", self.loc["je_iw_op_row_detection_tt"])
+        # Our efficiency from the same refresh as the factor and theirs, not read live (PR #2405's review).
+        self.assertIn("GetVariableValue('iw_our_eff')", table)
+        self.assertNotIn("covert_detection_efficiency_pct_display", table)
+        # A container refreshed before the newest term has the older ones but not it: it shows the pending text
+        # until the next refresh rather than a 0 that is not in its chance.
+        self.assertIn("HasVariable('iw_our_eff')", self.loc["je_iw_op_row_detection_tt"])
+
+    def test_each_row_line_reads_its_own_term(self):
+        """Each label of the breakdown sits on the line that prints its own variable, and on no other."""
+        lines = self.loc["je_iw_op_row_det_table"].strip('"').split("\\n")
+        expect = {
+            "Base:": "ScriptValue('covert_detection_base_display')",
+            "Their counterintelligence:": "GetVariableValue('iw_det_ci')",
+            "Their network inside our service:": "GetVariableValue('iw_det_their_net')",
+            "Our network there:": "GetVariableValue('iw_det_net')",
+            "[concept_funding_stealth]:": "GetVariableValue('iw_det_fund')",
+            "Their [concept_covert_funding]:": "GetVariableValue('iw_det_tgt_fund')",
+            "Priority:": "GetVariableValue('iw_det_prio')",
+            "[concept_covert_efficiency]:": "GetVariableValue('iw_det_eff')",
+        }
+        terms = set(expect.values())
+        for label, term in expect.items():
+            mine = [line for line in lines if line.startswith(label)]
+            self.assertEqual(len(mine), 1, label)
+            self.assertIn(term, mine[0], label)
+            for other in terms - {term}:
+                self.assertNotIn(other, mine[0], (label, other))
+        ours = [line for line in lines if line.lstrip().startswith("our ")]
+        self.assertEqual(len(ours), 1)
+        self.assertLess(ours[0].index("iw_our_eff"), ours[0].index("iw_tgt_eff"))
 
     def test_counterintelligence_row(self):
         widget = WIDGET.read_text(encoding="utf-8-sig")
@@ -437,6 +502,24 @@ class DisplayTests(unittest.TestCase):
             self.assertEqual(self.ev.value("covert_funding_counter_at_next_down", us), down, level)
         for n in range(2, 6):
             self.assertEqual(self.ev.value(f"covert_funding_counter_at_{n}", Country()), STEALTH[n], n)
+
+    def test_defender_display_values_follow_the_share(self):
+        """Every display of the counter is the share times the table, so a half share halves them all."""
+        half = Evaluator(overrides={"covert_ops_defender_funding_share": 0.5})
+        for level, points in STEALTH.items():
+            us = Country({"iw_funding_level": level})
+            self.assertAlmostEqual(half.value("covert_funding_counter_display", us), points / 2, msg=level)
+            self.assertAlmostEqual(half.value("covert_funding_counter_at_next_up", us), STEALTH[min(5, level + 1)] / 2,
+                                   msg=level)
+            self.assertAlmostEqual(half.value("covert_funding_counter_at_next_down", us),
+                                   STEALTH[max(0, level - 1)] / 2, msg=level)
+            self.assertAlmostEqual(half.value("covert_target_funding_counter", operator(target_funding=level)),
+                                   points / 2, msg=level)
+        for n in range(2, 6):
+            self.assertAlmostEqual(half.value(f"covert_funding_counter_at_{n}", Country()), STEALTH[n] / 2, msg=n)
+
+    def test_our_efficiency_shown_as_a_percent(self):
+        self.assertAlmostEqual(self.ev.value("covert_our_efficiency_pct", operator(eff=0.8)), 80)
 
     def test_target_efficiency_shown_as_a_percent(self):
         self.assertAlmostEqual(self.ev.value("covert_target_efficiency_pct", operator(target_eff=0.65)), 65)

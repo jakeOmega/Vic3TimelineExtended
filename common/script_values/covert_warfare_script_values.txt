@@ -102,6 +102,12 @@ covert_ops_funding_defense_ic_per_level = 5
 # capacity iw_funding_defense adds (+20 at level 5, about 1.5 points against a
 # rival of ~200 capacity). 0.5 would leave funding worth twice as much to the
 # operator as to the target. Tables: covert_warfare.md § Detection.
+# The counter prints as a whole number (|0), right at 1 or 0. A share that
+# leaves halves (0.5: 1.5 / 4 / 6.5 / 9.5) needs |1 on the counter's figures
+# in seven keys: je_iw_op_row_det_table (iw_det_tgt_fund), je_iw_ci_counter,
+# je_iw_ci_counter_tt, iw_increase_funding_effect_tt,
+# iw_decrease_funding_effect_tt, concept_funding_stealth_desc and
+# concept_operation_detection_desc (covert_funding_counter_at_5).
 covert_ops_defender_funding_share = 1
 
 # Target counterintelligence: detection penalty from target IC advantage
@@ -885,6 +891,15 @@ covert_target_efficiency_pct = {
 		add = var:iw_tgt_eff_staging
 		multiply = 100
 	}
+}
+
+# Our covert efficiency as a whole percent, for the same breakdown (iw_our_eff
+# on the container), staged at the refresh beside the target's so the row's two
+# percents and its factor agree until the next one.
+# Scope: operator country
+covert_our_efficiency_pct = {
+	value = modifier:country_covert_operation_efficiency_mult
+	multiply = 100
 }
 
 # Target counterintelligence: penalty based on target's total defense vs yours.
