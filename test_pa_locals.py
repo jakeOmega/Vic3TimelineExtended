@@ -24,9 +24,9 @@ Pinned:
   its holder holds the state in a civil war; the rule off takes every modifier and keeps the locals, and the pulse puts
   them back; where the uprising won, the winner takes the loser's locals in its states onto its own index; a deleted
   state leaves the index;
-- the fall's cells (FallCellsTest, the owner's answer of 2026-12-05): each local that ends in a fall rolls once at 50
-  while the cells are open; one that goes over adds a quarter of its strength to the cells, never past their ceiling,
-  and writes 474, the others 473; nothing but a fall rolls;
+- the fall's cells (FallCellsTest, the owner's answers of 2026-12-05): each local that ends in a fall rolls once at 50
+  while the cells are open; one that goes over adds a quarter of its strength to the cells, past their ceiling up to
+  100, and writes 474, the others 473; the module then wears the cells down to the ceiling; nothing but a fall rolls;
 - the verbs (VerbTest): where its own local stands at the state a verb lands in (the target firm's seat), the verb's
   reach is the larger of the local's and the open body's, plus 0.25, and as before where none stands or the
   organization is hidden; a firm's strikebreaking presses its local at the firm's seat in place of its open body, up to
@@ -677,17 +677,18 @@ class FallCellsTest(unittest.TestCase):
     spawning the cells or whatever they are called here"; te_pa_lc_fall_one). The locals still end at the fall. Each, as
     it ends, rolls once at te_pa_lc_fall_cell_chance (50) while the organization's secret cells are open. A local that
     goes over adds te_pa_lc_fall_cell_share (a quarter) of its strength to the cells and writes 474; one that does not
-    writes 473. The cells never pass their ceiling, read at the stage just reached, and are never lowered where the
-    fall's half of the open body put them above it. A fall to Underground, a fall to Armed and a ban each roll; a ban
-    while the uprising holds the organization at Moderate, its cells closed, rolls nothing. Nothing but a fall rolls."""
+    writes 473. The gain passes the cells' ceiling where it comes to it, up to 100, the strength module's top (the
+    owner, 2026-12-05: "they are already organized when they go underground, but the police then break them up if they
+    can"), and the module then wears the cells down toward the ceiling at 5 a year. A fall to Underground, a fall to
+    Armed and a ban each roll; a ban while the uprising holds the organization at Moderate, its cells closed, rolls
+    nothing. Nothing but a fall rolls."""
 
-    def world(self, org=40.0, cell_raw=60.0):
-        """The Union, Moderate, its open body at org, its locals in A (40), B (60) and C (20); the cells' ceiling's raw
-        sum of its terms pinned at cell_raw (0 at Moderate, where the cells are closed)."""
+    def world(self, org=40.0, cell_raw=60.0, strengths=(40, 60, 20)):
+        """The Union, Moderate, its open body at org, its locals in A, B and C at strengths (40, 60 and 20); the cells'
+        ceiling's raw sum of its terms pinned at cell_raw (0 at Moderate, where the cells are closed)."""
         w = World()
         w.mv.vars["te_pa_org"] = org
-        locs = (w.local("A", 40, mult=0.4, upk=15), w.local("B", 60, mult=0.6, upk=15),
-                w.local("C", 20, mult=0.2, upk=15))
+        locs = tuple(w.local(n, s, mult=s / 100, upk=15) for n, s in zip("ABC", strengths))
         w.mv.vars.update({"te_pa_lc_n": 3.0, "te_pa_lc_open_n": 0.0, "te_pa_lc_upk_sum": 45.0})
         run = runner(w, {"te_pa_ct_cell_raw": cell_raw})
         return w, locs, run
@@ -731,19 +732,33 @@ class FallCellsTest(unittest.TestCase):
                 self.assertEqual(w.mv.vars["te_pa_cell"], 20.0 + 10.0 + 15.0 + 5.0)
                 self.assertEqual(lines.count("474"), 3)
 
-    def test_never_past_the_cells_ceiling(self):
+    def test_it_passes_the_ceiling_and_stops_at_100(self):
         w, _locs, run = self.world(cell_raw=30.0)
         self.rolls(run, True, True, True)
         run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
-        self.assertEqual(w.mv.vars["te_pa_cell"], 30.0)
+        self.assertEqual(run.value("te_pa_cell_ceiling_value", w.mv), 30.0)
+        self.assertEqual(w.mv.vars["te_pa_cell"], 50.0)                        # 20 + 10 + 15 + 5, past the 30
+        w, _locs, run = self.world(org=100.0, strengths=(100, 100, 100))
+        self.rolls(run, True, True, True)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        self.assertEqual(w.mv.vars["te_pa_cell"], 100.0)                       # 50 + 25 x 3 = 125, held at 100
 
-    def test_cells_above_the_ceiling_are_not_lowered(self):
+    def test_cells_the_falls_half_put_above_the_ceiling_still_gain(self):
         w, _locs, run = self.world(org=80.0, cell_raw=30.0)
         self.rolls(run, True, True, True)
         lines = ledger(run)
         run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
-        self.assertEqual(w.mv.vars["te_pa_cell"], 40.0)                        # half of 80, the fall's own move
+        self.assertEqual(w.mv.vars["te_pa_cell"], 70.0)                        # half of 80, then 10 + 15 + 5
         self.assertEqual(lines.count("474"), 3)
+
+    def test_above_the_ceiling_the_module_wears_the_cells_down(self):
+        # the police break them up if they can: 5 a year above the ceiling (te_pa_over_ceiling_year), none bought
+        w, _locs, run = self.world(cell_raw=30.0)
+        self.rolls(run, True, True, True)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        for _quarter in range(4):
+            run.run("te_pa_org_h_quarter = { H = cell }", w.mv)
+        self.assertEqual((w.mv.vars["te_pa_cell"], w.mv.vars["te_pa_cell_st"]), (45.0, 2.0))
 
     def test_none_go_over_and_the_cells_are_the_falls_alone(self):
         w, _locs, run = self.world()

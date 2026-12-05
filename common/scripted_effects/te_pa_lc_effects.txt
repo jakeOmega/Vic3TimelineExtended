@@ -400,8 +400,9 @@ te_pa_lc_fall_mv = {
 # organization's secret cells are open (always after a fall to Underground or Armed, where its holdings' move has just
 # opened them; for a ban while its uprising holds the stage, only where its kind keeps cells from Militant), the local
 # goes over to them on a roll of te_pa_lc_fall_cell_chance: the cells gain te_pa_lc_fall_cell_share of its strength,
-# never past their ceiling (te_pa_lc_fall_cell_after, written by te_pa_org_cell_take_local, as the organizations'
-# files write every holding of theirs), and its line says so (474). Otherwise it closes (473). Each roll is the local's
+# past their ceiling where it comes to that, up to 100, and are worn back to the ceiling over the years after
+# (te_pa_lc_fall_cell_after, written by te_pa_org_cell_take_local, as the organizations' files write every holding of
+# theirs), and its line says so (474). Otherwise it closes (473). Each roll is the local's
 # own, so a fall of five locals sends over between none and five. No walk of its own: it runs inside
 # te_pa_lc_fall_mv's, once a local.
 te_pa_lc_fall_one = {

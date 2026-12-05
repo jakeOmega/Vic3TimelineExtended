@@ -4688,7 +4688,9 @@ Build: `pn-lc-cells` (`te_pa_lc_fall_one` in `te_pa_lc_effects.txt`, `te_pa_lc_f
 `te_pa_lc_fall_cell_share` in `te_pa_lc_values.txt`; `private_actors.md` § Organizations, "Locals", "The fall's
 cells"). The owner: "fine, but perhaps locals should have a chance of spawning the cells or whatever they are called
 here". Each local that ends in a fall rolls once at 50 in 100; one that goes over adds a quarter of its strength to the
-Union's secret cells, up to their ceiling. The cells are hidden, so read their strength in a save before and after
+Union's secret cells, past their ceiling up to 100 (the owner's choice of 2026-12-05: "they are already organized when
+they go underground, but the police then break them up if they can"), and the cells then wear down to the ceiling at
+5 a year. The cells are hidden, so read their strength in a save before and after
 (`scripts/analysis/pa_save_scan.py <save> --movements-csv OUT`, the column `te_pa_cell`) or with them exposed.
 
 764. **The fall's lines.** A Union holding three or more locals goes Underground by its readings: each local writes one
@@ -4696,9 +4698,9 @@ Union's secret cells, up to their ceiling. The cells are hidden, so read their s
      secret cells as it goes underground"), and no local writes 471 ("worn down to nothing") at a fall. Both lines name
      the state.
 765. **What the cells gain.** In the same fall, the cells' strength after it is the larger of 5, the cells before and
-     half the open body, plus a quarter of the strength of each local that wrote 474, never past the cells' ceiling
-     (the Secret cells hover's ceiling at Underground). Cells the open body's half put above the ceiling stay where
-     the half put them and wear down at 5 a year.
+     half the open body, plus a quarter of the strength of each local that wrote 474, at most 100, past the cells'
+     ceiling where it comes to that (the Secret cells hover's ceiling at Underground). A year later, cells that stood
+     above the ceiling are 5 lower (or at the ceiling), and no point was bought for them in that year.
 766. **The roll is a coin.** Over several falls (or a ban and lift repeated on a test save), about half the locals write
      474: neither every local nor none every time. This checks that `random` reads the named chance
      (`te_pa_lc_fall_cell_chance`, 50) as a percentage, as `te_pa_cn_incident_chance` is read.

@@ -281,13 +281,16 @@ te_pa_lc_fall_cell_chance = 50
 te_pa_lc_fall_cell_share = 0.25
 # The local's strength as it falls, staged on the organization while its roll is read (te_pa_lc_fall_str).
 te_pa_lc_v_fall_str = { value = 0 if = { limit = { has_variable = te_pa_lc_fall_str } value = var:te_pa_lc_fall_str } }
-# The cells after one local goes over: its share added, never past the cells' ceiling (te_pa_cell_ceiling_value, at
-# the stage just reached), and never below the cells' strength before (the fall's half of the open body may have put
-# them above the ceiling, where the strength module wears them down as it wears any holding above its ceiling).
+# The cells after one local goes over: its share added, past the cells' ceiling where it comes to that, up to 100, the
+# strength module's top (its own `max = 100`, te_pa_strength_values.txt), and never below the cells' strength before.
+# The owner, 2026-12-05, choosing this over a cap at the ceiling: "they are already organized when they go underground,
+# but the police then break them up if they can". Above the ceiling the strength module wears the cells down by
+# te_pa_over_ceiling_year (5 a year, a quarter of it each quarter) and buys none, as it does any holding above its
+# ceiling; the police law and Home Affairs lower that ceiling (te_pa_ct_cell_police_value, te_pa_ct_cell_home_value).
 te_pa_lc_fall_cell_after = {
 	value = te_pa_lc_v_fall_str
 	multiply = te_pa_lc_fall_cell_share
 	add = te_pa_v_cell
-	max = te_pa_cell_ceiling_value
+	max = 100
 	min = te_pa_v_cell
 }

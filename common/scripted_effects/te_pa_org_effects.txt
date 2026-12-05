@@ -421,8 +421,8 @@ te_pa_org_holdings_move = {
 
 # Political movement scope, inside its locals' fall (te_pa_lc_fall_one, after this move has set the cells; the owner's
 # answer of 2026-12-05): a local gone over to the secret cells adds its share of its strength (staged as
-# te_pa_lc_fall_str), never past the cells' ceiling (te_pa_lc_fall_cell_after, te_pa_lc_values.txt). Written here, as
-# every holding of the organization's is, behind the organization gate (test_pa_org.py's GateTest).
+# te_pa_lc_fall_str), past the cells' ceiling up to 100 (te_pa_lc_fall_cell_after, te_pa_lc_values.txt). Written
+# here, as every holding of the organization's is, behind the organization gate (test_pa_org.py's GateTest).
 te_pa_org_cell_take_local = {
 	if = {
 		limit = { te_pa_gen_org_built = yes }
