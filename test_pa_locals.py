@@ -169,6 +169,13 @@ class LRun(Run):
                 if o.owner is scope and self.cond(lim, o):
                     self.effect([x for x in val if x[0] != "limit"], o)
             return
+        if key == "every_political_movement":
+            # the country's movements (a local's end counts its organization again, te_pa_lc_end)
+            lim = next((v for k, _o, v in val if k == "limit"), [])
+            for m in list(getattr(self.w, "movements", [self.w.mv])):
+                if m.owner is scope and self.cond(lim, m):
+                    self.effect([x for x in val if x[0] != "limit"], m)
+            return
         super().do(key, op, val, scope)
 
 
@@ -290,6 +297,8 @@ class WalkTest(unittest.TestCase):
         self.assertGreater(strong.vars[st("str")], 0)
         self.assertEqual(strong.vars[st("st")], 1.0)          # unpaid, and worn by the unpaid rate
         self.assertEqual(strong.vars[st("by")], w.home)
+        # the count after the quarter is of the locals standing, the upkeep's sum theirs (the review's L5)
+        self.assertEqual((w.mv.vars["te_pa_lc_n"], w.mv.vars["te_pa_lc_upk_sum"]), (1.0, strong.vars[st("upk")]))
 
     def test_closed_at_underground_its_ceiling_is_zero_and_it_wears_down(self):
         w = World()
@@ -441,6 +450,23 @@ class ModifierTest(unittest.TestCase):
         run.run("te_pa_lc_quarter = yes", w.mv)
         self.pulse(run, b)
         self.assertEqual(len(mods(b)), 1)
+
+    def test_a_local_the_pulse_ends_leaves_its_count_right_at_once(self):
+        # the review's L5: the count, read by the span and the request's price over the cap, and the reserve's upkeep
+        w = World()
+        a = w.local("A", 40)
+        b = w.local("B", 30)
+        run = runner(w)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.assertEqual((w.mv.vars["te_pa_lc_n"], w.mv.vars["te_pa_lc_upk_sum"]), (2.0, 30.0))
+        a.owner = w.abroad                                   # conquered
+        self.pulse(run, a)
+        self.assertEqual((w.mv.vars["te_pa_lc_n"], w.mv.vars["te_pa_lc_upk_sum"]), (1.0, b.vars[st("upk")]))
+        # a local the count had already left out (its state held by the uprising) ends with no second take-off
+        rebels = Obj("country", "REB")
+        b.owner = rebels                                     # held by an uprising not against HOM: it ends
+        self.pulse(run, b)
+        self.assertEqual(w.mv.vars["te_pa_lc_n"], 0.0)
 
     def test_the_rule_off_takes_the_modifiers_and_keeps_the_locals(self):
         w = World()

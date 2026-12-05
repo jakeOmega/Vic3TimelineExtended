@@ -58,11 +58,11 @@ te_pa_lc_quarter = {
 te_pa_lc_quarter_mv = {
 	scope:te_pa_home ?= { te_pa_lc_prune = yes }
 	te_pa_lc_count = { MV = $MV$ }
-	# the walk's sum, afresh: each local's upkeep this quarter (te_pa_lc_step_one)
-	set_variable = { name = te_pa_lc_upk_sum value = 0 }
 	if = {
 		limit = { te_pa_v_lc_n > 0 }
 		te_pa_lc_walk = { MV = $MV$ DO = te_pa_lc_step_one }
+		# counted again after the steps: the upkeep's sum is this quarter's, of the locals still standing
+		te_pa_lc_count = { MV = $MV$ }
 	}
 }
 
@@ -137,7 +137,6 @@ te_pa_lc_step_one = {
 		scope:te_pa_lc_st = { te_pa_lc_end = { MV = $MV$ } }
 	}
 	else = {
-		change_variable = { name = te_pa_lc_upk_sum add = te_pa_lc_v_upk }
 		te_pa_lc_save = { MV = $MV$ }
 	}
 	te_pa_lc_unload = yes
@@ -249,6 +248,24 @@ te_pa_lc_end = {
 			if = {
 				limit = { has_variable_list = te_pa_lc_states }
 				remove_list_variable = { name = te_pa_lc_states target = scope:te_pa_lc_gone }
+			}
+		}
+	}
+	# Its organization counted again at once (the review's L5): a local ended outside its organization's quarter (the
+	# state pulse's conquest) left its count, and so the span and the request's price over the cap, as they were for up
+	# to three months. A recount, not a decrement: a local the count had already left out (a state taken or held by the
+	# uprising at the quarter) must not take one off. Its organization is the holder's movement of the key's type (a
+	# local is keyed by its type, gen_private_actors.lc_keys); the walk is of the holder's index, at most te_pa_lc_max
+	# states a key.
+	if = {
+		limit = { exists = scope:te_pa_lc_by }
+		scope:te_pa_lc_by = {
+			every_political_movement = {
+				limit = {
+					is_political_movement_type = $MV$
+					has_variable = te_pa_init
+				}
+				te_pa_lc_count_of = { MV = $MV$ C = te_pa_lc_by }
 			}
 		}
 	}
