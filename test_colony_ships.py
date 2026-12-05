@@ -626,7 +626,7 @@ class AiTest(Texts):
         orders = _flat(_block(self.ship, "sr_fl_ai_cf_orders_at"))
         found = orders.index("limit = { sr_fl_$N$_can_found = yes }")
         home = orders.index("sr_fl_dispatch = { N = $N$ LOC = earth CODE = 1 }")
-        delete = orders.index("sr_fl_clear_at = { N = $N$ }")
+        delete = orders.index("sr_fl_disband_at = { N = $N$ }")  # the player's Disband (#2387)
         self.assertLess(found, home)
         self.assertLess(home, delete)
         self.assertEqual(re.findall(r"sr_fl_dispatch = \{ N = \$N\$ LOC = (\w+)", orders), ["earth"])
@@ -1570,7 +1570,7 @@ class AiEnemyWaitRuleTest(unittest.TestCase):
 
     def _world(self):
         return World(_fleet(1, "mars", strength=900, site="valles_marineris"),
-                     stub="sr_fl_dispatch|sr_fl_clear_at")
+                     stub="sr_fl_dispatch|sr_fl_disband_at")
 
     def test_it_waits_six_months_then_goes_home(self):
         w = self._world()
@@ -1583,7 +1583,7 @@ class AiEnemyWaitRuleTest(unittest.TestCase):
         self._month(w, 106)
         self.assertNotIn("sr_fl_1_colony_site", w.vars)
         self.assertEqual(w.called("sr_fl_dispatch"), [{"N": "1", "LOC": "earth", "CODE": "1"}])
-        self.assertEqual(w.called("sr_fl_clear_at"), [])
+        self.assertEqual(w.called("sr_fl_disband_at"), [])
 
     def test_no_way_home_it_waits_while_a_world_here_is_foundable(self):
         # Stage 2's review (the owner's C-9: delete only when neither is ever
@@ -1593,11 +1593,11 @@ class AiEnemyWaitRuleTest(unittest.TestCase):
         self._month(w, 100, home=False)
         for month in (106, 130):
             self._month(w, month, home=False)
-            self.assertEqual(w.called("sr_fl_clear_at"), [])
+            self.assertEqual(w.called("sr_fl_disband_at"), [])
             self.assertNotIn("sr_fl_1_colony_site", w.vars)
-        # With no world here it may found, and no way home ever: deleted.
+        # With no world here it may found, and no way home ever: disbanded (#2387).
         self._month(w, 131, home=False, site_here=False)
-        self.assertEqual(w.called("sr_fl_clear_at"), [{"N": "1"}])
+        self.assertEqual(w.called("sr_fl_disband_at"), [{"N": "1"}])
 
     def test_it_waits_rather_than_fly_home_into_a_hostile_earth(self):
         # Stage 2's review: an enemy fleet at Earth, or an enemy's Orbital
@@ -1606,7 +1606,7 @@ class AiEnemyWaitRuleTest(unittest.TestCase):
         self._month(w, 100, earth_hostile=True)
         self._month(w, 106, earth_hostile=True)
         self.assertEqual(w.called("sr_fl_dispatch"), [])
-        self.assertEqual(w.called("sr_fl_clear_at"), [])
+        self.assertEqual(w.called("sr_fl_disband_at"), [])
         self._month(w, 107)
         self.assertEqual(w.called("sr_fl_dispatch"), [{"N": "1", "LOC": "earth", "CODE": "1"}])
 

@@ -101,6 +101,53 @@ sr_fl_add_role_part = {
 	change_variable = { name = sr_fl_$N$_$VAR$ add = $AMOUNT$ }
 }
 
+# ---- Disband (#2387) --------------------------------------------------------------------------
+# Slot N, at a location, disbanded and its slot freed: the player's order
+# (sr_fleet_disband_sgui) and the AI's two (a fleet that can never leave,
+# sr_fl_month_at; colony ships with nothing left to found and no way home,
+# sr_fl_ai_cf_orders_at) are one rule (the owner, 2026-12-05):
+#   - at Earth each role's sound hulls, its strength now in whole hulls
+#     (sr_fl_<n>_<role>_sound), go back into the ground reserve, which holds no
+#     damage, so disbanding is never a free repair; the damaged rest is scrapped;
+#   - anywhere else every hull is lost: none comes home;
+#   - its colony ship strength is lost wherever it is;
+#   - its crews and marines stand down at a dock (Earth, or a world of ours with
+#     a Spaceport: sr_fl_<n>_docked) and die away from one, booked as a
+#     battle's dead are (sr_pers_note_lost), as the AI's stranded fleets'
+#     always were. The order's ledger reads the same figures
+#     (sr_fl_<n>_disband_reserve, _scrapped, _dead).
+# The ground reserve costs the same upkeep as a fleet, so only the hulls
+# scrapped cut the bill. The caller rebuilds the location records where it
+# needs them now (the button does; the AI's review leaves it to the month's).
+sr_fl_disband_at = {
+	if = {
+		limit = { sr_fl_$N$_at_earth = yes }
+		sr_fl_disband_role = { N = $N$ ROLE = war }
+		sr_fl_disband_role = { N = $N$ ROLE = rapid }
+		sr_fl_disband_role = { N = $N$ ROLE = siege }
+		sr_fl_disband_role = { N = $N$ ROLE = carrier }
+		sr_fl_disband_role = { N = $N$ ROLE = tender }
+	}
+	if = {
+		limit = { sr_fl_$N$_disband_crew > 0 }
+		set_local_variable = { name = sr_pers_lost value = sr_fl_$N$_disband_crew }
+		sr_pers_note_lost = yes
+	}
+	sr_fl_clear_at = { N = $N$ }
+}
+
+# Slot N's sound hulls of ROLE into the ground reserve.
+sr_fl_disband_role = {
+	if = {
+		limit = { sr_fl_$N$_$ROLE$_sound > 0 }
+		if = {
+			limit = { NOT = { has_variable = sr_reserve_$ROLE$ } }
+			set_variable = { name = sr_reserve_$ROLE$ value = 0 }
+		}
+		change_variable = { name = sr_reserve_$ROLE$ add = sr_fl_$N$_$ROLE$_sound }
+	}
+}
+
 # A battle's cut of ROLE (local_var:sr_fl_cut, at most its strength now): now
 # falls by all of it, full by the destroyed share (design § 4) in whole hulls
 # (the owner, 2026-12-05: "we should not allow fractions of a ship"). Each cut
@@ -463,27 +510,15 @@ sr_fl_month_at = {
 		# from a dock, out of supply, and short of the propellant for the cheapest
 		# leg out at any phase) rather than watch it worn down by
 		# sr_fl_attrition_share a month, as the owner ruled for its colony fleets ("If neither
-		# is possible, just delete the fleet for AI"; review of #2355). Its
-		# crews and marines are lost with it, as a fleet worn below the minimum.
-		# A player's fleet is left to the player.
+		# is possible, just delete the fleet for AI"; review of #2355). Away from
+		# a dock its crews and marines are lost with it (sr_fl_disband_at, the
+		# player's Disband since #2387). A player's fleet is left to the player.
 		else_if = {
 			limit = {
 				is_ai = yes
 				sr_fl_$N$_stranded = yes
 			}
-			set_local_variable = {
-				name = sr_pers_lost
-				value = {
-					value = sr_fl_$N$_strength_full
-					multiply = sr_pers_per_point
-					add = {
-						value = sr_fl_$N$_marines_value
-						multiply = sr_pers_per_battalion
-					}
-				}
-			}
-			sr_pers_note_lost = yes
-			sr_fl_clear_at = { N = $N$ }
+			sr_fl_disband_at = { N = $N$ }
 		}
 		else = {
 			sr_fl_supply_month_at = { N = $N$ }

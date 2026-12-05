@@ -12686,6 +12686,76 @@ types space_race_widget_types
 							}
 						}
 					}
+					### Disband (#2387): two clicks. Disband arms it (the slot's
+					### client flag sr_fl_<n>_disband_armed), then Confirm Disband
+					### runs it or Keep lets it be; while armed, what it would do,
+					### in the open. Vanilla's own Disband icon (a formation's).
+					### Confirm Disband is wider than te_sr_fl_button's 80 for its
+					### words: 3 + 16 + 2 + 108 + 1 = 130.
+					flowcontainer = {
+						direction = horizontal
+						ignoreinvisible = yes
+						spacing = 4
+
+						te_sr_fp_caption = {
+							blockoverride "caption_text" {
+								text = "je_space_race_widget_fw_disband_caption"
+							}
+						}
+						te_sr_fl_button = {
+							blockoverride "fl_btn" {
+								block "fp_disband_button" {}
+							}
+							blockoverride "fl_btn_icon" {
+								texture = "gfx/interface/icons/military_icons/disband_formation.dds"
+							}
+							blockoverride "fl_btn_label" {
+								text = "je_space_race_widget_fl_disband"
+							}
+						}
+						button = {
+							using = default_button_action
+							size = { 130 26 }
+							parentanchor = vcenter
+							block "fp_disband_confirm_button" {}
+
+							icon = {
+								size = { 16 16 }
+								position = { 3 0 }
+								parentanchor = left|vcenter
+								texture = "gfx/interface/icons/military_icons/disband_formation.dds"
+							}
+							textbox = {
+								position = { 21 0 }
+								parentanchor = left|vcenter
+								align = left|nobaseline
+								autoresize = yes
+								max_width = 108
+								elide = right
+								using = te_sr_fontsize_row
+								text = "je_space_race_widget_fl_disband_confirm"
+							}
+						}
+						button = {
+							using = default_button_action
+							size = { 80 26 }
+							parentanchor = vcenter
+							block "fp_disband_keep_button" {}
+
+							textbox = {
+								parentanchor = center
+								align = center|nobaseline
+								autoresize = yes
+								max_width = 76
+								elide = right
+								using = te_sr_fontsize_row
+								text = "je_space_race_widget_fl_disband_keep"
+							}
+						}
+					}
+					te_sr_text = {
+						block "fp_disband_ledger" {}
+					}
 				}
 
 				te_sr_page_heading = {

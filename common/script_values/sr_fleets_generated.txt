@@ -244,6 +244,32 @@ sr_fl_1_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_1_war_sound = { value = sr_fl_1_war_value add = 0.001 floor = yes max = sr_fl_1_war_full_value }
+sr_fl_1_rapid_sound = { value = sr_fl_1_rapid_value add = 0.001 floor = yes max = sr_fl_1_rapid_full_value }
+sr_fl_1_siege_sound = { value = sr_fl_1_siege_value add = 0.001 floor = yes max = sr_fl_1_siege_full_value }
+sr_fl_1_carrier_sound = { value = sr_fl_1_carrier_value add = 0.001 floor = yes max = sr_fl_1_carrier_full_value }
+sr_fl_1_tender_sound = { value = sr_fl_1_tender_value add = 0.001 floor = yes max = sr_fl_1_tender_full_value }
+sr_fl_1_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_1_at_earth = yes }
+		add = sr_fl_1_war_sound
+		add = sr_fl_1_rapid_sound
+		add = sr_fl_1_siege_sound
+		add = sr_fl_1_carrier_sound
+		add = sr_fl_1_tender_sound
+	}
+}
+sr_fl_1_disband_scrapped = { value = sr_fl_1_strength_full subtract = sr_fl_1_disband_reserve min = 0 }
+sr_fl_1_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_1_docked = yes } }
+		add = { value = sr_fl_1_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_1_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_1_disband_dead = { value = sr_fl_1_disband_crew multiply = sr_pers_share_value }
 sr_fl_1_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_1_pace >= 0.5 sr_fl_1_dv_value >= { value = sr_fl_1_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }
@@ -10204,6 +10230,32 @@ sr_fl_2_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_2_war_sound = { value = sr_fl_2_war_value add = 0.001 floor = yes max = sr_fl_2_war_full_value }
+sr_fl_2_rapid_sound = { value = sr_fl_2_rapid_value add = 0.001 floor = yes max = sr_fl_2_rapid_full_value }
+sr_fl_2_siege_sound = { value = sr_fl_2_siege_value add = 0.001 floor = yes max = sr_fl_2_siege_full_value }
+sr_fl_2_carrier_sound = { value = sr_fl_2_carrier_value add = 0.001 floor = yes max = sr_fl_2_carrier_full_value }
+sr_fl_2_tender_sound = { value = sr_fl_2_tender_value add = 0.001 floor = yes max = sr_fl_2_tender_full_value }
+sr_fl_2_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_2_at_earth = yes }
+		add = sr_fl_2_war_sound
+		add = sr_fl_2_rapid_sound
+		add = sr_fl_2_siege_sound
+		add = sr_fl_2_carrier_sound
+		add = sr_fl_2_tender_sound
+	}
+}
+sr_fl_2_disband_scrapped = { value = sr_fl_2_strength_full subtract = sr_fl_2_disband_reserve min = 0 }
+sr_fl_2_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_2_docked = yes } }
+		add = { value = sr_fl_2_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_2_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_2_disband_dead = { value = sr_fl_2_disband_crew multiply = sr_pers_share_value }
 sr_fl_2_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_2_pace >= 0.5 sr_fl_2_dv_value >= { value = sr_fl_2_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }
@@ -20164,6 +20216,32 @@ sr_fl_3_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_3_war_sound = { value = sr_fl_3_war_value add = 0.001 floor = yes max = sr_fl_3_war_full_value }
+sr_fl_3_rapid_sound = { value = sr_fl_3_rapid_value add = 0.001 floor = yes max = sr_fl_3_rapid_full_value }
+sr_fl_3_siege_sound = { value = sr_fl_3_siege_value add = 0.001 floor = yes max = sr_fl_3_siege_full_value }
+sr_fl_3_carrier_sound = { value = sr_fl_3_carrier_value add = 0.001 floor = yes max = sr_fl_3_carrier_full_value }
+sr_fl_3_tender_sound = { value = sr_fl_3_tender_value add = 0.001 floor = yes max = sr_fl_3_tender_full_value }
+sr_fl_3_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_3_at_earth = yes }
+		add = sr_fl_3_war_sound
+		add = sr_fl_3_rapid_sound
+		add = sr_fl_3_siege_sound
+		add = sr_fl_3_carrier_sound
+		add = sr_fl_3_tender_sound
+	}
+}
+sr_fl_3_disband_scrapped = { value = sr_fl_3_strength_full subtract = sr_fl_3_disband_reserve min = 0 }
+sr_fl_3_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_3_docked = yes } }
+		add = { value = sr_fl_3_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_3_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_3_disband_dead = { value = sr_fl_3_disband_crew multiply = sr_pers_share_value }
 sr_fl_3_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_3_pace >= 0.5 sr_fl_3_dv_value >= { value = sr_fl_3_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }
@@ -30124,6 +30202,32 @@ sr_fl_4_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_4_war_sound = { value = sr_fl_4_war_value add = 0.001 floor = yes max = sr_fl_4_war_full_value }
+sr_fl_4_rapid_sound = { value = sr_fl_4_rapid_value add = 0.001 floor = yes max = sr_fl_4_rapid_full_value }
+sr_fl_4_siege_sound = { value = sr_fl_4_siege_value add = 0.001 floor = yes max = sr_fl_4_siege_full_value }
+sr_fl_4_carrier_sound = { value = sr_fl_4_carrier_value add = 0.001 floor = yes max = sr_fl_4_carrier_full_value }
+sr_fl_4_tender_sound = { value = sr_fl_4_tender_value add = 0.001 floor = yes max = sr_fl_4_tender_full_value }
+sr_fl_4_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_4_at_earth = yes }
+		add = sr_fl_4_war_sound
+		add = sr_fl_4_rapid_sound
+		add = sr_fl_4_siege_sound
+		add = sr_fl_4_carrier_sound
+		add = sr_fl_4_tender_sound
+	}
+}
+sr_fl_4_disband_scrapped = { value = sr_fl_4_strength_full subtract = sr_fl_4_disband_reserve min = 0 }
+sr_fl_4_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_4_docked = yes } }
+		add = { value = sr_fl_4_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_4_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_4_disband_dead = { value = sr_fl_4_disband_crew multiply = sr_pers_share_value }
 sr_fl_4_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_4_pace >= 0.5 sr_fl_4_dv_value >= { value = sr_fl_4_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }
@@ -40084,6 +40188,32 @@ sr_fl_5_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_5_war_sound = { value = sr_fl_5_war_value add = 0.001 floor = yes max = sr_fl_5_war_full_value }
+sr_fl_5_rapid_sound = { value = sr_fl_5_rapid_value add = 0.001 floor = yes max = sr_fl_5_rapid_full_value }
+sr_fl_5_siege_sound = { value = sr_fl_5_siege_value add = 0.001 floor = yes max = sr_fl_5_siege_full_value }
+sr_fl_5_carrier_sound = { value = sr_fl_5_carrier_value add = 0.001 floor = yes max = sr_fl_5_carrier_full_value }
+sr_fl_5_tender_sound = { value = sr_fl_5_tender_value add = 0.001 floor = yes max = sr_fl_5_tender_full_value }
+sr_fl_5_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_5_at_earth = yes }
+		add = sr_fl_5_war_sound
+		add = sr_fl_5_rapid_sound
+		add = sr_fl_5_siege_sound
+		add = sr_fl_5_carrier_sound
+		add = sr_fl_5_tender_sound
+	}
+}
+sr_fl_5_disband_scrapped = { value = sr_fl_5_strength_full subtract = sr_fl_5_disband_reserve min = 0 }
+sr_fl_5_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_5_docked = yes } }
+		add = { value = sr_fl_5_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_5_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_5_disband_dead = { value = sr_fl_5_disband_crew multiply = sr_pers_share_value }
 sr_fl_5_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_5_pace >= 0.5 sr_fl_5_dv_value >= { value = sr_fl_5_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }
@@ -50044,6 +50174,32 @@ sr_fl_6_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_6_war_sound = { value = sr_fl_6_war_value add = 0.001 floor = yes max = sr_fl_6_war_full_value }
+sr_fl_6_rapid_sound = { value = sr_fl_6_rapid_value add = 0.001 floor = yes max = sr_fl_6_rapid_full_value }
+sr_fl_6_siege_sound = { value = sr_fl_6_siege_value add = 0.001 floor = yes max = sr_fl_6_siege_full_value }
+sr_fl_6_carrier_sound = { value = sr_fl_6_carrier_value add = 0.001 floor = yes max = sr_fl_6_carrier_full_value }
+sr_fl_6_tender_sound = { value = sr_fl_6_tender_value add = 0.001 floor = yes max = sr_fl_6_tender_full_value }
+sr_fl_6_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_6_at_earth = yes }
+		add = sr_fl_6_war_sound
+		add = sr_fl_6_rapid_sound
+		add = sr_fl_6_siege_sound
+		add = sr_fl_6_carrier_sound
+		add = sr_fl_6_tender_sound
+	}
+}
+sr_fl_6_disband_scrapped = { value = sr_fl_6_strength_full subtract = sr_fl_6_disband_reserve min = 0 }
+sr_fl_6_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_6_docked = yes } }
+		add = { value = sr_fl_6_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_6_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_6_disband_dead = { value = sr_fl_6_disband_crew multiply = sr_pers_share_value }
 sr_fl_6_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_6_pace >= 0.5 sr_fl_6_dv_value >= { value = sr_fl_6_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }
@@ -60004,6 +60160,32 @@ sr_fl_7_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_7_war_sound = { value = sr_fl_7_war_value add = 0.001 floor = yes max = sr_fl_7_war_full_value }
+sr_fl_7_rapid_sound = { value = sr_fl_7_rapid_value add = 0.001 floor = yes max = sr_fl_7_rapid_full_value }
+sr_fl_7_siege_sound = { value = sr_fl_7_siege_value add = 0.001 floor = yes max = sr_fl_7_siege_full_value }
+sr_fl_7_carrier_sound = { value = sr_fl_7_carrier_value add = 0.001 floor = yes max = sr_fl_7_carrier_full_value }
+sr_fl_7_tender_sound = { value = sr_fl_7_tender_value add = 0.001 floor = yes max = sr_fl_7_tender_full_value }
+sr_fl_7_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_7_at_earth = yes }
+		add = sr_fl_7_war_sound
+		add = sr_fl_7_rapid_sound
+		add = sr_fl_7_siege_sound
+		add = sr_fl_7_carrier_sound
+		add = sr_fl_7_tender_sound
+	}
+}
+sr_fl_7_disband_scrapped = { value = sr_fl_7_strength_full subtract = sr_fl_7_disband_reserve min = 0 }
+sr_fl_7_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_7_docked = yes } }
+		add = { value = sr_fl_7_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_7_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_7_disband_dead = { value = sr_fl_7_disband_crew multiply = sr_pers_share_value }
 sr_fl_7_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_7_pace >= 0.5 sr_fl_7_dv_value >= { value = sr_fl_7_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }
@@ -69964,6 +70146,32 @@ sr_fl_8_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_8_war_sound = { value = sr_fl_8_war_value add = 0.001 floor = yes max = sr_fl_8_war_full_value }
+sr_fl_8_rapid_sound = { value = sr_fl_8_rapid_value add = 0.001 floor = yes max = sr_fl_8_rapid_full_value }
+sr_fl_8_siege_sound = { value = sr_fl_8_siege_value add = 0.001 floor = yes max = sr_fl_8_siege_full_value }
+sr_fl_8_carrier_sound = { value = sr_fl_8_carrier_value add = 0.001 floor = yes max = sr_fl_8_carrier_full_value }
+sr_fl_8_tender_sound = { value = sr_fl_8_tender_value add = 0.001 floor = yes max = sr_fl_8_tender_full_value }
+sr_fl_8_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_8_at_earth = yes }
+		add = sr_fl_8_war_sound
+		add = sr_fl_8_rapid_sound
+		add = sr_fl_8_siege_sound
+		add = sr_fl_8_carrier_sound
+		add = sr_fl_8_tender_sound
+	}
+}
+sr_fl_8_disband_scrapped = { value = sr_fl_8_strength_full subtract = sr_fl_8_disband_reserve min = 0 }
+sr_fl_8_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_8_docked = yes } }
+		add = { value = sr_fl_8_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_8_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_8_disband_dead = { value = sr_fl_8_disband_crew multiply = sr_pers_share_value }
 sr_fl_8_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_8_pace >= 0.5 sr_fl_8_dv_value >= { value = sr_fl_8_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }
@@ -79924,6 +80132,32 @@ sr_fl_9_repair_share = {
 	else_if = { limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 16 } value = { value = sr_loc_port_level_haumea multiply = sr_fl_repair_port_level max = 1 } }
 	else_if = { limit = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 17 } value = { value = sr_loc_port_level_sedna multiply = sr_fl_repair_port_level max = 1 } }
 }
+sr_fl_9_war_sound = { value = sr_fl_9_war_value add = 0.001 floor = yes max = sr_fl_9_war_full_value }
+sr_fl_9_rapid_sound = { value = sr_fl_9_rapid_value add = 0.001 floor = yes max = sr_fl_9_rapid_full_value }
+sr_fl_9_siege_sound = { value = sr_fl_9_siege_value add = 0.001 floor = yes max = sr_fl_9_siege_full_value }
+sr_fl_9_carrier_sound = { value = sr_fl_9_carrier_value add = 0.001 floor = yes max = sr_fl_9_carrier_full_value }
+sr_fl_9_tender_sound = { value = sr_fl_9_tender_value add = 0.001 floor = yes max = sr_fl_9_tender_full_value }
+sr_fl_9_disband_reserve = {
+	value = 0
+	if = {
+		limit = { sr_fl_9_at_earth = yes }
+		add = sr_fl_9_war_sound
+		add = sr_fl_9_rapid_sound
+		add = sr_fl_9_siege_sound
+		add = sr_fl_9_carrier_sound
+		add = sr_fl_9_tender_sound
+	}
+}
+sr_fl_9_disband_scrapped = { value = sr_fl_9_strength_full subtract = sr_fl_9_disband_reserve min = 0 }
+sr_fl_9_disband_crew = {
+	value = 0
+	if = {
+		limit = { NOT = { sr_fl_9_docked = yes } }
+		add = { value = sr_fl_9_strength_full multiply = sr_pers_per_point }
+		add = { value = sr_fl_9_marines_value multiply = sr_pers_per_battalion }
+	}
+}
+sr_fl_9_disband_dead = { value = sr_fl_9_disband_crew multiply = sr_pers_share_value }
 sr_fl_9_return_dv_mercury = {
 	value = sr_leg_dv_chemical_mercury_earth
 	if = { limit = { sr_fl_9_pace >= 0.5 sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_mercury add = sr_leg_dv_rapid_chemical_mercury_earth } } value = sr_leg_dv_rapid_chemical_mercury_earth }

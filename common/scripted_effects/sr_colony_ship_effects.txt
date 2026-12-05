@@ -595,7 +595,8 @@ sr_cf_caught_check = {
 # colony ship strength), so a fleet that can found nothing there never will.
 # At Earth it is a store, and the next launch draws on it (sr_cf_spend; § 14);
 # with no unclaimed world anywhere it is deleted too, since nothing could ever
-# use its strength. It is never sent on to another world.
+# use its strength. It is never sent on to another world. Deleting is the
+# player's Disband (sr_fl_disband_at, #2387): its colony ship strength is lost.
 #
 # Waiting under an enemy fleet (Stage 2): a fleet of colony ships alone can't
 # found while a fleet of a power at war with it is there (sr_fl_<n>_can_found),
@@ -679,7 +680,7 @@ sr_fl_ai_cf_orders_at = {
 					}
 				}
 			}
-			sr_fl_clear_at = { N = $N$ }
+			sr_fl_disband_at = { N = $N$ }
 		}
 	}
 	# An escort carrying colony ships, a player's that the AI inherited (the AI
