@@ -182,3 +182,21 @@ Tradecraft: the monthly pass skips the 0.25 drift (`covert_tradecraft_held_by_fu
    the skills are going stale.
 3. **The table.** In Funding Levels, the rows for levels 4 and 5 show the hold in their tooltip; rows 2 and 3 show none.
 4. **How It Works.** The Tradecraft and Funding pages give the hold level as 4.
+
+## Detection: the target's funding counts, efficiency as a lead (#2397, 2026-12-04)
+
+An operation's Detection Risk now adds the target's own funding (the operator's stealth table read at the target's
+level, `covert_target_funding_counter`: +3 / +8 / +13 / +19 at levels 2-5), and covert efficiency counts as our lead
+over the target's (`covert_detection_efficiency_factor` = 1 - (ours - theirs), 0.2 to 1.5). Offline:
+`test_covert_detection_counter.py` runs the script values and holds the row's lines to the chance. The figures are
+refreshed at the monthly pulse and on every funding or priority click.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The operator's row.** With an operation against a country that runs its own covert service, hover the row's Detection Risk. | Two new lines: "Their Covert Funding: +N" (0 at the target's level 0 or 1, then 3 / 8 / 13 / 19), and under "Efficiency Factor: ×F" the line "our X% against their Y%", with F = 1 - (X - Y) / 100 held to 0.2-1.5. The lines add up to the headline: (base - stealth + their funding - our network + their counterintelligence + their network + priority) × F, within 0.1 % and 50 %. | Their funding reads 0 for a funded target: `scope:iw_det_tgt.var:iw_funding_level` didn't copy (the limit is on the target). F stays at our level alone: `PREV.modifier:` in the operator's scope read the operator, not the target. |
+| **Equal funding cancels.** Operator and target both at funding 3, with about the same efficiency. | The chance reads about 10 % plus the counterintelligence and network lines. | |
+| **The owner's case.** The 2029 Byzantium save (`/mnt/d/vic3te-data/crash-2026-12-04-1533/autosave.v3`), as Russia, or Russia's row read from the save after a month. | Russia's Incite Colonial Autonomy against Byzantium reads about 17 % a month (it read 0.1 %); its industrial espionage about 19 %. | |
+| **The defender's view.** Our Counterintelligence section; step funding 0 to 5. | "Risk added to foreign operations" reads +0, +0, +3, +8, +13, +19 points; its hover lists levels 2-5. The funding stepper's hover has the line "Risk added to foreign operations against us: +now → +next points". | |
+| **The shared row.** The Operations section's detection factors. | The efficiency row is labeled Covert Operation Efficiency and shows our efficiency as a plain percent (no minus sign); its hover gives the modifier's breakdown and says each operation measures it against its target's. | |
+| **A save from before the change.** Load one with operations running and hover a row before the first monthly pulse. | The pending line ("The full breakdown follows at our service's next monthly review"), then the full table after the pulse. | |
+| **AI churn.** An observer run to the 2020s, or a late save played on a few years. | AI operations against funded rivals are caught more often (in the 2029 save the median running operation went from 5.5 % to about 15 % a month); exposures and their infamy rise accordingly; no AI runs its operations against a level-5 player for long. | If the stream of catches against a player at 5 is a nuisance, an AI launch test against a much better-funded service is the follow-up named in the pull request. |

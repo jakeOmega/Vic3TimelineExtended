@@ -30,7 +30,6 @@ import re
 import unittest
 from pathlib import Path
 
-from test_assimilation_cultures_pass import code, parse, top_level
 from test_covert_op_registry import _loc, _top_level_block
 
 ROOT = Path(__file__).resolve().parent
@@ -43,6 +42,80 @@ STEALTH = {0: 0, 1: 0, 2: 3, 3: 8, 4: 13, 5: 19}
 
 class NotModeled(Exception):
     pass
+
+
+# ---- a small reader for Paradox script: tokens, `key op value` nodes, top-level definitions
+
+_TOKEN = re.compile(r'"(?:[^"\\\n]|\\.)*"|[{}]|\?=|!=|<=|>=|==|[=<>]|[^\s{}=<>!?"]+')
+OPS = ("=", "?=", "!=", "<", "<=", ">", ">=", "==")
+
+
+def code(path):
+    """The file's text with comments stripped (a # outside quotes starts one)."""
+    lines = []
+    for line in Path(path).read_text(encoding="utf-8-sig").splitlines():
+        quoted = False
+        for i, ch in enumerate(line):
+            if ch == '"':
+                quoted = not quoted
+            elif ch == "#" and not quoted:
+                line = line[:i]
+                break
+        lines.append(line)
+    return "\n".join(lines)
+
+
+class Node:
+    __slots__ = ("key", "op", "value", "children")
+
+    def __init__(self, key, op=None, value=None, children=None):
+        self.key, self.op, self.value, self.children = key, op, value, children
+
+    def child(self, key):
+        return next((c for c in self.children or () if c.key == key), None)
+
+    def __repr__(self):
+        if self.children is None:
+            return " ".join(part for part in (self.key, self.op, self.value) if part)
+        return f"{self.key} {self.op} {{ {' '.join(map(repr, self.children))} }}"
+
+
+def parse(text):
+    tokens = _TOKEN.findall(text)
+    pos = 0
+
+    def block():
+        nonlocal pos
+        nodes = []
+        while pos < len(tokens):
+            tok = tokens[pos]
+            pos += 1
+            if tok == "}":
+                return nodes
+            if pos < len(tokens) and tokens[pos] in OPS:
+                op = tokens[pos]
+                pos += 1
+                if tokens[pos] == "{":
+                    pos += 1
+                    nodes.append(Node(tok, op, None, block()))
+                else:
+                    nodes.append(Node(tok, op, tokens[pos]))
+                    pos += 1
+            else:
+                nodes.append(Node(tok))
+        return nodes
+
+    return block()
+
+
+def top_level(path):
+    """name -> ("block", body text) or ("scalar", value) for each top-level definition; a name twice fails, as the
+    engine keeps one and drops the other without a word."""
+    defs = {}
+    for n in parse(code(path)):
+        assert n.key not in defs, f"{Path(path).name}: {n.key} is defined twice"
+        defs[n.key] = ("block", n.children) if n.children is not None else ("scalar", n.value)
+    return defs
 
 
 class Country:
@@ -61,7 +134,6 @@ class Evaluator:
     def __init__(self, path=VALUES, overrides=None):
         self.defs = top_level(path)
         self.overrides = dict(overrides or {})
-        self.parsed = {}
 
     def value(self, name, c):
         if name in c.values:
@@ -71,9 +143,7 @@ class Evaluator:
         form, body = self.defs[name]
         if form == "scalar":
             return float(body)
-        if name not in self.parsed:
-            self.parsed[name] = parse(body)
-        return self.run(self.parsed[name], c, 0.0)
+        return self.run(body, c, 0.0)
 
     def operand(self, n, c):
         if n.children is not None:
@@ -105,7 +175,6 @@ class Evaluator:
         return True
 
     def operand_token(self, tok, c):
-        from test_assimilation_cultures_pass import Node
         return self.operand(Node("value", "=", tok), c)
 
     def run(self, nodes, c, total):
