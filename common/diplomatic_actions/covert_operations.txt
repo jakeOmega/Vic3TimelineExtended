@@ -2898,8 +2898,10 @@ covert_counterintel_support_action = {
 # target's drift hover shows it, unattributed (owner, 2026-12-04); one of
 # fewer than sr_free_colony_minimum people gains nothing, and the operation
 # starts only against a target holding a larger one. A colony at 100 breaks
-# away and becomes a free colony. Moderate tier: meddling in how the target
-# governs its own. Only under the Space Race rule's simple and
+# away and becomes a free colony. Severe tier (owner, 2026-12-05): a campaign
+# to tear the target's colonies away from it, which third parties hear about
+# when it is caught. No Seasoned Tradecraft gate, like ideological
+# subversion and destabilization. Only under the Space Race rule's simple and
 # full colony settings (sr_colonies_contested_enabled), where colonies have
 # autonomy; lapses when the target holds no colony.
 covert_incite_autonomy_action = {
@@ -2983,7 +2985,7 @@ covert_incite_autonomy_action = {
 	}
 
 	pact = {
-		cost = 50 # influence, moderate tier (INFLUENCE, file header)
+		cost = 100 # influence, severe tier (INFLUENCE, file header)
 		is_two_sided_pact = no
 		max_target_involvement = 1000
 		target_involvement_applies_to = source_country

@@ -215,7 +215,7 @@ scope with the operation's phase × priority multiplier (1 to 3.2):
 
 | Operation | Code | Axis | Tier | Each month |
 |---|---|---|---|---|
-| Incite Colonial Autonomy | 15 | ideological | moderate | +0.5 × the multiplier autonomy at every colony the target holds (`sr_cov_incite_autonomy`) |
+| Incite Colonial Autonomy | 15 | ideological | severe (2026-12-05; no Seasoned gate) | +0.5 × the multiplier autonomy at every colony the target holds (`sr_cov_incite_autonomy`) |
 | Sabotage Colony | 16 | military | severe (Seasoned to launch) | the target's most populous colony loses 1% × the multiplier of its people and gains 0.25 × the multiplier autonomy (`sr_cov_sabotage_colony`) |
 
 Both need simple or full colonies and a target holding a colony. Neither
