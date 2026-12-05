@@ -863,11 +863,11 @@ The months a colony fleet takes (solar colonization slices 2-3 design § 2), rou
 
 ## Fleets' legs
 
-The legs between the eighteen fleet locations (solar colonization slice 6 design § 1.2), in `common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: Mercury to Mercury, Venus to Venus, Mars to Mars, Ceres to Ceres, Vesta to Vesta, Psyche to Psyche, Pallas to Pallas, Hygiea to Hygiea, the Jupiter system to Jupiter, the Saturn system to Saturn, the Uranus system to Uranus, the Neptune system to Neptune, Pluto to Pluto, Eris to Eris, Makemake to Makemake, Haumea to Haumea, Sedna to Sedna. Departure from a planet's system starts in its loose capture orbit (eccentricity 0.9), from Earth in the 200 km parking orbit; arrival is that capture orbit, a rendezvous at a small body. Chemical's delta-v is the cheapest transfer of the departure's month; fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. Times are in quarter-months (a quarter is 7.61 days: the fleets' clock ticks on the 1st, 8th, 15th and 22nd), rounded, at least 1; a better drive is never slower.
+The legs between the eighteen fleet locations (solar colonization slice 6 design § 1.2), in `common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: Mercury to Mercury, Venus to Venus, Mars to Mars, Ceres to Ceres, Vesta to Vesta, Psyche to Psyche, Pallas to Pallas, Hygiea to Hygiea, the Jupiter system to Jupiter, the Saturn system to Saturn, the Uranus system to Uranus, the Neptune system to Neptune, Pluto to Pluto, Eris to Eris, Makemake to Makemake, Haumea to Haumea, Sedna to Sedna. Departure from a planet's system starts in its loose capture orbit (eccentricity 0.9), from Earth in the 200 km parking orbit; arrival is that capture orbit, a rendezvous at a small body. Chemical's delta-v is the cheapest transfer of the departure's month (into Mercury, from anywhere but Venus, the cheaper of that and MESSENGER's route by Venus flybys: the chemical leg to Venus in the same months, then 1,382 days and 2.3 km/s, MESSENGER's last Venus flyby to Mercury orbit); fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. Times are in quarter-months (a quarter is 7.61 days: the fleets' clock ticks on the 1st, 8th, 15th and 22nd), rounded, at least 1; a better drive is never slower.
 
 | Leg | Kind | Cycle (months) | Mean cycle's worst miss (months) | Chemical, quarters · km/s | Fusion, quarters · km/s | Fusion torch, quarters · km/s | Antimatter, quarters · km/s |
 |---|---|---|---|---|---|---|---|
-| Earth and the Moon → Mercury | cycle | 3.81 | 1.53 | 14 · 15.3 | 12 · 30 | 4 · 263 | 2 · 462 |
+| Earth and the Moon → Mercury | cycle | 3.81 | 1.53 | 201 · 9.1 | 12 · 30 | 4 · 263 | 2 · 462 |
 | Earth and the Moon → Venus | exact | — | — | 19 · 4.7 | 7 · 30 | 3 · 163 | 2 · 319 |
 | Earth and the Moon → Mars | exact | — | — | 35 · 4.4 | 12 · 30 | 5 · 315 | 3 · 522 |
 | Earth and the Moon → Ceres | exact | — | — | 63 · 12.6 | 25 · 30 | 6 · 396 | 4 · 714 |
@@ -919,7 +919,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Venus → Haumea | fixed | — | — | 2489 · 21.7 | 1994 · 30 | 56 · 400 | 16 · 2000 |
 | Venus → Sedna | fixed | — | — | 261153 · 14.7 | 13058 · 30 | 100 · 400 | 25 · 2000 |
 | Mars → Earth and the Moon | cycle | 25.62 | 1.94 | 35 · 1.9 | 14 · 30 | 4 · 255 | 2 · 478 |
-| Mars → Mercury | cycle | 3.31 | 1.65 | 23 · 17.4 | 18 · 29.9 | 5 · 296 | 3 · 518 |
+| Mars → Mercury | cycle | 3.31 | 1.65 | 211 · 7.6 | 18 · 29.9 | 5 · 296 | 3 · 518 |
 | Mars → Venus | cycle | 10.97 | 1.27 | 29 · 4.6 | 18 · 30 | 5 · 328 | 3 · 600 |
 | Mars → Ceres | cycle | 38.17 | 1.71 | 76 · 6.5 | 23 · 30 | 6 · 380 | 3 · 660 |
 | Mars → Vesta | fixed | — | — | 66 · 9.7 | 34 · 30 | 6 · 400 | 4 · 708 |
@@ -936,7 +936,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Mars → Haumea | fixed | — | — | 2536 · 19.5 | 1356 · 30 | 56 · 400 | 16 · 2000 |
 | Mars → Sedna | fixed | — | — | 261709 · 13 | 13085 · 22.9 | 99 · 400 | 24 · 2000 |
 | Ceres → Earth and the Moon | cycle | 15.33 | 2.08 | 63 · 10.5 | 46 · 30 | 7 · 400 | 4 · 740 |
-| Ceres → Mercury | cycle | 3.05 | 1.52 | 48 · 24 | 47 · 30.3 | 7 · 399 | 4 · 695 |
+| Ceres → Mercury | cycle | 3.05 | 1.52 | 238 · 16 | 47 · 30.3 | 7 · 399 | 4 · 695 |
 | Ceres → Venus | cycle | 8.52 | 1.80 | 56 · 13.6 | 41 · 30 | 6 · 387 | 4 · 718 |
 | Ceres → Mars | cycle | 38.17 | 4.25 | 76 · 6.7 | 40 · 30 | 7 · 400 | 4 · 792 |
 | Ceres → Vesta | fixed | — | — | 99 · 5.9 | 50 · 30 | 7 · 400 | 4 · 794 |
@@ -953,7 +953,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Ceres → Haumea | fixed | — | — | 2619 · 16.9 | 967 · 30 | 56 · 400 | 16 · 2000 |
 | Ceres → Sedna | fixed | — | — | 262689 · 13.1 | 13134 · 20.3 | 101 · 400 | 25 · 2000 |
 | Vesta → Earth and the Moon | cycle | 16.57 | 2.23 | 53 · 8.3 | 36 · 30 | 7 · 400 | 4 · 768 |
-| Vesta → Mercury | fixed | — | — | 39 · 24.1 | 31 · 30 | 6 · 378 | 3 · 651 |
+| Vesta → Mercury | fixed | — | — | 228 · 13.9 | 31 · 30 | 6 · 378 | 3 · 651 |
 | Vesta → Venus | fixed | — | — | 46 · 11.6 | 29 · 30 | 6 · 379 | 3 · 661 |
 | Vesta → Mars | fixed | — | — | 65 · 7.2 | 33 · 30 | 6 · 393 | 4 · 693 |
 | Vesta → Ceres | fixed | — | — | 99 · 6.7 | 49 · 30 | 7 · 400 | 4 · 816 |
@@ -970,7 +970,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Vesta → Haumea | fixed | — | — | 2597 · 18.1 | 1101 · 30 | 56 · 400 | 16 · 2000 |
 | Vesta → Sedna | fixed | — | — | 262435 · 13.3 | 13122 · 21.5 | 101 · 400 | 25 · 2000 |
 | Psyche → Earth and the Moon | cycle | 15.00 | 3.15 | 68 · 8.1 | 50 · 30 | 7 · 399 | 4 · 699 |
-| Psyche → Mercury | fixed | — | — | 52 · 26 | 45 · 30 | 6 · 400 | 4 · 722 |
+| Psyche → Mercury | fixed | — | — | 242 · 14.6 | 45 · 30 | 6 · 400 | 4 · 722 |
 | Psyche → Venus | fixed | — | — | 60 · 12.3 | 35 · 30 | 7 · 400 | 4 · 728 |
 | Psyche → Mars | fixed | — | — | 80 · 7 | 41 · 30 | 7 · 400 | 4 · 750 |
 | Psyche → Ceres | fixed | — | — | 117 · 7 | 56 · 30 | 8 · 400 | 4 · 860 |
@@ -987,7 +987,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Psyche → Haumea | fixed | — | — | 2633 · 17 | 983 · 30 | 56 · 400 | 16 · 2000 |
 | Psyche → Sedna | fixed | — | — | 262885 · 12.6 | 13144 · 20.1 | 101 · 400 | 25 · 2000 |
 | Pallas → Earth and the Moon | cycle | 15.32 | 7.05 | 67 · 17.8 | 51 · 30 | 6 · 381 | 3 · 675 |
-| Pallas → Mercury | fixed | — | — | 52 · 43.1 | 47 · 44.9 | 6 · 400 | 4 · 718 |
+| Pallas → Mercury | fixed | — | — | 241 · 27.3 | 47 · 44.9 | 6 · 400 | 4 · 718 |
 | Pallas → Venus | fixed | — | — | 59 · 25 | 45 · 30 | 6 · 400 | 4 · 715 |
 | Pallas → Mars | fixed | — | — | 81 · 15.5 | 48 · 30 | 7 · 400 | 4 · 761 |
 | Pallas → Ceres | fixed | — | — | 115 · 13.8 | 47 · 30 | 7 · 400 | 4 · 708 |
@@ -1004,7 +1004,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Pallas → Haumea | fixed | — | — | 2643 · 17.3 | 979 · 30 | 56 · 400 | 16 · 2000 |
 | Pallas → Sedna | fixed | — | — | 262722 · 14.6 | 13136 · 21.4 | 101 · 400 | 25 · 2000 |
 | Hygiea → Earth and the Moon | cycle | 14.63 | 3.30 | 73 · 8.9 | 57 · 30 | 6 · 379 | 3 · 635 |
-| Hygiea → Mercury | fixed | — | — | 57 · 26.6 | 54 · 30 | 7 · 400 | 4 · 747 |
+| Hygiea → Mercury | fixed | — | — | 247 · 16.5 | 54 · 30 | 7 · 400 | 4 · 747 |
 | Hygiea → Venus | fixed | — | — | 65 · 14.2 | 37 · 30 | 7 · 400 | 4 · 754 |
 | Hygiea → Mars | fixed | — | — | 86 · 7.7 | 44 · 30 | 7 · 400 | 4 · 792 |
 | Hygiea → Ceres | fixed | — | — | 123 · 7.8 | 59 · 30 | 8 · 400 | 4 · 862 |
@@ -1021,7 +1021,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Hygiea → Haumea | fixed | — | — | 2642 · 17.5 | 958 · 30 | 57 · 400 | 16 · 2000 |
 | Hygiea → Sedna | fixed | — | — | 263006 · 13.4 | 13150 · 21 | 101 · 400 | 25 · 2000 |
 | the Jupiter system → Earth and the Moon | cycle | 13.10 | 2.61 | 131 · 5.7 | 64 · 30 | 8 · 400 | 5 · 902 |
-| the Jupiter system → Mercury | cycle | 2.95 | 1.47 | 116 · 18.6 | 50 · 29.9 | 9 · 400 | 5 · 960 |
+| the Jupiter system → Mercury | cycle | 2.95 | 1.47 | 305 · 10.3 | 50 · 29.9 | 9 · 400 | 5 · 960 |
 | the Jupiter system → Venus | cycle | 7.79 | 2.74 | 123 · 8.1 | 41 · 30 | 9 · 400 | 5 · 1017 |
 | the Jupiter system → Mars | cycle | 26.82 | 2.96 | 148 · 4.9 | 28 · 30 | 7 · 400 | 4 · 838 |
 | the Jupiter system → Ceres | cycle | 90.22 | 5.43 | 193 · 5.9 | 74 · 29.8 | 11 · 400 | 6 · 1115 |
@@ -1038,7 +1038,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | the Jupiter system → Haumea | fixed | — | — | 2816 · 5.7 | 435 · 30 | 55 · 400 | 16 · 2000 |
 | the Jupiter system → Sedna | fixed | — | — | 264568 · 3 | 13228 · 6 | 102 · 400 | 25 · 2000 |
 | the Saturn system → Earth and the Moon | cycle | 12.42 | 6.21 | 293 · 6.5 | 70 · 30 | 14 · 400 | 6 · 1257 |
-| the Saturn system → Mercury | fixed | — | — | 267 · 19.2 | 108 · 29.8 | 14 · 400 | 7 · 1297 |
+| the Saturn system → Mercury | fixed | — | — | 462 · 11.1 | 108 · 29.8 | 14 · 400 | 7 · 1297 |
 | the Saturn system → Venus | fixed | — | — | 280 · 8.8 | 73 · 30 | 14 · 400 | 7 · 1296 |
 | the Saturn system → Mars | fixed | — | — | 314 · 6.2 | 97 · 30 | 13 · 400 | 7 · 1288 |
 | the Saturn system → Ceres | fixed | — | — | 368 · 7.2 | 110 · 30 | 14 · 400 | 7 · 1331 |
@@ -1055,7 +1055,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | the Saturn system → Haumea | fixed | — | — | 3174 · 4.5 | 474 · 30 | 55 · 400 | 16 · 2000 |
 | the Saturn system → Sedna | fixed | — | — | 267848 · 2.3 | 13392 · 4.8 | 104 · 400 | 25 · 2000 |
 | the Uranus system → Earth and the Moon | cycle | 12.14 | 6.06 | 771 · 6.4 | 164 · 29.9 | 24 · 400 | 10 · 1873 |
-| the Uranus system → Mercury | fixed | — | — | 741 · 20 | 278 · 29.5 | 25 · 400 | 10 · 1843 |
+| the Uranus system → Mercury | fixed | — | — | 943 · 11.9 | 278 · 29.5 | 25 · 400 | 10 · 1843 |
 | the Uranus system → Venus | fixed | — | — | 761 · 9.6 | 180 · 29.9 | 25 · 400 | 10 · 1839 |
 | the Uranus system → Mars | fixed | — | — | 808 · 6.8 | 176 · 30 | 25 · 400 | 10 · 1849 |
 | the Uranus system → Ceres | fixed | — | — | 879 · 8.9 | 225 · 30 | 25 · 400 | 10 · 1858 |
@@ -1072,7 +1072,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | the Uranus system → Haumea | fixed | — | — | 4147 · 3.3 | 560 · 30 | 59 · 400 | 16 · 2000 |
 | the Uranus system → Sedna | fixed | — | — | 274482 · 1.6 | 13724 · 3.7 | 109 · 400 | 26 · 2000 |
 | the Neptune system → Earth and the Moon | cycle | 12.07 | 6.03 | 1473 · 7 | 227 · 30 | 38 · 400 | 12 · 2000 |
-| the Neptune system → Mercury | fixed | — | — | 1430 · 20.2 | 469 · 29.4 | 37 · 400 | 12 · 2000 |
+| the Neptune system → Mercury | fixed | — | — | 1635 · 12.2 | 469 · 29.4 | 37 · 400 | 12 · 2000 |
 | the Neptune system → Venus | fixed | — | — | 1453 · 9.9 | 275 · 29.8 | 37 · 400 | 12 · 2000 |
 | the Neptune system → Mars | fixed | — | — | 1511 · 7.1 | 273 · 29.9 | 37 · 400 | 12 · 2000 |
 | the Neptune system → Ceres | fixed | — | — | 1600 · 9.6 | 331 · 30 | 38 · 400 | 12 · 2000 |
@@ -1089,7 +1089,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | the Neptune system → Haumea | fixed | — | — | 5274 · 2.7 | 612 · 30 | 74 · 400 | 19 · 2000 |
 | the Neptune system → Sedna | fixed | — | — | 280829 · 1.3 | 14041 · 3.3 | 106 · 400 | 26 · 2000 |
 | Pluto → Earth and the Moon | cycle | 12.05 | 6.02 | 2422 · 15.2 | 770 · 29.7 | 48 · 400 | 14 · 2000 |
-| Pluto → Mercury | fixed | — | — | 2290 · 29.1 | 1835 · 30.3 | 50 · 400 | 15 · 2000 |
+| Pluto → Mercury | fixed | — | — | 2498 · 21 | 1835 · 30.3 | 50 · 400 | 15 · 2000 |
 | Pluto → Venus | fixed | — | — | 2316 · 18.7 | 799 · 29.6 | 50 · 400 | 15 · 2000 |
 | Pluto → Mars | fixed | — | — | 2384 · 14.7 | 634 · 29.9 | 51 · 400 | 15 · 2000 |
 | Pluto → Ceres | fixed | — | — | 2475 · 12.2 | 581 · 30 | 50 · 400 | 15 · 2000 |
@@ -1106,7 +1106,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Pluto → Haumea | fixed | — | — | 6524 · 2.3 | 1125 · 30 | 59 · 400 | 16 · 2000 |
 | Pluto → Sedna | fixed | — | — | 286498 · 4.4 | 14325 · 7.2 | 126 · 400 | 30 · 2000 |
 | Eris → Earth and the Moon | cycle | 12.02 | 5.98 | 8007 · 16.2 | 1551 · 29.7 | 110 · 400 | 26 · 2000 |
-| Eris → Mercury | fixed | — | — | 7838 · 29.5 | 6281 · 31 | 111 · 400 | 27 · 2000 |
+| Eris → Mercury | fixed | — | — | 8065 · 21.5 | 6281 · 31 | 111 · 400 | 27 · 2000 |
 | Eris → Venus | fixed | — | — | 7883 · 19.2 | 1945 · 29.3 | 111 · 400 | 27 · 2000 |
 | Eris → Mars | fixed | — | — | 7981 · 15.2 | 1519 · 29.8 | 111 · 400 | 27 · 2000 |
 | Eris → Ceres | fixed | — | — | 8133 · 13 | 1541 · 29.9 | 110 · 400 | 27 · 2000 |
@@ -1123,7 +1123,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Eris → Haumea | fixed | — | — | 14174 · 3.3 | 1958 · 30 | 151 · 400 | 35 · 2000 |
 | Eris → Sedna | fixed | — | — | 311950 · 3.2 | 15597 · 4.8 | 71 · 400 | 19 · 2000 |
 | Makemake → Earth and the Moon | cycle | 12.04 | 6.01 | 2934 · 17.9 | 956 · 29.8 | 57 · 400 | 16 · 2000 |
-| Makemake → Mercury | fixed | — | — | 2947 · 32.2 | 2166 · 33.3 | 59 · 400 | 16 · 2000 |
+| Makemake → Mercury | fixed | — | — | 3158 · 23.6 | 2166 · 33.3 | 59 · 400 | 16 · 2000 |
 | Makemake → Venus | fixed | — | — | 2976 · 21.3 | 1029 · 29.5 | 59 · 400 | 16 · 2000 |
 | Makemake → Mars | fixed | — | — | 3044 · 16.4 | 808 · 29.9 | 58 · 400 | 16 · 2000 |
 | Makemake → Ceres | fixed | — | — | 3158 · 13.7 | 715 · 30 | 59 · 400 | 16 · 2000 |
@@ -1140,7 +1140,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Makemake → Haumea | fixed | — | — | 7399 · 2 | 381 · 30 | 32 · 400 | 11 · 2000 |
 | Makemake → Sedna | fixed | — | — | 291518 · 4.1 | 14576 · 6.7 | 140 · 400 | 33 · 2000 |
 | Haumea → Earth and the Moon | cycle | 12.04 | 6.00 | 2735 · 17.9 | 872 · 29.8 | 55 · 400 | 15 · 2000 |
-| Haumea → Mercury | fixed | — | — | 2726 · 32.6 | 2669 · 33.6 | 56 · 400 | 16 · 2000 |
+| Haumea → Mercury | fixed | — | — | 2937 · 24.4 | 2669 · 33.6 | 56 · 400 | 16 · 2000 |
 | Haumea → Venus | fixed | — | — | 2755 · 22.1 | 1122 · 29.5 | 56 · 400 | 16 · 2000 |
 | Haumea → Mars | fixed | — | — | 2831 · 17.1 | 744 · 29.9 | 54 · 400 | 16 · 2000 |
 | Haumea → Ceres | fixed | — | — | 2934 · 14.5 | 701 · 30 | 56 · 400 | 16 · 2000 |
@@ -1157,7 +1157,7 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Haumea → Makemake | fixed | — | — | 7210 · 1.9 | 1160 · 30 | 31 · 400 | 11 · 2000 |
 | Haumea → Sedna | fixed | — | — | 289681 · 4.8 | 14484 · 7 | 150 · 400 | 35 · 2000 |
 | Sedna → Earth and the Moon | cycle | 12.00 | 5.98 | 6301 · 14.8 | 1902 · 29.4 | 112 · 400 | 27 · 2000 |
-| Sedna → Mercury | fixed | — | — | 6776 · 31.6 | 6424 · 32.9 | 101 · 400 | 25 · 2000 |
+| Sedna → Mercury | fixed | — | — | 6998 · 20.2 | 6424 · 32.9 | 101 · 400 | 25 · 2000 |
 | Sedna → Venus | fixed | — | — | 6816 · 17.9 | 1665 · 29.3 | 101 · 400 | 25 · 2000 |
 | Sedna → Mars | fixed | — | — | 6911 · 14.1 | 1432 · 29.8 | 99 · 400 | 24 · 2000 |
 | Sedna → Ceres | fixed | — | — | 7072 · 13.5 | 1465 · 29.9 | 101 · 400 | 25 · 2000 |
@@ -1319,7 +1319,7 @@ A fleet of rapid response hulls alone flies at its own drive with 2 times its de
 | Pallas → Haumea | 1342 · 26 | 367 · 60 | 33 · 800 | 15 · 2861 |
 | Pallas → Sedna | 13136 · 19.5 | 13136 · 21.4 | 55 · 800 | 20 · 3896 |
 | Hygiea → Earth and the Moon | 62 · 18.1 | 20 · 60 | 6 · 379 | 3 · 635 |
-| Hygiea → Mercury | 57 · 26.6 | 22 · 59.9 | 7 · 400 | 4 · 747 |
+| Hygiea → Mercury | 247 · 16.5 | 22 · 59.9 | 7 · 400 | 4 · 747 |
 | Hygiea → Venus | 41 · 26 | 22 · 60 | 7 · 400 | 4 · 754 |
 | Hygiea → Mars | 77 · 15.5 | 25 · 60 | 7 · 400 | 4 · 792 |
 | Hygiea → Ceres | 96 · 15.8 | 34 · 60 | 8 · 400 | 4 · 862 |
@@ -1404,7 +1404,7 @@ A fleet of rapid response hulls alone flies at its own drive with 2 times its de
 | the Neptune system → Haumea | 2443 · 5.4 | 264 · 34.5 | 42 · 800 | 17 · 3317 |
 | the Neptune system → Sedna | 19636 · 2.3 | 14041 · 3.3 | 58 · 800 | 21 · 3994 |
 | Pluto → Earth and the Moon | 946 · 25.2 | 290 · 59.8 | 29 · 800 | 14 · 2000 |
-| Pluto → Mercury | 1996 · 30.3 | 400 · 59.3 | 30 · 800 | 14 · 2701 |
+| Pluto → Mercury | 2498 · 21 | 400 · 59.3 | 30 · 800 | 14 · 2701 |
 | Pluto → Venus | 944 · 25.6 | 287 · 59.8 | 30 · 800 | 14 · 2709 |
 | Pluto → Mars | 755 · 25.9 | 273 · 60 | 30 · 800 | 14 · 2715 |
 | Pluto → Ceres | 779 · 24.5 | 310 · 60 | 30 · 800 | 14 · 2696 |
@@ -1421,7 +1421,7 @@ A fleet of rapid response hulls alone flies at its own drive with 2 times its de
 | Pluto → Haumea | 4933 · 4.7 | 326 · 36.4 | 34 · 800 | 15 · 2953 |
 | Pluto → Sedna | 14325 · 6.3 | 14325 · 7.2 | 68 · 800 | 23 · 4000 |
 | Eris → Earth and the Moon | 3143 · 23.8 | 699 · 59.7 | 60 · 800 | 21 · 3970 |
-| Eris → Mercury | 7356 · 31 | 1034 · 57.9 | 60 · 800 | 21 · 4000 |
+| Eris → Mercury | 8065 · 21.5 | 1034 · 57.9 | 60 · 800 | 21 · 4000 |
 | Eris → Venus | 2621 · 25.3 | 676 · 59.6 | 60 · 800 | 21 · 4000 |
 | Eris → Mars | 2041 · 25.6 | 694 · 59.9 | 60 · 800 | 21 · 4000 |
 | Eris → Ceres | 2002 · 25.8 | 484 · 60 | 60 · 800 | 21 · 4000 |
@@ -1438,7 +1438,7 @@ A fleet of rapid response hulls alone flies at its own drive with 2 times its de
 | Eris → Haumea | 7808 · 6.7 | 709 · 47.2 | 80 · 800 | 25 · 4000 |
 | Eris → Sedna | 15597 · 4.8 | 15597 · 4.8 | 40 · 800 | 17 · 3228 |
 | Makemake → Earth and the Moon | 1587 · 25.1 | 329 · 59.9 | 34 · 800 | 15 · 2891 |
-| Makemake → Mercury | 2569 · 33.3 | 476 · 59.3 | 34 · 800 | 15 · 2939 |
+| Makemake → Mercury | 3158 · 23.6 | 476 · 59.3 | 34 · 800 | 15 · 2939 |
 | Makemake → Venus | 1566 · 25.7 | 407 · 59.7 | 34 · 800 | 15 · 2939 |
 | Makemake → Mars | 1046 · 25.9 | 340 · 59.9 | 34 · 800 | 15 · 2941 |
 | Makemake → Ceres | 950 · 25.9 | 372 · 60 | 34 · 800 | 15 · 2936 |
@@ -1455,7 +1455,7 @@ A fleet of rapid response hulls alone flies at its own drive with 2 times its de
 | Makemake → Haumea | 3030 · 4 | 370 · 30.9 | 21 · 800 | 11 · 2000 |
 | Makemake → Sedna | 14576 · 6.4 | 14576 · 6.7 | 75 · 800 | 24 · 4000 |
 | Haumea → Earth and the Moon | 1641 · 25.2 | 322 · 59.9 | 32 · 800 | 15 · 2000 |
-| Haumea → Mercury | 2726 · 32.6 | 468 · 59.2 | 33 · 800 | 15 · 2863 |
+| Haumea → Mercury | 2937 · 24.4 | 468 · 59.2 | 33 · 800 | 15 · 2863 |
 | Haumea → Venus | 1772 · 25.7 | 354 · 59.8 | 33 · 800 | 15 · 2856 |
 | Haumea → Mars | 976 · 25.8 | 322 · 59.9 | 33 · 800 | 15 · 2883 |
 | Haumea → Ceres | 887 · 25.9 | 347 · 60 | 33 · 800 | 15 · 2865 |
@@ -1472,7 +1472,7 @@ A fleet of rapid response hulls alone flies at its own drive with 2 times its de
 | Haumea → Makemake | 4064 · 3.7 | 360 · 31.7 | 20 · 800 | 11 · 2000 |
 | Haumea → Sedna | 14484 · 6 | 14484 · 7 | 80 · 800 | 25 · 4000 |
 | Sedna → Earth and the Moon | 2111 · 25.3 | 672 · 59.7 | 61 · 800 | 21 · 3861 |
-| Sedna → Mercury | 6776 · 31.6 | 997 · 58 | 55 · 800 | 20 · 3884 |
+| Sedna → Mercury | 6998 · 20.2 | 997 · 58 | 55 · 800 | 20 · 3884 |
 | Sedna → Venus | 2325 · 25.1 | 654 · 59.6 | 55 · 800 | 20 · 3882 |
 | Sedna → Mars | 1691 · 25.7 | 660 · 59.9 | 56 · 800 | 20 · 3860 |
 | Sedna → Ceres | 1839 · 25.8 | 514 · 60 | 55 · 800 | 20 · 3901 |
@@ -1495,11 +1495,11 @@ Mean cycle 3.81 months, epoch 132 hundredths from 1800.01; the fitted cycle is w
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -2 | 14 · 16.4 | 14 · 29.9 | 4 · 232 | 2 · 378 |
-| -1 | 14 · 16.4 | 14 · 30 | 4 · 253 | 2 · 406 |
-| +0 | 14 · 15.3 | 12 · 30 | 4 · 263 | 2 · 462 |
-| +1 | 14 · 16.2 | 10 · 30 | 4 · 230 | 2 · 430 |
-| +2 | 14 · 16.5 | 14 · 30 | 4 · 227 | 2 · 382 |
+| -2 | 201 · 8.9 | 14 · 29.9 | 4 · 232 | 2 · 378 |
+| -1 | 201 · 9 | 14 · 30 | 4 · 253 | 2 · 406 |
+| +0 | 201 · 9.1 | 12 · 30 | 4 · 263 | 2 · 462 |
+| +1 | 201 · 8.9 | 10 · 30 | 4 · 230 | 2 · 430 |
+| +2 | 201 · 9.3 | 14 · 30 | 4 · 227 | 2 · 382 |
 
 ### Mercury → Earth and the Moon: by months from the mean cycle's optimum
 
@@ -1689,11 +1689,11 @@ Mean cycle 3.31 months, epoch 203 hundredths from 1800.01; the fitted cycle is w
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -2 | 23 · 18.1 | 17 · 30 | 5 · 314 | 3 · 539 |
-| -1 | 23 · 17.5 | 16 · 30 | 5 · 301 | 3 · 526 |
-| +0 | 23 · 17.4 | 18 · 29.9 | 5 · 296 | 3 · 518 |
-| +1 | 23 · 17.3 | 17 · 30 | 5 · 301 | 3 · 513 |
-| +2 | 23 · 17.8 | 16 · 30 | 5 · 304 | 3 · 526 |
+| -2 | 211 · 8.4 | 17 · 30 | 5 · 314 | 3 · 539 |
+| -1 | 211 · 8.1 | 16 · 30 | 5 · 301 | 3 · 526 |
+| +0 | 211 · 7.6 | 18 · 29.9 | 5 · 296 | 3 · 518 |
+| +1 | 211 · 8.9 | 17 · 30 | 5 · 301 | 3 · 513 |
+| +2 | 211 · 8.5 | 16 · 30 | 5 · 304 | 3 · 526 |
 
 ### Mars → Venus: by months from the mean cycle's optimum
 
@@ -1823,11 +1823,11 @@ Mean cycle 3.05 months, epoch 184 hundredths from 1800.01; the fitted cycle is w
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -2 | 48 · 24.4 | 48 · 30.4 | 6 · 378 | 4 · 707 |
-| -1 | 48 · 24.4 | 48 · 30.5 | 6 · 388 | 3 · 665 |
-| +0 | 48 · 24 | 47 · 30.3 | 7 · 399 | 4 · 695 |
-| +1 | 48 · 23.8 | 43 · 30.4 | 6 · 393 | 4 · 732 |
-| +2 | 48 · 23.8 | 43 · 30.4 | 6 · 393 | 4 · 732 |
+| -2 | 238 · 16 | 48 · 30.4 | 6 · 378 | 4 · 707 |
+| -1 | 238 · 16 | 48 · 30.5 | 6 · 388 | 3 · 665 |
+| +0 | 238 · 16 | 47 · 30.3 | 7 · 399 | 4 · 695 |
+| +1 | 238 · 15.9 | 43 · 30.4 | 6 · 393 | 4 · 732 |
+| +2 | 238 · 15.9 | 43 · 30.4 | 6 · 393 | 4 · 732 |
 
 ### Ceres → Venus: by months from the mean cycle's optimum
 
@@ -2109,9 +2109,9 @@ Mean cycle 2.95 months, epoch 264 hundredths from 1800.01; the fitted cycle is w
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -1 | 116 · 18.4 | 50 · 29.9 | 9 · 400 | 5 · 986 |
-| +0 | 116 · 18.6 | 50 · 29.9 | 9 · 400 | 5 · 960 |
-| +1 | 116 · 18.6 | 40 · 30 | 9 · 400 | 5 · 924 |
+| -1 | 305 · 10.4 | 50 · 29.9 | 9 · 400 | 5 · 986 |
+| +0 | 305 · 10.3 | 50 · 29.9 | 9 · 400 | 5 · 960 |
+| +1 | 305 · 10.4 | 40 · 30 | 9 · 400 | 5 · 924 |
 
 ### the Jupiter system → Venus: by months from the mean cycle's optimum
 

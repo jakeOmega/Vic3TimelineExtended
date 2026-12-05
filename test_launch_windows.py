@@ -1056,8 +1056,8 @@ class FleetLegsTest(unittest.TestCase):
         trip = lambda a, b, off=0: by[(a, b)].dv["chemical"][off]  # noqa: E731
         self.assertLess(trip("earth", "mars") + trip("mars", "earth"), cap)
         self.assertLess(trip("earth", "venus") + trip("venus", "earth"), cap)
-        # Mercury straight from the parking orbit is 15 to 17 km/s, past the tank in every month.
-        self.assertTrue(all(dv > cap for dv in by[("earth", "mercury")].dv["chemical"].values()))
+        # Mercury by Venus flybys (MercuryFlybyTest), about 9 km/s in every month.
+        self.assertTrue(all(dv <= cap for dv in by[("earth", "mercury")].dv["chemical"].values()))
         self.assertLess(trip("earth", "jupiter"), cap)
         self.assertGreater(trip("earth", "jupiter") + trip("jupiter", "earth"), cap)
         self.assertEqual([off for off in (-1, 0, 1) if trip("earth", "ceres", off) <= cap], [0, 1])
@@ -1128,6 +1128,78 @@ class FleetLegsTest(unittest.TestCase):
         # and Venus each a location, cycling against each other and the inner three).
         lines = _raw("common", "script_values", "sr_fleet_legs_generated.txt").count("\n")
         self.assertLess(lines, 45_000)
+
+
+class MercuryFlybyTest(unittest.TestCase):
+    """Mercury by Venus flybys on chemical rockets (the owner, 2026-12-05: "If this is easy-ish, let's
+    do it"). Straight from Earth's parking orbit Mercury is 15 to 17 km/s a month on the mean cycle,
+    past a chemical fleet's 13; MESSENGER's route, the chemical leg to Venus and then its last Venus
+    flyby to Mercury orbit (1,382 days, 2.3 km/s), is about 9 in every month and four years long. A
+    leg into Mercury on chemical rockets takes the cheaper of the two; rapid response keeps the direct
+    transfer, which its tank holds; the other drives fly direct."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.by = {(p.a, p.b): p for p in legs()}
+        cls.cap = float(re.search(r"(?m)^sr_fl_capacity_chemical = \{ value = ([\d.]+) \}",
+                                  _raw("common", "script_values", "sr_fleet_values.txt")).group(1))
+
+    def test_messenger_s_tail(self):
+        self.assertEqual(glw.FLYBY_TAIL_DAYS, 1382)  # 2007-06-05 to 2011-03-18
+        self.assertEqual(glw.FLYBY_TAIL_DV, 2.3)
+        self.assertEqual((glw.FLYBY_TARGET, glw.FLYBY_VIA), ("mercury", "venus"))
+
+    def test_from_earth_the_flyby_in_every_month(self):
+        venus, mercury = self.by[("earth", "venus")], self.by[("earth", "mercury")]
+        self.assertEqual(set(venus.quarters["chemical"].values()), {19})  # the Hohmann time to Venus
+        lo, hi = min(venus.dv["chemical"].values()), max(venus.dv["chemical"].values())
+        weeks = glw.quarters_of(19 * glw.QUARTER_DAYS + glw.FLYBY_TAIL_DAYS)
+        self.assertTrue(195 < weeks < 210, weeks)  # about four years
+        for off, dv in mercury.dv["chemical"].items():
+            with self.subTest(offset=off):
+                self.assertEqual(mercury.quarters["chemical"][off], weeks)
+                self.assertTrue(lo + 2.3 - 1e-9 <= dv <= hi + 2.3 + 1e-9, dv)
+                self.assertLessEqual(dv, self.cap)
+                # rapid response: the direct transfer, faster, within twice the tank
+                self.assertLess(mercury.rapid_quarters["chemical"][off], 20)
+                self.assertLessEqual(mercury.rapid_dv["chemical"][off], glw.RAPID_DV_FACTOR * self.cap + 1e-9)
+        for drive in ("fusion", "torch", "antimatter"):
+            self.assertLess(max(mercury.quarters[drive].values()), 20, drive)
+
+    def test_only_into_mercury_and_never_from_venus(self):
+        for (a, b), p in self.by.items():
+            flies = any(q > 150 for q in p.quarters["chemical"].values())
+            with self.subTest(leg=(a, b)):
+                if b != "mercury" or a == "venus":
+                    if a in ("earth", "mercury", "venus", "mars") and b in ("earth", "mercury", "venus", "mars"):
+                        self.assertFalse(flies)
+                elif a in ("earth", "mars"):
+                    self.assertTrue(flies)
+        self.assertLess(max(self.by[("venus", "mercury")].quarters["chemical"].values()), 20)
+
+    def test_a_chemical_fleet_at_earth_may_leave_for_mercury_on_the_flyby(self):
+        """The script's leg reads the flyby's figure every month and the tank covers it, so
+        sr_fl_<n>_may_depart_mercury's propellant test passes for a full chemical fleet at Earth,
+        whose leg is the ordinary chemical one (pace 0)."""
+        mercury = self.by[("earth", "mercury")]
+        chemical = next(d for d in glw.DRIVES if d.key == "chemical")
+        interp = legs_interpreter()
+        _, first, _ = plans()
+        for month in range(first, first + 48):
+            off = glw.leg_offset(month, mercury.epoch, mercury.cycle)
+            dv = interp.value("sr_leg_dv_chemical_earth_mercury", month)
+            with self.subTest(month=month):
+                self.assertAlmostEqual(dv, float(glw._dv_text(chemical, mercury.dv["chemical"][off])), places=6)
+                self.assertLessEqual(dv, self.cap)
+                self.assertEqual(interp.value("sr_leg_quarters_chemical_earth_mercury", month),
+                                 mercury.quarters["chemical"][off])
+        trig = _strip(_raw("common", "scripted_triggers", "sr_fleets_generated.txt"))
+        vals = _strip(_raw("common", "script_values", "sr_fleets_generated.txt"))
+        depart = re.search(r"(?ms)^sr_fl_1_may_depart_mercury = \{.*?^\}", trig).group(0)
+        self.assertIn("sr_fl_1_dv_value >= sr_fl_1_leg_dv_mercury", depart)
+        reader = re.search(r"(?ms)^sr_fl_1_leg_dv_mercury = \{.*?^\}", vals).group(0)
+        self.assertRegex(reader, r"limit = \{ var:sr_fl_1_loc = 1 \}\s*"
+                                 r"if = \{ limit = \{ sr_fl_1_pace = 0 \} value = sr_leg_dv_chemical_earth_mercury \}")
 
 
 class RapidResponseLegsTest(unittest.TestCase):

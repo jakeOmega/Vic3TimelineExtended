@@ -703,7 +703,8 @@ reach its site, and claims it only when it lands. Your drive sets how long:
 Fusion's times are for a departure in the window; a fusion fleet that leaves
 outside one, at the premium, takes longer, much longer to the outer planets.
 Mercury takes 4 months by chemical rocket, and the Moon none (see [The
-Moon](#the-moon)). Colony Fleets names your drive, lists
+Moon](#the-moon)); under Full Colonies a colony fleet flies a fleet's trip, by
+chemical rocket about four years to Mercury by way of Venus. Colony Fleets names your drive, lists
 each fleet in flight with its site and the month it lands, and holds up to six;
 with six in flight the bar waits. Under Full Colonies colony fleets take the
 fleet slots instead (below).
@@ -1733,7 +1734,8 @@ the share of tenders a trip from Earth needs, leaving in its window:
 
 | Trip | Chemical rockets | Fusion |
 |---|---|---|
-| Mercury, Venus, Mars | None (5 to 9 months) | None |
+| Venus, Mars | None (5 to 9 months) | None |
+| Mercury | About 55% (4 years, by way of Venus) | None (3 months) |
 | Ceres, Vesta, Psyche, Hygiea | About 2% to 9% (13 to 18 months) | None (6 to 7 months) |
 | Pallas | Out of reach (17 km/s) | About 1% (13 months) |
 | Jupiter | About 30% (33 months) | None (8 months) |
@@ -1742,6 +1744,12 @@ the share of tenders a trip from Earth needs, leaving in its window:
 | Neptune | No fleet carries enough (31 years) | About 65% (5 years) |
 | Pluto, Makemake, Haumea | No fleet carries enough (51 to 63 years) | No fleet carries enough (11 to 27 years) |
 | Eris, Sedna | No fleet carries enough | No fleet carries enough (67 years or more) |
+
+Straight from Earth, Mercury takes 15 to 17 km/s, more than chemical rockets
+carry, so a chemical fleet goes by way of Venus, as the MESSENGER probe did: to
+Venus, then passes of Venus and Mercury that slow it down, about four years in
+all on about 9 km/s. Rapid response, which carries twice the propellant, flies
+straight there in about three months while its tanks hold the trip.
 
 A fleet of warships and siege ships alone (18 months) needs less: none for
 Ceres, about 14% for Jupiter and half for Saturn by chemical rocket. A fleet of

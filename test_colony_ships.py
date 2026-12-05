@@ -499,8 +499,9 @@ class ReachTest(Texts):
         belt = self.dv[("chemical", "earth", "ceres")]
         self.assertLessEqual(min(belt), cap)
         self.assertGreater(max(belt), cap)
-        # Mercury straight from the parking orbit: 15 to 17 km/s, never.
-        self.assertGreater(min(self.dv[("chemical", "earth", "mercury")]), cap)
+        # Mercury: straight from the parking orbit it is 15 to 17 km/s, never; by Venus flybys,
+        # MESSENGER's route (test_launch_windows.MercuryFlybyTest), within reach in every month.
+        self.assertLessEqual(max(self.dv[("chemical", "earth", "mercury")]), cap)
         for loc in ("venus", "mars", "jupiter", "saturn", "uranus", "neptune"):
             with self.subTest(loc=loc):
                 self.assertLessEqual(min(self.dv[("chemical", "earth", loc)]), cap)

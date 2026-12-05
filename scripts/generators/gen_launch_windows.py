@@ -1723,7 +1723,87 @@ def _never_slower(quarters: dict[str, dict]) -> None:
         previous = table
 
 
-def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) -> LegPlan:
+# Mercury by Venus flybys on chemical rockets (the owner, 2026-12-05: "If this
+# is easy-ish, let's do it, and if not, just accept it"): straight from Earth's
+# parking orbit Mercury costs 12 to 24 km/s, past a chemical fleet's 13 in all
+# but a few months, but a probe on chemical rockets gets there cheaply and
+# slowly by flying past Venus and then Mercury itself. The basis is MESSENGER:
+# launched 2004-08-03, it flew past Venus on 2006-10-24 and 2007-06-05 and
+# Mercury three times, and entered Mercury orbit on 2011-03-18, 6.6 years on,
+# on about 2.3 km/s of its own. The route here: the chemical leg to Venus, then
+# MESSENGER's last Venus flyby to orbit insertion, about 3.8 years and 2.3 km/s.
+# The Venus leg's delta-v includes a capture at Venus a flyby wouldn't pay, so
+# the route costs a little more than it should. Only the ordinary chemical
+# table, and only into Mercury: an ordinary fleet takes the cheaper of the two
+# each month (its rule, the month's cheapest transfer). The flyby goes in after
+# rapid response's tables are built against the direct transfer, so they stay
+# direct (fastest within twice the departure's cheapest, at most 26 km/s, which
+# fits in every month from Earth), and a rapid fleet carrying less than that leg
+# takes its drive's ordinary leg, the flyby, as the slots' leg readers already
+# choose; where no direct transfer fits its tank and the flyby does (from Hygiea
+# and the Kuiper Belt), its table takes the flyby, as _rapid_tables would. Built
+# before, a rapid table compared with the flyby and lost the direct transfer
+# where that was faster than its own (two months before the optimum: 14 weeks at
+# 16.4 km/s, not 16 at 26). From Venus itself the leg stays direct (7.9 km/s at
+# the mean optimum, within reach). The
+# Simple Colonies and Races Only transit to Mercury (TRANSIT_ONLY, 4 months on
+# chemical) has no propellant test and is unchanged.
+FLYBY_TARGET, FLYBY_VIA = "mercury", "venus"
+FLYBY_TAIL_DAYS = (datetime(2011, 3, 18) - datetime(2007, 6, 5)).days  # 1,382: 3.8 years
+FLYBY_TAIL_DV = 2.3  # km/s
+
+
+def window_offset(month: int, optima: list[int]) -> int:
+    """sr_launch_offset_<body> for a month: signed months from the next window's
+    optimum (at most +1, inside its window), or from the previous one where that
+    is nearer, a tie to the previous."""
+    nxt = next(i for i, o in enumerate(optima) if o + 1 >= month)
+    off = month - optima[nxt]
+    if nxt and month - optima[nxt - 1] <= optima[nxt] - month:
+        off = month - optima[nxt - 1]
+    return off
+
+
+def venus_leg_at(leg: LegPlan, month: int, venus_optima: list[int]) -> tuple[int, float]:
+    """(quarters, delta-v) of a chemical leg to Venus leaving in a month: by the
+    window's offset (Earth's exact leg), the mean cycle's (a cycle leg), or its
+    one figure (fixed)."""
+    q, dv = leg.quarters["chemical"], leg.dv["chemical"]
+    if leg.kind == "exact":
+        off = window_offset(month, venus_optima)
+        off = min(q, key=lambda k: (abs(k - off), abs(k)))  # past the table's edge, its last month
+    elif leg.kind == "cycle":
+        off = leg_offset(month, leg.epoch, leg.cycle)
+    else:
+        off = 0
+    return q[off], dv[off]
+
+
+def flyby_figure(via: LegPlan, months: list[int], venus_optima: list[int]) -> tuple[int, float]:
+    """(quarters, delta-v) of the Venus flyby route over these departure months:
+    the leg to Venus in each, its mean, then the tail (FLYBY_TAIL_DAYS,
+    FLYBY_TAIL_DV)."""
+    legs = [venus_leg_at(via, m, venus_optima) for m in months]
+    days = float(np.mean([q for q, _ in legs])) * QUARTER_DAYS + FLYBY_TAIL_DAYS
+    return quarters_of(days), float(np.mean([dv for _, dv in legs])) + FLYBY_TAIL_DV
+
+
+def _take_flyby(plan: LegPlan, off: int, figure: tuple[int, float], chem_tank: float) -> None:
+    """The ordinary chemical leg at an offset takes the flyby where it costs less;
+    rapid response's takes it too where its own (direct) figure is past its tank
+    and the flyby isn't, _rapid_tables' rule (from Hygiea and the Kuiper Belt no
+    direct transfer fits 26 km/s)."""
+    if figure[1] >= plan.dv["chemical"][off]:
+        return
+    plan.quarters["chemical"][off], plan.dv["chemical"][off] = figure[0], min(LEG_DV_CAP, figure[1])
+    shown = lambda v: float(_dv_text(DRIVES[0], v))  # noqa: E731
+    if shown(plan.rapid_dv["chemical"][off]) > chem_tank >= shown(plan.dv["chemical"][off]):
+        plan.rapid_quarters["chemical"][off] = plan.quarters["chemical"][off]
+        plan.rapid_dv["chemical"][off] = plan.dv["chemical"][off]
+
+
+def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float,
+                   via: LegPlan | None = None, venus_optima: list[int] | None = None) -> LegPlan:
     ba, bb = LOCATION[a].body, LOCATION[b].body
     jd0 = datetime_to_jd(datetime(month_of(first)[0] - 10, 1, 1))
     jd1 = datetime_to_jd(datetime(month_of(last)[0] + 10, 1, 1))
@@ -1779,10 +1859,15 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
             for drive in DRIVES:
                 plan.rapid_quarters[drive.key][off] = plan.rapid_quarters[drive.key][near]
                 plan.rapid_dv[drive.key][off] = plan.rapid_dv[drive.key][near]
+    if via is not None:  # into Mercury: the Venus flyby route, over each offset's months (a sliver its neighbour's)
+        for off in plan.dv["chemical"]:
+            near = off if off in chosen else min(offsets, key=lambda o: (abs(o - off), abs(o)))
+            _take_flyby(plan, off, flyby_figure(via, chosen[near], venus_optima), RAPID_DV_FACTOR * chem_capacity)
     return plan
 
 
-def plan_fixed_leg(a: str, b: str, first: int, last: int, chem_capacity: float) -> LegPlan:
+def plan_fixed_leg(a: str, b: str, first: int, last: int, chem_capacity: float,
+                   via: LegPlan | None = None, venus_optima: list[int] | None = None) -> LegPlan:
     ba, bb = LOCATION[a].body, LOCATION[b].body
     months = sorted({int(m) for m in np.linspace(first, last, FIXED_SAMPLES).round()})
     deps = np.array([datetime_to_jd(datetime(*month_of(m), TRANSIT_DAY)) for m in months])
@@ -1801,6 +1886,11 @@ def plan_fixed_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
     _never_slower(plan.quarters)
     _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity),
                   np.zeros(deps.size, dtype=int), RAPID_DV_FACTOR * chem_capacity, reduce=np.median)
+    if via is not None:  # into Mercury: the Venus flyby route (a fixed leg to Venus: its one figure)
+        figure = flyby_figure(via, months, venus_optima)
+        _take_flyby(plan, 0, figure, RAPID_DV_FACTOR * chem_capacity)
+        if plan.dv["chemical"][0] == figure[1]:  # every sample flies it: the range is its one figure
+            plan.sampled_range["chemical"] = (figure[0], figure[0], figure[1], figure[1])
     return plan
 
 
@@ -1844,15 +1934,18 @@ def plan_legs(root: Path = ROOT) -> list[LegPlan]:
     chem_capacity = fleet_capacity("chemical", root)
     key = (first, last, chem_capacity)
     if key not in _LEG_CACHE:
-        out = []
-        for a, b, kind in LEGS:
+        venus_optima = [w.optimum_month for w in next(p for p in body_plans if p.body.key == FLYBY_VIA).windows]
+        plans: dict[tuple[str, str], LegPlan] = {}
+        # The legs into Mercury last: their chemical tables read the legs to Venus.
+        for a, b, kind in sorted(LEGS, key=lambda leg: leg[1] == FLYBY_TARGET):
+            via = plans[(a, FLYBY_VIA)] if b == FLYBY_TARGET and a != FLYBY_VIA else None
             if kind == "exact":
-                out.append(plan_exact_leg(b, body_plans, chem_capacity))
+                plans[(a, b)] = plan_exact_leg(b, body_plans, chem_capacity)
             elif kind == "cycle":
-                out.append(plan_cycle_leg(a, b, first, last, chem_capacity))
+                plans[(a, b)] = plan_cycle_leg(a, b, first, last, chem_capacity, via, venus_optima)
             else:
-                out.append(plan_fixed_leg(a, b, first, last, chem_capacity))
-        _LEG_CACHE[key] = out
+                plans[(a, b)] = plan_fixed_leg(a, b, first, last, chem_capacity, via, venus_optima)
+        _LEG_CACHE[key] = [plans[(a, b)] for a, b, _ in LEGS]
     return _LEG_CACHE[key]
 
 
@@ -2052,8 +2145,10 @@ LEGS_PREAMBLE = """# The legs between the eighteen fleet locations (solar coloni
 #          directly, so no negative number is rounded)
 #   fixed  the rest: one median figure each
 # Departure from a planet's system starts in the loose capture orbit (e = 0.9) a
-# fleet arrives in; from Earth, in its 200 km parking orbit. Read when a fleet
-# departs and when the panel draws its row: no cache. Any scope.
+# fleet arrives in; from Earth, in its 200 km parking orbit. Into Mercury on
+# chemical rockets, the cheaper of the direct transfer and MESSENGER's route by
+# Venus flybys (the leg to Venus, then 1,382 days and 2.3 km/s; FLYBY_*). Read
+# when a fleet departs and when the panel draws its row: no cache. Any scope.
 """
 
 
@@ -2065,7 +2160,9 @@ def render_legs_report(plans: list[LegPlan]) -> list[str]:
              "Departure from a planet's system starts in its loose capture orbit (eccentricity "
              f"{CAPTURE_ECCENTRICITY}), from Earth in the 200 km parking orbit; arrival is that capture orbit, "
              "a rendezvous at a small body. Chemical's delta-v is the cheapest transfer of the departure's "
-             "month; fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. "
+             "month (into Mercury, from anywhere but Venus, the cheaper of that and MESSENGER's route by Venus "
+             f"flybys: the chemical leg to Venus in the same months, then {FLYBY_TAIL_DAYS:,} days and "
+             f"{FLYBY_TAIL_DV} km/s, MESSENGER's last Venus flyby to Mercury orbit); fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. "
              f"Times are in quarter-months (a quarter is {QUARTER_DAYS:.2f} days: the fleets' clock ticks on the 1st, "
              "8th, 15th and 22nd), rounded, at least 1; a better drive is never slower.", "",
              "| Leg | Kind | Cycle (months) | Mean cycle's worst miss (months) | "
