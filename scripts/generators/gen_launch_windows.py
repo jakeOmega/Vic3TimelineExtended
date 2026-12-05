@@ -41,7 +41,11 @@ gated either, a constant 0 (lunar colonization design § 3.3).
 The rule (spec § 5.3): a departure date *d* is optimal when the target's true
 longitude at *d + T* equals Earth's at *d* + 180 degrees, where *T* is half the
 period of the transfer ellipse from Earth's radius at *d* to the target's at
-arrival. The window is the optimum's calendar month and the months either side.
+arrival. *T* is the earliest time that agrees with itself (the target's radius
+at *d + T* gives back *T*), sought from the Hohmann time to the target's
+distance at departure (``arrival_hohmann_days``); where none is near, as for
+Sedna receding from 1997, that seed stands. The window is the optimum's
+calendar month and the months either side.
 
 The premium (spec § 5.2a) is the propellant an off-window transfer needs: for
 each departure, a Lambert solver finds the least delta-v over all transfer
@@ -219,6 +223,15 @@ TOF_GRID = 24
 TOF_RANGE = (0.25, 2.6)  # times the body's Hohmann time
 TOF_REFINE_STEPS = 10
 LAMBERT_ITERATIONS = 32
+# The Hohmann time to where a body is on arrival (arrival_hohmann_days): the
+# earliest T with T = the Hohmann time to its distance at d + T, sought on a
+# scan of this many points up to HOHMANN_BRACKET times the Hohmann time to its
+# distance at departure (the seed), then bisected. A fixed-point iteration from
+# the mean distance (four steps until 2026-12-05) swung either side of Eris's
+# and ran out to Sedna's aphelion, 5,600 years on.
+HOHMANN_BRACKET = 3.0
+HOHMANN_SCAN = 24
+HOHMANN_BISECT = 30
 
 
 # The four drives of a colony fleet (slices 2-3 design § 1, § 2), slowest
@@ -386,23 +399,49 @@ def state(key: str, jd) -> tuple[np.ndarray, np.ndarray]:
     return pos, vel
 
 
-def _semi_major(key: str) -> float:
-    return STANDISH[key][0][0] if key in STANDISH else SBDB[key][1]
-
-
 def hohmann_time(r1, r2):
     return np.pi * np.sqrt(((r1 + r2) / 2.0) ** 3 / MU_SUN)
+
+
+def arrival_hohmann_days(r_from: np.ndarray, key: str, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(days, found) per departure d: the Hohmann time from radius r_from to the body
+    where it is on arrival, the earliest T = hohmann_time(r_from, |r(d + T)|). The seed
+    is the Hohmann time to its distance at departure; a scan of HOHMANN_SCAN points up
+    to HOHMANN_BRACKET seeds finds the first T past which the body is nearer than the
+    transfer reaches, and bisection refines it. Where none is in the bracket the seed
+    stands (`found` False): Sedna from 1997, receding faster than a slower transfer
+    can chase it, meets a Hohmann transfer only near aphelion."""
+    d = np.asarray(d, dtype=float)
+    pos, _ = state(key, d)
+    seed = hohmann_time(r_from, np.linalg.norm(pos, axis=-1))
+
+    def gap(t: np.ndarray) -> np.ndarray:
+        target, _ = state(key, d + t)
+        return hohmann_time(r_from, np.linalg.norm(target, axis=-1)) - t
+    lo = np.zeros_like(seed)
+    hi = np.full_like(seed, np.nan)
+    for j in range(1, HOHMANN_SCAN + 1):
+        t = seed * (HOHMANN_BRACKET * j / HOHMANN_SCAN)
+        open_ = np.isnan(hi)
+        past = open_ & (gap(t) <= 0)
+        hi = np.where(past, t, hi)
+        lo = np.where(open_ & ~past, t, lo)
+    found = ~np.isnan(hi)
+    hi = np.where(found, hi, seed)
+    lo = np.where(found, lo, seed)
+    for _ in range(HOHMANN_BISECT):
+        mid = 0.5 * (lo + hi)
+        past = gap(mid) <= 0
+        hi = np.where(found & past, mid, hi)
+        lo = np.where(found & ~past, mid, lo)
+    return np.where(found, 0.5 * (lo + hi), seed), found
 
 
 def _phase(key: str, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """(target longitude at arrival - Earth's at departure - 180 deg, wrapped to
     +-pi; the Hohmann transfer time) for departure dates d."""
     earth, _ = state("earth", d)
-    r_earth = np.linalg.norm(earth, axis=-1)
-    tof = hohmann_time(r_earth, _semi_major(key))
-    for _ in range(4):
-        target, _ = state(key, d + tof)
-        tof = hohmann_time(r_earth, np.linalg.norm(target, axis=-1))
+    tof, _ = arrival_hohmann_days(np.linalg.norm(earth, axis=-1), key, d)
     target, _ = state(key, d + tof)
     diff = np.arctan2(target[:, 1], target[:, 0]) - np.arctan2(earth[:, 1], earth[:, 0]) - np.pi
     return np.remainder(diff + np.pi, 2 * np.pi) - np.pi, tof
@@ -634,11 +673,7 @@ def plan_transit_only(body: Body, first_month: int, last_month: int) -> TransitP
     months = sorted({int(m) for m in np.linspace(first_month, last_month, MERCURY_SAMPLES).round()})
     departures = np.array([datetime_to_jd(datetime(*month_of(m), TRANSIT_DAY)) for m in months])
     earth, _ = state("earth", departures)
-    r_earth = np.linalg.norm(earth, axis=-1)
-    tof = hohmann_time(r_earth, _semi_major(body.key))
-    for _ in range(4):
-        target, _ = state(body.key, departures + tof)
-        tof = hohmann_time(r_earth, np.linalg.norm(target, axis=-1))
+    tof, _ = arrival_hohmann_days(np.linalg.norm(earth, axis=-1), body.key, departures)
     hohmann_days = float(np.median(tof))
     table = transit_months(body.key, departures, np.zeros(departures.size, dtype=int), hohmann_days)
     return TransitPlan(body, hohmann_days, {drive: by_group[0] for drive, by_group in table.items()})
@@ -1454,11 +1489,7 @@ def _pair_cost(a: str, b: str, departures: np.ndarray, parking: bool):
 
 def pair_hohmann_days(a: str, b: str, departures: np.ndarray) -> np.ndarray:
     pos, _ = state(a, departures)
-    r_a = np.linalg.norm(pos, axis=-1)
-    tof = hohmann_time(r_a, _semi_major(b))
-    for _ in range(4):
-        target, _ = state(b, departures + tof)
-        tof = hohmann_time(r_a, np.linalg.norm(target, axis=-1))
+    tof, _ = arrival_hohmann_days(np.linalg.norm(pos, axis=-1), b, departures)
     return tof
 
 

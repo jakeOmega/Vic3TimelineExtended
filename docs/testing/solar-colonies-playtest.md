@@ -2286,7 +2286,7 @@ evaluate, and the chains are generated from one table. Full Colonies.
    and the hover names the world. A fleet card's head wears the icon of the world where the fleet is or is bound.
    Nothing overflows the panel's column, in the journal entry or in the Timeline Extended window.
 2. **Fleet Destination.** From Earth on chemical rockets, the asteroids' rows read their own trips: Vesta about
-   53 weeks and 10.8 km/s at its window's best month, Ceres 63 and 12.6, Pallas 67 and 17 in red (no chemical
+   53 weeks and 10.8 km/s at its window's best month, Ceres 63 and 12.6, Pallas 67 and 17.2 in red (no chemical
    fleet's tanks reach it). Each row's window cell shows that world's own window. From Ceres, Vesta's row reads a
    trip of its own, not none.
 3. **A battle at one world, not its neighbor.** At war, send an enemy fleet to Vesta while ours holds orbit at

@@ -220,9 +220,9 @@ sr_launch_nearer_previous_mars = {
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
 #   -14:    3.35, NTP   0.83 (chemical cycles 290% to 411%)
-#   -13:    4.76, NTP   1.05 (chemical cycles 377% to 607%)
+#   -13:    4.76, NTP   1.05 (chemical cycles 376% to 607%)
 #   -12:    8.61, NTP   1.54 (chemical cycles 625% to 1167%)
-#   -11:    18.6, NTP    2.4 (chemical cycles 1281% to 2711%)
+#   -11:    18.6, NTP    2.4 (chemical cycles 1280% to 2710%)
 #   -10:   37.11, NTP   3.47 (chemical cycles 2066% to 6244%)
 #    -9:   28.96, NTP   3.05 (chemical cycles 1508% to 4703%)
 #    -8:   19.01, NTP   2.43 (chemical cycles 1079% to 2718%)
@@ -247,7 +247,7 @@ sr_launch_nearer_previous_mars = {
 #   +11:     2.9, NTP   0.75 (chemical cycles 256% to 333%)
 #   +12:    4.41, NTP      1 (chemical cycles 344% to 579%)
 #   +13:    8.25, NTP    1.5 (chemical cycles 606% to 1135%)
-#   +14:   17.33, NTP   2.31 (chemical cycles 1207% to 2472%)
+#   +14:   17.33, NTP   2.31 (chemical cycles 1207% to 2471%)
 sr_launch_premium_mars = {
 	value = 0
 	if = {
@@ -1641,13 +1641,13 @@ sr_launch_nearer_previous_vesta = {
 
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
-#    -9:   20.57, NTP   2.53 (chemical cycles 598% to 16288%)
-#    -8:   61.21, NTP   4.46 (chemical cycles 1094% to 22278%)
-#    -7:  151.22, NTP   6.89 (chemical cycles 6877% to 33933%)
-#    -6:   97.25, NTP   5.59 (chemical cycles 2615% to 31549%)
+#    -9:   20.57, NTP   2.53 (chemical cycles 598% to 16261%)
+#    -8:   61.19, NTP   4.46 (chemical cycles 1094% to 22278%)
+#    -7:  151.22, NTP   6.89 (chemical cycles 6877% to 33930%)
+#    -6:   97.25, NTP   5.59 (chemical cycles 2615% to 31541%)
 #    -5:   25.43, NTP   2.84 (chemical cycles 811% to 7218%)
-#    -4:    7.54, NTP   1.41 (chemical cycles 273% to 2092%)
-#    -3:    2.34, NTP   0.64 (chemical cycles 77% to 745%)
+#    -4:    7.54, NTP   1.41 (chemical cycles 273% to 2093%)
+#    -3:    2.34, NTP   0.64 (chemical cycles 77% to 746%)
 #    -2:    0.52, NTP   0.19 (chemical cycles 3% to 197%)
 #    -1:       0, NTP      0 (window, free)
 #    +0:       0, NTP      0 (window, free)
@@ -1659,7 +1659,7 @@ sr_launch_nearer_previous_vesta = {
 #    +6:    5.45, NTP   1.15 (chemical cycles 163% to 1320%)
 #    +7:    6.73, NTP   1.32 (chemical cycles 180% to 2078%)
 #    +8:   18.31, NTP   2.38 (chemical cycles 303% to 16826%)
-#    +9:   65.93, NTP   4.63 (chemical cycles 995% to 25972%)
+#    +9:   65.93, NTP   4.63 (chemical cycles 994% to 25972%)
 sr_launch_premium_vesta = {
 	value = 0
 	if = {
@@ -1673,7 +1673,7 @@ sr_launch_premium_vesta = {
 					value = 20.57 # offset -9
 				}
 				else = {
-					value = 61.21 # offset -8
+					value = 61.19 # offset -8
 				}
 			}
 			else = {
@@ -2308,11 +2308,11 @@ sr_launch_nearer_previous_psyche = {
 
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
-#    -9:    7.51, NTP   1.41 (chemical cycles 301% to 1885%)
+#    -9:     7.5, NTP   1.41 (chemical cycles 301% to 1880%)
 #    -8:   13.33, NTP   1.99 (chemical cycles 311% to 4203%)
-#    -7:   28.61, NTP   3.03 (chemical cycles 383% to 14119%)
-#    -6:   64.59, NTP   4.58 (chemical cycles 1905% to 26129%)
-#    -5:   51.68, NTP    4.1 (chemical cycles 1987% to 10350%)
+#    -7:    28.6, NTP   3.03 (chemical cycles 383% to 14109%)
+#    -6:   64.55, NTP   4.58 (chemical cycles 1903% to 26104%)
+#    -5:   51.67, NTP    4.1 (chemical cycles 1987% to 10350%)
 #    -4:   15.29, NTP   2.15 (chemical cycles 564% to 3272%)
 #    -3:    4.07, NTP   0.95 (chemical cycles 159% to 788%)
 #    -2:    0.76, NTP   0.26 (chemical cycles 29% to 156%)
@@ -2323,10 +2323,10 @@ sr_launch_nearer_previous_psyche = {
 #    +3:    2.36, NTP   0.65 (chemical cycles 79% to 410%)
 #    +4:     3.9, NTP   0.92 (chemical cycles 102% to 671%)
 #    +5:     5.5, NTP   1.16 (chemical cycles 121% to 1081%)
-#    +6:    7.06, NTP   1.36 (chemical cycles 151% to 2230%)
-#    +7:   11.75, NTP   1.85 (chemical cycles 216% to 9889%)
-#    +8:   26.79, NTP   2.92 (chemical cycles 489% to 24635%)
-#    +9:   59.87, NTP   4.41 (chemical cycles 1953% to 36823%)
+#    +6:    7.06, NTP   1.36 (chemical cycles 151% to 2229%)
+#    +7:   11.74, NTP   1.85 (chemical cycles 216% to 9888%)
+#    +8:   26.76, NTP   2.92 (chemical cycles 489% to 24615%)
+#    +9:   59.82, NTP   4.41 (chemical cycles 1948% to 36788%)
 sr_launch_premium_psyche = {
 	value = 0
 	if = {
@@ -2337,7 +2337,7 @@ sr_launch_premium_psyche = {
 				limit = { sr_launch_offset_psyche < -7 }
 				if = {
 					limit = { sr_launch_offset_psyche < -8 }
-					value = 7.51 # offset -9
+					value = 7.5 # offset -9
 				}
 				else = {
 					value = 13.33 # offset -8
@@ -2346,10 +2346,10 @@ sr_launch_premium_psyche = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_psyche < -6 }
-					value = 28.61 # offset -7
+					value = 28.6 # offset -7
 				}
 				else = {
-					value = 64.59 # offset -6
+					value = 64.55 # offset -6
 				}
 			}
 		}
@@ -2358,7 +2358,7 @@ sr_launch_premium_psyche = {
 				limit = { sr_launch_offset_psyche < -3 }
 				if = {
 					limit = { sr_launch_offset_psyche < -4 }
-					value = 51.68 # offset -5
+					value = 51.67 # offset -5
 				}
 				else = {
 					value = 15.29 # offset -4
@@ -2418,15 +2418,15 @@ sr_launch_premium_psyche = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_psyche < 8 }
-					value = 11.75 # offset +7
+					value = 11.74 # offset +7
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_psyche < 9 }
-						value = 26.79 # offset +8
+						value = 26.76 # offset +8
 					}
 					else = {
-						value = 59.87 # offset +9
+						value = 59.82 # offset +9
 					}
 				}
 			}
@@ -2685,8 +2685,8 @@ sr_window_next_pallas = {
 		if = { limit = { te_history_month_index <= 22789 } value = 22788.14 } # 1898.12–1899.02
 		else_if = { limit = { te_history_month_index <= 22803 } value = 22802.14 } # 1900.02–1900.04
 		else_if = { limit = { te_history_month_index <= 22816 } value = 22815.13 } # 1901.03–1901.05
-		else_if = { limit = { te_history_month_index <= 22834 } value = 22833.18 } # 1902.09–1902.11
-		else_if = { limit = { te_history_month_index <= 22850 } value = 22849.16 } # 1904.01–1904.03
+		else_if = { limit = { te_history_month_index <= 22833 } value = 22832.17 } # 1902.08–1902.10
+		else_if = { limit = { te_history_month_index <= 22850 } value = 22849.17 } # 1904.01–1904.03
 		else_if = { limit = { te_history_month_index <= 22863 } value = 22862.13 } # 1905.02–1905.04
 		else_if = { limit = { te_history_month_index <= 22877 } value = 22876.14 } # 1906.04–1906.06
 		else_if = { limit = { te_history_month_index <= 22896 } value = 22895.19 } # 1907.11–1908.01
@@ -2733,8 +2733,8 @@ sr_window_next_pallas = {
 		else_if = { limit = { te_history_month_index <= 23401 } value = 23400.16 } # 1949.12–1950.02
 		else_if = { limit = { te_history_month_index <= 23415 } value = 23414.14 } # 1951.02–1951.04
 		else_if = { limit = { te_history_month_index <= 23429 } value = 23428.14 } # 1952.04–1952.06
-		else_if = { limit = { te_history_month_index <= 23447 } value = 23446.18 } # 1953.10–1953.12
-		else_if = { limit = { te_history_month_index <= 23462 } value = 23461.15 } # 1955.01–1955.03
+		else_if = { limit = { te_history_month_index <= 23448 } value = 23447.19 } # 1953.11–1954.01
+		else_if = { limit = { te_history_month_index <= 23462 } value = 23461.14 } # 1955.01–1955.03
 		else_if = { limit = { te_history_month_index <= 23475 } value = 23474.13 } # 1956.02–1956.04
 		else_if = { limit = { te_history_month_index <= 23491 } value = 23490.16 } # 1957.06–1957.08
 		else_if = { limit = { te_history_month_index <= 23509 } value = 23508.18 } # 1958.12–1959.02
@@ -2848,8 +2848,8 @@ sr_window_next_pallas = {
 		else_if = { limit = { te_history_month_index <= 24826 } value = 24825.18 } # 2068.09–2068.11
 		else_if = { limit = { te_history_month_index <= 24842 } value = 24841.16 } # 2070.01–2070.03
 		else_if = { limit = { te_history_month_index <= 24855 } value = 24854.13 } # 2071.02–2071.04
-		else_if = { limit = { te_history_month_index <= 24870 } value = 24869.15 } # 2072.05–2072.07
-		else_if = { limit = { te_history_month_index <= 24888 } value = 24887.18 } # 2073.11–2074.01
+		else_if = { limit = { te_history_month_index <= 24869 } value = 24868.14 } # 2072.04–2072.06
+		else_if = { limit = { te_history_month_index <= 24888 } value = 24887.19 } # 2073.11–2074.01
 		else_if = { limit = { te_history_month_index <= 24902 } value = 24901.14 } # 2075.01–2075.03
 		else_if = { limit = { te_history_month_index <= 24916 } value = 24915.14 } # 2076.03–2076.05
 		else_if = { limit = { te_history_month_index <= 24932 } value = 24931.16 } # 2077.07–2077.09
@@ -2945,27 +2945,27 @@ sr_launch_nearer_previous_pallas = {
 
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
-#   -10:    7.42, NTP    1.4 (chemical cycles 42% to 18506%)
-#    -9:   19.51, NTP   2.46 (chemical cycles 43% to 14170%)
-#    -8:   59.02, NTP   4.38 (chemical cycles 158% to 59481%)
-#    -7:  151.01, NTP   6.89 (chemical cycles 588% to 100000%)
-#    -6:  102.99, NTP   5.75 (chemical cycles 942% to 100000%)
-#    -5:   38.69, NTP   3.54 (chemical cycles 338% to 26391%)
-#    -4:   13.19, NTP   1.98 (chemical cycles 93% to 7000%)
-#    -3:    5.38, NTP   1.14 (chemical cycles 1% to 1996%)
-#    -2:    1.73, NTP   0.51 (chemical cycles 0% to 683%)
+#   -10:     7.1, NTP   1.36 (chemical cycles 40% to 18506%)
+#    -9:   18.05, NTP   2.36 (chemical cycles 36% to 13146%)
+#    -8:   50.83, NTP   4.07 (chemical cycles 120% to 59480%)
+#    -7:  136.02, NTP   6.56 (chemical cycles 588% to 100000%)
+#    -6:   99.96, NTP   5.67 (chemical cycles 942% to 100000%)
+#    -5:   40.77, NTP   3.64 (chemical cycles 338% to 26391%)
+#    -4:   13.59, NTP   2.01 (chemical cycles 93% to 7000%)
+#    -3:    5.27, NTP   1.13 (chemical cycles 1% to 1996%)
+#    -2:     1.6, NTP   0.48 (chemical cycles 0% to 683%)
 #    -1:       0, NTP      0 (window, free)
 #    +0:       0, NTP      0 (window, free)
 #    +1:       0, NTP      0 (window, free)
-#    +2:    0.55, NTP    0.2 (chemical cycles 0% to 281%)
-#    +3:    2.34, NTP   0.64 (chemical cycles 0% to 1799%)
-#    +4:    6.09, NTP   1.24 (chemical cycles 0% to 4582%)
-#    +5:    7.96, NTP   1.46 (chemical cycles 15% to 9777%)
-#    +6:   13.57, NTP   2.01 (chemical cycles 6% to 33712%)
-#    +7:   31.44, NTP   3.18 (chemical cycles 27% to 100000%)
-#    +8:   74.83, NTP   4.93 (chemical cycles 112% to 59668%)
-#    +9:   55.44, NTP   4.25 (chemical cycles 250% to 44117%)
-#   +10:   20.63, NTP   2.54 (chemical cycles 237% to 12432%)
+#    +2:    0.51, NTP   0.19 (chemical cycles 0% to 281%)
+#    +3:    2.21, NTP   0.62 (chemical cycles 0% to 1799%)
+#    +4:    5.49, NTP   1.16 (chemical cycles 0% to 4582%)
+#    +5:    7.33, NTP   1.39 (chemical cycles 12% to 8845%)
+#    +6:   13.31, NTP   1.99 (chemical cycles 5% to 33713%)
+#    +7:   29.85, NTP   3.09 (chemical cycles 6% to 100000%)
+#    +8:   62.41, NTP   4.51 (chemical cycles 17% to 59667%)
+#    +9:   58.74, NTP   4.37 (chemical cycles 250% to 44118%)
+#   +10:   19.91, NTP   2.49 (chemical cycles 100% to 12432%)
 sr_launch_premium_pallas = {
 	value = 0
 	if = {
@@ -2976,24 +2976,24 @@ sr_launch_premium_pallas = {
 				limit = { sr_launch_offset_pallas < -8 }
 				if = {
 					limit = { sr_launch_offset_pallas < -9 }
-					value = 7.42 # offset -10
+					value = 7.1 # offset -10
 				}
 				else = {
-					value = 19.51 # offset -9
+					value = 18.05 # offset -9
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_pallas < -7 }
-					value = 59.02 # offset -8
+					value = 50.83 # offset -8
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < -6 }
-						value = 151.01 # offset -7
+						value = 136.02 # offset -7
 					}
 					else = {
-						value = 102.99 # offset -6
+						value = 99.96 # offset -6
 					}
 				}
 			}
@@ -3003,21 +3003,21 @@ sr_launch_premium_pallas = {
 				limit = { sr_launch_offset_pallas < -3 }
 				if = {
 					limit = { sr_launch_offset_pallas < -4 }
-					value = 38.69 # offset -5
+					value = 40.77 # offset -5
 				}
 				else = {
-					value = 13.19 # offset -4
+					value = 13.59 # offset -4
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_pallas < -2 }
-					value = 5.38 # offset -3
+					value = 5.27 # offset -3
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < -1 }
-						value = 1.73 # offset -2
+						value = 1.6 # offset -2
 					}
 					else = {
 						value = 0 # offset -1
@@ -3036,15 +3036,15 @@ sr_launch_premium_pallas = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_pallas < 3 }
-					value = 0.55 # offset +2
+					value = 0.51 # offset +2
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < 4 }
-						value = 2.34 # offset +3
+						value = 2.21 # offset +3
 					}
 					else = {
-						value = 6.09 # offset +4
+						value = 5.49 # offset +4
 					}
 				}
 			}
@@ -3054,30 +3054,30 @@ sr_launch_premium_pallas = {
 				limit = { sr_launch_offset_pallas < 8 }
 				if = {
 					limit = { sr_launch_offset_pallas < 6 }
-					value = 7.96 # offset +5
+					value = 7.33 # offset +5
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < 7 }
-						value = 13.57 # offset +6
+						value = 13.31 # offset +6
 					}
 					else = {
-						value = 31.44 # offset +7
+						value = 29.85 # offset +7
 					}
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_pallas < 9 }
-					value = 74.83 # offset +8
+					value = 62.41 # offset +8
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < 10 }
-						value = 55.44 # offset +9
+						value = 58.74 # offset +9
 					}
 					else = {
-						value = 20.63 # offset +10
+						value = 19.91 # offset +10
 					}
 				}
 			}
@@ -3094,24 +3094,24 @@ sr_launch_premium_ntp_pallas = {
 				limit = { sr_launch_offset_pallas < -8 }
 				if = {
 					limit = { sr_launch_offset_pallas < -9 }
-					value = 1.4 # offset -10
+					value = 1.36 # offset -10
 				}
 				else = {
-					value = 2.46 # offset -9
+					value = 2.36 # offset -9
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_pallas < -7 }
-					value = 4.38 # offset -8
+					value = 4.07 # offset -8
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < -6 }
-						value = 6.89 # offset -7
+						value = 6.56 # offset -7
 					}
 					else = {
-						value = 5.75 # offset -6
+						value = 5.67 # offset -6
 					}
 				}
 			}
@@ -3121,21 +3121,21 @@ sr_launch_premium_ntp_pallas = {
 				limit = { sr_launch_offset_pallas < -3 }
 				if = {
 					limit = { sr_launch_offset_pallas < -4 }
-					value = 3.54 # offset -5
+					value = 3.64 # offset -5
 				}
 				else = {
-					value = 1.98 # offset -4
+					value = 2.01 # offset -4
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_pallas < -2 }
-					value = 1.14 # offset -3
+					value = 1.13 # offset -3
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < -1 }
-						value = 0.51 # offset -2
+						value = 0.48 # offset -2
 					}
 					else = {
 						value = 0 # offset -1
@@ -3154,15 +3154,15 @@ sr_launch_premium_ntp_pallas = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_pallas < 3 }
-					value = 0.2 # offset +2
+					value = 0.19 # offset +2
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < 4 }
-						value = 0.64 # offset +3
+						value = 0.62 # offset +3
 					}
 					else = {
-						value = 1.24 # offset +4
+						value = 1.16 # offset +4
 					}
 				}
 			}
@@ -3172,30 +3172,30 @@ sr_launch_premium_ntp_pallas = {
 				limit = { sr_launch_offset_pallas < 8 }
 				if = {
 					limit = { sr_launch_offset_pallas < 6 }
-					value = 1.46 # offset +5
+					value = 1.39 # offset +5
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < 7 }
-						value = 2.01 # offset +6
+						value = 1.99 # offset +6
 					}
 					else = {
-						value = 3.18 # offset +7
+						value = 3.09 # offset +7
 					}
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_pallas < 9 }
-					value = 4.93 # offset +8
+					value = 4.51 # offset +8
 				}
 				else = {
 					if = {
 						limit = { sr_launch_offset_pallas < 10 }
-						value = 4.25 # offset +9
+						value = 4.37 # offset +9
 					}
 					else = {
-						value = 2.54 # offset +10
+						value = 2.49 # offset +10
 					}
 				}
 			}
@@ -3203,7 +3203,7 @@ sr_launch_premium_ntp_pallas = {
 	}
 }
 
-# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (509 days) whatever the month; the others by months from the optimum,
+# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (510 days) whatever the month; the others by months from the optimum,
 # a departure on day 15 averaged over the same 16 cycles:
 #   -10: fusion 17, torch 1, antimatter 1
 #    -9: fusion 17, torch 1, antimatter 1
@@ -3211,12 +3211,12 @@ sr_launch_premium_ntp_pallas = {
 #    -7: fusion 17, torch 2, antimatter 1
 #    -6: fusion 15, torch 2, antimatter 1
 #    -5: fusion 15, torch 2, antimatter 1
-#    -4: fusion 12, torch 2, antimatter 1
+#    -4: fusion 13, torch 2, antimatter 1
 #    -3: fusion 13, torch 2, antimatter 1
 #    -2: fusion 14, torch 2, antimatter 1
 #    -1: fusion 14, torch 2, antimatter 1
 #    +0: fusion 13, torch 2, antimatter 1
-#    +1: fusion 7, torch 2, antimatter 1
+#    +1: fusion 8, torch 2, antimatter 1
 #    +2: fusion 8, torch 1, antimatter 1
 #    +3: fusion 11, torch 1, antimatter 1
 #    +4: fusion 17, torch 1, antimatter 1
@@ -3261,7 +3261,7 @@ sr_transit_fusion_pallas = {
 					value = 15 # offset -5
 				}
 				else = {
-					value = 12 # offset -4
+					value = 13 # offset -4
 				}
 			}
 			else = {
@@ -3285,7 +3285,7 @@ sr_transit_fusion_pallas = {
 					value = 13 # offset +0
 				}
 				else = {
-					value = 7 # offset +1
+					value = 8 # offset +1
 				}
 			}
 			else = {
@@ -3645,9 +3645,9 @@ sr_launch_nearer_previous_hygiea = {
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
 #    -8:   14.88, NTP   2.12 (chemical cycles 469% to 5921%)
-#    -7:   43.95, NTP   3.78 (chemical cycles 959% to 19027%)
-#    -6:  130.57, NTP   6.43 (chemical cycles 3425% to 67199%)
-#    -5:   68.95, NTP   4.73 (chemical cycles 2585% to 23481%)
+#    -7:   43.94, NTP   3.78 (chemical cycles 958% to 19022%)
+#    -6:  130.55, NTP   6.43 (chemical cycles 3425% to 67199%)
+#    -5:   68.94, NTP   4.73 (chemical cycles 2585% to 23481%)
 #    -4:    17.4, NTP   2.31 (chemical cycles 653% to 4837%)
 #    -3:    4.44, NTP   1.01 (chemical cycles 161% to 994%)
 #    -2:     0.8, NTP   0.27 (chemical cycles 16% to 175%)
@@ -3657,10 +3657,10 @@ sr_launch_nearer_previous_hygiea = {
 #    +2:    0.86, NTP   0.29 (chemical cycles 27% to 192%)
 #    +3:    2.05, NTP   0.58 (chemical cycles 74% to 436%)
 #    +4:    3.28, NTP   0.82 (chemical cycles 158% to 740%)
-#    +5:    4.59, NTP   1.03 (chemical cycles 190% to 1073%)
-#    +6:    8.73, NTP   1.55 (chemical cycles 197% to 3693%)
-#    +7:   21.88, NTP   2.62 (chemical cycles 280% to 8496%)
-#    +8:   68.32, NTP   4.71 (chemical cycles 1133% to 24080%)
+#    +5:    4.58, NTP   1.03 (chemical cycles 190% to 1073%)
+#    +6:    8.73, NTP   1.55 (chemical cycles 197% to 3688%)
+#    +7:   21.87, NTP   2.62 (chemical cycles 280% to 8496%)
+#    +8:    68.3, NTP   4.71 (chemical cycles 1133% to 24070%)
 sr_launch_premium_hygiea = {
 	value = 0
 	if = {
@@ -3674,16 +3674,16 @@ sr_launch_premium_hygiea = {
 					value = 14.88 # offset -8
 				}
 				else = {
-					value = 43.95 # offset -7
+					value = 43.94 # offset -7
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_hygiea < -5 }
-					value = 130.57 # offset -6
+					value = 130.55 # offset -6
 				}
 				else = {
-					value = 68.95 # offset -5
+					value = 68.94 # offset -5
 				}
 			}
 		}
@@ -3734,7 +3734,7 @@ sr_launch_premium_hygiea = {
 					value = 3.28 # offset +4
 				}
 				else = {
-					value = 4.59 # offset +5
+					value = 4.58 # offset +5
 				}
 			}
 			else = {
@@ -3745,10 +3745,10 @@ sr_launch_premium_hygiea = {
 				else = {
 					if = {
 						limit = { sr_launch_offset_hygiea < 8 }
-						value = 21.88 # offset +7
+						value = 21.87 # offset +7
 					}
 					else = {
-						value = 68.32 # offset +8
+						value = 68.3 # offset +8
 					}
 				}
 			}
@@ -7199,8 +7199,8 @@ sr_window_next_pluto = {
 		limit = { year < 2020 }
 		if = { limit = { te_history_month_index <= 24002 } value = 24001.12 } # 2000.01–2000.03
 		else_if = { limit = { te_history_month_index <= 24014 } value = 24013.12 } # 2001.01–2001.03
-		else_if = { limit = { te_history_month_index <= 24026 } value = 24025.12 } # 2002.01–2002.03
-		else_if = { limit = { te_history_month_index <= 24039 } value = 24038.13 } # 2003.02–2003.04
+		else_if = { limit = { te_history_month_index <= 24027 } value = 24026.13 } # 2002.02–2002.04
+		else_if = { limit = { te_history_month_index <= 24039 } value = 24038.12 } # 2003.02–2003.04
 		else_if = { limit = { te_history_month_index <= 24051 } value = 24050.12 } # 2004.02–2004.04
 		else_if = { limit = { te_history_month_index <= 24063 } value = 24062.12 } # 2005.02–2005.04
 		else_if = { limit = { te_history_month_index <= 24075 } value = 24074.12 } # 2006.02–2006.04
@@ -7332,8 +7332,8 @@ sr_window_next_pluto = {
 		else_if = { limit = { te_history_month_index <= 25350 } value = 25349.12 } # 2112.05–2112.07
 		else_if = { limit = { te_history_month_index <= 25362 } value = 25361.12 } # 2113.05–2113.07
 		else_if = { limit = { te_history_month_index <= 25374 } value = 25373.12 } # 2114.05–2114.07
-		else_if = { limit = { te_history_month_index <= 25386 } value = 25385.12 } # 2115.05–2115.07
-		else_if = { limit = { te_history_month_index <= 25399 } value = 25398.13 } # 2116.06–2116.08
+		else_if = { limit = { te_history_month_index <= 25387 } value = 25386.13 } # 2115.06–2115.08
+		else_if = { limit = { te_history_month_index <= 25399 } value = 25398.12 } # 2116.06–2116.08
 		else_if = { limit = { te_history_month_index <= 25411 } value = 25410.12 } # 2117.06–2117.08
 		else_if = { limit = { te_history_month_index <= 25423 } value = 25422.12 } # 2118.06–2118.08
 		else_if = { limit = { te_history_month_index <= 25435 } value = 25434.12 } # 2119.06–2119.08
@@ -7392,21 +7392,21 @@ sr_launch_nearer_previous_pluto = {
 
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
-#    -7:    5.67, NTP   1.18 (chemical cycles 0% to 4203%)
-#    -6:   14.34, NTP   2.07 (chemical cycles 3% to 17828%)
-#    -5:   37.84, NTP    3.5 (chemical cycles 102% to 54166%)
-#    -4:   33.58, NTP   3.29 (chemical cycles 202% to 25978%)
+#    -7:    5.65, NTP   1.18 (chemical cycles 0% to 4203%)
+#    -6:    14.2, NTP   2.06 (chemical cycles 3% to 17457%)
+#    -5:   37.38, NTP   3.48 (chemical cycles 102% to 54166%)
+#    -4:   33.46, NTP   3.29 (chemical cycles 201% to 25978%)
 #    -3:   14.22, NTP   2.06 (chemical cycles 274% to 4321%)
-#    -2:    3.18, NTP    0.8 (chemical cycles 38% to 875%)
+#    -2:    3.19, NTP    0.8 (chemical cycles 38% to 875%)
 #    -1:       0, NTP      0 (window, free)
 #    +0:       0, NTP      0 (window, free)
 #    +1:       0, NTP      0 (window, free)
-#    +2:    0.43, NTP   0.16 (chemical cycles 0% to 384%)
+#    +2:    0.42, NTP   0.16 (chemical cycles 0% to 384%)
 #    +3:    1.37, NTP   0.43 (chemical cycles 0% to 902%)
-#    +4:    2.16, NTP    0.6 (chemical cycles 0% to 1290%)
-#    +5:    5.52, NTP   1.16 (chemical cycles 0% to 4209%)
-#    +6:   13.73, NTP   2.02 (chemical cycles 4% to 16306%)
-#    +7:    36.8, NTP   3.45 (chemical cycles 103% to 58670%)
+#    +4:    2.15, NTP    0.6 (chemical cycles 0% to 1290%)
+#    +5:     5.5, NTP   1.16 (chemical cycles 0% to 4209%)
+#    +6:   13.61, NTP   2.01 (chemical cycles 4% to 15965%)
+#    +7:   36.38, NTP   3.43 (chemical cycles 103% to 58670%)
 sr_launch_premium_pluto = {
 	value = 0
 	if = {
@@ -7415,15 +7415,15 @@ sr_launch_premium_pluto = {
 			limit = { sr_launch_offset_pluto < -4 }
 			if = {
 				limit = { sr_launch_offset_pluto < -6 }
-				value = 5.67 # offset -7
+				value = 5.65 # offset -7
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_pluto < -5 }
-					value = 14.34 # offset -6
+					value = 14.2 # offset -6
 				}
 				else = {
-					value = 37.84 # offset -5
+					value = 37.38 # offset -5
 				}
 			}
 		}
@@ -7432,7 +7432,7 @@ sr_launch_premium_pluto = {
 				limit = { sr_launch_offset_pluto < -2 }
 				if = {
 					limit = { sr_launch_offset_pluto < -3 }
-					value = 33.58 # offset -4
+					value = 33.46 # offset -4
 				}
 				else = {
 					value = 14.22 # offset -3
@@ -7441,7 +7441,7 @@ sr_launch_premium_pluto = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_pluto < -1 }
-					value = 3.18 # offset -2
+					value = 3.19 # offset -2
 				}
 				else = {
 					value = 0 # offset -1
@@ -7459,7 +7459,7 @@ sr_launch_premium_pluto = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_pluto < 3 }
-					value = 0.43 # offset +2
+					value = 0.42 # offset +2
 				}
 				else = {
 					value = 1.37 # offset +3
@@ -7471,19 +7471,19 @@ sr_launch_premium_pluto = {
 				limit = { sr_launch_offset_pluto < 6 }
 				if = {
 					limit = { sr_launch_offset_pluto < 5 }
-					value = 2.16 # offset +4
+					value = 2.15 # offset +4
 				}
 				else = {
-					value = 5.52 # offset +5
+					value = 5.5 # offset +5
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_pluto < 7 }
-					value = 13.73 # offset +6
+					value = 13.61 # offset +6
 				}
 				else = {
-					value = 36.8 # offset +7
+					value = 36.38 # offset +7
 				}
 			}
 		}
@@ -7502,10 +7502,10 @@ sr_launch_premium_ntp_pluto = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_pluto < -5 }
-					value = 2.07 # offset -6
+					value = 2.06 # offset -6
 				}
 				else = {
-					value = 3.5 # offset -5
+					value = 3.48 # offset -5
 				}
 			}
 		}
@@ -7562,22 +7562,22 @@ sr_launch_premium_ntp_pluto = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_pluto < 7 }
-					value = 2.02 # offset +6
+					value = 2.01 # offset +6
 				}
 				else = {
-					value = 3.45 # offset +7
+					value = 3.43 # offset +7
 				}
 			}
 		}
 	}
 }
 
-# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (18610 days) whatever the month; the others by months from the optimum,
+# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (18653 days) whatever the month; the others by months from the optimum,
 # a departure on day 15 averaged over the same 16 cycles:
-#    -7: fusion 611, torch 12, antimatter 4
-#    -6: fusion 611, torch 12, antimatter 4
-#    -5: fusion 611, torch 12, antimatter 4
-#    -4: fusion 611, torch 13, antimatter 4
+#    -7: fusion 613, torch 12, antimatter 4
+#    -6: fusion 613, torch 12, antimatter 4
+#    -5: fusion 613, torch 12, antimatter 4
+#    -4: fusion 613, torch 13, antimatter 4
 #    -3: fusion 222, torch 13, antimatter 4
 #    -2: fusion 218, torch 13, antimatter 4
 #    -1: fusion 303, torch 13, antimatter 4
@@ -7585,25 +7585,25 @@ sr_launch_premium_ntp_pluto = {
 #    +1: fusion 150, torch 12, antimatter 4
 #    +2: fusion 243, torch 12, antimatter 4
 #    +3: fusion 459, torch 12, antimatter 4
-#    +4: fusion 611, torch 12, antimatter 4
-#    +5: fusion 611, torch 12, antimatter 4
-#    +6: fusion 611, torch 12, antimatter 4
-#    +7: fusion 611, torch 12, antimatter 4
-sr_transit_chemical_pluto = { value = 611 }
+#    +4: fusion 613, torch 12, antimatter 4
+#    +5: fusion 613, torch 12, antimatter 4
+#    +6: fusion 613, torch 12, antimatter 4
+#    +7: fusion 613, torch 12, antimatter 4
+sr_transit_chemical_pluto = { value = 613 }
 sr_transit_fusion_pluto = {
 	value = 0
 	if = {
 		limit = { sr_launch_offset_pluto < 0 }
 		if = {
 			limit = { sr_launch_offset_pluto < -4 }
-			value = 611 # offsets -7 to -5
+			value = 613 # offsets -7 to -5
 		}
 		else = {
 			if = {
 				limit = { sr_launch_offset_pluto < -2 }
 				if = {
 					limit = { sr_launch_offset_pluto < -3 }
-					value = 611 # offset -4
+					value = 613 # offset -4
 				}
 				else = {
 					value = 222 # offset -3
@@ -7644,7 +7644,7 @@ sr_transit_fusion_pluto = {
 			}
 		}
 		else = {
-			value = 611 # offsets +4 to +7
+			value = 613 # offsets +4 to +7
 		}
 	}
 }
@@ -7752,14 +7752,14 @@ sr_window_next_eris = {
 		else_if = { limit = { te_history_month_index <= 23380 } value = 23379.12 } # 1948.03–1948.05
 		else_if = { limit = { te_history_month_index <= 23392 } value = 23391.12 } # 1949.03–1949.05
 		else_if = { limit = { te_history_month_index <= 23404 } value = 23403.12 } # 1950.03–1950.05
-		else_if = { limit = { te_history_month_index <= 23416 } value = 23415.12 } # 1951.03–1951.05
-		else_if = { limit = { te_history_month_index <= 23428 } value = 23427.12 } # 1952.03–1952.05
+		else_if = { limit = { te_history_month_index <= 23417 } value = 23416.13 } # 1951.04–1951.06
+		else_if = { limit = { te_history_month_index <= 23428 } value = 23427.11 } # 1952.03–1952.05
 		else_if = { limit = { te_history_month_index <= 23440 } value = 23439.12 } # 1953.03–1953.05
-		else_if = { limit = { te_history_month_index <= 23452 } value = 23451.12 } # 1954.03–1954.05
-		else_if = { limit = { te_history_month_index <= 23464 } value = 23463.12 } # 1955.03–1955.05
-		else_if = { limit = { te_history_month_index <= 23476 } value = 23475.12 } # 1956.03–1956.05
-		else_if = { limit = { te_history_month_index <= 23488 } value = 23487.12 } # 1957.03–1957.05
-		else_if = { limit = { te_history_month_index <= 23501 } value = 23500.13 } # 1958.04–1958.06
+		else_if = { limit = { te_history_month_index <= 23453 } value = 23452.13 } # 1954.04–1954.06
+		else_if = { limit = { te_history_month_index <= 23465 } value = 23464.12 } # 1955.04–1955.06
+		else_if = { limit = { te_history_month_index <= 23477 } value = 23476.12 } # 1956.04–1956.06
+		else_if = { limit = { te_history_month_index <= 23489 } value = 23488.12 } # 1957.04–1957.06
+		else_if = { limit = { te_history_month_index <= 23501 } value = 23500.12 } # 1958.04–1958.06
 		else_if = { limit = { te_history_month_index <= 23513 } value = 23512.12 } # 1959.04–1959.06
 		else = { value = 23524.12 } # 1960.04–1960.06
 	}
@@ -7899,11 +7899,11 @@ sr_window_next_eris = {
 		else_if = { limit = { te_history_month_index <= 24857 } value = 24856.12 } # 2071.04–2071.06
 		else_if = { limit = { te_history_month_index <= 24869 } value = 24868.12 } # 2072.04–2072.06
 		else_if = { limit = { te_history_month_index <= 24881 } value = 24880.12 } # 2073.04–2073.06
-		else_if = { limit = { te_history_month_index <= 24894 } value = 24893.13 } # 2074.05–2074.07
-		else_if = { limit = { te_history_month_index <= 24906 } value = 24905.12 } # 2075.05–2075.07
-		else_if = { limit = { te_history_month_index <= 24918 } value = 24917.12 } # 2076.05–2076.07
-		else_if = { limit = { te_history_month_index <= 24930 } value = 24929.12 } # 2077.05–2077.07
-		else_if = { limit = { te_history_month_index <= 24942 } value = 24941.12 } # 2078.05–2078.07
+		else_if = { limit = { te_history_month_index <= 24893 } value = 24892.12 } # 2074.04–2074.06
+		else_if = { limit = { te_history_month_index <= 24905 } value = 24904.12 } # 2075.04–2075.06
+		else_if = { limit = { te_history_month_index <= 24917 } value = 24916.12 } # 2076.04–2076.06
+		else_if = { limit = { te_history_month_index <= 24929 } value = 24928.12 } # 2077.04–2077.06
+		else_if = { limit = { te_history_month_index <= 24942 } value = 24941.13 } # 2078.05–2078.07
 		else_if = { limit = { te_history_month_index <= 24954 } value = 24953.12 } # 2079.05–2079.07
 		else = { value = 24965.12 } # 2080.05–2080.07
 	}
@@ -7957,19 +7957,19 @@ sr_window_next_eris = {
 	}
 	else = {
 		if = { limit = { te_history_month_index <= 25446 } value = 25445.12 } # 2120.05–2120.07
-		else_if = { limit = { te_history_month_index <= 25459 } value = 25458.13 } # 2121.06–2121.08
-		else_if = { limit = { te_history_month_index <= 25471 } value = 25470.12 } # 2122.06–2122.08
-		else_if = { limit = { te_history_month_index <= 25483 } value = 25482.12 } # 2123.06–2123.08
-		else_if = { limit = { te_history_month_index <= 25495 } value = 25494.12 } # 2124.06–2124.08
-		else_if = { limit = { te_history_month_index <= 25507 } value = 25506.12 } # 2125.06–2125.08
-		else_if = { limit = { te_history_month_index <= 25519 } value = 25518.12 } # 2126.06–2126.08
-		else_if = { limit = { te_history_month_index <= 25531 } value = 25530.12 } # 2127.06–2127.08
-		else_if = { limit = { te_history_month_index <= 25543 } value = 25542.12 } # 2128.06–2128.08
-		else_if = { limit = { te_history_month_index <= 25555 } value = 25554.12 } # 2129.06–2129.08
-		else_if = { limit = { te_history_month_index <= 25567 } value = 25566.12 } # 2130.06–2130.08
-		else_if = { limit = { te_history_month_index <= 25579 } value = 25578.12 } # 2131.06–2131.08
-		else_if = { limit = { te_history_month_index <= 25591 } value = 25590.12 } # 2132.06–2132.08
-		else_if = { limit = { te_history_month_index <= 25603 } value = 25602.12 } # 2133.06–2133.08
+		else_if = { limit = { te_history_month_index <= 25458 } value = 25457.12 } # 2121.05–2121.07
+		else_if = { limit = { te_history_month_index <= 25470 } value = 25469.12 } # 2122.05–2122.07
+		else_if = { limit = { te_history_month_index <= 25482 } value = 25481.12 } # 2123.05–2123.07
+		else_if = { limit = { te_history_month_index <= 25494 } value = 25493.12 } # 2124.05–2124.07
+		else_if = { limit = { te_history_month_index <= 25506 } value = 25505.12 } # 2125.05–2125.07
+		else_if = { limit = { te_history_month_index <= 25518 } value = 25517.12 } # 2126.05–2126.07
+		else_if = { limit = { te_history_month_index <= 25530 } value = 25529.12 } # 2127.05–2127.07
+		else_if = { limit = { te_history_month_index <= 25542 } value = 25541.12 } # 2128.05–2128.07
+		else_if = { limit = { te_history_month_index <= 25554 } value = 25553.12 } # 2129.05–2129.07
+		else_if = { limit = { te_history_month_index <= 25566 } value = 25565.12 } # 2130.05–2130.07
+		else_if = { limit = { te_history_month_index <= 25578 } value = 25577.12 } # 2131.05–2131.07
+		else_if = { limit = { te_history_month_index <= 25590 } value = 25589.12 } # 2132.05–2132.07
+		else_if = { limit = { te_history_month_index <= 25603 } value = 25602.13 } # 2133.06–2133.08
 		else_if = { limit = { te_history_month_index <= 25615 } value = 25614.12 } # 2134.06–2134.08
 		else_if = { limit = { te_history_month_index <= 25627 } value = 25626.12 } # 2135.06–2135.08
 		else = { value = 25638.12 } # 2136.06–2136.08
@@ -8008,21 +8008,21 @@ sr_launch_nearer_previous_eris = {
 
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
-#    -7:    2.63, NTP    0.7 (chemical cycles 0% to 60727%)
-#    -6:    5.62, NTP   1.17 (chemical cycles 0% to 90324%)
-#    -5:   16.33, NTP   2.23 (chemical cycles 0% to 100000%)
-#    -4:   35.97, NTP   3.41 (chemical cycles 191% to 69022%)
-#    -3:   15.61, NTP   2.17 (chemical cycles 201% to 9308%)
-#    -2:    2.85, NTP   0.74 (chemical cycles 120% to 1218%)
+#    -7:    1.94, NTP   0.56 (chemical cycles 0% to 26661%)
+#    -6:    4.82, NTP   1.06 (chemical cycles 0% to 85100%)
+#    -5:   13.68, NTP   2.02 (chemical cycles 0% to 100000%)
+#    -4:   33.38, NTP   3.28 (chemical cycles 191% to 59420%)
+#    -3:   15.55, NTP   2.17 (chemical cycles 201% to 9309%)
+#    -2:    2.81, NTP   0.73 (chemical cycles 120% to 1030%)
 #    -1:       0, NTP      0 (window, free)
 #    +0:       0, NTP      0 (window, free)
 #    +1:       0, NTP      0 (window, free)
 #    +2:    0.58, NTP   0.21 (chemical cycles 0% to 588%)
-#    +3:    1.57, NTP   0.47 (chemical cycles 0% to 2605%)
-#    +4:    1.16, NTP   0.37 (chemical cycles 0% to 5257%)
-#    +5:    2.61, NTP    0.7 (chemical cycles 0% to 60228%)
-#    +6:    5.38, NTP   1.14 (chemical cycles 0% to 88536%)
-#    +7:   15.97, NTP    2.2 (chemical cycles 0% to 100000%)
+#    +3:    1.49, NTP   0.45 (chemical cycles 0% to 1509%)
+#    +4:    0.98, NTP   0.32 (chemical cycles 0% to 5260%)
+#    +5:    1.85, NTP   0.54 (chemical cycles 0% to 26300%)
+#    +6:    4.75, NTP   1.05 (chemical cycles 0% to 83981%)
+#    +7:   13.41, NTP   1.99 (chemical cycles 0% to 100000%)
 sr_launch_premium_eris = {
 	value = 0
 	if = {
@@ -8031,15 +8031,15 @@ sr_launch_premium_eris = {
 			limit = { sr_launch_offset_eris < -4 }
 			if = {
 				limit = { sr_launch_offset_eris < -6 }
-				value = 2.63 # offset -7
+				value = 1.94 # offset -7
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_eris < -5 }
-					value = 5.62 # offset -6
+					value = 4.82 # offset -6
 				}
 				else = {
-					value = 16.33 # offset -5
+					value = 13.68 # offset -5
 				}
 			}
 		}
@@ -8048,16 +8048,16 @@ sr_launch_premium_eris = {
 				limit = { sr_launch_offset_eris < -2 }
 				if = {
 					limit = { sr_launch_offset_eris < -3 }
-					value = 35.97 # offset -4
+					value = 33.38 # offset -4
 				}
 				else = {
-					value = 15.61 # offset -3
+					value = 15.55 # offset -3
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_eris < -1 }
-					value = 2.85 # offset -2
+					value = 2.81 # offset -2
 				}
 				else = {
 					value = 0 # offset -1
@@ -8078,7 +8078,7 @@ sr_launch_premium_eris = {
 					value = 0.58 # offset +2
 				}
 				else = {
-					value = 1.57 # offset +3
+					value = 1.49 # offset +3
 				}
 			}
 		}
@@ -8087,19 +8087,19 @@ sr_launch_premium_eris = {
 				limit = { sr_launch_offset_eris < 6 }
 				if = {
 					limit = { sr_launch_offset_eris < 5 }
-					value = 1.16 # offset +4
+					value = 0.98 # offset +4
 				}
 				else = {
-					value = 2.61 # offset +5
+					value = 1.85 # offset +5
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_eris < 7 }
-					value = 5.38 # offset +6
+					value = 4.75 # offset +6
 				}
 				else = {
-					value = 15.97 # offset +7
+					value = 13.41 # offset +7
 				}
 			}
 		}
@@ -8113,15 +8113,15 @@ sr_launch_premium_ntp_eris = {
 			limit = { sr_launch_offset_eris < -4 }
 			if = {
 				limit = { sr_launch_offset_eris < -6 }
-				value = 0.7 # offset -7
+				value = 0.56 # offset -7
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_eris < -5 }
-					value = 1.17 # offset -6
+					value = 1.06 # offset -6
 				}
 				else = {
-					value = 2.23 # offset -5
+					value = 2.02 # offset -5
 				}
 			}
 		}
@@ -8130,7 +8130,7 @@ sr_launch_premium_ntp_eris = {
 				limit = { sr_launch_offset_eris < -2 }
 				if = {
 					limit = { sr_launch_offset_eris < -3 }
-					value = 3.41 # offset -4
+					value = 3.28 # offset -4
 				}
 				else = {
 					value = 2.17 # offset -3
@@ -8139,7 +8139,7 @@ sr_launch_premium_ntp_eris = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_eris < -1 }
-					value = 0.74 # offset -2
+					value = 0.73 # offset -2
 				}
 				else = {
 					value = 0 # offset -1
@@ -8160,7 +8160,7 @@ sr_launch_premium_ntp_eris = {
 					value = 0.21 # offset +2
 				}
 				else = {
-					value = 0.47 # offset +3
+					value = 0.45 # offset +3
 				}
 			}
 		}
@@ -8169,69 +8169,69 @@ sr_launch_premium_ntp_eris = {
 				limit = { sr_launch_offset_eris < 6 }
 				if = {
 					limit = { sr_launch_offset_eris < 5 }
-					value = 0.37 # offset +4
+					value = 0.32 # offset +4
 				}
 				else = {
-					value = 0.7 # offset +5
+					value = 0.54 # offset +5
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_eris < 7 }
-					value = 1.14 # offset +6
+					value = 1.05 # offset +6
 				}
 				else = {
-					value = 2.2 # offset +7
+					value = 1.99 # offset +7
 				}
 			}
 		}
 	}
 }
 
-# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (41388 days) whatever the month; the others by months from the optimum,
+# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (42577 days) whatever the month; the others by months from the optimum,
 # a departure on day 15 averaged over the same 16 cycles:
-#    -7: fusion 1360, torch 26, antimatter 6
-#    -6: fusion 1360, torch 27, antimatter 6
-#    -5: fusion 1360, torch 27, antimatter 6
-#    -4: fusion 1360, torch 27, antimatter 6
-#    -3: fusion 897, torch 27, antimatter 7
-#    -2: fusion 586, torch 27, antimatter 7
-#    -1: fusion 828, torch 27, antimatter 7
-#    +0: fusion 809, torch 27, antimatter 7
+#    -7: fusion 1399, torch 26, antimatter 6
+#    -6: fusion 1399, torch 27, antimatter 6
+#    -5: fusion 1399, torch 27, antimatter 6
+#    -4: fusion 1399, torch 27, antimatter 6
+#    -3: fusion 906, torch 27, antimatter 7
+#    -2: fusion 588, torch 27, antimatter 7
+#    -1: fusion 838, torch 27, antimatter 7
+#    +0: fusion 814, torch 27, antimatter 7
 #    +1: fusion 345, torch 27, antimatter 7
 #    +2: fusion 501, torch 27, antimatter 6
 #    +3: fusion 1105, torch 27, antimatter 6
-#    +4: fusion 1360, torch 26, antimatter 6
-#    +5: fusion 1360, torch 26, antimatter 6
-#    +6: fusion 1360, torch 26, antimatter 6
-#    +7: fusion 1360, torch 27, antimatter 6
-sr_transit_chemical_eris = { value = 1360 }
+#    +4: fusion 1399, torch 26, antimatter 6
+#    +5: fusion 1399, torch 26, antimatter 6
+#    +6: fusion 1399, torch 26, antimatter 6
+#    +7: fusion 1399, torch 27, antimatter 6
+sr_transit_chemical_eris = { value = 1399 }
 sr_transit_fusion_eris = {
 	value = 0
 	if = {
 		limit = { sr_launch_offset_eris < 0 }
 		if = {
 			limit = { sr_launch_offset_eris < -4 }
-			value = 1360 # offsets -7 to -5
+			value = 1399 # offsets -7 to -5
 		}
 		else = {
 			if = {
 				limit = { sr_launch_offset_eris < -2 }
 				if = {
 					limit = { sr_launch_offset_eris < -3 }
-					value = 1360 # offset -4
+					value = 1399 # offset -4
 				}
 				else = {
-					value = 897 # offset -3
+					value = 906 # offset -3
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_eris < -1 }
-					value = 586 # offset -2
+					value = 588 # offset -2
 				}
 				else = {
-					value = 828 # offset -1
+					value = 838 # offset -1
 				}
 			}
 		}
@@ -8243,7 +8243,7 @@ sr_transit_fusion_eris = {
 				limit = { sr_launch_offset_eris < 2 }
 				if = {
 					limit = { sr_launch_offset_eris < 1 }
-					value = 809 # offset +0
+					value = 814 # offset +0
 				}
 				else = {
 					value = 345 # offset +1
@@ -8260,7 +8260,7 @@ sr_transit_fusion_eris = {
 			}
 		}
 		else = {
-			value = 1360 # offsets +4 to +7
+			value = 1399 # offsets +4 to +7
 		}
 	}
 }
@@ -8663,10 +8663,10 @@ sr_launch_nearer_previous_makemake = {
 
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
-#    -7:     4.7, NTP   1.04 (chemical cycles 0% to 10735%)
-#    -6:   12.91, NTP   1.95 (chemical cycles 0% to 15704%)
-#    -5:   39.02, NTP   3.56 (chemical cycles 115% to 53340%)
-#    -4:   45.14, NTP   3.83 (chemical cycles 474% to 24884%)
+#    -7:    4.69, NTP   1.04 (chemical cycles 0% to 10732%)
+#    -6:   12.89, NTP   1.95 (chemical cycles 0% to 15683%)
+#    -5:   38.96, NTP   3.55 (chemical cycles 115% to 53339%)
+#    -4:    45.1, NTP   3.83 (chemical cycles 474% to 24790%)
 #    -3:   17.35, NTP   2.31 (chemical cycles 199% to 6859%)
 #    -2:    4.98, NTP   1.09 (chemical cycles 57% to 1794%)
 #    -1:       0, NTP      0 (window, free)
@@ -8674,10 +8674,10 @@ sr_launch_nearer_previous_makemake = {
 #    +1:       0, NTP      0 (window, free)
 #    +2:    0.28, NTP   0.11 (chemical cycles 0% to 500%)
 #    +3:    0.87, NTP   0.29 (chemical cycles 0% to 1535%)
-#    +4:    1.77, NTP   0.52 (chemical cycles 0% to 2889%)
-#    +5:    4.53, NTP   1.02 (chemical cycles 0% to 10757%)
-#    +6:   12.54, NTP   1.92 (chemical cycles 0% to 15033%)
-#    +7:   37.95, NTP   3.51 (chemical cycles 117% to 56525%)
+#    +4:    1.76, NTP   0.52 (chemical cycles 0% to 2864%)
+#    +5:    4.52, NTP   1.02 (chemical cycles 0% to 10754%)
+#    +6:   12.52, NTP   1.92 (chemical cycles 0% to 15014%)
+#    +7:    37.9, NTP    3.5 (chemical cycles 117% to 56523%)
 sr_launch_premium_makemake = {
 	value = 0
 	if = {
@@ -8686,15 +8686,15 @@ sr_launch_premium_makemake = {
 			limit = { sr_launch_offset_makemake < -4 }
 			if = {
 				limit = { sr_launch_offset_makemake < -6 }
-				value = 4.7 # offset -7
+				value = 4.69 # offset -7
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_makemake < -5 }
-					value = 12.91 # offset -6
+					value = 12.89 # offset -6
 				}
 				else = {
-					value = 39.02 # offset -5
+					value = 38.96 # offset -5
 				}
 			}
 		}
@@ -8703,7 +8703,7 @@ sr_launch_premium_makemake = {
 				limit = { sr_launch_offset_makemake < -2 }
 				if = {
 					limit = { sr_launch_offset_makemake < -3 }
-					value = 45.14 # offset -4
+					value = 45.1 # offset -4
 				}
 				else = {
 					value = 17.35 # offset -3
@@ -8742,19 +8742,19 @@ sr_launch_premium_makemake = {
 				limit = { sr_launch_offset_makemake < 6 }
 				if = {
 					limit = { sr_launch_offset_makemake < 5 }
-					value = 1.77 # offset +4
+					value = 1.76 # offset +4
 				}
 				else = {
-					value = 4.53 # offset +5
+					value = 4.52 # offset +5
 				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_makemake < 7 }
-					value = 12.54 # offset +6
+					value = 12.52 # offset +6
 				}
 				else = {
-					value = 37.95 # offset +7
+					value = 37.9 # offset +7
 				}
 			}
 		}
@@ -8776,7 +8776,7 @@ sr_launch_premium_ntp_makemake = {
 					value = 1.95 # offset -6
 				}
 				else = {
-					value = 3.56 # offset -5
+					value = 3.55 # offset -5
 				}
 			}
 		}
@@ -8836,14 +8836,14 @@ sr_launch_premium_ntp_makemake = {
 					value = 1.92 # offset +6
 				}
 				else = {
-					value = 3.51 # offset +7
+					value = 3.5 # offset +7
 				}
 			}
 		}
 	}
 }
 
-# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (22829 days) whatever the month; the others by months from the optimum,
+# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (22835 days) whatever the month; the others by months from the optimum,
 # a departure on day 15 averaged over the same 16 cycles:
 #    -7: fusion 750, torch 14, antimatter 4
 #    -6: fusion 750, torch 14, antimatter 4
@@ -9270,12 +9270,12 @@ sr_launch_nearer_previous_haumea = {
 
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
-#    -7:    6.66, NTP   1.31 (chemical cycles 0% to 9466%)
-#    -6:   20.22, NTP   2.51 (chemical cycles 0% to 12714%)
-#    -5:   56.68, NTP    4.3 (chemical cycles 210% to 51148%)
-#    -4:   58.78, NTP   4.37 (chemical cycles 1750% to 22379%)
+#    -7:    6.65, NTP   1.31 (chemical cycles 0% to 9466%)
+#    -6:   20.21, NTP   2.51 (chemical cycles 0% to 12704%)
+#    -5:   56.64, NTP   4.29 (chemical cycles 210% to 51101%)
+#    -4:   58.76, NTP   4.37 (chemical cycles 1750% to 22380%)
 #    -3:   17.76, NTP   2.34 (chemical cycles 267% to 5820%)
-#    -2:    5.39, NTP   1.14 (chemical cycles 81% to 2337%)
+#    -2:     5.4, NTP   1.14 (chemical cycles 81% to 2337%)
 #    -1:       0, NTP      0 (window, free)
 #    +0:       0, NTP      0 (window, free)
 #    +1:       0, NTP      0 (window, free)
@@ -9283,8 +9283,8 @@ sr_launch_nearer_previous_haumea = {
 #    +3:    1.31, NTP   0.41 (chemical cycles 0% to 1223%)
 #    +4:    2.44, NTP   0.66 (chemical cycles 0% to 3379%)
 #    +5:     6.4, NTP   1.28 (chemical cycles 0% to 9348%)
-#    +6:   19.47, NTP   2.46 (chemical cycles 0% to 11908%)
-#    +7:   54.05, NTP    4.2 (chemical cycles 211% to 47552%)
+#    +6:   19.46, NTP   2.46 (chemical cycles 0% to 11899%)
+#    +7:   54.01, NTP   4.19 (chemical cycles 210% to 47508%)
 sr_launch_premium_haumea = {
 	value = 0
 	if = {
@@ -9293,15 +9293,15 @@ sr_launch_premium_haumea = {
 			limit = { sr_launch_offset_haumea < -4 }
 			if = {
 				limit = { sr_launch_offset_haumea < -6 }
-				value = 6.66 # offset -7
+				value = 6.65 # offset -7
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_haumea < -5 }
-					value = 20.22 # offset -6
+					value = 20.21 # offset -6
 				}
 				else = {
-					value = 56.68 # offset -5
+					value = 56.64 # offset -5
 				}
 			}
 		}
@@ -9310,7 +9310,7 @@ sr_launch_premium_haumea = {
 				limit = { sr_launch_offset_haumea < -2 }
 				if = {
 					limit = { sr_launch_offset_haumea < -3 }
-					value = 58.78 # offset -4
+					value = 58.76 # offset -4
 				}
 				else = {
 					value = 17.76 # offset -3
@@ -9319,7 +9319,7 @@ sr_launch_premium_haumea = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_haumea < -1 }
-					value = 5.39 # offset -2
+					value = 5.4 # offset -2
 				}
 				else = {
 					value = 0 # offset -1
@@ -9358,10 +9358,10 @@ sr_launch_premium_haumea = {
 			else = {
 				if = {
 					limit = { sr_launch_offset_haumea < 7 }
-					value = 19.47 # offset +6
+					value = 19.46 # offset +6
 				}
 				else = {
-					value = 54.05 # offset +7
+					value = 54.01 # offset +7
 				}
 			}
 		}
@@ -9383,7 +9383,7 @@ sr_launch_premium_ntp_haumea = {
 					value = 2.51 # offset -6
 				}
 				else = {
-					value = 4.3 # offset -5
+					value = 4.29 # offset -5
 				}
 			}
 		}
@@ -9443,14 +9443,14 @@ sr_launch_premium_ntp_haumea = {
 					value = 2.46 # offset +6
 				}
 				else = {
-					value = 4.2 # offset +7
+					value = 4.19 # offset +7
 				}
 			}
 		}
 	}
 }
 
-# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (19077 days) whatever the month; the others by months from the optimum,
+# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (19079 days) whatever the month; the others by months from the optimum,
 # a departure on day 15 averaged over the same 16 cycles:
 #    -7: fusion 627, torch 13, antimatter 4
 #    -6: fusion 627, torch 13, antimatter 4
@@ -9583,293 +9583,292 @@ sr_transit_antimatter_haumea = {
 	value = 4 # offsets -7 to +7
 }
 
-# ===== Sedna (239 windows) =====
+# ===== Sedna (238 windows) =====
 sr_window_next_sedna = {
 	value = 0
 	if = {
 		limit = { year < 1920 }
-		if = { limit = { te_history_month_index <= 22788 } value = 22787.12 } # 1898.11–1899.01
-		else_if = { limit = { te_history_month_index <= 22800 } value = 22799.12 } # 1899.11–1900.01
-		else_if = { limit = { te_history_month_index <= 22812 } value = 22811.12 } # 1900.11–1901.01
-		else_if = { limit = { te_history_month_index <= 22824 } value = 22823.12 } # 1901.11–1902.01
-		else_if = { limit = { te_history_month_index <= 22836 } value = 22835.12 } # 1902.11–1903.01
-		else_if = { limit = { te_history_month_index <= 22848 } value = 22847.12 } # 1903.11–1904.01
-		else_if = { limit = { te_history_month_index <= 22860 } value = 22859.12 } # 1904.11–1905.01
-		else_if = { limit = { te_history_month_index <= 22872 } value = 22871.12 } # 1905.11–1906.01
-		else_if = { limit = { te_history_month_index <= 22884 } value = 22883.12 } # 1906.11–1907.01
-		else_if = { limit = { te_history_month_index <= 22896 } value = 22895.12 } # 1907.11–1908.01
-		else_if = { limit = { te_history_month_index <= 22908 } value = 22907.12 } # 1908.11–1909.01
-		else_if = { limit = { te_history_month_index <= 22920 } value = 22919.12 } # 1909.11–1910.01
-		else_if = { limit = { te_history_month_index <= 22932 } value = 22931.12 } # 1910.11–1911.01
-		else_if = { limit = { te_history_month_index <= 22944 } value = 22943.12 } # 1911.11–1912.01
-		else_if = { limit = { te_history_month_index <= 22956 } value = 22955.12 } # 1912.11–1913.01
-		else_if = { limit = { te_history_month_index <= 22968 } value = 22967.12 } # 1913.11–1914.01
-		else_if = { limit = { te_history_month_index <= 22980 } value = 22979.12 } # 1914.11–1915.01
-		else_if = { limit = { te_history_month_index <= 22992 } value = 22991.12 } # 1915.11–1916.01
-		else_if = { limit = { te_history_month_index <= 23004 } value = 23003.12 } # 1916.11–1917.01
-		else_if = { limit = { te_history_month_index <= 23016 } value = 23015.12 } # 1917.11–1918.01
-		else_if = { limit = { te_history_month_index <= 23028 } value = 23027.12 } # 1918.11–1919.01
-		else = { value = 23039.12 } # 1919.11–1920.01
+		if = { limit = { te_history_month_index <= 22793 } value = 22792.12 } # 1899.04–1899.06
+		else_if = { limit = { te_history_month_index <= 22805 } value = 22804.12 } # 1900.04–1900.06
+		else_if = { limit = { te_history_month_index <= 22817 } value = 22816.12 } # 1901.04–1901.06
+		else_if = { limit = { te_history_month_index <= 22829 } value = 22828.12 } # 1902.04–1902.06
+		else_if = { limit = { te_history_month_index <= 22841 } value = 22840.12 } # 1903.04–1903.06
+		else_if = { limit = { te_history_month_index <= 22853 } value = 22852.12 } # 1904.04–1904.06
+		else_if = { limit = { te_history_month_index <= 22865 } value = 22864.12 } # 1905.04–1905.06
+		else_if = { limit = { te_history_month_index <= 22877 } value = 22876.12 } # 1906.04–1906.06
+		else_if = { limit = { te_history_month_index <= 22889 } value = 22888.12 } # 1907.04–1907.06
+		else_if = { limit = { te_history_month_index <= 22901 } value = 22900.12 } # 1908.04–1908.06
+		else_if = { limit = { te_history_month_index <= 22913 } value = 22912.12 } # 1909.04–1909.06
+		else_if = { limit = { te_history_month_index <= 22925 } value = 22924.12 } # 1910.04–1910.06
+		else_if = { limit = { te_history_month_index <= 22937 } value = 22936.12 } # 1911.04–1911.06
+		else_if = { limit = { te_history_month_index <= 22949 } value = 22948.12 } # 1912.04–1912.06
+		else_if = { limit = { te_history_month_index <= 22962 } value = 22961.13 } # 1913.05–1913.07
+		else_if = { limit = { te_history_month_index <= 22974 } value = 22973.12 } # 1914.05–1914.07
+		else_if = { limit = { te_history_month_index <= 22986 } value = 22985.12 } # 1915.05–1915.07
+		else_if = { limit = { te_history_month_index <= 22998 } value = 22997.12 } # 1916.05–1916.07
+		else_if = { limit = { te_history_month_index <= 23010 } value = 23009.12 } # 1917.05–1917.07
+		else_if = { limit = { te_history_month_index <= 23022 } value = 23021.12 } # 1918.05–1918.07
+		else_if = { limit = { te_history_month_index <= 23034 } value = 23033.12 } # 1919.05–1919.07
+		else = { value = 23045.12 } # 1920.05–1920.07
 	}
 	else_if = {
 		limit = { year < 1940 }
-		if = { limit = { te_history_month_index <= 23040 } value = 23039.12 } # 1919.11–1920.01
-		else_if = { limit = { te_history_month_index <= 23052 } value = 23051.12 } # 1920.11–1921.01
-		else_if = { limit = { te_history_month_index <= 23064 } value = 23063.12 } # 1921.11–1922.01
-		else_if = { limit = { te_history_month_index <= 23076 } value = 23075.12 } # 1922.11–1923.01
-		else_if = { limit = { te_history_month_index <= 23088 } value = 23087.12 } # 1923.11–1924.01
-		else_if = { limit = { te_history_month_index <= 23100 } value = 23099.12 } # 1924.11–1925.01
-		else_if = { limit = { te_history_month_index <= 23112 } value = 23111.12 } # 1925.11–1926.01
-		else_if = { limit = { te_history_month_index <= 23124 } value = 23123.12 } # 1926.11–1927.01
-		else_if = { limit = { te_history_month_index <= 23136 } value = 23135.12 } # 1927.11–1928.01
-		else_if = { limit = { te_history_month_index <= 23148 } value = 23147.12 } # 1928.11–1929.01
-		else_if = { limit = { te_history_month_index <= 23160 } value = 23159.12 } # 1929.11–1930.01
-		else_if = { limit = { te_history_month_index <= 23172 } value = 23171.12 } # 1930.11–1931.01
-		else_if = { limit = { te_history_month_index <= 23184 } value = 23183.12 } # 1931.11–1932.01
-		else_if = { limit = { te_history_month_index <= 23196 } value = 23195.12 } # 1932.11–1933.01
-		else_if = { limit = { te_history_month_index <= 23208 } value = 23207.12 } # 1933.11–1934.01
-		else_if = { limit = { te_history_month_index <= 23220 } value = 23219.12 } # 1934.11–1935.01
-		else_if = { limit = { te_history_month_index <= 23232 } value = 23231.12 } # 1935.11–1936.01
-		else_if = { limit = { te_history_month_index <= 23244 } value = 23243.12 } # 1936.11–1937.01
-		else_if = { limit = { te_history_month_index <= 23256 } value = 23255.12 } # 1937.11–1938.01
-		else_if = { limit = { te_history_month_index <= 23268 } value = 23267.12 } # 1938.11–1939.01
-		else = { value = 23279.12 } # 1939.11–1940.01
+		if = { limit = { te_history_month_index <= 23046 } value = 23045.12 } # 1920.05–1920.07
+		else_if = { limit = { te_history_month_index <= 23058 } value = 23057.12 } # 1921.05–1921.07
+		else_if = { limit = { te_history_month_index <= 23070 } value = 23069.12 } # 1922.05–1922.07
+		else_if = { limit = { te_history_month_index <= 23082 } value = 23081.12 } # 1923.05–1923.07
+		else_if = { limit = { te_history_month_index <= 23094 } value = 23093.12 } # 1924.05–1924.07
+		else_if = { limit = { te_history_month_index <= 23106 } value = 23105.12 } # 1925.05–1925.07
+		else_if = { limit = { te_history_month_index <= 23118 } value = 23117.12 } # 1926.05–1926.07
+		else_if = { limit = { te_history_month_index <= 23130 } value = 23129.12 } # 1927.05–1927.07
+		else_if = { limit = { te_history_month_index <= 23142 } value = 23141.12 } # 1928.05–1928.07
+		else_if = { limit = { te_history_month_index <= 23154 } value = 23153.12 } # 1929.05–1929.07
+		else_if = { limit = { te_history_month_index <= 23166 } value = 23165.12 } # 1930.05–1930.07
+		else_if = { limit = { te_history_month_index <= 23178 } value = 23177.12 } # 1931.05–1931.07
+		else_if = { limit = { te_history_month_index <= 23190 } value = 23189.12 } # 1932.05–1932.07
+		else_if = { limit = { te_history_month_index <= 23202 } value = 23201.12 } # 1933.05–1933.07
+		else_if = { limit = { te_history_month_index <= 23214 } value = 23213.12 } # 1934.05–1934.07
+		else_if = { limit = { te_history_month_index <= 23226 } value = 23225.12 } # 1935.05–1935.07
+		else_if = { limit = { te_history_month_index <= 23238 } value = 23237.12 } # 1936.05–1936.07
+		else_if = { limit = { te_history_month_index <= 23250 } value = 23249.12 } # 1937.05–1937.07
+		else_if = { limit = { te_history_month_index <= 23262 } value = 23261.12 } # 1938.05–1938.07
+		else_if = { limit = { te_history_month_index <= 23274 } value = 23273.12 } # 1939.05–1939.07
+		else = { value = 23285.12 } # 1940.05–1940.07
 	}
 	else_if = {
 		limit = { year < 1960 }
-		if = { limit = { te_history_month_index <= 23280 } value = 23279.12 } # 1939.11–1940.01
-		else_if = { limit = { te_history_month_index <= 23292 } value = 23291.12 } # 1940.11–1941.01
-		else_if = { limit = { te_history_month_index <= 23304 } value = 23303.12 } # 1941.11–1942.01
-		else_if = { limit = { te_history_month_index <= 23316 } value = 23315.12 } # 1942.11–1943.01
-		else_if = { limit = { te_history_month_index <= 23328 } value = 23327.12 } # 1943.11–1944.01
-		else_if = { limit = { te_history_month_index <= 23340 } value = 23339.12 } # 1944.11–1945.01
-		else_if = { limit = { te_history_month_index <= 23352 } value = 23351.12 } # 1945.11–1946.01
-		else_if = { limit = { te_history_month_index <= 23364 } value = 23363.12 } # 1946.11–1947.01
-		else_if = { limit = { te_history_month_index <= 23376 } value = 23375.12 } # 1947.11–1948.01
-		else_if = { limit = { te_history_month_index <= 23388 } value = 23387.12 } # 1948.11–1949.01
-		else_if = { limit = { te_history_month_index <= 23400 } value = 23399.12 } # 1949.11–1950.01
-		else_if = { limit = { te_history_month_index <= 23412 } value = 23411.12 } # 1950.11–1951.01
-		else_if = { limit = { te_history_month_index <= 23424 } value = 23423.12 } # 1951.11–1952.01
-		else_if = { limit = { te_history_month_index <= 23436 } value = 23435.12 } # 1952.11–1953.01
-		else_if = { limit = { te_history_month_index <= 23448 } value = 23447.12 } # 1953.11–1954.01
-		else_if = { limit = { te_history_month_index <= 23460 } value = 23459.12 } # 1954.11–1955.01
-		else_if = { limit = { te_history_month_index <= 23472 } value = 23471.12 } # 1955.11–1956.01
-		else_if = { limit = { te_history_month_index <= 23484 } value = 23483.12 } # 1956.11–1957.01
-		else_if = { limit = { te_history_month_index <= 23496 } value = 23495.12 } # 1957.11–1958.01
-		else_if = { limit = { te_history_month_index <= 23508 } value = 23507.12 } # 1958.11–1959.01
-		else = { value = 23519.12 } # 1959.11–1960.01
+		if = { limit = { te_history_month_index <= 23286 } value = 23285.12 } # 1940.05–1940.07
+		else_if = { limit = { te_history_month_index <= 23298 } value = 23297.12 } # 1941.05–1941.07
+		else_if = { limit = { te_history_month_index <= 23310 } value = 23309.12 } # 1942.05–1942.07
+		else_if = { limit = { te_history_month_index <= 23322 } value = 23321.12 } # 1943.05–1943.07
+		else_if = { limit = { te_history_month_index <= 23334 } value = 23333.12 } # 1944.05–1944.07
+		else_if = { limit = { te_history_month_index <= 23346 } value = 23345.12 } # 1945.05–1945.07
+		else_if = { limit = { te_history_month_index <= 23358 } value = 23357.12 } # 1946.05–1946.07
+		else_if = { limit = { te_history_month_index <= 23370 } value = 23369.12 } # 1947.05–1947.07
+		else_if = { limit = { te_history_month_index <= 23382 } value = 23381.12 } # 1948.05–1948.07
+		else_if = { limit = { te_history_month_index <= 23394 } value = 23393.12 } # 1949.05–1949.07
+		else_if = { limit = { te_history_month_index <= 23406 } value = 23405.12 } # 1950.05–1950.07
+		else_if = { limit = { te_history_month_index <= 23418 } value = 23417.12 } # 1951.05–1951.07
+		else_if = { limit = { te_history_month_index <= 23430 } value = 23429.12 } # 1952.05–1952.07
+		else_if = { limit = { te_history_month_index <= 23442 } value = 23441.12 } # 1953.05–1953.07
+		else_if = { limit = { te_history_month_index <= 23454 } value = 23453.12 } # 1954.05–1954.07
+		else_if = { limit = { te_history_month_index <= 23466 } value = 23465.12 } # 1955.05–1955.07
+		else_if = { limit = { te_history_month_index <= 23478 } value = 23477.12 } # 1956.05–1956.07
+		else_if = { limit = { te_history_month_index <= 23490 } value = 23489.12 } # 1957.05–1957.07
+		else_if = { limit = { te_history_month_index <= 23502 } value = 23501.12 } # 1958.05–1958.07
+		else_if = { limit = { te_history_month_index <= 23514 } value = 23513.12 } # 1959.05–1959.07
+		else = { value = 23525.12 } # 1960.05–1960.07
 	}
 	else_if = {
 		limit = { year < 1980 }
-		if = { limit = { te_history_month_index <= 23520 } value = 23519.12 } # 1959.11–1960.01
-		else_if = { limit = { te_history_month_index <= 23532 } value = 23531.12 } # 1960.11–1961.01
-		else_if = { limit = { te_history_month_index <= 23544 } value = 23543.12 } # 1961.11–1962.01
-		else_if = { limit = { te_history_month_index <= 23556 } value = 23555.12 } # 1962.11–1963.01
-		else_if = { limit = { te_history_month_index <= 23568 } value = 23567.12 } # 1963.11–1964.01
-		else_if = { limit = { te_history_month_index <= 23580 } value = 23579.12 } # 1964.11–1965.01
-		else_if = { limit = { te_history_month_index <= 23592 } value = 23591.12 } # 1965.11–1966.01
-		else_if = { limit = { te_history_month_index <= 23604 } value = 23603.12 } # 1966.11–1967.01
-		else_if = { limit = { te_history_month_index <= 23616 } value = 23615.12 } # 1967.11–1968.01
-		else_if = { limit = { te_history_month_index <= 23628 } value = 23627.12 } # 1968.11–1969.01
-		else_if = { limit = { te_history_month_index <= 23640 } value = 23639.12 } # 1969.11–1970.01
-		else_if = { limit = { te_history_month_index <= 23652 } value = 23651.12 } # 1970.11–1971.01
-		else_if = { limit = { te_history_month_index <= 23664 } value = 23663.12 } # 1971.11–1972.01
-		else_if = { limit = { te_history_month_index <= 23676 } value = 23675.12 } # 1972.11–1973.01
-		else_if = { limit = { te_history_month_index <= 23688 } value = 23687.12 } # 1973.11–1974.01
-		else_if = { limit = { te_history_month_index <= 23700 } value = 23699.12 } # 1974.11–1975.01
-		else_if = { limit = { te_history_month_index <= 23712 } value = 23711.12 } # 1975.11–1976.01
-		else_if = { limit = { te_history_month_index <= 23724 } value = 23723.12 } # 1976.11–1977.01
-		else_if = { limit = { te_history_month_index <= 23736 } value = 23735.12 } # 1977.11–1978.01
-		else_if = { limit = { te_history_month_index <= 23748 } value = 23747.12 } # 1978.11–1979.01
-		else = { value = 23759.12 } # 1979.11–1980.01
+		if = { limit = { te_history_month_index <= 23526 } value = 23525.12 } # 1960.05–1960.07
+		else_if = { limit = { te_history_month_index <= 23539 } value = 23538.13 } # 1961.06–1961.08
+		else_if = { limit = { te_history_month_index <= 23551 } value = 23550.12 } # 1962.06–1962.08
+		else_if = { limit = { te_history_month_index <= 23563 } value = 23562.12 } # 1963.06–1963.08
+		else_if = { limit = { te_history_month_index <= 23575 } value = 23574.12 } # 1964.06–1964.08
+		else_if = { limit = { te_history_month_index <= 23587 } value = 23586.12 } # 1965.06–1965.08
+		else_if = { limit = { te_history_month_index <= 23599 } value = 23598.12 } # 1966.06–1966.08
+		else_if = { limit = { te_history_month_index <= 23611 } value = 23610.12 } # 1967.06–1967.08
+		else_if = { limit = { te_history_month_index <= 23623 } value = 23622.12 } # 1968.06–1968.08
+		else_if = { limit = { te_history_month_index <= 23635 } value = 23634.12 } # 1969.06–1969.08
+		else_if = { limit = { te_history_month_index <= 23647 } value = 23646.12 } # 1970.06–1970.08
+		else_if = { limit = { te_history_month_index <= 23659 } value = 23658.12 } # 1971.06–1971.08
+		else_if = { limit = { te_history_month_index <= 23671 } value = 23670.12 } # 1972.06–1972.08
+		else_if = { limit = { te_history_month_index <= 23683 } value = 23682.12 } # 1973.06–1973.08
+		else_if = { limit = { te_history_month_index <= 23695 } value = 23694.12 } # 1974.06–1974.08
+		else_if = { limit = { te_history_month_index <= 23707 } value = 23706.12 } # 1975.06–1975.08
+		else_if = { limit = { te_history_month_index <= 23719 } value = 23718.12 } # 1976.06–1976.08
+		else_if = { limit = { te_history_month_index <= 23731 } value = 23730.12 } # 1977.06–1977.08
+		else_if = { limit = { te_history_month_index <= 23743 } value = 23742.12 } # 1978.06–1978.08
+		else_if = { limit = { te_history_month_index <= 23755 } value = 23754.12 } # 1979.06–1979.08
+		else = { value = 23766.12 } # 1980.06–1980.08
 	}
 	else_if = {
 		limit = { year < 2000 }
-		if = { limit = { te_history_month_index <= 23760 } value = 23759.12 } # 1979.11–1980.01
-		else_if = { limit = { te_history_month_index <= 23772 } value = 23771.12 } # 1980.11–1981.01
-		else_if = { limit = { te_history_month_index <= 23784 } value = 23783.12 } # 1981.11–1982.01
-		else_if = { limit = { te_history_month_index <= 23796 } value = 23795.12 } # 1982.11–1983.01
-		else_if = { limit = { te_history_month_index <= 23808 } value = 23807.12 } # 1983.11–1984.01
-		else_if = { limit = { te_history_month_index <= 23820 } value = 23819.12 } # 1984.11–1985.01
-		else_if = { limit = { te_history_month_index <= 23832 } value = 23831.12 } # 1985.11–1986.01
-		else_if = { limit = { te_history_month_index <= 23844 } value = 23843.12 } # 1986.11–1987.01
-		else_if = { limit = { te_history_month_index <= 23856 } value = 23855.12 } # 1987.11–1988.01
-		else_if = { limit = { te_history_month_index <= 23868 } value = 23867.12 } # 1988.11–1989.01
-		else_if = { limit = { te_history_month_index <= 23880 } value = 23879.12 } # 1989.11–1990.01
-		else_if = { limit = { te_history_month_index <= 23892 } value = 23891.12 } # 1990.11–1991.01
-		else_if = { limit = { te_history_month_index <= 23904 } value = 23903.12 } # 1991.11–1992.01
-		else_if = { limit = { te_history_month_index <= 23916 } value = 23915.12 } # 1992.11–1993.01
-		else_if = { limit = { te_history_month_index <= 23928 } value = 23927.12 } # 1993.11–1994.01
-		else_if = { limit = { te_history_month_index <= 23940 } value = 23939.12 } # 1994.11–1995.01
-		else_if = { limit = { te_history_month_index <= 23952 } value = 23951.12 } # 1995.11–1996.01
-		else_if = { limit = { te_history_month_index <= 23964 } value = 23963.12 } # 1996.11–1997.01
-		else_if = { limit = { te_history_month_index <= 23976 } value = 23975.12 } # 1997.11–1998.01
-		else_if = { limit = { te_history_month_index <= 23988 } value = 23987.12 } # 1998.11–1999.01
-		else = { value = 23999.12 } # 1999.11–2000.01
+		if = { limit = { te_history_month_index <= 23767 } value = 23766.12 } # 1980.06–1980.08
+		else_if = { limit = { te_history_month_index <= 23779 } value = 23778.12 } # 1981.06–1981.08
+		else_if = { limit = { te_history_month_index <= 23791 } value = 23790.12 } # 1982.06–1982.08
+		else_if = { limit = { te_history_month_index <= 23803 } value = 23802.12 } # 1983.06–1983.08
+		else_if = { limit = { te_history_month_index <= 23815 } value = 23814.12 } # 1984.06–1984.08
+		else_if = { limit = { te_history_month_index <= 23827 } value = 23826.12 } # 1985.06–1985.08
+		else_if = { limit = { te_history_month_index <= 23839 } value = 23838.12 } # 1986.06–1986.08
+		else_if = { limit = { te_history_month_index <= 23851 } value = 23850.12 } # 1987.06–1987.08
+		else_if = { limit = { te_history_month_index <= 23863 } value = 23862.12 } # 1988.06–1988.08
+		else_if = { limit = { te_history_month_index <= 23876 } value = 23875.13 } # 1989.07–1989.09
+		else_if = { limit = { te_history_month_index <= 23888 } value = 23887.12 } # 1990.07–1990.09
+		else_if = { limit = { te_history_month_index <= 23900 } value = 23899.12 } # 1991.07–1991.09
+		else_if = { limit = { te_history_month_index <= 23912 } value = 23911.12 } # 1992.07–1992.09
+		else_if = { limit = { te_history_month_index <= 23924 } value = 23923.12 } # 1993.07–1993.09
+		else_if = { limit = { te_history_month_index <= 23936 } value = 23935.12 } # 1994.07–1994.09
+		else_if = { limit = { te_history_month_index <= 23948 } value = 23947.12 } # 1995.07–1995.09
+		else_if = { limit = { te_history_month_index <= 23960 } value = 23959.12 } # 1996.07–1996.09
+		else_if = { limit = { te_history_month_index <= 23972 } value = 23971.12 } # 1997.07–1997.09
+		else_if = { limit = { te_history_month_index <= 23984 } value = 23983.12 } # 1998.07–1998.09
+		else_if = { limit = { te_history_month_index <= 23996 } value = 23995.12 } # 1999.07–1999.09
+		else = { value = 24007.12 } # 2000.07–2000.09
 	}
 	else_if = {
 		limit = { year < 2020 }
-		if = { limit = { te_history_month_index <= 24000 } value = 23999.12 } # 1999.11–2000.01
-		else_if = { limit = { te_history_month_index <= 24012 } value = 24011.12 } # 2000.11–2001.01
-		else_if = { limit = { te_history_month_index <= 24024 } value = 24023.12 } # 2001.11–2002.01
-		else_if = { limit = { te_history_month_index <= 24036 } value = 24035.12 } # 2002.11–2003.01
-		else_if = { limit = { te_history_month_index <= 24048 } value = 24047.12 } # 2003.11–2004.01
-		else_if = { limit = { te_history_month_index <= 24060 } value = 24059.12 } # 2004.11–2005.01
-		else_if = { limit = { te_history_month_index <= 24072 } value = 24071.12 } # 2005.11–2006.01
-		else_if = { limit = { te_history_month_index <= 24084 } value = 24083.12 } # 2006.11–2007.01
-		else_if = { limit = { te_history_month_index <= 24096 } value = 24095.12 } # 2007.11–2008.01
-		else_if = { limit = { te_history_month_index <= 24108 } value = 24107.12 } # 2008.11–2009.01
-		else_if = { limit = { te_history_month_index <= 24120 } value = 24119.12 } # 2009.11–2010.01
-		else_if = { limit = { te_history_month_index <= 24132 } value = 24131.12 } # 2010.11–2011.01
-		else_if = { limit = { te_history_month_index <= 24144 } value = 24143.12 } # 2011.11–2012.01
-		else_if = { limit = { te_history_month_index <= 24156 } value = 24155.12 } # 2012.11–2013.01
-		else_if = { limit = { te_history_month_index <= 24168 } value = 24167.12 } # 2013.11–2014.01
-		else_if = { limit = { te_history_month_index <= 24180 } value = 24179.12 } # 2014.11–2015.01
-		else_if = { limit = { te_history_month_index <= 24192 } value = 24191.12 } # 2015.11–2016.01
-		else_if = { limit = { te_history_month_index <= 24204 } value = 24203.12 } # 2016.11–2017.01
-		else_if = { limit = { te_history_month_index <= 24216 } value = 24215.12 } # 2017.11–2018.01
-		else_if = { limit = { te_history_month_index <= 24228 } value = 24227.12 } # 2018.11–2019.01
-		else = { value = 24239.12 } # 2019.11–2020.01
+		if = { limit = { te_history_month_index <= 24008 } value = 24007.12 } # 2000.07–2000.09
+		else_if = { limit = { te_history_month_index <= 24020 } value = 24019.12 } # 2001.07–2001.09
+		else_if = { limit = { te_history_month_index <= 24032 } value = 24031.12 } # 2002.07–2002.09
+		else_if = { limit = { te_history_month_index <= 24044 } value = 24043.12 } # 2003.07–2003.09
+		else_if = { limit = { te_history_month_index <= 24056 } value = 24055.12 } # 2004.07–2004.09
+		else_if = { limit = { te_history_month_index <= 24068 } value = 24067.12 } # 2005.07–2005.09
+		else_if = { limit = { te_history_month_index <= 24080 } value = 24079.12 } # 2006.07–2006.09
+		else_if = { limit = { te_history_month_index <= 24092 } value = 24091.12 } # 2007.07–2007.09
+		else_if = { limit = { te_history_month_index <= 24104 } value = 24103.12 } # 2008.07–2008.09
+		else_if = { limit = { te_history_month_index <= 24116 } value = 24115.12 } # 2009.07–2009.09
+		else_if = { limit = { te_history_month_index <= 24128 } value = 24127.12 } # 2010.07–2010.09
+		else_if = { limit = { te_history_month_index <= 24140 } value = 24139.12 } # 2011.07–2011.09
+		else_if = { limit = { te_history_month_index <= 24152 } value = 24151.12 } # 2012.07–2012.09
+		else_if = { limit = { te_history_month_index <= 24164 } value = 24163.12 } # 2013.07–2013.09
+		else_if = { limit = { te_history_month_index <= 24176 } value = 24175.12 } # 2014.07–2014.09
+		else_if = { limit = { te_history_month_index <= 24188 } value = 24187.12 } # 2015.07–2015.09
+		else_if = { limit = { te_history_month_index <= 24200 } value = 24199.12 } # 2016.07–2016.09
+		else_if = { limit = { te_history_month_index <= 24212 } value = 24211.12 } # 2017.07–2017.09
+		else_if = { limit = { te_history_month_index <= 24224 } value = 24223.12 } # 2018.07–2018.09
+		else_if = { limit = { te_history_month_index <= 24236 } value = 24235.12 } # 2019.07–2019.09
+		else = { value = 24247.12 } # 2020.07–2020.09
 	}
 	else_if = {
 		limit = { year < 2040 }
-		if = { limit = { te_history_month_index <= 24240 } value = 24239.12 } # 2019.11–2020.01
-		else_if = { limit = { te_history_month_index <= 24252 } value = 24251.12 } # 2020.11–2021.01
-		else_if = { limit = { te_history_month_index <= 24264 } value = 24263.12 } # 2021.11–2022.01
-		else_if = { limit = { te_history_month_index <= 24276 } value = 24275.12 } # 2022.11–2023.01
-		else_if = { limit = { te_history_month_index <= 24288 } value = 24287.12 } # 2023.11–2024.01
-		else_if = { limit = { te_history_month_index <= 24300 } value = 24299.12 } # 2024.11–2025.01
-		else_if = { limit = { te_history_month_index <= 24312 } value = 24311.12 } # 2025.11–2026.01
-		else_if = { limit = { te_history_month_index <= 24324 } value = 24323.12 } # 2026.11–2027.01
-		else_if = { limit = { te_history_month_index <= 24336 } value = 24335.12 } # 2027.11–2028.01
-		else_if = { limit = { te_history_month_index <= 24348 } value = 24347.12 } # 2028.11–2029.01
-		else_if = { limit = { te_history_month_index <= 24360 } value = 24359.12 } # 2029.11–2030.01
-		else_if = { limit = { te_history_month_index <= 24372 } value = 24371.12 } # 2030.11–2031.01
-		else_if = { limit = { te_history_month_index <= 24384 } value = 24383.12 } # 2031.11–2032.01
-		else_if = { limit = { te_history_month_index <= 24396 } value = 24395.12 } # 2032.11–2033.01
-		else_if = { limit = { te_history_month_index <= 24408 } value = 24407.12 } # 2033.11–2034.01
-		else_if = { limit = { te_history_month_index <= 24420 } value = 24419.12 } # 2034.11–2035.01
-		else_if = { limit = { te_history_month_index <= 24432 } value = 24431.12 } # 2035.11–2036.01
-		else_if = { limit = { te_history_month_index <= 24444 } value = 24443.12 } # 2036.11–2037.01
-		else_if = { limit = { te_history_month_index <= 24456 } value = 24455.12 } # 2037.11–2038.01
-		else_if = { limit = { te_history_month_index <= 24468 } value = 24467.12 } # 2038.11–2039.01
-		else = { value = 24479.12 } # 2039.11–2040.01
+		if = { limit = { te_history_month_index <= 24248 } value = 24247.12 } # 2020.07–2020.09
+		else_if = { limit = { te_history_month_index <= 24260 } value = 24259.12 } # 2021.07–2021.09
+		else_if = { limit = { te_history_month_index <= 24272 } value = 24271.12 } # 2022.07–2022.09
+		else_if = { limit = { te_history_month_index <= 24284 } value = 24283.12 } # 2023.07–2023.09
+		else_if = { limit = { te_history_month_index <= 24296 } value = 24295.12 } # 2024.07–2024.09
+		else_if = { limit = { te_history_month_index <= 24308 } value = 24307.12 } # 2025.07–2025.09
+		else_if = { limit = { te_history_month_index <= 24320 } value = 24319.12 } # 2026.07–2026.09
+		else_if = { limit = { te_history_month_index <= 24332 } value = 24331.12 } # 2027.07–2027.09
+		else_if = { limit = { te_history_month_index <= 24344 } value = 24343.12 } # 2028.07–2028.09
+		else_if = { limit = { te_history_month_index <= 24356 } value = 24355.12 } # 2029.07–2029.09
+		else_if = { limit = { te_history_month_index <= 24368 } value = 24367.12 } # 2030.07–2030.09
+		else_if = { limit = { te_history_month_index <= 24380 } value = 24379.12 } # 2031.07–2031.09
+		else_if = { limit = { te_history_month_index <= 24392 } value = 24391.12 } # 2032.07–2032.09
+		else_if = { limit = { te_history_month_index <= 24404 } value = 24403.12 } # 2033.07–2033.09
+		else_if = { limit = { te_history_month_index <= 24416 } value = 24415.12 } # 2034.07–2034.09
+		else_if = { limit = { te_history_month_index <= 24428 } value = 24427.12 } # 2035.07–2035.09
+		else_if = { limit = { te_history_month_index <= 24440 } value = 24439.12 } # 2036.07–2036.09
+		else_if = { limit = { te_history_month_index <= 24452 } value = 24451.12 } # 2037.07–2037.09
+		else_if = { limit = { te_history_month_index <= 24464 } value = 24463.12 } # 2038.07–2038.09
+		else_if = { limit = { te_history_month_index <= 24476 } value = 24475.12 } # 2039.07–2039.09
+		else = { value = 24487.12 } # 2040.07–2040.09
 	}
 	else_if = {
 		limit = { year < 2060 }
-		if = { limit = { te_history_month_index <= 24480 } value = 24479.12 } # 2039.11–2040.01
-		else_if = { limit = { te_history_month_index <= 24492 } value = 24491.12 } # 2040.11–2041.01
-		else_if = { limit = { te_history_month_index <= 24504 } value = 24503.12 } # 2041.11–2042.01
-		else_if = { limit = { te_history_month_index <= 24516 } value = 24515.12 } # 2042.11–2043.01
-		else_if = { limit = { te_history_month_index <= 24528 } value = 24527.12 } # 2043.11–2044.01
-		else_if = { limit = { te_history_month_index <= 24540 } value = 24539.12 } # 2044.11–2045.01
-		else_if = { limit = { te_history_month_index <= 24552 } value = 24551.12 } # 2045.11–2046.01
-		else_if = { limit = { te_history_month_index <= 24564 } value = 24563.12 } # 2046.11–2047.01
-		else_if = { limit = { te_history_month_index <= 24576 } value = 24575.12 } # 2047.11–2048.01
-		else_if = { limit = { te_history_month_index <= 24588 } value = 24587.12 } # 2048.11–2049.01
-		else_if = { limit = { te_history_month_index <= 24600 } value = 24599.12 } # 2049.11–2050.01
-		else_if = { limit = { te_history_month_index <= 24612 } value = 24611.12 } # 2050.11–2051.01
-		else_if = { limit = { te_history_month_index <= 24624 } value = 24623.12 } # 2051.11–2052.01
-		else_if = { limit = { te_history_month_index <= 24636 } value = 24635.12 } # 2052.11–2053.01
-		else_if = { limit = { te_history_month_index <= 24648 } value = 24647.12 } # 2053.11–2054.01
-		else_if = { limit = { te_history_month_index <= 24660 } value = 24659.12 } # 2054.11–2055.01
-		else_if = { limit = { te_history_month_index <= 24672 } value = 24671.12 } # 2055.11–2056.01
-		else_if = { limit = { te_history_month_index <= 24684 } value = 24683.12 } # 2056.11–2057.01
-		else_if = { limit = { te_history_month_index <= 24696 } value = 24695.12 } # 2057.11–2058.01
-		else_if = { limit = { te_history_month_index <= 24708 } value = 24707.12 } # 2058.11–2059.01
-		else = { value = 24719.12 } # 2059.11–2060.01
+		if = { limit = { te_history_month_index <= 24488 } value = 24487.12 } # 2040.07–2040.09
+		else_if = { limit = { te_history_month_index <= 24500 } value = 24499.12 } # 2041.07–2041.09
+		else_if = { limit = { te_history_month_index <= 24512 } value = 24511.12 } # 2042.07–2042.09
+		else_if = { limit = { te_history_month_index <= 24524 } value = 24523.12 } # 2043.07–2043.09
+		else_if = { limit = { te_history_month_index <= 24536 } value = 24535.12 } # 2044.07–2044.09
+		else_if = { limit = { te_history_month_index <= 24548 } value = 24547.12 } # 2045.07–2045.09
+		else_if = { limit = { te_history_month_index <= 24560 } value = 24559.12 } # 2046.07–2046.09
+		else_if = { limit = { te_history_month_index <= 24572 } value = 24571.12 } # 2047.07–2047.09
+		else_if = { limit = { te_history_month_index <= 24584 } value = 24583.12 } # 2048.07–2048.09
+		else_if = { limit = { te_history_month_index <= 24596 } value = 24595.12 } # 2049.07–2049.09
+		else_if = { limit = { te_history_month_index <= 24608 } value = 24607.12 } # 2050.07–2050.09
+		else_if = { limit = { te_history_month_index <= 24620 } value = 24619.12 } # 2051.07–2051.09
+		else_if = { limit = { te_history_month_index <= 24632 } value = 24631.12 } # 2052.07–2052.09
+		else_if = { limit = { te_history_month_index <= 24644 } value = 24643.12 } # 2053.07–2053.09
+		else_if = { limit = { te_history_month_index <= 24656 } value = 24655.12 } # 2054.07–2054.09
+		else_if = { limit = { te_history_month_index <= 24668 } value = 24667.12 } # 2055.07–2055.09
+		else_if = { limit = { te_history_month_index <= 24680 } value = 24679.12 } # 2056.07–2056.09
+		else_if = { limit = { te_history_month_index <= 24692 } value = 24691.12 } # 2057.07–2057.09
+		else_if = { limit = { te_history_month_index <= 24705 } value = 24704.13 } # 2058.08–2058.10
+		else_if = { limit = { te_history_month_index <= 24717 } value = 24716.12 } # 2059.08–2059.10
+		else = { value = 24728.12 } # 2060.08–2060.10
 	}
 	else_if = {
 		limit = { year < 2080 }
-		if = { limit = { te_history_month_index <= 24720 } value = 24719.12 } # 2059.11–2060.01
-		else_if = { limit = { te_history_month_index <= 24732 } value = 24731.12 } # 2060.11–2061.01
-		else_if = { limit = { te_history_month_index <= 24744 } value = 24743.12 } # 2061.11–2062.01
-		else_if = { limit = { te_history_month_index <= 24756 } value = 24755.12 } # 2062.11–2063.01
-		else_if = { limit = { te_history_month_index <= 24768 } value = 24767.12 } # 2063.11–2064.01
-		else_if = { limit = { te_history_month_index <= 24780 } value = 24779.12 } # 2064.11–2065.01
-		else_if = { limit = { te_history_month_index <= 24792 } value = 24791.12 } # 2065.11–2066.01
-		else_if = { limit = { te_history_month_index <= 24804 } value = 24803.12 } # 2066.11–2067.01
-		else_if = { limit = { te_history_month_index <= 24816 } value = 24815.12 } # 2067.11–2068.01
-		else_if = { limit = { te_history_month_index <= 24828 } value = 24827.12 } # 2068.11–2069.01
-		else_if = { limit = { te_history_month_index <= 24840 } value = 24839.12 } # 2069.11–2070.01
-		else_if = { limit = { te_history_month_index <= 24852 } value = 24851.12 } # 2070.11–2071.01
-		else_if = { limit = { te_history_month_index <= 24864 } value = 24863.12 } # 2071.11–2072.01
-		else_if = { limit = { te_history_month_index <= 24876 } value = 24875.12 } # 2072.11–2073.01
-		else_if = { limit = { te_history_month_index <= 24888 } value = 24887.12 } # 2073.11–2074.01
-		else_if = { limit = { te_history_month_index <= 24900 } value = 24899.12 } # 2074.11–2075.01
-		else_if = { limit = { te_history_month_index <= 24912 } value = 24911.12 } # 2075.11–2076.01
-		else_if = { limit = { te_history_month_index <= 24924 } value = 24923.12 } # 2076.11–2077.01
-		else_if = { limit = { te_history_month_index <= 24936 } value = 24935.12 } # 2077.11–2078.01
-		else_if = { limit = { te_history_month_index <= 24948 } value = 24947.12 } # 2078.11–2079.01
-		else = { value = 24959.12 } # 2079.11–2080.01
+		if = { limit = { te_history_month_index <= 24729 } value = 24728.12 } # 2060.08–2060.10
+		else_if = { limit = { te_history_month_index <= 24741 } value = 24740.12 } # 2061.08–2061.10
+		else_if = { limit = { te_history_month_index <= 24753 } value = 24752.12 } # 2062.08–2062.10
+		else_if = { limit = { te_history_month_index <= 24765 } value = 24764.12 } # 2063.08–2063.10
+		else_if = { limit = { te_history_month_index <= 24777 } value = 24776.12 } # 2064.08–2064.10
+		else_if = { limit = { te_history_month_index <= 24789 } value = 24788.12 } # 2065.08–2065.10
+		else_if = { limit = { te_history_month_index <= 24801 } value = 24800.12 } # 2066.08–2066.10
+		else_if = { limit = { te_history_month_index <= 24813 } value = 24812.12 } # 2067.08–2067.10
+		else_if = { limit = { te_history_month_index <= 24825 } value = 24824.12 } # 2068.08–2068.10
+		else_if = { limit = { te_history_month_index <= 24837 } value = 24836.12 } # 2069.08–2069.10
+		else_if = { limit = { te_history_month_index <= 24849 } value = 24848.12 } # 2070.08–2070.10
+		else_if = { limit = { te_history_month_index <= 24861 } value = 24860.12 } # 2071.08–2071.10
+		else_if = { limit = { te_history_month_index <= 24873 } value = 24872.12 } # 2072.08–2072.10
+		else_if = { limit = { te_history_month_index <= 24885 } value = 24884.12 } # 2073.08–2073.10
+		else_if = { limit = { te_history_month_index <= 24897 } value = 24896.12 } # 2074.08–2074.10
+		else_if = { limit = { te_history_month_index <= 24909 } value = 24908.12 } # 2075.08–2075.10
+		else_if = { limit = { te_history_month_index <= 24921 } value = 24920.12 } # 2076.08–2076.10
+		else_if = { limit = { te_history_month_index <= 24933 } value = 24932.12 } # 2077.08–2077.10
+		else_if = { limit = { te_history_month_index <= 24945 } value = 24944.12 } # 2078.08–2078.10
+		else_if = { limit = { te_history_month_index <= 24957 } value = 24956.12 } # 2079.08–2079.10
+		else = { value = 24968.12 } # 2080.08–2080.10
 	}
 	else_if = {
 		limit = { year < 2100 }
-		if = { limit = { te_history_month_index <= 24960 } value = 24959.12 } # 2079.11–2080.01
-		else_if = { limit = { te_history_month_index <= 24972 } value = 24971.12 } # 2080.11–2081.01
-		else_if = { limit = { te_history_month_index <= 24984 } value = 24983.12 } # 2081.11–2082.01
-		else_if = { limit = { te_history_month_index <= 24996 } value = 24995.12 } # 2082.11–2083.01
-		else_if = { limit = { te_history_month_index <= 25008 } value = 25007.12 } # 2083.11–2084.01
-		else_if = { limit = { te_history_month_index <= 25020 } value = 25019.12 } # 2084.11–2085.01
-		else_if = { limit = { te_history_month_index <= 25032 } value = 25031.12 } # 2085.11–2086.01
-		else_if = { limit = { te_history_month_index <= 25044 } value = 25043.12 } # 2086.11–2087.01
-		else_if = { limit = { te_history_month_index <= 25056 } value = 25055.12 } # 2087.11–2088.01
-		else_if = { limit = { te_history_month_index <= 25068 } value = 25067.12 } # 2088.11–2089.01
-		else_if = { limit = { te_history_month_index <= 25080 } value = 25079.12 } # 2089.11–2090.01
-		else_if = { limit = { te_history_month_index <= 25092 } value = 25091.12 } # 2090.11–2091.01
-		else_if = { limit = { te_history_month_index <= 25104 } value = 25103.12 } # 2091.11–2092.01
-		else_if = { limit = { te_history_month_index <= 25116 } value = 25115.12 } # 2092.11–2093.01
-		else_if = { limit = { te_history_month_index <= 25128 } value = 25127.12 } # 2093.11–2094.01
-		else_if = { limit = { te_history_month_index <= 25140 } value = 25139.12 } # 2094.11–2095.01
-		else_if = { limit = { te_history_month_index <= 25152 } value = 25151.12 } # 2095.11–2096.01
-		else_if = { limit = { te_history_month_index <= 25164 } value = 25163.12 } # 2096.11–2097.01
-		else_if = { limit = { te_history_month_index <= 25176 } value = 25175.12 } # 2097.11–2098.01
-		else_if = { limit = { te_history_month_index <= 25188 } value = 25187.12 } # 2098.11–2099.01
-		else = { value = 25199.12 } # 2099.11–2100.01
+		if = { limit = { te_history_month_index <= 24969 } value = 24968.12 } # 2080.08–2080.10
+		else_if = { limit = { te_history_month_index <= 24981 } value = 24980.12 } # 2081.08–2081.10
+		else_if = { limit = { te_history_month_index <= 24993 } value = 24992.12 } # 2082.08–2082.10
+		else_if = { limit = { te_history_month_index <= 25005 } value = 25004.12 } # 2083.08–2083.10
+		else_if = { limit = { te_history_month_index <= 25017 } value = 25016.12 } # 2084.08–2084.10
+		else_if = { limit = { te_history_month_index <= 25029 } value = 25028.12 } # 2085.08–2085.10
+		else_if = { limit = { te_history_month_index <= 25041 } value = 25040.12 } # 2086.08–2086.10
+		else_if = { limit = { te_history_month_index <= 25053 } value = 25052.12 } # 2087.08–2087.10
+		else_if = { limit = { te_history_month_index <= 25065 } value = 25064.12 } # 2088.08–2088.10
+		else_if = { limit = { te_history_month_index <= 25077 } value = 25076.12 } # 2089.08–2089.10
+		else_if = { limit = { te_history_month_index <= 25089 } value = 25088.12 } # 2090.08–2090.10
+		else_if = { limit = { te_history_month_index <= 25101 } value = 25100.12 } # 2091.08–2091.10
+		else_if = { limit = { te_history_month_index <= 25113 } value = 25112.12 } # 2092.08–2092.10
+		else_if = { limit = { te_history_month_index <= 25125 } value = 25124.12 } # 2093.08–2093.10
+		else_if = { limit = { te_history_month_index <= 25137 } value = 25136.12 } # 2094.08–2094.10
+		else_if = { limit = { te_history_month_index <= 25149 } value = 25148.12 } # 2095.08–2095.10
+		else_if = { limit = { te_history_month_index <= 25161 } value = 25160.12 } # 2096.08–2096.10
+		else_if = { limit = { te_history_month_index <= 25173 } value = 25172.12 } # 2097.08–2097.10
+		else_if = { limit = { te_history_month_index <= 25185 } value = 25184.12 } # 2098.08–2098.10
+		else_if = { limit = { te_history_month_index <= 25197 } value = 25196.12 } # 2099.08–2099.10
+		else = { value = 25208.12 } # 2100.08–2100.10
 	}
 	else_if = {
 		limit = { year < 2120 }
-		if = { limit = { te_history_month_index <= 25200 } value = 25199.12 } # 2099.11–2100.01
-		else_if = { limit = { te_history_month_index <= 25212 } value = 25211.12 } # 2100.11–2101.01
-		else_if = { limit = { te_history_month_index <= 25224 } value = 25223.12 } # 2101.11–2102.01
-		else_if = { limit = { te_history_month_index <= 25236 } value = 25235.12 } # 2102.11–2103.01
-		else_if = { limit = { te_history_month_index <= 25248 } value = 25247.12 } # 2103.11–2104.01
-		else_if = { limit = { te_history_month_index <= 25260 } value = 25259.12 } # 2104.11–2105.01
-		else_if = { limit = { te_history_month_index <= 25272 } value = 25271.12 } # 2105.11–2106.01
-		else_if = { limit = { te_history_month_index <= 25284 } value = 25283.12 } # 2106.11–2107.01
-		else_if = { limit = { te_history_month_index <= 25296 } value = 25295.12 } # 2107.11–2108.01
-		else_if = { limit = { te_history_month_index <= 25308 } value = 25307.12 } # 2108.11–2109.01
-		else_if = { limit = { te_history_month_index <= 25320 } value = 25319.12 } # 2109.11–2110.01
-		else_if = { limit = { te_history_month_index <= 25332 } value = 25331.12 } # 2110.11–2111.01
-		else_if = { limit = { te_history_month_index <= 25344 } value = 25343.12 } # 2111.11–2112.01
-		else_if = { limit = { te_history_month_index <= 25356 } value = 25355.12 } # 2112.11–2113.01
-		else_if = { limit = { te_history_month_index <= 25368 } value = 25367.12 } # 2113.11–2114.01
-		else_if = { limit = { te_history_month_index <= 25380 } value = 25379.12 } # 2114.11–2115.01
-		else_if = { limit = { te_history_month_index <= 25392 } value = 25391.12 } # 2115.11–2116.01
-		else_if = { limit = { te_history_month_index <= 25404 } value = 25403.12 } # 2116.11–2117.01
-		else_if = { limit = { te_history_month_index <= 25416 } value = 25415.12 } # 2117.11–2118.01
-		else_if = { limit = { te_history_month_index <= 25428 } value = 25427.12 } # 2118.11–2119.01
-		else = { value = 25439.12 } # 2119.11–2120.01
+		if = { limit = { te_history_month_index <= 25209 } value = 25208.12 } # 2100.08–2100.10
+		else_if = { limit = { te_history_month_index <= 25221 } value = 25220.12 } # 2101.08–2101.10
+		else_if = { limit = { te_history_month_index <= 25233 } value = 25232.12 } # 2102.08–2102.10
+		else_if = { limit = { te_history_month_index <= 25245 } value = 25244.12 } # 2103.08–2103.10
+		else_if = { limit = { te_history_month_index <= 25257 } value = 25256.12 } # 2104.08–2104.10
+		else_if = { limit = { te_history_month_index <= 25269 } value = 25268.12 } # 2105.08–2105.10
+		else_if = { limit = { te_history_month_index <= 25281 } value = 25280.12 } # 2106.08–2106.10
+		else_if = { limit = { te_history_month_index <= 25293 } value = 25292.12 } # 2107.08–2107.10
+		else_if = { limit = { te_history_month_index <= 25305 } value = 25304.12 } # 2108.08–2108.10
+		else_if = { limit = { te_history_month_index <= 25317 } value = 25316.12 } # 2109.08–2109.10
+		else_if = { limit = { te_history_month_index <= 25329 } value = 25328.12 } # 2110.08–2110.10
+		else_if = { limit = { te_history_month_index <= 25341 } value = 25340.12 } # 2111.08–2111.10
+		else_if = { limit = { te_history_month_index <= 25353 } value = 25352.12 } # 2112.08–2112.10
+		else_if = { limit = { te_history_month_index <= 25365 } value = 25364.12 } # 2113.08–2113.10
+		else_if = { limit = { te_history_month_index <= 25377 } value = 25376.12 } # 2114.08–2114.10
+		else_if = { limit = { te_history_month_index <= 25389 } value = 25388.12 } # 2115.08–2115.10
+		else_if = { limit = { te_history_month_index <= 25401 } value = 25400.12 } # 2116.08–2116.10
+		else_if = { limit = { te_history_month_index <= 25413 } value = 25412.12 } # 2117.08–2117.10
+		else_if = { limit = { te_history_month_index <= 25425 } value = 25424.12 } # 2118.08–2118.10
+		else_if = { limit = { te_history_month_index <= 25437 } value = 25436.12 } # 2119.08–2119.10
+		else = { value = 25448.12 } # 2120.08–2120.10
 	}
 	else = {
-		if = { limit = { te_history_month_index <= 25440 } value = 25439.12 } # 2119.11–2120.01
-		else_if = { limit = { te_history_month_index <= 25452 } value = 25451.12 } # 2120.11–2121.01
-		else_if = { limit = { te_history_month_index <= 25464 } value = 25463.12 } # 2121.11–2122.01
-		else_if = { limit = { te_history_month_index <= 25476 } value = 25475.12 } # 2122.11–2123.01
-		else_if = { limit = { te_history_month_index <= 25488 } value = 25487.12 } # 2123.11–2124.01
-		else_if = { limit = { te_history_month_index <= 25500 } value = 25499.12 } # 2124.11–2125.01
-		else_if = { limit = { te_history_month_index <= 25512 } value = 25511.12 } # 2125.11–2126.01
-		else_if = { limit = { te_history_month_index <= 25524 } value = 25523.12 } # 2126.11–2127.01
-		else_if = { limit = { te_history_month_index <= 25536 } value = 25535.12 } # 2127.11–2128.01
-		else_if = { limit = { te_history_month_index <= 25548 } value = 25547.12 } # 2128.11–2129.01
-		else_if = { limit = { te_history_month_index <= 25560 } value = 25559.12 } # 2129.11–2130.01
-		else_if = { limit = { te_history_month_index <= 25572 } value = 25571.12 } # 2130.11–2131.01
-		else_if = { limit = { te_history_month_index <= 25584 } value = 25583.12 } # 2131.11–2132.01
-		else_if = { limit = { te_history_month_index <= 25596 } value = 25595.12 } # 2132.11–2133.01
-		else_if = { limit = { te_history_month_index <= 25608 } value = 25607.12 } # 2133.11–2134.01
-		else_if = { limit = { te_history_month_index <= 25620 } value = 25619.12 } # 2134.11–2135.01
-		else_if = { limit = { te_history_month_index <= 25632 } value = 25631.12 } # 2135.11–2136.01
-		else = { value = 25643.12 } # 2136.11–2137.01
+		if = { limit = { te_history_month_index <= 25449 } value = 25448.12 } # 2120.08–2120.10
+		else_if = { limit = { te_history_month_index <= 25461 } value = 25460.12 } # 2121.08–2121.10
+		else_if = { limit = { te_history_month_index <= 25473 } value = 25472.12 } # 2122.08–2122.10
+		else_if = { limit = { te_history_month_index <= 25485 } value = 25484.12 } # 2123.08–2123.10
+		else_if = { limit = { te_history_month_index <= 25497 } value = 25496.12 } # 2124.08–2124.10
+		else_if = { limit = { te_history_month_index <= 25509 } value = 25508.12 } # 2125.08–2125.10
+		else_if = { limit = { te_history_month_index <= 25521 } value = 25520.12 } # 2126.08–2126.10
+		else_if = { limit = { te_history_month_index <= 25533 } value = 25532.12 } # 2127.08–2127.10
+		else_if = { limit = { te_history_month_index <= 25545 } value = 25544.12 } # 2128.08–2128.10
+		else_if = { limit = { te_history_month_index <= 25557 } value = 25556.12 } # 2129.08–2129.10
+		else_if = { limit = { te_history_month_index <= 25569 } value = 25568.12 } # 2130.08–2130.10
+		else_if = { limit = { te_history_month_index <= 25581 } value = 25580.12 } # 2131.08–2131.10
+		else_if = { limit = { te_history_month_index <= 25593 } value = 25592.12 } # 2132.08–2132.10
+		else_if = { limit = { te_history_month_index <= 25605 } value = 25604.12 } # 2133.08–2133.10
+		else_if = { limit = { te_history_month_index <= 25618 } value = 25617.13 } # 2134.09–2134.11
+		else_if = { limit = { te_history_month_index <= 25630 } value = 25629.12 } # 2135.09–2135.11
+		else = { value = 25641.12 } # 2136.09–2136.11
 	}
 }
 sr_window_next_optimum_sedna = {
@@ -9905,48 +9904,56 @@ sr_launch_nearer_previous_sedna = {
 
 # Premium by months from the optimum (fraction; 0.35 = +35%), from the mean extra delta-v of 16 cycles,
 # chemical then nuclear thermal (sr_launch_premium_ntp_<body>, the same delta-v at 9 km/s):
-#    -6:    7.39, NTP    1.4 (chemical cycles 557% to 1420%)
-#    -5:    3.75, NTP    0.9 (chemical cycles 338% to 431%)
-#    -4:    3.32, NTP   0.82 (chemical cycles 304% to 356%)
-#    -3:    8.44, NTP   1.52 (chemical cycles 550% to 1199%)
-#    -2:    3.71, NTP   0.89 (chemical cycles 339% to 400%)
+#    -7:   16.16, NTP   2.22 (chemical cycles 9% to 17844%)
+#    -6:   99.34, NTP   5.65 (chemical cycles 142% to 100000%)
+#    -5:  249.96, NTP   8.69 (chemical cycles 1241% to 100000%)
+#    -4:   73.96, NTP    4.9 (chemical cycles 2034% to 22010%)
+#    -3:   13.68, NTP   2.02 (chemical cycles 531% to 3510%)
+#    -2:    2.51, NTP   0.68 (chemical cycles 78% to 483%)
 #    -1:       0, NTP      0 (window, free)
 #    +0:       0, NTP      0 (window, free)
 #    +1:       0, NTP      0 (window, free)
-#    +2:       0, NTP      0 (chemical cycles 0% to 0%)
-#    +3:    0.12, NTP   0.05 (chemical cycles 7% to 14%)
-#    +4:    1.65, NTP   0.49 (chemical cycles 157% to 174%)
-#    +5:     5.6, NTP   1.17 (chemical cycles 539% to 581%)
-#    +6:    7.57, NTP   1.42 (chemical cycles 562% to 1447%)
+#    +2:    0.32, NTP   0.12 (chemical cycles 0% to 127%)
+#    +3:    0.95, NTP   0.32 (chemical cycles 0% to 314%)
+#    +4:    3.32, NTP   0.82 (chemical cycles 0% to 2694%)
+#    +5:   16.08, NTP   2.21 (chemical cycles 9% to 18593%)
+#    +6:   97.61, NTP    5.6 (chemical cycles 135% to 100000%)
+#    +7:  253.63, NTP   8.75 (chemical cycles 1189% to 100000%)
 sr_launch_premium_sedna = {
 	value = 0
 	if = {
 		limit = { sr_launch_offset_sedna < 0 }
 		if = {
-			limit = { sr_launch_offset_sedna < -3 }
+			limit = { sr_launch_offset_sedna < -4 }
 			if = {
-				limit = { sr_launch_offset_sedna < -5 }
-				value = 7.39 # offset -6
+				limit = { sr_launch_offset_sedna < -6 }
+				value = 16.16 # offset -7
 			}
 			else = {
 				if = {
-					limit = { sr_launch_offset_sedna < -4 }
-					value = 3.75 # offset -5
+					limit = { sr_launch_offset_sedna < -5 }
+					value = 99.34 # offset -6
 				}
 				else = {
-					value = 3.32 # offset -4
+					value = 249.96 # offset -5
 				}
 			}
 		}
 		else = {
 			if = {
 				limit = { sr_launch_offset_sedna < -2 }
-				value = 8.44 # offset -3
+				if = {
+					limit = { sr_launch_offset_sedna < -3 }
+					value = 73.96 # offset -4
+				}
+				else = {
+					value = 13.68 # offset -3
+				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_sedna < -1 }
-					value = 3.71 # offset -2
+					value = 2.51 # offset -2
 				}
 				else = {
 					value = 0 # offset -1
@@ -9956,27 +9963,39 @@ sr_launch_premium_sedna = {
 	}
 	else = {
 		if = {
-			limit = { sr_launch_offset_sedna < 3 }
-			value = 0 # offsets +0 to +2
+			limit = { sr_launch_offset_sedna < 4 }
+			if = {
+				limit = { sr_launch_offset_sedna < 2 }
+				value = 0 # offsets +0 to +1
+			}
+			else = {
+				if = {
+					limit = { sr_launch_offset_sedna < 3 }
+					value = 0.32 # offset +2
+				}
+				else = {
+					value = 0.95 # offset +3
+				}
+			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_sedna < 5 }
+				limit = { sr_launch_offset_sedna < 6 }
 				if = {
-					limit = { sr_launch_offset_sedna < 4 }
-					value = 0.12 # offset +3
+					limit = { sr_launch_offset_sedna < 5 }
+					value = 3.32 # offset +4
 				}
 				else = {
-					value = 1.65 # offset +4
+					value = 16.08 # offset +5
 				}
 			}
 			else = {
 				if = {
-					limit = { sr_launch_offset_sedna < 6 }
-					value = 5.6 # offset +5
+					limit = { sr_launch_offset_sedna < 7 }
+					value = 97.61 # offset +6
 				}
 				else = {
-					value = 7.57 # offset +6
+					value = 253.63 # offset +7
 				}
 			}
 		}
@@ -9987,30 +10006,36 @@ sr_launch_premium_ntp_sedna = {
 	if = {
 		limit = { sr_launch_offset_sedna < 0 }
 		if = {
-			limit = { sr_launch_offset_sedna < -3 }
+			limit = { sr_launch_offset_sedna < -4 }
 			if = {
-				limit = { sr_launch_offset_sedna < -5 }
-				value = 1.4 # offset -6
+				limit = { sr_launch_offset_sedna < -6 }
+				value = 2.22 # offset -7
 			}
 			else = {
 				if = {
-					limit = { sr_launch_offset_sedna < -4 }
-					value = 0.9 # offset -5
+					limit = { sr_launch_offset_sedna < -5 }
+					value = 5.65 # offset -6
 				}
 				else = {
-					value = 0.82 # offset -4
+					value = 8.69 # offset -5
 				}
 			}
 		}
 		else = {
 			if = {
 				limit = { sr_launch_offset_sedna < -2 }
-				value = 1.52 # offset -3
+				if = {
+					limit = { sr_launch_offset_sedna < -3 }
+					value = 4.9 # offset -4
+				}
+				else = {
+					value = 2.02 # offset -3
+				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_sedna < -1 }
-					value = 0.89 # offset -2
+					value = 0.68 # offset -2
 				}
 				else = {
 					value = 0 # offset -1
@@ -10020,116 +10045,118 @@ sr_launch_premium_ntp_sedna = {
 	}
 	else = {
 		if = {
-			limit = { sr_launch_offset_sedna < 3 }
-			value = 0 # offsets +0 to +2
+			limit = { sr_launch_offset_sedna < 4 }
+			if = {
+				limit = { sr_launch_offset_sedna < 2 }
+				value = 0 # offsets +0 to +1
+			}
+			else = {
+				if = {
+					limit = { sr_launch_offset_sedna < 3 }
+					value = 0.12 # offset +2
+				}
+				else = {
+					value = 0.32 # offset +3
+				}
+			}
 		}
 		else = {
 			if = {
-				limit = { sr_launch_offset_sedna < 5 }
+				limit = { sr_launch_offset_sedna < 6 }
 				if = {
-					limit = { sr_launch_offset_sedna < 4 }
-					value = 0.05 # offset +3
+					limit = { sr_launch_offset_sedna < 5 }
+					value = 0.82 # offset +4
 				}
 				else = {
-					value = 0.49 # offset +4
+					value = 2.21 # offset +5
 				}
 			}
 			else = {
 				if = {
-					limit = { sr_launch_offset_sedna < 6 }
-					value = 1.17 # offset +5
+					limit = { sr_launch_offset_sedna < 7 }
+					value = 5.6 # offset +6
 				}
 				else = {
-					value = 1.42 # offset +6
+					value = 8.75 # offset +7
 				}
 			}
 		}
 	}
 }
 
-# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (1988729 days) whatever the month; the others by months from the optimum,
+# Transit months by drive (slices 2-3 design § 2): chemical the median Hohmann time (45961 days) whatever the month; the others by months from the optimum,
 # a departure on day 15 averaged over the same 16 cycles:
-#    -6: fusion 38182, torch 28, antimatter 7
-#    -5: fusion 3267, torch 28, antimatter 7
-#    -4: fusion 3267, torch 28, antimatter 7
-#    -3: fusion 3284, torch 27, antimatter 7
-#    -2: fusion 3585, torch 27, antimatter 7
-#    -1: fusion 3267, torch 27, antimatter 7
-#    +0: fusion 3310, torch 27, antimatter 7
-#    +1: fusion 3783, torch 27, antimatter 7
-#    +2: fusion 6377, torch 27, antimatter 7
-#    +3: fusion 15322, torch 28, antimatter 7
-#    +4: fusion 59826, torch 28, antimatter 7
-#    +5: fusion 65338, torch 28, antimatter 7
-#    +6: fusion 38182, torch 28, antimatter 7
-sr_transit_chemical_sedna = { value = 65338 }
+#    -7: fusion 1510, torch 27, antimatter 7
+#    -6: fusion 1510, torch 27, antimatter 7
+#    -5: fusion 1510, torch 28, antimatter 7
+#    -4: fusion 1110, torch 28, antimatter 7
+#    -3: fusion 502, torch 28, antimatter 7
+#    -2: fusion 535, torch 28, antimatter 7
+#    -1: fusion 417, torch 28, antimatter 7
+#    +0: fusion 313, torch 28, antimatter 7
+#    +1: fusion 428, torch 27, antimatter 7
+#    +2: fusion 725, torch 27, antimatter 7
+#    +3: fusion 1254, torch 27, antimatter 7
+#    +4: fusion 1510, torch 27, antimatter 7
+#    +5: fusion 1510, torch 27, antimatter 7
+#    +6: fusion 1510, torch 27, antimatter 7
+#    +7: fusion 1510, torch 28, antimatter 7
+sr_transit_chemical_sedna = { value = 1510 }
 sr_transit_fusion_sedna = {
 	value = 0
 	if = {
 		limit = { sr_launch_offset_sedna < 0 }
 		if = {
-			limit = { sr_launch_offset_sedna < -3 }
-			if = {
-				limit = { sr_launch_offset_sedna < -5 }
-				value = 38182 # offset -6
-			}
-			else = {
-				value = 3267 # offsets -5 to -4
-			}
+			limit = { sr_launch_offset_sedna < -4 }
+			value = 1510 # offsets -7 to -5
 		}
 		else = {
 			if = {
 				limit = { sr_launch_offset_sedna < -2 }
-				value = 3284 # offset -3
+				if = {
+					limit = { sr_launch_offset_sedna < -3 }
+					value = 1110 # offset -4
+				}
+				else = {
+					value = 502 # offset -3
+				}
 			}
 			else = {
 				if = {
 					limit = { sr_launch_offset_sedna < -1 }
-					value = 3585 # offset -2
+					value = 535 # offset -2
 				}
 				else = {
-					value = 3267 # offset -1
+					value = 417 # offset -1
 				}
 			}
 		}
 	}
 	else = {
 		if = {
-			limit = { sr_launch_offset_sedna < 3 }
+			limit = { sr_launch_offset_sedna < 4 }
 			if = {
-				limit = { sr_launch_offset_sedna < 1 }
-				value = 3310 # offset +0
+				limit = { sr_launch_offset_sedna < 2 }
+				if = {
+					limit = { sr_launch_offset_sedna < 1 }
+					value = 313 # offset +0
+				}
+				else = {
+					value = 428 # offset +1
+				}
 			}
 			else = {
 				if = {
-					limit = { sr_launch_offset_sedna < 2 }
-					value = 3783 # offset +1
+					limit = { sr_launch_offset_sedna < 3 }
+					value = 725 # offset +2
 				}
 				else = {
-					value = 6377 # offset +2
+					value = 1254 # offset +3
 				}
 			}
 		}
 		else = {
-			if = {
-				limit = { sr_launch_offset_sedna < 5 }
-				if = {
-					limit = { sr_launch_offset_sedna < 4 }
-					value = 15322 # offset +3
-				}
-				else = {
-					value = 59826 # offset +4
-				}
-			}
-			else = {
-				if = {
-					limit = { sr_launch_offset_sedna < 6 }
-					value = 65338 # offset +5
-				}
-				else = {
-					value = 38182 # offset +6
-				}
-			}
+			value = 1510 # offsets +4 to +7
 		}
 	}
 }
@@ -10138,26 +10165,62 @@ sr_transit_torch_sedna = {
 	if = {
 		limit = { sr_launch_offset_sedna < 0 }
 		if = {
-			limit = { sr_launch_offset_sedna < -3 }
-			value = 28 # offsets -6 to -4
+			limit = { sr_launch_offset_sedna < -4 }
+			if = {
+				limit = { sr_launch_offset_sedna < -6 }
+				value = 27 # offset -7
+			}
+			else = {
+				if = {
+					limit = { sr_launch_offset_sedna < -5 }
+					value = 27 # offset -6
+				}
+				else = {
+					value = 28 # offset -5
+				}
+			}
 		}
 		else = {
-			value = 27 # offsets -3 to -1
+			value = 28 # offsets -4 to -1
 		}
 	}
 	else = {
 		if = {
-			limit = { sr_launch_offset_sedna < 3 }
-			value = 27 # offsets +0 to +2
+			limit = { sr_launch_offset_sedna < 4 }
+			if = {
+				limit = { sr_launch_offset_sedna < 2 }
+				if = {
+					limit = { sr_launch_offset_sedna < 1 }
+					value = 28 # offset +0
+				}
+				else = {
+					value = 27 # offset +1
+				}
+			}
+			else = {
+				value = 27 # offsets +2 to +3
+			}
 		}
 		else = {
-			value = 28 # offsets +3 to +6
+			if = {
+				limit = { sr_launch_offset_sedna < 6 }
+				value = 27 # offsets +4 to +5
+			}
+			else = {
+				if = {
+					limit = { sr_launch_offset_sedna < 7 }
+					value = 27 # offset +6
+				}
+				else = {
+					value = 28 # offset +7
+				}
+			}
 		}
 	}
 }
 sr_transit_antimatter_sedna = {
 	value = 0
-	value = 7 # offsets -6 to +6
+	value = 7 # offsets -7 to +7
 }
 
 # ===== Transit only: a body with no launch window =====

@@ -38,7 +38,7 @@ sr_window_open_eris = { sr_window_months_to_next_eris <= 0 }
 sr_window_open_makemake = { sr_window_months_to_next_makemake <= 0 }
 # Haumea: 237 windows, sites haumea
 sr_window_open_haumea = { sr_window_months_to_next_haumea <= 0 }
-# Sedna: 239 windows, sites sedna
+# Sedna: 238 windows, sites sedna
 sr_window_open_sedna = { sr_window_months_to_next_sedna <= 0 }
 
 # sr_window_body_in_play_<body>: the body's stage has been reached and it has a

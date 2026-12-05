@@ -1742,8 +1742,8 @@ the share of tenders a trip from Earth needs, leaving in its window:
 | Saturn | About 85% (6 years) | About 6% (16 months) |
 | Uranus | No fleet carries enough (16 years) | About 35% (3 years) |
 | Neptune | No fleet carries enough (31 years) | About 65% (5 years) |
-| Pluto, Makemake, Haumea | No fleet carries enough (51 to 63 years) | No fleet carries enough (11 to 27 years) |
-| Eris, Sedna | No fleet carries enough | No fleet carries enough (67 years or more) |
+| Pluto, Makemake, Haumea, Sedna | No fleet carries enough (51 to 126 years) | No fleet carries enough (11 to 27 years) |
+| Eris | No fleet carries enough (117 years) | No fleet carries enough (29 to 68 years) |
 
 Straight from Earth, Mercury takes 15 to 17 km/s, more than chemical rockets
 carry, so a chemical fleet goes by way of Venus, as the MESSENGER probe did: to

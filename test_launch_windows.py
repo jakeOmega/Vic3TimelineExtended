@@ -27,6 +27,8 @@ import sys
 import unittest
 from datetime import datetime
 
+import numpy as np
+
 from je_test_helpers import old_block
 
 REPO = os.path.dirname(os.path.abspath(__file__))
@@ -204,6 +206,40 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(len(in_span), 111)  # § 5.3: "about 111 windows to 2136"
 
 
+class HohmannTimeTest(unittest.TestCase):
+    """The Hohmann time to where a body is on arrival (2026-12-05): the earliest fixed point of
+    T = the Hohmann time to its distance at d + T, seeded from its distance at departure. Four
+    iterations from the mean distance swung either side of Eris's and ran out to Sedna's
+    aphelion."""
+
+    def setUp(self):
+        self.d = np.array([glw.datetime_to_jd(datetime(y, 1, 1)) for y in (1950, 2000, 2030, 2080)])
+        self.r_earth = np.linalg.norm(glw.state("earth", self.d)[0], axis=-1)
+
+    def test_where_it_finds_one_the_time_is_the_fixed_point(self):
+        for key in ("mars", "jupiter", "neptune", "pluto", "eris", "makemake", "haumea"):
+            days, found = glw.arrival_hohmann_days(self.r_earth, key, self.d)
+            again = glw.hohmann_time(self.r_earth, np.linalg.norm(glw.state(key, self.d + days)[0], axis=-1))
+            with self.subTest(body=key):
+                self.assertTrue(found.all())
+                self.assertTrue(np.allclose(again, days, atol=0.01), (again - days).tolist())
+        # Eris from 2030 meets the transfer about 111.5 years on (four steps from the mean distance
+        # stopped at 109.1, swinging between 101 and 119).
+        days, _ = glw.arrival_hohmann_days(self.r_earth[2:3], "eris", self.d[2:3])
+        self.assertTrue(111 < days[0] / 365.25 < 112, days[0] / 365.25)
+
+    def test_sedna_receding_keeps_the_time_to_where_it_is_at_departure(self):
+        """Sedna from 2000 recedes faster than a slower transfer can chase it: the only fixed point
+        is near aphelion, 5,600 years on. The time is then the Hohmann time to its distance at
+        departure, 120 to 160 years; in 1950, falling inward, it meets one in 120."""
+        days, found = glw.arrival_hohmann_days(self.r_earth, "sedna", self.d)
+        self.assertEqual(found.tolist(), [True, False, False, False])
+        seed = glw.hohmann_time(self.r_earth, np.linalg.norm(glw.state("sedna", self.d)[0], axis=-1))
+        self.assertTrue(np.array_equal(days[1:], seed[1:]))
+        self.assertTrue(all(115 < y < 160 for y in days / 365.25), (days / 365.25).tolist())
+        self.assertTrue(100 < plan("sedna").hohmann_days / 365.25 < 160)
+
+
 # ---------------------------------------------------------------------------
 # Premium curves
 # ---------------------------------------------------------------------------
@@ -211,22 +247,18 @@ class HistoryTest(unittest.TestCase):
 # one: the Hohmann-phase rule ignores the target's inclination and
 # eccentricity, which shift the cheapest Lambert transfer by a few weeks
 # (Venus 3.4 degrees, Ceres 10.6, Pallas 34.9, Pluto 17.1 and e 0.25; Eris 43.9
-# and e 0.44, Makemake 29.0, Haumea 28.2).
-OFF_MIDDLE = {"venus": -1, "ceres": 1, "pallas": 1, "pluto": 1, "eris": 1, "makemake": 1, "haumea": 1}
-# Bodies whose window the Hohmann-phase rule misplaces: Sedna (e 0.86), whose
-# transfer-time estimate starts from its mean distance, 544 AU, and settles on
-# meeting it near aphelion thousands of years on.
-MISPLACED_WINDOW = {"sedna"}
-# Bodies whose estimate swings without settling, so the window falls months
-# from fusion's best departure: Eris and Haumea.
-UNSETTLED_ESTIMATE = {"eris", "haumea"}
+# and e 0.44, Makemake 29.0, Haumea 28.2, Sedna 11.9 and e 0.86).
+OFF_MIDDLE = {"venus": -1, "ceres": 1, "pallas": 1, "pluto": 1, "eris": 1, "makemake": 1, "haumea": 1, "sedna": 1}
+# Bodies whose fusion months in a window are a mean over cycles that differ by
+# decades: from 1900 to 2136 the shortest transfer within 30 km/s to Eris (44
+# degrees' inclination, 96 AU) runs from 22 to 150 years, and to Haumea (28
+# degrees) from 9 to 78, so a window's mean is not well under the Hohmann time.
+WIDE_FUSION_SPREAD = {"eris", "haumea"}
 
 
 class PremiumCurveTest(unittest.TestCase):
     def test_each_curve_s_minimum_falls_in_its_window(self):
         for p in plans()[0]:
-            if p.body.key in MISPLACED_WINDOW:
-                continue
             best = min(p.extra_dv, key=lambda o: p.extra_dv[o])
             with self.subTest(body=p.body.key):
                 self.assertIn(best, (-1, 0, 1))
@@ -235,8 +267,6 @@ class PremiumCurveTest(unittest.TestCase):
 
     def test_window_months_are_free_and_every_other_month_costs(self):
         for p in plans()[0]:
-            if p.body.key in MISPLACED_WINDOW:
-                continue
             with self.subTest(body=p.body.key):
                 for off, prem in p.premium.items():
                     if -1 <= off <= 1:
@@ -262,8 +292,6 @@ class PremiumCurveTest(unittest.TestCase):
         stored_tolerance = 0.005 * (1 + ratio) + 1e-9
         for p in plans()[0]:
             self.assertEqual(sorted(p.premium_ntp), sorted(p.premium))
-            if p.body.key in MISPLACED_WINDOW:
-                continue
             for off, chem in p.premium.items():
                 ntp = p.premium_ntp[off]
                 with self.subTest(body=p.body.key, offset=off):
@@ -786,7 +814,7 @@ class TransitTest(unittest.TestCase):
                 window = [p.transit["fusion"][o] for o in (-1, 0, 1)]
                 self.assertLess(max(window), p.transit["chemical"][0])
                 if p.body.key in ("jupiter", "saturn", "uranus", "neptune", *KUIPER) and \
-                        p.body.key not in MISPLACED_WINDOW | UNSETTLED_ESTIMATE:
+                        p.body.key not in WIDE_FUSION_SPREAD:
                     self.assertLess(max(window), p.transit["chemical"][0] * 0.6)
                 # Eris and Sedna, past 80 AU, take a torch about twice Pluto's months.
                 far = p.body.key in ("eris", "sedna")
@@ -1047,8 +1075,8 @@ class FleetLegsTest(unittest.TestCase):
     def test_the_chemical_drive_s_reach(self):
         """Design § 2: a chemical fleet's propellant is a round trip to Mars or Venus, one way to Jupiter.
         Since 2026-12-04 it is 13 km/s (the owner; 12 before), which also reaches the Asteroid Belt (a
-        rendezvous with Ceres) at the window's optimum and the month after, and never Pluto, Eris, Makemake
-        or Haumea. Sedna's chemical figures are its misplaced window's (MISPLACED_WINDOW)."""
+        rendezvous with Ceres) at the window's optimum and the month after, and never a world of the
+        Kuiper Belt."""
         cap = float(re.search(r"(?m)^sr_fl_capacity_chemical = \{ value = ([\d.]+) \}",
                               _raw("common", "script_values", "sr_fleet_values.txt")).group(1))
         self.assertEqual(cap, 13)
@@ -1061,7 +1089,7 @@ class FleetLegsTest(unittest.TestCase):
         self.assertLess(trip("earth", "jupiter"), cap)
         self.assertGreater(trip("earth", "jupiter") + trip("jupiter", "earth"), cap)
         self.assertEqual([off for off in (-1, 0, 1) if trip("earth", "ceres", off) <= cap], [0, 1])
-        for b in KUIPER[:4]:
+        for b in KUIPER:
             self.assertTrue(all(dv > cap for dv in by[("earth", b)].dv["chemical"].values()), b)
 
     def test_the_tenders_a_trip_needs(self):

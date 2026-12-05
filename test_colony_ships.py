@@ -489,12 +489,11 @@ class ReachTest(Texts):
 
     def test_what_chemical_rockets_reach(self):
         """At 13 km/s (the space-rules track, #2355) chemical rockets never reach
-        Pluto, Eris, Makemake or Haumea, and reach Ceres only in some months: the
-        spec's "no Belt world on chemical" predates that track. Sedna's chemical
-        figures are its misplaced window's (test_launch_windows.MISPLACED_WINDOW)."""
+        a world of the Kuiper Belt or Pallas, and reach Ceres only in some months:
+        the spec's "no Belt world on chemical" predates that track."""
         cap = self.capacity["chemical"]
         self.assertEqual(cap, 13)
-        for loc in ("pluto", "eris", "makemake", "haumea"):
+        for loc in ("pluto", "eris", "makemake", "haumea", "sedna", "pallas"):
             self.assertGreater(min(self.dv[("chemical", "earth", loc)]), cap, loc)
         belt = self.dv[("chemical", "earth", "ceres")]
         self.assertLessEqual(min(belt), cap)
