@@ -63,7 +63,10 @@ does run it: § "An Option's Tooltip Walks Its Effects"). A read is flagged when
 
 The reads of an `if`'s branches start from what was set before the `if`, so
 a set in one branch is not "earlier" for its sibling. `var:X ?= …` is never a
-read (false when unset, nothing logged).
+read (false when unset, nothing logged). A script value compared in a
+`limit` is walked on either side (`x_val > 0`), and a `random_list` branch's
+`modifier = { add = … }` weight is read on the branch's own scope (the
+`modifier` link yields a value, so it is no scope change).
 
 "Other code keeps it set"
 -------------------------
@@ -86,6 +89,17 @@ A write with `$NAME$` in a helper is resolved at each caller that passes the
 name (forwards followed); the caller's place decides. A write whose name is a
 bare `$X$` no caller fills in is ignored. A name that stays a pattern
 (`gm_ig_net_$IG$` with no literal caller) keeps every name it fits.
+
+A kept name is still unset wherever the code that keeps it has not yet run
+on the object: before its first pulse, or on a save made before the name
+existed. #2394 was that: `te_pa_row_sync` wrote `te_pa_r_held_levels`
+through `te_pa_copy_from` and compared it; the firm's own turn runs the sync
+too, so the name was kept, and the owner's save from before the name logged
+44 lines in the first three minutes after loading, and none after. Flagging kept
+names too would add about 3,600 reads (2026-12-04) and more than double the
+run, so they stay out of CI. `--root` walks its root a second time with them
+in and lists each such read with the write that keeps it ("kept by"), to
+explain a log line no flag covers.
 
 Blind spots
 -----------
@@ -123,7 +137,7 @@ The read line is where the `var:` is written; for a read that arrives as a
 `$PARAM$` argument (`SPEC_LEVEL = var:gm_rebuild_level`), the line of the
 call that passes it. A tag on a line with no flag is stale and fails
 `--strict`. `--root <sgui, event id or decision>` prints one root's walk
-flags with their call chains.
+flags with their call chains, then its reads of kept names (never failing).
 
 Where it runs: CI (`--strict`, through `scripts/run_audits.py`) and the
 command line, not the server's reload. A run takes about 25 s cold; the
@@ -238,14 +252,18 @@ class Flag:
     chain: list[str] = field(default_factory=list)  # first root's call chain to the read
     via_argument: bool = False  # the read arrives as a `$PARAM$` argument
     exemption: dict | None = None
+    kept_by: str | None = None  # a kept read (`--root` only): "file:line" of a write that keeps it
 
 
 @dataclass
 class AuditResult(_AuditResult):
-    """`stale` holds the `(tooltip_walk)` tags on a line with no flag."""
+    """`stale` holds the `(tooltip_walk)` tags on a line with no flag.
+    `kept` (with `only_root` alone) holds the reads after a write of a name
+    other code keeps set: never failing, listed to explain a log line."""
 
     flags: list[Flag] = field(default_factory=list)
     roots: int = 0
+    kept: list[Flag] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -555,6 +573,10 @@ class Keepers:
         # names a walk can flag. Pattern writes stand for no name of their own.
         self.volatile = frozenset(
             name for (prefix, name) in self._writes_by_name if not self.kept(prefix, name))
+        # Every concrete name written anywhere: the pool of `--root`'s kept
+        # pass, which walks the reads of kept names too.
+        self.written = frozenset(name for (_prefix, name) in self._writes_by_name)
+        self._fits_written: dict[str, bool] = {}
 
     # -- site collection --------------------------------------------------
 
@@ -687,18 +709,27 @@ class Keepers:
                 return True
         return False
 
-    def fits_volatile(self, template: str) -> bool:
-        """Does a name with `$PARAM$`s left in it fit a volatile name?"""
-        hit = self._fits.get(template)
+    def fits_volatile(self, template: str, written: bool = False) -> bool:
+        """Does a name with `$PARAM$`s left in it fit a volatile name (with
+        `written`, any name written anywhere)?"""
+        memo, pool = (self._fits_written, self.written) if written else (self._fits, self.volatile)
+        hit = memo.get(template)
         if hit is None:
             if not _PARAM_RE.sub("", template):
                 hit = True
             else:
                 literal = _PARAM_RE.split(template)[::2]
                 pat = re.compile("^" + "[A-Za-z0-9_]+".join(re.escape(p) for p in literal) + "$")
-                hit = any(pat.match(x) for x in self.volatile)
-            self._fits[template] = hit
+                hit = any(pat.match(x) for x in pool)
+            memo[template] = hit
         return hit
+
+    def keeper(self, prefix: str, name: str) -> Site | None:
+        """The first write (by file and line) that keeps the name set."""
+        sites = list(self._writes_by_name.get((prefix, name), []))
+        sites += [w for w in self._pattern_writes if w.prefix == prefix and w.pattern.match(name)]
+        keeping = [w for w in sites if w.background and not self._removed_after(w)]
+        return min(keeping, key=lambda w: (w.file, w.line)) if keeping else None
 
     def scratch(self, prefix: str, name: str) -> bool:
         """True when every write of the name is removed later in the same body
@@ -791,17 +822,27 @@ class _Read:
     set_at: tuple[str, int]
     chain: tuple[str, ...]
     via_argument: bool
+    kept: bool = False  # other code keeps the name set (the kept pass only)
 
 
 class Walker:
-    """One root's ordered walk."""
+    """One root's ordered walk. `include_kept` walks the names other code
+    keeps set as if nothing kept them, marking their reads `kept`: `--root`'s
+    second pass, to explain a log line the audit leaves out (#2394)."""
 
-    def __init__(self, mod: Mod, keepers: Keepers, links: set[str], cache: dict | None = None):
+    def __init__(self, mod: Mod, keepers: Keepers, links: set[str], cache: dict | None = None,
+                 include_kept: bool = False):
         self.mod = mod
         self.cache = {} if cache is None else cache
         self.keepers = keepers
         self.links = links
         self.reads: list[_Read] = []
+        self.include_kept = include_kept
+        self.pool = keepers.written if include_kept else keepers.volatile
+
+    def _left_out(self, prefix: str, name: str) -> bool:
+        """Other code keeps the name set, and this pass leaves such names out."""
+        return not self.include_kept and self.keepers.kept(prefix, name)
 
     # -- helpers ----------------------------------------------------------
 
@@ -879,11 +920,12 @@ class Walker:
 
     def _read(self, token, origin, line, file, kind, st) -> None:
         for prefix, name, sid in self._chain_reads(token, st["scopes"], st["aliases"]):
-            if "$" in name or self.keepers.kept(prefix, name):
+            if "$" in name or self._left_out(prefix, name):
                 continue  # other code keeps it set: never flagged
             rfile, rline = origin if origin else (file, line)
             kind = st.get("read_kind") or kind
-            r = _Read(rfile, rline, prefix, name, kind, None, st["chain"], origin is not None)
+            r = _Read(rfile, rline, prefix, name, kind, None, st["chain"], origin is not None,
+                      self.include_kept and self.keepers.kept(prefix, name))
             self._check(r, (sid, prefix, name), st)
 
     def _check(self, r: _Read, key: tuple, st) -> None:
@@ -985,10 +1027,10 @@ class Walker:
             if (r.prefix, r.name) in st["guarded"]:
                 continue  # the caller's guard on the name covers the call
             self.reads.append(_Read(*(at or (r.file, r.line)), r.prefix, r.name, r.kind, r.set_at,
-                                    base_chain + r.chain, r.via_argument))
+                                    base_chain + r.chain, r.via_argument, r.kept))
         for k, r in ext:
             self._check(_Read(*(at or (r.file, r.line)), r.prefix, r.name, r.kind, None,
-                              base_chain + r.chain, r.via_argument), k, st)
+                              base_chain + r.chain, r.via_argument, r.kept), k, st)
         if added or removed:
             new = {k: v for k, v in st["sets"].items() if k not in removed}
             for k, v in added.items():
@@ -1003,11 +1045,12 @@ class Walker:
     def _relevant(self, reads, writes, guards, params, seen: frozenset = frozenset()) -> bool:
         """Could a call with these static names matter? It does if it may read
         a name some walk could have written (`Keepers.volatile`: a name
-        written somewhere that nothing keeps), or write or test one. A script
+        written somewhere that nothing keeps; in the kept pass, any name
+        written), or write or test one. A script
         value read is followed into its own reads once: `seen` holds the values
         already followed, since a value may read a variable of its own name
         (the AI probe's `te_aip_id`), which would otherwise recurse forever."""
-        pool = self.keepers.volatile
+        pool = self.pool
         vals = {k: v[0] for k, v in params.items()}
         for n in list(reads) + list(writes) + list(guards):
             if n == "$":
@@ -1015,7 +1058,7 @@ class Walker:
             if "$" in n:
                 n = _PARAM_RE.sub(lambda m: vals.get(m.group(1), m.group(0)), n)
             if "$" in n:
-                if self.keepers.fits_volatile(n):
+                if self.keepers.fits_volatile(n, self.include_kept):
                     return True
                 continue
             if ":" in n or "." in n:
@@ -1105,7 +1148,7 @@ class Walker:
         scope = st["scopes"][-1]
         if key in WRITE_KEYS and value:
             prefix = WRITE_KEYS[key]
-            if self.keepers.kept(prefix, value):
+            if self._left_out(prefix, value):
                 return  # other code keeps it set: no read of it is flagged
             st["sets"].setdefault((GLOBAL_SCOPE if prefix == "global_var" else scope, prefix, value),
                                   (file, line))
@@ -1140,7 +1183,7 @@ class Walker:
             self.effect_body([c for c in node.children if not (c[0] == "scalar" and c[1] == "name")], st)
             name = _name_of(node)
             name, _o = self._sub(name, st["params"])
-            if name and not self.keepers.kept(WRITE_KEYS[key], name):
+            if name and not self._left_out(WRITE_KEYS[key], name):
                 prefix = WRITE_KEYS[key]
                 sid = GLOBAL_SCOPE if prefix == "global_var" else st["scopes"][-1]
                 st["sets"].setdefault((sid, prefix, name), (file, node.line))
@@ -1243,6 +1286,9 @@ class Walker:
             if op != "?=":
                 self._read(key, korigin, line, file, "limit", st)
             self._read(value, vorigin, line, file, "limit", st)
+            # A script value on either side of the comparison is evaluated
+            # (`x_val > 0`: the left, #2394's sibling).
+            self._value_names(key, line, st)
             self._value_names(value, line, st)
             return None
         if child[0] != "block":
@@ -1305,9 +1351,9 @@ class Walker:
         node = vga.Node(None, None, root.line)
         node.children = list(root.node.children) + (list(root.after.children) if root.after else [])
         _r, writes, _g, _s = self.mod.summary(Def("root", f"{root.file}:{root.line}", root.file, node))
-        pool = self.keepers.volatile
+        pool = self.pool
         for n in writes:
-            if n == "$" or ("$" in n and self.keepers.fits_volatile(n)) or n in pool:
+            if n == "$" or ("$" in n and self.keepers.fits_volatile(n, self.include_kept)) or n in pool:
                 return True
         return False
 
@@ -1351,24 +1397,13 @@ def _root_label(r: Root) -> str:
         " " if r.kind != "option" else "") + f"`{r.label}`"
 
 
-def audit(mod_state=None, mod_path: str | None = None, only_root: str | None = None) -> AuditResult:
-    """`mod_state` is unused (pure file scan) but kept for the
-    POST_LOAD_AUDITS `regenerate(mod_state)` contract. `only_root` walks the
-    roots whose label starts with it (an sgui, an event id, a decision)."""
-    if mod_path is None:
-        from path_constants import mod_path as _default
-        mod_path = _default
-    mod = Mod(mod_path)
-    keepers = Keepers(mod)
-    links = vga.load_scope_links(mod_path)
-    result = AuditResult()
+def _walk_roots(mod: Mod, keepers: Keepers, links: set[str], roots: list[Root],
+                include_kept: bool) -> list[Flag]:
+    """Walk each root; one Flag a read, listing every root that reaches it."""
     cache: dict = {}
     by_read: dict[tuple[str, int, str, str], Flag] = {}
-    for root in mod.roots:
-        if only_root and not (root.label == only_root or root.label.startswith(only_root + " ")):
-            continue
-        result.roots += 1
-        w = Walker(mod, keepers, links, cache)
+    for root in roots:
+        w = Walker(mod, keepers, links, cache, include_kept)
         if not w.can_flag(root):
             continue
         w.walk(root)
@@ -1384,7 +1419,38 @@ def audit(mod_state=None, mod_path: str | None = None, only_root: str | None = N
                                         f"{r.set_at[0]}:{r.set_at[1]}", chain=list(r.chain),
                                         via_argument=r.via_argument)
             f.roots.append(_root_label(root))
-    result.flags = sorted(by_read.values(), key=lambda f: (f.file, f.line, f.variable))
+    return sorted(by_read.values(), key=lambda f: (f.file, f.line, f.variable))
+
+
+def audit(mod_state=None, mod_path: str | None = None, only_root: str | None = None) -> AuditResult:
+    """`mod_state` is unused (pure file scan) but kept for the
+    POST_LOAD_AUDITS `regenerate(mod_state)` contract. `only_root` walks the
+    roots whose label starts with it (an sgui, an event id, a decision), and
+    walks them a second time with kept names in (`result.kept`)."""
+    if mod_path is None:
+        from path_constants import mod_path as _default
+        mod_path = _default
+    mod = Mod(mod_path)
+    keepers = Keepers(mod)
+    links = vga.load_scope_links(mod_path, objects_only=True)
+    result = AuditResult()
+    roots = [r for r in mod.roots
+             if not only_root or r.label == only_root or r.label.startswith(only_root + " ")]
+    result.roots = len(roots)
+    result.flags = _walk_roots(mod, keepers, links, roots, include_kept=False)
+    if only_root:
+        # Why a walked read logged although nothing here flags it: a name
+        # other code keeps set is unset wherever that code has not yet run
+        # (a save from before the name existed: #2394). Too many to flag
+        # (about 3,600 reads on 2026-12-04), so listed for one root only.
+        flagged = {(f.file, f.line, f.variable) for f in result.flags}
+        for f in _walk_roots(mod, keepers, links, roots, include_kept=True):
+            prefix, name = f.variable.split(":", 1)
+            if (f.file, f.line, f.variable) in flagged or not keepers.kept(prefix, name):
+                continue
+            site = keepers.keeper(prefix, name)
+            f.kept_by = f"{site.file}:{site.line}" if site else "?"
+            result.kept.append(f)
 
     tags = read_tags(mod_path)
     used: set = set()
@@ -1497,7 +1563,8 @@ def main(argv: list[str] | None = None, mod_path: str | None = None) -> int:
 
     def add_arguments(parser) -> None:
         parser.add_argument("--root", nargs="?", const=no_name, metavar="ROOT",
-                            help="list one scripted GUI's, event's or decision's flags with their call chains")
+                            help="list one scripted GUI's, event's or decision's flags with their call chains, "
+                                 "then its reads of names other code keeps set")
 
     def run(args) -> AuditResult:
         if args.root is no_name:
@@ -1509,7 +1576,13 @@ def main(argv: list[str] | None = None, mod_path: str | None = None) -> int:
             return render_report(res)
         lines = [f"{f.file}:{f.line} [{'reviewed' if f.exemption else 'UNREVIEWED'}] {describe(f)}"
                  for f in res.flags]
-        return "\n".join(lines or [f"no flagged read in the walk of {args.root} ({res.roots} root(s) walked)"])
+        lines = lines or [f"no flagged read in the walk of {args.root} ({res.roots} root(s) walked)"]
+        if res.kept:
+            lines += ["", "Left out because other code keeps the name set (the write after `kept by`).",
+                      "Such a read logs only where that code has not yet run on the object, as on a",
+                      "save made before the name existed. Guard it with `has_variable` if it logged:"]
+            lines += [f"{f.file}:{f.line} [kept by {f.kept_by}] {describe(f)}" for f in res.kept]
+        return "\n".join(lines)
 
     return cli_main(run, render, argv=argv, description=__doc__.splitlines()[0],
                     add_arguments=add_arguments,
