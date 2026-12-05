@@ -20,7 +20,7 @@ them as month-index ranges against ``te_history_month_index``
   method is checked against, the Mars windows of era 11, the transit
   times, and the fleets' legs.
 * common/script_values/sr_fleet_legs_generated.txt -- the legs between the
-  seventeen fleet locations (solar colonization slice 6 design § 1.2,
+  eighteen fleet locations (solar colonization slice 6 design § 1.2,
   docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md): for
   every ordered pair and drive, ``sr_leg_quarters_<drive>_<a>_<b>`` (quarter-months,
   the fleets' clock: docs/superpowers/specs/2026-11-25-space-fleet-clock-and-battles-design.md
@@ -1343,15 +1343,17 @@ def render_report(plans: list[BodyPlan], first: int, last: int, transit_plans: l
 # ---------------------------------------------------------------------------
 # Fleet legs (solar colonization slice 6 design §§ 1-2)
 # ---------------------------------------------------------------------------
-# The seventeen locations a fleet can be at, in the panel's order, each measured
-# to one body: Mercury is reached on Venus's legs (design § 1.1;
-# gen_space_fleets.FLEET_LOCATIONS reads this table). The Asteroid Belt's and
-# the Kuiper Belt's worlds are a location each (the owner, 2026-12-05: "it feels
-# very odd that a fleet at Pluto can defend Makemake or whatever"); until then
-# the Belt was one location on Ceres's legs and the Kuiper Belt one on Pluto's.
-# A fleet's location is a country variable holding the code, so a code keeps its
-# meaning: 4, the Belt's, is Ceres, and 9, the Kuiper Belt's, is Pluto; the
-# other eight take 10 to 17. The panel's order is the tuple's, not the codes'.
+# The eighteen locations a fleet can be at, in the panel's order, each measured
+# to one body (gen_space_fleets.FLEET_LOCATIONS reads this table). The Asteroid
+# Belt's and the Kuiper Belt's worlds are a location each (the owner,
+# 2026-12-05: "it feels very odd that a fleet at Pluto can defend Makemake or
+# whatever"), and so are Mercury and Venus (the owner, the same day: "can we
+# also split Mercury and Venus into two locations?"); until then the Belt was
+# one location on Ceres's legs, the Kuiper Belt one on Pluto's, and Mercury and
+# Venus one on Venus's (design § 1.1). A fleet's location is a country variable
+# holding the code, so a code keeps its meaning: 2, Mercury and Venus's, is
+# Venus, 4, the Belt's, is Ceres, and 9, the Kuiper Belt's, is Pluto; the other
+# nine take 10 to 18. The panel's order is the tuple's, not the codes'.
 @dataclass(frozen=True)
 class Location:
     key: str  # script token: sr_leg_quarters_<drive>_<a>_<b>, sr_fl_<n>_loc's code
@@ -1362,7 +1364,8 @@ class Location:
 
 LOCATIONS = (
     Location("earth", 1, "Earth and the Moon", "earth"),
-    Location("inner", 2, "Mercury and Venus", "venus"),
+    Location("mercury", 18, "Mercury", "mercury"),
+    Location("venus", 2, "Venus", "venus"),
     Location("mars", 3, "Mars", "mars"),
     Location("ceres", 4, "Ceres", "ceres"),
     Location("vesta", 10, "Vesta", "vesta"),
@@ -1380,15 +1383,16 @@ LOCATIONS = (
     Location("sedna", 17, "Sedna", "sedna"),
 )
 LOCATION = {loc.key: loc for loc in LOCATIONS}
-# The inner four, among which every leg has a mean-cycle window (design § 1.2:
-# "include it only where it matters most"): Mercury and Venus, Mars, Ceres (the
+WINDOW_BODY_KEYS = frozenset(b.key for b in BODIES)
+# The inner locations, among which every leg has a mean-cycle window (design §
+# 1.2: "include it only where it matters most"): Mercury, Venus, Mars, Ceres (the
 # Belt's, when the Belt was one location on Ceres's legs) and Jupiter. The other
 # four of the Belt's worlds are fixed against them all. As cycle legs too
 # (2026-12-05) they took the legs file from about 41,000 lines to 83,000; and
 # among the Belt's worlds the mutual synodic periods run from 10 to 60 years
 # (Ceres and Pallas, all but the same period, 2,300), whose tables ran to
 # 463,000.
-CYCLE_LOCATIONS = ("inner", "mars", "ceres", "jupiter")
+CYCLE_LOCATIONS = ("mercury", "venus", "mars", "ceres", "jupiter")
 # The script's phase counts months from here, so the dividend stays positive
 # from the game's start (1836) and its hundredths stay inside the script's
 # number range (about two million) to END_DATE: (2136 - 1800) x 1200 = 403,200.
@@ -1401,10 +1405,11 @@ R_EARTH = 6_378.137
 
 def leg_kind(a: str, b: str) -> str:
     """exact: Earth's outbound legs, on the bodies' own windows; cycle: returns
-    to Earth and legs among the inner four, on the pair's mean synodic cycle;
-    fixed: the rest, one median figure each."""
+    to Earth, Earth to Mercury (which has no window: spec § 5.2) and legs among
+    CYCLE_LOCATIONS, on the pair's mean synodic cycle; fixed: the rest, one
+    median figure each."""
     if a == "earth":
-        return "exact"
+        return "exact" if LOCATION[b].body in WINDOW_BODY_KEYS else "cycle"
     if b == "earth" or (a in CYCLE_LOCATIONS and b in CYCLE_LOCATIONS):
         return "cycle"
     return "fixed"
@@ -1662,8 +1667,11 @@ def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray
     capacity) and the ordinary one doesn't: a departure with no transfer under
     its budget takes the grid's cheapest, over the tank, and the offset's mean
     can carry that over (review of the rapid branch, 2026-12-05: the Kuiper Belt,
-    now Pluto, to Mercury and Venus, every month). A better drive is never slower, as the
-    ordinary tables' _never_slower holds."""
+    now Pluto, to Mercury and Venus, now Venus, every month). Fusion likewise against its
+    budget's multiple, the tank of a rapid fusion fleet: out of Mercury's capture orbit,
+    to Mars two months before the mean cycle's optimum and to Jupiter one month before,
+    some departures have nothing within 60 km/s (2026-12-05, Mercury a location of its
+    own). A better drive is never slower, as the ordinary tables' _never_slower holds."""
     for drive in DRIVES:
         days, dv = figures[drive.key]
         q_table, dv_table = {}, {}
@@ -1674,8 +1682,9 @@ def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray
             q = quarters_of(float(reduce(days[mask])))
             own = min(LEG_DV_CAP, float(reduce(dv[mask])))
             ordinary = plan.quarters[drive.key][off], plan.dv[drive.key][off]
-            over = (drive.budget_kms is None and drive.accel_g is None
-                    and float(_dv_text(drive, own)) > chem_tank >= float(_dv_text(drive, ordinary[1])))
+            tank = (RAPID_DV_FACTOR * drive.budget_kms if drive.budget_kms is not None
+                    else chem_tank if drive.accel_g is None else None)
+            over = tank is not None and float(_dv_text(drive, own)) > tank >= float(_dv_text(drive, ordinary[1]))
             q_table[off], dv_table[off] = ordinary if ordinary[0] <= q or over else (q, own)
         plan.rapid_quarters[drive.key], plan.rapid_dv[drive.key] = q_table, dv_table
     _never_slower(plan.rapid_quarters)
@@ -1726,6 +1735,9 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
     misses = [abs(fold_phase(int(round(100 * (p - LEG_BASE_MONTH) + epoch)) % cycle, cycle)) / 100
               for p in pos if first <= p <= last]
     plan = LegPlan(a, b, "cycle", cycle=cycle, epoch=epoch, optima=len(misses), worst_miss=max(misses))
+    # From Earth (to Mercury, which has no window), the 200 km parking orbit, as
+    # Earth's exact legs; from anywhere else, the loose capture orbit.
+    parking = a == "earth"
     plan.hohmann_days = float(np.median(pair_hohmann_days(ba, bb, np.array(optima))))
     # Every month of the span by its offset in the mean cycle; LEG_SAMPLES of
     # each, spread across the span.
@@ -1741,8 +1753,8 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
     flat = [m for off in offsets for m in chosen[off]]
     groups = np.array([off for off in offsets for _ in chosen[off]])
     deps = np.array([datetime_to_jd(datetime(*month_of(m), TRANSIT_DAY)) for m in flat])
-    chem_dv = _chemical_month_dv(ba, bb, flat, plan.hohmann_days, parking=False)
-    figures = _drive_figures(ba, bb, deps, np.full(deps.shape, plan.hohmann_days), plan.hohmann_days, False)
+    chem_dv = _chemical_month_dv(ba, bb, flat, plan.hohmann_days, parking=parking)
+    figures = _drive_figures(ba, bb, deps, np.full(deps.shape, plan.hohmann_days), plan.hohmann_days, parking)
     for drive in DRIVES:
         days, dv = figures[drive.key]
         if dv is None:
@@ -1759,7 +1771,7 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
                 plan.quarters[drive.key][off] = plan.quarters[drive.key][near]
                 plan.dv[drive.key][off] = plan.dv[drive.key][near]
     _never_slower(plan.quarters)
-    _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity), groups,
+    _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, parking, chem_capacity), groups,
                   RAPID_DV_FACTOR * chem_capacity)
     for off in cycle_bounds(cycle):
         if off not in offsets:
@@ -2015,7 +2027,7 @@ def render_legs(plans: list[LegPlan]) -> str:
     return "\n".join(out)
 
 
-LEGS_PREAMBLE = """# The legs between the seventeen fleet locations (solar colonization slice 6 design
+LEGS_PREAMBLE = """# The legs between the eighteen fleet locations (solar colonization slice 6 design
 # §§ 1.2-2, docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md),
 # for every ordered pair and drive (chemical, fusion, torch, antimatter):
 #   sr_leg_quarters_<drive>_<a>_<b>  the quarter-months the leg takes, leaving
@@ -2030,9 +2042,11 @@ LEGS_PREAMBLE = """# The legs between the seventeen fleet locations (solar colon
 #                                    flies its drive's ordinary leg instead when
 #                                    it carries less than this one's delta-v
 # Three kinds of leg:
-#   exact  Earth to a location: the body's own windows (sr_launch_offset_<body>),
-#          from the departures its colony fleets' transit is measured on
-#   cycle  back to Earth, and among Mercury and Venus, Mars, Ceres and Jupiter:
+#   exact  Earth to a location with a window: the body's own windows
+#          (sr_launch_offset_<body>), from the departures its colony fleets'
+#          transit is measured on
+#   cycle  back to Earth, Earth to Mercury (no window), and among Mercury,
+#          Venus, Mars, Ceres and Jupiter:
 #          the pair's mean synodic cycle, sr_leg_phase_<a>_<b> (hundredths of a
 #          month into it, from 1800 so the dividend is positive; a curve reads it
 #          directly, so no negative number is rounded)
@@ -2045,7 +2059,7 @@ LEGS_PREAMBLE = """# The legs between the seventeen fleet locations (solar colon
 
 def render_legs_report(plans: list[LegPlan]) -> list[str]:
     lines = ["", "## Fleets' legs", "",
-             "The legs between the seventeen fleet locations (solar colonization slice 6 design § 1.2), in "
+             "The legs between the eighteen fleet locations (solar colonization slice 6 design § 1.2), in "
              "`common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: "
              + ", ".join(f"{loc.name} to {loc.body.capitalize()}" for loc in LOCATIONS[1:]) + ". "
              "Departure from a planet's system starts in its loose capture orbit (eccentricity "

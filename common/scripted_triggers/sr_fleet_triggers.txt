@@ -707,7 +707,8 @@ sr_fl_cf_tied_here = {
 	has_variable = sr_fl_$N$_loc
 	OR = {
 		var:sr_fl_$N$_loc = 1
-		AND = { var:sr_fl_$N$_loc = 2 sr_loc_tied_inner = yes }
+		AND = { var:sr_fl_$N$_loc = 18 sr_loc_tied_mercury = yes }
+		AND = { var:sr_fl_$N$_loc = 2 sr_loc_tied_venus = yes }
 		AND = { var:sr_fl_$N$_loc = 3 sr_loc_tied_mars = yes }
 		AND = { var:sr_fl_$N$_loc = 4 sr_loc_tied_ceres = yes }
 		AND = { var:sr_fl_$N$_loc = 10 sr_loc_tied_vesta = yes }
@@ -766,7 +767,8 @@ sr_fl_cf_own_armed_here = {
 	has_variable = sr_fl_$N$_loc
 	OR = {
 		AND = { var:sr_fl_$N$_loc = 1 has_variable = sr_fl_at_earth }
-		AND = { var:sr_fl_$N$_loc = 2 has_variable = sr_fl_at_inner }
+		AND = { var:sr_fl_$N$_loc = 18 has_variable = sr_fl_at_mercury }
+		AND = { var:sr_fl_$N$_loc = 2 has_variable = sr_fl_at_venus }
 		AND = { var:sr_fl_$N$_loc = 3 has_variable = sr_fl_at_mars }
 		AND = { var:sr_fl_$N$_loc = 4 has_variable = sr_fl_at_ceres }
 		AND = { var:sr_fl_$N$_loc = 10 has_variable = sr_fl_at_vesta }

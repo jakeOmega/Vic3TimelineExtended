@@ -1732,17 +1732,29 @@ sr_cf_capacity_now = {
 	if = { limit = { sr_drive_level >= 2 } value = sr_fl_capacity_torch }
 	if = { limit = { sr_drive_level >= 3 } value = sr_fl_capacity_antimatter }
 }
-sr_cf_leg_dv_now_inner = {
-	value = sr_leg_dv_chemical_earth_inner
-	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_inner }
-	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_inner }
-	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_inner }
+sr_cf_leg_dv_now_mercury = {
+	value = sr_leg_dv_chemical_earth_mercury
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_mercury }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_mercury }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_mercury }
 }
-sr_cf_leg_dv_best_inner = {
-	value = sr_leg_dv_best_chemical_earth_inner
-	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_inner }
-	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_inner }
-	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_inner }
+sr_cf_leg_dv_best_mercury = {
+	value = sr_leg_dv_best_chemical_earth_mercury
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_mercury }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_mercury }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_mercury }
+}
+sr_cf_leg_dv_now_venus = {
+	value = sr_leg_dv_chemical_earth_venus
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_venus }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_venus }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_venus }
+}
+sr_cf_leg_dv_best_venus = {
+	value = sr_leg_dv_best_chemical_earth_venus
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_venus }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_venus }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_venus }
 }
 sr_cf_leg_dv_now_mars = {
 	value = sr_leg_dv_chemical_earth_mars

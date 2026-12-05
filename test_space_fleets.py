@@ -4446,11 +4446,13 @@ class DestinationPopupTest(unittest.TestCase):
         self.assertNotIn("sr_fl_step_pick", self.generated)
 
     def test_the_window_shows_from_earth_only(self):
+        """From Earth, toward a body with a launch window; never toward Earth or Mercury, which
+        has none (spec § 5.2), and whose window cells read no value it lacks."""
         for n, slot in enumerate(self.slots, 1):
             for lc, row in zip(gsf.LOCATIONS, _gui_blocks(slot, "te_sr_dest_row")):
                 opened, wait = _override_body(row, "dr_win_open_visible"), _override_body(row, "dr_win_wait")
                 with self.subTest(slot=n, location=lc.key):
-                    if lc.code == gsf.EARTH:
+                    if lc.code == gsf.EARTH or lc.body not in gsf.glw.WINDOW_BODY_KEYS:
                         self.assertEqual((opened.strip(), wait.strip()), ("visible = no", "visible = no"))
                         continue
                     at_earth = f"EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_{n}_loc_value'), '(CFixedPoint)1' )"
@@ -4475,7 +4477,7 @@ class DestinationPopupTest(unittest.TestCase):
                 self.assertRegex(pace, rf"limit = \{{ sr_fl_{n}_all_rapid = yes \}} add = 0.5")
         for n, slot in enumerate(self.slots, 1):
             for lc, row in zip(gsf.LOCATIONS, _gui_blocks(slot, "te_sr_dest_row")):
-                if lc.code == gsf.EARTH:
+                if lc.code == gsf.EARTH or lc.body not in gsf.glw.WINDOW_BODY_KEYS:
                     continue
                 with self.subTest(slot=n, location=lc.key):
                     for cell in ("dr_win_open_visible", "dr_win_wait"):
@@ -5562,16 +5564,18 @@ class MarinesPopupTest(unittest.TestCase):
         self.assertIn("sr_fl_land_marines", _block(self.generated, "sr_fl_land_at"))
         self.assertNotRegex(self.generated, r"(?m)^sr_fl_embark_at = \{")
 
-    def test_mercury_and_venus_can_each_be_picked_at_their_shared_location(self):
+    def test_mercury_and_venus_can_each_be_picked_at_its_own_location(self):
+        """Until 2026-12-05 the two shared a location; each is now its own (the owner: "can we also
+        split Mercury and Venus into two locations?"), and a pick at one is never the other's."""
         sites = {w.key: w for w in gss.SITES}
-        inner = gsf.CODE["inner"]
         for effect in ("sr_fl_land_pick_at", "sr_fl_embark_pick_at"):
             body = _block(self.generated, effect)
-            for key in ("mercury", "venus"):
+            for key, other in (("mercury", "venus"), ("venus", "mercury")):
                 w = sites[key]
                 with self.subTest(effect=effect, world=key):
-                    self.assertEqual(w.location, "inner")
-                    self.assertIn(f"scope:pick = {w.index} var:sr_fl_$N$_loc = {inner} ", body)
+                    self.assertEqual((w.location, gss.fleet_location(w)), ("inner", key))
+                    self.assertIn(f"scope:pick = {w.index} var:sr_fl_$N$_loc = {gsf.CODE[key]} ", body)
+                    self.assertNotIn(f"scope:pick = {w.index} var:sr_fl_$N$_loc = {gsf.CODE[other]} ", body)
 
 
 class TargetPopupTest(unittest.TestCase):

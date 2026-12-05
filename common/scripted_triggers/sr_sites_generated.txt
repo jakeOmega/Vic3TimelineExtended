@@ -197,12 +197,20 @@ sr_lunar_world_free_imbrium = {
 # make the trip by hand, the leg from Earth this month at THIS's drive
 # (sr_leg_dv_<drive>_earth_<loc>) at most that drive's propellant
 # (sr_fl_capacity_<drive>). Country scope, a fleet location beyond Earth.
-sr_cf_reach_inner = {
+sr_cf_reach_mercury = {
 	OR = {
-		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_inner <= sr_fl_capacity_chemical }
-		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_inner <= sr_fl_capacity_fusion }
-		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_inner <= sr_fl_capacity_torch }
-		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_inner <= sr_fl_capacity_antimatter }
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_mercury <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_mercury <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_mercury <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_mercury <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_venus = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_chemical_earth_venus <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_fusion_earth_venus <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_torch_earth_venus <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_antimatter_earth_venus <= sr_fl_capacity_antimatter }
 	}
 }
 sr_cf_reach_mars = {
@@ -329,12 +337,20 @@ sr_cf_reach_sedna = {
 # ... in some month: the leg's best month (sr_leg_dv_best_<drive>_earth_<loc>) at
 # most the drive's propellant. Never in reach, a target waits for a better drive
 # (Colony Fleets' hold line, the Target button's hover).
-sr_cf_reach_ever_inner = {
+sr_cf_reach_ever_mercury = {
 	OR = {
-		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_inner <= sr_fl_capacity_chemical }
-		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_inner <= sr_fl_capacity_fusion }
-		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_inner <= sr_fl_capacity_torch }
-		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_inner <= sr_fl_capacity_antimatter }
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_mercury <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_mercury <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_mercury <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_mercury <= sr_fl_capacity_antimatter }
+	}
+}
+sr_cf_reach_ever_venus = {
+	OR = {
+		AND = { sr_drive_level = 0 sr_leg_dv_best_chemical_earth_venus <= sr_fl_capacity_chemical }
+		AND = { sr_drive_level = 1 sr_leg_dv_best_fusion_earth_venus <= sr_fl_capacity_fusion }
+		AND = { sr_drive_level = 2 sr_leg_dv_best_torch_earth_venus <= sr_fl_capacity_torch }
+		AND = { sr_drive_level >= 3 sr_leg_dv_best_antimatter_earth_venus <= sr_fl_capacity_antimatter }
 	}
 }
 sr_cf_reach_ever_mars = {
@@ -471,11 +487,20 @@ sr_cf_reach_ever_sedna = {
 # the bar keeping its progress, and Colony Fleets' hold line names it for our
 # target. Country scope, a fleet location beyond Earth (Earth is held by any
 # enemy fleet, sr_earth_hostile_present).
-sr_cf_war_clear_inner = {
+sr_cf_war_clear_mercury = {
 	OR = {
 		is_at_war = no
 		AND = {
-			OR = { NOT = { sr_loc_tied_inner = yes } AND = { NOT = { sr_loc_ai_enemy_fleets_inner > 0 } NOT = { sr_loc_hostile_inbound_strength_inner > 0 } } }
+			OR = { NOT = { sr_loc_tied_mercury = yes } AND = { NOT = { sr_loc_ai_enemy_fleets_mercury > 0 } NOT = { sr_loc_hostile_inbound_strength_mercury > 0 } } }
+			NOT = { sr_cf_fast_enemy_bound = { CODE = 18 } }
+		}
+	}
+}
+sr_cf_war_clear_venus = {
+	OR = {
+		is_at_war = no
+		AND = {
+			OR = { NOT = { sr_loc_tied_venus = yes } AND = { NOT = { sr_loc_ai_enemy_fleets_venus > 0 } NOT = { sr_loc_hostile_inbound_strength_venus > 0 } } }
 			NOT = { sr_cf_fast_enemy_bound = { CODE = 2 } }
 		}
 	}
@@ -675,8 +700,8 @@ sr_cf_target_reach_now = {
 		AND = { var:sr_cf_target ?= 14 sr_cf_reach_jupiter = yes }
 		AND = { var:sr_cf_target ?= 15 sr_cf_reach_jupiter = yes }
 		AND = { var:sr_cf_target ?= 16 sr_cf_reach_jupiter = yes }
-		AND = { var:sr_cf_target ?= 17 sr_cf_reach_inner = yes }
-		AND = { var:sr_cf_target ?= 18 sr_cf_reach_inner = yes }
+		AND = { var:sr_cf_target ?= 17 sr_cf_reach_venus = yes }
+		AND = { var:sr_cf_target ?= 18 sr_cf_reach_mercury = yes }
 		AND = { var:sr_cf_target ?= 19 sr_cf_reach_saturn = yes }
 		AND = { var:sr_cf_target ?= 20 sr_cf_reach_saturn = yes }
 		AND = { var:sr_cf_target ?= 21 sr_cf_reach_saturn = yes }
@@ -713,8 +738,8 @@ sr_cf_target_reach_ever = {
 		AND = { var:sr_cf_target ?= 14 sr_cf_reach_ever_jupiter = yes }
 		AND = { var:sr_cf_target ?= 15 sr_cf_reach_ever_jupiter = yes }
 		AND = { var:sr_cf_target ?= 16 sr_cf_reach_ever_jupiter = yes }
-		AND = { var:sr_cf_target ?= 17 sr_cf_reach_ever_inner = yes }
-		AND = { var:sr_cf_target ?= 18 sr_cf_reach_ever_inner = yes }
+		AND = { var:sr_cf_target ?= 17 sr_cf_reach_ever_venus = yes }
+		AND = { var:sr_cf_target ?= 18 sr_cf_reach_ever_mercury = yes }
 		AND = { var:sr_cf_target ?= 19 sr_cf_reach_ever_saturn = yes }
 		AND = { var:sr_cf_target ?= 20 sr_cf_reach_ever_saturn = yes }
 		AND = { var:sr_cf_target ?= 21 sr_cf_reach_ever_saturn = yes }
@@ -833,8 +858,8 @@ sr_cf_target_war_clear = {
 		AND = { var:sr_cf_target ?= 14 sr_cf_war_clear_jupiter = yes }
 		AND = { var:sr_cf_target ?= 15 sr_cf_war_clear_jupiter = yes }
 		AND = { var:sr_cf_target ?= 16 sr_cf_war_clear_jupiter = yes }
-		AND = { var:sr_cf_target ?= 17 sr_cf_war_clear_inner = yes }
-		AND = { var:sr_cf_target ?= 18 sr_cf_war_clear_inner = yes }
+		AND = { var:sr_cf_target ?= 17 sr_cf_war_clear_venus = yes }
+		AND = { var:sr_cf_target ?= 18 sr_cf_war_clear_mercury = yes }
 		AND = { var:sr_cf_target ?= 19 sr_cf_war_clear_saturn = yes }
 		AND = { var:sr_cf_target ?= 20 sr_cf_war_clear_saturn = yes }
 		AND = { var:sr_cf_target ?= 21 sr_cf_war_clear_saturn = yes }
@@ -874,8 +899,8 @@ sr_cf_any_wants_slot = {
 		AND = { sr_cf_targetable_callisto = yes sr_cf_funds >= sr_cf_goal_callisto sr_cf_departs_callisto = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_jupiter = yes } } sr_cf_funds >= sr_cf_cost_callisto sr_transit_months_jupiter <= sr_cf_horizon_months }
 		AND = { sr_cf_targetable_himalia = yes sr_cf_funds >= sr_cf_goal_himalia sr_cf_departs_himalia = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_jupiter = yes } } sr_cf_funds >= sr_cf_cost_himalia sr_transit_months_jupiter <= sr_cf_horizon_months }
 		AND = { sr_cf_targetable_amalthea = yes sr_cf_funds >= sr_cf_goal_amalthea sr_cf_departs_amalthea = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_jupiter = yes } } sr_cf_funds >= sr_cf_cost_amalthea sr_transit_months_jupiter <= sr_cf_horizon_months }
-		AND = { sr_cf_targetable_venus = yes sr_cf_funds >= sr_cf_goal_venus sr_cf_departs_venus = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_inner = yes } } sr_cf_funds >= sr_cf_cost_venus sr_transit_months_venus <= sr_cf_horizon_months }
-		AND = { sr_cf_targetable_mercury = yes sr_cf_funds >= sr_cf_goal_mercury sr_cf_departs_mercury = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_inner = yes } } sr_cf_funds >= sr_cf_cost_mercury sr_transit_months_mercury <= sr_cf_horizon_months }
+		AND = { sr_cf_targetable_venus = yes sr_cf_funds >= sr_cf_goal_venus sr_cf_departs_venus = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_venus = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_venus = yes } } sr_cf_funds >= sr_cf_cost_venus sr_transit_months_venus <= sr_cf_horizon_months }
+		AND = { sr_cf_targetable_mercury = yes sr_cf_funds >= sr_cf_goal_mercury sr_cf_departs_mercury = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mercury = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_mercury = yes } } sr_cf_funds >= sr_cf_cost_mercury sr_transit_months_mercury <= sr_cf_horizon_months }
 		AND = { sr_cf_targetable_titan = yes sr_cf_funds >= sr_cf_goal_titan sr_cf_departs_titan = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_saturn = yes } } sr_cf_funds >= sr_cf_cost_titan sr_transit_months_saturn <= sr_cf_horizon_months }
 		AND = { sr_cf_targetable_enceladus = yes sr_cf_funds >= sr_cf_goal_enceladus sr_cf_departs_enceladus = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_saturn = yes } } sr_cf_funds >= sr_cf_cost_enceladus sr_transit_months_saturn <= sr_cf_horizon_months }
 		AND = { sr_cf_targetable_rhea = yes sr_cf_funds >= sr_cf_goal_rhea sr_cf_departs_rhea = yes OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_saturn = yes } } sr_cf_funds >= sr_cf_cost_rhea sr_transit_months_saturn <= sr_cf_horizon_months }
@@ -914,8 +939,8 @@ sr_cf_scope_site_never_reach = {
 		AND = { scope:site = 14 NOT = { sr_cf_reach_ever_jupiter = yes } }
 		AND = { scope:site = 15 NOT = { sr_cf_reach_ever_jupiter = yes } }
 		AND = { scope:site = 16 NOT = { sr_cf_reach_ever_jupiter = yes } }
-		AND = { scope:site = 17 NOT = { sr_cf_reach_ever_inner = yes } }
-		AND = { scope:site = 18 NOT = { sr_cf_reach_ever_inner = yes } }
+		AND = { scope:site = 17 NOT = { sr_cf_reach_ever_venus = yes } }
+		AND = { scope:site = 18 NOT = { sr_cf_reach_ever_mercury = yes } }
 		AND = { scope:site = 19 NOT = { sr_cf_reach_ever_saturn = yes } }
 		AND = { scope:site = 20 NOT = { sr_cf_reach_ever_saturn = yes } }
 		AND = { scope:site = 21 NOT = { sr_cf_reach_ever_saturn = yes } }
@@ -1380,7 +1405,7 @@ sr_cf_eligible_venus = {
 	sr_cf_slot_free_for = { COST = sr_cf_cost_venus }
 	sr_cf_funds >= sr_cf_goal_venus
 	sr_cf_departs_venus = yes
-	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_inner = yes } }
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_venus = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_venus = yes } }
 	sr_cf_funds >= sr_cf_cost_venus
 	sr_transit_months_venus <= sr_cf_horizon_months
 }
@@ -1409,7 +1434,7 @@ sr_cf_eligible_mercury = {
 	sr_cf_slot_free_for = { COST = sr_cf_cost_mercury }
 	sr_cf_funds >= sr_cf_goal_mercury
 	sr_cf_departs_mercury = yes
-	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_inner = yes } }
+	OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mercury = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_mercury = yes } }
 	sr_cf_funds >= sr_cf_cost_mercury
 	sr_transit_months_mercury <= sr_cf_horizon_months
 }
@@ -2072,8 +2097,8 @@ sr_cf_target_ready = {
 		AND = { var:sr_cf_target = 14 sr_cf_targetable_callisto = yes sr_cf_slot_free_for = { COST = sr_cf_cost_callisto } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_jupiter = yes } } sr_cf_departs_callisto = yes sr_cf_funds >= sr_cf_cost_callisto }
 		AND = { var:sr_cf_target = 15 sr_cf_targetable_himalia = yes sr_cf_slot_free_for = { COST = sr_cf_cost_himalia } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_jupiter = yes } } sr_cf_departs_himalia = yes sr_cf_funds >= sr_cf_cost_himalia }
 		AND = { var:sr_cf_target = 16 sr_cf_targetable_amalthea = yes sr_cf_slot_free_for = { COST = sr_cf_cost_amalthea } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_jupiter = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_jupiter = yes } } sr_cf_departs_amalthea = yes sr_cf_funds >= sr_cf_cost_amalthea }
-		AND = { var:sr_cf_target = 17 sr_cf_targetable_venus = yes sr_cf_slot_free_for = { COST = sr_cf_cost_venus } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_inner = yes } } sr_cf_departs_venus = yes sr_cf_funds >= sr_cf_cost_venus }
-		AND = { var:sr_cf_target = 18 sr_cf_targetable_mercury = yes sr_cf_slot_free_for = { COST = sr_cf_cost_mercury } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_inner = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_inner = yes } } sr_cf_departs_mercury = yes sr_cf_funds >= sr_cf_cost_mercury }
+		AND = { var:sr_cf_target = 17 sr_cf_targetable_venus = yes sr_cf_slot_free_for = { COST = sr_cf_cost_venus } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_venus = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_venus = yes } } sr_cf_departs_venus = yes sr_cf_funds >= sr_cf_cost_venus }
+		AND = { var:sr_cf_target = 18 sr_cf_targetable_mercury = yes sr_cf_slot_free_for = { COST = sr_cf_cost_mercury } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_mercury = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_mercury = yes } } sr_cf_departs_mercury = yes sr_cf_funds >= sr_cf_cost_mercury }
 		AND = { var:sr_cf_target = 19 sr_cf_targetable_titan = yes sr_cf_slot_free_for = { COST = sr_cf_cost_titan } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_saturn = yes } } sr_cf_departs_titan = yes sr_cf_funds >= sr_cf_cost_titan }
 		AND = { var:sr_cf_target = 20 sr_cf_targetable_enceladus = yes sr_cf_slot_free_for = { COST = sr_cf_cost_enceladus } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_saturn = yes } } sr_cf_departs_enceladus = yes sr_cf_funds >= sr_cf_cost_enceladus }
 		AND = { var:sr_cf_target = 21 sr_cf_targetable_rhea = yes sr_cf_slot_free_for = { COST = sr_cf_cost_rhea } OR = { NOT = { sr_colonies_full_enabled = yes } AND = { sr_cf_reach_saturn = yes NOT = { sr_earth_hostile_present = yes } sr_cf_war_clear_saturn = yes } } sr_cf_departs_rhea = yes sr_cf_funds >= sr_cf_cost_rhea }

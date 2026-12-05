@@ -39,7 +39,8 @@
 # ---- The siege's month (global scope) ------------------------------------------------------
 sr_combat_global_monthly = {
 	sr_combat_at = { LOC = earth CODE = 1 }
-	sr_combat_at = { LOC = inner CODE = 2 }
+	sr_combat_at = { LOC = mercury CODE = 18 }
+	sr_combat_at = { LOC = venus CODE = 2 }
 	sr_combat_at = { LOC = mars CODE = 3 }
 	sr_combat_at = { LOC = ceres CODE = 4 }
 	sr_combat_at = { LOC = vesta CODE = 10 }
@@ -161,7 +162,8 @@ sr_combat_at = {
 # sr_fl_each_slot and the battlestation's own.
 sr_battle_global_tick = {
 	sr_battle_at = { LOC = earth CODE = 1 }
-	sr_battle_at = { LOC = inner CODE = 2 }
+	sr_battle_at = { LOC = mercury CODE = 18 }
+	sr_battle_at = { LOC = venus CODE = 2 }
 	sr_battle_at = { LOC = mars CODE = 3 }
 	sr_battle_at = { LOC = ceres CODE = 4 }
 	sr_battle_at = { LOC = vesta CODE = 10 }

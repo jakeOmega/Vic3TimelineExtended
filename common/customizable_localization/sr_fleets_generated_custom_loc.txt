@@ -13,8 +13,12 @@ sr_fl_alert_loc_name = {
 		localization_key = sr_loc_name_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 18 }
+		localization_key = sr_loc_name_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 2 }
-		localization_key = sr_loc_name_inner
+		localization_key = sr_loc_name_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_alert_loc var:sr_fl_alert_loc = 3 }
@@ -90,8 +94,12 @@ sr_battle_loc_name = {
 		localization_key = sr_loc_name_earth
 	}
 	text = {
+		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 18 }
+		localization_key = sr_loc_name_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 2 }
-		localization_key = sr_loc_name_inner
+		localization_key = sr_loc_name_venus
 	}
 	text = {
 		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 3 }
@@ -167,8 +175,12 @@ sr_icpt_alert_loc_name = {
 		localization_key = sr_loc_name_earth
 	}
 	text = {
+		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 18 }
+		localization_key = sr_loc_name_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 2 }
-		localization_key = sr_loc_name_inner
+		localization_key = sr_loc_name_venus
 	}
 	text = {
 		trigger = { has_variable = sr_icpt_alert_loc var:sr_icpt_alert_loc = 3 }
@@ -244,8 +256,12 @@ sr_cf_notice_loc_name = {
 		localization_key = sr_loc_name_earth
 	}
 	text = {
+		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 18 }
+		localization_key = sr_loc_name_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 2 }
-		localization_key = sr_loc_name_inner
+		localization_key = sr_loc_name_venus
 	}
 	text = {
 		trigger = { has_variable = sr_cf_notice_loc var:sr_cf_notice_loc = 3 }
@@ -321,8 +337,12 @@ sr_fl_1_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 3 }
@@ -389,8 +409,12 @@ sr_fl_1_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 }
@@ -626,8 +650,12 @@ sr_fl_1_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = 3 }
@@ -694,8 +722,12 @@ sr_fl_1_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 }
@@ -808,8 +840,12 @@ sr_fl_1_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_1 var:sr_fl_dest_pick_1 = 3 }
@@ -1106,8 +1142,12 @@ sr_fl_2_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 3 }
@@ -1174,8 +1214,12 @@ sr_fl_2_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 }
@@ -1411,8 +1455,12 @@ sr_fl_2_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = 3 }
@@ -1479,8 +1527,12 @@ sr_fl_2_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 }
@@ -1593,8 +1645,12 @@ sr_fl_2_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_2 var:sr_fl_dest_pick_2 = 3 }
@@ -1891,8 +1947,12 @@ sr_fl_3_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 3 }
@@ -1959,8 +2019,12 @@ sr_fl_3_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 }
@@ -2196,8 +2260,12 @@ sr_fl_3_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = 3 }
@@ -2264,8 +2332,12 @@ sr_fl_3_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 }
@@ -2378,8 +2450,12 @@ sr_fl_3_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_3 var:sr_fl_dest_pick_3 = 3 }
@@ -2676,8 +2752,12 @@ sr_fl_4_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 3 }
@@ -2744,8 +2824,12 @@ sr_fl_4_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 }
@@ -2981,8 +3065,12 @@ sr_fl_4_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = 3 }
@@ -3049,8 +3137,12 @@ sr_fl_4_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 }
@@ -3163,8 +3255,12 @@ sr_fl_4_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_4 var:sr_fl_dest_pick_4 = 3 }
@@ -3461,8 +3557,12 @@ sr_fl_5_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 3 }
@@ -3529,8 +3629,12 @@ sr_fl_5_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 }
@@ -3766,8 +3870,12 @@ sr_fl_5_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = 3 }
@@ -3834,8 +3942,12 @@ sr_fl_5_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 }
@@ -3948,8 +4060,12 @@ sr_fl_5_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_5 var:sr_fl_dest_pick_5 = 3 }
@@ -4246,8 +4362,12 @@ sr_fl_6_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 3 }
@@ -4314,8 +4434,12 @@ sr_fl_6_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 }
@@ -4551,8 +4675,12 @@ sr_fl_6_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = 3 }
@@ -4619,8 +4747,12 @@ sr_fl_6_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 }
@@ -4733,8 +4865,12 @@ sr_fl_6_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_6 var:sr_fl_dest_pick_6 = 3 }
@@ -5031,8 +5167,12 @@ sr_fl_7_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 3 }
@@ -5099,8 +5239,12 @@ sr_fl_7_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 }
@@ -5336,8 +5480,12 @@ sr_fl_7_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = 3 }
@@ -5404,8 +5552,12 @@ sr_fl_7_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 }
@@ -5518,8 +5670,12 @@ sr_fl_7_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_7 var:sr_fl_dest_pick_7 = 3 }
@@ -5816,8 +5972,12 @@ sr_fl_8_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 3 }
@@ -5884,8 +6044,12 @@ sr_fl_8_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 }
@@ -6121,8 +6285,12 @@ sr_fl_8_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = 3 }
@@ -6189,8 +6357,12 @@ sr_fl_8_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 }
@@ -6303,8 +6475,12 @@ sr_fl_8_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_8 var:sr_fl_dest_pick_8 = 3 }
@@ -6601,8 +6777,12 @@ sr_fl_9_where_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 3 }
@@ -6669,8 +6849,12 @@ sr_fl_9_where_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 }
@@ -6906,8 +7090,12 @@ sr_fl_9_cf_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = 3 }
@@ -6974,8 +7162,12 @@ sr_fl_9_cf_name = {
 		localization_key = sr_loc_bound_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 18 }
+		localization_key = sr_loc_bound_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 }
-		localization_key = sr_loc_bound_inner
+		localization_key = sr_loc_bound_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 }
@@ -7088,8 +7280,12 @@ sr_fl_9_pick_name = {
 		localization_key = sr_loc_short_earth
 	}
 	text = {
+		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 18 }
+		localization_key = sr_loc_short_mercury
+	}
+	text = {
 		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 2 }
-		localization_key = sr_loc_short_inner
+		localization_key = sr_loc_short_venus
 	}
 	text = {
 		trigger = { has_variable = sr_fl_dest_pick_9 var:sr_fl_dest_pick_9 = 3 }

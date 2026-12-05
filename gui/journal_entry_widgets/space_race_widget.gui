@@ -7707,7 +7707,7 @@ types space_race_widget_types
 	### world (it opens the target popup) and Seize / Destroy. The card is 480
 	### wide with a margin of 6, so each line has 468: the head 30 + 38 + 24 + 122 +
 	### 94 + 140 + 5 × 4 = 468 (each cell at its longest text's budget, since the
-	### arrow joined them: "VIII", "→ Merc./Venus", "Antimatter", "9999/9999");
+	### arrow joined them: "VIII", "→ Makemake", "Antimatter", "9999/9999");
 	### the track 200 + 4 + 264 = 468; the orders
 	### 108 + 80 + 98 + 2 × 80 + 4 × 4 = 462; target and Seize 190 + 98 + 4 =
 	### 292. Instances in te_sr_fleet_rows (sr_fleets_generated_rows.gui), one
@@ -7775,8 +7775,14 @@ types space_race_widget_types
 				icon = {
 					size = { 24 24 }
 					parentanchor = center
+					texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
+					block "fl_place_mercury" {}
+				}
+				icon = {
+					size = { 24 24 }
+					parentanchor = center
 					texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
-					block "fl_place_inner" {}
+					block "fl_place_venus" {}
 				}
 				icon = {
 					size = { 24 24 }
@@ -10140,8 +10146,8 @@ types space_race_widget_types
 		}
 	}
 
-	### Locations is a strip (owner, 2026-11-14): the seventeen locations from
-	### Earth outward, on two lines (the inner system to the Belt's last world,
+	### Locations is a strip (owner, 2026-11-14): the eighteen locations from
+	### Earth outward, on two lines of nine (the inner system to the Belt's last world,
 	### then Jupiter outward), a column each (te_sr_location_cell), under their
 	### worlds' icons; this column, at the left of each line, says what each row
 	### of it is, as an icon with its
@@ -11290,8 +11296,13 @@ types space_race_widget_types
 			}
 			icon = {
 				size = { 100% 100% }
+				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
+				block "fl_place_mercury" {}
+			}
+			icon = {
+				size = { 100% 100% }
 				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
-				block "fl_place_inner" {}
+				block "fl_place_venus" {}
 			}
 			icon = {
 				size = { 100% 100% }
@@ -11553,8 +11564,13 @@ types space_race_widget_types
 					}
 					icon = {
 						size = { 100% 100% }
+						texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
+						block "fl_place_mercury" {}
+					}
+					icon = {
+						size = { 100% 100% }
 						texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
-						block "fl_place_inner" {}
+						block "fl_place_venus" {}
 					}
 					icon = {
 						size = { 100% 100% }

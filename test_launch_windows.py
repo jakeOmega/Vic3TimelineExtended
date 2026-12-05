@@ -900,26 +900,29 @@ class FleetLegsTest(unittest.TestCase):
         cls.text = _strip(_raw("common", "script_values", "sr_fleet_legs_generated.txt"))
         cls.names = set(re.findall(r"(?m)^(sr_leg_\w+) = \{", cls.text))
 
-    def test_seventeen_locations_and_every_ordered_pair_by_kind(self):
-        """The Belt's and the Kuiper Belt's worlds a location each (2026-12-05). A fleet's location
-        is a saved code, so the nine old codes keep their meaning, the Belt's 4 now Ceres's and the
-        Kuiper Belt's 9 Pluto's, and the other eight take 10 to 17."""
+    def test_eighteen_locations_and_every_ordered_pair_by_kind(self):
+        """The Belt's and the Kuiper Belt's worlds a location each, and Mercury and Venus (2026-12-05). A
+        fleet's location is a saved code, so the nine old codes keep their meaning, Mercury and Venus's 2
+        now Venus's, the Belt's 4 Ceres's and the Kuiper Belt's 9 Pluto's, and the other nine take 10 to
+        18. Every location is measured to its own body. Earth to Mercury, which has no window, is a
+        cycle leg; Earth's other legs out are on their windows."""
         self.assertEqual([loc.key for loc in glw.LOCATIONS],
-                         ["earth", "inner", "mars", "ceres", "vesta", "psyche", "pallas", "hygiea", "jupiter",
-                          "saturn", "uranus", "neptune", *KUIPER])
+                         ["earth", "mercury", "venus", "mars", "ceres", "vesta", "psyche", "pallas", "hygiea",
+                          "jupiter", "saturn", "uranus", "neptune", *KUIPER])
         self.assertEqual({loc.key: loc.code for loc in glw.LOCATIONS},
-                         {"earth": 1, "inner": 2, "mars": 3, "ceres": 4, "jupiter": 5, "saturn": 6, "uranus": 7,
+                         {"earth": 1, "venus": 2, "mars": 3, "ceres": 4, "jupiter": 5, "saturn": 6, "uranus": 7,
                           "neptune": 8, "pluto": 9, "vesta": 10, "psyche": 11, "pallas": 12, "hygiea": 13,
-                          "eris": 14, "makemake": 15, "haumea": 16, "sedna": 17})
-        bodies = {loc.key: loc.body for loc in glw.LOCATIONS}
-        self.assertEqual(bodies["inner"], "venus")
-        self.assertEqual({k for k, b in bodies.items() if k != b}, {"inner"})
-        kinds = [k for _, _, k in glw.LEGS]
-        self.assertEqual(len(glw.LEGS), 17 * 16)
-        self.assertEqual(kinds.count("exact"), 16)
-        self.assertEqual(kinds.count("cycle"), 16 + 12)  # every return, and the inner four's 12 ordered pairs
-        self.assertEqual(kinds.count("fixed"), 17 * 16 - 16 - 28)
-        self.assertEqual(glw.CYCLE_LOCATIONS, ("inner", "mars", "ceres", "jupiter"))
+                          "eris": 14, "makemake": 15, "haumea": 16, "sedna": 17, "mercury": 18})
+        self.assertTrue(all(loc.key == loc.body for loc in glw.LOCATIONS))
+        kinds = {(a, b): k for a, b, k in glw.LEGS}
+        self.assertEqual(len(glw.LEGS), 18 * 17)
+        self.assertEqual(kinds[("earth", "mercury")], "cycle")
+        self.assertEqual(sorted(b for (a, b), k in kinds.items() if k == "exact"),
+                         sorted(loc.key for loc in glw.LOCATIONS[1:] if loc.key != "mercury"))
+        # every return, Earth to Mercury, and the five inner locations' 20 ordered pairs
+        self.assertEqual(list(kinds.values()).count("cycle"), 17 + 1 + 20)
+        self.assertEqual(list(kinds.values()).count("fixed"), 18 * 17 - 16 - 38)
+        self.assertEqual(glw.CYCLE_LOCATIONS, ("mercury", "venus", "mars", "ceres", "jupiter"))
 
     def test_every_ordered_pair_and_drive_has_both_readers(self):
         for a, b, _ in glw.LEGS:
@@ -1052,7 +1055,9 @@ class FleetLegsTest(unittest.TestCase):
         by = {(p.a, p.b): p for p in legs()}
         trip = lambda a, b, off=0: by[(a, b)].dv["chemical"][off]  # noqa: E731
         self.assertLess(trip("earth", "mars") + trip("mars", "earth"), cap)
-        self.assertLess(trip("earth", "inner") + trip("inner", "earth"), cap)
+        self.assertLess(trip("earth", "venus") + trip("venus", "earth"), cap)
+        # Mercury straight from the parking orbit is 15 to 17 km/s, past the tank in every month.
+        self.assertTrue(all(dv > cap for dv in by[("earth", "mercury")].dv["chemical"].values()))
         self.assertLess(trip("earth", "jupiter"), cap)
         self.assertGreater(trip("earth", "jupiter") + trip("jupiter", "earth"), cap)
         self.assertEqual([off for off in (-1, 0, 1) if trip("earth", "ceres", off) <= cap], [0, 1])
@@ -1077,7 +1082,7 @@ class FleetLegsTest(unittest.TestCase):
         def need(drive, b):
             months = by[("earth", b)].quarters[drive][0] / 4
             return max(0.0, (months / base - 1) / factor)
-        for b in ("inner", "mars"):
+        for b in ("venus", "mars"):
             self.assertEqual(need("chemical", b), 0, b)
         self.assertTrue(0 < need("chemical", "ceres") < 0.1)
         self.assertTrue(0.1 < need("chemical", "jupiter") < 0.5)
@@ -1090,7 +1095,7 @@ class FleetLegsTest(unittest.TestCase):
         for b in ("mars", "ceres", "jupiter", "saturn"):
             self.assertLess(need("fusion", b), 0.1, b)
         for drive in ("torch", "antimatter"):
-            for b in ("inner", "mars", "ceres", "jupiter", "saturn", "uranus", "neptune", "pluto"):
+            for b in ("mercury", "venus", "mars", "ceres", "jupiter", "saturn", "uranus", "neptune", "pluto"):
                 self.assertLess(need(drive, b), 0.01, (drive, b))
         # Eris and Sedna, past 80 AU, are more than a torch fleet's supply away without tenders.
         for b in ("eris", "sedna"):
@@ -1119,7 +1124,8 @@ class FleetLegsTest(unittest.TestCase):
         # about 26,500 with rapid response's own tables for each drive (2026-12-05: its own drive at
         # twice the delta-V, where it read the next drive's); about 40,600 with seventeen locations
         # (2026-12-05: the Belt's and the Kuiper Belt's worlds a location each, those beyond Ceres
-        # fixed against the inner four; as cycle legs too, 83,000).
+        # fixed against the inner four; as cycle legs too, 83,000); about 43,400 with eighteen (Mercury
+        # and Venus each a location, cycling against each other and the inner three).
         lines = _raw("common", "script_values", "sr_fleet_legs_generated.txt").count("\n")
         self.assertLess(lines, 45_000)
 

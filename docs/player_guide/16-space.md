@@ -1663,8 +1663,8 @@ is, its drive, its ships by role, and bars for its strength, its propellant in
 km/s, its months of supply and its marines, each now and at full. The arrow at
 a card's right rolls it up to one line. A fleet on its way shows how much of
 the trip is behind it and the weeks until it lands, and a notice tells you where
-it has landed. A fleet can be at one of seventeen
-locations: Earth Orbit, Mercury & Venus, Mars, each of the five asteroids
+it has landed. A fleet can be at one of eighteen
+locations: Earth Orbit, Mercury, Venus, Mars, each of the five asteroids
 (Ceres, Vesta, Psyche, Pallas and Hygiea), Jupiter, Saturn, Uranus, Neptune and
 each of the Kuiper Belt's five worlds (Pluto, Eris, Makemake, Haumea and
 Sedna). A fleet defends only the location it is at: one at Pluto does nothing

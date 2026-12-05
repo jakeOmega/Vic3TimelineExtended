@@ -12532,8 +12532,8 @@ sr_disp_cf_target_leg_dv_now = {
 	if = { limit = { var:sr_cf_target ?= 14 } value = sr_cf_leg_dv_now_jupiter }
 	if = { limit = { var:sr_cf_target ?= 15 } value = sr_cf_leg_dv_now_jupiter }
 	if = { limit = { var:sr_cf_target ?= 16 } value = sr_cf_leg_dv_now_jupiter }
-	if = { limit = { var:sr_cf_target ?= 17 } value = sr_cf_leg_dv_now_inner }
-	if = { limit = { var:sr_cf_target ?= 18 } value = sr_cf_leg_dv_now_inner }
+	if = { limit = { var:sr_cf_target ?= 17 } value = sr_cf_leg_dv_now_venus }
+	if = { limit = { var:sr_cf_target ?= 18 } value = sr_cf_leg_dv_now_mercury }
 	if = { limit = { var:sr_cf_target ?= 19 } value = sr_cf_leg_dv_now_saturn }
 	if = { limit = { var:sr_cf_target ?= 20 } value = sr_cf_leg_dv_now_saturn }
 	if = { limit = { var:sr_cf_target ?= 21 } value = sr_cf_leg_dv_now_saturn }
@@ -12569,8 +12569,8 @@ sr_disp_cf_target_leg_dv_best = {
 	if = { limit = { var:sr_cf_target ?= 14 } value = sr_cf_leg_dv_best_jupiter }
 	if = { limit = { var:sr_cf_target ?= 15 } value = sr_cf_leg_dv_best_jupiter }
 	if = { limit = { var:sr_cf_target ?= 16 } value = sr_cf_leg_dv_best_jupiter }
-	if = { limit = { var:sr_cf_target ?= 17 } value = sr_cf_leg_dv_best_inner }
-	if = { limit = { var:sr_cf_target ?= 18 } value = sr_cf_leg_dv_best_inner }
+	if = { limit = { var:sr_cf_target ?= 17 } value = sr_cf_leg_dv_best_venus }
+	if = { limit = { var:sr_cf_target ?= 18 } value = sr_cf_leg_dv_best_mercury }
 	if = { limit = { var:sr_cf_target ?= 19 } value = sr_cf_leg_dv_best_saturn }
 	if = { limit = { var:sr_cf_target ?= 20 } value = sr_cf_leg_dv_best_saturn }
 	if = { limit = { var:sr_cf_target ?= 21 } value = sr_cf_leg_dv_best_saturn }

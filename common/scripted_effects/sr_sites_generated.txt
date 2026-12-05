@@ -13963,12 +13963,12 @@ sr_cf_debug_dispatch_first = {
 	else_if = {
 		limit = { sr_cf_targetable_venus = yes sr_cf_departs_venus = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_venus subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = inner CODE = 2 }
+		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = venus CODE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_mercury = yes sr_cf_departs_mercury = yes }
 		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_mercury subtract = sr_cf_store_total min = 0 } }
-		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = inner CODE = 2 }
+		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = mercury CODE = 18 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_titan = yes sr_cf_departs_titan = yes }
@@ -16494,11 +16494,11 @@ sr_cf_dispatch_target = {
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 17 }
-		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = inner CODE = 2 }
+		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = venus CODE = 2 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 18 }
-		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = inner CODE = 2 }
+		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = mercury CODE = 18 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 19 }
@@ -16843,11 +16843,11 @@ sr_cf_pick_auto = {
 	}
 	else_if = {
 		limit = { sr_cf_eligible_venus = yes sr_cf_score_venus >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = inner CODE = 2 }
+		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = venus CODE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_mercury = yes sr_cf_score_mercury >= local_var:sr_cf_best }
-		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = inner CODE = 2 }
+		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = mercury CODE = 18 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_titan = yes sr_cf_score_titan >= local_var:sr_cf_best }

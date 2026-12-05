@@ -1622,7 +1622,7 @@ class FleetCardTest(unittest.TestCase):
         self.assertIn(f'texture = "{SR_ICONS}track_ship.dds"', self.row)
 
     def test_the_head_wears_its_location_s_world(self):
-        """One slot, the seventeen locations' icons taking turns on the code of where
+        """One slot, the eighteen locations' icons taking turns on the code of where
         the fleet is, or is bound; the textures are Locations' own."""
         from scripts.generators import gen_space_fleets as gsf
         head = self.row[:self.row.index('block "fl_where"')]
@@ -1673,8 +1673,8 @@ class FleetCardTest(unittest.TestCase):
 class LocationsStripTest(unittest.TestCase):
     """Locations is a strip (owner, 2026-11-14): a captions' column, then a
     column per location from Earth outward, each under its world's icon. Since
-    2026-12-05 seventeen locations, on two lines: Earth to Hygiea, then Jupiter
-    out, each line with its captions' column."""
+    2026-12-05 eighteen locations, on two lines of nine: Earth to Hygiea, then
+    Jupiter out, each line with its captions' column."""
 
     @classmethod
     def setUpClass(cls):
@@ -1703,7 +1703,7 @@ class LocationsStripTest(unittest.TestCase):
         self.assertNotIn("te_sr_location_header_row", self.gui)
 
     def test_each_location_wears_its_world_and_names_it_on_hover(self):
-        self.assertEqual(len(self.cells), 17)
+        self.assertEqual(len(self.cells), 18)
         for lc, cell in zip(self.gsf.LOCATIONS, self.cells):
             with self.subTest(location=lc.key):
                 self.assertIn(f'blockoverride "loc_name" {{\n\t\t\t\t\ttooltip = "sr_loc_name_{lc.key}"', cell)

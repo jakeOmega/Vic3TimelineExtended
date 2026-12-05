@@ -154,12 +154,13 @@ The roll-up and roll-down buttons at the right of a card's head are vanilla's `g
 
 ## Locations and a card's world (2026-11-14)
 
-Locations is a strip (`te_sr_location_cell`, a column per location from Earth outward; owner, 2026-11-14; since 2026-12-05 seventeen locations on two lines, Earth to Hygiea and Jupiter out, each line with its captions), and a fleet card's head shows the world of where the fleet is, or is bound. Both take a location's icon from `LOCATION_ICONS` in `scripts/generators/gen_space_fleets.py`: the kind-of-world icons above, by the worlds found there, at 30 px in the strip and 24 px on a card. Earth Orbit holds no colony, so it has an icon of its own (the Earth-orbit production method's embossed icon stood in at first).
+Locations is a strip (`te_sr_location_cell`, a column per location from Earth outward; owner, 2026-11-14; since 2026-12-05 eighteen locations on two lines of nine, Earth to Hygiea and Jupiter out, each line with its captions), and a fleet card's head shows the world of where the fleet is, or is bound. Both take a location's icon from `LOCATION_ICONS` in `scripts/generators/gen_space_fleets.py`: the kind-of-world icons above, by the worlds found there, at 30 px in the strip and 24 px on a card. Earth Orbit holds no colony, so it has an icon of its own (the Earth-orbit production method's embossed icon stood in at first).
 
 | Location | Shows | File |
 |---|---|---|
 | Earth Orbit | the Earth, blue oceans and green and tan continents, inside a thick gold orbit ring | `location_earth.dds` |
-| Mercury & Venus | Venus | `colony_venus.dds` |
+| Mercury | Mercury | `colony_mercury.dds` |
+| Venus | Venus | `colony_venus.dds` |
 | Mars | Mars | `colony_mars.dds` |
 | Ceres, Vesta, Psyche, Pallas, Hygiea (each its own) | the asteroid | `colony_asteroid.dds` |
 | Jupiter | the Jovian moon before its giant | `colony_jovian.dds` |

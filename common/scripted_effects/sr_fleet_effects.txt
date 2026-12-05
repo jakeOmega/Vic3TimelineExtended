@@ -246,7 +246,8 @@ sr_fl_arrive_at = {
 # by the location codes of gen_launch_windows.LOCATIONS. Display only.
 sr_fl_arrival_notice = {
 	if = { limit = { var:sr_fl_$N$_loc = 1 } post_notification = sr_fleet_arrived_earth_notice }
-	else_if = { limit = { var:sr_fl_$N$_loc = 2 } post_notification = sr_fleet_arrived_inner_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 18 } post_notification = sr_fleet_arrived_mercury_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 2 } post_notification = sr_fleet_arrived_venus_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 3 } post_notification = sr_fleet_arrived_mars_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 4 } post_notification = sr_fleet_arrived_ceres_notice }
 	else_if = { limit = { var:sr_fl_$N$_loc = 10 } post_notification = sr_fleet_arrived_vesta_notice }

@@ -17,9 +17,9 @@ strength of each role now and at full (``sr_fl_<n>_<role>``,
 ``_marines`` (battalions), ``_drive`` and ``_refit_until``, and from 6b
 ``_posture`` (1 station, 2 stand off, 3 close in; 6c 4 interdict), ``_target``
 (a world's index), ``_destroy`` and from 6c ``_icpt`` (the country it
-interdicts). A fleet is at one of seventeen locations (``LOCATIONS``, which is
-gen_launch_windows.LOCATIONS: Earth and the Moon, Mercury and Venus, Mars, each
-of the Belt's five worlds, the four giants' systems and each of the Kuiper Belt's
+interdicts). A fleet is at one of eighteen locations (``LOCATIONS``, which is
+gen_launch_windows.LOCATIONS: Earth and the Moon, Mercury, Venus, Mars, each of
+the Belt's five worlds, the four giants' systems and each of the Kuiper Belt's
 five worlds; it holds the bodies their legs are measured to).
 
 Outputs (every block that enumerates slots, roles, locations or worlds; the
@@ -3460,14 +3460,14 @@ NUMERALS = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")
 # A location's world, in Locations and at the head of a fleet's card: the
 # colonies' kind-of-world icons, by the worlds found there, and for Earth
 # Orbit, where there is no colony, the Earth in its orbit ring
-# (space_race_gui_icons.md, "Locations"). te_sr_fleet_row's seventeen literal
+# (space_race_gui_icons.md, "Locations"). te_sr_fleet_row's eighteen literal
 # textures are these (test_space_race_layout.py holds the two equal).
 # The table is gen_solar_sites', which draws the same worlds on the system map.
 _SR_ICONS = gss._SR_ICONS
 LOCATION_ICONS = gss.FLEET_LOCATION_ICONS
 # Locations' two lines: the panel's column holds the captions' 26 and nine
-# cells of 50 (476 of 480), and there are seventeen locations. The inner system
-# to the Belt's last world, then Jupiter outward.
+# cells of 50 (476 of 480), and there are eighteen locations: nine a line. The
+# inner system to the Belt's last world, then Jupiter outward.
 _OUTER = next(i for i, lc in enumerate(LOCATIONS) if lc.key == "jupiter")
 LOCATION_LINES: tuple[tuple[glw.Location, ...], ...] = (LOCATIONS[:_OUTER], LOCATIONS[_OUTER:])
 
@@ -3499,7 +3499,7 @@ def _open_fleet(n: int) -> str:
 
 
 def _place_icons(n: int) -> list[str]:
-    """The world of where slot n is, or is bound: seventeen icons taking turns."""
+    """The world of where slot n is, or is bound: eighteen icons taking turns."""
     out: list[str] = []
     for lc in LOCATIONS:
         out += _override(f"fl_place_{lc.key}", f'visible = "[{_eq(f"sr_disp_fl_{n}_place", lc.code)}]"')
@@ -3944,8 +3944,9 @@ def _dest_row(n: int, b: glw.Location) -> list[str]:
                       f'raw_text = "#R [{_sv(var(n, f"leg_quarters_{k}"))}|0]#!"')
     rows += _override("dr_dv_covered", f'visible = "[{covered}]"', f'raw_text = "[{_sv(leg_dv)}|1]"')
     rows += _override("dr_dv_short", f'visible = "[Not( {covered} )]"', f'raw_text = "#R [{_sv(leg_dv)}|1]#!"')
-    if b.code == EARTH:
-        # Every leg home has its mean-cycle window, no launch window (design § 4: blank).
+    if b.code == EARTH or b.body not in glw.WINDOW_BODY_KEYS:
+        # Every leg home has its mean-cycle window, no launch window (design § 4:
+        # blank); so has Earth to Mercury, which has no launch window (spec § 5.2).
         rows += _override("dr_win_open_visible", "visible = no")
         rows += _override("dr_win_wait", "visible = no")
     else:

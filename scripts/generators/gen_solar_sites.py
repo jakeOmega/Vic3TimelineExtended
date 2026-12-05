@@ -319,10 +319,15 @@ LOCATIONS: tuple[str, ...] = ("earth", "inner", "mars", "asteroids", "jupiter", 
 
 # The panel's groups whose worlds are each a fleet location of its own (the
 # owner, 2026-12-05: "it feels very odd that a fleet at Pluto can defend Makemake
-# or whatever"): the Asteroid Belt's and the Kuiper Belt's. The map and the
-# Colonies view keep the nine groups; fleets, their legs and battles go by
+# or whatever", and "can we also split Mercury and Venus into two locations?"):
+# Mercury and Venus's, the Asteroid Belt's and the Kuiper Belt's. The map and
+# the Colonies view keep the nine groups; fleets, their legs and battles go by
 # fleet_location.
-SPLIT_LOCATIONS: frozenset[str] = frozenset({"asteroids", "kuiper"})
+SPLIT_LOCATIONS: frozenset[str] = frozenset({"inner", "asteroids", "kuiper"})
+# A split group's worlds in the fleets' order where it isn't SITES' (which runs
+# by stage): Mercury before Venus, outward from the Sun as the group's name has
+# them.
+SPLIT_ORDER: dict[str, tuple[str, ...]] = {"inner": ("mercury", "venus")}
 
 # The specialization's modifier is sr_colony_<prefix>_<suffix>; the prefix is
 # the world's key except where the events shortened it.
@@ -1146,28 +1151,29 @@ def fleet_location(site: Site) -> str:
 # equal).
 FLEET_LOCATIONS: tuple[str, ...] = tuple(
     k for loc in LOCATIONS
-    for k in ([s.key for s in SITES if s.location == loc] if loc in SPLIT_LOCATIONS else [loc]))
+    for k in (SPLIT_ORDER.get(loc, tuple(s.key for s in SITES if s.location == loc))
+              if loc in SPLIT_LOCATIONS else (loc,)))
 
 # A fleet location's code (gen_launch_windows.LOCATIONS' `code`), stored in a
-# fleet's variables: the nine of the old locations keep theirs, the Belt's 4 and
-# the Kuiper Belt's 9 now Ceres's and Pluto's; the other eight take 10 to 17.
+# fleet's variables: the nine of the old locations keep theirs, Mercury and
+# Venus's 2 now Venus's, the Belt's 4 Ceres's and the Kuiper Belt's 9 Pluto's;
+# the other nine take 10 to 18.
 FLEET_CODES: dict[str, int] = {
-    "earth": 1, "inner": 2, "mars": 3, "ceres": 4, "jupiter": 5, "saturn": 6, "uranus": 7, "neptune": 8,
+    "earth": 1, "venus": 2, "mars": 3, "ceres": 4, "jupiter": 5, "saturn": 6, "uranus": 7, "neptune": 8,
     "pluto": 9, "vesta": 10, "psyche": 11, "pallas": 12, "hygiea": 13, "eris": 14, "makemake": 15,
-    "haumea": 16, "sedna": 17,
+    "haumea": 16, "sedna": 17, "mercury": 18,
 }
 
 
 def location_code(loc: str) -> int:
-    """A fleet location's code, 1 to 17 (FLEET_CODES)."""
+    """A fleet location's code, 1 to 18 (FLEET_CODES)."""
     return FLEET_CODES[loc]
 
 
 # The body each fleet location's legs are measured to (gen_launch_windows.LOCATIONS'
-# `body`; test_colony_ships holds the two equal): Mercury flies Venus's legs, and
-# every other world beyond Earth its own body's.
-LEG_BODY: dict[str, str] = {"earth": "earth", "inner": "venus",
-                            **{loc: loc for loc in FLEET_LOCATIONS if loc not in ("earth", "inner")}}
+# `body`; test_colony_ships holds the two equal): each its own, since Mercury
+# stopped flying Venus's legs (2026-12-05).
+LEG_BODY: dict[str, str] = {loc: loc for loc in FLEET_LOCATIONS}
 
 
 # The drives by sr_drive_level (gen_launch_windows.DRIVES' keys, in order): the

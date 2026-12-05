@@ -435,7 +435,8 @@ class FleetLocationTablesTest(unittest.TestCase):
                 loc = gss.fleet_location(site)
                 self.assertIn(loc, gss.FLEET_LOCATIONS)
                 if site.location in gss.SPLIT_LOCATIONS:
-                    self.assertEqual((loc, gss.LEG_BODY[loc]), (site.key, site.body))
+                    # Mercury has no window body (spec § 5.2): its legs are its own.
+                    self.assertEqual((loc, gss.LEG_BODY[loc]), (site.key, site.body or site.key))
 
 
 class ReachTest(Texts):
@@ -498,7 +499,9 @@ class ReachTest(Texts):
         belt = self.dv[("chemical", "earth", "ceres")]
         self.assertLessEqual(min(belt), cap)
         self.assertGreater(max(belt), cap)
-        for loc in ("inner", "mars", "jupiter", "saturn", "uranus", "neptune"):
+        # Mercury straight from the parking orbit: 15 to 17 km/s, never.
+        self.assertGreater(min(self.dv[("chemical", "earth", "mercury")]), cap)
+        for loc in ("venus", "mars", "jupiter", "saturn", "uranus", "neptune"):
             with self.subTest(loc=loc):
                 self.assertLessEqual(min(self.dv[("chemical", "earth", loc)]), cap)
 
@@ -761,14 +764,15 @@ class FoundRuleTest(unittest.TestCase):
 
     def test_another_world_is_a_diversion_and_says_what_is_left(self):
         """Review of Stage 3: founding any world ends a programme fleet's errand.
-        § 14: a Mercury fleet (600) that founds Venus (525) keeps 75, and the
-        notice says so."""
-        self.assertEqual((SITE["mercury"].location, SITE["venus"].location), ("inner", "inner"))
-        w = self._found(_fleet(1, "inner", strength=GOAL[SITE["mercury"].stage], site="mercury"), "venus")
+        § 14: a fleet of 600 bound for Olympus Mons that founds Valles Marineris
+        (450) keeps 150, and the notice says so. (The case was a Mercury fleet
+        founding Venus until the two became locations of their own, 2026-12-05:
+        no location now holds worlds of two stages.)"""
+        w = self._found(_fleet(1, "mars", strength=600, site="olympus_mons"), "valles_marineris")
         self.assertEqual(len(w.called("sr_cf_note_diverted")), 1)
         self.assertNotIn("sr_fl_1_colony_site", w.vars)
-        self.assertEqual(w.vars["sr_fl_1_colony_strength"], 75)
-        self.assertEqual(w.vars["sr_cf_notice_left"], 75)
+        self.assertEqual(w.vars["sr_fl_1_colony_strength"], 150)
+        self.assertEqual(w.vars["sr_cf_notice_left"], 150)
         # its own world's goal exactly: nothing left, nothing to say
         w = self._found(_fleet(1, "mars", strength=GOAL[1], site="olympus_mons"), "valles_marineris")
         self.assertNotIn("sr_cf_notice_left", w.vars)
@@ -1223,7 +1227,7 @@ class LandRuleTest(unittest.TestCase):
         (600): one short founds nothing; exactly the goal founds it."""
         goal = GOAL[SITE["mercury"].stage]
         for strength, want in ((goal - 1, []), (goal, ["mercury"])):
-            w, _ = self._world(_fleet(1, "inner", strength=strength), {"mercury"}, player=False)
+            w, _ = self._world(_fleet(1, "mercury", strength=strength), {"mercury"}, player=False)
             w.run("sr_fl_cf_land_at", N=1)
             with self.subTest(strength=strength):
                 self.assertEqual(self._founded(w), want)

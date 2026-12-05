@@ -2394,7 +2394,14 @@ sr_fleet_arrived_earth_notice = {
 	group = "te_space_fleet_notification_group"
 	color = neutral
 }
-sr_fleet_arrived_inner_notice = {
+sr_fleet_arrived_mercury_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_venus_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"
 	notification_type = feed

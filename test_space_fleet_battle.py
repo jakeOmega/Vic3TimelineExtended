@@ -22,7 +22,7 @@ from test_space_fleets import (COLONY_SHIP_EFFECTS, COMBAT_EFFECTS, ROOT, _Fx, _
 PERS_EFFECTS = ROOT / "common/scripted_effects/sr_space_forces_effects.txt"
 MATH_EFFECTS = ROOT / "common/scripted_effects/te_math_effects.txt"
 MATH_VALUES = ROOT / "common/script_values/te_math_generated.txt"
-CODE = {"earth": 1, "inner": 2, "mars": 3}
+CODE = {"earth": 1, "venus": 2, "mars": 3}
 
 
 class _FxWorld(_Fx):
@@ -753,7 +753,7 @@ class FriendsTest(unittest.TestCase):
         w = _FxWorld(("A", "B", "C", "E"), wars=[("A", "B"), ("A", "E"), ("C", "E")])
         w.ov_triggers.insert(0, (r"sr_icpt_interdicts_at", lambda t, n: False))
         w.fleet("C", 1, "mars", war=120)
-        w.fleet("E", 1, "inner", war=10)
+        w.fleet("E", 1, "venus", war=10)
         w = self._defend(w)
         self.assertEqual([(t, d["N"]) for t, d in w.dispatched], [("A", "1")])
 
@@ -824,7 +824,7 @@ class ForecastTest(unittest.TestCase):
         self.assertEqual(w.var("A", "sr_fc_tier_mars"), 2)   # 120 x 120 against 100 x 100
         self.assertEqual(w.var("A", "sr_fc_os_mars"), 120)
         self.assertEqual(w.var("A", "sr_fc_ts_mars"), 100)
-        self.assertEqual(w.var("A", "sr_fc_tier_inner"), 0)
+        self.assertEqual(w.var("A", "sr_fc_tier_venus"), 0)
         self.assertNotIn("sr_fc_tier_earth", w.world["A"])
 
     def test_the_popup_leaves_out_an_ally_in_another_war(self):
@@ -832,7 +832,7 @@ class ForecastTest(unittest.TestCase):
         w.fleet("A", 1, "earth", war=60)
         w.fleet("C", 1, "mars", war=60)
         w.fleet("B", 1, "mars", war=100)
-        w.fleet("E", 1, "inner", war=10)
+        w.fleet("E", 1, "venus", war=10)
         with w._in("A"):
             w.locals = {}
             w.scopes = {"op": _fxn(1)}
@@ -1071,7 +1071,7 @@ class PursuitTest(unittest.TestCase):
         a break); its hover says pursuit can cost more."""
         import gen_space_fleets as gsf
         loc = _raw(ROOT / "localization/english/te_journal_entries_l_english.yml")
-        self.assertEqual(len(gsf.LOCATIONS), 17)
+        self.assertEqual(len(gsf.LOCATIONS), 18)
         for lc in gsf.LOCATIONS:
             with self.subTest(location=lc.key):
                 line = next(l for l in loc.split("\n") if l.startswith(f" je_space_race_widget_fc_{lc.key}_tt:"))
@@ -1168,7 +1168,7 @@ class WiringTest(unittest.TestCase):
         import gen_space_fleets as gsf
         self.assertEqual(re.findall(r"sr_battle_at = \{ LOC = (\w+) CODE = (\d+) \}", tick),
                          [(lc.key, str(lc.code)) for lc in gsf.LOCATIONS])
-        self.assertEqual(len(gsf.LOCATIONS), 17)
+        self.assertEqual(len(gsf.LOCATIONS), 18)
 
     def test_the_siege_has_no_fleet_against_fleet_losses(self):
         at = self.block(self.combat, "sr_combat_at")
