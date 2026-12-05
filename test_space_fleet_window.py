@@ -450,7 +450,7 @@ class DockTest(unittest.TestCase):
         values = _read(os.path.join(REPO, "common", "script_values", "sr_fleet_values.txt"))
         for value, figure, key in (("sr_fl_repair_earth = { value = 0.2 }", "#v 20%#! at Earth", "fw_repair_tt"),
                                    ("sr_fl_repair_port_level = { value = 0.1 }", "#v 10%#! a Spaceport level", "fw_repair_tt"),
-                                   ("sr_fl_attrition_share = { value = 0.05 }", "#v 5%#! of its strength a month", "fw_dock_tt"),
+                                   ("sr_fl_attrition_share = { value = 0.05 }", "#v 5%#! of its strength in damage each month", "fw_dock_tt"),
                                    ("sr_fl_port_refill_share = { value = 0.25 }", "#v 25%#! of its capacity at any other Spaceport", "fw_dock_tt"),
                                    ("sr_fl_port_refill_share = { value = 0.25 }", "#v 25%#! of capacity a month at any other Spaceport", "fl_dv_tt")):
             with self.subTest(figure=figure):
@@ -500,8 +500,12 @@ class DockTest(unittest.TestCase):
         month = effects[effects.index("\nsr_fl_month_at = {"):]
         month = month[:month.index("\n}\n")]
         # A fleet of colony ships alone has a month of its own, with no supply
-        # (colony ships design § 3.6), first.
-        self.assertTrue(month.startswith("\nsr_fl_month_at = {\n\tif = {\n\t\tlimit = { sr_fl_$N$_colony_alone = yes }\n"
+        # (colony ships design § 3.6), first, after any other fleet's hulls are
+        # made whole (2026-12-05).
+        self.assertTrue(month.startswith("\nsr_fl_month_at = {\n\tif = {\n\t\tlimit = {\n\t\t\tsr_fl_$N$_exists = yes\n"
+                                         "\t\t\tNOT = { sr_fl_$N$_colony_alone = yes }\n\t\t}\n"
+                                         "\t\tsr_fl_whole_hulls_at = { N = $N$ }\n\t}\n"
+                                         "\tif = {\n\t\tlimit = { sr_fl_$N$_colony_alone = yes }\n"
                                          "\t\tsr_fl_cf_month_at = { N = $N$ }\n\t}\n\telse_if = {\n"
                                          "\t\tlimit = { has_variable = sr_fl_$N$_loc }"))
         self.assertRegex(month, r"\n\telse_if = \{\n\t\tlimit = \{ has_variable = sr_fl_\$N\$_dest \}\n"

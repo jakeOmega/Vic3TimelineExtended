@@ -22098,6 +22098,23 @@ sr_reserve_total = {
 	add = sr_reserve_carrier_value
 	add = sr_reserve_tender_value
 }
+# ... and its whole hulls, the only ones that launch (the owner, 2026-12-05: "we
+# should not allow fractions of a ship"): the fraction past them is a hull the
+# yards are still building. A thousandth over the floor, so a hull built in
+# shares that summed a few 1e-5 short of it still counts.
+sr_reserve_war_hulls = { value = sr_reserve_war_value add = 0.001 floor = yes }
+sr_reserve_rapid_hulls = { value = sr_reserve_rapid_value add = 0.001 floor = yes }
+sr_reserve_siege_hulls = { value = sr_reserve_siege_value add = 0.001 floor = yes }
+sr_reserve_carrier_hulls = { value = sr_reserve_carrier_value add = 0.001 floor = yes }
+sr_reserve_tender_hulls = { value = sr_reserve_tender_value add = 0.001 floor = yes }
+sr_reserve_hulls = {
+	value = 0
+	add = sr_reserve_war_hulls
+	add = sr_reserve_rapid_hulls
+	add = sr_reserve_siege_hulls
+	add = sr_reserve_carrier_hulls
+	add = sr_reserve_tender_hulls
+}
 
 # ===== Combat (6b), per world =====
 #   sr_cb_closing_<key>   strength closing in on it, every power's (any scope)

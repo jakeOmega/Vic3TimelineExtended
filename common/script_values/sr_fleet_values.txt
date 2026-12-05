@@ -96,12 +96,17 @@ sr_fl_marines_per_carrier = { value = 2 }
 sr_fl_rapid_strength_per_marine = { value = 10 }
 
 # ---- Supply, attrition and repair (design § 4) -------------------------------------
-# Out of supply, a fleet loses this share of its strength a month (destroyed).
+# Out of supply, a fleet loses this share of its strength now a month, as
+# damage (the owner, 2026-12-05: "insufficient supply should damage ships, not
+# destroy them (so they can be repaired)"; destroyed until then).
 sr_fl_attrition_share = { value = 0.05 }
 # Docked, a fleet regains this share of its strength's gap a month: at Earth,
 # and a Spaceport level (the best of ours at the location).
 sr_fl_repair_earth = { value = 0.2 }
 sr_fl_repair_port_level = { value = 0.1 }
+# ... and at least this much of each role's gap, so a repair arrives at full
+# (sr_fl_repair_roles_at).
+sr_fl_repair_least = { value = 0.01 }
 # A battle's losses: this share destroyed (strength now and at full both
 # fall), the rest damage (strength now falls; repair brings it back).
 sr_fl_loss_destroyed_share = { value = 0.5 }
@@ -547,11 +552,11 @@ sr_free_assault_dossier_cost = {
 
 # ---- Earth orbit (design §§ 14-15, 6d), country scope ----------------------------------------------
 # The ground reserve and our fleets at Earth: what a Launch would put up
-# against the enemy there (the AI's launch rule, sr_fl_ai_reserve): the reserve
-# as far as the personnel crew it (space forces personnel design § 4).
+# against the enemy there (the AI's launch rule, sr_fl_ai_reserve): the reserve's
+# whole hulls as far as the personnel crew them (space forces personnel design
+# § 4; sr_reserve_launch_hulls).
 sr_earth_reserve_and_ours = {
-	value = sr_reserve_total
-	max = sr_pers_room_points
+	value = sr_reserve_launch_hulls
 	if = { limit = { has_variable = sr_fl_at_earth } add = var:sr_fl_at_earth }
 }
 
@@ -784,22 +789,23 @@ sr_pers_room_battalions = {
 	value = sr_pers_room_value
 	divide = sr_pers_per_battalion
 }
-# The share of the ground reserve a launch can crew now, 0 to 1.
-sr_pers_reserve_share = {
-	value = 0
-	if = {
-		limit = { sr_reserve_total > 0 }
-		value = sr_pers_room_points
-		divide = sr_reserve_total
-		max = 1
-	}
+# The hulls a launch puts up now: the ground reserve's whole hulls
+# (sr_reserve_hulls) as far as the room crews whole hulls (a thousandth over
+# the floor, as the reserve's), since the owner's "we should not allow
+# fractions of a ship" (2026-12-05). sr_fl_reserve_in_at shares them out.
+sr_reserve_launch_hulls = {
+	value = sr_pers_room_points
+	add = 0.001
+	floor = yes
+	max = sr_reserve_hulls
 }
 
-# Country scope. The ground reserve that waits for crews: its points beyond what
-# the room crews. The panel's, and the AI's pause.
+# Country scope. The ground reserve that waits for crews: its whole hulls
+# beyond those the room crews (a hull still being built waits for the yards,
+# not for crews). The panel's, and the AI's pause.
 sr_pers_reserve_waiting = {
-	value = sr_reserve_total
-	subtract = sr_pers_room_points
+	value = sr_reserve_hulls
+	subtract = sr_reserve_launch_hulls
 	min = 0
 }
 

@@ -1688,22 +1688,32 @@ class GroundReserveTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r"add = sr_reserve_\w+_value", total)), len(gsf.ROLES))
 
     def test_a_launch_takes_what_the_personnel_crew(self):
-        # Space forces personnel design § 4: the share the room crews, read once
-        # before anything moves, of every role; the rest stays on the ground.
+        # Space forces personnel design § 4, in whole hulls since 2026-12-05: the
+        # hulls the room crews, shared by the roles' whole hulls and rounded down,
+        # then the room left role by role, all read before anything moves; the
+        # rest, and a hull still being built, stay on the ground (WholeHullsTest
+        # runs it).
         body = _block(self.generated, "sr_fl_reserve_in_at")
-        self.assertTrue(body.lstrip().startswith("set_local_variable = { name = sr_rs_share value = sr_pers_reserve_share }"))
+        self.assertTrue(body.lstrip().startswith("set_local_variable = { name = sr_rs_left value = sr_reserve_launch_hulls }"))
+        first_move = body.index("sr_fl_add_role")
         for role in gsf.ROLES:
             with self.subTest(role=role.key):
-                self.assertIn(f"set_local_variable = {{ name = sr_rs_take value = {{ value = var:sr_reserve_{role.key} "
-                              "multiply = local_var:sr_rs_share } }", body)
-                self.assertIn(f"sr_fl_add_role = {{ N = $N$ ROLE = {role.key} AMOUNT = local_var:sr_rs_take }}", body)
-                self.assertIn(f"change_variable = {{ name = sr_reserve_{role.key} subtract = local_var:sr_rs_take }}", body)
+                take = f"local_var:sr_rs_take_{role.key}"
+                self.assertIn(f"set_local_variable = {{ name = sr_rs_take_{role.key} value = {{ value = sr_reserve_{role.key}_hulls "
+                              "multiply = local_var:sr_rs_share floor = yes } }", body)
+                self.assertLess(body.index(f"name = sr_rs_take_{role.key} add = local_var:sr_rs_more"), first_move)
+                self.assertIn(f"sr_fl_add_role = {{ N = $N$ ROLE = {role.key} AMOUNT = {take} }}", body)
+                self.assertIn(f"change_variable = {{ name = sr_reserve_{role.key} subtract = {take} }}", body)
                 self.assertIn(f"var:sr_reserve_{role.key} <= 0.0001 }} remove_variable = sr_reserve_{role.key}", body)
+                self.assertIn(f"sr_reserve_{role.key}_hulls = {{ value = sr_reserve_{role.key}_value add = 0.001 floor = yes }}",
+                              self.values)
         self.assertIn("sr_fl_fill_at = { N = $N$ }", body)
         self.assertTrue(body.rstrip().endswith("sr_fl_marines_refill_at = { N = $N$ }"))
-        # Every launch is gated on a crew for some of it.
+        # Every launch is gated on a crew for a whole hull.
         self.assertIn("sr_pers_can_crew_launch = yes", _block(self.earth, "sr_reserve_auto_step"))
         self.assertIn("sr_pers_can_crew_launch = yes", _block(self.earth, "sr_reserve_launch"))
+        self.assertIn("sr_reserve_hulls >= 1", _block(self.earth, "sr_reserve_auto_step"))
+        self.assertIn("sr_reserve_hulls >= 1", _block(self.triggers, "sr_reserve_may_launch"))
 
     def test_it_launches_itself_only_with_no_hostile_fleet_at_earth(self):
         auto = _block(self.earth, "sr_reserve_auto_step")
@@ -3194,8 +3204,10 @@ class TransferTest(unittest.TestCase):
 
     def test_each_role_moves_its_amount_and_its_full_in_proportion(self):
         """The amount itself at the strength now; full x amount / now at full,
-        multiplied first, never under the amount; all of a role as it stands when
-        all of the fleet goes (TransferRunTest runs them)."""
+        multiplied first, rounded to whole hulls (the owner, 2026-12-05), never
+        under the amount and never leaving fewer hulls than the strength that
+        stays; all of a role as it stands when all of the fleet goes
+        (TransferRunTest and WholeHullsTest run them)."""
         for name, body in (("new", self.new), ("into", self.into)):
             for r in gsf.ROLES:
                 k = r.key
@@ -3205,8 +3217,10 @@ class TransferTest(unittest.TestCase):
                                            rf"VAR = {k} AMOUNT = var:sr_fl_\$N\$_{k} \}}")
                     self.assertRegex(body, rf"limit = \{{ local_var:sr_xf_amt_{k} > 0 \}}\s*"
                                            rf"set_local_variable = \{{ name = sr_xf_part value = \{{ value = sr_fl_\$N\$_{k}_full_value "
-                                           rf"multiply = local_var:sr_xf_amt_{k} divide = local_var:sr_xf_now_{k} "
-                                           rf"min = local_var:sr_xf_amt_{k} \}} \}}\s*"
+                                           rf"multiply = local_var:sr_xf_amt_{k} divide = local_var:sr_xf_now_{k} round = yes "
+                                           rf"min = \{{ value = local_var:sr_xf_amt_{k} subtract = 0\.001 ceiling = yes \}} "
+                                           rf"max = \{{ value = local_var:sr_xf_now_{k} subtract = local_var:sr_xf_amt_{k} "
+                                           rf"subtract = 0\.001 ceiling = yes multiply = -1 add = sr_fl_\$N\$_{k}_full_value \}} \}} \}}\s*"
                                            rf"sr_fl_add_role_part = \{{ N = \$M\$ VAR = {k} AMOUNT = local_var:sr_xf_amt_{k} \}}\s*"
                                            rf"sr_fl_add_role_part = \{{ N = \$M\$ VAR = {k}_full AMOUNT = local_var:sr_xf_part \}}")
                     self.assertNotIn("sr_xf_share_", body)
@@ -3563,7 +3577,10 @@ class _Fx:
             elif key == "change_variable":
                 d = {k: x for k, _, x in v}
                 assert d["name"] in self.vars, f"change_variable on {d['name']}, never set"
-                self.vars[d["name"]] += self.num(d["add"]) if "add" in d else -self.num(d["subtract"])
+                if "multiply" in d:   # attrition (sr_fl_attrition_at)
+                    self.vars[d["name"]] = _fx_mul(self.vars[d["name"]], self.num(d["multiply"]))
+                else:
+                    self.vars[d["name"]] += self.num(d["add"]) if "add" in d else -self.num(d["subtract"])
             elif key == "change_local_variable":
                 d = {k: x for k, _, x in v}
                 assert d["name"] in self.locals, f"change_local_variable on {d['name']}, never set"
@@ -4131,26 +4148,23 @@ class TransferRunTest(unittest.TestCase):
 
     def test_a_damaged_role_keeps_its_ratio(self):
         """The amount moves exactly at its strength now; its full by full x amount
-        / now, multiplied first, never under the amount (so full >= now on both sides)."""
+        / now, multiplied first and rounded to whole hulls (the owner, 2026-12-05:
+        "we should not allow fractions of a ship"), so full >= now on both sides
+        and the hulls are as many as before."""
         fx = _Fx()
-        fx.fleet(1, loc=2, war=("7.33333", "9.1"), rapid=(1, 1))
+        fx.fleet(1, loc=2, war=("7.33333", 10), rapid=(1, 1))
         fx.choose(0, war=3, rapid=0)
         self.go(fx, 1)
-        ratio = Decimal("7.33333") / Decimal("9.1")
-        for n, now in ((2, 3), (1, Decimal("4.33333"))):
-            got_now, got_full = self.roles(fx, n)["war"]
-            self.assertEqual(got_now, now)
-            self.assertGreaterEqual(got_full, got_now)
-            self.assertAlmostEqual(float(got_now / got_full), float(ratio), places=4)
-        self.assertEqual(sum(self.roles(fx, n)["war"][1] for n in (1, 2)), Decimal("9.1"))
-        # Undamaged, at a strength no product divides back exactly (7.33333 x 3 /
-        # 7.33333 cuts to 2.99999): the floor keeps full at the amount.
+        # 10 x 3 / 7.33333 = 4.09: four hulls go with the 3 of strength, six stay with 4.33333.
+        self.assertEqual(self.roles(fx, 2)["war"], (3, 4))
+        self.assertEqual(self.roles(fx, 1)["war"], (Decimal("4.33333"), 6))
+        # Undamaged, the hulls are the amount itself.
         fx = _Fx()
-        fx.fleet(1, loc=2, war=("7.33333", "7.33333"), rapid=(1, 1))
+        fx.fleet(1, loc=2, war=(8, 8), rapid=(1, 1))
         fx.choose(0, war=3, rapid=0)
         self.go(fx, 1)
         self.assertEqual(self.roles(fx, 2)["war"], (3, 3))
-        self.assertEqual(self.roles(fx, 1)["war"], (Decimal("4.33333"), Decimal("4.33333")))
+        self.assertEqual(self.roles(fx, 1)["war"], (5, 5))
 
     def test_the_marines_room(self):
         """There: the other fleet's own marines and carriers count; here: the
@@ -5818,6 +5832,154 @@ class TrainingGroundMarinesTest(unittest.TestCase):
                                r"divide = sr_marine_training_mult")
         self.assertNotIn("divide = sr_pers_share_value", seize)
 
+
+
+class WholeHullsTest(unittest.TestCase):
+    """The owner, 2026-12-05, on a fleet of 0.675 assault carriers the panel read as
+    "0 / 0": "insufficient supply should damage ships, not destroy them (so they can
+    be repaired) and we should not allow fractions of a ship". Each role's full
+    strength is a count of whole hulls: a launch, a battle's destroyed share and
+    Transfer move whole hulls, the fleets' month rounds a save's fractions up, and
+    running out of supply is damage a dock repairs. Run from the files as they are."""
+
+    class _Fx(SupplyInTransitTest._MonthFx):
+        """sr_pers_note_lost recorded with the dead it was handed; no attrition stub."""
+        STUBS = ("sr_loc_rebuild", "sr_pers_note_lost", "sr_fl_fill_at", "sr_fl_marines_refill_at")
+        room = None
+
+        def stub(self, key):
+            if key == "sr_pers_note_lost":
+                self.logs.append(("lost", self.locals.get("sr_pers_lost", 0)))
+
+        def num(self, v):
+            if v == "sr_pers_room_points" and self.room is not None:
+                return _fxn(self.room)
+            return super().num(v)
+
+    def full(self, fx, n=1):
+        return {r.key: fx.vars[f"sr_fl_{n}_{r.key}_full"] for r in gsf.ROLES if f"sr_fl_{n}_{r.key}_full" in fx.vars}
+
+    def assert_whole(self, fx, n=1):
+        for k, full in self.full(fx, n).items():
+            self.assertEqual(full % _FX_SCALE, 0, f"slot {n} {k} full {full / _FX_SCALE}")
+            self.assertLessEqual(fx.vars.get(f"sr_fl_{n}_{k}", 0), full, f"slot {n} {k} now past full")
+
+    def test_out_of_supply_is_damage_a_dock_repairs(self):
+        fx = self._Fx(op=1)
+        fx.fleet(1, loc=1, war=(10, 10), carrier=(4, 4), supply=0)
+        del fx.vars["sr_fl_1_loc"]
+        fx.vars["sr_fl_1_dest"] = _fxn(5)
+        for _ in range(3):
+            fx.effect("sr_fl_month_at", N=1)
+        self.assertEqual(fx.vars["sr_fl_1_war"], _fxn("8.57375"))   # 10 x 0.95^3
+        self.assertEqual(self.full(fx), {"war": _fxn(10), "carrier": _fxn(4)})
+        self.assertEqual([x for x in fx.logs if x[0] == "lost"], [], "damage killed crews")
+        # Docked, the repair arrives at full exactly, however small the gap gets.
+        fx.locals["sr_fl_share"] = _fxn(0.2)
+        for month in range(60):
+            fx.effect("sr_fl_repair_roles_at", N=1)
+            if fx.vars["sr_fl_1_war"] == _fxn(10) and fx.vars["sr_fl_1_carrier"] == _fxn(4):
+                break
+        else:
+            self.fail(f"repair stalled at {fx.vars['sr_fl_1_war'] / _FX_SCALE}")
+        self.assertLess(month, 30)
+        fx.effect("sr_fl_repair_roles_at", N=1)
+        self.assertEqual((fx.vars["sr_fl_1_war"], fx.vars["sr_fl_1_carrier"]), (_fxn(10), _fxn(4)))
+
+    def test_the_month_rounds_a_save_s_fractions_up(self):
+        """The owner's save of 2031-11-13: 86.755 rapid response in fleet I, 0.675
+        assault carriers in fleet II. The part a fraction lacked is damage."""
+        fx = self._Fx(op=1)
+        fx.fleet(1, loc=1, rapid=("86.755", "86.755"))
+        fx.fleet(2, loc=1, carrier=("0.675", "0.675"), marines="1.351")
+        fx.fleet(3, loc=1, war=("3.00001", "3.00001"), tender=("2.4", "2.99999"))
+        for n in (1, 2, 3):
+            fx.effect("sr_fl_whole_hulls_at", N=n)
+            self.assert_whole(fx, n)
+        self.assertEqual((fx.vars["sr_fl_1_rapid"], fx.vars["sr_fl_1_rapid_full"]), (_fxn("86.755"), _fxn(87)))
+        self.assertEqual((fx.vars["sr_fl_2_carrier"], fx.vars["sr_fl_2_carrier_full"]), (_fxn("0.675"), _fxn(1)))
+        self.assertEqual((fx.vars["sr_fl_3_war"], fx.vars["sr_fl_3_war_full"]), (_fxn(3), _fxn(3)))
+        self.assertEqual((fx.vars["sr_fl_3_tender"], fx.vars["sr_fl_3_tender_full"]), (_fxn("2.4"), _fxn(3)))
+        # The month runs it first, for every fleet but one of colony ships alone.
+        month = " ".join(_block(_strip(_raw(FLEET_EFFECTS)), "sr_fl_month_at").split())
+        self.assertTrue(month.startswith("if = { limit = { sr_fl_$N$_exists = yes NOT = { "
+                                                  "sr_fl_$N$_colony_alone = yes } } sr_fl_whole_hulls_at = { N = $N$ } }"))
+
+    def test_a_launch_puts_up_whole_hulls(self):
+        for reserve, room, sent, left in (
+                ({"war": "3.7", "tender": "1.2"}, 10, {"war": 3, "tender": 1}, {"war": "0.7", "tender": "0.2"}),
+                # two hulls of room for four: half each, rounded down, then the room left to the roles in turn
+                ({"war": 3, "tender": 1}, "2.5", {"war": 2}, {"war": 1, "tender": 1}),
+                # a hull of room for six spread over two roles: shares under a hull each still send one
+                ({"war": 4, "tender": 2}, 1, {"war": 1}, {"war": 3, "tender": 2}),
+                # shares summed 1e-5 short of a hull still make it
+                ({"carrier": "2.99999"}, 5, {"carrier": 3}, {})):
+            with self.subTest(reserve=reserve, room=room):
+                fx = self._Fx(op=1)
+                fx.room = room
+                fx.fleet(1, loc=1)
+                for k, x in reserve.items():
+                    fx.vars[f"sr_reserve_{k}"] = _fxn(x)
+                self.assertTrue(fx.cond("sr_pers_can_crew_launch", "=", "yes"))
+                fx.effect("sr_fl_reserve_in_at", N=1)
+                self.assertEqual({k: v for k, v in self.full(fx).items() if v}, {k: _fxn(x) for k, x in sent.items()})
+                self.assert_whole(fx)
+                self.assertEqual({k[len("sr_reserve_"):]: v for k, v in fx.vars.items() if k.startswith("sr_reserve_")},
+                                 {k: _fxn(x) for k, x in left.items()})
+        # A hull still being built, or crews short of a whole one, launch nothing.
+        for reserve, room in (({"war": "0.6", "tender": "0.9"}, 10), ({"war": 3}, "0.9")):
+            with self.subTest(reserve=reserve, room=room):
+                fx = self._Fx(op=1)
+                fx.room = room
+                for k, x in reserve.items():
+                    fx.vars[f"sr_reserve_{k}"] = _fxn(x)
+                self.assertFalse(fx.cond("sr_pers_can_crew_launch", "=", "yes"))
+        fx = self._Fx(op=1)
+        fx.vars["sr_reserve_war"] = _fxn("0.6")
+        self.assertFalse(fx.cond("sr_reserve_hulls", ">=", "1"))
+
+    def test_a_battle_destroys_whole_hulls(self):
+        fx = self._Fx(op=1)
+        fx.fleet(1, loc=4, war=(10, 10))
+        # The hulls left are rounded, so a destroyed share of exactly a half more
+        # than whole hulls leaves the last of them damaged.
+        for cut, now, full in ((3, 7, 9),           # 1.5 destroyed: a hull
+                               ("0.8", "6.2", 9),   # 0.4: all damage
+                               ("2.2", 4, 8)):      # 1.1: a hull
+            fx.locals["sr_fl_cut"] = _fxn(cut)
+            fx.effect("sr_fl_cut_role", N=1, ROLE="war")
+            self.assertEqual((fx.vars["sr_fl_1_war"], fx.vars["sr_fl_1_war_full"]), (_fxn(now), _fxn(full)))
+        # Any fleet, any loss: whole hulls, never under the strength left.
+        rng = random.Random(20261205)
+        for _ in range(200):
+            fx = self._Fx(op=1)
+            roles = {}
+            for r in gsf.ROLES:
+                if rng.random() < 0.6:
+                    full = rng.randint(1, 40)
+                    roles[r.key] = (Decimal(rng.randint(0, full * 1000)) / 1000, full)
+            if not roles:
+                continue
+            fx.fleet(1, loc=4, **roles)
+            fx.locals["sr_fl_loss"] = _fxn(Decimal(rng.randint(0, 60_000)) / 1000)
+            fx.effect("sr_fl_take_losses_at", N=1)
+            self.assert_whole(fx)
+
+    def test_transfer_moves_whole_hulls(self):
+        rng = random.Random(1205)
+        for _ in range(150):
+            fx = _Fx()
+            full = rng.randint(1, 30)
+            now = Decimal(rng.randint(1, full * 1000)) / 1000
+            fx.fleet(1, loc=2, war=(now, full), rapid=(1, 1))
+            amount = rng.randint(1, int(now) + 1)
+            fx.choose(0, war=amount, rapid=0)
+            fx.scopes["op"] = _fxn(1)
+            fx.effect("sr_fl_by_op", DO="transfer")
+            with self.subTest(now=now, full=full, amount=amount):
+                for n in (1, 2):
+                    self.assert_whole(fx, n)
+                self.assertEqual(fx.vars.get("sr_fl_1_war_full", 0) + fx.vars.get("sr_fl_2_war_full", 0), _fxn(full))
 
 if __name__ == "__main__":
     unittest.main()

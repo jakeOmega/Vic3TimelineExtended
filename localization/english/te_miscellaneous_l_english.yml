@@ -7550,7 +7550,7 @@
  sr_reserve_auto_on_tt:0 "The reserve launches itself each month into the home fleet at Earth, while no hostile fleet is there, as far as our Space Forces Personnel can crew it."
  sr_reserve_empty_tt:0 "The reserve holds hulls"
  sr_reserve_launch_tt:0 "The reserve goes up as one fleet at Earth, as much of it as our Space Forces Personnel can crew, with full propellant and supply and as many marines as the personnel left allow. It can launch through a blockade."
- sr_reserve_no_crews_tt:0 "Space Forces Personnel to spare, to crew some of the hulls"
+ sr_reserve_no_crews_tt:0 "Space Forces Personnel to spare, to crew at least one hull"
  sr_reserve_no_slot_tt:0 "A fleet slot is free, or a fleet of ours is at Earth to take the reserve"
  sr_resort_room_bonus:0 "Resort Colony Room"
  sr_resort_room_full_tt:0 "Our $building_space_resort$ levels, built and queued, are within our room: 10 levels in Earth orbit, and the room of each colony we hold"
