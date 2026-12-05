@@ -82,6 +82,11 @@ PLACEHOLDER_ICON = {}
 # an edge and its panel the target's figures (sr_cov_survey_defences). Every
 # other marker-less type (cultivate assets) acts on nothing but its network.
 ACTS_WITHOUT_MODIFIER = {"secure_material", "incite_autonomy", "sabotage_colony", "survey_defences"}
+# Of those, the ones that act through the target's colonies: once a month the
+# space race totals them into the target's own figures (owner, 2026-12-04: the
+# target sees the effect, not who runs it), so the pulse applies neither.
+ACTS_THROUGH_COLONIES = {"incite_autonomy", "sabotage_colony"}
+COLONY_PUSHES = ROOT / "common/scripted_effects/sr_colony_autonomy_effects.txt"
 
 TIER_NAMES = ("mild", "moderate", "severe", "war")
 NUMBER_WORDS = ("Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight",
@@ -296,7 +301,12 @@ class DetectionEventTests(unittest.TestCase):
         block = _top_level_block(_text(EFFECTS), "covert_ops_apply_all_phase_effects = {")
         for t, _, _, _, marker in OPS:
             with self.subTest(type=t):
-                if marker is None and t in ACTS_WITHOUT_MODIFIER:
+                if t in ACTS_THROUGH_COLONIES:
+                    # Never here as well, or it would count twice.
+                    self.assertNotIn("iw_op_%s" % t, block)
+                    refresh = _top_level_block(_text(COLONY_PUSHES), "sr_cov_colony_pushes_refresh = {")
+                    self.assertIn("has_tag = iw_op_%s" % t, refresh)
+                elif marker is None and t in ACTS_WITHOUT_MODIFIER:
                     # Acts on something other than a country (secure
                     # material: the loose-warhead pool), through its own
                     # block keyed on the tag, never a modifier helper.

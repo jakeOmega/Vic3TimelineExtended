@@ -1463,6 +1463,8 @@ te_pa_row_sync = {
 			if = {
 				limit = {
 					scope:te_pa_sync_firm = { has_variable = te_pa_mkt_levels }
+					# A button's tooltip walks this sync writing nothing, so the copy above is unset there (2026-12-04).
+					has_variable = te_pa_r_held_levels
 					var:te_pa_r_held_levels > scope:te_pa_sync_firm.var:te_pa_mkt_levels
 				}
 				set_variable = { name = te_pa_r_held_levels value = scope:te_pa_sync_firm.var:te_pa_mkt_levels }

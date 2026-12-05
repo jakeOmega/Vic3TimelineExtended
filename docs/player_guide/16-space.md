@@ -1299,6 +1299,8 @@ the terms that move that colony. It changes every month:
 | A garrison | +0.2 |
 | A charter | −0.4 |
 | Its Administration | −0.15 a staffed level |
+| Agitation from abroad: a rival's Incite Colonial Autonomy against you | +0.5 to +2, at every colony |
+| Sabotage: a rival's Sabotage Colony against you | +0.25 to +1, at your most populous colony |
 | Settling | −1% of its autonomy |
 
 Settling makes autonomy level out rather than climb for ever: a colony settles at
@@ -1309,6 +1311,9 @@ or a large one at war. A Mars colony that keeps receiving settlers stays near 0.
 drives bring the outer colonies closer: with a fusion torch the distance all but
 disappears. Keep settlers or modules arriving, on 500 settlers a month if nothing
 else, so that no colony goes a year without contact.
+
+The hover shows agitation and sabotage without naming who is behind them. Catching
+the operation names the country (see [The covert operations](11-influence.md#the-covert-operations)).
 
 A colony of fewer than 1,000 people has none of these terms: its autonomy only
 settles, toward 0, and it never demands self-government or breaks away, even at
@@ -1414,7 +1419,7 @@ colonies and accept a colony that asks.
 Covert operations reach colonies too: Incite Colonial Autonomy raises the
 autonomy of every colony of 1,000 people or more the target holds, and needs one
 to start, Sabotage Colony kills a share of
-the people of its largest, and under Full Colonies Survey Colony Defenses
+the people of its largest, and the target sees both in that colony's autonomy hover, though not who runs them, and under Full Colonies Survey Colony Defenses
 shows your fleets the target's colony defenses and sharpens their fire on them
 (see [The covert operations](11-influence.md#the-covert-operations)).
 

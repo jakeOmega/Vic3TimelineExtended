@@ -431,11 +431,24 @@ te_pa_dv_full_h = {
 	}
 }
 
+# Company scope. te_pa_dv_full_h for a holding a firm has one of at most (the cartel, the press): no kind's tally
+# counts records for it, so it reads no te_pa_rec_<h>_open, which nothing writes for these two and the engine's load
+# check names as used but never set (2026-12-04).
+te_pa_dv_full_one = {
+	OR = {
+		te_pa_v_$H$ <= 0
+		AND = {
+			has_variable = te_pa_$H$_ceil
+			te_pa_v_$H$ >= { value = var:te_pa_$H$_ceil subtract = te_pa_dv_full_slack }
+		}
+	}
+}
+
 # Company scope. Every holding at home it pays for in Funds is full. The captured regulator is paid in Connections,
 # which money does not buy, and its concessions buy on their own slots after the holdings at home, so neither counts.
 te_pa_dv_full = {
-	te_pa_dv_full_h = { H = cartel }
-	te_pa_dv_full_h = { H = press }
+	te_pa_dv_full_one = { H = cartel }
+	te_pa_dv_full_one = { H = press }
 	te_pa_dv_full_h = { H = found }
 	te_pa_dv_full_h = { H = lab }
 	te_pa_dv_full_h = { H = town }

@@ -1274,6 +1274,40 @@ covert_op_effect_mult = {
 	}
 }
 
+# covert_op_effect_mult at the priority the running effects were last applied at
+# (iw_priority_applied, set by covert_ops_apply_all_phase_effects), not the current
+# one. For an effect computed outside that pulse (the space race's
+# sr_cov_colony_pushes_refresh): upkeep is charged at least at that priority until
+# the next pulse, so raising priority just before the computation and dropping it
+# after buys nothing. A container without it (before its first pulse) reads as
+# priority 1.
+# Scope: covert operation container
+covert_op_applied_effect_mult = {
+	value = 0
+	if = {
+		limit = { covert_op_is_fully_operational = yes }
+		add = covert_op_phase_full_mult
+	}
+	else_if = {
+		limit = { covert_op_is_established = yes }
+		add = 1
+	}
+	if = {
+		limit = {
+			has_variable = iw_priority_applied
+			var:iw_priority_applied >= 3
+		}
+		multiply = covert_op_priority_3_effect_mult
+	}
+	else_if = {
+		limit = {
+			has_variable = iw_priority_applied
+			var:iw_priority_applied >= 2
+		}
+		multiply = covert_op_priority_2_effect_mult
+	}
+}
+
 # Secure loose material's monthly chance of a find, in percent (constant above).
 # Scope: covert operation container
 covert_secure_material_chance = {

@@ -2324,6 +2324,15 @@ sr_site_monthly_valles_marineris = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_valles_marineris ?= { var:sr_cov_push_sabotage_site ?= 1 }
+		}
+		global_var:sr_site_holder_valles_marineris = { sr_site_sabotage_at = { KEY = valles_marineris } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -2562,6 +2571,15 @@ sr_site_monthly_olympus_mons = {
 				max = sr_site_room_held_olympus_mons
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_olympus_mons ?= { var:sr_cov_push_sabotage_site ?= 2 }
+		}
+		global_var:sr_site_holder_olympus_mons = { sr_site_sabotage_at = { KEY = olympus_mons } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -2802,6 +2820,15 @@ sr_site_monthly_hellas_planitia = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_hellas_planitia ?= { var:sr_cov_push_sabotage_site ?= 3 }
+		}
+		global_var:sr_site_holder_hellas_planitia = { sr_site_sabotage_at = { KEY = hellas_planitia } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -3040,6 +3067,15 @@ sr_site_monthly_utopia_planitia = {
 				max = sr_site_room_held_utopia_planitia
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_utopia_planitia ?= { var:sr_cov_push_sabotage_site ?= 4 }
+		}
+		global_var:sr_site_holder_utopia_planitia = { sr_site_sabotage_at = { KEY = utopia_planitia } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -3280,6 +3316,15 @@ sr_site_monthly_arcadia_planitia = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_arcadia_planitia ?= { var:sr_cov_push_sabotage_site ?= 5 }
+		}
+		global_var:sr_site_holder_arcadia_planitia = { sr_site_sabotage_at = { KEY = arcadia_planitia } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -3507,6 +3552,15 @@ sr_site_monthly_ceres = {
 				max = sr_site_room_held_ceres
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_ceres ?= { var:sr_cov_push_sabotage_site ?= 6 }
+		}
+		global_var:sr_site_holder_ceres = { sr_site_sabotage_at = { KEY = ceres } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -3736,6 +3790,15 @@ sr_site_monthly_vesta = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_vesta ?= { var:sr_cov_push_sabotage_site ?= 7 }
+		}
+		global_var:sr_site_holder_vesta = { sr_site_sabotage_at = { KEY = vesta } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -3963,6 +4026,15 @@ sr_site_monthly_psyche = {
 				max = sr_site_room_held_psyche
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_psyche ?= { var:sr_cov_push_sabotage_site ?= 8 }
+		}
+		global_var:sr_site_holder_psyche = { sr_site_sabotage_at = { KEY = psyche } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -4192,6 +4264,15 @@ sr_site_monthly_pallas = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_pallas ?= { var:sr_cov_push_sabotage_site ?= 9 }
+		}
+		global_var:sr_site_holder_pallas = { sr_site_sabotage_at = { KEY = pallas } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -4398,6 +4479,15 @@ sr_site_monthly_hygiea = {
 				max = sr_site_room_held_hygiea
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_hygiea ?= { var:sr_cov_push_sabotage_site ?= 10 }
+		}
+		global_var:sr_site_holder_hygiea = { sr_site_sabotage_at = { KEY = hygiea } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -4626,6 +4716,15 @@ sr_site_monthly_io = {
 				max = sr_site_room_held_io
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_io ?= { var:sr_cov_push_sabotage_site ?= 11 }
+		}
+		global_var:sr_site_holder_io = { sr_site_sabotage_at = { KEY = io } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -4887,6 +4986,15 @@ sr_site_monthly_europa = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_europa ?= { var:sr_cov_push_sabotage_site ?= 12 }
+		}
+		global_var:sr_site_holder_europa = { sr_site_sabotage_at = { KEY = europa } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -5125,6 +5233,15 @@ sr_site_monthly_ganymede = {
 				max = sr_site_room_held_ganymede
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_ganymede ?= { var:sr_cov_push_sabotage_site ?= 13 }
+		}
+		global_var:sr_site_holder_ganymede = { sr_site_sabotage_at = { KEY = ganymede } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -5365,6 +5482,15 @@ sr_site_monthly_callisto = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_callisto ?= { var:sr_cov_push_sabotage_site ?= 14 }
+		}
+		global_var:sr_site_holder_callisto = { sr_site_sabotage_at = { KEY = callisto } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -5572,6 +5698,15 @@ sr_site_monthly_himalia = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_himalia ?= { var:sr_cov_push_sabotage_site ?= 15 }
+		}
+		global_var:sr_site_holder_himalia = { sr_site_sabotage_at = { KEY = himalia } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -5778,6 +5913,15 @@ sr_site_monthly_amalthea = {
 				max = sr_site_room_held_amalthea
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_amalthea ?= { var:sr_cov_push_sabotage_site ?= 16 }
+		}
+		global_var:sr_site_holder_amalthea = { sr_site_sabotage_at = { KEY = amalthea } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -6018,6 +6162,15 @@ sr_site_monthly_venus = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_venus ?= { var:sr_cov_push_sabotage_site ?= 17 }
+		}
+		global_var:sr_site_holder_venus = { sr_site_sabotage_at = { KEY = venus } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -6256,6 +6409,15 @@ sr_site_monthly_mercury = {
 				max = sr_site_room_held_mercury
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_mercury ?= { var:sr_cov_push_sabotage_site ?= 18 }
+		}
+		global_var:sr_site_holder_mercury = { sr_site_sabotage_at = { KEY = mercury } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -6496,6 +6658,15 @@ sr_site_monthly_titan = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_titan ?= { var:sr_cov_push_sabotage_site ?= 19 }
+		}
+		global_var:sr_site_holder_titan = { sr_site_sabotage_at = { KEY = titan } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -6724,6 +6895,15 @@ sr_site_monthly_enceladus = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_enceladus ?= { var:sr_cov_push_sabotage_site ?= 20 }
+		}
+		global_var:sr_site_holder_enceladus = { sr_site_sabotage_at = { KEY = enceladus } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -6930,6 +7110,15 @@ sr_site_monthly_rhea = {
 				max = sr_site_room_held_rhea
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_rhea ?= { var:sr_cov_push_sabotage_site ?= 21 }
+		}
+		global_var:sr_site_holder_rhea = { sr_site_sabotage_at = { KEY = rhea } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -7138,6 +7327,15 @@ sr_site_monthly_mimas = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_mimas ?= { var:sr_cov_push_sabotage_site ?= 22 }
+		}
+		global_var:sr_site_holder_mimas = { sr_site_sabotage_at = { KEY = mimas } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -7344,6 +7542,15 @@ sr_site_monthly_iapetus = {
 				max = sr_site_room_held_iapetus
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_iapetus ?= { var:sr_cov_push_sabotage_site ?= 23 }
+		}
+		global_var:sr_site_holder_iapetus = { sr_site_sabotage_at = { KEY = iapetus } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -7573,6 +7780,15 @@ sr_site_monthly_titania = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_titania ?= { var:sr_cov_push_sabotage_site ?= 24 }
+		}
+		global_var:sr_site_holder_titania = { sr_site_sabotage_at = { KEY = titania } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -7779,6 +7995,15 @@ sr_site_monthly_oberon = {
 				max = sr_site_room_held_oberon
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_oberon ?= { var:sr_cov_push_sabotage_site ?= 25 }
+		}
+		global_var:sr_site_holder_oberon = { sr_site_sabotage_at = { KEY = oberon } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -7987,6 +8212,15 @@ sr_site_monthly_miranda = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_miranda ?= { var:sr_cov_push_sabotage_site ?= 26 }
+		}
+		global_var:sr_site_holder_miranda = { sr_site_sabotage_at = { KEY = miranda } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -8193,6 +8427,15 @@ sr_site_monthly_ariel = {
 				max = sr_site_room_held_ariel
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_ariel ?= { var:sr_cov_push_sabotage_site ?= 27 }
+		}
+		global_var:sr_site_holder_ariel = { sr_site_sabotage_at = { KEY = ariel } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -8422,6 +8665,15 @@ sr_site_monthly_triton = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_triton ?= { var:sr_cov_push_sabotage_site ?= 28 }
+		}
+		global_var:sr_site_holder_triton = { sr_site_sabotage_at = { KEY = triton } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -8628,6 +8880,15 @@ sr_site_monthly_proteus = {
 				max = sr_site_room_held_proteus
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_proteus ?= { var:sr_cov_push_sabotage_site ?= 29 }
+		}
+		global_var:sr_site_holder_proteus = { sr_site_sabotage_at = { KEY = proteus } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -8857,6 +9118,15 @@ sr_site_monthly_pluto = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_pluto ?= { var:sr_cov_push_sabotage_site ?= 30 }
+		}
+		global_var:sr_site_holder_pluto = { sr_site_sabotage_at = { KEY = pluto } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -9063,6 +9333,15 @@ sr_site_monthly_eris = {
 				max = sr_site_room_held_eris
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_eris ?= { var:sr_cov_push_sabotage_site ?= 31 }
+		}
+		global_var:sr_site_holder_eris = { sr_site_sabotage_at = { KEY = eris } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -9271,6 +9550,15 @@ sr_site_monthly_makemake = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_makemake ?= { var:sr_cov_push_sabotage_site ?= 32 }
+		}
+		global_var:sr_site_holder_makemake = { sr_site_sabotage_at = { KEY = makemake } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -9478,6 +9766,15 @@ sr_site_monthly_haumea = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_haumea ?= { var:sr_cov_push_sabotage_site ?= 33 }
+		}
+		global_var:sr_site_holder_haumea = { sr_site_sabotage_at = { KEY = haumea } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -9684,6 +9981,15 @@ sr_site_monthly_sedna = {
 				max = sr_site_room_held_sedna
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_sedna ?= { var:sr_cov_push_sabotage_site ?= 34 }
+		}
+		global_var:sr_site_holder_sedna = { sr_site_sabotage_at = { KEY = sedna } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -9901,6 +10207,15 @@ sr_site_monthly_shackleton = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_shackleton ?= { var:sr_cov_push_sabotage_site ?= 35 }
+		}
+		global_var:sr_site_holder_shackleton = { sr_site_sabotage_at = { KEY = shackleton } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -10116,6 +10431,15 @@ sr_site_monthly_peary = {
 				max = sr_site_room_held_peary
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_peary ?= { var:sr_cov_push_sabotage_site ?= 36 }
+		}
+		global_var:sr_site_holder_peary = { sr_site_sabotage_at = { KEY = peary } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -10333,6 +10657,15 @@ sr_site_monthly_tranquility = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_tranquility ?= { var:sr_cov_push_sabotage_site ?= 37 }
+		}
+		global_var:sr_site_holder_tranquility = { sr_site_sabotage_at = { KEY = tranquility } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -10548,6 +10881,15 @@ sr_site_monthly_marius_hills = {
 				max = sr_site_room_held_marius_hills
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_marius_hills ?= { var:sr_cov_push_sabotage_site ?= 38 }
+		}
+		global_var:sr_site_holder_marius_hills = { sr_site_sabotage_at = { KEY = marius_hills } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -10765,6 +11107,15 @@ sr_site_monthly_daedalus = {
 			}
 		}
 	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_daedalus ?= { var:sr_cov_push_sabotage_site ?= 39 }
+		}
+		global_var:sr_site_holder_daedalus = { sr_site_sabotage_at = { KEY = daedalus } }
+	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
 		limit = {
@@ -10980,6 +11331,15 @@ sr_site_monthly_imbrium = {
 				max = sr_site_room_held_imbrium
 			}
 		}
+	}
+	# 6b. The colony a Sabotage Colony operation strikes loses its share of people
+	# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			global_var:sr_site_holder_imbrium ?= { var:sr_cov_push_sabotage_site ?= 40 }
+		}
+		global_var:sr_site_holder_imbrium = { sr_site_sabotage_at = { KEY = imbrium } }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -37255,8 +37615,8 @@ sr_site_free_step = {
 }
 # THIS holds the world KEY (index INDEX): its autonomy for the month, then its
 # thresholds (design § 2), each only with sr_free_colony_minimum people or more
-# (sr_site_peopled_<key>). A colony pushed to 100 since the last step (an incitement,
-# a sabotage, a revoked charter's spike) declares itself free though the month's
+# (sr_site_peopled_<key>). A colony pushed to 100 since the last step (a revoked
+# charter's spike, a destroyed colony's resentment) declares itself free though the month's
 # settling takes it back under (design § 2: "at 100 the colony breaks away whatever
 # its status"), so the test reads local_var:sr_aut_peak, the higher of its autonomy
 # before the drift and after; a colony held at 100 by force reads it after alone,
@@ -40514,7 +40874,7 @@ sr_site_declare_imbrium = {
 }
 
 # A world's helper by its index (local_var:sr_site_idx): sr_site_<DO>_at = { KEY = <key> },
-# DO one of aut_add, charter, revoke, garrison, let_go, abandon_home, abandon_free, rejoin, decline, breach, sabotage, toggle_supply, debug_aut, debug_integrity, debug_occupy (sr_colony_autonomy_effects.txt).
+# DO one of aut_add, charter, revoke, garrison, let_go, abandon_home, abandon_free, rejoin, decline, breach, toggle_supply, debug_aut, debug_integrity, debug_occupy (sr_colony_autonomy_effects.txt).
 sr_site_by_index = {
 	if = {
 		limit = { local_var:sr_site_idx = 1 }
@@ -41172,54 +41532,6 @@ sr_site_revoke_ask_from_scope = {
 	}
 }
 
-# Incite Colonial Autonomy (covert_ops_apply_all_phase_effects; THIS the target,
-# local_var:sr_cov_mult the operation's phase x priority): every colony THIS holds
-# gains sr_cov_incite_autonomy_base x the multiplier a month, one with fewer than
-# sr_free_colony_minimum people nothing (sr_site_aut_add_at).
-sr_cov_incite_autonomy = {
-	set_local_variable = { name = sr_aut_delta value = { value = sr_cov_incite_autonomy_base multiply = local_var:sr_cov_mult } }
-	if = { limit = { global_var:sr_site_holder_valles_marineris ?= this } sr_site_aut_add_at = { KEY = valles_marineris } }
-	if = { limit = { global_var:sr_site_holder_olympus_mons ?= this } sr_site_aut_add_at = { KEY = olympus_mons } }
-	if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this } sr_site_aut_add_at = { KEY = hellas_planitia } }
-	if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this } sr_site_aut_add_at = { KEY = utopia_planitia } }
-	if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this } sr_site_aut_add_at = { KEY = arcadia_planitia } }
-	if = { limit = { global_var:sr_site_holder_ceres ?= this } sr_site_aut_add_at = { KEY = ceres } }
-	if = { limit = { global_var:sr_site_holder_vesta ?= this } sr_site_aut_add_at = { KEY = vesta } }
-	if = { limit = { global_var:sr_site_holder_psyche ?= this } sr_site_aut_add_at = { KEY = psyche } }
-	if = { limit = { global_var:sr_site_holder_pallas ?= this } sr_site_aut_add_at = { KEY = pallas } }
-	if = { limit = { global_var:sr_site_holder_hygiea ?= this } sr_site_aut_add_at = { KEY = hygiea } }
-	if = { limit = { global_var:sr_site_holder_io ?= this } sr_site_aut_add_at = { KEY = io } }
-	if = { limit = { global_var:sr_site_holder_europa ?= this } sr_site_aut_add_at = { KEY = europa } }
-	if = { limit = { global_var:sr_site_holder_ganymede ?= this } sr_site_aut_add_at = { KEY = ganymede } }
-	if = { limit = { global_var:sr_site_holder_callisto ?= this } sr_site_aut_add_at = { KEY = callisto } }
-	if = { limit = { global_var:sr_site_holder_himalia ?= this } sr_site_aut_add_at = { KEY = himalia } }
-	if = { limit = { global_var:sr_site_holder_amalthea ?= this } sr_site_aut_add_at = { KEY = amalthea } }
-	if = { limit = { global_var:sr_site_holder_venus ?= this } sr_site_aut_add_at = { KEY = venus } }
-	if = { limit = { global_var:sr_site_holder_mercury ?= this } sr_site_aut_add_at = { KEY = mercury } }
-	if = { limit = { global_var:sr_site_holder_titan ?= this } sr_site_aut_add_at = { KEY = titan } }
-	if = { limit = { global_var:sr_site_holder_enceladus ?= this } sr_site_aut_add_at = { KEY = enceladus } }
-	if = { limit = { global_var:sr_site_holder_rhea ?= this } sr_site_aut_add_at = { KEY = rhea } }
-	if = { limit = { global_var:sr_site_holder_mimas ?= this } sr_site_aut_add_at = { KEY = mimas } }
-	if = { limit = { global_var:sr_site_holder_iapetus ?= this } sr_site_aut_add_at = { KEY = iapetus } }
-	if = { limit = { global_var:sr_site_holder_titania ?= this } sr_site_aut_add_at = { KEY = titania } }
-	if = { limit = { global_var:sr_site_holder_oberon ?= this } sr_site_aut_add_at = { KEY = oberon } }
-	if = { limit = { global_var:sr_site_holder_miranda ?= this } sr_site_aut_add_at = { KEY = miranda } }
-	if = { limit = { global_var:sr_site_holder_ariel ?= this } sr_site_aut_add_at = { KEY = ariel } }
-	if = { limit = { global_var:sr_site_holder_triton ?= this } sr_site_aut_add_at = { KEY = triton } }
-	if = { limit = { global_var:sr_site_holder_proteus ?= this } sr_site_aut_add_at = { KEY = proteus } }
-	if = { limit = { global_var:sr_site_holder_pluto ?= this } sr_site_aut_add_at = { KEY = pluto } }
-	if = { limit = { global_var:sr_site_holder_eris ?= this } sr_site_aut_add_at = { KEY = eris } }
-	if = { limit = { global_var:sr_site_holder_makemake ?= this } sr_site_aut_add_at = { KEY = makemake } }
-	if = { limit = { global_var:sr_site_holder_haumea ?= this } sr_site_aut_add_at = { KEY = haumea } }
-	if = { limit = { global_var:sr_site_holder_sedna ?= this } sr_site_aut_add_at = { KEY = sedna } }
-	if = { limit = { global_var:sr_site_holder_shackleton ?= this } sr_site_aut_add_at = { KEY = shackleton } }
-	if = { limit = { global_var:sr_site_holder_peary ?= this } sr_site_aut_add_at = { KEY = peary } }
-	if = { limit = { global_var:sr_site_holder_tranquility ?= this } sr_site_aut_add_at = { KEY = tranquility } }
-	if = { limit = { global_var:sr_site_holder_marius_hills ?= this } sr_site_aut_add_at = { KEY = marius_hills } }
-	if = { limit = { global_var:sr_site_holder_daedalus ?= this } sr_site_aut_add_at = { KEY = daedalus } }
-	if = { limit = { global_var:sr_site_holder_imbrium ?= this } sr_site_aut_add_at = { KEY = imbrium } }
-}
-
 # local_var:sr_aut_delta points of autonomy at every colony THIS holds (the
 # resentment a colony's destruction stirs at its destroyer's own; slice 6 design § 9.3).
 sr_site_aut_add_all = {
@@ -41265,10 +41577,11 @@ sr_site_aut_add_all = {
 	if = { limit = { global_var:sr_site_holder_imbrium ?= this } sr_site_aut_add_at = { KEY = imbrium } }
 }
 
-# Sabotage Colony (the same pass): THIS's most populous colony, the first in table order
-# on a tie, loses sr_cov_sabotage_share x the multiplier of its people and gains
-# sr_cov_sabotage_autonomy x the multiplier autonomy.
-sr_cov_sabotage_colony = {
+# Sabotage Colony strikes THIS's most populous colony, the first in table order on a
+# tie: its index into var:sr_cov_push_sabotage_site, which the world's pressure and
+# step read; with no colony of people, no index and no sabotage figures
+# (sr_cov_colony_pushes_refresh, sr_colony_autonomy_effects.txt).
+sr_cov_sabotage_pick = {
 	set_local_variable = { name = sr_site_idx value = 0 }
 	set_local_variable = { name = sr_cov_best value = 0 }
 	if = {
@@ -41473,9 +41786,11 @@ sr_cov_sabotage_colony = {
 	}
 	if = {
 		limit = { local_var:sr_site_idx >= 1 }
-		set_local_variable = { name = sr_aut_delta value = { value = sr_cov_sabotage_autonomy multiply = local_var:sr_cov_mult } }
-		set_local_variable = { name = sr_cov_share value = { value = sr_cov_sabotage_share multiply = local_var:sr_cov_mult max = 1 } }
-		sr_site_by_index = { DO = sabotage }
+		set_variable = { name = sr_cov_push_sabotage_site value = local_var:sr_site_idx }
+	}
+	else = {
+		if = { limit = { has_variable = sr_cov_push_sabotage_aut } remove_variable = sr_cov_push_sabotage_aut }
+		if = { limit = { has_variable = sr_cov_push_sabotage_share } remove_variable = sr_cov_push_sabotage_share }
 	}
 }
 
