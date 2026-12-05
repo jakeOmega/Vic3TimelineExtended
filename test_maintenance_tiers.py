@@ -256,6 +256,37 @@ class MaintenanceTiers(unittest.TestCase):
                 for pm in pm_keys:
                     self.assertNotIn(f"disable_{pm}", settings[setting])
 
+    def test_rule_switch_moves_every_maintenance_building(self):
+        """te_construction_rule_no_maintenance_state moves each building type with a
+        maintenance group onto No Maintenance on the day a setting that forces it takes
+        effect. A type it leaves out runs a disabled method until the engine's weekly
+        tick, buying the construction good a direct game cannot make
+        (docs/systems/mod_systems/construction.md, "Free Market Construction off")."""
+        groups = list(TIERS) + [MINE_GROUP, GRADED_GROUP]
+        carriers = set()
+        for path in sorted(os.listdir(os.path.join(REPO, "common", "buildings"))):
+            if not path.endswith(".txt"):
+                continue
+            text = re.sub(r"#[^\n]*", "", _read("common", "buildings", path))
+            for name, body in _top_level_blocks(text).items():
+                if any(re.search(rf"(?<![\w]){g}(?![\w])", body) for g in groups):
+                    carriers.add(name)
+        effects = _top_level_blocks(_read("common", "scripted_effects",
+                                          "te_construction_market_direct_effects.txt"))
+        listed = re.findall(r"BUILDING = (\w+) PM = pm_no_maintenance",
+                            effects["te_construction_rule_no_maintenance_state"])
+        self.assertGreater(len(carriers), 70)
+        self.assertEqual(len(listed), len(set(listed)), "a building type listed twice")
+        self.assertEqual(sorted(set(listed)), sorted(carriers))
+
+    def test_rule_switch_moves_every_forced_direct_method(self):
+        """Every method the disabled setting forces is a target of the switch."""
+        forced = {flag.removeprefix("force_") for flag in _rule_settings()["free_market_construction_disabled"]
+                  if flag.startswith("force_")}
+        effects = _read("common", "scripted_effects", "te_construction_market_direct_effects.txt")
+        targets = set(re.findall(r"\b(?:PM|TO) = (\w+)", effects))
+        self.assertEqual(forced - targets, set())
+
     def test_every_group_is_hidden_in_the_pm_panels(self):
         for fn in HIDING_GUI:
             text = _read("gui", fn)

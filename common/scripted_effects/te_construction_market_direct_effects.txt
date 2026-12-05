@@ -5,9 +5,12 @@
 # The rule's production-method flags do the work (common/game_rules/extra_game_rules.txt):
 # the Construction Site is the buildable Construction Sector, its tiers turn
 # goods into points, and nothing makes or uses the construction good.
-# Script has five jobs:
+# Script has six jobs:
 #   - give every country Base Construction, so one without sites can still
 #     build them (te_direct_construction_ensure_base);
+#   - move every building onto the setting's methods on the day the setting
+#     takes effect, a week before the engine would
+#     (te_construction_rule_set_methods; the no-maintenance setting too);
 #   - convert the Construction Sectors into Construction Sites when the game
 #     starts under the rule (te_direct_construction_convert_sectors), and in
 #     either direction when the rule is changed in a running game
@@ -538,6 +541,185 @@ te_direct_construction_convert_sectors = {
 	}
 }
 
+# Any scope. Put every building on the methods the rule's setting allows, on the
+# day the setting takes effect. The setting's flags disable the other family's
+# methods and force pm_no_maintenance and the company buildings' twins, but the
+# engine moves a building off a disabled method only at the first weekly tick
+# (the owner's new games, 2026-12-05): until then a new direct game's 78
+# maintenance building types bought the construction good, which nothing makes,
+# and the company buildings and barracks ran their market methods. Run when the
+# game starts (te_construction_market_on_game_started_after_lobby, when the rules
+# are final) and when the rule is switched to Disabled in a running game
+# (te_construction_market_follow_rule). A switch back to the market is left to
+# the engine: a building left on No Maintenance for a week costs nothing.
+te_construction_rule_set_methods = {
+	if = {
+		limit = {
+			te_free_market_construction_off = yes
+		}
+		every_state = {
+			te_construction_rule_no_maintenance_state = yes
+			te_construction_rule_direct_methods_state = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = free_market_construction_no_maintenance
+		}
+		every_state = {
+			te_construction_rule_no_maintenance_state = yes
+		}
+	}
+}
+
+# State scope. Every building with a construction-maintenance group
+# (pmg_maintenance and its _light, _heavy, _intensive, _mine and _graded
+# variants) onto No Maintenance, which the direct and no-maintenance settings
+# force. test_maintenance_tiers.py holds this list to the buildings that carry
+# the groups.
+te_construction_rule_no_maintenance_state = {
+	te_construction_rule_activate_method = { BUILDING = building_advanced_material_fabricator PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_aerospace_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_airport PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_arms_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_art_academy PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_artillery_foundry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_automotive_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_bauxite_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_chemical_plant PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_chromium_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_coal_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_construction_sector PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_copper_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_electrics_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_electrics_industry_appliances PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_electrics_industry_radio PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_explosives_factory PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_food_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_furniture_manufactory PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_fusion_plant PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_glassworks PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_gold_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_grand_monument PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_graphite_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_grid_hvdc_interconnector PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_grid_transfer_station PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_highway PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_hydro_plant PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_industrial_mineral_salt_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_iron_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_lead_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_lithium_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_manganese_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_motor_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_munition_plant PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_network_infrastructure PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_nickel_cobalt_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_nuclear_plant PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_ocean_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_oil_rig PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_paper_mill PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_phosphate_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_platinum_group_metals_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_port PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_potash_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_power_plant PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_precious_minor_base_metal_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_public_housing PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_railway PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_rare_earth_metals_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_renewable_energy_plant PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_robotics_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_shipyard PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_skyscraper PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_software_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_space_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_space_resort PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_specialty_alloy_metal_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_state_youth_centers PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_steel_mill PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_sulfur_mine PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_biomass PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_coal PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_drinks PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_fruit PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_meat PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_oil PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_opium PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_rubber PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_silk PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_sugar PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_synthetics_plant_wood PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_textile_mill PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_tooling_workshop PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_tourism_industry PM = pm_no_maintenance }
+	te_construction_rule_activate_method = { BUILDING = building_trade_center PM = pm_no_maintenance }
+}
+
+# State scope. The direct setting's own methods: the company buildings' recipes
+# without the construction good, and the barracks' Engineering & Logistics
+# twins, which give points where the market methods make the good.
+te_construction_rule_direct_methods_state = {
+	te_construction_rule_activate_method = { BUILDING = building_disney_world PM = pm_disney_world_direct }
+	te_construction_rule_activate_method = { BUILDING = building_generic_industrial_city PM = pm_generic_industrial_city_direct }
+	te_construction_rule_activate_method = { BUILDING = building_generic_monument_to_industry PM = pm_generic_monument_to_industry_direct }
+	te_construction_rule_swap_method = {
+		BUILDING = building_barrack
+		FROM = pm_principle_engineering_and_logistics
+		TO = pm_principle_engineering_and_logistics_direct
+	}
+	te_construction_rule_swap_method = {
+		BUILDING = building_barrack
+		FROM = pm_engineering_and_logistics_no_effect
+		TO = pm_engineering_and_logistics_no_effect_direct
+	}
+}
+
+# State scope. This state's building of type BUILDING onto PM, unless it runs
+# PM already: a building is switched once, never to the method it has
+# (scripting_best_practices.md, "Locking Production Methods"). has_building
+# first, which is cheap, so a state without the type walks no buildings. A
+# building whose first level is still being built is left to the engine's
+# weekly tick: activate_production_method does not move one, with or without
+# this guard (165 such buildings stayed on their methods in a 1900 game
+# switched to Disabled, and 3,318 built ones moved; read live, 2026-12-05).
+# It buys nothing until it has a level.
+te_construction_rule_activate_method = {
+	if = {
+		limit = {
+			has_building = $BUILDING$
+			any_scope_building = {
+				is_building_type = $BUILDING$
+				NOT = { has_active_production_method = $PM$ }
+			}
+		}
+		activate_production_method = {
+			building_type = $BUILDING$
+			production_method = $PM$
+		}
+	}
+}
+
+# State scope. The same for a group whose methods each have their own twin:
+# this state's building of type BUILDING onto TO if it runs FROM.
+te_construction_rule_swap_method = {
+	if = {
+		limit = {
+			has_building = $BUILDING$
+			any_scope_building = {
+				is_building_type = $BUILDING$
+				has_active_production_method = $FROM$
+			}
+		}
+		activate_production_method = {
+			building_type = $BUILDING$
+			production_method = $TO$
+		}
+	}
+}
+
 # Any scope, daily (te_construction_market_pulse_events.1), before the weekly
 # bodies. The rule can be changed in a running game: the screen that changes
 # country, which is also what a save with no player opens on, has the Game Rules
@@ -577,6 +759,7 @@ te_construction_market_follow_rule = {
 				value = 0
 			}
 			te_direct_construction_convert_all = yes
+			te_construction_rule_set_methods = yes
 			te_direct_construction_switch_cost_scaling = yes
 			te_direct_construction_switch_self_check = yes
 		}
