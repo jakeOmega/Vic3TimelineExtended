@@ -52,7 +52,7 @@ OPS = (
     ("cultivate_assets", 12, "ideological", "mild", None),
     ("secure_material", 13, "military", "mild", None),
     ("counterintel_support", 14, "ideological", "mild", "covert_counterintel_support"),
-    ("incite_autonomy", 15, "ideological", "moderate", None),
+    ("incite_autonomy", 15, "ideological", "severe", None),
     ("sabotage_colony", 16, "military", "severe", None),
     ("survey_defences", 17, "military", "moderate", None),
 )
