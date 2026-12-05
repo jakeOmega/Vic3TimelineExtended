@@ -334,6 +334,156 @@ class CallTests(unittest.TestCase):
         self.assertEqual(r.flags, [])
 
 
+class HelperWriteTests(unittest.TestCase):
+    """#2394, built up one feature at a time: `te_pa_row_sync` wrote
+    `te_pa_r_held_levels` through `te_pa_copy_from` (`$TO$` set in both
+    branches of an if/else), under `var:te_pa_row ?= { }`, reached from a
+    scripted GUI through several effects, and read it in a `limit`. Each shape
+    flags; what cleared the real case was the last step, other code (the
+    firm's own turn) keeping the name set."""
+
+    READ = "\t\tif = { limit = { var:x_r > 0 } add_treasury = 1 }"
+    # te_pa_copy_from's shape: the name from `$TO$`, set in both branches.
+    COPY = ("x_copy = {\n\tif = {\n\t\tlimit = { scope:$FIRM$ = { has_variable = $FROM$ } }\n"
+            "\t\tset_variable = { name = $TO$ value = scope:$FIRM$.var:$FROM$ }\n\t}\n"
+            "\telse = {\n\t\tset_variable = { name = $TO$ value = 0 }\n\t}\n}\n")
+    # te_pa_row_sync → te_pa_case_begin → te_pa_sa_suit, the read at line 14.
+    SYNC = ("x_sync = {\n\tsave_scope_as = x_firm\n\tvar:x_row ?= {\n"
+            "\t\tx_copy = { FIRM = x_firm FROM = x_f TO = x_r }\n"
+            "\t\tif = { limit = { var:x_r > scope:x_firm.var:x_m } set_variable = { name = x_r value = 1 } }\n"
+            "\t}\n}\n"
+            "x_begin = {\n\tset_variable = x_case\n\tx_sync = yes\n}\n"
+            "x_suit = {\n\tscope:x_act ?= { x_begin = yes }\n}\n")
+    # te_pa_sa_suit_sgui's effect.
+    SUIT = ("\t\tscope:x_row = { var:x_firm_of ?= { save_scope_as = x_act } }\n"
+            "\t\tcustom_tooltip = {\n\t\t\ttext = x_tt\n\t\t\tx_suit = yes\n\t\t}")
+
+    def test_1_a_direct_write_flags(self):
+        r = _run({SGUIS: _sgui("\t\tset_variable = { name = x_r value = 1 }\n" + self.READ)})
+        self.assertEqual(_flags(r), [(SGUIS, 5, "var:x_r")])
+
+    def test_2_a_write_through_a_parameterised_helper_flags(self):
+        r = _run({SGUIS: _sgui("\t\tx_set = { TO = x_r }\n" + self.READ),
+                  EFFECTS: "x_set = {\n\tset_variable = { name = $TO$ value = 1 }\n}\n"})
+        self.assertEqual(_flags(r), [(SGUIS, 5, "var:x_r")])
+        self.assertEqual(r.flags[0].set_at, f"{EFFECTS}:2")
+
+    def test_3_a_helper_that_writes_in_both_branches_flags(self):
+        r = _run({SGUIS: _sgui("\t\tsave_scope_as = x_firm\n"
+                               "\t\tx_copy = { FIRM = x_firm FROM = x_f TO = x_r }\n" + self.READ),
+                  EFFECTS: self.COPY})
+        self.assertEqual(_flags(r), [(SGUIS, 6, "var:x_r")])
+        self.assertEqual(r.flags[0].set_at, f"{EFFECTS}:7")  # the else's write, the last merged
+
+    def test_4_a_read_under_a_question_equals_var_scope_flags(self):
+        r = _run({SGUIS: _sgui("\t\tsave_scope_as = x_firm\n\t\tvar:x_row ?= {\n"
+                               "\t\t\tx_copy = { FIRM = x_firm FROM = x_f TO = x_r }\n"
+                               "\t" + self.READ + "\n\t\t}"),
+                  EFFECTS: self.COPY})
+        self.assertEqual(_flags(r), [(SGUIS, 7, "var:x_r")])
+
+    def test_5_the_chain_from_a_scripted_gui_through_three_effects_flags(self):
+        r = _run({SGUIS: _sgui(self.SUIT), EFFECTS: self.COPY + self.SYNC})
+        self.assertEqual(_flags(r), [(EFFECTS, 14, "var:x_r")])
+        self.assertEqual(r.flags[0].chain, ["x_suit", "x_begin", "x_sync"])
+        self.assertEqual(r.kept, [])  # only `--root` lists kept reads
+
+    def test_6_a_turn_that_runs_the_same_sync_keeps_the_name(self):
+        """The cause of #2394. The firm's turn runs the sync too and leaves
+        the name set, so the walk is taken to find the turn's value: not a CI
+        flag. It logged in play only because the save predated the name."""
+        files = {SGUIS: _sgui(self.SUIT), EFFECTS: self.COPY + self.SYNC, **_pulse("x_sync")}
+        self.assertEqual(_run(files).flags, [])
+        r = _run(files, only_root="x_sgui")
+        self.assertEqual((r.flags, [(f.file, f.line, f.variable) for f in r.kept]), ([], [(EFFECTS, 14, "var:x_r")]))
+        self.assertEqual(r.kept[0].kept_by, f"{EFFECTS}:13")  # the helper's call in the sync
+        self.assertEqual(r.failing, [])
+
+    def test_the_guarded_form_is_clean_kept_or_not(self):
+        sync = self.SYNC.replace("limit = { var:x_r >", "limit = { has_variable = x_r var:x_r >")
+        for extra in ({}, _pulse("x_sync")):
+            r = _run({SGUIS: _sgui(self.SUIT), EFFECTS: self.COPY + sync, **extra}, only_root="x_sgui")
+            self.assertEqual((r.flags, r.kept), ([], []))
+
+    def test_root_prints_the_kept_read_with_its_keeper(self):
+        with tempfile.TemporaryDirectory() as mod:
+            _tree(mod, {SGUIS: _sgui(self.SUIT), EFFECTS: self.COPY + self.SYNC, **_pulse("x_sync")})
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(main(["--root", "x_sgui", "--strict"], mod_path=mod), 0)
+            text = out.getvalue()
+        self.assertIn("no flagged read in the walk of x_sgui", text)
+        self.assertIn(f"{EFFECTS}:14 [kept by {EFFECTS}:13]", text)
+
+
+class SiblingShapeTests(unittest.TestCase):
+    """The inverse of #2394: other ways to write before a read, and other
+    places a read hides. Each is flagged, or left alone for the reason given."""
+
+    READ = HelperWriteTests.READ
+
+    def test_a_change_variable_write_flags(self):
+        r = _run({SGUIS: _sgui("\t\tchange_variable = { name = x_r add = 1 }\n" + self.READ)})
+        self.assertEqual(_flags(r), [(SGUIS, 5, "var:x_r")])
+
+    def test_a_write_in_a_while_flags(self):
+        r = _run({SGUIS: _sgui("\t\twhile = { count = 3 set_variable = { name = x_r value = 1 } }\n" + self.READ)})
+        self.assertEqual(_flags(r), [(SGUIS, 5, "var:x_r")])
+
+    def test_a_write_in_one_random_list_branch_flags(self):
+        r = _run({SGUIS: _sgui("\t\trandom_list = { 1 = { set_variable = { name = x_r value = 1 } } 1 = { } }\n"
+                               + self.READ)})
+        self.assertEqual(_flags(r), [(SGUIS, 5, "var:x_r")])
+
+    def test_a_write_in_an_else_if_chain_flags(self):
+        r = _run({SGUIS: _sgui("\t\tif = { limit = { is_at_war = yes } add_treasury = 1 }\n"
+                               "\t\telse_if = { limit = { is_at_war = no } set_variable = { name = x_r value = 2 } }\n"
+                               "\t\telse = { set_variable = { name = x_r value = 3 } }\n" + self.READ)})
+        self.assertEqual(_flags(r), [(SGUIS, 7, "var:x_r")])
+
+    def test_a_write_two_parameter_levels_down_flags(self):
+        r = _run({SGUIS: _sgui("\t\tx_outer = { T = x_r }\n" + self.READ),
+                  EFFECTS: "x_outer = {\n\tx_inner = { TO = $T$ }\n}\n"
+                           "x_inner = {\n\tset_variable = { name = $TO$ value = 1 }\n}\n"})
+        self.assertEqual(_flags(r), [(SGUIS, 5, "var:x_r")])
+
+    def test_a_write_in_an_iterator_is_on_other_objects(self):
+        """Deliberately not flagged: the states hold the name, the country
+        reads its own."""
+        r = _run({SGUIS: _sgui("\t\tevery_scope_state = { set_variable = { name = x_r value = 1 } }\n" + self.READ)})
+        self.assertEqual(r.flags, [])
+
+    def test_an_exists_guard_holds(self):
+        """Deliberately not flagged: `exists = var:x` is read as a guard
+        (whether it logs itself is unverified: the docstring's blind spots)."""
+        r = _run({SGUIS: _sgui("\t\tset_variable = { name = x_r value = 1 }\n"
+                               "\t\tif = { limit = { exists = var:x_r var:x_r > 0 } add_treasury = 1 }")})
+        self.assertEqual(r.flags, [])
+
+    def test_a_script_value_compared_in_a_limit_is_walked(self):
+        """The walk tests the limit, so it evaluates the value on the left of
+        the comparison; reported where the value is named."""
+        r = _run({SGUIS: _sgui("\t\tset_variable = { name = x_r value = 1 }\n"
+                               "\t\tif = { limit = { x_val > 0 } add_treasury = 1 }"),
+                  VALUES: "x_val = {\n\tvalue = var:x_r\n}\n"})
+        self.assertEqual([(f.file, f.line, f.variable, f.kind) for f in r.flags], [(SGUIS, 5, "var:x_r", "value")])
+
+    def test_a_script_value_compared_in_a_scripted_trigger_is_walked(self):
+        r = _run({SGUIS: _sgui("\t\tset_variable = { name = x_r value = 1 }\n"
+                               "\t\tif = { limit = { x_tr = yes } add_treasury = 1 }"),
+                  TRIGGERS: "x_tr = {\n\tx_val > 0\n}\n",
+                  VALUES: "x_val = {\n\tvalue = var:x_r\n}\n"})
+        self.assertEqual(_flags(r), [(TRIGGERS, 2, "var:x_r")])
+
+    def test_a_random_list_weight_is_read_on_the_same_scope(self):
+        """`modifier = { add = … }` is a branch's weight, not the `modifier`
+        link (which yields a value): the walk prints each branch's chance."""
+        r = _run({SGUIS: _sgui("\t\tset_variable = { name = x_r value = 1 }\n"
+                               "\t\trandom_list = {\n\t\t\t1 = { modifier = { add = var:x_r } add_treasury = 1 }\n"
+                               "\t\t\t1 = { }\n\t\t}")})
+        self.assertEqual(_flags(r), [(SGUIS, 6, "var:x_r")])
+
+
 class OtherCodeTests(unittest.TestCase):
     """`gm_com_drop`: the refresh wrote and removed it in one pass, which the
     pulse runs too, so the pulse never keeps it set; `gm_grandeur`: the
