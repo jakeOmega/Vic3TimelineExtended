@@ -331,7 +331,10 @@ step's tooltip warns you first. The weekly cost grows with your GDP, the funding
 level and the number of operations (weighted by priority, plus a base share paid
 even with nothing running). The section's Funding Levels table shows what each
 level costs you a week at your current operations, with your level's row shaded
-gold.
+gold. A raise is paid for at least 30 days: cut funding again sooner and the
+weekly cost stays at the higher level until 30 days after the raise, while
+stealth and capacity follow the new level at once. A line under the stepper
+says so while it lasts.
 
 Funding from level 2 up gives Funding Stealth, points off every operation's
 Detection Risk, and counterintelligence capacity. It also adds the same points
@@ -710,7 +713,8 @@ relations above poor, or no space milestone of its own under way (for the colony
 operations, no milestone and no colony of its own; for the defenses survey, no
 fleets of its own, or peace and no hostility), or when its influence runs
 into deficit. It launches an operation that uses influence only
-while it holds 300 or more. It stops Cultivate Assets once its network reaches
+while it holds 300 or more, and against a country funded two or more levels
+above its own only in about one month in five. It stops Cultivate Assets once its network reaches
 75. It needs Seasoned Tradecraft for Regime Change, Nuclear Program Sabotage
 and Sabotage Colony, as you do, so it rarely launches them.
 
