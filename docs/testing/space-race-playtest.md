@@ -160,3 +160,22 @@ Full Colonies, a player with colonies on the Moon or Mars (two or more on one wo
 4. **The concept.** Hover Marines anywhere it is linked: after the Training Grounds sentence, the garrison (2
    battalions, 12 months, −25 autonomy written as 25, ten years) and the hold (100 autonomy, a battalion for every
    100,000) read as figures, no raw brackets.
+
+## Whole hulls, and supply shortfall as damage (2026-12-05)
+
+Full Colonies. The owner's save of 2031-11-13 (fleet I: 86.755 rapid response; fleet II: 0.675 assault carriers, read
+as "0 / 0") is the case to load first.
+
+### Checklist
+
+1. **The save's fractions.** A month after loading, fleet I reads 86 (or 87) of 87 rapid response and fleet II 0 (or
+   1) of 1 assault carriers: the hulls are whole, the rest damage. Docked at Earth with Space Command running, both
+   repair to 87 / 87 and 1 / 1 within a few months and stay there (no "86 / 87" left for good).
+2. **Out of supply.** Send a fleet on a trip longer than its supply. Once the supply reads 0, each role's figure now
+   falls by 5% a month while its figure at full holds, and no Spacers are booked dead for it (the Personnel hover's
+   year's dead don't rise). Back at a dock, it repairs to full.
+3. **Launches.** With the yards building a fraction of a hull a month, the Reserve figure rises one hull at a time,
+   Launch greys ("The reserve holds hulls") until a whole hull is built, and the fleet it joins gains whole hulls only.
+   With personnel for one hull and two roles waiting, one hull goes up, not none.
+4. **Battles and Transfer.** After a battle, every role's figure at full is whole; a Transfer of a damaged role leaves
+   both fleets with whole figures at full, and the same total.
