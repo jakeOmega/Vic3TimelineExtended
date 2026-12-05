@@ -473,7 +473,7 @@ Liberation Army from 1900 and Freedom Fighters from 1945.
 only the four largest have organizations; the national causes and the Cossacks
 have one each and are not counted. A movement over 3% takes a free place. When
 none is free, a larger movement takes the place of the smallest organization
-once its support is a quarter again as large and a point more, at two
+once its support is at least a quarter larger and a point larger, at two
 quarterly readings in a row, and that organization has held its place for a
 year. An organization whose movement has disbanded loses its place at the
 first such reading. A displaced organization disbands with its holdings, the

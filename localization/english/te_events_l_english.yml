@@ -6642,7 +6642,7 @@
  te_pa.141.t:0 "A Foreign Company Asks for Our Flag"
  te_pa.142.a:0 "Back it after all. It is ours."
  te_pa.142.a.tt:0 "We back the firm: its concession stays under our flag, our Involvement in the region rises, and we guarantee it as if we had backed it at first. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years."
- te_pa.142.a.tt_frontier:0 "We back the firm: its trading post stays under our flag, our Involvement in the region rises, and we stake a claim to the land around it and take colonization rights over it, with a ten-year truce, as if we had backed it at first. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years."
+ te_pa.142.a.tt_frontier:0 "We back the firm, as if we had backed it at first. Its trading post stays under our flag, and our Involvement in the region rises. We stake a claim to the land around it and take colonization rights over it, with a ten-year truce. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years."
  te_pa.142.b:0 "Pay them, and close the concession."
  te_pa.142.b.tt:0 "We pay the firm @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_ev_cost_value')|K]#! from the treasury, its Grievance is cleared, and it gives the concession up."
  te_pa.142.c:0 "Let it go."

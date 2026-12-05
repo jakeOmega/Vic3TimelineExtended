@@ -962,8 +962,7 @@ class DominanceEaseTest(unittest.TestCase):
         # long-tooltip audit allows)
         hover = next(ln for ln in read("localization/english/te_miscellaneous_l_english.yml").split("\n")
                      if ln.startswith(" te_pa_aw_goal_5_tt:"))
-        self.assertIn("When the firm's cartel stands at its ceiling, the firm no longer presses for Dominance and turns "
-                      "to its other goals.", hover)
+        self.assertIn("When its cartel stands at its ceiling, the firm turns from Dominance to its other goals.", hover)
 
     def test_the_factor(self):
         self.assertEqual(self.factor(0, 60), 1)

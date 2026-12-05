@@ -769,11 +769,11 @@ class FavoredRivalTest(unittest.TestCase):
         fast = float(re.search(r"(?m)^te_pa_conn_favored_mult = ([\d.]+)", core).group(1))
         slow = float(re.search(r"(?m)^te_pa_conn_restrained_mult = ([\d.]+)", core).group(1))
         ceiling = int(re.search(r"(?m)^te_pa_ceiling_posture = (\d+)", strength).group(1))
-        self.assertIn(f"its Connections grow {round((fast - 1) * 100)}% faster", favored)
+        self.assertIn(f"the firm's Connections grow {round((fast - 1) * 100)}% faster", favored)
         self.assertEqual(slow, 0.5)
-        self.assertIn("its Connections grow at half the pace", restrained)
-        self.assertIn(f"each of its holdings except its cartel is {ceiling} higher", favored)
-        self.assertIn(f"each of its holdings except its cartel is {ceiling} lower", restrained)
+        self.assertIn("the firm's Connections grow at half the pace", restrained)
+        self.assertIn(f"every holding except its cartel is {ceiling} higher", favored)
+        self.assertIn(f"every holding except its cartel is {ceiling} lower", restrained)
 
 
 class OrderByTest(unittest.TestCase):
