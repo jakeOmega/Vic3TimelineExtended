@@ -1667,7 +1667,7 @@ def rapid_leg_figures(a: str, b: str, departures: np.ndarray, hohmann_days: floa
     """drive -> (days, delta-v) per departure for a fleet of rapid response hulls
     alone (RAPID_DV_FACTOR): the fastest transfer that spends at most
     RAPID_DV_FACTOR times what an ordinary fleet of its drive spends on the leg.
-    Fusion: its budget's multiple (45 km/s for 30). The torch and antimatter: the
+    Fusion: its budget's multiple (60 km/s for 30). The torch and antimatter: the
     brachistochrone with its cap's multiple, which is faster only where the cap
     binds. Chemical, which has no budget (an ordinary chemical fleet takes the
     cheapest transfer): the multiple of the cheapest transfer leaving that day, so
@@ -1700,7 +1700,8 @@ def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray
     its budget takes the grid's cheapest, over the tank, and the offset's mean
     can carry that over (review of the rapid branch, 2026-12-05: the Kuiper Belt,
     now Pluto, to Mercury and Venus, now Venus, every month). Fusion likewise against its
-    budget's multiple, the tank of a rapid fusion fleet: out of Mercury's capture orbit,
+    budget's multiple, 60 km/s (a rapid fusion fleet's tank is 120, sr_fl_capacity_fusion 60
+    x sr_fl_rapid_dv_factor 2): out of Mercury's capture orbit,
     to Mars two months before the mean cycle's optimum and to Jupiter one month before,
     some departures have nothing within 60 km/s (2026-12-05, Mercury a location of its
     own). A better drive is never slower, as the ordinary tables' _never_slower holds."""

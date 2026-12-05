@@ -500,6 +500,13 @@ class GateScriptTest(unittest.TestCase):
         keys = [b.key for b in glw.BODIES]
         cache = _block(self.windows, "sr_launch_windows_refresh_cache")
         self.assertEqual(re.findall(r"sr_launch_window_cache_body = \{ BODY = (\w+) \}", cache), keys)
+        # A cache that lacks a body isn't current: its wait and premium would read 0.
+        triggers = _strip(_raw("common", "scripted_triggers", "sr_launch_window_triggers.txt"))
+        current = _block(triggers, "sr_launch_window_cache_current")
+        self.assertIn("global_var:sr_window_cache_month = te_history_month_index", current)
+        self.assertEqual(re.findall(r"has_global_variable = sr_window_wait_(\w+)", current), keys)
+        self.assertIn("NOT = { sr_launch_window_cache_current = yes }",
+                      _block(self.windows, "sr_launch_windows_ensure_cache"))
         lines = _block(self.windows, "sr_launch_window_lines")
         self.assertEqual(re.findall(r"sr_launch_window_line = \{ BODY = (\w+) \}", lines), keys)
 
