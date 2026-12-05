@@ -4614,12 +4614,13 @@ Here line under Ask a Firm, its kind-9 line, the Union page's Locals card and th
      (an AI government's Ban) within the month. Back to Moderate or unbanned, the Union starts again from no locals.
 740. **The rule off and back on.** Switch the Private Actors rule off: every local's modifier goes; on again, they come
      back within the month at the strength they had.
-741. **A lost state, an uprising.** A state ceded in a peace loses its local, with line 471, and the modifier at the
-     next month (this checks that a state keeps its variables across a change of owner: a local gone with no line
-     means the engine made the state anew, and the quarter's prune clears the index). A state the labor uprising
-     holds keeps its local while the Union stays open, its modifier off while held; if the Union goes Armed to join
-     the uprising, every local ends at once, those in held states too. A local in a held state that survives the war
-     comes back with its modifier at the first quarter after the state returns.
+741. **A lost state, an uprising.** A state ceded in a peace loses its local and the modifier at the next month (no
+     ledger line: no organization is in scope at the state pulse). The Union's page counts one fewer by our next
+     monthly pulse, which checks that a state keeps its variables across a change of owner: if N falls only at the
+     next quarter, the engine made the state anew, the local ended unseen, and the quarter's prune cleared the index.
+     A state the labor uprising holds keeps its local while the Union stays open, its modifier off while held; if the
+     Union goes Armed to join the uprising, every local ends at once, those in held states too. A local in a held
+     state that survives the war comes back with its modifier at the first quarter after the state returns.
 742. **The verbs at a local's seat.** A Strike or Boycott at a firm seated in a state with the Union's local is larger
      than one at a firm without (reach: the larger of the local's and the Union's, plus 0.25, up to 1.75; the ledger's
      size).
@@ -4658,7 +4659,7 @@ Here line under Ask a Firm, its kind-9 line, the Union page's Locals card and th
 752. **The Map Room.** On Concessions: a state with only our Union's local is marked at home, its hover "One of our
      organizations keeps a local here"; with a local and a firm's seat, the hover names both; with a foreign
      concession and our local, the concession's hover.
-753. **A conquest of a state holding our local.** The local ends at the state's next pulse with line 471, its
+753. **A conquest of a state holding our local.** The local ends at the state's next pulse (no ledger line), its
      modifier gone; its state card line, the page's row and N follow at our next monthly pulse, together.
 754. **Ban the Union.** Its locals' lines and rows go at the Ban's click; an AI government's Ban, within the month.
 755. **The rule off and back on, on the surfaces.** Rule off: the lines and rows go with the cards, the button with the
