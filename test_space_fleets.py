@@ -5035,6 +5035,47 @@ class RapidResponseDeltaVTest(unittest.TestCase):
                     self.assertEqual(fx.num("sr_fl_1_leg_quarters_jupiter"), _fxn(55))
                     self.assertEqual(fx.num("sr_fl_1_return_dv_jupiter"), _fxn("8.2"))
 
+    class _DockFx(SupplyInTransitTest._MonthFx):
+        """A month at Earth with Space Command running: the repair brings every role back to full
+        (the repair's own figures are DamageRepairTest's), and the marines' refill is recorded."""
+        STUBS = SupplyInTransitTest._MonthFx.STUBS + ("sr_fl_repair_roles_at", "sr_fl_marines_refill_at")
+
+        def cond(self, key, op, v):
+            return v == "yes" if key == "sr_sc_operational" else super().cond(key, op, v)
+
+        def num(self, v):
+            if v == "sr_drive_level":
+                return 0
+            if v == "te_history_month_index":
+                return _fxn(100)
+            return super().num(v)
+
+        def stub(self, key):
+            if key == "sr_fl_repair_roles_at":
+                for role in gsf.ROLES:
+                    if f"sr_fl_1_{role.key}_full" in self.vars:
+                        self.vars[f"sr_fl_1_{role.key}"] = self.vars[f"sr_fl_1_{role.key}_full"]
+
+    def test_a_dock_refills_propellant_after_the_repair(self):
+        """Review of the rapid branch (2026-12-05): a fleet of rapid response hulls whose warships are
+        shot to nothing counts as rapid response alone, so a dock that refilled its tanks before the
+        repair filled them to the rapid tank (twice its drive's: 26 km/s on chemical rockets), and the
+        repair, bringing the warships back, left it an ordinary fleet at 26 of 13. The refill now
+        follows the repair, as the supply's does."""
+        fx = self._DockFx(op=1)
+        fx.fleet(1, loc=1, dv=0, rapid=(10, 10), war=(0, 5))
+        self.assertTrue(fx.cond("sr_fl_1_all_rapid", "=", "yes"))
+        self.assertEqual(fx.num("sr_fl_1_dv_capacity"), _fxn(26))
+        fx.effect("sr_fl_month_at", N=1)
+        self.assertIn("sr_fl_repair_roles_at", fx.calls)
+        self.assertFalse(fx.cond("sr_fl_1_all_rapid", "=", "yes"))
+        self.assertEqual((fx.vars["sr_fl_1_dv"], fx.num("sr_fl_1_dv_capacity")), (_fxn(13), _fxn(13)))
+        # Rapid response alone, nothing to repair: it fills to its own tank.
+        fx = self._DockFx(op=1)
+        fx.fleet(1, loc=1, dv=0, rapid=(10, 10))
+        fx.effect("sr_fl_month_at", N=1)
+        self.assertEqual(fx.vars["sr_fl_1_dv"], _fxn(26))
+
     def test_a_stranded_rapid_fleet_reads_its_own_cheapest_leg(self):
         stranded = _block(_strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT)), "sr_fl_1_stranded")
         for name in gsf.DRIVES:
