@@ -58,6 +58,7 @@ te_pa_lc_quarter = {
 te_pa_lc_quarter_mv = {
 	scope:te_pa_home ?= { te_pa_lc_prune = yes }
 	te_pa_lc_count = { MV = $MV$ }
+	# the walk's sum, afresh: each local's upkeep this quarter (te_pa_lc_step_one)
 	set_variable = { name = te_pa_lc_upk_sum value = 0 }
 	if = {
 		limit = { te_pa_v_lc_n > 0 }
@@ -65,22 +66,36 @@ te_pa_lc_quarter_mv = {
 	}
 }
 
-# Its count of locals (te_pa_lc_n): the states of its country's index holding one of its locals there still; and of
-# those still building (te_pa_lc_open_n, its own verb's fill rule).
+# Its count of locals (te_pa_lc_n): the states of its country's index holding one of its locals there still; of those
+# still building (te_pa_lc_open_n, its own verb's fill rule); and their upkeep a quarter as their last quarter left it
+# (te_pa_lc_upk_sum, the reserve's: so a local that ends, or a fall, takes its upkeep out of the reserve at once; the
+# quarter writes the sum afresh after its step). te_pa_lc_count_of: the same with the country saved as scope:C, for a
+# local's end (te_pa_lc_end), where no scope:te_pa_home is saved.
 te_pa_lc_count = {
+	te_pa_lc_count_of = { MV = $MV$ C = te_pa_home }
+}
+te_pa_lc_count_of = {
 	save_scope_as = te_pa_lc_mv
 	set_variable = { name = te_pa_lc_n value = 0 }
 	set_variable = { name = te_pa_lc_open_n value = 0 }
-	scope:te_pa_home ?= {
+	set_variable = { name = te_pa_lc_upk_sum value = 0 }
+	scope:$C$ ?= {
 		if = {
 			limit = { has_variable_list = te_pa_lc_states }
 			every_in_list = {
 				variable = te_pa_lc_states
-				limit = { te_pa_lc_ours = { MV = $MV$ } }
+				limit = { te_pa_lc_ours_of = { MV = $MV$ C = $C$ } }
 				scope:te_pa_lc_mv = { change_variable = { name = te_pa_lc_n add = 1 } }
 				if = {
 					limit = { te_pa_lc_building = { MV = $MV$ } }
 					scope:te_pa_lc_mv = { change_variable = { name = te_pa_lc_open_n add = 1 } }
+				}
+				if = {
+					limit = { has_variable = te_pa_st_lc_$MV$_upk }
+					save_scope_as = te_pa_lc_cn_st
+					scope:te_pa_lc_mv = {
+						change_variable = { name = te_pa_lc_upk_sum add = scope:te_pa_lc_cn_st.var:te_pa_st_lc_$MV$_upk }
+					}
 				}
 			}
 		}
@@ -292,12 +307,77 @@ te_pa_lc_state_one = {
 			limit = { te_pa_lc_held_in_war = no }
 			te_pa_lc_end = { MV = $MV$ }
 		}
+		# Held by the uprising: it waits with its multiplier 0 (the review's L1). Its organization's walks (the quarter,
+		# the suspend, the restage) skip a state its country does not hold, so a multiplier kept here would put its
+		# modifier back, at a stale size, the month the government retakes the state; the first quarter after writes it.
+		else = {
+			set_variable = { name = te_pa_st_lc_$MV$_mult value = 0 }
+		}
+	}
+}
+
+# Political movement scope, scope:te_pa_home its country: the fall (the review's F1, the coordinator's decision of
+# 2026-12-04). Its open body zeroed as it falls from the open stages to Underground or Armed (te_pa_org_holdings_move,
+# the same moment and place), or banned (te_pa_osa_ban: a ban its movement's uprising keeps from moving its stage closes
+# its open body too), every local it holds ends at once, each with its line (471), wherever it stands: in its country's
+# state, in a state the uprising against its country holds (no local of a fallen organization outlives a civil war), or
+# in a state another country took before the state pulse ended it. The § 4.6 locals "close as the organization is".
+# Its count, its open count and its upkeep's sum are 0 at once (te_pa_lc_count). The Map Room reads the state's own
+# record, so its mark goes at once; the organization's row (its Locals card's head) at the sync its caller makes (the
+# quarter's, the Ban's, the uprising's end); the state cards' kind-9 lines and the page's rows at the cards' next
+# refresh: the same quarter's for a fall by its readings (te_pa_quarter refreshes after te_pa_ma_quarter_one), the
+# click's for a player's Ban (te_pa_osa_ban_sgui), the next quarter's otherwise (an AI's Ban, a defeated uprising). The
+# refresh is not called from here: it is country work that walks firms, and a movement's path must not reach it
+# (test_pa_actor_reach). A movement merely gone (te_pa_lc_suspend) is no fall: its locals wait.
+te_pa_lc_fall = {
+	if = {
+		limit = { te_pa_gen_lc_keyed = yes }
+		te_pa_gen_lc_do = { DO = te_pa_lc_fall_mv }
+	}
+}
+te_pa_lc_fall_mv = {
+	save_scope_as = te_pa_lc_mv
+	scope:te_pa_home ?= {
+		if = {
+			limit = { has_variable_list = te_pa_lc_states }
+			save_scope_as = te_pa_lc_home
+			every_in_list = {
+				variable = te_pa_lc_states
+				save_scope_as = te_pa_lc_one
+				scope:te_pa_lc_home = { add_to_variable_list = { name = te_pa_lc_wk target = scope:te_pa_lc_one } }
+			}
+			every_in_list = {
+				variable = te_pa_lc_wk
+				limit = {
+					exists = this
+					has_variable = te_pa_st_lc_$MV$_str
+					var:te_pa_st_lc_$MV$_by ?= scope:te_pa_lc_home
+				}
+				save_scope_as = te_pa_lc_st
+				scope:te_pa_lc_mv = { te_pa_lc_line = { VERB = 471 } }
+				te_pa_lc_end = { MV = $MV$ }
+			}
+			clear_variable_list = te_pa_lc_wk
+		}
+	}
+	te_pa_lc_count = { MV = $MV$ }
+}
+# Political movement scope, A1b's Ban (te_pa_osa_ban): the fall behind a click-only marker, as te_pa_osa_stage_click is
+# (a button's hover walks its effect writing nothing, so the walk would read the index unset every frame). Where the
+# ban's stage change has already ended them, it finds none and does nothing.
+te_pa_lc_fall_click = {
+	set_variable = te_pa_lc_click
+	if = {
+		limit = { has_variable = te_pa_lc_click }
+		remove_variable = te_pa_lc_click
+		te_pa_lc_fall = yes
 	}
 }
 
 # Political movement scope, its stage set (te_pa_org_stage_set, after its holdings move): each local's multiplier
-# re-saved for the new stage, so the state pulse takes a local's modifier off within the month its organization goes
-# Underground or Armed, and puts it back when it is open again (the quarter would, up to three months later).
+# re-saved for the new stage. Since the fall ends every local (te_pa_lc_fall), a stage change finds locals only
+# between the open stages, where the multiplier stays as it was; the re-save is the guard that a local found at a
+# closed stage takes no modifier past the state's next pulse.
 te_pa_lc_restage = {
 	if = {
 		limit = {

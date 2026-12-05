@@ -263,6 +263,9 @@ te_pa_osa_ban = {
 	}
 	hidden_effect = {
 		scope:te_pa_home = { te_pa_osa_refresh = yes }
+		# Holding requests step 4 (the review's F1): its locals end at the ban, its open body closed, also where its
+		# movement's uprising keeps the stage from moving (te_pa_lc_effects.txt); before the row's sync, so its count is 0.
+		te_pa_lc_fall_click = yes
 		te_pa_row_sync = yes
 	}
 }

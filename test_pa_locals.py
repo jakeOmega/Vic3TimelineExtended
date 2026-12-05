@@ -421,6 +421,27 @@ class ModifierTest(unittest.TestCase):
         self.assertEqual(b.vars[st("str")], 30.0)
         self.assertEqual(w.home.lists["te_pa_lc_states"], [b])
 
+    def test_held_by_the_uprising_it_waits_with_no_multiplier(self):
+        # the review's L1: the organization's walks skip a state its country does not hold, so the local's multiplier
+        # goes to 0 at the state's pulse, and a state retaken takes no modifier until the local's next quarter
+        w = World()
+        b = w.local("B", 30)
+        run = runner(w)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.pulse(run, b)
+        self.assertEqual(mods(b), [(MOD, 0.3)])
+        rebels = Obj("country", "REB")
+        rebels.vars["te_cw_origin"] = w.home
+        b.owner = rebels
+        self.pulse(run, b)
+        self.assertEqual((mods(b), b.vars[st("mult")], b.vars[st("str")]), ([], 0.0, 30.0))
+        b.owner = w.home                                     # retaken
+        self.pulse(run, b)
+        self.assertEqual(mods(b), [])
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.pulse(run, b)
+        self.assertEqual(len(mods(b)), 1)
+
     def test_the_rule_off_takes_the_modifiers_and_keeps_the_locals(self):
         w = World()
         a = w.local("A", 40)
@@ -475,6 +496,119 @@ class ModifierTest(unittest.TestCase):
         run.run("te_pa_lc_quarter = yes", w.mv)
         self.assertEqual(mods(a), [])
         self.assertEqual(w.home.lists["te_pa_lc_states"], [])
+
+
+def ledger(run):
+    """The ledger codes the run writes, in order (te_pa_ledger_add and te_pa_ledger_firm are logged, not run)."""
+    lines = []
+    run.on_opaque = lambda key, val, scope: lines.append(dict(run.fields(val)).get("VERB")) \
+        if key in ("te_pa_ledger_add", "te_pa_ledger_firm") else None
+    return lines
+
+
+class FallTest(unittest.TestCase):
+    """The review's F1 (decision: the locals end at the fall, as the open body is zeroed): when its organization falls
+    from the open stages to Underground or Armed, or is banned, every local it holds ends at once, each with its line
+    (471), wherever it stands (a state the uprising against its country holds too); the count, the open count and the
+    upkeep's sum are 0 at once and nothing is paid after. A movement merely gone (the suspend) is no fall. A ceiling that
+    drops but stays above 0 wears a local down in the ordinary way."""
+
+    def world(self):
+        w = World()
+        a = w.local("A", 40, mult=0.4, upk=15)
+        b = w.local("B", 30, mult=0.3, upk=15)
+        rebels = Obj("country", "REB")
+        rebels.vars["te_cw_origin"] = w.home
+        c = w.local("C", 20, mult=0.2, upk=15)
+        c.owner = rebels                                     # held by the uprising against HOM: it waits, and falls too
+        w.mv.vars.update({"te_pa_lc_n": 2.0, "te_pa_lc_open_n": 2.0, "te_pa_lc_upk_sum": 30.0})
+        run = runner(w)
+        for s in (a, b, c):
+            run.run("te_pa_lc_state_monthly = yes", s)
+        self.assertEqual((mods(a), mods(b), mods(c)), ([(MOD, 0.4)], [(MOD, 0.3)], []))
+        return w, (a, b, c), run
+
+    def assert_none_left(self, w, locs, lines):
+        for s in locs:
+            self.assertEqual(([k for k in s.vars if k.startswith("te_pa_st_lc_")], mods(s)), ([], []), s.name)
+        self.assertEqual(lines.count("471"), 3)
+        self.assertFalse(w.home.lists.get("te_pa_lc_states"))
+        self.assertEqual(org_vars(w), {"te_pa_lc_n": 0.0, "te_pa_lc_open_n": 0.0, "te_pa_lc_upk_sum": 0.0})
+
+    def test_the_fall_ends_every_local_at_once(self):
+        for to in (3, 4):
+            with self.subTest(to=to):
+                w, locs, run = self.world()
+                lines = ledger(run)
+                run.run(f"te_pa_org_stage_set = {{ TO = {to} WHY = 1 }}", w.mv)
+                self.assertEqual(w.mv.vars["te_pa_stage"], float(to))
+                self.assert_none_left(w, locs, lines)
+                # the state cards' lines at the cards' next refresh, which a fall by its readings meets in the same
+                # quarter (te_pa_quarter refreshes after the movements' quarters), not from the movement's path
+                self.assertEqual(run.calls["te_pa_cards_refresh"], 0)
+                # nothing paid after: the quarter steps no local and spends nothing on locals
+                funds, steps = w.mv.vars["te_pa_funds"], run.calls["te_pa_strength_step"]
+                run.run("te_pa_lc_quarter = yes", w.mv)
+                self.assertEqual((w.mv.vars["te_pa_funds"], run.calls["te_pa_strength_step"]), (funds, steps))
+                self.assertEqual(w.mv.vars["te_pa_lc_upk_sum"], 0.0)
+
+    def test_a_ban_and_its_lift_leave_none(self):
+        w, locs, run = self.world()
+        lines = ledger(run)
+        run.run("te_pa_osa_ban = yes", w.mv)                 # Moderate: Underground at once (WHY 2)
+        self.assertEqual(w.mv.vars["te_pa_stage"], 3.0)
+        self.assert_none_left(w, locs, lines)
+        run.run("te_pa_osa_lift = yes", w.mv)
+        run.run("te_pa_org_stage_set = { TO = 2 WHY = 1 }", w.mv)
+        self.assert_none_left(w, locs, lines)
+
+    def test_a_fall_with_no_local_writes_nothing(self):
+        w = World()
+        run = runner(w)
+        lines = ledger(run)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        self.assertNotIn("471", lines)
+        self.assertEqual(org_vars(w), {"te_pa_lc_n": 0.0, "te_pa_lc_open_n": 0.0, "te_pa_lc_upk_sum": 0.0})
+
+    def test_the_cards_follow_at_the_refresh_the_card_system_makes(self):
+        # a fall by its readings comes in the movements' quarters, which te_pa_quarter runs before its card refresh;
+        # a player's Ban refreshes them at its click (te_pa_osa_ban_sgui); the Map Room reads the state's own record
+        core = (ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig")
+        quarter = core[core.index("\nte_pa_quarter = {"):]
+        quarter = quarter[:quarter.index("\n}\n")]
+        self.assertLess(quarter.index("te_pa_ma_quarter_one = yes"), quarter.index("te_pa_cards_refresh = yes"))
+        sgui = (ROOT / "common/scripted_guis/te_pa_osa_sguis.txt").read_text(encoding="utf-8-sig")
+        ban = sgui[sgui.index("\nte_pa_osa_ban_sgui = {"):]
+        ban = ban[:ban.index("\n}\n")]
+        self.assertLess(ban.index("te_pa_osa_ban = yes"), ban.index("te_pa_cards_refresh_click = yes"))
+
+    def test_a_ban_that_moves_no_stage_ends_them_too(self):
+        w, locs, run = self.world()
+        w.mv.vars["te_pa_org_cw"] = 1.0                      # its movement's uprising holds its stage (te_pa_org_frozen)
+        lines = ledger(run)
+        run.run("te_pa_osa_ban = yes", w.mv)
+        self.assertEqual(w.mv.vars["te_pa_stage"], 1.0)
+        self.assert_none_left(w, locs, lines)
+
+    def test_a_movement_gone_is_no_fall(self):
+        w, locs, run = self.world()
+        lines = ledger(run)
+        run.run("te_pa_org_suspend = yes", w.mv)
+        self.assertNotIn("471", lines)
+        for s in locs:
+            self.assertEqual(s.vars[st("mult")], 0.0)
+        self.assertEqual(w.home.lists["te_pa_lc_states"], list(locs))
+
+    def test_a_lower_ceiling_above_zero_wears_it_in_the_ordinary_way(self):
+        w = World()
+        s = w.local("A", 40)
+        run = runner(w, {"te_pa_ct_org_raw": 30.0})
+        lines = ledger(run)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.assertEqual(s.vars[st("ceil")], 30.0)
+        self.assertLess(s.vars[st("str")], 40.0)
+        self.assertGreater(s.vars[st("str")], 30.0)
+        self.assertEqual(lines, [])
 
 
 class VerbTest(unittest.TestCase):

@@ -55,6 +55,8 @@ te_pa_osa_ban_sgui = {
 	effect = {
 		save_scope_as = te_pa_home
 		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_ban = yes } }
+		# Holding requests step 4: the ban ended its locals (te_pa_lc_fall), so the state cards' lines of them go now.
+		te_pa_cards_refresh_click = yes
 	}
 }
 

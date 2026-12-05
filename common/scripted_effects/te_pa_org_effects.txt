@@ -344,7 +344,8 @@ te_pa_org_stage_set = {
 # Political movement scope, inside te_pa_org_stage_set (te_pa_org_from and te_pa_org_to staged, the stage already
 # moved). The holdings' moves (§ 8.5, § 21.1), each a strength set at once (a seed or a share costs nothing):
 #   - a fall from the open stages to Underground or below: half the open body passes to the secret network where that
-#     is more (cell at least 5, a first opening's seed), and the open body ends (its ceiling is 0 there);
+#     is more (cell at least 5, a first opening's seed), and the open body ends (its ceiling is 0 there), its locals
+#     with it (te_pa_lc_fall);
 #   - a cell opening otherwise (the Vanguard flavor's at Militant): seeded at 5;
 #   - a return from hiding to the open stages: the open body reopens at the larger of half the network's strength and
 #     its seed (10), and the network halves;
@@ -362,6 +363,8 @@ te_pa_org_holdings_move = {
 		}
 		set_variable = { name = te_pa_cell value = te_pa_org_cell_at_fall }
 		te_pa_org_h_zero = { H = org }
+		# Holding requests step 4 (the review's F1): its locals end with its open body (te_pa_lc_effects.txt).
+		te_pa_lc_fall = yes
 	}
 	else_if = {
 		limit = {
