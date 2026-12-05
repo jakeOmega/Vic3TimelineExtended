@@ -51,7 +51,10 @@
 #        te_pa_org_slot_effects.txt)
 #   470  opens a local in <state> (holding requests step 4, te_pa_lc_effects.txt; size: the Funds it paid)
 #   471  closes its local in <state>, worn down to nothing        472  opens a local at its government's request (step 5;
-#        size: the Favor paid); 473 to 499 free
+#        size: the Favor paid)
+#   473  closes its local in <state> as it goes underground (its fall, te_pa_lc_fall_one)
+#   474  folds its local in <state> into its secret cells as it goes underground (its fall, the local gone over to the
+#        cells: the owner's note of 2026-12-05); 475 to 499 free
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),

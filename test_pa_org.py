@@ -239,6 +239,8 @@ SELF_GUARDED = {
                             "te_pa_gen_ma_slot_type branch)",
     "te_pa_org_slots_resume": "moves only a taken slot's month (te_pa_mai<n>_since, te_pa_month_shift's has_variable); "
                               "nothing where no slot is held",
+    # the owner's answer of 2026-12-05: a local gone over to the cells at the fall (te_pa_lc_fall_one)
+    "te_pa_org_cell_take_local": "its body is behind te_pa_gen_org_built",
 }
 # The files that define the organizations' te_pa_org_ names: A1a's, and A1b's state actions (te_pa_osa_*), which define
 # a few under the te_pa_org_ prefix (the review of #2255: they were outside the gate's reach).
@@ -324,6 +326,8 @@ class GateTest(unittest.TestCase):
 
     def test_the_self_guarded_guard_inside(self):
         self.assertIn("te_pa_gen_org_built = yes", block(ORG_EFFECTS, "te_pa_org_buy"))
+        self.assertRegex(block(ORG_EFFECTS, "te_pa_org_cell_take_local"),
+                         r"^\s*if = \{\s*limit = \{ te_pa_gen_org_built = yes \}")
         monthly = block(ORG_EFFECTS, "te_pa_org_monthly")
         self.assertRegex(monthly, r"every_political_movement = \{\s*limit = \{[^}]*te_pa_gen_org_built = yes")
         self.assertIn("has_variable = te_pa_mam_stage_$MV$", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))

@@ -1174,6 +1174,16 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 472 }
 		localization_key = te_pa_ledger_verb_472
 	}
+	# The owner's note of 2026-12-05 (te_pa_lc_fall_one): a local closed at its organization's fall, 473, or gone over
+	# to its secret cells, 474.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 473 }
+		localization_key = te_pa_ledger_verb_473
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 474 }
+		localization_key = te_pa_ledger_verb_474
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
