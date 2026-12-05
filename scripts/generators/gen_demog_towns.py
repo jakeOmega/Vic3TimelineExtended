@@ -17,11 +17,12 @@ orders a state's towns by the people at work in each kind of building and splits
   - state scope, `te_demog_town_named_<kind>` for all five: the state's hub of that kind exists in
     `map_data/state_regions/` and its loc key does (15 mining and 8 logging towns have none, and the accessor would
     print the raw key). Written as the shorter of the list and its complement.
-- `gui/te_demographics_towns_generated.gui`: `te_demog_town_rows`, the ten slots the country census fills
-  (`te_dg_tw_l<i>`, one state each, with `te_dg_tw<i>_c`, its town's kind, and `te_dg_tw<i>_p`, its people), three
-  shown and the rest under Show All. A town isn't a scope, so a list of states can't say which of a state's towns a row
-  is: each slot is its own list, and its row reads its own variables on the country shown (`Country`), not through
-  the state's owner, which differs once the state changes hands before the next census.
+- `gui/te_demographics_towns_generated.gui`: `te_demog_town_rows`, the ten slots the country census fills, and each
+  month's draw of the lists since #2392 (`te_dg_tw_l<i>`, one state each, with `te_dg_tw<i>_c`, its town's kind, and
+  `te_dg_tw<i>_p`, its people), three shown and the rest under Show All. A town isn't a scope, so a list of states
+  can't say which of a state's towns a row is: each slot is its own list, and its row reads its own variables on the
+  country shown (`Country`), not through the state's owner, which differs once the state changes hands before the
+  next draw. A slot whose state the engine has destroyed since hides (`State.IsValid`).
 
 Reads `vanilla_parsed/` (buildings, building groups, localization) and the mod's `common/buildings/`,
 `common/building_groups/`, `map_data/state_regions/` and `localization/english/`, so it needs no game install. Not a
@@ -236,6 +237,8 @@ def _slot(slot):
         "\titem = {",
         "\t\tflowcontainer = {",
         "\t\t\tdatacontext = \"[Scope.GetState]\"",
+        # #2392: a slot can still name a state the engine has destroyed until the lists' next draw, each month
+        "\t\t\tvisible = \"[State.IsValid]\"",
         "\t\t\tdirection = vertical",
         "\t\t\tignoreinvisible = yes",
         "",
@@ -272,8 +275,9 @@ def render_gui() -> str:
         "# the country census fills (te_demog_town_country, te_demog_place_effects.txt), largest first. Each slot is a\n"
         "# one-state list, so an empty slot draws nothing; its row is one of six, by the town's kind (te_dg_tw<i>_c: 1\n"
         "# the capital, 2 the port, 3 the mining, 4 the farming, 5 the logging town, 0 the state's own name), read\n"
-        "# on the country shown, which wrote the slot (a state that changed hands since has another owner). The first\n"
-        "# three always; the rest under Show All (te_demog_towns_all_open).\n"
+        "# on the country shown, which wrote the slot (a state that changed hands since has another owner). A slot whose\n"
+        "# state the engine has destroyed since (merged or split) hides; the lists' next draw, each month, drops it (#2392).\n"
+        "# The first three always; the rest under Show All (te_demog_towns_all_open).\n"
         "types te_demog_towns_generated\n"
         "{\n"
         + _lines(body, 1)

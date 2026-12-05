@@ -1015,10 +1015,92 @@ class StatesTest(unittest.TestCase):
                 self.assertIn(test, block)
                 self.assertRegex(block, rf"order_by = {order}\s*max = 10\b")
                 self.assertIn(f"add_to_variable_list = {{ name = {name} target = scope:te_dg_it }}", block)
-        # the Youth row's count and its list read the same test
+        # the Youth row's count and its list read the same test, and are drawn together: the count moved from the
+        # census's te_demog_consequences_country into the list's effect when the lists began to be drawn each month
+        # (#2392), so the hover's number and the rows under it agree
+        at = lists.index("set_variable = { name = te_dg_yb_n value = 0 }")
+        count = _block_from(lists, lists.index("every_scope_state = {", at))
+        self.assertIn("te_demog_has_census = yes", count)
+        self.assertIn("te_demog_youth_bulge_shown > 0", count)
+        self.assertIn("change_variable = { name = te_dg_yb_n add = 1 }", count)
         conseq = _read(os.path.join(REPO, "common", "scripted_effects", "te_demog_consequence_effects.txt"))
         country = _block_from(conseq, conseq.index("te_demog_consequences_country = {"))
-        self.assertIn("te_demog_youth_bulge_shown > 0", country)
+        self.assertNotIn("te_dg_yb_n", country, "one writer: the list's effect")
+
+
+class ListedStatesTest(unittest.TestCase):
+    """Issue #2392: the country census drew the panel's lists of states once a year, so a state lost, merged or split
+    since stayed listed, and one the engine had destroyed (Byzantium's part of Yemen, merged into Arabia's in 2029) read
+    as NULL_STATE in its row: hundreds of has_variable errors a second while the panel was open. The lists are now drawn
+    again each month from the states the country holds, and a row whose state is gone hides until then."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = _read(EFFECTS)
+        cls.lists = _block_from(cls.effects, cls.effects.index("te_demog_country_lists = {"))
+        cls.gui = _read(WIDGETS) + "\n" + _read(TOWNS)
+
+    def test_the_lists_are_drawn_each_month(self):
+        on_actions = _read(os.path.join(REPO, "common", "on_actions", "te_demog_on_actions.txt"))
+        monthly = _block_from(on_actions, on_actions.index("te_demog_country_monthly_on_action = {"))
+        self.assertIn("te_demog_country_lists_monthly = yes", monthly)
+        body = _block_from(self.effects, self.effects.index("te_demog_country_lists_monthly = {"))
+        call = body.index("te_demog_country_lists = yes")
+        # the civil-war repair's gates: the cohorts run, and the country has had a census to draw from
+        self.assertLess(body.index("te_demog_cohorts_run = yes"), call)
+        self.assertLess(body.index("has_variable = te_dg_census_year"), call)
+
+    def test_each_list_is_cleared_and_drawn_from_the_states_held(self):
+        """A list is never filtered from its old entries: whether a walk of a list visits a destroyed state's entry is
+        unread (scripting_best_practices.md, the containers' rule 16), while a clear and a fresh draw from the country's
+        own states dropped this one in the owner's game."""
+        place = _read(os.path.join(REPO, "common", "scripted_effects", "te_demog_place_effects.txt"))
+        slot = _block_from(place, re.search(r"(?m)^te_demog_town_slot = \{", place).start())
+        names = re.findall(r"add_to_variable_list = \{ name = (te_dg_\w+) target = scope:te_dg_it \}", self.lists)
+        self.assertEqual(names, ["te_dg_states", "te_dg_states_top", "te_dg_cities", "te_dg_yb_states",
+                                 "te_dg_mt_states"])
+        for name, body in [(n, self.lists) for n in names] + [("te_dg_tw_l$I$", slot)]:
+            with self.subTest(list=name):
+                clear = body.index(f"clear_variable_list = {name}\n")
+                add = body.index(f"add_to_variable_list = {{ name = {name} target = scope:te_dg_it }}")
+                self.assertLess(clear, add)
+                self.assertIn("ordered_scope_state = {", body[clear:add])
+        self.assertIn("te_demog_town_country = yes", self.lists)
+        for walk in ("every_in_list", "any_in_list", "random_in_list", "ordered_in_list"):
+            self.assertNotIn(walk, self.lists + slot)
+
+    def test_a_row_hides_a_state_that_is_gone(self):
+        """Every datamodel over a country list of states (its item's context the state) hides an item whose state is
+        not valid: the row's type carries the guard (te_demog_city_row through the type it extends), or the item's
+        container does. Vanilla's form: battle.gui's go-to button, the state its datacontext and State.IsValid its
+        visible."""
+        guard = 'visible = "[State.IsValid]"'
+        bases = dict(re.findall(r"(?m)^\s*type (\w+) = (\w+) \{", self.gui))
+        guarded = {name for name in bases if re.search(r"(?m)^\t\t" + re.escape(guard) + "$",
+                                                       _type_body(self.gui, name))}
+        self.assertTrue({"te_demog_state_row", "te_demog_state_link_row"} <= guarded)
+
+        def is_guarded(name):
+            while name in bases:
+                if name in guarded:
+                    return True
+                name = bases[name]
+            return False
+
+        seen = []
+        for m in re.finditer(r"datamodel = \"\[Country\.MakeScope\.GetList\('(te_dg_\w+)'\)\]\"", self.gui):
+            item = _block_from(self.gui, self.gui.index("item = {", m.end()))
+            if 'datacontext = "[Scope.GetState]"' not in item:
+                continue
+            seen.append(m.group(1))
+            with self.subTest(list=m.group(1)):
+                # the item's container beside its datacontext (the towns' slots), or the row's type
+                if re.search(r'datacontext = "\[Scope\.GetState\]"\s*' + re.escape(guard), item):
+                    continue
+                self.assertTrue(any(is_guarded(k) for k in _children(item[1:-1])), item[:200])
+        self.assertEqual(sorted(set(seen)), sorted(["te_dg_states", "te_dg_states_top", "te_dg_cities",
+                                                    "te_dg_yb_states", "te_dg_mt_states"]
+                                                   + [f"te_dg_tw_l{i}" for i in range(1, 11)]))
 
 
 class StateWealthTermsTest(unittest.TestCase):

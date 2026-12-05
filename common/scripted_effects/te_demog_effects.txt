@@ -1747,8 +1747,12 @@ te_demog_share_war_dead = {
 # by the people their last census counted (the figure each row shows), at most 40, and
 # the three biggest cities by the global rank (negated: ordered_scope_state takes the
 # highest first). A city needs a census too: a state split off this year has a rank before
-# its first walk, and the panel's row reads its te_dg_urban. From the country census, and
-# from the civil-war repair: a revolution's winner inherits te_dg_census_year but no list.
+# its first walk, and the panel's row reads its te_dg_urban. From the country census, from
+# the civil-war repair (a revolution's winner inherits te_dg_census_year but no list), and
+# each month (te_demog_country_lists_monthly). Every list is cleared and drawn again from the
+# states the country holds now, never filtered from its old entries: a state lost, merged or
+# split keeps its place on a list until the list is drawn again, and a destroyed one reads
+# as NULL_STATE in every row that draws it (#2392).
 te_demog_country_lists = {
 	if = {
 		limit = { has_variable_list = te_dg_states }
@@ -1795,9 +1799,9 @@ te_demog_country_lists = {
 		save_temporary_scope_as = te_dg_it
 		root = { add_to_variable_list = { name = te_dg_cities target = scope:te_dg_it } }
 	}
-	# 2026-10-27 audit, DEM-6: the Youth row's states (te_demog_youth_bulge_shown, the test te_dg_yb_n counts in
-	# te_demog_consequences_country), strongest first, and Where People Live's Metropolises (the test
-	# te_demog_mt_count_metropolis counts), largest share first; up to ten each, a row each that opens the state.
+	# 2026-10-27 audit, DEM-6: the Youth row's states (te_demog_youth_bulge_shown, the test te_dg_yb_n counts below),
+	# strongest first, and Where People Live's Metropolises (the test te_demog_mt_count_metropolis counts), largest
+	# share first; up to ten each, a row each that opens the state.
 	if = {
 		limit = { has_variable_list = te_dg_yb_states }
 		clear_variable_list = te_dg_yb_states
@@ -1812,6 +1816,17 @@ te_demog_country_lists = {
 		check_range_bounds = no
 		save_temporary_scope_as = te_dg_it
 		root = { add_to_variable_list = { name = te_dg_yb_states target = scope:te_dg_it } }
+	}
+	# the Youth row's count (its gate, te_demog_youth_ready_sgui, and its hover): every state the list's test passes, so
+	# the count and the list are drawn together. It moved here from the census's te_demog_consequences_country when the
+	# lists began to be drawn each month (#2392).
+	set_variable = { name = te_dg_yb_n value = 0 }
+	every_scope_state = {
+		limit = {
+			te_demog_has_census = yes
+			te_demog_youth_bulge_shown > 0
+		}
+		root = { change_variable = { name = te_dg_yb_n add = 1 } }
 	}
 	if = {
 		limit = { has_variable_list = te_dg_mt_states }
@@ -1831,6 +1846,24 @@ te_demog_country_lists = {
 	}
 	# Largest Cities: its ten largest towns, a slot each (te_demog_place_effects.txt)
 	te_demog_town_country = yes
+}
+
+# THIS = ROOT = a country at its monthly pulse (te_demog_country_monthly_on_action): the panel's lists drawn again from
+# the states it holds now, behind the gates the civil-war repair uses (the cohorts run, and the country has had a
+# census). Issue #2392: the census draws them once a year, so a state lost, merged or split since stayed listed for
+# up to a year. Byzantium's part of Yemen (state 33554462) went to Arabia between January and April 2029 and merged
+# into Arabia's part; the Youth and Metropolis lists kept naming it until the country census of autumn 2029, and each
+# frame the panel was open, its two rows logged has_variable errors on NULL_STATE. A clear and a fresh draw drop such
+# an entry: that census's own draw dropped this one. Each state's figures change only at its own census, so a
+# month's draw differs from the census's only where a state changed hands or a state's census has run since.
+te_demog_country_lists_monthly = {
+	if = {
+		limit = {
+			te_demog_cohorts_run = yes
+			has_variable = te_dg_census_year
+		}
+		te_demog_country_lists = yes
+	}
 }
 
 # THIS = a country at the yearly country pulse, on its own day (ROOT = the country). Task 12 adds to it.
