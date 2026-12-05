@@ -1631,7 +1631,7 @@
  je_space_race_widget_dp_col_battle:0 "Battle"
  je_space_race_widget_dp_col_battle_tt:0 "#header Battle#!\nSpace Command's forecast if this fleet goes there and both sides engage, by the square law of strength and fire. It sets our fleets there and on the way against the enemy's there and on the way. Ours include this fleet and the fleets of powers at war with the same enemy. At Earth, the $building_orbital_battlestation$s count too. The forecast is kept from when this list opened. The column is blank where nothing of the enemy's is there or on its way."
  je_space_race_widget_dp_col_dv:0 "km/s"
- je_space_race_widget_dp_col_dv_tt:0 "#header Propellant#!\nThe delta-v the leg needs this month, in km/s, in red when the fleet carries less. Leaving Earth outside a body's [concept_sr_launch_window] needs more."
+ je_space_race_widget_dp_col_dv_tt:0 "#header Propellant#!\nThe delta-v the leg needs this month, in km/s, in red when the fleet carries less. Leaving Earth outside a body's [concept_sr_launch_window] needs more. A fleet of [concept_sr_role_rapid]s alone takes its faster leg when it carries enough for it. Otherwise it takes the slower leg of other fleets on its drive."
  je_space_race_widget_dp_col_enemy:0 "Enemy"
  je_space_race_widget_dp_col_enemy_tt:0 "#header Enemy#!\nThe strength of the fleets there of countries at war with us."
  je_space_race_widget_dp_col_inbound:0 "Inbound"

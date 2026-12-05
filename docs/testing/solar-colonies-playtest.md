@@ -1934,9 +1934,11 @@ values (`floor = yes` inside an `add = { }` block) is already used in `extra_scr
    months at the window's optimum, against 33 for any defender on chemical rockets, and AI colonies are rarely
    garrisoned. Wear its integrity to 0 and Close In: the 4 battalions aboard seize it. Note whether the AI
    ever answers in time, and how the raiders fare on 12 months of supply (they land with under a month left,
-   and lose 5% for each month they stay past it; the leg home takes 13.5 months at best and, with 16.6 of its
-   26 km/s spent on the way out, needs at least 11.0, more than is left, unless the colony seized has a
-   Spaceport; the owner: "I am fine with no way home and with running out of supply"). If the raid is too strong, see the PR's "Decisions the owner may want to revisit".
+   and lose 5% for each month they stay past it). With 16.6 of its 26 km/s spent on the way out, the 9.4 left
+   don't cover its own leg home (at least 11.0, 13.5 months), so since the follow-up of 2026-12-05 it comes home
+   on the ordinary chemical transfer, 32.75 months at 5.5 to 5.7 km/s, in any month, unless the colony seized
+   has a Spaceport to refill it (the owner: "I am fine with no way home and with running out of supply"; then,
+   on falling back to the slower trip: "sure, let's add it"). If the raid is too strong, see the PR's "Decisions the owner may want to revisit".
 8. **The lumpy marine loss.** A fleet of 30 rapid response alone with 3 battalions aboard takes a little
    damage in a battle (29.4): its room reads 2, and one battalion leaves the fleet at the month's trim (it
    leaves service; damage kills no one). Repair at Earth gives the room back in a month or two, and the
@@ -2253,4 +2255,13 @@ Fleet Destination's weeks (quarter-months). Full Colonies, a console fleet of ra
    Pursue button's hover says a better drive is faster and, on the same drive, rapid response alone. Neither
    says "one drive faster"; both fit their boxes.
 7. **The raid on Jupiter.** Item 7 of "The owner's rules notes" above, with the new figures: note whether 11
-   months against 33 reads right, and how a raid with no way home without a Spaceport plays.
+   months against 33 reads right, and how the slow way home plays.
+8. **Short of its own leg, its drive's (follow-up, 2026-12-05).** The owner, on the review's finding that a
+   fleet of rapid response alone was worse off than an ordinary fleet with the same propellant: "sure, let's
+   add it". After the raid in item 7, at Jupiter with 9.4 km/s: Fleet Destination's Earth row reads 131 weeks
+   and 5.5 to 5.7 km/s in white (the ordinary leg), not 54 and 11.0 in red. Go: the card's landing and the
+   track show 131 weeks, and the tanks drop by the figure the row showed. Refill it past 11.0 at a Spaceport
+   (or give it propellant from the console): the row turns to the fast leg's figures, and Go flies that. A
+   fleet of rapid response alone at Earth with 13 km/s on chemical rockets: Jupiter's row reads 132 weeks and
+   8.2 (the ordinary leg) where with 26 it reads 45 and 16.6. Its km/s column's hover says it takes the
+   faster leg when it carries enough. An ordinary fleet's rows don't change.
