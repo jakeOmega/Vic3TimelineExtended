@@ -1163,7 +1163,8 @@ class RapidResponseLegsTest(unittest.TestCase):
 
     def test_a_torch_gains_only_where_its_cap_binds(self):
         """The torch's and antimatter's brachistochrones are faster with the larger cap only where the
-        cap binds: never to Mars, so its readers there are its drive's; by torch, beyond Jupiter."""
+        cap binds: never to Mars, so its readers there are its drive's; by torch from Jupiter out (a
+        quarter-month there in about half the months), by antimatter on the Kuiper Belt's legs."""
         for drive in ("torch", "antimatter"):
             for name in ("quarters", "dv"):
                 for a, b in (("earth", "mars"), ("mars", "earth")):

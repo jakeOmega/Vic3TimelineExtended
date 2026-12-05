@@ -2232,8 +2232,9 @@ the tests evaluate. Figures are from Earth at the window's optimum, in Fleet Des
    months read white: the Asteroid Belt in 8 of its 19 months (an ordinary fleet 2), the Kuiper Belt in a few
    (19.4 at the optimum; never for an ordinary fleet).
 3. **Fleet Destination, fusion and the torch.** On fusion: Mars 9 weeks (12), the Belt 19 (25), Jupiter 25
-   (31), Saturn 50 (65), each at 45 km/s against 30. On the torch Mars and Jupiter read as for an ordinary
-   torch fleet (5 and 9 weeks); Saturn reads 12 (14) and 600 km/s. From Earth, antimatter reads as an ordinary
+   (31), Saturn 50 (65), each at 45 km/s against 30. On the torch Mars reads as for an ordinary torch
+   fleet (5 weeks), Jupiter 9 at the optimum and 8 in about half the months where an ordinary torch fleet
+   takes 9, and Saturn 12 (14) at 600 km/s. From Earth, antimatter reads as an ordinary
    antimatter fleet's everywhere short of the Kuiper Belt.
 4. **Battles.** At war, at Mars: a chemical fleet of rapid response alone on Avoid slips a chemical warship
    fleet, but a fusion warship fleet catches it. A torch fleet with Pursue on runs down a fusion fleet of
