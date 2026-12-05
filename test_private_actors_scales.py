@@ -112,7 +112,8 @@ class BoldnessTermsTest(unittest.TestCase):
         for name in ("te_pa_ld_base_value", "te_pa_ld_strength_value", "te_pa_ld_attach_value",
                      "te_pa_ld_reach_value", "te_pa_ld_funds_value"):
             self.assertNotIn(name, values, f"{name} is folded into the terms")
-        # The weights, secret money and espionage read temperament with the swing, as before.
+        # The weights, secret money, espionage and pressing a rival read temperament with the swing, as before
+        # (Dominance's weight under a law against cartels also reads the ladder's figure: te_pa_w_dom_timid_value).
         self.assertIn("add = te_pa_bold_swing_term", values["te_pa_v_bold"])
 
     def test_the_scales_are_the_specs(self):

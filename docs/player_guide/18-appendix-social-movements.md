@@ -180,8 +180,8 @@ underground.
 | Drive | Moderate to Underground | Pressure on the firm's company town |
 | Strike | Militant, or in secret when Underground | Six months at the firm's seat: up to 7.5% less throughput in that state, the firm's Labor Peace rises, and your Strike journal entry moves closer to a general strike |
 | Boycott | Militant | The firm loses Standing and Connections |
-| Assassinate | Armed | Tried first at a year's turn, with a 10% chance, at most once in five years, at the firm's head (never a head of state or an heir). It succeeds at 50%, less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength (a wing of 50 as given, at most half again); a failure exposes the wing |
-| Sabotage | Armed, with Dynamite | The firm's strongest holding loses 15, and the buildings of its seat's state produce 10% less for a year, both for a wing of 50 and up to half again for a stronger one |
+| Assassinate | Armed | Tried first at a year's turn, with a 10% chance, at most once in five years, at the firm's head (never a head of state or an heir). It succeeds at 50%, less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength (as given for a wing of 50, at most 1.5 times that for a stronger one); a failure exposes the wing |
+| Sabotage | Armed, with Dynamite | The firm's strongest holding loses 15, and the buildings of its seat's state produce 10% less for a year, both for a wing of 50 and up to 1.5 times that for a stronger one |
 
 Grievance from bloodshed and Send Troops rises at most 3 points a year. Welfare
 and Keep the Peace ease its hardship; Arbitrate, Break the Town and a labor case
@@ -193,9 +193,9 @@ Attack and Sabotage need Dynamite, as the Union's Sabotage does.
 
 | Act | Does |
 |---|---|
-| Street Fight | 10 pressure on what keeps the other side's organization going (its open body, or its cells once it is underground) for a fighter of 50 strength, up to half again for a stronger one, and 10 to its outrage. The Union fights back only once Armed |
+| Street Fight | 10 pressure on what keeps the other side's organization going (its open body, or its cells once it is underground) for a fighter of 50 strength, up to 15 for a stronger one, and 10 to its outrage. The Union fights back only once Armed |
 | Expropriate | Twice a year of its dues from your treasury into its Funds, never past the Funds' cap |
-| Attack | The incorporated state with the most turmoil: tax collection −15% and construction −10% for a year, for a wing of 50; from a quarter as much for a weak wing to half again for a strong one |
+| Attack | The incorporated state with the most turmoil: tax collection −15% and construction −10% for a year, for a wing of 50, from a quarter of that for a weak wing to 1.5 times that for a strong one |
 | Sabotage | The left's: a firm's works as the Union's Sabotage, or the state with the most turmoil: infrastructure −20% and construction −10% for a year, scaled as an Attack |
 | Assassinate | As the Union's: tried at a year's turn with a 10% chance, at most once in five years, succeeding at 50% less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength. The group or organization names a new leader |
 
@@ -211,7 +211,7 @@ year was a rally or a street fight:
 **An attempt on the head of state or the heir.** One in twenty of an Armed
 anarchist, nihilist, dynastic or National organization's assassination attempts
 aims at your ruler, and one in twenty at your heir where you have one. Its chance is 30 for a
-wing of 50 (up to half again for a stronger one), then:
+wing of 50 (up to 45 for a stronger one), then:
 
 - No Police +5; Dedicated Police −10; Militarized Police −20.
 - −5 for each level of Home Affairs.
@@ -246,8 +246,8 @@ Emergency Measures and an offer of terms do not.
 ### What a National organization's acts do
 
 Each act costs it a quarter's dues and scales with the holding that does it: as
-given for a holding of 50, from a quarter as much for a weak one to half again
-for a strong one. Attack and Sabotage need Dynamite.
+given for a holding of 50, from a quarter of that for a weak one to 1.5 times
+that for a strong one. Attack and Sabotage need Dynamite.
 
 | Act | Does |
 |---|---|

@@ -396,7 +396,7 @@ have agencies of their own.
 | Regime Change | Target −5 legitimacy, −1 coup resistance, more radical movements; once fully operational, a coup under way there gains 5 progress a month | Satellite Communications; a rivalry; target not your subject; Seasoned [Tradecraft](#tradecraft) | 100 |
 | Nuclear Program Sabotage | Target's nuclear program 20% slower | Target runs a funded program; Seasoned Tradecraft | 100 |
 | Space Program Espionage | You: space race milestones 10% faster and 10% less risky. Target: −3 authority | Target has completed a milestone you have not | 25 |
-| Cultivate Assets | Nothing to either country; your network there grows half again as fast | Target not your subject | 25 |
+| Cultivate Assets | Nothing to either country; your network there grows 50% faster | Target not your subject | 25 |
 | Secure Loose Material | Once established, a 3% monthly chance (6% fully operational) of finding and destroying one of the target's missing warheads | Target has warheads unaccounted for; Nuclear Weapons rule on | 25 |
 | Incite Colonial Autonomy | Every colony of 1,000 people or more the target holds gains 0.5 autonomy a month; a colony that reaches 100 breaks away | Target holds a colony of 1,000 people or more; Simple or Full Colonies setting of the Space Race rule | 50 |
 | Sabotage Colony | The target's most populous colony loses 1% of its people a month and gains 0.25 autonomy | Target holds a colony; Simple or Full Colonies; Seasoned Tradecraft | 100 |
@@ -406,7 +406,7 @@ have agencies of their own.
 An operation uses its influence for as long as it runs, more the worse the
 world would take its exposure (see [Detection and
 exposure](#detection-and-exposure)). As with any pact, a great power pays double
-and a major power half again as much, and you need the influence available to
+and a major power 50% more, and you need the influence available to
 launch it. Like the base game's Fund Lobbies, every operation builds you up to
 1,000 Involvement in each strategic region where the target is local.
 
@@ -572,13 +572,13 @@ the establishing phase the costs are:
 | Wartime sabotage, exposed before the war | The same | +4 infamy, −10 relations | +2 infamy, −20 relations |
 
 An operation exposed while preparatory costs half as much, and one exposed fully
-operational half as much again, which makes an operation its target has watched
+operational 50% more, which makes an operation its target has watched
 into that phase the costliest to have exposed. Exposing an attempt on a
 government also costs 10 relations with every country in the target's power
 bloc and every treaty ally of the target, and the United Nations records it
 (see [The United Nations](10-united-nations.md)).
 
-Spying on a friend costs more. The relations damage is half again as large, and
+Spying on a friend costs more. The relations damage is 50% larger, and
 at home the political lobby that favors that friend loses appeasement and your
 government loses legitimacy (Caught Spying on a Friend), fading over about two
 and a half years. Each is 3, 5 or 8 points by exposure tier (routine espionage,
@@ -618,7 +618,7 @@ Exposing makes the operation public: you answer for it as described under
 also turns the exposing country's public against the interest groups at home
 that are friendly to you. Every group in a political lobby that favors your
 country loses 5, 10 or 15% political strength (Foreign Ties Discredited) by
-exposure tier, half as much again if you were its friend, fading over about two
+exposure tier, or 7.5, 15 or 22.5% if you were its friend, fading over about two
 and a half years. That follows every exposure that costs anything, whoever
 chose it.
 
