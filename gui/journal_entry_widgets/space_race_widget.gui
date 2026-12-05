@@ -12702,20 +12702,35 @@ types space_race_widget_types
 								text = "je_space_race_widget_fw_disband_caption"
 							}
 						}
-						te_sr_fl_button = {
-							blockoverride "fl_btn" {
-								block "fp_disband_button" {}
-							}
-							blockoverride "fl_btn_icon" {
+						### te_sr_fl_button's layout, wider: 3 + 16 + 2 + 72 + 3 = 96
+						### for Disband's 65, and 3 + 16 + 2 + 144 + 3 = 168 for
+						### Confirm Disband's 140.
+						button = {
+							using = default_button_action
+							size = { 96 26 }
+							parentanchor = vcenter
+							block "fp_disband_button" {}
+
+							icon = {
+								size = { 16 16 }
+								position = { 3 0 }
+								parentanchor = left|vcenter
 								texture = "gfx/interface/icons/military_icons/disband_formation.dds"
 							}
-							blockoverride "fl_btn_label" {
+							textbox = {
+								position = { 21 0 }
+								parentanchor = left|vcenter
+								align = left|nobaseline
+								autoresize = yes
+								max_width = 72
+								elide = right
+								using = te_sr_fontsize_row
 								text = "je_space_race_widget_fl_disband"
 							}
 						}
 						button = {
 							using = default_button_action
-							size = { 130 26 }
+							size = { 168 26 }
 							parentanchor = vcenter
 							block "fp_disband_confirm_button" {}
 
@@ -12730,7 +12745,7 @@ types space_race_widget_types
 								parentanchor = left|vcenter
 								align = left|nobaseline
 								autoresize = yes
-								max_width = 108
+								max_width = 144
 								elide = right
 								using = te_sr_fontsize_row
 								text = "je_space_race_widget_fl_disband_confirm"
