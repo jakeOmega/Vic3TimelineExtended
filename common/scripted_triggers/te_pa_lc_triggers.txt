@@ -126,32 +126,36 @@ te_pa_lc_rq_has_org = {
 		te_pa_lc_rq_is = yes
 	}
 }
-# Country scope (te_pa_lc_rq_sgui's is_valid, scope:te_pa_home this country): its organization of the archetype asked
-# may be asked for a local in the state, the four conditions of te_pa_lc_rq_can, each with its reason. The organization
-# is saved bare first, as vanilla saves a scope inside any_political_movement and reads it in the custom_tooltip after
-# (common/character_interactions/00_character_interactions.txt, most_desired_law), so the greyed hover lists the four
-# reasons and no scope walk.
+# Country scope (te_pa_lc_rq_sgui's is_valid; root this country, scope:te_pa_lc_rq_st and scope:te_pa_lc_rq_arch the
+# GUI's): its organization of the archetype asked may be asked for a local in the state, the four conditions of
+# te_pa_lc_rq_can, each with its reason. Each clause stands alone and finds the organization itself: a scope saved
+# inside a hidden_trigger is gone when the engine builds the hover (scripting_best_practices.md, "A Temporary Scope
+# Saved Inside `hidden_trigger` Is Gone When the Engine Builds the Trigger's Tooltip"; the second review's A), so the
+# reasons would all read as unmet, on an enabled button too.
 te_pa_lc_rq_find_can = {
-	hidden_trigger = {
+	custom_tooltip = {
+		text = te_pa_lc_rq_open_tt
 		any_political_movement = {
 			te_pa_lc_rq_is = yes
-			save_temporary_scope_as = te_pa_lc_rq_mv
+			te_pa_lc_rq_open = yes
 		}
 	}
 	custom_tooltip = {
-		text = te_pa_lc_rq_open_tt
-		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq_open = yes }
-	}
-	custom_tooltip = {
 		text = te_pa_lc_rq_ours_tt
-		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq_ours = yes }
+		scope:te_pa_lc_rq_st ?= { owner ?= root }
 	}
 	custom_tooltip = {
 		text = te_pa_lc_rq_none_tt
-		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq_free = yes }
+		any_political_movement = {
+			te_pa_lc_rq_is = yes
+			te_pa_lc_rq_free = yes
+		}
 	}
 	custom_tooltip = {
 		text = te_pa_lc_rq_afford_tt
-		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq_affords = yes }
+		any_political_movement = {
+			te_pa_lc_rq_is = yes
+			te_pa_lc_rq_affords = yes
+		}
 	}
 }

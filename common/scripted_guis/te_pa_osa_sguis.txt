@@ -347,7 +347,7 @@ te_pa_ofv_gov_sgui = {
 # is drawn for the archetypes of private_actors_config.LC_REQUEST_ARCHETYPES and shown where the country has that
 # organization. The hover's two lines are the country's own (the price and the Favor read through the organization by
 # te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c), so they do not rest on a scope saved inside a random_ walk in a tooltip;
-# the click itself is hidden. After it, the organization's row and the state cards are rebuilt (te_pa_hr_req's pair).
+# the click itself is hidden, behind its click-only marker. After it, the organization's row and the state cards are rebuilt (te_pa_hr_req's pair).
 te_pa_lc_rq_sgui = {
 	scope = country
 	saved_scopes = { te_pa_lc_rq_st te_pa_lc_rq_arch }
@@ -360,20 +360,31 @@ te_pa_lc_rq_sgui = {
 	}
 	ai_is_valid = { always = no }
 	is_valid = {
-		save_temporary_scope_as = te_pa_home
 		te_pa_lc_rq_find_can = yes
 	}
 	effect = {
 		save_scope_as = te_pa_home
 		custom_tooltip = te_pa_lc_rq_pay_c_tt
 		custom_tooltip = te_pa_lc_rq_does_tt
+		# The click behind the click-only marker (the second review's B): a hover walks the effect, hidden_effect
+		# included, every frame, writing nothing, so the marker is unset there and the walk skips the request, the
+		# price, the row's sync and the refresh. The request runs only while its gates still hold (te_pa_lc_rq_can), so
+		# a second click before the line greys, or a state lost just before it, charges and opens nothing.
 		hidden_effect = {
-			te_pa_lc_rq_find = yes
-			scope:te_pa_lc_rq_mv ?= {
-				te_pa_lc_rq = yes
-				te_pa_row_sync = yes
+			set_variable = te_pa_lc_rq_click
+			if = {
+				limit = { has_variable = te_pa_lc_rq_click }
+				remove_variable = te_pa_lc_rq_click
+				te_pa_lc_rq_find = yes
+				scope:te_pa_lc_rq_mv ?= {
+					if = {
+						limit = { te_pa_lc_rq_can = yes }
+						te_pa_lc_rq = yes
+						te_pa_row_sync = yes
+					}
+				}
+				te_pa_cards_refresh_click = yes
 			}
-			te_pa_cards_refresh_click = yes
 		}
 	}
 }

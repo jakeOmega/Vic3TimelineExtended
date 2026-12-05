@@ -82,6 +82,7 @@ class LRun(Run):
         self.engine_applies = True
         self.engine_skips = set()       # modifier lines the model engine leaves out of its sums (one line broken)
         self.empty_orders = 0           # ordered walks run over an empty list
+        self.root = None                # root, where a test names it (a scripted GUI's country)
 
     def value(self, raw, scope):
         # a scope's modifier sum: its base (_base_<name>) and each copy's lines (UNITS) times its multiplier, unless the
@@ -92,6 +93,8 @@ class LRun(Run):
             if self.engine_applies and name not in self.engine_skips:
                 total += sum(m * UNITS.get(mod, {}).get(name, 0.0) for mod, m in mods(scope))
             return round(total, 6)
+        if raw == "root" and self.root is not None:
+            return self.root
         if isinstance(raw, str) and raw in self.pins:
             pin = self.pins[raw]
             return float(pin(scope)) if callable(pin) else float(pin)

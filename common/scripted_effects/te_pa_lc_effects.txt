@@ -864,19 +864,14 @@ te_pa_lc_sc_clear = {
 # ---------------------------------------------------------------------------
 
 # Political movement scope, the organization asked (scope:te_pa_home its country, scope:te_pa_lc_rq_st the state; the
-# button's is_valid holds te_pa_lc_rq_can): it pays the price in Favor (te_pa_lc_rq_price) and opens a local there at
-# once, as its own verb does (te_pa_lc_open_at), its line 472. It spends no Funds: the government asked. No request
-# names a culture or a religion: the government names a state, and the organization is the one it already is.
+# button's click runs it only while te_pa_lc_rq_can holds): it pays the price in Favor (te_pa_lc_rq_price) and opens a
+# local there at once, as its own verb does (te_pa_lc_open_at), its line 472. It spends no Funds: the government asked.
+# No request names a culture or a religion: the government names a state, and the organization is the one it already
+# is. Its hover is the button's own (te_pa_lc_rq_pay_c_tt, te_pa_lc_rq_does_tt): the click is hidden.
 te_pa_lc_rq = {
 	save_scope_value_as = { name = te_pa_lc_rq_paid value = te_pa_lc_rq_price }
-	custom_tooltip = {
-		text = te_pa_lc_rq_pay_tt
-		te_pa_favor_set = { BY = te_pa_fv_by_lc_rq WHY = spent }
-	}
-	custom_tooltip = {
-		text = te_pa_lc_rq_does_tt
-		te_pa_gen_lc_do = { DO = te_pa_lc_rq_mv }
-	}
+	te_pa_favor_set = { BY = te_pa_fv_by_lc_rq WHY = spent }
+	te_pa_gen_lc_do = { DO = te_pa_lc_rq_mv }
 }
 te_pa_lc_rq_mv = {
 	te_pa_lc_count = { MV = $MV$ }

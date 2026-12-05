@@ -122,11 +122,13 @@ class SRun(lc.LRun):
             f = self.fields(val)
             self.saved[f["name"]] = self.value(f["value"], scope)
             return
-        if key == "every_political_movement":
+        if key in ("every_political_movement", "random_political_movement"):
             lim = next((v for k, _o, v in val if k == "limit"), [])
             for m in list(self.w.movements):
                 if m.owner is scope and self.cond(lim, m):
                     self.effect([x for x in val if x[0] != "limit"], m)
+                    if key.startswith("random_"):
+                        break
             return
         super().do(key, op, val, scope)
 
@@ -141,6 +143,7 @@ def world():
 def runner(w):
     run = SRun(w)
     run.saved["te_pa_home"] = w.home
+    run.root = w.home                   # the button's scripted GUI is the country's
     return run
 
 
@@ -332,18 +335,22 @@ class ButtonTest(unittest.TestCase):
         self.assertEqual(re.findall(r"text = (\w+)", find), reasons)
         for test in ("te_pa_lc_rq_open", "te_pa_lc_rq_ours", "te_pa_lc_rq_free", "te_pa_lc_rq_affords"):
             self.assertIn(f"{test} = yes", can)
-            self.assertIn(f"scope:te_pa_lc_rq_mv ?= {{ {test} = yes }}", find)
-        # the organization saved bare, hidden, before the reasons that read it
-        self.assertTrue(find.startswith("te_pa_lc_rq_find_can = { hidden_trigger = { any_political_movement = { "
-                                        "te_pa_lc_rq_is = yes save_temporary_scope_as = te_pa_lc_rq_mv } }"))
+        # each reason stands alone and finds the organization itself (the second review's A): a scope saved inside a
+        # hidden_trigger is gone when the engine builds the hover, so no reason may read one
+        for test in ("te_pa_lc_rq_open", "te_pa_lc_rq_free", "te_pa_lc_rq_affords"):
+            self.assertIn(f"any_political_movement = {{ te_pa_lc_rq_is = yes {test} = yes }}", find)
+        self.assertIn("text = te_pa_lc_rq_ours_tt scope:te_pa_lc_rq_st ?= { owner ?= root }", find)
+        self.assertNotIn("hidden_trigger", find)
+        from test_nuclear_back_tooltip_scopes import hidden_saved_scope_reads
+        self.assertEqual(hidden_saved_scope_reads(block(LC_TR, "te_pa_lc_rq_find_can")), set())
         sgui = flat(block(SGUIS, "te_pa_lc_rq_sgui"))
-        self.assertIn("is_valid = { save_temporary_scope_as = te_pa_home te_pa_lc_rq_find_can = yes }", sgui)
+        self.assertIn("is_valid = { te_pa_lc_rq_find_can = yes }", sgui)
         self.assertIn("ai_is_valid = { always = no }", sgui)
         strings = loc()
         for key in reasons:
             self.assertIn(key, strings)
 
-    def test_the_greyed_reasons_read_the_organization_found(self):
+    def test_each_reason_finds_the_organization_itself(self):
         cases = (("open", {}, "A", True), ("closed", {"te_pa_stage": 3.0}, "A", False),
                  ("short of Favor", {"te_pa_fv": 5.0}, "A", False), ("abroad", {}, "D", False))
         for name, mv, state, ok in cases:
@@ -355,7 +362,7 @@ class ButtonTest(unittest.TestCase):
                 run = runner(w)
                 run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states[state]})
                 self.assertEqual(run.cond([("te_pa_lc_rq_find_can", "=", "yes")], w.home), ok)
-                self.assertIs(run.saved.get("te_pa_lc_rq_mv"), w.mv)
+                self.assertNotIn("te_pa_lc_rq_mv", run.saved)              # nothing saved for the reasons to read
                 # the button and the organization's own test agree
                 self.assertEqual(run.cond([("te_pa_lc_rq_can", "=", "yes")], w.mv), ok)
         w = world()
@@ -364,6 +371,31 @@ class ButtonTest(unittest.TestCase):
         w.mv.vars["te_pa_fv"] = 60.0
         run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states["B"]})
         self.assertFalse(run.cond([("te_pa_lc_rq_find_can", "=", "yes")], w.home))
+
+    def test_the_click_is_behind_its_marker_and_its_gates(self):
+        # the second review's B: a hover walks the effect (hidden_effect included) every frame, so the click's work
+        # sits under the click-only marker; and the request runs only while its gates hold, so a second click charges
+        # and opens nothing
+        sgui = flat(block(SGUIS, "te_pa_lc_rq_sgui"))
+        self.assertIn("hidden_effect = { set_variable = te_pa_lc_rq_click if = { limit = { has_variable = "
+                      "te_pa_lc_rq_click } remove_variable = te_pa_lc_rq_click te_pa_lc_rq_find = yes "
+                      "scope:te_pa_lc_rq_mv ?= { if = { limit = { te_pa_lc_rq_can = yes } te_pa_lc_rq = yes "
+                      "te_pa_row_sync = yes } } te_pa_cards_refresh_click = yes } }", sgui)
+        effect = hr.parse_block(hr.tokenize(block(SGUIS, "te_pa_lc_rq_sgui")))[0][0][2]
+        effect = next(v for k, _o, v in effect if k == "effect")
+        w = world()
+        for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
+            w.states[s].vars["_pop"] = pop
+        w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 60.0})
+        run = runner(w)
+        run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states["B"]})
+        lines = lc.ledger(run)
+        run.run(effect, w.home)
+        self.assertEqual((w.mv.vars["te_pa_fv"], lines.count("472")), (32.0, 1))
+        w.states["B"].vars[st("str")] = 25.0                 # it has grown since: a second click must not reset it
+        run.run(effect, w.home)
+        self.assertEqual((w.mv.vars["te_pa_fv"], lines.count("472"), w.states["B"].vars[st("str")]), (32.0, 1, 25.0))
+        self.assertNotIn("te_pa_lc_rq_click", w.home.vars)
 
     def test_the_hover_prices_the_organization_found(self):
         w = world()

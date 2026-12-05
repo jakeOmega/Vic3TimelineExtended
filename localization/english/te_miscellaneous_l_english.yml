@@ -12024,7 +12024,6 @@
  te_pa_lc_rq_open_tt:0 "The organization is Moderate or Militant and lawful, and its movement is in no uprising"
  te_pa_lc_rq_ours_tt:0 "The state is ours"
  te_pa_lc_rq_pay_c_tt:0 "The organization spends #v [SCOPE.ScriptValue('te_pa_lc_rq_price_c')|0]#! of its #v [SCOPE.ScriptValue('te_pa_lc_rq_fv_c')|0]#! [concept_te_pa_favor] on the request."
- te_pa_lc_rq_pay_tt:0 "The organization spends [concept_te_pa_favor] on the request"
  te_pa_lc_word:0 "Local"
  te_pa_ledger_auto:0 ", by standing order"
  te_pa_ledger_fv_many:0 ", one of #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! firms that do"
