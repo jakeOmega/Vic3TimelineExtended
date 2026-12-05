@@ -249,7 +249,8 @@ class DetectionTests(unittest.TestCase):
         self.assertLess(add, efficiency)
         factor = _top_level_block(_text(VALUES), "covert_detection_efficiency_factor = {")
         self.assertIn("subtract = modifier:country_covert_operation_efficiency_mult", factor)
-        self.assertIn("min = 0.2", factor)
+        # The floor is a named value since #2397 (test_covert_detection_counter pins its figure).
+        self.assertIn("min = covert_detection_efficiency_factor_min", factor)
 
 
 class StepperTests(unittest.TestCase):

@@ -94,9 +94,13 @@ class DeclarationTests(unittest.TestCase):
     def test_covert_operation_funding_cost(self):
         self._assert_declared("covert_operation_funding_cost")
         block = _top_level_block(_text(VALUES), "covert_operation_cost_mult = {")
-        # Multiplied by the guarded funding level: 0 at funding 0.
-        self.assertRegex(block, r"multiply = \{\s*value = 0\s*if = \{\s*limit = \{ has_variable = iw_funding_level \}"
-                                r"\s*add = var:iw_funding_level")
+        # Multiplied by the level charged: the guarded funding level, or one raised to within the funding hold
+        # (PR #2405's review; test_covert_funding_hold.py runs it). 0 at funding 0 with nothing held.
+        self.assertIn("multiply = covert_funding_charged_level", block)
+        charged = _top_level_block(_text(VALUES), "covert_funding_charged_level = {")
+        self.assertRegex(charged, r"value = 0\s*if = \{\s*limit = \{ has_variable = iw_funding_level \}"
+                                  r"\s*add = var:iw_funding_level")
+        self.assertIn("min = covert_funding_held_level", charged)
         self.assertIn("min = 0", block)
         # The Budget panel's mirror field, which the scaling_inherited self-check reads.
         static = _top_level_block(_text(STATIC), "covert_operation_funding_cost = {")
