@@ -2231,8 +2231,9 @@ Fleet Destination's weeks (quarter-months). Full Colonies, a console fleet of ra
 2. **Fleet Destination, chemical rockets.** Mars reads 23 weeks and 8.9 km/s against an ordinary fleet's 35
    and 4.4; the Asteroid Belt 29 and 24.6 (63 and 12.6); Jupiter 45 and 16.6 (132 and 8.2); Saturn 89 and
    18.4 (292 and 9.0). The window cells show "Open now" or "In N months" as for any chemical fleet, and more
-   months read white: the Asteroid Belt in 14 of its 19 months (an ordinary fleet 2), the Kuiper Belt in 11 of
-   15 (25.8 at the optimum; never for an ordinary fleet). In the months well off the optimum the rows read as
+   months read white: the Asteroid Belt in 15 of its 19 months (an ordinary fleet 2), the Kuiper Belt in 12 of
+   15 (25.8 at the optimum; never for an ordinary fleet). No row from any location reads red for it where an
+   ordinary fleet's row there would cost 26 or less. In the months well off the optimum the rows read as
    an ordinary fleet's, slow and cheap.
 3. **Fleet Destination, fusion and the torch.** On fusion: Mars 7 weeks (12), the Belt 15 (25), Jupiter 21
    (31), Saturn 42 (65), each at 60 km/s against 30. On the torch Mars reads as for an ordinary torch fleet
@@ -2247,7 +2248,8 @@ Fleet Destination's weeks (quarter-months). Full Colonies, a console fleet of ra
    location, and not a fusion one (it caught both before). The `colony_ship_caught` self-check line now gives
    `catcher_pace` to one decimal (0.5 for it).
 6. **Texts.** The Rapid Response Ship concept says a fleet of nothing else carries twice the propellant of its
-   drive, and is faster than other fleets on the same drive but slower than fleets on the next one. The
+   drive, so it flies faster than other fleets on that drive, and in battle is still slower than fleets on the
+   next drive. The
    Pursue button's hover says a better drive is faster and, on the same drive, rapid response alone. Neither
    says "one drive faster"; both fit their boxes.
 7. **The raid on Jupiter.** Item 7 of "The owner's rules notes" above, with the new figures: note whether 11
