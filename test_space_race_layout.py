@@ -785,8 +785,9 @@ class ColoniesTest(unittest.TestCase):
         the drift and every term in its hover, the conditional lines too, read
         signed with positive red (|=-2), never |+=2's positive green."""
         lines = sorted(k for k in self.loc if k.startswith("sr_aut_line_"))
-        self.assertEqual(lines, ["sr_aut_line_charter", "sr_aut_line_destroyed", "sr_aut_line_garrison",
-                                 "sr_aut_line_nocontact", "sr_aut_line_unpeopled", "sr_aut_line_war"])
+        self.assertEqual(lines, ["sr_aut_line_agitation", "sr_aut_line_charter", "sr_aut_line_destroyed",
+                                 "sr_aut_line_garrison", "sr_aut_line_nocontact", "sr_aut_line_sabotage",
+                                 "sr_aut_line_unpeopled", "sr_aut_line_war"])
         for key in lines:
             with self.subTest(line=key):
                 # the note on a colony too small for politics gives a count, not a term
@@ -802,6 +803,22 @@ class ColoniesTest(unittest.TestCase):
                 self.assertEqual([f for v, f in formats if v != f"sr_disp_aut_target_{k}"],
                                  ["=-2"] * (len(formats) - 1))
                 self.assertIn(f"ScriptValue('sr_disp_aut_target_{k}')|0]", drift)
+                # Owner, 2026-12-04: the covert operations' terms show, unattributed;
+                # agitation at every colony, sabotage and its people only where it strikes.
+                def shown_by(value):
+                    test = f"EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('{value}'), '(CFixedPoint)1' )"
+                    return set(re.findall(rf"\[AddLocalizationIf\( {re.escape(test)}, '(\w+)' \)\]", drift))
+                self.assertEqual(shown_by("sr_disp_aut_agitated"), {"te_tt_newline", "sr_aut_line_agitation"})
+                self.assertEqual(shown_by(f"sr_disp_aut_sabotaged_{k}"),
+                                 {"te_tt_newline", "sr_aut_line_sabotage", "sr_aut_note_sabotage"})
+
+    def test_the_sabotage_note_names_no_one(self):
+        """Owner, 2026-12-04: what an operation does shows, never who runs it."""
+        for key in ("sr_aut_line_agitation", "sr_aut_line_sabotage", "sr_aut_note_sabotage"):
+            with self.subTest(key=key):
+                self.assertNotIn("GetName", self.loc[key])
+                self.assertNotIn("iw_", self.loc[key])
+        self.assertIn("ScriptValue('sr_disp_aut_sabotage_pct')|1]%", self.loc["sr_aut_note_sabotage"])
 
     def test_next_window_reads_the_moon_at_stage_0(self):
         """Lunar colonization 2b: at stage 0 the Next Window cell's third line

@@ -2484,16 +2484,60 @@ class FreeColoniesTest(unittest.TestCase):
         self.assertTrue(used)
         self.assertLessEqual(used, set(gss.SITE_ACTIONS))
 
-    def test_the_covert_hooks_reach_every_world(self):
-        incite = _block(self.effects, "sr_cov_incite_autonomy")
-        sabotage = _block(self.effects, "sr_cov_sabotage_colony")
+    def test_the_covert_operations_act_through_the_colony_s_own_figures(self):
+        """Owner, 2026-12-04: an uncaught operation hides who runs it, not what it
+        does. Incite Colonial Autonomy and Sabotage Colony are pressure terms read
+        from the target's monthly totals (sr_cov_colony_pushes_refresh), so the
+        drift, where it settles, the alerts and the AI count them, and the world's
+        own step takes sabotage's people; nothing applies them directly."""
+        refresh = _block(self.shared, "sr_cov_colony_pushes_refresh")
+        for tag, add in (("iw_op_incite_autonomy", "sr_cov_push_agitation_add"),
+                         ("iw_op_sabotage_colony", "sr_cov_push_sabotage_add")):
+            with self.subTest(operation=tag):
+                self.assertIn(f"has_tag = {tag}", refresh)
+                self.assertIn(f"{add} = yes", refresh)
+        for gate in ("covert_op_is_established = yes", "var:iw_funding_level >= 1", "te_covert_warfare_on = yes",
+                     "sr_cov_sabotage_pick = yes", "set_local_variable = { name = sr_cov_mult value = covert_op_applied_effect_mult }"):
+            self.assertIn(gate, refresh)
+        # The priority upkeep is charged at until the next covert pulse, never the current one: a
+        # raise just before the refresh and a drop after must not buy a month's effect.
+        applied = _block(_strip(_raw("common", "script_values", "covert_warfare_script_values.txt")),
+                         "covert_op_applied_effect_mult")
+        self.assertIn("var:iw_priority_applied >= 3", applied)
+        self.assertNotIn("covert_op_priority_at_least", applied)
+        self.assertNotIn("var:iw_priority ", applied)
+        # Last month's totals go first, on every country, so an operation that ended stops counting.
+        self.assertLess(refresh.index("remove_variable = sr_cov_push_agitation"), refresh.index("every_in_list"))
+        # Before the worlds' steps.
+        month = _block(_strip(_raw("common", "scripted_effects", "sr_site_effects.txt")), "sr_sites_global_monthly")
+        self.assertLess(month.index("sr_cov_colony_pushes_refresh = yes"), month.index("sr_sites_monthly = yes"))
+        self.assertIn("max = 1", _block(self.shared, "sr_cov_push_sabotage_add"))
+        # The old direct hooks are gone.
+        for gone in ("sr_cov_incite_autonomy = {", "sr_cov_sabotage_colony = {"):
+            self.assertNotIn(gone, self.effects)
+        pick = _block(self.effects, "sr_cov_sabotage_pick")
+        monthly = {site.key: gss.effect_body(self.effects, f"sr_site_monthly_{site.key} = yes") for site in gss.SITES}
         for site in gss.SITES:
-            with self.subTest(site=site.key):
-                self.assertIn(f"global_var:sr_site_holder_{site.key} ?= this", incite)
-                self.assertIn(f"sr_site_pop_value_{site.key} > local_var:sr_cov_best", sabotage)
-        self.assertIn("local_var:sr_cov_mult", incite)
-        self.assertIn("local_var:sr_cov_mult", sabotage)
-        self.assertIn("sr_site_by_index = { DO = sabotage }", sabotage)
+            k = site.key
+            with self.subTest(site=k):
+                self.assertIn(f"sr_site_pop_value_{k} > local_var:sr_cov_best", pick)
+                self.assertIn(f"set_local_variable = {{ name = sr_site_idx value = {site.index} }}", pick)
+                pressure = _block(self.values, f"sr_site_aut_pressure_{k}")
+                self.assertIn("add = var:sr_cov_push_agitation", pressure)
+                self.assertIn(f"var:sr_cov_push_sabotage_site ?= {site.index}", pressure)
+                # inside the pressure's terms, before an unpeopled colony zeroes them
+                self.assertLess(pressure.index("sr_cov_push_agitation"), pressure.index("value = 0"))
+                body = monthly[k]
+                self.assertIn(f"var:sr_cov_push_sabotage_site ?= {site.index}", body)
+                self.assertIn(f"sr_site_sabotage_at = {{ KEY = {k} }}", body)
+                # after growth, so the month's people are counted before they are lost
+                self.assertLess(body.index(f"multiply = sr_site_growth_{k}"), body.index("sr_site_sabotage_at"))
+                self.assertIn(f"var:sr_cov_push_sabotage_site ?= {site.index}",
+                              _block(self.display, f"sr_disp_aut_sabotaged_{k}"))
+        # The people go by the share, and only there: no autonomy in the helper.
+        helper = _block(self.shared, "sr_site_sabotage_at")
+        self.assertIn("subtract = var:sr_cov_push_sabotage_share", helper)
+        self.assertNotIn("sr_site_aut_add_at", helper)
 
     def test_each_event_names_its_world_and_clears_it(self):
         names = {"sr_abandon_site": 93, "sr_aut_site": 94, "sr_life_site": (95, 96, 97), "sr_freed_site": 98,

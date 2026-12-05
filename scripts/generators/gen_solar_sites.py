@@ -1602,6 +1602,15 @@ def _monthly(site: Site) -> list[str]:
         "\t\t\t}",
         "\t\t}",
         "\t}",
+        "\t# 6b. The colony a Sabotage Colony operation strikes loses its share of people",
+        "\t# (sr_cov_colony_pushes_refresh picked it; its autonomy is in the pressure).",
+        "\tif = {",
+        "\t\tlimit = {",
+        "\t\t\tsr_colonies_contested_enabled = yes",
+        f"\t\t\tglobal_var:sr_site_holder_{k} ?= {{ var:sr_cov_push_sabotage_site ?= {site.index} }}",
+        "\t\t}",
+        f"\t\tglobal_var:sr_site_holder_{k} = {{ sr_site_sabotage_at = {{ KEY = {k} }} }}",
+        "\t}",
         "\t# 7. A held colony's autonomy (simple and full; slice 5 design § 2).",
         "\tif = {",
         "\t\tlimit = {",
@@ -4292,7 +4301,7 @@ def render_dismantle_display() -> list[str]:
 # { KEY = <key> } (hand-written in sr_colony_autonomy_effects.txt). Each names
 # $KEY$, so every one takes the dispatcher's one argument (script_argument_audit).
 SITE_ACTIONS = ("aut_add", "charter", "revoke", "garrison", "let_go", "abandon_home", "abandon_free",
-                "rejoin", "decline", "breach", "sabotage", "toggle_supply", "debug_aut",
+                "rejoin", "decline", "breach", "toggle_supply", "debug_aut",
                 "debug_integrity", "debug_occupy")
 
 
@@ -4419,8 +4428,8 @@ def _autonomy_shared() -> list[str]:
         "}",
         "# THIS holds the world KEY (index INDEX): its autonomy for the month, then its",
         "# thresholds (design § 2), each only with sr_free_colony_minimum people or more",
-        "# (sr_site_peopled_<key>). A colony pushed to 100 since the last step (an incitement,",
-        "# a sabotage, a revoked charter's spike) declares itself free though the month's",
+        "# (sr_site_peopled_<key>). A colony pushed to 100 since the last step (a revoked",
+        "# charter's spike, a destroyed colony's resentment) declares itself free though the month's",
         "# settling takes it back under (design § 2: \"at 100 the colony breaks away whatever",
         "# its status\"), so the test reads local_var:sr_aut_peak, the higher of its autonomy",
         "# before the drift and after; a colony held at 100 by force reads it after alone,",
@@ -4656,25 +4665,17 @@ def render_autonomy_effects() -> list[str]:
                      "sr_site_event_open = {{ VAR = sr_revoke_site INDEX = {i} }}")
     # Covert hooks (design § 6), country scope = the operation's target.
     out += ["",
-            "# Incite Colonial Autonomy (covert_ops_apply_all_phase_effects; THIS the target,",
-            "# local_var:sr_cov_mult the operation's phase x priority): every colony THIS holds",
-            "# gains sr_cov_incite_autonomy_base x the multiplier a month, one with fewer than",
-            "# sr_free_colony_minimum people nothing (sr_site_aut_add_at).",
-            "sr_cov_incite_autonomy = {",
-            "\tset_local_variable = { name = sr_aut_delta value = { value = sr_cov_incite_autonomy_base multiply = local_var:sr_cov_mult } }"]
-    for site in SITES:
-        out.append(f"\tif = {{ limit = {{ global_var:sr_site_holder_{site.key} ?= this }} sr_site_aut_add_at = {{ KEY = {site.key} }} }}")
-    out += ["}", "",
             "# local_var:sr_aut_delta points of autonomy at every colony THIS holds (the",
             "# resentment a colony's destruction stirs at its destroyer's own; slice 6 design § 9.3).",
             "sr_site_aut_add_all = {"]
     for site in SITES:
         out.append(f"\tif = {{ limit = {{ global_var:sr_site_holder_{site.key} ?= this }} sr_site_aut_add_at = {{ KEY = {site.key} }} }}")
     out += ["}", "",
-            "# Sabotage Colony (the same pass): THIS's most populous colony, the first in table order",
-            "# on a tie, loses sr_cov_sabotage_share x the multiplier of its people and gains",
-            "# sr_cov_sabotage_autonomy x the multiplier autonomy.",
-            "sr_cov_sabotage_colony = {",
+            "# Sabotage Colony strikes THIS's most populous colony, the first in table order on a",
+            "# tie: its index into var:sr_cov_push_sabotage_site, which the world's pressure and",
+            "# step read; with no colony of people, no index and no sabotage figures",
+            "# (sr_cov_colony_pushes_refresh, sr_colony_autonomy_effects.txt).",
+            "sr_cov_sabotage_pick = {",
             "\tset_local_variable = { name = sr_site_idx value = 0 }",
             "\tset_local_variable = { name = sr_cov_best value = 0 }"]
     for site in SITES:
@@ -4686,9 +4687,11 @@ def render_autonomy_effects() -> list[str]:
                 "\t}"]
     out += ["\tif = {",
             "\t\tlimit = { local_var:sr_site_idx >= 1 }",
-            "\t\tset_local_variable = { name = sr_aut_delta value = { value = sr_cov_sabotage_autonomy multiply = local_var:sr_cov_mult } }",
-            "\t\tset_local_variable = { name = sr_cov_share value = { value = sr_cov_sabotage_share multiply = local_var:sr_cov_mult max = 1 } }",
-            "\t\tsr_site_by_index = { DO = sabotage }",
+            "\t\tset_variable = { name = sr_cov_push_sabotage_site value = local_var:sr_site_idx }",
+            "\t}",
+            "\telse = {",
+            "\t\tif = { limit = { has_variable = sr_cov_push_sabotage_aut } remove_variable = sr_cov_push_sabotage_aut }",
+            "\t\tif = { limit = { has_variable = sr_cov_push_sabotage_share } remove_variable = sr_cov_push_sabotage_share }",
             "\t}",
             "}", "",
             "# Colony life (design § 7): one of THIS's colonies of at least MIN people, drawn",
@@ -4860,6 +4863,11 @@ def render_autonomy_values() -> list[str]:
                 "\tif = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } "
                 "add = sr_aut_destroyed_colony }",
                 f"\tadd = {{ value = sr_site_admin_staffed_{k} multiply = sr_aut_per_admin_level }}",
+                "\t# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every",
+                "\t# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).",
+                "\tif = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }",
+                f"\tif = {{ limit = {{ var:sr_cov_push_sabotage_site ?= {site.index} has_variable = sr_cov_push_sabotage_aut }} "
+                "add = var:sr_cov_push_sabotage_aut }",
                 f"\tif = {{ limit = {{ NOT = {{ sr_site_peopled_{k} = yes }} }} value = 0 }}",
                 "}",
                 "# The month's drift: the pressure less settling, a share of the autonomy itself, so",
@@ -5331,6 +5339,26 @@ def render_autonomy_display() -> list[str]:
                 "\tmax = sr_aut_break_level",
                 "\tfloor = yes",
                 "}"]
+    out += ["",
+            "# A world's drift hover shows a Sabotage Colony operation's term while it is the",
+            "# colony struck (1), and our colonies' agitation from abroad while there is any",
+            "# (sr_disp_aut_agitated): the pressure's covert terms (owner, 2026-12-04)."]
+    for site in SITES:
+        k = site.key
+        out += [f"sr_disp_aut_sabotaged_{k} = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ global_var:sr_site_holder_{k} ?= this var:sr_cov_push_sabotage_site ?= {site.index} "
+                "has_variable = sr_cov_push_sabotage_aut } value = 1 }",
+                "}"]
+    out += ["sr_disp_aut_agitation = {", "\tvalue = 0",
+            "\tif = { limit = { has_variable = sr_cov_push_agitation } value = var:sr_cov_push_agitation }", "}",
+            "sr_disp_aut_agitated = {", "\tvalue = 0",
+            "\tif = { limit = { has_variable = sr_cov_push_agitation var:sr_cov_push_agitation > 0 } value = 1 }", "}",
+            "sr_disp_aut_sabotage = {", "\tvalue = 0",
+            "\tif = { limit = { has_variable = sr_cov_push_sabotage_aut } value = var:sr_cov_push_sabotage_aut }", "}",
+            "# The share of the struck colony's people lost a month, in percent.",
+            "sr_disp_aut_sabotage_pct = {", "\tvalue = 0",
+            "\tif = { limit = { has_variable = sr_cov_push_sabotage_share } value = var:sr_cov_push_sabotage_share multiply = 100 }", "}"]
     out += ["sr_disp_aut_war = {", "\tvalue = 0", "\tif = { limit = { is_at_war = yes } value = 1 }", "}",
             "sr_disp_aut_destroyed = {", "\tvalue = 0",
             "\tif = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } value = 1 }",
