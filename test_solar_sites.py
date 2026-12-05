@@ -910,9 +910,9 @@ class FleetTest(unittest.TestCase):
                                   dispatch)
                     self.assertIn(f"set_local_variable = {{ name = sr_cf_new_goal value = sr_cf_goal_{k} }}", dispatch)
                     self.assertIn(f"sr_cf_reach_{gss.fleet_location(site)} = yes", eligible)
-                    # a free slot, or (under Full) our lowest store at Earth when the cost
-                    # draws it to nothing (colony ships design § 14)
-                    slot = f"sr_cf_slot_free_for = {{ COST = sr_cf_cost_{k} }}"
+                    # a free slot, or (under Full) our lowest store at Earth, whose slot
+                    # the launch takes (colony ships design § 14; the owner, 2026-12-05)
+                    slot = "sr_cf_slot_free_for = yes"
                     self.assertIn(slot, eligible)
                     self.assertLess(eligible.index(f"sr_cf_targetable_{k} = yes"), eligible.index(slot))
         ready = _block(self.triggers, "sr_cf_target_ready")
@@ -920,7 +920,7 @@ class FleetTest(unittest.TestCase):
             with self.subTest(target=site.key):
                 branch = re.search(rf"AND = \{{ var:sr_cf_target = {site.index} ([^\n]*) \}}\n", ready)
                 self.assertTrue(branch, site.key)
-                self.assertEqual(f"sr_cf_slot_free_for = {{ COST = sr_cf_cost_{site.key} }}" in branch.group(1),
+                self.assertEqual("sr_cf_slot_free_for = yes" in branch.group(1),
                                  site not in gss.LUNAR)
                 self.assertNotIn("sr_cf_has_free_slot", branch.group(1))
                 self.assertIn(f"sr_cf_targetable_{site.key} = yes", branch.group(1))

@@ -4,7 +4,7 @@
 # common/scripted_effects/sr_fleet_effects.txt; country scope unless said.
 
 # ===== Slot dispatchers =====
-# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, found_pick, cf_draw, cf_load, cf_new_store, cf_migrate, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot:
+# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, found_pick, cf_draw, cf_load, cf_new_store, cf_unstore, cf_migrate, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot:
 # every slot; the scripted GUIs' slot (scope:op); local_var:sr_fl_n's.
 sr_fl_each_slot = {
 	sr_fl_$DO$_at = { N = 1 }
@@ -17841,8 +17841,10 @@ sr_fl_cf_launch_by_local = {
 		sr_fl_cf_launch = { N = 9 LOC = $LOC$ CODE = $CODE$ }
 	}
 }
-# By Hand (§ 14): our lowest store (sr_fl_<n>_cf_store: colony ships alone at
-# Earth with no site) in local_var:sr_fl_n, 0 none. The month's load goes into it.
+# Our lowest store (sr_fl_<n>_cf_store: colony ships alone at Earth with no
+# site) in local_var:sr_fl_n, 0 none. The month's load goes into it
+# (sr_cf_load_month), and a launch with no empty slot takes its slot
+# (sr_cf_store_fleet).
 sr_fl_cf_find_store = {
 	set_local_variable = { name = sr_fl_n value = 0 }
 	if = {

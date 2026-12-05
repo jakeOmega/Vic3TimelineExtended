@@ -247,6 +247,10 @@ def _longest_figure(name):
     SCRIPT = SCRIPT or _Script()
     if m := re.fullmatch(r"sr_disp_cost_(safe|ambitious)_(\w+)", name):
         return SCRIPT.per_level * SCRIPT.cost_factor[m.group(2)] * (2 if m.group(1) == "ambitious" else 1)
+    # Founding a Colony's figures and the setback debt (at most one goal), under
+    # Full (the owner, 2026-12-05): at most the largest stage's goal.
+    if re.fullmatch(r"sr_colonization_goal_stage_\d|sr_disp_cf_(?:landing_goal|debt)", name):
+        return SCRIPT.goal("solar_colonization")
     if m := re.fullmatch(r"sr_progress_(\w+)_value", name):
         return SCRIPT.goal(m.group(1))
     if m := re.fullmatch(r"sr_(\w+)_goal", name):
@@ -277,6 +281,11 @@ def _longest_figure(name):
         return COLONY_STRENGTH
     if re.fullmatch(r"sr_cf_goal_\w+", name):
         return SCRIPT.goal("solar_colonization")
+    # Held progress (the bar and our stores at Earth; the owner, 2026-12-05): under
+    # Automatic a launch draws it once it covers a cost, so it stays within a
+    # few goals; By Hand can hold more, up to a fleet's strength.
+    if name == "sr_colonization_progress_held":
+        return COLONY_STRENGTH
     if re.fullmatch(r"sr_window_wait_months_\w+", name):
         return WINDOW_WAIT
     if re.fullmatch(r"sr_disp_fl_\d_leg_weeks", name):  # the Fleets window's leg line
@@ -469,7 +478,7 @@ CELLS = {
         r"je_space_race_widget_(standard_label|safe_label|ambitious_label)"),
     "progress label (te_sr_ov_bar_row)": (
         ("te_sr_ov_bar_row", 'block "bar_label"'),
-        r"je_space_race_widget_(ov_progress_label|ov_colony_label|ov_transit_label)"),
+        r"je_space_race_widget_(ov_progress_label|ov_colony_label|ov_colony_ships_label|ov_transit_label)"),
     "progress headline (te_sr_ov_bar_row)": (
         ("te_sr_ov_bar_row", 'block "bar_text"'),
         r"je_space_race_widget_progress_\w+"),
@@ -487,7 +496,7 @@ CELLS = {
         r"|emig_sent_label|emig_bill_label|offworld_label|orbit_\w+_label|fab_label|shipments_label|mod_upkeep_label"
         r"|ebase_label|ebase_queued_label|eb_unassigned_label|resort_label|resort_queued_label|free_trade_label|sc_rate_label|sc_strength_label|sc_upkeep_label|sc_reserve_label"
         r"|sc_orders_label|sc_order_months_label"
-        r"|cf_drive_label|mq_next_label)"),
+        r"|cf_drive_label|mq_next_label|cf_debt_label|cf_cost_(?:moon|landing|mars|jupiter|saturn|uranus|kuiper))"),
     "value-row figure (te_sr_value_row)": (
         ("te_sr_value_row", 'block "row_value"'),
         r"je_space_race_widget_((setbacks|eta)_(?!label)\w+|colonies_held_figure|cf_in_flight_figure|cf_ships_figure|cf_store_figure"
@@ -496,7 +505,7 @@ CELLS = {
         r"|resort_figure|resort_queued_figure"
         r"|free_trade_figure|sc_rate_figure|sc_rate_paused|sc_strength_figure|sc_upkeep_figure|sc_reserve_figure"
         r"|sc_orders_figure|sc_order_months_figure"
-        r"|cf_drive_value|mq_next_(?:months|full|none|held))"),
+        r"|cf_drive_value|mq_next_(?:months|full|none|held)|cf_debt_figure|cf_cost_\w+_figure)"),
     "approach label (te_sr_sec_control)": (
         ("te_sr_sec_control", 'text = "je_space_race_widget_approach_label"'),
         r"je_space_race_widget_approach_label"),
@@ -565,6 +574,10 @@ CELLS = {
     "colony fleets launched before colony ships (te_sr_sec_colony_fleets)": (
         ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_legacy_label"'),
         r"je_space_race_widget_cf_legacy_label"),
+    # Founding a Colony's heading, under Full (the owner, 2026-12-05)
+    "what founding a colony takes (te_sr_sec_colony_fleets)": (
+        ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_costs_header"'),
+        r"je_space_race_widget_cf_costs_header"),
     "a colony's priority (te_sr_colony_row)": (
         ("te_sr_colony_row", 'text = "je_space_race_widget_emig_prio_0"'),
         r"je_space_race_widget_emig_prio_\d"),
@@ -661,13 +674,13 @@ CELLS = {
         r"je_space_race_widget_eb_(toward|toward_months|at_assignments_line|moving|stay|all_lose|next_month|last|last_one)"),
     "the next fleet's label (te_sr_cf_dest_row)": (
         ("te_sr_cf_dest_row", 'block "dest_label"'),
-        r"je_space_race_widget_cf_(target_label|next_label|load_label)"),
+        r"je_space_race_widget_cf_(target_label|next_label)"),
     "the next fleet's Change and Choose (te_sr_sec_colony_fleets)": (
         ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_change"'),
         r"je_space_race_widget_cf_(change|choose)"),
     "the next fleet's world (te_sr_cf_dest_row)": (
         ("te_sr_cf_dest_row", 'block "dest_value"'),
-        r"je_space_race_widget_cf_(target_value|next_auto|load_value)"),
+        r"je_space_race_widget_cf_(target_value|next_auto|next_by_hand)"),
     "show all or fewer worlds (te_sr_sec_solar_system)": (
         ("te_sr_sec_solar_system", 'text = "je_space_race_widget_ss_show_all"'),
         r"je_space_race_widget_ss_show_(all|fewer)"),
@@ -1040,7 +1053,7 @@ class LabelBudgetTest(unittest.TestCase):
         self.assertEqual(_render(_loc("je_space_race_widget_ov_ambitious_interstellar_probe")),
                          "Ambitious\\n−360 a week")
         self.assertEqual(_render(_loc("je_space_race_widget_ov_safe_orbital")), "Safe\\n−22.5 a week")
-        self.assertEqual(_render(_loc("je_space_race_widget_progress_solar_colonization")), "800 / 800 (+99.9/mo)")
+        self.assertEqual(_render(_loc("je_space_race_widget_progress_solar_colonization")), "99999 / 800 (+99.9/mo)")
         self.assertEqual(_render(_loc("je_space_race_widget_eta_solar_colonization")), "1600 months")
         self.assertEqual(_render(_loc("je_space_race_widget_funding_past_cap_suborbital")), "99 / 99 (+1.6)")
         self.assertEqual(_render(_loc("je_space_race_widget_progress_interstellar_results")), "132 / 132 months")

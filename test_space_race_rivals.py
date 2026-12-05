@@ -230,7 +230,10 @@ class EstimateValueTest(unittest.TestCase):
         for m in MILESTONES:
             with self.subTest(milestone=m):
                 est = _body(display, f"sr_disp_rival_est_{m}")
-                self.assertRegex(est, rf"scope:sr_rival = \{{\s*add = sr_progress_{m}_value\s*\}}\s*divide = sr_{m}_goal")
+                # Solar System Colonization's progress is held progress: under Full
+                # Colonies every month's goes aboard at Earth (the owner, 2026-12-05)
+                progress = "sr_colonization_progress_held" if m == "solar_colonization" else f"sr_progress_{m}_value"
+                self.assertRegex(est, rf"scope:sr_rival = \{{\s*add = {progress}\s*\}}\s*divide = sr_{m}_goal")
                 self.assertRegex(est, rf"limit = \{{ has_variable = sr_fuzz_{m} \}}\s*add = \{{\s*value = var:sr_fuzz_{m}\s*"
                                       r"multiply = sr_disp_rival_band")
                 self.assertEqual(_body(display, f"sr_disp_rival_lo_{m}").split(),
@@ -242,6 +245,7 @@ class EstimateValueTest(unittest.TestCase):
                 self.assertNotIn(f"sr_disp_rival_total_{m}", display)
                 self.assertNotIn(f"sr_disp_rival_more_{m}", display)
                 open_est = _body(values, f"sr_rival_est_open_{m}")
+                self.assertRegex(open_est, rf"^\s*value = {progress}\s*divide = sr_{m}_goal")
                 self.assertRegex(open_est, rf"limit = \{{ has_variable = sr_fuzz_{m} \}}\s*add = \{{\s*"
                                            rf"value = var:sr_fuzz_{m}\s*multiply = sr_rival_band_open")
 

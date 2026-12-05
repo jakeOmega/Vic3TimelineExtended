@@ -62,22 +62,21 @@ sr_cf_has_free_slot = {
 	}
 }
 
-# Country scope, COST a launch's cost (sr_cf_cost_<key>): a slot for the
-# launch's colony fleet. A free one (sr_cf_has_free_slot), or under Full
+# Country scope: a slot for a launch's colony fleet. A free one (sr_cf_has_free_slot), or under Full
 # Colonies our lowest store at Earth (a fleet of colony ships alone with no
-# site) when the cost draws it to nothing: the draw takes the stores first,
-# lowest slot first, in whole points (sr_cf_spend, sr_fl_cf_draw_at), so that
-# store's slot is free for the launch (colony ships design § 14). A store holds
-# whole points, so the draw empties it when it is less than the cost plus 1 (a
-# premium's fraction is paid as a whole point). A store bigger than that keeps
-# its slot, and the launch holds (Colony Fleets' hold 2).
+# site): the draw takes the stores first, lowest slot first, in whole points
+# (sr_cf_spend, sr_fl_cf_draw_at), and with no empty slot the launch takes the
+# lowest store's, what it still holds going back to the bar
+# (sr_cf_store_fleet). Before 2026-12-05 only a store the cost drew to nothing
+# counted; with every month's progress aboard (sr_cf_load_month) a store
+# nearly always holds more than a launch costs, and with the other eight slots
+# full every launch would have held for good (it took the cost as COST then).
 sr_cf_slot_free_for = {
 	OR = {
 		sr_cf_has_free_slot = yes
 		AND = {
 			sr_colonies_full_enabled = yes
 			sr_cf_first_store_value > 0
-			sr_cf_first_store_value < { value = $COST$ add = 1 }
 		}
 	}
 }

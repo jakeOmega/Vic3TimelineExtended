@@ -530,19 +530,35 @@ class GateScriptTest(unittest.TestCase):
         self.assertNotIn("sr_apply_solar_colonization_progress_loss", self.windows)
 
     def test_a_loss_takes_one_goal_at_most(self):
-        # loss = min(months x pace, goal, progress): staged fleets past one goal
-        # are never touched, and progress never goes below zero.
+        # loss = min(months x pace, goal, room): staged fleets past one goal are
+        # never touched. The room is the progress, so it never goes below zero,
+        # but under Full Colonies Solar System Colonization's bar may go to minus
+        # its goal, a debt new progress makes up before any colony ship is built
+        # (the owner, 2026-12-05).
         body = _block(self.effects, "sr_lose_progress_months")
         steps = re.findall(r"(value|multiply|max) = (\S+)", body)
         self.assertEqual(steps, [("value", "sr_event_pace_value"), ("multiply", "$MONTHS$"),
-                                 ("max", "sr_$MILESTONE$_goal"), ("max", "var:sr_progress_$MILESTONE$")])
+                                 ("max", "sr_$MILESTONE$_goal"), ("max", "sr_progress_loss_room_$MILESTONE$")])
+        values = _strip(_raw("common", "script_values", "space_race_values.txt"))
+        for m in ("suborbital", "orbital", "moon_landing", "probe", "mars_landing", "interstellar_probe"):
+            with self.subTest(milestone=m):
+                self.assertEqual(_block(values, f"sr_progress_loss_room_{m}").split(),
+                                 ["value", "=", f"sr_progress_{m}_value"])
+        room = _block(values, "sr_progress_loss_room_solar_colonization").split()
+        self.assertEqual(room[:3], ["value", "=", "sr_progress_solar_colonization_value"])
+        self.assertIn("sr_colonies_full_enabled", room)
+        self.assertEqual(room[-3:], ["min", "=", "0"])
         goal = 400.0
-        for progress in (10.0, 400.0, 1000.0):
-            for loss_wanted in (30.0, 500.0):
-                loss = min(loss_wanted, goal, progress)
-                after = progress - loss
-                self.assertGreaterEqual(after, 0)
-                self.assertGreaterEqual(after, progress - goal)
+        for full in (False, True):
+            for progress in (-400.0, -150.0, 0.0, 10.0, 400.0, 1000.0):
+                if progress < 0 and not full:
+                    continue
+                for loss_wanted in (30.0, 500.0):
+                    with self.subTest(full=full, progress=progress, loss=loss_wanted):
+                        room_now = max(progress + (goal if full else 0), 0)
+                        after = progress - min(loss_wanted, goal, room_now)
+                        self.assertGreaterEqual(after, -goal if full else 0)
+                        self.assertGreaterEqual(after, progress - goal)
 
     def test_global_variable_reads_are_guarded(self):
         values = _strip(_raw("common", "script_values", "sr_launch_window_values.txt"))

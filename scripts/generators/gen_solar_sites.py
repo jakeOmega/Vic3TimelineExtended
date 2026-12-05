@@ -1203,12 +1203,13 @@ def full_reach(site: Site) -> str:
             f"sr_cf_war_clear_{fleet_location(site)} = yes }} }}")
 
 
-def cf_slot_for(site: Site) -> str:
+def cf_slot_for(site: "Site | None") -> str:
     """A slot for the world's colony ship: an empty one, or under Full Colonies our
-    lowest store at Earth when the launch's cost draws it to nothing and so frees
-    its slot (sr_cf_slot_free_for, sr_site_triggers.txt; colony ships design § 14:
-    the draw takes the stores first, lowest slot first)."""
-    return f"sr_cf_slot_free_for = {{ COST = sr_cf_cost_{site.key} }}"
+    lowest store at Earth, whose slot the launch takes when none is empty
+    (sr_cf_slot_free_for, sr_site_triggers.txt; colony ships design § 14 and the
+    owner's every month's progress aboard, 2026-12-05). The same for every
+    world: the cost no longer decides it."""
+    return "sr_cf_slot_free_for = yes"
 
 
 def cf_found_now_call(site: Site) -> str:
@@ -2462,15 +2463,15 @@ def render_fleet_triggers() -> list[str]:
             "sr_cf_target_reach_ever = {", "\tOR = {",
             *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} sr_cf_reach_ever_{fleet_location(s)} = yes }}" for s in beyond],
             "\t}", "}",
-            "sr_cf_target_has_slot = {", "\tOR = {",
-            *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} {cf_slot_for(s)} }}" for s in beyond],
-            "\t}", "}",
-            "# With no target: some world beyond the Moon open to us has a slot for its",
-            "# colony fleet (cf_slot_for: a free slot, or our lowest store drawn to nothing",
-            "# by its cost; colony ships design § 14).",
+            "sr_cf_target_has_slot = {", "\tsr_cf_target_beyond_moon = yes",
+            f"\t{cf_slot_for(None)}", "}",
+            "# With no target: a free slot, or some world beyond the Moon open to us and a",
+            "# slot for its colony fleet (cf_slot_for: our lowest store's, under Full;",
+            "# colony ships design § 14).",
             "sr_cf_any_has_slot = {", "\tOR = {", "\t\tsr_cf_has_free_slot = yes",
-            *[f"\t\tAND = {{ sr_cf_targetable_{s.key} = yes {cf_slot_for(s)} }}" for s in beyond],
-            "\t}", "}",
+            "\t\tAND = {", f"\t\t\t{cf_slot_for(None)}", "\t\t\tOR = {",
+            *[f"\t\t\t\tsr_cf_targetable_{s.key} = yes" for s in beyond],
+            "\t\t\t}", "\t\t}", "\t}", "}",
             "# ... no enemy fleet at its location or on its way there that could catch a",
             "# colony ship (Stage 2, § 5).",
             "sr_cf_target_war_clear = {", "\tOR = {",
@@ -2508,8 +2509,8 @@ def render_fleet_triggers() -> list[str]:
             "#                           paid launch the approach accepts, or a torch; Mercury and",
             "#                           the Moon always)",
             "#   sr_cf_eligible_<key>    the automatic pick may take it: targetable, a fleet slot free",
-            "#                           or under Full our lowest store, drawn to nothing by the cost",
-            "#                           (sr_cf_slot_free_for; not for the Moon, founded at",
+            "#                           or under Full our lowest store at Earth, whose slot the",
+            "#                           launch takes (sr_cf_slot_free_for; not for the Moon, founded at",
             "#                           once), departs, under Full the leg in reach and no enemy",
             "#                           fleet at Earth (colony ships design § 3.1) or one at the",
             "#                           world's location or bound there that could catch it (§ 5),",

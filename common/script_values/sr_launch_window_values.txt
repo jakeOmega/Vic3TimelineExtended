@@ -75,23 +75,32 @@ sr_launch_fleet_cost = {
 # ======= Display (gui/sr_launch_window_widgets.gui) =======
 # Read by the solar colonization panel only; no script reads them.
 
-# Fleets staged in orbit: progress in goals.
+# Fleets staged in orbit: progress in goals. Under Full Colonies every month's
+# progress goes aboard our colony fleets at Earth (sr_cf_load_month; the owner,
+# 2026-12-05), so held progress, the bar with them, is what is staged.
 sr_launch_staged_fleets = {
-	value = sr_progress_solar_colonization_value
+	value = sr_colonization_progress_held
 	divide = sr_solar_colonization_goal
 }
 
 # 1 while a full bar waits: the programme runs, a colony is left to claim, and
 # staged progress covers at least one goal. Fusion drives can still leave a
 # bar waiting for a moment, between a fill and the month's launch, so the line
-# reads the bar, not the windows.
+# reads the bar, not the windows. Under Full with By Hand dispatch nothing
+# waits for a window: the colony fleets at Earth wait for our orders.
 sr_launch_staged_shown = {
 	value = 0
 	if = {
 		limit = {
 			sr_solar_colonization_running = yes
 			sr_any_site_unclaimed = yes
-			sr_progress_solar_colonization_value >= sr_solar_colonization_goal
+			sr_colonization_progress_held >= sr_solar_colonization_goal
+			NOT = {
+				AND = {
+					sr_colonies_full_enabled = yes
+					has_variable = sr_cf_by_hand
+				}
+			}
 		}
 		value = 1
 	}

@@ -195,7 +195,7 @@ SLOT_ACTIONS = ("clear", "month", "arrive", "note", "new_at_earth", "take_marine
                 "gather", "apply_losses", "toggle_destroy", "ai_recall", "debug_drive",
                 "ai_assault", "debug_icpt", "icpt_repoint", "reserve_in", "set_pick", "set_posture", "set_target",
                 "xfer_open", "xfer_step", "transfer", "land_pick", "embark_pick", "found_pick",
-                "cf_draw", "cf_load", "cf_new_store", "cf_migrate",
+                "cf_draw", "cf_load", "cf_new_store", "cf_unstore", "cf_migrate",
                 "ld_open_land", "ld_open_embark", "ld_step", "migrate_ticks",
                 "bt_setup", "bt_target", "bt_battery", "bt_ready", "bt_ai", "bt_snap", "bt_count", "bt_apply", "bt_left", "bt_end",
                 "retreat", "set_stance", "cycle_stance", "toggle_pursue", "ai_threat", "ai_guard", "fc_slot")
@@ -494,17 +494,19 @@ def render_values() -> str:
     out += ["# ===== Colony ship strength's stores (colony ships design § 14), country scope =====",
             "# A store is a fleet of ours of colony ships alone waiting at Earth with no site",
             "# (sr_fl_<n>_cf_store). Every store's strength; the lowest store's (0 with none),",
-            "# which a launch with no free slot may draw to nothing and so free its slot",
-            "# (sr_cf_slot_free_for); and our funds for an Automatic launch, the bar's",
+            "# whose slot a launch with no empty one takes (sr_cf_slot_free_for,",
+            "# sr_cf_store_fleet); and our funds for an Automatic launch, the bar's",
             "# progress and every store's strength, since a launch draws the stores first",
-            "# (sr_cf_spend).",
+            "# (sr_cf_spend). A setback's debt (the bar below 0 under Full; the owner,",
+            "# 2026-12-05) delays new colony ships, never the ones already at Earth, so the",
+            "# bar counts here from 0.",
             "sr_cf_store_total = {", "\tvalue = 0",
             *[f"\tif = {{ limit = {{ {var(n, 'cf_store')} = yes }} add = {var(n, 'colony_strength_value')} }}"
               for n in range(1, SLOTS + 1)], "}",
             "sr_cf_first_store_value = {", "\tvalue = 0",
             *_chain([(f"{var(n, 'cf_store')} = yes", [f"value = {var(n, 'colony_strength_value')}"])
                      for n in range(1, SLOTS + 1)]), "}",
-            "sr_cf_funds = { value = sr_progress_solar_colonization_value add = sr_cf_store_total }", ""]
+            "sr_cf_funds = { value = sr_progress_solar_colonization_value min = 0 add = sr_cf_store_total }", ""]
     out += ["# ===== Totals, country scope =====",
             "sr_fl_strength_total = {", "\tvalue = 0", *[f"\tadd = {var(n, 'strength')}" for n in range(1, SLOTS + 1)], "}",
             "sr_fl_strength_full_total = {", "\tvalue = 0",
@@ -992,7 +994,7 @@ def render_colony_slot_triggers(n: int) -> list[str]:
             f"{var(n, 'can_found')} = {{ {var(n, 'has_site_here')} = yes NOT = {{ {var(n, 'enemy_here')} = yes }} }}",
             "# A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.",
             "# The next Automatic launch draws its strength first (sr_cf_spend), for a player",
-            "# as for the AI; under By Hand the month's load goes into the lowest one",
+            "# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)",
             "# (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).",
             "# Only under Full Colonies, the one setting whose launch draws a store: a fleet",
             "# left waiting at Earth when the rule goes to Simple keeps its strength and is",
@@ -2840,8 +2842,10 @@ def render_colony_effects() -> list[str]:
     out += _chain([(f"local_var:sr_fl_n = {n}", [f"sr_fl_cf_launch = {{ N = {n} LOC = $LOC$ CODE = $CODE$ }}"])
                    for n in range(1, SLOTS + 1)])
     out += ["}",
-            "# By Hand (§ 14): our lowest store (sr_fl_<n>_cf_store: colony ships alone at",
-            "# Earth with no site) in local_var:sr_fl_n, 0 none. The month's load goes into it.",
+            "# Our lowest store (sr_fl_<n>_cf_store: colony ships alone at Earth with no",
+            "# site) in local_var:sr_fl_n, 0 none. The month's load goes into it",
+            "# (sr_cf_load_month), and a launch with no empty slot takes its slot",
+            "# (sr_cf_store_fleet).",
             "sr_fl_cf_find_store = {",
             "\tset_local_variable = { name = sr_fl_n value = 0 }"]
     out += _chain([(f"{var(n, 'cf_store')} = yes", [f"set_local_variable = {{ name = sr_fl_n value = {n} }}"])
