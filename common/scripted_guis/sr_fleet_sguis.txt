@@ -124,9 +124,18 @@ sr_fleet_go_sgui = {
 				sr_fl_op_check = { TEST = colony_alone }
 			}
 		}
+		# The route limit (the owner, 2026-12-05): its own line, and the line
+		# below then holds for it, so a greyed Go names only the limit.
+		custom_tooltip = {
+			text = sr_fl_route_long_tt
+			NOT = { sr_fl_op_check = { TEST = pick_too_long } }
+		}
 		custom_tooltip = {
 			text = sr_fl_short_tt
-			sr_fl_op_check = { TEST = can_go }
+			OR = {
+				sr_fl_op_check = { TEST = can_go }
+				sr_fl_op_check = { TEST = pick_too_long }
+			}
 		}
 	}
 

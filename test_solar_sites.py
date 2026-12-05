@@ -987,7 +987,11 @@ class FleetTest(unittest.TestCase):
                 self.assertIn(f"min = {gss.SCORE_FLOOR}", body)
         self.assertGreater(gss.SCORE_FLOOR, -1000)  # above sr_cf_no_score
         self.assertIn("sr_cf_no_score = { value = -1000 }", self.values)
-        self.assertIn(f"sr_cf_horizon_months = {{ value = {gss.HORIZON_MONTHS} }}", self.values)
+        # The route limit (the owner, 2026-12-05): 168 months, twice a fleet of
+        # tenders' 84 months of supply; the fleets read it in quarters.
+        self.assertEqual(gss.ROUTE_LIMIT_MONTHS, 168)
+        self.assertIn(f"sr_route_limit_months = {{ value = {gss.ROUTE_LIMIT_MONTHS} }}", self.values)
+        self.assertIn("sr_route_limit_quarters = { value = sr_route_limit_months multiply = 4 }", self.values)
 
     def test_the_stage_recompute_lists_each_stage_s_worlds_and_completes(self):
         body = _block(self.effects, "sr_sites_recompute_stage")

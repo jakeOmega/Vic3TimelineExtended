@@ -8898,6 +8898,16 @@ types space_race_widget_types
 				tooltip = "je_space_race_widget_dp_supply_short_tt"
 				block "dr_weeks_short" {}
 			}
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 60
+				align = left|nobaseline
+				using = te_sr_fontsize_row
+				elide = right
+				tooltip = "je_space_race_widget_dp_route_long_tt"
+				block "dr_weeks_long" {}
+			}
 		}
 		widget = {
 			size = { 60 24 }

@@ -1147,9 +1147,14 @@ def render_readers(plans: list[BodyPlan], transit_plans: list[TransitPlan]) -> l
             f"\tvalue = sr_window_premium_now_{k}",
             f"\tif = {{ limit = {{ sr_launch_has_ntp = yes }} value = sr_window_premium_now_ntp_{k} }}",
             "}",
+            # Races Only's draw (sr_launch_best_cost, sr_launch_site_departs): never
+            # past the route limit on our drive (gen_solar_sites.ROUTE_LIMIT_MONTHS;
+            # the owner, 2026-12-05), so a stage whose worlds are all beyond it
+            # waits for a better drive, its bar kept.
             f"sr_launch_cost_{k} = {{",
             "\tvalue = sr_launch_never",
-            f"\tif = {{ limit = {{ sr_launch_departs_free = {{ BODY = {k} }} }} value = 0 }}",
+            f"\tif = {{ limit = {{ sr_transit_months_{k} > sr_route_limit_months }} value = sr_launch_never }}",
+            f"\telse_if = {{ limit = {{ sr_launch_departs_free = {{ BODY = {k} }} }} value = 0 }}",
             f"\telse_if = {{ limit = {{ sr_launch_departs_paid = {{ BODY = {k} }} }} value = sr_window_premium_country_{k} }}",
             "}",
             f"sr_launch_months_cost_{k} = {{",

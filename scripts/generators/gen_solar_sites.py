@@ -379,7 +379,13 @@ SCORE_PER_INBOUND = 10
 SCORE_BEATEN = 60
 SCORE_PER_CREW_ROOM = 1
 SCORE_FLOOR = -900  # above sr_cf_no_score (-1000), the "nothing eligible" mark
-HORIZON_MONTHS = 180
+# The route limit (the owner, 2026-12-05): no fleet and no colony program sets out
+# on a trip longer than this, twice a fleet of tenders' 84 months of supply. It
+# replaced the colony draw's 15-year horizon (180 months), and covers a target
+# chosen by hand, Races Only's draw and every fleet leg (gen_space_fleets
+# may_depart). The owner accepted that under Races Only the world can wait at
+# stage 4 or 5 for someone's better drive ("it is acceptable").
+ROUTE_LIMIT_MONTHS = 168
 
 # Population (slices 2-3 design § 10): growth a month, people a crew of one
 # module level, the priority weights (Closed, Low, Normal, High).
@@ -2476,7 +2482,7 @@ def render_fleet_triggers() -> list[str]:
             "sr_cf_any_wants_slot = {", "\tOR = {",
             *[f"\t\tAND = {{ sr_cf_targetable_{s.key} = yes sr_cf_funds >= sr_cf_goal_{s.key} "
               f"sr_cf_departs_{s.key} = yes {full_reach(s)} sr_cf_funds >= sr_cf_cost_{s.key} "
-              f"sr_transit_months_{transit_body(s)} <= sr_cf_horizon_months }}" for s in beyond],
+              f"sr_transit_months_{transit_body(s)} <= sr_route_limit_months }}" for s in beyond],
             "\t}", "}",
             "# The Target button's world (scope:site) is beyond the Moon and never in reach on",
             "# our drive (its hover says so; choosing it stays open: a later drive reaches it).",
@@ -2508,7 +2514,8 @@ def render_fleet_triggers() -> list[str]:
             "#                           fleet at Earth (colony ships design § 3.1) or one at the",
             "#                           world's location or bound there that could catch it (§ 5),",
             "#                           its cost covered by our funds (the bar and, under Full, our",
-            f"#                           stores: sr_cf_funds), its transit within {HORIZON_MONTHS} months (design § 7);",
+            "#                           stores: sr_cf_funds), its transit within the route limit,",
+            f"#                           {ROUTE_LIMIT_MONTHS} months (sr_route_limit_months; design § 7's horizon until 2026-12-05);",
             "#                           the goal alone first, the cheap test before the window's",
             "#   sr_cf_beaten_<key>      a fleet already on its way lands no later than ours would"]
     for site in SITES:
@@ -2543,7 +2550,7 @@ def render_fleet_triggers() -> list[str]:
                 f"\tsr_cf_departs_{k} = yes",
                 *([] if site in LUNAR else [f"\t{full_reach(site)}"]),
                 f"\tsr_cf_funds >= sr_cf_cost_{k}",
-                f"\tsr_transit_months_{tb} <= sr_cf_horizon_months",
+                f"\tsr_transit_months_{tb} <= sr_route_limit_months",
                 "}",
                 f"sr_cf_beaten_{k} = {{",
                 f"\thas_global_variable = sr_site_inbound_first_{k}",
@@ -2556,12 +2563,22 @@ def render_fleet_triggers() -> list[str]:
             "# The target can be launched for now: targetable, a fleet slot free (not for the",
             "# Moon, founded at once; slots never fill under races only), under Full the leg in",
             "# reach and no enemy fleet at Earth, nor one at the world's location or bound",
-            "# there that could catch it, departs, its cost covered.",
+            "# there that could catch it, departs, its transit within the route limit (the",
+            "# owner, 2026-12-05: a target chosen by hand too, under every setting), its cost",
+            "# covered. The bar keeps its progress while it waits.",
             "sr_cf_target_ready = {", "\thas_variable = sr_cf_target", "\tOR = {"]
     out += [f"\t\tAND = {{ var:sr_cf_target = {s.index} sr_cf_targetable_{s.key} = yes "
             + ("" if s in LUNAR else f"{cf_slot_for(s)} {full_reach(s)} ")
-            + f"sr_cf_departs_{s.key} = yes sr_cf_funds >= sr_cf_cost_{s.key} }}" for s in SITES]
+            + f"sr_cf_departs_{s.key} = yes sr_transit_months_{transit_body(s)} <= sr_route_limit_months "
+            + f"sr_cf_funds >= sr_cf_cost_{s.key} }}" for s in SITES]
     out += ["\t}", "}", "",
+            "# The Target button's world (scope:site): its trip on our drive now is longer than",
+            "# the route limit (its hover says so; choosing it stays open: the program waits",
+            "# for a drive or a month that brings it within).",
+            "sr_cf_scope_site_too_long = {", "\tOR = {",
+            *[f"\t\tAND = {{ scope:site = {s.index} sr_transit_months_{transit_body(s)} > sr_route_limit_months }}"
+              for s in SITES if s not in LUNAR],
+            "\t}", "}", "",
             "# The scripted GUIs' world (scope:site): targetable, our target, held by THIS.",
             "sr_cf_scope_site_targetable = {", "\tOR = {"]
     out += [f"\t\tAND = {{ scope:site = {s.index} sr_cf_targetable_{s.key} = yes }}" for s in SITES]
@@ -2653,7 +2670,11 @@ def render_fleet_values() -> list[str]:
            "# A colony's goal at each stage (the races-only bar reads the current stage's",
            "# through sr_solar_colonization_goal, space_race_values.txt).",
            *[f"sr_colonization_goal_stage_{s} = {{ value = {g} }}" for s, g in STAGE_GOALS.items()],
-           f"sr_cf_horizon_months = {{ value = {HORIZON_MONTHS} }}",
+           "# The route limit (ROUTE_LIMIT_MONTHS; the owner, 2026-12-05): no fleet leg and no",
+           "# colony program's trip longer, twice a fleet of tenders' 84 months of supply. In",
+           "# quarters for the fleets' legs (sr_fl_<n>_leg_quarters_<loc>). Any scope.",
+           f"sr_route_limit_months = {{ value = {ROUTE_LIMIT_MONTHS} }}",
+           "sr_route_limit_quarters = { value = sr_route_limit_months multiply = 4 }",
            "sr_cf_no_score = { value = -1000 }",
            "",
            "# Per world, country scope:",
@@ -4937,7 +4958,7 @@ def render_window_values() -> list[str]:
     design § 6): Next Windows' rows and the Staged in Orbit tooltip's lines."""
     out = ["# ===== Destinations in reach (colony management design § 6) =====",
            "# Country scope, per destination: 1 with a world THIS may target there",
-           "# (sr_cf_targetable_<key>) within its drive's horizon (sr_cf_horizon_months),",
+           "# (sr_cf_targetable_<key>) within the route limit on its drive (sr_route_limit_months),",
            "# 2 with one beyond it, 0 with none."]
     for body in WINDOW_ORDER:
         targetable = " ".join(f"sr_cf_targetable_{s.key} = yes" for s in window_worlds(body))
@@ -4946,7 +4967,7 @@ def render_window_values() -> list[str]:
                 "\tif = {",
                 f"\t\tlimit = {{ OR = {{ {targetable} }} }}",
                 "\t\tvalue = 2",
-                f"\t\tif = {{ limit = {{ sr_transit_months_{body} <= sr_cf_horizon_months }} value = 1 }}",
+                f"\t\tif = {{ limit = {{ sr_transit_months_{body} <= sr_route_limit_months }} value = 1 }}",
                 "\t}",
                 "}"]
     return out

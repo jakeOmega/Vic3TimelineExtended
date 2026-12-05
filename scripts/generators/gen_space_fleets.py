@@ -737,6 +737,10 @@ def render_slot_triggers(n: int) -> list[str]:
                 # the Space Program's, not the military's).
                 f"\tOR = {{ {var(n, 'strength')} >= sr_fl_minimum_strength {var(n, 'colony_alone')} = yes }}",
                 f"\t{var(n, 'dv_value')} >= {var(n, f'leg_dv_{b.key}')}",
+                # The route limit (the owner, 2026-12-05; gen_solar_sites.
+                # ROUTE_LIMIT_MONTHS): no leg longer, player's or AI's, which
+                # every order and the AI's every move pass through here.
+                f"\t{var(n, f'leg_quarters_{b.key}')} <= sr_route_limit_quarters",
                 # UI pass design § 10: no Space Command, no fleet orders.
                 f"\tOR = {{ sr_sc_operational = yes {var(n, 'colony_alone')} = yes }}"]
         if b.code != EARTH:
@@ -761,6 +765,15 @@ def render_slot_triggers(n: int) -> list[str]:
             f"\thas_variable = sr_fl_dest_pick_{n}",
             "\tOR = {"]
     out += [f"\t\tAND = {{ var:sr_fl_dest_pick_{n} = {b.code} {var(n, f'may_depart_{b.key}')} = yes }}" for b in LOCATIONS]
+    out += ["\t}", "}",
+            "# ... and its leg is longer than the route limit (Go's own line, so the greyed",
+            "# button names it: sr_fleet_go_sgui).",
+            f"{var(n, 'pick_too_long')} = {{",
+            f"\thas_variable = sr_fl_dest_pick_{n}",
+            f"\thas_variable = {loc}",
+            "\tOR = {"]
+    out += [f"\t\tAND = {{ var:sr_fl_dest_pick_{n} = {b.code} NOT = {{ var:{loc} = {b.code} }} "
+            f"{var(n, f'leg_quarters_{b.key}')} > sr_route_limit_quarters }}" for b in LOCATIONS]
     out += ["\t}", "}",
             "# Transfer's two ways (sr_fl_<n>_can_transfer): another fleet of ours at the",
             "# same location to move into (Merge's old test) ...",
@@ -3937,11 +3950,15 @@ def _dest_row(n: int, b: glw.Location) -> list[str]:
     rows = _override("dr_visible", f'visible = "[Not( {_eq(loc, b.code)} )]"')
     rows += _override("dr_name", f'text = "sr_loc_name_{k}"')
     # The weeks red when the leg lasts longer than the fleet's supply (2026-12-04,
-    # supply in transit): it may still leave, and loses strength on the way.
-    supplied = f"GreaterThanOrEqualTo_CFixedPoint( {_sv(var(n, 'supply_quarters'))}, {_sv(var(n, f'leg_quarters_{k}'))} )"
-    rows += _override("dr_weeks", f'visible = "[{supplied}]"', f'raw_text = "[{_sv(var(n, f"leg_quarters_{k}"))}|0]"')
-    rows += _override("dr_weeks_short", f'visible = "[Not( {supplied} )]"',
-                      f'raw_text = "#R [{_sv(var(n, f"leg_quarters_{k}"))}|0]#!"')
+    # supply in transit): it may still leave, and loses strength on the way. Red
+    # with their own hover past the route limit (the owner, 2026-12-05): it can't.
+    weeks = _sv(var(n, f"leg_quarters_{k}"))
+    supplied = f"GreaterThanOrEqualTo_CFixedPoint( {_sv(var(n, 'supply_quarters'))}, {weeks} )"
+    within = f"GreaterThanOrEqualTo_CFixedPoint( {_sv('sr_route_limit_quarters')}, {weeks} )"
+    rows += _override("dr_weeks", f'visible = "[And( {within}, {supplied} )]"', f'raw_text = "[{weeks}|0]"')
+    rows += _override("dr_weeks_short", f'visible = "[And( {within}, Not( {supplied} ) )]"',
+                      f'raw_text = "#R [{weeks}|0]#!"')
+    rows += _override("dr_weeks_long", f'visible = "[Not( {within} )]"', f'raw_text = "#R [{weeks}|0]#!"')
     rows += _override("dr_dv_covered", f'visible = "[{covered}]"', f'raw_text = "[{_sv(leg_dv)}|1]"')
     rows += _override("dr_dv_short", f'visible = "[Not( {covered} )]"', f'raw_text = "#R [{_sv(leg_dv)}|1]#!"')
     if b.code == EARTH or b.body not in glw.WINDOW_BODY_KEYS:

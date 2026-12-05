@@ -197,7 +197,11 @@ sr_colonization_goal_stage_2 = { value = 525 }
 sr_colonization_goal_stage_3 = { value = 600 }
 sr_colonization_goal_stage_4 = { value = 700 }
 sr_colonization_goal_stage_5 = { value = 800 }
-sr_cf_horizon_months = { value = 180 }
+# The route limit (ROUTE_LIMIT_MONTHS; the owner, 2026-12-05): no fleet leg and no
+# colony program's trip longer, twice a fleet of tenders' 84 months of supply. In
+# quarters for the fleets' legs (sr_fl_<n>_leg_quarters_<loc>). Any scope.
+sr_route_limit_months = { value = 168 }
+sr_route_limit_quarters = { value = sr_route_limit_months multiply = 4 }
 sr_cf_no_score = { value = -1000 }
 
 # Per world, country scope:
@@ -24519,14 +24523,14 @@ sr_ws_colonies_sum = {
 
 # ===== Destinations in reach (colony management design § 6) =====
 # Country scope, per destination: 1 with a world THIS may target there
-# (sr_cf_targetable_<key>) within its drive's horizon (sr_cf_horizon_months),
+# (sr_cf_targetable_<key>) within the route limit on its drive (sr_route_limit_months),
 # 2 with one beyond it, 0 with none.
 sr_window_reach_moon = {
 	value = 0
 	if = {
 		limit = { OR = { sr_cf_targetable_shackleton = yes sr_cf_targetable_peary = yes sr_cf_targetable_tranquility = yes sr_cf_targetable_marius_hills = yes sr_cf_targetable_daedalus = yes sr_cf_targetable_imbrium = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_moon <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_moon <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_mars = {
@@ -24534,7 +24538,7 @@ sr_window_reach_mars = {
 	if = {
 		limit = { OR = { sr_cf_targetable_valles_marineris = yes sr_cf_targetable_olympus_mons = yes sr_cf_targetable_hellas_planitia = yes sr_cf_targetable_utopia_planitia = yes sr_cf_targetable_arcadia_planitia = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_mars <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_mars <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_ceres = {
@@ -24542,7 +24546,7 @@ sr_window_reach_ceres = {
 	if = {
 		limit = { OR = { sr_cf_targetable_ceres = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_ceres <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_ceres <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_vesta = {
@@ -24550,7 +24554,7 @@ sr_window_reach_vesta = {
 	if = {
 		limit = { OR = { sr_cf_targetable_vesta = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_vesta <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_vesta <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_psyche = {
@@ -24558,7 +24562,7 @@ sr_window_reach_psyche = {
 	if = {
 		limit = { OR = { sr_cf_targetable_psyche = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_psyche <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_psyche <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_pallas = {
@@ -24566,7 +24570,7 @@ sr_window_reach_pallas = {
 	if = {
 		limit = { OR = { sr_cf_targetable_pallas = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_pallas <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_pallas <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_hygiea = {
@@ -24574,7 +24578,7 @@ sr_window_reach_hygiea = {
 	if = {
 		limit = { OR = { sr_cf_targetable_hygiea = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_hygiea <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_hygiea <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_jupiter = {
@@ -24582,7 +24586,7 @@ sr_window_reach_jupiter = {
 	if = {
 		limit = { OR = { sr_cf_targetable_io = yes sr_cf_targetable_europa = yes sr_cf_targetable_ganymede = yes sr_cf_targetable_callisto = yes sr_cf_targetable_himalia = yes sr_cf_targetable_amalthea = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_jupiter <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_jupiter <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_venus = {
@@ -24590,7 +24594,7 @@ sr_window_reach_venus = {
 	if = {
 		limit = { OR = { sr_cf_targetable_venus = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_venus <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_venus <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_mercury = {
@@ -24598,7 +24602,7 @@ sr_window_reach_mercury = {
 	if = {
 		limit = { OR = { sr_cf_targetable_mercury = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_mercury <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_mercury <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_saturn = {
@@ -24606,7 +24610,7 @@ sr_window_reach_saturn = {
 	if = {
 		limit = { OR = { sr_cf_targetable_titan = yes sr_cf_targetable_enceladus = yes sr_cf_targetable_rhea = yes sr_cf_targetable_mimas = yes sr_cf_targetable_iapetus = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_saturn <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_saturn <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_uranus = {
@@ -24614,7 +24618,7 @@ sr_window_reach_uranus = {
 	if = {
 		limit = { OR = { sr_cf_targetable_titania = yes sr_cf_targetable_oberon = yes sr_cf_targetable_miranda = yes sr_cf_targetable_ariel = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_uranus <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_uranus <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_neptune = {
@@ -24622,7 +24626,7 @@ sr_window_reach_neptune = {
 	if = {
 		limit = { OR = { sr_cf_targetable_triton = yes sr_cf_targetable_proteus = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_neptune <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_neptune <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_pluto = {
@@ -24630,7 +24634,7 @@ sr_window_reach_pluto = {
 	if = {
 		limit = { OR = { sr_cf_targetable_pluto = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_pluto <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_pluto <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_eris = {
@@ -24638,7 +24642,7 @@ sr_window_reach_eris = {
 	if = {
 		limit = { OR = { sr_cf_targetable_eris = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_eris <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_eris <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_makemake = {
@@ -24646,7 +24650,7 @@ sr_window_reach_makemake = {
 	if = {
 		limit = { OR = { sr_cf_targetable_makemake = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_makemake <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_makemake <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_haumea = {
@@ -24654,7 +24658,7 @@ sr_window_reach_haumea = {
 	if = {
 		limit = { OR = { sr_cf_targetable_haumea = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_haumea <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_haumea <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_sedna = {
@@ -24662,6 +24666,6 @@ sr_window_reach_sedna = {
 	if = {
 		limit = { OR = { sr_cf_targetable_sedna = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_sedna <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_sedna <= sr_route_limit_months } value = 1 }
 	}
 }

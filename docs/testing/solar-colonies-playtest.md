@@ -2322,3 +2322,25 @@ Full Colonies.
    at about 9 km/s; Go sends a full chemical fleet. Console-move a chemical fleet with full tanks to Mercury: its
    rows show Earth at about 201 weeks and 8 km/s, Venus at 182 weeks and 2.3 km/s, both in black; a rapid response
    fleet's show Earth in about 13 weeks near Mercury's best month, 201 two months either side of it. A fleet that came in by the flyby shows Earth in red until it refills.
+
+## The route limit: no trip past 168 months (#2422, 2026-12-05)
+
+The owner accepted the world-wide wait this brings at stage 4 or 5. No fleet and no colony fleet sets out on a
+trip of more than 168 months (672 weeks, twice a fleet of tenders' 84 months of supply), under every colony
+setting. Fleets read it in Go and every other departure; Simple and Full colonies in their pick and their target;
+Races Only in its founding draw, which read no transit before. No self-check: the tests evaluate the triggers and
+the values from the files, and the figures are a constant of `gen_solar_sites`.
+
+1. **Fleet Destination (chemical rockets).** From Earth, Uranus's row shows about 769 weeks in red, Neptune's
+   about 1,477; the hover reads "Too Long". Choose Uranus: Go stays grayed and its hover names the 672-week limit,
+   not supply. Saturn's row (about 292 weeks) is within the limit: if it is red, its hover is the supply's.
+2. **Fusion.** With Fusion Power, Uranus's row (about 146 weeks) is black. Pluto's (about 532) is within the limit
+   but past every fleet's supply, so its hover is the supply's. Makemake, Haumea, Sedna and Eris read "Too Long"
+   until the fusion torch.
+3. **Races Only, stage 4.** In a Races Only game where every country is on chemical rockets at stage 4, the bar
+   fills and holds; no colony is founded at Uranus or Neptune until a country has Fusion Power, and then only by
+   that country. The Colonies tab's text says "within 14 years".
+4. **Simple and Full, a target too far.** Choose a Uranus world as the target on chemical rockets: the Colony
+   Target window's hover says "more than 168 months". The bar fills and holds; no fleet sets out. Research Fusion
+   Power: the next launch month sends it.
+5. **The automatic pick.** With no target, a full bar on chemical rockets never sends a fleet past Saturn.

@@ -10305,7 +10305,8 @@ sr_window_premium_country_mars = {
 }
 sr_launch_cost_mars = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = mars } } value = 0 }
+	if = { limit = { sr_transit_months_mars > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = mars } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = mars } } value = sr_window_premium_country_mars }
 }
 sr_launch_months_cost_mars = {
@@ -10354,7 +10355,8 @@ sr_window_premium_country_ceres = {
 }
 sr_launch_cost_ceres = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = ceres } } value = 0 }
+	if = { limit = { sr_transit_months_ceres > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = ceres } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = ceres } } value = sr_window_premium_country_ceres }
 }
 sr_launch_months_cost_ceres = {
@@ -10403,7 +10405,8 @@ sr_window_premium_country_vesta = {
 }
 sr_launch_cost_vesta = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = vesta } } value = 0 }
+	if = { limit = { sr_transit_months_vesta > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = vesta } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = vesta } } value = sr_window_premium_country_vesta }
 }
 sr_launch_months_cost_vesta = {
@@ -10452,7 +10455,8 @@ sr_window_premium_country_psyche = {
 }
 sr_launch_cost_psyche = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = psyche } } value = 0 }
+	if = { limit = { sr_transit_months_psyche > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = psyche } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = psyche } } value = sr_window_premium_country_psyche }
 }
 sr_launch_months_cost_psyche = {
@@ -10501,7 +10505,8 @@ sr_window_premium_country_pallas = {
 }
 sr_launch_cost_pallas = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = pallas } } value = 0 }
+	if = { limit = { sr_transit_months_pallas > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = pallas } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = pallas } } value = sr_window_premium_country_pallas }
 }
 sr_launch_months_cost_pallas = {
@@ -10550,7 +10555,8 @@ sr_window_premium_country_hygiea = {
 }
 sr_launch_cost_hygiea = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = hygiea } } value = 0 }
+	if = { limit = { sr_transit_months_hygiea > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = hygiea } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = hygiea } } value = sr_window_premium_country_hygiea }
 }
 sr_launch_months_cost_hygiea = {
@@ -10599,7 +10605,8 @@ sr_window_premium_country_jupiter = {
 }
 sr_launch_cost_jupiter = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = jupiter } } value = 0 }
+	if = { limit = { sr_transit_months_jupiter > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = jupiter } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = jupiter } } value = sr_window_premium_country_jupiter }
 }
 sr_launch_months_cost_jupiter = {
@@ -10648,7 +10655,8 @@ sr_window_premium_country_venus = {
 }
 sr_launch_cost_venus = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = venus } } value = 0 }
+	if = { limit = { sr_transit_months_venus > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = venus } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = venus } } value = sr_window_premium_country_venus }
 }
 sr_launch_months_cost_venus = {
@@ -10697,7 +10705,8 @@ sr_window_premium_country_saturn = {
 }
 sr_launch_cost_saturn = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = saturn } } value = 0 }
+	if = { limit = { sr_transit_months_saturn > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = saturn } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = saturn } } value = sr_window_premium_country_saturn }
 }
 sr_launch_months_cost_saturn = {
@@ -10746,7 +10755,8 @@ sr_window_premium_country_uranus = {
 }
 sr_launch_cost_uranus = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = uranus } } value = 0 }
+	if = { limit = { sr_transit_months_uranus > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = uranus } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = uranus } } value = sr_window_premium_country_uranus }
 }
 sr_launch_months_cost_uranus = {
@@ -10795,7 +10805,8 @@ sr_window_premium_country_neptune = {
 }
 sr_launch_cost_neptune = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = neptune } } value = 0 }
+	if = { limit = { sr_transit_months_neptune > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = neptune } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = neptune } } value = sr_window_premium_country_neptune }
 }
 sr_launch_months_cost_neptune = {
@@ -10844,7 +10855,8 @@ sr_window_premium_country_pluto = {
 }
 sr_launch_cost_pluto = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = pluto } } value = 0 }
+	if = { limit = { sr_transit_months_pluto > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = pluto } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = pluto } } value = sr_window_premium_country_pluto }
 }
 sr_launch_months_cost_pluto = {
@@ -10893,7 +10905,8 @@ sr_window_premium_country_eris = {
 }
 sr_launch_cost_eris = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = eris } } value = 0 }
+	if = { limit = { sr_transit_months_eris > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = eris } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = eris } } value = sr_window_premium_country_eris }
 }
 sr_launch_months_cost_eris = {
@@ -10942,7 +10955,8 @@ sr_window_premium_country_makemake = {
 }
 sr_launch_cost_makemake = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = makemake } } value = 0 }
+	if = { limit = { sr_transit_months_makemake > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = makemake } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = makemake } } value = sr_window_premium_country_makemake }
 }
 sr_launch_months_cost_makemake = {
@@ -10991,7 +11005,8 @@ sr_window_premium_country_haumea = {
 }
 sr_launch_cost_haumea = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = haumea } } value = 0 }
+	if = { limit = { sr_transit_months_haumea > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = haumea } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = haumea } } value = sr_window_premium_country_haumea }
 }
 sr_launch_months_cost_haumea = {
@@ -11040,7 +11055,8 @@ sr_window_premium_country_sedna = {
 }
 sr_launch_cost_sedna = {
 	value = sr_launch_never
-	if = { limit = { sr_launch_departs_free = { BODY = sedna } } value = 0 }
+	if = { limit = { sr_transit_months_sedna > sr_route_limit_months } value = sr_launch_never }
+	else_if = { limit = { sr_launch_departs_free = { BODY = sedna } } value = 0 }
 	else_if = { limit = { sr_launch_departs_paid = { BODY = sedna } } value = sr_window_premium_country_sedna }
 }
 sr_launch_months_cost_sedna = {

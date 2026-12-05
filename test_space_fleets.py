@@ -2772,19 +2772,25 @@ class NoSpaceCommandTest(unittest.TestCase):
         # no effect, so its block ends there), before can_go's in Go's. The posture
         # buttons and the target popup's Target (UI pass design § 7) give the
         # short line, for the hover's length.
+        # In Go, the route limit's line (2026-12-05) comes between.
         for sgui, key, after in (("sr_fleet_go_sgui", "sr_fl_req_space_command_tt",
-                                  "\n\t\tcustom_tooltip = {\n\t\t\ttext = sr_fl_short_tt"),
-                                 ("sr_fleet_target_sgui", "sr_fl_req_space_command_tt", "\n\t}\n"),
-                                 ("sr_fleet_set_posture_sgui", "sr_fl_req_space_command_short_tt", "\n\t}\n\n\teffect = {"),
-                                 ("sr_fleet_set_target_sgui", "sr_fl_req_space_command_short_tt", "\n\t}\n\n\teffect = {")):
+                                  r"\s*" + re.escape("custom_tooltip = {\n\t\t\ttext = sr_fl_route_long_tt")),
+                                 ("sr_fleet_target_sgui", "sr_fl_req_space_command_tt", re.escape("\n\t}\n")),
+                                 ("sr_fleet_set_posture_sgui", "sr_fl_req_space_command_short_tt", re.escape("\n\t}\n\n\teffect = {")),
+                                 ("sr_fleet_set_target_sgui", "sr_fl_req_space_command_short_tt", re.escape("\n\t}\n\n\teffect = {"))):
             with self.subTest(sgui=sgui):
                 body = _block(self.sguis, sgui)
-                self.assertRegex(body, r"\t\t\}\n\s*(#[^\n]*\n\s*)*" + re.escape(reason(key, sgui)) + re.escape(after))
+                self.assertRegex(body, r"\t\t\}\n\s*(#[^\n]*\n\s*)*" + re.escape(reason(key, sgui)) + after)
         # The destination popup's Choose isn't an order: it only picks.
         self.assertNotIn("sr_sc_operational", _block(self.sguis, "sr_fleet_set_dest_sgui"))
         # Go gives this reason before the generic one can_go would.
         go = _block(self.sguis, "sr_fleet_go_sgui")
         self.assertLess(go.index("sr_fl_req_space_command_tt"), go.index("TEST = can_go"))
+        # ... and the route limit's own, so a leg too long reads as that alone: can_go's
+        # line holds for it.
+        self.assertLess(go.index("sr_fl_route_long_tt"), go.index("TEST = can_go"))
+        self.assertIn("text = sr_fl_short_tt\n\t\t\tOR = {\n\t\t\t\tsr_fl_op_check = { TEST = can_go }\n"
+                      "\t\t\t\tsr_fl_op_check = { TEST = pick_too_long }\n\t\t\t}", go)
 
     def test_refit_pauses_and_repair_waits(self):
         month = _block(self.effects, "sr_fl_month_at")
@@ -4920,16 +4926,22 @@ class SupplyInTransitTest(unittest.TestCase):
         self.assertEqual(fx.vars["sr_fl_1_marines"], _fxn(10))
 
     def test_the_red_weeks_read_the_supply_against_the_leg(self):
-        """Review of #2355: the weeks are plain while the supply covers the leg, red once it doesn't."""
+        """Review of #2355: the weeks are plain while the supply covers the leg, red once it doesn't.
+        Past the route limit (2026-12-05) they are red with the limit's own hover."""
         rows = _raw(ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui")
         sv = "JournalEntry.GetCountry.MakeScope.ScriptValue"
         for n in range(1, gsf.SLOTS + 1):
             for lc in gsf.LOCATIONS:
-                covered = (f"GreaterThanOrEqualTo_CFixedPoint( {sv}('sr_fl_{n}_supply_quarters'), "
-                           f"{sv}('sr_fl_{n}_leg_quarters_{lc.key}') )")
+                leg = f"{sv}('sr_fl_{n}_leg_quarters_{lc.key}')"
+                covered = f"GreaterThanOrEqualTo_CFixedPoint( {sv}('sr_fl_{n}_supply_quarters'), {leg} )"
+                within = f"GreaterThanOrEqualTo_CFixedPoint( {sv}('sr_route_limit_quarters'), {leg} )"
+                head = 'blockoverride "{}" {{\n\t\t\t\t\t\tvisible = "[{}]"'.format
                 with self.subTest(slot=n, loc=lc.key):
-                    self.assertEqual(rows.count(f'blockoverride "dr_weeks" {{\n\t\t\t\t\t\tvisible = "[{covered}]"'), 1)
-                    self.assertEqual(rows.count(f'blockoverride "dr_weeks_short" {{\n\t\t\t\t\t\tvisible = "[Not( {covered} )]"'), 1)
+                    self.assertEqual(rows.count(head("dr_weeks", f"And( {within}, {covered} )")), 1)
+                    self.assertEqual(rows.count(head("dr_weeks_short", f"And( {within}, Not( {covered} ) )")), 1)
+                    self.assertEqual(rows.count(head("dr_weeks_long", f"Not( {within} )")), 1)
+        gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        self.assertIn('tooltip = "je_space_race_widget_dp_route_long_tt"\n\t\t\t\tblock "dr_weeks_long" {}', gui)
 
     def test_the_drives_concept_reads_the_chemical_capacity(self):
         cap = re.search(r"(?m)^sr_fl_capacity_chemical = \{ value = (\d+) \}", _raw(FLEET_VALUES)).group(1)
@@ -5307,6 +5319,113 @@ def _enclosing(text, marker):
                 return opener, body
             depth -= 1
     raise AssertionError(f"no block around {marker}")
+
+
+class RouteLimitTest(unittest.TestCase):
+    """The owner's route limit (#2422): no fleet sets out on a trip of more than
+    168 months (672 quarters, shown as weeks), double a tender fleet's 84 months
+    of supply, and no colony fleet, under any program, on a transit of more."""
+
+    LIMIT_Q = 4 * gss.ROUTE_LIMIT_MONTHS
+
+    class _Leg(_Fx):
+        """_Fx with slot 1 at Earth, its legs all `quarters` long, propellant and
+        strength to spare, and the triggers a departure reads besides stubbed."""
+        STUBBED = {"sr_sc_operational": True, "sr_launches_barred": False,
+                   "sr_fl_1_refitting": False, "sr_fl_1_colony_alone": False,
+                   "sr_launch_departs_free": True, "sr_launch_departs_paid": False}
+
+        def __init__(self, quarters=0, transit=0):
+            super().__init__()
+            self.quarters, self.transit = quarters, transit
+            raw = _fx_top_raw(_raw(gss.ROOT / gss.VALUES_OUT))
+            self.limits = {k: _fx_parse(_fx_tokens(raw[k]))[0] for k in ("sr_route_limit_months", "sr_route_limit_quarters")}
+            self.vars["sr_fl_1_loc"] = _fxn(1)
+
+        def num(self, v):
+            if isinstance(v, str):
+                if v.startswith("sr_fl_1_leg_quarters_"):
+                    return _fxn(self.quarters)
+                if v.startswith("sr_transit_months_"):
+                    return _fxn(self.transit)
+                if v.startswith("sr_fl_1_leg_dv_"):
+                    return 0
+                if v in ("sr_fl_1_dv_value", "sr_fl_1_strength"):
+                    return _fxn(100)
+                if v == "sr_launch_never":
+                    return _fxn(999)
+                if v in self.limits:
+                    return self.calc(self.limits[v])
+            return super().num(v)
+
+        def cond(self, key, op, v):
+            if key in self.STUBBED:   # `= yes`, `= no`, or a call with arguments
+                return self.STUBBED[key] == (v != "no")
+            return super().cond(key, op, v)
+
+    def test_the_limit_is_168_months(self):
+        fx = self._Leg()
+        self.assertEqual(fx.num("sr_route_limit_months"), _fxn(168))
+        self.assertEqual(fx.num("sr_route_limit_quarters"), _fxn(self.LIMIT_Q))
+
+    def test_a_fleet_sets_out_on_the_longest_trip_and_no_longer(self):
+        for loc in gsf.LOCATIONS[1:]:
+            with self.subTest(loc=loc.key):
+                self.assertTrue(self._Leg(self.LIMIT_Q).cond(f"sr_fl_1_may_depart_{loc.key}", "=", "yes"))
+                self.assertFalse(self._Leg(self.LIMIT_Q + 1).cond(f"sr_fl_1_may_depart_{loc.key}", "=", "yes"))
+
+    def test_go_says_why_only_for_a_trip_too_long(self):
+        for loc in gsf.LOCATIONS[1:]:
+            for quarters, too_long in ((self.LIMIT_Q, False), (self.LIMIT_Q + 1, True)):
+                with self.subTest(loc=loc.key, quarters=quarters):
+                    fx = self._Leg(quarters)
+                    self.assertFalse(fx.cond("sr_fl_1_pick_too_long", "=", "yes"), "no pick, no reason")
+                    fx.vars["sr_fl_dest_pick_1"] = _fxn(loc.code)
+                    self.assertEqual(fx.cond("sr_fl_1_pick_too_long", "=", "yes"), too_long)
+                    fx.vars["sr_fl_1_loc"] = _fxn(loc.code)   # already there: no trip
+                    self.assertFalse(fx.cond("sr_fl_1_pick_too_long", "=", "yes"))
+
+    def test_every_departure_of_every_slot_reads_the_limit(self):
+        triggers = _fx_top_raw(_raw(gsf.ROOT / gsf.TRIGGERS_OUT))
+        for n in range(1, gsf.SLOTS + 1):
+            for loc in gsf.LOCATIONS:
+                with self.subTest(n=n, loc=loc.key):
+                    self.assertIn(f"sr_fl_{n}_leg_quarters_{loc.key} <= sr_route_limit_quarters",
+                                  triggers[f"sr_fl_{n}_may_depart_{loc.key}"])
+
+    def test_the_races_only_draw_never_picks_a_site_past_the_limit(self):
+        raw = _fx_top_raw(_raw(gsf.glw.ROOT / gsf.glw.VALUES_OUT))
+        keys = [k[len("sr_launch_cost_"):] for k in raw if k.startswith("sr_launch_cost_")]
+        self.assertGreater(len(keys), 10)
+        for k in keys:
+            block = _fx_parse(_fx_tokens(raw[f"sr_launch_cost_{k}"]))[0]
+            for months, cost in ((168, 0), (169, 999)):
+                with self.subTest(body=k, months=months):
+                    self.assertEqual(self._Leg(transit=months).calc(block), _fxn(cost))
+
+    def test_a_colony_target_waits_on_the_limit(self):
+        ready = _fx_top_raw(_raw(gss.ROOT / gss.TRIGGERS_OUT))["sr_cf_target_ready"]
+        arms = re.findall(r"AND = \{ var:sr_cf_target = \d+ .*", ready)
+        self.assertGreater(len(arms), 20)
+        for arm in arms:
+            with self.subTest(arm=arm[:40]):
+                self.assertRegex(arm, r"sr_transit_months_\w+ <= sr_route_limit_months")
+
+    def test_the_text_states_the_limit(self):
+        loc = _loc_english()
+        weeks, months, years = self.LIMIT_Q, gss.ROUTE_LIMIT_MONTHS, gss.ROUTE_LIMIT_MONTHS // 12
+        self.assertEqual(gss.ROUTE_LIMIT_MONTHS % 12, 0)
+        for key, figure in (("je_space_race_widget_dp_route_long_tt", f"#v {weeks}#! weeks"),
+                            ("sr_fl_route_long_tt", f"#v {weeks}#! weeks"),
+                            ("sr_cf_target_too_long_tt", f"#v {months}#! months"),
+                            ("je_space_race_widget_cf_destination_auto_contested", f"within {years} years"),
+                            ("je_space_race_widget_howc_fleets", f"within {years} years")):
+            with self.subTest(key=key):
+                self.assertIn(figure, loc[key])
+        guide = _raw(ROOT / "docs/player_guide/16-space.md")
+        self.assertIn(f"{years} years", guide)
+        self.assertNotIn("15 years", guide)
+        self.assertNotIn("15-year", guide)
 
 
 class HandWrittenWiringTest(unittest.TestCase):

@@ -1354,7 +1354,7 @@ class EligibilityRuleTest(unittest.TestCase):
 
     def _over(self, full=True, enemy=False, **extra):
         table = {"sr_colonies_full_enabled": full, "sr_earth_hostile_present": enemy,
-                 "sr_progress_solar_colonization_value": 1000, "sr_cf_horizon_months": 100,
+                 "sr_progress_solar_colonization_value": 1000, "sr_route_limit_months": 100,
                  "sr_cf_has_free_slot": True, "is_at_war": False, **extra}
         return _readings(table, sr_cf_targetable_=True, sr_cf_departs_=True, sr_cf_goal_=1, sr_cf_cost_=1,
                          sr_transit_months_=1, sr_cf_reach_=True)
@@ -1637,7 +1637,7 @@ class WantsSlotRuleTest(unittest.TestCase):
 
     def _over(self, **extra):
         table = {"sr_colonies_full_enabled": True, "sr_earth_hostile_present": False,
-                 "sr_progress_solar_colonization_value": 1000, "sr_cf_horizon_months": 100,
+                 "sr_progress_solar_colonization_value": 1000, "sr_route_limit_months": 100,
                  "is_at_war": False, **extra}
         return _readings(table, sr_cf_targetable_=lambda n: n.endswith("_ceres"), sr_cf_departs_=True,
                          sr_cf_goal_=1, sr_cf_cost_=1, sr_transit_months_=1, sr_cf_reach_=True)
@@ -1653,7 +1653,7 @@ class WantsSlotRuleTest(unittest.TestCase):
             "sr_cf_any_wants_slot"))
         # The Moon's worlds take no slot: one only there wants none.
         over = _readings({"sr_colonies_full_enabled": True, "sr_progress_solar_colonization_value": 1000,
-                          "sr_cf_horizon_months": 100},
+                          "sr_route_limit_months": 100},
                          sr_cf_targetable_=lambda n: SITE[n[len("sr_cf_targetable_"):]] in gss.LUNAR,
                          sr_cf_departs_=True, sr_cf_goal_=1, sr_cf_cost_=1, sr_transit_months_=1, sr_cf_reach_=True)
         self.assertFalse(World(over=over).call_trigger("sr_cf_any_wants_slot"))
