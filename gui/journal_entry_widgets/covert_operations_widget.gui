@@ -2435,7 +2435,9 @@ types covert_operations_widget_types
 			}
 			# What our funding adds to the Detection Risk of every foreign
 			# operation against us (#2397): the operator's stealth table read
-			# at our level (covert_target_funding_counter).
+			# at our level, the most it adds, which an operator funded at our
+			# level or higher meets; against one funded lower only our lead
+			# counts, at half (covert_target_funding_counter, 2026-12-05).
 			covert_value_row = {
 				tooltip = "je_iw_ci_counter_tt"
 				blockoverride "row_label" {

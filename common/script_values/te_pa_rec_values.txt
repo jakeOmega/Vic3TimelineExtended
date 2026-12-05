@@ -87,7 +87,7 @@ te_pa_rec_keep_value = {
 # Company scope. The most company towns, foundations and laboratories of its own a firm founds, by its size as the
 # concession cap reads it (te_pa_cn_max_firm, te_pa_abroad_values.txt): the factor times its profit's share of the
 # world's GDP, rounded up, at least 1. The owner, 2026-12-04: laboratories at 100, towns and foundations at 300 (SAP
-# in the owner's 2020 save, a share of about 6%: 7 laboratories and 19 of each of the others, against 31 concessions;
+# in the owner's 2020 save, a share of about 6%: 7 laboratories and 19 of each of the others, against 61 concessions;
 # every firm of 1836 but the largest 1 of each). Only founding reads it (te_pa_rec_under_cap): a firm over a cap that
 # fell keeps every one it holds and founds no more until it is under the cap again.
 te_pa_rec_max_lab_factor = 100

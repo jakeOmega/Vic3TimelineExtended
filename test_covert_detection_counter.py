@@ -6,8 +6,9 @@ flat 3 / 8 / 13 / 19 points off; and covert efficiency was the operator's level 
 era 10 and 11 technologies reach, so every detection late in the game was cut to a fifth whatever the target spent.
 Now (covert_warfare_script_values.txt):
 
-    raw    = base - stealth(our level) + share x stealth(their level) - our network + their counterintelligence
-             + their network + priority
+    raw    = base - stealth(our level) + counter - our network + their counterintelligence + their network + priority
+    counter = min(stealth(their level), stealth(our level))
+              + share x max(0, stealth(their level) - stealth(our level))
     factor = clamp(1 - (our efficiency - lead share x theirs), factor_min, factor_max)
     chance = clamp(raw x factor x multi-op scale, floor, ceiling)
 
@@ -16,15 +17,20 @@ min, max, round, if / else_if / else with has_variable and comparisons, owner = 
 scope), so these are the shipping figures, not a Python copy. `twin` is the formula from the tables in the body of
 pull request #2405 (the pull request that closed #2397), and the two are held to each other.
 
-The share is 0.5 (the owner, 2026-12-04: "I might do defender at half"), so the counter is half the operator's
-table and equal funding no longer cancels. The full mirror (1, the review's recommendation) stays one value away, and
-is pinned through an override: at 1 equal funding cancels and the base stands.
+Matched funding cancels (2026-12-05; the owner, "this looks great!"): the part of the target's table the operator
+matches cancels the operator's stealth in full, and only the target's lead over the operator counts, at the share
+(0.5; the owner, 2026-12-04: "I might do defender at half"). From PR #2405 to then the share multiplied the target's
+whole table, so equal funding did not cancel and two services both at 5 sat at 0.5% a month. At a share of 1 the form
+is the full mirror (the review's recommendation); at 0 only the matched part counts. Both are pinned through an
+override.
 
-What is pinned: the counter's table at the share and at 1, what equal funding leaves at each, the lead's factor and
-its two bounds, the chance's floor and ceiling, the owner's case (Russia at funding 3 with a full network against
-Byzantium at 5, 2029: 0.1% a month before, 7.7% after, 17.2% at a share of 1), the staging and the row's breakdown
-reading the same values the chance adds, and the defender's displays (the Counterintelligence row, the funding
-stepper's hover).
+What is pinned: the counter's two parts (the matched part, min; the target's lead, max(0, ...)) over every pair of
+levels, the share applied to the lead only, what equal funding leaves at each level, the lead's factor and its two
+bounds, the chance's floor and ceiling, the owner's case (Russia at funding 3 with a full network against Byzantium at
+5, 2029: 0.1% a month before #2397, 7.7% at the flat half, 11.7% now, 17.2% at a share of 1), the staging and the
+row's breakdown reading the same values the chance adds, the defender's displays (the Counterintelligence row, the
+funding stepper's hover: the whole table, what an operator at that level or higher meets), and the words "at half"
+standing beside the share they describe.
 
 Run: python3 -m pytest test_covert_detection_counter.py -q
 """
@@ -44,7 +50,12 @@ WIDGET = ROOT / "gui/journal_entry_widgets/covert_operations_widget.gui"
 
 STEALTH = {0: 0, 1: 0, 2: 3, 3: 8, 4: 13, 5: 19}
 SHARE = 0.5  # covert_ops_defender_funding_share
-COUNTER = {level: SHARE * points for level, points in STEALTH.items()}  # +1.5 / +4 / +6.5 / +9.5
+
+
+def counter(fo, fd, share=SHARE):
+    """The target's term, as the owner accepted it on 2026-12-05: matched funding cancels, the target's lead counts at
+    the share."""
+    return min(STEALTH[fd], STEALTH[fo]) + share * max(0, STEALTH[fd] - STEALTH[fo])
 
 
 class NotModeled(Exception):
@@ -238,7 +249,7 @@ def operator(funding=1, eff=0.0, ic=100.0, target_funding=None, target_eff=None,
 
 
 def twin(fo, fd, eo, et, ci=0.0, net=0.0, their=0.0, prio=1, share=SHARE, lead=1.0, fmin=0.2, fmax=1.5):
-    raw = 10 - STEALTH[fo] + share * STEALTH[fd] - net * 0.05 + ci + their * 0.1 + (prio - 1) * 2
+    raw = 10 - STEALTH[fo] + counter(fo, fd, share) - net * 0.05 + ci + their * 0.1 + (prio - 1) * 2
     factor = min(fmax, max(fmin, 1 - (eo - lead * et)))
     return min(50.0, max(0.1, raw * factor))
 
@@ -256,30 +267,82 @@ class CounterTests(unittest.TestCase):
                              ("covert_ops_detection_base", 10)):
             self.assertEqual(self.ev.value(name, Country()), figure, name)
 
-    def test_counter_reads_the_stealth_table_at_the_targets_level(self):
-        full = Evaluator(overrides={"covert_ops_defender_funding_share": 1})
-        for level, points in STEALTH.items():
-            c = operator(target_funding=level)
-            self.assertAlmostEqual(self.ev.value("covert_target_funding_counter", c), COUNTER[level], msg=level)
-            self.assertAlmostEqual(full.value("covert_target_funding_counter", c), points, msg=level)
-        # A target with no covert service: nothing staged reads as no counter.
-        self.assertEqual(self.ev.value("covert_target_funding_counter", operator()), 0)
+    def test_the_counters_two_parts_over_every_pair_of_levels(self):
+        """The matched part is min(theirs, ours), the lead max(0, theirs - ours), and the counter the matched part
+        plus the share of the lead: both branches of each, at every pair of levels."""
+        for fo, fd in itertools.product(STEALTH, STEALTH):
+            c = operator(funding=fo, target_funding=fd)
+            self.assertAlmostEqual(self.ev.value("covert_target_funding_stealth", c), STEALTH[fd], msg=(fo, fd))
+            self.assertAlmostEqual(self.ev.value("covert_operator_funding_stealth", c), STEALTH[fo], msg=(fo, fd))
+            self.assertAlmostEqual(self.ev.value("covert_target_funding_matched", c), min(STEALTH[fd], STEALTH[fo]),
+                                   msg=(fo, fd))
+            self.assertAlmostEqual(self.ev.value("covert_target_funding_lead", c), max(0, STEALTH[fd] - STEALTH[fo]),
+                                   msg=(fo, fd))
+            self.assertAlmostEqual(self.ev.value("covert_target_funding_counter", c), counter(fo, fd), msg=(fo, fd))
 
-    def test_at_half_equal_funding_leaves_half_the_stealth(self):
-        """Funding is worth twice as much to the operator: two services both at 5 are nearly blind to each other."""
-        for level in range(1, 6):
-            c = operator(funding=level, target_funding=level, eff=0.8, target_eff=0.8, target_ic=100)
-            self.assertAlmostEqual(self.ev.value("covert_operation_detection_chance", c), 10 - STEALTH[level] / 2,
-                                   msg=level)
-        both_at_5 = operator(funding=5, target_funding=5, eff=0.8, target_eff=0.8, target_ic=100)
-        self.assertAlmostEqual(self.ev.value("covert_operation_detection_chance", both_at_5), 0.5)
+    def test_the_share_applies_to_the_lead_only(self):
+        """Wherever the target leads, the counter moves with the share by exactly the lead times the change; wherever
+        the operator matches or leads, the share changes nothing."""
+        for share in (0, 0.25, 0.5, 1):
+            ev = Evaluator(overrides={"covert_ops_defender_funding_share": share})
+            for fo, fd in itertools.product(STEALTH, STEALTH):
+                c = operator(funding=fo, target_funding=fd)
+                got = ev.value("covert_target_funding_counter", c)
+                self.assertAlmostEqual(got, counter(fo, fd, share), msg=(share, fo, fd))
+                if STEALTH[fd] <= STEALTH[fo]:
+                    self.assertAlmostEqual(got, STEALTH[fd], msg=("matched or outspent", share, fo, fd))
 
-    def test_at_a_full_share_equal_funding_cancels_and_the_base_stands(self):
-        """The alternative, one value away."""
-        full = Evaluator(overrides={"covert_ops_defender_funding_share": 1})
-        for level in range(1, 6):
-            c = operator(funding=level, target_funding=level, eff=0.8, target_eff=0.8, target_ic=100)
-            self.assertAlmostEqual(full.value("covert_operation_detection_chance", c), 10.0, msg=level)
+    def test_the_target_leads(self):
+        """Operator at 3 against a target at 5: 8 cancels the operator's 8, and the target's lead of 11 counts at the
+        share: +13.5 at half, +8 at 0, +19 (the full mirror) at 1."""
+        c = operator(funding=3, target_funding=5)
+        self.assertAlmostEqual(self.ev.value("covert_target_funding_counter", c), 8 + 0.5 * 11)
+        for share, expect in ((0, 8), (1, 19)):
+            ev = Evaluator(overrides={"covert_ops_defender_funding_share": share})
+            self.assertAlmostEqual(ev.value("covert_target_funding_counter", c), expect, msg=share)
+        # An operator at 0 or 1 has no stealth to cancel: the target's whole table is lead, at half.
+        for fo in (0, 1):
+            for fd, points in STEALTH.items():
+                c = operator(funding=fo, target_funding=fd)
+                self.assertAlmostEqual(self.ev.value("covert_target_funding_counter", c), SHARE * points, msg=(fo, fd))
+
+    def test_the_operator_leads(self):
+        """Operator at 5 against a target at 3: the target's 8 cancels 8 of the operator's 19, and the operator keeps
+        its lead of 11 in full, at any share."""
+        c = operator(funding=5, target_funding=3)
+        for share in (0, 0.5, 1):
+            ev = Evaluator(overrides={"covert_ops_defender_funding_share": share})
+            self.assertAlmostEqual(ev.value("covert_target_funding_counter", c), 8, msg=share)
+        chance = operator(funding=5, target_funding=3, eff=0.5, target_eff=0.5, target_ic=100)
+        self.assertAlmostEqual(self.ev.value("covert_operation_detection_chance", chance), 0.1)  # 10 - 11, the floor
+
+    def test_no_covert_service_and_nothing_staged_read_as_no_counter(self):
+        # A target with no covert service: nothing staged reads as no counter, whatever the operator's level.
+        for fo in STEALTH:
+            self.assertEqual(self.ev.value("covert_target_funding_counter", operator(funding=fo)), 0, fo)
+        # The funding buttons' tooltip walk evaluates with nothing staged on either side.
+        self.assertEqual(self.ev.value("covert_target_funding_counter", Country()), 0)
+        self.assertEqual(self.ev.value("covert_target_funding_counter", Country({"iw_tgt_funding_staging": 4})),
+                         SHARE * STEALTH[4])
+
+    def test_equal_funding_cancels_and_the_base_stands(self):
+        """Matched funding cancels: two services at the same level and efficiency are at the base at every level, at
+        any share (at the flat half of PR #2405 both at 5 were 0.5%)."""
+        for share in (0, 0.5, 1):
+            ev = Evaluator(overrides={"covert_ops_defender_funding_share": share})
+            for level in range(0, 6):
+                c = operator(funding=level, target_funding=level, eff=0.8, target_eff=0.8, target_ic=100)
+                self.assertAlmostEqual(ev.value("covert_operation_detection_chance", c), 10.0, msg=(share, level))
+
+    def test_the_owners_concern_both_at_5(self):
+        """Both at 5: 10% a month, 5% with the operator's full network (0.5% and the 0.1% floor at the flat half)."""
+        c = operator(funding=5, target_funding=5, eff=0.8, target_eff=0.8, target_ic=100)
+        self.assertAlmostEqual(self.ev.value("covert_operation_detection_chance", c), 10.0)
+        net = operator(funding=5, target_funding=5, eff=0.8, target_eff=0.8, target_ic=100, net=100)
+        self.assertAlmostEqual(self.ev.value("covert_operation_detection_chance", net), 5.0)
+        flat_half = Evaluator(overrides={"covert_target_funding_counter": SHARE * STEALTH[5]})
+        self.assertAlmostEqual(flat_half.value("covert_operation_detection_chance", c), 0.5)
+        self.assertAlmostEqual(flat_half.value("covert_operation_detection_chance", net), 0.1)
 
     def test_outspending_raises_and_underspending_lowers(self):
         prev = None
@@ -289,7 +352,7 @@ class CounterTests(unittest.TestCase):
             if prev is not None:
                 self.assertGreaterEqual(chance, prev, theirs)
             prev = chance
-        self.assertAlmostEqual(prev, 10 - 8 + COUNTER[5])
+        self.assertAlmostEqual(prev, 10 - 8 + counter(3, 5))
 
     def test_whole_grid_matches_the_tables_twin(self):
         full = Evaluator(overrides={"covert_ops_defender_funding_share": 1})
@@ -340,13 +403,13 @@ class SoftCapTests(unittest.TestCase):
         self.assertEqual(self.ev.value("covert_operation_detection_chance", c), 0.1)
 
     def test_against_a_full_defender(self):
-        # The best an operator can do against a level-5 defender: its own 5, a full network, the largest lead. At
-        # half, 10 - 19 + 9.5 - 5 is below zero, so it reaches the floor even at equal efficiency; at a share of 1
-        # the lead's floor holds it at (10 - 5) x 0.2.
+        # The best an operator can do against a level-5 defender: its own 5, a full network, the largest lead. The
+        # two 19s cancel, so the network's 5 is left: (10 - 5) x 0.2 = 1% at the lead's floor, 5% at equal
+        # efficiency, at any share (at the flat half of PR #2405, 10 - 19 + 9.5 - 5 was below zero: the 0.1% floor).
         c = operator(funding=5, eff=1.2, target_funding=5, target_eff=0.0, target_ic=10, net=100)
-        self.assertEqual(self.ev.value("covert_operation_detection_chance", c), 0.1)
+        self.assertAlmostEqual(self.ev.value("covert_operation_detection_chance", c), (10 - 5) * 0.2)
         equal = operator(funding=5, eff=0.8, target_funding=5, target_eff=0.8, target_ic=10, net=100)
-        self.assertEqual(self.ev.value("covert_operation_detection_chance", equal), 0.1)
+        self.assertAlmostEqual(self.ev.value("covert_operation_detection_chance", equal), 10 - 5)
         full = Evaluator(overrides={"covert_ops_defender_funding_share": 1})
         self.assertAlmostEqual(full.value("covert_operation_detection_chance", c), (10 - 5) * 0.2)
 
@@ -367,18 +430,22 @@ class OwnersCaseTests(unittest.TestCase):
                                target_td=-20, net=100)
 
     def test_before_it_ran_at_the_floor(self):
-        before = Evaluator(overrides={"covert_ops_defender_funding_share": 0,
+        # Before #2397: no counter, and our efficiency alone.
+        before = Evaluator(overrides={"covert_target_funding_counter": 0,
                                       "covert_detection_target_efficiency_share": 0})
         self.assertEqual(before.value("covert_operation_detection_chance", self.russia), 0.1)
 
     def test_after_byzantiums_funding_counts(self):
         ci = ((233 - 20) / 197 - 1) * 15
         chance = self.ev.value("covert_operation_detection_chance", self.russia)
-        self.assertAlmostEqual(chance, 10 - 8 + 9.5 - 5 + ci)
-        self.assertAlmostEqual(round(chance, 1), 7.7)
-        # About 13 months in expectation, where the floor gave 83 years.
-        self.assertLess(100 / chance, 13.1)
-        # At a share of 1 (the alternative): 17.2%, about six months.
+        # Byzantium's 8 cancels Russia's 8; its lead of 11 counts at half.
+        self.assertAlmostEqual(chance, 10 - 8 + 8 + 0.5 * 11 - 5 + ci)
+        self.assertAlmostEqual(round(chance, 1), 11.7)
+        # About 9 months in expectation, where the floor gave 83 years and the flat half 13 months.
+        self.assertLess(100 / chance, 8.6)
+        flat_half = Evaluator(overrides={"covert_target_funding_counter": 0.5 * 19})
+        self.assertAlmostEqual(round(flat_half.value("covert_operation_detection_chance", self.russia), 1), 7.7)
+        # At a share of 1 (the full mirror): 17.2%, about six months.
         full = Evaluator(overrides={"covert_ops_defender_funding_share": 1})
         self.assertAlmostEqual(round(full.value("covert_operation_detection_chance", self.russia), 1), 17.2)
 
@@ -528,40 +595,62 @@ class DisplayTests(unittest.TestCase):
         self.assertIn("covert_funding_counter_at_next_down", self.loc["iw_decrease_funding_effect_tt"])
 
     def test_defender_display_values(self):
-        for level, points in COUNTER.items():
+        """The defender's displays show the whole table at the level: what an operator at that level or higher
+        meets, the most our funding adds."""
+        for level, points in STEALTH.items():
             us = Country({"iw_funding_level": level})
             self.assertAlmostEqual(self.ev.value("covert_funding_counter_display", us), points, msg=level)
-            up = COUNTER[min(5, level + 1)]
-            down = COUNTER[max(0, level - 1)]
+            up = STEALTH[min(5, level + 1)]
+            down = STEALTH[max(0, level - 1)]
             self.assertAlmostEqual(self.ev.value("covert_funding_counter_at_next_up", us), up, msg=level)
             self.assertAlmostEqual(self.ev.value("covert_funding_counter_at_next_down", us), down, msg=level)
         for n in range(2, 6):
-            self.assertAlmostEqual(self.ev.value(f"covert_funding_counter_at_{n}", Country()), COUNTER[n], msg=n)
+            self.assertAlmostEqual(self.ev.value(f"covert_funding_counter_at_{n}", Country()), STEALTH[n], msg=n)
 
-    def test_defender_display_values_follow_the_share(self):
-        """Every display of the counter is the share times the table: at 1 they all read the full table."""
-        full = Evaluator(overrides={"covert_ops_defender_funding_share": 1})
-        for level, points in STEALTH.items():
-            us = Country({"iw_funding_level": level})
-            self.assertAlmostEqual(full.value("covert_funding_counter_display", us), points, msg=level)
-            self.assertAlmostEqual(full.value("covert_funding_counter_at_next_up", us), STEALTH[min(5, level + 1)],
-                                   msg=level)
-            self.assertAlmostEqual(full.value("covert_funding_counter_at_next_down", us), STEALTH[max(0, level - 1)],
-                                   msg=level)
-            self.assertAlmostEqual(full.value("covert_target_funding_counter", operator(target_funding=level)),
-                                   points, msg=level)
-        for n in range(2, 6):
-            self.assertAlmostEqual(full.value(f"covert_funding_counter_at_{n}", Country()), STEALTH[n], msg=n)
+    def test_defender_display_is_the_most_the_counter_adds(self):
+        """At each level the display equals the counter an operator at that level or higher meets, at any share, and
+        is above the counter an operator funded lower meets, which falls to the share of the table at 0 or 1."""
+        for share in (0, 0.5, 1):
+            ev = Evaluator(overrides={"covert_ops_defender_funding_share": share})
+            for n in range(2, 6):
+                shown = ev.value(f"covert_funding_counter_at_{n}", Country())
+                self.assertAlmostEqual(shown, STEALTH[n], msg=(share, n))
+                for fo in STEALTH:
+                    met = ev.value("covert_target_funding_counter", operator(funding=fo, target_funding=n))
+                    if fo >= n:
+                        self.assertAlmostEqual(met, shown, msg=(share, n, fo))
+                    else:
+                        self.assertLessEqual(met, shown, msg=(share, n, fo))
+                        if share < 1:
+                            self.assertLess(met, shown, msg=(share, n, fo))
 
-    def test_half_points_print_one_decimal(self):
-        """At a half share the counter shows 1.5 / 6.5 / 9.5: every printed figure of it carries |1, not |0."""
-        names = r"(?:ScriptValue\('covert_funding_counter_\w+'\)|GetVariableValue\('iw_det_tgt_fund'\))"
-        keys = ("je_iw_op_row_det_table", "je_iw_ci_counter", "je_iw_ci_counter_tt", "iw_increase_funding_effect_tt",
-                "iw_decrease_funding_effect_tt", "concept_funding_stealth_desc", "concept_operation_detection_desc")
-        for key in keys:
+    def test_figures_print_as_their_values_can_fall(self):
+        """The operation row's counter can hold a half point from the target's lead (13.5): one decimal. The
+        defender's displays are the whole table, whole points like the operator's own Funding Stealth: none."""
+        row = re.findall(r"GetVariableValue\('iw_det_tgt_fund'\)\|(\w+)\]", self.loc["je_iw_op_row_det_table"])
+        self.assertEqual(row, ["1"])
+        names = r"ScriptValue\('covert_funding_counter_\w+'\)"
+        for key in ("je_iw_ci_counter", "je_iw_ci_counter_tt", "iw_increase_funding_effect_tt",
+                    "iw_decrease_funding_effect_tt", "concept_funding_stealth_desc", "concept_operation_detection_desc"):
             found = re.findall(names + r"\|(\w+)\]", self.loc[key])
             self.assertTrue(found, key)
-            self.assertEqual(set(found), {"1"}, key)
+            self.assertEqual(set(found), {"0"}, key)
+
+    def test_the_words_follow_the_share(self):
+        """The rule in words: matched funding cancels and the target's lead counts at the share, which the text
+        names. A change of the share fails here until the text follows (the share's comment lists the keys)."""
+        share = self.ev.value("covert_ops_defender_funding_share", Country())
+        words = {0.5: "at half"}
+        self.assertIn(share, words, "covert_ops_defender_funding_share changed: reword the keys below")
+        for key, cancel in (("je_iw_op_row_det_table", "Matched funding cancels out"),
+                            ("je_iw_ci_counter_tt", "the operator matches cancels out"),
+                            ("concept_funding_stealth_desc", "Funding matched by the target cancels out")):
+            self.assertIn(cancel, self.loc[key], key)
+            self.assertIn(f"lead counts {words[share]}", self.loc[key], key)
+        # The row value and the steppers say the figure is the most our funding adds.
+        self.assertIn("up to", self.loc["je_iw_ci_counter"])
+        for key in ("iw_increase_funding_effect_tt", "iw_decrease_funding_effect_tt"):
+            self.assertIn("Risk added to foreign operations against us: up to", self.loc[key], key)
 
     def test_our_efficiency_shown_as_a_percent(self):
         self.assertAlmostEqual(self.ev.value("covert_our_efficiency_pct", operator(eff=0.8)), 80)

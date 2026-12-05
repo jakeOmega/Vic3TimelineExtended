@@ -403,7 +403,8 @@ te_pa_ledger_verb_of_reg = {
 # Diversifying (P4 of the play-test notes of 2026-12-04: "Giant firms hold too few holdings")
 # ---------------------------------------------------------------------------
 # The owner: "I feel like giant companies, like mine, should have more holdings." A large firm (its size, its profit
-# as a share of the world's GDP, allows two concessions or more: te_pa_dv_cap_min) whose holdings at home are all at
+# as a share of the world's GDP, allows three concessions or more since the cap's floor of 2: te_pa_dv_cap_min, a
+# profit of more than 0.2% of the world's GDP) whose holdings at home are all at
 # their ceilings has nothing left to buy with its money, so at its turn it takes a holding its goal's list would not:
 # the first it can afford of a laboratory at its seat, a foundation and a mild company town at its seat; and, beside
 # that, a concession while it is under its cap, where its goal would not already open one (Cheaper Inputs and
