@@ -770,6 +770,85 @@ The legs between the nine fleet locations (solar colonization slice 6 design § 
 
 The figures above are at the optimum (offset 0) for exact and cycle legs, the median for fixed ones.
 
+### Rapid response's legs
+
+A fleet of rapid response hulls alone flies at its own drive with 2 times its delta-V (`RAPID_DV_FACTOR`; the owner, 2026-12-05): its propellant, and what each leg may spend, on the fastest transfer that allows. Fusion: the shortest transfer within 60 km/s. The torch and antimatter: the brachistochrone with the cap multiplied, faster only where the cap binds. Chemical: the shortest transfer within 2 times the departure's cheapest, at most 2 times a chemical fleet's propellant. Where an ordinary fleet's transfer on the same drive is no slower, its figures. The same offsets as above.
+
+| Leg | Chemical, rapid response, quarters · km/s | Fusion, rapid response, quarters · km/s | Fusion torch, rapid response, quarters · km/s | Antimatter, rapid response, quarters · km/s |
+|---|---|---|---|---|
+| Earth and the Moon → Mercury and Venus | 12 · 9.6 | 5 · 59.6 | 3 · 163 | 2 · 319 |
+| Earth and the Moon → Mars | 23 · 8.9 | 7 · 60 | 5 · 315 | 3 · 522 |
+| Earth and the Moon → the Asteroid Belt | 29 · 24.6 | 15 · 60 | 6 · 396 | 4 · 714 |
+| Earth and the Moon → the Jupiter system | 45 · 16.6 | 21 · 60 | 9 · 400 | 5 · 981 |
+| Earth and the Moon → the Saturn system | 89 · 18.4 | 42 · 60 | 12 · 766 | 7 · 1325 |
+| Earth and the Moon → the Uranus system | 211 · 18.6 | 91 · 60 | 17 · 800 | 10 · 1858 |
+| Earth and the Moon → the Neptune system | 325 · 19.4 | 141 · 60 | 24 · 800 | 12 · 2000 |
+| Earth and the Moon → the Kuiper Belt | 815 · 25.8 | 248 · 60 | 30 · 800 | 14 · 2688 |
+| Mercury and Venus → Earth and the Moon | 12 · 3.6 | 3 · 60 | 3 · 234 | 2 · 369 |
+| Mercury and Venus → Mars | 18 · 9.8 | 7 · 60 | 5 · 309 | 3 · 519 |
+| Mercury and Venus → the Asteroid Belt | 27 · 24.9 | 14 · 60 | 7 · 399 | 4 · 720 |
+| Mercury and Venus → the Jupiter system | 45 · 17 | 20 · 60 | 9 · 400 | 5 · 982 |
+| Mercury and Venus → the Saturn system | 174 · 25.8 | 53 · 60 | 12 · 749 | 7 · 1298 |
+| Mercury and Venus → the Uranus system | 431 · 22.5 | 113 · 60 | 17 · 800 | 10 · 1842 |
+| Mercury and Venus → the Neptune system | 767 · 25.1 | 184 · 60 | 23 · 800 | 12 · 2000 |
+| Mercury and Venus → the Kuiper Belt | 1861 · 26 | 370 · 60 | 30 · 800 | 14 · 2694 |
+| Mars → Earth and the Moon | 26 · 4 | 10 · 50.3 | 4 · 255 | 2 · 478 |
+| Mars → Mercury and Venus | 24 · 9.5 | 13 · 60 | 5 · 328 | 3 · 600 |
+| Mars → the Asteroid Belt | 46 · 13.3 | 14 · 60 | 6 · 380 | 3 · 660 |
+| Mars → the Jupiter system | 61 · 9.5 | 21 · 60 | 9 · 400 | 5 · 975 |
+| Mars → the Saturn system | 169 · 14.6 | 47 · 60 | 11 · 735 | 7 · 1273 |
+| Mars → the Uranus system | 357 · 20.8 | 118 · 60 | 17 · 800 | 10 · 1844 |
+| Mars → the Neptune system | 791 · 20.2 | 183 · 60 | 23 · 800 | 12 · 2000 |
+| Mars → the Kuiper Belt | 1557 · 26 | 316 · 60 | 30 · 800 | 14 · 2705 |
+| the Asteroid Belt → Earth and the Moon | 50 · 21.5 | 21 · 60 | 7 · 400 | 4 · 740 |
+| the Asteroid Belt → Mercury and Venus | 49 · 25.5 | 15 · 60 | 6 · 387 | 4 · 718 |
+| the Asteroid Belt → Mars | 57 · 13.6 | 26 · 58.8 | 7 · 400 | 4 · 792 |
+| the Asteroid Belt → the Jupiter system | 73 · 9.9 | 20 · 60 | 8 · 400 | 5 · 898 |
+| the Asteroid Belt → the Saturn system | 145 · 18.9 | 63 · 60 | 12 · 762 | 7 · 1315 |
+| the Asteroid Belt → the Uranus system | 351 · 23.7 | 126 · 60 | 17 · 800 | 10 · 1847 |
+| the Asteroid Belt → the Neptune system | 551 · 24.2 | 193 · 60 | 23 · 800 | 12 · 2000 |
+| the Asteroid Belt → the Kuiper Belt | 1076 · 26 | 319 · 60 | 30 · 800 | 14 · 2705 |
+| the Jupiter system → Earth and the Moon | 73 · 11.8 | 18 · 60 | 8 · 400 | 5 · 902 |
+| the Jupiter system → Mercury and Venus | 57 · 16.6 | 22 · 60 | 9 · 400 | 5 · 1017 |
+| the Jupiter system → Mars | 132 · 10.3 | 18 · 60 | 7 · 400 | 4 · 838 |
+| the Jupiter system → the Asteroid Belt | 132 · 11.9 | 37 · 60 | 10 · 634 | 6 · 1115 |
+| the Jupiter system → the Saturn system | 194 · 5.3 | 24 · 57.4 | 12 · 796 | 7 · 1396 |
+| the Jupiter system → the Uranus system | 394 · 5.2 | 63 · 60 | 18 · 800 | 10 · 1876 |
+| the Jupiter system → the Neptune system | 597 · 5.3 | 104 · 60 | 24 · 800 | 12 · 2000 |
+| the Jupiter system → the Kuiper Belt | 965 · 11.1 | 160 · 60 | 30 · 800 | 14 · 2700 |
+| the Saturn system → Earth and the Moon | 146 · 13 | 50 · 60 | 12 · 751 | 6 · 1257 |
+| the Saturn system → Mercury and Venus | 112 · 17.8 | 48 · 59.9 | 12 · 749 | 7 · 1296 |
+| the Saturn system → Mars | 142 · 12.6 | 52 · 60 | 11 · 738 | 7 · 1288 |
+| the Saturn system → the Asteroid Belt | 201 · 14.4 | 62 · 60 | 12 · 759 | 7 · 1331 |
+| the Saturn system → the Jupiter system | 211 · 4.9 | 24 · 59.8 | 13 · 800 | 7 · 1399 |
+| the Saturn system → the Uranus system | 575 · 3.4 | 65 · 46.2 | 18 · 800 | 10 · 1932 |
+| the Saturn system → the Neptune system | 809 · 3.6 | 106 · 52.5 | 24 · 800 | 12 · 2000 |
+| the Saturn system → the Kuiper Belt | 1239 · 8.1 | 170 · 60 | 30 · 800 | 14 · 2694 |
+| the Uranus system → Earth and the Moon | 330 · 13.1 | 89 · 60 | 17 · 800 | 10 · 1873 |
+| the Uranus system → Mercury and Venus | 281 · 19.1 | 98 · 59.9 | 17 · 800 | 10 · 1839 |
+| the Uranus system → Mars | 324 · 13.7 | 117 · 60 | 17 · 800 | 10 · 1849 |
+| the Uranus system → the Asteroid Belt | 324 · 17.9 | 126 · 60 | 17 · 800 | 10 · 1858 |
+| the Uranus system → the Jupiter system | 491 · 4.4 | 62 · 60 | 17 · 800 | 10 · 1869 |
+| the Uranus system → the Saturn system | 666 · 3 | 66 · 49.4 | 18 · 800 | 10 · 1928 |
+| the Uranus system → the Neptune system | 1351 · 2.4 | 147 · 56 | 29 · 800 | 14 · 2000 |
+| the Uranus system → the Kuiper Belt | 2054 · 5 | 206 · 44.6 | 30 · 800 | 14 · 2713 |
+| the Neptune system → Earth and the Moon | 464 · 14 | 163 · 59.9 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Mercury and Venus | 457 · 19.9 | 160 · 59.9 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Mars | 511 · 14.4 | 169 · 60 | 23 · 800 | 12 · 2000 |
+| the Neptune system → the Asteroid Belt | 457 · 19.3 | 191 · 60 | 23 · 800 | 12 · 2000 |
+| the Neptune system → the Jupiter system | 739 · 4.6 | 103 · 60 | 24 · 800 | 12 · 2000 |
+| the Neptune system → the Saturn system | 983 · 3.2 | 106 · 51.1 | 24 · 800 | 12 · 2000 |
+| the Neptune system → the Uranus system | 1519 · 2.3 | 147 · 32 | 29 · 800 | 14 · 2000 |
+| the Neptune system → the Kuiper Belt | 3171 · 4.4 | 262 · 28.2 | 25 · 800 | 12 · 2418 |
+| the Kuiper Belt → Earth and the Moon | 946 · 25.2 | 290 · 59.8 | 29 · 800 | 14 · 2000 |
+| the Kuiper Belt → Mercury and Venus | 944 · 25.6 | 287 · 59.8 | 30 · 800 | 14 · 2709 |
+| the Kuiper Belt → Mars | 755 · 25.9 | 273 · 60 | 30 · 800 | 14 · 2715 |
+| the Kuiper Belt → the Asteroid Belt | 779 · 24.5 | 310 · 60 | 30 · 800 | 14 · 2696 |
+| the Kuiper Belt → the Jupiter system | 1266 · 8.9 | 146 · 60 | 30 · 800 | 14 · 2703 |
+| the Kuiper Belt → the Saturn system | 1692 · 6.3 | 155 · 56.9 | 29 · 800 | 14 · 2688 |
+| the Kuiper Belt → the Uranus system | 2424 · 3.7 | 199 · 41.4 | 30 · 800 | 14 · 2717 |
+| the Kuiper Belt → the Neptune system | 3850 · 3.3 | 256 · 45.4 | 26 · 800 | 13 · 2000 |
+
 ### Mercury and Venus → Earth and the Moon: by months from the mean cycle's optimum
 
 Mean cycle 19.18 months, epoch 415 hundredths from 1800.01; the fitted cycle is within 0.48 months of each of the span's 148 true optima.

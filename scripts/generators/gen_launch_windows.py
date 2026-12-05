@@ -24,7 +24,9 @@ them as month-index ranges against ``te_history_month_index``
   docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md): for
   every ordered pair and drive, ``sr_leg_quarters_<drive>_<a>_<b>`` (quarter-months,
   the fleets' clock: docs/superpowers/specs/2026-11-25-space-fleet-clock-and-battles-design.md
-  § 1.3) and ``sr_leg_dv_<drive>_<a>_<b>`` (km/s), and the rapid response readers.
+  § 1.3) and ``sr_leg_dv_<drive>_<a>_<b>`` (km/s), and the same for a fleet of
+  rapid response hulls alone at RAPID_DV_FACTOR times its drive's delta-V
+  (``sr_leg_*_rapid_<drive>_<a>_<b>``, ``sr_fl_rapid_dv_factor``).
 
 Transit times (solar colonization slices 2-3 design § 2,
 docs/superpowers/specs/2026-10-25-solar-colonization-population-and-transit-design.md):
@@ -228,6 +230,25 @@ DRIVES = (
     Drive("antimatter", "Antimatter", "Antimatter Production and an Antimatter Containment Facility",
           accel_g=0.03, cap_kms=2000.0),
 )
+# Rapid response (the owner, 2026-12-05: "these ships are supposed to represent
+# building ships with a focus on speed, but the delta V gain from chemical to
+# fusion is large. Maybe we should just have them always have ~50% more delta V
+# than other ships at the same drive?"; and, having seen 1.5's trips: "This
+# seems roughly right, but is a little slower than I was hoping. Could we do
+# double the delta V? I am fine with no way home and with running out of supply
+# and not catching the more advanced drive"). A fleet of rapid response hulls
+# alone flies at its own drive with this many times that drive's delta-V: its
+# propellant capacity (sr_fl_rapid_dv_factor, which gen_space_fleets writes
+# from this into its sr_fleets_generated.txt for sr_fl_<n>_capacity_base), and
+# what each leg may spend, on the fastest transfer that allows
+# (rapid_leg_figures, the legs file's sr_leg_*_rapid_*). Change it here and
+# re-run this generator and gen_space_fleets (a server reload runs both);
+# nothing else holds the number.
+RAPID_DV_FACTOR = 2.0
+# The script value a fleet's chemical capacity is read from (the rapid chemical
+# legs' ceiling: RAPID_DV_FACTOR x it, so every month whose cheapest transfer a
+# full rapid response fleet carries is open to it).
+FLEET_VALUES = Path("common/script_values/sr_fleet_values.txt")
 # Bodies with no launch window (UNGATED_SITES) but a transit time: one figure
 # per drive. Mercury's is its mean over evenly spread months of the span. The
 # Moon's is a constant 0 on every drive (FIXED_TRANSIT): a crewed transfer
@@ -290,6 +311,16 @@ def end_date(root: Path = ROOT) -> tuple[int, int, int]:
     if not match:
         raise ValueError(f"no END_DATE in {DEFINES}")
     return tuple(int(x) for x in match.groups())  # type: ignore[return-value]
+
+
+def fleet_capacity(drive: str, root: Path = ROOT) -> float:
+    """A fleet's propellant capacity on a drive, km/s, before tenders: the script's
+    sr_fl_capacity_<drive> (sr_fleet_values.txt)."""
+    text = (root / FLEET_VALUES).read_text(encoding="utf-8-sig")
+    match = re.search(rf"(?m)^sr_fl_capacity_{drive} = \{{ value = ([\d.]+) \}}", text)
+    if not match:
+        raise ValueError(f"no sr_fl_capacity_{drive} in {FLEET_VALUES}")
+    return float(match.group(1))
 
 
 # ---------------------------------------------------------------------------
@@ -1419,16 +1450,18 @@ def leg_min_dv(a: str, b: str, departures: np.ndarray, hohmann_days: float, park
     return np.minimum(np.minimum(f1, f2), table.min(axis=1))
 
 
-def leg_fusion(a: str, b: str, departures: np.ndarray, hohmann_days: float, budget_kms: float,
+def leg_fusion(a: str, b: str, departures: np.ndarray, hohmann_days: float, budget_kms,
                parking: bool) -> tuple[np.ndarray, np.ndarray]:
     """(days, delta-v) of the shortest transfer within the budget, per
     departure, as fusion_tof finds it; where none is, the least delta-v over
-    the grid, at its time."""
+    the grid, at its time. The budget is one figure, or one per departure
+    (rapid response's chemical legs, rapid_leg_figures)."""
     nd = departures.size
+    budget_kms = np.broadcast_to(np.asarray(budget_kms, dtype=float), (nd,))
     cost = _pair_cost(a, b, departures, parking)
     grid = np.geomspace(FUSION_TOF_RANGE[0], FUSION_TOF_RANGE[1], FUSION_TOF_GRID) * hohmann_days
     table = cost(np.repeat(np.arange(nd), FUSION_TOF_GRID), np.tile(grid, nd)).reshape(nd, FUSION_TOF_GRID)
-    within = table <= budget_kms
+    within = table <= budget_kms[:, None]
     found = within.any(axis=1)
     first = np.argmax(within, axis=1)
     hi, lo = grid[first], grid[np.maximum(first - 1, 0)]
@@ -1553,6 +1586,66 @@ class LegPlan:
     quarters: dict = field(default_factory=dict)
     dv: dict = field(default_factory=dict)
     sampled_range: dict = field(default_factory=dict)  # fixed legs: drive -> (quarters lo, hi, dv lo, hi)
+    # A fleet of rapid response hulls alone, by its drive (rapid_leg_figures):
+    # drive -> offset -> figure, as quarters and dv.
+    rapid_quarters: dict = field(default_factory=dict)
+    rapid_dv: dict = field(default_factory=dict)
+
+
+def rapid_leg_figures(a: str, b: str, departures: np.ndarray, hohmann_days: float, parking: bool,
+                      chem_capacity: float) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """drive -> (days, delta-v) per departure for a fleet of rapid response hulls
+    alone (RAPID_DV_FACTOR): the fastest transfer that spends at most
+    RAPID_DV_FACTOR times what an ordinary fleet of its drive spends on the leg.
+    Fusion: its budget's multiple (45 km/s for 30). The torch and antimatter: the
+    brachistochrone with its cap's multiple, which is faster only where the cap
+    binds. Chemical, which has no budget (an ordinary chemical fleet takes the
+    cheapest transfer): the multiple of the cheapest transfer leaving that day, so
+    a rapid response fleet makes every trip an ordinary one makes on its tank, at
+    most the multiple of the chemical capacity, so every month whose cheapest
+    transfer fits a full rapid response fleet's tank is open to it. Where no
+    transfer is within the budget, the cheapest on the grid (leg_fusion)."""
+    out = {}
+    for drive in DRIVES:
+        if drive.budget_kms is not None:
+            out[drive.key] = leg_fusion(a, b, departures, hohmann_days, RAPID_DV_FACTOR * drive.budget_kms, parking)
+        elif drive.accel_g is not None:
+            out[drive.key] = leg_brachistochrone(a, b, departures, drive.accel_g, RAPID_DV_FACTOR * drive.cap_kms)
+        else:
+            cheapest = leg_min_dv(a, b, departures, hohmann_days, parking)
+            budget = np.minimum(RAPID_DV_FACTOR * cheapest, RAPID_DV_FACTOR * chem_capacity)
+            out[drive.key] = leg_fusion(a, b, departures, hohmann_days, budget, parking)
+    return out
+
+
+def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray]], groups: np.ndarray,
+                  chem_tank: float, reduce=np.mean) -> None:
+    """Fill plan.rapid_quarters and rapid_dv from rapid_leg_figures, a figure per
+    group (offset) by `reduce` over its departures (the mean; the median for a
+    fixed leg). A rapid response fleet can always fly an ordinary fleet's
+    transfer on its drive, so where that is no slower it takes it: its quarters
+    and its delta-v. It takes it too on chemical rockets where its own figure
+    costs more than its tank (chem_tank, RAPID_DV_FACTOR x the chemical
+    capacity) and the ordinary one doesn't: a departure with no transfer under
+    its budget takes the grid's cheapest, over the tank, and the offset's mean
+    can carry that over (review of the rapid branch, 2026-12-05: Kuiper Belt to
+    Mercury and Venus, every month). A better drive is never slower, as the
+    ordinary tables' _never_slower holds."""
+    for drive in DRIVES:
+        days, dv = figures[drive.key]
+        q_table, dv_table = {}, {}
+        for off in plan.quarters[drive.key]:
+            mask = groups == off
+            if not mask.any():
+                continue  # a sliver of the phase no month reaches: the caller fills it
+            q = quarters_of(float(reduce(days[mask])))
+            own = min(LEG_DV_CAP, float(reduce(dv[mask])))
+            ordinary = plan.quarters[drive.key][off], plan.dv[drive.key][off]
+            over = (drive.budget_kms is None and drive.accel_g is None
+                    and float(_dv_text(drive, own)) > chem_tank >= float(_dv_text(drive, ordinary[1])))
+            q_table[off], dv_table[off] = ordinary if ordinary[0] <= q or over else (q, own)
+        plan.rapid_quarters[drive.key], plan.rapid_dv[drive.key] = q_table, dv_table
+    _never_slower(plan.rapid_quarters)
 
 
 def _drive_figures(a: str, b: str, departures: np.ndarray, chem_days: np.ndarray, hohmann_days: float,
@@ -1588,7 +1681,7 @@ def _never_slower(quarters: dict[str, dict]) -> None:
         previous = table
 
 
-def plan_cycle_leg(a: str, b: str, first: int, last: int) -> LegPlan:
+def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) -> LegPlan:
     ba, bb = LOCATION[a].body, LOCATION[b].body
     jd0 = datetime_to_jd(datetime(month_of(first)[0] - 10, 1, 1))
     jd1 = datetime_to_jd(datetime(month_of(last)[0] + 10, 1, 1))
@@ -1633,10 +1726,18 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int) -> LegPlan:
                 plan.quarters[drive.key][off] = plan.quarters[drive.key][near]
                 plan.dv[drive.key][off] = plan.dv[drive.key][near]
     _never_slower(plan.quarters)
+    _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity), groups,
+                  RAPID_DV_FACTOR * chem_capacity)
+    for off in cycle_bounds(cycle):
+        if off not in offsets:
+            near = min(offsets, key=lambda o: (abs(o - off), abs(o)))
+            for drive in DRIVES:
+                plan.rapid_quarters[drive.key][off] = plan.rapid_quarters[drive.key][near]
+                plan.rapid_dv[drive.key][off] = plan.rapid_dv[drive.key][near]
     return plan
 
 
-def plan_fixed_leg(a: str, b: str, first: int, last: int) -> LegPlan:
+def plan_fixed_leg(a: str, b: str, first: int, last: int, chem_capacity: float) -> LegPlan:
     ba, bb = LOCATION[a].body, LOCATION[b].body
     months = sorted({int(m) for m in np.linspace(first, last, FIXED_SAMPLES).round()})
     deps = np.array([datetime_to_jd(datetime(*month_of(m), TRANSIT_DAY)) for m in months])
@@ -1653,15 +1754,18 @@ def plan_fixed_leg(a: str, b: str, first: int, last: int) -> LegPlan:
         plan.dv[drive.key] = {0: min(LEG_DV_CAP, float(np.median(dv)))}
         plan.sampled_range[drive.key] = (min(samples), max(samples), float(np.min(dv)), float(np.max(dv)))
     _never_slower(plan.quarters)
+    _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity),
+                  np.zeros(deps.size, dtype=int), RAPID_DV_FACTOR * chem_capacity, reduce=np.median)
     return plan
 
 
-def plan_exact_leg(b: str, body_plans: list[BodyPlan]) -> LegPlan:
+def plan_exact_leg(b: str, body_plans: list[BodyPlan], chem_capacity: float) -> LegPlan:
     """Earth to a location: the body's own windows. Quarters are its transit
     table's, from the same departures and days as the colony fleets' months;
     delta-v new, by the same offsets: chemical a month's cheapest transfer (the
     premium's), fusion the transfer its transit takes, the torches acceleration
-    x time, from the 200 km parking orbit."""
+    x time, from the 200 km parking orbit. Rapid response's from the same
+    departures (rapid_leg_figures)."""
     body = LOCATION[b].body
     bp = next(p for p in body_plans if p.body.key == body)
     plan = LegPlan("earth", b, "exact", hohmann_days=bp.hohmann_days)
@@ -1682,25 +1786,29 @@ def plan_exact_leg(b: str, body_plans: list[BodyPlan]) -> LegPlan:
             plan.dv[drive.key] = {off: bp.chem_dv[off] for off in offsets}
             continue
         plan.dv[drive.key] = {off: min(LEG_DV_CAP, float(np.mean(dv[groups == off]))) for off in offsets}
+    _rapid_tables(plan, rapid_leg_figures("earth", body, deps, bp.hohmann_days, True, chem_capacity), groups,
+                  RAPID_DV_FACTOR * chem_capacity)
     return plan
 
 
-_LEG_CACHE: dict[tuple[int, int], list[LegPlan]] = {}
+_LEG_CACHE: dict[tuple[int, int, float], list[LegPlan]] = {}
 
 
 def plan_legs(root: Path = ROOT) -> list[LegPlan]:
     body_plans, first, last = plan_all(root)
-    if (first, last) not in _LEG_CACHE:
+    chem_capacity = fleet_capacity("chemical", root)
+    key = (first, last, chem_capacity)
+    if key not in _LEG_CACHE:
         out = []
         for a, b, kind in LEGS:
             if kind == "exact":
-                out.append(plan_exact_leg(b, body_plans))
+                out.append(plan_exact_leg(b, body_plans, chem_capacity))
             elif kind == "cycle":
-                out.append(plan_cycle_leg(a, b, first, last))
+                out.append(plan_cycle_leg(a, b, first, last, chem_capacity))
             else:
-                out.append(plan_fixed_leg(a, b, first, last))
-        _LEG_CACHE[first, last] = out
-    return _LEG_CACHE[first, last]
+                out.append(plan_fixed_leg(a, b, first, last, chem_capacity))
+        _LEG_CACHE[key] = out
+    return _LEG_CACHE[key]
 
 
 def _dv_text(drive: Drive, x: float) -> str:
@@ -1789,6 +1897,17 @@ def _offset_table(var: str, table: dict[int, str]) -> list[str]:
     return ["\tvalue = 0"] + _range_tree(var, segs, 1)
 
 
+def _leg_reader(plan: LegPlan, name: str, table: dict[int, str]) -> list[str]:
+    """One leg's reader for one drive: by the window body's offset (exact), the
+    mean cycle's phase (cycle) or one figure (fixed)."""
+    if plan.kind == "exact":
+        return [f"{name} = {{", *_offset_table(f"sr_launch_offset_{LOCATION[plan.b].body}", table), "}"]
+    if plan.kind == "cycle":
+        tree = _cycle_tree(f"sr_leg_phase_{plan.a}_{plan.b}", table, plan.cycle)
+        return [f"{name} = {{"] + ([] if len(tree) == 1 else ["\tvalue = 0"]) + tree + ["}"]
+    return [f"{name} = {{ value = {table[0]} }}"]
+
+
 def render_legs(plans: list[LegPlan]) -> str:
     out = [HEADER, LEGS_PREAMBLE]
     for plan in plans:
@@ -1796,13 +1915,7 @@ def render_legs(plans: list[LegPlan]) -> str:
         la, lb = LOCATION[a], LOCATION[b]
         out.append(f"# ===== {la.name} to {lb.name} ({plan.kind}) =====")
         if plan.kind == "exact":
-            body = lb.body
-            out.append(f"# The {body} window body's legs: quarters and delta-v by sr_launch_offset_{body}.")
-            for drive in DRIVES:
-                for name, table in (("quarters", {o: str(v) for o, v in plan.quarters[drive.key].items()}),
-                                    ("dv", {o: _dv_text(drive, v) for o, v in plan.dv[drive.key].items()})):
-                    out += [f"sr_leg_{name}_{drive.key}_{a}_{b} = {{",
-                            *_offset_table(f"sr_launch_offset_{body}", table), "}"]
+            out.append(f"# The {lb.body} window body's legs: quarters and delta-v by sr_launch_offset_{lb.body}.")
         elif plan.kind == "cycle":
             var = f"sr_leg_phase_{a}_{b}"
             out += [f"# Mean cycle {plan.cycle / 100:.2f} months, epoch {plan.epoch}: within {plan.worst_miss:.2f} "
@@ -1814,43 +1927,36 @@ def render_legs(plans: list[LegPlan]) -> str:
                     f"\tadd = {plan.epoch}",
                     f"\tmodulo = {plan.cycle}",
                     "}"]
-            for drive in DRIVES:
-                for name, table in (("quarters", {o: str(v) for o, v in plan.quarters[drive.key].items()}),
-                                    ("dv", {o: _dv_text(drive, v) for o, v in plan.dv[drive.key].items()})):
-                    tree = _cycle_tree(var, table, plan.cycle)
-                    head = [f"sr_leg_{name}_{drive.key}_{a}_{b} = {{"]
-                    out += head + ([] if len(tree) == 1 else ["\tvalue = 0"]) + tree + ["}"]
-        else:
-            for drive in DRIVES:
-                out.append(f"sr_leg_quarters_{drive.key}_{a}_{b} = {{ value = {plan.quarters[drive.key][0]} }}")
-                out.append(f"sr_leg_dv_{drive.key}_{a}_{b} = {{ value = {_dv_text(drive, plan.dv[drive.key][0])} }}")
-        # Rapid response (design § 1.2): one drive ahead; antimatter's own at
-        # three quarters of its quarters, rounded up, at least one.
-        for i, drive in enumerate(DRIVES):
-            if i + 1 < len(DRIVES):
-                ahead = DRIVES[i + 1].key
-                out.append(f"sr_leg_quarters_rapid_{drive.key}_{a}_{b} = {{ value = sr_leg_quarters_{ahead}_{a}_{b} }}")
-                out.append(f"sr_leg_dv_rapid_{drive.key}_{a}_{b} = {{ value = sr_leg_dv_{ahead}_{a}_{b} }}")
-            else:
-                out += [f"sr_leg_quarters_rapid_{drive.key}_{a}_{b} = {{",
-                        f"\tvalue = sr_leg_quarters_{drive.key}_{a}_{b}",
-                        "\tmultiply = 0.75",
-                        "\tadd = 0.75",
-                        "\tfloor = yes",
-                        "\tmin = 1",
-                        "}",
-                        f"sr_leg_dv_rapid_{drive.key}_{a}_{b} = {{ value = sr_leg_dv_{drive.key}_{a}_{b} }}"]
+        for drive in DRIVES:
+            for name, table in (("quarters", {o: str(v) for o, v in plan.quarters[drive.key].items()}),
+                                ("dv", {o: _dv_text(drive, v) for o, v in plan.dv[drive.key].items()})):
+                out += _leg_reader(plan, f"sr_leg_{name}_{drive.key}_{a}_{b}", table)
+        # Rapid response (RAPID_DV_FACTOR, rapid_leg_figures): its own drive's
+        # legs at the larger delta-V; where they are the same as its drive's
+        # ordinary legs (the torches where their cap doesn't bind), those.
+        for drive in DRIVES:
+            for name, table, ordinary in (
+                    ("quarters", {o: str(v) for o, v in plan.rapid_quarters[drive.key].items()},
+                     {o: str(v) for o, v in plan.quarters[drive.key].items()}),
+                    ("dv", {o: _dv_text(drive, v) for o, v in plan.rapid_dv[drive.key].items()},
+                     {o: _dv_text(drive, v) for o, v in plan.dv[drive.key].items()})):
+                reader = f"sr_leg_{name}_rapid_{drive.key}_{a}_{b}"
+                if table == ordinary:
+                    out.append(f"{reader} = {{ value = sr_leg_{name}_{drive.key}_{a}_{b} }}")
+                else:
+                    out += _leg_reader(plan, reader, table)
         out.append("")
     # The cheapest leg out of each location but Earth, at any phase, by pace
     # (review of #2355): a fleet with less propellant, away from a dock, can
     # never leave (sr_fl_<n>_stranded; the AI disbands such a fleet once its
-    # supply is out). Rapid response's on antimatter is antimatter's.
+    # supply is out). Rapid response's by its drive's rapid legs.
     out.append("# ===== The cheapest leg out of each location, at any phase =====")
     for la in LOCATIONS[1:]:
         for drive in DRIVES:
-            dvs = [float(_dv_text(drive, v)) for p in plans if p.a == la.key for v in p.dv[drive.key].values()]
-            out.append(f"sr_leg_dv_min_from_{drive.key}_{la.key} = {{ value = {_num(min(dvs))} }}")
-        out.append(f"sr_leg_dv_min_from_rapid_{DRIVES[-1].key}_{la.key} = {{ value = sr_leg_dv_min_from_{DRIVES[-1].key}_{la.key} }}")
+            for prefix, tables in (("", "dv"), ("rapid_", "rapid_dv")):
+                dvs = [float(_dv_text(drive, v)) for p in plans if p.a == la.key
+                       for v in getattr(p, tables)[drive.key].values()]
+                out.append(f"sr_leg_dv_min_from_{prefix}{drive.key}_{la.key} = {{ value = {_num(min(dvs))} }}")
     out.append("")
     # The leg home from each location but Earth at its best month, by drive
     # (colony ships design § 5, the owner's rule for the AI's colony fleets):
@@ -1886,8 +1992,9 @@ LEGS_PREAMBLE = """# The legs between the nine fleet locations (solar colonizati
 #                                    docs/superpowers/specs/2026-11-25-space-fleet-clock-and-battles-design.md)
 #   sr_leg_dv_<drive>_<a>_<b>        its delta-v, km/s (tenths for chemical and
 #                                    fusion, whole for the torches)
-#   sr_leg_*_rapid_<drive>_<a>_<b>   a fleet of rapid response hulls alone: one
-#                                    drive ahead; antimatter's at 3/4 its quarters
+#   sr_leg_*_rapid_<drive>_<a>_<b>   a fleet of rapid response hulls alone: its own
+#                                    drive at sr_fl_rapid_dv_factor times the
+#                                    delta-V, the fastest transfer that buys
 # Three kinds of leg:
 #   exact  Earth to a location: the body's own windows (sr_launch_offset_<body>),
 #          from the departures its colony fleets' transit is measured on
@@ -1926,7 +2033,27 @@ def render_legs_report(plans: list[LegPlan]) -> list[str]:
         cyc = f"{plan.cycle / 100:.2f}" if plan.kind == "cycle" else "—"
         miss = f"{plan.worst_miss:.2f}" if plan.kind == "cycle" else "—"
         lines.append(f"| {la.name} → {lb.name} | {plan.kind} | {cyc} | {miss} | " + " | ".join(cells) + " |")
-    lines += ["", "The figures above are at the optimum (offset 0) for exact and cycle legs, the median for fixed ones.", ""]
+    lines += ["", "The figures above are at the optimum (offset 0) for exact and cycle legs, the median for fixed ones.", "",
+              "### Rapid response's legs", "",
+              f"A fleet of rapid response hulls alone flies at its own drive with {RAPID_DV_FACTOR:g} times its "
+              "delta-V (`RAPID_DV_FACTOR`; the owner, 2026-12-05): its propellant, and what each leg may spend, on "
+              f"the fastest transfer that allows. Fusion: the shortest transfer within "
+              f"{RAPID_DV_FACTOR * DRIVES[1].budget_kms:g} km/s. The torch and antimatter: the brachistochrone with "
+              "the cap multiplied, faster only where the cap binds. Chemical: the shortest transfer within "
+              f"{RAPID_DV_FACTOR:g} times the departure's cheapest, at most {RAPID_DV_FACTOR:g} times a chemical "
+              "fleet's propellant. Where an ordinary fleet's transfer on the same drive is no slower, its figures. "
+              "The same offsets as above.", "",
+              "| Leg | " + " | ".join(f"{d.name}, rapid response, quarters · km/s" for d in DRIVES) + " |",
+              "|---|" + "---|" * len(DRIVES)]
+    for plan in plans:
+        la, lb = LOCATION[plan.a], LOCATION[plan.b]
+        cells = []
+        for d in DRIVES:
+            q, v = plan.rapid_quarters[d.key], plan.rapid_dv[d.key]
+            key = 0 if 0 in q else sorted(q)[len(q) // 2]
+            cells.append(f"{q[key]} · {_dv_text(d, v[key])}")
+        lines.append(f"| {la.name} → {lb.name} | " + " | ".join(cells) + " |")
+    lines.append("")
     for plan in plans:
         if plan.kind != "cycle":
             continue
@@ -1987,7 +2114,7 @@ def main() -> int:
         print("launch windows: current")
     if args.dry_run:
         legs = render_legs(plan_legs())
-        print(f"{LEGS_OUT}: {legs.count(chr(10))} lines (keep it under about 17,500)")
+        print(f"{LEGS_OUT}: {legs.count(chr(10))} lines (keep it under about 29,000)")
     return int(args.check and result["changed"])
 
 

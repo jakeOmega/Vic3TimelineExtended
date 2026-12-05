@@ -7318,7 +7318,7 @@
  sr_fl_pick_none:0 "Destination"
  sr_fl_pursue_off_tt:0 "Pursue is #v On#!. $sr_fl_pursue_rule$ A click turns it off, and an enemy fleet that breaks off then gets away. From the next week."
  sr_fl_pursue_on_tt:0 "Pursue is #v Off#!: an enemy fleet that breaks off gets away. A click turns it on. $sr_fl_pursue_rule$ From the next week."
- sr_fl_pursue_rule:0 "When an enemy fleet breaks off, a faster fleet with Pursue on keeps fighting it until it is destroyed, or the pursuer breaks off or is destroyed. Faster means a higher speed: its drive's, one more for rapid response alone. The fleeing fleet fires back at three-quarters of its fire. A fleet set to Avoid doesn't pursue, but keeps the order for when it engages."
+ sr_fl_pursue_rule:0 "When an enemy fleet breaks off, a faster fleet with Pursue on keeps fighting it until it is destroyed, or the pursuer breaks off or is destroyed. A fleet on a better drive is faster. On the same drive, a fleet of rapid response alone is faster. The fleeing fleet fires back at three-quarters of its fire. A fleet set to Avoid doesn't pursue, but keeps the order for when it engages."
  sr_fl_refitting_tt:0 "The fleet is not refitting"
  sr_fl_req_colony_marines_tt:0 "Marines of ours stand at this colony"
  sr_fl_req_colony_ships_tt:0 "The fleet has colony ships aboard"

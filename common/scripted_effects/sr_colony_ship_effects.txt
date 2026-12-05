@@ -487,7 +487,7 @@ sr_cf_caught_ok = {
 		set_global_variable = { name = sr_cf_log_prey_pace value = local_var:sr_bt_my_pace }
 		set_global_variable = { name = sr_cf_log_catcher_pace value = local_var:sr_cf_catcher_pace }
 		set_global_variable = { name = sr_cf_log_caught_tied value = local_var:sr_cf_tied }
-		debug_log = "TE_SELF_CHECK OK colony_ship_caught slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] location=[GetGlobalVariable('sr_cf_log_caught_loc').GetValue|0] strength=[GetGlobalVariable('sr_cf_log_caught_ships').GetValue|0] pace=[GetGlobalVariable('sr_cf_log_prey_pace').GetValue|0] catcher_pace=[GetGlobalVariable('sr_cf_log_catcher_pace').GetValue|0] tied=[GetGlobalVariable('sr_cf_log_caught_tied').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a fleet of colony ships alone caught after a battle tick by the pair rule and cleared: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SELF_CHECK OK colony_ship_caught slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] location=[GetGlobalVariable('sr_cf_log_caught_loc').GetValue|0] strength=[GetGlobalVariable('sr_cf_log_caught_ships').GetValue|0] pace=[GetGlobalVariable('sr_cf_log_prey_pace').GetValue|0] catcher_pace=[GetGlobalVariable('sr_cf_log_catcher_pace').GetValue|1] tied=[GetGlobalVariable('sr_cf_log_caught_tied').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a fleet of colony ships alone caught after a battle tick by the pair rule and cleared: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 

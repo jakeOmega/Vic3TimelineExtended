@@ -965,6 +965,10 @@ class FleetLegsTest(unittest.TestCase):
                     for drive in glw.DRIVES:
                         self.assertEqual(interp.value(f"sr_leg_quarters_{drive.key}_{p.a}_{p.b}", first),
                                          p.quarters[drive.key][0])
+                        self.assertEqual(interp.value(f"sr_leg_quarters_rapid_{drive.key}_{p.a}_{p.b}", first),
+                                         p.rapid_quarters[drive.key][0])
+                        self.assertAlmostEqual(interp.value(f"sr_leg_dv_rapid_{drive.key}_{p.a}_{p.b}", first),
+                                               float(glw._dv_text(drive, p.rapid_dv[drive.key][0])), places=6)
                     continue
                 for month in range(first, last + 1, 1 if p.kind == "cycle" else 5):
                     if p.kind == "cycle":
@@ -979,19 +983,12 @@ class FleetLegsTest(unittest.TestCase):
                         self.assertEqual(quarters, p.quarters[drive.key][off], (drive.key, month))
                         self.assertAlmostEqual(dv, float(glw._dv_text(drive, p.dv[drive.key][off])), places=6,
                                                msg=(drive.key, month))
-                    rapid = interp.value(f"sr_leg_quarters_rapid_antimatter_{p.a}_{p.b}", month)
-                    self.assertEqual(rapid, max(1, math.ceil(0.75 * p.quarters["antimatter"][off])), month)
+                        rapid = interp.value(f"sr_leg_quarters_rapid_{drive.key}_{p.a}_{p.b}", month)
+                        rapid_dv = interp.value(f"sr_leg_dv_rapid_{drive.key}_{p.a}_{p.b}", month)
+                        self.assertEqual(rapid, p.rapid_quarters[drive.key][off], ("rapid", drive.key, month))
+                        self.assertAlmostEqual(rapid_dv, float(glw._dv_text(drive, p.rapid_dv[drive.key][off])),
+                                               places=6, msg=("rapid", drive.key, month))
         self.assertTrue(bodies)
-
-    def test_rapid_response_flies_one_drive_ahead(self):
-        for a, b, _ in glw.LEGS:
-            for i, drive in enumerate(glw.DRIVES[:-1]):
-                ahead = glw.DRIVES[i + 1].key
-                with self.subTest(leg=(a, b), drive=drive.key):
-                    self.assertEqual(_block(self.text, f"sr_leg_quarters_rapid_{drive.key}_{a}_{b}").strip(),
-                                     f"value = sr_leg_quarters_{ahead}_{a}_{b}")
-                    self.assertEqual(_block(self.text, f"sr_leg_dv_rapid_{drive.key}_{a}_{b}").strip(),
-                                     f"value = sr_leg_dv_{ahead}_{a}_{b}")
 
     def test_the_fixed_legs_medians_lie_in_their_sampled_range(self):
         for p in legs():
@@ -1069,19 +1066,124 @@ class FleetLegsTest(unittest.TestCase):
         (sr_fl_<n>_stranded): the least of every leg out of the location, at any phase, by drive."""
         for loc in glw.LOCATIONS[1:]:
             for drive in glw.DRIVES:
-                least = min(float(glw._dv_text(drive, v)) for p in legs() if p.a == loc.key
-                            for v in p.dv[drive.key].values())
-                with self.subTest(location=loc.key, drive=drive.key):
-                    self.assertEqual(_block(self.text, f"sr_leg_dv_min_from_{drive.key}_{loc.key}").strip(),
-                                     f"value = {glw._num(least)}")
-            self.assertEqual(_block(self.text, f"sr_leg_dv_min_from_rapid_antimatter_{loc.key}").strip(),
-                             f"value = sr_leg_dv_min_from_antimatter_{loc.key}")
+                for prefix, tables in (("", "dv"), ("rapid_", "rapid_dv")):
+                    least = min(float(glw._dv_text(drive, v)) for p in legs() if p.a == loc.key
+                                for v in getattr(p, tables)[drive.key].values())
+                    with self.subTest(location=loc.key, drive=drive.key, rapid=bool(prefix)):
+                        self.assertEqual(_block(self.text, f"sr_leg_dv_min_from_{prefix}{drive.key}_{loc.key}").strip(),
+                                         f"value = {glw._num(least)}")
         self.assertNotIn("sr_leg_dv_min_from_chemical_earth", self.names)
 
     def test_the_file_stays_a_sane_size(self):
-        # 12,400 lines in months; about 15,000 in quarters (2026-11-25), whose curves have more steps.
+        # 12,400 lines in months; about 15,000 in quarters (2026-11-25), whose curves have more steps;
+        # about 26,500 with rapid response's own tables for each drive (2026-12-05: its own drive at
+        # twice the delta-V, where it read the next drive's).
         lines = _raw("common", "script_values", "sr_fleet_legs_generated.txt").count("\n")
-        self.assertLess(lines, 17_500)
+        self.assertLess(lines, 29_000)
+
+
+class RapidResponseLegsTest(unittest.TestCase):
+    """The owner, 2026-12-05 (decision list item 3, rapid response raids): "these ships are supposed
+    to represent building ships with a focus on speed, but the delta V gain from chemical to fusion is
+    large. Maybe we should just have them always have ~50% more delta V than other ships at the same
+    drive?" And, having seen 1.5's trips: "Could we do double the delta V? I am fine with no way home
+    and with running out of supply and not catching the more advanced drive". A fleet of rapid
+    response hulls alone flies its own drive at RAPID_DV_FACTOR (2) times the delta-V (until then,
+    one drive ahead): the fastest transfer that spends at most that multiple of
+    an ordinary fleet's leg (chemical: the departure's cheapest, at most the multiple of a chemical
+    fleet's propellant; fusion: its budget; the torch and antimatter: their caps)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = _strip(_raw("common", "script_values", "sr_fleet_legs_generated.txt"))
+        cls.by = {(p.a, p.b): p for p in legs()}
+        cls.cap = glw.fleet_capacity("chemical")
+
+    def test_the_factor_is_the_owner_s_double(self):
+        self.assertEqual(glw.RAPID_DV_FACTOR, 2)
+        self.assertEqual(self.cap, 13)
+
+    def test_never_slower_than_its_drive_and_a_better_drive_never_slower(self):
+        keys = [d.key for d in glw.DRIVES]
+        for p in legs():
+            for off in p.quarters["chemical"]:
+                rapid = [p.rapid_quarters[k][off] for k in keys]
+                with self.subTest(leg=(p.a, p.b), offset=off):
+                    self.assertEqual(rapid, sorted(rapid, reverse=True))
+                    self.assertGreaterEqual(min(rapid), 1)
+                    for k in keys:
+                        self.assertLessEqual(p.rapid_quarters[k][off], p.quarters[k][off], k)
+
+    def test_faster_where_it_spends_more(self):
+        """Where its leg is faster than an ordinary fleet's on the same drive, it spends more on it,
+        and no more than its budget: twice fusion's 30 km/s, or twice a chemical fleet's 13."""
+        faster = {d.key: 0 for d in glw.DRIVES}
+        for p in legs():
+            for d in glw.DRIVES:
+                for off, q in p.rapid_quarters[d.key].items():
+                    if q >= p.quarters[d.key][off]:
+                        continue
+                    faster[d.key] += 1
+                    dv = p.rapid_dv[d.key][off]
+                    with self.subTest(leg=(p.a, p.b), drive=d.key, offset=off):
+                        self.assertGreaterEqual(dv, p.dv[d.key][off] - 1e-6)
+                        if d.budget_kms is not None:
+                            self.assertLessEqual(dv, glw.RAPID_DV_FACTOR * d.budget_kms + 1e-6)
+        for d in glw.DRIVES:
+            self.assertGreater(faster[d.key], 0, d.key)
+
+    def test_rapid_chemical_opens_every_month_its_tank_carries_an_ordinary_leg_for(self):
+        """On every leg, in every month whose ordinary chemical transfer a full rapid response fleet's
+        tank (RAPID_DV_FACTOR x 13) carries, its own leg fits the tank too: where its faster figure
+        doesn't, it takes the ordinary one (review of the rapid branch, 2026-12-05: at 1.5, ten cells,
+        Kuiper Belt to Mercury and Venus every month among them). And the larger tank opens months an
+        ordinary fleet can't fly, the Asteroid Belt's and the Kuiper Belt's among them."""
+        tank = glw.RAPID_DV_FACTOR * self.cap
+        chem = glw.DRIVES[0]
+        shown = lambda v: float(glw._dv_text(chem, v))  # noqa: E731
+        more = 0
+        for p in legs():
+            for off, v in p.dv["chemical"].items():
+                rapid = shown(p.rapid_dv["chemical"][off])
+                if shown(v) <= tank:
+                    with self.subTest(leg=(p.a, p.b), offset=off):
+                        self.assertLessEqual(rapid, tank)
+                more += shown(v) > self.cap and rapid <= tank
+        self.assertGreater(more, 0)
+        for b in ("asteroids", "kuiper"):
+            p = self.by[("earth", b)]
+            self.assertTrue(any(shown(p.dv["chemical"][o]) > self.cap and shown(v) <= tank
+                                for o, v in p.rapid_dv["chemical"].items()), b)
+
+    def test_the_raid_on_jupiter(self):
+        """Item 3's raid: by chemical rocket, a rapid response fleet reached Jupiter in about 8 months
+        (fusion's legs) against 33 for any defender. Now it flies its own drive's faster transfer: about
+        a third of the 33 months, and still slower than a fusion fleet (the owner: "not catching the
+        more advanced drive"). A round trip doesn't fit its propellant (fusion's 60 km/s carried one
+        before; the owner: "I am fine with no way home")."""
+        p, home = self.by[("earth", "jupiter")], self.by[("jupiter", "earth")]
+        window = (-1, 0, 1)
+        rapid = min(p.rapid_quarters["chemical"][o] for o in window)
+        self.assertLess(rapid, min(p.quarters["chemical"][o] for o in window) / 2.5)
+        self.assertGreater(rapid, min(p.quarters["fusion"][o] for o in window))
+        for drive, ahead in (("fusion", "torch"), ("torch", "antimatter")):
+            self.assertGreater(min(p.rapid_quarters[drive][o] for o in window),
+                               min(p.quarters[ahead][o] for o in window), drive)
+        self.assertGreater(p.rapid_dv["chemical"][0] + min(home.rapid_dv["chemical"].values()),
+                           glw.RAPID_DV_FACTOR * self.cap)
+
+    def test_a_torch_gains_only_where_its_cap_binds(self):
+        """The torch's and antimatter's brachistochrones are faster with the larger cap only where the
+        cap binds: never to Mars, so its readers there are its drive's; by torch from Jupiter out (a
+        quarter-month there in about half the months), by antimatter on the Kuiper Belt's legs."""
+        for drive in ("torch", "antimatter"):
+            for name in ("quarters", "dv"):
+                for a, b in (("earth", "mars"), ("mars", "earth")):
+                    with self.subTest(drive=drive, name=name, leg=(a, b)):
+                        self.assertEqual(_block(self.text, f"sr_leg_{name}_rapid_{drive}_{a}_{b}").strip(),
+                                         f"value = sr_leg_{name}_{drive}_{a}_{b}")
+        saturn = self.by[("earth", "saturn")]
+        self.assertLess(saturn.rapid_quarters["torch"][0], saturn.quarters["torch"][0])
 
 
 class StagedBankTest(unittest.TestCase):

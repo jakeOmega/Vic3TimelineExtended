@@ -114,10 +114,16 @@ ORDER_STEPS = {1: -1, 2: -10, 3: -100, 4: 1, 5: 10, 6: 100}
 ORDER_CLEAR = 7
 ORDER_HANDLERS = ("ondefault", "onshift", "onctrl")
 DRIVES = tuple(d.key for d in glw.DRIVES)
-# A fleet's pace: its drive, or one ahead for rapid response hulls alone; 4 is
-# antimatter's rapid response, at three quarters of antimatter's quarters.
-PACE_LEGS = {0: "chemical", 1: "fusion", 2: "torch", 3: "antimatter", 4: "rapid_antimatter"}
-PACE_CAPACITY = {0: "chemical", 1: "fusion", 2: "torch", 3: "antimatter", 4: "antimatter"}
+# A fleet's pace: its drive's level (0 chemical to 3 antimatter), and
+# RAPID_PACE more for rapid response hulls alone, which fly their own drive at
+# gen_launch_windows.RAPID_DV_FACTOR times its delta-V (the owner, 2026-12-05;
+# one drive ahead until then). So such a fleet is faster than its drive's other
+# fleets in a battle's pursuit and slower than the next drive's, and every
+# reader of a drive level (pace >= 2, a torch or better) still reads its drive.
+# PACE_LEGS: the legs each pace flies (sr_leg_*_<reader>_<a>_<b>).
+RAPID_PACE = 0.5
+PACE_LEGS = {level + extra: ("rapid_" if extra else "") + drive
+             for level, drive in enumerate(DRIVES) for extra in (0, RAPID_PACE)}
 POSTURES = {1: "station", 2: "standoff", 3: "closein", 4: "interdict"}
 # A fleet's stance in battle (sr_fl_<n>_stance, 2026-11-25 design § 5.1), its
 # code and loc suffix, least to most: Avoid fights only when caught, Hit and Run
@@ -289,17 +295,20 @@ def render_slot_values(n: int) -> list[str]:
     out += _opt(var(n, "loc_value"), var(n, "loc"))
     out += _opt(var(n, "posture_value"), var(n, "posture"))
     out += _opt(var(n, "stance_value"), var(n, "stance"), str(STANCE_DEFAULT))
-    out += ["# Its pace: its drive, one ahead for rapid response hulls alone (4: antimatter's).",
+    out += [f"# Its pace: its drive, {glw._num(RAPID_PACE)} more for rapid response hulls alone (their own",
+            "# drive's legs at sr_fl_rapid_dv_factor times the delta-V; the owner, 2026-12-05).",
             f"{var(n, 'pace')} = {{",
             f"\tvalue = {var(n, 'drive_value')}",
-            f"\tif = {{ limit = {{ {var(n, 'all_rapid')} = yes }} add = 1 }}",
+            f"\tif = {{ limit = {{ {var(n, 'all_rapid')} = yes }} add = {glw._num(RAPID_PACE)} }}",
             "}",
+            "# Its drive's propellant, x sr_fl_rapid_dv_factor for rapid response hulls alone.",
             f"{var(n, 'capacity_base')} = {{",
-            f"\tvalue = sr_fl_capacity_{PACE_CAPACITY[0]}"]
-    for pace in (1, 2, 3):
-        out.append(f"\tif = {{ limit = {{ {var(n, 'pace')} >= {pace} }} value = sr_fl_capacity_{PACE_CAPACITY[pace]} }}")
-    out += ["}",
-            "# Propellant capacity, km/s: the pace's x (1 + the tenders' share).",
+            f"\tvalue = sr_fl_capacity_{DRIVES[0]}"]
+    for level, drive in enumerate(DRIVES[1:], start=1):
+        out.append(f"\tif = {{ limit = {{ {var(n, 'drive_value')} >= {level} }} value = sr_fl_capacity_{drive} }}")
+    out += [f"\tif = {{ limit = {{ {var(n, 'all_rapid')} = yes }} multiply = sr_fl_rapid_dv_factor }}",
+            "}",
+            "# Propellant capacity, km/s: the base's x (1 + the tenders' share).",
             f"{var(n, 'dv_capacity')} = {{",
             f"\tvalue = {var(n, 'tender_share')}",
             "\tadd = 1",
@@ -376,9 +385,10 @@ def render_slot_values(n: int) -> list[str]:
     # delta-v, and quarters (the AI's supply check, sr_fl_<n>_ai_supplied_<loc>).
     for b in LOCATIONS[1:]:
         for kind in ("dv", "quarters"):
-            out += [f"{var(n, f'return_{kind}_{b.key}')} = {{", f"\tvalue = sr_leg_{kind}_{PACE_LEGS[0]}_{b.key}_earth"]
-            for pace in (1, 2, 3, 4):
-                out.append(f"\tif = {{ limit = {{ {var(n, 'pace')} >= {pace} }} value = sr_leg_{kind}_{PACE_LEGS[pace]}_{b.key}_earth }}")
+            paces = list(PACE_LEGS.items())
+            out += [f"{var(n, f'return_{kind}_{b.key}')} = {{", f"\tvalue = sr_leg_{kind}_{paces[0][1]}_{b.key}_earth"]
+            for pace, reader in paces[1:]:
+                out.append(f"\tif = {{ limit = {{ {var(n, 'pace')} >= {pace} }} value = sr_leg_{kind}_{reader}_{b.key}_earth }}")
             out.append("}")
     # The legs from where it is to every location, at its pace: quarters (ticks
     # of the fleets' clock) and delta-v.
@@ -433,12 +443,20 @@ def render_values() -> str:
            "# Per slot n:",
            "#   sr_fl_<n>_<role>_value, _<role>_full_value  strength now and at full (0 absent)",
            "#   sr_fl_<n>_strength, _strength_full          their sums",
-           "#   sr_fl_<n>_pace                              its drive, +1 for rapid response alone",
+           f"#   sr_fl_<n>_pace                              its drive, +{glw._num(RAPID_PACE)} for rapid response alone",
            "#   sr_fl_<n>_dv_capacity, _endurance           propellant (km/s) and supply (months) full",
            "#   sr_fl_<n>_dv_tender_add, _dv_tender_pct     the propellant its tenders add: km/s, and %",
            "#   sr_fl_<n>_marine_capacity                   battalions its carriers hold",
            "#   sr_fl_<n>_fire_fleets, _fire_defences       its fire, before quality",
            "#   sr_fl_<n>_leg_quarters_<loc>, _leg_dv_<loc> the leg from where it is, at its pace (quarters: ticks)",
+           "",
+           "# Rapid response's multiple of its drive's delta-V (the owner, 2026-12-05:",
+           "# \"~50% more delta V than other ships at the same drive\", then \"Could we do",
+           "# double the delta V?\"), from",
+           "# gen_launch_windows.RAPID_DV_FACTOR, which also sets the legs it buys",
+           "# (sr_leg_*_rapid_<drive>_<a>_<b>): a fleet of rapid response hulls alone carries",
+           "# this many times its drive's propellant (sr_fl_<n>_capacity_base). Any scope.",
+           f"sr_fl_rapid_dv_factor = {{ value = {glw._num(glw.RAPID_DV_FACTOR)} }}",
            ""]
     for n in range(1, SLOTS + 1):
         out += render_slot_values(n) + [""]
@@ -635,7 +653,7 @@ def render_slot_triggers(n: int) -> list[str]:
            "\t}",
            "}",
            "# Rapid response hulls alone, and no colony ships aboard (colony ships design",
-           "# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.",
+           "# § 3.3): a fleet carrying colony ships flies at its drive, never at the rapid pace.",
            f"{var(n, 'all_rapid')} = {{",
            f"\t{var(n, 'rapid_value')} > 0",
            f"\t{var(n, 'rapid_value')} >= {var(n, 'strength')}",
@@ -3902,9 +3920,11 @@ def _dest_row(n: int, b: glw.Location) -> list[str]:
         rows += _override("dr_win_open_visible", "visible = no")
         rows += _override("dr_win_wait", "visible = no")
     else:
-        # Blank for a torch or antimatter pace (2 and up, rapid response hulls' one
-        # step ahead included): those drives leave in any month, so "Open now" and
-        # "In N months" would read as a wait the fleet doesn't have.
+        # Blank for a torch or antimatter pace (2 and up, rapid response hulls on
+        # those drives included): those drives leave in any month, so "Open now"
+        # and "In N months" would read as a wait the fleet doesn't have. Rapid
+        # response on chemical or fusion (0.5, 1.5) keeps the window, as its legs
+        # are its drive's at more delta-V.
         gated = f"Not( {_ge(var(n, 'pace'), 2)} )"
         rows += _override("dr_win_open_visible", f'visible = "[And3( {at_earth}, {gated}, {_eq(wait, 0)} )]"')
         rows += _override("dr_win_wait", f'visible = "[And3( {at_earth}, {gated}, {_ge(wait, 1)} )]"',

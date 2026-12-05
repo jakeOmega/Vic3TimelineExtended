@@ -833,7 +833,10 @@ sr_cf_enemy_pace_bound = {
 # code CODE, or on its way there, is at least as fast as a colony ship we would
 # send now. A new colony ship flies on our newest drive (sr_fl_create sets
 # sr_fl_<n>_drive to sr_drive_level), and never at the rapid pace; the pace
-# levels are the drive levels, 0 chemical to 3 antimatter. Every launch is a
+# levels are the drive levels, 0 chemical to 3 antimatter, and a fleet of rapid
+# response hulls alone is half a level above its drive (sr_fl_<n>_pace, since
+# 2026-12-05), so it counts against a colony ship on its own drive, not the
+# next one's. Every launch is a
 # new fleet on our newest drive (colony ships design § 14), so this reads the
 # fleet that flies.
 sr_cf_fast_enemy_bound = {

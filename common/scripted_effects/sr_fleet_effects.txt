@@ -325,6 +325,18 @@ sr_fl_month_at = {
 					}
 				}
 			}
+			set_local_variable = { name = sr_fl_share value = sr_fl_$N$_repair_share }
+			if = {
+				limit = { local_var:sr_fl_share > 0 sr_sc_operational = yes }
+				sr_fl_repair_roles_at = { N = $N$ }
+			}
+			# Propellant and supply fill after the repair, which changes what they
+			# hold: the months are read from strength now (review of #2355), and
+			# the tanks are a rapid response fleet's only while it is rapid
+			# response alone (a fleet whose other roles were shot to nothing was,
+			# until the repair brought them back; review of the rapid branch,
+			# 2026-12-05, which found it filled to the rapid tank and left over
+			# its capacity).
 			if = {
 				limit = { sr_fl_$N$_refills_fully = yes }
 				set_variable = { name = sr_fl_$N$_dv value = sr_fl_$N$_dv_capacity }
@@ -340,13 +352,6 @@ sr_fl_month_at = {
 					}
 				}
 			}
-			set_local_variable = { name = sr_fl_share value = sr_fl_$N$_repair_share }
-			if = {
-				limit = { local_var:sr_fl_share > 0 sr_sc_operational = yes }
-				sr_fl_repair_roles_at = { N = $N$ }
-			}
-			# Supply fills after the repair: the months are read from strength
-			# now, which repair changes (review of #2355).
 			set_variable = { name = sr_fl_$N$_supply value = sr_fl_$N$_endurance }
 			# Marines come aboard at Earth up to the carriers' room, and only as far
 			# as the personnel allow (space forces personnel design § 4).
