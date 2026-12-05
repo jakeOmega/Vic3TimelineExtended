@@ -102,13 +102,52 @@ sr_fl_add_role_part = {
 }
 
 # A battle's cut of ROLE (local_var:sr_fl_cut, at most its strength now): now
-# falls by all of it, full by the destroyed share (design § 4), rounded to whole
-# hulls (the owner, 2026-12-05: "we should not allow fractions of a ship"; a cut
-# whose destroyed share is under half a hull is all damage) and never under the
-# strength left, rounded up. The fall in full strength is the hulls destroyed,
-# and their crews die (space forces personnel design § 5.1); damage kills nobody.
+# falls by all of it, full by the destroyed share (design § 4) in whole hulls
+# (the owner, 2026-12-05: "we should not allow fractions of a ship"). The share
+# is carried from cut to cut (sr_fl_<n>_<role>_wreck) and whole hulls go as it
+# passes them, the fraction waiting for the next cut: a battle cuts a little at
+# each step, and rounding each cut alone made every cut under a hull damage, so
+# a fleet of under about 30 hulls lost none in a battle (review, 2026-12-05).
+# What is carried never exceeds the role's damage before the cut, so a repair
+# clears it, and full never falls below the strength left. The fall in full
+# strength is the hulls destroyed, and their crews die (space forces personnel
+# design § 5.1); damage kills nobody.
 sr_fl_cut_role = {
 	set_local_variable = { name = sr_pers_full_was value = sr_fl_$N$_$ROLE$_full_value }
+	set_local_variable = { name = sr_fl_wreck value = 0 }
+	if = {
+		limit = { has_variable = sr_fl_$N$_$ROLE$_wreck }
+		set_local_variable = { name = sr_fl_wreck value = var:sr_fl_$N$_$ROLE$_wreck }
+	}
+	set_local_variable = {
+		name = sr_fl_wreck
+		value = {
+			value = local_var:sr_fl_wreck
+			max = {
+				value = sr_fl_$N$_$ROLE$_full_value
+				subtract = sr_fl_$N$_$ROLE$_value
+				min = 0
+			}
+			add = {
+				value = local_var:sr_fl_cut
+				multiply = sr_fl_loss_destroyed_share
+			}
+		}
+	}
+	set_local_variable = {
+		name = sr_fl_gone
+		value = {
+			value = local_var:sr_fl_wreck
+			floor = yes
+		}
+	}
+	set_variable = {
+		name = sr_fl_$N$_$ROLE$_wreck
+		value = {
+			value = local_var:sr_fl_wreck
+			subtract = local_var:sr_fl_gone
+		}
+	}
 	set_variable = {
 		name = sr_fl_$N$_$ROLE$
 		value = {
@@ -120,11 +159,8 @@ sr_fl_cut_role = {
 	set_variable = {
 		name = sr_fl_$N$_$ROLE$_full
 		value = {
-			value = local_var:sr_fl_cut
-			multiply = sr_fl_loss_destroyed_share
-			multiply = -1
-			add = sr_fl_$N$_$ROLE$_full_value
-			round = yes
+			value = sr_fl_$N$_$ROLE$_full_value
+			subtract = local_var:sr_fl_gone
 			min = sr_fl_$N$_$ROLE$_value
 			# A whole number stays as it is; strength left past the hulls (a
 			# save from before whole hulls) rounds up, 1e-5 of it down.

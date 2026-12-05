@@ -5926,8 +5926,9 @@ class WholeHullsTest(unittest.TestCase):
                 self.assert_whole(fx)
                 self.assertEqual({k[len("sr_reserve_"):]: v for k, v in fx.vars.items() if k.startswith("sr_reserve_")},
                                  {k: _fxn(x) for k, x in left.items()})
-        # A hull still being built, or crews short of a whole one, launch nothing.
-        for reserve, room in (({"war": "0.6", "tender": "0.9"}, 10), ({"war": 3}, "0.9")):
+        # A hull still being built, or crews short of a whole one (by a thousandth
+        # too: crews are a hard limit), launch nothing.
+        for reserve, room in (({"war": "0.6", "tender": "0.9"}, 10), ({"war": 3}, "0.9"), ({"war": 3}, "0.999")):
             with self.subTest(reserve=reserve, room=room):
                 fx = self._Fx(op=1)
                 fx.room = room
@@ -5939,16 +5940,39 @@ class WholeHullsTest(unittest.TestCase):
         self.assertFalse(fx.cond("sr_reserve_hulls", ">=", "1"))
 
     def test_a_battle_destroys_whole_hulls(self):
+        """The destroyed share is carried from cut to cut and whole hulls go as it
+        passes them (review, 2026-12-05: rounding each cut alone made every cut
+        under a hull damage, so a battle of small fleets destroyed nothing)."""
         fx = self._Fx(op=1)
         fx.fleet(1, loc=4, war=(10, 10))
-        # The hulls left are rounded, so a destroyed share of exactly a half more
-        # than whole hulls leaves the last of them damaged.
-        for cut, now, full in ((3, 7, 9),           # 1.5 destroyed: a hull
-                               ("0.8", "6.2", 9),   # 0.4: all damage
-                               ("2.2", 4, 8)):      # 1.1: a hull
+        for cut, now, full, wreck in ((3, 7, 9, "0.5"),         # 1.5 destroyed: a hull, a half carried
+                                      ("0.8", "6.2", 9, "0.9"),  # 0.4 more: none yet
+                                      ("2.2", 4, 7, 0)):         # 1.1 more: two hulls
             fx.locals["sr_fl_cut"] = _fxn(cut)
             fx.effect("sr_fl_cut_role", N=1, ROLE="war")
-            self.assertEqual((fx.vars["sr_fl_1_war"], fx.vars["sr_fl_1_war_full"]), (_fxn(now), _fxn(full)))
+            self.assertEqual((fx.vars["sr_fl_1_war"], fx.vars["sr_fl_1_war_full"], fx.vars["sr_fl_1_war_wreck"]),
+                             (_fxn(now), _fxn(full), _fxn(wreck)))
+        # Ten small cuts, as a battle's steps make them: half of the 4 lost is destroyed.
+        fx = self._Fx(op=1)
+        fx.fleet(1, loc=4, war=(10, 10))
+        for _ in range(10):
+            fx.locals["sr_fl_cut"] = _fxn("0.4")
+            fx.effect("sr_fl_cut_role", N=1, ROLE="war")
+        self.assertEqual((fx.vars["sr_fl_1_war"], fx.vars["sr_fl_1_war_full"]), (_fxn(6), _fxn(8)))
+        self.assertEqual(sum(x[1] for x in fx.logs if x[0] == "lost"), _fxn(2))   # a crew a point here
+        # A repair clears what was carried: it never exceeds the damage before a cut.
+        fx = self._Fx(op=1)
+        fx.fleet(1, loc=4, war=(10, 10))
+        fx.locals["sr_fl_cut"] = _fxn("1.8")
+        fx.effect("sr_fl_cut_role", N=1, ROLE="war")
+        self.assertEqual(fx.vars["sr_fl_1_war_wreck"], _fxn("0.9"))
+        fx.vars["sr_fl_1_war"] = _fxn(10)   # repaired
+        fx.locals["sr_fl_cut"] = _fxn("0.4")
+        fx.effect("sr_fl_cut_role", N=1, ROLE="war")
+        self.assertEqual((fx.vars["sr_fl_1_war_full"], fx.vars["sr_fl_1_war_wreck"]), (_fxn(10), _fxn("0.2")))
+        # A cleared slot leaves nothing carried.
+        self.assertIn("if = { limit = { has_variable = sr_fl_$N$_war_wreck } remove_variable = sr_fl_$N$_war_wreck }",
+                      _block(_strip(_raw(gsf.ROOT / gsf.EFFECTS_OUT)), "sr_fl_clear_at"))
         # Any fleet, any loss: whole hulls, never under the strength left.
         rng = random.Random(20261205)
         for _ in range(200):
@@ -5961,9 +5985,10 @@ class WholeHullsTest(unittest.TestCase):
             if not roles:
                 continue
             fx.fleet(1, loc=4, **roles)
-            fx.locals["sr_fl_loss"] = _fxn(Decimal(rng.randint(0, 60_000)) / 1000)
-            fx.effect("sr_fl_take_losses_at", N=1)
-            self.assert_whole(fx)
+            for _ in range(rng.randint(1, 8)):
+                fx.locals["sr_fl_loss"] = _fxn(Decimal(rng.randint(0, 20_000)) / 1000)
+                fx.effect("sr_fl_take_losses_at", N=1)
+                self.assert_whole(fx)
 
     def test_transfer_moves_whole_hulls(self):
         rng = random.Random(1205)
@@ -5980,6 +6005,23 @@ class WholeHullsTest(unittest.TestCase):
                 for n in (1, 2):
                     self.assert_whole(fx, n)
                 self.assertEqual(fx.vars.get("sr_fl_1_war_full", 0) + fx.vars.get("sr_fl_2_war_full", 0), _fxn(full))
+        # An amount set when the role was weaker (All at 2.6, then a repair under the
+        # open popup): whole hulls' worth moves, never more strength than hulls
+        # (review, 2026-12-05).
+        fx = _Fx()
+        fx.fleet(1, loc=2, war=("2.68", 3), rapid=(1, 1))
+        fx.choose(0, war="2.6", rapid=0)
+        self.assertEqual(fx.num("sr_fl_1_xf_war"), _fxn(2))
+        fx.scopes["op"] = _fxn(1)
+        fx.effect("sr_fl_by_op", DO="transfer")
+        for n in (1, 2):
+            self.assert_whole(fx, n)
+        self.assertEqual((fx.vars["sr_fl_2_war"], fx.vars["sr_fl_2_war_full"]), (_fxn(2), _fxn(2)))
+        # All of it, set this tick, is all of it, fraction and all.
+        fx = _Fx()
+        fx.fleet(1, loc=2, war=("2.68", 3), rapid=(1, 1))
+        fx.choose(0, war="2.68", rapid=0)
+        self.assertEqual(fx.num("sr_fl_1_xf_war"), _fxn("2.68"))
 
 if __name__ == "__main__":
     unittest.main()

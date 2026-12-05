@@ -790,12 +790,13 @@ sr_pers_room_battalions = {
 	divide = sr_pers_per_battalion
 }
 # The hulls a launch puts up now: the ground reserve's whole hulls
-# (sr_reserve_hulls) as far as the room crews whole hulls (a thousandth over
-# the floor, as the reserve's), since the owner's "we should not allow
-# fractions of a ship" (2026-12-05). sr_fl_reserve_in_at shares them out.
+# (sr_reserve_hulls) as far as the room crews whole hulls, since the owner's
+# "we should not allow fractions of a ship" (2026-12-05). No slack over the
+# floor: crews are a hard limit, and a thousandth would let 0.999 points of
+# room crew a hull, putting the forces short (review, 2026-12-05).
+# sr_fl_reserve_in_at shares them out.
 sr_reserve_launch_hulls = {
 	value = sr_pers_room_points
-	add = 0.001
 	floor = yes
 	max = sr_reserve_hulls
 }

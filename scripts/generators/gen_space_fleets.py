@@ -1247,7 +1247,8 @@ def render_role_effects() -> list[str]:
     out = ["# ===== One slot's roles ($N$ the slot; the arithmetic is sr_fleet_effects.txt's) =====",
            "# Every variable of the slot cleared: an empty slot.",
            "sr_fl_clear_at = {"]
-    names = [*SLOT_VARS, *[r.key for r in ROLES], *[f"{r.key}_full" for r in ROLES], *LEGACY_COLONY_VARS]
+    names = [*SLOT_VARS, *[r.key for r in ROLES], *[f"{r.key}_full" for r in ROLES],
+             *[f"{r.key}_wreck" for r in ROLES], *LEGACY_COLONY_VARS]
     out += [f"\tif = {{ limit = {{ has_variable = sr_fl_$N$_{x} }} remove_variable = sr_fl_$N$_{x} }}" for x in names]
     out += [f"\tif = {{ limit = {{ has_variable_list = sr_fl_$N$_{x} }} clear_variable_list = sr_fl_$N$_{x} }}"
             for x in SLOT_LISTS]
@@ -1519,7 +1520,12 @@ def render_transfer_values(n: int) -> list[str]:
         k = r.key
         out += [f"{var(n, f'xf_{k}')} = {{", "\tvalue = 0",
                 f"\tif = {{ limit = {{ has_variable = sr_det_amt_{k} }} value = var:sr_det_amt_{k} }}",
-                f"\tmax = {var(n, f'{k}_value')}", "\tmin = 0", "}"]
+                f"\tmax = {var(n, f'{k}_value')}", "\tmin = 0",
+                "\t# Whole, unless it is all the role has (within a thousandth): an amount set",
+                "\t# when the role's strength was another (All, then a month's repair under the",
+                "\t# open popup) would move more strength than hulls (review, 2026-12-05).",
+                f"\tif = {{ limit = {{ has_variable = sr_det_amt_{k} }} if = {{ limit = {{ var:sr_det_amt_{k} < "
+                f"{{ value = {var(n, f'{k}_value')} subtract = 0.001 }} }} floor = yes }} }}", "}"]
     out += [f"{var(n, 'xf_strength')} = {{", "\tvalue = 0", *[f"\tadd = {var(n, f'xf_{r.key}')}" for r in ROLES], "}",
             f"{var(n, 'xf_left')} = {{ value = {var(n, 'strength')} subtract = {var(n, 'xf_strength')} }}"]
     for r in ROLES:

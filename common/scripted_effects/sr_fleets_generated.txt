@@ -129,6 +129,11 @@ sr_fl_clear_at = {
 	if = { limit = { has_variable = sr_fl_$N$_siege_full } remove_variable = sr_fl_$N$_siege_full }
 	if = { limit = { has_variable = sr_fl_$N$_carrier_full } remove_variable = sr_fl_$N$_carrier_full }
 	if = { limit = { has_variable = sr_fl_$N$_tender_full } remove_variable = sr_fl_$N$_tender_full }
+	if = { limit = { has_variable = sr_fl_$N$_war_wreck } remove_variable = sr_fl_$N$_war_wreck }
+	if = { limit = { has_variable = sr_fl_$N$_rapid_wreck } remove_variable = sr_fl_$N$_rapid_wreck }
+	if = { limit = { has_variable = sr_fl_$N$_siege_wreck } remove_variable = sr_fl_$N$_siege_wreck }
+	if = { limit = { has_variable = sr_fl_$N$_carrier_wreck } remove_variable = sr_fl_$N$_carrier_wreck }
+	if = { limit = { has_variable = sr_fl_$N$_tender_wreck } remove_variable = sr_fl_$N$_tender_wreck }
 	if = { limit = { has_variable = sr_fl_$N$_colony } remove_variable = sr_fl_$N$_colony }
 	if = { limit = { has_variable = sr_fl_$N$_colony_stage } remove_variable = sr_fl_$N$_colony_stage }
 	if = { limit = { has_variable_list = sr_fl_$N$_warned_quiet } clear_variable_list = sr_fl_$N$_warned_quiet }
