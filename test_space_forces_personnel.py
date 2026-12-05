@@ -203,10 +203,13 @@ class ValuesTest(unittest.TestCase):
         self.assertIn("value = sr_pers_capacity", room)
         self.assertIn("subtract = sr_pers_in_service", room)
         self.assertIn("min = 0", room)
-        share = _block(self.values, "sr_pers_reserve_share")
-        self.assertIn("max = 1", share)
-        # The AI's launch match counts only the reserve it can crew.
-        self.assertIn("max = sr_pers_room_points", _block(self.values, "sr_earth_reserve_and_ours"))
+        # A launch takes whole hulls (the owner, 2026-12-05), never more than the
+        # reserve has, and the AI's launch match counts only those it can crew.
+        hulls = _block(self.values, "sr_reserve_launch_hulls")
+        self.assertIn("value = sr_pers_room_points", hulls)
+        self.assertIn("floor = yes", hulls)
+        self.assertIn("max = sr_reserve_hulls", hulls)
+        self.assertIn("value = sr_reserve_launch_hulls", _block(self.values, "sr_earth_reserve_and_ours"))
 
     def test_every_value_the_system_names_is_defined(self):
         """A bare script-value name the engine can't find reads as nothing, and no
@@ -335,11 +338,13 @@ class LossesTest(unittest.TestCase):
         self.assertLess(cut.index("name = sr_pers_full_was"), cut.index("sr_pers_note_lost = yes"))
         month = _block(self.fleet, "sr_fl_month_at")
         # a slot cleared, an AI fleet that can never leave disbanded, and the marine
-        # trim; attrition, away or in flight, in the supply step it calls
+        # trim; attrition, away or in flight, is damage since 2026-12-05 (the
+        # owner: "insufficient supply should damage ships, not destroy them"), and
+        # damage kills nobody
         self.assertEqual(month.count("sr_pers_note_lost = yes"), 3)
         self.assertEqual(month.count("sr_fl_clear_at = { N = $N$ }"), 2)
         self.assertEqual(month.count("sr_fl_supply_month_at = { N = $N$ }"), 2)
-        self.assertEqual(_block(self.fleet, "sr_fl_supply_month_at").count("sr_pers_note_lost = yes"), 1)
+        self.assertEqual(_block(self.fleet, "sr_fl_supply_month_at").count("sr_pers_note_lost = yes"), 0)
         self.assertLess(month.index("sr_pers_note_lost = yes"), month.index("sr_fl_clear_at = { N = $N$ }"))
 
     def test_the_garrison_losses(self):
@@ -491,7 +496,8 @@ class ReviewFixesTest(unittest.TestCase):
                 self.assertNotIn("has_building", body)
 
     def test_a_launch_is_at_least_a_fleet(self):
-        self.assertIn("sr_pers_room_points >= sr_fl_minimum_strength", _block(self.triggers, "sr_pers_can_crew_launch"))
+        # A whole hull at least (2026-12-05), so the slot it makes is never empty.
+        self.assertIn("sr_reserve_launch_hulls >= 1", _block(self.triggers, "sr_pers_can_crew_launch"))
 
     def test_the_battle_report_gives_what_was_booked(self):
         """Each cut in a battle (2026-11-25 design § 2) books its crews on the

@@ -19927,30 +19927,50 @@ sr_fl_1_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_1_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_1_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_1_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_1_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_1_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_1_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_1_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_1_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_1_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_1_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_1_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_1_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_1_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_1_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_1_xf_strength = {
 	value = 0
@@ -20134,30 +20154,50 @@ sr_fl_2_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_2_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_2_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_2_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_2_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_2_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_2_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_2_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_2_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_2_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_2_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_2_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_2_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_2_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_2_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_2_xf_strength = {
 	value = 0
@@ -20341,30 +20381,50 @@ sr_fl_3_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_3_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_3_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_3_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_3_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_3_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_3_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_3_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_3_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_3_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_3_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_3_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_3_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_3_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_3_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_3_xf_strength = {
 	value = 0
@@ -20548,30 +20608,50 @@ sr_fl_4_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_4_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_4_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_4_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_4_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_4_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_4_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_4_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_4_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_4_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_4_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_4_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_4_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_4_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_4_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_4_xf_strength = {
 	value = 0
@@ -20755,30 +20835,50 @@ sr_fl_5_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_5_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_5_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_5_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_5_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_5_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_5_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_5_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_5_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_5_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_5_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_5_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_5_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_5_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_5_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_5_xf_strength = {
 	value = 0
@@ -20962,30 +21062,50 @@ sr_fl_6_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_6_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_6_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_6_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_6_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_6_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_6_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_6_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_6_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_6_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_6_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_6_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_6_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_6_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_6_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_6_xf_strength = {
 	value = 0
@@ -21169,30 +21289,50 @@ sr_fl_7_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_7_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_7_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_7_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_7_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_7_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_7_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_7_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_7_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_7_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_7_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_7_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_7_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_7_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_7_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_7_xf_strength = {
 	value = 0
@@ -21376,30 +21516,50 @@ sr_fl_8_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_8_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_8_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_8_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_8_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_8_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_8_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_8_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_8_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_8_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_8_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_8_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_8_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_8_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_8_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_8_xf_strength = {
 	value = 0
@@ -21583,30 +21743,50 @@ sr_fl_9_xf_war = {
 	if = { limit = { has_variable = sr_det_amt_war } value = var:sr_det_amt_war }
 	max = sr_fl_9_war_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_war } if = { limit = { var:sr_det_amt_war < { value = sr_fl_9_war_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_9_xf_rapid = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_rapid } value = var:sr_det_amt_rapid }
 	max = sr_fl_9_rapid_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_rapid } if = { limit = { var:sr_det_amt_rapid < { value = sr_fl_9_rapid_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_9_xf_siege = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_siege } value = var:sr_det_amt_siege }
 	max = sr_fl_9_siege_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_siege } if = { limit = { var:sr_det_amt_siege < { value = sr_fl_9_siege_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_9_xf_carrier = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_carrier } value = var:sr_det_amt_carrier }
 	max = sr_fl_9_carrier_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_carrier } if = { limit = { var:sr_det_amt_carrier < { value = sr_fl_9_carrier_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_9_xf_tender = {
 	value = 0
 	if = { limit = { has_variable = sr_det_amt_tender } value = var:sr_det_amt_tender }
 	max = sr_fl_9_tender_value
 	min = 0
+	# Whole, unless it is all the role has (within a thousandth): an amount set
+	# when the role's strength was another (All, then a month's repair under the
+	# open popup) would move more strength than hulls (review, 2026-12-05).
+	if = { limit = { has_variable = sr_det_amt_tender } if = { limit = { var:sr_det_amt_tender < { value = sr_fl_9_tender_value subtract = 0.001 } } floor = yes } }
 }
 sr_fl_9_xf_strength = {
 	value = 0
@@ -22097,6 +22277,23 @@ sr_reserve_total = {
 	add = sr_reserve_siege_value
 	add = sr_reserve_carrier_value
 	add = sr_reserve_tender_value
+}
+# ... and its whole hulls, the only ones that launch (the owner, 2026-12-05: "we
+# should not allow fractions of a ship"): the fraction past them is a hull the
+# yards are still building. A thousandth over the floor, so a hull built in
+# shares that summed a few 1e-5 short of it still counts.
+sr_reserve_war_hulls = { value = sr_reserve_war_value add = 0.001 floor = yes }
+sr_reserve_rapid_hulls = { value = sr_reserve_rapid_value add = 0.001 floor = yes }
+sr_reserve_siege_hulls = { value = sr_reserve_siege_value add = 0.001 floor = yes }
+sr_reserve_carrier_hulls = { value = sr_reserve_carrier_value add = 0.001 floor = yes }
+sr_reserve_tender_hulls = { value = sr_reserve_tender_value add = 0.001 floor = yes }
+sr_reserve_hulls = {
+	value = 0
+	add = sr_reserve_war_hulls
+	add = sr_reserve_rapid_hulls
+	add = sr_reserve_siege_hulls
+	add = sr_reserve_carrier_hulls
+	add = sr_reserve_tender_hulls
 }
 
 # ===== Combat (6b), per world =====

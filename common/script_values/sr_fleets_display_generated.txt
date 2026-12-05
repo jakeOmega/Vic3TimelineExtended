@@ -4113,12 +4113,13 @@ sr_disp_fl_role_tender_full = {
 	add = sr_fl_9_tender_full_value
 }
 
-# The ground reserve by role (6d; Space Command's Reserve hover).
-sr_disp_reserve_war = { value = sr_reserve_war_value }
-sr_disp_reserve_rapid = { value = sr_reserve_rapid_value }
-sr_disp_reserve_siege = { value = sr_reserve_siege_value }
-sr_disp_reserve_carrier = { value = sr_reserve_carrier_value }
-sr_disp_reserve_tender = { value = sr_reserve_tender_value }
+# The ground reserve by role (6d; Space Command's Reserve hover): its whole hulls,
+# the ones a launch takes (a hull still being built is not one yet).
+sr_disp_reserve_war = { value = sr_reserve_war_hulls }
+sr_disp_reserve_rapid = { value = sr_reserve_rapid_hulls }
+sr_disp_reserve_siege = { value = sr_reserve_siege_hulls }
+sr_disp_reserve_carrier = { value = sr_reserve_carrier_hulls }
+sr_disp_reserve_tender = { value = sr_reserve_tender_hulls }
 
 # Per power, in its own scope (the Hostile Fleet cell's hover, a line a power at
 # war with the viewer, sr_ov_list_earth): its fleets in flight to Earth, their

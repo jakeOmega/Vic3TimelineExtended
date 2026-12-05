@@ -247,10 +247,10 @@ sr_disp_battle_left = {
 	if = { limit = { has_variable = sr_battle_left } value = var:sr_battle_left }
 }
 
-# 6d: the ground reserve's strength, and 1 while it launches itself (the
-# toggle on).
+# 6d: the ground reserve's whole hulls (a hull still being built is not one
+# yet), and 1 while it launches itself (the toggle on).
 sr_disp_reserve = {
-	value = sr_reserve_total
+	value = sr_reserve_hulls
 }
 sr_disp_reserve_auto = {
 	value = 0

@@ -102,11 +102,69 @@ sr_fl_add_role_part = {
 }
 
 # A battle's cut of ROLE (local_var:sr_fl_cut, at most its strength now): now
-# falls by all of it, full by the destroyed share (design § 4). The fall in full
-# strength is the hulls destroyed, and their crews die (space forces personnel
-# design § 5.1); damage kills nobody.
+# falls by all of it, full by the destroyed share (design § 4) in whole hulls
+# (the owner, 2026-12-05: "we should not allow fractions of a ship"). Each cut
+# rolls for its share (the owner, 2026-12-05, of the review's two ways: "a
+# random roll for each cut"): its whole hulls go, and one more on a roll of the
+# fraction (sr_fl_wreck_chance), so a cut of 0.4 destroys a hull one time in
+# five and the rate is the share on average. Rounding each cut alone made every
+# cut under a hull damage, so a fleet of under about 30 hulls lost none in a
+# battle (review, 2026-12-05). A hull can't go before the role has taken a
+# hull's worth of damage (full never falls below the strength left), so one
+# rolled before then waits (sr_fl_<n>_<role>_wreck, whole hulls) for the next
+# cut that brings it; without the wait a fresh role's first small cuts would
+# roll in vain, and a 10-hull role taking ten cuts of 0.4 would lose 1.5 hulls
+# on average, not 2. What waits never exceeds the role's damage before the cut,
+# rounded up, so a repair to full clears it. The fall in full strength is the
+# hulls destroyed, and their crews die (space forces personnel design § 5.1);
+# damage kills nobody.
 sr_fl_cut_role = {
 	set_local_variable = { name = sr_pers_full_was value = sr_fl_$N$_$ROLE$_full_value }
+	set_local_variable = {
+		name = sr_fl_wreck
+		value = {
+			value = local_var:sr_fl_cut
+			multiply = sr_fl_loss_destroyed_share
+		}
+	}
+	set_local_variable = {
+		name = sr_fl_gone
+		value = {
+			value = local_var:sr_fl_wreck
+			floor = yes
+		}
+	}
+	set_variable = {
+		name = sr_fl_wreck_pct
+		value = {
+			value = local_var:sr_fl_wreck
+			subtract = local_var:sr_fl_gone
+			multiply = 100
+			round = yes
+		}
+	}
+	random = {
+		chance = sr_fl_wreck_chance
+		change_local_variable = { name = sr_fl_gone add = 1 }
+	}
+	remove_variable = sr_fl_wreck_pct
+	if = {
+		limit = { has_variable = sr_fl_$N$_$ROLE$_wreck }
+		change_local_variable = {
+			name = sr_fl_gone
+			add = {
+				value = var:sr_fl_$N$_$ROLE$_wreck
+				max = {
+					value = sr_fl_$N$_$ROLE$_full_value
+					subtract = sr_fl_$N$_$ROLE$_value
+					subtract = 0.001
+					ceiling = yes
+					min = 0
+				}
+			}
+		}
+		remove_variable = sr_fl_$N$_$ROLE$_wreck
+	}
 	set_variable = {
 		name = sr_fl_$N$_$ROLE$
 		value = {
@@ -115,14 +173,38 @@ sr_fl_cut_role = {
 			min = 0
 		}
 	}
+	# The hulls the damage now covers, with no slack (strength now 1e-5 past
+	# the hulls left would read a hull more than there is); the rest wait.
+	set_local_variable = {
+		name = sr_fl_room
+		value = {
+			value = sr_fl_$N$_$ROLE$_full_value
+			subtract = sr_fl_$N$_$ROLE$_value
+			floor = yes
+			min = 0
+		}
+	}
+	if = {
+		limit = { local_var:sr_fl_gone > local_var:sr_fl_room }
+		set_variable = {
+			name = sr_fl_$N$_$ROLE$_wreck
+			value = {
+				value = local_var:sr_fl_gone
+				subtract = local_var:sr_fl_room
+			}
+		}
+		set_local_variable = { name = sr_fl_gone value = local_var:sr_fl_room }
+	}
 	set_variable = {
 		name = sr_fl_$N$_$ROLE$_full
 		value = {
-			value = local_var:sr_fl_cut
-			multiply = sr_fl_loss_destroyed_share
-			multiply = -1
-			add = sr_fl_$N$_$ROLE$_full_value
+			value = sr_fl_$N$_$ROLE$_full_value
+			subtract = local_var:sr_fl_gone
 			min = sr_fl_$N$_$ROLE$_value
+			# A whole number stays as it is; strength left past the hulls (a
+			# save from before whole hulls) rounds up, 1e-5 of it down.
+			subtract = 0.001
+			ceiling = yes
 		}
 	}
 	set_local_variable = {
@@ -261,13 +343,21 @@ sr_fl_arrival_notice = {
 # drive starts or ends; propellant refills (fully at Earth or a propellant
 # world's Spaceport, else a quarter); supply refills; repair; marines refill
 # at Earth. Away, and in flight since 2026-12-04: a month of supply, and
-# attrition once it runs out (sr_fl_supply_month_at). A fleet with nothing
-# left at a location is gone, and so is an AI fleet that can never leave.
-# Then marines past the fleet's room are lost. A fleet of colony ships alone
+# attrition once it runs out (sr_fl_supply_month_at: damage since 2026-12-05).
+# A fleet with nothing left at a location is gone, and so is an AI fleet that
+# can never leave. Then marines past the fleet's room are lost. First, its
+# hulls are whole (sr_fl_whole_hulls_at). A fleet of colony ships alone
 # has a month of its own (sr_fl_cf_month_at, colony ships design § 3.6: kept
 # below the minimum strength; propellant refilled docked; no refit, repair,
 # supply or attrition, in flight or away).
 sr_fl_month_at = {
+	if = {
+		limit = {
+			sr_fl_$N$_exists = yes
+			NOT = { sr_fl_$N$_colony_alone = yes }
+		}
+		sr_fl_whole_hulls_at = { N = $N$ }
+	}
 	if = {
 		limit = { sr_fl_$N$_colony_alone = yes }
 		sr_fl_cf_month_at = { N = $N$ }
@@ -362,8 +452,8 @@ sr_fl_month_at = {
 		}
 		# The AI disbands a fleet that can never leave (sr_fl_<n>_stranded: away
 		# from a dock, out of supply, and short of the propellant for the cheapest
-		# leg out at any phase) rather than watch it bleed sr_fl_attrition_share a
-		# month to nothing, as the owner ruled for its colony fleets ("If neither
+		# leg out at any phase) rather than watch it worn down by
+		# sr_fl_attrition_share a month, as the owner ruled for its colony fleets ("If neither
 		# is possible, just delete the fleet for AI"; review of #2355). Its
 		# crews and marines are lost with it, as a fleet worn below the minimum.
 		# A player's fleet is left to the player.
@@ -394,8 +484,8 @@ sr_fl_month_at = {
 	# month of supply for each month it lasts, as a month away from a dock does,
 	# so a long leg needs tenders (sr_fl_tender_supply_factor). Until then a
 	# fleet in flight spent none however long the leg (#2057). Never a gate on
-	# leaving: a fleet whose supply runs out on the way loses
-	# sr_fl_attrition_share of its strength a month until it docks.
+	# leaving: a fleet whose supply runs out on the way takes
+	# sr_fl_attrition_share of its strength in damage a month until it docks.
 	else_if = {
 		limit = { has_variable = sr_fl_$N$_dest }
 		sr_fl_supply_month_at = { N = $N$ }
@@ -426,10 +516,12 @@ sr_fl_month_at = {
 }
 
 # A month of supply, away from a dock or in flight: one month less while any
-# is left, and otherwise sr_fl_attrition_share of the fleet's strength (its
-# crews counted lost, space forces personnel design § 5.1). So a fleet with N
-# months of supply goes N months unharmed, as the panel's figure reads (until
-# 2026-12-04 the month that spent the last also cost its 5%).
+# is left, and otherwise sr_fl_attrition_share of the fleet's strength now in
+# damage (sr_fl_attrition_at: since 2026-12-05 its hulls stay, to be repaired
+# at a dock, and no crews die; until then the hulls were destroyed and their
+# crews counted lost). So a fleet with N months of supply goes N months
+# unharmed, as the panel's figure reads (until 2026-12-04 the month that spent
+# the last also cost its 5%).
 sr_fl_supply_month_at = {
 	if = {
 		limit = { sr_fl_$N$_supply_value > 0 }
@@ -443,15 +535,6 @@ sr_fl_supply_month_at = {
 		}
 	}
 	else = {
-		set_local_variable = {
-			name = sr_pers_lost
-			value = {
-				value = sr_fl_$N$_strength_full
-				multiply = sr_fl_attrition_share
-				multiply = sr_pers_per_point
-			}
-		}
-		sr_pers_note_lost = yes
 		sr_fl_attrition_at = { N = $N$ }
 	}
 }
