@@ -64,6 +64,12 @@
 #   Espionage, nuclear programme sabotage, secure loose material and the two
 #   colony operations don't take it; test_covert_ai_targets.py holds the two
 #   lists.
+# - A better-funded target (PR #2405's review): every hostile operation's
+#   will_propose takes covert_ai_dares_target (covert_warfare_triggers.txt),
+#   so against a service that funds two or more levels above ours the AI
+#   launches only in a month its roll allows, a fifth of months
+#   (covert_ai_outspent_weight). A weight, not a test; an operation already
+#   running is left to run. test_covert_ai_targets.py holds the list.
 # - Influence: a costed operation launches only with covert_ai_influence_floor
 #   available (covert_ai_can_spare_influence), and a breakable one, once
 #   settled, is also called off while influence is in deficit. What breaking
@@ -241,6 +247,9 @@ covert_election_interference_action = {
 			covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_election_interference_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until the hostility is gone, the
@@ -422,6 +431,9 @@ covert_financial_subversion_action = {
 			covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_financial_subversion_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until the hostility is gone, the
@@ -603,6 +615,9 @@ covert_infrastructure_sabotage_action = {
 				is_losing_war_against = { ENEMY = scope:target_country }
 				covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			}
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Never called off by choice: it ends with the war or play
@@ -779,6 +794,9 @@ covert_comms_disruption_action = {
 				is_losing_war_against = { ENEMY = scope:target_country }
 				covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			}
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Never called off by choice: it ends with the war or play
@@ -965,6 +983,9 @@ covert_industrial_espionage_action = {
 			covert_tech_stealable_production = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_industrial_espionage_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Never called off by choice: it ends when nothing is left to steal
@@ -1141,6 +1162,9 @@ covert_military_espionage_action = {
 			covert_tech_stealable_military = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_military_espionage_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Never called off by choice: it ends when nothing is left to steal
@@ -1322,6 +1346,9 @@ covert_influence_campaign_action = {
 			covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_influence_campaign_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Never called off by choice: it ends when we lose the bloc's lead or the
@@ -1517,6 +1544,9 @@ covert_ideological_subversion_action = {
 			covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_ideological_subversion_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until the hostility is gone, the
@@ -1710,6 +1740,9 @@ covert_destabilization_action = {
 			covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_destabilization_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until the hostility is gone, the
@@ -1912,6 +1945,9 @@ covert_regime_change_action = {
 			covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_regime_change_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until the hostility is gone or
@@ -2106,6 +2142,9 @@ covert_nuclear_sabotage_action = {
 			in_default = no
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_nuclear_sabotage_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until the hostility is gone or
@@ -2295,6 +2334,9 @@ covert_space_espionage_action = {
 			sr_has_running_milestone = yes
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_space_espionage_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then while we run a milestone of our
@@ -2459,6 +2501,9 @@ covert_cultivate_assets_action = {
 			covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_cultivate_assets_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Called off once the network is strong, whatever its age (the operation
@@ -2648,6 +2693,9 @@ covert_secure_material_action = {
 			in_default = no
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_secure_material_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Never called off by choice: it ends when nothing is left to find
@@ -3004,6 +3052,9 @@ covert_incite_autonomy_action = {
 			in_default = no
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_incite_autonomy_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until we have no stake in space
@@ -3201,6 +3252,9 @@ covert_sabotage_colony_action = {
 			in_default = no
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_sabotage_colony_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until the hostility is gone, we
@@ -3402,6 +3456,9 @@ covert_survey_defences_action = {
 			in_default = no
 			# Its influence, with some to spare
 			covert_ai_can_spare_influence = { TYPE = covert_survey_defences_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
 		}
 
 		# Kept until fully operational, then until we have no fleets left to

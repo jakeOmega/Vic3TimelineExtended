@@ -285,10 +285,10 @@ The sections below are open by default:
 
 | Section | Starts | Shows |
 |---|---|---|
-| Operations | Open | A warning while funding is 0, or "No operations running" (hover it for how to launch one). Then the Detection Risk every operation shares (base risk, Funding Stealth, Efficiency Factor), and a row for each running operation: the target's flag, its icon, its name and target (hover it for what it does), its phase, its own Detection Risk (hover it for the breakdown), what its exposure would count as, the priority stepper and Stand down. |
+| Operations | Open | A warning while funding is 0, or "No operations running" (hover it for how to launch one). Then the Detection Risk every operation shares (base risk, Funding Stealth, your Covert Operation Efficiency), and a row for each running operation: the target's flag, its icon, its name and target (hover it for what it does), its phase, its own Detection Risk (hover it for the breakdown), what its exposure would count as, the priority stepper and Stand down. |
 | Funding | Open | A line while funded with nothing running, the Level stepper, and the Funding Levels table: each level's Stealth, Capacity and weekly cost, with your level's row shaded gold. |
 | Agent Networks | Open, once you have a network | A table with a line for each network: the target's flag (hover it for the country, click it to open the country) and name, its strength with a bar and an arrow for growing or decaying, your operations there, the head start a new one would get, and what it reports (None, Partial or Full; hover it for the report). Hover the name for what the network adds to catching that country's operations. |
-| Counterintelligence | Open | Unused slots redirected, your funding bonus and your economic, military and ideological defense, each with its breakdown on hover; the standing order for caught foreign operations (Ask, Expose most, Expose, Watch or Watch most; click to change it); then Last Caught while an exposure stands. |
+| Counterintelligence | Open | Unused slots redirected, your funding bonus, the risk your funding adds to foreign operations against you, and your economic, military and ideological defense, each with its breakdown on hover; the standing order for caught foreign operations (Ask, Expose most, Expose, Watch or Watch most; click to change it); then Last Caught while an exposure stands. |
 | Known Foreign Operations | Open, while you are watching an operation | A row for each foreign operation you caught and let run: its sponsor's flag and name, the operation, the months you have watched it and an Expose button. |
 
 The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How Covert Warfare Works. It explains operations,
@@ -331,19 +331,26 @@ step's tooltip warns you first. The weekly cost grows with your GDP, the funding
 level and the number of operations (weighted by priority, plus a base share paid
 even with nothing running). The section's Funding Levels table shows what each
 level costs you a week at your current operations, with your level's row shaded
-gold.
+gold. A raise is paid for at least 30 days: cut funding again sooner and the
+weekly cost stays at the higher level until 30 days after the raise, while
+stealth and capacity follow the new level. A line under the stepper
+says so while it lasts.
 
 Funding from level 2 up gives Funding Stealth, points off every operation's
-Detection Risk, and counterintelligence capacity:
+Detection Risk, and counterintelligence capacity. It also adds half as many
+points to the Detection Risk of every foreign operation against you. Funding is
+worth twice as much to the operator as to the target, so matching a rival's
+funding doesn't bring its risk back to the base: two services that both fund
+at 5 are close to blind to each other.
 
-| Level | Name | Funding Stealth | Counterintelligence |
-|---|---|---|---|
-| 0 | Dormant | Nothing can run | None |
-| 1 | Operational | None | None |
-| 2 | Professional | −3 points | +5 intelligence capacity |
-| 3 | Covert Network | −8 points | +10 intelligence capacity |
-| 4 | Black Budget | −13 points | +15 intelligence capacity |
-| 5 | Deep State | −19 points | +20 intelligence capacity |
+| Level | Name | Funding Stealth | Against operations on you | Counterintelligence |
+|---|---|---|---|---|
+| 0 | Dormant | Nothing can run | None | None |
+| 1 | Operational | None | None | None |
+| 2 | Professional | −3 points | +1.5 points | +5 intelligence capacity |
+| 3 | Covert Network | −8 points | +4 points | +10 intelligence capacity |
+| 4 | Black Budget | −13 points | +6.5 points | +15 intelligence capacity |
+| 5 | Deep State | −19 points | +9.5 points | +20 intelligence capacity |
 
 From level 3, idle networks also decay half as fast. From level 4, Tradecraft
 no longer drifts down while nothing runs.
@@ -528,14 +535,20 @@ networks grow 15% faster. Falling below a tier never ends a running operation.
 Each operation against another country has its own monthly Detection Risk,
 shown on its row (hover it for how it is made up). It starts at 10%, falls with
 your Funding Stealth and your network in the target, and rises with priority,
-with the target's counterintelligence (its capacity plus its defense against
-that kind of operation, compared to yours; up to +20 points) and with any
-network the target holds inside your country (up to +10 points). Your
-Efficiency Factor, from
-the Covert Operation Efficiency modifier that technologies, laws and the
-Ministry of Intelligence and Security give, then cuts it by up to four fifths,
-within a range of 0.1% to 50%. The Operations section lists the base risk, your
-Funding Stealth and your Efficiency Factor above the rows. Each operation rolls
+with the target's own funding (half the points of your stealth, read at its
+level), with the target's counterintelligence (its capacity plus its defense
+against that kind of operation, compared to yours; up to +20 points) and with
+any network the target holds inside your country (up to +10 points). Then the
+Efficiency Factor scales the sum. It compares your Covert Operation Efficiency,
+which technologies, laws and the Ministry of Intelligence and Security give,
+with the target's own: at the same efficiency it is ×1, a lead of yours
+lowers it to as little as ×0.2, and a lead of the target's raises it to as
+much as ×1.5. The risk stays within a range of 0.1% to 50%. Two services at
+the same efficiency that both fund at 1 catch an operation at about 10% a
+month, about ten months on average; both at 3, about 6%; both at 5, 0.5%.
+The Operations section lists the base risk, your Funding Stealth and your
+Covert Operation Efficiency above the rows, and each row's hover gives its
+Efficiency Factor. Each operation rolls
 separately, so three at 10% give about a 27% monthly chance of a catch, but at
 most one is caught a month. While any of your operations against another
 country runs at 20% or more, a yellow Covert Operation at Risk alert shows at
@@ -645,7 +658,9 @@ an operation that is hurting you.
 
 Each unused slot becomes Domestic Intelligence Focus: +2 intelligence capacity,
 more separatism and coup resistance, calmer movements and better colonial
-garrisons. You also have three covert defenses, economic, military and
+garrisons. Your funding adds points to the Detection Risk of every foreign
+operation against you (+9.5 at level 5; see [Covert funding
+levels](#covert-funding-levels)). You also have three covert defenses, economic, military and
 ideological, each added to your capacity against operations of its kind. Strict
 IP Protection, Central Bank Independence and State Monopoly (Frontier AI
 Control) raise economic defense and Publicly Funded Elections ideological
@@ -701,7 +716,8 @@ relations above poor, or no space milestone of its own under way (for the colony
 operations, no milestone and no colony of its own; for the defenses survey, no
 fleets of its own, or peace and no hostility), or when its influence runs
 into deficit. It launches an operation that uses influence only
-while it holds 300 or more. It stops Cultivate Assets once its network reaches
+while it holds 300 or more, and against a country funded two or more levels
+above its own only in about one month in five. It stops Cultivate Assets once its network reaches
 75. It needs Seasoned Tradecraft for Regime Change, Nuclear Program Sabotage
 and Sabotage Colony, as you do, so it rarely launches them.
 

@@ -102,6 +102,25 @@ covert_decrease_funding_warning = {
 	}
 }
 
+# The funding hold (covert_funding_hold_days) in the decrease stepper's hover:
+# when a level above the one we step down to was raised to within the hold, the
+# level whose upkeep we keep paying and for how many days. Nothing otherwise:
+# the cut then lowers upkeep at once, as its New weekly cost line shows.
+covert_funding_hold_line = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			covert_funding_held_level > covert_funding_next_level_down
+		}
+		localization_key = iw_funding_hold_after_cut
+	}
+	text = {
+		localization_key = iw_funding_hold_none
+	}
+}
+
 # What our counter-intelligence last exposed. Named only when the stored
 # attacker still exists AND still owns the state we recorded, so a conquered
 # capital can never turn into a false accusation against its conqueror; see

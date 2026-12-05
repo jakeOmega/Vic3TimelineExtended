@@ -12,14 +12,20 @@ will_break: kept until fully operational (covert_ai_op_settled), then ended
 only once its reason has gone, or never by choice where requirement_to_maintain
 already ends it. Every type must have one break rule here too.
 
+Since #2397 a target's own funding counts against every operation run against it, so an AI walks into quick exposure
+against a service that outspends it. Every hostile type's will_propose takes covert_ai_dares_target (PR #2405's
+review): against a target funding two or more levels above the operator, the AI launches only in a month its roll
+(covert_ai_outspent_weight, a fifth) passed. A weight, not a test; an operation already running is left to run.
+
 Run: python3 -m unittest test_covert_ai_targets -v
 """
 
 import re
 import unittest
 
-from test_covert_new_ops import ACTIONS, TRIGGERS, VALUES, _section, _text, _top_level_block
-from test_covert_op_registry import TYPES
+from test_covert_new_ops import ACTIONS, ROOT, TRIGGERS, VALUES, _section, _text, _top_level_block
+from test_covert_detection_counter import Country, Evaluator
+from test_covert_op_registry import HOSTILE_TYPES, TYPES
 
 GATE = "covert_ai_target_worth_the_upkeep = { TARGET = scope:target_country }"
 LOSING = "is_losing_war_against = { ENEMY = scope:target_country }"
@@ -100,7 +106,11 @@ LAUNCH_ONLY = (
     "intelligence_capacity_total",
     "covert_ai_target",
     "country_rank",
+    "covert_ai_dares_target",
+    "covert_ai_outspent",
 )
+DARES = "covert_ai_dares_target = { TARGET = scope:target_country }"
+JE = ROOT / "common/journal_entries/je_covert_warfare.txt"
 
 
 def _ai(op_type):
@@ -235,6 +245,61 @@ class WillBreakTests(unittest.TestCase):
         done = int(re.search(r"(?m)^covert_cultivate_ai_net_done = (\d+)$", body).group(1))
         self.assertEqual(done, 75)
         self.assertGreater(done, ceiling)
+
+
+class OutspentWeightTests(unittest.TestCase):
+    """The AI's weight against a service that outspends it by covert_ai_outspent_levels (PR #2405's review)."""
+
+    def test_constants(self):
+        ev = Evaluator()
+        self.assertEqual(ev.value("covert_ai_outspent_levels", Country()), 2)
+        self.assertEqual(ev.value("covert_ai_outspent_weight", Country()), 0.2)
+        self.assertAlmostEqual(ev.value("covert_ai_outspent_roll_pct", Country()), 20)
+
+    def test_every_hostile_type_takes_the_weight(self):
+        self.assertTrue(HOSTILE_TYPES)
+        for op_type in HOSTILE_TYPES:
+            with self.subTest(op_type):
+                self.assertEqual(_will_propose(op_type).count(DARES), 1)
+
+    def test_the_friendly_type_does_not(self):
+        for op_type in sorted(set(TYPES) - set(HOSTILE_TYPES)):
+            with self.subTest(op_type):
+                self.assertNotIn("covert_ai_dares_target", _will_propose(op_type))
+
+    def test_outspent_means_two_levels_above_ours(self):
+        ev = Evaluator()
+
+        def outspent(ours, theirs):
+            # covert_ai_outspent_by: the target has a service, and its level >= covert_ai_outspent_level (ours + 2)
+            if theirs is None:
+                return False
+            return theirs >= ev.value("covert_ai_outspent_level", Country({"iw_funding_level": ours}))
+
+        for ours, theirs, expect in ((1, 3, True), (1, 2, False), (3, 5, True), (3, 4, False), (0, 2, True),
+                                     (1, None, False), (5, 5, False), (1, 5, True)):
+            self.assertEqual(outspent(ours, theirs), expect, (ours, theirs))
+        self.assertEqual(ev.value("covert_ai_outspent_level", Country()), 2)
+        block = _top_level_block(_text(TRIGGERS), "covert_ai_outspent_by = {")
+        self.assertIn("$TARGET$ = { has_variable = iw_funding_level }", block)
+        self.assertIn("$TARGET$.var:iw_funding_level >= covert_ai_outspent_level", block)
+
+    def test_the_weight_passes_an_even_target_or_a_month_the_roll_allows(self):
+        block = _top_level_block(_text(TRIGGERS), "covert_ai_dares_target = {")
+        either = _section(block, "OR = {")
+        self.assertIn("has_variable = iw_ai_dares_outspent", either)
+        self.assertIn("NOT = { covert_ai_outspent_by = { TARGET = $TARGET$ } }", either)
+        self.assertEqual(len(re.findall(r"\bOR = \{", block)), 1)
+
+    def test_the_month_is_rolled_for_the_ai_at_the_weight(self):
+        pulse = _text(JE)
+        roll = pulse.index("chance = covert_ai_outspent_roll_pct")
+        block = pulse[pulse.rindex("if = {", 0, roll):roll + 200]
+        self.assertIn("limit = { is_player = no }", block)
+        self.assertIn("remove_variable = iw_ai_dares_outspent", block)
+        self.assertLess(block.index("remove_variable = iw_ai_dares_outspent"), block.index("random = {"))
+        self.assertIn("set_variable = iw_ai_dares_outspent", block[block.index("random = {"):])
+        self.assertEqual(pulse.count("iw_ai_dares_outspent"), 2)
 
 
 if __name__ == "__main__":
