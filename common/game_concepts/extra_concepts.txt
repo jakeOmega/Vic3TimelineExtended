@@ -104,6 +104,12 @@ concept_sr_space_command = {
 }
 concept_sr_drive = {}
 concept_sr_launch_window = {}
+# Leaving outside a launch window: where depots come from, the premium, Nuclear
+# Thermal Propulsion's smaller one and when the program pays it
+# (sr_launch_has_depots, sr_launch_departs_paid). The owner, 2026-12-04: the
+# launch-window concept had grown too long, so this part became a concept that
+# it and the window hovers link.
+concept_sr_propellant_depots = {}
 concept_sr_module = {}
 # The colonies an Orbital Yard builds modules for: its world, and a giant planet's
 # moons (the owner, 2026-11-25; gen_solar_sites.yard_mates).

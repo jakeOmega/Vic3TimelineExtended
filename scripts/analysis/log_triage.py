@@ -39,7 +39,12 @@ What the report holds, and the triage step each part replaces:
                   of each session's debug.log after the game's own logs have
                   rotated it away: by check and save, and whether the play-test
                   list beside it records a dated verdict yet.
-  Crashes         crash folders since the oldest launch in the logs.
+  Crashes         crash folders since the oldest launch in the logs, and the
+                  dumps Windows wrote in that time (%LOCALAPPDATA%\\CrashDumps).
+                  A crash folder with no exception.txt means the crash reporter
+                  faulted too; Windows' dump of it is paired with the folder, and
+                  the game's own fault is read from that dump's stack
+                  (crash_stack_strings.nested_faults).
 
 The same registries tag the lines as /logs does (game_log_reader), so
 `?vanilla_bugs=hide&mod_noise=hide&mod_only=unknown&debug_log=hide` on the
@@ -56,6 +61,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -113,10 +119,13 @@ class Line:
 
 
 # ------------------------------------------------------------------ snapshot
-def snapshot(logs_dir: str, out_dir: str, now: dt.datetime | None = None) -> dict:
+def snapshot(logs_dir: str, out_dir: str, now: dt.datetime | None = None,
+             dumps_dir: str | None = None) -> dict:
     """Copy every generation of the triage families from `logs_dir` to
     `out_dir`, mtimes kept (the report dates each line from them), and write
-    the manifest. Returns the manifest."""
+    the manifest. Returns the manifest. `dumps_dir` is where Windows keeps its
+    own crash dumps (default: windows_dumps_dir(logs_dir)); they are listed,
+    not copied, since each is tens of MB."""
     now = now or dt.datetime.now()
     os.makedirs(out_dir, exist_ok=True)
     copied, unreadable, newest = [], [], 0.0
@@ -143,6 +152,7 @@ def snapshot(logs_dir: str, out_dir: str, now: dt.datetime | None = None) -> dic
         # nothing, and only the process list says it has quit.
         "game_running": bool(newest) and (now.timestamp() - newest) < 60,
         "crashes": list_crashes(os.path.join(os.path.dirname(os.path.normpath(logs_dir)), "crashes")),
+        "windows_dumps": list_windows_dumps(dumps_dir if dumps_dir is not None else windows_dumps_dir(logs_dir)),
     }
     with open(os.path.join(out_dir, MANIFEST), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=1)
@@ -170,6 +180,60 @@ def list_crashes(crashes_dir: str) -> list[dict]:
             pass
         out.append({"name": name, "mtime": os.path.getmtime(folder), "address": address})
     return sorted(out, key=lambda c: -c["mtime"])
+
+
+def windows_dumps_dir(logs_dir: str) -> str | None:
+    """`<user>/AppData/Local/CrashDumps` for a logs folder under a Windows user
+    (`/mnt/c/Users/<name>/...`), where Windows Error Reporting writes a dump of
+    a process that crashed with no handler left: the game's, when its own crash
+    reporter faults too. None elsewhere."""
+    m = re.match(r"^(.*?/Users/[^/]+)/", logs_dir.replace("\\", "/"))
+    return os.path.join(m.group(1), "AppData", "Local", "CrashDumps") if m else None
+
+
+def list_windows_dumps(dumps_dir: str | None) -> list[dict]:
+    """[{name, path, mtime}] for each victoria3.exe dump Windows kept, newest first."""
+    out = []
+    try:
+        names = sorted(os.listdir(dumps_dir)) if dumps_dir else []
+    except OSError:
+        return out
+    for name in names:
+        if re.fullmatch(r"victoria3\.exe\.\d+\.dmp", name, re.I):
+            path = os.path.join(dumps_dir, name)
+            out.append({"name": name, "path": path, "mtime": os.path.getmtime(path)})
+    return sorted(out, key=lambda d: -d["mtime"])
+
+
+# A crash folder and Windows' dump of the same crash are written within this
+# many seconds of each other.
+DUMP_PAIRING_SECONDS = 120
+
+
+def describe_windows_dump(path: str) -> list[str]:
+    """What a Windows dump says: its exception and, when a handler (the crash
+    reporter) faulted while handling an earlier one, the game's own fault from
+    the stack. Lines, indented for the Crashes section."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import crash_stack_strings as css
+    try:
+        dump = css.Minidump(path)
+        code, addr, _rsp = dump.exception()
+        where = dump.module_at(addr)
+        _regs, touched = dump.registers()
+        own = css.describe_fault({"code": code, "name": css.EXCEPTIONS.get(code, hex(code)),
+                                  "module": where[1] if where else "?", "offset": addr - where[0] if where else addr,
+                                  "touched": touched if code == 0xC0000005 else None})
+        earlier = css.nested_faults(dump)
+    except (OSError, SystemExit, struct.error, IndexError, KeyError) as exc:
+        return [f"     the dump could not be read: {exc}"]
+    lines = [f"     its exception: {own}"]
+    if earlier:
+        lines.append(f"     the game's own fault, earlier on the same stack: {css.describe_fault(earlier[0])}. "
+                     "The exception above came while it was being handled (the crash reporter's own)")
+    lines.append(f"     copy it before Windows deletes it, then: scripts/analysis/crash_stack_strings.py {path} "
+                 "--min 1 --all --exe <a copy of victoria3.exe>")
+    return lines
 
 
 # ------------------------------------------------------------------- reading
@@ -988,12 +1052,29 @@ def report(snap_dir: str, docs_root: str = REPO_ROOT, mod_root: str | None = Non
     crashes = manifest.get("crashes", [])
     since = clock.starts[0].timestamp() if clock.starts else 0
     recent = [c for c in crashes if c["mtime"] >= since] if since else []
+    dumps = [d for d in manifest.get("windows_dumps", []) if since and d["mtime"] >= since]
     out.append("\n== Crashes")
-    if recent:
-        for c in recent:
-            out.append(f"  {dt.datetime.fromtimestamp(c['mtime']):%Y-%m-%d %H:%M} {c['name']} "
-                       f"at {c['address'] or '?'} (compare the last four hex digits across dumps)")
-    else:
+    paired = set()
+    for c in recent:
+        when = f"{dt.datetime.fromtimestamp(c['mtime']):%Y-%m-%d %H:%M}"
+        if c["address"]:
+            out.append(f"  {when} {c['name']} at {c['address']} (compare the last four hex digits across dumps)")
+            continue
+        dump = next((d for d in dumps if d["name"] not in paired
+                     and abs(d["mtime"] - c["mtime"]) <= DUMP_PAIRING_SECONDS), None)
+        if dump is None:
+            out.append(f"  {when} {c['name']}: no exception.txt, and no Windows dump of the same minute")
+            continue
+        paired.add(dump["name"])
+        out.append(f"  {when} {c['name']}: no exception.txt, so the crash reporter faulted too; "
+                   f"Windows kept {dump['name']}")
+        out += describe_windows_dump(dump["path"])
+    for d in dumps:
+        if d["name"] not in paired:
+            out.append(f"  {dt.datetime.fromtimestamp(d['mtime']):%Y-%m-%d %H:%M} {d['name']}: "
+                       "a Windows dump with no crash folder beside it")
+            out += describe_windows_dump(d["path"])
+    if not recent and not dumps:
         newest = f"; the newest is {crashes[0]['name']}" if crashes else ""
         out.append(f"  none since the oldest launch in the logs{newest}")
     return "\n".join(out) + "\n"

@@ -10680,6 +10680,187 @@ sr_disp_aut_target_imbrium = {
 	max = sr_aut_break_level
 	floor = yes
 }
+
+# A world's drift hover shows a Sabotage Colony operation's term while it is the
+# colony struck (1), and our colonies' agitation from abroad while there is any
+# (sr_disp_aut_agitated): the pressure's covert terms (owner, 2026-12-04).
+sr_disp_aut_sabotaged_valles_marineris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_valles_marineris ?= this var:sr_cov_push_sabotage_site ?= 1 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_olympus_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_olympus_mons ?= this var:sr_cov_push_sabotage_site ?= 2 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_hellas_planitia = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this var:sr_cov_push_sabotage_site ?= 3 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_utopia_planitia = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this var:sr_cov_push_sabotage_site ?= 4 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_arcadia_planitia = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this var:sr_cov_push_sabotage_site ?= 5 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_ceres = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_ceres ?= this var:sr_cov_push_sabotage_site ?= 6 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_vesta = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_vesta ?= this var:sr_cov_push_sabotage_site ?= 7 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_psyche = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_psyche ?= this var:sr_cov_push_sabotage_site ?= 8 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_pallas = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_pallas ?= this var:sr_cov_push_sabotage_site ?= 9 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_hygiea = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_hygiea ?= this var:sr_cov_push_sabotage_site ?= 10 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_io = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_io ?= this var:sr_cov_push_sabotage_site ?= 11 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_europa = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_europa ?= this var:sr_cov_push_sabotage_site ?= 12 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_ganymede = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_ganymede ?= this var:sr_cov_push_sabotage_site ?= 13 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_callisto = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_callisto ?= this var:sr_cov_push_sabotage_site ?= 14 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_himalia = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_himalia ?= this var:sr_cov_push_sabotage_site ?= 15 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_amalthea = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_amalthea ?= this var:sr_cov_push_sabotage_site ?= 16 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_venus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_venus ?= this var:sr_cov_push_sabotage_site ?= 17 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_mercury = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_mercury ?= this var:sr_cov_push_sabotage_site ?= 18 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_titan = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_titan ?= this var:sr_cov_push_sabotage_site ?= 19 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_enceladus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_enceladus ?= this var:sr_cov_push_sabotage_site ?= 20 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_rhea = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rhea ?= this var:sr_cov_push_sabotage_site ?= 21 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_mimas = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_mimas ?= this var:sr_cov_push_sabotage_site ?= 22 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_iapetus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_iapetus ?= this var:sr_cov_push_sabotage_site ?= 23 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_titania = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_titania ?= this var:sr_cov_push_sabotage_site ?= 24 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_oberon = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_oberon ?= this var:sr_cov_push_sabotage_site ?= 25 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_miranda = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_miranda ?= this var:sr_cov_push_sabotage_site ?= 26 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_ariel = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_ariel ?= this var:sr_cov_push_sabotage_site ?= 27 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_triton = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_triton ?= this var:sr_cov_push_sabotage_site ?= 28 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_proteus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_proteus ?= this var:sr_cov_push_sabotage_site ?= 29 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_pluto = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_pluto ?= this var:sr_cov_push_sabotage_site ?= 30 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_eris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_eris ?= this var:sr_cov_push_sabotage_site ?= 31 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_makemake = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_makemake ?= this var:sr_cov_push_sabotage_site ?= 32 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_haumea = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_haumea ?= this var:sr_cov_push_sabotage_site ?= 33 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_sedna = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_sedna ?= this var:sr_cov_push_sabotage_site ?= 34 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_shackleton = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_shackleton ?= this var:sr_cov_push_sabotage_site ?= 35 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_peary = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_peary ?= this var:sr_cov_push_sabotage_site ?= 36 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_tranquility = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_tranquility ?= this var:sr_cov_push_sabotage_site ?= 37 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_marius_hills = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_marius_hills ?= this var:sr_cov_push_sabotage_site ?= 38 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_daedalus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_daedalus ?= this var:sr_cov_push_sabotage_site ?= 39 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_imbrium = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_imbrium ?= this var:sr_cov_push_sabotage_site ?= 40 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_agitation = {
+	value = 0
+	if = { limit = { has_variable = sr_cov_push_agitation } value = var:sr_cov_push_agitation }
+}
+sr_disp_aut_agitated = {
+	value = 0
+	if = { limit = { has_variable = sr_cov_push_agitation var:sr_cov_push_agitation > 0 } value = 1 }
+}
+sr_disp_aut_sabotage = {
+	value = 0
+	if = { limit = { has_variable = sr_cov_push_sabotage_aut } value = var:sr_cov_push_sabotage_aut }
+}
+# The share of the struck colony's people lost a month, in percent.
+sr_disp_aut_sabotage_pct = {
+	value = 0
+	if = { limit = { has_variable = sr_cov_push_sabotage_share } value = var:sr_cov_push_sabotage_share multiply = 100 }
+}
 sr_disp_aut_war = {
 	value = 0
 	if = { limit = { is_at_war = yes } value = 1 }
