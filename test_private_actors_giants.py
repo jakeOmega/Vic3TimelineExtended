@@ -5,12 +5,13 @@ What is pinned here:
 
 - a firm's size is its headquarters' profit (the main one's weekly_profit and each regional one's, times 52) over the
   world factor, smoothed a third of the way a reading, read at the turn where the turn found its headquarters;
-- the concession cap is 500 times that profit's share of the world's GDP, rounded up, at least 1: at the owner's
-  examples (2026-12-04) the East India Company gets 2 in 1836, every other 1836 firm 1, and SAP in the owner's 2020
-  game about 30;
+- the concession cap is 1000 times that profit's share of the world's GDP, rounded up, at least 2 (the owner's answers
+  of 2026-12-05, which doubled #2369's 500 and raised its floor of 1): the East India Company gets 3 or 4 in July
+  1836, every other 1836 firm 2, and SAP in the owner's 2020 game 61;
 - a firm over a cap that fell keeps what it holds: the cap is read only as "fewer than" before an opening;
-- a large firm diversifies only when every holding it pays for in Funds is full, one new kind at home a turn in a fixed
-  order and a concession under its cap, at each verb's own price; no player or AI test;
+- a large firm (a profit of more than 0.2% of the world's GDP, a cap of 3 or more since the floor of 2) diversifies
+  only when every holding it pays for in Funds is full, one new kind at home a turn in a fixed order and a concession
+  under its cap, at each verb's own price; no player or AI test;
 - the self-check firm_size logs its verdict once and has its play-test row, and its verdict's thresholds;
 - a concession's Involvement add is held to its share of the room left below the engine's 10,000 (issue #2171), so a
   home's many concessions in one region stay within it together;
@@ -239,32 +240,49 @@ class SizeAndCapTest(unittest.TestCase):
             self.assertNotIn("every_country", block(text(rel), name), name)
 
     def test_the_owners_examples(self):
-        # July 1836, a new 1.15 game (the QA fixture save): the East India Company's weekly profit 16,572 to 29,567,
-        # its latest 27,201; John Cockerill's 5,502, the next largest; the Hudson's Bay Company's 4,111.
-        for weekly in (16_572, 21_128, 27_201, 29_567):
-            self.assertEqual(self.cap_of_week(weekly), 2, weekly)
+        # The owner's answers of 2026-12-05: #2369's 500 doubled to 1000, and a floor of 2 in place of 1.
+        # July 1836, a new 1.15 game (the QA fixture save): the East India Company's weekly profit 16,572 to 29,567
+        # (0.21 to 0.38% of the world's GDP), its latest 27,201; John Cockerill's 5,502, the next largest; the Hudson's
+        # Bay Company's 4,111.
+        for weekly, cap in ((16_572, 3), (21_128, 3), (27_201, 4), (29_567, 4)):
+            self.assertEqual(self.cap_of_week(weekly), cap, weekly)
+        # Every other firm of 1836 at the floor, a firm with no profit too.
         for weekly in (5_502, 4_111, 1_813, 1_234, 0):
-            self.assertEqual(self.cap_of_week(weekly), 1, weekly)
-        # The owner's own figure: "an annual profit of ~900k ... they would get 2".
-        self.assertEqual(self.cap(900_000), 2)
-        # March 2020, the owner's game: SAP's weekly profit 83,219,474 at a world factor of 178.128, "~30".
-        self.assertEqual(self.cap_of_week(83_219_474, 178.128), 31)
+            self.assertEqual(self.cap_of_week(weekly), 2, weekly)
+        # The owner's figure of 2026-12-04, "an annual profit of ~900k" (0.22%): 2 at 500, 3 now.
+        self.assertEqual(self.cap(900_000), 3)
+        # March 2020, the owner's game: SAP's weekly profit 83,219,474 at a world factor of 178.128 (6.01%): 31 at
+        # 500, 61 now.
+        self.assertEqual(self.cap_of_week(83_219_474, 178.128), 61)
         # Split between its headquarters and a regional one, the same.
-        self.assertEqual(self.cap_of_week(60_000_000, 178.128, (23_219_474,)), 31)
-        # A step for each 0.2% of the world's GDP: just under and just over the first step.
-        self.assertEqual(self.cap(0.0019 * WORLD_GDP_1836), 1)
-        self.assertEqual(self.cap(0.0021 * WORLD_GDP_1836), 2)
-        self.assertEqual(self.cap(0.0601 * WORLD_GDP_1836 * 3, 3), 31)
+        self.assertEqual(self.cap_of_week(60_000_000, 178.128, (23_219_474,)), 61)
+        # The median firm of the owner's 2020 save, 0.0016% of the world's GDP: the floor.
+        self.assertEqual(self.cap(0.000016 * WORLD_GDP_1836 * 178, 178), 2)
+        # A step for each 0.1% of the world's GDP: the floor holds to 0.2%, then a step just over it.
+        self.assertEqual(self.cap(0.0009 * WORLD_GDP_1836), 2)
+        self.assertEqual(self.cap(0.0011 * WORLD_GDP_1836), 2)
+        self.assertEqual(self.cap(0.0019 * WORLD_GDP_1836), 2)
+        self.assertEqual(self.cap(0.0021 * WORLD_GDP_1836), 3)
+        self.assertEqual(self.cap(0.0031 * WORLD_GDP_1836), 4)
+        self.assertEqual(self.cap(0.0601 * WORLD_GDP_1836 * 3, 3), 61)
 
     def test_the_named_values(self):
-        self.assertEqual(float(self.values["te_pa_cn_cap_per_share"][1]), 500)
-        self.assertEqual(float(self.values["te_pa_cn_cap_min"][1]), 1)
+        self.assertEqual(float(self.values["te_pa_cn_cap_per_share"][1]), 1000)
+        self.assertEqual(float(self.values["te_pa_cn_cap_min"][1]), 2)
         cap = block(text(ABROAD_VALUES), "te_pa_cn_max_firm")
         for line in ("value = te_pa_v_size", "multiply = te_pa_cn_cap_per_share", "divide = gm_world_gdp_1836",
                      "ceiling = yes", "min = te_pa_cn_cap_min"):
             self.assertIn(line, cap)
-        # The owner's words are quoted where the number is set.
+        # The owner's words are quoted where the number is set: the ruling of 2026-12-04 and the answers of 2026-12-05.
         self.assertIn("~500 times profit as a fraction of global GDP, rounded up", text(ABROAD_VALUES))
+        comments = re.sub(r"\n# ?", " ", text(ABROAD_VALUES))
+        self.assertIn("What I want is that sizable firms feel sizable. If most of those at 1 are legitimately tiny, "
+                      "then that is fine.", comments)
+        self.assertIn("I think both is fine, those tiny ones would probably not have the finds to do much anyway, and "
+                      "if they get funds I am not against them having a second concession.", comments)
+        # The hover's step: 0.1% of the world's GDP a concession.
+        step = World({}, self.values).value(self.values["te_pa_cn_cap_step_share"][1])
+        self.assertAlmostEqual(step, 0.001)
 
     def test_the_size_is_smoothed(self):
         body = self.values["te_pa_size_after"][1]
@@ -385,7 +403,28 @@ class DiversifyTest(unittest.TestCase):
             self.assertIn(f"te_pa_dv_first = {{ H = {kind} }}", block(self.triggers, f"te_pa_dv_can_{kind}"))
         self.assertIn("te_pa_dv_full = yes", block(self.triggers, "te_pa_dv_can_concession"))
         self.assertIn("te_pa_dv_ready = yes", block(self.triggers, "te_pa_can_diversify"))
-        self.assertEqual(float(self.values["te_pa_dv_cap_min"][1]), 2)
+        self.assertEqual(float(self.values["te_pa_dv_cap_min"][1]), 3)
+
+    def test_large_means_more_than_the_floor(self):
+        # The owner's answers of 2026-12-05 doubled the cap and gave every firm at least 2. Diversifying stays with the
+        # firms it took before, a profit of more than 0.2% of the world's GDP (a cap of 2 or more at the old 500 and
+        # floor of 1, 3 or more now): at a line of 2 every firm, the smallest too, would be large.
+        self.assertIn("te_pa_cn_max_firm >= te_pa_dv_cap_min", block(self.triggers, "te_pa_dv_large"))
+        values = {**parse(GM_VALUES), **parse(CORE_VALUES), **parse(ABROAD_VALUES), **self.values}
+        line = float(self.values["te_pa_dv_cap_min"][1])
+        floor = float(values["te_pa_cn_cap_min"][1])
+        self.assertGreater(line, floor)
+
+        def cap(share):
+            return World({"te_pa_v_size": share * WORLD_GDP_1836}, values).value(values["te_pa_cn_max_firm"][1])
+
+        for share in (0.0, 0.000016, 0.0007, 0.0015, 0.0019):
+            self.assertLess(cap(share), line, share)
+        for share in (0.0021, 0.0035, 0.0601):
+            self.assertGreaterEqual(cap(share), line, share)
+        # The old rule's line, for comparison: ceil(500 x share) >= 2 from just over 0.2%.
+        for share in (0.0019, 0.0021):
+            self.assertEqual(max(1, math.ceil(500 * share)) >= 2, cap(share) >= line, share)
 
     def test_a_new_kind_only_when_the_current_ones_are_full(self):
         cases = {

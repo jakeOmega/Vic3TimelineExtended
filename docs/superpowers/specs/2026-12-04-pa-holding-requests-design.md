@@ -211,7 +211,7 @@ A firm's company towns, foundations and laboratories become **records**, each a 
 
 **Superseded by the owner's rulings of 2026-12-04 (§ 9, decisions 8 and 9).** The size is the firm's profit as a share of the world's GDP, not its Funds income: `te_pa_size` (`te_pa_core_values.txt` § Size, built by `pa-giants`) holds the engine's company profit in 1836 pounds, and the concession cap is 500 times its share, rounded up, at least 1. Step 3's count of home holdings should read the same `te_pa_v_size` over `gm_world_gdp_1836`, with its own multiplier, so one firm has one size.
 
-**The bands above are superseded (the owner's rulings of 2026-12-04, built in step 3).** The count of each home kind is ceil(factor × the firm's share of the world's GDP), at least 1, on the size `te_pa_cn_max_firm` reads: laboratories 100 (`te_pa_rec_max_lab_factor`), towns and foundations 300 (`te_pa_rec_max_<h>`, `te_pa_rec_values.txt`). SAP in the owner's 2020 save holds up to 7 laboratories, 19 towns and 19 foundations. The concession cap keeps its own factor, 500.
+**The bands above are superseded (the owner's rulings of 2026-12-04, built in step 3).** The count of each home kind is ceil(factor × the firm's share of the world's GDP), at least 1, on the size `te_pa_cn_max_firm` reads: laboratories 100 (`te_pa_rec_max_lab_factor`), towns and foundations 300 (`te_pa_rec_max_<h>`, `te_pa_rec_values.txt`). SAP in the owner's 2020 save holds up to 7 laboratories, 19 towns and 19 foundations. The concession cap keeps its own factor, 500 (1000, at least 2, since the owner's answers of 2026-12-05: `private_actors.md` § Abroad, "Size and the cap").
 
 ### 4.3 What money buys
 
