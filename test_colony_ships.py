@@ -587,7 +587,12 @@ class LandingTest(Texts):
 class AloneTest(Texts):
     def test_a_fleet_of_colony_ships_alone_has_a_month_of_its_own(self):
         month = _flat(_block(self.fleet, "sr_fl_month_at"))
-        self.assertTrue(month.startswith("if = { limit = { sr_fl_$N$_colony_alone = yes } "
+        # The month first rounds a fleet's hulls whole (2026-12-05), skipping a
+        # colony fleet alone, whose month is then its own.
+        self.assertTrue(month.startswith("if = { limit = { sr_fl_$N$_exists = yes "
+                                         "NOT = { sr_fl_$N$_colony_alone = yes } } "
+                                         "sr_fl_whole_hulls_at = { N = $N$ } } "
+                                         "if = { limit = { sr_fl_$N$_colony_alone = yes } "
                                          "sr_fl_cf_month_at = { N = $N$ } }"))
         own = _block(self.ship, "sr_fl_cf_month_at")
         for absent in ("sr_fl_supply_month_at", "refit_until", "_repair"):

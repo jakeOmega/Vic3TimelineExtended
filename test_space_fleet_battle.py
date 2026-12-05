@@ -60,9 +60,12 @@ class _FxWorld(_Fx):
         self.global_values = {}
         self.saved = {}
         # random = { chance = X ... }: each chance rolled, in percent, and the
-        # roll's outcome (fn(chance) -> bool; by default it fails).
+        # roll's outcome (fn(chance) -> bool; by default it fails). A hull's roll
+        # in a battle's cut (sr_fl_cut_role) apart: hull_rolls and hull_roll.
         self.rolls = []
         self.roll = lambda chance: False
+        self.hull_rolls = []
+        self.hull_roll = lambda chance: False
 
     # -- fixtures --------------------------------------------------------------
     def fleet(self, tag, n, loc, drive=1, posture=1, avoid=False, stance=None, pursue=False, **roles):
@@ -213,9 +216,11 @@ class _FxWorld(_Fx):
                 self.events.append((self._here(), dict((k, x) for k, _, x in v)))
             elif key == "random":
                 chance = Decimal(self.num(next(x for k, _, x in v if k == "chance"))) / _FX_SCALE
-                self.rolls.append(chance)
-                if self.roll(chance):
-                    self.run([e for e in v if e[0] != "chance"])
+                body = [e for e in v if e[0] != "chance"]
+                hull = body == [("change_local_variable", "=", [("name", "=", "sr_fl_gone"), ("add", "=", "1")])]
+                (self.hull_rolls if hull else self.rolls).append(chance)
+                if (self.hull_roll if hull else self.roll)(chance):
+                    self.run(body)
             elif key == "sr_fl_dispatch":
                 self.dispatched.append((self._here(), dict((k, x) for k, _, x in v)))
             elif key in ("save_temporary_scope_as", "save_scope_as"):

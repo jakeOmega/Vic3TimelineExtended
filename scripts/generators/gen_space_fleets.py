@@ -554,7 +554,14 @@ def render_values() -> str:
     out += ["", "# ===== The ground reserve (6d, design § 15), country scope: each role's strength",
             "# built and not yet launched (sr_reserve_<role>), all at full, and their sum. =====",
             *[line for r in ROLES for line in _opt(f"sr_reserve_{r.key}_value", f"sr_reserve_{r.key}")],
-            "sr_reserve_total = {", "\tvalue = 0", *[f"\tadd = sr_reserve_{r.key}_value" for r in ROLES], "}"]
+            "sr_reserve_total = {", "\tvalue = 0", *[f"\tadd = sr_reserve_{r.key}_value" for r in ROLES], "}",
+            "# ... and its whole hulls, the only ones that launch (the owner, 2026-12-05: \"we",
+            "# should not allow fractions of a ship\"): the fraction past them is a hull the",
+            "# yards are still building. A thousandth over the floor, so a hull built in",
+            "# shares that summed a few 1e-5 short of it still counts.",
+            *[line for r in ROLES for line in
+              (f"sr_reserve_{r.key}_hulls = {{ value = sr_reserve_{r.key}_value add = 0.001 floor = yes }}",)],
+            "sr_reserve_hulls = {", "\tvalue = 0", *[f"\tadd = sr_reserve_{r.key}_hulls" for r in ROLES], "}"]
     out += ["", "# ===== Combat (6b), per world =====",
             "#   sr_cb_closing_<key>   strength closing in on it, every power's (any scope)",
             "#   sr_cb_fd_total_<key>  the defence fire aimed at it: each power's, shared with",
@@ -1258,7 +1265,8 @@ def render_role_effects() -> list[str]:
     out = ["# ===== One slot's roles ($N$ the slot; the arithmetic is sr_fleet_effects.txt's) =====",
            "# Every variable of the slot cleared: an empty slot.",
            "sr_fl_clear_at = {"]
-    names = [*SLOT_VARS, *[r.key for r in ROLES], *[f"{r.key}_full" for r in ROLES], *LEGACY_COLONY_VARS]
+    names = [*SLOT_VARS, *[r.key for r in ROLES], *[f"{r.key}_full" for r in ROLES],
+             *[f"{r.key}_wreck" for r in ROLES], *LEGACY_COLONY_VARS]
     out += [f"\tif = {{ limit = {{ has_variable = sr_fl_$N$_{x} }} remove_variable = sr_fl_$N$_{x} }}" for x in names]
     out += [f"\tif = {{ limit = {{ has_variable_list = sr_fl_$N$_{x} }} clear_variable_list = sr_fl_$N$_{x} }}"
             for x in SLOT_LISTS]
@@ -1353,21 +1361,35 @@ def render_role_effects() -> list[str]:
             "\tsr_sc_orders_sync = yes",
             "}", "",
             "# The reserve into the slot at Earth (a launch: sr_earth_orbit_effects.txt), at",
-            "# full, as far as the personnel crew it (2026-11-24 design § 4): the share",
-            "# sr_pers_reserve_share of each role, read once before anything moves (the",
-            "# room follows the slot's strength), the rest staying on the ground; then its",
-            "# propellant and supply to capacity, and marines aboard as far as the room",
-            "# then left allows (sr_fl_marines_refill_at), as a month docked at Earth",
-            "# would give it. The caller has checked sr_pers_can_crew_launch.",
+            "# full, in whole hulls (the owner, 2026-12-05: \"we should not allow fractions of",
+            "# a ship\"), as far as the personnel crew them (2026-11-24 design § 4): the",
+            "# hulls the crews take (sr_reserve_launch_hulls), shared among the roles by",
+            "# their whole hulls and rounded down, then what that leaves of the crews' room",
+            "# to each role in turn, so the room crews as many hulls as it can. Everything",
+            "# is read before anything moves (the room follows the slot's strength); the",
+            "# rest, and a hull still being built, stay on the ground. Then its propellant",
+            "# and supply to capacity, and marines aboard as far as the room then left",
+            "# allows (sr_fl_marines_refill_at), as a month docked at Earth would give it.",
+            "# The caller has checked sr_pers_can_crew_launch.",
             "sr_fl_reserve_in_at = {",
-            "\tset_local_variable = { name = sr_rs_share value = sr_pers_reserve_share }"]
+            "\tset_local_variable = { name = sr_rs_left value = sr_reserve_launch_hulls }",
+            "\tset_local_variable = { name = sr_rs_share value = 0 }",
+            "\tif = { limit = { sr_reserve_hulls > 0 } set_local_variable = { name = sr_rs_share "
+            "value = { value = local_var:sr_rs_left divide = sr_reserve_hulls max = 1 } } }"]
+    for r in ROLES:
+        out += [f"\tset_local_variable = {{ name = sr_rs_take_{r.key} value = {{ value = sr_reserve_{r.key}_hulls "
+                "multiply = local_var:sr_rs_share floor = yes } }",
+                f"\tchange_local_variable = {{ name = sr_rs_left subtract = local_var:sr_rs_take_{r.key} }}"]
+    for r in ROLES:
+        out += [f"\tset_local_variable = {{ name = sr_rs_more value = {{ value = sr_reserve_{r.key}_hulls "
+                f"subtract = local_var:sr_rs_take_{r.key} max = local_var:sr_rs_left min = 0 }} }}",
+                f"\tchange_local_variable = {{ name = sr_rs_take_{r.key} add = local_var:sr_rs_more }}",
+                "\tchange_local_variable = { name = sr_rs_left subtract = local_var:sr_rs_more }"]
     for r in ROLES:
         out += ["\tif = {",
-                f"\t\tlimit = {{ sr_reserve_{r.key}_value > 0 }}",
-                f"\t\tset_local_variable = {{ name = sr_rs_take value = {{ value = var:sr_reserve_{r.key} "
-                "multiply = local_var:sr_rs_share } }",
-                f"\t\tsr_fl_add_role = {{ N = $N$ ROLE = {r.key} AMOUNT = local_var:sr_rs_take }}",
-                f"\t\tchange_variable = {{ name = sr_reserve_{r.key} subtract = local_var:sr_rs_take }}",
+                f"\t\tlimit = {{ local_var:sr_rs_take_{r.key} > 0 }}",
+                f"\t\tsr_fl_add_role = {{ N = $N$ ROLE = {r.key} AMOUNT = local_var:sr_rs_take_{r.key} }}",
+                f"\t\tchange_variable = {{ name = sr_reserve_{r.key} subtract = local_var:sr_rs_take_{r.key} }}",
                 "\t}",
                 f"\tif = {{ limit = {{ has_variable = sr_reserve_{r.key} var:sr_reserve_{r.key} <= 0.0001 }} "
                 f"remove_variable = sr_reserve_{r.key} }}"]
@@ -1381,27 +1403,51 @@ def render_role_effects() -> list[str]:
                 f"set_variable = {{ name = sr_reserve_{r.key} value = 0 }} }}",
                 f"\tchange_variable = {{ name = sr_reserve_{r.key} add = 100 }}"]
     out += ["}", "",
-            "# Docked: each role regains local_var:sr_fl_share of its gap to full.",
+            "# Docked: each role regains local_var:sr_fl_share of its gap to full, at least",
+            "# sr_fl_repair_least and never past full, so it arrives: a share of the gap",
+            "# alone stalls a few 1e-5 short (scripting_best_practices.md, \"A Rounded Stock",
+            "# Moved by a Fraction of Its Gap Stalls Short of Its Target\"), and the panel,",
+            "# which cuts a figure to a whole, then reads a hull less for good.",
             "sr_fl_repair_roles_at = {"]
     for r in ROLES:
+        now, full = f"sr_fl_$N$_{r.key}_value", f"sr_fl_$N$_{r.key}_full_value"
         out += ["\tif = {",
                 f"\t\tlimit = {{ has_variable = sr_fl_$N$_{r.key}_full }}",
-                f"\t\tset_variable = {{ name = sr_fl_$N$_{r.key} value = {{ value = sr_fl_$N$_{r.key}_full_value "
-                f"subtract = sr_fl_$N$_{r.key}_value multiply = local_var:sr_fl_share add = sr_fl_$N$_{r.key}_value }} }}",
+                f"\t\tset_variable = {{ name = sr_fl_$N$_{r.key} value = {{ value = {full} "
+                f"subtract = {now} multiply = local_var:sr_fl_share min = sr_fl_repair_least "
+                f"max = {{ value = {full} subtract = {now} }} add = {now} }} }}",
                 "\t}"]
     out += ["}", "",
-            "# Out of supply: each role loses sr_fl_attrition_share, now and at full.",
+            "# Out of supply: each role's strength now loses sr_fl_attrition_share. Damage,",
+            "# not destruction (the owner, 2026-12-05: \"insufficient supply should damage",
+            "# ships, not destroy them (so they can be repaired)\"): its hulls stay, a dock",
+            "# repairs them, and nobody dies of it, as a battle's damage kills nobody.",
             "sr_fl_attrition_at = {"]
     for r in ROLES:
-        for suffix in ("", "_full"):
-            out += [f"\tif = {{ limit = {{ has_variable = sr_fl_$N$_{r.key}{suffix} }} "
-                    f"change_variable = {{ name = sr_fl_$N$_{r.key}{suffix} multiply = {{ value = 1 subtract = sr_fl_attrition_share }} }} }}"]
+        out += [f"\tif = {{ limit = {{ has_variable = sr_fl_$N$_{r.key} }} "
+                f"change_variable = {{ name = sr_fl_$N$_{r.key} multiply = {{ value = 1 subtract = sr_fl_attrition_share }} }} }}"]
+    out += ["}", "",
+            "# Whole hulls (the owner, 2026-12-05: \"we should not allow fractions of a",
+            "# ship\"): each role's full strength is a count of hulls. Every change to it",
+            "# moves whole hulls (a launch, a battle's destroyed share, Transfer); the",
+            "# fleets' month (sr_fl_month_at) holds the rule here too, rounding a fraction",
+            "# up to a hull (a thousandth under it rounds down: 1e-5 left by a division)",
+            "# and keeping strength now within it, so a save from before the rule, which",
+            "# shed hulls in fractions, holds whole hulls a month on, the part a fraction",
+            "# lacked as damage for a dock to repair.",
+            "sr_fl_whole_hulls_at = {"]
+    for r in ROLES:
+        now, full = f"sr_fl_$N$_{r.key}", f"sr_fl_$N$_{r.key}_full"
+        out += [f"\tif = {{ limit = {{ has_variable = {full} }} set_variable = {{ name = {full} "
+                f"value = {{ value = var:{full} subtract = 0.001 ceiling = yes min = 0 }} }} }}",
+                f"\tif = {{ limit = {{ has_variable = {now} has_variable = {full} }} set_variable = {{ name = {now} "
+                f"value = {{ value = var:{now} max = var:{full} }} }} }}"]
     out += ["}", "",
             "# A battle's losses (local_var:sr_fl_loss, points of strength; design § 3): the",
             "# screens (" + ", ".join(r.name.lower() for r in ROLES if r.screen) + ") take them in proportion to",
             "# their strength until they are gone, then the screened roles; of each role's",
-            "# cut, sr_fl_loss_destroyed_share is destroyed (now and full), the rest damage",
-            "# (now only). Nothing goes below 0. Its supply keeps its share of the months",
+            "# cut, sr_fl_loss_destroyed_share is destroyed (now and full, in whole hulls:",
+            "# sr_fl_cut_role), the rest damage (now only). Nothing goes below 0. Its supply keeps its share of the months",
             "# it carries, as Transfer's does, but never grows (review of #2355): the",
             "# months are read from strength now, and the screens' losses raise the",
             "# tenders' share, so keeping the share outright would pay months for being",
@@ -1492,7 +1538,12 @@ def render_transfer_values(n: int) -> list[str]:
         k = r.key
         out += [f"{var(n, f'xf_{k}')} = {{", "\tvalue = 0",
                 f"\tif = {{ limit = {{ has_variable = sr_det_amt_{k} }} value = var:sr_det_amt_{k} }}",
-                f"\tmax = {var(n, f'{k}_value')}", "\tmin = 0", "}"]
+                f"\tmax = {var(n, f'{k}_value')}", "\tmin = 0",
+                "\t# Whole, unless it is all the role has (within a thousandth): an amount set",
+                "\t# when the role's strength was another (All, then a month's repair under the",
+                "\t# open popup) would move more strength than hulls (review, 2026-12-05).",
+                f"\tif = {{ limit = {{ has_variable = sr_det_amt_{k} }} if = {{ limit = {{ var:sr_det_amt_{k} < "
+                f"{{ value = {var(n, f'{k}_value')} subtract = 0.001 }} }} floor = yes }} }}", "}"]
     out += [f"{var(n, 'xf_strength')} = {{", "\tvalue = 0", *[f"\tadd = {var(n, f'xf_{r.key}')}" for r in ROLES], "}",
             f"{var(n, 'xf_left')} = {{ value = {var(n, 'strength')} subtract = {var(n, 'xf_strength')} }}"]
     for r in ROLES:
@@ -1705,11 +1756,15 @@ def _xf_shares() -> list[str]:
 
 def _xf_move() -> list[str]:
     """Each role of N into M: all of it as it stands, or the amount itself at
-    its strength now and its full by full x amount / now, multiplied first and
-    never under the amount, so a damaged role keeps its ratio on both sides.
-    (Moving by a share, var x (amount / var), left 1e-5 behind in fixed point: a
-    role no figure showed, which cost a fleet its pace and its endurance, #1286's
-    review I-1.) Then the marines by amount."""
+    its strength now and its full by full x amount / now, multiplied first, so a
+    damaged role keeps its ratio on both sides as near as whole hulls allow:
+    rounded to a hull (the owner, 2026-12-05: "we should not allow fractions of
+    a ship"), never under the amount and never leaving N fewer hulls than the
+    strength that stays (each rounded up, a thousandth under it down). An amount
+    is whole (the popup's steps) or all the role has, so the two bounds always
+    meet. (Moving by a share, var x (amount / var), left 1e-5 behind in fixed
+    point: a role no figure showed, which cost a fleet its pace and its
+    endurance, #1286's review I-1.) Then the marines by amount."""
     out = []
     for r in ROLES:
         k = r.key
@@ -1724,7 +1779,10 @@ def _xf_move() -> list[str]:
                 "\telse_if = {",
                 f"\t\tlimit = {{ local_var:sr_xf_amt_{k} > 0 }}",
                 f"\t\tset_local_variable = {{ name = sr_xf_part value = {{ value = sr_fl_$N$_{k}_full_value "
-                f"multiply = local_var:sr_xf_amt_{k} divide = local_var:sr_xf_now_{k} min = local_var:sr_xf_amt_{k} }} }}",
+                f"multiply = local_var:sr_xf_amt_{k} divide = local_var:sr_xf_now_{k} round = yes "
+                f"min = {{ value = local_var:sr_xf_amt_{k} subtract = 0.001 ceiling = yes }} "
+                f"max = {{ value = local_var:sr_xf_now_{k} subtract = local_var:sr_xf_amt_{k} subtract = 0.001 ceiling = yes "
+                f"multiply = -1 add = sr_fl_$N$_{k}_full_value }} }} }}",
                 f"\t\tsr_fl_add_role_part = {{ N = $M$ VAR = {k} AMOUNT = local_var:sr_xf_amt_{k} }}",
                 f"\t\tsr_fl_add_role_part = {{ N = $M$ VAR = {k}_full AMOUNT = local_var:sr_xf_part }}",
                 f"\t\tset_variable = {{ name = {now} value = {{ value = sr_fl_$N$_{k}_value subtract = local_var:sr_xf_amt_{k} min = 0 }} }}",
@@ -3235,8 +3293,9 @@ def render_display() -> str:
                 *[f"\tadd = {var(n, r.key + '_value')}" for n in range(1, SLOTS + 1)], "}",
                 f"sr_disp_fl_role_{r.key}_full = {{", "\tvalue = 0",
                 *[f"\tadd = {var(n, r.key + '_full_value')}" for n in range(1, SLOTS + 1)], "}")],
-            "", "# The ground reserve by role (6d; Space Command's Reserve hover).",
-            *[f"sr_disp_reserve_{r.key} = {{ value = sr_reserve_{r.key}_value }}" for r in ROLES]]
+            "", "# The ground reserve by role (6d; Space Command's Reserve hover): its whole hulls,",
+            "# the ones a launch takes (a hull still being built is not one yet).",
+            *[f"sr_disp_reserve_{r.key} = {{ value = sr_reserve_{r.key}_hulls }}" for r in ROLES]]
     # The Hostile Fleet cell's hover (UI pass design § 9): one line a power at
     # war with the viewer (sr_ov_list_earth), read in the power's own scope.
     bound = [_bound(n, EARTH) for n in range(1, SLOTS + 1)]
@@ -3530,7 +3589,9 @@ def _fleet_blocks(n: int) -> list[str]:
     the ones its type has (_FLEET_ROW_ONLY out), with its own (_fleet_page)."""
     closed = f"GetVariableSystem.Exists('{fleet_flag(n)}')"
     toggle = f"onclick = \"[GetVariableSystem.Toggle('{fleet_flag(n)}')]\""
-    strength = f'raw_text = "#v [{_sv(var(n, "strength"))}|0]/[{_sv(var(n, "strength_full"))}|0]#!"'
+    # Strength now to a tenth, beside full's whole hulls: |0 truncates, so a lone
+    # damaged hull at 0.675 read "0/1" (the owner, 2026-12-05).
+    strength = f'raw_text = "#v [{_sv(var(n, "strength"))}|1]/[{_sv(var(n, "strength_full"))}|0]#!"'
     roles_tt = f'tooltip = "je_space_race_widget_fl_{n}_roles_tt"'
     out = _override("fl_visible", f'visible = "[{_ge(f"sr_disp_fl_{n}", 1)}]"')
     # The head: the slot's number, where it is, its strength while the card is
@@ -3549,13 +3610,14 @@ def _fleet_blocks(n: int) -> list[str]:
     out += _override("fl_transit", f'text = "je_space_race_widget_fl_{n}_transit"')
     out += _override("fl_transit_frac", _frac(f"sr_disp_fl_{n}_transit_frac"))
     out += _override("fl_body_visible", f'visible = "[Not( {closed} )]"')
-    # Its ships by role: the icon lit with any, dimmed with none.
+    # Its ships by role: the icon lit with any hull, damaged or not, dimmed with
+    # none; the figure its strength now, to a tenth.
     out += _override("fl_roles_tooltip", roles_tt)
     for role in ROLES:
-        count = var(n, f"{role.key}_value")
-        out += _override(f"fl_role_{role.key}_lit", f'visible = "[{_ge(count, 1)}]"')
-        out += _override(f"fl_role_{role.key}_dim", f'visible = "[Not( {_ge(count, 1)} )]"')
-        out += _override(f"fl_role_{role.key}", f'raw_text = "[{_sv(count)}|0]"')
+        count, hulls = var(n, f"{role.key}_value"), var(n, f"{role.key}_full_value")
+        out += _override(f"fl_role_{role.key}_lit", f'visible = "[{_ge(hulls, 1)}]"')
+        out += _override(f"fl_role_{role.key}_dim", f'visible = "[Not( {_ge(hulls, 1)} )]"')
+        out += _override(f"fl_role_{role.key}", f'raw_text = "[{_sv(count)}|1]"')
     # The bars: now of full, the figure under each.
     out += _override("fl_strength", strength)
     out += _override("fl_strength_frac", _frac(f"sr_disp_fl_{n}_strength_frac"))
@@ -3731,7 +3793,7 @@ def _fleet_page(n: int) -> list[str]:
     out += _override("fp_pursue_off_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_pursue", 0)}]"')
     for role in ROLES:
         now, full = var(n, f"{role.key}_value"), var(n, f"{role.key}_full_value")
-        out += _override(f"fp_role_{role.key}", f'raw_text = "#v [{_sv(now)}|0]#! / [{_sv(full)}|0]"')
+        out += _override(f"fp_role_{role.key}", f'raw_text = "#v [{_sv(now)}|1]#! / [{_sv(full)}|0]"')
     for kind in ("fleets", "defences"):
         out += _override(f"fp_fire_{kind}", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_fire_{kind}")}|1]"')
     # The leg to the destination picked: its propellant in red while the fleet
@@ -3772,7 +3834,7 @@ def _fleet_switch_row(n: int) -> list[str]:
     out += _override("switch_number", f'raw_text = "{NUMERALS[n - 1]}"')
     out += _place_icons(n)
     out += _override("fl_where", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_where_name')]\"")
-    out += _override("switch_strength", f'raw_text = "[{_sv(var(n, "strength"))}|0]"')
+    out += _override("switch_strength", f'raw_text = "[{_sv(var(n, "strength"))}|1]"')
     return out + ["\t\t}"]
 
 
@@ -3867,10 +3929,10 @@ def _xf_role_row(n: int, k: str | None) -> list[str]:
     now = var(n, "strength") if k is None else var(n, f"{k}_value")
     out = ["\t\t\t\tte_sr_xf_role_row = {",
            *_xf_override("xf_name", f'text = "{name}"'),
-           *_xf_override("xf_now", f'raw_text = "[{_sv(now)}|0]"'),
-           *_xf_override("xf_amount", f'raw_text = "#v [{_sv(f"sr_disp_fl_{n}_xf_{key}")}|0]#!"'),
-           *_xf_override("xf_stay", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_xf_stay_{key}")}|0]"'),
-           *_xf_override("xf_there", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_xf_there_{key}")}|0]"')]
+           *_xf_override("xf_now", f'raw_text = "[{_sv(now)}|1]"'),
+           *_xf_override("xf_amount", f'raw_text = "#v [{_sv(f"sr_disp_fl_{n}_xf_{key}")}|1]#!"'),
+           *_xf_override("xf_stay", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_xf_stay_{key}")}|1]"'),
+           *_xf_override("xf_there", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_xf_there_{key}")}|1]"')]
     if k is None:
         out += _xf_override("xf_less", "visible = no") + _xf_override("xf_more", "visible = no")
     else:
@@ -4000,7 +4062,7 @@ def _dest_slot(n: int) -> list[str]:
     out += _override("dp_visible", f"visible = \"[GetVariableSystem.HasValue('te_popup', '{_popup_key('dest', n)}')]\"")
     out += _override("dp_here_visible", f'visible = "[{here}]"')
     out += _override("dp_where", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_where_name')]\"")
-    out += _override("dp_strength", f'raw_text = "#v [{_sv(var(n, "strength"))}|0]/[{_sv(var(n, "strength_full"))}|0]#!"',
+    out += _override("dp_strength", f'raw_text = "#v [{_sv(var(n, "strength"))}|1]/[{_sv(var(n, "strength_full"))}|0]#!"',
                      f'tooltip = "je_space_race_widget_fl_{n}_roles_tt"')
     out += _override("dp_dv", f'raw_text = "[{_sv(var(n, "dv_value"))}|1]"')
     out += _override("dp_supply", f'raw_text = "[{_sv(var(n, "supply_value"))}|0]"')

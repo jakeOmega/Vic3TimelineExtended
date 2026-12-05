@@ -502,12 +502,12 @@ sr_launches_barred = {
 	}
 }
 
-# Country scope. Launch (the panel's, the AI's): hulls on the ground, the
-# launch site held (a blockade in orbit doesn't stop it: that is what the
-# reserve is for), and a slot to take them: an empty one, or a fleet of ours
-# at Earth.
+# Country scope. Launch (the panel's, the AI's): a whole hull on the ground
+# (sr_reserve_hulls; a hull still being built doesn't launch), the launch site
+# held (a blockade in orbit doesn't stop it: that is what the reserve is for),
+# and a slot to take them: an empty one, or a fleet of ours at Earth.
 sr_reserve_may_launch = {
-	sr_reserve_total > 0
+	sr_reserve_hulls >= 1
 	NOT = { sr_launch_site_lost = yes }
 	OR = {
 		sr_fl_has_free_slot = yes
@@ -672,13 +672,13 @@ sr_pers_has_base_level = {
 	}
 }
 
-# Country scope. The personnel in hand crew some of the ground reserve: a launch
-# (Auto, Launch, the AI's) puts that share of it up (sr_pers_reserve_share). At
-# least a fleet's minimum strength of it, or the slot it makes would be cleared
-# the same month and its few crews counted dead (review of #2020).
+# Country scope. The personnel in hand crew a whole hull of the ground reserve:
+# a launch (Auto, Launch, the AI's) puts up the whole hulls they crew
+# (sr_reserve_launch_hulls, since 2026-12-05), at least one, so the slot it
+# makes is never empty (review of #2020: one under the minimum strength was
+# cleared the same month and its few crews counted dead).
 sr_pers_can_crew_launch = {
-	sr_pers_reserve_share > 0
-	sr_pers_room_points >= sr_fl_minimum_strength
+	sr_reserve_launch_hulls >= 1
 }
 
 # Country scope, the colony module + button's personnel line (the owner,

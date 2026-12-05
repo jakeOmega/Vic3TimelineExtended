@@ -160,3 +160,28 @@ Full Colonies, a player with colonies on the Moon or Mars (two or more on one wo
 4. **The concept.** Hover Marines anywhere it is linked: after the Training Grounds sentence, the garrison (2
    battalions, 12 months, −25 autonomy written as 25, ten years) and the hold (100 autonomy, a battalion for every
    100,000) read as figures, no raw brackets.
+
+## Whole hulls, and supply shortfall as damage (2026-12-05)
+
+Full Colonies. The owner's save of 2031-11-13 (fleet I: 86.755 rapid response; fleet II: 0.675 assault carriers, read
+as "0 / 0") is the case to load first.
+
+### Checklist
+
+1. **The save's fractions.** A month after loading, fleet I reads 86.7 (or 86.8) of 87 rapid response and fleet II 0.6
+   (or 0.7) of 1 assault carriers: the hulls are whole, the rest damage. Docked at Earth with Space Command running,
+   both repair to 87.0 / 87 and 1.0 / 1 within a few months and stay there (no "86.9 / 87" left for good).
+2. **Out of supply.** Send a fleet on a trip longer than its supply. Once the supply reads 0, each role's figure now
+   falls by 5% a month while its figure at full holds, and no Spacers are booked dead for it (the Personnel hover's
+   year's dead don't rise). Back at a dock, it repairs to full.
+3. **Launches.** With the yards building a fraction of a hull a month, the Reserve figure rises one hull at a time,
+   Launch greys ("The reserve holds hulls") until a whole hull is built, and the fleet it joins gains whole hulls only.
+   With personnel for one hull and two roles waiting, one hull goes up, not none.
+4. **Battles and Transfer.** After a battle, every role's figure at full is whole; a Transfer of a damaged role leaves
+   both fleets with whole figures at full, and the same total. Two battles of the same fleets lose different numbers of
+   hulls (each cut rolls for its share), about half the strength lost on average. Look in `debug.log` for script
+   errors at `sr_fl_cut_role`'s `random`, whose chance reads a named value (`sr_fl_wreck_chance`).
+5. **Strength to a tenth.** A damaged fleet's figures read now to a tenth beside whole figures at full ("86.7/87",
+   "0.6 / 1"): the card's gauge, brief and role cells, the Fleets window's tiles, gauge and list, Fleet Destination,
+   Transfer's rows and the Ships hover. A role of one damaged hull keeps its icon lit. Nothing is cut off at the
+   panel's widths, the Fleets window's list (44 pixels) above all.

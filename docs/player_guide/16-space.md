@@ -1546,7 +1546,8 @@ in the reserve, its weight in the build mix and its order.
 Use an order when you need a set number of something, such as carriers for a
 landing, and leave the mix to keep the fleet's shape the rest of the time. New
 hulls wait on the ground in the reserve until they are launched (see
-[Holding Earth orbit](#holding-earth-orbit)). The five roles:
+[Holding Earth orbit](#holding-earth-orbit)). Only finished hulls launch, so a
+fleet's ships are always whole. The five roles:
 
 | Role | Fire on fleets | Fire on colony defenses | Months of supply | Also |
 |---|---|---|---|---|
@@ -1633,10 +1634,10 @@ need none.
 Space Command's Personnel cell gives those in service out of what your bases
 give. Personnel to spare are what launches the reserve and fills marines:
 
-- **Launches.** Launch and Auto-launch send up as much of the reserve as the spare
-  personnel crew, the same share of each role, and the rest waits on the
-  ground; with none to spare, nothing launches. The Reserve cell's hover gives
-  the points awaiting crews.
+- **Launches.** Launch and Auto-launch send up as many of the reserve's hulls as
+  the spare personnel crew, shared among the roles, and the rest waits on the
+  ground; with too few to crew one hull, nothing launches. The Reserve cell's
+  hover gives the hulls awaiting crews.
 - **Marines.** Marines come aboard at Earth only as far as personnel are spare.
 - **Hulls or Marines.** The Crews first button, beside Auto-launch, decides
   which takes the month's spare personnel first: the reserve's launch (Hulls,
@@ -1656,8 +1657,8 @@ five personnel modules give that share of their bonus (Defenses fire at it, and
 a Spaceport repairs at it, though it still docks), until the bases hire again
 or the forces shrink.
 
-People die with what is lost. Ships destroyed in battle, the strength lost
-away from supply, a fleet all but destroyed, marines aboard assault carriers
+People die with what is lost. Ships destroyed in battle, a fleet all but
+destroyed, marines aboard assault carriers
 destroyed in battle, marines lost when their colony is seized, freed or
 destroyed, and those killed taking a colony (see
 [Blockade, seizure and destruction](#blockade-seizure-and-destruction)) kill as
@@ -1674,7 +1675,9 @@ crewed while the new levels hire.
 
 The Space Fleets section shows your fleets, up to nine, each as a card: where it
 is, its drive, its ships by role, and bars for its strength, its propellant in
-km/s, its months of supply and its marines, each now and at full. The arrow at
+km/s, its months of supply and its marines, each now and at full. A role's
+figure at full is its number of ships, always whole; its strength now, shown to
+a tenth, falls below that with damage. The arrow at
 a card's right rolls it up to one line. A fleet on its way shows how much of
 the trip is behind it and the weeks until it lands, and a notice tells you where
 it has landed. A fleet can be at one of eighteen
@@ -1730,8 +1733,9 @@ Ceres, Europa or Titan, and by a quarter a month anywhere else), damage is
 repaired, and a fleet on an older drive refits to your best
 in three months. At a location with no dock a fleet uses a month of supply each
 month. A fleet in flight uses a month of supply each month too, so a long trip
-needs tenders. A fleet with no supply left loses 5% of its strength a month
-until it docks. It can still leave on a trip longer than its supply, and Fleet
+needs tenders. A fleet with no supply left takes 5% of its strength in damage
+each month until it docks. Its ships are damaged, not destroyed, and a dock
+repairs them. It can still leave on a trip longer than its supply, and Fleet
 Destination shows that trip's weeks in red. Marines fill up at Earth only, as far as your
 Space Forces Personnel allow. A fleet that arrives
 where you hold a colony counts as contact for the colony's autonomy. When an
@@ -1777,7 +1781,7 @@ rapid response alone has no tenders (with any, it flies as other fleets do), so
 its 12 months are all it has. By chemical rocket it reaches Mars in about 6
 months, Ceres in 7, Jupiter in 11 and Saturn in 22. By fusion it reaches Mars
 in about 2, Ceres in 4, Jupiter in 5 and Saturn in 10. Past its 12 months it
-loses 5% of its strength a month. When it carries too little propellant for its
+takes 5% of its strength in damage a month. When it carries too little propellant for its
 faster trip, it takes the slower trip of other fleets on its drive. By chemical
 rocket, a fast trip to Jupiter or Saturn leaves enough only for the slower trip
 home (about 33 months from Jupiter). A fast trip to Ceres leaves too little for
@@ -1819,7 +1823,10 @@ Each fleet shares its fire among the enemy fleets it fights by their strength,
 and the fight goes on until no pair is left. Losses follow the square law: each
 side loses in proportion to the other's fire, so concentration pays. Warships
 and rapid response take the losses before the other roles, and half of every
-loss is damage a dock repairs. A fleet breaks once it has lost its stance's
+loss is damage a dock repairs; the other half destroys ships. Ships are
+destroyed whole: where a step's share comes to part of a ship, a roll decides
+whether one is lost, so on average half of every loss is destroyed. A fleet
+breaks once it has lost its stance's
 share of the strength it brought to the battle: it drops out and heads for the
 nearest dock it can reach other than the one it is at, Earth or a location where
 you hold a Spaceport. One with no such dock in reach stays where it is and can be

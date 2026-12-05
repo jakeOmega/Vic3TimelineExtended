@@ -30,7 +30,7 @@
 sr_reserve_auto_step = {
 	if = {
 		limit = {
-			sr_reserve_total > 0
+			sr_reserve_hulls >= 1
 			sr_reserve_auto_on = yes
 			NOT = { sr_earth_hostile_present = yes }
 			NOT = { sr_launch_site_lost = yes }
