@@ -147,6 +147,35 @@ def runner(w):
     return run
 
 
+def second_movement(w, **vars_):
+    """Another organization of the country's, not of a type that holds locals, so the button's wrappers' limits are
+    pinned (the interface review's E, M13)."""
+    m = Obj("movement", "RAD", owner=w.home)
+    m.mvtype = "movement_radical"
+    m.vars.update({"te_pa_init": 1.0, "te_pa_stage": 1.0, "te_pa_funds": 10000.0, "te_pa_org": 40.0,
+                   "te_pa_org_name": 4.0, **vars_})
+    w.movements.append(m)
+    return m
+
+
+def sgui_effect():
+    items = hr.parse_block(hr.tokenize(block(SGUIS, "te_pa_lc_rq_sgui")))[0][0][2]
+    return next(v for k, _o, v in items if k == "effect")
+
+
+def gui_eval(expr, values):
+    """A GUI visibility expression of the card's figure cells, read with values {te_pa_k_kind, te_pa_k_shows_v2}."""
+    e = expr.strip().strip('"').strip("[]")
+    e = re.sub(r"GreaterThan_CFixedPoint\( ScriptContainer\.MakeScope\.ScriptValue\('(\w+)'\), '\(CFixedPoint\)0' \)",
+               lambda m: str(values[m.group(1)] > 0), e)
+    e = re.sub(r"EqualTo_CFixedPoint\( ScriptContainer\.GetVariableValue\('(\w+)'\), '\(CFixedPoint\)(\d+)' \)",
+               lambda m: str(values[m.group(1)] == int(m.group(2))), e)
+    e = e.replace("And(", "all_(").replace("Or(", "any_(").replace("Not(", "not_(")
+    assert re.fullmatch(r"[\w(), ]*", e), e
+    return eval(e, {"all_": lambda *a: all(a), "any_": lambda *a: any(a), "not_": lambda a: not a,
+                    "True": True, "False": False})
+
+
 class RowCopyTest(unittest.TestCase):
     """The Locals card's head on the organization's row: te_pa_lc_row_copy writes its type's switches, country and
     cap at the row's sync; the count and the strongest are taken where the card refresh lists the rows, from the rows
@@ -306,6 +335,29 @@ class CardLineTest(unittest.TestCase):
         r, = self.lines(w)
         self.assertEqual((r.vars["te_pa_k_v1"], r.vars["te_pa_k_v2"]), (0.0, 0.0))
 
+    def test_one_second_figure_for_a_local(self):
+        # the interface review's E (M11): a local's support is drawn once, in the row's #v cell, not also in the green
+        # cell of the other kinds; a kind with a second figure keeps its green cell
+        gui = read(STATE_GUI)
+        figures = gui[gui.index("### FIGURES"):gui.index("### A concession's Trouble")]
+        cells = []
+        for m in re.finditer(r"te_pa_page_kv = \{", figures):
+            depth = 0
+            for j in range(m.end() - 1, len(figures)):
+                depth += {"{": 1, "}": -1}.get(figures[j], 0)
+                if depth == 0:
+                    break
+            cell = figures[m.start():j + 1]
+            shown = re.search(r'visible = "(\[.*?\])"', cell)
+            value = re.search(r"kv_value\" \{\s*raw_text = \"(#\w)[^\"]*GetVariableValue\('(te_pa_k_v\d)'\)", cell)
+            cells.append((shown.group(1) if shown else None, value.group(1), value.group(2)))
+        for kind, want in ((9, ["#v"]), (2, ["#G"]), (3, ["#G"]), (5, ["#G"]), (1, [])):
+            with self.subTest(kind=kind):
+                values = {"te_pa_k_kind": kind, "te_pa_k_shows_v2": 1 if kind in (2, 3, 5, 9) else 0}
+                drawn = [colour for vis, colour, var in cells
+                         if var == "te_pa_k_v2" and (vis is None or gui_eval(vis, values))]
+                self.assertEqual(drawn, want)
+
     def test_made_by_the_refresh_and_cleared_with_it(self):
         refresh = block(CARD_FX, "te_pa_cards_refresh")
         self.assertIn("te_pa_k_lc_lines = yes", refresh)
@@ -451,6 +503,110 @@ class ButtonTest(unittest.TestCase):
         self.assertEqual((w.mv.vars["te_pa_fv"], lines.count("472"), w.states["B"].vars[st("str")]), (32.0, 1, 25.0))
         self.assertNotIn("te_pa_lc_rq_click", w.home.vars)
 
+    def test_each_reason_reads_its_own_test(self):
+        # the interface review's E (M7): each reason line is evaluated alone, and in each case only the reason the case
+        # breaks is unmet
+        items = hr.parse_block(hr.tokenize(block(LC_TR, "te_pa_lc_rq_find_can")))[0][0][2]
+        reasons = [(next(v for k, _o, v in body if k == "text"), [x for x in body if x[0] != "text"])
+                   for k, _o, body in items if k == "custom_tooltip"]
+        self.assertEqual(len(reasons), 4)
+        cases = (("all met", {}, "B", None, set()),
+                 ("closed", {"te_pa_stage": 3.0}, "B", None, {"te_pa_lc_rq_open_tt"}),
+                 ("abroad", {}, "D", None, {"te_pa_lc_rq_ours_tt"}),
+                 ("a local here", {}, "B", "B", {"te_pa_lc_rq_none_tt"}),
+                 ("short of Favor", {"te_pa_fv": 5.0}, "B", None, {"te_pa_lc_rq_afford_tt"}))
+        for name, mv, state, local, unmet in cases:
+            with self.subTest(case=name):
+                w = world()
+                for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
+                    w.states[s].vars["_pop"] = pop
+                w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 100.0, **mv})
+                # another organization, open and rich in Favor, never stands in for the Union
+                second_movement(w, te_pa_fv=100.0)
+                if local:
+                    w.local(local, 20)
+                run = runner(w)
+                run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states[state]})
+                got = {text for text, conds in reasons if not run.cond(conds, w.home)}
+                self.assertEqual(got, unmet)
+
+    def test_the_price_paid_is_the_price_hovered(self):
+        # the interface review's E (M1): at the most populous state, a small one and a harsh town's, the hover's price
+        # (te_pa_lc_rq_price_c, the country's wrapper) is what the click takes, for the same scopes
+        prices = {}
+        for state in ("A", "B", "C"):
+            with self.subTest(state=state):
+                w = world()
+                for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 500.0)):
+                    w.states[s].vars["_pop"] = pop
+                w.states["C"].vars["te_pa_st_town_harsh"] = 1.0
+                w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 100.0})
+                second_movement(w, te_pa_fv=100.0, te_pa_mil=50.0)
+                run = runner(w)
+                run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states[state]})
+                hovered = run.value("te_pa_lc_rq_price_c", w.home)
+                self.assertEqual(hovered, run.value("te_pa_lc_rq_price", w.mv))
+                self.assertEqual(run.value("te_pa_lc_rq_fv_c", w.home), 100.0)
+                run.run(sgui_effect(), w.home)
+                self.assertEqual(100.0 - w.mv.vars["te_pa_fv"], hovered)
+                self.assertEqual(run.saved["te_pa_lc_rq_paid"], hovered)
+                self.assertEqual(w.states[state].vars[st("str")], 10.0)
+                prices[state] = hovered
+        # the three differ where the site differs: the harsh town's site is 0, as the most populous state's
+        self.assertEqual(prices["A"], prices["C"])
+        self.assertGreater(prices["B"], prices["A"])
+
+    def test_one_set_of_scopes_for_each_line(self):
+        # the interface review's E (M2): the line's shown, enabled, click and the hover's reasons and effects name the
+        # same state and archetype
+        text = block(STATE_GUI, "type te_state_pa_lc") + "".join(
+            loc()[f"te_state_pa_lc_btn_{cfg.ORG_ARCHETYPE_N[a]}_tt"] for a in cfg.LC_REQUEST_ARCHETYPES)
+        calls = re.findall(r"GetScriptedGui\('te_pa_lc_rq_sgui'\)\.(\w+)\( (GuiScope.*?\.End) \)", text)
+        for a in cfg.LC_REQUEST_ARCHETYPES:
+            n = cfg.ORG_ARCHETYPE_N[a]
+            with self.subTest(archetype=n):
+                mine = [(m, args) for m, args in calls if f"MakeScopeValue( '(CFixedPoint){n}' )" in args]
+                self.assertEqual({m for m, _ in mine}, {"IsShown", "IsValid", "Execute", "IsValidTooltip",
+                                                        "ExecuteTooltip"})
+                self.assertEqual({args for _, args in mine}, {
+                    "GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope )"
+                    f".AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint){n}' ) ).End"})
+
+    def test_the_lines_container_hides_with_no_line(self):
+        # the second review's I: on our state with no organization to ask (no Union), the container draws nothing,
+        # not an empty gap at the card's foot
+        lc_gui = block(STATE_GUI, "type te_state_pa_lc")
+        vis = re.search(r'visible = "(\[.*?\])"', lc_gui).group(1)
+        want = [cfg.ORG_ARCHETYPE_N[a] for a in cfg.LC_REQUEST_ARCHETYPES]
+
+        def shown(lines, observer=False, ours=True):
+            e = vis.strip("[]").replace("GetMetaPlayer.IsObserver", str(observer))
+            e = e.replace("ObjectsEqual( State.GetOwner, GetPlayer.Self )", str(ours))
+            e = re.sub(r"GetScriptedGui\('te_pa_lc_rq_sgui'\)\.IsShown\( GuiScope.*?MakeScopeValue\( "
+                       r"'\(CFixedPoint\)(\d+)' \) \)\.End \)", lambda m: str(int(m.group(1)) in lines), e)
+            e = e.replace("And(", "all_(").replace("Or(", "any_(").replace("Not(", "not_(")
+            self.assertRegex(e, r"^[\w(), ]*$")
+            return eval(e, {"all_": lambda *a: all(a), "any_": lambda *a: any(a), "not_": lambda a: not a,
+                            "True": True, "False": False})
+
+        self.assertFalse(shown(set()))
+        for n in want:
+            with self.subTest(archetype=n):
+                self.assertTrue(shown({n}))
+                self.assertFalse(shown({n}, observer=True))
+                self.assertFalse(shown({n}, ours=False))
+
+    def test_the_card_is_shown_for_the_line_alone(self):
+        # the interface review's E (M9): the state card shows on our state for the request's line even with no holding
+        card = block(STATE_GUI, "type te_state_pa_card")
+        vis = re.search(r'visible = "(\[.*?\])"', card).group(1)
+        for a in cfg.LC_REQUEST_ARCHETYPES:
+            n = cfg.ORG_ARCHETYPE_N[a]
+            with self.subTest(archetype=n):
+                self.assertIn("GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope )"
+                              ".AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', "
+                              f"MakeScopeValue( '(CFixedPoint){n}' ) ).End )", vis)
+
     def test_the_hover_prices_the_organization_found(self):
         w = world()
         for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
@@ -501,6 +657,29 @@ class MapTest(unittest.TestCase):
         self.assertFalse(self.home(w, "B", w.home))
         self.assertFalse(self.home(w, "C", w.home))     # another country's organization's
         self.assertFalse(self.home(w, "A", w.abroad))
+
+    def test_the_hover_tells_a_local_from_a_firm(self):
+        # the interface review's E (M8): the Concessions map's hover, run in the model on a state of the viewer's with
+        # a local only, a firm's seat only, and both
+        maps = flat(code(read(JMAP)))
+        branches = re.findall(r"limit = \{ te_jmap_selector = 92 (te_jmap_pa_home = yes[^{}]*)\} "
+                              r"custom_tooltip_no_bullet = (\w+) ", maps)
+        self.assertEqual([k for _c, k in branches], ["te_jmap_tt_pa_local", "te_jmap_tt_pa_home_local",
+                                                     "te_jmap_tt_pa_home"])
+        for name, local, seat, want in (("a local only", True, False, "te_jmap_tt_pa_local"),
+                                        ("a firm's seat only", False, True, "te_jmap_tt_pa_home"),
+                                        ("both", True, True, "te_jmap_tt_pa_home_local")):
+            with self.subTest(case=name):
+                w = world()
+                if local:
+                    w.local("A", 30)
+                if seat:
+                    w.states["A"].vars["te_pa_st_seat"] = 1.0
+                run = runner(w)
+                w.glob.vars["te_jmap_viewer"] = w.home
+                got = next(k for conds, k in branches
+                           if run.cond(hr.parse_block(hr.tokenize(conds))[0], w.states["A"]))
+                self.assertEqual(got, want)
 
     def test_the_paint_and_the_hover(self):
         home = flat(block(JMAP_TR, "te_jmap_pa_home"))

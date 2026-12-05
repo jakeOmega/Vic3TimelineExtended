@@ -811,6 +811,11 @@ class OwnVerbTest(unittest.TestCase):
         run, _lines = self.turn(w)
         self.assertEqual(self.opened(w), ["C"])
         self.assertEqual(run.empty_orders, 0)                         # no harsh town: its ordered pick is not run
+        # the most populous already holding one (full, so a second may open): the next, never the same state again
+        w = self.world()
+        w.local("B", 70, ceil=70)
+        self.turn(w, {"te_pa_ma_support_value": 0.5})
+        self.assertEqual((w.states["B"].vars[st("str")], w.states["C"].vars.get(st("str"))), (70.0, 10.0))
         # with every incorporated state holding one, none
         w = self.world()
         for n in ("A", "B", "C"):
