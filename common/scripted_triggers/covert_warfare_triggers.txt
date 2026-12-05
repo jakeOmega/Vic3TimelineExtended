@@ -468,8 +468,6 @@ covert_code_tier_moderate = {
 		var:$VAR$ = 0
 		var:$VAR$ = 1
 		var:$VAR$ = 6
-		# Inciting colonial autonomy: a colony's own politics.
-		var:$VAR$ = 15
 		# Surveying colony defences: reading a rival's guns, not firing on them.
 		var:$VAR$ = 17
 	}
@@ -483,6 +481,9 @@ covert_code_tier_severe = {
 		var:$VAR$ = 8
 		var:$VAR$ = 9
 		var:$VAR$ = 10
+		# Inciting colonial autonomy: a campaign to tear the target's colonies
+		# loose from it, which is an attack on the state's own territory.
+		var:$VAR$ = 15
 		# Colony sabotage: people killed in the target's colony.
 		var:$VAR$ = 16
 	}

@@ -400,7 +400,7 @@ have agencies of their own.
 | Space Program Espionage | You: space race milestones 10% faster and 10% less risky. Target: −3 authority | Target has completed a milestone you have not | 25 |
 | Cultivate Assets | Nothing to either country; your network there grows 50% faster | Target not your subject | 25 |
 | Secure Loose Material | Once established, a 3% monthly chance (6% fully operational) of finding and destroying one of the target's missing warheads | Target has warheads unaccounted for; Nuclear Weapons rule on | 25 |
-| Incite Colonial Autonomy | Every colony of 1,000 people or more the target holds gains 0.5 autonomy a month; a colony that reaches 100 breaks away | Target holds a colony of 1,000 people or more; Simple or Full Colonies setting of the Space Race rule | 50 |
+| Incite Colonial Autonomy | Every colony of 1,000 people or more the target holds gains 0.5 autonomy a month; a colony that reaches 100 breaks away | Target holds a colony of 1,000 people or more; Simple or Full Colonies setting of the Space Race rule | 100 |
 | Sabotage Colony | The target's most populous colony loses 1% of its people a month and gains 0.25 autonomy | Target holds a colony; Simple or Full Colonies; Seasoned Tradecraft | 100 |
 | Survey Colony Defenses | Your fleets fire 20% harder on the defenses of the target's colonies, and your Fleets panel shows their Defenses, integrity and marines | Target holds a colony; Full Colonies setting | 50 |
 | Counterintelligence Support | Target: +8 economic, military and ideological covert defense. You: nothing | Target is a friend and has no other protector | 25 |
@@ -569,8 +569,8 @@ the establishing phase the costs are:
 | Exposure tier | Operations | Recall and apologize | Deny everything |
 |---|---|---|---|
 | Routine espionage | Industrial, Military and Space Program Espionage, Cultivate Assets, Secure Loose Material | +1 infamy, −5 relations | +0.5 infamy, −10 relations |
-| Interference in internal affairs | Election Interference, Financial Subversion, Influence Campaign, Incite Colonial Autonomy, Survey Colony Defenses | +2 infamy, −10 relations | +1 infamy, −20 relations |
-| Attempt to bring down a government | Ideological Subversion, Destabilization, Regime Change, Nuclear Program Sabotage, Sabotage Colony | +4 infamy, −20 relations | +2 infamy, −40 relations |
+| Interference in internal affairs | Election Interference, Financial Subversion, Influence Campaign, Survey Colony Defenses | +2 infamy, −10 relations | +1 infamy, −20 relations |
+| Attempt to bring down a government | Ideological Subversion, Destabilization, Regime Change, Nuclear Program Sabotage, Incite Colonial Autonomy, Sabotage Colony | +4 infamy, −20 relations | +2 infamy, −40 relations |
 | Wartime sabotage, exposed during the war | Infrastructure Sabotage, Communications Disruption | Nothing | Nothing |
 | Wartime sabotage, exposed before the war | The same | +4 infamy, −10 relations | +2 infamy, −20 relations |
 
