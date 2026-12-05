@@ -1974,10 +1974,11 @@ Put every PM a setting can switch to in the same group as the one it replaces, a
 top of `common/production_methods/08_monuments.txt`). A setting that leaves a choice between
 several PMs in a group only disables the others; `force_` is for a group that has exactly one PM
 per setting. The flags act on the PM key, so they reach every building whose groups list it, and
-a shared group (this mod's five maintenance groups sit on 75 building types, and share one `pm_no_maintenance`) needs only one pair. Mod
+a shared group (this mod's six maintenance groups sit on 78 building types, and share one `pm_no_maintenance`) needs only one pair. Mod
 example: `free_market_construction_rule` (`common/game_rules/extra_game_rules.txt`, methods in
-`common/production_methods/te_construction_market_pms.txt`) swaps six groups per setting and no
-script switches a PM. Two unverified details are worth watching in game: which PM the engine picks
+`common/production_methods/te_construction_market_pms.txt`) swaps six groups per setting. The
+flags move a building only at the engine's weekly tick, so script moves each one on the day the
+setting takes effect (next section). Two unverified details are worth watching in game: which PM the engine picks
 for a new building when the group's `is_default` PM is disabled and nothing is forced (that mod
 converts its history buildings with `activate_production_method` rather than rely on it), and
 whether a save made before a rule existed receives the default setting's flags.
@@ -2058,31 +2059,62 @@ scope:some_state = {
 At state scope this targets the buildings of that type in that state, which is per-building
 control for any building that can only exist once per state.
 
-## A Method That Hides When Unavailable Can't Require a Local Good
+## A Rule's PM Flags Move a Building Only at the Weekly Tick; `activate_production_method` Moves It at Once
 
-The Building Registry's switch-all control (`gui/building_browser_panel.gui` and
-`gui/production_methods.gui`, `BuildingBrowserBuildingTypeItem.ToggleSwitchProductionMethodMenu`)
-shows its dropdown only while `ProductionMethodGroup.AccessCountryProductionMethods( GetPlayer.Self )`
-holds more than one method. That list is built for the whole country, with no state. A method
-with `required_input_goods` on a local good (Digital Access, Electricity) seems to fail that
-check, since a local good is only on sale in a state. With `is_hidden_when_unavailable = yes` the
-method is then left out of the list until some building of the type already runs it.
+A game rule's `disable_<pm>` and `force_<pm>` flags take effect for a building only when the engine
+next checks its methods, at the weekly tick. Until then a building can run a method its setting
+disables. A 1900 market game (No Retooling) loaded with `free_market_construction_rule` switched to
+Disabled had 3,483 buildings on a market method and none on the forced No Maintenance (read live,
+2026-12-05). The owner's new direct games ran the market's maintenance methods until the first weekly
+tick, and a player reported needing several tries before a direct game started playable. A new
+game whose lobby already held the setting when the start date's history ran begins on the right
+methods: the harness's fresh direct game had 1,444 buildings on No Maintenance and none on a
+disabled method at `on_game_started_after_lobby`. So the broken starts fit a rule changed in the
+lobby after history had run under the old setting (inferred).
 
-The Deep-Sea Mine showed it (owner, 2026-11-24): every method took
-`required_input_goods = digital_access` and hid when unavailable, and the Global Commons rule
-disabled the other family, so with every mine on Deep-Sea Mining the list held that one method.
-The group showed no dropdown, though its badge (`GetNumAvailableOptionsForBuildingType`) read 2
-and each mine's own panel offered Advanced Deep-Sea Mining. Once one mine had switched there,
-the list held both and the dropdown came back. The fix dropped the requirement from all six
-methods (`test_deep_sea_rebalance.py`, `test_no_method_requires_a_good`); it guarded no switch,
-since every method in the group had it. The cause is inferred from the screenshots, not read
-from the engine.
+`activate_production_method` (state scope) moves a building off a rule-disabled method onto the
+forced one at once: 3,318 of those 3,483 buildings moved in one call, and the world's count of
+buildings with `pm_retooling` stayed at 5. It does not move a building whose first level is still
+being built: the other 165 were all at level 0, and stayed whether or not the call was guarded by
+`has_building` (which is false for such a building). Such a building buys nothing until it has a
+level.
 
-Give a hidden method no `required_input_goods`, or make sure a visible method in its group
-offers the same choice. Other methods in the mod combine the two, in groups where other methods
-keep the dropdown: the AI-managed power and industry methods, 3D-Printed Buildings and two of the
-Construction Site's direct tiers. In the switch-all menu they may be missing until a building
-runs them (unverified).
+So a rule that swaps methods by flags gets a script pass on the day its setting takes effect:
+`te_construction_rule_set_methods` (`te_construction_market_direct_effects.txt`) runs from
+`on_game_started_after_lobby`, when the rules are final, and when the rule is switched to Disabled
+in a running game. A switch back is left to the weekly tick, since a building on No Maintenance or a
+direct twin for a week costs nothing. The list of building types it walks is held to the buildings
+that carry the groups by `test_maintenance_tiers.py`.
+
+## The Switch-All Button Misses a Method That Hides When Unavailable
+
+The switch-all control over a building type's group (the Building Registry and the Buildings panel,
+`BuildingBrowserBuildingTypeItem.ToggleSwitchProductionMethodMenu`, and the construction panel's
+sector row, `RightClickMenuManager.ToggleSwitchProductionMethodMenuForType`, in
+`gui/building_browser_panel.gui` and `gui/production_methods.gui`) shows its button in vanilla only
+while `ProductionMethodGroup.AccessCountryProductionMethods( GetPlayer.Self )` holds other than one
+method. That list is built for the whole country. A method with `is_hidden_when_unavailable = yes`
+is in it only while some building of the type already runs it, so in a group whose methods all hide,
+the list holds one method whenever every building runs the same one, and the button goes, though the
+badge beside it (`GetNumAvailableOptionsForBuildingType`) counts two or more.
+
+Seen twice. The Deep-Sea Mine (owner, 2026-11-24): with every mine on Deep-Sea Mining, no button,
+though each mine's own panel offered Advanced Deep-Sea Mining; once one mine had switched there, the
+list held both and the button came back. The Construction Site in a direct-construction game (a
+player's report and the owner's screenshots, 2026-12-05): with every site on Iron-Frame Buildings, no
+button under a badge of 2; with one site on Wooden Buildings, the button. The site's two tiers
+require no good, so the Deep-Sea fix's reading, that a method requiring a local good (Digital Access)
+fails a country-wide check, was not the cause, or not all of it; that fix dropped
+`required_input_goods` from the mine's six methods (`test_deep_sea_rebalance.py`), which did no harm.
+The rule above is inferred from the two cases, not read from the engine.
+
+**The mod's fix is in the GUI.** The three switch-all buttons show when the country's list holds
+other than one method **or** the badge counts more than one (`# MOD (switch-all button)` in both
+files). The menu they open is the engine's own and does not lean on the country's list: with every
+French site on Iron-Frame, the restored button opened a menu offering Wooden beside it, and picking
+Wooden moved every site (harness session on a new direct game, 2026-12-05). So a group may hide all
+its methods; nothing else is needed. The Registry's and the Buildings panel's buttons carry the same
+change and were not opened in that session.
 
 ## Country-Scope Modifiers on Repeatable Per-State Buildings Stack Nationally
 
