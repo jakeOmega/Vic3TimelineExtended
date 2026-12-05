@@ -221,7 +221,11 @@ LC_ARCHETYPES: tuple = ("union",)
 # organization's Favor (te_pa_lc_rq). The Union and the Reform league; the Vanguard, Paramilitary and National
 # organizations open locals only by their own verb. A type gets the request only once its archetype holds locals at all
 # (LC_ARCHETYPES), so the league, once built and hosted, needs only "reform" added there (test_pa_locals.py's
-# StandInTest builds the keys with a stand-in league).
+# StandInTest builds the keys with a stand-in league). Before "reform" is added to LC_ARCHETYPES, the button must be
+# keyed by organization (the interface review's I): archetype 4 covers about 16 movement types, so a country may have
+# several Reform leagues, and the button's wrappers (te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c sum every organization of
+# the archetype; te_pa_lc_rq_find_can's any_ clauses and te_pa_lc_rq_find's random_ may each find a different one)
+# assume there is one.
 LC_REQUEST_ARCHETYPES: tuple = ("union", "reform")
 # The identity slots a country holds (§ 14; the owner, 2026-12-01: "Good, as long as it is the 4 largest, I think this
 # works"): the four largest movements of the slot types (those whose definition picks a culture or a religion for each

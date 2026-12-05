@@ -613,6 +613,25 @@ class PrivateActorsTeardownTest(unittest.TestCase):
                                                               "te_pa_c2_", "te_pa_st_post"))})
         self.assertNotIn("te_pa_cards_refresh", keys(teardown))
 
+    def test_the_teardown_takes_the_locals_modifiers_and_keeps_the_locals(self):
+        # Holding requests step 4 (the review's L10): each local's state modifier comes off the states of the country's
+        # index, the organization page's rows go with the cards, and the mark for the next monthly refresh goes; the
+        # locals themselves (each state's te_pa_st_lc_ record and the index) stay, so the rule back on gives each state
+        # its modifier at its next pulse
+        self.assertIn("te_pa_osa_teardown", keys(self.effects["te_pa_teardown"]))
+        osa = top("common/scripted_effects/te_pa_osa_effects.txt")
+        self.assertIn("te_pa_lc_teardown", keys(osa["te_pa_osa_teardown"]))
+        lc = top("common/scripted_effects/te_pa_lc_effects.txt")
+        teardown = lc["te_pa_lc_teardown"]
+        found = pairs(walk(teardown.children))
+        self.assertIn(("variable", "te_pa_lc_states"), found)
+        self.assertIn(("te_pa_gen_lc_remove_all", "yes"), found)
+        self.assertIn(("clear_variable_list", "te_pa_lc_rows"), found)
+        self.assertIn(("VAR", "te_pa_lc_cards_due"), found)
+        touched = {n.value for n in walk(teardown.children) if n.key in ("VAR", "remove_variable")}
+        self.assertFalse({v for v in touched if v.startswith("te_pa_st_lc_")})
+        self.assertNotIn(("clear_variable_list", "te_pa_lc_states"), found)
+
     def test_the_teardown_takes_pulled_abroad(self):
         # Task 10: the four country costs off the country (defiance, a broken pledge, a reversal, a play's reduced
         # infamy), the redress, the protector countdown, a candidate's request and the marks of moves abroad (the
