@@ -11,7 +11,9 @@
 #                                    fusion, whole for the torches)
 #   sr_leg_*_rapid_<drive>_<a>_<b>   a fleet of rapid response hulls alone: its own
 #                                    drive at sr_fl_rapid_dv_factor times the
-#                                    delta-V, the fastest transfer that buys
+#                                    delta-V, the fastest transfer that buys; it
+#                                    flies its drive's ordinary leg instead when
+#                                    it carries less than this one's delta-v
 # Three kinds of leg:
 #   exact  Earth to a location: the body's own windows (sr_launch_offset_<body>),
 #          from the departures its colony fleets' transit is measured on
@@ -26273,69 +26275,37 @@ sr_leg_dv_rapid_antimatter_kuiper_neptune = { value = sr_leg_dv_antimatter_kuipe
 
 # ===== The cheapest leg out of each location, at any phase =====
 sr_leg_dv_min_from_chemical_inner = { value = 1.8 }
-sr_leg_dv_min_from_rapid_chemical_inner = { value = 3.6 }
 sr_leg_dv_min_from_fusion_inner = { value = 30 }
-sr_leg_dv_min_from_rapid_fusion_inner = { value = 56.8 }
 sr_leg_dv_min_from_torch_inner = { value = 133 }
-sr_leg_dv_min_from_rapid_torch_inner = { value = 133 }
 sr_leg_dv_min_from_antimatter_inner = { value = 236 }
-sr_leg_dv_min_from_rapid_antimatter_inner = { value = 236 }
 sr_leg_dv_min_from_chemical_mars = { value = 1.9 }
-sr_leg_dv_min_from_rapid_chemical_mars = { value = 2.4 }
 sr_leg_dv_min_from_fusion_mars = { value = 30 }
-sr_leg_dv_min_from_rapid_fusion_mars = { value = 50.3 }
 sr_leg_dv_min_from_torch_mars = { value = 181 }
-sr_leg_dv_min_from_rapid_torch_mars = { value = 181 }
 sr_leg_dv_min_from_antimatter_mars = { value = 318 }
-sr_leg_dv_min_from_rapid_antimatter_mars = { value = 318 }
 sr_leg_dv_min_from_chemical_asteroids = { value = 4.9 }
-sr_leg_dv_min_from_rapid_chemical_asteroids = { value = 6 }
 sr_leg_dv_min_from_fusion_asteroids = { value = 28.1 }
-sr_leg_dv_min_from_rapid_fusion_asteroids = { value = 47.3 }
 sr_leg_dv_min_from_torch_asteroids = { value = 284 }
-sr_leg_dv_min_from_rapid_torch_asteroids = { value = 284 }
 sr_leg_dv_min_from_antimatter_asteroids = { value = 491 }
-sr_leg_dv_min_from_rapid_antimatter_asteroids = { value = 491 }
 sr_leg_dv_min_from_chemical_jupiter = { value = 2.6 }
-sr_leg_dv_min_from_rapid_chemical_jupiter = { value = 5.2 }
 sr_leg_dv_min_from_fusion_jupiter = { value = 28.1 }
-sr_leg_dv_min_from_rapid_fusion_jupiter = { value = 38.9 }
 sr_leg_dv_min_from_torch_jupiter = { value = 382 }
-sr_leg_dv_min_from_rapid_torch_jupiter = { value = 382 }
 sr_leg_dv_min_from_antimatter_jupiter = { value = 669 }
-sr_leg_dv_min_from_rapid_antimatter_jupiter = { value = 669 }
 sr_leg_dv_min_from_chemical_saturn = { value = 1.7 }
-sr_leg_dv_min_from_rapid_chemical_saturn = { value = 3.4 }
 sr_leg_dv_min_from_fusion_saturn = { value = 30 }
-sr_leg_dv_min_from_rapid_fusion_saturn = { value = 46.2 }
 sr_leg_dv_min_from_torch_saturn = { value = 400 }
-sr_leg_dv_min_from_rapid_torch_saturn = { value = 709 }
 sr_leg_dv_min_from_antimatter_saturn = { value = 1228 }
-sr_leg_dv_min_from_rapid_antimatter_saturn = { value = 1228 }
 sr_leg_dv_min_from_chemical_uranus = { value = 1.2 }
-sr_leg_dv_min_from_rapid_chemical_uranus = { value = 2.4 }
 sr_leg_dv_min_from_fusion_uranus = { value = 29.9 }
-sr_leg_dv_min_from_rapid_fusion_uranus = { value = 44.6 }
 sr_leg_dv_min_from_torch_uranus = { value = 400 }
-sr_leg_dv_min_from_rapid_torch_uranus = { value = 800 }
 sr_leg_dv_min_from_antimatter_uranus = { value = 1795 }
-sr_leg_dv_min_from_rapid_antimatter_uranus = { value = 1795 }
 sr_leg_dv_min_from_chemical_neptune = { value = 1.1 }
-sr_leg_dv_min_from_rapid_chemical_neptune = { value = 2.3 }
 sr_leg_dv_min_from_fusion_neptune = { value = 28.2 }
-sr_leg_dv_min_from_rapid_fusion_neptune = { value = 28.2 }
 sr_leg_dv_min_from_torch_neptune = { value = 400 }
-sr_leg_dv_min_from_rapid_torch_neptune = { value = 800 }
 sr_leg_dv_min_from_antimatter_neptune = { value = 2000 }
-sr_leg_dv_min_from_rapid_antimatter_neptune = { value = 2000 }
 sr_leg_dv_min_from_chemical_kuiper = { value = 1.7 }
-sr_leg_dv_min_from_rapid_chemical_kuiper = { value = 3.3 }
 sr_leg_dv_min_from_fusion_kuiper = { value = 29.6 }
-sr_leg_dv_min_from_rapid_fusion_kuiper = { value = 41.4 }
 sr_leg_dv_min_from_torch_kuiper = { value = 400 }
-sr_leg_dv_min_from_rapid_torch_kuiper = { value = 800 }
 sr_leg_dv_min_from_antimatter_kuiper = { value = 2000 }
-sr_leg_dv_min_from_rapid_antimatter_kuiper = { value = 2000 }
 
 # ===== The leg home to Earth at its best month =====
 sr_leg_dv_best_chemical_inner_earth = { value = 1.8 }

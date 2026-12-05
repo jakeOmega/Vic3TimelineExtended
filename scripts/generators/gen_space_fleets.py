@@ -120,7 +120,13 @@ DRIVES = tuple(d.key for d in glw.DRIVES)
 # one drive ahead until then). So such a fleet is faster than its drive's other
 # fleets in a battle's pursuit and slower than the next drive's, and every
 # reader of a drive level (pace >= 2, a torch or better) still reads its drive.
-# PACE_LEGS: the legs each pace flies (sr_leg_*_<reader>_<a>_<b>).
+# PACE_LEGS: the legs each pace flies (sr_leg_*_<reader>_<a>_<b>). At a rapid
+# pace a fleet flies its rapid leg when it carries that leg's delta-v, and its
+# drive's ordinary leg otherwise (the owner, 2026-12-05, on the review's
+# finding that it was worse off than an ordinary fleet with the same
+# propellant: "sure, let's add it"). The leg readers (sr_fl_<n>_leg_<kind>_<loc>)
+# make the same test in the quarters and the delta-v, so both name one transfer,
+# and the order to go reads both before it spends (sr_fl_dispatch).
 RAPID_PACE = 0.5
 PACE_LEGS = {level + extra: ("rapid_" if extra else "") + drive
              for level, drive in enumerate(DRIVES) for extra in (0, RAPID_PACE)}
@@ -383,12 +389,18 @@ def render_slot_values(n: int) -> list[str]:
     out.append("}")
     # The leg home from each location, at its pace (the AI's return checks):
     # delta-v, and quarters (the AI's supply check, sr_fl_<n>_ai_supplied_<loc>).
+    # The last line that holds wins. A rapid pace's leg home is its rapid leg
+    # when the propellant left after the leg there covers it, else its drive's
+    # line above stands: the transfer it would fly home then.
     for b in LOCATIONS[1:]:
         for kind in ("dv", "quarters"):
             paces = list(PACE_LEGS.items())
             out += [f"{var(n, f'return_{kind}_{b.key}')} = {{", f"\tvalue = sr_leg_{kind}_{paces[0][1]}_{b.key}_earth"]
             for pace, reader in paces[1:]:
-                out.append(f"\tif = {{ limit = {{ {var(n, 'pace')} >= {pace} }} value = sr_leg_{kind}_{reader}_{b.key}_earth }}")
+                afford = (f" {var(n, 'dv_value')} >= {{ value = {var(n, f'leg_dv_{b.key}')} "
+                          f"add = sr_leg_dv_{reader}_{b.key}_earth }}" if pace % 1 else "")
+                out.append(f"\tif = {{ limit = {{ {var(n, 'pace')} >= {pace}{afford} }} "
+                           f"value = sr_leg_{kind}_{reader}_{b.key}_earth }}")
             out.append("}")
     # The legs from where it is to every location, at its pace: quarters (ticks
     # of the fleets' clock) and delta-v.
@@ -401,10 +413,15 @@ def render_slot_values(n: int) -> list[str]:
                 if a.key == b.key:
                     continue
                 for pace, reader in PACE_LEGS.items():
-                    word = "if" if first else "else_if"
-                    first = False
-                    out.append(f"\t\t{word} = {{ limit = {{ var:{var(n, 'loc')} = {a.code} {var(n, 'pace')} = {pace} }} "
-                               f"value = sr_leg_{kind}_{reader}_{a.key}_{b.key} }}")
+                    # At a rapid pace, the rapid leg while the fleet carries its
+                    # delta-v, else its drive's (reader without "rapid_").
+                    choices = ([(f" {var(n, 'dv_value')} >= sr_leg_dv_{reader}_{a.key}_{b.key}", reader),
+                                ("", reader.removeprefix("rapid_"))] if pace % 1 else [("", reader)])
+                    for afford, flies in choices:
+                        word = "if" if first else "else_if"
+                        first = False
+                        out.append(f"\t\t{word} = {{ limit = {{ var:{var(n, 'loc')} = {a.code} {var(n, 'pace')} = {pace}{afford} }} "
+                                   f"value = sr_leg_{kind}_{flies}_{a.key}_{b.key} }}")
             out += ["\t}", "}"]
     return out
 
@@ -692,7 +709,8 @@ def render_slot_triggers(n: int) -> list[str]:
     out += ["\t}", "}",
             "# It can never leave (review of #2355): away from a dock, out of supply, and",
             "# with less propellant than the cheapest leg out of where it is at any phase,",
-            "# at its pace. The AI disbands such a fleet (sr_fl_month_at).",
+            "# on its drive (a fleet of rapid response alone short of its own leg flies its",
+            "# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).",
             f"{var(n, 'stranded')} = {{",
             f"\thas_variable = {loc}",
             f"\tNOT = {{ {var(n, 'docked')} = yes }}",
@@ -701,7 +719,7 @@ def render_slot_triggers(n: int) -> list[str]:
     for lc in LOCATIONS[1:]:
         for pace, reader in PACE_LEGS.items():
             out.append(f"\t\tAND = {{ var:{loc} = {lc.code} {var(n, 'pace')} = {pace} "
-                       f"{var(n, 'dv_value')} < sr_leg_dv_min_from_{reader}_{lc.key} }}")
+                       f"{var(n, 'dv_value')} < sr_leg_dv_min_from_{reader.removeprefix('rapid_')}_{lc.key} }}")
     out += ["\t}", "}"]
     for b in LOCATIONS:
         out += [f"{var(n, f'may_depart_{b.key}')} = {{",

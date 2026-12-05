@@ -182,76 +182,77 @@ sr_fl_1_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_1_stranded = {
 	has_variable = sr_fl_1_loc
 	NOT = { sr_fl_1_docked = yes }
 	sr_fl_1_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 0 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 1 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 2 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 3 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_1_loc = 2 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 0 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 1 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 2 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 3 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_1_loc = 3 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 0 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 1 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 2 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 3 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_1_loc = 4 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 0 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 1 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 2 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 3 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_1_loc = 5 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 0 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 1 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 2 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 3 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_1_loc = 6 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 0 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 1 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 2 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 3 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_1_loc = 7 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 0 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 1 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 2 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 3 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_1_loc = 8 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 0 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 0.5 sr_fl_1_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 1 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 1.5 sr_fl_1_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 2 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 2.5 sr_fl_1_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 3 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_1_loc = 9 sr_fl_1_pace = 3.5 sr_fl_1_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_1_may_depart_earth = {
@@ -1345,76 +1346,77 @@ sr_fl_2_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_2_stranded = {
 	has_variable = sr_fl_2_loc
 	NOT = { sr_fl_2_docked = yes }
 	sr_fl_2_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 0 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 1 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 2 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 3 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_2_loc = 2 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 0 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 1 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 2 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 3 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_2_loc = 3 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 0 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 1 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 2 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 3 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_2_loc = 4 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 0 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 1 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 2 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 3 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_2_loc = 5 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 0 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 1 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 2 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 3 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_2_loc = 6 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 0 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 1 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 2 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 3 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_2_loc = 7 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 0 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 1 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 2 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 3 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_2_loc = 8 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 0 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 0.5 sr_fl_2_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 1 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 1.5 sr_fl_2_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 2 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 2.5 sr_fl_2_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 3 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_2_loc = 9 sr_fl_2_pace = 3.5 sr_fl_2_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_2_may_depart_earth = {
@@ -2508,76 +2510,77 @@ sr_fl_3_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_3_stranded = {
 	has_variable = sr_fl_3_loc
 	NOT = { sr_fl_3_docked = yes }
 	sr_fl_3_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 0 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 1 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 2 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 3 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_3_loc = 2 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 0 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 1 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 2 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 3 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_3_loc = 3 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 0 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 1 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 2 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 3 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_3_loc = 4 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 0 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 1 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 2 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 3 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_3_loc = 5 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 0 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 1 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 2 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 3 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_3_loc = 6 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 0 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 1 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 2 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 3 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_3_loc = 7 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 0 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 1 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 2 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 3 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_3_loc = 8 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 0 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 0.5 sr_fl_3_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 1 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 1.5 sr_fl_3_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 2 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 2.5 sr_fl_3_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 3 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_3_loc = 9 sr_fl_3_pace = 3.5 sr_fl_3_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_3_may_depart_earth = {
@@ -3671,76 +3674,77 @@ sr_fl_4_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_4_stranded = {
 	has_variable = sr_fl_4_loc
 	NOT = { sr_fl_4_docked = yes }
 	sr_fl_4_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 0 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 1 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 2 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 3 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_4_loc = 2 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 0 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 1 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 2 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 3 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_4_loc = 3 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 0 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 1 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 2 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 3 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_4_loc = 4 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 0 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 1 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 2 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 3 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_4_loc = 5 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 0 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 1 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 2 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 3 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_4_loc = 6 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 0 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 1 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 2 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 3 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_4_loc = 7 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 0 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 1 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 2 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 3 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_4_loc = 8 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 0 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 0.5 sr_fl_4_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 1 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 1.5 sr_fl_4_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 2 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 2.5 sr_fl_4_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 3 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_4_loc = 9 sr_fl_4_pace = 3.5 sr_fl_4_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_4_may_depart_earth = {
@@ -4834,76 +4838,77 @@ sr_fl_5_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_5_stranded = {
 	has_variable = sr_fl_5_loc
 	NOT = { sr_fl_5_docked = yes }
 	sr_fl_5_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 0 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 1 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 2 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 3 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_5_loc = 2 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 0 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 1 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 2 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 3 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_5_loc = 3 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 0 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 1 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 2 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 3 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_5_loc = 4 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 0 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 1 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 2 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 3 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_5_loc = 5 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 0 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 1 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 2 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 3 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_5_loc = 6 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 0 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 1 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 2 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 3 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_5_loc = 7 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 0 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 1 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 2 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 3 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_5_loc = 8 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 0 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 0.5 sr_fl_5_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 1 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 1.5 sr_fl_5_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 2 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 2.5 sr_fl_5_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 3 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_5_loc = 9 sr_fl_5_pace = 3.5 sr_fl_5_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_5_may_depart_earth = {
@@ -5997,76 +6002,77 @@ sr_fl_6_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_6_stranded = {
 	has_variable = sr_fl_6_loc
 	NOT = { sr_fl_6_docked = yes }
 	sr_fl_6_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 0 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 1 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 2 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 3 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_6_loc = 2 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 0 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 1 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 2 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 3 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_6_loc = 3 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 0 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 1 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 2 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 3 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_6_loc = 4 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 0 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 1 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 2 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 3 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_6_loc = 5 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 0 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 1 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 2 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 3 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_6_loc = 6 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 0 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 1 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 2 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 3 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_6_loc = 7 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 0 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 1 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 2 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 3 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_6_loc = 8 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 0 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 0.5 sr_fl_6_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 1 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 1.5 sr_fl_6_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 2 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 2.5 sr_fl_6_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 3 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_6_loc = 9 sr_fl_6_pace = 3.5 sr_fl_6_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_6_may_depart_earth = {
@@ -7160,76 +7166,77 @@ sr_fl_7_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_7_stranded = {
 	has_variable = sr_fl_7_loc
 	NOT = { sr_fl_7_docked = yes }
 	sr_fl_7_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 0 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 1 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 2 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 3 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_7_loc = 2 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 0 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 1 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 2 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 3 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_7_loc = 3 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 0 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 1 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 2 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 3 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_7_loc = 4 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 0 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 1 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 2 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 3 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_7_loc = 5 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 0 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 1 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 2 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 3 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_7_loc = 6 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 0 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 1 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 2 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 3 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_7_loc = 7 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 0 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 1 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 2 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 3 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_7_loc = 8 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 0 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 0.5 sr_fl_7_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 1 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 1.5 sr_fl_7_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 2 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 2.5 sr_fl_7_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 3 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_7_loc = 9 sr_fl_7_pace = 3.5 sr_fl_7_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_7_may_depart_earth = {
@@ -8323,76 +8330,77 @@ sr_fl_8_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_8_stranded = {
 	has_variable = sr_fl_8_loc
 	NOT = { sr_fl_8_docked = yes }
 	sr_fl_8_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 0 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 1 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 2 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 3 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_8_loc = 2 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 0 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 1 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 2 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 3 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_8_loc = 3 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 0 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 1 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 2 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 3 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_8_loc = 4 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 0 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 1 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 2 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 3 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_8_loc = 5 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 0 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 1 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 2 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 3 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_8_loc = 6 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 0 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 1 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 2 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 3 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_8_loc = 7 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 0 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 1 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 2 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 3 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_8_loc = 8 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 0 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 0.5 sr_fl_8_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 1 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 1.5 sr_fl_8_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 2 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 2.5 sr_fl_8_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 3 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_8_loc = 9 sr_fl_8_pace = 3.5 sr_fl_8_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_8_may_depart_earth = {
@@ -9486,76 +9494,77 @@ sr_fl_9_refills_fully = {
 }
 # It can never leave (review of #2355): away from a dock, out of supply, and
 # with less propellant than the cheapest leg out of where it is at any phase,
-# at its pace. The AI disbands such a fleet (sr_fl_month_at).
+# on its drive (a fleet of rapid response alone short of its own leg flies its
+# drive's, since 2026-12-05). The AI disbands such a fleet (sr_fl_month_at).
 sr_fl_9_stranded = {
 	has_variable = sr_fl_9_loc
 	NOT = { sr_fl_9_docked = yes }
 	sr_fl_9_supply_value <= 0
 	OR = {
 		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 0 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_inner }
-		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_chemical_inner }
+		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_inner }
 		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 1 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_inner }
-		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_fusion_inner }
+		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_inner }
 		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 2 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_inner }
-		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_torch_inner }
+		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_inner }
 		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 3 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_inner }
-		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_antimatter_inner }
+		AND = { var:sr_fl_9_loc = 2 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_inner }
 		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 0 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_mars }
-		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_chemical_mars }
+		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_mars }
 		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 1 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_mars }
-		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_fusion_mars }
+		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_mars }
 		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 2 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_mars }
-		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_torch_mars }
+		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_mars }
 		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 3 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_mars }
-		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_antimatter_mars }
+		AND = { var:sr_fl_9_loc = 3 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_mars }
 		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 0 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_asteroids }
-		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_chemical_asteroids }
+		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_asteroids }
 		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 1 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_asteroids }
-		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_fusion_asteroids }
+		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_asteroids }
 		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 2 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_asteroids }
-		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_torch_asteroids }
+		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_asteroids }
 		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 3 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
-		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_antimatter_asteroids }
+		AND = { var:sr_fl_9_loc = 4 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_asteroids }
 		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 0 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_jupiter }
-		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_chemical_jupiter }
+		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_jupiter }
 		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 1 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_jupiter }
-		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_fusion_jupiter }
+		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_jupiter }
 		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 2 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_jupiter }
-		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_torch_jupiter }
+		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_jupiter }
 		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 3 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
-		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_antimatter_jupiter }
+		AND = { var:sr_fl_9_loc = 5 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_jupiter }
 		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 0 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_saturn }
-		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_chemical_saturn }
+		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_saturn }
 		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 1 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_saturn }
-		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_fusion_saturn }
+		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_saturn }
 		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 2 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_saturn }
-		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_torch_saturn }
+		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_saturn }
 		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 3 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_saturn }
-		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_antimatter_saturn }
+		AND = { var:sr_fl_9_loc = 6 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_saturn }
 		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 0 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_uranus }
-		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_chemical_uranus }
+		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_uranus }
 		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 1 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_uranus }
-		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_fusion_uranus }
+		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_uranus }
 		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 2 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_uranus }
-		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_torch_uranus }
+		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_uranus }
 		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 3 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_uranus }
-		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_antimatter_uranus }
+		AND = { var:sr_fl_9_loc = 7 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_uranus }
 		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 0 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_neptune }
-		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_chemical_neptune }
+		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_neptune }
 		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 1 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_neptune }
-		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_fusion_neptune }
+		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_neptune }
 		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 2 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_neptune }
-		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_torch_neptune }
+		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_neptune }
 		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 3 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_neptune }
-		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_antimatter_neptune }
+		AND = { var:sr_fl_9_loc = 8 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_neptune }
 		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 0 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_kuiper }
-		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_chemical_kuiper }
+		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 0.5 sr_fl_9_dv_value < sr_leg_dv_min_from_chemical_kuiper }
 		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 1 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_kuiper }
-		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_fusion_kuiper }
+		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 1.5 sr_fl_9_dv_value < sr_leg_dv_min_from_fusion_kuiper }
 		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 2 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_kuiper }
-		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_torch_kuiper }
+		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 2.5 sr_fl_9_dv_value < sr_leg_dv_min_from_torch_kuiper }
 		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 3 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
-		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_rapid_antimatter_kuiper }
+		AND = { var:sr_fl_9_loc = 9 sr_fl_9_pace = 3.5 sr_fl_9_dv_value < sr_leg_dv_min_from_antimatter_kuiper }
 	}
 }
 sr_fl_9_may_depart_earth = {
