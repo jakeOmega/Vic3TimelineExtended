@@ -404,15 +404,18 @@ def render_slot_values(n: int) -> list[str]:
                            f"value = sr_leg_{kind}_{reader}_{b.key}_earth }}")
             out.append("}")
     # The legs from where it is to every location, at its pace: quarters (ticks
-    # of the fleets' clock) and delta-v.
+    # of the fleets' clock) and delta-v. By origin, then pace: a read tests at
+    # most the sixteen origins and then its own origin's paces, where one flat
+    # chain of every origin's every pace tested up to 192 limits.
     for b in LOCATIONS:
         for kind in ("quarters", "dv"):
             out += [f"{var(n, f'leg_{kind}_{b.key}')} = {{", "\tvalue = 0",
                     "\tif = {", f"\t\tlimit = {{ has_variable = {var(n, 'loc')} }}"]
-            first = True
-            for a in LOCATIONS:
-                if a.key == b.key:
-                    continue
+            origins = [a for a in LOCATIONS if a.key != b.key]
+            for i, a in enumerate(origins):
+                out += [f"\t\t{'if' if i == 0 else 'else_if'} = {{",
+                        f"\t\t\tlimit = {{ var:{var(n, 'loc')} = {a.code} }}"]
+                first = True
                 for pace, reader in PACE_LEGS.items():
                     # At a rapid pace, the rapid leg while the fleet carries its
                     # delta-v, else its drive's (reader without "rapid_").
@@ -421,8 +424,9 @@ def render_slot_values(n: int) -> list[str]:
                     for afford, flies in choices:
                         word = "if" if first else "else_if"
                         first = False
-                        out.append(f"\t\t{word} = {{ limit = {{ var:{var(n, 'loc')} = {a.code} {var(n, 'pace')} = {pace}{afford} }} "
+                        out.append(f"\t\t\t{word} = {{ limit = {{ {var(n, 'pace')} = {pace}{afford} }} "
                                    f"value = sr_leg_{kind}_{flies}_{a.key}_{b.key} }}")
+                out.append("\t\t}")
             out += ["\t}", "}"]
     return out
 
