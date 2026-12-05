@@ -240,6 +240,11 @@ class CardLineTest(unittest.TestCase):
                 # the modifier's lines at the multiplier applied: radicals -0.1, support +0.2 at 1
                 mult = s.vars[st("mult")]
                 self.assertAlmostEqual(r.vars["te_pa_k_v1"], -0.1 * mult)
+                # its hover reads a positive copy of the first figure, so the sentence says "reduced by 3%" once (the
+                # second review's D)
+                self.assertAlmostEqual(r.vars["te_pa_k_lc_rad"], 0.1 * mult)
+                hover = loc()["te_pa_k_lc_radicals_tt"]
+                self.assertIn("reduced by #v [ScriptContainer.GetVariableValue('te_pa_k_lc_rad')|%0]#!", hover)
                 self.assertAlmostEqual(r.vars["te_pa_k_v2"], 0.2 * mult)
                 self.assertNotIn("te_pa_k_firm", r.vars)
 
@@ -270,8 +275,10 @@ class CardLineTest(unittest.TestCase):
     def test_the_page_reads_the_rows_of_its_own_organization(self):
         card = block(PA_GUI, "type te_pa_ma_page_locals")
         self.assertIn("te_pa_ma_page_locals = {}", flat(block(PA_GUI, "type te_pa_ma_page")))
-        self.assertIn("datamodel = \"[ScriptContainer.MakeScope.Var('te_pa_r_lc_c').GetCountry.MakeScope"
-                      ".GetList('te_pa_lc_rows')]\"", card)
+        # the country's rows read as Recent reads its ledger (the second review's C: Var('x').GetCountry renders
+        # blank), each row shown only for the page's own organization
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_lc_rows')]\"", card)
+        self.assertNotIn(".GetCountry", card)
         self.assertIn("GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_k_mv')"
                       ".GetPoliticalMovement.GetNameNoFormatting )", card)
         self.assertNotIn("GetPlayer", card)
@@ -296,8 +303,11 @@ class ButtonTest(unittest.TestCase):
         for n in want:
             with self.subTest(archetype=n):
                 arg = f"MakeScopeValue( '(CFixedPoint){n}' )"
-                for part in ("IsShown(", "IsValid(", "Execute("):
-                    self.assertEqual(len(re.findall(re.escape(part) + r"[^\]]*" + re.escape(arg), lc_gui)), 1, part)
+                # IsShown twice: the line's own, and the container's, which hides where no line shows (the second
+                # review's I)
+                for part, n_want in (("IsShown(", 2), ("IsValid(", 1), ("Execute(", 1)):
+                    self.assertEqual(len(re.findall(re.escape(part) + r"[^\]]*?" + re.escape(arg), lc_gui)), n_want,
+                                     part)
                 self.assertIn(f'tooltip = "te_state_pa_lc_btn_{n}_tt"', lc_gui)
         # the trigger that finds the organization reads the request's generated key, written from the same list
         self.assertIn("te_pa_gen_lc_rq_keyed = yes", block(LC_TR, "te_pa_lc_rq_is"))

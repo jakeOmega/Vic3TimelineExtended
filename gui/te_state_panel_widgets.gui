@@ -1247,9 +1247,10 @@ types te_state_panel_widget_types
 	### GUI's is_shown). The button greys with its reasons (IsValidTooltip);
 	### its hover prices the request, read live as a call to action, the line
 	### at most ten times a second. The chip 28, 6, the name 236, 4, the button
-	### 236: 510.
+	### 236: 510. Hidden where no line shows (a country with no Union), so the
+	### card's foot keeps no empty gap (the second review's I).
 	type te_state_pa_lc = flowcontainer {
-		visible = "[And( Not( GetMetaPlayer.IsObserver ), ObjectsEqual( State.GetOwner, GetPlayer.Self ) )]"
+		visible = "[And( And( Not( GetMetaPlayer.IsObserver ), ObjectsEqual( State.GetOwner, GetPlayer.Self ) ), Or( GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 4

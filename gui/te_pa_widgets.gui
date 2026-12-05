@@ -9005,9 +9005,10 @@ blockoverride "link_own" {
 	### holding card. Shown for a type that holds locals (te_pa_r_lc_on). The
 	### head: the strongest local's strength, the count of the cap, and the
 	### state of the strongest with its go-to arrow (the row's copies,
-	### te_pa_lc_row_copy). Then a row a local: the country's te_pa_lc_rows
-	### (the row's te_pa_r_lc_c: a movement's country cannot be read out of a
-	### variable, check_gui_lint's ConstMovementPromote),
+	### te_pa_lc_row_copy). Then a row a local: the country's te_pa_lc_rows,
+	### read as the page's Recent reads its ledger (Country.MakeScope.GetList:
+	### a country read out of a variable, Var('x').GetCountry, renders blank,
+	### gui_modding_guide.md gotchas #11 and #15; the second review's C),
 	### its state card lines (kind 9, te_pa_k_lc_mv), of this organization
 	### (te_pa_k_mv, the page's focus): its state with the go-to arrow, its
 	### strength and ceiling, the price of its next point (the hover gives the
@@ -9074,7 +9075,7 @@ blockoverride "link_own" {
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_lc_c').GetCountry.MakeScope.GetList('te_pa_lc_rows')]"
+					datamodel = "[Country.MakeScope.GetList('te_pa_lc_rows')]"
 					direction = vertical
 					ignoreinvisible = yes
 
