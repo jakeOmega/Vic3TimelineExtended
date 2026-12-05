@@ -9,10 +9,15 @@ te_pa_st_hidden_lc = { always = no }
 # (a state taken by another country is the state pulse's to end, te_pa_lc_state_monthly). The walks and the count read
 # only these.
 te_pa_lc_ours = {
+	te_pa_lc_ours_of = { MV = $MV$ C = te_pa_home }
+}
+# The same, the country saved as scope:C: the readers outside a walk, which do not save scope:te_pa_home (the state card's
+# lines, te_pa_k_lc_mv; the organization row's copies, te_pa_lc_row_top; the Map Room, te_jmap_pa_local_here).
+te_pa_lc_ours_of = {
 	exists = this
 	has_variable = te_pa_st_lc_$MV$_str
-	var:te_pa_st_lc_$MV$_by ?= scope:te_pa_home
-	owner ?= scope:te_pa_home
+	var:te_pa_st_lc_$MV$_by ?= scope:$C$
+	owner ?= scope:$C$
 }
 
 # State scope: the local of key MV here stands in its holder's own state.
@@ -65,18 +70,17 @@ te_pa_lc_built_up = {
 
 # Political movement scope (scope:te_pa_home its country, scope:te_pa_lc_rq_st the state): the government may ask it for a
 # local there (Open a Local Here, te_pa_lc_rq): its archetype takes the request, it is open and not frozen, the state is
-# its country's with no local of its own yet, and its Favor covers the price. Each condition says why it fails.
+# its country's with no local of its own yet, and its Favor covers the price. Each condition says why it fails. The
+# state card's button reads the same four through te_pa_lc_rq_find_can.
 te_pa_lc_rq_can = {
 	te_pa_gen_lc_rq_keyed = yes
 	custom_tooltip = {
 		text = te_pa_lc_rq_open_tt
-		te_pa_org_h_open = { H = org }
-		te_pa_org_frozen = no
+		te_pa_lc_rq_open = yes
 	}
 	custom_tooltip = {
 		text = te_pa_lc_rq_ours_tt
-		exists = scope:te_pa_lc_rq_st
-		scope:te_pa_lc_rq_st = { owner ?= scope:te_pa_home }
+		te_pa_lc_rq_ours = yes
 	}
 	custom_tooltip = {
 		text = te_pa_lc_rq_none_tt
@@ -84,30 +88,70 @@ te_pa_lc_rq_can = {
 	}
 	custom_tooltip = {
 		text = te_pa_lc_rq_afford_tt
-		te_pa_v_fv >= te_pa_lc_rq_price
+		te_pa_lc_rq_affords = yes
 	}
+}
+# Its four conditions, political movement scope. Open and lawful, its movement in no uprising.
+te_pa_lc_rq_open = {
+	te_pa_org_h_open = { H = org }
+	te_pa_org_frozen = no
+}
+# The state asked for is its country's.
+te_pa_lc_rq_ours = {
+	exists = scope:te_pa_lc_rq_st
+	scope:te_pa_lc_rq_st = { owner ?= scope:te_pa_home }
 }
 # No local of its own type stands in the state asked for (generated a key, te_pa_gen_lc_rq_free: te_pa_gen_lc_do cannot
 # run in a trigger). Another organization's local there does not bar it.
 te_pa_lc_rq_free = {
 	te_pa_gen_lc_rq_free = yes
 }
-# Country scope (the state card's button, te_pa_lc_rq_sgui; scope:te_pa_lc_rq_arch the archetype's number): it has an
-# organization of that archetype the government may ask.
+# Its Favor covers the price.
+te_pa_lc_rq_affords = {
+	te_pa_v_fv >= te_pa_lc_rq_price
+}
+# Political movement scope: the organization of the archetype the button asked for (scope:te_pa_lc_rq_arch, a number the
+# GUI passes: 1 the Union, 4 the Reform league), of a type the government may ask (te_pa_gen_lc_rq_keyed, written from
+# private_actors_config.LC_REQUEST_ARCHETYPES), and running. One organization a type: the Union is one type's; the
+# Reform league, once built, is several types', and gets a button an organization then (later work, with the league).
+te_pa_lc_rq_is = {
+	te_pa_gen_lc_rq_keyed = yes
+	te_pa_gen_org_arch = scope:te_pa_lc_rq_arch
+	has_variable = te_pa_init
+}
+# Country scope (the state card's button, te_pa_lc_rq_sgui's is_shown; scope:te_pa_lc_rq_arch the archetype's number):
+# it has an organization of that archetype the government may ask.
 te_pa_lc_rq_has_org = {
 	any_political_movement = {
-		te_pa_gen_lc_rq_keyed = yes
-		te_pa_gen_org_arch = scope:te_pa_lc_rq_arch
-		has_variable = te_pa_init
+		te_pa_lc_rq_is = yes
 	}
 }
 # Country scope (te_pa_lc_rq_sgui's is_valid, scope:te_pa_home this country): its organization of the archetype asked
-# may be asked for a local in the state (te_pa_lc_rq_can).
+# may be asked for a local in the state, the four conditions of te_pa_lc_rq_can, each with its reason. The organization
+# is saved bare first, as vanilla saves a scope inside any_political_movement and reads it in the custom_tooltip after
+# (common/character_interactions/00_character_interactions.txt, most_desired_law), so the greyed hover lists the four
+# reasons and no scope walk.
 te_pa_lc_rq_find_can = {
-	any_political_movement = {
-		te_pa_gen_lc_rq_keyed = yes
-		te_pa_gen_org_arch = scope:te_pa_lc_rq_arch
-		has_variable = te_pa_init
-		te_pa_lc_rq_can = yes
+	hidden_trigger = {
+		any_political_movement = {
+			te_pa_lc_rq_is = yes
+			save_temporary_scope_as = te_pa_lc_rq_mv
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_open_tt
+		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq_open = yes }
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_ours_tt
+		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq_ours = yes }
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_none_tt
+		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq_free = yes }
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_afford_tt
+		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq_affords = yes }
 	}
 }

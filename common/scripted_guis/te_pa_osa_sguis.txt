@@ -341,12 +341,19 @@ te_pa_ofv_gov_sgui = {
 
 # Holding requests step 5 (§ 4.6): Open a Local Here, the state card's Organization button. scope:te_pa_lc_rq_st the
 # state, scope:te_pa_lc_rq_arch the archetype's number (1 the Union, 4 the Reform league); its organization of that
-# archetype is asked (te_pa_lc_rq, te_pa_lc_effects.txt).
+# archetype is asked (te_pa_lc_rq, te_pa_lc_effects.txt). The button (te_state_pa_lc, gui/te_state_panel_widgets.gui)
+# is drawn for the archetypes of private_actors_config.LC_REQUEST_ARCHETYPES and shown where the country has that
+# organization. The hover's two lines are the country's own (the price and the Favor read through the organization by
+# te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c), so they do not rest on a scope saved inside a random_ walk in a tooltip;
+# the click itself is hidden. After it, the organization's row and the state cards are rebuilt (te_pa_hr_req's pair).
 te_pa_lc_rq_sgui = {
 	scope = country
 	saved_scopes = { te_pa_lc_rq_st te_pa_lc_rq_arch }
+	# Shown on our own states only (the review of the script side): a foreign state's card would show it greyed for
+	# the one reason "the state is ours".
 	is_shown = {
 		te_pa_on = yes
+		scope:te_pa_lc_rq_st ?= { owner ?= root }
 		te_pa_lc_rq_has_org = yes
 	}
 	ai_is_valid = { always = no }
@@ -356,7 +363,15 @@ te_pa_lc_rq_sgui = {
 	}
 	effect = {
 		save_scope_as = te_pa_home
-		te_pa_lc_rq_find = yes
-		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq = yes }
+		custom_tooltip = te_pa_lc_rq_pay_c_tt
+		custom_tooltip = te_pa_lc_rq_does_tt
+		hidden_effect = {
+			te_pa_lc_rq_find = yes
+			scope:te_pa_lc_rq_mv ?= {
+				te_pa_lc_rq = yes
+				te_pa_row_sync = yes
+			}
+			te_pa_cards_refresh_click = yes
+		}
 	}
 }

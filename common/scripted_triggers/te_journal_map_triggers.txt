@@ -584,9 +584,16 @@ te_jmap_pa_other = {
 }
 
 # At home: this state of the viewer's holds a firm's seat or laboratory (the marks its quarter leaves for the map,
-# te_pa_cn_map_marks), a company town or a foundation.
+# te_pa_cn_map_marks), a company town or a foundation, or a local of one of its organizations (holding requests step 5).
 te_jmap_pa_home = {
 	te_jmap_owner_is_viewer = yes
+	OR = {
+		te_jmap_pa_firm_here = yes
+		te_jmap_pa_local_here = yes
+	}
+}
+# A firm's seat or laboratory, a company town or a foundation (te_jmap_pa_home's firms; the hover tells them from a local).
+te_jmap_pa_firm_here = {
 	OR = {
 		has_variable = te_pa_st_seat
 		has_variable = te_pa_st_lab
@@ -599,4 +606,10 @@ te_jmap_pa_home = {
 			var:te_pa_st_found_str > 0
 		}
 	}
+}
+# A local of an organization of the viewer's (te_pa_gen_lc_held_by, scope:te_pa_lc_by the viewer: any key's local here
+# is held by its organization). The paint reads it only after te_jmap_owner_is_viewer, so the state is the viewer's.
+te_jmap_pa_local_here = {
+	global_var:te_jmap_viewer ?= { save_temporary_scope_as = te_pa_lc_by }
+	te_pa_gen_lc_held_by = yes
 }

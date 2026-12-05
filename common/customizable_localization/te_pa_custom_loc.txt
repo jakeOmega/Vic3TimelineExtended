@@ -4022,6 +4022,10 @@ te_pa_k_head = {
 	type = container
 	random_valid = no
 	text = {
+		trigger = { var:te_pa_k_kind ?= 9 }
+		localization_key = te_pa_k_head_local
+	}
+	text = {
 		trigger = {
 			var:te_pa_k_kind ?= 6
 			NOT = { has_variable = te_pa_k_firm }
@@ -4049,6 +4053,10 @@ te_pa_k_head = {
 te_pa_k_head_hover = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = { var:te_pa_k_kind ?= 9 }
+		localization_key = te_pa_k_head_local_tt
+	}
 	text = {
 		trigger = {
 			var:te_pa_k_kind ?= 6
@@ -4106,6 +4114,10 @@ te_pa_k_name = {
 		localization_key = te_pa_post_word
 	}
 	text = {
+		trigger = { var:te_pa_k_kind ?= 9 }
+		localization_key = te_pa_lc_word
+	}
+	text = {
 		localization_key = te_pa_empty
 	}
 }
@@ -4137,6 +4149,10 @@ te_pa_k_line_hover = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 7 }
 		localization_key = te_pa_k_post_line_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 9 }
+		localization_key = te_pa_k_local_tt
 	}
 	text = {
 		localization_key = te_pa_empty
@@ -4184,6 +4200,10 @@ te_pa_k_v1_label = {
 		localization_key = te_pa_k_l_colony
 	}
 	text = {
+		trigger = { var:te_pa_k_kind ?= 9 }
+		localization_key = te_pa_k_l_lc_radicals
+	}
+	text = {
 		localization_key = te_pa_empty
 	}
 }
@@ -4224,6 +4244,10 @@ te_pa_k_v1_hover = {
 		localization_key = te_pa_k_post_tt
 	}
 	text = {
+		trigger = { var:te_pa_k_kind ?= 9 }
+		localization_key = te_pa_k_lc_radicals_tt
+	}
+	text = {
 		localization_key = te_pa_empty
 	}
 }
@@ -4245,6 +4269,10 @@ te_pa_k_v2_label = {
 		localization_key = te_pa_aw_l_lab_research
 	}
 	text = {
+		trigger = { var:te_pa_k_kind ?= 9 }
+		localization_key = te_pa_k_l_lc_support
+	}
+	text = {
 		localization_key = te_pa_empty
 	}
 }
@@ -4262,6 +4290,10 @@ te_pa_k_v2_hover = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 5 }
 		localization_key = te_pa_aw_lab_research_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 9 }
+		localization_key = te_pa_k_lc_support_tt
 	}
 	text = {
 		localization_key = te_pa_empty

@@ -97,6 +97,9 @@ te_pa_cards_refresh = {
 			te_pa_k_cn_line = { N = 2 }
 		}
 	}
+	# Holding requests step 5: its organizations' locals in its own states, a line each (kind 9), which are also the
+	# organization page's rows (te_pa_k_lc_lines, below).
+	te_pa_k_lc_lines = yes
 	# § 7 fact 4's self-check: the first state given lines, read a month on.
 	if = {
 		limit = {
@@ -137,6 +140,11 @@ te_pa_cards_refresh_click = {
 # Country scope (scope:te_pa_k_c this country). The lines its last refresh made, and any in a state it holds now that a
 # former owner's made, go, and their states leave the index.
 te_pa_cards_clear = {
+	# The organization page's rows: the kind-9 lines, destroyed with the rest below.
+	if = {
+		limit = { has_variable_list = te_pa_lc_rows }
+		clear_variable_list = te_pa_lc_rows
+	}
 	if = {
 		limit = { has_global_variable_list = te_pa_card_states }
 		every_in_global_list = {
@@ -384,6 +392,62 @@ te_pa_k_cn_line = {
 		scope:te_pa_k_new ?= { set_variable = { name = te_pa_k_cost value = var:te_pa_ab_pw } }
 	}
 }
+
+# Country scope, te_pa_cards_refresh (scope:te_pa_k_c this country): a line on the state card for each local its
+# organizations hold in its own states (kind 9, "Local of <organization>"), and the same line on the country's
+# te_pa_lc_rows, the organization page's rows (a datamodel item's tooltip sees only the item, gotcha #24, so each row
+# carries what its hovers read). Both go with the next refresh (te_pa_cards_clear).
+te_pa_k_lc_lines = {
+	if = {
+		limit = { has_variable_list = te_pa_lc_states }
+		every_political_movement = {
+			limit = {
+				te_pa_gen_lc_keyed = yes
+				has_variable = te_pa_init
+			}
+			te_pa_gen_lc_do = { DO = te_pa_k_lc_mv }
+		}
+	}
+}
+# Political movement scope, a local's key MV: its locals' lines. Each carries the local's own figures as the quarter's
+# walk saved them on its state (strength, ceiling, price of a point, upkeep: te_pa_lc_save), the span its price and
+# upkeep are multiplied by (te_pa_lc_span_value, for the price's hover), the organization (te_pa_k_mv, for the page's
+# filter and the arrow), the state (te_pa_k_lc_st, for the page's go-to arrow) and its name's pieces (te_pa_l_*, the
+# ledger's, so te_pa_org_name_c renders it). V1 and V2 are its modifier's lines at the multiplier it is applied at.
+te_pa_k_lc_mv = {
+	save_scope_as = te_pa_l_actor
+	save_scope_value_as = { name = te_pa_k_lc_span value = te_pa_lc_span_value }
+	scope:te_pa_k_c = {
+		every_in_list = {
+			variable = te_pa_lc_states
+			limit = { te_pa_lc_ours_of = { MV = $MV$ C = te_pa_k_c } }
+			clear_saved_scope = te_pa_k_line_firm
+			clear_saved_scope = te_pa_k_hq
+			scope:te_pa_k_c = { save_scope_as = te_pa_k_line_home }
+			save_scope_value_as = { name = te_pa_k_lc_mult value = 0 }
+			if = {
+				limit = { te_pa_lc_on = { MV = $MV$ } }
+				save_scope_value_as = { name = te_pa_k_lc_mult value = var:te_pa_st_lc_$MV$_mult }
+			}
+			te_pa_k_add = { KIND = 9 STR = var:te_pa_st_lc_$MV$_str V1 = te_pa_k_lc_v1 V2 = te_pa_k_lc_v2 TROUBLE = 0 HEAD = 1 }
+			scope:te_pa_k_new ?= {
+				# its name's pieces, where its organization is built (te_pa_org_name: the organizations' own gate)
+				if = {
+					limit = { scope:te_pa_l_actor = { has_variable = te_pa_org_name } }
+					te_pa_org_ledger_fields = yes
+				}
+				set_variable = { name = te_pa_k_mv value = scope:te_pa_l_actor }
+				set_variable = { name = te_pa_k_lc_st value = scope:te_pa_k_st }
+				te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_pa_st_lc_$MV$_ceil TO = te_pa_k_ceil }
+				te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_pa_st_lc_$MV$_price TO = te_pa_k_price }
+				te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_pa_st_lc_$MV$_upk TO = te_pa_k_upk }
+				set_variable = { name = te_pa_k_span value = scope:te_pa_k_lc_span }
+				scope:te_pa_k_c = { add_to_variable_list = { name = te_pa_lc_rows target = scope:te_pa_k_new } }
+			}
+		}
+	}
+}
+
 
 # State scope (scope:te_pa_k_c the country making its cards; scope:te_pa_k_line_firm and scope:te_pa_k_line_home the
 # line's firm and home, each when it has one). A line of KIND on this state's list: its strength, its two figures and

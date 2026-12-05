@@ -366,7 +366,8 @@ of the Union. A local costs half what the Union's own strength does, and more
 for each local it holds. Underground, armed or banned, the Union's locals stop
 working and wear away; a local in a state you lose closes. You can also ask a
 Union for a local in a state you choose, with Open a Local Here on the state's
-card, paid in its Favor.
+card, paid in its Favor. Each local shows on its state's card, and the Union's
+page lists them with their strength and cost.
 
 **Bombings need Dynamite.** An organization has no technology of its own.
 Its Attacks and Sabotage, the Union's here and the other organizations' below,

@@ -3428,6 +3428,22 @@ je_te_map_room = {
 			limit = {
 				te_jmap_selector = 92
 				te_jmap_pa_home = yes
+				te_jmap_pa_firm_here = no
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_local
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_home = yes
+				te_jmap_pa_local_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_home_local
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_home = yes
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_pa_home
 		}

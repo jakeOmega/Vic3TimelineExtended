@@ -4575,13 +4575,13 @@ best (the owner's 2020 save: SAP may hold 7 laboratories and 19 of each other ki
      (the row's ceiling hover names the rival), not only the strongest's; when one of the towns ends, the pressure
      stays on the others.
 
-### Holding requests steps 4 and 5: an organization's locals (items 736 to 746; 2026-12-04)
+### Holding requests steps 4 and 5: an organization's locals (items 736 to 751; 2026-12-04)
 
 Build: `pn-pa-locals` (`te_pa_lc_effects.txt`, `te_pa_lc_values.txt`, `te_pa_lc_triggers.txt`; `private_actors.md`
 § Organizations, "Locals"). A Union holds up to 1 + its movement's support ÷ 5% locals (at most 6), each a state
 modifier `te_pa_local_<type>` (radicals from political movements −10%, the movement's support +20% at strength 100).
-A save past 1880 with a Moderate Union of some size serves best. Items 744 and 745 need the state card's Organization
-button (stage e of the build).
+A save past 1880 with a Moderate Union of some size serves best. The surfaces (stage e): the state card's Open a Local
+Here line under Ask a Firm, its kind-9 line, the Union page's Locals card and the Map Room's mark (items 744 to 751).
 
 736. **The first local.** A Moderate or Militant Union with half a year's dues in its Funds opens a local at its yearly
      turn: the ledger's line 470 names the state and the Funds paid. The state is the incorporated one with a harsh
@@ -4603,11 +4603,29 @@ button (stage e of the build).
 743. **How fast the locals fill.** In an observer run of 30 years from 1880, note the largest Union's locals each
      decade: the first full before the second, then at most two growing at once, up to its cap. Note what the locals'
      upkeep does to its Funds.
-744. **Open a Local Here: the price.** On the state card of the most populous state, the button's hover prices the
-     request at 15 × (1 + militancy ÷ 50 + Grievance ÷ 10), 21 at militancy 20; in a state with a twentieth of its
-     people, 28. A state with a harsh company town costs as the most populous. Grayed with its reason in a state
-     abroad, where the Union already holds one, while it is Underground, or short of Favor.
+744. **Open a Local Here: the price.** On the state card of the most populous state, the Union's line under Ask a
+     Firm: the button's hover prices the request at 15 × (1 + militancy ÷ 50 + Grievance ÷ 10), 21 at militancy 20; in
+     a state with a twentieth of its people, 28. A state with a harsh company town costs as the most populous. Not
+     shown on a state abroad; grayed with its reason where the Union already holds one, while it is Underground, or
+     short of Favor.
 745. **Open a Local Here: the answer.** Pressing it spends the Favor, opens the local at strength 10 at once with no
-     Funds spent, and writes line 472.
+     Funds spent, and writes line 472. The state card shows the local's line and the Union's page counts it at once
+     (the click rebuilds both).
 746. **How it reads to a player.** Does the trade (calmer streets now, a larger movement there) show on the state's
      modifiers and the Union's page well enough to choose by? Note what was missing.
+747. **The state card's line.** A state with the Union's local shows "Local of the <the Union's name>" with the
+     organization's chip, its strength and bar, fewer radicals in green and the movement's support plain, each the
+     local's strength ÷ 100 times 10% and 20%; the arrow opens the Union's page. Underground, both read 0%.
+748. **The Union's Locals card.** On the Union's page under Holdings: the strongest local's strength, "N of M held"
+     and the strongest's state with its go-to arrow; then a row a local, its state (arrow), strength over ceiling, next
+     point and upkeep, the next point's hover naming the span. A local opened since the last quarter reads "not read
+     yet" until the next.
+749. **The Map Room.** On Concessions, a state of ours with the Union's local and no firm's holding is marked at home,
+     its hover "One of our organizations keeps a local here"; with a firm's holding too, the hover names both.
+750. **The greyed reasons.** Hover the button where it is grayed: four lines, each a reason, with no scope line above
+     them ("Any political movement"), and the pay line under them shows the price and the Union's Favor. The
+     organization is saved inside a hidden `any_political_movement` and read in each reason (vanilla's
+     `most_desired_law`). If the four read wrong or the pay line shows 0, the fallback is to pass the organization's
+     row to the scripted GUI.
+751. **The line's cost.** With the state panel open on our most populous state and the Union's line hovered, the frame
+     rate holds (the price reads every state of the country for the most populous, at most ten times a second).

@@ -515,7 +515,8 @@ class MapTest(unittest.TestCase):
                                   ("other", "te_jmap_pa_other"), ("home", "te_jmap_pa_home"), ("", "te_jmap_none")])
         hovers = re.findall(r"custom_tooltip_no_bullet = (te_jmap_tt_pa_\w+)", color)
         self.assertEqual(hovers[-1], "te_jmap_tt_pa_none")
-        self.assertEqual(len(hovers), 8)
+        # (ten: holding requests step 5 split the home's hover into a local's, a firm's holdings' and both)
+        self.assertEqual(len(hovers), 10)
         named = text("common/named_colors/te_journal_map_colors.txt")
         loc = "".join(text(p.relative_to(ROOT)) for p in (ROOT / "localization" / "english").glob("*.yml"))
         for c in ("ours", "foreign", "other", "home"):

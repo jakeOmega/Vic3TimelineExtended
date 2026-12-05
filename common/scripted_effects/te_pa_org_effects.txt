@@ -844,6 +844,8 @@ te_pa_org_row_copy = {
 	set_variable = { name = te_pa_r_oban_legit value = scope:te_pa_r_oban_legit_now }
 	# A2a: its goal, and the years it has been shut out of power once its lockout's size discount has begun to fade
 	# (te_pa_orgv_effects.txt).
+	# Holding requests step 5: the Locals card's head (te_pa_lc_effects.txt).
+	te_pa_lc_row_copy = yes
 	te_pa_orgv_row_copy = yes
 }
 

@@ -389,6 +389,13 @@ class RowsTest(unittest.TestCase):
         favor_text = (ROOT / "common/scripted_effects/te_pa_favor_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + favor_text + "}"))[0]["te_pa_fw_row_sync"][1])
+        # Holding requests step 5: te_pa_org_row_copy calls te_pa_lc_row_copy, the Locals card's head, whose count and
+        # strongest are written in te_pa_lc_row_top (a local's key MV)
+        lc_text = (ROOT / "common/scripted_effects/te_pa_lc_effects.txt").read_text(encoding="utf-8-sig")
+        lc_text = lc_text.replace("$MV$", "movement_labor")
+        p = ParadoxFileParser()
+        lc_parsed = p.parse_object(p.tokenize("{" + lc_text + "}"))[0]
+        bodies += [lc_parsed["te_pa_lc_row_copy"][1], lc_parsed["te_pa_lc_row_top"][1]]
         # Playtest notes U1: the firm branch calls te_pa_ties_row, whose places (te_pa_ties_slot, te_pa_ties_mark; K 1
         # to 3) write the Political Ties' fields
         politics = (ROOT / "common/scripted_effects/te_pa_politics_effects.txt").read_text(encoding="utf-8-sig")
@@ -408,8 +415,8 @@ class RowsTest(unittest.TestCase):
         terms = {}
         for h, t in re.findall(r"te_pa_ct_do_\$DO\$ = \{ H = (\w+) T = (\w+) \}", strength):
             terms.setdefault(h, []).append(t)
-        # (ten: holding requests step 4 added an organization's local's, lc, which no row copies yet: the page's
-        # Locals card reads the local's own state variables)
+        # (ten: holding requests step 4 added an organization's local's, lc, which no row copies: the page's Locals
+        # rows are the state card's kind-9 lines, te_pa_k_lc_mv)
         assert len(terms) == 10, terms
         for body in bodies:
             for key, value in walk(body):

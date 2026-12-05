@@ -348,6 +348,11 @@ te_pa_lc_teardown = {
 			te_pa_gen_lc_remove_all = yes
 		}
 	}
+	# The organization page's rows (te_pa_k_lc_mv): their lines go with every state card (te_pa_cards_teardown).
+	if = {
+		limit = { has_variable_list = te_pa_lc_rows }
+		clear_variable_list = te_pa_lc_rows
+	}
 }
 
 # Country scope, te_pa_repair_after_civil_war where the uprising won (scope:te_cw_loser the old government): the winner
@@ -691,11 +696,77 @@ te_pa_lc_rq_mv = {
 te_pa_lc_rq_find = {
 	clear_saved_scope = te_pa_lc_rq_mv
 	random_political_movement = {
-		limit = {
-			te_pa_gen_lc_rq_keyed = yes
-			te_pa_gen_org_arch = scope:te_pa_lc_rq_arch
-			has_variable = te_pa_init
-		}
+		limit = { te_pa_lc_rq_is = yes }
 		save_scope_as = te_pa_lc_rq_mv
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The surfaces: the organization row's copies (stage e; its state card lines and the page's rows are
+# te_pa_k_lc_lines, te_pa_card_effects.txt)
+# ---------------------------------------------------------------------------
+
+# Row (container) scope, te_pa_org_row_copy (scope:te_pa_sync_firm the movement): the head of the Locals card on the
+# organization's page. Whether its type holds locals (te_pa_r_lc_on) and may be asked for one (te_pa_r_lc_rq), its
+# country (te_pa_r_lc_c, whose te_pa_lc_rows are the card's rows), its cap
+# (te_pa_r_lc_cap, read now), and from its country's index the locals it holds (te_pa_r_lc_n) and the strongest
+# (te_pa_r_lc_top, its strength; te_pa_r_lc_top_st, its state; the first found on a tie). Counted here rather than
+# copied from the quarter's te_pa_lc_n, so a local opened since (its own turn, a request) is in the count.
+te_pa_lc_row_copy = {
+	set_variable = { name = te_pa_r_lc_on value = 0 }
+	set_variable = { name = te_pa_r_lc_rq value = 0 }
+	set_variable = { name = te_pa_r_lc_n value = 0 }
+	set_variable = { name = te_pa_r_lc_cap value = 0 }
+	te_pa_drop = { VAR = te_pa_r_lc_top }
+	te_pa_drop = { VAR = te_pa_r_lc_top_st }
+	te_pa_drop = { VAR = te_pa_r_lc_c }
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_gen_lc_keyed = yes } }
+		set_variable = { name = te_pa_r_lc_on value = 1 }
+		# its country, whose te_pa_lc_rows the card lists (the GUI cannot read a movement's country out of a variable:
+		# check_gui_lint's ConstMovementPromote)
+		scope:te_pa_sync_firm = { owner ?= { save_scope_as = te_pa_lc_rc_c } }
+		if = {
+			limit = { exists = scope:te_pa_lc_rc_c }
+			set_variable = { name = te_pa_r_lc_c value = scope:te_pa_lc_rc_c }
+		}
+		if = {
+			limit = { scope:te_pa_sync_firm = { te_pa_gen_lc_rq_keyed = yes } }
+			set_variable = { name = te_pa_r_lc_rq value = 1 }
+		}
+		save_scope_as = te_pa_lc_rc_row
+		scope:te_pa_sync_firm = {
+			save_scope_value_as = { name = te_pa_lc_rc_cap value = te_pa_lc_cap_value }
+			te_pa_gen_lc_do = { DO = te_pa_lc_row_top }
+		}
+		set_variable = { name = te_pa_r_lc_cap value = scope:te_pa_lc_rc_cap }
+	}
+}
+# Political movement scope (scope:te_pa_lc_rc_row its row), a local's key MV: the count and the strongest, read from the
+# country's index through te_pa_lc_ours_of (the walk's own test, the country saved as scope:te_pa_lc_rc_c).
+te_pa_lc_row_top = {
+	owner ?= {
+		save_scope_as = te_pa_lc_rc_c
+		if = {
+			limit = { has_variable_list = te_pa_lc_states }
+			every_in_list = {
+				variable = te_pa_lc_states
+				limit = { te_pa_lc_ours_of = { MV = $MV$ C = te_pa_lc_rc_c } }
+				save_scope_as = te_pa_lc_rc_st
+				scope:te_pa_lc_rc_row = {
+					change_variable = { name = te_pa_r_lc_n add = 1 }
+					if = {
+						limit = {
+							OR = {
+								NOT = { has_variable = te_pa_r_lc_top }
+								var:te_pa_r_lc_top < scope:te_pa_lc_rc_st.var:te_pa_st_lc_$MV$_str
+							}
+						}
+						set_variable = { name = te_pa_r_lc_top value = scope:te_pa_lc_rc_st.var:te_pa_st_lc_$MV$_str }
+						set_variable = { name = te_pa_r_lc_top_st value = scope:te_pa_lc_rc_st }
+					}
+				}
+			}
+		}
 	}
 }
