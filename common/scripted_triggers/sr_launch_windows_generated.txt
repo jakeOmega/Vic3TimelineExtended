@@ -30,8 +30,16 @@ sr_window_open_saturn = { sr_window_months_to_next_saturn <= 0 }
 sr_window_open_uranus = { sr_window_months_to_next_uranus <= 0 }
 # Neptune system: 237 windows, sites triton, proteus
 sr_window_open_neptune = { sr_window_months_to_next_neptune <= 0 }
-# Kuiper Belt: 237 windows, sites pluto, eris, makemake, haumea, sedna
-sr_window_open_kuiper = { sr_window_months_to_next_kuiper <= 0 }
+# Pluto: 237 windows, sites pluto
+sr_window_open_pluto = { sr_window_months_to_next_pluto <= 0 }
+# Eris: 238 windows, sites eris
+sr_window_open_eris = { sr_window_months_to_next_eris <= 0 }
+# Makemake: 237 windows, sites makemake
+sr_window_open_makemake = { sr_window_months_to_next_makemake <= 0 }
+# Haumea: 237 windows, sites haumea
+sr_window_open_haumea = { sr_window_months_to_next_haumea <= 0 }
+# Sedna: 238 windows, sites sedna
+sr_window_open_sedna = { sr_window_months_to_next_sedna <= 0 }
 
 # sr_window_body_in_play_<body>: the body's stage has been reached and it has a
 # site nobody has claimed (the sites are the generator's BODIES table;
@@ -147,18 +155,40 @@ sr_window_body_in_play_neptune = {
 		NOT = { has_global_variable = sr_colony_proteus }
 	}
 }
-sr_window_body_in_play_kuiper = {
+sr_window_body_in_play_pluto = {
 	OR = {
 		sr_colonies_contested_enabled = yes
 		sr_current_colonization_stage >= 5
 	}
+	NOT = { has_global_variable = sr_colony_pluto }
+}
+sr_window_body_in_play_eris = {
 	OR = {
-		NOT = { has_global_variable = sr_colony_pluto }
-		NOT = { has_global_variable = sr_colony_eris }
-		NOT = { has_global_variable = sr_colony_makemake }
-		NOT = { has_global_variable = sr_colony_haumea }
-		NOT = { has_global_variable = sr_colony_sedna }
+		sr_colonies_contested_enabled = yes
+		sr_current_colonization_stage >= 5
 	}
+	NOT = { has_global_variable = sr_colony_eris }
+}
+sr_window_body_in_play_makemake = {
+	OR = {
+		sr_colonies_contested_enabled = yes
+		sr_current_colonization_stage >= 5
+	}
+	NOT = { has_global_variable = sr_colony_makemake }
+}
+sr_window_body_in_play_haumea = {
+	OR = {
+		sr_colonies_contested_enabled = yes
+		sr_current_colonization_stage >= 5
+	}
+	NOT = { has_global_variable = sr_colony_haumea }
+}
+sr_window_body_in_play_sedna = {
+	OR = {
+		sr_colonies_contested_enabled = yes
+		sr_current_colonization_stage >= 5
+	}
+	NOT = { has_global_variable = sr_colony_sedna }
 }
 sr_window_mercury_in_play = {
 	OR = {

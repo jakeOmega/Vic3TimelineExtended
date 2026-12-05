@@ -823,8 +823,8 @@ class FleetTest(unittest.TestCase):
                 self.assertEqual(len(re.findall(r"sr_cf_note_diverted = \{ TARGET = (\d+) FOUNDED = (\d+) \}", body)),
                                  len(others))
                 self.assertIn(f"sr_cf_note_lost = {{ TARGET = {site.index} }}", body)
-        # Each launch-window body diverts within itself; the asteroids, Venus and
-        # Mercury have no other world.
+        # Each launch-window body diverts within itself; the asteroids, Venus,
+        # Mercury and, since 2026-12-05, each Kuiper Belt world have no other world.
         for site in gss.SITES:
             self.assertTrue(all(s.body == site.body for s in gss.body_group(site)))
 
@@ -906,10 +906,10 @@ class FleetTest(unittest.TestCase):
                                     found.index(f"set_global_variable = {{ name = sr_site_holder_{k} value = this }}"))
                 else:
                     # under Full a fleet bound for the world's location (colony ships design § 3.1)
-                    self.assertIn(f"sr_cf_store_new = {{ LOC = {site.location} CODE = {gss.location_code(site.location)} }}",
+                    self.assertIn(f"sr_cf_store_new = {{ LOC = {gss.fleet_location(site)} CODE = {gss.location_code(gss.fleet_location(site))} }}",
                                   dispatch)
                     self.assertIn(f"set_local_variable = {{ name = sr_cf_new_goal value = sr_cf_goal_{k} }}", dispatch)
-                    self.assertIn(f"sr_cf_reach_{site.location} = yes", eligible)
+                    self.assertIn(f"sr_cf_reach_{gss.fleet_location(site)} = yes", eligible)
                     # a free slot, or (under Full) our lowest store at Earth when the cost
                     # draws it to nothing (colony ships design § 14)
                     slot = f"sr_cf_slot_free_for = {{ COST = sr_cf_cost_{k} }}"
@@ -987,7 +987,11 @@ class FleetTest(unittest.TestCase):
                 self.assertIn(f"min = {gss.SCORE_FLOOR}", body)
         self.assertGreater(gss.SCORE_FLOOR, -1000)  # above sr_cf_no_score
         self.assertIn("sr_cf_no_score = { value = -1000 }", self.values)
-        self.assertIn(f"sr_cf_horizon_months = {{ value = {gss.HORIZON_MONTHS} }}", self.values)
+        # The route limit (the owner, 2026-12-05): 168 months, twice a fleet of
+        # tenders' 84 months of supply; the fleets read it in quarters.
+        self.assertEqual(gss.ROUTE_LIMIT_MONTHS, 168)
+        self.assertIn(f"sr_route_limit_months = {{ value = {gss.ROUTE_LIMIT_MONTHS} }}", self.values)
+        self.assertIn("sr_route_limit_quarters = { value = sr_route_limit_months multiply = 4 }", self.values)
 
     def test_the_stage_recompute_lists_each_stage_s_worlds_and_completes(self):
         body = _block(self.effects, "sr_sites_recompute_stage")

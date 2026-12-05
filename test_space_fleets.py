@@ -1517,13 +1517,13 @@ class InterdictionTest(unittest.TestCase):
                               f"sr_fl_{n}_posture_value = 4 }}", body)
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                note = f"sr_icpt_note = {{ KEY = {site.key} LOC = {site.location} }}"
-                if site.location == "earth":
+                note = f"sr_icpt_note = {{ KEY = {site.key} LOC = {gss.fleet_location(site)} }}"
+                if gss.fleet_location(site) == "earth":
                     # no interdiction at Earth (lunar colonization § 8.3): posture 4 can't
                     # exist there, and no sr_icpt_earth list is built
                     self.assertNotIn(note, body)
                     continue
-                self.assertIn(f"var:sr_fl_1_loc = {gsf.CODE[site.location]} var:sr_fl_1_target = {site.index} }}\n"
+                self.assertIn(f"var:sr_fl_1_loc = {gsf.CODE[gss.fleet_location(site)]} var:sr_fl_1_target = {site.index} }}\n"
                               f"\t\t\t{note}", body)
         # Rebuilt with the location records, on each order and when one ends.
         self.assertIn("sr_icpt_rebuild = yes", _block(_strip(_raw(FLEET_EFFECTS)), "sr_loc_rebuild"))
@@ -2335,7 +2335,7 @@ class SharedWorldTest(unittest.TestCase):
                 for t in gss.world_mates(site):
                     self.assertIn(f"has_global_variable = sr_cb_c_{t.key} {self._shares(k, t.key)} }} add = global_var:sr_cb_c_{t.key}",
                                   total)
-                losses = _block(self.generated, f"sr_cb_def_losses_{site.location}")
+                losses = _block(self.generated, f"sr_cb_def_losses_{gss.fleet_location(site)}")
                 self.assertIn(f"multiply = var:sr_cb_s3_{k} divide = sr_cb_c_shared_{k} }}", losses)
                 self.assertNotIn(f"divide = global_var:sr_cb_c_{k}", losses)
 
@@ -2782,19 +2782,25 @@ class NoSpaceCommandTest(unittest.TestCase):
         # no effect, so its block ends there), before can_go's in Go's. The posture
         # buttons and the target popup's Target (UI pass design § 7) give the
         # short line, for the hover's length.
+        # In Go, the route limit's line (2026-12-05) comes between.
         for sgui, key, after in (("sr_fleet_go_sgui", "sr_fl_req_space_command_tt",
-                                  "\n\t\tcustom_tooltip = {\n\t\t\ttext = sr_fl_short_tt"),
-                                 ("sr_fleet_target_sgui", "sr_fl_req_space_command_tt", "\n\t}\n"),
-                                 ("sr_fleet_set_posture_sgui", "sr_fl_req_space_command_short_tt", "\n\t}\n\n\teffect = {"),
-                                 ("sr_fleet_set_target_sgui", "sr_fl_req_space_command_short_tt", "\n\t}\n\n\teffect = {")):
+                                  r"\s*" + re.escape("custom_tooltip = {\n\t\t\ttext = sr_fl_route_long_tt")),
+                                 ("sr_fleet_target_sgui", "sr_fl_req_space_command_tt", re.escape("\n\t}\n")),
+                                 ("sr_fleet_set_posture_sgui", "sr_fl_req_space_command_short_tt", re.escape("\n\t}\n\n\teffect = {")),
+                                 ("sr_fleet_set_target_sgui", "sr_fl_req_space_command_short_tt", re.escape("\n\t}\n\n\teffect = {"))):
             with self.subTest(sgui=sgui):
                 body = _block(self.sguis, sgui)
-                self.assertRegex(body, r"\t\t\}\n\s*(#[^\n]*\n\s*)*" + re.escape(reason(key, sgui)) + re.escape(after))
+                self.assertRegex(body, r"\t\t\}\n\s*(#[^\n]*\n\s*)*" + re.escape(reason(key, sgui)) + after)
         # The destination popup's Choose isn't an order: it only picks.
         self.assertNotIn("sr_sc_operational", _block(self.sguis, "sr_fleet_set_dest_sgui"))
         # Go gives this reason before the generic one can_go would.
         go = _block(self.sguis, "sr_fleet_go_sgui")
         self.assertLess(go.index("sr_fl_req_space_command_tt"), go.index("TEST = can_go"))
+        # ... and the route limit's own, so a leg too long reads as that alone: can_go's
+        # line holds for it.
+        self.assertLess(go.index("sr_fl_route_long_tt"), go.index("TEST = can_go"))
+        self.assertIn("text = sr_fl_short_tt\n\t\t\tOR = {\n\t\t\t\tsr_fl_op_check = { TEST = can_go }\n"
+                      "\t\t\t\tsr_fl_op_check = { TEST = pick_too_long }\n\t\t\t}", go)
 
     def test_refit_pauses_and_repair_waits(self):
         month = _block(self.effects, "sr_fl_month_at")
@@ -4477,11 +4483,13 @@ class DestinationPopupTest(unittest.TestCase):
         self.assertNotIn("sr_fl_step_pick", self.generated)
 
     def test_the_window_shows_from_earth_only(self):
+        """From Earth, toward a body with a launch window; never toward Earth or Mercury, which
+        has none (spec § 5.2), and whose window cells read no value it lacks."""
         for n, slot in enumerate(self.slots, 1):
             for lc, row in zip(gsf.LOCATIONS, _gui_blocks(slot, "te_sr_dest_row")):
                 opened, wait = _override_body(row, "dr_win_open_visible"), _override_body(row, "dr_win_wait")
                 with self.subTest(slot=n, location=lc.key):
-                    if lc.code == gsf.EARTH:
+                    if lc.code == gsf.EARTH or lc.body not in gsf.glw.WINDOW_BODY_KEYS:
                         self.assertEqual((opened.strip(), wait.strip()), ("visible = no", "visible = no"))
                         continue
                     at_earth = f"EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_{n}_loc_value'), '(CFixedPoint)1' )"
@@ -4506,7 +4514,7 @@ class DestinationPopupTest(unittest.TestCase):
                 self.assertRegex(pace, rf"limit = \{{ sr_fl_{n}_all_rapid = yes \}} add = 0.5")
         for n, slot in enumerate(self.slots, 1):
             for lc, row in zip(gsf.LOCATIONS, _gui_blocks(slot, "te_sr_dest_row")):
-                if lc.code == gsf.EARTH:
+                if lc.code == gsf.EARTH or lc.body not in gsf.glw.WINDOW_BODY_KEYS:
                     continue
                 with self.subTest(slot=n, location=lc.key):
                     for cell in ("dr_win_open_visible", "dr_win_wait"):
@@ -4949,16 +4957,22 @@ class SupplyInTransitTest(unittest.TestCase):
         self.assertEqual(fx.vars["sr_fl_1_marines"], _fxn(10))
 
     def test_the_red_weeks_read_the_supply_against_the_leg(self):
-        """Review of #2355: the weeks are plain while the supply covers the leg, red once it doesn't."""
+        """Review of #2355: the weeks are plain while the supply covers the leg, red once it doesn't.
+        Past the route limit (2026-12-05) they are red with the limit's own hover."""
         rows = _raw(ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui")
         sv = "JournalEntry.GetCountry.MakeScope.ScriptValue"
         for n in range(1, gsf.SLOTS + 1):
             for lc in gsf.LOCATIONS:
-                covered = (f"GreaterThanOrEqualTo_CFixedPoint( {sv}('sr_fl_{n}_supply_quarters'), "
-                           f"{sv}('sr_fl_{n}_leg_quarters_{lc.key}') )")
+                leg = f"{sv}('sr_fl_{n}_leg_quarters_{lc.key}')"
+                covered = f"GreaterThanOrEqualTo_CFixedPoint( {sv}('sr_fl_{n}_supply_quarters'), {leg} )"
+                within = f"GreaterThanOrEqualTo_CFixedPoint( {sv}('sr_route_limit_quarters'), {leg} )"
+                head = 'blockoverride "{}" {{\n\t\t\t\t\t\tvisible = "[{}]"'.format
                 with self.subTest(slot=n, loc=lc.key):
-                    self.assertEqual(rows.count(f'blockoverride "dr_weeks" {{\n\t\t\t\t\t\tvisible = "[{covered}]"'), 1)
-                    self.assertEqual(rows.count(f'blockoverride "dr_weeks_short" {{\n\t\t\t\t\t\tvisible = "[Not( {covered} )]"'), 1)
+                    self.assertEqual(rows.count(head("dr_weeks", f"And( {within}, {covered} )")), 1)
+                    self.assertEqual(rows.count(head("dr_weeks_short", f"And( {within}, Not( {covered} ) )")), 1)
+                    self.assertEqual(rows.count(head("dr_weeks_long", f"Not( {within} )")), 1)
+        gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        self.assertIn('tooltip = "je_space_race_widget_dp_route_long_tt"\n\t\t\t\tblock "dr_weeks_long" {}', gui)
 
     def test_the_drives_concept_reads_the_chemical_capacity(self):
         cap = re.search(r"(?m)^sr_fl_capacity_chemical = \{ value = (\d+) \}", _raw(FLEET_VALUES)).group(1)
@@ -5338,6 +5352,113 @@ def _enclosing(text, marker):
     raise AssertionError(f"no block around {marker}")
 
 
+class RouteLimitTest(unittest.TestCase):
+    """The owner's route limit (#2422): no fleet sets out on a trip of more than
+    168 months (672 quarters, shown as weeks), double a tender fleet's 84 months
+    of supply, and no colony fleet, under any program, on a transit of more."""
+
+    LIMIT_Q = 4 * gss.ROUTE_LIMIT_MONTHS
+
+    class _Leg(_Fx):
+        """_Fx with slot 1 at Earth, its legs all `quarters` long, propellant and
+        strength to spare, and the triggers a departure reads besides stubbed."""
+        STUBBED = {"sr_sc_operational": True, "sr_launches_barred": False,
+                   "sr_fl_1_refitting": False, "sr_fl_1_colony_alone": False,
+                   "sr_launch_departs_free": True, "sr_launch_departs_paid": False}
+
+        def __init__(self, quarters=0, transit=0):
+            super().__init__()
+            self.quarters, self.transit = quarters, transit
+            raw = _fx_top_raw(_raw(gss.ROOT / gss.VALUES_OUT))
+            self.limits = {k: _fx_parse(_fx_tokens(raw[k]))[0] for k in ("sr_route_limit_months", "sr_route_limit_quarters")}
+            self.vars["sr_fl_1_loc"] = _fxn(1)
+
+        def num(self, v):
+            if isinstance(v, str):
+                if v.startswith("sr_fl_1_leg_quarters_"):
+                    return _fxn(self.quarters)
+                if v.startswith("sr_transit_months_"):
+                    return _fxn(self.transit)
+                if v.startswith("sr_fl_1_leg_dv_"):
+                    return 0
+                if v in ("sr_fl_1_dv_value", "sr_fl_1_strength"):
+                    return _fxn(100)
+                if v == "sr_launch_never":
+                    return _fxn(999)
+                if v in self.limits:
+                    return self.calc(self.limits[v])
+            return super().num(v)
+
+        def cond(self, key, op, v):
+            if key in self.STUBBED:   # `= yes`, `= no`, or a call with arguments
+                return self.STUBBED[key] == (v != "no")
+            return super().cond(key, op, v)
+
+    def test_the_limit_is_168_months(self):
+        fx = self._Leg()
+        self.assertEqual(fx.num("sr_route_limit_months"), _fxn(168))
+        self.assertEqual(fx.num("sr_route_limit_quarters"), _fxn(self.LIMIT_Q))
+
+    def test_a_fleet_sets_out_on_the_longest_trip_and_no_longer(self):
+        for loc in gsf.LOCATIONS[1:]:
+            with self.subTest(loc=loc.key):
+                self.assertTrue(self._Leg(self.LIMIT_Q).cond(f"sr_fl_1_may_depart_{loc.key}", "=", "yes"))
+                self.assertFalse(self._Leg(self.LIMIT_Q + 1).cond(f"sr_fl_1_may_depart_{loc.key}", "=", "yes"))
+
+    def test_go_says_why_only_for_a_trip_too_long(self):
+        for loc in gsf.LOCATIONS[1:]:
+            for quarters, too_long in ((self.LIMIT_Q, False), (self.LIMIT_Q + 1, True)):
+                with self.subTest(loc=loc.key, quarters=quarters):
+                    fx = self._Leg(quarters)
+                    self.assertFalse(fx.cond("sr_fl_1_pick_too_long", "=", "yes"), "no pick, no reason")
+                    fx.vars["sr_fl_dest_pick_1"] = _fxn(loc.code)
+                    self.assertEqual(fx.cond("sr_fl_1_pick_too_long", "=", "yes"), too_long)
+                    fx.vars["sr_fl_1_loc"] = _fxn(loc.code)   # already there: no trip
+                    self.assertFalse(fx.cond("sr_fl_1_pick_too_long", "=", "yes"))
+
+    def test_every_departure_of_every_slot_reads_the_limit(self):
+        triggers = _fx_top_raw(_raw(gsf.ROOT / gsf.TRIGGERS_OUT))
+        for n in range(1, gsf.SLOTS + 1):
+            for loc in gsf.LOCATIONS:
+                with self.subTest(n=n, loc=loc.key):
+                    self.assertIn(f"sr_fl_{n}_leg_quarters_{loc.key} <= sr_route_limit_quarters",
+                                  triggers[f"sr_fl_{n}_may_depart_{loc.key}"])
+
+    def test_the_races_only_draw_never_picks_a_site_past_the_limit(self):
+        raw = _fx_top_raw(_raw(gsf.glw.ROOT / gsf.glw.VALUES_OUT))
+        keys = [k[len("sr_launch_cost_"):] for k in raw if k.startswith("sr_launch_cost_")]
+        self.assertGreater(len(keys), 10)
+        for k in keys:
+            block = _fx_parse(_fx_tokens(raw[f"sr_launch_cost_{k}"]))[0]
+            for months, cost in ((168, 0), (169, 999)):
+                with self.subTest(body=k, months=months):
+                    self.assertEqual(self._Leg(transit=months).calc(block), _fxn(cost))
+
+    def test_a_colony_target_waits_on_the_limit(self):
+        ready = _fx_top_raw(_raw(gss.ROOT / gss.TRIGGERS_OUT))["sr_cf_target_ready"]
+        arms = re.findall(r"AND = \{ var:sr_cf_target = \d+ .*", ready)
+        self.assertGreater(len(arms), 20)
+        for arm in arms:
+            with self.subTest(arm=arm[:40]):
+                self.assertRegex(arm, r"sr_transit_months_\w+ <= sr_route_limit_months")
+
+    def test_the_text_states_the_limit(self):
+        loc = _loc_english()
+        weeks, months, years = self.LIMIT_Q, gss.ROUTE_LIMIT_MONTHS, gss.ROUTE_LIMIT_MONTHS // 12
+        self.assertEqual(gss.ROUTE_LIMIT_MONTHS % 12, 0)
+        for key, figure in (("je_space_race_widget_dp_route_long_tt", f"#v {weeks}#! weeks"),
+                            ("sr_fl_route_long_tt", f"#v {weeks}#! weeks"),
+                            ("sr_cf_target_too_long_tt", f"#v {months}#! months"),
+                            ("je_space_race_widget_cf_destination_auto_contested", f"within {years} years"),
+                            ("je_space_race_widget_howc_fleets", f"within {years} years")):
+            with self.subTest(key=key):
+                self.assertIn(figure, loc[key])
+        guide = _raw(ROOT / "docs/player_guide/16-space.md")
+        self.assertIn(f"{years} years", guide)
+        self.assertNotIn("15 years", guide)
+        self.assertNotIn("15-year", guide)
+
+
 class HandWrittenWiringTest(unittest.TestCase):
     """Review of #1285: what the generated overrides can't show, the
     hand-written types' and effects' wiring: which element carries which
@@ -5527,7 +5648,7 @@ class MarinesPopupTest(unittest.TestCase):
                 for w, r in zip(gss.panel_order(), rows):
                     self.assertEqual(_override_body(r, "lr_visible").strip(),
                                      f"visible = \"[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
-                                     f"'sr_fl_{n}_loc_value'), '(CFixedPoint){gsf.CODE[w.location]}' ), "
+                                     f"'sr_fl_{n}_loc_value'), '(CFixedPoint){gsf.CODE[gss.fleet_location(w)]}' ), "
                                      f"EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_{w.key}'), "
                                      f"'(CFixedPoint)1' ) )]\"")
 
@@ -5569,14 +5690,14 @@ class MarinesPopupTest(unittest.TestCase):
                 held = (f"global_var:sr_site_holder_{w.key} ?= this "
                         f"NOT = {{ has_global_variable = sr_site_occupier_{w.key} }}")
                 with self.subTest(effect=effect, world=w.key):
-                    self.assertRegex(body, rf"limit = \{{ scope:pick = {w.index} var:sr_fl_\$N\$_loc = {gsf.CODE[w.location]} "
+                    self.assertRegex(body, rf"limit = \{{ scope:pick = {w.index} var:sr_fl_\$N\$_loc = {gsf.CODE[gss.fleet_location(w)]} "
                                            rf"{re.escape(held)} \}}\s*{helper} = \{{ N = \$N\$ KEY = {w.key} \}}")
             self.assertEqual(body.count(helper), len(gss.SITES))
         for n in range(1, gsf.SLOTS + 1):
             pick = _block(self.gen_triggers, f"sr_fl_{n}_pick_ours_here")
             for w in gss.SITES:
                 with self.subTest(slot=n, world=w.key):
-                    self.assertIn(f"AND = {{ scope:pick = {w.index} var:sr_fl_{n}_loc = {gsf.CODE[w.location]} "
+                    self.assertIn(f"AND = {{ scope:pick = {w.index} var:sr_fl_{n}_loc = {gsf.CODE[gss.fleet_location(w)]} "
                                   f"global_var:sr_site_holder_{w.key} ?= this "
                                   f"NOT = {{ has_global_variable = sr_site_occupier_{w.key} }} }}", pick)
 
@@ -5593,16 +5714,18 @@ class MarinesPopupTest(unittest.TestCase):
         self.assertIn("sr_fl_land_marines", _block(self.generated, "sr_fl_land_at"))
         self.assertNotRegex(self.generated, r"(?m)^sr_fl_embark_at = \{")
 
-    def test_mercury_and_venus_can_each_be_picked_at_their_shared_location(self):
+    def test_mercury_and_venus_can_each_be_picked_at_its_own_location(self):
+        """Until 2026-12-05 the two shared a location; each is now its own (the owner: "can we also
+        split Mercury and Venus into two locations?"), and a pick at one is never the other's."""
         sites = {w.key: w for w in gss.SITES}
-        inner = gsf.CODE["inner"]
         for effect in ("sr_fl_land_pick_at", "sr_fl_embark_pick_at"):
             body = _block(self.generated, effect)
-            for key in ("mercury", "venus"):
+            for key, other in (("mercury", "venus"), ("venus", "mercury")):
                 w = sites[key]
                 with self.subTest(effect=effect, world=key):
-                    self.assertEqual(w.location, "inner")
-                    self.assertIn(f"scope:pick = {w.index} var:sr_fl_$N$_loc = {inner} ", body)
+                    self.assertEqual((w.location, gss.fleet_location(w)), ("inner", key))
+                    self.assertIn(f"scope:pick = {w.index} var:sr_fl_$N$_loc = {gsf.CODE[key]} ", body)
+                    self.assertNotIn(f"scope:pick = {w.index} var:sr_fl_$N$_loc = {gsf.CODE[other]} ", body)
 
 
 class TargetPopupTest(unittest.TestCase):
@@ -5637,7 +5760,7 @@ class TargetPopupTest(unittest.TestCase):
                 for w, r in zip(gss.panel_order(), rows):
                     self.assertEqual(_override_body(r, "fr_visible").strip(),
                                      f"visible = \"[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
-                                     f"'sr_fl_{n}_loc_value'), '(CFixedPoint){gsf.CODE[w.location]}' )]\"")
+                                     f"'sr_fl_{n}_loc_value'), '(CFixedPoint){gsf.CODE[gss.fleet_location(w)]}' )]\"")
 
     def test_each_row_passes_its_slot_and_world_and_closes(self):
         for n, slot in enumerate(self.slots, 1):
@@ -5683,7 +5806,7 @@ class TargetPopupTest(unittest.TestCase):
             here = _block(self.gen_triggers, f"sr_fl_{n}_pick_world_here")
             with self.subTest(slot=n):
                 self.assertEqual(re.findall(rf"scope:pick = (\d+) var:sr_fl_{n}_loc = (\d+)", here),
-                                 [(str(w.index), str(gsf.CODE[w.location])) for w in gss.SITES])
+                                 [(str(w.index), str(gsf.CODE[gss.fleet_location(w)])) for w in gss.SITES])
 
     def test_set_target_charges_its_price(self):
         body = _block(self.generated, "sr_fl_set_target_at")

@@ -1626,7 +1626,7 @@ class FleetCardTest(unittest.TestCase):
         self.assertIn(f'texture = "{SR_ICONS}track_ship.dds"', self.row)
 
     def test_the_head_wears_its_location_s_world(self):
-        """One slot, the nine locations' icons taking turns on the code of where
+        """One slot, the eighteen locations' icons taking turns on the code of where
         the fleet is, or is bound; the textures are Locations' own."""
         from scripts.generators import gen_space_fleets as gsf
         head = self.row[:self.row.index('block "fl_where"')]
@@ -1676,7 +1676,9 @@ class FleetCardTest(unittest.TestCase):
 
 class LocationsStripTest(unittest.TestCase):
     """Locations is a strip (owner, 2026-11-14): a captions' column, then a
-    column per location from Earth outward, each under its world's icon."""
+    column per location from Earth outward, each under its world's icon. Since
+    2026-12-05 eighteen locations, on two lines of nine: Earth to Hygiea, then
+    Jupiter out, each line with its captions' column."""
 
     @classmethod
     def setUpClass(cls):
@@ -1688,24 +1690,28 @@ class LocationsStripTest(unittest.TestCase):
         rows = _read(os.path.join(REPO, "gui", "journal_entry_widgets", "sr_fleets_generated_rows.gui"))
         strip = rows[rows.index("type te_sr_location_cells = flowcontainer"):rows.index("type te_sr_xfer_popup_body")]
         cls.strip = strip
-        cls.cells = re.findall(r"te_sr_location_cell = \{.*?\n\t\t\}\n", strip, re.S)
+        cls.cells = re.findall(r"te_sr_location_cell = \{.*?\n\t\t\t\}\n", strip, re.S)
 
     def test_the_strip_fits_the_column_and_its_lines_line_up(self):
-        self.assertIn("direction = horizontal", self.strip)
-        self.assertLess(self.strip.index("te_sr_location_captions = {}"), self.strip.index("te_sr_location_cell = {"))
+        self.assertIn("direction = vertical", self.strip)
+        lines = self.strip.split("\n\t\tflowcontainer = {\n\t\t\tdirection = horizontal\n")[1:]
+        self.assertEqual([line.count("te_sr_location_cell = {") for line in lines],
+                         [len(line) for line in self.gsf.LOCATION_LINES])
+        for line in lines:
+            self.assertLess(line.index("te_sr_location_captions = {}"), line.index("te_sr_location_cell = {"))
         heights = lambda body, width: [int(h) for h in re.findall(rf"(?m)^\t\t\tsize = \{{ {width} (\d+) \}}", body)]  # noqa: E731
         self.assertEqual(heights(self.cell, 50), heights(self.captions, 26))
         self.assertEqual(len(heights(self.cell, 50)), 6)
-        self.assertLessEqual(26 + 9 * 50, 480)
+        self.assertLessEqual(26 + max(len(line) for line in self.gsf.LOCATION_LINES) * 50, 480)
         self.assertNotIn("te_sr_location_row", self.gui)
         self.assertNotIn("te_sr_location_header_row", self.gui)
 
     def test_each_location_wears_its_world_and_names_it_on_hover(self):
-        self.assertEqual(len(self.cells), 9)
+        self.assertEqual(len(self.cells), 18)
         for lc, cell in zip(self.gsf.LOCATIONS, self.cells):
             with self.subTest(location=lc.key):
-                self.assertIn(f'blockoverride "loc_name" {{\n\t\t\t\ttooltip = "sr_loc_name_{lc.key}"', cell)
-                self.assertIn(f'blockoverride "loc_icon" {{\n\t\t\t\ttexture = "{self.gsf.LOCATION_ICONS[lc.key]}"', cell)
+                self.assertIn(f'blockoverride "loc_name" {{\n\t\t\t\t\ttooltip = "sr_loc_name_{lc.key}"', cell)
+                self.assertIn(f'blockoverride "loc_icon" {{\n\t\t\t\t\ttexture = "{self.gsf.LOCATION_ICONS[lc.key]}"', cell)
 
     def test_a_caption_is_an_icon_with_its_word_on_hover(self):
         self.assertEqual(re.findall(r'tooltip = "je_space_race_widget_loc_(\w+)"', self.captions),

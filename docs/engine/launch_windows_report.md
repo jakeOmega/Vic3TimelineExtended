@@ -18,7 +18,11 @@ Computed by `scripts/generators/gen_launch_windows.py` (Global Commons spec § 5
 | Saturn system | 3 | 5 | 230 | 12.4 | 8.52–9.38 |
 | Uranus system | 4 | 4 | 236 | 12.1 | 8.96–9.41 |
 | Neptune system | 4 | 2 | 237 | 12.1 | 9.10–9.90 |
-| Kuiper Belt | 5 | 5 | 237 | 12.0 | 11.93–19.30 |
+| Pluto | 5 | 1 | 237 | 12.0 | 11.93–19.30 |
+| Eris | 5 | 1 | 238 | 12.0 | 10.82–26.30 |
+| Makemake | 5 | 1 | 237 | 12.0 | 11.79–21.18 |
+| Haumea | 5 | 1 | 237 | 12.0 | 12.46–21.13 |
+| Sedna | 5 | 1 | 238 | 12.0 | 12.14–15.74 |
 
 Not gated: the Moon, Mercury, the Deep-Space and Interstellar Probes (spec § 5.2).
 
@@ -31,10 +35,10 @@ Premium by signed months from the optimum. Months −1 to +1 are the window: fre
 | Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
 |---|---|---|---|---|---|
 | -14 | +335% | +290% to +411% | +83% | +75% to +96% | 5.440 |
-| -13 | +476% | +377% to +607% | +105% | +90% to +123% | 6.476 |
-| -12 | +861% | +625% to +1,167% | +154% | +126% to +184% | 8.373 |
-| -11 | +1,860% | +1,281% to +2,711% | +240% | +194% to +294% | 11.010 |
-| -10 | +3,711% | +2,066% to +6,244% | +347% | +254% to +451% | 13.470 |
+| -13 | +476% | +376% to +607% | +105% | +90% to +123% | 6.476 |
+| -12 | +861% | +625% to +1,167% | +154% | +126% to +184% | 8.372 |
+| -11 | +1,860% | +1,280% to +2,710% | +240% | +194% to +294% | 11.009 |
+| -10 | +3,711% | +2,066% to +6,244% | +347% | +254% to +451% | 13.469 |
 | -9 | +2,896% | +1,508% to +4,703% | +305% | +213% to +391% | 12.579 |
 | -8 | +1,901% | +1,079% to +2,718% | +243% | +176% to +295% | 11.085 |
 | -7 | +1,185% | +758% to +1,644% | +186% | +142% to +224% | 9.446 |
@@ -56,9 +60,9 @@ Premium by signed months from the optimum. Months −1 to +1 are the window: fre
 | +9 | +251% | +208% to +291% | +68% | +59% to +75% | 4.650 |
 | +10 | +252% | +225% to +283% | +68% | +62% to +74% | 4.660 |
 | +11 | +290% | +256% to +333% | +75% | +69% to +83% | 5.038 |
-| +12 | +441% | +344% to +579% | +100% | +85% to +120% | 6.246 |
+| +12 | +441% | +344% to +579% | +100% | +85% to +120% | 6.245 |
 | +13 | +825% | +606% to +1,135% | +150% | +123% to +181% | 8.232 |
-| +14 | +1,733% | +1,207% to +2,472% | +231% | +188% to +280% | 10.762 |
+| +14 | +1,733% | +1,207% to +2,471% | +231% | +188% to +280% | 10.761 |
 
 Minimum of the raw curve: month +0.
 
@@ -80,8 +84,8 @@ Minimum of the raw curve: month +0.
 | +2 | +46% | +0% to +219% | +17% | +0% to +61% | 1.398 |
 | +3 | +191% | +33% to +633% | +55% | +12% to +127% | 3.956 |
 | +4 | +328% | +107% to +732% | +82% | +35% to +139% | 5.378 |
-| +5 | +422% | +148% to +641% | +97% | +45% to +128% | 6.113 |
-| +6 | +910% | +319% to +3,483% | +159% | +80% to +335% | 8.557 |
+| +5 | +422% | +148% to +641% | +97% | +45% to +128% | 6.112 |
+| +6 | +910% | +319% to +3,483% | +159% | +80% to +335% | 8.556 |
 | +7 | +2,196% | +746% to +11,764% | +263% | +141% to +612% | 11.595 |
 | +8 | +6,260% | +3,137% to +16,505% | +451% | +318% to +718% | 15.365 |
 | +9 | +10,413% | +5,550% to +28,092% | +578% | +425% to +917% | 17.224 |
@@ -92,13 +96,13 @@ Minimum of the raw curve: month +1.
 
 | Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
 |---|---|---|---|---|---|
-| -9 | +2,057% | +598% to +16,288% | +253% | +122% to +714% | 11.364 |
-| -8 | +6,121% | +1,094% to +22,278% | +446% | +177% to +825% | 15.283 |
-| -7 | +15,122% | +6,877% to +33,933% | +689% | +473% to +999% | 18.594 |
-| -6 | +9,725% | +2,615% to +31,549% | +559% | +289% to +966% | 16.974 |
+| -9 | +2,057% | +598% to +16,261% | +253% | +122% to +713% | 11.363 |
+| -8 | +6,119% | +1,094% to +22,278% | +446% | +177% to +825% | 15.282 |
+| -7 | +15,122% | +6,877% to +33,930% | +689% | +473% to +999% | 18.594 |
+| -6 | +9,725% | +2,615% to +31,541% | +559% | +289% to +966% | 16.974 |
 | -5 | +2,543% | +811% to +7,218% | +284% | +148% to +484% | 12.116 |
-| -4 | +754% | +273% to +2,092% | +141% | +72% to +256% | 7.934 |
-| -3 | +234% | +77% to +745% | +64% | +27% to +141% | 4.461 |
+| -4 | +754% | +273% to +2,093% | +141% | +72% to +256% | 7.934 |
+| -3 | +234% | +77% to +746% | +64% | +27% to +141% | 4.461 |
 | -2 | +52% | +3% to +197% | +19% | +1% to +56% | 1.546 |
 | -1 | free | +0% to +52% | free | +0% to +19% | 0.343 |
 | +0 | free | +0% to +35% | free | +0% to +13% | 0.193 |
@@ -109,8 +113,8 @@ Minimum of the raw curve: month +1.
 | +5 | +481% | +181% to +944% | +106% | +53% to +162% | 6.508 |
 | +6 | +545% | +163% to +1,320% | +115% | +49% to +198% | 6.899 |
 | +7 | +673% | +180% to +2,078% | +132% | +53% to +255% | 7.569 |
-| +8 | +1,831% | +303% to +16,826% | +238% | +77% to +724% | 10.955 |
-| +9 | +6,593% | +995% to +25,972% | +463% | +167% to +885% | 15.554 |
+| +8 | +1,831% | +303% to +16,826% | +238% | +77% to +724% | 10.954 |
+| +9 | +6,593% | +994% to +25,972% | +463% | +167% to +885% | 15.553 |
 
 Minimum of the raw curve: month +0.
 
@@ -118,11 +122,11 @@ Minimum of the raw curve: month +0.
 
 | Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
 |---|---|---|---|---|---|
-| -9 | +751% | +301% to +1,885% | +141% | +77% to +242% | 7.921 |
-| -8 | +1,333% | +311% to +4,203% | +199% | +79% to +370% | 9.851 |
-| -7 | +2,861% | +383% to +14,119% | +303% | +91% to +667% | 12.536 |
-| -6 | +6,459% | +1,905% to +26,129% | +458% | +243% to +887% | 15.479 |
-| -5 | +5,168% | +1,987% to +10,350% | +410% | +249% to +576% | 14.668 |
+| -9 | +750% | +301% to +1,880% | +141% | +77% to +241% | 7.920 |
+| -8 | +1,333% | +311% to +4,203% | +199% | +79% to +370% | 9.850 |
+| -7 | +2,860% | +383% to +14,109% | +303% | +91% to +667% | 12.534 |
+| -6 | +6,455% | +1,903% to +26,104% | +458% | +243% to +887% | 15.477 |
+| -5 | +5,167% | +1,987% to +10,350% | +410% | +249% to +576% | 14.667 |
 | -4 | +1,529% | +564% to +3,272% | +215% | +118% to +325% | 10.324 |
 | -3 | +407% | +159% to +788% | +95% | +48% to +145% | 6.007 |
 | -2 | +76% | +29% to +156% | +26% | +11% to +47% | 2.082 |
@@ -133,10 +137,10 @@ Minimum of the raw curve: month +0.
 | +3 | +236% | +79% to +410% | +65% | +27% to +95% | 4.486 |
 | +4 | +390% | +102% to +671% | +92% | +33% to +132% | 5.877 |
 | +5 | +550% | +121% to +1,081% | +116% | +39% to +176% | 6.923 |
-| +6 | +706% | +151% to +2,230% | +136% | +46% to +265% | 7.720 |
-| +7 | +1,175% | +216% to +9,889% | +185% | +60% to +564% | 9.417 |
-| +8 | +2,679% | +489% to +24,635% | +292% | +107% to +864% | 12.301 |
-| +9 | +5,987% | +1,953% to +36,823% | +441% | +246% to +1,036% | 15.202 |
+| +6 | +706% | +151% to +2,229% | +136% | +46% to +265% | 7.719 |
+| +7 | +1,174% | +216% to +9,888% | +185% | +60% to +564% | 9.416 |
+| +8 | +2,676% | +489% to +24,615% | +292% | +107% to +863% | 12.297 |
+| +9 | +5,982% | +1,948% to +36,788% | +441% | +246% to +1,036% | 15.200 |
 
 Minimum of the raw curve: month +0.
 
@@ -144,27 +148,27 @@ Minimum of the raw curve: month +0.
 
 | Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
 |---|---|---|---|---|---|
-| -10 | +742% | +42% to +18,506% | +140% | +16% to +757% | 7.883 |
-| -9 | +1,951% | +43% to +14,170% | +246% | +16% to +669% | 11.177 |
-| -8 | +5,902% | +158% to +59,481% | +438% | +48% to +1,283% | 15.150 |
-| -7 | +15,101% | +588% to +100,000% | +689% | +121% to +2,275% | 18.589 |
-| -6 | +10,299% | +942% to +100,000% | +575% | +162% to +1,802% | 17.184 |
-| -5 | +3,869% | +338% to +26,391% | +354% | +84% to +891% | 13.620 |
-| -4 | +1,319% | +93% to +7,000% | +198% | +31% to +477% | 9.815 |
-| -3 | +538% | +1% to +1,996% | +114% | +0% to +249% | 6.855 |
-| -2 | +173% | +0% to +683% | +51% | +0% to +133% | 3.710 |
-| -1 | free | +0% to +236% | free | +0% to +65% | 1.683 |
-| +0 | free | +0% to +141% | free | +0% to +44% | 0.845 |
+| -10 | +710% | +40% to +18,506% | +136% | +15% to +757% | 7.742 |
+| -9 | +1,805% | +36% to +13,146% | +236% | +14% to +645% | 10.905 |
+| -8 | +5,083% | +120% to +59,480% | +407% | +38% to +1,283% | 14.608 |
+| -7 | +13,602% | +588% to +100,000% | +656% | +121% to +2,275% | 18.204 |
+| -6 | +9,996% | +942% to +100,000% | +567% | +162% to +1,802% | 17.074 |
+| -5 | +4,077% | +338% to +26,391% | +364% | +84% to +891% | 13.809 |
+| -4 | +1,359% | +93% to +7,000% | +201% | +31% to +477% | 9.917 |
+| -3 | +527% | +1% to +1,996% | +113% | +0% to +249% | 6.790 |
+| -2 | +160% | +0% to +683% | +48% | +0% to +133% | 3.541 |
+| -1 | free | +0% to +209% | free | +0% to +59% | 1.562 |
+| +0 | free | +0% to +141% | free | +0% to +44% | 0.860 |
 | +1 | free | +0% to +85% | free | +0% to +29% | 0.461 |
-| +2 | +55% | +0% to +281% | +20% | +0% to +73% | 1.614 |
-| +3 | +234% | +0% to +1,799% | +64% | +0% to +235% | 4.463 |
-| +4 | +609% | +0% to +4,582% | +124% | +0% to +386% | 7.249 |
-| +5 | +796% | +15% to +9,777% | +146% | +6% to +561% | 8.113 |
-| +6 | +1,357% | +6% to +33,712% | +201% | +2% to +996% | 9.912 |
-| +7 | +3,144% | +27% to +100,000% | +318% | +10% to +1,689% | 12.873 |
-| +8 | +7,483% | +112% to +59,668% | +493% | +36% to +1,285% | 16.015 |
-| +9 | +5,544% | +250% to +44,117% | +425% | +67% to +1,124% | 14.923 |
-| +10 | +2,063% | +237% to +12,432% | +254% | +65% to +629% | 11.374 |
+| +2 | +51% | +0% to +281% | +19% | +0% to +73% | 1.532 |
+| +3 | +221% | +0% to +1,799% | +62% | +0% to +235% | 4.316 |
+| +4 | +549% | +0% to +4,582% | +116% | +0% to +386% | 6.922 |
+| +5 | +733% | +12% to +8,845% | +139% | +5% to +534% | 7.843 |
+| +6 | +1,331% | +5% to +33,713% | +199% | +2% to +996% | 9.847 |
+| +7 | +2,985% | +6% to +100,000% | +309% | +2% to +1,689% | 12.687 |
+| +8 | +6,241% | +17% to +59,667% | +451% | +7% to +1,285% | 15.354 |
+| +9 | +5,874% | +250% to +44,118% | +437% | +67% to +1,124% | 15.133 |
+| +10 | +1,991% | +100% to +12,432% | +249% | +33% to +629% | 11.249 |
 
 Minimum of the raw curve: month +1.
 
@@ -173,9 +177,9 @@ Minimum of the raw curve: month +1.
 | Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
 |---|---|---|---|---|---|
 | -8 | +1,488% | +469% to +5,921% | +212% | +104% to +439% | 10.231 |
-| -7 | +4,395% | +959% to +19,027% | +378% | +164% to +767% | 14.081 |
-| -6 | +13,057% | +3,425% to +67,199% | +643% | +333% to +1,354% | 18.054 |
-| -5 | +6,895% | +2,585% to +23,481% | +473% | +287% to +845% | 15.717 |
+| -7 | +4,394% | +958% to +19,022% | +378% | +164% to +767% | 14.080 |
+| -6 | +13,055% | +3,425% to +67,199% | +643% | +333% to +1,354% | 18.054 |
+| -5 | +6,894% | +2,585% to +23,481% | +473% | +287% to +845% | 15.716 |
 | -4 | +1,740% | +653% to +4,837% | +231% | +129% to +397% | 10.775 |
 | -3 | +444% | +161% to +994% | +101% | +48% to +167% | 6.267 |
 | -2 | +80% | +16% to +175% | +27% | +6% to +52% | 2.168 |
@@ -185,10 +189,10 @@ Minimum of the raw curve: month +1.
 | +2 | +86% | +27% to +192% | +29% | +10% to +55% | 2.294 |
 | +3 | +205% | +74% to +436% | +58% | +26% to +99% | 4.127 |
 | +4 | +328% | +158% to +740% | +82% | +48% to +140% | 5.376 |
-| +5 | +459% | +190% to +1,073% | +103% | +55% to +175% | 6.364 |
-| +6 | +873% | +197% to +3,693% | +155% | +56% to +346% | 8.418 |
-| +7 | +2,188% | +280% to +8,496% | +262% | +73% to +524% | 11.582 |
-| +8 | +6,832% | +1,133% to +24,080% | +471% | +181% to +855% | 15.683 |
+| +5 | +458% | +190% to +1,073% | +103% | +55% to +175% | 6.364 |
+| +6 | +873% | +197% to +3,688% | +155% | +56% to +346% | 8.418 |
+| +7 | +2,187% | +280% to +8,496% | +262% | +73% to +524% | 11.581 |
+| +8 | +6,830% | +1,133% to +24,070% | +471% | +181% to +855% | 15.682 |
 
 Minimum of the raw curve: month +0.
 
@@ -308,25 +312,113 @@ Minimum of the raw curve: month +0.
 
 Minimum of the raw curve: month +0.
 
-### Kuiper Belt
+### Pluto
 
 | Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
 |---|---|---|---|---|---|
-| -7 | +567% | +0% to +4,203% | +118% | +0% to +370% | 7.022 |
-| -6 | +1,434% | +3% to +17,828% | +207% | +1% to +744% | 10.103 |
-| -5 | +3,784% | +102% to +54,166% | +350% | +34% to +1,231% | 13.540 |
-| -4 | +3,358% | +202% to +25,978% | +329% | +58% to +885% | 13.110 |
+| -7 | +565% | +0% to +4,203% | +118% | +0% to +370% | 7.010 |
+| -6 | +1,420% | +3% to +17,457% | +206% | +1% to +737% | 10.068 |
+| -5 | +3,738% | +102% to +54,166% | +348% | +34% to +1,231% | 13.496 |
+| -4 | +3,346% | +201% to +25,978% | +329% | +57% to +885% | 13.097 |
 | -3 | +1,422% | +274% to +4,321% | +206% | +72% to +375% | 10.074 |
-| -2 | +318% | +38% to +875% | +80% | +14% to +155% | 5.294 |
-| -1 | free | +0% to +310% | free | +0% to +79% | 2.674 |
-| +0 | free | +0% to +107% | free | +0% to +35% | 0.922 |
+| -2 | +319% | +38% to +875% | +80% | +14% to +155% | 5.299 |
+| -1 | free | +0% to +310% | free | +0% to +79% | 2.679 |
+| +0 | free | +0% to +107% | free | +0% to +35% | 0.928 |
 | +1 | free | +0% to +99% | free | +0% to +33% | 0.360 |
-| +2 | +43% | +0% to +384% | +16% | +0% to +91% | 1.313 |
-| +3 | +137% | +0% to +902% | +43% | +0% to +158% | 3.199 |
-| +4 | +216% | +0% to +1,290% | +60% | +0% to +195% | 4.258 |
-| +5 | +552% | +0% to +4,209% | +116% | +0% to +370% | 6.937 |
-| +6 | +1,373% | +4% to +16,306% | +202% | +2% to +714% | 9.953 |
-| +7 | +3,680% | +103% to +58,670% | +345% | +34% to +1,275% | 13.439 |
+| +2 | +42% | +0% to +384% | +16% | +0% to +91% | 1.298 |
+| +3 | +137% | +0% to +902% | +43% | +0% to +158% | 3.198 |
+| +4 | +215% | +0% to +1,290% | +60% | +0% to +195% | 4.248 |
+| +5 | +550% | +0% to +4,209% | +116% | +0% to +370% | 6.925 |
+| +6 | +1,361% | +4% to +15,965% | +201% | +2% to +707% | 9.922 |
+| +7 | +3,638% | +103% to +58,670% | +343% | +34% to +1,275% | 13.398 |
+
+Minimum of the raw curve: month +1.
+
+### Eris
+
+| Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
+|---|---|---|---|---|---|
+| -7 | +194% | +0% to +26,661% | +56% | +0% to +895% | 3.996 |
+| -6 | +482% | +0% to +85,100% | +106% | +0% to +1,502% | 6.516 |
+| -5 | +1,368% | +0% to +100,000% | +202% | +0% to +2,388% | 9.941 |
+| -4 | +3,338% | +191% to +59,420% | +328% | +55% to +1,283% | 13.088 |
+| -3 | +1,555% | +201% to +9,309% | +217% | +57% to +548% | 10.383 |
+| -2 | +281% | +120% to +1,030% | +73% | +38% to +171% | 4.948 |
+| -1 | free | +2% to +1,297% | free | +1% to +196% | 3.143 |
+| +0 | free | +0% to +317% | free | +0% to +80% | 1.050 |
+| +1 | free | +0% to +81% | free | +0% to +28% | 0.405 |
+| +2 | +58% | +0% to +588% | +21% | +0% to +121% | 1.683 |
+| +3 | +149% | +0% to +1,509% | +45% | +0% to +213% | 3.370 |
+| +4 | +98% | +0% to +5,260% | +32% | +0% to +414% | 2.532 |
+| +5 | +185% | +0% to +26,300% | +54% | +0% to +890% | 3.872 |
+| +6 | +475% | +0% to +83,981% | +105% | +0% to +1,494% | 6.470 |
+| +7 | +1,341% | +0% to +100,000% | +199% | +0% to +2,415% | 9.870 |
+
+Minimum of the raw curve: month +1.
+
+### Makemake
+
+| Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
+|---|---|---|---|---|---|
+| -7 | +469% | +0% to +10,732% | +104% | +0% to +586% | 6.433 |
+| -6 | +1,289% | +0% to +15,683% | +195% | +0% to +701% | 9.735 |
+| -5 | +3,896% | +115% to +53,339% | +355% | +37% to +1,223% | 13.645 |
+| -4 | +4,510% | +474% to +24,790% | +383% | +105% to +866% | 14.174 |
+| -3 | +1,735% | +199% to +6,859% | +231% | +57% to +472% | 10.765 |
+| -2 | +498% | +57% to +1,794% | +109% | +20% to +235% | 6.615 |
+| -1 | free | +0% to +748% | free | +0% to +141% | 3.886 |
+| +0 | free | +0% to +217% | free | +0% to +61% | 1.436 |
+| +1 | free | +0% to +97% | free | +0% to +32% | 0.395 |
+| +2 | +28% | +0% to +500% | +11% | +0% to +109% | 0.920 |
+| +3 | +87% | +0% to +1,535% | +29% | +0% to +215% | 2.306 |
+| +4 | +176% | +0% to +2,864% | +52% | +0% to +303% | 3.760 |
+| +5 | +452% | +0% to +10,754% | +102% | +0% to +587% | 6.322 |
+| +6 | +1,252% | +0% to +15,014% | +192% | +0% to +687% | 9.636 |
+| +7 | +3,790% | +117% to +56,523% | +350% | +38% to +1,255% | 13.546 |
+
+Minimum of the raw curve: month +1.
+
+### Haumea
+
+| Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
+|---|---|---|---|---|---|
+| -7 | +665% | +0% to +9,466% | +131% | +0% to +552% | 7.530 |
+| -6 | +2,021% | +0% to +12,704% | +251% | +0% to +635% | 11.301 |
+| -5 | +5,664% | +210% to +51,101% | +429% | +59% to +1,200% | 15.001 |
+| -4 | +5,876% | +1,750% to +22,380% | +437% | +232% to +827% | 15.134 |
+| -3 | +1,776% | +267% to +5,820% | +234% | +71% to +435% | 10.848 |
+| -2 | +540% | +81% to +2,337% | +114% | +28% to +272% | 6.865 |
+| -1 | free | +3% to +801% | free | +1% to +147% | 3.994 |
+| +0 | free | +0% to +213% | free | +0% to +60% | 1.556 |
+| +1 | free | +0% to +53% | free | +0% to +19% | 0.382 |
+| +2 | +33% | +0% to +383% | +12% | +0% to +91% | 1.049 |
+| +3 | +131% | +0% to +1,223% | +41% | +0% to +189% | 3.099 |
+| +4 | +244% | +0% to +3,379% | +66% | +0% to +330% | 4.568 |
+| +5 | +640% | +0% to +9,348% | +128% | +0% to +549% | 7.403 |
+| +6 | +1,946% | +0% to +11,899% | +246% | +0% to +616% | 11.169 |
+| +7 | +5,401% | +210% to +47,508% | +419% | +59% to +1,161% | 14.828 |
+
+Minimum of the raw curve: month +1.
+
+### Sedna
+
+| Months | Premium | Cycles range | NTP premium | NTP cycles range | Extra delta-v (km/s) |
+|---|---|---|---|---|---|
+| -7 | +1,616% | +9% to +17,844% | +222% | +4% to +745% | 10.517 |
+| -6 | +9,934% | +142% to +100,000% | +565% | +44% to +1,778% | 17.052 |
+| -5 | +24,996% | +1,241% to +100,000% | +869% | +191% to +1,753% | 20.444 |
+| -4 | +7,396% | +2,034% to +22,010% | +490% | +252% to +820% | 15.973 |
+| -3 | +1,368% | +531% to +3,510% | +202% | +113% to +337% | 9.940 |
+| -2 | +251% | +78% to +483% | +68% | +27% to +106% | 4.650 |
+| -1 | free | +0% to +217% | free | +0% to +61% | 2.124 |
+| +0 | free | +0% to +75% | free | +0% to +26% | 0.627 |
+| +1 | free | +0% to +38% | free | +0% to +14% | 0.224 |
+| +2 | +32% | +0% to +127% | +12% | +0% to +40% | 1.026 |
+| +3 | +95% | +0% to +314% | +32% | +0% to +79% | 2.476 |
+| +4 | +332% | +0% to +2,694% | +82% | +0% to +293% | 5.412 |
+| +5 | +1,608% | +9% to +18,593% | +221% | +4% to +759% | 10.500 |
+| +6 | +9,761% | +135% to +100,000% | +560% | +42% to +1,807% | 16.987 |
+| +7 | +25,363% | +1,189% to +100,000% | +875% | +186% to +1,741% | 20.497 |
 
 Minimum of the raw curve: month +1.
 
@@ -398,14 +490,18 @@ The months a colony fleet takes (solar colonization slices 2-3 design § 2), rou
 | Ceres | 16 | 6–9 | 2 | 1 |
 | Vesta | 13 | 5–6 | 1–2 | 1 |
 | Psyche | 18 | 6–8 | 2 | 1 |
-| Pallas | 17 | 7–14 | 2 | 1 |
+| Pallas | 17 | 8–14 | 2 | 1 |
 | Hygiea | 18 | 6–8 | 2 | 1 |
 | Jupiter system | 33 | 7–9 | 2 | 1 |
 | Venus | 5 | 1–2 | 1 | 1 |
 | Saturn system | 73 | 16–18 | 3–4 | 2 |
 | Uranus system | 192 | 37–40 | 6 | 2 |
 | Neptune system | 369 | 57–63 | 9–10 | 3 |
-| Kuiper Belt | 611 | 133–303 | 12–13 | 4 |
+| Pluto | 613 | 133–303 | 12–13 | 4 |
+| Eris | 1399 | 345–838 | 27 | 7 |
+| Makemake | 750 | 213–416 | 14–15 | 4 |
+| Haumea | 627 | 196–431 | 14 | 4 |
+| Sedna | 1510 | 313–428 | 27–28 | 7 |
 | Mercury (no window) | 4 | 3 | 1 | 1 |
 | The Moon (no window) | 0 | 0 | 0 | 0 |
 
@@ -525,12 +621,12 @@ The months a colony fleet takes (solar colonization slices 2-3 design § 2), rou
 | -7 | 17 | 2 | 1 |
 | -6 | 15 | 2 | 1 |
 | -5 | 15 | 2 | 1 |
-| -4 | 12 | 2 | 1 |
+| -4 | 13 | 2 | 1 |
 | -3 | 13 | 2 | 1 |
 | -2 | 14 | 2 | 1 |
 | -1 | 14 | 2 | 1 |
 | +0 | 13 | 2 | 1 |
-| +1 | 7 | 2 | 1 |
+| +1 | 8 | 2 | 1 |
 | +2 | 8 | 1 | 1 |
 | +3 | 11 | 1 | 1 |
 | +4 | 17 | 1 | 1 |
@@ -669,14 +765,14 @@ The months a colony fleet takes (solar colonization slices 2-3 design § 2), rou
 | +6 | 369 | 9 | 3 |
 | +7 | 369 | 9 | 3 |
 
-### Kuiper Belt: transit by month
+### Pluto: transit by month
 
 | Months | Fusion | Fusion torch | Antimatter |
 |---|---|---|---|
-| -7 | 611 | 12 | 4 |
-| -6 | 611 | 12 | 4 |
-| -5 | 611 | 12 | 4 |
-| -4 | 611 | 13 | 4 |
+| -7 | 613 | 12 | 4 |
+| -6 | 613 | 12 | 4 |
+| -5 | 613 | 12 | 4 |
+| -4 | 613 | 13 | 4 |
 | -3 | 222 | 13 | 4 |
 | -2 | 218 | 13 | 4 |
 | -1 | 303 | 13 | 4 |
@@ -684,89 +780,403 @@ The months a colony fleet takes (solar colonization slices 2-3 design § 2), rou
 | +1 | 150 | 12 | 4 |
 | +2 | 243 | 12 | 4 |
 | +3 | 459 | 12 | 4 |
-| +4 | 611 | 12 | 4 |
-| +5 | 611 | 12 | 4 |
-| +6 | 611 | 12 | 4 |
-| +7 | 611 | 12 | 4 |
+| +4 | 613 | 12 | 4 |
+| +5 | 613 | 12 | 4 |
+| +6 | 613 | 12 | 4 |
+| +7 | 613 | 12 | 4 |
+
+### Eris: transit by month
+
+| Months | Fusion | Fusion torch | Antimatter |
+|---|---|---|---|
+| -7 | 1399 | 26 | 6 |
+| -6 | 1399 | 27 | 6 |
+| -5 | 1399 | 27 | 6 |
+| -4 | 1399 | 27 | 6 |
+| -3 | 906 | 27 | 7 |
+| -2 | 588 | 27 | 7 |
+| -1 | 838 | 27 | 7 |
+| +0 | 814 | 27 | 7 |
+| +1 | 345 | 27 | 7 |
+| +2 | 501 | 27 | 6 |
+| +3 | 1105 | 27 | 6 |
+| +4 | 1399 | 26 | 6 |
+| +5 | 1399 | 26 | 6 |
+| +6 | 1399 | 26 | 6 |
+| +7 | 1399 | 27 | 6 |
+
+### Makemake: transit by month
+
+| Months | Fusion | Fusion torch | Antimatter |
+|---|---|---|---|
+| -7 | 750 | 14 | 4 |
+| -6 | 750 | 14 | 4 |
+| -5 | 750 | 14 | 4 |
+| -4 | 750 | 14 | 4 |
+| -3 | 360 | 15 | 4 |
+| -2 | 331 | 15 | 4 |
+| -1 | 416 | 15 | 4 |
+| +0 | 327 | 14 | 4 |
+| +1 | 213 | 14 | 4 |
+| +2 | 350 | 14 | 4 |
+| +3 | 644 | 14 | 4 |
+| +4 | 750 | 14 | 4 |
+| +5 | 750 | 14 | 4 |
+| +6 | 750 | 14 | 4 |
+| +7 | 750 | 14 | 4 |
+
+### Haumea: transit by month
+
+| Months | Fusion | Fusion torch | Antimatter |
+|---|---|---|---|
+| -7 | 627 | 13 | 4 |
+| -6 | 627 | 13 | 4 |
+| -5 | 627 | 14 | 4 |
+| -4 | 627 | 14 | 4 |
+| -3 | 287 | 14 | 4 |
+| -2 | 295 | 14 | 4 |
+| -1 | 431 | 14 | 4 |
+| +0 | 288 | 14 | 4 |
+| +1 | 196 | 14 | 4 |
+| +2 | 312 | 13 | 4 |
+| +3 | 570 | 13 | 4 |
+| +4 | 627 | 13 | 4 |
+| +5 | 627 | 13 | 4 |
+| +6 | 627 | 13 | 4 |
+| +7 | 627 | 14 | 4 |
+
+### Sedna: transit by month
+
+| Months | Fusion | Fusion torch | Antimatter |
+|---|---|---|---|
+| -7 | 1510 | 27 | 7 |
+| -6 | 1510 | 27 | 7 |
+| -5 | 1510 | 28 | 7 |
+| -4 | 1110 | 28 | 7 |
+| -3 | 502 | 28 | 7 |
+| -2 | 535 | 28 | 7 |
+| -1 | 417 | 28 | 7 |
+| +0 | 313 | 28 | 7 |
+| +1 | 428 | 27 | 7 |
+| +2 | 725 | 27 | 7 |
+| +3 | 1254 | 27 | 7 |
+| +4 | 1510 | 27 | 7 |
+| +5 | 1510 | 27 | 7 |
+| +6 | 1510 | 27 | 7 |
+| +7 | 1510 | 28 | 7 |
 
 ## Fleets' legs
 
-The legs between the nine fleet locations (solar colonization slice 6 design § 1.2), in `common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: Mercury and Venus to Venus, Mars to Mars, the Asteroid Belt to Ceres, the Jupiter system to Jupiter, the Saturn system to Saturn, the Uranus system to Uranus, the Neptune system to Neptune, the Kuiper Belt to Kuiper. Departure from a planet's system starts in its loose capture orbit (eccentricity 0.9), from Earth in the 200 km parking orbit; arrival is that capture orbit, a rendezvous at a small body. Chemical's delta-v is the cheapest transfer of the departure's month; fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. Times are in quarter-months (a quarter is 7.61 days: the fleets' clock ticks on the 1st, 8th, 15th and 22nd), rounded, at least 1; a better drive is never slower.
+The legs between the eighteen fleet locations (solar colonization slice 6 design § 1.2), in `common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: Mercury to Mercury, Venus to Venus, Mars to Mars, Ceres to Ceres, Vesta to Vesta, Psyche to Psyche, Pallas to Pallas, Hygiea to Hygiea, the Jupiter system to Jupiter, the Saturn system to Saturn, the Uranus system to Uranus, the Neptune system to Neptune, Pluto to Pluto, Eris to Eris, Makemake to Makemake, Haumea to Haumea, Sedna to Sedna. Departure from a planet's system starts in its loose capture orbit (eccentricity 0.9), from Earth in the 200 km parking orbit; arrival is that capture orbit, a rendezvous at a small body. Chemical's delta-v is the cheapest transfer of the departure's month (into Mercury, from anywhere but Venus, the cheaper of that and MESSENGER's route by Venus flybys: the chemical leg to Venus in the same months, then 1,382 days and 2.3 km/s, MESSENGER's last Venus flyby to Mercury orbit; out of Mercury, the same backwards: that tail, then the chemical leg from Venus 45 months later, or to Venus the tail alone); fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. Times are in quarter-months (a quarter is 7.61 days: the fleets' clock ticks on the 1st, 8th, 15th and 22nd), rounded, at least 1; a better drive is never slower.
 
 | Leg | Kind | Cycle (months) | Mean cycle's worst miss (months) | Chemical, quarters · km/s | Fusion, quarters · km/s | Fusion torch, quarters · km/s | Antimatter, quarters · km/s |
 |---|---|---|---|---|---|---|---|
-| Earth and the Moon → Mercury and Venus | exact | — | — | 19 · 4.7 | 7 · 30 | 3 · 163 | 2 · 319 |
+| Earth and the Moon → Mercury | cycle | 3.81 | 1.55 | 201 · 9.1 | 12 · 30 | 4 · 260 | 2 · 459 |
+| Earth and the Moon → Venus | exact | — | — | 19 · 4.7 | 7 · 30 | 3 · 163 | 2 · 319 |
 | Earth and the Moon → Mars | exact | — | — | 35 · 4.4 | 12 · 30 | 5 · 315 | 3 · 522 |
-| Earth and the Moon → the Asteroid Belt | exact | — | — | 63 · 12.6 | 25 · 30 | 6 · 396 | 4 · 714 |
+| Earth and the Moon → Ceres | exact | — | — | 63 · 12.6 | 25 · 30 | 6 · 396 | 4 · 714 |
+| Earth and the Moon → Vesta | exact | — | — | 53 · 10.8 | 22 · 30 | 6 · 392 | 3 · 676 |
+| Earth and the Moon → Psyche | exact | — | — | 73 · 10.8 | 26 · 30 | 7 · 398 | 4 · 736 |
+| Earth and the Moon → Pallas | exact | — | — | 67 · 17.2 | 50 · 30 | 7 · 386 | 4 · 728 |
+| Earth and the Moon → Hygiea | exact | — | — | 73 · 11.5 | 28 · 30 | 7 · 400 | 4 · 766 |
 | Earth and the Moon → the Jupiter system | exact | — | — | 132 · 8.2 | 31 · 30 | 9 · 400 | 5 · 981 |
 | Earth and the Moon → the Saturn system | exact | — | — | 292 · 9 | 65 · 30 | 14 · 400 | 7 · 1325 |
 | Earth and the Moon → the Uranus system | exact | — | — | 769 · 9.2 | 146 · 30 | 25 · 400 | 10 · 1858 |
 | Earth and the Moon → the Neptune system | exact | — | — | 1477 · 9.6 | 229 · 30 | 38 · 400 | 12 · 2000 |
-| Earth and the Moon → the Kuiper Belt | exact | — | — | 2446 · 15 | 532 · 30 | 50 · 400 | 15 · 2000 |
-| Mercury and Venus → Earth and the Moon | cycle | 19.18 | 0.48 | 19 · 1.8 | 5 · 30 | 4 · 234 | 2 · 369 |
-| Mercury and Venus → Mars | cycle | 10.97 | 0.59 | 29 · 4.6 | 10 · 30 | 5 · 309 | 3 · 519 |
-| Mercury and Venus → the Asteroid Belt | cycle | 8.52 | 0.56 | 56 · 12.6 | 23 · 30 | 7 · 399 | 4 · 720 |
-| Mercury and Venus → the Jupiter system | cycle | 7.79 | 0.83 | 123 · 8.1 | 31 · 30 | 9 · 400 | 5 · 982 |
-| Mercury and Venus → the Saturn system | fixed | — | — | 280 · 11.2 | 114 · 30 | 14 · 400 | 7 · 1298 |
-| Mercury and Venus → the Uranus system | fixed | — | — | 754 · 10.6 | 356 · 30 | 25 · 400 | 10 · 1842 |
-| Mercury and Venus → the Neptune system | fixed | — | — | 1458 · 11.2 | 510 · 30 | 37 · 400 | 12 · 2000 |
-| Mercury and Venus → the Kuiper Belt | fixed | — | — | 2420 · 18.9 | 1560 · 30 | 50 · 400 | 15 · 2000 |
+| Earth and the Moon → Pluto | exact | — | — | 2451 · 15 | 532 · 30 | 50 · 400 | 15 · 2000 |
+| Earth and the Moon → Eris | exact | — | — | 5595 · 17.5 | 3255 · 30.3 | 108 · 400 | 26 · 2000 |
+| Earth and the Moon → Makemake | exact | — | — | 3001 · 16.5 | 1310 · 30 | 58 · 400 | 16 · 2000 |
+| Earth and the Moon → Haumea | exact | — | — | 2507 · 16.8 | 1153 · 30 | 55 · 400 | 15 · 2000 |
+| Earth and the Moon → Sedna | exact | — | — | 6040 · 13.9 | 1254 · 30 | 110 · 400 | 27 · 2000 |
+| Mercury → Earth and the Moon | cycle | 3.81 | 1.32 | 201 · 7.8 | 11 · 30.2 | 4 · 253 | 2 · 431 |
+| Mercury → Venus | cycle | 4.75 | 0.50 | 182 · 2.3 | 4 · 30 | 3 · 223 | 2 · 361 |
+| Mercury → Mars | cycle | 3.31 | 1.65 | 211 · 15.1 | 23 · 35.6 | 5 · 298 | 3 · 516 |
+| Mercury → Ceres | cycle | 3.05 | 0.29 | 238 · 23.2 | 43 · 30.9 | 6 · 400 | 4 · 719 |
+| Mercury → Vesta | fixed | — | — | 228 · 19.3 | 39 · 34.2 | 6 · 377 | 3 · 651 |
+| Mercury → Psyche | fixed | — | — | 243 · 20.1 | 52 · 36.6 | 6 · 400 | 4 · 720 |
+| Mercury → Pallas | fixed | — | — | 241 · 27.7 | 51 · 48.9 | 6 · 400 | 4 · 715 |
+| Mercury → Hygiea | fixed | — | — | 247 · 21.3 | 57 · 35.8 | 7 · 400 | 4 · 748 |
+| Mercury → the Jupiter system | cycle | 2.95 | 0.34 | 305 · 16.7 | 44 · 30 | 9 · 400 | 5 · 979 |
+| Mercury → the Saturn system | fixed | — | — | 462 · 13.5 | 217 · 30 | 14 · 400 | 7 · 1296 |
+| Mercury → the Uranus system | fixed | — | — | 936 · 12.9 | 615 · 30 | 25 · 400 | 10 · 1845 |
+| Mercury → the Neptune system | fixed | — | — | 1640 · 13.5 | 1378 · 30 | 37 · 400 | 12 · 2000 |
+| Mercury → Pluto | fixed | — | — | 2607 · 21.2 | 2395 · 33.5 | 50 · 400 | 15 · 2000 |
+| Mercury → Eris | fixed | — | — | 5755 · 22.9 | 5554 · 37.7 | 111 · 400 | 27 · 2000 |
+| Mercury → Makemake | fixed | — | — | 3160 · 22.8 | 2943 · 35.2 | 59 · 400 | 16 · 2000 |
+| Mercury → Haumea | fixed | — | — | 2671 · 24 | 2471 · 39.1 | 56 · 400 | 16 · 2000 |
+| Mercury → Sedna | fixed | — | — | 6190 · 20.5 | 5964 · 35.2 | 101 · 400 | 25 · 2000 |
+| Venus → Earth and the Moon | cycle | 19.18 | 0.48 | 19 · 1.8 | 5 · 30 | 4 · 234 | 2 · 369 |
+| Venus → Mercury | cycle | 4.75 | 0.73 | 9 · 7.9 | 7 · 30 | 3 · 179 | 2 · 357 |
+| Venus → Mars | cycle | 10.97 | 0.59 | 29 · 4.6 | 10 · 30 | 5 · 309 | 3 · 519 |
+| Venus → Ceres | cycle | 8.52 | 0.56 | 56 · 12.6 | 23 · 30 | 7 · 399 | 4 · 720 |
+| Venus → Vesta | fixed | — | — | 46 · 17 | 31 · 30 | 6 · 379 | 3 · 654 |
+| Venus → Psyche | fixed | — | — | 61 · 17.8 | 42 · 30 | 7 · 400 | 4 · 726 |
+| Venus → Pallas | fixed | — | — | 59 · 25.4 | 59 · 30 | 6 · 400 | 4 · 707 |
+| Venus → Hygiea | fixed | — | — | 65 · 19 | 45 · 30 | 7 · 400 | 4 · 756 |
+| Venus → the Jupiter system | cycle | 7.79 | 0.83 | 123 · 8.1 | 31 · 30 | 9 · 400 | 5 · 982 |
+| Venus → the Saturn system | fixed | — | — | 280 · 11.2 | 114 · 30 | 14 · 400 | 7 · 1298 |
+| Venus → the Uranus system | fixed | — | — | 754 · 10.6 | 356 · 30 | 25 · 400 | 10 · 1842 |
+| Venus → the Neptune system | fixed | — | — | 1458 · 11.2 | 510 · 30 | 37 · 400 | 12 · 2000 |
+| Venus → Pluto | fixed | — | — | 2425 · 18.9 | 1560 · 30 | 50 · 400 | 15 · 2000 |
+| Venus → Eris | fixed | — | — | 5573 · 20.6 | 5573 · 30 | 111 · 400 | 27 · 2000 |
+| Venus → Makemake | fixed | — | — | 2978 · 20.5 | 2153 · 30 | 59 · 400 | 16 · 2000 |
+| Venus → Haumea | fixed | — | — | 2489 · 21.7 | 1994 · 30 | 56 · 400 | 16 · 2000 |
+| Venus → Sedna | fixed | — | — | 6008 · 18.2 | 2907 · 30 | 100 · 400 | 25 · 2000 |
 | Mars → Earth and the Moon | cycle | 25.62 | 1.94 | 35 · 1.9 | 14 · 30 | 4 · 255 | 2 · 478 |
-| Mars → Mercury and Venus | cycle | 10.97 | 1.27 | 29 · 4.6 | 18 · 30 | 5 · 328 | 3 · 600 |
-| Mars → the Asteroid Belt | cycle | 38.17 | 1.71 | 76 · 6.5 | 23 · 30 | 6 · 380 | 3 · 660 |
+| Mars → Mercury | cycle | 3.31 | 1.65 | 211 · 9.4 | 17 · 30 | 5 · 297 | 3 · 511 |
+| Mars → Venus | cycle | 10.97 | 1.27 | 29 · 4.6 | 18 · 30 | 5 · 328 | 3 · 600 |
+| Mars → Ceres | cycle | 38.17 | 1.71 | 76 · 6.5 | 23 · 30 | 6 · 380 | 3 · 660 |
+| Mars → Vesta | fixed | — | — | 66 · 9.7 | 34 · 30 | 6 · 400 | 4 · 708 |
+| Mars → Psyche | fixed | — | — | 81 · 10.4 | 41 · 30 | 7 · 400 | 4 · 761 |
+| Mars → Pallas | fixed | — | — | 80 · 17.1 | 51 · 30 | 7 · 400 | 4 · 745 |
+| Mars → Hygiea | fixed | — | — | 87 · 11.5 | 44 · 30 | 7 · 400 | 4 · 774 |
 | Mars → the Jupiter system | cycle | 26.82 | 1.09 | 148 · 4.7 | 33 · 30 | 9 · 400 | 5 · 975 |
 | Mars → the Saturn system | fixed | — | — | 314 · 7 | 89 · 30 | 14 · 400 | 7 · 1273 |
 | Mars → the Uranus system | fixed | — | — | 796 · 9.7 | 227 · 30 | 25 · 400 | 10 · 1844 |
 | Mars → the Neptune system | fixed | — | — | 1513 · 9.4 | 370 · 30 | 37 · 400 | 12 · 2000 |
-| Mars → the Kuiper Belt | fixed | — | — | 2482 · 16.5 | 983 · 30 | 50 · 400 | 15 · 2000 |
-| the Asteroid Belt → Earth and the Moon | cycle | 15.33 | 2.08 | 63 · 10.5 | 46 · 30 | 7 · 400 | 4 · 740 |
-| the Asteroid Belt → Mercury and Venus | cycle | 8.52 | 1.80 | 56 · 13.6 | 41 · 30 | 6 · 387 | 4 · 718 |
-| the Asteroid Belt → Mars | cycle | 38.17 | 4.25 | 76 · 6.7 | 40 · 30 | 7 · 400 | 4 · 792 |
-| the Asteroid Belt → the Jupiter system | cycle | 90.22 | 3.98 | 190 · 4.9 | 34 · 30 | 8 · 400 | 5 · 898 |
-| the Asteroid Belt → the Saturn system | fixed | — | — | 368 · 9.4 | 113 · 30 | 14 · 400 | 7 · 1315 |
-| the Asteroid Belt → the Uranus system | fixed | — | — | 872 · 11.7 | 239 · 30 | 25 · 400 | 10 · 1847 |
-| the Asteroid Belt → the Neptune system | fixed | — | — | 1602 · 11.9 | 383 · 30 | 38 · 400 | 12 · 2000 |
-| the Asteroid Belt → the Kuiper Belt | fixed | — | — | 2593 · 14.1 | 819 · 30 | 51 · 400 | 15 · 2000 |
+| Mars → Pluto | fixed | — | — | 2488 · 16.5 | 983 · 30 | 50 · 400 | 15 · 2000 |
+| Mars → Eris | fixed | — | — | 5621 · 18.5 | 2675 · 30 | 111 · 400 | 27 · 2000 |
+| Mars → Makemake | fixed | — | — | 3054 · 18.2 | 1290 · 30 | 59 · 400 | 16 · 2000 |
+| Mars → Haumea | fixed | — | — | 2536 · 19.5 | 1357 · 30 | 56 · 400 | 16 · 2000 |
+| Mars → Sedna | fixed | — | — | 6100 · 14.8 | 2243 · 30 | 99 · 400 | 24 · 2000 |
+| Ceres → Earth and the Moon | cycle | 15.33 | 2.08 | 63 · 10.5 | 46 · 30 | 7 · 400 | 4 · 740 |
+| Ceres → Mercury | cycle | 3.05 | 1.52 | 238 · 16 | 39 · 30.1 | 7 · 399 | 4 · 684 |
+| Ceres → Venus | cycle | 8.52 | 1.80 | 56 · 13.6 | 41 · 30 | 6 · 387 | 4 · 718 |
+| Ceres → Mars | cycle | 38.17 | 4.25 | 76 · 6.7 | 40 · 30 | 7 · 400 | 4 · 792 |
+| Ceres → Vesta | fixed | — | — | 99 · 5.9 | 50 · 30 | 7 · 400 | 4 · 794 |
+| Ceres → Psyche | fixed | — | — | 117 · 6.9 | 56 · 30 | 8 · 400 | 4 · 839 |
+| Ceres → Pallas | fixed | — | — | 115 · 13.5 | 50 · 30 | 6 · 368 | 3 · 656 |
+| Ceres → Hygiea | fixed | — | — | 123 · 8.1 | 61 · 30 | 8 · 400 | 4 · 857 |
+| Ceres → the Jupiter system | cycle | 90.22 | 3.98 | 190 · 4.9 | 34 · 30 | 8 · 400 | 5 · 898 |
+| Ceres → the Saturn system | fixed | — | — | 368 · 9.4 | 113 · 30 | 14 · 400 | 7 · 1315 |
+| Ceres → the Uranus system | fixed | — | — | 872 · 11.7 | 239 · 30 | 25 · 400 | 10 · 1847 |
+| Ceres → the Neptune system | fixed | — | — | 1602 · 11.9 | 383 · 30 | 38 · 400 | 12 · 2000 |
+| Ceres → Pluto | fixed | — | — | 2599 · 14.1 | 819 · 30 | 51 · 400 | 15 · 2000 |
+| Ceres → Eris | fixed | — | — | 5706 · 18.4 | 2145 · 30 | 110 · 400 | 27 · 2000 |
+| Ceres → Makemake | fixed | — | — | 3166 · 15.7 | 1011 · 30 | 59 · 400 | 16 · 2000 |
+| Ceres → Haumea | fixed | — | — | 2619 · 16.9 | 967 · 30 | 56 · 400 | 16 · 2000 |
+| Ceres → Sedna | fixed | — | — | 6241 · 16.5 | 1964 · 30 | 101 · 400 | 25 · 2000 |
+| Vesta → Earth and the Moon | cycle | 16.57 | 2.23 | 53 · 8.3 | 36 · 30 | 7 · 400 | 4 · 768 |
+| Vesta → Mercury | fixed | — | — | 228 · 13.9 | 31 · 30 | 6 · 378 | 3 · 651 |
+| Vesta → Venus | fixed | — | — | 46 · 11.6 | 29 · 30 | 6 · 379 | 3 · 661 |
+| Vesta → Mars | fixed | — | — | 65 · 7.2 | 33 · 30 | 6 · 393 | 4 · 693 |
+| Vesta → Ceres | fixed | — | — | 99 · 6.7 | 49 · 30 | 7 · 400 | 4 · 816 |
+| Vesta → Psyche | fixed | — | — | 105 · 7.4 | 53 · 30 | 7 · 400 | 4 · 774 |
+| Vesta → Pallas | fixed | — | — | 102 · 14.6 | 57 · 30 | 7 · 400 | 4 · 811 |
+| Vesta → Hygiea | fixed | — | — | 111 · 9.2 | 56 · 30 | 8 · 400 | 4 · 824 |
+| Vesta → the Jupiter system | fixed | — | — | 177 · 7.6 | 58 · 30 | 10 · 400 | 5 · 994 |
+| Vesta → the Saturn system | fixed | — | — | 350 · 9.8 | 109 · 30 | 14 · 400 | 7 · 1320 |
+| Vesta → the Uranus system | fixed | — | — | 845 · 11.8 | 241 · 30 | 25 · 400 | 10 · 1854 |
+| Vesta → the Neptune system | fixed | — | — | 1571 · 11.9 | 392 · 30 | 38 · 400 | 12 · 2000 |
+| Vesta → Pluto | fixed | — | — | 2555 · 16 | 872 · 30 | 51 · 400 | 15 · 2000 |
+| Vesta → Eris | fixed | — | — | 5684 · 19.5 | 2265 · 30 | 110 · 400 | 27 · 2000 |
+| Vesta → Makemake | fixed | — | — | 3121 · 17.8 | 1161 · 30 | 59 · 400 | 16 · 2000 |
+| Vesta → Haumea | fixed | — | — | 2597 · 18.1 | 1101 · 30 | 56 · 400 | 16 · 2000 |
+| Vesta → Sedna | fixed | — | — | 6199 · 16.4 | 2036 · 30 | 101 · 400 | 25 · 2000 |
+| Psyche → Earth and the Moon | cycle | 15.00 | 3.15 | 68 · 8.1 | 50 · 30 | 7 · 399 | 4 · 699 |
+| Psyche → Mercury | fixed | — | — | 242 · 14.6 | 45 · 30 | 6 · 400 | 4 · 722 |
+| Psyche → Venus | fixed | — | — | 60 · 12.3 | 35 · 30 | 7 · 400 | 4 · 728 |
+| Psyche → Mars | fixed | — | — | 80 · 7 | 41 · 30 | 7 · 400 | 4 · 750 |
+| Psyche → Ceres | fixed | — | — | 117 · 7 | 56 · 30 | 8 · 400 | 4 · 860 |
+| Psyche → Vesta | fixed | — | — | 104 · 6.3 | 51 · 30 | 7 · 400 | 4 · 801 |
+| Psyche → Pallas | fixed | — | — | 119 · 13.7 | 63 · 30 | 8 · 400 | 4 · 839 |
+| Psyche → Hygiea | fixed | — | — | 128 · 6.3 | 59 · 30 | 8 · 400 | 5 · 878 |
+| Psyche → the Jupiter system | fixed | — | — | 198 · 5.9 | 61 · 30 | 10 · 400 | 5 · 1022 |
+| Psyche → the Saturn system | fixed | — | — | 372 · 8.2 | 109 · 30 | 14 · 400 | 7 · 1307 |
+| Psyche → the Uranus system | fixed | — | — | 879 · 9.4 | 233 · 30 | 25 · 400 | 10 · 1850 |
+| Psyche → the Neptune system | fixed | — | — | 1615 · 9.4 | 362 · 30 | 37 · 400 | 12 · 2000 |
+| Psyche → Pluto | fixed | — | — | 2601 · 15.4 | 829 · 30 | 50 · 400 | 15 · 2000 |
+| Psyche → Eris | fixed | — | — | 5728 · 17.9 | 2114 · 30 | 111 · 400 | 27 · 2000 |
+| Psyche → Makemake | fixed | — | — | 3180 · 16.8 | 1039 · 30 | 58 · 400 | 16 · 2000 |
+| Psyche → Haumea | fixed | — | — | 2633 · 17 | 983 · 30 | 56 · 400 | 16 · 2000 |
+| Psyche → Sedna | fixed | — | — | 6263 · 14.6 | 1911 · 30 | 101 · 400 | 25 · 2000 |
+| Pallas → Earth and the Moon | cycle | 15.32 | 7.05 | 67 · 17.8 | 51 · 30 | 6 · 381 | 3 · 675 |
+| Pallas → Mercury | fixed | — | — | 241 · 27.3 | 47 · 44.8 | 6 · 400 | 4 · 718 |
+| Pallas → Venus | fixed | — | — | 59 · 25 | 45 · 30 | 6 · 400 | 4 · 715 |
+| Pallas → Mars | fixed | — | — | 81 · 15.5 | 48 · 30 | 7 · 400 | 4 · 761 |
+| Pallas → Ceres | fixed | — | — | 115 · 13.8 | 47 · 30 | 7 · 400 | 4 · 708 |
+| Pallas → Vesta | fixed | — | — | 102 · 15 | 58 · 30 | 7 · 400 | 4 · 801 |
+| Pallas → Psyche | fixed | — | — | 120 · 13.7 | 66 · 30 | 8 · 400 | 4 · 852 |
+| Pallas → Hygiea | fixed | — | — | 124 · 14.2 | 66 · 30 | 8 · 400 | 5 · 876 |
+| Pallas → the Jupiter system | fixed | — | — | 195 · 9.2 | 62 · 30 | 10 · 400 | 5 · 1025 |
+| Pallas → the Saturn system | fixed | — | — | 371 · 11.6 | 118 · 30 | 15 · 400 | 7 · 1325 |
+| Pallas → the Uranus system | fixed | — | — | 876 · 13.9 | 259 · 30 | 25 · 400 | 10 · 1839 |
+| Pallas → the Neptune system | fixed | — | — | 1610 · 14.2 | 410 · 30 | 38 · 400 | 12 · 2000 |
+| Pallas → Pluto | fixed | — | — | 2611 · 17.3 | 856 · 30 | 50 · 400 | 15 · 2000 |
+| Pallas → Eris | fixed | — | — | 5722 · 20.4 | 2350 · 30 | 110 · 400 | 27 · 2000 |
+| Pallas → Makemake | fixed | — | — | 3168 · 18.6 | 1260 · 30 | 59 · 400 | 16 · 2000 |
+| Pallas → Haumea | fixed | — | — | 2642 · 17.3 | 979 · 30 | 56 · 400 | 16 · 2000 |
+| Pallas → Sedna | fixed | — | — | 6263 · 18.1 | 2336 · 30 | 101 · 400 | 25 · 2000 |
+| Hygiea → Earth and the Moon | cycle | 14.63 | 3.30 | 73 · 8.9 | 57 · 30 | 6 · 379 | 3 · 635 |
+| Hygiea → Mercury | fixed | — | — | 247 · 16.5 | 54 · 30 | 7 · 400 | 4 · 747 |
+| Hygiea → Venus | fixed | — | — | 65 · 14.2 | 37 · 30 | 7 · 400 | 4 · 754 |
+| Hygiea → Mars | fixed | — | — | 86 · 7.7 | 44 · 30 | 7 · 400 | 4 · 792 |
+| Hygiea → Ceres | fixed | — | — | 123 · 7.8 | 59 · 30 | 8 · 400 | 4 · 862 |
+| Hygiea → Vesta | fixed | — | — | 111 · 8.4 | 56 · 30 | 8 · 400 | 4 · 814 |
+| Hygiea → Psyche | fixed | — | — | 128 · 5.8 | 60 · 30 | 8 · 400 | 4 · 870 |
+| Hygiea → Pallas | fixed | — | — | 126 · 13.7 | 70 · 30 | 8 · 400 | 4 · 866 |
+| Hygiea → the Jupiter system | fixed | — | — | 206 · 5.6 | 62 · 30 | 10 · 400 | 5 · 1039 |
+| Hygiea → the Saturn system | fixed | — | — | 385 · 7.6 | 111 · 30 | 14 · 400 | 7 · 1328 |
+| Hygiea → the Uranus system | fixed | — | — | 898 · 8.9 | 209 · 30 | 25 · 400 | 10 · 1861 |
+| Hygiea → the Neptune system | fixed | — | — | 1629 · 10.5 | 365 · 30 | 38 · 400 | 12 · 2000 |
+| Hygiea → Pluto | fixed | — | — | 2633 · 15.4 | 806 · 30 | 50 · 400 | 15 · 2000 |
+| Hygiea → Eris | fixed | — | — | 5729 · 16.8 | 1928 · 30 | 109 · 400 | 26 · 2000 |
+| Hygiea → Makemake | fixed | — | — | 3204 · 16.6 | 1049 · 30 | 58 · 400 | 16 · 2000 |
+| Hygiea → Haumea | fixed | — | — | 2642 · 17.5 | 958 · 30 | 57 · 400 | 16 · 2000 |
+| Hygiea → Sedna | fixed | — | — | 6275 · 15.3 | 1876 · 30 | 101 · 400 | 25 · 2000 |
 | the Jupiter system → Earth and the Moon | cycle | 13.10 | 2.61 | 131 · 5.7 | 64 · 30 | 8 · 400 | 5 · 902 |
-| the Jupiter system → Mercury and Venus | cycle | 7.79 | 2.74 | 123 · 8.1 | 41 · 30 | 9 · 400 | 5 · 1017 |
+| the Jupiter system → Mercury | cycle | 2.95 | 1.47 | 305 · 10.3 | 52 · 29.9 | 9 · 400 | 5 · 960 |
+| the Jupiter system → Venus | cycle | 7.79 | 2.74 | 123 · 8.1 | 41 · 30 | 9 · 400 | 5 · 1017 |
 | the Jupiter system → Mars | cycle | 26.82 | 2.96 | 148 · 4.9 | 28 · 30 | 7 · 400 | 4 · 838 |
-| the Jupiter system → the Asteroid Belt | cycle | 90.22 | 5.43 | 193 · 5.9 | 74 · 29.8 | 11 · 400 | 6 · 1115 |
+| the Jupiter system → Ceres | cycle | 90.22 | 5.43 | 193 · 5.9 | 74 · 29.8 | 11 · 400 | 6 · 1115 |
+| the Jupiter system → Vesta | fixed | — | — | 177 · 6.3 | 59 · 30 | 10 · 400 | 5 · 1007 |
+| the Jupiter system → Psyche | fixed | — | — | 198 · 4.5 | 62 · 30 | 10 · 400 | 5 · 1014 |
+| the Jupiter system → Pallas | fixed | — | — | 195 · 11.1 | 63 · 30 | 10 · 400 | 5 · 1016 |
+| the Jupiter system → Hygiea | fixed | — | — | 206 · 4.6 | 62 · 30 | 10 · 400 | 5 · 1045 |
 | the Jupiter system → the Saturn system | fixed | — | — | 484 · 2.7 | 80 · 30 | 16 · 400 | 7 · 1396 |
 | the Jupiter system → the Uranus system | fixed | — | — | 1013 · 2.6 | 149 · 30 | 26 · 400 | 10 · 1876 |
 | the Jupiter system → the Neptune system | fixed | — | — | 1783 · 2.6 | 176 · 30 | 38 · 400 | 12 · 2000 |
-| the Jupiter system → the Kuiper Belt | fixed | — | — | 2799 · 5.5 | 396 · 30 | 50 · 400 | 15 · 2000 |
+| the Jupiter system → Pluto | fixed | — | — | 2806 · 5.5 | 396 · 30 | 50 · 400 | 15 · 2000 |
+| the Jupiter system → Eris | fixed | — | — | 5880 · 6.3 | 890 · 30 | 109 · 400 | 26 · 2000 |
+| the Jupiter system → Makemake | fixed | — | — | 3373 · 5.8 | 467 · 30 | 58 · 400 | 16 · 2000 |
+| the Jupiter system → Haumea | fixed | — | — | 2815 · 5.7 | 435 · 30 | 55 · 400 | 16 · 2000 |
+| the Jupiter system → Sedna | fixed | — | — | 6526 · 5.2 | 832 · 30 | 102 · 400 | 25 · 2000 |
 | the Saturn system → Earth and the Moon | cycle | 12.42 | 6.21 | 293 · 6.5 | 70 · 30 | 14 · 400 | 6 · 1257 |
-| the Saturn system → Mercury and Venus | fixed | — | — | 280 · 8.8 | 73 · 30 | 14 · 400 | 7 · 1296 |
+| the Saturn system → Mercury | fixed | — | — | 462 · 11.1 | 108 · 29.8 | 14 · 400 | 7 · 1297 |
+| the Saturn system → Venus | fixed | — | — | 280 · 8.8 | 73 · 30 | 14 · 400 | 7 · 1296 |
 | the Saturn system → Mars | fixed | — | — | 314 · 6.2 | 97 · 30 | 13 · 400 | 7 · 1288 |
-| the Saturn system → the Asteroid Belt | fixed | — | — | 368 · 7.2 | 110 · 30 | 14 · 400 | 7 · 1331 |
+| the Saturn system → Ceres | fixed | — | — | 368 · 7.2 | 110 · 30 | 14 · 400 | 7 · 1331 |
+| the Saturn system → Vesta | fixed | — | — | 350 · 7.4 | 107 · 30 | 14 · 400 | 7 · 1321 |
+| the Saturn system → Psyche | fixed | — | — | 375 · 5.7 | 110 · 30 | 14 · 400 | 7 · 1317 |
+| the Saturn system → Pallas | fixed | — | — | 372 · 11.8 | 113 · 30 | 14 · 400 | 7 · 1312 |
+| the Saturn system → Hygiea | fixed | — | — | 385 · 6.2 | 109 · 30 | 14 · 400 | 7 · 1301 |
 | the Saturn system → the Jupiter system | fixed | — | — | 481 · 2.4 | 78 · 30 | 16 · 400 | 7 · 1399 |
 | the Saturn system → the Uranus system | fixed | — | — | 1298 · 1.7 | 170 · 30 | 27 · 400 | 10 · 1932 |
 | the Saturn system → the Neptune system | fixed | — | — | 2121 · 1.8 | 181 · 30 | 39 · 400 | 12 · 2000 |
-| the Saturn system → the Kuiper Belt | fixed | — | — | 3233 · 4 | 425 · 30 | 50 · 400 | 15 · 2000 |
+| the Saturn system → Pluto | fixed | — | — | 3243 · 4 | 425 · 30 | 50 · 400 | 15 · 2000 |
+| the Saturn system → Eris | fixed | — | — | 6183 · 5 | 878 · 30 | 108 · 400 | 26 · 2000 |
+| the Saturn system → Makemake | fixed | — | — | 3815 · 4.5 | 523 · 30 | 58 · 400 | 16 · 2000 |
+| the Saturn system → Haumea | fixed | — | — | 3173 · 4.5 | 474 · 30 | 55 · 400 | 16 · 2000 |
+| the Saturn system → Sedna | fixed | — | — | 7095 · 4.2 | 864 · 30 | 104 · 400 | 25 · 2000 |
 | the Uranus system → Earth and the Moon | cycle | 12.14 | 6.06 | 771 · 6.4 | 164 · 29.9 | 24 · 400 | 10 · 1873 |
-| the Uranus system → Mercury and Venus | fixed | — | — | 761 · 9.6 | 180 · 29.9 | 25 · 400 | 10 · 1839 |
+| the Uranus system → Mercury | fixed | — | — | 943 · 11.9 | 279 · 29.6 | 25 · 400 | 10 · 1843 |
+| the Uranus system → Venus | fixed | — | — | 761 · 9.6 | 180 · 29.9 | 25 · 400 | 10 · 1839 |
 | the Uranus system → Mars | fixed | — | — | 808 · 6.8 | 176 · 30 | 25 · 400 | 10 · 1849 |
-| the Uranus system → the Asteroid Belt | fixed | — | — | 879 · 8.9 | 225 · 30 | 25 · 400 | 10 · 1858 |
+| the Uranus system → Ceres | fixed | — | — | 879 · 8.9 | 225 · 30 | 25 · 400 | 10 · 1858 |
+| the Uranus system → Vesta | fixed | — | — | 857 · 9 | 216 · 30 | 25 · 400 | 10 · 1848 |
+| the Uranus system → Psyche | fixed | — | — | 888 · 7.1 | 231 · 30 | 25 · 400 | 10 · 1857 |
+| the Uranus system → Pallas | fixed | — | — | 884 · 13.4 | 240 · 30 | 25 · 400 | 10 · 1851 |
+| the Uranus system → Hygiea | fixed | — | — | 901 · 6.9 | 217 · 30 | 26 · 400 | 10 · 1888 |
 | the Uranus system → the Jupiter system | fixed | — | — | 1028 · 2.2 | 149 · 30 | 26 · 400 | 10 · 1869 |
 | the Uranus system → the Saturn system | fixed | — | — | 1324 · 1.5 | 161 · 30 | 27 · 400 | 10 · 1928 |
 | the Uranus system → the Neptune system | fixed | — | — | 2948 · 1.2 | 283 · 30 | 49 · 400 | 14 · 2000 |
-| the Uranus system → the Kuiper Belt | fixed | — | — | 4119 · 2.5 | 501 · 30 | 51 · 400 | 15 · 2000 |
+| the Uranus system → Pluto | fixed | — | — | 4131 · 2.5 | 501 · 30 | 51 · 400 | 15 · 2000 |
+| the Uranus system → Eris | fixed | — | — | 6821 · 3.9 | 857 · 30 | 104 · 400 | 25 · 2000 |
+| the Uranus system → Makemake | fixed | — | — | 4588 · 3.3 | 581 · 30 | 64 · 400 | 17 · 2000 |
+| the Uranus system → Haumea | fixed | — | — | 4147 · 3.3 | 560 · 30 | 59 · 400 | 16 · 2000 |
+| the Uranus system → Sedna | fixed | — | — | 8461 · 3 | 855 · 30 | 109 · 400 | 26 · 2000 |
 | the Neptune system → Earth and the Moon | cycle | 12.07 | 6.03 | 1473 · 7 | 227 · 30 | 38 · 400 | 12 · 2000 |
-| the Neptune system → Mercury and Venus | fixed | — | — | 1453 · 9.9 | 275 · 29.8 | 37 · 400 | 12 · 2000 |
+| the Neptune system → Mercury | fixed | — | — | 1635 · 12.2 | 454 · 29.4 | 37 · 400 | 12 · 2000 |
+| the Neptune system → Venus | fixed | — | — | 1453 · 9.9 | 275 · 29.8 | 37 · 400 | 12 · 2000 |
 | the Neptune system → Mars | fixed | — | — | 1511 · 7.1 | 273 · 29.9 | 37 · 400 | 12 · 2000 |
-| the Neptune system → the Asteroid Belt | fixed | — | — | 1600 · 9.6 | 331 · 30 | 38 · 400 | 12 · 2000 |
+| the Neptune system → Ceres | fixed | — | — | 1600 · 9.6 | 331 · 30 | 38 · 400 | 12 · 2000 |
+| the Neptune system → Vesta | fixed | — | — | 1570 · 9.4 | 314 · 30 | 37 · 400 | 12 · 2000 |
+| the Neptune system → Psyche | fixed | — | — | 1613 · 7.1 | 327 · 30 | 37 · 400 | 12 · 2000 |
+| the Neptune system → Pallas | fixed | — | — | 1608 · 13.4 | 348 · 30 | 38 · 400 | 12 · 2000 |
+| the Neptune system → Hygiea | fixed | — | — | 1628 · 7.9 | 339 · 30 | 38 · 400 | 12 · 2000 |
 | the Neptune system → the Jupiter system | fixed | — | — | 1780 · 2.3 | 177 · 30 | 38 · 400 | 12 · 2000 |
 | the Neptune system → the Saturn system | fixed | — | — | 2117 · 1.6 | 174 · 30 | 39 · 400 | 12 · 2000 |
 | the Neptune system → the Uranus system | fixed | — | — | 2946 · 1.1 | 180 · 30 | 48 · 400 | 14 · 2000 |
-| the Neptune system → the Kuiper Belt | fixed | — | — | 5235 · 2.2 | 262 · 28.2 | 40 · 400 | 13 · 2000 |
-| the Kuiper Belt → Earth and the Moon | cycle | 12.05 | 6.02 | 2422 · 15.2 | 770 · 29.7 | 48 · 400 | 14 · 2000 |
-| the Kuiper Belt → Mercury and Venus | fixed | — | — | 2316 · 18.7 | 799 · 29.6 | 50 · 400 | 15 · 2000 |
-| the Kuiper Belt → Mars | fixed | — | — | 2384 · 14.7 | 634 · 29.9 | 51 · 400 | 15 · 2000 |
-| the Kuiper Belt → the Asteroid Belt | fixed | — | — | 2475 · 12.2 | 581 · 30 | 50 · 400 | 15 · 2000 |
-| the Kuiper Belt → the Jupiter system | fixed | — | — | 2682 · 4.4 | 392 · 30 | 50 · 400 | 15 · 2000 |
-| the Kuiper Belt → the Saturn system | fixed | — | — | 3091 · 3.1 | 426 · 30 | 50 · 400 | 15 · 2000 |
-| the Kuiper Belt → the Uranus system | fixed | — | — | 3988 · 1.8 | 456 · 30 | 51 · 400 | 15 · 2000 |
-| the Kuiper Belt → the Neptune system | fixed | — | — | 5116 · 1.7 | 364 · 30 | 42 · 400 | 13 · 2000 |
+| the Neptune system → Pluto | fixed | — | — | 5255 · 2.2 | 263 · 28.2 | 40 · 400 | 13 · 2000 |
+| the Neptune system → Eris | fixed | — | — | 7464 · 3.2 | 780 · 30 | 120 · 400 | 29 · 2000 |
+| the Neptune system → Makemake | fixed | — | — | 5433 · 3 | 529 · 30 | 75 · 400 | 20 · 2000 |
+| the Neptune system → Haumea | fixed | — | — | 5273 · 2.7 | 612 · 30 | 74 · 400 | 19 · 2000 |
+| the Neptune system → Sedna | fixed | — | — | 10284 · 2.6 | 532 · 30 | 106 · 400 | 26 · 2000 |
+| Pluto → Earth and the Moon | cycle | 12.05 | 6.02 | 2422 · 15.2 | 770 · 29.7 | 48 · 400 | 14 · 2000 |
+| Pluto → Mercury | fixed | — | — | 2498 · 21 | 1836 · 30.4 | 50 · 400 | 15 · 2000 |
+| Pluto → Venus | fixed | — | — | 2316 · 18.7 | 799 · 29.6 | 50 · 400 | 15 · 2000 |
+| Pluto → Mars | fixed | — | — | 2384 · 14.9 | 633 · 29.9 | 51 · 400 | 15 · 2000 |
+| Pluto → Ceres | fixed | — | — | 2475 · 12.1 | 581 · 30 | 50 · 400 | 15 · 2000 |
+| Pluto → Vesta | fixed | — | — | 2463 · 13.6 | 595 · 30 | 50 · 400 | 15 · 2000 |
+| Pluto → Psyche | fixed | — | — | 2503 · 13.4 | 608 · 30 | 50 · 400 | 15 · 2000 |
+| Pluto → Pallas | fixed | — | — | 2496 · 15.4 | 668 · 30 | 50 · 400 | 15 · 2000 |
+| Pluto → Hygiea | fixed | — | — | 2505 · 14.5 | 614 · 30 | 50 · 400 | 14 · 2000 |
+| Pluto → the Jupiter system | fixed | — | — | 2682 · 4.4 | 392 · 30 | 50 · 400 | 15 · 2000 |
+| Pluto → the Saturn system | fixed | — | — | 3091 · 3.1 | 426 · 30 | 50 · 400 | 15 · 2000 |
+| Pluto → the Uranus system | fixed | — | — | 3988 · 1.8 | 456 · 30 | 51 · 400 | 15 · 2000 |
+| Pluto → the Neptune system | fixed | — | — | 5116 · 1.7 | 364 · 30 | 42 · 400 | 13 · 2000 |
+| Pluto → Eris | fixed | — | — | 7724 · 4.9 | 1058 · 30 | 115 · 400 | 28 · 2000 |
+| Pluto → Makemake | fixed | — | — | 6666 · 2.9 | 1213 · 30 | 80 · 400 | 21 · 2000 |
+| Pluto → Haumea | fixed | — | — | 6521 · 2.3 | 1125 · 30 | 59 · 400 | 16 · 2000 |
+| Pluto → Sedna | fixed | — | — | 12182 · 5.4 | 1381 · 30 | 126 · 400 | 30 · 2000 |
+| Eris → Earth and the Moon | cycle | 12.02 | 5.98 | 8007 · 16.2 | 1551 · 29.7 | 110 · 400 | 26 · 2000 |
+| Eris → Mercury | fixed | — | — | 8065 · 21.5 | 6287 · 30.9 | 111 · 400 | 27 · 2000 |
+| Eris → Venus | fixed | — | — | 7883 · 19.2 | 1945 · 29.3 | 111 · 400 | 27 · 2000 |
+| Eris → Mars | fixed | — | — | 7978 · 15.2 | 1519 · 29.8 | 111 · 400 | 27 · 2000 |
+| Eris → Ceres | fixed | — | — | 8132 · 12.9 | 1541 · 29.9 | 110 · 400 | 27 · 2000 |
+| Eris → Vesta | fixed | — | — | 8087 · 14.4 | 1509 · 29.9 | 110 · 400 | 27 · 2000 |
+| Eris → Psyche | fixed | — | — | 8151 · 14.6 | 1563 · 29.9 | 111 · 400 | 27 · 2000 |
+| Eris → Pallas | fixed | — | — | 8149 · 13.5 | 1700 · 29.9 | 110 · 400 | 27 · 2000 |
+| Eris → Hygiea | fixed | — | — | 8189 · 13.7 | 1491 · 30 | 110 · 400 | 27 · 2000 |
+| Eris → the Jupiter system | fixed | — | — | 8423 · 3.8 | 708 · 30 | 109 · 400 | 26 · 2000 |
+| Eris → the Saturn system | fixed | — | — | 9067 · 2.8 | 729 · 30 | 108 · 400 | 26 · 2000 |
+| Eris → the Uranus system | fixed | — | — | 10279 · 2 | 836 · 30 | 103 · 400 | 25 · 2000 |
+| Eris → the Neptune system | fixed | — | — | 11817 · 1.6 | 893 · 30 | 121 · 400 | 29 · 2000 |
+| Eris → Pluto | fixed | — | — | 12993 · 3.2 | 650 · 29.7 | 115 · 400 | 28 · 2000 |
+| Eris → Makemake | fixed | — | — | 14290 · 2.7 | 1959 · 30 | 154 · 400 | 35 · 2000 |
+| Eris → Haumea | fixed | — | — | 14203 · 3.3 | 1958 · 30 | 151 · 400 | 35 · 2000 |
+| Eris → Sedna | fixed | — | — | 20730 · 3.7 | 1036 · 26.1 | 71 · 400 | 19 · 2000 |
+| Makemake → Earth and the Moon | cycle | 12.04 | 6.01 | 2934 · 17.9 | 956 · 29.8 | 57 · 400 | 16 · 2000 |
+| Makemake → Mercury | fixed | — | — | 3158 · 23.6 | 2681 · 32.7 | 59 · 400 | 16 · 2000 |
+| Makemake → Venus | fixed | — | — | 2976 · 21.3 | 1029 · 29.5 | 59 · 400 | 16 · 2000 |
+| Makemake → Mars | fixed | — | — | 3045 · 16.4 | 811 · 29.9 | 58 · 400 | 16 · 2000 |
+| Makemake → Ceres | fixed | — | — | 3157 · 14 | 715 · 30 | 59 · 400 | 16 · 2000 |
+| Makemake → Vesta | fixed | — | — | 3121 · 16 | 775 · 29.9 | 59 · 400 | 16 · 2000 |
+| Makemake → Psyche | fixed | — | — | 3190 · 14.7 | 756 · 30 | 58 · 400 | 16 · 2000 |
+| Makemake → Pallas | fixed | — | — | 3169 · 18.8 | 883 · 30 | 59 · 400 | 16 · 2000 |
+| Makemake → Hygiea | fixed | — | — | 3193 · 15.5 | 780 · 30 | 59 · 400 | 16 · 2000 |
+| Makemake → the Jupiter system | fixed | — | — | 3368 · 4.8 | 465 · 30 | 58 · 400 | 16 · 2000 |
+| Makemake → the Saturn system | fixed | — | — | 3804 · 3.5 | 515 · 30 | 59 · 400 | 16 · 2000 |
+| Makemake → the Uranus system | fixed | — | — | 4808 · 2.3 | 621 · 30 | 64 · 400 | 17 · 2000 |
+| Makemake → the Neptune system | fixed | — | — | 5959 · 1.6 | 576 · 30 | 76 · 400 | 20 · 2000 |
+| Makemake → Pluto | fixed | — | — | 7179 · 2.6 | 1132 · 30 | 83 · 400 | 21 · 2000 |
+| Makemake → Eris | fixed | — | — | 8907 · 3.9 | 2044 · 30 | 153 · 400 | 35 · 2000 |
+| Makemake → Haumea | fixed | — | — | 7375 · 2 | 381 · 30 | 32 · 400 | 11 · 2000 |
+| Makemake → Sedna | fixed | — | — | 13711 · 5.6 | 1866 · 30 | 140 · 400 | 33 · 2000 |
+| Haumea → Earth and the Moon | cycle | 12.04 | 6.00 | 2735 · 17.9 | 872 · 29.8 | 55 · 400 | 15 · 2000 |
+| Haumea → Mercury | fixed | — | — | 2937 · 24.4 | 2378 · 34.1 | 56 · 400 | 16 · 2000 |
+| Haumea → Venus | fixed | — | — | 2755 · 22.1 | 1122 · 29.5 | 56 · 400 | 16 · 2000 |
+| Haumea → Mars | fixed | — | — | 2833 · 17 | 746 · 29.9 | 54 · 400 | 16 · 2000 |
+| Haumea → Ceres | fixed | — | — | 2934 · 14.5 | 701 · 30 | 56 · 400 | 16 · 2000 |
+| Haumea → Vesta | fixed | — | — | 2902 · 15.8 | 737 · 30 | 56 · 400 | 16 · 2000 |
+| Haumea → Psyche | fixed | — | — | 2951 · 14.8 | 706 · 30 | 56 · 400 | 16 · 2000 |
+| Haumea → Pallas | fixed | — | — | 2948 · 16 | 717 · 30 | 56 · 400 | 16 · 2000 |
+| Haumea → Hygiea | fixed | — | — | 2975 · 15.6 | 742 · 30 | 56 · 400 | 16 · 2000 |
+| Haumea → the Jupiter system | fixed | — | — | 3137 · 4.8 | 442 · 30 | 55 · 400 | 16 · 2000 |
+| Haumea → the Saturn system | fixed | — | — | 3535 · 3.4 | 465 · 30 | 55 · 400 | 16 · 2000 |
+| Haumea → the Uranus system | fixed | — | — | 4501 · 2.4 | 544 · 30 | 60 · 400 | 16 · 2000 |
+| Haumea → the Neptune system | fixed | — | — | 5673 · 2.4 | 676 · 30 | 74 · 400 | 19 · 2000 |
+| Haumea → Pluto | fixed | — | — | 7098 · 2.7 | 761 · 30 | 61 · 400 | 17 · 2000 |
+| Haumea → Eris | fixed | — | — | 8777 · 5.4 | 2038 · 30 | 150 · 400 | 35 · 2000 |
+| Haumea → Makemake | fixed | — | — | 7209 · 1.9 | 1160 · 30 | 31 · 400 | 11 · 2000 |
+| Haumea → Sedna | fixed | — | — | 13415 · 5.6 | 1839 · 30 | 150 · 400 | 35 · 2000 |
+| Sedna → Earth and the Moon | cycle | 12.00 | 5.97 | 6301 · 14.8 | 1902 · 29.4 | 112 · 400 | 27 · 2000 |
+| Sedna → Mercury | fixed | — | — | 6998 · 20.2 | 5910 · 32.6 | 101 · 400 | 25 · 2000 |
+| Sedna → Venus | fixed | — | — | 6816 · 17.9 | 1665 · 29.3 | 101 · 400 | 25 · 2000 |
+| Sedna → Mars | fixed | — | — | 6911 · 14.1 | 1432 · 29.8 | 99 · 400 | 24 · 2000 |
+| Sedna → Ceres | fixed | — | — | 7074 · 13.5 | 1465 · 29.9 | 101 · 400 | 25 · 2000 |
+| Sedna → Vesta | fixed | — | — | 7008 · 13.2 | 1434 · 29.9 | 100 · 400 | 25 · 2000 |
+| Sedna → Psyche | fixed | — | — | 7079 · 13.1 | 1340 · 29.9 | 102 · 400 | 25 · 2000 |
+| Sedna → Pallas | fixed | — | — | 7097 · 16.9 | 1663 · 29.9 | 102 · 400 | 25 · 2000 |
+| Sedna → Hygiea | fixed | — | — | 7104 · 13.6 | 1384 · 29.9 | 101 · 400 | 25 · 2000 |
+| Sedna → the Jupiter system | fixed | — | — | 7381 · 5.1 | 675 · 30 | 102 · 400 | 25 · 2000 |
+| Sedna → the Saturn system | fixed | — | — | 7826 · 4 | 734 · 30 | 104 · 400 | 25 · 2000 |
+| Sedna → the Uranus system | fixed | — | — | 9084 · 3 | 718 · 30 | 109 · 400 | 26 · 2000 |
+| Sedna → the Neptune system | fixed | — | — | 10546 · 2.7 | 563 · 30 | 107 · 400 | 26 · 2000 |
+| Sedna → Pluto | fixed | — | — | 12200 · 3.1 | 1729 · 30 | 125 · 400 | 30 · 2000 |
+| Sedna → Eris | fixed | — | — | 18411 · 3.4 | 921 · 22.7 | 70 · 400 | 19 · 2000 |
+| Sedna → Makemake | fixed | — | — | 13432 · 4.2 | 1856 · 30 | 142 · 400 | 33 · 2000 |
+| Sedna → Haumea | fixed | — | — | 13441 · 4.6 | 1877 · 30 | 152 · 400 | 35 · 2000 |
 
 The figures above are at the optimum (offset 0) for exact and cycle legs, the median for fixed ones.
 
@@ -776,80 +1186,384 @@ A fleet of rapid response hulls alone flies at its own drive with 2 times its de
 
 | Leg | Chemical, rapid response, quarters · km/s | Fusion, rapid response, quarters · km/s | Fusion torch, rapid response, quarters · km/s | Antimatter, rapid response, quarters · km/s |
 |---|---|---|---|---|
-| Earth and the Moon → Mercury and Venus | 12 · 9.6 | 5 · 59.6 | 3 · 163 | 2 · 319 |
+| Earth and the Moon → Mercury | 12 · 26 | 9 · 60 | 4 · 260 | 2 · 459 |
+| Earth and the Moon → Venus | 12 · 9.6 | 5 · 59.6 | 3 · 163 | 2 · 319 |
 | Earth and the Moon → Mars | 23 · 8.9 | 7 · 60 | 5 · 315 | 3 · 522 |
-| Earth and the Moon → the Asteroid Belt | 29 · 24.6 | 15 · 60 | 6 · 396 | 4 · 714 |
+| Earth and the Moon → Ceres | 29 · 24.6 | 15 · 60 | 6 · 396 | 4 · 714 |
+| Earth and the Moon → Vesta | 27 · 22.2 | 13 · 60 | 6 · 392 | 3 · 676 |
+| Earth and the Moon → Psyche | 32 · 21.9 | 16 · 60 | 7 · 398 | 4 · 736 |
+| Earth and the Moon → Pallas | 59 · 26 | 17 · 60 | 7 · 386 | 4 · 728 |
+| Earth and the Moon → Hygiea | 34 · 23.3 | 17 · 60 | 7 · 400 | 4 · 766 |
 | Earth and the Moon → the Jupiter system | 45 · 16.6 | 21 · 60 | 9 · 400 | 5 · 981 |
 | Earth and the Moon → the Saturn system | 89 · 18.4 | 42 · 60 | 12 · 766 | 7 · 1325 |
 | Earth and the Moon → the Uranus system | 211 · 18.6 | 91 · 60 | 17 · 800 | 10 · 1858 |
 | Earth and the Moon → the Neptune system | 325 · 19.4 | 141 · 60 | 24 · 800 | 12 · 2000 |
-| Earth and the Moon → the Kuiper Belt | 815 · 25.8 | 248 · 60 | 30 · 800 | 14 · 2688 |
-| Mercury and Venus → Earth and the Moon | 12 · 3.6 | 3 · 60 | 3 · 234 | 2 · 369 |
-| Mercury and Venus → Mars | 18 · 9.8 | 7 · 60 | 5 · 309 | 3 · 519 |
-| Mercury and Venus → the Asteroid Belt | 27 · 24.9 | 14 · 60 | 7 · 399 | 4 · 720 |
-| Mercury and Venus → the Jupiter system | 45 · 17 | 20 · 60 | 9 · 400 | 5 · 982 |
-| Mercury and Venus → the Saturn system | 174 · 25.8 | 53 · 60 | 12 · 749 | 7 · 1298 |
-| Mercury and Venus → the Uranus system | 431 · 22.5 | 113 · 60 | 17 · 800 | 10 · 1842 |
-| Mercury and Venus → the Neptune system | 767 · 25.1 | 184 · 60 | 23 · 800 | 12 · 2000 |
-| Mercury and Venus → the Kuiper Belt | 1861 · 26 | 370 · 60 | 30 · 800 | 14 · 2694 |
+| Earth and the Moon → Pluto | 815 · 25.8 | 248 · 60 | 30 · 800 | 14 · 2688 |
+| Earth and the Moon → Eris | 5595 · 17.5 | 648 · 60 | 59 · 800 | 21 · 3944 |
+| Earth and the Moon → Makemake | 2285 · 25.8 | 300 · 60 | 34 · 800 | 15 · 2909 |
+| Earth and the Moon → Haumea | 1945 · 25.9 | 281 · 60 | 32 · 800 | 15 · 2000 |
+| Earth and the Moon → Sedna | 1626 · 25.6 | 562 · 60 | 60 · 800 | 21 · 3874 |
+| Mercury → Earth and the Moon | 13 · 16.1 | 6 · 60 | 4 · 253 | 2 · 431 |
+| Mercury → Venus | 6 · 19.1 | 3 · 60 | 3 · 223 | 2 · 361 |
+| Mercury → Mars | 23 · 25.2 | 15 · 60 | 5 · 298 | 3 · 516 |
+| Mercury → Ceres | 48 · 24.9 | 16 · 60 | 6 · 400 | 4 · 719 |
+| Mercury → Vesta | 228 · 19.3 | 20 · 60 | 6 · 377 | 3 · 651 |
+| Mercury → Psyche | 243 · 20.1 | 28 · 60 | 6 · 400 | 4 · 720 |
+| Mercury → Pallas | 51 · 38.9 | 38 · 60 | 6 · 400 | 4 · 715 |
+| Mercury → Hygiea | 247 · 21.3 | 31 · 60 | 7 · 400 | 4 · 748 |
+| Mercury → the Jupiter system | 57 · 26 | 25 · 60 | 9 · 400 | 5 · 979 |
+| Mercury → the Saturn system | 267 · 20.7 | 73 · 60 | 12 · 748 | 7 · 1296 |
+| Mercury → the Uranus system | 734 · 20.8 | 172 · 60 | 17 · 800 | 10 · 1845 |
+| Mercury → the Neptune system | 1434 · 21 | 272 · 60 | 23 · 800 | 12 · 2000 |
+| Mercury → Pluto | 2607 · 21.2 | 759 · 60 | 30 · 800 | 14 · 2699 |
+| Mercury → Eris | 5755 · 22.9 | 1879 · 60 | 60 · 800 | 21 · 4000 |
+| Mercury → Makemake | 3160 · 22.8 | 825 · 60 | 34 · 800 | 15 · 2929 |
+| Mercury → Haumea | 2671 · 24 | 837 · 60 | 33 · 800 | 15 · 2853 |
+| Mercury → Sedna | 6190 · 20.5 | 1883 · 60 | 55 · 800 | 20 · 3883 |
+| Venus → Earth and the Moon | 12 · 3.6 | 3 · 60 | 3 · 234 | 2 · 369 |
+| Venus → Mercury | 8 · 16.7 | 5 · 60 | 3 · 179 | 2 · 357 |
+| Venus → Mars | 18 · 9.8 | 7 · 60 | 5 · 309 | 3 · 519 |
+| Venus → Ceres | 27 · 24.9 | 14 · 60 | 7 · 399 | 4 · 720 |
+| Venus → Vesta | 34 · 26 | 16 · 60 | 6 · 379 | 3 · 654 |
+| Venus → Psyche | 46 · 26 | 21 · 60 | 7 · 400 | 4 · 726 |
+| Venus → Pallas | 59 · 25.4 | 22 · 60 | 6 · 400 | 4 · 707 |
+| Venus → Hygiea | 52 · 26 | 22 · 60 | 7 · 400 | 4 · 756 |
+| Venus → the Jupiter system | 45 · 17 | 20 · 60 | 9 · 400 | 5 · 982 |
+| Venus → the Saturn system | 174 · 25.8 | 53 · 60 | 12 · 749 | 7 · 1298 |
+| Venus → the Uranus system | 431 · 22.5 | 113 · 60 | 17 · 800 | 10 · 1842 |
+| Venus → the Neptune system | 767 · 25.1 | 184 · 60 | 23 · 800 | 12 · 2000 |
+| Venus → Pluto | 1865 · 26 | 370 · 60 | 30 · 800 | 14 · 2694 |
+| Venus → Eris | 5573 · 20.6 | 853 · 60 | 60 · 800 | 21 · 4000 |
+| Venus → Makemake | 2978 · 20.5 | 469 · 60 | 34 · 800 | 15 · 2933 |
+| Venus → Haumea | 2489 · 21.7 | 430 · 60 | 33 · 800 | 15 · 2866 |
+| Venus → Sedna | 3498 · 26 | 846 · 60 | 55 · 800 | 20 · 3877 |
 | Mars → Earth and the Moon | 26 · 4 | 10 · 50.3 | 4 · 255 | 2 · 478 |
-| Mars → Mercury and Venus | 24 · 9.5 | 13 · 60 | 5 · 328 | 3 · 600 |
-| Mars → the Asteroid Belt | 46 · 13.3 | 14 · 60 | 6 · 380 | 3 · 660 |
+| Mars → Mercury | 19 · 25.9 | 11 · 60 | 5 · 297 | 3 · 511 |
+| Mars → Venus | 24 · 9.5 | 13 · 60 | 5 · 328 | 3 · 600 |
+| Mars → Ceres | 46 · 13.3 | 14 · 60 | 6 · 380 | 3 · 660 |
+| Mars → Vesta | 44 · 19.7 | 21 · 60 | 6 · 400 | 4 · 708 |
+| Mars → Psyche | 53 · 20.9 | 24 · 60 | 7 · 400 | 4 · 761 |
+| Mars → Pallas | 61 · 26 | 24 · 60 | 7 · 400 | 4 · 745 |
+| Mars → Hygiea | 59 · 23.3 | 25 · 60 | 7 · 400 | 4 · 774 |
 | Mars → the Jupiter system | 61 · 9.5 | 21 · 60 | 9 · 400 | 5 · 975 |
 | Mars → the Saturn system | 169 · 14.6 | 47 · 60 | 11 · 735 | 7 · 1273 |
 | Mars → the Uranus system | 357 · 20.8 | 118 · 60 | 17 · 800 | 10 · 1844 |
 | Mars → the Neptune system | 791 · 20.2 | 183 · 60 | 23 · 800 | 12 · 2000 |
-| Mars → the Kuiper Belt | 1557 · 26 | 316 · 60 | 30 · 800 | 14 · 2705 |
-| the Asteroid Belt → Earth and the Moon | 50 · 21.5 | 21 · 60 | 7 · 400 | 4 · 740 |
-| the Asteroid Belt → Mercury and Venus | 49 · 25.5 | 15 · 60 | 6 · 387 | 4 · 718 |
-| the Asteroid Belt → Mars | 57 · 13.6 | 26 · 58.8 | 7 · 400 | 4 · 792 |
-| the Asteroid Belt → the Jupiter system | 73 · 9.9 | 20 · 60 | 8 · 400 | 5 · 898 |
-| the Asteroid Belt → the Saturn system | 145 · 18.9 | 63 · 60 | 12 · 762 | 7 · 1315 |
-| the Asteroid Belt → the Uranus system | 351 · 23.7 | 126 · 60 | 17 · 800 | 10 · 1847 |
-| the Asteroid Belt → the Neptune system | 551 · 24.2 | 193 · 60 | 23 · 800 | 12 · 2000 |
-| the Asteroid Belt → the Kuiper Belt | 1076 · 26 | 319 · 60 | 30 · 800 | 14 · 2705 |
+| Mars → Pluto | 1558 · 26 | 316 · 60 | 30 · 800 | 14 · 2705 |
+| Mars → Eris | 5118 · 26 | 781 · 60 | 60 · 800 | 21 · 4000 |
+| Mars → Makemake | 2068 · 26 | 399 · 60 | 34 · 800 | 15 · 2951 |
+| Mars → Haumea | 2032 · 26 | 366 · 60 | 33 · 800 | 15 · 2874 |
+| Mars → Sedna | 3286 · 26 | 721 · 60 | 54 · 800 | 20 · 3853 |
+| Ceres → Earth and the Moon | 50 · 21.5 | 21 · 60 | 7 · 400 | 4 · 740 |
+| Ceres → Mercury | 47 · 23.8 | 18 · 59.9 | 7 · 399 | 4 · 684 |
+| Ceres → Venus | 49 · 25.5 | 15 · 60 | 6 · 387 | 4 · 718 |
+| Ceres → Mars | 56 · 13.6 | 26 · 58.8 | 7 · 400 | 4 · 792 |
+| Ceres → Vesta | 91 · 11.8 | 30 · 60 | 7 · 400 | 4 · 794 |
+| Ceres → Psyche | 92 · 13.9 | 32 · 60 | 7 · 479 | 4 · 839 |
+| Ceres → Pallas | 61 · 26 | 30 · 53.4 | 6 · 368 | 3 · 656 |
+| Ceres → Hygiea | 91 · 16.3 | 35 · 60 | 8 · 400 | 4 · 857 |
+| Ceres → the Jupiter system | 73 · 9.9 | 20 · 60 | 8 · 400 | 5 · 898 |
+| Ceres → the Saturn system | 145 · 18.9 | 63 · 60 | 12 · 762 | 7 · 1315 |
+| Ceres → the Uranus system | 351 · 23.7 | 126 · 60 | 17 · 800 | 10 · 1847 |
+| Ceres → the Neptune system | 551 · 24.2 | 193 · 60 | 23 · 800 | 12 · 2000 |
+| Ceres → Pluto | 1076 · 26 | 319 · 60 | 30 · 800 | 14 · 2705 |
+| Ceres → Eris | 3051 · 26 | 676 · 60 | 60 · 800 | 21 · 4000 |
+| Ceres → Makemake | 1533 · 26 | 394 · 60 | 34 · 800 | 15 · 2939 |
+| Ceres → Haumea | 1302 · 26 | 368 · 60 | 33 · 800 | 15 · 2859 |
+| Ceres → Sedna | 2800 · 26 | 721 · 60 | 55 · 800 | 20 · 3903 |
+| Vesta → Earth and the Moon | 41 · 17 | 19 · 60 | 7 · 400 | 4 · 768 |
+| Vesta → Mercury | 39 · 24.1 | 17 · 60 | 6 · 378 | 3 · 651 |
+| Vesta → Venus | 34 · 23.8 | 17 · 60 | 6 · 379 | 3 · 661 |
+| Vesta → Mars | 55 · 14.4 | 21 · 60 | 6 · 393 | 4 · 693 |
+| Vesta → Ceres | 86 · 13.4 | 29 · 60 | 7 · 400 | 4 · 816 |
+| Vesta → Psyche | 84 · 15 | 31 · 60 | 7 · 400 | 4 · 774 |
+| Vesta → Pallas | 70 · 26 | 29 · 60 | 7 · 400 | 4 · 811 |
+| Vesta → Hygiea | 74 · 18.4 | 32 · 60 | 7 · 482 | 4 · 824 |
+| Vesta → the Jupiter system | 80 · 15.4 | 35 · 60 | 9 · 579 | 5 · 994 |
+| Vesta → the Saturn system | 150 · 20.1 | 61 · 60 | 12 · 761 | 7 · 1320 |
+| Vesta → the Uranus system | 323 · 24.3 | 127 · 60 | 17 · 800 | 10 · 1854 |
+| Vesta → the Neptune system | 585 · 24.6 | 190 · 60 | 23 · 800 | 12 · 2000 |
+| Vesta → Pluto | 1218 · 26 | 320 · 60 | 30 · 800 | 14 · 2715 |
+| Vesta → Eris | 3386 · 26 | 756 · 60 | 60 · 800 | 21 · 4000 |
+| Vesta → Makemake | 1771 · 26 | 399 · 60 | 34 · 800 | 15 · 2938 |
+| Vesta → Haumea | 1638 · 26 | 364 · 60 | 33 · 800 | 15 · 2865 |
+| Vesta → Sedna | 3040 · 26 | 723 · 60 | 55 · 800 | 20 · 3877 |
+| Psyche → Earth and the Moon | 56 · 16.4 | 22 · 60 | 7 · 399 | 4 · 699 |
+| Psyche → Mercury | 242 · 14.6 | 20 · 60 | 6 · 400 | 4 · 722 |
+| Psyche → Venus | 39 · 25.3 | 21 · 60 | 7 · 400 | 4 · 728 |
+| Psyche → Mars | 75 · 14.3 | 24 · 60 | 7 · 400 | 4 · 750 |
+| Psyche → Ceres | 101 · 14.1 | 33 · 60 | 8 · 400 | 4 · 860 |
+| Psyche → Vesta | 86 · 12.7 | 29 · 60 | 7 · 400 | 4 · 801 |
+| Psyche → Pallas | 77 · 26 | 33 · 60 | 7 · 482 | 4 · 839 |
+| Psyche → Hygiea | 112 · 12.8 | 34 · 60 | 8 · 400 | 5 · 878 |
+| Psyche → the Jupiter system | 99 · 11.9 | 36 · 60 | 9 · 594 | 5 · 1022 |
+| Psyche → the Saturn system | 154 · 16.8 | 64 · 60 | 12 · 755 | 7 · 1307 |
+| Psyche → the Uranus system | 323 · 19 | 125 · 60 | 17 · 800 | 10 · 1850 |
+| Psyche → the Neptune system | 525 · 19.2 | 176 · 60 | 23 · 800 | 12 · 2000 |
+| Psyche → Pluto | 1145 · 26 | 320 · 60 | 30 · 800 | 14 · 2706 |
+| Psyche → Eris | 2917 · 26 | 746 · 60 | 60 · 800 | 21 · 4000 |
+| Psyche → Makemake | 1491 · 26 | 392 · 60 | 34 · 800 | 15 · 2925 |
+| Psyche → Haumea | 1308 · 26 | 357 · 60 | 32 · 800 | 15 · 2851 |
+| Psyche → Sedna | 2730 · 26 | 703 · 60 | 55 · 800 | 20 · 3896 |
+| Pallas → Earth and the Moon | 59 · 25.8 | 21 · 60 | 6 · 381 | 3 · 675 |
+| Pallas → Mercury | 47 · 44.8 | 24 · 60 | 6 · 400 | 4 · 718 |
+| Pallas → Venus | 59 · 25 | 21 · 60 | 6 · 400 | 4 · 715 |
+| Pallas → Mars | 58 · 26 | 23 · 60 | 7 · 400 | 4 · 761 |
+| Pallas → Ceres | 77 · 26 | 21 · 60 | 7 · 400 | 4 · 708 |
+| Pallas → Vesta | 68 · 26 | 29 · 60 | 7 · 400 | 4 · 801 |
+| Pallas → Psyche | 79 · 26 | 33 · 60 | 8 · 400 | 4 · 852 |
+| Pallas → Hygiea | 80 · 26 | 35 · 60 | 8 · 400 | 5 · 876 |
+| Pallas → the Jupiter system | 99 · 18.8 | 36 · 60 | 9 · 596 | 5 · 1025 |
+| Pallas → the Saturn system | 169 · 24.1 | 63 · 60 | 12 · 766 | 7 · 1325 |
+| Pallas → the Uranus system | 379 · 26 | 129 · 60 | 17 · 800 | 10 · 1839 |
+| Pallas → the Neptune system | 627 · 26 | 194 · 60 | 23 · 800 | 12 · 2000 |
+| Pallas → Pluto | 1227 · 26 | 325 · 60 | 30 · 800 | 14 · 2696 |
+| Pallas → Eris | 4932 · 26 | 720 · 60 | 60 · 800 | 21 · 4000 |
+| Pallas → Makemake | 1997 · 26 | 413 · 60 | 34 · 800 | 15 · 2934 |
+| Pallas → Haumea | 1342 · 26 | 367 · 60 | 33 · 800 | 15 · 2861 |
+| Pallas → Sedna | 3572 · 26 | 766 · 60 | 55 · 800 | 20 · 3896 |
+| Hygiea → Earth and the Moon | 62 · 18.1 | 20 · 60 | 6 · 379 | 3 · 635 |
+| Hygiea → Mercury | 247 · 16.5 | 22 · 60 | 7 · 400 | 4 · 747 |
+| Hygiea → Venus | 41 · 26 | 22 · 60 | 7 · 400 | 4 · 754 |
+| Hygiea → Mars | 77 · 15.5 | 25 · 60 | 7 · 400 | 4 · 792 |
+| Hygiea → Ceres | 96 · 15.8 | 34 · 60 | 8 · 400 | 4 · 862 |
+| Hygiea → Vesta | 82 · 16.8 | 32 · 60 | 8 · 400 | 4 · 814 |
+| Hygiea → Psyche | 117 · 11.7 | 34 · 60 | 8 · 400 | 4 · 870 |
+| Hygiea → Pallas | 85 · 26 | 34 · 60 | 8 · 400 | 4 · 866 |
+| Hygiea → the Jupiter system | 108 · 11.3 | 37 · 60 | 9 · 600 | 5 · 1039 |
+| Hygiea → the Saturn system | 161 · 15.5 | 63 · 60 | 12 · 764 | 7 · 1328 |
+| Hygiea → the Uranus system | 364 · 17.9 | 121 · 60 | 17 · 800 | 10 · 1861 |
+| Hygiea → the Neptune system | 540 · 21.4 | 178 · 60 | 23 · 800 | 12 · 2000 |
+| Hygiea → Pluto | 1150 · 26 | 317 · 60 | 30 · 800 | 14 · 2692 |
+| Hygiea → Eris | 2681 · 26 | 632 · 60 | 59 · 800 | 21 · 4000 |
+| Hygiea → Makemake | 1646 · 26 | 387 · 60 | 34 · 800 | 15 · 2932 |
+| Hygiea → Haumea | 1517 · 26 | 362 · 60 | 33 · 800 | 15 · 2876 |
+| Hygiea → Sedna | 2601 · 26 | 609 · 60 | 55 · 800 | 20 · 3898 |
 | the Jupiter system → Earth and the Moon | 73 · 11.8 | 18 · 60 | 8 · 400 | 5 · 902 |
-| the Jupiter system → Mercury and Venus | 57 · 16.6 | 22 · 60 | 9 · 400 | 5 · 1017 |
+| the Jupiter system → Mercury | 53 · 25.9 | 22 · 59.9 | 8 · 533 | 5 · 960 |
+| the Jupiter system → Venus | 57 · 16.6 | 22 · 60 | 9 · 400 | 5 · 1017 |
 | the Jupiter system → Mars | 132 · 10.3 | 18 · 60 | 7 · 400 | 4 · 838 |
-| the Jupiter system → the Asteroid Belt | 132 · 11.9 | 37 · 60 | 10 · 634 | 6 · 1115 |
+| the Jupiter system → Ceres | 132 · 11.9 | 37 · 60 | 10 · 634 | 6 · 1115 |
+| the Jupiter system → Vesta | 136 · 12.6 | 34 · 60 | 9 · 578 | 5 · 1007 |
+| the Jupiter system → Psyche | 198 · 4.5 | 37 · 60 | 9 · 591 | 5 · 1014 |
+| the Jupiter system → Pallas | 88 · 22.2 | 36 · 60 | 9 · 591 | 5 · 1016 |
+| the Jupiter system → Hygiea | 203 · 9.3 | 37 · 60 | 9 · 597 | 5 · 1045 |
 | the Jupiter system → the Saturn system | 194 · 5.3 | 24 · 57.4 | 12 · 796 | 7 · 1396 |
 | the Jupiter system → the Uranus system | 394 · 5.2 | 63 · 60 | 18 · 800 | 10 · 1876 |
 | the Jupiter system → the Neptune system | 597 · 5.3 | 104 · 60 | 24 · 800 | 12 · 2000 |
-| the Jupiter system → the Kuiper Belt | 965 · 11.1 | 160 · 60 | 30 · 800 | 14 · 2700 |
+| the Jupiter system → Pluto | 968 · 11.1 | 160 · 60 | 30 · 800 | 14 · 2700 |
+| the Jupiter system → Eris | 2143 · 12.7 | 372 · 60 | 59 · 800 | 21 · 4000 |
+| the Jupiter system → Makemake | 1115 · 11.5 | 197 · 60 | 33 · 800 | 15 · 2905 |
+| the Jupiter system → Haumea | 1054 · 11.5 | 172 · 60 | 32 · 800 | 15 · 2840 |
+| the Jupiter system → Sedna | 2569 · 10.5 | 342 · 59.5 | 55 · 800 | 20 · 3897 |
 | the Saturn system → Earth and the Moon | 146 · 13 | 50 · 60 | 12 · 751 | 6 · 1257 |
-| the Saturn system → Mercury and Venus | 112 · 17.8 | 48 · 59.9 | 12 · 749 | 7 · 1296 |
-| the Saturn system → Mars | 142 · 12.6 | 52 · 60 | 11 · 738 | 7 · 1288 |
-| the Saturn system → the Asteroid Belt | 201 · 14.4 | 62 · 60 | 12 · 759 | 7 · 1331 |
+| the Saturn system → Mercury | 159 · 25.8 | 50 · 59.9 | 12 · 748 | 7 · 1297 |
+| the Saturn system → Venus | 112 · 17.8 | 48 · 59.9 | 12 · 749 | 7 · 1296 |
+| the Saturn system → Mars | 142 · 12.7 | 52 · 60 | 11 · 738 | 7 · 1288 |
+| the Saturn system → Ceres | 201 · 14.4 | 62 · 60 | 12 · 759 | 7 · 1331 |
+| the Saturn system → Vesta | 187 · 14.9 | 60 · 60 | 12 · 762 | 7 · 1321 |
+| the Saturn system → Psyche | 248 · 11.5 | 62 · 60 | 12 · 760 | 7 · 1317 |
+| the Saturn system → Pallas | 151 · 23.6 | 64 · 60 | 12 · 757 | 7 · 1312 |
+| the Saturn system → Hygiea | 236 · 12.5 | 64 · 60 | 12 · 764 | 7 · 1301 |
 | the Saturn system → the Jupiter system | 211 · 4.9 | 24 · 59.8 | 13 · 800 | 7 · 1399 |
 | the Saturn system → the Uranus system | 575 · 3.4 | 65 · 46.2 | 18 · 800 | 10 · 1932 |
 | the Saturn system → the Neptune system | 809 · 3.6 | 106 · 52.5 | 24 · 800 | 12 · 2000 |
-| the Saturn system → the Kuiper Belt | 1239 · 8.1 | 170 · 60 | 30 · 800 | 14 · 2694 |
+| the Saturn system → Pluto | 1239 · 8.1 | 170 · 60 | 30 · 800 | 14 · 2694 |
+| the Saturn system → Eris | 2524 · 10 | 398 · 60 | 58 · 800 | 21 · 4000 |
+| the Saturn system → Makemake | 1371 · 9 | 199 · 60 | 34 · 800 | 15 · 2914 |
+| the Saturn system → Haumea | 1301 · 8.9 | 188 · 60 | 32 · 800 | 15 · 2839 |
+| the Saturn system → Sedna | 3135 · 8.3 | 380 · 60 | 57 · 800 | 20 · 3950 |
 | the Uranus system → Earth and the Moon | 330 · 13.1 | 89 · 60 | 17 · 800 | 10 · 1873 |
-| the Uranus system → Mercury and Venus | 281 · 19.1 | 98 · 59.9 | 17 · 800 | 10 · 1839 |
+| the Uranus system → Mercury | 391 · 25.5 | 118 · 59.7 | 17 · 800 | 10 · 1843 |
+| the Uranus system → Venus | 281 · 19.1 | 98 · 59.9 | 17 · 800 | 10 · 1839 |
 | the Uranus system → Mars | 324 · 13.7 | 117 · 60 | 17 · 800 | 10 · 1849 |
-| the Uranus system → the Asteroid Belt | 324 · 17.9 | 126 · 60 | 17 · 800 | 10 · 1858 |
+| the Uranus system → Ceres | 325 · 17.9 | 126 · 60 | 17 · 800 | 10 · 1858 |
+| the Uranus system → Vesta | 312 · 18.1 | 126 · 60 | 17 · 800 | 10 · 1848 |
+| the Uranus system → Psyche | 374 · 14.4 | 126 · 60 | 17 · 800 | 10 · 1857 |
+| the Uranus system → Pallas | 296 · 26 | 131 · 60 | 17 · 800 | 10 · 1851 |
+| the Uranus system → Hygiea | 359 · 13.8 | 116 · 60 | 18 · 800 | 10 · 1888 |
 | the Uranus system → the Jupiter system | 491 · 4.4 | 62 · 60 | 17 · 800 | 10 · 1869 |
 | the Uranus system → the Saturn system | 666 · 3 | 66 · 49.4 | 18 · 800 | 10 · 1928 |
 | the Uranus system → the Neptune system | 1351 · 2.4 | 147 · 56 | 29 · 800 | 14 · 2000 |
-| the Uranus system → the Kuiper Belt | 2054 · 5 | 206 · 44.6 | 30 · 800 | 14 · 2713 |
+| the Uranus system → Pluto | 2054 · 5 | 207 · 44.5 | 30 · 800 | 14 · 2713 |
+| the Uranus system → Eris | 3061 · 7.7 | 385 · 60 | 57 · 800 | 20 · 3948 |
+| the Uranus system → Makemake | 1892 · 6.6 | 229 · 51.4 | 37 · 800 | 16 · 3076 |
+| the Uranus system → Haumea | 1894 · 6.6 | 207 · 50.6 | 34 · 800 | 15 · 2948 |
+| the Uranus system → Sedna | 3987 · 5.9 | 423 · 56 | 59 · 800 | 21 · 4000 |
 | the Neptune system → Earth and the Moon | 464 · 14 | 163 · 59.9 | 23 · 800 | 12 · 2000 |
-| the Neptune system → Mercury and Venus | 457 · 19.9 | 160 · 59.9 | 23 · 800 | 12 · 2000 |
-| the Neptune system → Mars | 511 · 14.4 | 169 · 60 | 23 · 800 | 12 · 2000 |
-| the Neptune system → the Asteroid Belt | 457 · 19.3 | 191 · 60 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Mercury | 630 · 25.5 | 180 · 59.6 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Venus | 457 · 19.9 | 160 · 59.9 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Mars | 511 · 14.5 | 169 · 60 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Ceres | 457 · 19.3 | 191 · 60 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Vesta | 451 · 18.9 | 190 · 60 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Psyche | 552 · 14.4 | 171 · 60 | 23 · 800 | 12 · 2000 |
+| the Neptune system → Pallas | 430 · 25.9 | 183 · 60 | 24 · 800 | 12 · 2000 |
+| the Neptune system → Hygiea | 525 · 15.8 | 174 · 60 | 24 · 800 | 12 · 2000 |
 | the Neptune system → the Jupiter system | 739 · 4.6 | 103 · 60 | 24 · 800 | 12 · 2000 |
 | the Neptune system → the Saturn system | 983 · 3.2 | 106 · 51.1 | 24 · 800 | 12 · 2000 |
 | the Neptune system → the Uranus system | 1519 · 2.3 | 147 · 32 | 29 · 800 | 14 · 2000 |
-| the Neptune system → the Kuiper Belt | 3171 · 4.4 | 262 · 28.2 | 25 · 800 | 12 · 2418 |
-| the Kuiper Belt → Earth and the Moon | 946 · 25.2 | 290 · 59.8 | 29 · 800 | 14 · 2000 |
-| the Kuiper Belt → Mercury and Venus | 944 · 25.6 | 287 · 59.8 | 30 · 800 | 14 · 2709 |
-| the Kuiper Belt → Mars | 755 · 25.9 | 273 · 60 | 30 · 800 | 14 · 2715 |
-| the Kuiper Belt → the Asteroid Belt | 779 · 24.5 | 310 · 60 | 30 · 800 | 14 · 2696 |
-| the Kuiper Belt → the Jupiter system | 1266 · 8.9 | 146 · 60 | 30 · 800 | 14 · 2703 |
-| the Kuiper Belt → the Saturn system | 1692 · 6.3 | 155 · 56.9 | 29 · 800 | 14 · 2688 |
-| the Kuiper Belt → the Uranus system | 2424 · 3.7 | 199 · 41.4 | 30 · 800 | 14 · 2717 |
-| the Kuiper Belt → the Neptune system | 3850 · 3.3 | 256 · 45.4 | 26 · 800 | 13 · 2000 |
+| the Neptune system → Pluto | 3188 · 4.4 | 263 · 28.2 | 25 · 800 | 12 · 2418 |
+| the Neptune system → Eris | 3879 · 6.5 | 373 · 36.3 | 65 · 800 | 22 · 4000 |
+| the Neptune system → Makemake | 2631 · 5.9 | 272 · 39 | 42 · 800 | 17 · 3349 |
+| the Neptune system → Haumea | 2443 · 5.4 | 264 · 34.5 | 42 · 800 | 17 · 3317 |
+| the Neptune system → Sedna | 4396 · 5.2 | 514 · 30.9 | 58 · 800 | 21 · 3994 |
+| Pluto → Earth and the Moon | 946 · 25.2 | 290 · 59.8 | 29 · 800 | 14 · 2000 |
+| Pluto → Mercury | 2498 · 21 | 400 · 59.3 | 30 · 800 | 14 · 2701 |
+| Pluto → Venus | 944 · 25.6 | 287 · 59.8 | 30 · 800 | 14 · 2709 |
+| Pluto → Mars | 754 · 25.8 | 273 · 59.9 | 30 · 800 | 14 · 2715 |
+| Pluto → Ceres | 778 · 24.5 | 310 · 60 | 30 · 800 | 14 · 2696 |
+| Pluto → Vesta | 775 · 26 | 314 · 60 | 29 · 800 | 14 · 2693 |
+| Pluto → Psyche | 792 · 25.9 | 319 · 60 | 30 · 800 | 14 · 2701 |
+| Pluto → Pallas | 922 · 26 | 321 · 60 | 30 · 800 | 14 · 2701 |
+| Pluto → Hygiea | 752 · 26 | 315 · 60 | 29 · 800 | 14 · 2000 |
+| Pluto → the Jupiter system | 1266 · 8.9 | 146 · 60 | 30 · 800 | 14 · 2703 |
+| Pluto → the Saturn system | 1692 · 6.3 | 155 · 56.9 | 29 · 800 | 14 · 2688 |
+| Pluto → the Uranus system | 2424 · 3.7 | 199 · 41.4 | 30 · 800 | 14 · 2717 |
+| Pluto → the Neptune system | 3850 · 3.3 | 256 · 45.4 | 26 · 800 | 13 · 2000 |
+| Pluto → Eris | 3705 · 9.7 | 386 · 55.3 | 62 · 800 | 22 · 4000 |
+| Pluto → Makemake | 6666 · 2.9 | 333 · 39.9 | 45 · 800 | 18 · 3468 |
+| Pluto → Haumea | 4933 · 4.7 | 326 · 36.4 | 34 · 800 | 15 · 2953 |
+| Pluto → Sedna | 4075 · 10.8 | 647 · 60 | 68 · 800 | 23 · 4000 |
+| Eris → Earth and the Moon | 3143 · 23.8 | 699 · 59.7 | 60 · 800 | 21 · 3970 |
+| Eris → Mercury | 8065 · 21.5 | 1044 · 58 | 60 · 800 | 21 · 4000 |
+| Eris → Venus | 2621 · 25.3 | 676 · 59.6 | 60 · 800 | 21 · 4000 |
+| Eris → Mars | 2040 · 25.6 | 659 · 59.9 | 60 · 800 | 21 · 4000 |
+| Eris → Ceres | 2002 · 25.8 | 484 · 60 | 60 · 800 | 21 · 4000 |
+| Eris → Vesta | 1993 · 25.8 | 688 · 60 | 60 · 800 | 21 · 4000 |
+| Eris → Psyche | 1974 · 25.9 | 696 · 59.9 | 60 · 800 | 21 · 4000 |
+| Eris → Pallas | 2343 · 25.7 | 465 · 60 | 60 · 800 | 21 · 4000 |
+| Eris → Hygiea | 2010 · 25.9 | 476 · 60 | 60 · 800 | 21 · 4000 |
+| Eris → the Jupiter system | 3370 · 7.6 | 421 · 50.2 | 59 · 800 | 21 · 4000 |
+| Eris → the Saturn system | 4025 · 5.7 | 453 · 46.7 | 59 · 800 | 21 · 4000 |
+| Eris → the Uranus system | 5521 · 4 | 514 · 44.6 | 56 · 800 | 20 · 3942 |
+| Eris → the Neptune system | 7570 · 3.1 | 591 · 37.6 | 65 · 800 | 22 · 4000 |
+| Eris → Pluto | 5514 · 6.3 | 650 · 29.7 | 62 · 800 | 22 · 4000 |
+| Eris → Makemake | 10937 · 5.5 | 714 · 54.4 | 81 · 800 | 25 · 4000 |
+| Eris → Haumea | 7809 · 6.7 | 710 · 47.2 | 80 · 800 | 25 · 4000 |
+| Eris → Sedna | 6009 · 7.3 | 1036 · 26.1 | 40 · 800 | 17 · 3228 |
+| Makemake → Earth and the Moon | 1587 · 25.1 | 329 · 59.9 | 34 · 800 | 15 · 2891 |
+| Makemake → Mercury | 3158 · 23.6 | 476 · 59.1 | 34 · 800 | 15 · 2939 |
+| Makemake → Venus | 1566 · 25.7 | 407 · 59.7 | 34 · 800 | 15 · 2939 |
+| Makemake → Mars | 1046 · 25.8 | 340 · 59.9 | 34 · 800 | 15 · 2941 |
+| Makemake → Ceres | 945 · 25.9 | 372 · 60 | 34 · 800 | 15 · 2936 |
+| Makemake → Vesta | 987 · 25.9 | 369 · 60 | 34 · 800 | 15 · 2938 |
+| Makemake → Psyche | 935 · 26 | 375 · 60 | 34 · 800 | 15 · 2923 |
+| Makemake → Pallas | 1161 · 26 | 385 · 60 | 34 · 800 | 15 · 2936 |
+| Makemake → Hygiea | 1028 · 25.9 | 383 · 60 | 34 · 800 | 15 · 2938 |
+| Makemake → the Jupiter system | 1392 · 9.6 | 184 · 60 | 34 · 800 | 15 · 2910 |
+| Makemake → the Saturn system | 1810 · 7 | 191 · 58.1 | 34 · 800 | 15 · 2913 |
+| Makemake → the Uranus system | 2849 · 4.6 | 240 · 46.2 | 37 · 800 | 16 · 3074 |
+| Makemake → the Neptune system | 3867 · 3.2 | 298 · 41.7 | 42 · 800 | 17 · 3349 |
+| Makemake → Pluto | 4930 · 5.2 | 547 · 60 | 46 · 800 | 18 · 3481 |
+| Makemake → Eris | 6280 · 7.8 | 445 · 43.9 | 81 · 800 | 25 · 4000 |
+| Makemake → Haumea | 3030 · 4 | 369 · 30.9 | 21 · 800 | 11 · 2000 |
+| Makemake → Sedna | 4708 · 11.3 | 686 · 36 | 75 · 800 | 24 · 4000 |
+| Haumea → Earth and the Moon | 1641 · 25.2 | 322 · 59.9 | 32 · 800 | 15 · 2000 |
+| Haumea → Mercury | 2937 · 24.4 | 459 · 59.3 | 33 · 800 | 15 · 2863 |
+| Haumea → Venus | 1772 · 25.7 | 354 · 59.8 | 33 · 800 | 15 · 2856 |
+| Haumea → Mars | 975 · 25.9 | 322 · 59.9 | 33 · 800 | 15 · 2883 |
+| Haumea → Ceres | 887 · 26 | 347 · 60 | 33 · 800 | 15 · 2865 |
+| Haumea → Vesta | 918 · 25.9 | 348 · 60 | 33 · 800 | 15 · 2863 |
+| Haumea → Psyche | 902 · 26 | 351 · 60 | 32 · 800 | 15 · 2848 |
+| Haumea → Pallas | 934 · 26 | 350 · 60 | 33 · 800 | 15 · 2865 |
+| Haumea → Hygiea | 992 · 26 | 355 · 60 | 32 · 800 | 15 · 2862 |
+| Haumea → the Jupiter system | 1301 · 9.6 | 164 · 60 | 32 · 800 | 15 · 2840 |
+| Haumea → the Saturn system | 1769 · 6.8 | 177 · 56.4 | 32 · 800 | 15 · 2844 |
+| Haumea → the Uranus system | 2188 · 4.8 | 225 · 49.8 | 34 · 800 | 15 · 2958 |
+| Haumea → the Neptune system | 3127 · 4.8 | 284 · 44.1 | 42 · 800 | 17 · 3319 |
+| Haumea → Pluto | 4596 · 5.3 | 379 · 60 | 35 · 800 | 15 · 2969 |
+| Haumea → Eris | 5164 · 10.7 | 439 · 50.9 | 80 · 800 | 25 · 4000 |
+| Haumea → Makemake | 4064 · 3.7 | 360 · 31.7 | 20 · 800 | 11 · 2000 |
+| Haumea → Sedna | 4288 · 11.2 | 671 · 40.4 | 80 · 800 | 25 · 4000 |
+| Sedna → Earth and the Moon | 2111 · 25.3 | 672 · 59.7 | 61 · 800 | 21 · 3861 |
+| Sedna → Mercury | 6998 · 20.2 | 1000 · 58.1 | 55 · 800 | 20 · 3884 |
+| Sedna → Venus | 2325 · 25.1 | 654 · 59.6 | 55 · 800 | 20 · 3882 |
+| Sedna → Mars | 1691 · 25.7 | 660 · 59.9 | 56 · 800 | 20 · 3860 |
+| Sedna → Ceres | 1840 · 25.9 | 514 · 60 | 55 · 800 | 20 · 3901 |
+| Sedna → Vesta | 1725 · 25.9 | 542 · 60 | 55 · 800 | 20 · 3891 |
+| Sedna → Psyche | 1844 · 25.9 | 588 · 60 | 55 · 800 | 20 · 3903 |
+| Sedna → Pallas | 2118 · 25.9 | 526 · 59.9 | 56 · 800 | 20 · 3920 |
+| Sedna → Hygiea | 1888 · 25.9 | 419 · 60 | 55 · 800 | 20 · 3884 |
+| Sedna → the Jupiter system | 2308 · 10.1 | 369 · 51.7 | 56 · 800 | 20 · 3908 |
+| Sedna → the Saturn system | 2970 · 8 | 391 · 53 | 57 · 800 | 20 · 3947 |
+| Sedna → the Uranus system | 3778 · 6 | 454 · 49.3 | 59 · 800 | 21 · 4000 |
+| Sedna → the Neptune system | 4302 · 5.4 | 527 · 31.4 | 58 · 800 | 21 · 3999 |
+| Sedna → Pluto | 7446 · 6.2 | 610 · 32.1 | 67 · 800 | 23 · 4000 |
+| Sedna → Eris | 7924 · 6.7 | 921 · 22.7 | 40 · 800 | 17 · 3219 |
+| Sedna → Makemake | 5959 · 8.4 | 922 · 60 | 76 · 800 | 24 · 4000 |
+| Sedna → Haumea | 6628 · 9.1 | 966 · 60 | 80 · 800 | 25 · 4000 |
 
-### Mercury and Venus → Earth and the Moon: by months from the mean cycle's optimum
+### Earth and the Moon → Mercury: by months from the mean cycle's optimum
+
+Mean cycle 3.81 months, epoch 131 hundredths from 1800.01; the fitted cycle is within 1.55 months of each of the span's 743 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -2 | 201 · 9.3 | 13 · 29.9 | 4 · 233 | 2 · 379 |
+| -1 | 201 · 9 | 13 · 29.9 | 4 · 253 | 2 · 410 |
+| +0 | 201 · 9.1 | 12 · 30 | 4 · 260 | 2 · 459 |
+| +1 | 201 · 8.9 | 10 · 30 | 4 · 230 | 2 · 430 |
+| +2 | 201 · 9.5 | 11 · 30 | 3 · 222 | 2 · 386 |
+
+### Mercury → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 3.81 months, epoch 330 hundredths from 1800.01; the fitted cycle is within 1.32 months of each of the span's 744 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -2 | 201 · 8.8 | 13 · 34.8 | 4 · 244 | 2 · 432 |
+| -1 | 201 · 7.9 | 13 · 36.1 | 4 · 263 | 2 · 458 |
+| +0 | 201 · 7.8 | 11 · 30.2 | 4 · 253 | 2 · 431 |
+| +1 | 201 · 8.2 | 13 · 32 | 4 · 227 | 2 · 392 |
+| +2 | 201 · 8.8 | 13 · 36.4 | 4 · 226 | 2 · 399 |
+
+### Mercury → Venus: by months from the mean cycle's optimum
+
+Mean cycle 4.75 months, epoch 88 hundredths from 1800.01; the fitted cycle is within 0.50 months of each of the span's 597 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -2 | 182 · 2.3 | 9 · 36.9 | 4 · 230 | 2 · 415 |
+| -1 | 182 · 2.3 | 7 · 30.2 | 4 · 253 | 2 · 435 |
+| +0 | 182 · 2.3 | 4 · 30 | 3 · 223 | 2 · 361 |
+| +1 | 182 · 2.3 | 9 · 30 | 2 · 156 | 1 · 266 |
+| +2 | 182 · 2.3 | 9 · 31 | 3 · 196 | 2 · 362 |
+
+### Mercury → Mars: by months from the mean cycle's optimum
+
+Mean cycle 3.31 months, epoch 137 hundredths from 1800.01; the fitted cycle is within 1.65 months of each of the span's 854 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -2 | 211 · 14.2 | 23 · 38.3 | 5 · 296 | 3 · 514 |
+| -1 | 211 · 24.2 | 23 · 38.5 | 5 · 305 | 3 · 529 |
+| +0 | 211 · 15.1 | 23 · 35.6 | 5 · 298 | 3 · 516 |
+| +1 | 211 · 18.9 | 23 · 35.7 | 5 · 296 | 3 · 514 |
+| +2 | 211 · 14.1 | 23 · 38.3 | 5 · 302 | 3 · 524 |
+
+### Mercury → Ceres: by months from the mean cycle's optimum
+
+Mean cycle 3.05 months, epoch 246 hundredths from 1800.01; the fitted cycle is within 0.29 months of each of the span's 928 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -2 | 238 · 23.6 | 48 · 54.8 | 6 · 398 | 4 · 724 |
+| -1 | 238 · 23.6 | 48 · 54.8 | 6 · 398 | 4 · 724 |
+| +0 | 238 · 23.2 | 43 · 30.9 | 6 · 400 | 4 · 719 |
+| +1 | 238 · 23.9 | 48 · 35.2 | 6 · 380 | 3 · 658 |
+| +2 | 238 · 23.5 | 48 · 48 | 6 · 390 | 4 · 684 |
+
+### Mercury → the Jupiter system: by months from the mean cycle's optimum
+
+Mean cycle 2.95 months, epoch 145 hundredths from 1800.01; the fitted cycle is within 0.34 months of each of the span's 960 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -1 | 305 · 16.3 | 113 · 53.9 | 9 · 400 | 5 · 970 |
+| +0 | 305 · 16.7 | 44 · 30 | 9 · 400 | 5 · 979 |
+| +1 | 305 · 15.1 | 113 · 30 | 9 · 400 | 5 · 923 |
+
+### Venus → Earth and the Moon: by months from the mean cycle's optimum
 
 Mean cycle 19.18 months, epoch 415 hundredths from 1800.01; the fitted cycle is within 0.48 months of each of the span's 148 true optima.
 
@@ -877,7 +1591,19 @@ Mean cycle 19.18 months, epoch 415 hundredths from 1800.01; the fitted cycle is 
 | +9 | 19 · 7.8 | 15 · 30 | 4 · 280 | 3 · 504 |
 | +10 | 19 · 8.7 | 12 · 30 | 4 · 288 | 3 · 517 |
 
-### Mercury and Venus → Mars: by months from the mean cycle's optimum
+### Venus → Mercury: by months from the mean cycle's optimum
+
+Mean cycle 4.75 months, epoch 178 hundredths from 1800.01; the fitted cycle is within 0.73 months of each of the span's 596 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -2 | 9 · 10.9 | 9 · 29.9 | 4 · 246 | 2 · 439 |
+| -1 | 9 · 9.4 | 9 · 30 | 4 · 226 | 2 · 427 |
+| +0 | 9 · 7.9 | 7 · 30 | 3 · 179 | 2 · 357 |
+| +1 | 9 · 10.2 | 4 · 30 | 3 · 165 | 1 · 269 |
+| +2 | 9 · 13.2 | 9 · 30 | 4 · 242 | 2 · 353 |
+
+### Venus → Mars: by months from the mean cycle's optimum
 
 Mean cycle 10.97 months, epoch 1055 hundredths from 1800.01; the fitted cycle is within 0.59 months of each of the span's 258 true optima.
 
@@ -895,7 +1621,7 @@ Mean cycle 10.97 months, epoch 1055 hundredths from 1800.01; the fitted cycle is
 | +4 | 29 · 12 | 29 · 30 | 4 · 263 | 2 · 470 |
 | +5 | 29 · 14.1 | 29 · 30 | 5 · 299 | 3 · 533 |
 
-### Mercury and Venus → the Asteroid Belt: by months from the mean cycle's optimum
+### Venus → Ceres: by months from the mean cycle's optimum
 
 Mean cycle 8.52 months, epoch 569 hundredths from 1800.01; the fitted cycle is within 0.56 months of each of the span's 332 true optima.
 
@@ -911,7 +1637,7 @@ Mean cycle 8.52 months, epoch 569 hundredths from 1800.01; the fitted cycle is w
 | +3 | 56 · 20 | 56 · 30 | 6 · 363 | 3 · 633 |
 | +4 | 56 · 25.7 | 56 · 30.3 | 6 · 388 | 4 · 684 |
 
-### Mercury and Venus → the Jupiter system: by months from the mean cycle's optimum
+### Venus → the Jupiter system: by months from the mean cycle's optimum
 
 Mean cycle 7.79 months, epoch 527 hundredths from 1800.01; the fitted cycle is within 0.83 months of each of the span's 364 true optima.
 
@@ -961,7 +1687,19 @@ Mean cycle 25.62 months, epoch 2159 hundredths from 1800.01; the fitted cycle is
 | +12 | 35 · 5.7 | 18 · 30 | 6 · 371 | 3 · 618 |
 | +13 | 35 · 5.3 | 18 · 30 | 6 · 373 | 3 · 625 |
 
-### Mars → Mercury and Venus: by months from the mean cycle's optimum
+### Mars → Mercury: by months from the mean cycle's optimum
+
+Mean cycle 3.31 months, epoch 202 hundredths from 1800.01; the fitted cycle is within 1.65 months of each of the span's 854 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -2 | 211 · 8.5 | 18 · 30 | 5 · 313 | 3 · 542 |
+| -1 | 211 · 8.1 | 16 · 30 | 5 · 301 | 3 · 526 |
+| +0 | 211 · 9.4 | 17 · 30 | 5 · 297 | 3 · 511 |
+| +1 | 211 · 8.8 | 17 · 30 | 5 · 304 | 3 · 521 |
+| +2 | 211 · 8.6 | 18 · 30 | 5 · 305 | 3 · 524 |
+
+### Mars → Venus: by months from the mean cycle's optimum
 
 Mean cycle 10.97 months, epoch 275 hundredths from 1800.01; the fitted cycle is within 1.27 months of each of the span's 258 true optima.
 
@@ -979,7 +1717,7 @@ Mean cycle 10.97 months, epoch 275 hundredths from 1800.01; the fitted cycle is 
 | +4 | 29 · 8.2 | 9 · 30 | 3 · 222 | 2 · 387 |
 | +5 | 29 · 7.5 | 14 · 30 | 4 · 252 | 2 · 394 |
 
-### Mars → the Asteroid Belt: by months from the mean cycle's optimum
+### Mars → Ceres: by months from the mean cycle's optimum
 
 Mean cycle 38.17 months, epoch 3184 hundredths from 1800.01; the fitted cycle is within 1.71 months of each of the span's 74 true optima.
 
@@ -1059,7 +1797,7 @@ Mean cycle 26.82 months, epoch 1778 hundredths from 1800.01; the fitted cycle is
 | +12 | 148 · 10 | 148 · 30 | 9 · 400 | 5 · 932 |
 | +13 | 148 · 11.4 | 117 · 30 | 9 · 400 | 5 · 962 |
 
-### the Asteroid Belt → Earth and the Moon: by months from the mean cycle's optimum
+### Ceres → Earth and the Moon: by months from the mean cycle's optimum
 
 Mean cycle 15.33 months, epoch 159 hundredths from 1800.01; the fitted cycle is within 2.08 months of each of the span's 185 true optima.
 
@@ -1083,7 +1821,19 @@ Mean cycle 15.33 months, epoch 159 hundredths from 1800.01; the fitted cycle is 
 | +7 | 63 · 11.7 | 24 · 30 | 6 · 395 | 4 · 727 |
 | +8 | 63 · 11.2 | 22 · 30 | 6 · 385 | 4 · 705 |
 
-### the Asteroid Belt → Mercury and Venus: by months from the mean cycle's optimum
+### Ceres → Mercury: by months from the mean cycle's optimum
+
+Mean cycle 3.05 months, epoch 196 hundredths from 1800.01; the fitted cycle is within 1.52 months of each of the span's 769 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -2 | 238 · 16 | 45 · 30.2 | 6 · 381 | 4 · 681 |
+| -1 | 238 · 16 | 45 · 30.2 | 6 · 381 | 4 · 681 |
+| +0 | 238 · 16 | 39 · 30.1 | 7 · 399 | 4 · 684 |
+| +1 | 238 · 15.9 | 43 · 30.1 | 6 · 397 | 4 · 735 |
+| +2 | 238 · 16 | 44 · 30.2 | 6 · 383 | 4 · 719 |
+
+### Ceres → Venus: by months from the mean cycle's optimum
 
 Mean cycle 8.52 months, epoch 682 hundredths from 1800.01; the fitted cycle is within 1.80 months of each of the span's 333 true optima.
 
@@ -1099,7 +1849,7 @@ Mean cycle 8.52 months, epoch 682 hundredths from 1800.01; the fitted cycle is w
 | +3 | 56 · 13.8 | 37 · 30 | 6 · 385 | 3 · 627 |
 | +4 | 56 · 14.2 | 34 · 30 | 7 · 399 | 3 · 673 |
 
-### the Asteroid Belt → Mars: by months from the mean cycle's optimum
+### Ceres → Mars: by months from the mean cycle's optimum
 
 Mean cycle 38.17 months, epoch 74 hundredths from 1800.01; the fitted cycle is within 4.25 months of each of the span's 74 true optima.
 
@@ -1145,7 +1895,7 @@ Mean cycle 38.17 months, epoch 74 hundredths from 1800.01; the fitted cycle is w
 | +18 | 76 · 9.3 | 40 · 30 | 6 · 384 | 3 · 650 |
 | +19 | 76 · 8.8 | 40 · 30 | 6 · 391 | 3 · 671 |
 
-### the Asteroid Belt → the Jupiter system: by months from the mean cycle's optimum
+### Ceres → the Jupiter system: by months from the mean cycle's optimum
 
 Mean cycle 90.22 months, epoch 8257 hundredths from 1800.01; the fitted cycle is within 3.98 months of each of the span's 31 true optima.
 
@@ -1243,6 +1993,98 @@ Mean cycle 90.22 months, epoch 8257 hundredths from 1800.01; the fitted cycle is
 | +44 | 190 · 11 | 66 · 30 | 11 · 400 | 6 · 1092 |
 | +45 | 190 · 11.8 | 67 · 30 | 11 · 400 | 6 · 1103 |
 
+### Vesta → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 16.57 months, epoch 690 hundredths from 1800.01; the fitted cycle is within 2.23 months of each of the span's 171 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -8 | 53 · 10.4 | 20 · 30 | 4 · 287 | 3 · 498 |
+| -7 | 53 · 9.7 | 27 · 30 | 5 · 305 | 3 · 504 |
+| -6 | 53 · 9.5 | 32 · 30 | 5 · 338 | 3 · 542 |
+| -5 | 53 · 9.2 | 42 · 30 | 6 · 374 | 3 · 600 |
+| -4 | 53 · 8.9 | 46 · 30 | 6 · 394 | 3 · 656 |
+| -3 | 53 · 8.6 | 46 · 30 | 7 · 400 | 4 · 705 |
+| -2 | 53 · 8.4 | 43 · 30 | 7 · 400 | 4 · 739 |
+| -1 | 53 · 8.3 | 39 · 30 | 7 · 400 | 4 · 760 |
+| +0 | 53 · 8.3 | 36 · 30 | 7 · 400 | 4 · 768 |
+| +1 | 53 · 8.4 | 33 · 30 | 7 · 400 | 4 · 765 |
+| +2 | 53 · 8.7 | 29 · 30 | 7 · 400 | 4 · 751 |
+| +3 | 53 · 9 | 26 · 30 | 6 · 394 | 4 · 727 |
+| +4 | 53 · 9.7 | 23 · 30 | 6 · 379 | 4 · 693 |
+| +5 | 53 · 10 | 20 · 30 | 5 · 354 | 3 · 651 |
+| +6 | 53 · 10.6 | 18 · 30 | 5 · 328 | 3 · 604 |
+| +7 | 53 · 10.4 | 16 · 30 | 5 · 303 | 3 · 555 |
+| +8 | 53 · 10.2 | 17 · 30 | 5 · 291 | 3 · 522 |
+
+### Psyche → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 15.00 months, epoch 305 hundredths from 1800.01; the fitted cycle is within 3.15 months of each of the span's 188 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -7 | 68 · 9.3 | 25 · 30 | 6 · 395 | 4 · 749 |
+| -6 | 68 · 9 | 23 · 30 | 6 · 382 | 4 · 704 |
+| -5 | 68 · 8.8 | 25 · 30 | 6 · 360 | 3 · 656 |
+| -4 | 68 · 8.6 | 40 · 30 | 5 · 343 | 3 · 614 |
+| -3 | 68 · 8.4 | 46 · 30 | 5 · 343 | 3 · 590 |
+| -2 | 68 · 8.2 | 51 · 30 | 6 · 364 | 3 · 600 |
+| -1 | 68 · 8.1 | 54 · 30 | 6 · 388 | 3 · 643 |
+| +0 | 68 · 8.1 | 50 · 30 | 7 · 399 | 4 · 699 |
+| +1 | 68 · 8.1 | 47 · 30 | 7 · 400 | 4 · 752 |
+| +2 | 68 · 8.5 | 43 · 30 | 7 · 400 | 4 · 792 |
+| +3 | 68 · 8.6 | 40 · 30 | 8 · 400 | 4 · 819 |
+| +4 | 68 · 8.6 | 36 · 30 | 8 · 400 | 4 · 831 |
+| +5 | 68 · 8.7 | 33 · 30 | 7 · 400 | 4 · 829 |
+| +6 | 68 · 9 | 30 · 30 | 7 · 400 | 4 · 813 |
+| +7 | 68 · 9.2 | 27 · 30 | 7 · 400 | 4 · 786 |
+
+### Pallas → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 15.32 months, epoch 360 hundredths from 1800.01; the fitted cycle is within 7.05 months of each of the span's 185 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -8 | 67 · 17.2 | 29 · 30 | 6 · 392 | 4 · 749 |
+| -7 | 67 · 18.2 | 35 · 30 | 6 · 392 | 4 · 752 |
+| -6 | 67 · 18.5 | 41 · 30 | 6 · 380 | 4 · 709 |
+| -5 | 67 · 19 | 43 · 30 | 6 · 366 | 3 · 665 |
+| -4 | 67 · 19.4 | 49 · 30 | 5 · 352 | 3 · 626 |
+| -3 | 67 · 18.9 | 51 · 30 | 5 · 349 | 3 · 603 |
+| -2 | 67 · 18.7 | 49 · 30 | 6 · 362 | 3 · 605 |
+| -1 | 67 · 18.1 | 52 · 30 | 6 · 373 | 3 · 632 |
+| +0 | 67 · 17.8 | 51 · 30 | 6 · 381 | 3 · 675 |
+| +1 | 67 · 17.7 | 52 · 30 | 7 · 391 | 4 · 719 |
+| +2 | 67 · 17.2 | 48 · 30 | 7 · 398 | 4 · 756 |
+| +3 | 67 · 17.1 | 44 · 30 | 7 · 400 | 4 · 782 |
+| +4 | 67 · 17 | 39 · 30 | 7 · 400 | 4 · 795 |
+| +5 | 67 · 16.5 | 36 · 30 | 7 · 400 | 4 · 795 |
+| +6 | 67 · 16.7 | 32 · 30 | 7 · 400 | 4 · 784 |
+| +7 | 67 · 16.8 | 29 · 30 | 7 · 399 | 4 · 763 |
+| +8 | 67 · 18.4 | 32 · 30 | 7 · 399 | 4 · 788 |
+
+### Hygiea → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 14.63 months, epoch 970 hundredths from 1800.01; the fitted cycle is within 3.30 months of each of the span's 194 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -7 | 73 · 9.2 | 31 · 30 | 7 · 400 | 4 · 842 |
+| -6 | 73 · 9.4 | 28 · 30 | 7 · 400 | 4 · 811 |
+| -5 | 73 · 9.3 | 26 · 30 | 7 · 399 | 4 · 773 |
+| -4 | 73 · 9.3 | 26 · 30 | 6 · 390 | 4 · 727 |
+| -3 | 73 · 9 | 38 · 30 | 6 · 374 | 4 · 680 |
+| -2 | 73 · 8.9 | 50 · 30 | 6 · 359 | 3 · 639 |
+| -1 | 73 · 8.9 | 55 · 30 | 6 · 362 | 3 · 620 |
+| +0 | 73 · 8.9 | 57 · 30 | 6 · 379 | 3 · 635 |
+| +1 | 73 · 8.9 | 53 · 30 | 7 · 395 | 4 · 679 |
+| +2 | 73 · 9 | 49 · 30 | 7 · 400 | 4 · 735 |
+| +3 | 73 · 8.9 | 46 · 30 | 7 · 400 | 4 · 785 |
+| +4 | 73 · 9.2 | 43 · 30 | 8 · 400 | 4 · 822 |
+| +5 | 73 · 9.1 | 39 · 30 | 8 · 400 | 4 · 846 |
+| +6 | 73 · 9.3 | 36 · 30 | 8 · 400 | 4 · 854 |
+| +7 | 73 · 9.4 | 33 · 30 | 8 · 400 | 4 · 847 |
+
 ### the Jupiter system → Earth and the Moon: by months from the mean cycle's optimum
 
 Mean cycle 13.10 months, epoch 311 hundredths from 1800.01; the fitted cycle is within 2.61 months of each of the span's 216 true optima.
@@ -1265,7 +2107,17 @@ Mean cycle 13.10 months, epoch 311 hundredths from 1800.01; the fitted cycle is 
 | +6 | 131 · 5.5 | 43 · 30 | 10 · 400 | 5 · 1008 |
 | +7 | 131 · 5.6 | 41 · 30 | 10 · 400 | 5 · 1023 |
 
-### the Jupiter system → Mercury and Venus: by months from the mean cycle's optimum
+### the Jupiter system → Mercury: by months from the mean cycle's optimum
+
+Mean cycle 2.95 months, epoch 217 hundredths from 1800.01; the fitted cycle is within 1.47 months of each of the span's 565 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -1 | 305 · 10.4 | 53 · 29.9 | 9 · 400 | 5 · 986 |
+| +0 | 305 · 10.3 | 52 · 29.9 | 9 · 400 | 5 · 960 |
+| +1 | 305 · 10.4 | 41 · 29.9 | 9 · 400 | 5 · 924 |
+
+### the Jupiter system → Venus: by months from the mean cycle's optimum
 
 Mean cycle 7.79 months, epoch 34 hundredths from 1800.01; the fitted cycle is within 2.74 months of each of the span's 363 true optima.
 
@@ -1315,7 +2167,7 @@ Mean cycle 26.82 months, epoch 1500 hundredths from 1800.01; the fitted cycle is
 | +12 | 148 · 5.1 | 68 · 30 | 11 · 400 | 5 · 1057 |
 | +13 | 148 · 5.3 | 65 · 30 | 11 · 400 | 6 · 1071 |
 
-### the Jupiter system → the Asteroid Belt: by months from the mean cycle's optimum
+### the Jupiter system → Ceres: by months from the mean cycle's optimum
 
 Mean cycle 90.22 months, epoch 1064 hundredths from 1800.01; the fitted cycle is within 5.43 months of each of the span's 31 true optima.
 
@@ -1473,7 +2325,7 @@ Mean cycle 12.07 months, epoch 1086 hundredths from 1800.01; the fitted cycle is
 | +5 | 1473 · 7 | 291 · 29.9 | 36 · 400 | 12 · 2000 |
 | +6 | 1473 · 6.9 | 326 · 29.9 | 36 · 400 | 12 · 2000 |
 
-### the Kuiper Belt → Earth and the Moon: by months from the mean cycle's optimum
+### Pluto → Earth and the Moon: by months from the mean cycle's optimum
 
 Mean cycle 12.05 months, epoch 352 hundredths from 1800.01; the fitted cycle is within 6.02 months of each of the span's 238 true optima.
 
@@ -1492,4 +2344,84 @@ Mean cycle 12.05 months, epoch 352 hundredths from 1800.01; the fitted cycle is 
 | +4 | 2422 · 15.2 | 746 · 29.8 | 49 · 400 | 14 · 2000 |
 | +5 | 2422 · 15 | 593 · 29.8 | 49 · 400 | 14 · 2000 |
 | +6 | 2422 · 14.8 | 578 · 29.9 | 48 · 400 | 14 · 2000 |
+
+### Eris → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 12.02 months, epoch 381 hundredths from 1800.01; the fitted cycle is within 5.98 months of each of the span's 192 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -6 | 8007 · 16.1 | 2157 · 29.5 | 109 · 400 | 27 · 2000 |
+| -5 | 8007 · 16.1 | 2346 · 29.4 | 108 · 400 | 27 · 2000 |
+| -4 | 8007 · 16 | 2010 · 29.4 | 109 · 400 | 27 · 2000 |
+| -3 | 8007 · 16 | 2218 · 29.5 | 109 · 400 | 27 · 2000 |
+| -2 | 8007 · 16 | 2112 · 29.4 | 110 · 400 | 26 · 2000 |
+| -1 | 8007 · 16 | 1761 · 29.6 | 110 · 400 | 26 · 2000 |
+| +0 | 8007 · 16.2 | 1551 · 29.7 | 110 · 400 | 26 · 2000 |
+| +1 | 8007 · 16.2 | 1598 · 29.7 | 110 · 400 | 26 · 2000 |
+| +2 | 8007 · 16.7 | 1702 · 29.7 | 109 · 400 | 26 · 2000 |
+| +3 | 8007 · 16.4 | 1742 · 29.5 | 109 · 400 | 26 · 2000 |
+| +4 | 8007 · 16.3 | 1864 · 29.5 | 108 · 400 | 26 · 2000 |
+| +5 | 8007 · 16.1 | 2030 · 29.5 | 108 · 400 | 26 · 2000 |
+| +6 | 8007 · 16.6 | 2087 · 29.4 | 108 · 400 | 26 · 2000 |
+
+### Makemake → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 12.04 months, epoch 846 hundredths from 1800.01; the fitted cycle is within 6.01 months of each of the span's 242 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -6 | 2934 · 17.7 | 880 · 29.8 | 58 · 400 | 16 · 2000 |
+| -5 | 2934 · 18.1 | 818 · 29.8 | 58 · 400 | 16 · 2000 |
+| -4 | 2934 · 17.8 | 811 · 29.8 | 58 · 400 | 16 · 2000 |
+| -3 | 2934 · 17.9 | 996 · 29.8 | 58 · 400 | 16 · 2000 |
+| -2 | 2934 · 18 | 997 · 29.8 | 57 · 400 | 16 · 2000 |
+| -1 | 2934 · 17.9 | 1136 · 29.6 | 57 · 400 | 16 · 2000 |
+| +0 | 2934 · 17.9 | 956 · 29.8 | 57 · 400 | 16 · 2000 |
+| +1 | 2934 · 17.9 | 827 · 29.8 | 57 · 400 | 16 · 2000 |
+| +2 | 2934 · 17.9 | 1121 · 29.7 | 58 · 400 | 16 · 2000 |
+| +3 | 2934 · 17.9 | 1117 · 29.7 | 58 · 400 | 16 · 2000 |
+| +4 | 2934 · 18 | 901 · 29.8 | 58 · 400 | 16 · 2000 |
+| +5 | 2934 · 17.9 | 849 · 29.8 | 59 · 400 | 16 · 2000 |
+| +6 | 2934 · 17.9 | 876 · 29.8 | 59 · 400 | 16 · 2000 |
+
+### Haumea → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 12.04 months, epoch 1052 hundredths from 1800.01; the fitted cycle is within 6.00 months of each of the span's 225 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -6 | 2735 · 17.5 | 892 · 29.7 | 54 · 400 | 16 · 2000 |
+| -5 | 2735 · 17.6 | 829 · 29.8 | 56 · 400 | 16 · 2000 |
+| -4 | 2735 · 17.6 | 742 · 29.8 | 56 · 400 | 16 · 2000 |
+| -3 | 2735 · 17.5 | 896 · 29.8 | 56 · 400 | 16 · 2000 |
+| -2 | 2735 · 17.6 | 1099 · 29.7 | 56 · 400 | 16 · 2000 |
+| -1 | 2735 · 17.8 | 1299 · 29.7 | 56 · 400 | 16 · 2000 |
+| +0 | 2735 · 17.9 | 872 · 29.8 | 55 · 400 | 15 · 2000 |
+| +1 | 2735 · 17.6 | 802 · 29.8 | 55 · 400 | 15 · 2000 |
+| +2 | 2735 · 17.5 | 918 · 29.7 | 55 · 400 | 15 · 2000 |
+| +3 | 2735 · 17.5 | 911 · 29.7 | 55 · 400 | 15 · 2000 |
+| +4 | 2735 · 17.4 | 880 · 29.7 | 55 · 400 | 16 · 2000 |
+| +5 | 2735 · 17.5 | 810 · 29.8 | 55 · 400 | 16 · 2000 |
+| +6 | 2735 · 17.6 | 793 · 29.8 | 56 · 400 | 16 · 2000 |
+
+### Sedna → Earth and the Moon: by months from the mean cycle's optimum
+
+Mean cycle 12.00 months, epoch 603 hundredths from 1800.01; the fitted cycle is within 5.97 months of each of the span's 143 true optima.
+
+| Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
+|---|---|---|---|---|
+| -6 | 6301 · 15 | 1481 · 29.6 | 112 · 400 | 27 · 2000 |
+| -5 | 6301 · 14.9 | 1764 · 29.4 | 112 · 400 | 27 · 2000 |
+| -4 | 6301 · 14.8 | 2203 · 29.4 | 112 · 400 | 27 · 2000 |
+| -3 | 6301 · 14.8 | 1547 · 29.7 | 112 · 400 | 27 · 2000 |
+| -2 | 6301 · 14.7 | 1633 · 29.4 | 112 · 400 | 27 · 2000 |
+| -1 | 6301 · 14.9 | 1763 · 29.4 | 112 · 400 | 27 · 2000 |
+| +0 | 6301 · 14.8 | 1902 · 29.4 | 112 · 400 | 27 · 2000 |
+| +1 | 6301 · 14.7 | 1881 · 29.5 | 112 · 400 | 27 · 2000 |
+| +2 | 6301 · 14.9 | 1380 · 29.6 | 112 · 400 | 27 · 2000 |
+| +3 | 6301 · 15 | 1313 · 29.6 | 112 · 400 | 27 · 2000 |
+| +4 | 6301 · 14.8 | 1384 · 29.7 | 111 · 400 | 27 · 2000 |
+| +5 | 6301 · 15 | 1348 · 29.7 | 111 · 400 | 27 · 2000 |
+| +6 | 6301 · 15 | 1348 · 29.7 | 111 · 400 | 27 · 2000 |
 

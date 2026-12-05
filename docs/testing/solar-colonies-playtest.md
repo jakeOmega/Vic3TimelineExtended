@@ -1518,8 +1518,9 @@ the target hover show the shared figures. Full Colonies throughout; the console 
 
 ## Marines: Land and Embark pick the colony and the amount (2026-11-24)
 
-Mercury and Venus share a fleet location, and Land put every marine aboard at Venus whenever we held both, while
-Embark took from Venus first (the owner, 2026-11-24). Land and Embark now open a Marines popup listing our colonies at
+Mercury and Venus shared a fleet location, and Land put every marine aboard at Venus whenever we held both, while
+Embark took from Venus first (the owner, 2026-11-24). Since 2026-12-05 they are locations of their own: run items
+2 and 3 at Jupiter with two of its moons held, and skip item 1 (no location's name is "Merc./Venus" now). Land and Embark now open a Marines popup listing our colonies at
 the fleet's location, with an amount (`space_race.md`, *Marines*). No self-check: every button passes two scopes
 (`op`, and `pick` a world or a step code), as the target popup's Target and the colony module buttons do; the
 amount's keys are Transfer's `click_modifiers` with no third scope (Transfer's own, three scopes, are still
@@ -2267,3 +2268,79 @@ Fleet Destination's weeks (quarter-months). Full Colonies, a console fleet of ra
    fleet of rapid response alone at Earth with 13 km/s on chemical rockets: Jupiter's row reads 132 weeks and
    8.2 (the ordinary leg) where with 26 it reads 45 and 16.6. Its km/s column's hover says it takes the
    faster leg when it carries enough. An ordinary fleet's rows don't change.
+
+## The Belt's and the Kuiper Belt's worlds a fleet location each (2026-12-05)
+
+The owner: "it feels very odd that a fleet at Pluto can defend Makemake or whatever, when those worlds are much
+further than almost any pair of current locations." Fleets now go to seventeen locations, where they went to nine
+(eighteen with Mercury and Venus, the next entry).
+Each of the five asteroids (Ceres, Vesta, Psyche, Pallas, Hygiea) and each of the five Kuiper Belt worlds (Pluto,
+Eris, Makemake, Haumea, Sedna) is a location, with legs to and from every other, its own battles, blockades and
+arrival notice. The Kuiper Belt's single window body on Pluto's orbit is now five, from JPL's elements for each
+world. The map and the Colonies view keep their nine groups. A saved fleet's location code keeps its meaning:
+the Asteroid Belt's is Ceres's, the Kuiper Belt's Pluto's. No self-check: the legs are script values the tests
+evaluate, and the chains are generated from one table. Full Colonies.
+
+1. **Locations.** The strip is on two lines: Earth Orbit to Hygiea (nine with Mercury and Venus), then Jupiter to Sedna (nine), each
+   line with its captions' column. Each asteroid wears the asteroid icon and each Kuiper world the dwarf planet,
+   and the hover names the world. A fleet card's head wears the icon of the world where the fleet is or is bound.
+   Nothing overflows the panel's column, in the journal entry or in the Timeline Extended window.
+2. **Fleet Destination.** From Earth on chemical rockets, the asteroids' rows read their own trips: Vesta about
+   53 weeks and 10.8 km/s at its window's best month, Ceres 63 and 12.6, Pallas 67 and 17.2 in red (no chemical
+   fleet's tanks reach it). Each row's window cell shows that world's own window. From Ceres, Vesta's row reads a
+   trip of its own, not none.
+3. **A battle at one world, not its neighbor.** At war, send an enemy fleet to Vesta while ours holds orbit at
+   Ceres: no battle, and Ceres's column doesn't count the enemy fleet. Send ours on to Vesta: they fight there, the
+   battle notice names Vesta, and only colonies at Vesta are blockaded. The arrival notice reads "Fleet Arrived:
+   Vesta".
+4. **Colony ships to the asteroids.** On chemical rockets under Full, a colony ship for Vesta, Psyche or Hygiea
+   leaves only in the months around that world's own window (it used to leave on Ceres's), and Pallas's hover
+   in the Colony Target window says it can never be reached on our drive. A fleet whose Kuiper Belt world is
+   taken on landing is lost with its progress; it no longer goes on to another Kuiper Belt world.
+5. **The month's cost.** The monthly combat pass and the four battle ticks now go over eighteen locations. In a
+   late Full Colonies game with fleets out, compare how long a month takes on fast speed with a 1.5.0 save of
+   the same date. Note any slowdown you can see.
+
+## Mercury and Venus a fleet location each (2026-12-05)
+
+The owner: "can we also split Mercury and Venus into two locations?" Fleets now go to eighteen locations: Mercury
+(code 18) and Venus (code 2, Mercury and Venus's old code, so a saved fleet there is at Venus) each with legs to
+and from every other, its own battles, blockades and arrival notice. Mercury has no launch window, as before:
+Earth to Mercury is a leg on Mercury's synodic cycle (3.81 months), from Earth's parking orbit. Mercury, Venus,
+Mars, Ceres and Jupiter cycle against each other. The map and the Colonies view keep Mercury and Venus as one
+group. No self-check: the legs are script values the tests evaluate, and the chains are generated from one table.
+Full Colonies.
+
+1. **Locations.** The strip's first line is Earth Orbit, Mercury, Venus, Mars, then the five asteroids (nine).
+   Mercury wears the Mercury icon and Venus the Venus icon, and each hover names its world.
+2. **Fleet Destination.** From Earth, Venus's row shows its window ("Open now" or "In N months"); Mercury's window
+   cell is blank, in every month, on every drive.
+3. **A battle at one, not the other.** At war, send an enemy fleet to Mercury while ours holds orbit at Venus: no
+   battle, and Venus's column doesn't count it. The arrival notice reads "Fleet Arrived: Mercury".
+4. **Marines.** Hold Mercury and Venus, with marines aboard a fleet at Venus: Land lists Venus alone.
+5. **By Venus, both ways (chemical rockets).** From Earth, Fleet Destination's Mercury row shows about 201 weeks
+   at about 9 km/s; Go sends a full chemical fleet. Console-move a chemical fleet with full tanks to Mercury: its
+   rows show Earth at about 201 weeks and 8 km/s, Venus at 182 weeks and 2.3 km/s, both in black; a rapid response
+   fleet's show Earth in about 13 weeks near Mercury's best month, 201 two months either side of it. A fleet that came in by the flyby shows Earth in red until it refills.
+
+## The route limit: no trip past 168 months (#2422, 2026-12-05)
+
+The owner accepted the world-wide wait this brings at stage 4 or 5. No fleet and no colony fleet sets out on a
+trip of more than 168 months (672 weeks, twice a fleet of tenders' 84 months of supply), under every colony
+setting. Fleets read it in Go and every other departure; Simple and Full colonies in their pick and their target;
+Races Only in its founding draw, which read no transit before. No self-check: the tests evaluate the triggers and
+the values from the files, and the figures are a constant of `gen_solar_sites`.
+
+1. **Fleet Destination (chemical rockets).** From Earth, Uranus's row shows about 769 weeks in red, Neptune's
+   about 1,477; the hover reads "Too Long". Choose Uranus: Go stays grayed and its hover names the 672-week limit,
+   not supply. Saturn's row (about 292 weeks) is within the limit: if it is red, its hover is the supply's.
+2. **Fusion.** With Fusion Power, Uranus's row (about 146 weeks) is black. Pluto's (about 532) is within the limit
+   but past every fleet's supply, so its hover is the supply's. Makemake, Haumea, Sedna and Eris read "Too Long"
+   until the fusion torch.
+3. **Races Only, stage 4.** In a Races Only game where every country is on chemical rockets at stage 4, the bar
+   fills and holds; no colony is founded at Uranus or Neptune until a country has Fusion Power, and then only by
+   that country. The Colonies tab's text says "within 14 years".
+4. **Simple and Full, a target too far.** Choose a Uranus world as the target on chemical rockets: the Colony
+   Target window's hover says "more than 168 months". The bar fills and holds; no fleet sets out. Research Fusion
+   Power: the next launch month sends it.
+5. **The automatic pick.** With no target, a full bar on chemical rockets never sends a fleet past Saturn.

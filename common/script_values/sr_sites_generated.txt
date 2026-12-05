@@ -197,7 +197,11 @@ sr_colonization_goal_stage_2 = { value = 525 }
 sr_colonization_goal_stage_3 = { value = 600 }
 sr_colonization_goal_stage_4 = { value = 700 }
 sr_colonization_goal_stage_5 = { value = 800 }
-sr_cf_horizon_months = { value = 180 }
+# The route limit (ROUTE_LIMIT_MONTHS; the owner, 2026-12-05): no fleet leg and no
+# colony program's trip longer, twice a fleet of tenders' 84 months of supply. In
+# quarters for the fleets' legs (sr_fl_<n>_leg_quarters_<loc>). Any scope.
+sr_route_limit_months = { value = 168 }
+sr_route_limit_quarters = { value = sr_route_limit_months multiply = 4 }
 sr_cf_no_score = { value = -1000 }
 
 # Per world, country scope:
@@ -446,7 +450,6 @@ sr_cf_cost_vesta = {
 	value = sr_launch_target_cost_vesta
 	add = 1
 	multiply = sr_cf_goal_vesta
-	if = { limit = { sr_colonies_full_enabled = yes } value = sr_cf_goal_vesta }
 }
 sr_cf_arrival_vesta = {
 	value = te_history_month_index
@@ -463,7 +466,7 @@ sr_site_people_at_cap_vesta = {
 sr_cf_score_vesta = {
 	value = 90
 	subtract = { value = sr_transit_months_vesta divide = 2 }
-	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } subtract = { value = sr_launch_target_cost_vesta multiply = 40 } }
+	subtract = { value = sr_launch_target_cost_vesta multiply = 40 }
 	add = { value = sr_site_people_at_cap_vesta divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_vesta } subtract = { value = global_var:sr_site_inbound_vesta multiply = 10 } }
 	if = { limit = { sr_cf_beaten_vesta = yes } subtract = 60 }
@@ -483,7 +486,6 @@ sr_cf_cost_psyche = {
 	value = sr_launch_target_cost_psyche
 	add = 1
 	multiply = sr_cf_goal_psyche
-	if = { limit = { sr_colonies_full_enabled = yes } value = sr_cf_goal_psyche }
 }
 sr_cf_arrival_psyche = {
 	value = te_history_month_index
@@ -500,7 +502,7 @@ sr_site_people_at_cap_psyche = {
 sr_cf_score_psyche = {
 	value = 90
 	subtract = { value = sr_transit_months_psyche divide = 2 }
-	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } subtract = { value = sr_launch_target_cost_psyche multiply = 40 } }
+	subtract = { value = sr_launch_target_cost_psyche multiply = 40 }
 	add = { value = sr_site_people_at_cap_psyche divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_psyche } subtract = { value = global_var:sr_site_inbound_psyche multiply = 10 } }
 	if = { limit = { sr_cf_beaten_psyche = yes } subtract = 60 }
@@ -520,7 +522,6 @@ sr_cf_cost_pallas = {
 	value = sr_launch_target_cost_pallas
 	add = 1
 	multiply = sr_cf_goal_pallas
-	if = { limit = { sr_colonies_full_enabled = yes } value = sr_cf_goal_pallas }
 }
 sr_cf_arrival_pallas = {
 	value = te_history_month_index
@@ -537,7 +538,7 @@ sr_site_people_at_cap_pallas = {
 sr_cf_score_pallas = {
 	value = 90
 	subtract = { value = sr_transit_months_pallas divide = 2 }
-	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } subtract = { value = sr_launch_target_cost_pallas multiply = 40 } }
+	subtract = { value = sr_launch_target_cost_pallas multiply = 40 }
 	add = { value = sr_site_people_at_cap_pallas divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_pallas } subtract = { value = global_var:sr_site_inbound_pallas multiply = 10 } }
 	if = { limit = { sr_cf_beaten_pallas = yes } subtract = 60 }
@@ -557,7 +558,6 @@ sr_cf_cost_hygiea = {
 	value = sr_launch_target_cost_hygiea
 	add = 1
 	multiply = sr_cf_goal_hygiea
-	if = { limit = { sr_colonies_full_enabled = yes } value = sr_cf_goal_hygiea }
 }
 sr_cf_arrival_hygiea = {
 	value = te_history_month_index
@@ -574,7 +574,7 @@ sr_site_people_at_cap_hygiea = {
 sr_cf_score_hygiea = {
 	value = 90
 	subtract = { value = sr_transit_months_hygiea divide = 2 }
-	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } subtract = { value = sr_launch_target_cost_hygiea multiply = 40 } }
+	subtract = { value = sr_launch_target_cost_hygiea multiply = 40 }
 	add = { value = sr_site_people_at_cap_hygiea divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_hygiea } subtract = { value = global_var:sr_site_inbound_hygiea multiply = 10 } }
 	if = { limit = { sr_cf_beaten_hygiea = yes } subtract = 60 }
@@ -1270,13 +1270,13 @@ sr_cf_goal_pluto = {
 	}
 }
 sr_cf_cost_pluto = {
-	value = sr_launch_target_cost_kuiper
+	value = sr_launch_target_cost_pluto
 	add = 1
 	multiply = sr_cf_goal_pluto
 }
 sr_cf_arrival_pluto = {
 	value = te_history_month_index
-	add = sr_transit_months_kuiper
+	add = sr_transit_months_pluto
 }
 sr_site_people_at_cap_pluto = {
 	value = 0.5
@@ -1288,8 +1288,8 @@ sr_site_people_at_cap_pluto = {
 }
 sr_cf_score_pluto = {
 	value = 50
-	subtract = { value = sr_transit_months_kuiper divide = 2 }
-	subtract = { value = sr_launch_target_cost_kuiper multiply = 40 }
+	subtract = { value = sr_transit_months_pluto divide = 2 }
+	subtract = { value = sr_launch_target_cost_pluto multiply = 40 }
 	add = { value = sr_site_people_at_cap_pluto divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_pluto } subtract = { value = global_var:sr_site_inbound_pluto multiply = 10 } }
 	if = { limit = { sr_cf_beaten_pluto = yes } subtract = 60 }
@@ -1306,13 +1306,13 @@ sr_cf_goal_eris = {
 	}
 }
 sr_cf_cost_eris = {
-	value = sr_launch_target_cost_kuiper
+	value = sr_launch_target_cost_eris
 	add = 1
 	multiply = sr_cf_goal_eris
 }
 sr_cf_arrival_eris = {
 	value = te_history_month_index
-	add = sr_transit_months_kuiper
+	add = sr_transit_months_eris
 }
 sr_site_people_at_cap_eris = {
 	value = 0.5
@@ -1324,8 +1324,8 @@ sr_site_people_at_cap_eris = {
 }
 sr_cf_score_eris = {
 	value = 50
-	subtract = { value = sr_transit_months_kuiper divide = 2 }
-	subtract = { value = sr_launch_target_cost_kuiper multiply = 40 }
+	subtract = { value = sr_transit_months_eris divide = 2 }
+	subtract = { value = sr_launch_target_cost_eris multiply = 40 }
 	add = { value = sr_site_people_at_cap_eris divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_eris } subtract = { value = global_var:sr_site_inbound_eris multiply = 10 } }
 	if = { limit = { sr_cf_beaten_eris = yes } subtract = 60 }
@@ -1342,13 +1342,13 @@ sr_cf_goal_makemake = {
 	}
 }
 sr_cf_cost_makemake = {
-	value = sr_launch_target_cost_kuiper
+	value = sr_launch_target_cost_makemake
 	add = 1
 	multiply = sr_cf_goal_makemake
 }
 sr_cf_arrival_makemake = {
 	value = te_history_month_index
-	add = sr_transit_months_kuiper
+	add = sr_transit_months_makemake
 }
 sr_site_people_at_cap_makemake = {
 	value = 0.5
@@ -1360,8 +1360,8 @@ sr_site_people_at_cap_makemake = {
 }
 sr_cf_score_makemake = {
 	value = 50
-	subtract = { value = sr_transit_months_kuiper divide = 2 }
-	subtract = { value = sr_launch_target_cost_kuiper multiply = 40 }
+	subtract = { value = sr_transit_months_makemake divide = 2 }
+	subtract = { value = sr_launch_target_cost_makemake multiply = 40 }
 	add = { value = sr_site_people_at_cap_makemake divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_makemake } subtract = { value = global_var:sr_site_inbound_makemake multiply = 10 } }
 	if = { limit = { sr_cf_beaten_makemake = yes } subtract = 60 }
@@ -1378,13 +1378,13 @@ sr_cf_goal_haumea = {
 	}
 }
 sr_cf_cost_haumea = {
-	value = sr_launch_target_cost_kuiper
+	value = sr_launch_target_cost_haumea
 	add = 1
 	multiply = sr_cf_goal_haumea
 }
 sr_cf_arrival_haumea = {
 	value = te_history_month_index
-	add = sr_transit_months_kuiper
+	add = sr_transit_months_haumea
 }
 sr_site_people_at_cap_haumea = {
 	value = 0.5
@@ -1396,8 +1396,8 @@ sr_site_people_at_cap_haumea = {
 }
 sr_cf_score_haumea = {
 	value = 50
-	subtract = { value = sr_transit_months_kuiper divide = 2 }
-	subtract = { value = sr_launch_target_cost_kuiper multiply = 40 }
+	subtract = { value = sr_transit_months_haumea divide = 2 }
+	subtract = { value = sr_launch_target_cost_haumea multiply = 40 }
 	add = { value = sr_site_people_at_cap_haumea divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_haumea } subtract = { value = global_var:sr_site_inbound_haumea multiply = 10 } }
 	if = { limit = { sr_cf_beaten_haumea = yes } subtract = 60 }
@@ -1414,13 +1414,13 @@ sr_cf_goal_sedna = {
 	}
 }
 sr_cf_cost_sedna = {
-	value = sr_launch_target_cost_kuiper
+	value = sr_launch_target_cost_sedna
 	add = 1
 	multiply = sr_cf_goal_sedna
 }
 sr_cf_arrival_sedna = {
 	value = te_history_month_index
-	add = sr_transit_months_kuiper
+	add = sr_transit_months_sedna
 }
 sr_site_people_at_cap_sedna = {
 	value = 0.5
@@ -1432,8 +1432,8 @@ sr_site_people_at_cap_sedna = {
 }
 sr_cf_score_sedna = {
 	value = 50
-	subtract = { value = sr_transit_months_kuiper divide = 2 }
-	subtract = { value = sr_launch_target_cost_kuiper multiply = 40 }
+	subtract = { value = sr_transit_months_sedna divide = 2 }
+	subtract = { value = sr_launch_target_cost_sedna multiply = 40 }
 	add = { value = sr_site_people_at_cap_sedna divide = 10000 }
 	if = { limit = { has_global_variable = sr_site_inbound_sedna } subtract = { value = global_var:sr_site_inbound_sedna multiply = 10 } }
 	if = { limit = { sr_cf_beaten_sedna = yes } subtract = 60 }
@@ -1736,17 +1736,29 @@ sr_cf_capacity_now = {
 	if = { limit = { sr_drive_level >= 2 } value = sr_fl_capacity_torch }
 	if = { limit = { sr_drive_level >= 3 } value = sr_fl_capacity_antimatter }
 }
-sr_cf_leg_dv_now_inner = {
-	value = sr_leg_dv_chemical_earth_inner
-	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_inner }
-	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_inner }
-	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_inner }
+sr_cf_leg_dv_now_mercury = {
+	value = sr_leg_dv_chemical_earth_mercury
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_mercury }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_mercury }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_mercury }
 }
-sr_cf_leg_dv_best_inner = {
-	value = sr_leg_dv_best_chemical_earth_inner
-	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_inner }
-	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_inner }
-	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_inner }
+sr_cf_leg_dv_best_mercury = {
+	value = sr_leg_dv_best_chemical_earth_mercury
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_mercury }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_mercury }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_mercury }
+}
+sr_cf_leg_dv_now_venus = {
+	value = sr_leg_dv_chemical_earth_venus
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_venus }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_venus }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_venus }
+}
+sr_cf_leg_dv_best_venus = {
+	value = sr_leg_dv_best_chemical_earth_venus
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_venus }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_venus }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_venus }
 }
 sr_cf_leg_dv_now_mars = {
 	value = sr_leg_dv_chemical_earth_mars
@@ -1760,17 +1772,65 @@ sr_cf_leg_dv_best_mars = {
 	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_mars }
 	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_mars }
 }
-sr_cf_leg_dv_now_asteroids = {
-	value = sr_leg_dv_chemical_earth_asteroids
-	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_asteroids }
-	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_asteroids }
-	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_asteroids }
+sr_cf_leg_dv_now_ceres = {
+	value = sr_leg_dv_chemical_earth_ceres
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_ceres }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_ceres }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_ceres }
 }
-sr_cf_leg_dv_best_asteroids = {
-	value = sr_leg_dv_best_chemical_earth_asteroids
-	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_asteroids }
-	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_asteroids }
-	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_asteroids }
+sr_cf_leg_dv_best_ceres = {
+	value = sr_leg_dv_best_chemical_earth_ceres
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_ceres }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_ceres }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_ceres }
+}
+sr_cf_leg_dv_now_vesta = {
+	value = sr_leg_dv_chemical_earth_vesta
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_vesta }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_vesta }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_vesta }
+}
+sr_cf_leg_dv_best_vesta = {
+	value = sr_leg_dv_best_chemical_earth_vesta
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_vesta }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_vesta }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_vesta }
+}
+sr_cf_leg_dv_now_psyche = {
+	value = sr_leg_dv_chemical_earth_psyche
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_psyche }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_psyche }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_psyche }
+}
+sr_cf_leg_dv_best_psyche = {
+	value = sr_leg_dv_best_chemical_earth_psyche
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_psyche }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_psyche }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_psyche }
+}
+sr_cf_leg_dv_now_pallas = {
+	value = sr_leg_dv_chemical_earth_pallas
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_pallas }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_pallas }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_pallas }
+}
+sr_cf_leg_dv_best_pallas = {
+	value = sr_leg_dv_best_chemical_earth_pallas
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_pallas }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_pallas }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_pallas }
+}
+sr_cf_leg_dv_now_hygiea = {
+	value = sr_leg_dv_chemical_earth_hygiea
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_hygiea }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_hygiea }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_hygiea }
+}
+sr_cf_leg_dv_best_hygiea = {
+	value = sr_leg_dv_best_chemical_earth_hygiea
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_hygiea }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_hygiea }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_hygiea }
 }
 sr_cf_leg_dv_now_jupiter = {
 	value = sr_leg_dv_chemical_earth_jupiter
@@ -1820,17 +1880,65 @@ sr_cf_leg_dv_best_neptune = {
 	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_neptune }
 	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_neptune }
 }
-sr_cf_leg_dv_now_kuiper = {
-	value = sr_leg_dv_chemical_earth_kuiper
-	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_kuiper }
-	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_kuiper }
-	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_kuiper }
+sr_cf_leg_dv_now_pluto = {
+	value = sr_leg_dv_chemical_earth_pluto
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_pluto }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_pluto }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_pluto }
 }
-sr_cf_leg_dv_best_kuiper = {
-	value = sr_leg_dv_best_chemical_earth_kuiper
-	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_kuiper }
-	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_kuiper }
-	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_kuiper }
+sr_cf_leg_dv_best_pluto = {
+	value = sr_leg_dv_best_chemical_earth_pluto
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_pluto }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_pluto }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_pluto }
+}
+sr_cf_leg_dv_now_eris = {
+	value = sr_leg_dv_chemical_earth_eris
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_eris }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_eris }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_eris }
+}
+sr_cf_leg_dv_best_eris = {
+	value = sr_leg_dv_best_chemical_earth_eris
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_eris }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_eris }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_eris }
+}
+sr_cf_leg_dv_now_makemake = {
+	value = sr_leg_dv_chemical_earth_makemake
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_makemake }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_makemake }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_makemake }
+}
+sr_cf_leg_dv_best_makemake = {
+	value = sr_leg_dv_best_chemical_earth_makemake
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_makemake }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_makemake }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_makemake }
+}
+sr_cf_leg_dv_now_haumea = {
+	value = sr_leg_dv_chemical_earth_haumea
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_haumea }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_haumea }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_haumea }
+}
+sr_cf_leg_dv_best_haumea = {
+	value = sr_leg_dv_best_chemical_earth_haumea
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_haumea }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_haumea }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_haumea }
+}
+sr_cf_leg_dv_now_sedna = {
+	value = sr_leg_dv_chemical_earth_sedna
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_fusion_earth_sedna }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_torch_earth_sedna }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_antimatter_earth_sedna }
+}
+sr_cf_leg_dv_best_sedna = {
+	value = sr_leg_dv_best_chemical_earth_sedna
+	if = { limit = { sr_drive_level >= 1 } value = sr_leg_dv_best_fusion_earth_sedna }
+	if = { limit = { sr_drive_level >= 2 } value = sr_leg_dv_best_torch_earth_sedna }
+	if = { limit = { sr_drive_level >= 3 } value = sr_leg_dv_best_antimatter_earth_sedna }
 }
 
 # ===== Population (slices 2-3 design § 10) =====
@@ -15136,11 +15244,11 @@ sr_mod_wait_months_miranda = { value = 0 if = { limit = { sr_launch_windows_appl
 sr_mod_wait_months_ariel = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_uranus if = { limit = { te_history_month_index > sr_window_next_optimum_uranus } value = sr_window_previous_gap_uranus subtract = 2 } } }
 sr_mod_wait_months_triton = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_neptune if = { limit = { te_history_month_index > sr_window_next_optimum_neptune } value = sr_window_previous_gap_neptune subtract = 2 } } }
 sr_mod_wait_months_proteus = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_neptune if = { limit = { te_history_month_index > sr_window_next_optimum_neptune } value = sr_window_previous_gap_neptune subtract = 2 } } }
-sr_mod_wait_months_pluto = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_kuiper if = { limit = { te_history_month_index > sr_window_next_optimum_kuiper } value = sr_window_previous_gap_kuiper subtract = 2 } } }
-sr_mod_wait_months_eris = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_kuiper if = { limit = { te_history_month_index > sr_window_next_optimum_kuiper } value = sr_window_previous_gap_kuiper subtract = 2 } } }
-sr_mod_wait_months_makemake = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_kuiper if = { limit = { te_history_month_index > sr_window_next_optimum_kuiper } value = sr_window_previous_gap_kuiper subtract = 2 } } }
-sr_mod_wait_months_haumea = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_kuiper if = { limit = { te_history_month_index > sr_window_next_optimum_kuiper } value = sr_window_previous_gap_kuiper subtract = 2 } } }
-sr_mod_wait_months_sedna = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_kuiper if = { limit = { te_history_month_index > sr_window_next_optimum_kuiper } value = sr_window_previous_gap_kuiper subtract = 2 } } }
+sr_mod_wait_months_pluto = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_pluto if = { limit = { te_history_month_index > sr_window_next_optimum_pluto } value = sr_window_previous_gap_pluto subtract = 2 } } }
+sr_mod_wait_months_eris = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_eris if = { limit = { te_history_month_index > sr_window_next_optimum_eris } value = sr_window_previous_gap_eris subtract = 2 } } }
+sr_mod_wait_months_makemake = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_makemake if = { limit = { te_history_month_index > sr_window_next_optimum_makemake } value = sr_window_previous_gap_makemake subtract = 2 } } }
+sr_mod_wait_months_haumea = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_haumea if = { limit = { te_history_month_index > sr_window_next_optimum_haumea } value = sr_window_previous_gap_haumea subtract = 2 } } }
+sr_mod_wait_months_sedna = { value = 0 if = { limit = { sr_launch_windows_apply = yes } value = sr_window_months_to_next_sedna if = { limit = { te_history_month_index > sr_window_next_optimum_sedna } value = sr_window_previous_gap_sedna subtract = 2 } } }
 
 # Country scope: the same for the queue's first module (0 for one with no windows, or
 # nothing queued). It is built once this is at most sr_mod_build_lead_months
@@ -18949,7 +19057,7 @@ sr_site_months_since_contact_pluto = {
 sr_site_aut_pressure_pluto = {
 	value = sr_aut_home_pull
 	add = { value = sr_site_pop_value_pluto divide = 10000 multiply = sr_aut_per_10k_people }
-	add = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+	add = { value = sr_transit_months_pluto multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 	if = { limit = { sr_site_months_since_contact_pluto > sr_aut_no_contact_months } add = sr_aut_no_contact }
 	if = { limit = { is_at_war = yes } add = sr_aut_at_war }
 	if = { limit = { has_global_variable = sr_site_garrison_pluto } add = sr_aut_garrisoned }
@@ -19026,7 +19134,7 @@ sr_site_months_since_contact_eris = {
 sr_site_aut_pressure_eris = {
 	value = sr_aut_home_pull
 	add = { value = sr_site_pop_value_eris divide = 10000 multiply = sr_aut_per_10k_people }
-	add = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+	add = { value = sr_transit_months_eris multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 	if = { limit = { sr_site_months_since_contact_eris > sr_aut_no_contact_months } add = sr_aut_no_contact }
 	if = { limit = { is_at_war = yes } add = sr_aut_at_war }
 	if = { limit = { has_global_variable = sr_site_garrison_eris } add = sr_aut_garrisoned }
@@ -19103,7 +19211,7 @@ sr_site_months_since_contact_makemake = {
 sr_site_aut_pressure_makemake = {
 	value = sr_aut_home_pull
 	add = { value = sr_site_pop_value_makemake divide = 10000 multiply = sr_aut_per_10k_people }
-	add = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+	add = { value = sr_transit_months_makemake multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 	if = { limit = { sr_site_months_since_contact_makemake > sr_aut_no_contact_months } add = sr_aut_no_contact }
 	if = { limit = { is_at_war = yes } add = sr_aut_at_war }
 	if = { limit = { has_global_variable = sr_site_garrison_makemake } add = sr_aut_garrisoned }
@@ -19180,7 +19288,7 @@ sr_site_months_since_contact_haumea = {
 sr_site_aut_pressure_haumea = {
 	value = sr_aut_home_pull
 	add = { value = sr_site_pop_value_haumea divide = 10000 multiply = sr_aut_per_10k_people }
-	add = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+	add = { value = sr_transit_months_haumea multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 	if = { limit = { sr_site_months_since_contact_haumea > sr_aut_no_contact_months } add = sr_aut_no_contact }
 	if = { limit = { is_at_war = yes } add = sr_aut_at_war }
 	if = { limit = { has_global_variable = sr_site_garrison_haumea } add = sr_aut_garrisoned }
@@ -19257,7 +19365,7 @@ sr_site_months_since_contact_sedna = {
 sr_site_aut_pressure_sedna = {
 	value = sr_aut_home_pull
 	add = { value = sr_site_pop_value_sedna divide = 10000 multiply = sr_aut_per_10k_people }
-	add = { value = sr_transit_months_kuiper multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+	add = { value = sr_transit_months_sedna multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 	if = { limit = { sr_site_months_since_contact_sedna > sr_aut_no_contact_months } add = sr_aut_no_contact }
 	if = { limit = { is_at_war = yes } add = sr_aut_at_war }
 	if = { limit = { has_global_variable = sr_site_garrison_sedna } add = sr_aut_garrisoned }
@@ -24415,14 +24523,14 @@ sr_ws_colonies_sum = {
 
 # ===== Destinations in reach (colony management design § 6) =====
 # Country scope, per destination: 1 with a world THIS may target there
-# (sr_cf_targetable_<key>) within its drive's horizon (sr_cf_horizon_months),
+# (sr_cf_targetable_<key>) within the route limit on its drive (sr_route_limit_months),
 # 2 with one beyond it, 0 with none.
 sr_window_reach_moon = {
 	value = 0
 	if = {
 		limit = { OR = { sr_cf_targetable_shackleton = yes sr_cf_targetable_peary = yes sr_cf_targetable_tranquility = yes sr_cf_targetable_marius_hills = yes sr_cf_targetable_daedalus = yes sr_cf_targetable_imbrium = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_moon <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_moon <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_mars = {
@@ -24430,7 +24538,7 @@ sr_window_reach_mars = {
 	if = {
 		limit = { OR = { sr_cf_targetable_valles_marineris = yes sr_cf_targetable_olympus_mons = yes sr_cf_targetable_hellas_planitia = yes sr_cf_targetable_utopia_planitia = yes sr_cf_targetable_arcadia_planitia = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_mars <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_mars <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_ceres = {
@@ -24438,7 +24546,7 @@ sr_window_reach_ceres = {
 	if = {
 		limit = { OR = { sr_cf_targetable_ceres = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_ceres <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_ceres <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_vesta = {
@@ -24446,7 +24554,7 @@ sr_window_reach_vesta = {
 	if = {
 		limit = { OR = { sr_cf_targetable_vesta = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_vesta <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_vesta <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_psyche = {
@@ -24454,7 +24562,7 @@ sr_window_reach_psyche = {
 	if = {
 		limit = { OR = { sr_cf_targetable_psyche = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_psyche <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_psyche <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_pallas = {
@@ -24462,7 +24570,7 @@ sr_window_reach_pallas = {
 	if = {
 		limit = { OR = { sr_cf_targetable_pallas = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_pallas <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_pallas <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_hygiea = {
@@ -24470,7 +24578,7 @@ sr_window_reach_hygiea = {
 	if = {
 		limit = { OR = { sr_cf_targetable_hygiea = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_hygiea <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_hygiea <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_jupiter = {
@@ -24478,7 +24586,7 @@ sr_window_reach_jupiter = {
 	if = {
 		limit = { OR = { sr_cf_targetable_io = yes sr_cf_targetable_europa = yes sr_cf_targetable_ganymede = yes sr_cf_targetable_callisto = yes sr_cf_targetable_himalia = yes sr_cf_targetable_amalthea = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_jupiter <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_jupiter <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_venus = {
@@ -24486,7 +24594,7 @@ sr_window_reach_venus = {
 	if = {
 		limit = { OR = { sr_cf_targetable_venus = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_venus <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_venus <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_mercury = {
@@ -24494,7 +24602,7 @@ sr_window_reach_mercury = {
 	if = {
 		limit = { OR = { sr_cf_targetable_mercury = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_mercury <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_mercury <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_saturn = {
@@ -24502,7 +24610,7 @@ sr_window_reach_saturn = {
 	if = {
 		limit = { OR = { sr_cf_targetable_titan = yes sr_cf_targetable_enceladus = yes sr_cf_targetable_rhea = yes sr_cf_targetable_mimas = yes sr_cf_targetable_iapetus = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_saturn <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_saturn <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_uranus = {
@@ -24510,7 +24618,7 @@ sr_window_reach_uranus = {
 	if = {
 		limit = { OR = { sr_cf_targetable_titania = yes sr_cf_targetable_oberon = yes sr_cf_targetable_miranda = yes sr_cf_targetable_ariel = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_uranus <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_uranus <= sr_route_limit_months } value = 1 }
 	}
 }
 sr_window_reach_neptune = {
@@ -24518,14 +24626,46 @@ sr_window_reach_neptune = {
 	if = {
 		limit = { OR = { sr_cf_targetable_triton = yes sr_cf_targetable_proteus = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_neptune <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_neptune <= sr_route_limit_months } value = 1 }
 	}
 }
-sr_window_reach_kuiper = {
+sr_window_reach_pluto = {
 	value = 0
 	if = {
-		limit = { OR = { sr_cf_targetable_pluto = yes sr_cf_targetable_eris = yes sr_cf_targetable_makemake = yes sr_cf_targetable_haumea = yes sr_cf_targetable_sedna = yes } }
+		limit = { OR = { sr_cf_targetable_pluto = yes } }
 		value = 2
-		if = { limit = { sr_transit_months_kuiper <= sr_cf_horizon_months } value = 1 }
+		if = { limit = { sr_transit_months_pluto <= sr_route_limit_months } value = 1 }
+	}
+}
+sr_window_reach_eris = {
+	value = 0
+	if = {
+		limit = { OR = { sr_cf_targetable_eris = yes } }
+		value = 2
+		if = { limit = { sr_transit_months_eris <= sr_route_limit_months } value = 1 }
+	}
+}
+sr_window_reach_makemake = {
+	value = 0
+	if = {
+		limit = { OR = { sr_cf_targetable_makemake = yes } }
+		value = 2
+		if = { limit = { sr_transit_months_makemake <= sr_route_limit_months } value = 1 }
+	}
+}
+sr_window_reach_haumea = {
+	value = 0
+	if = {
+		limit = { OR = { sr_cf_targetable_haumea = yes } }
+		value = 2
+		if = { limit = { sr_transit_months_haumea <= sr_route_limit_months } value = 1 }
+	}
+}
+sr_window_reach_sedna = {
+	value = 0
+	if = {
+		limit = { OR = { sr_cf_targetable_sedna = yes } }
+		value = 2
+		if = { limit = { sr_transit_months_sedna <= sr_route_limit_months } value = 1 }
 	}
 }

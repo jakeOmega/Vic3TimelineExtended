@@ -528,6 +528,15 @@ claimed once, by anyone, so every other country racing for colonies competes for
 the same 40 sites. Under Races Only a stage opens for everyone once every site in
 the one before it has been claimed. Each stage needs more progress per colony.
 
+No colony fleet sets out on a trip longer than 14 years (168 months), under
+every setting, and no fleet does either (see [Moving fleets](#moving-fleets)). Under Races Only
+the trip counts though the colony is founded at once, so a stage whose sites
+your drive can't reach within 14 years waits, its bar kept, until you have a
+better drive. With chemical rockets, Uranus and Neptune take 16 and 31 years,
+so the whole world can wait at stage 4 until some country has Fusion Power,
+whose fleets can found there. Each of the Kuiper Belt's worlds but Pluto
+needs the fusion torch.
+
 | Stage | Sites | Colonies | Progress per colony |
 |---|---|---|---|
 | 0 | The Moon (Shackleton Crater, Peary Crater, Tranquility Base, Marius Hills, Daedalus Crater, Mare Imbrium) | 6 | 300 |
@@ -605,10 +614,11 @@ in a while. A site's launch window is the month of its best departure and the
 month on either side. The windows are worked out from the planets' and
 asteroids' real orbits: Mars opens one every 26 months or so, each asteroid
 every 15 to 17, Venus every 19, Jupiter every 13, and Saturn, Uranus, Neptune
-and the Kuiper Belt about once a year. Next Windows in Mission Control lists
+and each world of the Kuiper Belt about once a year. Next Windows in Mission Control lists
 each destination with a site you can target, its next window, and the months
-your drive takes to get there. A destination beyond your drive's 15-year reach
-is left out and counted under the table.
+your drive takes to get there. A destination beyond your drive's 14-year reach,
+the longest trip a colony fleet sets out on, is left out and counted under the
+table.
 
 While no destination with a site left is open, the program keeps building.
 Progress past a colony's goal is fleets staged in orbit, shown on the overview
@@ -657,11 +667,9 @@ flight](#colony-fleets-in-flight)).
 Under Full Colonies a colony fleet also needs the propellant for the trip: it
 leaves for a site only in a month when a colony ship's tanks (13 km/s on
 chemical rockets, 60 with Fusion Power) cover the trip from Earth. On chemical
-rockets the Kuiper Belt is never in reach, and the asteroids only in the months
-near their best departure. From Fusion Power every trip is in reach. Vesta,
-Psyche, Pallas and Hygiea have no launch window of their own under Full
-Colonies: a colony fleet goes to them in any month the trip to the asteroid belt
-is in reach. No colony fleet leaves for a site beyond the Moon while an enemy
+rockets the Kuiper Belt and Pallas, whose orbit is steeply tilted, are never in
+reach, and the other asteroids only in the months near their best departure.
+From Fusion Power every trip is in reach. No colony fleet leaves for a site beyond the Moon while an enemy
 fleet is at Earth, or while an enemy fleet that could catch it is at the site's
 location or on its way there, but the Moon's sites still launch. Colony Fleets names
 whatever holds your next colony fleet, and the bar keeps its progress
@@ -688,14 +696,14 @@ picks again when someone else claims the site first.
 
 Under Races Only you can choose any site of the current stage, or a released
 site of an earlier stage. The colony is still founded the month its fleet
-leaves. AI programs don't choose ahead; they pick when a fleet is ready.
+leaves, once your drive reaches the site within 14 years. AI programs don't choose ahead; they pick when a fleet is ready.
 
 ### Colony fleets in flight
 
 Under Simple Colonies and Full Colonies, a colony fleet takes months or years to
 reach its site, and claims it only when it lands. Your drive sets how long:
 
-| Drive | Technology | Leaves | Mars | Jupiter | Uranus | Kuiper Belt |
+| Drive | Technology | Leaves | Mars | Jupiter | Uranus | Pluto |
 |---|---|---|---|---|---|---|
 | Chemical | (from the start) | In a launch window | 9 months | 33 months | 16 years | 51 years |
 | Fusion | Fusion Power | In a launch window | 2 to 3 months | 7 to 9 months | about 3 years | 11 to 25 years |
@@ -705,7 +713,8 @@ reach its site, and claims it only when it lands. Your drive sets how long:
 Fusion's times are for a departure in the window; a fusion fleet that leaves
 outside one, at the premium, takes longer, much longer to the outer planets.
 Mercury takes 4 months by chemical rocket, and the Moon none (see [The
-Moon](#the-moon)). Colony Fleets names your drive, lists
+Moon](#the-moon)); under Full Colonies a colony fleet flies a fleet's trip, by
+chemical rocket about four years to Mercury by way of Venus. Colony Fleets names your drive, lists
 each fleet in flight with its site and the month it lands, and holds up to six;
 with six in flight the bar waits. Under Full Colonies colony fleets take the
 fleet slots instead (below).
@@ -713,23 +722,26 @@ fleet slots instead (below).
 The stages are not locks: a fleet can leave for any unclaimed site, and distance
 gates the outer system instead. A site costs its own stage's progress, 300 for
 the Moon and 450 for Mars and the asteroids, up to 800 for the Kuiper Belt. Without a choice of yours,
-the program sends each fleet to the best site it can reach within 15 years:
+the program sends each fleet to the best site it can reach within 14 years:
 nearer, cheaper and inner sites first, and away from sites a fleet already on
 its way, yours or another country's, will reach first. So a chemical program
 settles Mars, the asteroids and Jupiter, and waits for better drives before
 Uranus (under Full Colonies, the asteroids only near their best months: see
 [Launch windows](#launch-windows)). AI programs pick the same way. You can still choose a site farther out
-by hand. Under Full Colonies, a site's hover in the Colony Target window says
-when a colony ship on your drive can never reach it. You can still choose it,
-and the bar keeps its progress until a better drive reaches the site.
+by hand, but no colony fleet sets out on a trip longer than 14 years, and the
+site's hover in the Colony Target window says so. The bar keeps its progress
+until a better drive, or a better month, brings the trip within 14 years. Under
+Full Colonies, the hover also says when a colony ship on your drive can never
+reach the site. You can still choose it, and the bar keeps its progress until
+a better drive reaches the site.
 
 Each site's row in the Solar System list shows the fleets on their way, as the
 number of fleets and the months until the first lands, in a brighter color when
 the first is yours. The first fleet to land claims the site. A fleet that lands to
-find its site taken founds another unclaimed site of the same planet or belt
-(Mars, Jupiter, Saturn, Uranus, Neptune or the Kuiper Belt) instead. If none is
-free, or it was bound for an asteroid, Venus or Mercury, it is lost with the
-progress it cost. Either way an event tells you.
+find its site taken founds another unclaimed site of the same planet
+(Mars, Jupiter, Saturn, Uranus or Neptune) instead. If none is free, or it was
+bound for an asteroid, a world of the Kuiper Belt, Venus or Mercury, it is lost
+with the progress it cost. Either way an event tells you.
 
 Under Full Colonies a colony fleet is a real fleet: a fleet of colony ships in
 one of your nine fleet slots, shown under Space Fleets, on the map and in
@@ -1233,7 +1245,7 @@ building in the state, such as devastation, slows it too.
 ### Who holds a colony
 
 Every site records which country holds it. Solar System Colonization's Solar
-System section opens on a map: the Sun, the nine locations from the Moon out to
+System section opens on a map: the Sun, nine places from the Moon out to
 the Kuiper Belt, and under each a marker for every site there. A gold marker is
 yours, a flag is the power that holds the site, a ring is unclaimed, a gold ring
 circles your colony fleets' target, and a small dart marks a site a colony fleet
@@ -1668,9 +1680,12 @@ figure at full is its number of ships, always whole; its strength now, shown to
 a tenth, falls below that with damage. The arrow at
 a card's right rolls it up to one line. A fleet on its way shows how much of
 the trip is behind it and the weeks until it lands, and a notice tells you where
-it has landed. A fleet can be at one of nine
-locations: Earth Orbit, Mercury & Venus, Mars, the Asteroid Belt, Jupiter,
-Saturn, Uranus, Neptune and the Kuiper Belt.
+it has landed. A fleet can be at one of eighteen
+locations: Earth Orbit, Mercury, Venus, Mars, each of the five asteroids
+(Ceres, Vesta, Psyche, Pallas and Hygiea), Jupiter, Saturn, Uranus, Neptune and
+each of the Kuiper Belt's five worlds (Pluto, Eris, Makemake, Haumea and
+Sedna). A fleet defends only the location it is at: one at Pluto does nothing
+for Eris.
 
 Fleets move four times a month, on the 1st, 8th, 15th and 22nd, and a trip is
 counted in weeks, one for each of those days: a fleet with antimatter engines
@@ -1730,30 +1745,46 @@ with the weeks until it arrives and Space Command's forecast of the fight.
 A fleet carries the months of supply of its ships with the fewest (see the
 roles above), and tenders multiply them by 1 plus 6 times their share of its
 strength: a quarter in tenders gives 2.5 times the months, half gives 4 times.
-No fleet carries more than the 84 months of a fleet of tenders alone.
+No fleet carries more than the 84 months of a fleet of tenders alone, and no
+fleet sets out on a trip longer than twice that, 14 years (168 months): Fleet
+Destination shows such a trip's weeks in red, and Go stays grayed.
 For a fleet with assault carriers or rapid response (12 months before tenders),
 the share of tenders a trip from Earth needs, leaving in its window:
 
 | Trip | Chemical rockets | Fusion |
 |---|---|---|
-| Mercury, Venus, Mars | None (5 to 9 months) | None |
-| The Asteroid Belt | About 5% (16 months) | None (6 months) |
+| Venus, Mars | None (5 to 9 months) | None |
+| Mercury | About 55% (4 years, by way of Venus) | None (3 months) |
+| Ceres, Vesta, Psyche, Hygiea | About 2% to 9% (13 to 18 months) | None (6 to 7 months) |
+| Pallas | Out of reach (17 km/s) | About 1% (13 months) |
 | Jupiter | About 30% (33 months) | None (8 months) |
 | Saturn | About 85% (6 years) | About 6% (16 months) |
-| Uranus | No fleet carries enough (16 years) | About 35% (3 years) |
-| Neptune | No fleet carries enough (31 years) | About 65% (5 years) |
-| The Kuiper Belt | No fleet carries enough (51 years) | No fleet carries enough (11 years) |
+| Uranus | Too long to fly (16 years) | About 35% (3 years) |
+| Neptune | Too long to fly (31 years) | About 65% (5 years) |
+| Pluto | Too long to fly (51 years) | No fleet carries enough (11 years) |
+| Makemake, Haumea, Sedna | Too long to fly (52 to 126 years) | Too long to fly (24 to 27 years) |
+| Eris | Too long to fly (117 years) | Too long to fly (29 to 68 years) |
 
-A fleet of warships and siege ships alone (18 months) needs less: none for the
-Belt, about 14% for Jupiter and half for Saturn by chemical rocket. A fleet of
+Straight from Earth, Mercury takes 15 to 17 km/s, more than chemical rockets
+carry, so a chemical fleet goes by way of Venus, as the MESSENGER probe did: to
+Venus, then passes of Venus and Mercury that slow it down, about four years in
+all on about 9 km/s. The way back is the same route reversed: about four years
+to Earth on about 8 km/s, and nearly as long to Venus on 2.3 km/s. A fleet that
+arrives by Venus has too little left to reach Earth, so it needs a Spaceport
+colony on Mercury to refill first. Rapid response, which carries twice the
+propellant, flies straight there in about three months, and straight back in
+most months; in the rest it comes back by Venus too.
+
+A fleet of warships and siege ships alone (18 months) needs less: none for
+Ceres, about 14% for Jupiter and half for Saturn by chemical rocket. A fleet of
 rapid response alone has no tenders (with any, it flies as other fleets do), so
 its 12 months are all it has. By chemical rocket it reaches Mars in about 6
-months, the Belt in 7, Jupiter in 11 and Saturn in 22. By fusion it reaches Mars
-in about 2, the Belt in 4, Jupiter in 5 and Saturn in 10. Past its 12 months it
+months, Ceres in 7, Jupiter in 11 and Saturn in 22. By fusion it reaches Mars
+in about 2, Ceres in 4, Jupiter in 5 and Saturn in 10. Past its 12 months it
 takes 5% of its strength in damage a month. When it carries too little propellant for its
 faster trip, it takes the slower trip of other fleets on its drive. By chemical
 rocket, a fast trip to Jupiter or Saturn leaves enough only for the slower trip
-home (about 33 months from Jupiter). A fast trip to the Belt leaves too little for
+home (about 33 months from Jupiter). A fast trip to Ceres leaves too little for
 any trip home, unless a Spaceport there refills its tanks. The fusion
 torch and antimatter reach anywhere in about a year or less, so a fleet needs
 no tenders for supply. The trip home costs supply too, so a fleet needs supply

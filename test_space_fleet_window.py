@@ -382,7 +382,9 @@ class SlotsTest(unittest.TestCase):
         self.assertEqual(page.count("te_sr_location_cells = {}"), 1)
         cell = int(re.search(r"size = \{ (\d+) \d+ \}", _type_body(self.gui, "te_sr_location_cell")).group(1))
         captions = int(re.search(r"size = \{ (\d+) \d+ \}", _type_body(self.gui, "te_sr_location_captions")).group(1))
-        self.assertLessEqual(captions + len(gsf.LOCATIONS) * cell, columns[1])
+        # Seventeen locations since 2026-12-05, on two lines: the inner system to Hygiea, then Jupiter out.
+        self.assertEqual(sum(len(line) for line in gsf.LOCATION_LINES), len(gsf.LOCATIONS))
+        self.assertLessEqual(captions + max(len(line) for line in gsf.LOCATION_LINES) * cell, columns[1])
         # The two columns and their gap are the head's width, which is the window's page column.
         head = int(re.search(r"\n\t\twidget = \{\n\t\t\tsize = \{ (\d+) 58 \}", page).group(1))
         gap = int(re.search(r"direction = horizontal\n\t\t\tignoreinvisible = yes\n\t\t\tspacing = (\d+)\n\n\t\t\t### Left", page).group(1))

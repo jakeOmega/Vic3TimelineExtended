@@ -20,7 +20,7 @@ them as month-index ranges against ``te_history_month_index``
   method is checked against, the Mars windows of era 11, the transit
   times, and the fleets' legs.
 * common/script_values/sr_fleet_legs_generated.txt -- the legs between the
-  nine fleet locations (solar colonization slice 6 design § 1.2,
+  eighteen fleet locations (solar colonization slice 6 design § 1.2,
   docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md): for
   every ordered pair and drive, ``sr_leg_quarters_<drive>_<a>_<b>`` (quarter-months,
   the fleets' clock: docs/superpowers/specs/2026-11-25-space-fleet-clock-and-battles-design.md
@@ -41,7 +41,11 @@ gated either, a constant 0 (lunar colonization design § 3.3).
 The rule (spec § 5.3): a departure date *d* is optimal when the target's true
 longitude at *d + T* equals Earth's at *d* + 180 degrees, where *T* is half the
 period of the transfer ellipse from Earth's radius at *d* to the target's at
-arrival. The window is the optimum's calendar month and the months either side.
+arrival. *T* is the earliest time that agrees with itself (the target's radius
+at *d + T* gives back *T*), sought from the Hohmann time to the target's
+distance at departure (``arrival_hohmann_days``); where none is near, as for
+Sedna receding from 1997, that seed stands. The window is the optimum's
+calendar month and the months either side.
 
 The premium (spec § 5.2a) is the propellant an off-window transfer needs: for
 each departure, a Lambert solver finds the least delta-v over all transfer
@@ -67,9 +71,12 @@ Sources:
 * Asteroids and the Kuiper Belt: JPL Small-Body Database osculating elements
   (heliocentric, ecliptic J2000), propagated two-body. Epoch JD 2460600.5
   (2024-10-17.0 TDB) for Ceres, Vesta, Psyche, Pallas and Hygiea; JD 2457588.5
-  (2016-07-31.0 TDB) for Pluto. Read 2026-10-16 through Wolfram|Alpha's
+  (2016-07-19.0 TDB) for Pluto. Read 2026-10-16 through Wolfram|Alpha's
   MinorPlanet data, which serves the SBDB's elements (ssd.jpl.nasa.gov was not
-  reachable from the session that wrote this).
+  reachable from the session that wrote this). Eris, Makemake, Haumea and
+  Sedna: epoch JD 2461200.5 (2026-06-09.0 TDB), read 2026-12-05 from the SBDB
+  API (https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=<name>&full-prec=1), which
+  also served Pluto's row above unchanged.
 
 Run ``python3 scripts/generators/gen_launch_windows.py [--dry-run | --check]``.
 No game install, mod state or running server is needed; full server reloads
@@ -82,6 +89,7 @@ import argparse
 import math
 import re
 from dataclasses import dataclass, field
+from collections.abc import Callable
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -145,7 +153,11 @@ SBDB = {
     "psyche": (2460600.5, 2.922468, 0.13412426, 3.09722930, 150.01901994, 229.58879023, 321.86558310),
     "pallas": (2460600.5, 2.770344, 0.23043838, 34.92186070, 172.90614170, 310.89224122, 126.06757522),
     "hygiea": (2460600.5, 3.141326, 0.11044365, 3.83161865, 283.14846307, 312.62998141, 145.93643921),
-    "kuiper": (2457588.5, 39.588629, 0.25183788, 17.14771141, 110.29238405, 113.70900152, 38.68366347),
+    "pluto": (2457588.5, 39.588629, 0.25183788, 17.14771141, 110.29238405, 113.70900152, 38.68366347),
+    "eris": (2461200.5, 67.933947, 0.43823853, 43.92582795, 36.00477044, 150.79492358, 211.77443428),
+    "makemake": (2461200.5, 45.570933, 0.15888900, 29.02785604, 79.29483382, 297.09227334, 169.93799620),
+    "haumea": (2461200.5, 43.060290, 0.19444301, 28.20847393, 121.78605613, 240.69054725, 223.21041188),
+    "sedna": (2461200.5, 543.719529, 0.85988246, 11.92527583, 144.50616627, 311.09877259, 358.59569440),
 }
 
 # Capture at the target: GM [km^3/s^2] and periapsis radius [km] of the loose
@@ -172,10 +184,12 @@ class Body:
 # Window bodies, in the order the panel lists them. Each colony site in
 # sr_establish_colony_effect (common/scripted_effects/space_race_effects.txt)
 # maps to one; the Moon, Mercury and the probes are not gated (spec § 5.2).
-# The Kuiper Belt is one window body on Pluto's orbit for all five stage-5
-# sites, Sedna (an inner Oort cloud object) included: each of them has a
-# synodic period within three days of a year, so one window a year is what
-# every one of them has, and the spec lists the Kuiper Belt as one body.
+# The five stage-5 worlds, Sedna (an inner Oort cloud object) included, are a
+# window body each on its own orbit (the owner, 2026-12-05: "it feels very odd
+# that a fleet at Pluto can defend Makemake or whatever, when those worlds are
+# much further than almost any pair of current locations"). Each has a synodic
+# period within three days of a year, so each has a window a year; until then
+# one body on Pluto's orbit stood for all five.
 BODIES = (
     Body("mars", "Mars", 1, ("valles_marineris", "olympus_mons", "hellas_planitia",
                              "utopia_planitia", "arcadia_planitia")),
@@ -189,7 +203,11 @@ BODIES = (
     Body("saturn", "Saturn system", 3, ("titan", "enceladus", "rhea", "mimas", "iapetus")),
     Body("uranus", "Uranus system", 4, ("titania", "oberon", "miranda", "ariel")),
     Body("neptune", "Neptune system", 4, ("triton", "proteus")),
-    Body("kuiper", "Kuiper Belt", 5, ("pluto", "eris", "makemake", "haumea", "sedna")),
+    Body("pluto", "Pluto", 5, ("pluto",)),
+    Body("eris", "Eris", 5, ("eris",)),
+    Body("makemake", "Makemake", 5, ("makemake",)),
+    Body("haumea", "Haumea", 5, ("haumea",)),
+    Body("sedna", "Sedna", 5, ("sedna",)),
 )
 
 # The debug lines' key to sr_window_body_code_<body>: a parameter can't be
@@ -206,6 +224,15 @@ TOF_GRID = 24
 TOF_RANGE = (0.25, 2.6)  # times the body's Hohmann time
 TOF_REFINE_STEPS = 10
 LAMBERT_ITERATIONS = 32
+# The Hohmann time to where a body is on arrival (arrival_hohmann_days): the
+# earliest T with T = the Hohmann time to its distance at d + T, sought on a
+# scan of this many points up to HOHMANN_BRACKET times the Hohmann time to its
+# distance at departure (the seed), then bisected. A fixed-point iteration from
+# the mean distance (four steps until 2026-12-05) swung either side of Eris's
+# and ran out to Sedna's aphelion, 5,600 years on.
+HOHMANN_BRACKET = 3.0
+HOHMANN_SCAN = 24
+HOHMANN_BISECT = 30
 
 
 # The four drives of a colony fleet (slices 2-3 design § 1, § 2), slowest
@@ -373,23 +400,49 @@ def state(key: str, jd) -> tuple[np.ndarray, np.ndarray]:
     return pos, vel
 
 
-def _semi_major(key: str) -> float:
-    return STANDISH[key][0][0] if key in STANDISH else SBDB[key][1]
-
-
 def hohmann_time(r1, r2):
     return np.pi * np.sqrt(((r1 + r2) / 2.0) ** 3 / MU_SUN)
+
+
+def arrival_hohmann_days(r_from: np.ndarray, key: str, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(days, found) per departure d: the Hohmann time from radius r_from to the body
+    where it is on arrival, the earliest T = hohmann_time(r_from, |r(d + T)|). The seed
+    is the Hohmann time to its distance at departure; a scan of HOHMANN_SCAN points up
+    to HOHMANN_BRACKET seeds finds the first T past which the body is nearer than the
+    transfer reaches, and bisection refines it. Where none is in the bracket the seed
+    stands (`found` False): Sedna from 1997, receding faster than a slower transfer
+    can chase it, meets a Hohmann transfer only near aphelion."""
+    d = np.asarray(d, dtype=float)
+    pos, _ = state(key, d)
+    seed = hohmann_time(r_from, np.linalg.norm(pos, axis=-1))
+
+    def gap(t: np.ndarray) -> np.ndarray:
+        target, _ = state(key, d + t)
+        return hohmann_time(r_from, np.linalg.norm(target, axis=-1)) - t
+    lo = np.zeros_like(seed)
+    hi = np.full_like(seed, np.nan)
+    for j in range(1, HOHMANN_SCAN + 1):
+        t = seed * (HOHMANN_BRACKET * j / HOHMANN_SCAN)
+        open_ = np.isnan(hi)
+        past = open_ & (gap(t) <= 0)
+        hi = np.where(past, t, hi)
+        lo = np.where(open_ & ~past, t, lo)
+    found = ~np.isnan(hi)
+    hi = np.where(found, hi, seed)
+    lo = np.where(found, lo, seed)
+    for _ in range(HOHMANN_BISECT):
+        mid = 0.5 * (lo + hi)
+        past = gap(mid) <= 0
+        hi = np.where(found & past, mid, hi)
+        lo = np.where(found & ~past, mid, lo)
+    return np.where(found, 0.5 * (lo + hi), seed), found
 
 
 def _phase(key: str, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """(target longitude at arrival - Earth's at departure - 180 deg, wrapped to
     +-pi; the Hohmann transfer time) for departure dates d."""
     earth, _ = state("earth", d)
-    r_earth = np.linalg.norm(earth, axis=-1)
-    tof = hohmann_time(r_earth, _semi_major(key))
-    for _ in range(4):
-        target, _ = state(key, d + tof)
-        tof = hohmann_time(r_earth, np.linalg.norm(target, axis=-1))
+    tof, _ = arrival_hohmann_days(np.linalg.norm(earth, axis=-1), key, d)
     target, _ = state(key, d + tof)
     diff = np.arctan2(target[:, 1], target[:, 0]) - np.arctan2(earth[:, 1], earth[:, 0]) - np.pi
     return np.remainder(diff + np.pi, 2 * np.pi) - np.pi, tof
@@ -621,11 +674,7 @@ def plan_transit_only(body: Body, first_month: int, last_month: int) -> TransitP
     months = sorted({int(m) for m in np.linspace(first_month, last_month, MERCURY_SAMPLES).round()})
     departures = np.array([datetime_to_jd(datetime(*month_of(m), TRANSIT_DAY)) for m in months])
     earth, _ = state("earth", departures)
-    r_earth = np.linalg.norm(earth, axis=-1)
-    tof = hohmann_time(r_earth, _semi_major(body.key))
-    for _ in range(4):
-        target, _ = state(body.key, departures + tof)
-        tof = hohmann_time(r_earth, np.linalg.norm(target, axis=-1))
+    tof, _ = arrival_hohmann_days(np.linalg.norm(earth, axis=-1), body.key, departures)
     hohmann_days = float(np.median(tof))
     table = transit_months(body.key, departures, np.zeros(departures.size, dtype=int), hohmann_days)
     return TransitPlan(body, hohmann_days, {drive: by_group[0] for drive, by_group in table.items()})
@@ -1098,9 +1147,14 @@ def render_readers(plans: list[BodyPlan], transit_plans: list[TransitPlan]) -> l
             f"\tvalue = sr_window_premium_now_{k}",
             f"\tif = {{ limit = {{ sr_launch_has_ntp = yes }} value = sr_window_premium_now_ntp_{k} }}",
             "}",
+            # Races Only's draw (sr_launch_best_cost, sr_launch_site_departs): never
+            # past the route limit on our drive (gen_solar_sites.ROUTE_LIMIT_MONTHS;
+            # the owner, 2026-12-05), so a stage whose worlds are all beyond it
+            # waits for a better drive, its bar kept.
             f"sr_launch_cost_{k} = {{",
             "\tvalue = sr_launch_never",
-            f"\tif = {{ limit = {{ sr_launch_departs_free = {{ BODY = {k} }} }} value = 0 }}",
+            f"\tif = {{ limit = {{ sr_transit_months_{k} > sr_route_limit_months }} value = sr_launch_never }}",
+            f"\telse_if = {{ limit = {{ sr_launch_departs_free = {{ BODY = {k} }} }} value = 0 }}",
             f"\telse_if = {{ limit = {{ sr_launch_departs_paid = {{ BODY = {k} }} }} value = sr_window_premium_country_{k} }}",
             "}",
             f"sr_launch_months_cost_{k} = {{",
@@ -1330,9 +1384,17 @@ def render_report(plans: list[BodyPlan], first: int, last: int, transit_plans: l
 # ---------------------------------------------------------------------------
 # Fleet legs (solar colonization slice 6 design §§ 1-2)
 # ---------------------------------------------------------------------------
-# The nine locations a fleet can be at, in the panel's order, each measured to
-# one body: Mercury is reached on Venus's legs, the four smaller asteroids on
-# Ceres's (design § 1.1; gen_space_fleets.FLEET_LOCATIONS reads this table).
+# The eighteen locations a fleet can be at, in the panel's order, each measured
+# to one body (gen_space_fleets.FLEET_LOCATIONS reads this table). The Asteroid
+# Belt's and the Kuiper Belt's worlds are a location each (the owner,
+# 2026-12-05: "it feels very odd that a fleet at Pluto can defend Makemake or
+# whatever"), and so are Mercury and Venus (the owner, the same day: "can we
+# also split Mercury and Venus into two locations?"); until then the Belt was
+# one location on Ceres's legs, the Kuiper Belt one on Pluto's, and Mercury and
+# Venus one on Venus's (design § 1.1). A fleet's location is a country variable
+# holding the code, so a code keeps its meaning: 2, Mercury and Venus's, is
+# Venus, 4, the Belt's, is Ceres, and 9, the Kuiper Belt's, is Pluto; the other
+# nine take 10 to 18. The panel's order is the tuple's, not the codes'.
 @dataclass(frozen=True)
 class Location:
     key: str  # script token: sr_leg_quarters_<drive>_<a>_<b>, sr_fl_<n>_loc's code
@@ -1343,19 +1405,35 @@ class Location:
 
 LOCATIONS = (
     Location("earth", 1, "Earth and the Moon", "earth"),
-    Location("inner", 2, "Mercury and Venus", "venus"),
+    Location("mercury", 18, "Mercury", "mercury"),
+    Location("venus", 2, "Venus", "venus"),
     Location("mars", 3, "Mars", "mars"),
-    Location("asteroids", 4, "the Asteroid Belt", "ceres"),
+    Location("ceres", 4, "Ceres", "ceres"),
+    Location("vesta", 10, "Vesta", "vesta"),
+    Location("psyche", 11, "Psyche", "psyche"),
+    Location("pallas", 12, "Pallas", "pallas"),
+    Location("hygiea", 13, "Hygiea", "hygiea"),
     Location("jupiter", 5, "the Jupiter system", "jupiter"),
     Location("saturn", 6, "the Saturn system", "saturn"),
     Location("uranus", 7, "the Uranus system", "uranus"),
     Location("neptune", 8, "the Neptune system", "neptune"),
-    Location("kuiper", 9, "the Kuiper Belt", "kuiper"),
+    Location("pluto", 9, "Pluto", "pluto"),
+    Location("eris", 14, "Eris", "eris"),
+    Location("makemake", 15, "Makemake", "makemake"),
+    Location("haumea", 16, "Haumea", "haumea"),
+    Location("sedna", 17, "Sedna", "sedna"),
 )
 LOCATION = {loc.key: loc for loc in LOCATIONS}
-# The inner four, among which every leg has a mean-cycle window (design § 1.2:
-# "include it only where it matters most").
-CYCLE_LOCATIONS = ("inner", "mars", "asteroids", "jupiter")
+WINDOW_BODY_KEYS = frozenset(b.key for b in BODIES)
+# The inner locations, among which every leg has a mean-cycle window (design §
+# 1.2: "include it only where it matters most"): Mercury, Venus, Mars, Ceres (the
+# Belt's, when the Belt was one location on Ceres's legs) and Jupiter. The other
+# four of the Belt's worlds are fixed against them all. As cycle legs too
+# (2026-12-05) they took the legs file from about 41,000 lines to 83,000; and
+# among the Belt's worlds the mutual synodic periods run from 10 to 60 years
+# (Ceres and Pallas, all but the same period, 2,300), whose tables ran to
+# 463,000.
+CYCLE_LOCATIONS = ("mercury", "venus", "mars", "ceres", "jupiter")
 # The script's phase counts months from here, so the dividend stays positive
 # from the game's start (1836) and its hundredths stay inside the script's
 # number range (about two million) to END_DATE: (2136 - 1800) x 1200 = 403,200.
@@ -1368,10 +1446,11 @@ R_EARTH = 6_378.137
 
 def leg_kind(a: str, b: str) -> str:
     """exact: Earth's outbound legs, on the bodies' own windows; cycle: returns
-    to Earth and legs among the inner four, on the pair's mean synodic cycle;
-    fixed: the rest, one median figure each."""
+    to Earth, Earth to Mercury (which has no window: spec § 5.2) and legs among
+    CYCLE_LOCATIONS, on the pair's mean synodic cycle; fixed: the rest, one
+    median figure each."""
     if a == "earth":
-        return "exact"
+        return "exact" if LOCATION[b].body in WINDOW_BODY_KEYS else "cycle"
     if b == "earth" or (a in CYCLE_LOCATIONS and b in CYCLE_LOCATIONS):
         return "cycle"
     return "fixed"
@@ -1416,11 +1495,7 @@ def _pair_cost(a: str, b: str, departures: np.ndarray, parking: bool):
 
 def pair_hohmann_days(a: str, b: str, departures: np.ndarray) -> np.ndarray:
     pos, _ = state(a, departures)
-    r_a = np.linalg.norm(pos, axis=-1)
-    tof = hohmann_time(r_a, _semi_major(b))
-    for _ in range(4):
-        target, _ = state(b, departures + tof)
-        tof = hohmann_time(r_a, np.linalg.norm(target, axis=-1))
+    tof, _ = arrival_hohmann_days(np.linalg.norm(pos, axis=-1), b, departures)
     return tof
 
 
@@ -1597,7 +1672,7 @@ def rapid_leg_figures(a: str, b: str, departures: np.ndarray, hohmann_days: floa
     """drive -> (days, delta-v) per departure for a fleet of rapid response hulls
     alone (RAPID_DV_FACTOR): the fastest transfer that spends at most
     RAPID_DV_FACTOR times what an ordinary fleet of its drive spends on the leg.
-    Fusion: its budget's multiple (45 km/s for 30). The torch and antimatter: the
+    Fusion: its budget's multiple (60 km/s for 30). The torch and antimatter: the
     brachistochrone with its cap's multiple, which is faster only where the cap
     binds. Chemical, which has no budget (an ordinary chemical fleet takes the
     cheapest transfer): the multiple of the cheapest transfer leaving that day, so
@@ -1628,9 +1703,13 @@ def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray
     costs more than its tank (chem_tank, RAPID_DV_FACTOR x the chemical
     capacity) and the ordinary one doesn't: a departure with no transfer under
     its budget takes the grid's cheapest, over the tank, and the offset's mean
-    can carry that over (review of the rapid branch, 2026-12-05: Kuiper Belt to
-    Mercury and Venus, every month). A better drive is never slower, as the
-    ordinary tables' _never_slower holds."""
+    can carry that over (review of the rapid branch, 2026-12-05: the Kuiper Belt,
+    now Pluto, to Mercury and Venus, now Venus, every month). Fusion likewise against its
+    budget's multiple, 60 km/s (a rapid fusion fleet's tank is 120, sr_fl_capacity_fusion 60
+    x sr_fl_rapid_dv_factor 2): out of Mercury's capture orbit,
+    to Mars two months before the mean cycle's optimum and to Jupiter one month before,
+    some departures have nothing within 60 km/s (2026-12-05, Mercury a location of its
+    own). A better drive is never slower, as the ordinary tables' _never_slower holds."""
     for drive in DRIVES:
         days, dv = figures[drive.key]
         q_table, dv_table = {}, {}
@@ -1641,8 +1720,9 @@ def _rapid_tables(plan: LegPlan, figures: dict[str, tuple[np.ndarray, np.ndarray
             q = quarters_of(float(reduce(days[mask])))
             own = min(LEG_DV_CAP, float(reduce(dv[mask])))
             ordinary = plan.quarters[drive.key][off], plan.dv[drive.key][off]
-            over = (drive.budget_kms is None and drive.accel_g is None
-                    and float(_dv_text(drive, own)) > chem_tank >= float(_dv_text(drive, ordinary[1])))
+            tank = (RAPID_DV_FACTOR * drive.budget_kms if drive.budget_kms is not None
+                    else chem_tank if drive.accel_g is None else None)
+            over = tank is not None and float(_dv_text(drive, own)) > tank >= float(_dv_text(drive, ordinary[1]))
             q_table[off], dv_table[off] = ordinary if ordinary[0] <= q or over else (q, own)
         plan.rapid_quarters[drive.key], plan.rapid_dv[drive.key] = q_table, dv_table
     _never_slower(plan.rapid_quarters)
@@ -1681,7 +1761,114 @@ def _never_slower(quarters: dict[str, dict]) -> None:
         previous = table
 
 
-def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) -> LegPlan:
+# Mercury by Venus flybys on chemical rockets (the owner, 2026-12-05: "If this
+# is easy-ish, let's do it, and if not, just accept it"): straight from Earth's
+# parking orbit Mercury costs 12 to 24 km/s, past a chemical fleet's 13 in all
+# but a few months, but a probe on chemical rockets gets there cheaply and
+# slowly by flying past Venus and then Mercury itself. The basis is MESSENGER:
+# launched 2004-08-03, it flew past Venus on 2006-10-24 and 2007-06-05 and
+# Mercury three times, and entered Mercury orbit on 2011-03-18, 6.6 years on,
+# on about 2.3 km/s of its own. The route here: the chemical leg to Venus, then
+# MESSENGER's last Venus flyby to orbit insertion, about 3.8 years and 2.3 km/s.
+# The Venus leg's delta-v includes a capture at Venus a flyby wouldn't pay, so
+# the route costs a little more than it should. Only the ordinary chemical
+# table, and only into Mercury: an ordinary fleet takes the cheaper of the two
+# each month (its rule, the month's cheapest transfer). The flyby goes in after
+# rapid response's tables are built against the direct transfer, so they stay
+# direct (fastest within twice the departure's cheapest, at most 26 km/s, which
+# fits in every month from Earth), and a rapid fleet carrying less than that leg
+# takes its drive's ordinary leg, the flyby, as the slots' leg readers already
+# choose; where no direct transfer fits its tank and the flyby does (from Hygiea
+# and the Kuiper Belt), its table takes the flyby, as _rapid_tables would. Built
+# before, a rapid table compared with the flyby and lost the direct transfer
+# where that was faster than its own (two months before the optimum: 14 weeks at
+# 16.4 km/s, not 16 at 26). From Venus itself the leg stays direct (7.9 km/s at
+# the mean optimum, within reach). The
+# Simple Colonies and Races Only transit to Mercury (TRANSIT_ONLY, 4 months on
+# chemical) has no propellant test and is unchanged.
+#
+# The way out runs the same route backwards (coordinator, relaying the owner's
+# "a flyby route for chemical rockets": a route in that strands its fleets, the
+# AI's disbanded, doesn't meet it). Every direct chemical leg out of Mercury but
+# Venus's is past the 13 km/s tank (Earth 16.1, Mars 25.2, Jupiter 18.2 at the
+# mean cycle's optimum). From Mercury to b: the tail reversed, then the chemical
+# leg Venus to b (home for Earth) leaving the month the tail ends; to Venus, the
+# tail alone. The reversed tail is the inbound one by symmetry, not a flown
+# mission. The Venus leg's delta-v counts a departure from Venus's capture orbit
+# a flyby wouldn't pay, the same slight overstatement as the way in; the tail
+# alone, Mercury to Venus, ends on a pass of Venus rather than in its capture
+# orbit, a slight understatement. The same rules as the way in: the ordinary
+# table takes the cheaper, so Mercury to Venus is the tail (3.8 years at 2.3
+# km/s, not 9 weeks at 7.9), and rapid response's tables, built first, stay
+# direct where its tank holds them.
+FLYBY_TARGET, FLYBY_VIA = "mercury", "venus"
+FLYBY_TAIL_DAYS = (datetime(2011, 3, 18) - datetime(2007, 6, 5)).days  # 1,382: 3.8 years
+FLYBY_TAIL_DV = 2.3  # km/s
+FLYBY_TAIL_MONTHS = round(FLYBY_TAIL_DAYS / MONTH_DAYS)  # 45: the way out's Venus leg leaves this much later
+
+
+def window_offset(month: int, optima: list[int]) -> int:
+    """sr_launch_offset_<body> for a month: signed months from the next window's
+    optimum (at most +1, inside its window), or from the previous one where that
+    is nearer, a tie to the previous."""
+    nxt = next(i for i, o in enumerate(optima) if o + 1 >= month)
+    off = month - optima[nxt]
+    if nxt and month - optima[nxt - 1] <= optima[nxt] - month:
+        off = month - optima[nxt - 1]
+    return off
+
+
+def venus_leg_at(leg: LegPlan, month: int, venus_optima: list[int]) -> tuple[int, float]:
+    """(quarters, delta-v) of a chemical leg to or from Venus leaving in a month:
+    by the window's offset (Earth's exact leg to Venus), the mean cycle's (a cycle
+    leg), or its one figure (fixed)."""
+    q, dv = leg.quarters["chemical"], leg.dv["chemical"]
+    if leg.kind == "exact":
+        off = window_offset(month, venus_optima)
+        off = min(q, key=lambda k: (abs(k - off), abs(k)))  # past the table's edge, its last month
+    elif leg.kind == "cycle":
+        off = leg_offset(month, leg.epoch, leg.cycle)
+    else:
+        off = 0
+    return q[off], dv[off]
+
+
+def flyby_figure(via: LegPlan, months: list[int], venus_optima: list[int]) -> tuple[int, float]:
+    """(quarters, delta-v) of the Venus flyby route over these departure months:
+    the leg to Venus in each, its mean, then the tail (FLYBY_TAIL_DAYS,
+    FLYBY_TAIL_DV)."""
+    legs = [venus_leg_at(via, m, venus_optima) for m in months]
+    days = float(np.mean([q for q, _ in legs])) * QUARTER_DAYS + FLYBY_TAIL_DAYS
+    return quarters_of(days), float(np.mean([dv for _, dv in legs])) + FLYBY_TAIL_DV
+
+
+def flyby_out_figure(onward: LegPlan | None, months: list[int], venus_optima: list[int]) -> tuple[int, float]:
+    """(quarters, delta-v) of the way out by Venus flybys over these departure
+    months from Mercury: the tail, then the leg from Venus (`onward`) leaving
+    FLYBY_TAIL_MONTHS later, its mean; to Venus (`onward` None), the tail alone."""
+    if onward is None:
+        return quarters_of(FLYBY_TAIL_DAYS), FLYBY_TAIL_DV
+    legs = [venus_leg_at(onward, m + FLYBY_TAIL_MONTHS, venus_optima) for m in months]
+    days = FLYBY_TAIL_DAYS + float(np.mean([q for q, _ in legs])) * QUARTER_DAYS
+    return quarters_of(days), FLYBY_TAIL_DV + float(np.mean([dv for _, dv in legs]))
+
+
+def _take_flyby(plan: LegPlan, off: int, figure: tuple[int, float], chem_tank: float) -> None:
+    """The ordinary chemical leg at an offset takes the flyby where it costs less;
+    rapid response's takes it too where its own (direct) figure is past its tank
+    and the flyby isn't, _rapid_tables' rule (from Hygiea and the Kuiper Belt no
+    direct transfer fits 26 km/s)."""
+    if figure[1] >= plan.dv["chemical"][off]:
+        return
+    plan.quarters["chemical"][off], plan.dv["chemical"][off] = figure[0], min(LEG_DV_CAP, figure[1])
+    shown = lambda v: float(_dv_text(DRIVES[0], v))  # noqa: E731
+    if shown(plan.rapid_dv["chemical"][off]) > chem_tank >= shown(plan.dv["chemical"][off]):
+        plan.rapid_quarters["chemical"][off] = plan.quarters["chemical"][off]
+        plan.rapid_dv["chemical"][off] = plan.dv["chemical"][off]
+
+
+def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float,
+                   flyby: Callable[[list[int]], tuple[int, float]] | None = None) -> LegPlan:
     ba, bb = LOCATION[a].body, LOCATION[b].body
     jd0 = datetime_to_jd(datetime(month_of(first)[0] - 10, 1, 1))
     jd1 = datetime_to_jd(datetime(month_of(last)[0] + 10, 1, 1))
@@ -1693,6 +1880,9 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
     misses = [abs(fold_phase(int(round(100 * (p - LEG_BASE_MONTH) + epoch)) % cycle, cycle)) / 100
               for p in pos if first <= p <= last]
     plan = LegPlan(a, b, "cycle", cycle=cycle, epoch=epoch, optima=len(misses), worst_miss=max(misses))
+    # From Earth (to Mercury, which has no window), the 200 km parking orbit, as
+    # Earth's exact legs; from anywhere else, the loose capture orbit.
+    parking = a == "earth"
     plan.hohmann_days = float(np.median(pair_hohmann_days(ba, bb, np.array(optima))))
     # Every month of the span by its offset in the mean cycle; LEG_SAMPLES of
     # each, spread across the span.
@@ -1708,8 +1898,8 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
     flat = [m for off in offsets for m in chosen[off]]
     groups = np.array([off for off in offsets for _ in chosen[off]])
     deps = np.array([datetime_to_jd(datetime(*month_of(m), TRANSIT_DAY)) for m in flat])
-    chem_dv = _chemical_month_dv(ba, bb, flat, plan.hohmann_days, parking=False)
-    figures = _drive_figures(ba, bb, deps, np.full(deps.shape, plan.hohmann_days), plan.hohmann_days, False)
+    chem_dv = _chemical_month_dv(ba, bb, flat, plan.hohmann_days, parking=parking)
+    figures = _drive_figures(ba, bb, deps, np.full(deps.shape, plan.hohmann_days), plan.hohmann_days, parking)
     for drive in DRIVES:
         days, dv = figures[drive.key]
         if dv is None:
@@ -1726,7 +1916,7 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
                 plan.quarters[drive.key][off] = plan.quarters[drive.key][near]
                 plan.dv[drive.key][off] = plan.dv[drive.key][near]
     _never_slower(plan.quarters)
-    _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity), groups,
+    _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, parking, chem_capacity), groups,
                   RAPID_DV_FACTOR * chem_capacity)
     for off in cycle_bounds(cycle):
         if off not in offsets:
@@ -1734,10 +1924,15 @@ def plan_cycle_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
             for drive in DRIVES:
                 plan.rapid_quarters[drive.key][off] = plan.rapid_quarters[drive.key][near]
                 plan.rapid_dv[drive.key][off] = plan.rapid_dv[drive.key][near]
+    if flyby is not None:  # into or out of Mercury: by Venus flybys, over each offset's months (a sliver its neighbour's)
+        for off in plan.dv["chemical"]:
+            near = off if off in chosen else min(offsets, key=lambda o: (abs(o - off), abs(o)))
+            _take_flyby(plan, off, flyby(chosen[near]), RAPID_DV_FACTOR * chem_capacity)
     return plan
 
 
-def plan_fixed_leg(a: str, b: str, first: int, last: int, chem_capacity: float) -> LegPlan:
+def plan_fixed_leg(a: str, b: str, first: int, last: int, chem_capacity: float,
+                   flyby: Callable[[list[int]], tuple[int, float]] | None = None) -> LegPlan:
     ba, bb = LOCATION[a].body, LOCATION[b].body
     months = sorted({int(m) for m in np.linspace(first, last, FIXED_SAMPLES).round()})
     deps = np.array([datetime_to_jd(datetime(*month_of(m), TRANSIT_DAY)) for m in months])
@@ -1756,6 +1951,11 @@ def plan_fixed_leg(a: str, b: str, first: int, last: int, chem_capacity: float) 
     _never_slower(plan.quarters)
     _rapid_tables(plan, rapid_leg_figures(ba, bb, deps, plan.hohmann_days, False, chem_capacity),
                   np.zeros(deps.size, dtype=int), RAPID_DV_FACTOR * chem_capacity, reduce=np.median)
+    if flyby is not None:  # into or out of Mercury: by Venus flybys (a fixed leg by Venus: its one figure)
+        figure = flyby(months)
+        _take_flyby(plan, 0, figure, RAPID_DV_FACTOR * chem_capacity)
+        if plan.dv["chemical"][0] == figure[1]:  # every sample flies it: the range is its one figure
+            plan.sampled_range["chemical"] = (figure[0], figure[0], figure[1], figure[1])
     return plan
 
 
@@ -1799,15 +1999,28 @@ def plan_legs(root: Path = ROOT) -> list[LegPlan]:
     chem_capacity = fleet_capacity("chemical", root)
     key = (first, last, chem_capacity)
     if key not in _LEG_CACHE:
-        out = []
-        for a, b, kind in LEGS:
+        venus_optima = [w.optimum_month for w in next(p for p in body_plans if p.body.key == FLYBY_VIA).windows]
+        plans: dict[tuple[str, str], LegPlan] = {}
+
+        def flyby_for(a: str, b: str):
+            """The Venus flyby figure for a leg into Mercury (but Venus's) or out of it, or None."""
+            if b == FLYBY_TARGET and a != FLYBY_VIA:
+                via = plans[(a, FLYBY_VIA)]
+                return lambda months: flyby_figure(via, months, venus_optima)
+            if a == FLYBY_TARGET:
+                onward = None if b == FLYBY_VIA else plans[(FLYBY_VIA, b)]
+                return lambda months: flyby_out_figure(onward, months, venus_optima)
+            return None
+
+        # Mercury's legs last: their chemical tables read the legs to and from Venus.
+        for a, b, kind in sorted(LEGS, key=lambda leg: FLYBY_TARGET in leg[:2]):
             if kind == "exact":
-                out.append(plan_exact_leg(b, body_plans, chem_capacity))
+                plans[(a, b)] = plan_exact_leg(b, body_plans, chem_capacity)
             elif kind == "cycle":
-                out.append(plan_cycle_leg(a, b, first, last, chem_capacity))
+                plans[(a, b)] = plan_cycle_leg(a, b, first, last, chem_capacity, flyby_for(a, b))
             else:
-                out.append(plan_fixed_leg(a, b, first, last, chem_capacity))
-        _LEG_CACHE[key] = out
+                plans[(a, b)] = plan_fixed_leg(a, b, first, last, chem_capacity, flyby_for(a, b))
+        _LEG_CACHE[key] = [plans[(a, b)] for a, b, _ in LEGS]
     return _LEG_CACHE[key]
 
 
@@ -1982,7 +2195,7 @@ def render_legs(plans: list[LegPlan]) -> str:
     return "\n".join(out)
 
 
-LEGS_PREAMBLE = """# The legs between the nine fleet locations (solar colonization slice 6 design
+LEGS_PREAMBLE = """# The legs between the eighteen fleet locations (solar colonization slice 6 design
 # §§ 1.2-2, docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md),
 # for every ordered pair and drive (chemical, fusion, torch, antimatter):
 #   sr_leg_quarters_<drive>_<a>_<b>  the quarter-months the leg takes, leaving
@@ -1997,28 +2210,37 @@ LEGS_PREAMBLE = """# The legs between the nine fleet locations (solar colonizati
 #                                    flies its drive's ordinary leg instead when
 #                                    it carries less than this one's delta-v
 # Three kinds of leg:
-#   exact  Earth to a location: the body's own windows (sr_launch_offset_<body>),
-#          from the departures its colony fleets' transit is measured on
-#   cycle  back to Earth, and among Mercury and Venus, Mars, the Belt and Jupiter:
+#   exact  Earth to a location with a window: the body's own windows
+#          (sr_launch_offset_<body>), from the departures its colony fleets'
+#          transit is measured on
+#   cycle  back to Earth, Earth to Mercury (no window), and among Mercury,
+#          Venus, Mars, Ceres and Jupiter:
 #          the pair's mean synodic cycle, sr_leg_phase_<a>_<b> (hundredths of a
 #          month into it, from 1800 so the dividend is positive; a curve reads it
 #          directly, so no negative number is rounded)
 #   fixed  the rest: one median figure each
 # Departure from a planet's system starts in the loose capture orbit (e = 0.9) a
-# fleet arrives in; from Earth, in its 200 km parking orbit. Read when a fleet
-# departs and when the panel draws its row: no cache. Any scope.
+# fleet arrives in; from Earth, in its 200 km parking orbit. Into and out of
+# Mercury on chemical rockets, the cheaper of the direct transfer and MESSENGER's
+# route by Venus flybys (the leg to Venus, then 1,382 days and 2.3 km/s; out, the
+# same backwards; FLYBY_*). Read
+# when a fleet departs and when the panel draws its row: no cache. Any scope.
 """
 
 
 def render_legs_report(plans: list[LegPlan]) -> list[str]:
     lines = ["", "## Fleets' legs", "",
-             "The legs between the nine fleet locations (solar colonization slice 6 design § 1.2), in "
+             "The legs between the eighteen fleet locations (solar colonization slice 6 design § 1.2), in "
              "`common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: "
              + ", ".join(f"{loc.name} to {loc.body.capitalize()}" for loc in LOCATIONS[1:]) + ". "
              "Departure from a planet's system starts in its loose capture orbit (eccentricity "
              f"{CAPTURE_ECCENTRICITY}), from Earth in the 200 km parking orbit; arrival is that capture orbit, "
              "a rendezvous at a small body. Chemical's delta-v is the cheapest transfer of the departure's "
-             "month; fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. "
+             "month (into Mercury, from anywhere but Venus, the cheaper of that and MESSENGER's route by Venus "
+             f"flybys: the chemical leg to Venus in the same months, then {FLYBY_TAIL_DAYS:,} days and "
+             f"{FLYBY_TAIL_DV} km/s, MESSENGER's last Venus flyby to Mercury orbit; out of Mercury, the same "
+             f"backwards: that tail, then the chemical leg from Venus {FLYBY_TAIL_MONTHS} months later, or "
+             "to Venus the tail alone); fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. "
              f"Times are in quarter-months (a quarter is {QUARTER_DAYS:.2f} days: the fleets' clock ticks on the 1st, "
              "8th, 15th and 22nd), rounded, at least 1; a better drive is never slower.", "",
              "| Leg | Kind | Cycle (months) | Mean cycle's worst miss (months) | "

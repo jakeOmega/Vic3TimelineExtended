@@ -2394,7 +2394,14 @@ sr_fleet_arrived_earth_notice = {
 	group = "te_space_fleet_notification_group"
 	color = neutral
 }
-sr_fleet_arrived_inner_notice = {
+sr_fleet_arrived_mercury_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_venus_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"
 	notification_type = feed
@@ -2408,7 +2415,35 @@ sr_fleet_arrived_mars_notice = {
 	group = "te_space_fleet_notification_group"
 	color = neutral
 }
-sr_fleet_arrived_asteroids_notice = {
+sr_fleet_arrived_ceres_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_vesta_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_psyche_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_pallas_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_hygiea_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"
 	notification_type = feed
@@ -2443,7 +2478,35 @@ sr_fleet_arrived_neptune_notice = {
 	group = "te_space_fleet_notification_group"
 	color = neutral
 }
-sr_fleet_arrived_kuiper_notice = {
+sr_fleet_arrived_pluto_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_eris_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_makemake_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_haumea_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_sedna_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"
 	notification_type = feed

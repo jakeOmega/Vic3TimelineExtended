@@ -22,7 +22,8 @@
 # The antimatter drive (slices 2-3 design § 1) leaves any month too.
 #
 # $BODY$ is a window body's token (mars, ceres, vesta, psyche, pallas, hygiea,
-# jupiter, venus, saturn, uranus, neptune, kuiper). Country scope throughout.
+# jupiter, venus, saturn, uranus, neptune, pluto, eris, makemake, haumea,
+# sedna: gen_launch_windows.BODIES). Country scope throughout.
 # ============================================================================
 
 # Fusion drives that leave any month: the torch (Compact Fusion
@@ -147,8 +148,28 @@ sr_launch_fleet_ready = {
 	var:sr_progress_solar_colonization >= sr_launch_fleet_cost
 }
 
-# The window cache was filled this month (sr_launch_windows_refresh_cache).
+# The window cache was filled this month (sr_launch_windows_refresh_cache) and
+# holds every window body (gen_launch_windows.BODIES; a test keeps the list in
+# step). A cache that lacks a body isn't current: read as it stands, that
+# body's wait and premium would be 0, an open window at no premium, so the
+# month's first reader refills it instead.
 sr_launch_window_cache_current = {
 	has_global_variable = sr_window_cache_month
 	global_var:sr_window_cache_month = te_history_month_index
+	has_global_variable = sr_window_wait_mars
+	has_global_variable = sr_window_wait_ceres
+	has_global_variable = sr_window_wait_vesta
+	has_global_variable = sr_window_wait_psyche
+	has_global_variable = sr_window_wait_pallas
+	has_global_variable = sr_window_wait_hygiea
+	has_global_variable = sr_window_wait_jupiter
+	has_global_variable = sr_window_wait_venus
+	has_global_variable = sr_window_wait_saturn
+	has_global_variable = sr_window_wait_uranus
+	has_global_variable = sr_window_wait_neptune
+	has_global_variable = sr_window_wait_pluto
+	has_global_variable = sr_window_wait_eris
+	has_global_variable = sr_window_wait_makemake
+	has_global_variable = sr_window_wait_haumea
+	has_global_variable = sr_window_wait_sedna
 }

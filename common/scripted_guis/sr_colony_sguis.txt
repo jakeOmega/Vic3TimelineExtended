@@ -77,6 +77,13 @@ sr_colony_target_sgui = {
 				}
 				custom_tooltip = sr_cf_target_never_reach_tt
 			}
+			# Past the route limit on our drive (the owner, 2026-12-05): under every
+			# setting the programme waits for a drive or a month that brings the
+			# trip within it, its bar kept (sr_cf_target_ready).
+			if = {
+				limit = { sr_cf_scope_site_too_long = yes }
+				custom_tooltip = sr_cf_target_too_long_tt
+			}
 		}
 	}
 }
