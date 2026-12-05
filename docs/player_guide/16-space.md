@@ -206,7 +206,9 @@ half the goal behind you can set it off; an agent network in the rival narrows
 it.
 
 Solar System Colonization's overview shows its stage (Stage: the Moon, then Stage: 2 of 5) in place
-of the first, and its bar is Next Colony, the progress toward your next colony.
+of the first, and its bar is Next Colony, the progress toward your next colony
+(under Full Colonies, Colony Ships: the colony ships waiting at Earth with the
+bar).
 While a full bar waits for a launch window, Staged in Orbit gives the progress
 built so far in colony fleets ("1.4 fleets"); hover it for each destination's
 next window. Under the bar, the Sites pie counts the 40 sites: gold for your
@@ -451,7 +453,11 @@ scandal, a quarrel with a foreign supplier. It costs 1 to 4 months of the
 milestone's progress, usually 2 or 3, with no lasting modifier. A few setbacks,
 on any approach, also cut the Space Program's throughput for some months. A setback never takes more progress than the milestone has, and
 in Solar System Colonization never more than one colony's, so fleets staged in
-orbit are never lost to a setback.
+orbit are never lost to a setback. Under Full Colonies, where each month's
+progress goes aboard at once, a setback in Solar System Colonization takes the
+bar below zero instead, to at most minus one colony's goal. New progress pays
+that debt before any new colony ships go aboard, and Colony Fleets shows it as
+Setback debt. Colony fleets already built keep their colony ship strength.
 
 Because the cost is counted in months, setbacks cost the same share of time on
 every milestone, whatever its goal or your pace; later milestones are harder
@@ -729,10 +735,10 @@ settles Mars, the asteroids and Jupiter, and waits for better drives before
 Uranus (under Full Colonies, the asteroids only near their best months: see
 [Launch windows](#launch-windows)). AI programs pick the same way. You can still choose a site farther out
 by hand, but no colony fleet sets out on a trip longer than 14 years, and the
-site's hover in the Colony Target window says so. The bar keeps its progress
+site's hover in the Colony Target window says so. Your progress waits
 until a better drive, or a better month, brings the trip within 14 years. Under
 Full Colonies, the hover also says when a colony ship on your drive can never
-reach the site. You can still choose it, and the bar keeps its progress until
+reach the site. You can still choose it, and your progress waits until
 a better drive reaches the site.
 
 Each site's row in the Solar System list shows the fleets on their way, as the
@@ -749,9 +755,11 @@ Colony Fleets. Its size is its colony ship strength, one point for each point of
 progress that built it. Founding a site uses the site's goal in colony ship
 strength, and the rest stays aboard: a fleet of 1,000 that founds a Mars site
 (450) keeps 550. A fleet with less than a site's goal can't found it. Colony
-fleets share the nine slots with your warfleets, so with all nine taken the bar
-waits, unless the launch would use up a colony fleet waiting at Earth and so free
-its slot (below). A colony ship has no fighting strength, crew, supply or
+Fleets lists what founding a colony takes in each place: the stage's progress
+per colony in the table above, or 225 at your Moon Landing's site. Colony
+fleets share the nine slots with your warfleets. With all nine taken, a launch
+takes the slot of a colony fleet waiting at Earth, and what that fleet has left
+goes back on the bar; with none waiting there, the launch waits. A colony ship has no fighting strength, crew, supply or
 upkeep. A fleet of colony ships alone needs no Space Command to move, never
 fights, and doesn't count at its location: it neither holds orbit nor breaks a
 blockade, and it has no posture or stance. A fleet leaves on the same terms and
@@ -761,6 +769,18 @@ at that location, it waits, and founds once the location is clear. If its site
 is taken, it founds another unclaimed site at the same location whose goal it
 covers, and keeps the rest. If there is none, the fleet stays there with no
 site, and an event tells you once.
+
+Under Full Colonies your progress doesn't wait on the bar. Each month every
+whole point of it goes aboard your colony fleet waiting at Earth as colony ship
+strength, or starts one there in a free slot, under either dispatch. The
+overview's Next Colony row becomes Colony Ships: the colony ship strength
+waiting at Earth and what is left on the bar, against your next colony's goal.
+Nothing goes aboard while an enemy fleet or an enemy's Orbital Battlestation is
+at Earth, or while all nine slots are taken with no colony fleet at Earth. The
+progress stays on the bar meanwhile and goes aboard the month the hold lifts.
+A colony fleet waiting at Earth is a real fleet, and an enemy fleet that reaches
+Earth can catch it (below).
+
 A colony fleet of yours with no site founds nothing by itself: choose a site
 where it is with Found (see [Colony ships by hand](#colony-ships-by-hand)), send
 it to another location, or bring it home. A fleet the program sent is yours
@@ -788,19 +808,13 @@ warfleet moved into it fights for it instead.
 ### Colony ships by hand
 
 Under Full Colonies, the Dispatch row in Colony Fleets has two buttons.
-Automatic is the program described above. With By Hand, each time the bar
-reaches its goal, that progress goes aboard your colony fleet waiting at Earth
-as colony ship strength, or starts one there, and waits for your orders. The
-goal is your target's, or else the goal of the nearest stage that still has an
-unclaimed site, the same goal the bar shows under Automatic. There is no
-off-window premium. Each month every whole goal on the bar goes aboard,
-so progress held up by a hold goes aboard when the hold lifts. One fleet at Earth
-takes every load, and a colony fleet waiting at Earth takes your newest drive.
-Nothing goes aboard while an enemy fleet or an enemy's Orbital Battlestation is
-at Earth, or while every slot is taken with no colony fleet at Earth. The bar
-keeps its progress meanwhile, and Colony Fleets names the hold. Switching
-between Automatic and By Hand keeps the progress too. AI programs always
-dispatch automatically.
+Automatic is the program described above. With By Hand, the colony fleet that
+each month's progress fills at Earth waits for your orders, and the program
+sends none. There is no off-window premium. One fleet at Earth takes each
+month's progress, and a colony fleet waiting at Earth takes your newest drive.
+When something holds the progress on the bar, Colony Fleets names it. Switching
+between Automatic and By Hand keeps the colony fleets and the progress. AI
+programs always dispatch automatically.
 
 You fly these fleets as any other. Go needs the propellant for the trip, so a
 fleet with tenders reaches farther than colony ships alone. Transfer moves any

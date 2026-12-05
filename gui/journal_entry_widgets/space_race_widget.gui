@@ -7022,19 +7022,21 @@ types space_race_widget_types
 				}
 			}
 			### By Hand with no target (the review of colony ships Stage 3; § 14):
-			### nothing is chosen at launch; each time the bar reaches its goal, the
-			### stage's, that goal goes aboard our store at Earth (the load's size),
-			### and Choose sets the target whose goal sets it instead.
+			### nothing leaves until we send it. Every month's progress goes aboard
+			### our colony fleets at Earth under either dispatch (sr_cf_load_month;
+			### the owner, 2026-12-05), so there is no load size to show; what a
+			### colony takes is the Founding a Colony table's, below. Choose sets a
+			### target, whose goal the overview's Colony Ships row counts toward.
 			te_sr_cf_dest_row = {
 				blockoverride "dest_row" {
 					visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)1' ) )]"
 					tooltip = "je_space_race_widget_cf_destination_load"
 				}
 				blockoverride "dest_label" {
-					text = "je_space_race_widget_cf_load_label"
+					text = "je_space_race_widget_cf_next_label"
 				}
 				blockoverride "dest_value" {
-					text = "je_space_race_widget_cf_load_value"
+					text = "je_space_race_widget_cf_next_by_hand"
 				}
 				blockoverride "dest_button" {
 					button = {
@@ -7158,6 +7160,98 @@ types space_race_widget_types
 				}
 				blockoverride "row_value" {
 					text = "je_space_race_widget_cf_store_figure"
+				}
+			}
+			### Full Colonies: a setback's debt (sr_disp_cf_debt; the owner,
+			### 2026-12-05): progress the bar must make up before any new colony
+			### ships are built. Colony fleets already built keep theirs.
+			te_sr_value_row = {
+				visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_debt'), '(CFixedPoint)0' )]"
+				tooltip = "je_space_race_widget_cf_debt_tt"
+				blockoverride "row_label" {
+					text = "je_space_race_widget_cf_debt_label"
+				}
+				blockoverride "row_value" {
+					text = "je_space_race_widget_cf_debt_figure"
+				}
+			}
+			### Full Colonies: what founding a colony takes in colony ship
+			### strength, by place (the owner, 2026-12-05: "make it clear how many
+			### colony ships founding a colony in various places costs"). Each
+			### place's stage goal, read live (sr_colonization_goal_stage_<n>,
+			### gen_solar_sites.STAGE_GOALS), and our Moon Landing's site with its
+			### discount once we named one. The groups are the stages' (the player
+			### guide's stage table); test_colony_ships.py holds them to the sites.
+			flowcontainer = {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				tooltip = "je_space_race_widget_cf_costs_tt"
+
+				textbox = {
+					autoresize = yes
+					max_width = 470
+					margin_left = 4
+					align = left|nobaseline
+					using = te_sr_fontsize_row
+					text = "je_space_race_widget_cf_costs_header"
+				}
+				te_sr_value_row = {
+					blockoverride "row_label" {
+						text = "je_space_race_widget_cf_cost_moon"
+					}
+					blockoverride "row_value" {
+						text = "je_space_race_widget_cf_cost_moon_figure"
+					}
+				}
+				te_sr_value_row = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_landing_site'), '(CFixedPoint)1' )]"
+					blockoverride "row_label" {
+						text = "je_space_race_widget_cf_cost_landing"
+					}
+					blockoverride "row_value" {
+						text = "je_space_race_widget_cf_cost_landing_figure"
+					}
+				}
+				te_sr_value_row = {
+					blockoverride "row_label" {
+						text = "je_space_race_widget_cf_cost_mars"
+					}
+					blockoverride "row_value" {
+						text = "je_space_race_widget_cf_cost_mars_figure"
+					}
+				}
+				te_sr_value_row = {
+					blockoverride "row_label" {
+						text = "je_space_race_widget_cf_cost_jupiter"
+					}
+					blockoverride "row_value" {
+						text = "je_space_race_widget_cf_cost_jupiter_figure"
+					}
+				}
+				te_sr_value_row = {
+					blockoverride "row_label" {
+						text = "je_space_race_widget_cf_cost_saturn"
+					}
+					blockoverride "row_value" {
+						text = "je_space_race_widget_cf_cost_saturn_figure"
+					}
+				}
+				te_sr_value_row = {
+					blockoverride "row_label" {
+						text = "je_space_race_widget_cf_cost_uranus"
+					}
+					blockoverride "row_value" {
+						text = "je_space_race_widget_cf_cost_uranus_figure"
+					}
+				}
+				te_sr_value_row = {
+					blockoverride "row_label" {
+						text = "je_space_race_widget_cf_cost_kuiper"
+					}
+					blockoverride "row_value" {
+						text = "je_space_race_widget_cf_cost_kuiper_figure"
+					}
 				}
 			}
 			te_sr_cf_fleet_rows = {
@@ -14572,8 +14666,12 @@ types space_race_widget_types
 					}
 				}
 			}
+			# Under Full Colonies every month's progress goes aboard at Earth
+			# (sr_cf_load_month; the owner, 2026-12-05), so the row counts our
+			# colony ships there with the bar (sr_colonization_progress_held)
+			# towards the next colony's goal.
 			blockoverride "sr_progress_label" {
-				text = "je_space_race_widget_ov_colony_label"
+				text = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ), 'je_space_race_widget_ov_colony_ships_label', 'je_space_race_widget_ov_colony_label' )]"
 			}
 			# Fleets staged in orbit while a full bar waits for a launch window
 			# (gui/sr_launch_window_widgets.gui), then the 40 worlds: every one
@@ -14986,7 +15084,7 @@ types space_race_widget_types
 				text = "je_space_race_widget_progress_solar_colonization"
 			}
 			blockoverride "sr_progress_tooltip" {
-				tooltip = "[SelectLocalization( Country.IsLocalPlayer, 'je_space_race_widget_reward_solar_colonization', 'te_tt_blank' )]"
+				tooltip = "[SelectLocalization( Country.IsLocalPlayer, SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ), 'je_space_race_widget_reward_solar_colonization_full', 'je_space_race_widget_reward_solar_colonization' ), 'te_tt_blank' )]"
 			}
 		}
 	}

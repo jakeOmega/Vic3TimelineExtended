@@ -2344,3 +2344,27 @@ the values from the files, and the figures are a constant of `gen_solar_sites`.
    Target window's hover says "more than 168 months". The bar fills and holds; no fleet sets out. Research Fusion
    Power: the next launch month sends it.
 5. **The automatic pick.** With no target, a full bar on chemical rockets never sends a fleet past Saturn.
+
+## Every month's progress aboard, the founding costs and the setback debt (2026-12-05)
+
+The owner: under Full Colonies, colony ships go aboard a fleet at Earth every month rather than when the bar fills,
+Colony Fleets lists what a colony takes in each place, a setback takes the bar below zero, and a colony fleet waiting
+at Earth is a real fleet an enemy can catch. No self-check: the tests run the load, the slot rule, the draw and the
+debt from the files.
+
+1. **Each month.** Under Full Colonies with Automatic dispatch, a month after the bar shows progress, Colony Fleets
+   lists a colony fleet at Earth whose strength rose by the month's progress, and the bar is back near zero. The
+   overview's row reads Colony Ships with that fleet's strength over the next colony's goal, and its bar fills with it.
+2. **Launch.** Once that fleet holds a site's cost, the program launches: a new colony fleet leaves with the site's
+   goal, and the fleet at Earth keeps the rest. With all nine slots taken, the launch takes the slot of the fleet at
+   Earth and the rest goes back on the bar, to go aboard the next month a slot is free.
+3. **By Hand.** Switch to By Hand: the next-fleet row reads "sent by hand" beside Choose, the fleet at Earth grows
+   each month, and nothing leaves until you send it.
+4. **Founding a Colony.** Colony Fleets lists 300 for the Moon, 450 for Mars and the Asteroid Belt, up to 800 for the
+   Kuiper Belt; after the Moon Landing names a site, a row for it reads 225.
+5. **Setback debt.** Take a setback in Solar System Colonization under Full: Colony Fleets shows Setback debt with the
+   progress lost, no new colony ships go aboard until new progress pays it, and the fleet at Earth keeps its strength.
+6. **War at Earth.** At war, with an enemy fleet at Earth, nothing goes aboard and the hold line says so; a colony fleet
+   already waiting there can be caught.
+7. **Events.** The Solar System Colonization flavor events that need some progress still fire under Full, where the
+   bar stays near zero.

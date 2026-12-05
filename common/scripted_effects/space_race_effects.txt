@@ -243,12 +243,15 @@ sr_gain_progress_months = {
 	}
 }
 
-# Take $MONTHS$ months of progress from one milestone: never more than it has,
+# Take $MONTHS$ months of progress from one milestone: never more than its room
+# (sr_progress_loss_room_<m>: what it has, so never below 0; under Full
+# Colonies Solar System Colonization's bar may go to minus its goal, a debt new
+# progress makes up before any colony ship is built, the owner, 2026-12-05),
 # nor more than one goal. Progress past one goal is Solar System Colonization's
 # fleets staged in orbit (Global Commons § 5.2), which a setback never touches,
 # so a large staged bank doesn't make every setback ruinous (and gives no
 # reason to cut funding while waiting); every other milestone completes at its
-# goal. Country scope.
+# goal. Colony ships already at Earth under Full are never taken. Country scope.
 sr_lose_progress_months = {
 	if = {
 		limit = { has_variable = sr_progress_$MILESTONE$ }
@@ -258,7 +261,7 @@ sr_lose_progress_months = {
 				value = sr_event_pace_value
 				multiply = $MONTHS$
 				max = sr_$MILESTONE$_goal
-				max = var:sr_progress_$MILESTONE$
+				max = sr_progress_loss_room_$MILESTONE$
 			}
 		}
 	}

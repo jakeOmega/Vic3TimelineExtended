@@ -91719,10 +91719,12 @@ sr_fl_cf_weeks_shown_tick = { value = sr_fl_tick_now add = 8 }
 # ===== Colony ship strength's stores (colony ships design § 14), country scope =====
 # A store is a fleet of ours of colony ships alone waiting at Earth with no site
 # (sr_fl_<n>_cf_store). Every store's strength; the lowest store's (0 with none),
-# which a launch with no free slot may draw to nothing and so free its slot
-# (sr_cf_slot_free_for); and our funds for an Automatic launch, the bar's
+# whose slot a launch with no empty one takes (sr_cf_slot_free_for,
+# sr_cf_store_fleet); and our funds for an Automatic launch, the bar's
 # progress and every store's strength, since a launch draws the stores first
-# (sr_cf_spend).
+# (sr_cf_spend). A setback's debt (the bar below 0 under Full; the owner,
+# 2026-12-05) delays new colony ships, never the ones already at Earth, so the
+# bar counts here from 0.
 sr_cf_store_total = {
 	value = 0
 	if = { limit = { sr_fl_1_cf_store = yes } add = sr_fl_1_colony_strength_value }
@@ -91774,7 +91776,7 @@ sr_cf_first_store_value = {
 		value = sr_fl_9_colony_strength_value
 	}
 }
-sr_cf_funds = { value = sr_progress_solar_colonization_value add = sr_cf_store_total }
+sr_cf_funds = { value = sr_progress_solar_colonization_value min = 0 add = sr_cf_store_total }
 
 # ===== Totals, country scope =====
 sr_fl_strength_total = {

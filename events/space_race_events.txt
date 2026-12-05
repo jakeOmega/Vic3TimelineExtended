@@ -1258,7 +1258,7 @@ space_race_events.35 = {
 	trigger = {
 		sr_solar_colonization_running = yes
 		sr_has_space_colony = yes
-		var:sr_progress_solar_colonization >= 30
+		sr_colonization_progress_held >= 30
 		NOT = { has_modifier = sr_mission_failure }
 	}
 
@@ -1326,7 +1326,7 @@ space_race_events.36 = {
 
 	trigger = {
 		sr_colonizing_moon_first = yes
-		var:sr_progress_solar_colonization >= 60
+		sr_colonization_progress_held >= 60
 		NOT = { has_modifier = sr_mission_failure }
 	}
 
@@ -1475,7 +1475,7 @@ space_race_events.40 = {
 			}
 			AND = {
 				sr_colonizing_moon_first = yes
-				var:sr_progress_solar_colonization >= 25
+				sr_colonization_progress_held >= 25
 			}
 		}
 		NOT = { has_modifier = sr_mission_failure }
@@ -1573,7 +1573,7 @@ space_race_events.41 = {
 		OR = {
 			AND = {
 				sr_colonizing_moon_first = yes
-				var:sr_progress_solar_colonization >= 40
+				sr_colonization_progress_held >= 40
 			}
 			AND = {
 				has_variable = sr_active_mars_landing
@@ -1757,7 +1757,7 @@ space_race_events.43 = {
 		OR = {
 			AND = {
 				sr_colonizing_moon_first = yes
-				var:sr_progress_solar_colonization >= 35
+				sr_colonization_progress_held >= 35
 			}
 			AND = {
 				has_variable = sr_active_mars_landing
@@ -1851,7 +1851,7 @@ space_race_events.44 = {
 			}
 			AND = {
 				sr_solar_colonization_running = yes
-				var:sr_progress_solar_colonization >= 15
+				sr_colonization_progress_held >= 15
 			}
 		}
 		NOT = { has_modifier = sr_mission_failure }
@@ -2064,7 +2064,7 @@ space_race_events.46 = {
 		OR = {
 			AND = {
 				sr_colonizing_moon_first = yes
-				var:sr_progress_solar_colonization >= 60
+				sr_colonization_progress_held >= 60
 			}
 			AND = {
 				has_variable = sr_active_mars_landing
@@ -2233,7 +2233,7 @@ space_race_events.48 = {
 			}
 			AND = {
 				sr_solar_colonization_running = yes
-				var:sr_progress_solar_colonization >= 30
+				sr_colonization_progress_held >= 30
 			}
 		}
 		NOT = { has_modifier = sr_mission_failure }
@@ -2340,7 +2340,7 @@ space_race_events.49 = {
 			}
 			AND = {
 				sr_solar_colonization_running = yes
-				var:sr_progress_solar_colonization >= 20
+				sr_colonization_progress_held >= 20
 			}
 		}
 		NOT = { has_modifier = sr_mission_failure }
@@ -2420,7 +2420,7 @@ space_race_events.50 = {
 			}
 			AND = {
 				sr_solar_colonization_running = yes
-				var:sr_progress_solar_colonization >= 15
+				sr_colonization_progress_held >= 15
 			}
 		}
 		NOT = { has_modifier = sr_mission_failure }
@@ -2647,7 +2647,7 @@ space_race_events.53 = {
 		any_scope_building = {
 			is_building_type = building_space_mine
 		}
-		var:sr_progress_solar_colonization >= 50
+		sr_colonization_progress_held >= 50
 		NOT = { has_modifier = sr_mission_failure }
 	}
 
@@ -2827,7 +2827,7 @@ space_race_events.55 = {
 			}
 			AND = {
 				sr_solar_colonization_running = yes
-				var:sr_progress_solar_colonization >= 30
+				sr_colonization_progress_held >= 30
 			}
 		}
 		NOT = { has_modifier = sr_mission_failure }

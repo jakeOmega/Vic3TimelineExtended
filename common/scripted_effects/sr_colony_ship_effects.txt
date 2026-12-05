@@ -30,16 +30,41 @@
 # launch's cost was spent (sr_cf_spend: our stores at Earth first, then the
 # bar; § 14): the programme's colony ships go up in a fleet of their own bound
 # for the location LOC (code CODE), in the lowest empty slot. The launch
-# checked there is one, or that the draw empties a store and so frees its slot
-# (sr_cf_slot_free_for, in each world's eligibility). Every launch is a new
-# fleet on our newest drive, so the war hold and the reach test read the fleet
-# that flies (§ 14 replaced the reuse of a fleet waiting at Earth).
+# checked there is one, or a store at Earth (sr_cf_slot_free_for, in each
+# world's eligibility). With no empty slot the lowest store gives up its slot:
+# what it holds after the draw goes back to the bar (sr_fl_cf_unstore_at), and
+# goes aboard again the first month a slot is free (sr_cf_load_month; the
+# owner, 2026-12-05, every month's progress aboard: a store that holds more
+# than a launch costs would otherwise hold every launch while the other eight
+# slots are full). Every launch is a new fleet on our newest drive, so the war
+# hold and the reach test read the fleet that flies (§ 14 replaced the reuse of
+# a fleet waiting at Earth).
 sr_cf_store_fleet = {
 	sr_fl_find_empty = yes
+	if = {
+		limit = { local_var:sr_fl_n = 0 }
+		sr_fl_cf_find_store = yes
+		if = {
+			limit = { local_var:sr_fl_n > 0 }
+			sr_fl_by_local = { DO = cf_unstore }
+		}
+	}
 	if = {
 		limit = { local_var:sr_fl_n > 0 }
 		sr_fl_cf_launch_by_local = { LOC = $LOC$ CODE = $CODE$ }
 	}
+}
+
+# Store N gives up its slot to a launch: its colony ship strength goes back to
+# the bar, whole points, and the slot is cleared (a store has no warships,
+# crews or marines to book).
+sr_fl_cf_unstore_at = {
+	if = {
+		limit = { NOT = { has_variable = sr_progress_solar_colonization } }
+		set_variable = { name = sr_progress_solar_colonization value = 0 }
+	}
+	change_variable = { name = sr_progress_solar_colonization add = sr_fl_$N$_colony_strength_value }
+	sr_fl_clear_at = { N = $N$ }
 }
 
 # New colony ships in the empty slot N: a fleet at Earth on the nation's drive
@@ -748,36 +773,36 @@ sr_cf_ship_wait_check = {
 	}
 }
 
-# ---- By Hand (§ 3.1, Stage 3; § 14) -------------------------------------------------------
-# Country scope, from sr_cf_launch_month under Full Colonies with
-# sr_cf_by_hand set (the Dispatch control, sr_cf_dispatch_mode_sgui), launches
-# not barred. Each time the bar holds its goal (G, sr_solar_colonization_goal:
-# our target's goal with the Moon Landing's discount, else the stage's goal,
-# the figure the bar fills to), G goes aboard as colony ship strength (§ 14:
-# one progress point is one point of strength). It goes into our lowest store
-# (a fleet of colony ships alone at Earth with no site, sr_fl_cf_find_store),
-# else a new one in the lowest empty slot, at Earth with no orders. As many
-# whole goals load as the bar holds, so a backlog held up last month loads now
-# (the owner's default: progress made while blocked is kept, not lost); 20 is
-# only a guard. Only whole goals leave the bar: the part below G stays, open to
-# setbacks as before. Nothing loads while Earth is hostile to a colony fleet
-# (sr_cf_earth_hostile: an enemy fleet there, or an enemy's Orbital
-# Battlestation, which catches every colony fleet at Earth; Stage 2's review),
-# with no store and no empty slot (sr_cf_load_room), or with no world we may
-# target (sr_cf_any_targetable); progress stays on the bar meanwhile.
-sr_cf_build_by_hand = {
-	set_local_variable = { name = sr_cf_loads value = 0 }
-	while = {
+# ---- Loading: every month's progress aboard (§ 14; the owner, 2026-12-05) ----------------
+# Country scope, from sr_cf_launch_month under Full Colonies, launches not
+# barred, under either dispatch, before the launch. The owner, 2026-12-05:
+# "make the colony fleets under full always spawn into a fleet rather than
+# waiting for the bar to fill", and, offered every month or every 25 points,
+# every month. Each month every whole point of progress on the bar goes aboard
+# as colony ship strength (one point for one point): into our lowest store (a
+# fleet of colony ships alone at Earth with no site, sr_fl_cf_find_store), else
+# a new one in the lowest empty slot, at Earth with no orders. The part below a
+# point stays on the bar. Under Automatic the launch then draws the stores
+# first (sr_cf_spend); under By Hand they wait for our orders. Nothing loads
+# while Earth is hostile to a colony fleet (sr_cf_earth_hostile: an enemy fleet
+# there, or an enemy's Orbital Battlestation, which catches every colony fleet
+# at Earth; Stage 2's review), with no store and no empty slot
+# (sr_cf_load_room), or with no world we may target (sr_cf_any_targetable):
+# progress stays on the bar meanwhile and goes aboard whole the month the hold
+# lifts (the owner's default: progress made while blocked is kept). A store
+# already at Earth stays there: the owner's choice, 2026-12-05, a real fleet an
+# enemy there can catch. A bar below zero (a setback's debt under Full,
+# sr_progress_loss_room_solar_colonization) loads nothing until new progress
+# makes it up.
+sr_cf_load_month = {
+	if = {
 		limit = {
-			local_var:sr_cf_loads < 20
-			sr_solar_colonization_goal >= 1
-			sr_progress_solar_colonization_value >= sr_solar_colonization_goal
+			sr_progress_solar_colonization_value >= 1
 			sr_cf_any_targetable = yes
 			NOT = { sr_cf_earth_hostile = yes }
 			sr_cf_load_room = yes
 		}
-		change_local_variable = { name = sr_cf_loads add = 1 }
-		set_local_variable = { name = sr_cf_load_amt value = sr_solar_colonization_goal }
+		set_local_variable = { name = sr_cf_load_amt value = sr_cf_load_whole }
 		change_variable = { name = sr_progress_solar_colonization subtract = local_var:sr_cf_load_amt }
 		sr_fl_cf_find_store = yes
 		if = {
@@ -789,8 +814,10 @@ sr_cf_build_by_hand = {
 			sr_fl_by_local = { DO = cf_new_store }
 		}
 	}
-	if = {
-		limit = { local_var:sr_cf_loads = 0 }
+	# By Hand has no launch to note a held bar (the window_gate self-check's
+	# evidence, sr_launch_note_held); Automatic's launch notes its own.
+	else_if = {
+		limit = { has_variable = sr_cf_by_hand }
 		sr_launch_note_held = yes
 	}
 }

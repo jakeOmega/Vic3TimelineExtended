@@ -381,7 +381,8 @@ sr_disp_cf_notice_left = {
 	value = 0
 	if = { limit = { has_variable = sr_cf_notice_left } value = var:sr_cf_notice_left }
 }
-# The Moon Landing's site's goal in colony ship strength (the card's hover).
+# The Moon Landing's site's goal in colony ship strength (the card's hover, and
+# Colony Fleets' Founding a Colony table).
 sr_disp_cf_landing_goal = {
 	value = sr_colonization_goal_stage_0
 	multiply = sr_landing_site_factor

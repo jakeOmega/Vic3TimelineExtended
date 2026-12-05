@@ -26,9 +26,10 @@ sr_solar_colonization_goal = {
 	# gen_solar_sites.STAGE_GOALS; lunar colonization design § 3.2). Under simple
 	# and full colonies, with a target, the target's own goal (the stages are no
 	# locks there; slices 2-3 design § 9), the landing site's discount included.
-	# Under Full with By Hand dispatch the same figure is the size of each load
-	# that goes aboard (sr_cf_build_by_hand; colony ships design § 14), so the
-	# bar fills to what it loads.
+	# Under Full every month's progress goes aboard at Earth whatever the goal
+	# (sr_cf_load_month; the owner, 2026-12-05), and this is the next colony's
+	# cost that our colony ships at Earth count towards
+	# (sr_colonization_progress_held).
 	value = sr_colonization_goal_stage_0
 	if = {
 		limit = {
@@ -705,6 +706,46 @@ sr_progress_solar_colonization_value = {
 	value = 0
 	if = { limit = { has_variable = sr_progress_solar_colonization } add = var:sr_progress_solar_colonization }
 }
+# Under Full Colonies every month's progress goes aboard at Earth
+# (sr_cf_load_month; the owner, 2026-12-05): the bar's whole points, the part
+# below a point left on it.
+sr_cf_load_whole = {
+	value = sr_progress_solar_colonization_value
+	floor = yes
+}
+# Our progress towards the next colony: the bar and, under Full Colonies, the
+# colony ship strength waiting at Earth (sr_cf_store_total, 0 under the other
+# settings), where the bar's progress goes each month. A setback's debt under
+# Full (the bar below 0) counts against it. Read wherever the bar was read for
+# how far the programme has come: the entry's percent, the arrival estimate,
+# a rival's estimate and the events that ask for some progress first.
+sr_colonization_progress_held = {
+	value = sr_progress_solar_colonization_value
+	add = sr_cf_store_total
+}
+
+# How much a setback or an event may take from a milestone's progress
+# (sr_lose_progress_months, with its cap of one goal): what it has, so it never
+# goes below 0. Under Full Colonies, Solar System Colonization's bar may go to
+# minus its goal (the owner, 2026-12-05: "reduce below zero, so there is an
+# amount you need to make before any new colony ships are made"): every month's
+# progress goes aboard at Earth (sr_cf_load_month), so the bar is nearly always
+# empty and a setback bounded by it would cost nothing. A debt loads nothing
+# until progress makes it up; the colony ships already built keep.
+sr_progress_loss_room_suborbital = { value = sr_progress_suborbital_value }
+sr_progress_loss_room_orbital = { value = sr_progress_orbital_value }
+sr_progress_loss_room_moon_landing = { value = sr_progress_moon_landing_value }
+sr_progress_loss_room_probe = { value = sr_progress_probe_value }
+sr_progress_loss_room_mars_landing = { value = sr_progress_mars_landing_value }
+sr_progress_loss_room_interstellar_probe = { value = sr_progress_interstellar_probe_value }
+sr_progress_loss_room_solar_colonization = {
+	value = sr_progress_solar_colonization_value
+	if = {
+		limit = { sr_colonies_full_enabled = yes }
+		add = sr_solar_colonization_goal
+	}
+	min = 0
+}
 # Normalized 0-100 percentage for progress bar display
 # goal_add_value is locked at JE activation, so dynamic goals break the bar
 # This SV computes (progress / current_dynamic_goal) * 100
@@ -720,10 +761,7 @@ sr_progress_solar_colonization_percent = {
 		add = 100
 	}
 	else = {
-		if = {
-			limit = { has_variable = sr_progress_solar_colonization }
-			add = var:sr_progress_solar_colonization
-		}
+		add = sr_colonization_progress_held
 		divide = {
 			value = sr_solar_colonization_goal
 			min = 1
@@ -885,15 +923,13 @@ sr_eta_months_interstellar_probe = {
 	min = 0
 	divide = sr_pace_rate_interstellar_probe
 }
-# Under Full Colonies' Automatic dispatch our stores at Earth pay a launch first
-# (sr_cf_spend; colony ships design § 14), so they count toward the next one
-# (sr_cf_store_total, 0 under the other settings: a fleet is a store only under
-# Full, sr_fl_<n>_cf_store). Under By Hand the bar's goal is the next load,
-# which the stores don't fill.
+# Under Full Colonies the bar's progress goes aboard at Earth each month and
+# our stores there pay a launch first (sr_cf_spend; colony ships design § 14),
+# so they count toward the next one (sr_colonization_progress_held), under
+# either dispatch since every month's progress loads (2026-12-05).
 sr_eta_months_solar_colonization = {
 	value = sr_solar_colonization_goal
-	if = { limit = { has_variable = sr_progress_solar_colonization } subtract = var:sr_progress_solar_colonization }
-	if = { limit = { NOT = { has_variable = sr_cf_by_hand } } subtract = sr_cf_store_total }
+	subtract = sr_colonization_progress_held
 	min = 0
 	divide = sr_pace_rate_solar_colonization
 }
@@ -989,7 +1025,7 @@ sr_rival_est_open_interstellar_probe = {
 	max = 1
 }
 sr_rival_est_open_solar_colonization = {
-	value = sr_progress_solar_colonization_value
+	value = sr_colonization_progress_held
 	divide = sr_solar_colonization_goal
 	if = {
 		limit = { has_variable = sr_fuzz_solar_colonization }
@@ -1100,18 +1136,20 @@ sr_mission_bill_earth_orbit = {
 # Under Full Colonies, what holds our next colony ship, read live for Colony
 # Fleets' hold line (colony ships design § 6.1; review of the colony ships PR:
 # a held programme showed no reason): 0 nothing, 1 an enemy fleet at Earth, 2
-# no fleet slot (none free, and no store at Earth that the launch's cost would
-# draw to nothing and so free: sr_cf_slot_free_for, § 14), 3 our
+# no fleet slot (none free, and no store at Earth whose slot the launch would
+# take: sr_cf_slot_free_for, § 14), 3 our
 # target never in reach on our drive, 4 our target out of reach this month, 5
 # a fleet of a power at war with us at our target's location or on its way
 # there (Stage 2, colony ships design § 5: sr_cf_target_war_clear; named before
 # 4, which changes month by month). 1 and 2 hold every world beyond the Moon,
 # so not a lunar target; 3 to 5 only a target beyond the Moon. Progress is kept
-# while it waits. By Hand (Stage 3, § 3.1; § 14) has its own two: 6 Earth
-# hostile to a colony fleet (sr_cf_earth_hostile: an enemy fleet, or an enemy's
-# Orbital Battlestation), since each load waits at Earth, and 7 no fleet slot
-# free and no store at Earth to take the load (sr_cf_load_room), while some
-# world is open to us (sr_cf_any_targetable).
+# while it waits. By Hand (Stage 3, § 3.1; § 14) has its own two, the holds on
+# the month's load (sr_cf_load_month, which runs under Automatic too, where
+# 1 and 2 already name what holds the launch): 6 Earth hostile to a colony
+# fleet (sr_cf_earth_hostile: an enemy fleet, or an enemy's Orbital
+# Battlestation), since each load waits at Earth, and 7 no fleet slot free and
+# no store at Earth to take the load (sr_cf_load_room), while some world is
+# open to us (sr_cf_any_targetable).
 sr_cf_hold_value = {
 	value = 0
 	if = {

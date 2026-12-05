@@ -1622,7 +1622,7 @@ sr_fl_1_has_site_here = {
 sr_fl_1_can_found = { sr_fl_1_has_site_here = yes NOT = { sr_fl_1_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is
@@ -3374,7 +3374,7 @@ sr_fl_2_has_site_here = {
 sr_fl_2_can_found = { sr_fl_2_has_site_here = yes NOT = { sr_fl_2_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is
@@ -5126,7 +5126,7 @@ sr_fl_3_has_site_here = {
 sr_fl_3_can_found = { sr_fl_3_has_site_here = yes NOT = { sr_fl_3_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is
@@ -6878,7 +6878,7 @@ sr_fl_4_has_site_here = {
 sr_fl_4_can_found = { sr_fl_4_has_site_here = yes NOT = { sr_fl_4_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is
@@ -8630,7 +8630,7 @@ sr_fl_5_has_site_here = {
 sr_fl_5_can_found = { sr_fl_5_has_site_here = yes NOT = { sr_fl_5_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is
@@ -10382,7 +10382,7 @@ sr_fl_6_has_site_here = {
 sr_fl_6_can_found = { sr_fl_6_has_site_here = yes NOT = { sr_fl_6_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is
@@ -12134,7 +12134,7 @@ sr_fl_7_has_site_here = {
 sr_fl_7_can_found = { sr_fl_7_has_site_here = yes NOT = { sr_fl_7_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is
@@ -13886,7 +13886,7 @@ sr_fl_8_has_site_here = {
 sr_fl_8_can_found = { sr_fl_8_has_site_here = yes NOT = { sr_fl_8_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is
@@ -15638,7 +15638,7 @@ sr_fl_9_has_site_here = {
 sr_fl_9_can_found = { sr_fl_9_has_site_here = yes NOT = { sr_fl_9_enemy_here = yes } }
 # A store (§ 14): a fleet of only colony ships, at Earth with no world to go to.
 # The next Automatic launch draws its strength first (sr_cf_spend), for a player
-# as for the AI; under By Hand the month's load goes into the lowest one
+# as for the AI; each month's load goes into the lowest one (sr_cf_load_month)
 # (sr_fl_cf_load_at); each month it takes our newest drive (sr_fl_cf_rehull_at).
 # Only under Full Colonies, the one setting whose launch draws a store: a fleet
 # left waiting at Earth when the rule goes to Simple keeps its strength and is

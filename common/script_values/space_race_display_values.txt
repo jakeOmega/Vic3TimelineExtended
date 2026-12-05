@@ -93,9 +93,11 @@ sr_disp_progress_frac_interstellar_probe = {
 	min = 0
 	max = 1
 }
-# Towards the next colony; the stage's goal is at least 400.
+# Towards the next colony; the stage's goal is at least 225. Under Full
+# Colonies the bar is loaded aboard each month, so held progress, the bar
+# with every colony ship waiting at Earth, is what nears the next colony.
 sr_disp_progress_frac_solar_colonization = {
-	value = sr_progress_solar_colonization_value
+	value = sr_colonization_progress_held
 	divide = sr_solar_colonization_goal
 	min = 0
 	max = 1
@@ -952,7 +954,7 @@ sr_disp_rival_hi_interstellar_probe = {
 sr_disp_rival_est_solar_colonization = {
 	value = 0
 	scope:sr_rival = {
-		add = sr_progress_solar_colonization_value
+		add = sr_colonization_progress_held
 	}
 	divide = sr_solar_colonization_goal
 	scope:sr_rival = {
@@ -1497,6 +1499,28 @@ sr_disp_cf_by_hand = {
 			has_variable = sr_cf_by_hand
 			sr_colonies_full_enabled = yes
 		}
+		value = 1
+	}
+}
+
+# Colony Fleets under Full Colonies: a setback's debt, the progress the bar is
+# below 0 (sr_progress_loss_room_solar_colonization; the owner, 2026-12-05:
+# "an amount you need to make before any new colony ships are made"), 0 with
+# none; and whether the Founding a Colony table shows its Moon Landing row: we
+# named a landing site (sr_moon_landing_choice_made), whose goal is
+# sr_disp_cf_landing_goal (sr_fleet_display_values.txt).
+sr_disp_cf_debt = {
+	value = 0
+	if = {
+		limit = { sr_colonies_full_enabled = yes }
+		subtract = sr_progress_solar_colonization_value
+	}
+	min = 0
+}
+sr_disp_cf_landing_site = {
+	value = 0
+	if = {
+		limit = { sr_moon_landing_choice_made = yes }
 		value = 1
 	}
 }
