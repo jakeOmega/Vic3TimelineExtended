@@ -221,6 +221,17 @@ te_pa_monthly = {
 			limit = { has_variable = te_pa_cut_dirty }
 			te_pa_cut_rebuild = yes
 		}
+		# Holding requests step 5 (the interface review's F): a local opened or ended since the cards were made (the
+		# Union's own yearly opening, a fall at a defeat or an AI's Ban, a conquest's end at the state pulse) marks the
+		# country (te_pa_lc_cards_due), and its state cards and the Locals card's rows and head are made again this
+		# month; the quarter's refresh, a request's and a Ban's click clear the mark first (te_pa_k_lc_lines). Never in
+		# the quarter's month (its refresh, just above, cleared the mark), so an armed state_card_list check sees only
+		# a later month's rebuild, which its read already disarms for (te_pa_debug_card_read): no disarm here, which
+		# would let any country's local cost the once-a-game check its arm.
+		if = {
+			limit = { has_variable = te_pa_lc_cards_due }
+			te_pa_cards_refresh = yes
+		}
 		# The declared move (te_pa_moves_effects.txt): a month off the move under way, then the month's best candidate
 		# declares, so a new move starts its six months next month.
 		te_pa_move_monthly = yes

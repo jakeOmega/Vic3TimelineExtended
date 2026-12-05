@@ -389,13 +389,14 @@ class RowsTest(unittest.TestCase):
         favor_text = (ROOT / "common/scripted_effects/te_pa_favor_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + favor_text + "}"))[0]["te_pa_fw_row_sync"][1])
-        # Holding requests step 5: te_pa_org_row_copy calls te_pa_lc_row_copy, the Locals card's head, whose count and
-        # strongest are written in te_pa_lc_row_top (a local's key MV)
+        # Holding requests step 5: te_pa_org_row_copy calls te_pa_lc_row_copy, the Locals card's cap and switches; the
+        # head's count and strongest are written where the card refresh lists the rows (te_pa_lc_head_zero,
+        # te_pa_lc_head_add, the interface review's F)
         lc_text = (ROOT / "common/scripted_effects/te_pa_lc_effects.txt").read_text(encoding="utf-8-sig")
         lc_text = lc_text.replace("$MV$", "movement_labor")
         p = ParadoxFileParser()
         lc_parsed = p.parse_object(p.tokenize("{" + lc_text + "}"))[0]
-        bodies += [lc_parsed["te_pa_lc_row_copy"][1], lc_parsed["te_pa_lc_row_top"][1]]
+        bodies += [lc_parsed[k][1] for k in ("te_pa_lc_row_copy", "te_pa_lc_head_zero", "te_pa_lc_head_add")]
         # Playtest notes U1: the firm branch calls te_pa_ties_row, whose places (te_pa_ties_slot, te_pa_ties_mark; K 1
         # to 3) write the Political Ties' fields
         politics = (ROOT / "common/scripted_effects/te_pa_politics_effects.txt").read_text(encoding="utf-8-sig")

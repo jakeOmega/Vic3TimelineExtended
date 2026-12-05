@@ -148,7 +148,9 @@ def runner(w):
 
 
 class RowCopyTest(unittest.TestCase):
-    """te_pa_lc_row_copy: the Locals card's head on the organization's row."""
+    """The Locals card's head on the organization's row: te_pa_lc_row_copy writes its type's switches, country and
+    cap at the row's sync; the count and the strongest are taken where the card refresh lists the rows, from the rows
+    (te_pa_k_lc_mv; the interface review's F), so the head and the rows come from the same moment."""
 
     def copy(self, w):
         row = Obj("container", "ROW")
@@ -157,21 +159,37 @@ class RowCopyTest(unittest.TestCase):
         run.run("te_pa_lc_row_copy = yes", row)
         return row
 
-    def test_the_count_and_the_strongest_are_its_own_locals(self):
+    def head(self, w, row=None):
+        row = row or Obj("container", "ROW")
+        w.mv.vars["te_pa_row"] = row
+        run = runner(w)
+        run.saved["te_pa_k_c"] = w.home
+        run.run("te_pa_k_lc_lines = yes", w.home)
+        return row, [r for r in w.home.lists.get("te_pa_lc_rows", []) if r.vars.get("te_pa_k_mv") is w.mv]
+
+    def test_the_row_carries_its_type_its_country_and_its_cap(self):
+        w = world()
+        w.local("A", 30)
+        row = self.copy(w)
+        self.assertEqual((row.vars["te_pa_r_lc_on"], row.vars["te_pa_r_lc_rq"]), (1.0, 1.0))
+        # the cap is the organization's own (1 + support 20% / 5%), read now
+        self.assertEqual(row.vars["te_pa_r_lc_cap"], 5.0)
+        self.assertIs(row.vars["te_pa_r_lc_c"], w.home)
+        # the head's count and strongest are not the sync's
+        for field in ("te_pa_r_lc_n", "te_pa_r_lc_top", "te_pa_r_lc_top_st"):
+            self.assertNotIn(field, row.vars)
+        self.assertNotIn("te_pa_r_lc_n", block(LC_FX, "te_pa_lc_row_copy"))
+
+    def test_the_head_counts_the_rows_listed(self):
         w = world()
         w.local("A", 30)
         w.local("B", 55)
         w.local("C", 20)
-        row = self.copy(w)
-        self.assertEqual(row.vars["te_pa_r_lc_on"], 1.0)
-        self.assertEqual(row.vars["te_pa_r_lc_rq"], 1.0)
+        row, rows = self.head(w)
+        self.assertEqual(row.vars["te_pa_r_lc_n"], float(len(rows)))
         self.assertEqual(row.vars["te_pa_r_lc_n"], 3.0)
         self.assertEqual(row.vars["te_pa_r_lc_top"], 55.0)
         self.assertIs(row.vars["te_pa_r_lc_top_st"], w.states["B"])
-        # the cap is the organization's own (1 + support 20% / 5%), read now
-        self.assertEqual(row.vars["te_pa_r_lc_cap"], 5.0)
-        # its country, whose rows the card lists
-        self.assertIs(row.vars["te_pa_r_lc_c"], w.home)
 
     def test_a_local_not_its_own_is_not_counted(self):
         w = world()
@@ -179,19 +197,17 @@ class RowCopyTest(unittest.TestCase):
         w.local("C", 90, by=w.abroad)           # another country's organization's, in our state
         d = w.local("D", 80)                      # ours, in a state another country took
         self.assertIs(d.owner, w.abroad)
-        row = self.copy(w)
-        self.assertEqual(row.vars["te_pa_r_lc_n"], 1.0)
+        row, rows = self.head(w)
+        self.assertEqual((row.vars["te_pa_r_lc_n"], len(rows)), (1.0, 1))
         self.assertEqual(row.vars["te_pa_r_lc_top"], 30.0)
         self.assertIs(row.vars["te_pa_r_lc_top_st"], w.states["A"])
 
     def test_none_leaves_no_strongest(self):
         w = world()
         row = Obj("container", "ROW")
-        row.vars.update({"te_pa_r_lc_top": 70.0, "te_pa_r_lc_top_st": w.states["A"]})
-        run = runner(w)
-        run.saved["te_pa_sync_firm"] = w.mv
-        run.run("te_pa_lc_row_copy = yes", row)
-        self.assertEqual(row.vars["te_pa_r_lc_n"], 0.0)
+        row.vars.update({"te_pa_r_lc_n": 2.0, "te_pa_r_lc_top": 70.0, "te_pa_r_lc_top_st": w.states["A"]})
+        row, rows = self.head(w, row)
+        self.assertEqual((row.vars["te_pa_r_lc_n"], rows), (0.0, []))
         self.assertNotIn("te_pa_r_lc_top", row.vars)
         self.assertNotIn("te_pa_r_lc_top_st", row.vars)
 
@@ -200,8 +216,36 @@ class RowCopyTest(unittest.TestCase):
         w.mv.mvtype = "movement_radical"
         w.local("A", 30)
         row = self.copy(w)
-        self.assertEqual((row.vars["te_pa_r_lc_on"], row.vars["te_pa_r_lc_rq"], row.vars["te_pa_r_lc_n"]),
-                         (0.0, 0.0, 0.0))
+        self.assertEqual((row.vars["te_pa_r_lc_on"], row.vars["te_pa_r_lc_rq"]), (0.0, 0.0))
+        row, rows = self.head(w, row)
+        self.assertEqual(rows, [])
+        self.assertNotIn("te_pa_r_lc_n", row.vars)
+
+    def test_an_opening_or_an_end_marks_the_country_for_the_next_pulse(self):
+        # the turn's own opening: the country is marked, and the next monthly pulse makes the cards again
+        w = world()
+        w.mv.vars.update({"te_pa_mil": 20.0})
+        run = runner(w)
+        run.saved["te_pa_lc_mv"] = w.mv
+        run.saved["te_pa_lc_pick"] = w.states["B"]
+        run.run("te_pa_lc_open_at = { MV = %s }" % lc.MV, w.states["B"])
+        self.assertIn("te_pa_lc_cards_due", w.home.vars)
+        # the refresh's lines take the mark off, and the head counts the new local
+        row, rows = self.head(w)
+        self.assertNotIn("te_pa_lc_cards_due", w.home.vars)
+        self.assertEqual((row.vars["te_pa_r_lc_n"], len(rows)), (1.0, 1))
+        # an end marks its holder
+        w = world()
+        a = w.local("A", 30)
+        run = runner(w)
+        run.saved.update({"te_pa_lc_mv": w.mv, "te_pa_lc_st": a})
+        run.run("te_pa_lc_end = { MV = %s }" % lc.MV, a)
+        self.assertIn("te_pa_lc_cards_due", w.home.vars)
+        # the monthly pulse refreshes a marked country after its quarter, whose own refresh took the mark off first
+        monthly = code(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"))
+        hook = flat(monthly).index("limit = { has_variable = te_pa_lc_cards_due } te_pa_cards_refresh = yes")
+        self.assertLess(flat(monthly).index("te_pa_quarter = yes"), hook)
+        self.assertIn("te_pa_drop = { VAR = te_pa_lc_cards_due }", block(LC_FX, "te_pa_lc_teardown"))
 
     def test_the_row_sync_calls_it(self):
         self.assertIn("te_pa_lc_row_copy = yes", block(ORG_FX, "te_pa_org_row_copy"))

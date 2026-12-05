@@ -9004,8 +9004,10 @@ blockoverride "link_own" {
 	### an organization's locals, under its holdings, in the shape of a firm's
 	### holding card. Shown for a type that holds locals (te_pa_r_lc_on). The
 	### head: the strongest local's strength, the count of the cap, and the
-	### state of the strongest with its go-to arrow (the row's copies,
-	### te_pa_lc_row_copy). Then a row a local: the country's te_pa_lc_rows,
+	### state of the strongest with its go-to arrow (the row's copies: the cap
+	### at its sync, te_pa_lc_row_copy; the count and the strongest from the
+	### rows, where the card refresh lists them, te_pa_lc_head_add, so the
+	### head and the rows agree). Then a row a local: the country's te_pa_lc_rows,
 	### read as the page's Recent reads its ledger (Country.MakeScope.GetList:
 	### a country read out of a variable, Var('x').GetCountry, renders blank,
 	### gui_modding_guide.md gotchas #11 and #15; the second review's C),

@@ -12,7 +12,7 @@ te_pa_lc_ours = {
 	te_pa_lc_ours_of = { MV = $MV$ C = te_pa_home }
 }
 # The same, the country saved as scope:C: the readers outside a walk, which do not save scope:te_pa_home (the state card's
-# lines, te_pa_k_lc_mv; the organization row's copies, te_pa_lc_row_top; the Map Room, te_jmap_pa_local_here).
+# lines and the Locals card's head, te_pa_k_lc_mv; the Map Room, te_jmap_pa_local_here).
 te_pa_lc_ours_of = {
 	exists = this
 	has_variable = te_pa_st_lc_$MV$_str
