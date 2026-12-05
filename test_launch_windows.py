@@ -1194,15 +1194,14 @@ class MercuryFlybyTest(unittest.TestCase):
         for drive in ("fusion", "torch", "antimatter"):
             self.assertLess(max(mercury.quarters[drive].values()), 20, drive)
 
-    def test_only_into_mercury_and_never_from_venus(self):
-        for (a, b), p in self.by.items():
-            flies = any(q > 150 for q in p.quarters["chemical"].values())
-            with self.subTest(leg=(a, b)):
-                if b != "mercury" or a == "venus":
-                    if a in ("earth", "mercury", "venus", "mars") and b in ("earth", "mercury", "venus", "mars"):
-                        self.assertFalse(flies)
-                elif a in ("earth", "mars"):
-                    self.assertTrue(flies)
+    def test_into_and_out_of_mercury_but_never_venus_to_mercury(self):
+        """Among the inner four, the legs that fly by Venus (four years and more) are Mercury's,
+        both ways (MercuryFlybyOutTest), but for Venus to Mercury, direct at 7.9 km/s."""
+        inner = ("earth", "mercury", "venus", "mars")
+        flies = {(a, b) for (a, b), p in self.by.items() if a in inner and b in inner
+                 and any(q > 150 for q in p.quarters["chemical"].values())}
+        self.assertEqual(flies, {("earth", "mercury"), ("mars", "mercury"),
+                                 ("mercury", "earth"), ("mercury", "venus"), ("mercury", "mars")})
         self.assertLess(max(self.by[("venus", "mercury")].quarters["chemical"].values()), 20)
 
     def test_a_chemical_fleet_at_earth_may_leave_for_mercury_on_the_flyby(self):
@@ -1228,6 +1227,84 @@ class MercuryFlybyTest(unittest.TestCase):
         reader = re.search(r"(?ms)^sr_fl_1_leg_dv_mercury = \{.*?^\}", vals).group(0)
         self.assertRegex(reader, r"limit = \{ var:sr_fl_1_loc = 1 \}\s*"
                                  r"if = \{ limit = \{ sr_fl_1_pace = 0 \} value = sr_leg_dv_chemical_earth_mercury \}")
+
+
+class MercuryFlybyOutTest(unittest.TestCase):
+    """The way out of Mercury by Venus flybys (2026-12-05: the owner's "a flyby route for chemical
+    rockets", which a route in that strands its fleets doesn't meet). Straight out of Mercury's
+    capture orbit Earth is 16.1 km/s at the mean cycle's optimum, past the 13 km/s tank; by Venus,
+    MESSENGER's tail reversed (by symmetry) then Venus's leg home 45 months on, it is about 8. To
+    Venus the tail alone, 2.3 km/s. A fleet refuelled at Mercury, or one that came with full tanks,
+    can leave for Venus and for Earth, and an AI fleet there with full tanks isn't stranded; one that
+    came in by the flyby, with what that leaves, can't go home."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.by = {(p.a, p.b): p for p in legs()}
+        cls.cap = float(re.search(r"(?m)^sr_fl_capacity_chemical = \{ value = ([\d.]+) \}",
+                                  _raw("common", "script_values", "sr_fleet_values.txt")).group(1))
+        cls.tank = glw.RAPID_DV_FACTOR * cls.cap
+
+    def _rapid_direct_where_it_fits(self, p):
+        """Rapid response flies direct (a few weeks) where its tank holds that, the flyby
+        otherwise: two months either side of the optimum, the direct transfer out of Mercury
+        is past 26 km/s. Either way within its tank; at the optimum direct."""
+        for off in p.dv["chemical"]:
+            with self.subTest(leg=(p.a, p.b), offset=off):
+                rq, rdv = p.rapid_quarters["chemical"][off], p.rapid_dv["chemical"][off]
+                self.assertLessEqual(rdv, self.tank + 1e-9)
+                if rq >= 20:
+                    self.assertEqual((rq, rdv), (p.quarters["chemical"][off], p.dv["chemical"][off]))
+        self.assertLess(p.rapid_quarters["chemical"][0], 20)
+
+    def test_to_venus_the_tail_alone_and_rapid_response_direct_where_it_fits(self):
+        p = self.by[("mercury", "venus")]
+        self.assertEqual(glw.FLYBY_TAIL_MONTHS, 45)
+        for off in p.dv["chemical"]:
+            with self.subTest(offset=off):
+                self.assertEqual(p.quarters["chemical"][off], glw.quarters_of(glw.FLYBY_TAIL_DAYS))
+                self.assertAlmostEqual(p.dv["chemical"][off], glw.FLYBY_TAIL_DV)
+        self._rapid_direct_where_it_fits(p)
+
+    def test_home_the_tail_then_venus_s_leg_home(self):
+        p, home = self.by[("mercury", "earth")], self.by[("venus", "earth")]
+        lo, hi = min(home.dv["chemical"].values()), max(home.dv["chemical"].values())
+        q_lo, q_hi = min(home.quarters["chemical"].values()), max(home.quarters["chemical"].values())
+        arrived = self.cap - min(self.by[("earth", "mercury")].dv["chemical"].values())  # the most the way in leaves
+        for off, dv in p.dv["chemical"].items():
+            with self.subTest(offset=off):
+                self.assertTrue(lo + glw.FLYBY_TAIL_DV - 1e-9 <= dv <= hi + glw.FLYBY_TAIL_DV + 1e-9, dv)
+                self.assertLessEqual(dv, self.cap)  # a full tank goes home
+                self.assertGreater(dv, arrived)  # what the way in leaves doesn't
+                q = p.quarters["chemical"][off]
+                self.assertTrue(glw.quarters_of(glw.FLYBY_TAIL_DAYS + q_lo * glw.QUARTER_DAYS) <= q
+                                <= glw.quarters_of(glw.FLYBY_TAIL_DAYS + q_hi * glw.QUARTER_DAYS), q)
+        self._rapid_direct_where_it_fits(p)
+        for drive in ("fusion", "torch", "antimatter"):
+            self.assertLess(max(p.quarters[drive].values()), 20, drive)
+
+    def test_a_full_fleet_at_mercury_is_not_stranded(self):
+        """sr_fl_<n>_stranded reads the cheapest leg out at any phase: by the flyby, the tail to
+        Venus, so a fleet with full tanks (or anything over 2.3 km/s) has a way out."""
+        legs_file = _raw("common", "script_values", "sr_fleet_legs_generated.txt")
+        least = float(re.search(r"(?m)^sr_leg_dv_min_from_chemical_mercury = \{ value = ([\d.]+) \}",
+                                legs_file).group(1))
+        self.assertAlmostEqual(least, glw.FLYBY_TAIL_DV)
+        self.assertLess(least, self.cap)
+
+    def test_the_script_reads_the_way_home_every_month(self):
+        p = self.by[("mercury", "earth")]
+        chemical = glw.DRIVES[0]
+        interp = legs_interpreter()
+        _, first, _ = plans()
+        for month in range(first, first + 48):
+            off = glw.leg_offset(month, p.epoch, p.cycle)
+            with self.subTest(month=month):
+                dv = interp.value("sr_leg_dv_chemical_mercury_earth", month)
+                self.assertAlmostEqual(dv, float(glw._dv_text(chemical, p.dv["chemical"][off])), places=6)
+                self.assertLessEqual(dv, self.cap)
+                self.assertEqual(interp.value("sr_leg_quarters_chemical_mercury_earth", month),
+                                 p.quarters["chemical"][off])
 
 
 class RapidResponseLegsTest(unittest.TestCase):

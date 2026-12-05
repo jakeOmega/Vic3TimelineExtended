@@ -1748,8 +1748,12 @@ the share of tenders a trip from Earth needs, leaving in its window:
 Straight from Earth, Mercury takes 15 to 17 km/s, more than chemical rockets
 carry, so a chemical fleet goes by way of Venus, as the MESSENGER probe did: to
 Venus, then passes of Venus and Mercury that slow it down, about four years in
-all on about 9 km/s. Rapid response, which carries twice the propellant, flies
-straight there in about three months while its tanks hold the trip.
+all on about 9 km/s. The way back is the same route reversed: about four years
+to Earth on about 8 km/s, and nearly as long to Venus on 2.3 km/s. A fleet that
+arrives by Venus has too little left to reach Earth, so it needs a Spaceport
+colony on Mercury to refill first. Rapid response, which carries twice the
+propellant, flies straight there in about three months, and straight back in
+most months; in the rest it comes back by Venus too.
 
 A fleet of warships and siege ships alone (18 months) needs less: none for
 Ceres, about 14% for Jupiter and half for Saturn by chemical rocket. A fleet of

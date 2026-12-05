@@ -2318,3 +2318,7 @@ Full Colonies.
 3. **A battle at one, not the other.** At war, send an enemy fleet to Mercury while ours holds orbit at Venus: no
    battle, and Venus's column doesn't count it. The arrival notice reads "Fleet Arrived: Mercury".
 4. **Marines.** Hold Mercury and Venus, with marines aboard a fleet at Venus: Land lists Venus alone.
+5. **By Venus, both ways (chemical rockets).** From Earth, Fleet Destination's Mercury row shows about 201 weeks
+   at about 9 km/s; Go sends a full chemical fleet. Console-move a chemical fleet with full tanks to Mercury: its
+   rows show Earth at about 201 weeks and 8 km/s, Venus at 182 weeks and 2.3 km/s, both in black; a rapid response
+   fleet's show Earth in about 13 weeks near Mercury's best month, 201 two months either side of it. A fleet that came in by the flyby shows Earth in red until it refills.

@@ -25,9 +25,10 @@
 #          directly, so no negative number is rounded)
 #   fixed  the rest: one median figure each
 # Departure from a planet's system starts in the loose capture orbit (e = 0.9) a
-# fleet arrives in; from Earth, in its 200 km parking orbit. Into Mercury on
-# chemical rockets, the cheaper of the direct transfer and MESSENGER's route by
-# Venus flybys (the leg to Venus, then 1,382 days and 2.3 km/s; FLYBY_*). Read
+# fleet arrives in; from Earth, in its 200 km parking orbit. Into and out of
+# Mercury on chemical rockets, the cheaper of the direct transfer and MESSENGER's
+# route by Venus flybys (the leg to Venus, then 1,382 days and 2.3 km/s; out, the
+# same backwards; FLYBY_*). Read
 # when a fleet departs and when the panel draws its row: no cache. Any scope.
 
 # ===== Earth and the Moon to Mercury (cycle) =====
@@ -11182,38 +11183,32 @@ sr_leg_phase_mercury_earth = {
 	modulo = 381
 }
 sr_leg_quarters_chemical_mercury_earth = {
-	value = 13 # every month
+	value = 201 # every month
 }
 sr_leg_dv_chemical_mercury_earth = {
 	value = 0
 	if = {
-		limit = { sr_leg_phase_mercury_earth < 191 }
+		limit = { sr_leg_phase_mercury_earth < 150 }
 		if = {
 			limit = { sr_leg_phase_mercury_earth < 50 }
-			value = 16.1 # offset +0
+			value = 7.8 # offset +0
 		}
 		else = {
-			if = {
-				limit = { sr_leg_phase_mercury_earth < 150 }
-				value = 19.3 # offset +1
-			}
-			else = {
-				value = 26.1 # offset +2
-			}
+			value = 8.2 # offset +1
 		}
 	}
 	else = {
 		if = {
 			limit = { sr_leg_phase_mercury_earth < 231 }
-			value = 26.4 # offset -2
+			value = 8.8 # offsets +2, -2
 		}
 		else = {
 			if = {
 				limit = { sr_leg_phase_mercury_earth < 331 }
-				value = 23.3 # offset -1
+				value = 7.9 # offset -1
 			}
 			else = {
-				value = 16.1 # offset +0
+				value = 7.8 # offset +0
 			}
 		}
 	}
@@ -11342,8 +11337,50 @@ sr_leg_dv_antimatter_mercury_earth = {
 		}
 	}
 }
-sr_leg_quarters_rapid_chemical_mercury_earth = { value = sr_leg_quarters_chemical_mercury_earth }
-sr_leg_dv_rapid_chemical_mercury_earth = { value = sr_leg_dv_chemical_mercury_earth }
+sr_leg_quarters_rapid_chemical_mercury_earth = {
+	value = 0
+	if = {
+		limit = { sr_leg_phase_mercury_earth < 150 }
+		value = 13 # offsets +0, +1
+	}
+	else = {
+		if = {
+			limit = { sr_leg_phase_mercury_earth < 231 }
+			value = 201 # offsets +2, -2
+		}
+		else = {
+			value = 13 # offsets -1, +0
+		}
+	}
+}
+sr_leg_dv_rapid_chemical_mercury_earth = {
+	value = 0
+	if = {
+		limit = { sr_leg_phase_mercury_earth < 150 }
+		if = {
+			limit = { sr_leg_phase_mercury_earth < 50 }
+			value = 16.1 # offset +0
+		}
+		else = {
+			value = 19.3 # offset +1
+		}
+	}
+	else = {
+		if = {
+			limit = { sr_leg_phase_mercury_earth < 231 }
+			value = 8.8 # offsets +2, -2
+		}
+		else = {
+			if = {
+				limit = { sr_leg_phase_mercury_earth < 331 }
+				value = 23.3 # offset -1
+			}
+			else = {
+				value = 16.1 # offset +0
+			}
+		}
+	}
+}
 sr_leg_quarters_rapid_fusion_mercury_earth = {
 	value = 0
 	if = {
@@ -11390,41 +11427,10 @@ sr_leg_phase_mercury_venus = {
 	modulo = 475
 }
 sr_leg_quarters_chemical_mercury_venus = {
-	value = 9 # every month
+	value = 182 # every month
 }
 sr_leg_dv_chemical_mercury_venus = {
-	value = 0
-	if = {
-		limit = { sr_leg_phase_mercury_venus < 238 }
-		if = {
-			limit = { sr_leg_phase_mercury_venus < 50 }
-			value = 7.9 # offset +0
-		}
-		else = {
-			if = {
-				limit = { sr_leg_phase_mercury_venus < 150 }
-				value = 12.4 # offset +1
-			}
-			else = {
-				value = 18.9 # offset +2
-			}
-		}
-	}
-	else = {
-		if = {
-			limit = { sr_leg_phase_mercury_venus < 325 }
-			value = 28.2 # offset -2
-		}
-		else = {
-			if = {
-				limit = { sr_leg_phase_mercury_venus < 425 }
-				value = 16.6 # offset -1
-			}
-			else = {
-				value = 7.9 # offset +0
-			}
-		}
-	}
+	value = 2.3 # every month
 }
 sr_leg_quarters_fusion_mercury_venus = {
 	value = 0
@@ -11591,16 +11597,28 @@ sr_leg_dv_antimatter_mercury_venus = {
 sr_leg_quarters_rapid_chemical_mercury_venus = {
 	value = 0
 	if = {
-		limit = { sr_leg_phase_mercury_venus < 50 }
-		value = 6 # offset +0
+		limit = { sr_leg_phase_mercury_venus < 238 }
+		if = {
+			limit = { sr_leg_phase_mercury_venus < 50 }
+			value = 6 # offset +0
+		}
+		else = {
+			value = 9 # offsets +1, +2
+		}
 	}
 	else = {
 		if = {
-			limit = { sr_leg_phase_mercury_venus < 425 }
-			value = 9 # offsets +1 to -1
+			limit = { sr_leg_phase_mercury_venus < 325 }
+			value = 182 # offset -2
 		}
 		else = {
-			value = 6 # offset +0
+			if = {
+				limit = { sr_leg_phase_mercury_venus < 425 }
+				value = 9 # offset -1
+			}
+			else = {
+				value = 6 # offset +0
+			}
 		}
 	}
 }
@@ -11625,7 +11643,7 @@ sr_leg_dv_rapid_chemical_mercury_venus = {
 	else = {
 		if = {
 			limit = { sr_leg_phase_mercury_venus < 325 }
-			value = 28.2 # offset -2
+			value = 2.3 # offset -2
 		}
 		else = {
 			if = {
@@ -11703,7 +11721,7 @@ sr_leg_phase_mercury_mars = {
 	modulo = 331
 }
 sr_leg_quarters_chemical_mercury_mars = {
-	value = 23 # every month
+	value = 211 # every month
 }
 sr_leg_dv_chemical_mercury_mars = {
 	value = 0
@@ -11711,30 +11729,30 @@ sr_leg_dv_chemical_mercury_mars = {
 		limit = { sr_leg_phase_mercury_mars < 166 }
 		if = {
 			limit = { sr_leg_phase_mercury_mars < 50 }
-			value = 25.2 # offset +0
+			value = 15.1 # offset +0
 		}
 		else = {
 			if = {
 				limit = { sr_leg_phase_mercury_mars < 150 }
-				value = 24.6 # offset +1
+				value = 18.9 # offset +1
 			}
 			else = {
-				value = 27.2 # offset +2
+				value = 14.1 # offset +2
 			}
 		}
 	}
 	else = {
 		if = {
 			limit = { sr_leg_phase_mercury_mars < 181 }
-			value = 27.4 # offset -2
+			value = 14.2 # offset -2
 		}
 		else = {
 			if = {
 				limit = { sr_leg_phase_mercury_mars < 281 }
-				value = 26.9 # offset -1
+				value = 24.2 # offset -1
 			}
 			else = {
-				value = 25.2 # offset +0
+				value = 15.1 # offset +0
 			}
 		}
 	}
@@ -11844,8 +11862,56 @@ sr_leg_dv_antimatter_mercury_mars = {
 		}
 	}
 }
-sr_leg_quarters_rapid_chemical_mercury_mars = { value = sr_leg_quarters_chemical_mercury_mars }
-sr_leg_dv_rapid_chemical_mercury_mars = { value = sr_leg_dv_chemical_mercury_mars }
+sr_leg_quarters_rapid_chemical_mercury_mars = {
+	value = 0
+	if = {
+		limit = { sr_leg_phase_mercury_mars < 150 }
+		value = 23 # offsets +0, +1
+	}
+	else = {
+		if = {
+			limit = { sr_leg_phase_mercury_mars < 281 }
+			value = 211 # offsets +2 to -1
+		}
+		else = {
+			value = 23 # offset +0
+		}
+	}
+}
+sr_leg_dv_rapid_chemical_mercury_mars = {
+	value = 0
+	if = {
+		limit = { sr_leg_phase_mercury_mars < 166 }
+		if = {
+			limit = { sr_leg_phase_mercury_mars < 50 }
+			value = 25.2 # offset +0
+		}
+		else = {
+			if = {
+				limit = { sr_leg_phase_mercury_mars < 150 }
+				value = 24.6 # offset +1
+			}
+			else = {
+				value = 14.1 # offset +2
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { sr_leg_phase_mercury_mars < 181 }
+			value = 14.2 # offset -2
+		}
+		else = {
+			if = {
+				limit = { sr_leg_phase_mercury_mars < 281 }
+				value = 24.2 # offset -1
+			}
+			else = {
+				value = 25.2 # offset +0
+			}
+		}
+	}
+}
 sr_leg_quarters_rapid_fusion_mercury_mars = {
 	value = 0
 	if = {
@@ -11905,7 +11971,7 @@ sr_leg_phase_mercury_ceres = {
 	modulo = 305
 }
 sr_leg_quarters_chemical_mercury_ceres = {
-	value = 48 # every month
+	value = 238 # every month
 }
 sr_leg_dv_chemical_mercury_ceres = {
 	value = 0
@@ -11913,24 +11979,24 @@ sr_leg_dv_chemical_mercury_ceres = {
 		limit = { sr_leg_phase_mercury_ceres < 150 }
 		if = {
 			limit = { sr_leg_phase_mercury_ceres < 50 }
-			value = 24.9 # offset +0
+			value = 23.2 # offset +0
 		}
 		else = {
-			value = 27.7 # offset +1
+			value = 23.9 # offset +1
 		}
 	}
 	else = {
 		if = {
 			limit = { sr_leg_phase_mercury_ceres < 153 }
-			value = 33.9 # offset +2
+			value = 23.5 # offset +2
 		}
 		else = {
 			if = {
 				limit = { sr_leg_phase_mercury_ceres < 255 }
-				value = 42.1 # offsets -2, -1
+				value = 23.6 # offsets -2, -1
 			}
 			else = {
-				value = 24.9 # offset +0
+				value = 23.2 # offset +0
 			}
 		}
 	}
@@ -12054,8 +12120,50 @@ sr_leg_dv_antimatter_mercury_ceres = {
 		}
 	}
 }
-sr_leg_quarters_rapid_chemical_mercury_ceres = { value = sr_leg_quarters_chemical_mercury_ceres }
-sr_leg_dv_rapid_chemical_mercury_ceres = { value = sr_leg_dv_chemical_mercury_ceres }
+sr_leg_quarters_rapid_chemical_mercury_ceres = {
+	value = 0
+	if = {
+		limit = { sr_leg_phase_mercury_ceres < 50 }
+		value = 48 # offset +0
+	}
+	else = {
+		if = {
+			limit = { sr_leg_phase_mercury_ceres < 255 }
+			value = 238 # offsets +1 to -1
+		}
+		else = {
+			value = 48 # offset +0
+		}
+	}
+}
+sr_leg_dv_rapid_chemical_mercury_ceres = {
+	value = 0
+	if = {
+		limit = { sr_leg_phase_mercury_ceres < 150 }
+		if = {
+			limit = { sr_leg_phase_mercury_ceres < 50 }
+			value = 24.9 # offset +0
+		}
+		else = {
+			value = 23.9 # offset +1
+		}
+	}
+	else = {
+		if = {
+			limit = { sr_leg_phase_mercury_ceres < 153 }
+			value = 23.5 # offset +2
+		}
+		else = {
+			if = {
+				limit = { sr_leg_phase_mercury_ceres < 255 }
+				value = 23.6 # offsets -2, -1
+			}
+			else = {
+				value = 24.9 # offset +0
+			}
+		}
+	}
+}
 sr_leg_quarters_rapid_fusion_mercury_ceres = {
 	value = 0
 	if = {
@@ -12106,8 +12214,8 @@ sr_leg_quarters_rapid_antimatter_mercury_ceres = { value = sr_leg_quarters_antim
 sr_leg_dv_rapid_antimatter_mercury_ceres = { value = sr_leg_dv_antimatter_mercury_ceres }
 
 # ===== Mercury to Vesta (fixed) =====
-sr_leg_quarters_chemical_mercury_vesta = { value = 39 }
-sr_leg_dv_chemical_mercury_vesta = { value = 29.1 }
+sr_leg_quarters_chemical_mercury_vesta = { value = 228 }
+sr_leg_dv_chemical_mercury_vesta = { value = 19.3 }
 sr_leg_quarters_fusion_mercury_vesta = { value = 39 }
 sr_leg_dv_fusion_mercury_vesta = { value = 34.2 }
 sr_leg_quarters_torch_mercury_vesta = { value = 6 }
@@ -12124,8 +12232,8 @@ sr_leg_quarters_rapid_antimatter_mercury_vesta = { value = sr_leg_quarters_antim
 sr_leg_dv_rapid_antimatter_mercury_vesta = { value = sr_leg_dv_antimatter_mercury_vesta }
 
 # ===== Mercury to Psyche (fixed) =====
-sr_leg_quarters_chemical_mercury_psyche = { value = 52 }
-sr_leg_dv_chemical_mercury_psyche = { value = 30 }
+sr_leg_quarters_chemical_mercury_psyche = { value = 243 }
+sr_leg_dv_chemical_mercury_psyche = { value = 20.1 }
 sr_leg_quarters_fusion_mercury_psyche = { value = 52 }
 sr_leg_dv_fusion_mercury_psyche = { value = 36.6 }
 sr_leg_quarters_torch_mercury_psyche = { value = 6 }
@@ -12142,16 +12250,16 @@ sr_leg_quarters_rapid_antimatter_mercury_psyche = { value = sr_leg_quarters_anti
 sr_leg_dv_rapid_antimatter_mercury_psyche = { value = sr_leg_dv_antimatter_mercury_psyche }
 
 # ===== Mercury to Pallas (fixed) =====
-sr_leg_quarters_chemical_mercury_pallas = { value = 51 }
-sr_leg_dv_chemical_mercury_pallas = { value = 38.9 }
+sr_leg_quarters_chemical_mercury_pallas = { value = 241 }
+sr_leg_dv_chemical_mercury_pallas = { value = 27.7 }
 sr_leg_quarters_fusion_mercury_pallas = { value = 51 }
 sr_leg_dv_fusion_mercury_pallas = { value = 48.9 }
 sr_leg_quarters_torch_mercury_pallas = { value = 6 }
 sr_leg_dv_torch_mercury_pallas = { value = 400 }
 sr_leg_quarters_antimatter_mercury_pallas = { value = 4 }
 sr_leg_dv_antimatter_mercury_pallas = { value = 715 }
-sr_leg_quarters_rapid_chemical_mercury_pallas = { value = sr_leg_quarters_chemical_mercury_pallas }
-sr_leg_dv_rapid_chemical_mercury_pallas = { value = sr_leg_dv_chemical_mercury_pallas }
+sr_leg_quarters_rapid_chemical_mercury_pallas = { value = 51 }
+sr_leg_dv_rapid_chemical_mercury_pallas = { value = 38.9 }
 sr_leg_quarters_rapid_fusion_mercury_pallas = { value = 38 }
 sr_leg_dv_rapid_fusion_mercury_pallas = { value = 60 }
 sr_leg_quarters_rapid_torch_mercury_pallas = { value = sr_leg_quarters_torch_mercury_pallas }
@@ -12160,8 +12268,8 @@ sr_leg_quarters_rapid_antimatter_mercury_pallas = { value = sr_leg_quarters_anti
 sr_leg_dv_rapid_antimatter_mercury_pallas = { value = sr_leg_dv_antimatter_mercury_pallas }
 
 # ===== Mercury to Hygiea (fixed) =====
-sr_leg_quarters_chemical_mercury_hygiea = { value = 57 }
-sr_leg_dv_chemical_mercury_hygiea = { value = 29.5 }
+sr_leg_quarters_chemical_mercury_hygiea = { value = 247 }
+sr_leg_dv_chemical_mercury_hygiea = { value = 21.3 }
 sr_leg_quarters_fusion_mercury_hygiea = { value = 57 }
 sr_leg_dv_fusion_mercury_hygiea = { value = 35.8 }
 sr_leg_quarters_torch_mercury_hygiea = { value = 7 }
@@ -12187,7 +12295,7 @@ sr_leg_phase_mercury_jupiter = {
 	modulo = 295
 }
 sr_leg_quarters_chemical_mercury_jupiter = {
-	value = 113 # every month
+	value = 305 # every month
 }
 sr_leg_dv_chemical_mercury_jupiter = {
 	value = 0
@@ -12195,19 +12303,19 @@ sr_leg_dv_chemical_mercury_jupiter = {
 		limit = { sr_leg_phase_mercury_jupiter < 148 }
 		if = {
 			limit = { sr_leg_phase_mercury_jupiter < 50 }
-			value = 18.2 # offset +0
+			value = 16.7 # offset +0
 		}
 		else = {
-			value = 18.6 # offset +1
+			value = 15.1 # offset +1
 		}
 	}
 	else = {
 		if = {
 			limit = { sr_leg_phase_mercury_jupiter < 245 }
-			value = 35.7 # offset -1
+			value = 16.3 # offset -1
 		}
 		else = {
-			value = 18.2 # offset +0
+			value = 16.7 # offset +0
 		}
 	}
 }
@@ -12277,13 +12385,19 @@ sr_leg_dv_antimatter_mercury_jupiter = {
 sr_leg_quarters_rapid_chemical_mercury_jupiter = {
 	value = 0
 	if = {
-		limit = { sr_leg_phase_mercury_jupiter < 50 }
-		value = 57 # offset +0
+		limit = { sr_leg_phase_mercury_jupiter < 148 }
+		if = {
+			limit = { sr_leg_phase_mercury_jupiter < 50 }
+			value = 57 # offset +0
+		}
+		else = {
+			value = 113 # offset +1
+		}
 	}
 	else = {
 		if = {
 			limit = { sr_leg_phase_mercury_jupiter < 245 }
-			value = 113 # offsets +1, -1
+			value = 305 # offset -1
 		}
 		else = {
 			value = 57 # offset +0
@@ -12305,7 +12419,7 @@ sr_leg_dv_rapid_chemical_mercury_jupiter = {
 	else = {
 		if = {
 			limit = { sr_leg_phase_mercury_jupiter < 245 }
-			value = 35.7 # offset -1
+			value = 16.3 # offset -1
 		}
 		else = {
 			value = 26 # offset +0
@@ -12386,16 +12500,16 @@ sr_leg_quarters_rapid_antimatter_mercury_jupiter = { value = sr_leg_quarters_ant
 sr_leg_dv_rapid_antimatter_mercury_jupiter = { value = sr_leg_dv_antimatter_mercury_jupiter }
 
 # ===== Mercury to the Saturn system (fixed) =====
-sr_leg_quarters_chemical_mercury_saturn = { value = 267 }
-sr_leg_dv_chemical_mercury_saturn = { value = 20.7 }
+sr_leg_quarters_chemical_mercury_saturn = { value = 462 }
+sr_leg_dv_chemical_mercury_saturn = { value = 13.5 }
 sr_leg_quarters_fusion_mercury_saturn = { value = 217 }
 sr_leg_dv_fusion_mercury_saturn = { value = 30 }
 sr_leg_quarters_torch_mercury_saturn = { value = 14 }
 sr_leg_dv_torch_mercury_saturn = { value = 400 }
 sr_leg_quarters_antimatter_mercury_saturn = { value = 7 }
 sr_leg_dv_antimatter_mercury_saturn = { value = 1296 }
-sr_leg_quarters_rapid_chemical_mercury_saturn = { value = sr_leg_quarters_chemical_mercury_saturn }
-sr_leg_dv_rapid_chemical_mercury_saturn = { value = sr_leg_dv_chemical_mercury_saturn }
+sr_leg_quarters_rapid_chemical_mercury_saturn = { value = 267 }
+sr_leg_dv_rapid_chemical_mercury_saturn = { value = 20.7 }
 sr_leg_quarters_rapid_fusion_mercury_saturn = { value = 73 }
 sr_leg_dv_rapid_fusion_mercury_saturn = { value = 60 }
 sr_leg_quarters_rapid_torch_mercury_saturn = { value = 12 }
@@ -12404,16 +12518,16 @@ sr_leg_quarters_rapid_antimatter_mercury_saturn = { value = sr_leg_quarters_anti
 sr_leg_dv_rapid_antimatter_mercury_saturn = { value = sr_leg_dv_antimatter_mercury_saturn }
 
 # ===== Mercury to the Uranus system (fixed) =====
-sr_leg_quarters_chemical_mercury_uranus = { value = 734 }
-sr_leg_dv_chemical_mercury_uranus = { value = 20.8 }
+sr_leg_quarters_chemical_mercury_uranus = { value = 936 }
+sr_leg_dv_chemical_mercury_uranus = { value = 12.9 }
 sr_leg_quarters_fusion_mercury_uranus = { value = 615 }
 sr_leg_dv_fusion_mercury_uranus = { value = 30 }
 sr_leg_quarters_torch_mercury_uranus = { value = 25 }
 sr_leg_dv_torch_mercury_uranus = { value = 400 }
 sr_leg_quarters_antimatter_mercury_uranus = { value = 10 }
 sr_leg_dv_antimatter_mercury_uranus = { value = 1845 }
-sr_leg_quarters_rapid_chemical_mercury_uranus = { value = sr_leg_quarters_chemical_mercury_uranus }
-sr_leg_dv_rapid_chemical_mercury_uranus = { value = sr_leg_dv_chemical_mercury_uranus }
+sr_leg_quarters_rapid_chemical_mercury_uranus = { value = 734 }
+sr_leg_dv_rapid_chemical_mercury_uranus = { value = 20.8 }
 sr_leg_quarters_rapid_fusion_mercury_uranus = { value = 172 }
 sr_leg_dv_rapid_fusion_mercury_uranus = { value = 60 }
 sr_leg_quarters_rapid_torch_mercury_uranus = { value = 17 }
@@ -12422,16 +12536,16 @@ sr_leg_quarters_rapid_antimatter_mercury_uranus = { value = sr_leg_quarters_anti
 sr_leg_dv_rapid_antimatter_mercury_uranus = { value = sr_leg_dv_antimatter_mercury_uranus }
 
 # ===== Mercury to the Neptune system (fixed) =====
-sr_leg_quarters_chemical_mercury_neptune = { value = 1434 }
-sr_leg_dv_chemical_mercury_neptune = { value = 21 }
+sr_leg_quarters_chemical_mercury_neptune = { value = 1640 }
+sr_leg_dv_chemical_mercury_neptune = { value = 13.5 }
 sr_leg_quarters_fusion_mercury_neptune = { value = 1378 }
 sr_leg_dv_fusion_mercury_neptune = { value = 30 }
 sr_leg_quarters_torch_mercury_neptune = { value = 37 }
 sr_leg_dv_torch_mercury_neptune = { value = 400 }
 sr_leg_quarters_antimatter_mercury_neptune = { value = 12 }
 sr_leg_dv_antimatter_mercury_neptune = { value = 2000 }
-sr_leg_quarters_rapid_chemical_mercury_neptune = { value = sr_leg_quarters_chemical_mercury_neptune }
-sr_leg_dv_rapid_chemical_mercury_neptune = { value = sr_leg_dv_chemical_mercury_neptune }
+sr_leg_quarters_rapid_chemical_mercury_neptune = { value = 1434 }
+sr_leg_dv_rapid_chemical_mercury_neptune = { value = 21 }
 sr_leg_quarters_rapid_fusion_mercury_neptune = { value = 272 }
 sr_leg_dv_rapid_fusion_mercury_neptune = { value = 60 }
 sr_leg_quarters_rapid_torch_mercury_neptune = { value = 23 }
@@ -12440,8 +12554,8 @@ sr_leg_quarters_rapid_antimatter_mercury_neptune = { value = sr_leg_quarters_ant
 sr_leg_dv_rapid_antimatter_mercury_neptune = { value = sr_leg_dv_antimatter_mercury_neptune }
 
 # ===== Mercury to Pluto (fixed) =====
-sr_leg_quarters_chemical_mercury_pluto = { value = 2395 }
-sr_leg_dv_chemical_mercury_pluto = { value = 28.1 }
+sr_leg_quarters_chemical_mercury_pluto = { value = 2607 }
+sr_leg_dv_chemical_mercury_pluto = { value = 21.2 }
 sr_leg_quarters_fusion_mercury_pluto = { value = 2395 }
 sr_leg_dv_fusion_mercury_pluto = { value = 33.5 }
 sr_leg_quarters_torch_mercury_pluto = { value = 50 }
@@ -12458,8 +12572,8 @@ sr_leg_quarters_rapid_antimatter_mercury_pluto = { value = 14 }
 sr_leg_dv_rapid_antimatter_mercury_pluto = { value = 2699 }
 
 # ===== Mercury to Eris (fixed) =====
-sr_leg_quarters_chemical_mercury_eris = { value = 5554 }
-sr_leg_dv_chemical_mercury_eris = { value = 27.2 }
+sr_leg_quarters_chemical_mercury_eris = { value = 5755 }
+sr_leg_dv_chemical_mercury_eris = { value = 22.9 }
 sr_leg_quarters_fusion_mercury_eris = { value = 5554 }
 sr_leg_dv_fusion_mercury_eris = { value = 37.7 }
 sr_leg_quarters_torch_mercury_eris = { value = 111 }
@@ -12476,8 +12590,8 @@ sr_leg_quarters_rapid_antimatter_mercury_eris = { value = 21 }
 sr_leg_dv_rapid_antimatter_mercury_eris = { value = 4000 }
 
 # ===== Mercury to Makemake (fixed) =====
-sr_leg_quarters_chemical_mercury_makemake = { value = 2943 }
-sr_leg_dv_chemical_mercury_makemake = { value = 29 }
+sr_leg_quarters_chemical_mercury_makemake = { value = 3160 }
+sr_leg_dv_chemical_mercury_makemake = { value = 22.8 }
 sr_leg_quarters_fusion_mercury_makemake = { value = 2943 }
 sr_leg_dv_fusion_mercury_makemake = { value = 35.2 }
 sr_leg_quarters_torch_mercury_makemake = { value = 59 }
@@ -12494,8 +12608,8 @@ sr_leg_quarters_rapid_antimatter_mercury_makemake = { value = 15 }
 sr_leg_dv_rapid_antimatter_mercury_makemake = { value = 2929 }
 
 # ===== Mercury to Haumea (fixed) =====
-sr_leg_quarters_chemical_mercury_haumea = { value = 2471 }
-sr_leg_dv_chemical_mercury_haumea = { value = 31.5 }
+sr_leg_quarters_chemical_mercury_haumea = { value = 2671 }
+sr_leg_dv_chemical_mercury_haumea = { value = 24 }
 sr_leg_quarters_fusion_mercury_haumea = { value = 2471 }
 sr_leg_dv_fusion_mercury_haumea = { value = 39.1 }
 sr_leg_quarters_torch_mercury_haumea = { value = 56 }
@@ -12512,8 +12626,8 @@ sr_leg_quarters_rapid_antimatter_mercury_haumea = { value = 15 }
 sr_leg_dv_rapid_antimatter_mercury_haumea = { value = 2853 }
 
 # ===== Mercury to Sedna (fixed) =====
-sr_leg_quarters_chemical_mercury_sedna = { value = 5964 }
-sr_leg_dv_chemical_mercury_sedna = { value = 27.3 }
+sr_leg_quarters_chemical_mercury_sedna = { value = 6190 }
+sr_leg_dv_chemical_mercury_sedna = { value = 20.5 }
 sr_leg_quarters_fusion_mercury_sedna = { value = 5964 }
 sr_leg_dv_fusion_mercury_sedna = { value = 35.2 }
 sr_leg_quarters_torch_mercury_sedna = { value = 101 }
@@ -43189,7 +43303,7 @@ sr_leg_quarters_rapid_antimatter_sedna_haumea = { value = 25 }
 sr_leg_dv_rapid_antimatter_sedna_haumea = { value = 4000 }
 
 # ===== The cheapest leg out of each location, at any phase =====
-sr_leg_dv_min_from_chemical_mercury = { value = 7.9 }
+sr_leg_dv_min_from_chemical_mercury = { value = 2.3 }
 sr_leg_dv_min_from_fusion_mercury = { value = 30 }
 sr_leg_dv_min_from_torch_mercury = { value = 156 }
 sr_leg_dv_min_from_antimatter_mercury = { value = 266 }
@@ -43259,7 +43373,7 @@ sr_leg_dv_min_from_torch_sedna = { value = 400 }
 sr_leg_dv_min_from_antimatter_sedna = { value = 2000 }
 
 # ===== The leg home to Earth at its best month =====
-sr_leg_dv_best_chemical_mercury_earth = { value = 16.1 }
+sr_leg_dv_best_chemical_mercury_earth = { value = 7.8 }
 sr_leg_dv_best_fusion_mercury_earth = { value = 30.2 }
 sr_leg_dv_best_torch_mercury_earth = { value = 226 }
 sr_leg_dv_best_antimatter_mercury_earth = { value = 392 }

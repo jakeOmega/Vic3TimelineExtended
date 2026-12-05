@@ -867,7 +867,7 @@ The months a colony fleet takes (solar colonization slices 2-3 design § 2), rou
 
 ## Fleets' legs
 
-The legs between the eighteen fleet locations (solar colonization slice 6 design § 1.2), in `common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: Mercury to Mercury, Venus to Venus, Mars to Mars, Ceres to Ceres, Vesta to Vesta, Psyche to Psyche, Pallas to Pallas, Hygiea to Hygiea, the Jupiter system to Jupiter, the Saturn system to Saturn, the Uranus system to Uranus, the Neptune system to Neptune, Pluto to Pluto, Eris to Eris, Makemake to Makemake, Haumea to Haumea, Sedna to Sedna. Departure from a planet's system starts in its loose capture orbit (eccentricity 0.9), from Earth in the 200 km parking orbit; arrival is that capture orbit, a rendezvous at a small body. Chemical's delta-v is the cheapest transfer of the departure's month (into Mercury, from anywhere but Venus, the cheaper of that and MESSENGER's route by Venus flybys: the chemical leg to Venus in the same months, then 1,382 days and 2.3 km/s, MESSENGER's last Venus flyby to Mercury orbit); fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. Times are in quarter-months (a quarter is 7.61 days: the fleets' clock ticks on the 1st, 8th, 15th and 22nd), rounded, at least 1; a better drive is never slower.
+The legs between the eighteen fleet locations (solar colonization slice 6 design § 1.2), in `common/script_values/sr_fleet_legs_generated.txt`. Each location is measured to one body: Mercury to Mercury, Venus to Venus, Mars to Mars, Ceres to Ceres, Vesta to Vesta, Psyche to Psyche, Pallas to Pallas, Hygiea to Hygiea, the Jupiter system to Jupiter, the Saturn system to Saturn, the Uranus system to Uranus, the Neptune system to Neptune, Pluto to Pluto, Eris to Eris, Makemake to Makemake, Haumea to Haumea, Sedna to Sedna. Departure from a planet's system starts in its loose capture orbit (eccentricity 0.9), from Earth in the 200 km parking orbit; arrival is that capture orbit, a rendezvous at a small body. Chemical's delta-v is the cheapest transfer of the departure's month (into Mercury, from anywhere but Venus, the cheaper of that and MESSENGER's route by Venus flybys: the chemical leg to Venus in the same months, then 1,382 days and 2.3 km/s, MESSENGER's last Venus flyby to Mercury orbit; out of Mercury, the same backwards: that tail, then the chemical leg from Venus 45 months later, or to Venus the tail alone); fusion's the shortest transfer within its budget; a torch's acceleration × time, at most its cap. Times are in quarter-months (a quarter is 7.61 days: the fleets' clock ticks on the 1st, 8th, 15th and 22nd), rounded, at least 1; a better drive is never slower.
 
 | Leg | Kind | Cycle (months) | Mean cycle's worst miss (months) | Chemical, quarters · km/s | Fusion, quarters · km/s | Fusion torch, quarters · km/s | Antimatter, quarters · km/s |
 |---|---|---|---|---|---|---|---|
@@ -888,23 +888,23 @@ The legs between the eighteen fleet locations (solar colonization slice 6 design
 | Earth and the Moon → Makemake | exact | — | — | 3001 · 16.5 | 1310 · 30 | 58 · 400 | 16 · 2000 |
 | Earth and the Moon → Haumea | exact | — | — | 2507 · 16.8 | 1153 · 30 | 55 · 400 | 15 · 2000 |
 | Earth and the Moon → Sedna | exact | — | — | 6040 · 13.9 | 1254 · 30 | 110 · 400 | 27 · 2000 |
-| Mercury → Earth and the Moon | cycle | 3.81 | 1.32 | 13 · 16.1 | 11 · 30.2 | 4 · 253 | 2 · 431 |
-| Mercury → Venus | cycle | 4.75 | 0.50 | 9 · 7.9 | 4 · 30 | 3 · 223 | 2 · 361 |
-| Mercury → Mars | cycle | 3.31 | 1.65 | 23 · 25.2 | 23 · 35.6 | 5 · 298 | 3 · 516 |
-| Mercury → Ceres | cycle | 3.05 | 0.29 | 48 · 24.9 | 43 · 30.9 | 6 · 400 | 4 · 719 |
-| Mercury → Vesta | fixed | — | — | 39 · 29.1 | 39 · 34.2 | 6 · 377 | 3 · 651 |
-| Mercury → Psyche | fixed | — | — | 52 · 30 | 52 · 36.6 | 6 · 400 | 4 · 720 |
-| Mercury → Pallas | fixed | — | — | 51 · 38.9 | 51 · 48.9 | 6 · 400 | 4 · 715 |
-| Mercury → Hygiea | fixed | — | — | 57 · 29.5 | 57 · 35.8 | 7 · 400 | 4 · 748 |
-| Mercury → the Jupiter system | cycle | 2.95 | 0.34 | 113 · 18.2 | 44 · 30 | 9 · 400 | 5 · 979 |
-| Mercury → the Saturn system | fixed | — | — | 267 · 20.7 | 217 · 30 | 14 · 400 | 7 · 1296 |
-| Mercury → the Uranus system | fixed | — | — | 734 · 20.8 | 615 · 30 | 25 · 400 | 10 · 1845 |
-| Mercury → the Neptune system | fixed | — | — | 1434 · 21 | 1378 · 30 | 37 · 400 | 12 · 2000 |
-| Mercury → Pluto | fixed | — | — | 2395 · 28.1 | 2395 · 33.5 | 50 · 400 | 15 · 2000 |
-| Mercury → Eris | fixed | — | — | 5554 · 27.2 | 5554 · 37.7 | 111 · 400 | 27 · 2000 |
-| Mercury → Makemake | fixed | — | — | 2943 · 29 | 2943 · 35.2 | 59 · 400 | 16 · 2000 |
-| Mercury → Haumea | fixed | — | — | 2471 · 31.5 | 2471 · 39.1 | 56 · 400 | 16 · 2000 |
-| Mercury → Sedna | fixed | — | — | 5964 · 27.3 | 5964 · 35.2 | 101 · 400 | 25 · 2000 |
+| Mercury → Earth and the Moon | cycle | 3.81 | 1.32 | 201 · 7.8 | 11 · 30.2 | 4 · 253 | 2 · 431 |
+| Mercury → Venus | cycle | 4.75 | 0.50 | 182 · 2.3 | 4 · 30 | 3 · 223 | 2 · 361 |
+| Mercury → Mars | cycle | 3.31 | 1.65 | 211 · 15.1 | 23 · 35.6 | 5 · 298 | 3 · 516 |
+| Mercury → Ceres | cycle | 3.05 | 0.29 | 238 · 23.2 | 43 · 30.9 | 6 · 400 | 4 · 719 |
+| Mercury → Vesta | fixed | — | — | 228 · 19.3 | 39 · 34.2 | 6 · 377 | 3 · 651 |
+| Mercury → Psyche | fixed | — | — | 243 · 20.1 | 52 · 36.6 | 6 · 400 | 4 · 720 |
+| Mercury → Pallas | fixed | — | — | 241 · 27.7 | 51 · 48.9 | 6 · 400 | 4 · 715 |
+| Mercury → Hygiea | fixed | — | — | 247 · 21.3 | 57 · 35.8 | 7 · 400 | 4 · 748 |
+| Mercury → the Jupiter system | cycle | 2.95 | 0.34 | 305 · 16.7 | 44 · 30 | 9 · 400 | 5 · 979 |
+| Mercury → the Saturn system | fixed | — | — | 462 · 13.5 | 217 · 30 | 14 · 400 | 7 · 1296 |
+| Mercury → the Uranus system | fixed | — | — | 936 · 12.9 | 615 · 30 | 25 · 400 | 10 · 1845 |
+| Mercury → the Neptune system | fixed | — | — | 1640 · 13.5 | 1378 · 30 | 37 · 400 | 12 · 2000 |
+| Mercury → Pluto | fixed | — | — | 2607 · 21.2 | 2395 · 33.5 | 50 · 400 | 15 · 2000 |
+| Mercury → Eris | fixed | — | — | 5755 · 22.9 | 5554 · 37.7 | 111 · 400 | 27 · 2000 |
+| Mercury → Makemake | fixed | — | — | 3160 · 22.8 | 2943 · 35.2 | 59 · 400 | 16 · 2000 |
+| Mercury → Haumea | fixed | — | — | 2671 · 24 | 2471 · 39.1 | 56 · 400 | 16 · 2000 |
+| Mercury → Sedna | fixed | — | — | 6190 · 20.5 | 5964 · 35.2 | 101 · 400 | 25 · 2000 |
 | Venus → Earth and the Moon | cycle | 19.18 | 0.48 | 19 · 1.8 | 5 · 30 | 4 · 234 | 2 · 369 |
 | Venus → Mercury | cycle | 4.75 | 0.73 | 9 · 7.9 | 7 · 30 | 3 · 179 | 2 · 357 |
 | Venus → Mars | cycle | 10.97 | 0.59 | 29 · 4.6 | 10 · 30 | 5 · 309 | 3 · 519 |
@@ -1207,19 +1207,19 @@ A fleet of rapid response hulls alone flies at its own drive with 2 times its de
 | Mercury → Venus | 6 · 19.1 | 3 · 60 | 3 · 223 | 2 · 361 |
 | Mercury → Mars | 23 · 25.2 | 15 · 60 | 5 · 298 | 3 · 516 |
 | Mercury → Ceres | 48 · 24.9 | 16 · 60 | 6 · 400 | 4 · 719 |
-| Mercury → Vesta | 39 · 29.1 | 20 · 60 | 6 · 377 | 3 · 651 |
-| Mercury → Psyche | 52 · 30 | 28 · 60 | 6 · 400 | 4 · 720 |
+| Mercury → Vesta | 228 · 19.3 | 20 · 60 | 6 · 377 | 3 · 651 |
+| Mercury → Psyche | 243 · 20.1 | 28 · 60 | 6 · 400 | 4 · 720 |
 | Mercury → Pallas | 51 · 38.9 | 38 · 60 | 6 · 400 | 4 · 715 |
-| Mercury → Hygiea | 57 · 29.5 | 31 · 60 | 7 · 400 | 4 · 748 |
+| Mercury → Hygiea | 247 · 21.3 | 31 · 60 | 7 · 400 | 4 · 748 |
 | Mercury → the Jupiter system | 57 · 26 | 25 · 60 | 9 · 400 | 5 · 979 |
 | Mercury → the Saturn system | 267 · 20.7 | 73 · 60 | 12 · 748 | 7 · 1296 |
 | Mercury → the Uranus system | 734 · 20.8 | 172 · 60 | 17 · 800 | 10 · 1845 |
 | Mercury → the Neptune system | 1434 · 21 | 272 · 60 | 23 · 800 | 12 · 2000 |
-| Mercury → Pluto | 2395 · 28.1 | 759 · 60 | 30 · 800 | 14 · 2699 |
-| Mercury → Eris | 5554 · 27.2 | 1879 · 60 | 60 · 800 | 21 · 4000 |
-| Mercury → Makemake | 2943 · 29 | 825 · 60 | 34 · 800 | 15 · 2929 |
-| Mercury → Haumea | 2471 · 31.5 | 837 · 60 | 33 · 800 | 15 · 2853 |
-| Mercury → Sedna | 5964 · 27.3 | 1883 · 60 | 55 · 800 | 20 · 3883 |
+| Mercury → Pluto | 2607 · 21.2 | 759 · 60 | 30 · 800 | 14 · 2699 |
+| Mercury → Eris | 5755 · 22.9 | 1879 · 60 | 60 · 800 | 21 · 4000 |
+| Mercury → Makemake | 3160 · 22.8 | 825 · 60 | 34 · 800 | 15 · 2929 |
+| Mercury → Haumea | 2671 · 24 | 837 · 60 | 33 · 800 | 15 · 2853 |
+| Mercury → Sedna | 6190 · 20.5 | 1883 · 60 | 55 · 800 | 20 · 3883 |
 | Venus → Earth and the Moon | 12 · 3.6 | 3 · 60 | 3 · 234 | 2 · 369 |
 | Venus → Mercury | 8 · 16.7 | 5 · 60 | 3 · 179 | 2 · 357 |
 | Venus → Mars | 18 · 9.8 | 7 · 60 | 5 · 309 | 3 · 519 |
@@ -1511,11 +1511,11 @@ Mean cycle 3.81 months, epoch 330 hundredths from 1800.01; the fitted cycle is w
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -2 | 13 · 26.4 | 13 · 34.8 | 4 · 244 | 2 · 432 |
-| -1 | 13 · 23.3 | 13 · 36.1 | 4 · 263 | 2 · 458 |
-| +0 | 13 · 16.1 | 11 · 30.2 | 4 · 253 | 2 · 431 |
-| +1 | 13 · 19.3 | 13 · 32 | 4 · 227 | 2 · 392 |
-| +2 | 13 · 26.1 | 13 · 36.4 | 4 · 226 | 2 · 399 |
+| -2 | 201 · 8.8 | 13 · 34.8 | 4 · 244 | 2 · 432 |
+| -1 | 201 · 7.9 | 13 · 36.1 | 4 · 263 | 2 · 458 |
+| +0 | 201 · 7.8 | 11 · 30.2 | 4 · 253 | 2 · 431 |
+| +1 | 201 · 8.2 | 13 · 32 | 4 · 227 | 2 · 392 |
+| +2 | 201 · 8.8 | 13 · 36.4 | 4 · 226 | 2 · 399 |
 
 ### Mercury → Venus: by months from the mean cycle's optimum
 
@@ -1523,11 +1523,11 @@ Mean cycle 4.75 months, epoch 88 hundredths from 1800.01; the fitted cycle is wi
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -2 | 9 · 28.2 | 9 · 36.9 | 4 · 230 | 2 · 415 |
-| -1 | 9 · 16.6 | 7 · 30.2 | 4 · 253 | 2 · 435 |
-| +0 | 9 · 7.9 | 4 · 30 | 3 · 223 | 2 · 361 |
-| +1 | 9 · 12.4 | 9 · 30 | 2 · 156 | 1 · 266 |
-| +2 | 9 · 18.9 | 9 · 31 | 3 · 196 | 2 · 362 |
+| -2 | 182 · 2.3 | 9 · 36.9 | 4 · 230 | 2 · 415 |
+| -1 | 182 · 2.3 | 7 · 30.2 | 4 · 253 | 2 · 435 |
+| +0 | 182 · 2.3 | 4 · 30 | 3 · 223 | 2 · 361 |
+| +1 | 182 · 2.3 | 9 · 30 | 2 · 156 | 1 · 266 |
+| +2 | 182 · 2.3 | 9 · 31 | 3 · 196 | 2 · 362 |
 
 ### Mercury → Mars: by months from the mean cycle's optimum
 
@@ -1535,11 +1535,11 @@ Mean cycle 3.31 months, epoch 137 hundredths from 1800.01; the fitted cycle is w
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -2 | 23 · 27.4 | 23 · 38.3 | 5 · 296 | 3 · 514 |
-| -1 | 23 · 26.9 | 23 · 38.5 | 5 · 305 | 3 · 529 |
-| +0 | 23 · 25.2 | 23 · 35.6 | 5 · 298 | 3 · 516 |
-| +1 | 23 · 24.6 | 23 · 35.7 | 5 · 296 | 3 · 514 |
-| +2 | 23 · 27.2 | 23 · 38.3 | 5 · 302 | 3 · 524 |
+| -2 | 211 · 14.2 | 23 · 38.3 | 5 · 296 | 3 · 514 |
+| -1 | 211 · 24.2 | 23 · 38.5 | 5 · 305 | 3 · 529 |
+| +0 | 211 · 15.1 | 23 · 35.6 | 5 · 298 | 3 · 516 |
+| +1 | 211 · 18.9 | 23 · 35.7 | 5 · 296 | 3 · 514 |
+| +2 | 211 · 14.1 | 23 · 38.3 | 5 · 302 | 3 · 524 |
 
 ### Mercury → Ceres: by months from the mean cycle's optimum
 
@@ -1547,11 +1547,11 @@ Mean cycle 3.05 months, epoch 246 hundredths from 1800.01; the fitted cycle is w
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -2 | 48 · 42.1 | 48 · 54.8 | 6 · 398 | 4 · 724 |
-| -1 | 48 · 42.1 | 48 · 54.8 | 6 · 398 | 4 · 724 |
-| +0 | 48 · 24.9 | 43 · 30.9 | 6 · 400 | 4 · 719 |
-| +1 | 48 · 27.7 | 48 · 35.2 | 6 · 380 | 3 · 658 |
-| +2 | 48 · 33.9 | 48 · 48 | 6 · 390 | 4 · 684 |
+| -2 | 238 · 23.6 | 48 · 54.8 | 6 · 398 | 4 · 724 |
+| -1 | 238 · 23.6 | 48 · 54.8 | 6 · 398 | 4 · 724 |
+| +0 | 238 · 23.2 | 43 · 30.9 | 6 · 400 | 4 · 719 |
+| +1 | 238 · 23.9 | 48 · 35.2 | 6 · 380 | 3 · 658 |
+| +2 | 238 · 23.5 | 48 · 48 | 6 · 390 | 4 · 684 |
 
 ### Mercury → the Jupiter system: by months from the mean cycle's optimum
 
@@ -1559,9 +1559,9 @@ Mean cycle 2.95 months, epoch 145 hundredths from 1800.01; the fitted cycle is w
 
 | Months | Chemical (quarters · km/s) | Fusion (quarters · km/s) | Fusion torch (quarters · km/s) | Antimatter (quarters · km/s) |
 |---|---|---|---|---|
-| -1 | 113 · 35.7 | 113 · 53.9 | 9 · 400 | 5 · 970 |
-| +0 | 113 · 18.2 | 44 · 30 | 9 · 400 | 5 · 979 |
-| +1 | 113 · 18.6 | 113 · 30 | 9 · 400 | 5 · 923 |
+| -1 | 305 · 16.3 | 113 · 53.9 | 9 · 400 | 5 · 970 |
+| +0 | 305 · 16.7 | 44 · 30 | 9 · 400 | 5 · 979 |
+| +1 | 305 · 15.1 | 113 · 30 | 9 · 400 | 5 · 923 |
 
 ### Venus → Earth and the Moon: by months from the mean cycle's optimum
 
