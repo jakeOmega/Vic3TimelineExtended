@@ -456,7 +456,9 @@ AUDITS: tuple[Audit, ...] = (
         tags=("tooltip_walk",),
         post_load=False,
         report=None,
-        note="`--root <scripted GUI, event id or decision>` lists one root's flags with their call chains. "
+        note="`--root <scripted GUI, event id or decision>` lists one root's flags with their call chains, "
+             "then its reads of names other code keeps set, each with the write that keeps it: such a read "
+             "logs only where that code has not yet run, as on a save from before the name (#2394). "
              "It reads `script_call_graph.py` to tell which effects run outside a tooltip. Not on reload: "
              "a run takes about 25 s cold and 13 to 15 s warm.",
     ),
