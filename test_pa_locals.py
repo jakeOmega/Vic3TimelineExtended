@@ -24,6 +24,9 @@ Pinned:
   its holder holds the state in a civil war; the rule off takes every modifier and keeps the locals, and the pulse puts
   them back; where the uprising won, the winner takes the loser's locals in its states onto its own index; a deleted
   state leaves the index;
+- the fall's cells (FallCellsTest, the owner's answers of 2026-12-05): each local that ends in a fall rolls once at 50
+  while the cells are open; one that goes over adds a quarter of its strength to the cells, past their ceiling up to
+  100, and writes 474, the others 473; the module then wears the cells down to the ceiling; nothing but a fall rolls;
 - the verbs (VerbTest): where its own local stands at the state a verb lands in (the target firm's seat), the verb's
   reach is the larger of the local's and the open body's, plus 0.25, and as before where none stands or the
   organization is hidden; a firm's strikebreaking presses its local at the firm's seat in place of its open body, up to
@@ -83,6 +86,8 @@ class LRun(Run):
         self.engine_skips = set()       # modifier lines the model engine leaves out of its sums (one line broken)
         self.empty_orders = 0           # ordered walks run over an empty list
         self.root = None                # root, where a test names it (a scripted GUI's country)
+        self.roll = lambda chance: False    # a random = { chance } effect's roll: none passes unless a test says so
+        self.chances = []               # each roll's chance, in the order rolled
 
     def value(self, raw, scope):
         # a scope's modifier sum: its base (_base_<name>) and each copy's lines (UNITS) times its multiplier, unless the
@@ -152,6 +157,14 @@ class LRun(Run):
             return
         if key == "remove_global_variable":
             self.w.glob.vars.pop(val, None)
+            return
+        if key == "random":
+            # the fall's roll for each local (te_pa_lc_fall_one): its chance read, the body run where the test's roll
+            # passes
+            chance = self.num(self.fields(val)["chance"], scope)
+            self.chances.append(chance)
+            if self.roll(chance):
+                self.effect([x for x in val if x[0] not in ("chance", "modifier")], scope)
             return
         if key == "clamp_variable":
             f = self.fields(val)
@@ -537,6 +550,10 @@ class ModifierTest(unittest.TestCase):
         self.assertEqual(w.home.lists["te_pa_lc_states"], [])
 
 
+# The fall's lines (te_pa_lc_fall_one): 473 a local closed, 474 a local gone over to the organization's secret cells.
+FALL_LINES = ("473", "474")
+
+
 def ledger(run):
     """The ledger codes the run writes, in order (te_pa_ledger_add and te_pa_ledger_firm are logged, not run)."""
     lines = []
@@ -548,7 +565,8 @@ def ledger(run):
 class FallTest(unittest.TestCase):
     """The review's F1 (decision: the locals end at the fall, as the open body is zeroed): when its organization falls
     from the open stages to Underground or Armed, or is banned, every local it holds ends at once, each with its line
-    (471), wherever it stands (a state the uprising against its country holds too); the count, the open count and the
+    (473, or 474 where it goes over to the cells: FallCellsTest), wherever it stands (a state the uprising against its
+    country holds too); the count, the open count and the
     upkeep's sum are 0 at once and nothing is paid after. A movement merely gone (the suspend) is no fall. A ceiling that
     drops but stays above 0 wears a local down in the ordinary way."""
 
@@ -570,7 +588,9 @@ class FallTest(unittest.TestCase):
     def assert_none_left(self, w, locs, lines):
         for s in locs:
             self.assertEqual(([k for k in s.vars if k.startswith("te_pa_st_lc_")], mods(s)), ([], []), s.name)
-        self.assertEqual(lines.count("471"), 3)
+        # one fall line a local (473 closed, or 474 gone over to the cells), never 471's "worn down to nothing"
+        self.assertEqual(len([v for v in lines if v in FALL_LINES]), 3)
+        self.assertNotIn("471", lines)
         self.assertFalse(w.home.lists.get("te_pa_lc_states"))
         self.assertEqual(org_vars(w), {"te_pa_lc_n": 0.0, "te_pa_lc_open_n": 0.0, "te_pa_lc_upk_sum": 0.0})
 
@@ -606,7 +626,8 @@ class FallTest(unittest.TestCase):
         run = runner(w)
         lines = ledger(run)
         run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
-        self.assertNotIn("471", lines)
+        self.assertFalse({"471", *FALL_LINES} & set(lines))
+        self.assertEqual(run.chances, [])
         self.assertEqual(org_vars(w), {"te_pa_lc_n": 0.0, "te_pa_lc_open_n": 0.0, "te_pa_lc_upk_sum": 0.0})
 
     def test_the_cards_follow_at_the_refresh_the_card_system_makes(self):
@@ -633,7 +654,8 @@ class FallTest(unittest.TestCase):
         w, locs, run = self.world()
         lines = ledger(run)
         run.run("te_pa_org_suspend = yes", w.mv)
-        self.assertNotIn("471", lines)
+        self.assertFalse({"471", *FALL_LINES} & set(lines))
+        self.assertEqual(run.chances, [])
         for s in locs:
             self.assertEqual(s.vars[st("mult")], 0.0)
         self.assertEqual(w.home.lists["te_pa_lc_states"], list(locs))
@@ -648,6 +670,132 @@ class FallTest(unittest.TestCase):
         self.assertLess(s.vars[st("str")], 40.0)
         self.assertGreater(s.vars[st("str")], 30.0)
         self.assertEqual(lines, [])
+
+
+class FallCellsTest(unittest.TestCase):
+    """The owner's answer of 2026-12-05 to the fall's decision ("fine, but perhaps locals should have a chance of
+    spawning the cells or whatever they are called here"; te_pa_lc_fall_one). The locals still end at the fall. Each, as
+    it ends, rolls once at te_pa_lc_fall_cell_chance (50) while the organization's secret cells are open. A local that
+    goes over adds te_pa_lc_fall_cell_share (a quarter) of its strength to the cells and writes 474; one that does not
+    writes 473. The gain passes the cells' ceiling where it comes to it, up to 100, the strength module's top (the
+    owner, 2026-12-05: "they are already organized when they go underground, but the police then break them up if they
+    can"), and the module then wears the cells down toward the ceiling at 5 a year. A fall to Underground, a fall to
+    Armed and a ban each roll; a ban while the uprising holds the organization at Moderate, its cells closed, rolls
+    nothing. Nothing but a fall rolls."""
+
+    def world(self, org=40.0, cell_raw=60.0, strengths=(40, 60, 20)):
+        """The Union, Moderate, its open body at org, its locals in A, B and C at strengths (40, 60 and 20); the cells'
+        ceiling's raw sum of its terms pinned at cell_raw (0 at Moderate, where the cells are closed)."""
+        w = World()
+        w.mv.vars["te_pa_org"] = org
+        locs = tuple(w.local(n, s, mult=s / 100, upk=15) for n, s in zip("ABC", strengths))
+        w.mv.vars.update({"te_pa_lc_n": 3.0, "te_pa_lc_open_n": 0.0, "te_pa_lc_upk_sum": 45.0})
+        run = runner(w, {"te_pa_ct_cell_raw": cell_raw})
+        return w, locs, run
+
+    @staticmethod
+    def rolls(run, *passes):
+        it = iter(passes)
+        run.roll = lambda chance: next(it)
+
+    def test_the_two_numbers_are_named(self):
+        w, _locs, run = self.world()
+        self.assertEqual(run.value("te_pa_lc_fall_cell_chance", w.mv), 50.0)
+        self.assertEqual(run.value("te_pa_lc_fall_cell_share", w.mv), 0.25)
+
+    def test_each_local_rolls_once_and_one_gone_over_adds_a_quarter_of_its_strength(self):
+        w, locs, run = self.world()
+        self.assertEqual(run.value("te_pa_cell_ceiling_value", w.mv), 0.0)      # closed at Moderate
+        self.rolls(run, True, False, True)
+        lines = ledger(run)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        self.assertEqual(run.chances, [50.0, 50.0, 50.0])
+        # the fall's half of the open body (20), then A's quarter (10) and C's (5), under the ceiling of 60 read at
+        # Underground; B stays out
+        self.assertEqual(w.mv.vars["te_pa_cell"], 35.0)
+        self.assertEqual(lines, ["474", "473", "474", "361"])
+        for s in locs:
+            self.assertEqual([k for k in s.vars if k.startswith("te_pa_st_lc_")], [], s.name)
+        self.assertNotIn("te_pa_lc_fall_over", w.mv.vars)
+        self.assertNotIn("te_pa_lc_fall_str", w.mv.vars)
+
+    def test_a_fall_to_underground_a_fall_to_armed_and_a_ban_each_roll(self):
+        for how in ("te_pa_org_stage_set = { TO = 3 WHY = 1 }", "te_pa_org_stage_set = { TO = 4 WHY = 1 }",
+                    "te_pa_osa_ban = yes"):
+            with self.subTest(how):
+                w, _locs, run = self.world()
+                self.rolls(run, True, True, True)
+                lines = ledger(run)
+                run.run(how, w.mv)
+                # one roll a local: the ban's second call of the fall (te_pa_lc_fall_click) finds none left
+                self.assertEqual(run.chances, [50.0, 50.0, 50.0])
+                self.assertEqual(w.mv.vars["te_pa_cell"], 20.0 + 10.0 + 15.0 + 5.0)
+                self.assertEqual(lines.count("474"), 3)
+
+    def test_it_passes_the_ceiling_and_stops_at_100(self):
+        w, _locs, run = self.world(cell_raw=30.0)
+        self.rolls(run, True, True, True)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        self.assertEqual(run.value("te_pa_cell_ceiling_value", w.mv), 30.0)
+        self.assertEqual(w.mv.vars["te_pa_cell"], 50.0)                        # 20 + 10 + 15 + 5, past the 30
+        w, _locs, run = self.world(org=100.0, strengths=(100, 100, 100))
+        self.rolls(run, True, True, True)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        self.assertEqual(w.mv.vars["te_pa_cell"], 100.0)                       # 50 + 25 x 3 = 125, held at 100
+
+    def test_cells_the_falls_half_put_above_the_ceiling_still_gain(self):
+        w, _locs, run = self.world(org=80.0, cell_raw=30.0)
+        self.rolls(run, True, True, True)
+        lines = ledger(run)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        self.assertEqual(w.mv.vars["te_pa_cell"], 70.0)                        # half of 80, then 10 + 15 + 5
+        self.assertEqual(lines.count("474"), 3)
+
+    def test_above_the_ceiling_the_module_wears_the_cells_down(self):
+        # the police break them up if they can: 5 a year above the ceiling (te_pa_over_ceiling_year), none bought
+        w, _locs, run = self.world(cell_raw=30.0)
+        self.rolls(run, True, True, True)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        for _quarter in range(4):
+            run.run("te_pa_org_h_quarter = { H = cell }", w.mv)
+        self.assertEqual((w.mv.vars["te_pa_cell"], w.mv.vars["te_pa_cell_st"]), (45.0, 2.0))
+
+    def test_none_go_over_and_the_cells_are_the_falls_alone(self):
+        w, _locs, run = self.world()
+        self.rolls(run, False, False, False)
+        lines = ledger(run)
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 1 }", w.mv)
+        self.assertEqual(w.mv.vars["te_pa_cell"], 20.0)
+        self.assertEqual(lines, ["473", "473", "473", "361"])
+
+    def test_a_ban_that_moves_no_stage_with_the_cells_closed_rolls_nothing(self):
+        w, _locs, run = self.world()
+        w.mv.vars["te_pa_org_cw"] = 1.0                      # its movement's uprising holds it at Moderate
+        self.rolls(run)                                      # a roll would raise StopIteration
+        lines = ledger(run)
+        run.run("te_pa_osa_ban = yes", w.mv)
+        self.assertEqual(w.mv.vars["te_pa_stage"], 1.0)
+        self.assertEqual(run.chances, [])
+        self.assertNotIn("te_pa_cell", w.mv.vars)
+        self.assertEqual(lines.count("473"), 3)
+
+    def test_nothing_but_a_fall_rolls(self):
+        # a local worn to nothing (471), a state another country took (no line), a movement gone (no line)
+        w = World()
+        w.mv.vars["te_pa_funds"] = 0.0
+        w.local("A", 1)
+        run = runner(w)
+        self.rolls(run)
+        lines = ledger(run)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.assertEqual(lines, ["471"])
+        w2, locs, run2 = self.world()
+        self.rolls(run2)
+        locs[0].owner = w2.abroad
+        run2.run("te_pa_lc_state_monthly = yes", locs[0])
+        run2.run("te_pa_org_suspend = yes", w2.mv)
+        self.assertEqual((run.chances, run2.chances), ([], []))
+        self.assertNotIn("te_pa_cell", w2.mv.vars)
 
 
 class VerbTest(unittest.TestCase):
@@ -1049,6 +1197,8 @@ class WiringTest(unittest.TestCase):
         "te_pa_lc_prune": {"te_pa_lc_quarter_mv"},
         "te_pa_lc_fall": {"te_pa_org_holdings_move", "te_pa_lc_fall_click"},
         "te_pa_lc_fall_click": {"te_pa_osa_ban"},
+        "te_pa_lc_fall_one": {"te_pa_lc_fall_mv"},
+        "te_pa_org_cell_take_local": {"te_pa_lc_fall_one"},
         "te_pa_lc_sb_spill": {"te_pa_orgv_sb_hit"},
         "te_pa_lc_unname": {"te_pa_orgv_unname"},
     }

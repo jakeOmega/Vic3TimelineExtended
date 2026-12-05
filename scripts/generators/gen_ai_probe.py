@@ -765,6 +765,9 @@ PA_LEDGER = {
     471: ("routine", "closes a local worn down to nothing"),
     # step 5: Open a Local Here, the state's as the holdings on request (463-466) are
     472: ("state", "opens a local at its government's request"),
+    # the owner's note of 2026-12-05 (te_pa_lc_fall_one): a local closed at its organization's fall, routine as 471 is
+    473: ("routine", "closes a local as it goes underground"),
+    474: ("routine", "folds a local into its secret cells as it goes underground"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

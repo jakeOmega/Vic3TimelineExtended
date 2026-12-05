@@ -4434,6 +4434,14 @@
   "472": [
    "state",
    "opens a local at its government's request"
+  ],
+  "473": [
+   "routine",
+   "closes a local as it goes underground"
+  ],
+  "474": [
+   "routine",
+   "folds a local into its secret cells as it goes underground"
   ]
  }
 }
