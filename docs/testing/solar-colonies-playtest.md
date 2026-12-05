@@ -2267,3 +2267,34 @@ Fleet Destination's weeks (quarter-months). Full Colonies, a console fleet of ra
    fleet of rapid response alone at Earth with 13 km/s on chemical rockets: Jupiter's row reads 132 weeks and
    8.2 (the ordinary leg) where with 26 it reads 45 and 16.6. Its km/s column's hover says it takes the
    faster leg when it carries enough. An ordinary fleet's rows don't change.
+
+## The Belt's and the Kuiper Belt's worlds a fleet location each (2026-12-05)
+
+The owner: "it feels very odd that a fleet at Pluto can defend Makemake or whatever, when those worlds are much
+further than almost any pair of current locations." Fleets now go to seventeen locations, where they went to nine.
+Each of the five asteroids (Ceres, Vesta, Psyche, Pallas, Hygiea) and each of the five Kuiper Belt worlds (Pluto,
+Eris, Makemake, Haumea, Sedna) is a location, with legs to and from every other, its own battles, blockades and
+arrival notice. The Kuiper Belt's single window body on Pluto's orbit is now five, from JPL's elements for each
+world. The map and the Colonies view keep their nine groups. A saved fleet's location code keeps its meaning:
+the Asteroid Belt's is Ceres's, the Kuiper Belt's Pluto's. No self-check: the legs are script values the tests
+evaluate, and the chains are generated from one table. Full Colonies.
+
+1. **Locations.** The strip is on two lines: Earth Orbit to Hygiea (eight), then Jupiter to Sedna (nine), each
+   line with its captions' column. Each asteroid wears the asteroid icon and each Kuiper world the dwarf planet,
+   and the hover names the world. A fleet card's head wears the icon of the world where the fleet is or is bound.
+   Nothing overflows the panel's column, in the journal entry or in the Timeline Extended window.
+2. **Fleet Destination.** From Earth on chemical rockets, the asteroids' rows read their own trips: Vesta about
+   53 weeks and 10.8 km/s at its window's best month, Ceres 63 and 12.6, Pallas 67 and 17 in red (no chemical
+   fleet's tanks reach it). Each row's window cell shows that world's own window. From Ceres, Vesta's row reads a
+   trip of its own, not none.
+3. **A battle at one world, not its neighbor.** At war, send an enemy fleet to Vesta while ours holds orbit at
+   Ceres: no battle, and Ceres's column doesn't count the enemy fleet. Send ours on to Vesta: they fight there, the
+   battle notice names Vesta, and only colonies at Vesta are blockaded. The arrival notice reads "Fleet Arrived:
+   Vesta".
+4. **Colony ships to the asteroids.** On chemical rockets under Full, a colony ship for Vesta, Psyche or Hygiea
+   leaves only in the months around that world's own window (it used to leave on Ceres's), and Pallas's hover
+   in the Colony Target window says it can never be reached on our drive. A fleet whose Kuiper Belt world is
+   taken on landing is lost with its progress; it no longer goes on to another Kuiper Belt world.
+5. **The month's cost.** The monthly combat pass and the four battle ticks now go over seventeen locations. In a
+   late Full Colonies game with fleets out, compare how long a month takes on fast speed with a 1.5.0 save of
+   the same date. Note any slowdown you can see.
