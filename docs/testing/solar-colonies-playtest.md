@@ -2249,11 +2249,13 @@ Fleet Destination's weeks (quarter-months). Full Colonies, a console fleet of ra
 5. **Colony ships.** A chemical fleet of rapid response alone catches an enemy chemical colony fleet at its
    location, and not a fusion one (it caught both before). The `colony_ship_caught` self-check line now gives
    `catcher_pace` to one decimal (0.5 for it).
-6. **Texts.** The Rapid Response Ship concept says a fleet of nothing else carries twice the propellant of its
-   drive, so it flies faster than other fleets on that drive, and in battle is still slower than fleets on the
-   next drive. The
+6. **Texts.** The Rapid Response Ship concept says a fleet of them alone carries twice the propellant of its
+   drive and outpaces other fleets on that drive, that when it carries too little for its faster leg it takes
+   their slower leg (since 2026-12-05), and that in battle it is still slower than fleets on the next drive.
+   The Warship concept says warships and rapid response ships take a fleet's losses first. The
    Pursue button's hover says a better drive is faster and, on the same drive, rapid response alone. Neither
-   says "one drive faster"; both fit their boxes.
+   says "one drive faster"; all fit their boxes, the Fleets window's Rapid Response hover (497 characters
+   with the names) above all.
 7. **The raid on Jupiter.** Item 7 of "The owner's rules notes" above, with the new figures: note whether 11
    months against 33 reads right, and how the slow way home plays.
 8. **Short of its own leg, its drive's (follow-up, 2026-12-05).** The owner, on the review's finding that a

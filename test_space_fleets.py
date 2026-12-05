@@ -5083,6 +5083,30 @@ class RapidResponseDeltaVTest(unittest.TestCase):
         for local in ("sr_fl_leg_dv", "sr_fl_leg_quarters"):
             self.assertLess(dispatch.index(f"set_local_variable = {{ name = {local} value = "), spend, local)
 
+    def test_the_concept_names_the_slower_leg_and_fits_its_hovers(self):
+        """The owner, 2026-12-05, asked whether the concept should name the fallback at the cost of
+        other text: "sure". It does, and every hover it fills stays at or under long_tooltip_audit's
+        500 characters with the concept links read as their names, the Fleets window's role hover
+        (its figure line after) the longest. The battle screening it dropped is the warships' concept's."""
+        loc = _loc_english()
+        desc = loc["concept_sr_role_rapid_desc"]
+        self.assertIn("When it carries too little for its faster leg, it takes their slower leg.", desc)
+        self.assertIn("In battle it is still slower than fleets on the next drive.", desc)
+        self.assertIn("Warships and [concept_sr_role_rapid]s take a fleet's losses first",
+                      loc["concept_sr_role_warship_desc"])
+
+        def shown(value, depth=0):
+            self.assertLess(depth, 6)
+            value = re.sub(r"\$(\w+)\$", lambda m: shown(loc[m.group(1)], depth + 1), value)
+            value = re.sub(r"\[(concept_\w+)\]", lambda m: shown(loc[m.group(1)], depth + 1), value)
+            return re.sub(r"#\w+ ", "", value).replace("#!", "").replace("\\n", "\n")
+        hovers = {"concept": loc["concept_sr_role_rapid"] + "\n" + desc}
+        hovers.update((k, loc[k]) for k in ("je_space_race_widget_fw_role_rapid_tt",
+                                            "je_space_race_widget_sc_role_rapid_tt"))
+        for name, value in hovers.items():
+            with self.subTest(hover=name):
+                self.assertLessEqual(len(shown(value)), 500)
+
     def test_a_stranded_rapid_fleet_reads_its_drive_s_cheapest_leg(self):
         """At every pace, rapid response alone or not: away from a dock, out of supply, stranded below
         its drive's cheapest leg out of where it is, and not at it."""
