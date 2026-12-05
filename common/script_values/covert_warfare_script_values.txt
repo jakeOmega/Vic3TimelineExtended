@@ -93,25 +93,30 @@ covert_alert_ops_high = {
 covert_ops_funding_defense_ic_per_level = 5
 
 # The target's own funding counts against every operation run against it
-# (#2397, 2026-12-04): the same cumulative table as the operator's stealth
-# above, read at the target's level (+3 / +8 / +13 / +19 at levels 2-5) and
-# added to the raw score, times this share. 0.5 (the owner, 2026-12-04: "I
-# might do defender at half"): +1.5 / +4 / +6.5 / +9.5. Funding stays worth
-# twice as much to the operator as to the target, so equal funding no longer
-# cancels: two services both at 5 are nearly blind to each other (10 - 19 +
-# 9.5 = 0.5 % before counterintelligence and efficiency), and matching a
-# rival's funding does not restore the base. A target that outspends the
-# operator still raises the risk, and one that funds nothing adds nothing.
-# 1, the alternative (the independent review's recommendation), is a full
-# mirror: at equal funding the two cancel and the base stands. 0 is main
-# before #2397, where the target's funding counted only through the capacity
-# iw_funding_defense adds (+20 at level 5, about 1.5 points against a rival of
-# ~200 capacity). Tables: covert_warfare.md § Detection.
-# The counter's figures print one decimal (|1) where a half shows: in
-# je_iw_op_row_det_table (iw_det_tgt_fund), je_iw_ci_counter,
-# je_iw_ci_counter_tt, iw_increase_funding_effect_tt,
-# iw_decrease_funding_effect_tt, concept_funding_stealth_desc and
-# concept_operation_detection_desc (covert_funding_counter_at_5).
+# (#2397, 2026-12-04). Since 2026-12-05 matched funding cancels, and only the
+# target's lead counts at this share (covert_target_funding_counter): the
+# same cumulative table as the operator's stealth above (3 / 8 / 13 / 19 at
+# levels 2-5), read at both levels, gives the target
+#   min(target's, operator's) + share x max(0, target's - operator's)
+# raw points. The part the operator matches cancels its stealth in full, an
+# operator that outspends the target keeps its whole lead, and a target that
+# outspends the operator adds this share of its lead: an operator at 3
+# against a target at 5 meets 8 + 0.5 x 11 = +13.5 against its own -8. Equal
+# funding therefore leaves the base (two services both at 5: 10 %, not the
+# 0.5 % of the flat half), and a target that funds nothing adds nothing.
+# Before 2026-12-05 the share multiplied the target's whole table (+1.5 / +4
+# / +6.5 / +9.5), so equal funding did not cancel and two services both at 5
+# were nearly blind to each other. The coordinator offered this form for that
+# case; the owner, 2026-12-05: "this looks great!". The share stays 0.5 (the
+# owner, 2026-12-04: "I might do defender at half"). 1 counts the target's
+# whole lead (the full mirror, the independent review's recommendation of
+# 2026-12-04); 0 counts the matched part only. Tables: covert_warfare.md
+# § Detection, **Matched funding cancels**.
+# The text that says the lead counts "at half" (je_iw_op_row_det_table,
+# je_iw_ci_counter_tt, concept_funding_stealth_desc) follows this value by
+# hand. The operation row prints the counter to one decimal (|1,
+# iw_det_tgt_fund), as a half-point lead shows there; the defender's own
+# displays print the whole table (covert_funding_counter_at_N, |0).
 covert_ops_defender_funding_share = 0.5
 
 # Target counterintelligence: detection penalty from target IC advantage
@@ -385,8 +390,10 @@ covert_ai_influence_floor = 300
 # Since #2397 a target's own funding counts against every operation run
 # against it (covert_target_funding_counter): an AI at funding 1 against a
 # service at 5 is caught about two months in five, and a great power at 3
-# against one at 5 about one in six (at a defender share of 1: the 50 %
-# ceiling and one in four). Against a target that funds its
+# against one at 5 about one in five (20.2 % at the review's 2029
+# capacities since matched funding cancels, 2026-12-05; 16.2 % at the flat
+# half before; at a defender share of 1: the 50 % ceiling and one in four).
+# Against a target that funds its
 # own service covert_ai_outspent_levels or more above ours, the AI launches a
 # hostile operation only in a month whose roll passed (iw_ai_dares_outspent,
 # rolled at covert_ai_outspent_weight in je_covert_warfare's monthly pulse;
@@ -856,13 +863,33 @@ covert_detection_efficiency_factor = {
 	max = covert_detection_efficiency_factor_max
 }
 
-# The target's funding counter (#2397): covert_ops_detection_funding_N_reduction
-# summed to the target's level, times covert_ops_defender_funding_share, raw
-# points added before efficiency. var:iw_tgt_funding_staging is the target's
-# iw_funding_level, staged per operation by covert_op_refresh_detection (0 for
-# a target with no covert service).
+# The target's funding counter (#2397; matched funding cancels since
+# 2026-12-05): the raw points the target's own funding adds to an operation
+# against it, before efficiency. The owner accepted the form on 2026-12-05
+# ("this looks great!"): funding the operator matches cancels in full, and only
+# the target's lead over the operator counts, at covert_ops_defender_funding_share
+# (0.5). In points of the stealth table:
+#   counter = min(target's, operator's) + share x max(0, target's - operator's)
+# written as the matched part plus the shared lead, each its own value below.
+# Both at 5: 19 + 0 cancels the operator's -19. Operator at 3, target at 5:
+# 8 + 0.5 x 11 = 13.5. Operator at 5, target at 3: 8 + 0, the operator keeps
+# 11. Operator at 0 or 1: share x the target's table (9.5 at 5).
 # Scope: operator country
 covert_target_funding_counter = {
+	value = covert_target_funding_matched
+	add = {
+		value = covert_target_funding_lead
+		multiply = covert_ops_defender_funding_share
+	}
+}
+
+# The stealth table read at the target's level: covert_ops_detection_funding_N_reduction
+# summed to it (3 / 8 / 13 / 19 at levels 2-5). var:iw_tgt_funding_staging is
+# the target's iw_funding_level, staged per operation by
+# covert_op_refresh_detection (0 for a target with no covert service); unset,
+# the table reads 0.
+# Scope: operator country
+covert_target_funding_stealth = {
 	value = 0
 	if = {
 		limit = { has_variable = iw_tgt_funding_staging }
@@ -882,8 +909,53 @@ covert_target_funding_counter = {
 			limit = { var:iw_tgt_funding_staging >= 5 }
 			add = covert_ops_detection_funding_5_reduction
 		}
-		multiply = covert_ops_defender_funding_share
 	}
+}
+
+# The same table read at the operator's own level: the Funding Stealth that
+# covert_operation_detection_chance subtracts. A value of its own so the
+# counter can set the two side by side.
+# Scope: operator country
+covert_operator_funding_stealth = {
+	value = 0
+	if = {
+		limit = { has_variable = iw_funding_level }
+		if = {
+			limit = { var:iw_funding_level >= 2 }
+			add = covert_ops_detection_funding_2_reduction
+		}
+		if = {
+			limit = { var:iw_funding_level >= 3 }
+			add = covert_ops_detection_funding_3_reduction
+		}
+		if = {
+			limit = { var:iw_funding_level >= 4 }
+			add = covert_ops_detection_funding_4_reduction
+		}
+		if = {
+			limit = { var:iw_funding_level >= 5 }
+			add = covert_ops_detection_funding_5_reduction
+		}
+	}
+}
+
+# The target's lead: how many points of the table the target's level holds
+# above the operator's, 0 when the operator matches or outspends it.
+# max(0, target's - operator's).
+# Scope: operator country
+covert_target_funding_lead = {
+	value = covert_target_funding_stealth
+	subtract = covert_operator_funding_stealth
+	min = 0
+}
+
+# The matched part: the target's table up to the operator's, which cancels
+# that much of the operator's stealth in full. min(target's, operator's),
+# written as the target's table less its lead.
+# Scope: operator country
+covert_target_funding_matched = {
+	value = covert_target_funding_stealth
+	subtract = covert_target_funding_lead
 }
 
 # The target's covert efficiency as a whole percent, for the operation row's
@@ -1279,32 +1351,34 @@ covert_funding_ci_ic_at_5 = {
 # What our funding adds to the Detection Risk of every foreign operation
 # against us (#2397): covert_target_funding_counter, read from our side. At
 # each level for the Counterintelligence row's hover, at ours for the row,
-# and one level up or down for the funding stepper's hover.
+# and one level up or down for the funding stepper's hover. Since matched
+# funding cancels (2026-12-05) the counter depends on the operator's level as
+# well, so these show the most our funding adds: the whole table at the
+# level, which an operator funded at that level or higher meets (it cancels
+# that operator's stealth up to the level). Against an operator funded lower
+# only our lead over it counts, at covert_ops_defender_funding_share: against
+# one at 0 or 1 that is the share of the table, half at 0.5. The row's hover
+# says so in words.
 covert_funding_counter_at_2 = {
 	value = covert_funding_detect_reduction_at_2
-	multiply = covert_ops_defender_funding_share
 }
 
 covert_funding_counter_at_3 = {
 	value = covert_funding_detect_reduction_at_3
-	multiply = covert_ops_defender_funding_share
 }
 
 covert_funding_counter_at_4 = {
 	value = covert_funding_detect_reduction_at_4
-	multiply = covert_ops_defender_funding_share
 }
 
 covert_funding_counter_at_5 = {
 	value = covert_funding_detect_reduction_at_5
-	multiply = covert_ops_defender_funding_share
 }
 
 covert_funding_counter_display = {
 	value = 0
 	owner = {
 		add = covert_ops_funding_detection_reduction_display
-		multiply = covert_ops_defender_funding_share
 	}
 }
 
@@ -1327,7 +1401,6 @@ covert_funding_counter_at_next_up = {
 			limit = { covert_funding_next_level_up >= 5 }
 			add = covert_ops_detection_funding_5_reduction
 		}
-		multiply = covert_ops_defender_funding_share
 	}
 }
 
@@ -1350,7 +1423,6 @@ covert_funding_counter_at_next_down = {
 			limit = { covert_funding_next_level_down >= 5 }
 			add = covert_ops_detection_funding_5_reduction
 		}
-		multiply = covert_ops_defender_funding_share
 	}
 }
 
