@@ -2845,8 +2845,9 @@ covert_counterintel_support_action = {
 # Agitators, money and a story about home rule, carried out to the target's
 # colonies in the solar system. No modifier: once established, every colony
 # the target holds gains autonomy each month, sr_cov_incite_autonomy_base
-# (0.5) x the operation's phase x priority (1 to 4), through the space
-# race's sr_cov_incite_autonomy (covert_ops_apply_all_phase_effects); one of
+# (0.5) x the operation's phase x priority (1 to 4), as a term of each
+# colony's pressure (the space race's sr_cov_colony_pushes_refresh), so the
+# target's drift hover shows it, unattributed (owner, 2026-12-04); one of
 # fewer than sr_free_colony_minimum people gains nothing, and the operation
 # starts only against a target holding a larger one. A colony at 100 breaks
 # away and becomes a free colony. Moderate tier: meddling in how the target
@@ -2926,7 +2927,7 @@ covert_incite_autonomy_action = {
 			}
 		}
 		# A colony needs sr_free_colony_minimum people for autonomy to build
-		# (sr_site_aut_add_at), so outposts alone are nothing to incite.
+		# (sr_site_aut_pressure_<key>), so outposts alone are nothing to incite.
 		custom_tooltip = {
 			text = iw_target_holds_peopled_colony_tt
 			scope:target_country = { sr_life_has_colony = { MIN = sr_free_colony_minimum } }
@@ -3038,8 +3039,9 @@ covert_incite_autonomy_action = {
 # populous colony. No modifier: once established, that colony loses
 # sr_cov_sabotage_share (1%) of its people each month and gains
 # sr_cov_sabotage_autonomy (0.25) autonomy, both x the operation's phase x
-# priority (1 to 4), through the space race's sr_cov_sabotage_colony
-# (covert_ops_apply_all_phase_effects). Severe tier: people die. Needs a
+# priority (1 to 4), through the space race's monthly totals
+# (sr_cov_colony_pushes_refresh): the colony's drift hover shows both,
+# unattributed (owner, 2026-12-04). Severe tier: people die. Needs a
 # Seasoned agency to launch (possible only: a running operation survives the
 # agency's score falling, as nuclear sabotage does). Only under the simple and
 # full colony settings; lapses when the target holds no colony.
