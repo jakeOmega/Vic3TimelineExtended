@@ -1930,12 +1930,13 @@ values (`floor = yes` inside an `add = { }` block) is already used in `extra_scr
    concept reads 13 km/s for chemical rockets.
 7. **A chemical-era raid on Jupiter (an owner decision to watch).** At war with an AI power that holds a
    colony at Jupiter of under 60,000 people, in the chemical era: a fleet of 40 rapid response alone flies its
-   own drive at 1.5 times the delta-V (since 2026-12-05; at fusion pace, about 8 months, before), about 14
+   own drive at twice the delta-V (since 2026-12-05; at fusion pace, about 8 months, before), about 11
    months at the window's optimum, against 33 for any defender on chemical rockets, and AI colonies are rarely
    garrisoned. Wear its integrity to 0 and Close In: the 4 battalions aboard seize it. Note whether the AI
-   ever answers in time, and how the raiders fare on 12 months of supply (2 months at 5% before they land,
-   and one more for each month they stay; the leg home takes 17 months at best and, with 12.5 of its 19.5
-   km/s spent on the way out, more propellant than is left, unless the colony seized has a Spaceport). If the raid is too strong, see the PR's "Decisions the owner may want to revisit".
+   ever answers in time, and how the raiders fare on 12 months of supply (they land with under a month left,
+   and lose 5% for each month they stay past it; the leg home takes 13.5 months at best and, with 16.6 of its
+   26 km/s spent on the way out, needs at least 11.0, more than is left, unless the colony seized has a
+   Spaceport; the owner: "I am fine with no way home and with running out of supply"). If the raid is too strong, see the PR's "Decisions the owner may want to revisit".
 8. **The lumpy marine loss.** A fleet of 30 rapid response alone with 3 battalions aboard takes a little
    damage in a battle (29.4): its room reads 2, and one battalion leaves the fleet at the month's trim (it
    leaves service; damage kills no one). Repair at Earth gives the room back in a month or two, and the
@@ -2214,28 +2215,30 @@ Full Colonies, with programme fleets in flight.
 ## Rapid response's delta-V (2026-12-05)
 
 The owner's answer to decision list item 3 (rapid response raids): "Maybe we should just have them always have
-~50% more delta V than other ships at the same drive?" A fleet of rapid response hulls alone now flies its own
-drive with 1.5 times its propellant (`sr_fl_rapid_dv_factor`, from `gen_launch_windows.RAPID_DV_FACTOR`) and its
-own legs, the fastest transfer that spends at most 1.5 times what an ordinary fleet's leg costs; until then it
-flew one drive ahead. Its battle pace is its drive's plus 0.5. No self-check: the readers are script values
-the tests evaluate. Figures are from Earth at the window's optimum, in Fleet Destination's weeks
-(quarter-months). Full Colonies, a console fleet of rapid response alone at Earth.
+~50% more delta V than other ships at the same drive?", and, having seen 1.5's trips: "Could we do double the
+delta V? I am fine with no way home and with running out of supply and not catching the more advanced drive". A
+fleet of rapid response hulls alone now flies its own drive with twice its propellant (`sr_fl_rapid_dv_factor`,
+from `gen_launch_windows.RAPID_DV_FACTOR`) and its own legs, the fastest transfer that spends at most twice what
+an ordinary fleet's leg costs; until then it flew one drive ahead. Its battle pace is its drive's plus 0.5. No
+self-check: the readers are script values the tests evaluate. Figures are from Earth at the window's optimum, in
+Fleet Destination's weeks (quarter-months). Full Colonies, a console fleet of rapid response alone at Earth.
 
-1. **The Propellant gauge.** On chemical rockets the gauge's full is 19.5, shown as a whole number, where an
-   ordinary chemical fleet's is 13; on fusion 90, the torch 1,500, antimatter 7,500. Transfer a warship point
-   in: the full falls to the drive's own (13 on chemical rockets) and Fleet Destination's rows turn to an
-   ordinary fleet's. The gauge's hover ends "They add 0 km/s to the N km/s the fleet carries without them"
-   (it said "its drive gives", which the 1.5 times figure made wrong).
-2. **Fleet Destination, chemical rockets.** Mars reads 29 weeks and 6.7 km/s against an ordinary fleet's 35
-   and 4.4; the Asteroid Belt 44 and 18.5 (63 and 12.6); Jupiter 55 and 12.5 (132 and 8.2); Saturn 112 and
-   13.8 (292 and 9.0). The window cells show "Open now" or "In N months" as for any chemical fleet, and more
-   months read white: the Asteroid Belt in 8 of its 19 months (an ordinary fleet 2), the Kuiper Belt in a few
-   (19.4 at the optimum; never for an ordinary fleet).
-3. **Fleet Destination, fusion and the torch.** On fusion: Mars 9 weeks (12), the Belt 19 (25), Jupiter 25
-   (31), Saturn 50 (65), each at 45 km/s against 30. On the torch Mars reads as for an ordinary torch
-   fleet (5 weeks), Jupiter 9 at the optimum and 8 in about half the months where an ordinary torch fleet
-   takes 9, and Saturn 12 (14) at 600 km/s. From Earth, antimatter reads as an ordinary
-   antimatter fleet's everywhere short of the Kuiper Belt.
+1. **The Propellant gauge.** On chemical rockets the gauge's full is 26, where an ordinary chemical fleet's is
+   13; on fusion 120, the torch 2,000, antimatter 10,000. Transfer a warship point in: the full falls to the
+   drive's own (13 on chemical rockets) and Fleet Destination's rows turn to an ordinary fleet's. The gauge's
+   hover ends "They add 0 km/s to the N km/s the fleet carries without them" (it said "its drive gives", which
+   the doubled figure made wrong).
+2. **Fleet Destination, chemical rockets.** Mars reads 23 weeks and 8.9 km/s against an ordinary fleet's 35
+   and 4.4; the Asteroid Belt 29 and 24.6 (63 and 12.6); Jupiter 45 and 16.6 (132 and 8.2); Saturn 89 and
+   18.4 (292 and 9.0). The window cells show "Open now" or "In N months" as for any chemical fleet, and more
+   months read white: the Asteroid Belt in 14 of its 19 months (an ordinary fleet 2), the Kuiper Belt in 11 of
+   15 (25.8 at the optimum; never for an ordinary fleet). In the months well off the optimum the rows read as
+   an ordinary fleet's, slow and cheap.
+3. **Fleet Destination, fusion and the torch.** On fusion: Mars 7 weeks (12), the Belt 15 (25), Jupiter 21
+   (31), Saturn 42 (65), each at 60 km/s against 30. On the torch Mars reads as for an ordinary torch fleet
+   (5 weeks), Jupiter 9 at the optimum and 8 in about half the months where an ordinary torch fleet takes 9,
+   and Saturn 12 (14) at 766 km/s. From Earth, antimatter reads as an ordinary antimatter fleet's everywhere
+   short of the Kuiper Belt (14 weeks against 15).
 4. **Battles.** At war, at Mars: a chemical fleet of rapid response alone on Avoid slips a chemical warship
    fleet, but a fusion warship fleet catches it. A torch fleet with Pursue on runs down a fusion fleet of
    rapid response alone that breaks off (it got away before). A fusion rapid response fleet with Pursue on
@@ -2243,10 +2246,9 @@ the tests evaluate. Figures are from Earth at the window's optimum, in Fleet Des
 5. **Colony ships.** A chemical fleet of rapid response alone catches an enemy chemical colony fleet at its
    location, and not a fusion one (it caught both before). The `colony_ship_caught` self-check line now gives
    `catcher_pace` to one decimal (0.5 for it).
-6. **Texts.** The Rapid Response Ship concept says a fleet of nothing else carries 1.5 times the propellant of
-   its drive, and is faster than other fleets on the same drive but slower than fleets on the next one. The
+6. **Texts.** The Rapid Response Ship concept says a fleet of nothing else carries twice the propellant of its
+   drive, and is faster than other fleets on the same drive but slower than fleets on the next one. The
    Pursue button's hover says a better drive is faster and, on the same drive, rapid response alone. Neither
    says "one drive faster"; both fit their boxes.
-7. **The raid on Jupiter.** Item 7 of "The owner's rules notes" above, with the new figures: note whether 14
-   months against 33 still reads as too strong, and whether the raiders' trip home without a Spaceport feels
-   like a fair price.
+7. **The raid on Jupiter.** Item 7 of "The owner's rules notes" above, with the new figures: note whether 11
+   months against 33 reads right, and how a raid with no way home without a Spaceport plays.

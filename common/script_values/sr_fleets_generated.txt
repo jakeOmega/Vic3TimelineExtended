@@ -14,11 +14,12 @@
 #   sr_fl_<n>_leg_quarters_<loc>, _leg_dv_<loc> the leg from where it is, at its pace (quarters: ticks)
 
 # Rapid response's multiple of its drive's delta-V (the owner, 2026-12-05:
-# "~50% more delta V than other ships at the same drive"), from
+# "~50% more delta V than other ships at the same drive", then "Could we do
+# double the delta V?"), from
 # gen_launch_windows.RAPID_DV_FACTOR, which also sets the legs it buys
 # (sr_leg_*_rapid_<drive>_<a>_<b>): a fleet of rapid response hulls alone carries
 # this many times its drive's propellant (sr_fl_<n>_capacity_base). Any scope.
-sr_fl_rapid_dv_factor = { value = 1.5 }
+sr_fl_rapid_dv_factor = { value = 2 }
 
 # --- Slot 1 ---
 sr_fl_1_war_value = {

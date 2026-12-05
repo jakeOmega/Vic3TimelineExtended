@@ -1077,18 +1077,20 @@ class FleetLegsTest(unittest.TestCase):
 
     def test_the_file_stays_a_sane_size(self):
         # 12,400 lines in months; about 15,000 in quarters (2026-11-25), whose curves have more steps;
-        # about 25,400 with rapid response's own tables for each drive (2026-12-05: its own drive at
-        # 1.5 times the delta-V, where it read the next drive's).
+        # about 26,500 with rapid response's own tables for each drive (2026-12-05: its own drive at
+        # twice the delta-V, where it read the next drive's).
         lines = _raw("common", "script_values", "sr_fleet_legs_generated.txt").count("\n")
-        self.assertLess(lines, 27_500)
+        self.assertLess(lines, 29_000)
 
 
 class RapidResponseLegsTest(unittest.TestCase):
     """The owner, 2026-12-05 (decision list item 3, rapid response raids): "these ships are supposed
     to represent building ships with a focus on speed, but the delta V gain from chemical to fusion is
     large. Maybe we should just have them always have ~50% more delta V than other ships at the same
-    drive?" A fleet of rapid response hulls alone flies its own drive at RAPID_DV_FACTOR times the
-    delta-V (until then, one drive ahead): the fastest transfer that spends at most that multiple of
+    drive?" And, having seen 1.5's trips: "Could we do double the delta V? I am fine with no way home
+    and with running out of supply and not catching the more advanced drive". A fleet of rapid
+    response hulls alone flies its own drive at RAPID_DV_FACTOR (2) times the delta-V (until then,
+    one drive ahead): the fastest transfer that spends at most that multiple of
     an ordinary fleet's leg (chemical: the departure's cheapest, at most the multiple of a chemical
     fleet's propellant; fusion: its budget; the torch and antimatter: their caps)."""
 
@@ -1098,8 +1100,8 @@ class RapidResponseLegsTest(unittest.TestCase):
         cls.by = {(p.a, p.b): p for p in legs()}
         cls.cap = glw.fleet_capacity("chemical")
 
-    def test_the_factor_is_the_owner_s_half_again(self):
-        self.assertEqual(glw.RAPID_DV_FACTOR, 1.5)
+    def test_the_factor_is_the_owner_s_double(self):
+        self.assertEqual(glw.RAPID_DV_FACTOR, 2)
         self.assertEqual(self.cap, 13)
 
     def test_never_slower_than_its_drive_and_a_better_drive_never_slower(self):
@@ -1115,7 +1117,7 @@ class RapidResponseLegsTest(unittest.TestCase):
 
     def test_faster_where_it_spends_more(self):
         """Where its leg is faster than an ordinary fleet's on the same drive, it spends more on it,
-        and no more than its budget: 1.5 times fusion's 30 km/s, or 1.5 times a chemical fleet's 13."""
+        and no more than its budget: twice fusion's 30 km/s, or twice a chemical fleet's 13."""
         faster = {d.key: 0 for d in glw.DRIVES}
         for p in legs():
             for d in glw.DRIVES:
@@ -1149,15 +1151,18 @@ class RapidResponseLegsTest(unittest.TestCase):
 
     def test_the_raid_on_jupiter(self):
         """Item 3's raid: by chemical rocket, a rapid response fleet reached Jupiter in about 8 months
-        (fusion's legs) against 33 for any defender. Now it flies its own drive's faster transfer: well
-        under the 33 months, still slower than a fusion fleet, and longer than its 12 months of supply.
-        A round trip no longer fits its propellant (fusion's 60 km/s carried one before)."""
+        (fusion's legs) against 33 for any defender. Now it flies its own drive's faster transfer: about
+        a third of the 33 months, and still slower than a fusion fleet (the owner: "not catching the
+        more advanced drive"). A round trip doesn't fit its propellant (fusion's 60 km/s carried one
+        before; the owner: "I am fine with no way home")."""
         p, home = self.by[("earth", "jupiter")], self.by[("jupiter", "earth")]
         window = (-1, 0, 1)
         rapid = min(p.rapid_quarters["chemical"][o] for o in window)
-        self.assertLess(rapid, min(p.quarters["chemical"][o] for o in window) / 2)
+        self.assertLess(rapid, min(p.quarters["chemical"][o] for o in window) / 2.5)
         self.assertGreater(rapid, min(p.quarters["fusion"][o] for o in window))
-        self.assertGreater(rapid / 4, 12)
+        for drive, ahead in (("fusion", "torch"), ("torch", "antimatter")):
+            self.assertGreater(min(p.rapid_quarters[drive][o] for o in window),
+                               min(p.quarters[ahead][o] for o in window), drive)
         self.assertGreater(p.rapid_dv["chemical"][0] + min(home.rapid_dv["chemical"].values()),
                            glw.RAPID_DV_FACTOR * self.cap)
 

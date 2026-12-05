@@ -233,15 +233,18 @@ DRIVES = (
 # Rapid response (the owner, 2026-12-05: "these ships are supposed to represent
 # building ships with a focus on speed, but the delta V gain from chemical to
 # fusion is large. Maybe we should just have them always have ~50% more delta V
-# than other ships at the same drive?"). A fleet of rapid response hulls alone
-# flies at its own drive with this many times that drive's delta-V: its
+# than other ships at the same drive?"; and, having seen 1.5's trips: "This
+# seems roughly right, but is a little slower than I was hoping. Could we do
+# double the delta V? I am fine with no way home and with running out of supply
+# and not catching the more advanced drive"). A fleet of rapid response hulls
+# alone flies at its own drive with this many times that drive's delta-V: its
 # propellant capacity (sr_fl_rapid_dv_factor, which gen_space_fleets writes
 # from this into its sr_fleets_generated.txt for sr_fl_<n>_capacity_base), and
 # what each leg may spend, on the fastest transfer that allows
 # (rapid_leg_figures, the legs file's sr_leg_*_rapid_*). Change it here and
 # re-run this generator and gen_space_fleets (a server reload runs both);
 # nothing else holds the number.
-RAPID_DV_FACTOR = 1.5
+RAPID_DV_FACTOR = 2.0
 # The script value a fleet's chemical capacity is read from (the rapid chemical
 # legs' ceiling: RAPID_DV_FACTOR x it, so every month whose cheapest transfer a
 # full rapid response fleet carries is open to it).
@@ -2103,7 +2106,7 @@ def main() -> int:
         print("launch windows: current")
     if args.dry_run:
         legs = render_legs(plan_legs())
-        print(f"{LEGS_OUT}: {legs.count(chr(10))} lines (keep it under about 27,500)")
+        print(f"{LEGS_OUT}: {legs.count(chr(10))} lines (keep it under about 29,000)")
     return int(args.check and result["changed"])
 
 

@@ -368,7 +368,7 @@ class WhoFightsTest(unittest.TestCase):
 
     def test_rapid_response_alone_is_faster_than_its_drive_s_other_fleets(self):
         # Both torch (2); B all rapid response: pace 2.5 (its drive and half a level, since
-        # 2026-12-05: its own drive at 1.5 times the delta-V), so it slips A.
+        # 2026-12-05: its own drive at twice the delta-V), so it slips A.
         w = _two(players=["A", "B"])
         w.fleet("A", 1, "mars", drive=2, war=100)
         w.fleet("B", 1, "mars", drive=2, avoid=True, rapid=100)

@@ -4991,7 +4991,7 @@ class SupplyInTransitTest(unittest.TestCase):
 
 class RapidResponseDeltaVTest(unittest.TestCase):
     """The owner, 2026-12-05: "Maybe we should just have them always have ~50% more delta V than
-    other ships at the same drive?" A fleet of rapid response hulls alone flies its own drive with
+    other ships at the same drive?", then "Could we do double the delta V?" A fleet of rapid response hulls alone flies its own drive with
     sr_fl_rapid_dv_factor (gen_launch_windows.RAPID_DV_FACTOR, written here by the generator) times
     its propellant and that drive's rapid response legs; its pace is its drive's and half a level
     more, so it outruns its drive's other fleets in a battle and not the next drive's."""
@@ -4999,7 +4999,10 @@ class RapidResponseDeltaVTest(unittest.TestCase):
     def test_the_factor_is_written_from_the_generator_s_one_constant(self):
         values = _strip(_raw(gsf.ROOT / gsf.VALUES_OUT))
         self.assertIn(f"sr_fl_rapid_dv_factor = {{ value = {gsf.glw._num(gsf.glw.RAPID_DV_FACTOR)} }}", values)
-        self.assertEqual(gsf.glw.RAPID_DV_FACTOR, 1.5)
+        self.assertEqual(gsf.glw.RAPID_DV_FACTOR, 2)
+        # The concept says it in words ("twice the propellant"), so a new factor needs new words.
+        self.assertIn("carries twice the propellant of its [concept_sr_drive]",
+                      _loc_english()["concept_sr_role_rapid_desc"])
         hand = _strip(_raw(FLEET_VALUES))
         self.assertNotRegex(hand, r"(?m)^sr_fl_rapid_dv_factor =")
         self.assertEqual(list(gsf.PACE_LEGS.items()),
@@ -5017,7 +5020,7 @@ class RapidResponseDeltaVTest(unittest.TestCase):
                     fx.fleet(1, loc=1, drive=drive, **roles)
                     self.assertEqual(fx.cond("sr_fl_1_all_rapid", "=", "yes"), rapid)
                     self.assertEqual(fx.num("sr_fl_1_pace"), _fxn(drive + (0.5 if rapid else 0)))
-                    self.assertEqual(fx.num("sr_fl_1_dv_capacity"), _fxn(caps[name] * (Decimal("1.5") if rapid else 1)))
+                    self.assertEqual(fx.num("sr_fl_1_dv_capacity"), _fxn(caps[name] * (Decimal(str(gsf.glw.RAPID_DV_FACTOR)) if rapid else 1)))
 
     def test_its_legs_and_the_leg_home_read_its_drive_s_rapid_tables(self):
         for drive, name in enumerate(gsf.DRIVES):
