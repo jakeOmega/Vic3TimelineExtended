@@ -8490,6 +8490,59 @@ class TestConsequencesScript(unittest.TestCase):
             self.assertEqual(eng.vars["te_dg_yb_n"], len(eng.lists["te_dg_yb_states"]))
             self.assertEqual([s["te_dg_mt"] for s in eng.lists["te_dg_mt_states"]], [85.0, 70.0])
 
+    def test_the_month_drops_a_state_gone_since_the_census(self):
+        """Issue #2392: a state the census listed and the country no longer holds leaves every list at the next monthly
+        draw, and the Youth row's count with it. In the owner's 2029 game the engine destroyed Byzantium's part of Yemen
+        (merged into Arabia's), and the Youth and Metropolis lists named it for half a year, NULL_STATE in its rows.
+        Modelled as the state leaving the country's states while the lists still hold it (the interpreter's
+        every_scope_state and ordered_scope_state walk the country's states only, as the engine's do); one state is
+        destroyed, another changes hands. Behind the civil-war repair's gates: no draw with the cohorts off, or
+        before a census."""
+        seeded = [TestCountry.state(*args, rank=rank) for args, rank in zip(TestCountry.INPUTS, (12, 3, 40))]
+
+        def counted():
+            states = [dict(s) for s in seeded]
+            for st, yb, mt in zip(states, (0.3, 0.6, 0.2), (70.0, 50.0, 85.0)):
+                st.update(te_dg_yb=yb, te_dg_mt=mt)
+            eng = TestCountry().country(states)
+            eng.call("te_demog_country_census")
+            self.assertIs(eng.lists["te_dg_mt_states"][0], states[2])
+            self.assertIs(eng.lists["te_dg_yb_states"][2], states[2])
+            self.assertEqual(eng.vars["te_dg_yb_n"], 3)
+            return eng, states
+
+        def lists(eng):
+            return {name: list(held) for name, held in eng.lists.items() if name.startswith("te_dg_")}
+
+        eng, states = counted()
+        destroyed, lost, kept = states[2], states[0], states[1]
+        eng.states = [kept]
+        eng.call("te_demog_country_lists_monthly")
+        for name, held in lists(eng).items():
+            with self.subTest(list=name):
+                self.assertTrue(all(st is kept for st in held), name)
+        self.assertEqual(eng.lists["te_dg_states"], [kept])
+        self.assertEqual(eng.lists["te_dg_states_top"], [kept])
+        self.assertEqual(eng.lists["te_dg_cities"], [kept])
+        self.assertEqual(eng.lists["te_dg_yb_states"], [kept])
+        self.assertEqual(eng.lists["te_dg_mt_states"], [])          # 50%: a Leading City, not a metropolis
+        self.assertEqual(eng.vars["te_dg_yb_n"], 1)
+        self.assertEqual(eng.vars["te_dg_states_n"], 1)
+        self.assertNotIn(destroyed, eng.lists["te_dg_mt_states"])
+        self.assertNotIn(lost, eng.lists["te_dg_yb_states"])
+
+        for gate in ("cohorts off", "no census"):
+            with self.subTest(gate=gate):
+                eng, states = counted()
+                before = lists(eng)
+                eng.states = [states[1]]
+                if gate == "cohorts off":
+                    eng.trigger_fixtures["te_demog_cohorts_run"] = False
+                else:
+                    del eng.vars["te_dg_census_year"]
+                eng.call("te_demog_country_lists_monthly")
+                self.assertEqual(lists(eng), before)
+
     def test_the_self_checks_are_wired(self):
         """Owner, 2026-10-12: once a game each (a global flag), the conscription check reading before the add and
         judged a week later (te_debug_demog.30). The unemployment check that ran where the census runs,

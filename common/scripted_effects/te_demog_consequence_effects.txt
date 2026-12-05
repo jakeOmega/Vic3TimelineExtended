@@ -29,7 +29,8 @@
 # has no pool (te_dg_fam) until its next count, and takes none of this until then.
 # State variables, Full only: te_dg_mc (T, the conscription term in force), te_dg_yb (y, the youth bulge in force).
 # Country variables, each country census (te_demog_consequences_country), under the cohorts: te_dg_fam_share and
-# te_dg_fam_men (the census states' pool over their people and over their men), te_dg_yb_n (how many have a youth bulge).
+# te_dg_fam_men (the census states' pool over their people and over their men). How many have a youth bulge,
+# te_dg_yb_n, is counted with the Youth row's list (te_demog_country_lists, each month and at the census; #2392).
 # ============================================================================
 
 # THIS = a state, at the start of its step before te_demog_prepare (te_demog_step_begin): the ring's sex balance, the
@@ -136,23 +137,18 @@ te_demog_consequences_clear = {
 }
 
 # THIS = ROOT = a country, in its census after its bands and figures (te_demog_country_census): the pool's share of its
-# census states' people and of their men, for its tab's Fighting-age men row, and how many of them have a youth bulge
-# (in force under Full, what it would be under Display only), for its Youth row. A state from before this build, with no
-# pool yet, is left out of the pool's sums.
+# census states' people and of their men, for its tab's Fighting-age men row. A state from before this build, with no
+# pool yet, is left out of the pool's sums. The Youth row's count, how many have a youth bulge (in force under Full, what
+# it would be under Display only), is te_demog_country_lists's, drawn with its list (#2392).
 te_demog_consequences_country = {
 	set_local_variable = { name = te_dg_c_fam value = 0 }
 	set_local_variable = { name = te_dg_c_fam_ppl value = 0 }
-	set_local_variable = { name = te_dg_c_yb_n value = 0 }
 	every_scope_state = {
 		limit = { te_demog_has_census = yes }
 		if = {
 			limit = { has_variable = te_dg_fam }
 			change_local_variable = { name = te_dg_c_fam add = var:te_dg_fam }
 			change_local_variable = { name = te_dg_c_fam_ppl add = var:te_dg_people }
-		}
-		if = {
-			limit = { te_demog_youth_bulge_shown > 0 }
-			change_local_variable = { name = te_dg_c_yb_n add = 1 }
 		}
 	}
 	# only where a census state holds a pool: a country whose states' censuses all come from before this build shows the
@@ -167,5 +163,4 @@ te_demog_consequences_country = {
 		remove_variable = te_dg_fam_share
 		remove_variable = te_dg_fam_men
 	}
-	set_variable = { name = te_dg_yb_n value = local_var:te_dg_c_yb_n }
 }

@@ -484,8 +484,9 @@ te_demog_pool_ready_sgui = {
 	effect = { }
 }
 
-# At least one of the country's census states had a youth bulge at its last country census (te_dg_yb_n): the
-# overview's Youth row shows only then (the design §4.5).
+# At least one of the country's census states had a youth bulge at the last draw of its lists (te_dg_yb_n, counted in
+# te_demog_country_lists at the country census and each month since #2392): the overview's Youth row shows only then
+# (the design §4.5).
 te_demog_youth_ready_sgui = {
 	scope = country
 	is_shown = {

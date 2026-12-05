@@ -577,6 +577,10 @@ types te_demographics_widgets
 	type te_demog_state_row = button {
 		using = default_button
 		size = { 480 28 }
+		### #2392: a list can still name a state the engine has destroyed (its part merged into another country's, or
+		### split) until the list's next draw, each month; the row hides then, as vanilla's battle panel hides its go-to
+		### button with no state (battle.gui: the state as the datacontext, State.IsValid beside it)
+		visible = "[State.IsValid]"
 		tooltip = "te_demog_state_row_tt"
 		onclick = "[InformationPanelBar.OpenStatePanel( State.AccessSelf )]"
 		onclick = "[GetVariableSystem.Set('population_subtab', 'te_demog')]"
@@ -658,6 +662,10 @@ types te_demographics_widgets
 	type te_demog_state_link_row = button {
 		using = default_button
 		size = { 480 28 }
+		### #2392: a list can still name a state the engine has destroyed (its part merged into another country's, or
+		### split) until the list's next draw, each month; the row hides then, as vanilla's battle panel hides its go-to
+		### button with no state (battle.gui: the state as the datacontext, State.IsValid beside it)
+		visible = "[State.IsValid]"
 		block "link_tooltip" {}
 		onclick = "[InformationPanelBar.OpenStatePanel( State.AccessSelf )]"
 		onclick = "[GetVariableSystem.Set('population_subtab', 'te_demog')]"
@@ -3171,9 +3179,10 @@ types te_demographics_widgets
 					text = "te_demog_mt_pl_value"
 				}
 			}
-			### 2026-10-27 audit, DEM-6: under it, those states, largest share first (te_dg_mt_states, at the country
-			### census; up to ten), a row each that opens the state on its subtab, where its Settlement row has the terms.
-			### The count above is live, so a state that crossed 60% since the census is counted before it is listed.
+			### 2026-10-27 audit, DEM-6: under it, those states, largest share first (te_dg_mt_states, drawn at the country
+			### census and each month since #2392; up to ten), a row each that opens the state on its subtab, where its
+			### Settlement row has the terms. The count above is live, so a state that crossed 60% since the last draw is
+			### counted before it is listed.
 			flowcontainer = {
 				direction = vertical
 				ignoreinvisible = yes
@@ -4413,10 +4422,10 @@ types te_demographics_widgets
 						text = "te_demog_ov_youth_value"
 					}
 				}
-				### 2026-10-27 audit, DEM-6: under it, the states with a youth bulge, strongest first (te_dg_yb_states, built
-				### beside the count at the country census; up to ten), a row each that opens the state, in place of
-				### "each state's subtab shows its own". Script values only, so a state that has since lost its count
-				### reads 0, not a missing variable.
+				### 2026-10-27 audit, DEM-6: under it, the states with a youth bulge, strongest first (te_dg_yb_states, drawn
+				### with the count at the country census and each month since #2392; up to ten), a row each that opens the
+				### state, in place of "each state's subtab shows its own". Script values only, so a state that has since
+				### lost its count reads 0, not a missing variable.
 				flowcontainer = {
 					visible = "[GetScriptedGui('te_demog_youth_ready_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 					direction = vertical
