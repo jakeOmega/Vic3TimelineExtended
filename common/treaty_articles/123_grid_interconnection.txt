@@ -24,6 +24,10 @@
 # stations meet: the stations' +30 isn't given (the bloc already joins them),
 # and AI_GRID_LINKED_BY_BLOC's -10 takes back the bloc's +10, so both come to
 # the base -10 (test_power_grid.py, BlocPartnerTest).
+#
+# The AI prefers a long agreement (owner, 2026-12-05): past five years both
+# sides gain acceptance for each further year, where the other mutual pacts
+# lose it (contextual_accept_score below; te_treaty_length_ai_values.txt).
 # =================================================================
 grid_interconnection_agreement = {
 	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/grid_interconnection_agreement.dds"
@@ -228,12 +232,18 @@ grid_interconnection_agreement = {
 			}
 		}
 
-		# Treaty length, pattern B (te_treaty_length_ai_values.txt): both sides are bound, as in vanilla's alliance.
+		# Treaty length, pattern B_long (te_treaty_length_ai_values.txt): both
+		# sides are bound, but both would rather keep the link long, since
+		# ending it can spike or collapse power prices in a state (owner,
+		# 2026-12-05). So past five years both sides gain, where the other
+		# mutual pacts' pattern B costs both. The term reads only scope:treaty
+		# and scope:is_treaty_active, and no side's scope, so it counts for
+		# whichever side decides.
 		contextual_accept_score = {
 			value = 0
 			add = {
 				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
-				value = te_treaty_binding_period_mutual_acceptance
+				value = te_treaty_binding_period_mutual_long_term_acceptance
 			}
 		}
 	}

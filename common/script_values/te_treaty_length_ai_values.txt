@@ -10,7 +10,7 @@
 # DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD line. Root is the country deciding.
 # scope:treaty.binding_period is in days; 1825 days is five years.
 #
-# The four patterns:
+# The five patterns:
 #   A         The source commits: a guarantee, aid it gives, or a restriction
 #             it concedes. Vanilla's own treaty_binding_period_commitment_
 #             acceptance (00_diplomacy_values.txt), reused: past five years
@@ -23,6 +23,10 @@
 #             vanilla's alliance and defensive pact term. Both sides lose
 #             (years x 5 - 25), at most 50: 0 at five years, 25 at ten, 50 at
 #             fifteen.
+#   B_long    A mutual tie both sides would rather keep long, since ending it
+#             is disruptive: te_treaty_binding_period_mutual_long_term_
+#             acceptance below. Both sides gain past five years, as the side
+#             that gains in vanilla's A does.
 #   C         A quantity given for the treaty's length (the seabed leases):
 #             te_treaty_binding_period_quantity_factor below, vanilla's money
 #             transfer factor, times the article's own rate per unit.
@@ -80,6 +84,35 @@ te_treaty_binding_period_mutual_acceptance = {
 		subtract = 25
 		max = 50
 		multiply = -1
+	}
+}
+
+# B_long: a mutual tie that both sides would rather keep long. Grid
+# Interconnection takes it (owner, 2026-12-05: "ending it can be disruptive
+# (e.g. spiking or collapsing power prices in a state), so this one I think
+# they should perhaps *prefer* long terms on"). Past five years both sides gain
+# te_treaty_length_long_term_per_year a year, at most
+# te_treaty_length_long_term_max: +5 at ten years, +15 at twenty, the cap at
+# thirty. The default figures are the gain vanilla's A gives its target, the
+# side that gains from a longer commitment.
+#   per_year  the acceptance each side gains for each year past five
+#   max       the most the term adds on each side
+te_treaty_length_long_term_per_year = 1
+te_treaty_length_long_term_max = 25
+
+te_treaty_binding_period_mutual_long_term_acceptance = {
+	value = 0
+
+	if = {
+		limit = {
+			NOT = { exists = scope:is_treaty_active }
+			scope:treaty.binding_period > 1825
+		}
+		value = scope:treaty.binding_period
+		subtract = 1825
+		divide = 365
+		multiply = te_treaty_length_long_term_per_year
+		max = te_treaty_length_long_term_max
 	}
 }
 

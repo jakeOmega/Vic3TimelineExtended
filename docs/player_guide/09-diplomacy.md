@@ -41,7 +41,9 @@ its figure.
 As with the base game's alliances and guarantees, the AI asks more for a longer
 treaty: past five years, each further year of a commitment the AI gives or
 shares counts against the treaty, and each further year of one it receives
-counts slightly in its favor.
+counts slightly in its favor. A Grid Interconnection Agreement is the
+exception. Ending one can upset power prices, so the AI counts each further
+year of it slightly in the treaty's favor, whichever side the AI is on.
 
 ### Choosing a company or state for an article
 
