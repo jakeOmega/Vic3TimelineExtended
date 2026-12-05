@@ -699,6 +699,18 @@ class VerbTest(unittest.TestCase):
         self.assertLess(hook.index("te_pa_lc_sb_press = yes"), hook.index("te_pa_orgv_sb_press = { H = org"))
         self.assertIn("else = {\n\t\t\tte_pa_orgv_sb_press = { H = org", hook)
 
+    def test_boycott_and_strike_scale_by_the_local_where_it_stands(self):
+        # Boycott's step and the strike's points read te_pa_orgv_reach_now, which takes the local at the seat (the
+        # review's F2: test_pa_orgv tests only the case with no local)
+        w, firm = self.world_with_firm()
+        w.mv.vars.update({"te_pa_org": 40.0, "te_pa_lc_n": 1.0, "te_pa_stage": 2.0})
+        w.local("A", 75)
+        run = runner(w)
+        run.saved["te_pa_orgv_target"] = firm
+        run.run("te_pa_lc_stage_at = yes", w.mv)
+        self.assertAlmostEqual(run.value("te_pa_orgv_boycott_step_value", w.mv), 5 * 1.75)
+        self.assertAlmostEqual(run.value("te_pa_orgv_strike_pts_value", w.mv), 20 * 1.75)
+
     def test_its_pressure_fades_at_the_turn(self):
         w = World()
         a = w.local("A", 50, rv=12)
@@ -906,6 +918,96 @@ class RequestTest(unittest.TestCase):
         w = self.world()
         w.local("A", 40)
         self.assertFalse(self.ask(w, "A")[0])                                         # one local of its own here
+
+
+def callers(callee):
+    """The scripted effects (by name) whose bodies call callee, read from the tree the model runs (TE_HH_ROOT)."""
+    effects, _triggers, _values = hr.script()
+
+    def calls(items):
+        return any(k == callee or (isinstance(v, list) and calls(v)) for k, _o, v in items)
+    return {name for name, body in effects.items() if calls(body)}
+
+
+class WiringTest(unittest.TestCase):
+    """The review's F2: each place the locals hook into the organization's machinery, pinned by its caller, and where
+    the model can run the caller, by what the caller then does to a local. Each test fails with its call removed."""
+
+    CALLS = {
+        "te_pa_lc_quarter": {"te_pa_org_quarter"},
+        "te_pa_lc_restage": {"te_pa_org_stage_set"},
+        "te_pa_lc_buy": {"te_pa_org_buy"},
+        "te_pa_lc_suspend": {"te_pa_org_suspend"},
+        "te_pa_lc_state_monthly": {"te_pa_state_monthly"},
+        "te_pa_lc_cw_take": {"te_pa_repair_after_civil_war"},
+        "te_pa_lc_turn": {"te_pa_orgv_turn"},
+        "te_pa_lc_rv_turn": {"te_pa_orgv_rv_turn"},
+        "te_pa_lc_stage_at": {"te_pa_orgv_pick"},
+        "te_pa_lc_sb_press": {"te_pa_orgv_sb_hit"},
+        "te_pa_lc_teardown": {"te_pa_osa_teardown"},
+        "te_pa_lc_prune": {"te_pa_lc_quarter_mv"},
+        "te_pa_lc_fall": {"te_pa_org_holdings_move", "te_pa_lc_fall_click"},
+        "te_pa_lc_fall_click": {"te_pa_osa_ban"},
+    }
+
+    def test_each_hook_has_its_caller(self):
+        for callee, want in self.CALLS.items():
+            with self.subTest(callee):
+                self.assertEqual(callers(callee), want)
+
+    def test_the_organizations_quarter_steps_its_locals(self):
+        w = World()
+        a = w.local("A", 30)
+        run = runner(w)
+        run.run("te_pa_org_quarter = yes", w.mv)
+        self.assertEqual((a.vars.get(st("ceil")), w.mv.vars.get("te_pa_lc_n")), (70.0, 1.0))
+        # frozen by its movement's uprising: no step
+        w = World()
+        a = w.local("A", 30)
+        w.mv.vars["te_pa_org_cw"] = 1.0
+        runner(w).run("te_pa_org_quarter = yes", w.mv)
+        self.assertNotIn(st("ceil"), a.vars)
+
+    def test_the_organizations_buying_buys_its_locals_points(self):
+        w = World()
+        a = w.local("A", 30)
+        run = runner(w)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        w.mv.vars.update({"te_pa_st_budget": 1000.0, "te_pa_st_reserve": 0.0})
+        run.run("te_pa_org_buy = { N = 2 }", w.mv)
+        self.assertEqual(a.vars[st("str")], 32.0)
+
+    def test_a_stage_change_saves_each_locals_multiplier_again(self):
+        w = World()
+        a = w.local("A", 40, mult=0.9)                       # a stale multiplier, as a local could carry
+        w.mv.vars["te_pa_lc_n"] = 1.0
+        runner(w).run("te_pa_org_stage_set = { TO = 2 WHY = 1 }", w.mv)
+        self.assertEqual(a.vars[st("mult")], 0.4)
+
+    def test_the_state_pulse_applies_the_modifier(self):
+        w = World()
+        a = w.local("A", 40, mult=0.4)
+        run = runner(w)
+        run.triggers = dict(run.triggers, te_pa_on=[("always", "=", "yes")])     # the rule on (a game rule's read)
+        run.run("te_pa_state_monthly = yes", a)
+        self.assertEqual(mods(a), [(MOD, 0.4)])
+
+    def test_the_turn_fades_its_locals_pressure(self):
+        w = World()
+        a = w.local("A", 50, rv=12)
+        w.mv.vars["te_pa_lc_n"] = 1.0
+        runner(w).run("te_pa_orgv_rv_turn = yes", w.mv)
+        self.assertEqual(a.vars[st("rv")], 7.0)
+
+    def test_the_quarter_prunes_a_deleted_state(self):
+        w = World()
+        a = w.local("A", 40)
+        b = w.local("B", 30)
+        b.alive = False
+        run = runner(w)
+        run.visit_dead = True
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.assertEqual(w.home.lists["te_pa_lc_states"], [a])
 
 
 class StandInTest(unittest.TestCase):
