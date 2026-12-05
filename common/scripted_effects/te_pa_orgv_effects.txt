@@ -955,6 +955,8 @@ te_pa_orgv_unname = {
 			te_pa_orgv_unname_one = { H = org }
 			te_pa_orgv_unname_one = { H = cell }
 		}
+		# Holding requests step 4 (the review's L2): its locals' pressure that firm pressed (te_pa_lc_effects.txt).
+		te_pa_lc_unname = yes
 	}
 }
 # Movement scope, an organization: holding H's author goes if it is the dissolved firm. The firms' own unnaming
@@ -1138,8 +1140,8 @@ te_pa_org_hit_welfare = {
 	set_variable = { name = te_pa_org_mild_until value = te_pa_orgv_mild_end }
 }
 # Strikebreaking (te_pa_do_strikebreak): rivals' pressure 5 on its floored holding (its open body while open, or its
-# local at the firm's seat where one stands, else its network), the firm its author, unknown while the strikebreaking is
-# secret; outrage +5.
+# local at the firm's seat where one stands with room below the cap, the rest onto the open body; else its network), the
+# firm its author, unknown while the strikebreaking is secret; outrage +5.
 te_pa_org_hit_sb_open = {
 	te_pa_orgv_sb_hit = { KNOWN = 1 }
 }
@@ -1149,12 +1151,18 @@ te_pa_org_hit_sb_secret = {
 te_pa_orgv_sb_hit = {
 	if = {
 		limit = { te_pa_org_floored_org = yes }
-		# Holding requests step 4 (§ 4.6): its own local at the firm's seat takes the press where one stands, else its
-		# open body (te_pa_lc_effects.txt)
-		te_pa_lc_sb_press = yes
+		# Holding requests step 4 (§ 4.6; the review's L2): its own local at the firm's seat takes the press while its
+		# pressure is below the cap, and what it has no room for spills onto the open body; else the open body takes it
+		# all (te_pa_lc_effects.txt)
+		te_pa_lc_sb_press = { KNOWN = $KNOWN$ }
 		if = {
 			limit = { has_variable = te_pa_lc_sb_done }
 			remove_variable = te_pa_lc_sb_done
+			if = {
+				limit = { te_pa_lc_v_sb_rest > 0 }
+				te_pa_lc_sb_spill = { KNOWN = $KNOWN$ }
+			}
+			remove_variable = te_pa_lc_sb_rest
 		}
 		else = {
 			te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ }

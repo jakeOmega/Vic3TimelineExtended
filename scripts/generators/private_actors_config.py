@@ -475,13 +475,15 @@ MA_DERIVED_FIELDS: tuple = (
     # organizations' locals (holding requests step 4, te_pa_lc_effects.txt): the loaded local's strength and the
     # strength module's figures and ceiling terms, written by the load and the step of each local in the quarter's
     # walk, saved onto its state and removed after each (te_pa_lc_unload); its count of locals, its cap and their
-    # upkeep's sum, written at each quarter's walk (the span, the page's head and the reserve read them)
+    # upkeep's sum, written at each quarter's walk, a local's end and the fall (te_pa_lc_count_of: the span, the page's
+    # head and the reserve read them)
     "te_pa_lc", *(f"te_pa_lc_{part}" for part in ("ceil", "upk", "st", "price", "q0", "dy", "rv", "mult")),
     *(f"te_pa_ct_lc_{t}" for t in LC_CEILING_TERMS), "te_pa_lc_n", "te_pa_lc_open_n", "te_pa_lc_cap", "te_pa_lc_upk_sum",
     # and, written afresh at each of its verbs' picks and dropped at the pick's clear, the strength of its own local where
     # the verb lands (te_pa_lc_stage_at, te_pa_orgv_pick_clear); written by a strikebreaking hook's press on a local and
-    # removed by the same hook (te_pa_lc_sb_press, te_pa_orgv_sb_hit)
-    "te_pa_lc_at_str", "te_pa_lc_sb_done",
+    # removed by the same hook (te_pa_lc_sb_press, te_pa_orgv_sb_hit): that a local took it, and the step left for the
+    # open body (the review's L2)
+    "te_pa_lc_at_str", "te_pa_lc_sb_done", "te_pa_lc_sb_rest",
     # organizations (C, § 14): its identity slot, 1 to ORG_SLOT_N, found from its own people at every attach
     # (te_pa_gen_ma_slot_find) and set by the quarter's ranking when it takes one (te_pa_org_slot_take); the mirror is
     # the slot's, so the field is never mirrored; and a movement's count of the quarter's readings that it beat a slot
@@ -513,8 +515,10 @@ MA_STAGED_FIELDS: tuple = (
     "te_pa_stake_law", "te_pa_stake_trade", "te_pa_stake_sign", "te_pa_cm_lawside", "te_pa_cm_gov", "te_pa_ofv_click",
     # and its secret part's reclassing in its Funds' tallies (te_pa_spend_reclass), now an organization's too (§ 21.7)
     "te_pa_reclass_amt",
-    # organizations' locals (holding requests step 4): buying's N a local while te_pa_lc_buy's walk runs
-    "te_pa_lc_buy_n",
+    # organizations' locals (holding requests step 4): buying's N a local while te_pa_lc_buy's walk runs; a
+    # strikebreaking's knownness while te_pa_lc_sb_press presses a local (the review's L2); the Ban's click-only marker
+    # of the fall (te_pa_lc_fall_click, the review's F1)
+    "te_pa_lc_buy_n", "te_pa_lc_sb_known", "te_pa_lc_click",
     # organizations (C): the challenger's own mark while the org_slots_largest self-check counts the other movements
     # that beat the slot (te_pa_org_selfcheck_slots_largest_arm)
     "te_pa_mv_slot_sc",

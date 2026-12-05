@@ -15,7 +15,8 @@
 #   te_pa_st_lc_<MV>_ceil, _price, _upk, _st, _q0, _dy
 #                               the strength module's figures (te_pa_strength_effects.txt's header), as its last quarter
 #                               left them, each unset where the step left it unset
-#   te_pa_st_lc_<MV>_rv         the rivals' pressure on this local alone (a firm's strikebreaking at its seat)
+#   te_pa_st_lc_<MV>_rv         the rivals' pressure on this local alone (a firm's strikebreaking at its seat), and its
+#                               author and knownness (_rv_by, the firm; _rv_known), which go with it
 #   te_pa_st_lc_<MV>_ct_<t>     its ceiling's terms (private_actors_config.LC_CEILING_TERMS)
 #   te_pa_st_lc_<MV>_mult       its state modifier's multiplier (te_pa_lc_mult_value: its strength over 100 while its
 #                               organization is open, else 0), written at each save, 0 at its movement's suspend; the
@@ -236,6 +237,8 @@ te_pa_lc_end = {
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_q0 }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_dy }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_rv }
+	te_pa_drop = { VAR = te_pa_st_lc_$MV$_rv_by }
+	te_pa_drop = { VAR = te_pa_st_lc_$MV$_rv_known }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ct_body }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ct_rivals }
 	# Off the index once no local of the country stands here (another organization's may, under another key).
@@ -509,8 +512,13 @@ te_pa_lc_stage_at_mv = {
 }
 
 # Political movement scope, te_pa_orgv_sb_hit while its open body is open (scope:te_pa_hit_firm the firm that broke a
-# strike): its own local at the firm's seat takes the rivals' pressure, 5 (te_pa_orgv_sb_step) up to te_pa_rv_cap, in
-# place of its open body; te_pa_lc_sb_done tells the hook so. The press lands on that local alone.
+# strike, KNOWN 1 open, 0 secret): its own local at the firm's seat takes the press, 5 (te_pa_orgv_sb_step), while its
+# pressure is below te_pa_rv_cap (the review's L2, the coordinator's decision): the local takes what it has room for,
+# and the rest of the step spills onto the open body (te_pa_lc_sb_spill), so no press is lost and a local at the cap is
+# no shield. Each press writes its record as the open body's does: the local's author and knownness
+# (te_pa_st_lc_<MV>_rv_by, _rv_known) and the organization's year's tally of pressure taken (te_pa_rv_org_in_acc, the
+# open body's, which the locals' presses join: a local is its open body in one state). te_pa_lc_sb_done tells the hook
+# a local took the press; te_pa_lc_sb_rest, the step left for the open body (0 where the local took it all).
 te_pa_lc_sb_press = {
 	if = {
 		limit = {
@@ -523,7 +531,9 @@ te_pa_lc_sb_press = {
 			var:te_pa_seat ?= { save_scope_as = te_pa_lc_at }
 			owner ?= { save_scope_as = te_pa_lc_sb_home }
 		}
+		set_variable = { name = te_pa_lc_sb_known value = $KNOWN$ }
 		te_pa_gen_lc_do = { DO = te_pa_lc_sb_mv }
+		remove_variable = te_pa_lc_sb_known
 	}
 }
 te_pa_lc_sb_mv = {
@@ -534,18 +544,50 @@ te_pa_lc_sb_mv = {
 				has_variable = te_pa_st_lc_$MV$_str
 				var:te_pa_st_lc_$MV$_by ?= scope:te_pa_lc_sb_home
 				owner ?= scope:te_pa_lc_sb_home
+				OR = {
+					NOT = { has_variable = te_pa_st_lc_$MV$_rv }
+					var:te_pa_st_lc_$MV$_rv < te_pa_rv_cap
+				}
 			}
 		}
+		save_scope_as = te_pa_lc_mv
 		scope:te_pa_lc_at = {
 			if = {
 				limit = { NOT = { has_variable = te_pa_st_lc_$MV$_rv } }
 				set_variable = { name = te_pa_st_lc_$MV$_rv value = 0 }
 			}
+			save_scope_value_as = { name = te_pa_lc_sb_old value = var:te_pa_st_lc_$MV$_rv }
 			change_variable = { name = te_pa_st_lc_$MV$_rv add = te_pa_orgv_sb_step }
 			clamp_variable = { name = te_pa_st_lc_$MV$_rv max = te_pa_rv_cap min = 0 }
+			set_variable = { name = te_pa_st_lc_$MV$_rv_by value = scope:te_pa_hit_firm }
+			set_variable = { name = te_pa_st_lc_$MV$_rv_known value = scope:te_pa_lc_mv.var:te_pa_lc_sb_known }
+			scope:te_pa_lc_mv = {
+				set_variable = {
+					name = te_pa_lc_sb_rest
+					value = {
+						value = te_pa_orgv_sb_step
+						subtract = scope:te_pa_lc_at.var:te_pa_st_lc_$MV$_rv
+						add = scope:te_pa_lc_sb_old
+						min = 0
+					}
+				}
+				if = {
+					limit = { NOT = { has_variable = te_pa_rv_org_in_acc } }
+					set_variable = { name = te_pa_rv_org_in_acc value = 0 }
+				}
+				change_variable = { name = te_pa_rv_org_in_acc add = te_pa_orgv_sb_step }
+				change_variable = { name = te_pa_rv_org_in_acc subtract = te_pa_lc_v_sb_rest }
+			}
 		}
 		set_variable = { name = te_pa_lc_sb_done value = 1 }
 	}
+}
+# Political movement scope, the hook, where a local took part of a press (te_pa_lc_sb_rest above 0): the rest presses
+# its open body through the one writer, its author and knownness with it, as te_pa_orgv_sb_press does with the whole.
+te_pa_lc_sb_spill = {
+	te_pa_rv_set = { H = org TO = te_pa_lc_rv_after_spill WHY = in }
+	set_variable = { name = te_pa_rv_org_by value = scope:te_pa_hit_firm }
+	set_variable = { name = te_pa_rv_org_known value = $KNOWN$ }
 }
 
 # Political movement scope, its turn (te_pa_orgv_rv_turn, scope:te_pa_home its country): each local's own pressure fades
@@ -570,8 +612,30 @@ te_pa_lc_rv_fade_one = {
 			if = {
 				limit = { var:te_pa_st_lc_$MV$_rv <= 0 }
 				remove_variable = te_pa_st_lc_$MV$_rv
+				te_pa_drop = { VAR = te_pa_st_lc_$MV$_rv_by }
+				te_pa_drop = { VAR = te_pa_st_lc_$MV$_rv_known }
 			}
 		}
+	}
+}
+
+# Country scope, te_pa_orgv_unname (a firm dissolved: scope:te_pa_rv_gone, still live): a local whose pressure that firm
+# pressed no longer names it (its author is always a firm: only strikebreaking presses a local), so nothing holds a
+# company the engine has deleted.
+te_pa_lc_unname = {
+	if = {
+		limit = { has_variable_list = te_pa_lc_states }
+		every_in_list = {
+			variable = te_pa_lc_states
+			limit = { exists = this }
+			te_pa_gen_lc_each = { DO = te_pa_lc_unname_one }
+		}
+	}
+}
+te_pa_lc_unname_one = {
+	if = {
+		limit = { var:te_pa_st_lc_$MV$_rv_by ?= scope:te_pa_rv_gone }
+		remove_variable = te_pa_st_lc_$MV$_rv_by
 	}
 }
 

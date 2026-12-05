@@ -78,6 +78,15 @@ te_pa_lc_rv_cut = {
 	max = te_pa_lc_rv_reach
 	min = 0
 }
+# Strikebreaking at a local's seat (te_pa_lc_sb_press; the review's L2), movement scope: the step left for its open
+# body, and the open body's pressure after it (te_pa_lc_sb_spill: the one writer's TO, its pressure before staged).
+te_pa_lc_v_sb_rest = { value = 0 if = { limit = { has_variable = te_pa_lc_sb_rest } value = var:te_pa_lc_sb_rest } }
+te_pa_lc_rv_after_spill = {
+	value = te_pa_rv_v_old
+	add = te_pa_lc_v_sb_rest
+	max = te_pa_rv_cap
+	min = 0
+}
 # The loaded local's upkeep a quarter, for the walk's sum (the reserve reads it: te_pa_org_upk_sum).
 te_pa_lc_v_upk = { value = 0 if = { limit = { has_variable = te_pa_lc_upk } value = var:te_pa_lc_upk } }
 te_pa_v_lc_upk_sum = { value = 0 if = { limit = { has_variable = te_pa_lc_upk_sum } value = var:te_pa_lc_upk_sum } }

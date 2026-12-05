@@ -169,6 +169,10 @@ class LRun(Run):
                 if o.owner is scope and self.cond(lim, o):
                     self.effect([x for x in val if x[0] != "limit"], o)
             return
+        if key == "save_scope_value_as":
+            f = self.fields(val)
+            self.saved[f["name"]] = self.value(f["value"], scope)
+            return
         if key == "every_political_movement":
             # the country's movements (a local's end counts its organization again, te_pa_lc_end)
             lim = next((v for k, _o, v in val if k == "limit"), [])
@@ -677,27 +681,62 @@ class VerbTest(unittest.TestCase):
         w.local("A", 75, by=w.abroad)                        # not its own
         self.assertEqual(self.reach(w, firm), 0.8)
 
-    def test_strikebreaking_presses_its_local_at_the_seat(self):
+    def sb(self, w, firm, known=1, run=None):
+        """A firm's strikebreaking through the hook (te_pa_orgv_sb_hit), as te_pa_org_hit_sb_open or _secret calls it."""
+        run = run or runner(w)
+        run.saved["te_pa_hit_firm"] = firm
+        run.run(f"te_pa_orgv_sb_hit = {{ KNOWN = {known} }}", w.mv)
+        self.assertFalse({"te_pa_lc_sb_done", "te_pa_lc_sb_rest", "te_pa_lc_sb_known"} & set(w.mv.vars))
+        return run
+
+    def test_strikebreaking_presses_its_local_at_the_seat_while_below_the_cap(self):
+        # the review's L2 (decision): the local takes the press while its pressure is below the cap; at the cap the
+        # press falls through to the open body, so a local is no shield
         w, firm = self.world_with_firm()
         a = w.local("A", 50)
         run = runner(w)
-        run.saved["te_pa_hit_firm"] = firm
-        for want in (5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 30.0):
-            run.run("te_pa_lc_sb_press = yes", w.mv)
-            self.assertEqual(a.vars[st("rv")], want)
-            self.assertEqual(w.mv.vars.pop("te_pa_lc_sb_done"), 1.0)
-        # none at the seat: nothing pressed, and the hook presses the open body
+        for want in (5.0, 10.0, 15.0, 20.0, 25.0, 30.0):
+            self.sb(w, firm, run=run)
+            self.assertEqual((a.vars[st("rv")], w.mv.vars.get("te_pa_rv_org")), (want, None))
+        self.sb(w, firm, run=run)
+        self.assertEqual((a.vars[st("rv")], w.mv.vars.get("te_pa_rv_org")), (30.0, 5.0))
+        self.assertIs(w.mv.vars["te_pa_rv_org_by"], firm)
+        # each press joined the organization's year's tally of pressure taken, the local's and the open body's
+        self.assertEqual(w.mv.vars["te_pa_rv_org_in_acc"], 35.0)
+        # none at the seat: the open body takes it all
         w, firm = self.world_with_firm()
         b = w.local("B", 50)
-        run = runner(w)
-        run.saved["te_pa_hit_firm"] = firm
-        run.run("te_pa_lc_sb_press = yes", w.mv)
+        self.sb(w, firm)
         self.assertNotIn(st("rv"), b.vars)
-        self.assertNotIn("te_pa_lc_sb_done", w.mv.vars)
-        hook = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
-        hook = hook[hook.index("\nte_pa_orgv_sb_hit = {"):hook.index("\nte_pa_orgv_sb_press = {")]
-        self.assertLess(hook.index("te_pa_lc_sb_press = yes"), hook.index("te_pa_orgv_sb_press = { H = org"))
-        self.assertIn("else = {\n\t\t\tte_pa_orgv_sb_press = { H = org", hook)
+        self.assertEqual(w.mv.vars["te_pa_rv_org"], 5.0)
+
+    def test_a_press_that_crosses_the_cap_spills_the_rest_onto_the_open_body(self):
+        w, firm = self.world_with_firm()
+        a = w.local("A", 50, rv=28)
+        self.sb(w, firm, known=0)
+        self.assertEqual((a.vars[st("rv")], w.mv.vars["te_pa_rv_org"]), (30.0, 3.0))
+        self.assertEqual((w.mv.vars["te_pa_rv_org_by"], w.mv.vars["te_pa_rv_org_known"]), (firm, 0.0))
+        self.assertEqual(w.mv.vars["te_pa_rv_org_in_acc"], 5.0)
+
+    def test_the_locals_press_has_its_author_which_goes_with_it(self):
+        w, firm = self.world_with_firm()
+        a = w.local("A", 50)
+        w.mv.vars["te_pa_lc_n"] = 1.0
+        run = self.sb(w, firm, known=0)
+        self.assertEqual((a.vars[st("rv_by")], a.vars[st("rv_known")]), (firm, 0.0))
+        run.run("te_pa_lc_rv_turn = yes", w.mv)               # 5, faded to 0: its author goes with it
+        self.assertFalse({st("rv"), st("rv_by"), st("rv_known")} & set(a.vars))
+        # a firm dissolved no longer stands as a local's author (te_pa_orgv_unname)
+        run = self.sb(w, firm)
+        run.saved["te_pa_rv_gone"] = firm
+        run.run("te_pa_lc_unname = yes", w.home)
+        self.assertNotIn(st("rv_by"), a.vars)
+        self.assertEqual(a.vars[st("rv")], 5.0)
+        # the end takes them all
+        self.sb(w, firm, run=run)
+        run.saved["te_pa_lc_by"] = w.home
+        run.run("te_pa_lc_end = { MV = movement_labor }", a)
+        self.assertEqual([k for k in a.vars if k.startswith("te_pa_st_lc_")], [])
 
     def test_boycott_and_strike_scale_by_the_local_where_it_stands(self):
         # Boycott's step and the strike's points read te_pa_orgv_reach_now, which takes the local at the seat (the
@@ -948,6 +987,8 @@ class WiringTest(unittest.TestCase):
         "te_pa_lc_prune": {"te_pa_lc_quarter_mv"},
         "te_pa_lc_fall": {"te_pa_org_holdings_move", "te_pa_lc_fall_click"},
         "te_pa_lc_fall_click": {"te_pa_osa_ban"},
+        "te_pa_lc_sb_spill": {"te_pa_orgv_sb_hit"},
+        "te_pa_lc_unname": {"te_pa_orgv_unname"},
     }
 
     def test_each_hook_has_its_caller(self):
