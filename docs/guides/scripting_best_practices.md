@@ -6790,3 +6790,12 @@ panel's figure is the Private Actors `firm_size` self-check's (P4, `te_pa_size_r
 record's trends are keys 0x6097 (owned levels), 0x6098 (profit a week), 0x6099 (revenue a week), 0x609a
 (productivity) and 0x609d (prosperity); each sample is an f64 token whose bits hold an i64 fixed point × 100,000
 (`struct.unpack('<q', struct.pack('<d', v))[0] / 1e5`).
+
+## `set_variable` Takes `value = game_date` With `days = <a bare script value>`: the Variable Holds the Day Count and Lapses
+
+Verified in game 2026-12-04 (the covert funding hold, PR #2405: `covert_funding_record_raise`,
+`common/scripted_effects/covert_warfare_effects.txt`). `set_variable = { name = x value = game_date days = covert_funding_hold_days }`,
+the days a bare `name = 30` script value, set `x` to 740913 on 26 November 2029: `game_date` stored as a number is a
+count of days, so two stamps subtract to the days between them. `has_variable = x` read yes until the days ran out
+and no 35 days later. A rule that must survive a variable arriving without its timer (a revolution's winner inherits
+variables) should read the stamped date against `game_date`, not rest on the timer alone; the hold does both.
