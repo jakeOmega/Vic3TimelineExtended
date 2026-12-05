@@ -1020,8 +1020,11 @@ te_pa_ch_fv_unpaid_value = {
 }
 
 # P4 of the play-test notes of 2026-12-04 (te_pa_trust_triggers.txt § Diversifying; first guesses): a firm diversifies
-# when its size allows this many concessions or more (500 times its profit's share of the world's GDP, rounded up:
-# 2 from 0.2% of it).
-te_pa_dv_cap_min = 2
+# when its size allows this many concessions or more. Since the owner's answers of 2026-12-05 the cap is 1000 times its
+# profit's share of the world's GDP, rounded up, at least 2 (te_pa_cn_max_firm), so 3 is a profit of more than 0.2% of
+# the world's GDP, the same firms as 2 at the old 500 and floor of 1. At 2 every firm would count as large, the
+# smallest included, and would found a laboratory, a foundation and a town at home and open concessions abroad
+# whenever it had the money; the owner's answer was about a second concession, so the line stays where it was.
+te_pa_dv_cap_min = 3
 # A holding within this many points of its ceiling has nothing left to buy (te_pa_dv_full_h).
 te_pa_dv_full_slack = 1
