@@ -365,7 +365,9 @@ with its local, and a firm's strikebreaking there presses the local first and
 the Union once the local can take no more. A local costs half what the Union's
 own strength does, and more for each local it holds. When the Union goes
 Underground or Armed, or you ban it, all its locals close at once, those you
-asked for included; a local in a state you lose closes too. You can also ask a
+asked for included; a local in a state you lose closes too. Each local that
+closes in such a fall has an even chance to join the Union's secret cells,
+adding a quarter of its strength to them, up to their cap. You can also ask a
 Union for a local in a state you choose, with Open a Local Here on the state's
 card, paid in its Favor; past the Union's cap each local more costs more. Each
 local shows on its state's card, and the Union's page lists them with their

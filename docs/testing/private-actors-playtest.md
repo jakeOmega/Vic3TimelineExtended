@@ -4681,3 +4681,29 @@ Here line under Ask a Firm, its kind-9 line, the Union page's Locals card and th
      228 px button.
 763. **The self-check's RETRY.** If `TE_SELF_CHECK RETRY org_local_modifier` appears, note the law or technology that
      changed that month or a change of the state's owner, and whether OK or BROKEN followed at the next local's read.
+
+### The owner's answer of 2026-12-05: locals go over to the cells at the fall (items 764 to 768; 2026-12-05)
+
+Build: `pn-lc-cells` (`te_pa_lc_fall_one` in `te_pa_lc_effects.txt`, `te_pa_lc_fall_cell_chance` and
+`te_pa_lc_fall_cell_share` in `te_pa_lc_values.txt`; `private_actors.md` § Organizations, "Locals", "The fall's
+cells"). The owner: "fine, but perhaps locals should have a chance of spawning the cells or whatever they are called
+here". Each local that ends in a fall rolls once at 50 in 100; one that goes over adds a quarter of its strength to the
+Union's secret cells, up to their ceiling. The cells are hidden, so read their strength in a save before and after
+(`scripts/analysis/pa_save_scan.py <save> --movements-csv OUT`, the column `te_pa_cell`) or with them exposed.
+
+764. **The fall's lines.** A Union holding three or more locals goes Underground by its readings: each local writes one
+     line, 473 ("closes its local in <state> as it goes underground") or 474 ("folds its local in <state> into its
+     secret cells as it goes underground"), and no local writes 471 ("worn down to nothing") at a fall. Both lines name
+     the state.
+765. **What the cells gain.** In the same fall, the cells' strength after it is the larger of 5, the cells before and
+     half the open body, plus a quarter of the strength of each local that wrote 474, never past the cells' ceiling
+     (the Secret cells hover's ceiling at Underground). Cells the open body's half put above the ceiling stay where
+     the half put them and wear down at 5 a year.
+766. **The roll is a coin.** Over several falls (or a ban and lift repeated on a test save), about half the locals write
+     474: neither every local nor none every time. This checks that `random` reads the named chance
+     (`te_pa_lc_fall_cell_chance`, 50) as a percentage, as `te_pa_cn_incident_chance` is read.
+767. **A ban.** Ban a Moderate Union holding locals: the same lines and the same gain as a fall by its readings, at the
+     click. Ban one whose movement's uprising holds it at Moderate or Militant: every local writes 473, and the cells
+     do not change.
+768. **No roll outside a fall.** A local worn to nothing still writes 471; a local in a state lost in a peace ends with
+     no line; a suspended movement's locals wait. None of these changes the cells.
