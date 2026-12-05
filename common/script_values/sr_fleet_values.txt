@@ -36,9 +36,11 @@ sr_fl_tick_floor = { value = 50000 }
 
 # ---- Drives and propellant (design § 2) -------------------------------------------
 # A fleet's propellant capacity in km/s by the drive it flies on (its own,
-# sr_fl_<n>_drive; one ahead for rapid response hulls alone), before its
-# tenders: chemical, fusion, the torch, antimatter. Chemical is 13 since
-# 2026-12-04 (the owner: "I think 13 km/s is achievable with chemical rockets
+# sr_fl_<n>_drive), before its tenders: chemical, fusion, the torch,
+# antimatter. A fleet of rapid response hulls alone carries
+# sr_fl_rapid_dv_factor times its drive's (1.5: the owner, 2026-12-05; set in
+# gen_launch_windows.RAPID_DV_FACTOR, which also writes its legs).
+# Chemical is 13 since 2026-12-04 (the owner: "I think 13 km/s is achievable with chemical rockets
 # IRL without anything too extreme"; it was 12): a fleet now reaches the
 # Asteroid Belt, a rendezvous with Ceres at 12.6 km/s, in the window's optimum
 # month and the month after, without tenders.

@@ -366,13 +366,24 @@ class WhoFightsTest(unittest.TestCase):
             with self.subTest(case=name):
                 self.assertEqual(self._run(**kw), fights)
 
-    def test_rapid_response_alone_is_a_drive_faster(self):
-        # Both torch (2); B all rapid response: pace 3, so it slips A.
+    def test_rapid_response_alone_is_faster_than_its_drive_s_other_fleets(self):
+        # Both torch (2); B all rapid response: pace 2.5 (its drive and half a level, since
+        # 2026-12-05: its own drive at 1.5 times the delta-V), so it slips A.
         w = _two(players=["A", "B"])
         w.fleet("A", 1, "mars", drive=2, war=100)
         w.fleet("B", 1, "mars", drive=2, avoid=True, rapid=100)
         w.battle("mars")
         self.assertEqual(w.strength("B", 1), 100)
+
+    def test_rapid_response_alone_is_slower_than_the_next_drive(self):
+        # A torch (2) with Pursue on, B fusion (1) all rapid response: pace 1.5, so when B breaks, A
+        # is strictly faster and runs it down. Until 2026-12-05 B flew a drive ahead (pace 2, tied
+        # with A) and got away.
+        w = _two(players=["A", "B"])
+        w.fleet("A", 1, "mars", drive=2, pursue=True, war=400)
+        w.fleet("B", 1, "mars", drive=1, posture=2, rapid=100)
+        w.battle("mars")
+        self.assertLess(w.strength("B", 1), Decimal("0.05"))
 
 
 class EarthTest(unittest.TestCase):
@@ -962,8 +973,8 @@ class PursuitTest(unittest.TestCase):
                 self.assertGreater(w.strength("B", 1), 40)
                 self.assertEqual([(t, d["N"]) for t, d in w.dispatched], [("B", "1")])
 
-    def test_rapid_response_alone_pursues_a_drive_faster(self):
-        # Both fusion (1); A all rapid response: pace 2, so it follows B.
+    def test_rapid_response_alone_pursues_its_drive_s_other_fleets(self):
+        # Both fusion (1); A all rapid response: pace 1.5, so it follows B.
         w = _two(players=["A", "B"])
         w.fleet("A", 1, "mars", drive=1, pursue=True, rapid=400)
         w.fleet("B", 1, "mars", drive=1, posture=2, war=100)

@@ -4463,14 +4463,16 @@ class DestinationPopupTest(unittest.TestCase):
                     self.assertIn(f'text = "je_space_race_widget_win_wait_{lc.body}"', wait)
 
     def test_the_window_is_blank_at_a_torch_or_antimatter_pace(self):
-        """A torch or antimatter fleet (pace 2 and up, rapid response hulls' one
-        step ahead included) leaves in any month, so both window cells read its
-        pace and hide at 2; chemical and fusion keep the window."""
+        """A torch or antimatter fleet (pace 2 and up, rapid response hulls on
+        those drives included) leaves in any month, so both window cells read
+        its pace and hide at 2; chemical and fusion keep the window, rapid
+        response on them too (0.5 and 1.5: its own drive's legs since
+        2026-12-05)."""
         for n in range(1, gsf.SLOTS + 1):
             pace = _block(self.gen_values, f"sr_fl_{n}_pace")
             with self.subTest(slot=n):
                 self.assertIn(f"value = sr_fl_{n}_drive_value", pace)
-                self.assertRegex(pace, rf"limit = \{{ sr_fl_{n}_all_rapid = yes \}} add = 1")
+                self.assertRegex(pace, rf"limit = \{{ sr_fl_{n}_all_rapid = yes \}} add = 0.5")
         for n, slot in enumerate(self.slots, 1):
             for lc, row in zip(gsf.LOCATIONS, _gui_blocks(slot, "te_sr_dest_row")):
                 if lc.code == gsf.EARTH:
@@ -4985,6 +4987,55 @@ class SupplyInTransitTest(unittest.TestCase):
             for pace, reader in gsf.PACE_LEGS.items():
                 self.assertIn(f"AND = {{ var:sr_fl_1_loc = {lc.code} sr_fl_1_pace = {pace} "
                               f"sr_fl_1_dv_value < sr_leg_dv_min_from_{reader}_{lc.key} }}", stranded)
+
+
+class RapidResponseDeltaVTest(unittest.TestCase):
+    """The owner, 2026-12-05: "Maybe we should just have them always have ~50% more delta V than
+    other ships at the same drive?" A fleet of rapid response hulls alone flies its own drive with
+    sr_fl_rapid_dv_factor (gen_launch_windows.RAPID_DV_FACTOR, written here by the generator) times
+    its propellant and that drive's rapid response legs; its pace is its drive's and half a level
+    more, so it outruns its drive's other fleets in a battle and not the next drive's."""
+
+    def test_the_factor_is_written_from_the_generator_s_one_constant(self):
+        values = _strip(_raw(gsf.ROOT / gsf.VALUES_OUT))
+        self.assertIn(f"sr_fl_rapid_dv_factor = {{ value = {gsf.glw._num(gsf.glw.RAPID_DV_FACTOR)} }}", values)
+        self.assertEqual(gsf.glw.RAPID_DV_FACTOR, 1.5)
+        hand = _strip(_raw(FLEET_VALUES))
+        self.assertNotRegex(hand, r"(?m)^sr_fl_rapid_dv_factor =")
+        self.assertEqual(list(gsf.PACE_LEGS.items()),
+                         [(0, "chemical"), (0.5, "rapid_chemical"), (1, "fusion"), (1.5, "rapid_fusion"),
+                          (2, "torch"), (2.5, "rapid_torch"), (3, "antimatter"), (3.5, "rapid_antimatter")])
+
+    def test_capacity_and_pace_run(self):
+        caps = {name: Decimal(re.search(rf"(?m)^sr_fl_capacity_{name} = \{{ value = (\d+) \}}",
+                                        _raw(FLEET_VALUES)).group(1)) for name in gsf.DRIVES}
+        for drive, name in enumerate(gsf.DRIVES):
+            for roles, rapid in (({"rapid": (10, 10)}, True), ({"rapid": (10, 10), "war": (1, 1)}, False),
+                                 ({"war": (10, 10)}, False)):
+                with self.subTest(drive=name, roles=roles):
+                    fx = _Fx(op=1)
+                    fx.fleet(1, loc=1, drive=drive, **roles)
+                    self.assertEqual(fx.cond("sr_fl_1_all_rapid", "=", "yes"), rapid)
+                    self.assertEqual(fx.num("sr_fl_1_pace"), _fxn(drive + (0.5 if rapid else 0)))
+                    self.assertEqual(fx.num("sr_fl_1_dv_capacity"), _fxn(caps[name] * (Decimal("1.5") if rapid else 1)))
+
+    def test_its_legs_and_the_leg_home_read_its_drive_s_rapid_tables(self):
+        for drive, name in enumerate(gsf.DRIVES):
+            for roles, reader in (({"rapid": (10, 10)}, f"rapid_{name}"), ({"rapid": (10, 10), "war": (1, 1)}, name)):
+                with self.subTest(drive=name, reader=reader):
+                    fx = SupplyInTransitTest._LegFx(op=1)
+                    fx.fleet(1, loc=1, drive=drive, **roles)
+                    fx.over = {f"sr_leg_{kind}_{r}_earth_jupiter": 7 for kind in ("quarters", "dv") for r in gsf.PACE_LEGS.values()}
+                    fx.over.update({f"sr_leg_{kind}_{r}_jupiter_earth": 9 for kind in ("quarters", "dv") for r in gsf.PACE_LEGS.values()})
+                    fx.over[f"sr_leg_quarters_{reader}_earth_jupiter"] = 55
+                    fx.over[f"sr_leg_dv_{reader}_jupiter_earth"] = 8.2
+                    self.assertEqual(fx.num("sr_fl_1_leg_quarters_jupiter"), _fxn(55))
+                    self.assertEqual(fx.num("sr_fl_1_return_dv_jupiter"), _fxn("8.2"))
+
+    def test_a_stranded_rapid_fleet_reads_its_own_cheapest_leg(self):
+        stranded = _block(_strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT)), "sr_fl_1_stranded")
+        for name in gsf.DRIVES:
+            self.assertIn(f"sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_{name}_jupiter", stranded)
 
 
 class ArrivalNoticeTest(unittest.TestCase):
