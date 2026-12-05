@@ -80,6 +80,7 @@ class LRun(Run):
         super().__init__(world, *hr.script())
         self.pins = dict(PINS, **(pins or {}))
         self.engine_applies = True
+        self.engine_skips = set()       # modifier lines the model engine leaves out of its sums (one line broken)
 
     def value(self, raw, scope):
         # a scope's modifier sum: its base (_base_<name>) and each copy's lines (UNITS) times its multiplier, unless the
@@ -87,7 +88,7 @@ class LRun(Run):
         if isinstance(raw, str) and raw.startswith("modifier:") and isinstance(scope, Obj):
             name = raw[len("modifier:"):]
             total = scope.vars.get(f"_base_{name}", 0.0)
-            if self.engine_applies:
+            if self.engine_applies and name not in self.engine_skips:
                 total += sum(m * UNITS.get(mod, {}).get(name, 0.0) for mod, m in mods(scope))
             return round(total, 6)
         if isinstance(raw, str) and raw in self.pins:
@@ -852,37 +853,81 @@ class OwnVerbTest(unittest.TestCase):
 
 class SelfCheckTest(unittest.TestCase):
 
-    def months(self, w, a, n, engine=True):
-        run = runner(w)
+    def months(self, w, states, n, engine=True, skips=(), run=None):
+        """n state pulses of each state in turn; the debug lines logged."""
+        run = run or runner(w)
         run.engine_applies = engine
+        run.engine_skips = set(skips)
         logs = []
         run.on_opaque = lambda key, val, scope: logs.append(val) if key == "debug_log" else None
         for _ in range(n):
-            run.run("te_pa_lc_state_monthly = yes", a)
+            for s in states:
+                run.run("te_pa_lc_state_monthly = yes", s)
         return logs
 
     def test_ok_where_both_sums_move(self):
         w = World()
         a = w.local("A", 40, mult=0.4)
         a.vars["_base_state_radicals_from_political_movements_mult"] = 0.05
-        logs = self.months(w, a, 3)
+        logs = self.months(w, [a], 3)
         self.assertEqual(len(logs), 1)
         self.assertIn("TE_SELF_CHECK OK org_local_modifier", logs[0])
         self.assertEqual(w.glob.vars.get("te_pa_sc_lc_done"), 1.0)
         self.assertFalse({k for k in w.glob.vars if k.startswith("te_pa_sc_lc_") and k != "te_pa_sc_lc_done"})
 
-    def test_broken_where_the_engine_applies_nothing(self):
+    def test_broken_only_on_a_second_miss_in_a_row(self):
+        # the review's L4 (a): the two sums are a month apart, so one miss logs RETRY and the next local is read again
         w = World()
         a = w.local("A", 40, mult=0.4)
-        logs = self.months(w, a, 2, engine=False)
+        b = w.local("B", 30, mult=0.3)
+        logs = self.months(w, [a], 2, engine=False)
+        self.assertEqual(len(logs), 1)
+        self.assertIn("TE_SELF_CHECK RETRY org_local_modifier", logs[0])
+        self.assertNotIn("te_pa_sc_lc_done", w.glob.vars)
+        logs = self.months(w, [b], 2, engine=False)
         self.assertEqual(len(logs), 1)
         self.assertIn("TE_SELF_CHECK BROKEN org_local_modifier", logs[0])
+        self.assertEqual(self.months(w, [a, b], 2, engine=False), [])             # once a game
+
+    def test_a_miss_then_a_pass_is_ok(self):
+        w = World()
+        a = w.local("A", 40, mult=0.4)
+        b = w.local("B", 30, mult=0.3)
+        logs = self.months(w, [a], 2, engine=False) + self.months(w, [b], 2)
+        got = [x.strip('"').split(" org_local")[0] for x in logs]
+        self.assertEqual(got, ["TE_SELF_CHECK RETRY", "TE_SELF_CHECK OK"])
+        self.assertNotIn("te_pa_sc_lc_miss", w.glob.vars)
+
+    def test_one_line_unapplied_is_a_miss(self):
+        # the review's L4 (c): each line's tolerance holds on its own (the radicals' as the support's)
+        for line in ("state_radicals_from_political_movements_mult", f"state_pop_support_{MV}_mult"):
+            with self.subTest(line):
+                w = World()
+                a = w.local("A", 40, mult=0.4)
+                logs = self.months(w, [a], 2, skips=[line])
+                self.assertEqual(len(logs), 1)
+                self.assertIn("TE_SELF_CHECK RETRY", logs[0])
 
     def test_never_armed_at_zero(self):
         w = World()
         a = w.local("A", 40, mult=0.0)
-        self.assertEqual(self.months(w, a, 3), [])
+        self.assertEqual(self.months(w, [a], 3), [])
         self.assertNotIn("te_pa_sc_lc_st", w.glob.vars)
+
+    def test_a_local_ended_outside_the_pulse_lets_the_arm_go(self):
+        # the review's L4 (b): the state pulse no longer reads a state with no local, so the end clears its arm
+        w = World()
+        w.mv.vars["te_pa_funds"] = 0.0
+        a = w.local("A", 1, mult=0.01)
+        b = w.local("B", 60, mult=0.6, upk=0)
+        run = runner(w)
+        self.months(w, [a], 1, run=run)
+        self.assertIs(w.glob.vars["te_pa_sc_lc_st"], a)
+        run.run("te_pa_lc_quarter = yes", w.mv)               # A, unpaid, ends at its quarter
+        self.assertNotIn(st("str"), a.vars)
+        self.assertNotIn("te_pa_sc_lc_st", w.glob.vars)
+        self.months(w, [b], 1, run=run)
+        self.assertIs(w.glob.vars["te_pa_sc_lc_st"], b)
 
 
 class RequestTest(unittest.TestCase):

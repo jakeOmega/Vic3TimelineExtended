@@ -241,6 +241,12 @@ te_pa_lc_end = {
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_rv_known }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ct_body }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ct_rivals }
+	# The self-check's arm on this state goes with it (the review's L4): a local ended outside the state pulse leaves no
+	# local here for the pulse to read, so the arm would stand and the check never speak.
+	if = {
+		limit = { global_var:te_pa_sc_lc_st ?= this }
+		te_pa_lc_sc_clear = yes
+	}
 	# Off the index once no local of the country stands here (another organization's may, under another key).
 	if = {
 		limit = {
@@ -760,9 +766,13 @@ te_pa_lc_line = {
 # support modifier on a state is vanilla's own pattern, political_movements' owner.modifier reads). Once a game, before
 # the refresh (State scope, MV the key): the first local about to take its modifier from none here arms it, with the
 # state's two modifier sums before and the multiplier; the state's next pulse, before its refresh, reads the two sums
-# again while that copy still stands: OK where each rose by its line times the multiplier (within 0.005), BROKEN
-# otherwise, with every figure. A copy gone in between (the organization closed, the local ended) lets the arm go, and
-# the next local to take its modifier arms it again. Degenerate inputs never arm: a multiplier of 0 is no modifier.
+# again while that copy still stands: OK where each rose by its line times the multiplier (within 0.005). The two sums
+# are a month apart, and a law, a technology or another modifier that moves either sum that month gives a gap the local
+# did not make (the review's L4), so a first miss logs RETRY with every figure and lets the arm go with a mark
+# (te_pa_sc_lc_miss); the next local to take its modifier arms it again, and BROKEN is logged only on a second miss in a
+# row (an OK in between clears the mark). A copy gone in between (the organization closed, the local ended) lets the arm
+# go, and a local that ends outside the state pulse clears an arm on its state (te_pa_lc_end), so the next local to take
+# its modifier arms it again. Degenerate inputs never arm: a multiplier of 0 is no modifier.
 te_pa_lc_sc_one = {
 	if = {
 		limit = {
@@ -772,7 +782,6 @@ te_pa_lc_sc_one = {
 		}
 		if = {
 			limit = { has_modifier = te_pa_local_$MV$ }
-			set_global_variable = { name = te_pa_sc_lc_done value = 1 }
 			set_global_variable = { name = te_pa_sc_lc_after_r value = modifier:state_radicals_from_political_movements_mult }
 			set_global_variable = { name = te_pa_sc_lc_after_s value = modifier:state_pop_support_$MV$_mult }
 			if = {
@@ -782,13 +791,26 @@ te_pa_lc_sc_one = {
 					te_pa_lc_sc_gap_s > -0.005
 					te_pa_lc_sc_gap_s < 0.005
 				}
+				set_global_variable = { name = te_pa_sc_lc_done value = 1 }
+				if = {
+					limit = { has_global_variable = te_pa_sc_lc_miss }
+					remove_global_variable = te_pa_sc_lc_miss
+				}
 				owner = {
 					debug_log = "TE_SELF_CHECK OK org_local_modifier country=[THIS.GetCountry.GetTagName] mult=[GetGlobalVariable('te_pa_sc_lc_mult').GetValue|2] radicals=[GetGlobalVariable('te_pa_sc_lc_before_r').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_r').GetValue|3] support=[GetGlobalVariable('te_pa_sc_lc_before_s').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_s').GetValue|3] (a local's state modifier moves both sums by its lines times its multiplier) date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
 			}
-			else = {
+			else_if = {
+				limit = { NOT = { has_global_variable = te_pa_sc_lc_miss } }
+				set_global_variable = { name = te_pa_sc_lc_miss value = 1 }
 				owner = {
-					debug_log = "TE_SELF_CHECK BROKEN org_local_modifier country=[THIS.GetCountry.GetTagName] mult=[GetGlobalVariable('te_pa_sc_lc_mult').GetValue|2] radicals=[GetGlobalVariable('te_pa_sc_lc_before_r').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_r').GetValue|3] support=[GetGlobalVariable('te_pa_sc_lc_before_s').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_s').GetValue|3] (expected -0.1 and +0.2 times the multiplier; fallback: the movement's support through its country-wide money modifier, te_pa_mvmoney_<type>, and no radicals line) date=[TimeKeeper.GetCurrentDate.GetString]"
+					debug_log = "TE_SELF_CHECK RETRY org_local_modifier country=[THIS.GetCountry.GetTagName] mult=[GetGlobalVariable('te_pa_sc_lc_mult').GetValue|2] radicals=[GetGlobalVariable('te_pa_sc_lc_before_r').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_r').GetValue|3] support=[GetGlobalVariable('te_pa_sc_lc_before_s').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_s').GetValue|3] (a first miss: something else may have moved a sum this month; the next local to take its modifier is read again) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			else = {
+				set_global_variable = { name = te_pa_sc_lc_done value = 1 }
+				owner = {
+					debug_log = "TE_SELF_CHECK BROKEN org_local_modifier country=[THIS.GetCountry.GetTagName] mult=[GetGlobalVariable('te_pa_sc_lc_mult').GetValue|2] radicals=[GetGlobalVariable('te_pa_sc_lc_before_r').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_r').GetValue|3] support=[GetGlobalVariable('te_pa_sc_lc_before_s').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_s').GetValue|3] (a second miss in a row; expected -0.1 and +0.2 times the multiplier; fallback: the movement's support through its country-wide money modifier, te_pa_mvmoney_<type>, and no radicals line) date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
 			}
 			te_pa_lc_sc_clear = yes
