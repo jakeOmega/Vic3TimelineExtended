@@ -4981,19 +4981,25 @@ class SupplyInTransitTest(unittest.TestCase):
                 self.assertEqual("sr_fl_1_loc" not in fx.vars, gone)
                 self.assertEqual(fx.calls.count("sr_fl_clear_at"), int(gone))
                 self.assertEqual(fx.calls.count("sr_fl_attrition_at"), int(not gone and supply == 0))
-        # The trigger covers every location but Earth (always a dock) at every pace.
+        # The trigger covers every location but Earth (always a dock) on every drive, by the drive's
+        # cheapest leg, one line a drive: a fleet of rapid response alone short of its own leg flies
+        # its drive's (2026-12-05).
         stranded = _block(_strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT)), "sr_fl_1_stranded")
         for lc in gsf.LOCATIONS[1:]:
-            for pace, reader in gsf.PACE_LEGS.items():
-                self.assertIn(f"AND = {{ var:sr_fl_1_loc = {lc.code} sr_fl_1_pace = {pace} "
-                              f"sr_fl_1_dv_value < sr_leg_dv_min_from_{reader}_{lc.key} }}", stranded)
+            for level, name in enumerate(gsf.DRIVES):
+                op = ">=" if level == len(gsf.DRIVES) - 1 else "="
+                self.assertIn(f"AND = {{ var:sr_fl_1_loc = {lc.code} sr_fl_1_drive_value {op} {level} "
+                              f"sr_fl_1_dv_value < sr_leg_dv_min_from_{name}_{lc.key} }}", stranded)
+        self.assertEqual(stranded.count("AND = {"), (len(gsf.LOCATIONS) - 1) * len(gsf.DRIVES))
+        self.assertNotIn("_pace", stranded)
 
 
 class RapidResponseDeltaVTest(unittest.TestCase):
     """The owner, 2026-12-05: "Maybe we should just have them always have ~50% more delta V than
     other ships at the same drive?", then "Could we do double the delta V?" A fleet of rapid response hulls alone flies its own drive with
     sr_fl_rapid_dv_factor (gen_launch_windows.RAPID_DV_FACTOR, written here by the generator) times
-    its propellant and that drive's rapid response legs; its pace is its drive's and half a level
+    its propellant and that drive's rapid response legs, or the drive's own legs while it carries
+    too little for them (the owner, 2026-12-05: "sure, let's add it"); its pace is its drive's and half a level
     more, so it outruns its drive's other fleets in a battle and not the next drive's."""
 
     def test_the_factor_is_written_from_the_generator_s_one_constant(self):
@@ -5022,18 +5028,101 @@ class RapidResponseDeltaVTest(unittest.TestCase):
                     self.assertEqual(fx.num("sr_fl_1_pace"), _fxn(drive + (0.5 if rapid else 0)))
                     self.assertEqual(fx.num("sr_fl_1_dv_capacity"), _fxn(caps[name] * (Decimal(str(gsf.glw.RAPID_DV_FACTOR)) if rapid else 1)))
 
-    def test_its_legs_and_the_leg_home_read_its_drive_s_rapid_tables(self):
+    # Earth to Jupiter and home, by the reader: (quarters, delta-v). Its own leg is faster and dearer.
+    LEGS = {"out": {"": (132, 8), "rapid_": (55, 12)}, "home": {"": (131, 5), "rapid_": (68, 8)}}
+
+    def _legs_fx(self, drive, dv, legs=None, **roles):
+        fx = SupplyInTransitTest._LegFx(op=1)
+        fx.fleet(1, loc=1, drive=drive, **roles)
+        fx.vars["sr_fl_1_dv"] = _fxn(dv)
+        for name in gsf.DRIVES:
+            for prefix in ("", "rapid_"):
+                for way, (a, b) in (("out", ("earth", "jupiter")), ("home", ("jupiter", "earth"))):
+                    q, d = (legs or self.LEGS)[way][prefix]
+                    fx.over[f"sr_leg_quarters_{prefix}{name}_{a}_{b}"] = q
+                    fx.over[f"sr_leg_dv_{prefix}{name}_{a}_{b}"] = d
+        return fx
+
+    def test_short_of_its_own_leg_it_flies_its_drive_s(self):
+        """The owner, 2026-12-05, on the review's finding that a fleet of rapid response alone was
+        worse off than an ordinary fleet with the same propellant ("sure, let's add it"): it flies its
+        own leg while it carries that leg's delta-v, and its drive's ordinary leg otherwise. The
+        quarters and the delta-v make the same test, so the popup shows, the order charges and the
+        fleet flies one transfer. The leg home (the AI's return checks) makes it with what is left
+        after the leg there. A fleet with any other role flies its drive's legs whatever it carries."""
         for drive, name in enumerate(gsf.DRIVES):
-            for roles, reader in (({"rapid": (10, 10)}, f"rapid_{name}"), ({"rapid": (10, 10), "war": (1, 1)}, name)):
-                with self.subTest(drive=name, reader=reader):
+            for dv, out, home in ((20, "rapid_", "rapid_"), (19, "rapid_", ""), (12, "rapid_", ""),
+                                  (11.9, "", ""), (7, "", "")):
+                with self.subTest(drive=name, dv=dv):
+                    fx = self._legs_fx(drive, dv, rapid=(10, 10))
+                    self.assertEqual((fx.num("sr_fl_1_leg_quarters_jupiter"), fx.num("sr_fl_1_leg_dv_jupiter")),
+                                     tuple(_fxn(x) for x in self.LEGS["out"][out]))
+                    self.assertEqual((fx.num("sr_fl_1_return_quarters_jupiter"), fx.num("sr_fl_1_return_dv_jupiter")),
+                                     tuple(_fxn(x) for x in self.LEGS["home"][home]))
+            # Out on the ordinary leg (its own costs 30), home on its own: what the leg there leaves
+            # (20 - 8) covers the rapid leg home (8). Review of #2418: the cases above can't tell that
+            # threshold from the rapid leg out plus the rapid leg home (38 here).
+            dear = {"out": {"": (132, 8), "rapid_": (55, 30)}, "home": self.LEGS["home"]}
+            with self.subTest(drive=name, dv=20, rapid_out=30):
+                fx = self._legs_fx(drive, 20, legs=dear, rapid=(10, 10))
+                self.assertEqual((fx.num("sr_fl_1_leg_quarters_jupiter"), fx.num("sr_fl_1_leg_dv_jupiter")),
+                                 (_fxn(132), _fxn(8)))
+                self.assertEqual((fx.num("sr_fl_1_return_quarters_jupiter"), fx.num("sr_fl_1_return_dv_jupiter")),
+                                 (_fxn(68), _fxn(8)))
+            with self.subTest(drive=name, roles="rapid and a warship"):
+                fx = self._legs_fx(drive, 20, rapid=(10, 10), war=(1, 1))
+                self.assertEqual(fx.num("sr_fl_1_leg_quarters_jupiter"), _fxn(132))
+                self.assertEqual(fx.num("sr_fl_1_return_quarters_jupiter"), _fxn(131))
+
+    def test_the_order_reads_the_leg_before_it_spends(self):
+        """At the threshold the order must read the quarters and the delta-v before it takes the
+        delta-v from the tanks: read after, the quarters would see what is left and name the other
+        leg."""
+        dispatch = _block(_strip(_raw(FLEET_EFFECTS)), "sr_fl_dispatch")
+        spend = dispatch.index("name = sr_fl_$N$_dv\n")
+        for local in ("sr_fl_leg_dv", "sr_fl_leg_quarters"):
+            self.assertLess(dispatch.index(f"set_local_variable = {{ name = {local} value = "), spend, local)
+
+    def test_the_concept_names_the_slower_leg_and_fits_its_hovers(self):
+        """The owner, 2026-12-05, asked whether the concept should name the fallback at the cost of
+        other text: "sure". It does, and every hover it fills stays at or under long_tooltip_audit's
+        500 characters with the concept links read as their names, the Fleets window's role hover
+        (its figure line after) the longest. The battle screening it dropped is the warships' concept's."""
+        loc = _loc_english()
+        desc = loc["concept_sr_role_rapid_desc"]
+        self.assertIn("When it carries too little for its faster leg, it takes their slower leg.", desc)
+        self.assertIn("In battle it is still slower than fleets on the next drive.", desc)
+        self.assertIn("Warships and [concept_sr_role_rapid]s take a fleet's losses first",
+                      loc["concept_sr_role_warship_desc"])
+
+        def shown(value, depth=0):
+            self.assertLess(depth, 6)
+            value = re.sub(r"\$(\w+)\$", lambda m: shown(loc[m.group(1)], depth + 1), value)
+            value = re.sub(r"\[(concept_\w+)\]", lambda m: shown(loc[m.group(1)], depth + 1), value)
+            return re.sub(r"#\w+ ", "", value).replace("#!", "").replace("\\n", "\n")
+        hovers = {"concept": loc["concept_sr_role_rapid"] + "\n" + desc}
+        hovers.update((k, loc[k]) for k in ("je_space_race_widget_fw_role_rapid_tt",
+                                            "je_space_race_widget_sc_role_rapid_tt"))
+        for name, value in hovers.items():
+            with self.subTest(hover=name):
+                self.assertLessEqual(len(shown(value)), 500)
+
+    def test_a_stranded_rapid_fleet_reads_its_drive_s_cheapest_leg(self):
+        """At every pace, rapid response alone or not: away from a dock, out of supply, stranded below
+        its drive's cheapest leg out of where it is, and not at it."""
+        self.assertNotIn("min_from_rapid", _raw(gsf.ROOT / gsf.TRIGGERS_OUT))
+        for pace, reader in gsf.PACE_LEGS.items():
+            drive = gsf.DRIVES.index(reader.removeprefix("rapid_"))
+            roles = {"rapid": (10, 10)} if reader.startswith("rapid_") else {"war": (10, 10)}
+            for dv, stranded in ((2.4, True), (2.5, False)):
+                with self.subTest(pace=pace, dv=dv):
                     fx = SupplyInTransitTest._LegFx(op=1)
-                    fx.fleet(1, loc=1, drive=drive, **roles)
-                    fx.over = {f"sr_leg_{kind}_{r}_earth_jupiter": 7 for kind in ("quarters", "dv") for r in gsf.PACE_LEGS.values()}
-                    fx.over.update({f"sr_leg_{kind}_{r}_jupiter_earth": 9 for kind in ("quarters", "dv") for r in gsf.PACE_LEGS.values()})
-                    fx.over[f"sr_leg_quarters_{reader}_earth_jupiter"] = 55
-                    fx.over[f"sr_leg_dv_{reader}_jupiter_earth"] = 8.2
-                    self.assertEqual(fx.num("sr_fl_1_leg_quarters_jupiter"), _fxn(55))
-                    self.assertEqual(fx.num("sr_fl_1_return_dv_jupiter"), _fxn("8.2"))
+                    fx.fleet(1, loc=5, drive=drive, **roles)
+                    self.assertEqual(fx.num("sr_fl_1_pace"), _fxn(pace))
+                    fx.over = {f"sr_leg_dv_min_from_{d}_jupiter": (2.5 if d == gsf.DRIVES[drive] else 99)
+                               for d in gsf.DRIVES}
+                    fx.vars["sr_fl_1_dv"], fx.vars["sr_fl_1_supply"] = _fxn(dv), 0
+                    self.assertEqual(fx.cond("sr_fl_1_stranded", "=", "yes"), stranded)
 
     class _DockFx(SupplyInTransitTest._MonthFx):
         """A month at Earth with Space Command running: the repair brings every role back to full
@@ -5075,11 +5164,6 @@ class RapidResponseDeltaVTest(unittest.TestCase):
         fx.fleet(1, loc=1, dv=0, rapid=(10, 10))
         fx.effect("sr_fl_month_at", N=1)
         self.assertEqual(fx.vars["sr_fl_1_dv"], _fxn(26))
-
-    def test_a_stranded_rapid_fleet_reads_its_own_cheapest_leg(self):
-        stranded = _block(_strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT)), "sr_fl_1_stranded")
-        for name in gsf.DRIVES:
-            self.assertIn(f"sr_fl_1_dv_value < sr_leg_dv_min_from_rapid_{name}_jupiter", stranded)
 
 
 class ArrivalNoticeTest(unittest.TestCase):

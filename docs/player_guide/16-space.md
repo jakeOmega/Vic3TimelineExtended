@@ -1746,9 +1746,11 @@ rapid response alone has no tenders (with any, it flies as other fleets do), so
 its 12 months are all it has. By chemical rocket it reaches Mars in about 6
 months, the Belt in 7, Jupiter in 11 and Saturn in 22. By fusion it reaches Mars
 in about 2, the Belt in 4, Jupiter in 5 and Saturn in 10. Past its 12 months it
-loses 5% of its strength a month. By chemical rocket, a fast trip to the Belt or
-beyond leaves too little propellant for the trip back, so the fleet comes home
-only from a Spaceport that refills its tanks. The fusion
+loses 5% of its strength a month. When it carries too little propellant for its
+faster trip, it takes the slower trip of other fleets on its drive. By chemical
+rocket, a fast trip to Jupiter or Saturn leaves enough only for the slower trip
+home (about 33 months from Jupiter). A fast trip to the Belt leaves too little for
+any trip home, unless a Spaceport there refills its tanks. The fusion
 torch and antimatter reach anywhere in about a year or less, so a fleet needs
 no tenders for supply. The trip home costs supply too, so a fleet needs supply
 for both legs unless it can refill at a Spaceport of yours at the destination.

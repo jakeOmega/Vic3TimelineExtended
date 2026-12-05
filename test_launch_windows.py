@@ -1063,16 +1063,21 @@ class FleetLegsTest(unittest.TestCase):
 
     def test_the_cheapest_leg_out_of_each_location(self):
         """Review of #2355: a fleet away from a dock with less propellant than this can never leave
-        (sr_fl_<n>_stranded): the least of every leg out of the location, at any phase, by drive."""
+        (sr_fl_<n>_stranded): the least of every leg out of the location, at any phase, by drive. A
+        fleet of rapid response alone reads its drive's (since 2026-12-05 it flies its drive's leg when
+        it can't carry its own), so there is no rapid one; and no rapid leg costs less."""
         for loc in glw.LOCATIONS[1:]:
             for drive in glw.DRIVES:
-                for prefix, tables in (("", "dv"), ("rapid_", "rapid_dv")):
-                    least = min(float(glw._dv_text(drive, v)) for p in legs() if p.a == loc.key
-                                for v in getattr(p, tables)[drive.key].values())
-                    with self.subTest(location=loc.key, drive=drive.key, rapid=bool(prefix)):
-                        self.assertEqual(_block(self.text, f"sr_leg_dv_min_from_{prefix}{drive.key}_{loc.key}").strip(),
-                                         f"value = {glw._num(least)}")
+                least = min(float(glw._dv_text(drive, v)) for p in legs() if p.a == loc.key
+                            for v in p.dv[drive.key].values())
+                rapid = min(float(glw._dv_text(drive, v)) for p in legs() if p.a == loc.key
+                            for v in p.rapid_dv[drive.key].values())
+                with self.subTest(location=loc.key, drive=drive.key):
+                    self.assertEqual(_block(self.text, f"sr_leg_dv_min_from_{drive.key}_{loc.key}").strip(),
+                                     f"value = {glw._num(least)}")
+                    self.assertGreaterEqual(rapid, least)
         self.assertNotIn("sr_leg_dv_min_from_chemical_earth", self.names)
+        self.assertFalse([n for n in self.names if n.startswith("sr_leg_dv_min_from_rapid_")])
 
     def test_the_file_stays_a_sane_size(self):
         # 12,400 lines in months; about 15,000 in quarters (2026-11-25), whose curves have more steps;
@@ -1159,8 +1164,9 @@ class RapidResponseLegsTest(unittest.TestCase):
         """Item 3's raid: by chemical rocket, a rapid response fleet reached Jupiter in about 8 months
         (fusion's legs) against 33 for any defender. Now it flies its own drive's faster transfer: about
         a third of the 33 months, and still slower than a fusion fleet (the owner: "not catching the
-        more advanced drive"). A round trip doesn't fit its propellant (fusion's 60 km/s carried one
-        before; the owner: "I am fine with no way home")."""
+        more advanced drive"). Its own leg home doesn't fit what the fast leg out leaves, but its
+        drive's ordinary leg home does, in every phase (the owner, 2026-12-05: a fleet short of its
+        own leg flies its drive's, "sure, let's add it"): about 33 months home."""
         p, home = self.by[("earth", "jupiter")], self.by[("jupiter", "earth")]
         window = (-1, 0, 1)
         rapid = min(p.rapid_quarters["chemical"][o] for o in window)
@@ -1169,8 +1175,10 @@ class RapidResponseLegsTest(unittest.TestCase):
         for drive, ahead in (("fusion", "torch"), ("torch", "antimatter")):
             self.assertGreater(min(p.rapid_quarters[drive][o] for o in window),
                                min(p.quarters[ahead][o] for o in window), drive)
-        self.assertGreater(p.rapid_dv["chemical"][0] + min(home.rapid_dv["chemical"].values()),
-                           glw.RAPID_DV_FACTOR * self.cap)
+        left = glw.RAPID_DV_FACTOR * self.cap - p.rapid_dv["chemical"][0]
+        self.assertLess(left, min(home.rapid_dv["chemical"].values()))
+        self.assertGreaterEqual(left, max(home.dv["chemical"].values()))
+        self.assertEqual(min(home.quarters["chemical"].values()), 131)
 
     def test_a_torch_gains_only_where_its_cap_binds(self):
         """The torch's and antimatter's brachistochrones are faster with the larger cap only where the

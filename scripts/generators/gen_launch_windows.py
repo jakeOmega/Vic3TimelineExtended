@@ -1946,17 +1946,16 @@ def render_legs(plans: list[LegPlan]) -> str:
                 else:
                     out += _leg_reader(plan, reader, table)
         out.append("")
-    # The cheapest leg out of each location but Earth, at any phase, by pace
+    # The cheapest leg out of each location but Earth, at any phase, by drive
     # (review of #2355): a fleet with less propellant, away from a dock, can
     # never leave (sr_fl_<n>_stranded; the AI disbands such a fleet once its
-    # supply is out). Rapid response's by its drive's rapid legs.
+    # supply is out). Rapid response's too: short of its own leg it flies its
+    # drive's (the owner, 2026-12-05), and no rapid leg costs less.
     out.append("# ===== The cheapest leg out of each location, at any phase =====")
     for la in LOCATIONS[1:]:
         for drive in DRIVES:
-            for prefix, tables in (("", "dv"), ("rapid_", "rapid_dv")):
-                dvs = [float(_dv_text(drive, v)) for p in plans if p.a == la.key
-                       for v in getattr(p, tables)[drive.key].values()]
-                out.append(f"sr_leg_dv_min_from_{prefix}{drive.key}_{la.key} = {{ value = {_num(min(dvs))} }}")
+            dvs = [float(_dv_text(drive, v)) for p in plans if p.a == la.key for v in p.dv[drive.key].values()]
+            out.append(f"sr_leg_dv_min_from_{drive.key}_{la.key} = {{ value = {_num(min(dvs))} }}")
     out.append("")
     # The leg home from each location but Earth at its best month, by drive
     # (colony ships design § 5, the owner's rule for the AI's colony fleets):
@@ -1994,7 +1993,9 @@ LEGS_PREAMBLE = """# The legs between the nine fleet locations (solar colonizati
 #                                    fusion, whole for the torches)
 #   sr_leg_*_rapid_<drive>_<a>_<b>   a fleet of rapid response hulls alone: its own
 #                                    drive at sr_fl_rapid_dv_factor times the
-#                                    delta-V, the fastest transfer that buys
+#                                    delta-V, the fastest transfer that buys; it
+#                                    flies its drive's ordinary leg instead when
+#                                    it carries less than this one's delta-v
 # Three kinds of leg:
 #   exact  Earth to a location: the body's own windows (sr_launch_offset_<body>),
 #          from the departures its colony fleets' transit is measured on
