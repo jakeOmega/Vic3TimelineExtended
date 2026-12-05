@@ -61,13 +61,22 @@ te_pa_v_cn_w_inv = { value = 0 if = { limit = { has_variable = te_pa_cn_w_inv } 
 # GDP, smoothed: te_pa_core_values.txt § Size). The owner, 2026-12-04 (the holding-requests spec § 9, decision 9): "My
 # ideal would be something like ~500 times profit as a fraction of global GDP, rounded up. At start, global GDP is
 # ~400M. The largest company (by a decent margin) is the East India Company, with an annual profit of ~900k. So, they
-# would get 2, every other starting company would get 1. But SAP in my game would get ~30." So the cap is 500 times
-# the share, rounded up, at least 1: a step for each 0.2% of the world's GDP a year. Only the opening reads it (the
-# "fewer than" in te_pa_can_open_concession_but_money and the diversifying firm's te_pa_dv_can_concession): a firm
-# over a cap that fell keeps every concession it holds and opens no more until it is under the cap again.
-te_pa_cn_cap_per_share = 500
-te_pa_cn_cap_min = 1
-# The share of the world's GDP a year that each concession of the cap stands for (0.2%: te_pa_how_abroad shows it).
+# would get 2, every other starting company would get 1. But SAP in my game would get ~30." Only the opening reads it
+# (the "fewer than" in te_pa_can_open_concession_but_money and the diversifying firm's te_pa_dv_can_concession): a
+# firm over a cap that fell keeps every concession it holds and opens no more until it is under the cap again.
+#
+# Doubled, with a floor of 2 (the owner's answers of 2026-12-05). Measured across the owner's saves, only 7 to 27% of
+# firms reached a cap of 2 at 500 in any year (scratch cap-measure, caps.md). The owner: "What I want is that sizable
+# firms feel sizable. If most of those at 1 are legitimately tiny, then that is fine." Offered the multiplier doubled
+# and a floor of 2: "I think both is fine, those tiny ones would probably not have the finds to do much anyway, and if
+# they get funds I am not against them having a second concession." So the cap is max(2, ceil(1000 x the share)): a
+# step for each 0.1% of the world's GDP a year. The East India Company in July 1836 (0.3%) may hold 3 or 4, every
+# other firm of 1836 2, and SAP in the owner's 2020 game (6.0%) 61.
+# The multiplier: concessions for the whole of the world's GDP a year (500 before 2026-12-05).
+te_pa_cn_cap_per_share = 1000
+# The floor: every firm may hold this many, however small (1 before 2026-12-05).
+te_pa_cn_cap_min = 2
+# The share of the world's GDP a year that each concession of the cap stands for (0.1%: te_pa_how_abroad shows it).
 te_pa_cn_cap_step_share = {
 	value = 1
 	divide = te_pa_cn_cap_per_share
@@ -83,6 +92,8 @@ te_pa_cn_max_firm = {
 te_pa_cn_again_months = 24
 # P4: a firm whose size allows more than this many concessions looks again after te_pa_cn_again_big_months, at each
 # yearly turn rather than every other, so a giant with room for thirty is not sixty years filling it (first guesses).
+# Since the cap's floor of 2 (2026-12-05) this is every firm whose size lifts it above the floor: a profit of more than
+# 0.2% of the world's GDP a year (more than 0.4% before).
 te_pa_cn_again_big_cap = 2
 te_pa_cn_again_big_months = 12
 # The base cost: a year of the firm's accrual, at least te_pa_cn_open_min pounds.

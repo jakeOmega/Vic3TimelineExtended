@@ -1275,10 +1275,11 @@ class CapsAndSpanTest(unittest.TestCase):
         return world, run
 
     def test_the_caps_are_the_owners_by_size(self):
-        # SAP in the owner's 2020 save: 31 concessions at 500, so a share just over 6%; the East India Company in 1836,
-        # a profit of about £900,000 against a world of £404 million; any other firm of 1836
-        for share, want in ((0.0605, (31, 7, 19, 19)), (900000 / 404100000, (2, 1, 1, 1)), (0.0001, (1, 1, 1, 1)),
-                            (0.0, (1, 1, 1, 1))):
+        # SAP in the owner's 2020 save: a share just over 6%, 61 concessions at 1000 (31 at #2369's 500); the East
+        # India Company in 1836, a profit of about £900,000 against a world of £404 million; any other firm of 1836.
+        # The concession cap's floor is 2 since the owner's answers of 2026-12-05; the home kinds' stays 1.
+        for share, want in ((0.0605, (61, 7, 19, 19)), (900000 / 404100000, (3, 1, 1, 1)), (0.0001, (2, 1, 1, 1)),
+                            (0.0, (2, 1, 1, 1))):
             with self.subTest(share=share):
                 world, run = self.sized(share)
                 got = tuple(int(run.value(n, world.firm)) for n in
