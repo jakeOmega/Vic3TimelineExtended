@@ -1539,7 +1539,7 @@ hulls wait on the ground in the reserve until they are launched (see
 | Role | Fire on fleets | Fire on colony defenses | Months of supply | Also |
 |---|---|---|---|---|
 | Warship | 1 | 1 | 18 | Takes losses first |
-| Rapid response | 0.5 | 0.5 | 12 | Takes losses first; a fleet of these alone flies one drive faster; carries 1 marine battalion for every 10 points of strength, rounded down |
+| Rapid response | 0.5 | 0.5 | 12 | Takes losses first; a fleet of these alone carries 1.5 times its drive's propellant and flies faster than other fleets on the same drive (below); carries 1 marine battalion for every 10 points of strength, rounded down |
 | Siege ship | 0.5 | 2 | 18 | |
 | Assault carrier | 0.25 | 0.25 | 12 | Carries 2 marine battalions a point of strength |
 | Tender | 0.1 | 0.1 | 84 | Raises its fleet's propellant by its share of the fleet's strength (a quarter in tenders carries 25% more) and, beside other ships, multiplies its months of supply by 1 plus 6 times that share (below) |
@@ -1741,7 +1741,12 @@ the share of tenders a trip from Earth needs, leaving in its window:
 | The Kuiper Belt | No fleet carries enough (51 years) | No fleet carries enough (11 years) |
 
 A fleet of warships and siege ships alone (18 months) needs less: none for the
-Belt, about 14% for Jupiter and half for Saturn by chemical rocket. The fusion
+Belt, about 14% for Jupiter and half for Saturn by chemical rocket. A fleet of
+rapid response alone has no tenders (with any, it flies as other fleets do), so
+its 12 months are all it has. By chemical rocket it reaches Mars in about 7
+months, the Belt in 11 and Jupiter in 14. By fusion it reaches Mars in about 2,
+the Belt in 5, Jupiter in 6 and Saturn in 12 to 13. Past its 12 months it loses
+5% of its strength a month. The fusion
 torch and antimatter reach anywhere in about a year or less, so a fleet needs
 no tenders for supply. The trip home costs supply too, so a fleet needs supply
 for both legs unless it can refill at a Spaceport of yours at the destination.
@@ -1770,8 +1775,9 @@ breaks off:
 - A fleet of colony ships alone never fights, but an enemy fleet can catch it
   as it would a fleet that avoids, and destroy all its colony ship strength (see
   [Colony fleets in flight](#colony-fleets-in-flight)).
-- A fleet's speed is its drive's, one step more for a fleet of rapid response
-  alone. Fleets are matched one by one, so a slow fleet can be caught while a
+- A fleet on a better drive is faster. On the same drive, a fleet of rapid
+  response alone is faster than any other fleet, but it is slower than a fleet
+  on the next drive. Fleets are matched one by one, so a slow fleet can be caught while a
   faster one of the same country gets away.
 
 Each fleet shares its fire among the enemy fleets it fights by their strength,
