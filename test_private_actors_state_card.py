@@ -48,8 +48,10 @@ STATES_PANEL = os.path.join(REPO, "gui", "states_panel.gui")
 PA_GUI = os.path.join(REPO, "gui", "te_pa_widgets.gui")
 PLAYTEST = os.path.join(REPO, "docs", "testing", "private-actors-playtest.md")
 
-# The kinds of a line (te_pa_k_kind), the plan's seven and the headquarters.
-KINDS = {1: "works", 2: "foundation", 3: "town_mild", 4: "town_harsh", 5: "lab", 6: "concession", 7: "post", 8: "hq"}
+# The kinds of a line (te_pa_k_kind), the plan's seven, the headquarters and an organization's local (holding requests
+# step 5, te_pa_k_lc_mv).
+KINDS = {1: "works", 2: "foundation", 3: "town_mild", 4: "town_harsh", 5: "lab", 6: "concession", 7: "post", 8: "hq",
+         9: "local"}
 
 # Each holding's figures: the named values its line's V1 and V2 come to, the multiplier the modifier is applied at and
 # its unit yield (the generated values the modifiers are written from, and the chips' hovers read).
@@ -63,6 +65,8 @@ FIGURES = {
     "te_pa_k_cn_v1": ("te_pa_cn_mult_value", "te_pa_gen_concession_draw"),
     "te_pa_k_post_v1": ("te_pa_cn_post_mult", "te_pa_gen_post_colony_growth"),
     "te_pa_k_lift_v1": ("te_pa_st_lift_on", "te_pa_gen_relief_lift"),
+    "te_pa_k_lc_v1": ("te_pa_k_lc_mult", "te_pa_gen_lc_radicals"),
+    "te_pa_k_lc_v2": ("te_pa_k_lc_mult", "te_pa_gen_lc_support"),
 }
 
 
@@ -257,6 +261,8 @@ class KindsTest(unittest.TestCase):
         self.assertEqual((made[6]["V1"], made[6]["V2"]), ("te_pa_k_cn_v1", "0"))
         self.assertEqual(made[6]["TROUBLE"], "te_pa_v_cn_w_trouble")
         self.assertEqual((made[7]["V1"], made[7]["V2"]), ("te_pa_k_post_v1", "0"))
+        self.assertEqual((made[9]["STR"], made[9]["V1"], made[9]["V2"], made[9]["TROUBLE"]),
+                         ("var:te_pa_st_lc_$MV$_str", "te_pa_k_lc_v1", "te_pa_k_lc_v2", "0"))
         for kind in (1, 8):
             self.assertEqual((made[kind]["STR"], made[kind]["V1"], made[kind]["V2"]), ("0", "te_pa_k_lift_v1", "0"))
         for kind in (2, 3, 4, 5, 7):
@@ -271,7 +277,7 @@ class KindsTest(unittest.TestCase):
         # the lab's edge is the one the firm's quarter writes for its country modifier (te_pa_lab_tp_value)
         self.assertIn("var:te_pa_lab_tp", _txt_block(self.sv, "te_pa_k_lab_tp"))
         # a figure that lowers something the player wants lower is written negative, as its modifier applies it
-        for name in ("te_pa_k_found_v2", "te_pa_k_town_sol"):
+        for name in ("te_pa_k_found_v2", "te_pa_k_town_sol", "te_pa_k_lc_v1"):
             self.assertIn("multiply = -1", _txt_block(self.sv, name), name)
         # the concession's multiplier is its slot's, loaded for the line and unloaded after it
         line = _txt_block(self.fx, "te_pa_k_cn_line")
@@ -315,7 +321,7 @@ class KindsTest(unittest.TestCase):
 
     def test_a_firms_lines_in_a_state_stand_under_one_name(self):
         made = self.kinds_made()
-        self.assertEqual({made[k]["HEAD"] for k in (1, 6, 8)}, {"1"})
+        self.assertEqual({made[k]["HEAD"] for k in (1, 6, 8, 9)}, {"1"})
         # a trading post comes after every firm's lines, so it reads the state's list: its firm's name only once,
         # and never over another's lines
         self.assertEqual(made[7]["HEAD"], "te_pa_k_head_post")
@@ -353,13 +359,13 @@ class KindsTest(unittest.TestCase):
                 for _, key in opts:
                     self.assertIn(key, self.loc, f"{name} -> {key}")
         named = {int(m) for t, _ in custom_options("te_pa_k_name") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
-        self.assertEqual(named, {2, 3, 4, 5, 6, 7})
+        self.assertEqual(named, {2, 3, 4, 5, 6, 7, 9})
         v1 = {int(m) for t, _ in custom_options("te_pa_k_v1_label") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
         self.assertEqual(v1, set(KINDS))
         v2 = {int(m) for t, _ in custom_options("te_pa_k_v2_label") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
-        self.assertEqual(v2, {2, 3, 5})
+        self.assertEqual(v2, {2, 3, 5, 9})
         shows = _txt_block(self.sv, "te_pa_k_shows_v2")
-        self.assertEqual({int(m) for m in re.findall(r"te_pa_k_kind \?= (\d)", shows)}, {2, 3, 5})
+        self.assertEqual({int(m) for m in re.findall(r"te_pa_k_kind \?= (\d)", shows)}, {2, 3, 5, 9})
         # the names are the tab's and the window's, spliced or reused, never retyped
         name_keys = {k for _, k in custom_options("te_pa_k_name")}
         self.assertLessEqual({"te_pa_holding_found", "te_pa_holding_town", "te_pa_town_harsh_name",
@@ -529,7 +535,8 @@ class CardWidthTest(unittest.TestCase):
         self.assertIn("size = { 24 28 }", self.line)
         self.assertEqual(28 + 6 + 424 + 4 + 20 + 4 + 24, 510)
         # the longest firm name the header shows, with its mark, wraps rather than eliding: two lines
-        for key in ("te_pa_k_head_hq", "te_pa_k_head_works", "te_pa_k_head_quiet", "te_pa_k_head_gone"):
+        for key in ("te_pa_k_head_hq", "te_pa_k_head_works", "te_pa_k_head_quiet", "te_pa_k_head_gone",
+                    "te_pa_k_head_local"):
             self.fits(key, 424, number="East Roman Plantations")
 
     def test_the_holding_line(self):
@@ -539,7 +546,7 @@ class CardWidthTest(unittest.TestCase):
         self.assertIn("size = { 148 22 }", self.line)
         self.assertEqual(34 + 190 + 6 + 126 + 6 + 148, 510)
         for key in ("te_pa_holding_found", "te_pa_holding_town", "te_pa_town_harsh_name", "te_pa_holding_lab",
-                    "te_pa_holding_concession", "te_pa_post_word"):
+                    "te_pa_holding_concession", "te_pa_post_word", "te_pa_lc_word"):
             self.fits(key, 190)
         self.fits("te_pa_k_str", 126, number="100")
 

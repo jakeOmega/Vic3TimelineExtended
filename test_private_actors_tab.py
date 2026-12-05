@@ -501,7 +501,11 @@ class StructureTest(unittest.TestCase):
         # (step 2 of the holding requests: the records' list and a record's tags and firm, te_pa_rec_effects.txt)
         keys = {k for k in keys - values - {"te_pa_pol_view", "te_pa_mv_view", "te_pa_ab_here", "te_pa_ab_out",
                                             "te_pa_ab_row", "te_pa_rec_rows", "te_pa_rec_firm", "te_pa_rec_town",
-                                            "te_pa_rec_found", "te_pa_rec_lab"}
+                                            "te_pa_rec_found", "te_pa_rec_lab",
+                                            # holding requests step 5: the page's Locals rows (the state card's kind-9
+                                            # lines, te_pa_k_lc_mv) and their fields
+                                            "te_pa_lc_rows", "te_pa_k_mv", "te_pa_k_lc_st", "te_pa_k_ceil",
+                                            "te_pa_k_price", "te_pa_k_upk"}
                 if not k.startswith(("te_pa_pv_", "te_pa_ab_state", "te_pa_ab_firm", "te_pa_ab_home", "te_pa_ab_host",
                                      "te_pa_ab_prot", "te_pa_ab_str", "te_pa_ab_trouble", "te_pa_ab_kind",
                                      "te_pa_ab_rival", "te_pa_ab_force", "te_pa_ab_expel", "te_pa_ab_n",

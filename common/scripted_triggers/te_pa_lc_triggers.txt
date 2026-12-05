@@ -1,0 +1,161 @@
+﻿# Private Actors: organizations' local branches, the triggers (holding requests step 4 and 5,
+# docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 4.6). Values in te_pa_lc_values.txt, effects in
+# te_pa_lc_effects.txt. MV is a local's key (te_pa_gen_lc_do, te_pa_gen_lc_each: its movement type's key).
+
+# The strength module's secrecy for a local: none is secret (§ 4.6: secret locals are later work).
+te_pa_st_hidden_lc = { always = no }
+
+# State scope. The state holds a local of key MV kept by scope:te_pa_home's organization: in that country's hands still
+# (a state taken by another country is the state pulse's to end, te_pa_lc_state_monthly). The walks and the count read
+# only these.
+te_pa_lc_ours = {
+	te_pa_lc_ours_of = { MV = $MV$ C = te_pa_home }
+}
+# The same, the country saved as scope:C: the readers outside a walk, which do not save scope:te_pa_home (the state card's
+# lines and the Locals card's head, te_pa_k_lc_mv; the Map Room, te_jmap_pa_local_here).
+te_pa_lc_ours_of = {
+	exists = this
+	has_variable = te_pa_st_lc_$MV$_str
+	var:te_pa_st_lc_$MV$_by ?= scope:$C$
+	owner ?= scope:$C$
+}
+
+# State scope: the local of key MV here stands in its holder's own state.
+te_pa_lc_at_home = {
+	has_variable = te_pa_st_lc_$MV$_by
+	exists = var:te_pa_st_lc_$MV$_by
+	exists = owner
+	owner = var:te_pa_st_lc_$MV$_by
+}
+# State scope, scope:te_pa_lc_by the local's holder: the state is held in a civil war by the uprising against it (the
+# mod's pointer te_cw_origin on the uprising, te_civil_war_effects.txt).
+te_pa_lc_held_in_war = {
+	exists = scope:te_pa_lc_by
+	owner ?= { var:te_cw_origin ?= scope:te_pa_lc_by }
+}
+# State scope: the local of key MV here takes its modifier (te_pa_gen_lc_refresh): it stands in its holder's state and
+# its multiplier is above 0 (its organization open and its movement present: te_pa_lc_mult_value, te_pa_lc_suspend).
+te_pa_lc_on = {
+	has_variable = te_pa_st_lc_$MV$_str
+	te_pa_lc_at_home = { MV = $MV$ }
+	has_variable = te_pa_st_lc_$MV$_mult
+	var:te_pa_st_lc_$MV$_mult > 0
+}
+
+# State scope: the local of key MV here is still building: no ceiling yet (a local the step has not yet stepped is open,
+# not full: the step 3 review's trap), or below its ceiling.
+te_pa_lc_building = {
+	has_variable = te_pa_st_lc_$MV$_str
+	OR = {
+		NOT = { has_variable = te_pa_st_lc_$MV$_ceil }
+		var:te_pa_st_lc_$MV$_str < var:te_pa_st_lc_$MV$_ceil
+	}
+}
+# Political movement scope, after te_pa_lc_count: its locals are built up enough for its own verb to open another. None
+# yet; or one, full; or two or more, fewer than the firms' te_pa_rec_build_at_once (2, the owner's two at once of
+# 2026-12-04) still building.
+te_pa_lc_built_up = {
+	OR = {
+		te_pa_v_lc_n <= 0
+		AND = {
+			te_pa_v_lc_n < 2
+			te_pa_v_lc_open_n <= 0
+		}
+		AND = {
+			te_pa_v_lc_n >= 2
+			te_pa_v_lc_open_n < te_pa_rec_build_at_once
+		}
+	}
+}
+
+# Political movement scope (scope:te_pa_home its country, scope:te_pa_lc_rq_st the state): the government may ask it for a
+# local there (Open a Local Here, te_pa_lc_rq): its archetype takes the request, it is open and not frozen, the state is
+# its country's with no local of its own yet, and its Favor covers the price. Each condition says why it fails. The
+# state card's button reads the same four through te_pa_lc_rq_find_can.
+te_pa_lc_rq_can = {
+	te_pa_gen_lc_rq_keyed = yes
+	custom_tooltip = {
+		text = te_pa_lc_rq_open_tt
+		te_pa_lc_rq_open = yes
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_ours_tt
+		te_pa_lc_rq_ours = yes
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_none_tt
+		te_pa_lc_rq_free = yes
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_afford_tt
+		te_pa_lc_rq_affords = yes
+	}
+}
+# Its four conditions, political movement scope. Open and lawful, its movement in no uprising.
+te_pa_lc_rq_open = {
+	te_pa_org_h_open = { H = org }
+	te_pa_org_frozen = no
+}
+# The state asked for is its country's.
+te_pa_lc_rq_ours = {
+	exists = scope:te_pa_lc_rq_st
+	scope:te_pa_lc_rq_st = { owner ?= scope:te_pa_home }
+}
+# No local of its own type stands in the state asked for (generated a key, te_pa_gen_lc_rq_free: te_pa_gen_lc_do cannot
+# run in a trigger). Another organization's local there does not bar it.
+te_pa_lc_rq_free = {
+	te_pa_gen_lc_rq_free = yes
+}
+# Its Favor covers the price.
+te_pa_lc_rq_affords = {
+	te_pa_v_fv >= te_pa_lc_rq_price
+}
+# Political movement scope: the organization of the archetype the button asked for (scope:te_pa_lc_rq_arch, a number the
+# GUI passes: 1 the Union, 4 the Reform league), of a type the government may ask (te_pa_gen_lc_rq_keyed, written from
+# private_actors_config.LC_REQUEST_ARCHETYPES), and running. One organization a type: the Union is one type's; the
+# Reform league, once built, is several types', and gets a button an organization then (later work, with the league).
+te_pa_lc_rq_is = {
+	te_pa_gen_lc_rq_keyed = yes
+	te_pa_gen_org_arch = scope:te_pa_lc_rq_arch
+	has_variable = te_pa_init
+}
+# Country scope (the state card's button, te_pa_lc_rq_sgui's is_shown; scope:te_pa_lc_rq_arch the archetype's number):
+# it has an organization of that archetype the government may ask.
+te_pa_lc_rq_has_org = {
+	any_political_movement = {
+		te_pa_lc_rq_is = yes
+	}
+}
+# Country scope (te_pa_lc_rq_sgui's is_valid; root this country, scope:te_pa_lc_rq_st and scope:te_pa_lc_rq_arch the
+# GUI's): its organization of the archetype asked may be asked for a local in the state, the four conditions of
+# te_pa_lc_rq_can, each with its reason. Each clause stands alone and finds the organization itself: a scope saved
+# inside a hidden_trigger is gone when the engine builds the hover (scripting_best_practices.md, "A Temporary Scope
+# Saved Inside `hidden_trigger` Is Gone When the Engine Builds the Trigger's Tooltip"; the second review's A), so the
+# reasons would all read as unmet, on an enabled button too.
+te_pa_lc_rq_find_can = {
+	custom_tooltip = {
+		text = te_pa_lc_rq_open_tt
+		any_political_movement = {
+			te_pa_lc_rq_is = yes
+			te_pa_lc_rq_open = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_ours_tt
+		scope:te_pa_lc_rq_st ?= { owner ?= root }
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_none_tt
+		any_political_movement = {
+			te_pa_lc_rq_is = yes
+			te_pa_lc_rq_free = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_afford_tt
+		any_political_movement = {
+			te_pa_lc_rq_is = yes
+			te_pa_lc_rq_affords = yes
+		}
+	}
+}

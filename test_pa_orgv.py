@@ -519,7 +519,12 @@ class HookTest(unittest.TestCase):
         self.assertIn("KNOWN = 1", body("te_pa_org_hit_sb_open"))
         self.assertIn("KNOWN = 0", body("te_pa_org_hit_sb_secret"))
         sb = body("te_pa_orgv_sb_hit")
-        self.assertIn("limit = { te_pa_org_floored_org = yes } te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ }", sb)
+        # (holding requests step 4: its local at the firm's seat takes the press first where one stands with room below
+        # the cap, the rest spilling onto the open body, the open body otherwise; test_pa_locals.py's VerbTest)
+        self.assertIn("limit = { te_pa_org_floored_org = yes } te_pa_lc_sb_press = { KNOWN = $KNOWN$ } if = { limit = "
+                      "{ has_variable = te_pa_lc_sb_done } remove_variable = te_pa_lc_sb_done if = { limit = { "
+                      "te_pa_lc_v_sb_rest > 0 } te_pa_lc_sb_spill = { KNOWN = $KNOWN$ } } remove_variable = "
+                      "te_pa_lc_sb_rest } else = { te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ } }", sb)
         self.assertIn("limit = { te_pa_org_floored_cell = yes } te_pa_orgv_sb_press = { H = cell KNOWN = $KNOWN$ }", sb)
         self.assertIn("te_pa_orgv_outrage = { TO = te_pa_orgv_outrage_after_sb }", sb)
         press = body("te_pa_orgv_sb_press")

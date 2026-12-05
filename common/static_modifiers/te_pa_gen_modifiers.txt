@@ -20384,3 +20384,15 @@ te_pa_mvmoney_movement_yugoslav_national = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	state_pop_support_movement_yugoslav_national_mult = 0.25
 }
+
+# Organizations' local branches (holding requests step 4, te_pa_lc_effects.txt): one state modifier a key,
+# te_pa_local_<key> (gen_private_actors.lc_keys), at strength 100 while its organization is Moderate or Militant: its
+# state's radicals from political movements lower and its movement's support there higher (private_actors_config.NUMBERS
+# lc_radicals, lc_support; § 9 decision 14). Applied from the state pulse with the local's strength over 100
+# (te_pa_gen_lc_refresh).
+
+te_pa_local_movement_labor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_radicals_from_political_movements_mult = -0.1
+	state_pop_support_movement_labor_mult = 0.2
+}

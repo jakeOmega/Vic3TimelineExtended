@@ -8697,6 +8697,7 @@ blockoverride "link_own" {
 			te_pa_ma_page_header = {}
 			te_pa_ma_page_org = {}
 			te_pa_ma_page_holdings = {}
+			te_pa_ma_page_locals = {}
 			te_pa_ma_page_petition = {}
 			te_pa_ma_page_requests = {}
 			te_pa_ma_page_actions = {}
@@ -8995,6 +8996,205 @@ blockoverride "link_own" {
 			blockoverride "holding_line" {
 				tooltip = "te_pa_org_h_arm_tt"
 				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm', 'te_pa_org_page_h_arm_none' ) )]"
+			}
+		}
+	}
+
+	### Holding requests step 5 (private_actors.md § Organizations, "Locals"):
+	### an organization's locals, under its holdings, in the shape of a firm's
+	### holding card. Shown for a type that holds locals (te_pa_r_lc_on). The
+	### head: the strongest local's strength, the count of the cap, and the
+	### state of the strongest with its go-to arrow (the row's copies: the cap
+	### at its sync, te_pa_lc_row_copy; the count and the strongest from the
+	### rows, where the card refresh lists them, te_pa_lc_head_add, so the
+	### head and the rows agree). Then a row a local: the country's te_pa_lc_rows,
+	### read as the page's Recent reads its ledger (Country.MakeScope.GetList:
+	### a country read out of a variable, Var('x').GetCountry, renders blank,
+	### gui_modding_guide.md gotchas #11 and #15; the second review's C),
+	### its state card lines (kind 9, te_pa_k_lc_mv), of this organization
+	### (te_pa_k_mv, the page's focus): its state with the go-to arrow, its
+	### strength and ceiling, the price of its next point (the hover gives the
+	### span) and its upkeep, as the quarter saved them. Each row's hovers read
+	### the row only (gotcha #24). A row 440 + 4 + 20; the strength row 130,
+	### 136, 122; the figures 228 + 8 + 228.
+	type te_pa_ma_page_locals = te_pa_holding_card {
+		visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lc_on'), '(CFixedPoint)0' )]"
+
+		blockoverride "card_icon" {
+			texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+		}
+		blockoverride "card_name" {
+			tooltip = "te_pa_lc_page_title_tt"
+			text = "te_pa_lc_page_title"
+		}
+		blockoverride "card_strength_shown" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_lc_top')]"
+		}
+		blockoverride "card_strength_text" {
+			tooltip = "te_pa_lc_page_title_tt"
+			text = "te_pa_lc_page_top"
+		}
+		blockoverride "card_strength_values" {
+			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lc_top') )]"
+		}
+		blockoverride "card_ceiling_text" {
+			tooltip = "te_pa_lc_page_cap_tt"
+			text = "te_pa_lc_page_count"
+		}
+		blockoverride "card_effects" {
+			te_pa_linked_line = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_lc_top_st')]"
+				blockoverride "linked_width" {
+					minimumsize = { 440 -1 }
+					maximumsize = { 440 -1 }
+				}
+				blockoverride "linked_text" {
+					text = "te_pa_lc_page_top_where"
+				}
+				blockoverride "linked_goto" {
+					widget = {
+						size = { 20 20 }
+
+						te_pa_state_goto = {
+							datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_lc_top_st').GetState]"
+						}
+					}
+				}
+			}
+		}
+		blockoverride "card_lines" {
+			te_pa_card_line = {
+				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_lc_top') )]"
+				default_format = "#lore"
+				tooltip = "te_pa_lc_page_cap_tt"
+				text = "te_pa_lc_page_none"
+			}
+		}
+		blockoverride "card_money" {
+			flowcontainer = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_lc_c')]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_lc_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[And( ScriptContainer.HasVariable('te_pa_k_mv'), GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_k_mv').GetPoliticalMovement.GetNameNoFormatting ) )]"
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 1
+							margin_bottom = 4
+
+							te_pa_linked_line = {
+								blockoverride "linked_width" {
+									minimumsize = { 440 -1 }
+									maximumsize = { 440 -1 }
+								}
+								blockoverride "linked_text" {
+									tooltip = "te_pa_lc_row_tt"
+									text = "te_pa_lc_row_where"
+								}
+								blockoverride "linked_goto" {
+									widget = {
+										size = { 20 20 }
+										visible = "[ScriptContainer.HasVariable('te_pa_k_lc_st')]"
+
+										te_pa_state_goto = {
+											datacontext = "[ScriptContainer.MakeScope.Var('te_pa_k_lc_st').GetState]"
+										}
+									}
+								}
+							}
+							flowcontainer = {
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 6
+
+								textbox = {
+									autoresize = yes
+									minimumsize = { 130 22 }
+									maximumsize = { 130 22 }
+									align = left|nobaseline
+									using = te_pa_fontsize_row
+									tooltip = "te_pa_lc_row_tt"
+									text = "te_pa_lc_row_str"
+								}
+								widget = {
+									size = { 136 22 }
+									gold_progressbar_horizontal = {
+										size = { 136 8 }
+										parentanchor = vcenter
+										blockoverride "values" {
+											min = 0
+											value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_k_str') )]"
+											max = 100
+										}
+									}
+
+									te_pa_page_mark = {
+										visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_ceil'), '(CFixedPoint)0' )]"
+										size = { 136 22 }
+										value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_k_ceil') )]"
+										max = 100
+										blockoverride "mark_tooltip" {
+											tooltip = "te_pa_lc_row_ceil_tt"
+										}
+									}
+								}
+								textbox = {
+									visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_ceil'), '(CFixedPoint)0' )]"
+									tooltip = "te_pa_lc_row_ceil_tt"
+									text = "te_pa_lc_row_ceil"
+									autoresize = yes
+									minimumsize = { 122 22 }
+									maximumsize = { 122 22 }
+									align = right|nobaseline
+									using = te_pa_fontsize_row
+								}
+							}
+							flowcontainer = {
+								visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_upk'), '(CFixedPoint)0' ) )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 8
+
+								te_pa_card_kv = {
+									blockoverride "kv_tooltip" {
+										tooltip = "te_pa_lc_row_price_tt"
+									}
+									blockoverride "kv_label" {
+										text = "te_pa_aw_l_point"
+									}
+									blockoverride "kv_value" {
+										raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_k_price')|D0]"
+									}
+								}
+								te_pa_card_kv = {
+									blockoverride "kv_tooltip" {
+										tooltip = "te_pa_lc_row_upk_tt"
+									}
+									blockoverride "kv_label" {
+										text = "te_pa_aw_l_upkeep"
+									}
+									blockoverride "kv_value" {
+										raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_k_upk')|D0]"
+									}
+								}
+							}
+							te_pa_card_line = {
+								visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_upk'), '(CFixedPoint)0' ) ) )]"
+								default_format = "#lore"
+								tooltip = "te_pa_lc_row_not_read_tt"
+								text = "te_pa_aw_money_not_read"
+							}
+						}
+					}
+				}
 			}
 		}
 	}

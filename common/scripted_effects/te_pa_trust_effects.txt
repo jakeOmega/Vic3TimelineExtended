@@ -1043,6 +1043,14 @@ te_pa_state_monthly = {
 		}
 		te_pa_orgv_strike_state_monthly = yes
 	}
+	# Holding requests step 4: an organization's local here, te_pa_local_<key>'s one refresh site (te_pa_lc_effects.txt).
+	if = {
+		limit = {
+			te_pa_gen_lc_any_here = yes
+			te_pa_on = yes
+		}
+		te_pa_lc_state_monthly = yes
+	}
 	# Organizations A2b: a Union's Sabotage at a firm's seat ends where the state changes owner (A2b's review,
 	# te_pa_orgv_effects.txt).
 	if = {

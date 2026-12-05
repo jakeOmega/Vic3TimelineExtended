@@ -12388,3 +12388,49 @@ te_pa_gen_od_labor = {
 		var:$VAR$ ?= 168
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Organizations' local branches (holding requests step 4; private_actors_config.LC_ARCHETYPES, lc_keys): the keys a
+# local is held under, one a hosted type keyed by type whose archetype holds locals. te_pa_lc_effects.txt calls these.
+# ---------------------------------------------------------------------------
+# Scope: a political movement. Its type holds locals (private_actors_config.LC_ARCHETYPES, keyed by type).
+te_pa_gen_lc_keyed = {
+	OR = {
+		is_political_movement_type = movement_labor
+	}
+}
+
+# Scope: a state. A local of any key here is held by scope:te_pa_lc_by's organization (te_pa_lc_end: the state
+# leaves that country's index te_pa_lc_states only when none is).
+te_pa_gen_lc_held_by = {
+	OR = {
+		var:te_pa_st_lc_movement_labor_by ?= scope:te_pa_lc_by
+	}
+}
+
+# Scope: a political movement. The government may ask its organization for a local (Open a Local Here;
+# private_actors_config.LC_REQUEST_ARCHETYPES).
+te_pa_gen_lc_rq_keyed = {
+	OR = {
+		is_political_movement_type = movement_labor
+	}
+}
+
+# Scope: a political movement whose organization the government may ask (te_pa_gen_lc_rq_keyed). No local of
+# its own type stands in scope:te_pa_lc_rq_st, the state asked for (one local an organization a state; another
+# organization's local there does not bar it).
+te_pa_gen_lc_rq_free = {
+	OR = {
+		AND = {
+			is_political_movement_type = movement_labor
+			scope:te_pa_lc_rq_st = { NOT = { has_variable = te_pa_st_lc_movement_labor_str } }
+		}
+	}
+}
+
+# Scope: a state. It holds a local of any key (the state pulse's test before its walk of the keys).
+te_pa_gen_lc_any_here = {
+	OR = {
+		has_variable = te_pa_st_lc_movement_labor_str
+	}
+}

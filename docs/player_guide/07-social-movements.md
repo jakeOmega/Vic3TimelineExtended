@@ -352,6 +352,25 @@ Troops anger the Union; welfare, arbitration and a labor case you win calm it.
 For a year after an armed organization attacks, sabotages or kills, you lose 2
 Legitimacy for it.
 
+**Locals.** A Union also opens locals, its branches in your states. At its
+yearly turn, while Moderate or Militant and with half a year's dues in hand, it
+opens one where a firm runs a harsh company town and turmoil is highest, else
+in your most populous incorporated state. It may hold one local, plus one for each 5% of
+its movement's support, up to six, and it fills its first before it opens a
+second. At full strength a local lowers the radicals from political movements
+in its state by 10% and raises its movement's support there by 20%, each
+growing with the local's strength: calmer streets now, a larger movement
+later. Its Drives, Strikes and Boycotts hit harder at a firm seated in a state
+with its local, and a firm's strikebreaking there presses the local first and
+the Union once the local can take no more. A local costs half what the Union's
+own strength does, and more for each local it holds. When the Union goes
+Underground or Armed, or you ban it, all its locals close at once, those you
+asked for included; a local in a state you lose closes too. You can also ask a
+Union for a local in a state you choose, with Open a Local Here on the state's
+card, paid in its Favor; past the Union's cap each local more costs more. Each
+local shows on its state's card, and the Union's page lists them with their
+strength and cost.
+
 **Bombings need Dynamite.** An organization has no technology of its own.
 Its Attacks and Sabotage, the Union's here and the other organizations' below,
 wait until your country has researched Dynamite. Until then an armed

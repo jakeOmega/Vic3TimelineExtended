@@ -124,6 +124,8 @@ class GeneratedModifiersTest(unittest.TestCase):
         # the third pass's laws track: the movement money, one a movement type its money can move
         # (test_private_actors_campaign.py holds them)
         expected |= {gen.MOVEMENT_MONEY_PREFIX + m for m in plan().fundable_movements()}
+        # holding requests step 4: organizations' locals, one a movement type that holds them (test_pa_locals.py)
+        expected |= {gen.LC_PREFIX + m for m in gen.lc_keys(plan())}
         self.assertEqual(set(self.modifiers), expected, "a generated modifier for no sector")
 
     def test_the_cut_is_a_building_types_and_the_rents_a_firm_types(self):

@@ -67,6 +67,17 @@ te_pa_k_town_migration = {
 	value = te_pa_st_town_mult_value
 	multiply = te_pa_gen_town_migration
 }
+# An organization's local (kind 9, te_pa_k_lc_mv, scope:te_pa_k_lc_mult its modifier's multiplier, 0 where it applies
+# none): the radicals from political movements it lowers (a lowering, so negative) and the support its movement gains.
+te_pa_k_lc_v1 = {
+	value = scope:te_pa_k_lc_mult
+	multiply = te_pa_gen_lc_radicals
+	multiply = -1
+}
+te_pa_k_lc_v2 = {
+	value = scope:te_pa_k_lc_mult
+	multiply = te_pa_gen_lc_support
+}
 te_pa_k_town_tp = {
 	value = te_pa_st_town_mult_value
 	multiply = te_pa_gen_town_throughput
@@ -231,6 +242,7 @@ te_pa_k_shows_v2 = {
 				var:te_pa_k_kind ?= 2
 				var:te_pa_k_kind ?= 3
 				var:te_pa_k_kind ?= 5
+				var:te_pa_k_kind ?= 9
 			}
 		}
 		value = 1

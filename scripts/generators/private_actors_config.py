@@ -107,6 +107,15 @@ NUMBERS = {
     "town_sol": 0.25,
     "town_migration": 0.1,
     "town_throughput": 0.1,
+    # Organizations' local branches (holding requests step 4, spec § 4.6; § 9 decision 14): a local at strength 100,
+    # in its state, while its organization is Moderate or Militant. Its state's radicals from political movements
+    # lower (state_radicals_from_political_movements_mult: grievances go to the local, not the street), and its
+    # movement's support there higher (state_pop_support_<type>_mult: it organizes). The owner on the spec's +10%:
+    # "maybe, or maybe double the movement strength bonus since it is local only"; the coordinator's decision on the
+    # owner's behalf, 2026-12-04: support +20%, radicals -10%, each its own value, so the other form (+10%) is one
+    # change here. The generated te_pa_local_<key> carries them, applied from the state pulse with the strength over 100.
+    "lc_radicals": 0.1,
+    "lc_support": 0.2,
     # Automation Policy (§ 9.5): a firm that has held Labor Peace this many turns running (a turn a year) counts
     # double for Unrestricted Automation (CONDITIONS["labor_held"]; te_pa_labor_years, te_pa_workforce_effects.txt).
     "labor_held_years": 5,
@@ -199,6 +208,25 @@ ORG_NATIONAL_C: tuple = (
     "movement_yugoslav_national", "movement_dominican_national", "movement_cossack",
 )
 MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C)
+# Organizations' local branches (the holding requests' step 4 and 5, docs/superpowers/specs/2026-12-04-pa-holding-
+# requests-design.md § 4.6; common/scripted_effects/te_pa_lc_effects.txt): the archetypes whose organizations hold
+# locals, each keyed as its mirror is (the hosted type's key), and may be asked for one by Open a Local Here. The owner,
+# 2026-12-04, on § 9 decision 13 ("as recommended seems fine"): the Union and the Reform league on request, the others
+# by their own verbs only. The league has no organization yet (no "reform" type in ORG_BUILT or MA_HOSTED), so it joins
+# with one line here, "reform", once it is built: the generator then writes its keys, its state modifier and its
+# request (test_pa_locals.py's StandInTest builds a hosted reform type to show it). The Vanguard, Paramilitary and
+# National organizations' locals by their own verbs are later work, as are secret locals and the identity slots' keys.
+LC_ARCHETYPES: tuple = ("union",)
+# Open a Local Here (§ 4.6, § 9 decision 13): the archetypes whose locals the government may ask for, priced in the
+# organization's Favor (te_pa_lc_rq). The Union and the Reform league; the Vanguard, Paramilitary and National
+# organizations open locals only by their own verb. A type gets the request only once its archetype holds locals at all
+# (LC_ARCHETYPES), so the league, once built and hosted, needs only "reform" added there (test_pa_locals.py's
+# StandInTest builds the keys with a stand-in league). Before "reform" is added to LC_ARCHETYPES, the button must be
+# keyed by organization (the interface review's I): archetype 4 covers about 16 movement types, so a country may have
+# several Reform leagues, and the button's wrappers (te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c sum every organization of
+# the archetype; te_pa_lc_rq_find_can's any_ clauses and te_pa_lc_rq_find's random_ may each find a different one)
+# assume there is one.
+LC_REQUEST_ARCHETYPES: tuple = ("union", "reform")
 # The identity slots a country holds (§ 14; the owner, 2026-12-01: "Good, as long as it is the 4 largest, I think this
 # works"): the four largest movements of the slot types (those whose definition picks a culture or a religion for each
 # movement) hold one each. A slot is the country's te_pa_mai<n>_type (the type's te_pa_gen_mv_n), te_pa_mai<n>_who (the
@@ -344,6 +372,9 @@ ORG_CEILING_TERMS: dict = {
     "cell": ("base", "posture", "mil", "police", "home", "stage", "held", "rivals"),
     "arm": ("base", "posture", "mil", "police", "stage", "held"),
 }
+# A local's ceiling terms (te_pa_ct_terms_lc): the open body's ceiling before pressure, which a local shares (the same
+# laws, 0 outside the open stages), and the rivals' pressure on that local alone.
+LC_CEILING_TERMS: tuple = ("body", "rivals")
 # The lasting set: the record fields a turn or quarter does not derive afresh. An unset field is removed from the
 # mirror, never copied, and a field the mirror lacks is removed from the record it restores, so the record comes back
 # as it was.
@@ -445,6 +476,18 @@ MA_DERIVED_FIELDS: tuple = (
     "te_pa_cm_n2", "te_pa_cm_n3",
     # organizations (A2b): its Demand's number in ORG_DEMAND_LAWS, written at each turn (te_pa_orgv_turn)
     "te_pa_org_demand",
+    # organizations' locals (holding requests step 4, te_pa_lc_effects.txt): the loaded local's strength and the
+    # strength module's figures and ceiling terms, written by the load and the step of each local in the quarter's
+    # walk, saved onto its state and removed after each (te_pa_lc_unload); its count of locals, its cap and their
+    # upkeep's sum, written at each quarter's walk, a local's end and the fall (te_pa_lc_count_of: the span, the page's
+    # head and the reserve read them)
+    "te_pa_lc", *(f"te_pa_lc_{part}" for part in ("ceil", "upk", "st", "price", "q0", "dy", "rv", "mult")),
+    *(f"te_pa_ct_lc_{t}" for t in LC_CEILING_TERMS), "te_pa_lc_n", "te_pa_lc_open_n", "te_pa_lc_cap", "te_pa_lc_upk_sum",
+    # and, written afresh at each of its verbs' picks and dropped at the pick's clear, the strength of its own local where
+    # the verb lands (te_pa_lc_stage_at, te_pa_orgv_pick_clear); written by a strikebreaking hook's press on a local and
+    # removed by the same hook (te_pa_lc_sb_press, te_pa_orgv_sb_hit): that a local took it, and the step left for the
+    # open body (the review's L2)
+    "te_pa_lc_at_str", "te_pa_lc_sb_done", "te_pa_lc_sb_rest",
     # organizations (C, § 14): its identity slot, 1 to ORG_SLOT_N, found from its own people at every attach
     # (te_pa_gen_ma_slot_find) and set by the quarter's ranking when it takes one (te_pa_org_slot_take); the mirror is
     # the slot's, so the field is never mirrored; and a movement's count of the quarter's readings that it beat a slot
@@ -476,6 +519,10 @@ MA_STAGED_FIELDS: tuple = (
     "te_pa_stake_law", "te_pa_stake_trade", "te_pa_stake_sign", "te_pa_cm_lawside", "te_pa_cm_gov", "te_pa_ofv_click",
     # and its secret part's reclassing in its Funds' tallies (te_pa_spend_reclass), now an organization's too (§ 21.7)
     "te_pa_reclass_amt",
+    # organizations' locals (holding requests step 4): buying's N a local while te_pa_lc_buy's walk runs; a
+    # strikebreaking's knownness while te_pa_lc_sb_press presses a local (the review's L2); the Ban's click-only marker
+    # of the fall (te_pa_lc_fall_click, the review's F1)
+    "te_pa_lc_buy_n", "te_pa_lc_sb_known", "te_pa_lc_click",
     # organizations (C): the challenger's own mark while the org_slots_largest self-check counts the other movements
     # that beat the slot (te_pa_org_selfcheck_slots_largest_arm)
     "te_pa_mv_slot_sc",

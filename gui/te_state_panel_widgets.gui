@@ -1194,7 +1194,7 @@ types te_state_panel_widget_types
 	### on request, te_pa_hreq_effects.txt) also on a foreign state where our
 	### home holds a legal basis for some firm (te_pa_hr_section_shown).
 	type te_state_pa_card = flowcontainer {
-		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( Not( GetMetaPlayer.IsObserver ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) ) )]"
+		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( Not( GetMetaPlayer.IsObserver ), Or( GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Or( GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) ) ) ) )]"
 		direction = vertical
 		parentanchor = hcenter
 		margin_top = 10
@@ -1233,6 +1233,85 @@ types te_state_panel_widget_types
 				}
 
 				te_state_pa_inv = {}
+				te_state_pa_lc = {}
+			}
+		}
+	}
+
+	### Open a Local Here (holding requests step 5: te_pa_lc_rq_sgui,
+	### te_pa_lc_effects.txt; private_actors.md § Organizations, "Locals"). On
+	### the player's own state, not to an observer: a line for each archetype
+	### whose organization the government may ask for a local
+	### (private_actors_config.LC_REQUEST_ARCHETYPES: 1 the Union, 4 the Reform
+	### league), shown while the country has that organization (the scripted
+	### GUI's is_shown). The button greys with its reasons (IsValidTooltip);
+	### its hover prices the request, read live as a call to action, the line
+	### at most ten times a second. The chip 28, 6, the name 236, 4, the button
+	### 236: 510. Hidden where no line shows (a country with no Union), so the
+	### card's foot keeps no empty gap (the second review's I).
+	type te_state_pa_lc = flowcontainer {
+		visible = "[And( And( Not( GetMetaPlayer.IsObserver ), ObjectsEqual( State.GetOwner, GetPlayer.Self ) ), Or( GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		minimumsize = { 510 -1 }
+		max_update_rate = 10
+
+		te_state_pa_lc_line = {
+			visible = "[GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+			blockoverride "lc_who" {
+				text = "te_state_pa_lc_who_1"
+			}
+			blockoverride "lc_button" {
+				enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				tooltip = "te_state_pa_lc_btn_1_tt"
+			}
+		}
+		te_state_pa_lc_line = {
+			visible = "[GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+			blockoverride "lc_who" {
+				text = "te_state_pa_lc_who_4"
+			}
+			blockoverride "lc_button" {
+				enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				tooltip = "te_state_pa_lc_btn_4_tt"
+			}
+		}
+	}
+
+	type te_state_pa_lc_line = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+
+		widget = {
+			size = { 28 28 }
+
+			icon = {
+				size = { 26 26 }
+				parentanchor = center
+				texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+			}
+		}
+		widget = {
+			size = { 6 28 }
+		}
+		textbox = {
+			size = { 236 28 }
+			align = left|vcenter|nobaseline
+			using = te_pa_fontsize_row
+			elide = right
+			tooltip = "te_state_pa_lc_who_tt"
+			block "lc_who" {}
+		}
+		widget = {
+			size = { 4 28 }
+		}
+		te_pa_action_button = {
+			block "lc_button" {}
+			blockoverride "action_text" {
+				text = "te_state_pa_lc_btn"
 			}
 		}
 	}
@@ -1504,6 +1583,8 @@ types te_state_panel_widget_types
 	### and colony growth. So both are green, signed by the "="
 	### format: a figure that lowers what the state wants lower (mortality,
 	### radicals) is stored negative (te_pa_card_values.txt) and reads "-5%".
+	### The one exception, an organization's local (kind 9): its fewer radicals
+	### green, its movement's support the row's #v (neither good nor bad).
 	### BUTTONS, a foreign firm's concession in the player's own state: the
 	### Abroad row's Inquire and Expel, the line as their te_pa_ab_row;
 	### 182 + 160 + 8 + 160 = 510, Expel at the right as on the Abroad row.
@@ -1577,8 +1658,16 @@ types te_state_panel_widget_types
 				icon = {
 					size = { 26 26 }
 					parentanchor = center
-					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ) ) )]"
+					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ) ) ) )]"
 					texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
+				}
+				### An organization's local (9): the organization's chip, as on
+				### its page.
+				icon = {
+					size = { 26 26 }
+					parentanchor = center
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' )]"
+					texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
 				}
 			}
 			widget = {
@@ -1619,7 +1708,18 @@ types te_state_panel_widget_types
 			### country's state's lines) read-only (te_pa_firm_view_button).
 			widget = {
 				size = { 24 28 }
-				visible = "[ScriptContainer.HasVariable('te_pa_k_firm')]"
+				visible = "[Or( ScriptContainer.HasVariable('te_pa_k_firm'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) )]"
+
+				### An organization's local (9): its page, for the player's own.
+				widget = {
+					size = { 24 24 }
+					parentanchor = vcenter
+					visible = "[And( And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ), ScriptContainer.MakeScope.Var('te_pa_k_mv').GetPoliticalMovement.IsValid ), And( ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ) )]"
+
+					te_pa_ma_open_button = {
+						datacontext = "[ScriptContainer.MakeScope.Var('te_pa_k_mv').GetPoliticalMovement]"
+					}
+				}
 
 				widget = {
 					size = { 24 24 }
@@ -1730,7 +1830,7 @@ types te_state_panel_widget_types
 				size = { 4 22 }
 			}
 			te_pa_page_kv = {
-				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v2'), '(CFixedPoint)0' )]"
+				visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v2'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ) )]"
 				blockoverride "kv_tooltip" {
 					tooltip = "te_pa_k_v2_tt"
 				}
@@ -1739,6 +1839,21 @@ types te_state_panel_widget_types
 				}
 				blockoverride "kv_value" {
 					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_k_v2')|=%0]#!"
+				}
+			}
+			### A local's second figure, its movement's support, is neither
+			### good nor bad for the owner (the trade: calmer streets now, a
+			### larger movement later), so it is the row's #v.
+			te_pa_page_kv = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' )]"
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_k_v2_tt"
+				}
+				blockoverride "kv_label" {
+					text = "[ScriptContainer.GetCustom('te_pa_k_v2_label')]"
+				}
+				blockoverride "kv_value" {
+					raw_text = "#v [ScriptContainer.GetVariableValue('te_pa_k_v2')|=%0]#!"
 				}
 			}
 		}

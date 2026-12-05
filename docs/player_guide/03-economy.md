@@ -1613,7 +1613,8 @@ concessions abroad by host, with each one's strength, Trouble and the country
 whose flag it is under, and under it its basis and privilege, and counts the
 bribes taken in your country with their author unknown. The Map Room's Concessions map shows the same: your firms'
 concessions, foreign ones in your states, other countries', and at home your
-firms' seats, company towns, laboratories and foundations.
+firms' seats, company towns, laboratories and foundations, and your
+organizations' locals.
 
 A newly independent country that nationalizes foreign property ends or
 troubles the concessions in it, and a retrenching firm stops paying for its

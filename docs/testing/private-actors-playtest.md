@@ -149,6 +149,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `favor_market_goods` (P2 of the 2026-12-03 play-test notes, Favor's export market) | the first promise of no tariffs (`no_tariffs`) whose beneficiary is a country with firms, at that country's monthly pulse (`te_pa_fv_mk_selfcheck`, once a game) | every such article reads exactly one good (`input_goods = g:<good>` tried for every good, the generated `te_pa_gen_fv_mk_goods_n`; `articles`, `one`), so a promise of no tariffs on a firm's output pays and one on another good does not | some article reads no good (`none`: the read fails, and the route never pays for a promise of no tariffs) or more than one (`many`: it reads true for goods the article does not name, and would pay for the wrong good) | count a promise of no tariffs as trade privileges are counted, where the granting country's market imports the firm's output (`te_pa_fv_mk_article`'s third term, and `te_pa_fv_mk_meet`'s) |
 | `pa_ties_ranked` (playtest notes U1, 2026-12-04) | the first row sync of a firm the Politics section names as a group's largest patron (`te_pa_pv_f1`), giving half the group's patronage or more (`te_pa_pv_u1` 0.5) of a group whose multiplier is 0.1 or more, so its record is far above the floor a quarter's fade could take it under | `n` 1 or more: the Political Ties' `ordered_interest_group` reads the firm's records through `te_pa_gen_tie_pu` and `scope:te_pa_tie_firm` | `n` 0: the value reads nothing through the saved scope, and every firm's page says it gives no patronage | a generated `if` chain a group on the firm, writing each group's record onto the row and ranking there |
 | `od_movement_ideology` (the follow-up of 2026-12-04, items 626 to 630) | the first turn in a game of an organization whose type may hold more than one ideology (`te_pa_gen_od_ideology_several`: the cultural minority, the socialist, the fascist, the pro-slavery, absolutist, Carlist and Miguelist types) | `has_ideology` on the movement reads true for one of its type's ideologies and false for the labor ideology, which none of those types holds: `te_pa_gen_od_best` picks the Demand by the ideology the movement holds | none of its type's ideologies reads true, or the labor ideology does: `has_ideology` does not read a movement's ideology | built: the choice's last branch, the type's own ideology, so a cultural minority asks by its first pluralist ideology (the National Supremacy one) whatever its core; to drop the read, generate one branch a type |
+| `org_local_modifier` (holding requests step 4, an organization's locals) | armed in the state pulse at the first local in a game about to take its modifier (`te_pa_local_<type>`) where the state has none, its multiplier above 0 (`te_pa_lc_sc_one`), with the state's sums of `state_radicals_from_political_movements_mult` and `state_pop_support_<type>_mult` read before; read at that state's next pulse, before its refresh, while that copy still stands (a copy gone in between, or the local ended outside the pulse, `te_pa_lc_end`, lets the arm go, and the next local arms it again). The sums are a month apart: a law or technology that moves either sum that month, or the state changing owner, opens a gap, so a first miss logs `TE_SELF_CHECK RETRY` and the next local is read again; BROKEN needs two misses in a row (item 763) | each sum moved by its line times the multiplier, −0.1 and +0.2 (within 0.005; the line prints `mult`, and each sum before and after) | the sums did not move, or moved by other amounts: the engine does not read a script-applied state modifier's movement support or radicals lines | the movement's support through its country-wide money modifier (`te_pa_mvmoney_<type>`, scaled by the locals' strength), and no radicals line |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -4591,3 +4592,93 @@ Directly on It"). Items 550 and 551 check the words; this item checks the log.
     by its movement ("the Irish National Movement's organization"). Then search `debug.log` for
     `New data types does not contain a 'Country' data context` and for `Data error in loc string 'te_pa_oname_`:
     neither appears.
+
+### Holding requests steps 4 and 5: an organization's locals (items 737 to 763; 2026-12-04)
+
+Build: `pn-pa-locals` (`te_pa_lc_effects.txt`, `te_pa_lc_values.txt`, `te_pa_lc_triggers.txt`; `private_actors.md`
+§ Organizations, "Locals"). A Union holds up to 1 + its movement's support ÷ 5% locals (at most 6), each a state
+modifier `te_pa_local_<type>` (radicals from political movements −10%, the movement's support +20% at strength 100).
+A save past 1880 with a Moderate Union of some size serves best. The surfaces (stage e): the state card's Open a Local
+Here line under Ask a Firm, its kind-9 line, the Union page's Locals card and the Map Room's mark (items 745 to 756), then what only the game can show of the engine facts the build rests on (items 757 to 763).
+
+737. **The first local.** A Moderate or Militant Union with half a year's dues in its Funds opens a local at its yearly
+     turn: the ledger's line 470 names the state and the Funds paid. The state is the incorporated one with a harsh
+     company town and the most turmoil, else the most populous incorporated state (compare the country's states by population and turmoil: this checks that both script values work as `order_by`). The state's modifiers show "Local: <movement>" at
+     radicals −1% and support +2% (strength 10).
+738. **One copy, growing.** A year on, the state shows one copy of the modifier, its lines the local's strength ÷ 100
+     times −10% and +20% (the self-check `org_local_modifier` says whether the sums moved).
+739. **Closed at the fall.** The Union goes Underground or Armed, or you ban it: at once every local closes, each
+     writing line 471, those you asked for and one in a state an uprising holds included. The Union's page counts 0
+     and its upkeep for locals stops. The modifier is gone from each state within the month, and the state cards'
+     lines and the page's rows go the same day where the fall came at the quarter, at a defeat or at your Ban, else
+     (an AI government's Ban) within the month. Back to Moderate or unbanned, the Union starts again from no locals.
+740. **The rule off and back on.** Switch the Private Actors rule off: every local's modifier goes; on again, they come
+     back within the month at the strength they had.
+741. **A lost state, an uprising.** A state ceded in a peace loses its local and the modifier at the next month (no
+     ledger line: no organization is in scope at the state pulse). The Union's page counts one fewer by our next
+     monthly pulse, which checks that a state keeps its variables across a change of owner: if N falls only at the
+     next quarter, the engine made the state anew, the local ended unseen, and the quarter's prune cleared the index.
+     A state the labor uprising holds keeps its local while the Union stays open, its modifier off while held; if the
+     Union goes Armed to join the uprising, every local ends at once, those in held states too. A local in a held
+     state that survives the war comes back with its modifier at the first quarter after the state returns.
+742. **The verbs at a local's seat.** A Strike or Boycott at a firm seated in a state with the Union's local is larger
+     than one at a firm without (reach: the larger of the local's and the Union's, plus 0.25, up to 1.75; the ledger's
+     size).
+743. **Strikebreaking at a local's seat.** The firm's strikebreaking lowers the local's ceiling (its hover's rivals
+     line) until its pressure reaches 30; past that, or with the local already at 30, it lowers the Union's own (the
+     open body's rivals line). The firm is named on both. The pressure fades over the next years.
+744. **How fast the locals fill.** In an observer run of 30 years from 1880, note the largest Union's locals each
+     decade: the first full before the second, then at most two growing at once, up to its cap. Note what the locals'
+     upkeep does to its Funds.
+745. **Open a Local Here: the price.** On the state card of the most populous state, the Union's line under Ask a
+     Firm: the button's hover prices the request at 15 × (1 + militancy ÷ 50 + Grievance ÷ 10), 21 at militancy 20; in
+     a state with a twentieth of its people, 28 (a small state above the most populous one checks that `min =` inside
+     the value's `every_scope_state` keeps the largest population). A state with a harsh company town costs as the
+     most populous. Past the Union's cap each local more costs 7.5 more, rounded, up to 100. Not shown on a state
+     abroad.
+746. **The hover, enabled and greyed.** Hover Open a Local Here where it is enabled: the four conditions all read met;
+     then where it is greyed for Favor alone: only the Favor line is crossed. The pay line's price and Favor are not 0.
+     While hovering, `error.log` and `debug.log` gain no "Undefined event target", "Value of wrong type … none" or
+     "Failed to fetch variable" line. Each reason finds the organization itself (the earlier build saved it inside a
+     hidden trigger, which the hover's pass loses).
+747. **The Union's page with locals.** A row a local under "N of M held". At launch, no "Invalid promote" or "failed
+     reading property" line names te_pa_widgets.gui.
+748. **The click.** Press it in a state whose population you know: the Union's Favor falls by the price hovered, the
+     ledger's line 472 carries it, the state card gains the local's line at once, and the page's N rises with a new row,
+     its next point and upkeep "not read yet" until its first quarter. A fast double click gives one local and one
+     charge.
+749. **The kind-9 line's hovers.** Fewer radicals reads its figure once, "reduced by 3%", with no double negative; the
+     support figure is plain (#v); the arrow opens the Union's page from the state panel. A local whose movement is
+     gone for a while (suspended) reads 0% on both.
+750. **After the Union's yearly turn opens a local.** The same day, N equals the rows: the turn marks the country and
+     the monthly pulse makes its cards again. The new row's next point and upkeep read "not read yet" until its first
+     quarter, as a requested local's do.
+751. **The line's cost.** On a country of 150 states or more, with the state panel open on our largest state and the
+     button hovered, the frame rate holds (the price walks the country's incorporated states, at most ten times a
+     second).
+752. **The Map Room.** On Concessions: a state with only our Union's local is marked at home, its hover "One of our
+     organizations keeps a local here"; with a local and a firm's seat, the hover names both; with a foreign
+     concession and our local, the concession's hover.
+753. **A conquest of a state holding our local.** The local ends at the state's next pulse (no ledger line), its
+     modifier gone; its state card line, the page's row and N follow at our next monthly pulse, together.
+754. **Ban the Union.** Its locals' lines and rows go at the Ban's click; an AI government's Ban, within the month.
+755. **The rule off and back on, on the surfaces.** Rule off: the lines and rows go with the cards, the button with the
+     state card; on again, they come back at the next quarter with the locals' strength.
+756. **How it reads to a player.** Does the trade (calmer streets now, a larger movement there) show on the state's
+     modifiers and the Union's page well enough to choose by? Note what was missing.
+757. **The state sums the self-check reads.** When `org_local_modifier` speaks, compare its `radicals` and `support`
+     sums before with the state's modifier tooltip: note whether `modifier:` on a state includes country-wide
+     modifiers. A RETRY line is not a failure on its own (see the Self-checks table).
+758. **Rounding.** Find a request priced at a half (the hover's price at a militancy and Grievance that give 28.5):
+     note whether the price shows 28 or 29; the price paid matches the hover either way.
+759. **A civil war holding locals.** A labor uprising that takes states with our locals while the Union stays out of it:
+     after the war, each held state's local is ours again with its modifier at the first quarter back; if the uprising
+     won, the new government's Union holds them.
+760. **A suspended movement.** The Union's movement dissolves for a while (its support falls away) and comes back: its
+     locals wait, with no modifier, and resume with their strength.
+761. **Requests at the cap.** Ask for locals past the Union's cap: each costs more, up to 100 Favor, and the Union
+     opens none of its own while its count is at or past its cap.
+762. **German lengths.** In German, "N of M held" fits its 122 px slot on the Union's page and Open a Local Here its
+     228 px button.
+763. **The self-check's RETRY.** If `TE_SELF_CHECK RETRY org_local_modifier` appears, note the law or technology that
+     changed that month or a change of the state's owner, and whether OK or BROKEN followed at the next local's read.

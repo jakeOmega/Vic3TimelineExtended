@@ -1662,7 +1662,9 @@ class AuditsTest(unittest.TestCase):
               "common/scripted_triggers/te_pa_core_triggers.txt",
               "common/scripted_effects/te_pa_ma_effects.txt",
               # Step 3 of the holding requests: the next town's or laboratory's state test (te_pa_gen_next_pick)
-              "common/scripted_triggers/te_pa_rec_triggers.txt")
+              "common/scripted_triggers/te_pa_rec_triggers.txt",
+              # Step 4: a local's test the generated refresh reads (te_pa_gen_lc_refresh's te_pa_lc_on)
+              "common/scripted_triggers/te_pa_lc_triggers.txt")
 
     @classmethod
     def setUpClass(cls):

@@ -4109,6 +4109,8 @@
  te_pa_lab_company_yoyodyne_propulsion_desc:0 "$te_pa_lab_desc$"
  te_pa_lab_company_zastava:0 "$company_zastava$ $te_pa_holding_lab$"
  te_pa_lab_company_zastava_desc:0 "$te_pa_lab_desc$"
+ te_pa_local_movement_labor:0 "$te_pa_lc_word$: $movement_labor$"
+ te_pa_local_movement_labor_desc:0 "$te_pa_lc_desc$"
  te_pa_mvmoney_movement_anarchist:0 "$te_pa_mvmoney_word$: $movement_anarchist$"
  te_pa_mvmoney_movement_anarchist_desc:0 "$te_pa_mvmoney_desc$"
  te_pa_mvmoney_movement_anti_slavery:0 "$te_pa_mvmoney_word$: $movement_anti_slavery$"
