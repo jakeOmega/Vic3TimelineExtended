@@ -427,7 +427,7 @@ class CustomLocContextTest(unittest.TestCase):
     ScriptContainer.GetCustom twice) logged "New data types does not contain a 'Country' data context" and "Data error
     in loc string 'te_pa_org_adj_row'" 891 times in a few minutes (2026-12-02), and
     je_space_race_widget_fl_3_cf_lands_months ("[Country.MakeScope.ScriptValue(...)]", picked through
-    JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_when')) 4,256 times in six minutes (2026-12-04, #2393)."""
+    JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_when')) drawn 2,128 times in six minutes, each draw failing two reads (2026-12-04, #2393)."""
 
     ENTRIES = ("name_c = {\n\ttype = container\n\ttext = { localization_key = oname_1 }\n}\n"
                "adj_c = {\n\ttype = container\n\ttext = { localization_key = adj_row }\n"

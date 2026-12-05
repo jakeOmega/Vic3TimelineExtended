@@ -2168,3 +2168,34 @@ The review of § 14 (what only the game can show):
     450: the milestone's estimate (`je_space_race_widget_eta_solar_colonization`) reads 0 months, since the
     store covers the next launch, not the bar's months. Under By Hand with the same store, it reads the bar's
     months to its goal. Judge whether the estimate reads right to a player.
+
+## A colony fleet's landing line, called on the row's Country (#2393, 2026-12-04)
+
+Fix for #2393: Colony Fleets' row called its "lands in" line (`sr_fl_<n>_cf_when`) as
+`JournalEntry.GetCountry.GetCustom`, and the keys it picks for a fleet in flight read `Country.`. Text a custom
+loc picks reads a data context only when the call is made directly on it, so the figures drew blank: in the
+owner's 2029 session, 2,128 draws in six minutes and 14,896 lines in each of `debug.log` and `error.log`. The
+row now calls `Country.GetCustom`, on the Country both mounts supply (`te_je_country` in the journal entry, the
+window's frame). So do the Fleets window's target intelligence, the target button's hover
+(`je_space_race_widget_fl_<n>_target_tt`) and the hold line (`je_space_race_widget_cf_hold`). The block above
+(#2256) moved the target intelligence's keys to `Country.` on the guide's old word, through the same call that
+gave them none. Its item 1 is still the check for them, and now the call gives them their Country.
+Full Colonies, with programme fleets in flight.
+
+1. **The landing line in each state.** Open Colony Fleets in the journal entry and again in the Timeline Extended
+   window. Each fleet's row shows its line with its figures, as the custom loc picks it:
+   - in flight more than 8 weeks out (`CF_WEEKS_SHOWN`): "lands in N months (YEAR)", both figures shown;
+   - in flight 8 weeks out or less: "lands in N weeks", the figure shown;
+   - landing this week: "lands this week";
+   - a fleet that founds by itself, waiting at its world under an enemy fleet: "waits for the enemy fleet to leave";
+   - a store at Earth: "used first by our next launch" under Automatic; under By Hand, "awaiting orders, takes
+     each load" on the lowest slot and "awaiting orders" on the others;
+   - a fleet at a location with no orders: "awaiting orders".
+
+   Then search `debug.log`, not only `error.log`, for these two strings. Neither may appear:
+   `New data types does not contain a 'Country' data context` and
+   `Data error in loc string 'je_space_race_widget_`.
+2. **The target's figures and the hold line.** Do #2256's item 1 above on the card's hover and on the Fleets
+   window's page. Then hold the next colony ship (an enemy fleet at Earth, no free slot, or the target out of the
+   drive's reach): the "Held:" line under Colony Fleets gives the reason with its figures. The same two searches
+   find nothing.

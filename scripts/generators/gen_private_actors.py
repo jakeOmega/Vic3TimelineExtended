@@ -3510,7 +3510,7 @@ def org_part_text(plan: Plan, part) -> str:
     loc (te_pa_org_short_c) where the template has one, or after its people or cause (te_pa_org_who_c) for the National
     organization's "who". Never the country's adjective: these keys are reached through custom loc (te_pa_org_name_c),
     whose text sees only the ScriptContainer it is called on, not the widget's Country (gui_modding_guide.md, "Text a
-    Custom Localization Picks Sees Only What It Is Called On"). A widget that shows the whole name puts
+    Custom Localization Picks Reads a Data Context Only When Called Directly on It"). A widget that shows the whole name puts
     [Country.GetAdjectiveNoFormatting] before it in its own key (te_pa_org_page_name), but not for the National
     organization (ORG_NO_ADJ_ARCH); a ledger line names it with the article alone (te_pa_ma_ledger_row_org)."""
     short = "[ScriptContainer.GetCustom('te_pa_org_short_c')]"

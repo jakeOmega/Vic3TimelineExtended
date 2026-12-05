@@ -146,10 +146,10 @@ def const_movement_message(chain, step):
 #                                  'Country.GetAdjectiveNoFormatting'
 #     [pdx_data_localize_helper.cpp:286]: FetchData failed for 'Country.GetAdjectiveNoFormatting'
 #     [pdx_data_localize.cpp:151]: Data error in loc string 'te_pa_org_adj_row'
-# - 2026-12-04 (the owner's 2029 session, 15:24:58 to 15:30:49, debug.log and error.log alike, 4,256 draws a log):
-#   JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_when') picked je_space_race_widget_fl_3_cf_lands_months, whose
-#   [Country.MakeScope.ScriptValue('sr_disp_fl_3_months_left')] logged the same four lines (#2393). This lint had
-#   taken the call for one on a Country (the chain's last step), as the GUI guide then did.
+# - 2026-12-04 (the owner's 2029 session, 15:24:58 to 15:30:49, debug.log and error.log alike: 2,128 draws a log):
+#   JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_when') picked je_space_race_widget_fl_3_cf_lands_months, whose two
+#   reads, [Country.MakeScope.ScriptValue('sr_disp_fl_3_months_left')] and ..._land_year, logged the same lines (#2393).
+#   This lint had taken the call for one on a Country (the chain's last step), as the GUI guide then did.
 # Seen working: Country.GetCustom entries whose keys read Country. (Banking, Tax Code, Nuclear Deterrence: about 150
 # entries, under te_je_country's datacontext or a panel's own Country, and none in any archived log), and vanilla's
 # JournalEntry.GetCustom('get_sepoy_mutiny_progress_bengal'), whose keys read JournalEntry.GetCurrentBarValue. Vanilla
@@ -242,7 +242,7 @@ def custom_loc_context_message(key, entry, root, calls):
     if None in given or len(given) > 1:
         why = ("text a custom loc picks reads a data context only when every call is made directly on that context, "
                "never through a promote, a scope or a global (je_space_race_widget_fl_3_cf_lands_months, by "
-               "JournalEntry.GetCountry.GetCustom, 4,256 times in six minutes, 2026-12-04)")
+               "JournalEntry.GetCountry.GetCustom, drawn 2,128 times in six minutes, 2026-12-04)")
     else:
         why = ("text a custom loc picks reads only the data context its GetCustom is called on, no other of the "
                "widget's (te_pa_org_adj_row, 891 times in a few minutes, 2026-12-02)")

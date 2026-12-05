@@ -2796,7 +2796,7 @@ page's Recent reads the `Country` it is drawn under, which is the movement's: it
 `te_pa_ma_rows`. #2253 read the organization's adjective the same way inside custom loc, which cannot see the widget's
 `Country` (the session below); since the soak fixes the row's and the page's own keys put the adjective before the
 part custom loc picks (`te_pa_org_row_name`, `te_pa_org_page_name`), and the hover and a ledger line name the
-organization with the article alone (GUI guide, "Text a Custom Localization Picks Sees Only What It Is Called On"). The session needs **the debug host's build** (§ pa6
+organization with the article alone (GUI guide, "Text a Custom Localization Picks Reads a Data Context Only When Called Directly on It"). The session needs **the debug host's build** (§ pa6
 S4 above says how to make it and put `main` back) on `main` with #2253 merged, and the soak's 1900 save (item 454);
 it can be item 455's session with these readings added. The setups are A1a's (§ Organizations A1a above).
 
@@ -4573,3 +4573,21 @@ best (the owner's 2020 save: SAP may hold 7 laboratories and 19 of each other ki
 735. **A rival's pressure on several towns.** A rival stirs up a firm with several towns: every town's ceiling falls 10
      (the row's ceiling hover names the rival), not only the strongest's; when one of the towns ends, the pressure
      stays on the others.
+
+### The staged names read the country as ROOT (item 736; #2393, 2026-12-04)
+
+The names a notice or an event gives a people's organization (`te_pa_oname_fc_<n>` and `te_pa_oname_fr_<n>`,
+which `te_pa_org_name_cn` picks) and a petition's alerts give one (`te_pa_oname_who_pt`, which
+`te_pa_org_pt_name_cn` picks) read `Country.MakeScope.Var(…)`. An event calls those entries as
+`ROOT.GetCountry.GetCustom`, and a notice or an alert as `GetPlayer.GetCustom`. Text a custom loc picks reads a
+data context only when the call is made directly on it, so neither call gave them a `Country`. They now read the
+country as `ROOT` (`ROOT.Var('te_pa_l_who')`, `ROOT.Var('te_pa_move_org')`), vanilla's form in such text
+(`coup_je_reason_text_1`; GUI guide, "Text a Custom Localization Picks Reads a Data Context Only When Called
+Directly on It"). Items 550 and 551 check the words; this item checks the log.
+
+736. **A people's organization named in a notice, an event and an alert.** Fire a notice about a culture's
+    National organization, and one of its events (te_pa_org.5, a petition): each names it with its people
+    ("the Irish People's Council"), not "the  People's Council". A petition's alerts name a people's organization
+    by its movement ("the Irish National Movement's organization"). Then search `debug.log` for
+    `New data types does not contain a 'Country' data context` and for `Data error in loc string 'te_pa_oname_`:
+    neither appears.

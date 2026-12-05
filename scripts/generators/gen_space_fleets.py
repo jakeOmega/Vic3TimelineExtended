@@ -3616,7 +3616,7 @@ def _cf_fleet_row(n: int) -> list[str]:
     # months and the year), so it is called on the row's own Country, which both
     # mounts supply (te_je_country in the entry, the window's frame). Called as
     # JournalEntry.GetCountry.GetCustom, the picked text had no Country and drew
-    # blank, 4,256 times in six minutes in debug.log (#2393).
+    # blank: 2,128 draws in six minutes, 14,896 lines in debug.log (#2393).
     out += _override("slot_eta", f"text = \"[Country.GetCustom('sr_fl_{n}_cf_when')]\"")
     return out + ["\t\t}"]
 
