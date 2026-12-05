@@ -278,3 +278,18 @@ The harness reads values and takes screenshots; these need a player.
    Still to see: in a New Game lobby the card reads No Effect, its arrows offer nothing else, and the text naming
    Free Market Construction fits its four lines. And a save made under Scaled (All) or Maximum, if one exists: what
    its rules screen shows.
+11. **The rule changed in the lobby, then a new game (2026-12-05).** Main menu, New Game, Game Rules: set Free
+   Market Construction to Disabled when it was Enabled, start any country, and stay paused on the first day. Every
+   factory, mine, port and railway should show no Construction among its inputs, and Construction should show no
+   market demand. (The other way, Disabled to Enabled, is left to the weekly tick: a week without maintenance.)
+   Before the fix the buildings ran the old setting's maintenance until the first
+   weekly tick (the owner, 2026-12-05; a player needed several tries to start a direct game playable). The harness
+   cannot set a lobby's rules, so its runs covered only the parts around this: a new game whose lobby already held
+   Disabled starts right without the fix (1,444 buildings on No Maintenance at `on_game_started_after_lobby`), and in
+   a 1900 market game switched to Disabled the switch moved 3,318 of 3,483 buildings and left only the 165 still being
+   built (`scripting_best_practices.md` § "A Rule's PM Flags Move a Building Only at the Weekly Tick").
+12. **The switch-all button on a uniform row (2026-12-05).** Direct game, two site tiers researched, every
+   Construction Site on the same tier: the construction panel's tier icon has its button and badge, and its menu
+   offers the other tier; picking it moves every site. Seen in the harness on a new French game (Iron-Frame to
+   Wooden, construction 21.0 to 15.3 a week). Not yet seen: the same button in the Buildings panel and the Building
+   Registry (Construction Site row, and the Deep-Sea Mine's, `global-commons-playtest.md` item 8).
