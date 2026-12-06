@@ -456,11 +456,12 @@ te_pa_dv_full = {
 }
 
 # Company scope. Every holding at home it pays for in Funds is built up enough for the next (the owner, 2026-12-04:
-# two of a kind building at once): the cartel and the press full; each kind of records built up (te_pa_rec_built_up:
-# full with one, fewer than te_pa_rec_build_at_once still open with several).
+# two of a kind building at once): the cartel and the press full (te_pa_dv_full_one, as in te_pa_dv_full: no tally
+# reads for them, 2026-12-05); each kind of records built up (te_pa_rec_built_up: full with one, fewer than
+# te_pa_rec_build_at_once still open with several).
 te_pa_dv_built = {
-	te_pa_dv_full_h = { H = cartel }
-	te_pa_dv_full_h = { H = press }
+	te_pa_dv_full_one = { H = cartel }
+	te_pa_dv_full_one = { H = press }
 	te_pa_rec_built_up = { H = found }
 	te_pa_rec_built_up = { H = lab }
 	te_pa_rec_built_up = { H = town }

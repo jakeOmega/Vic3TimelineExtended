@@ -373,6 +373,18 @@ class DiversifyTest(unittest.TestCase):
         slack = float(self.values["te_pa_dv_full_slack"][1])
         return strength <= 0 or (ceiling is not None and strength >= ceiling - slack)
 
+    def test_no_record_tally_read_for_the_cartel_or_the_press(self):
+        # Nothing writes te_pa_rec_cartel_open or te_pa_rec_press_open, so any reader of te_pa_rec_<h>_open called
+        # for them is named at every load as used but never set. #2391 moved te_pa_dv_full onto te_pa_dv_full_one;
+        # te_pa_dv_built, merged beside it the same day (#2389), still called te_pa_dv_full_h (2026-12-05).
+        readers = r"(?:te_pa_dv_full_h|te_pa_rec_none_open|te_pa_rec_built_up)"
+        call = re.compile(readers + r"\s*=\s*\{\s*H\s*=\s*(?:cartel|press)\b")
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                for n, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+                    code = line.split("#", 1)[0]
+                    self.assertIsNone(call.search(code), f"{path.relative_to(ROOT)}:{n}: {line.strip()}")
+
     def test_full_means_every_funds_holding(self):
         full = block(self.triggers, "te_pa_dv_full")
         self.assertEqual(re.findall(r"te_pa_dv_full_(?:h|one) = \{ H = (\w+) \}", full), list(self.FUNDS_HOLDINGS))
@@ -396,7 +408,7 @@ class DiversifyTest(unittest.TestCase):
                      "te_pa_private_ownership_ended = no"):
             self.assertIn(line, ready)
         built = block(self.triggers, "te_pa_dv_built")
-        self.assertEqual(re.findall(r"te_pa_dv_full_h = \{ H = (\w+) \}", built), ["cartel", "press"])
+        self.assertEqual(re.findall(r"te_pa_dv_full_one = \{ H = (\w+) \}", built), ["cartel", "press"])
         self.assertEqual(re.findall(r"te_pa_rec_built_up = \{ H = (\w+) \}", built), ["found", "lab", "town"])
         self.assertIn("te_pa_dv_full = yes", block(self.triggers, "te_pa_dv_first"))
         for kind in ("lab", "found", "town"):
