@@ -14,7 +14,7 @@ shows the cost is vanilla's.
 
 ## Status
 
-**2026-12-06 08:04 MST.** Six findings; the branch holds the one neutral
+**2026-12-06 09:06 MST.** Six findings; the branch holds the one neutral
 change, two gameplay changes are proposed in their own pull requests, and
 no vanilla file or define is overridden.
 
@@ -34,18 +34,20 @@ no vanilla file or define is overridden.
    gave nothing worth an override (finding 4).
 4. **The investors' pass is still the largest tick task, and most of its
    picks are single levels that batching turns away** (finding 5). Two
-   changes to batching, each the owner's call:
-   - **#2435**, a pick of a building with its tenth queued stands for a
-     hundredth of it: April 2043 passes 1.7 to 2.5 s against 2.7 to 4.3,
-     a week 11.2 s against 12.3 to 12.5.
-   - **#2436**, the reserve is 40 slots, not 100: five passes of early
-     2044 take 4.1 s against 7.7, a week 10.4 s against 10.8 to 11.1.
-   - Both together: a week of April 2043 takes 10.7 s against 12.3 to
-     12.5, and a week of early 2044 9.8 s against 10.8 to 11.1.
+   changes to batching are drafted, #2435 (a pick of a building with its
+   tenth queued stands for a hundredth of it) and #2436 (a reserve of 40
+   slots, not 100). In quiet weeks they help: a week of April 2043 takes
+   10.7 s with both against 12.3 to 12.5, a week of early 2044 9.8 s
+   against 10.8 to 11.1. **Over a quarter they are not shown to help:**
+   in 90-day runs the tick's work was 10.5 s a week unchanged, 10.1 s with
+   the reserve alone and 10.9 s with both, because two or three purchase
+   passes of 6 to 15 s decide the quarter and fell differently in each
+   run. Neither should merge on this evidence.
 5. **About one weekly pass in five takes 8 to 9 s because the investors
    are buying government-owned levels** (finding 6): 1.5 s a week in the
-   spring of 2043. The only lever found is a vanilla define, and both
-   values tried end such purchases altogether, so nothing is proposed.
+   spring of 2043, and the largest cost left in the pass. The only lever
+   found is a vanilla define, and both values tried end such purchases
+   altogether, so nothing is proposed. Follow-up: #2437.
 
 ## The save and the method
 
@@ -314,6 +316,31 @@ past-the-tenth batch; runs `both_q2`, `both_44`):
 | Early 2044, tick tasks a week | 7.4 s | 6.7 s |
 | Early 2044, the investors' task over the five weeks | 8.3 s | 4.8 s |
 
+**Over a quarter the gain is not shown.** The windows above are quiet
+weeks. The same April copy run for 90 days (2 April to 30 June 2043; runs
+`base_90c`, `res40_90`, `both_90`, and `over1_90`, which ended on 5 June):
+
+| | Unchanged | Reserve 40 | Past-the-tenth batch | Both |
+|---|---|---|---|---|
+| Tick tasks a week | 10.5 s | 10.1 s | not read | 10.9 s |
+| The investors' task a week | 4.8 s | 4.6 s | not read | 5.0 s |
+| An ordinary weekly pass, mean | 2.8 s | 2.5 s | | 2.3 s |
+| Passes over 5 s | 8.7, 15.3 | 8.5, 6.0, 11.5 | | 8.6, 11.8, 12.7 |
+| Their sum | 24.0 s | 26.0 s | | 33.1 s |
+| A week of wall time, 12 weeks | 13.6 s | 13.5 s | | 14.3 s |
+| A week of wall time, the first 9 weeks | 13.2 s | 13.9 s | 11.9 s | 13.0 s |
+| Government levels bought | 2,839 | 2,543 | not read | 1,942 |
+
+An ordinary pass is about half a second shorter with the changes, as in
+April. But two or three passes in the quarter are the purchase passes of
+finding 6, each 6 to 15 s, and their sum differed by more between these
+single runs than the changes save. By tick tasks the quarter came out 4%
+slower than unchanged with both changes and 4% faster with the reserve
+alone; by wall time the batch alone was 10% faster over its nine weeks. Whether the changes make the
+purchase passes longer or the runs simply fell differently cannot be told
+from one run each. **So neither PR is shown to be a net gain yet**, and the
+purchase pass is the larger cost.
+
 The mod's own script in the pass is not a further lever: the `ai_value` of
 a building the investors weigh is one or two reads (1.2 µs a call for the
 Software Industry under the profiler, 3.6 µs for the Construction Sector),
@@ -327,7 +354,9 @@ About one weekly pass in five takes 8 to 9 s where its neighbors take 3 to
 is (8.3 to 8.9 s), 1 May in the runs with a smaller reserve. The owner's own weekly ticks of
 the second half of 2043 show the same shape, mostly 5 to 8 s with a 9 to
 11 s one about every fifth. It is the investors buying government-owned
-levels (privatization), which the same engine task does.
+levels (privatization), which the same engine task does. Over 90 days of
+the unchanged build two passes in thirteen were such, 8.7 and 15.3 s
+(finding 5's last table).
 
 **What it is not.** Each was a run of the April 2043 copy to 10 May with
 one thing changed or logged:
@@ -390,3 +419,6 @@ levels at all, which takes a rule of the game away. In five weeks of
 January and February 2044 no pass was slow (`base2`: 0.9 to 2.5 s). The
 runs are single ones of one save, so the 14% is this country in this
 spring, not a general figure.
+
+What is known, the two guesses at the cause and the tests that would tell
+them apart are in #2437.
