@@ -2132,8 +2132,8 @@
   "de": "Weltraumkommando"
  },
  "building_space_command_desc": {
-  "en": "The yards, crews and staff that build and run a nation's warships in space. Each level builds fleet strength each month, by its production method, and the fleets' upkeep multiplies its maintenance goods.",
-  "de": "Die Werften, Besatzungen und Stäbe, die die Kriegsschiffe einer Nation im Weltraum bauen und betreiben. Jede Stufe baut jeden Monat je nach Produktionsmethode Flottenstärke auf, und der Unterhalt der Flotten vervielfacht ihre Wartungswaren."
+  "en": "The yards, crews and staff that build and run a nation's warships in space. Each level builds fleet strength each month, by its production method, and the fleets' upkeep multiplies its maintenance goods. A nation runs one: of two, the smaller goes (on a tie, the capital's stays).",
+  "de": "Die Werften, Besatzungen und Stäbe, die die Kriegsschiffe einer Nation im Weltraum bauen und betreiben. Jede Stufe baut jeden Monat je nach Produktionsmethode Flottenstärke auf, und der Unterhalt der Flotten vervielfacht ihre Wartungswaren. Eine Nation betreibt nur eines: Von zweien geht das kleinere verloren (bei Gleichstand bleibt das der Hauptstadt)."
  },
  "building_space_elevator": {
   "en": "Space Elevator",
@@ -2152,12 +2152,12 @@
   "de": "Weltraumstreitkräfte-Basis"
  },
  "building_space_forces_base_desc": {
-  "en": "Barracks and training halls for the people who crew our warships in space and fight as their marines. Each staffed level trains #v 1,000#! [concept_sr_space_personnel]. A point of fleet strength needs #v 100#! of them to crew it, #v 50#! with $artificial_intelligence$, and a marine battalion, or a level of Spaceport, Defenses, Black Site, Training Ground or Nuclear Command Center at a colony of ours, #v 1,000#!. When ships are destroyed or marines lost, the base's $spacers_no_icon$ die with them.",
-  "de": "Kasernen und Ausbildungshallen für die Menschen, die unsere Kriegsschiffe im Weltraum bemannen und als deren Marineinfanterie kämpfen. Jede besetzte Stufe bildet #v 1.000#! Angehörige des [Concept('concept_sr_space_personnel', 'Weltraumstreitkräfte-Personals')] aus. Ein Punkt Flottenstärke braucht #v 100#! davon als Besatzung, #v 50#! mit $artificial_intelligence$, und ein Marinebataillon oder eine Stufe Raumhafen, Verteidigungsanlagen, Geheimanlage, Übungsgelände oder Nuklearkommandozentrale an einer unserer Kolonien #v 1.000#!. Wenn Schiffe zerstört werden oder Marineinfanterie verloren geht, sterben die $spacers_no_icon$ der Basis mit ihnen."
+  "en": "Barracks and training halls for the people who crew our warships in space and fight as their marines. Each staffed level trains #v 1,000#! [concept_sr_space_personnel]. A point of fleet strength needs #v 100#! of them to crew it, or #v 50#! with $artificial_intelligence$. A marine battalion needs #v 1,000#!. So does a level of Spaceport, Defenses, Black Site, Training Ground or Nuclear Command Center at a colony of ours. When ships are destroyed or marines lost, the base's $spacers_no_icon$ die with them.",
+  "de": "Kasernen und Ausbildungshallen für die Menschen, die unsere Kriegsschiffe im Weltraum bemannen und als deren Marineinfanterie kämpfen. Jede besetzte Stufe bildet #v 1.000#! Angehörige des [Concept('concept_sr_space_personnel', 'Weltraumstreitkräfte-Personals')] aus. Ein Punkt Flottenstärke braucht #v 100#! davon als Besatzung, oder #v 50#! mit $artificial_intelligence$. Ein Marinebataillon braucht #v 1.000#!. Das gilt auch für eine Stufe Raumhafen, Verteidigungsanlagen, Geheimanlage, Übungsgelände oder Nuklearkommandozentrale an einer unserer Kolonien. Wenn Schiffe zerstört werden oder Marineinfanterie verloren geht, sterben die $spacers_no_icon$ der Basis mit ihnen."
  },
  "building_space_mine": {
-  "en": "Extraplanetary Base",
-  "de": "Außerplanetarer Stützpunkt"
+  "en": "Extraplanetary Mine",
+  "de": "Außerplanetare Mine"
  },
  "building_space_mine_throughput_add": {
   "en": "Space Mine [concept_throughput]",

@@ -7931,13 +7931,121 @@
   "en": "Labor Assembly",
   "de": "Arbeiterversammlung"
  },
+ "te_pa_oname_10": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Circle",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Zirkel"
+ },
+ "te_pa_oname_11": {
+  "en": "Revolutionary Committee",
+  "de": "Revolutionskomitee"
+ },
+ "te_pa_oname_12": {
+  "en": "Workers' Vanguard",
+  "de": "Arbeitervorhut"
+ },
+ "te_pa_oname_13": {
+  "en": "People's Brigades",
+  "de": "Volksbrigaden"
+ },
+ "te_pa_oname_14": {
+  "en": "Fighting Detachments",
+  "de": "Kampfabteilungen"
+ },
+ "te_pa_oname_15": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Combat Organization",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Kampforganisation"
+ },
+ "te_pa_oname_16": {
+  "en": "Patriotic League",
+  "de": "Patriotische Liga"
+ },
+ "te_pa_oname_17": {
+  "en": "Veterans' Association",
+  "de": "Veteranenverband"
+ },
+ "te_pa_oname_18": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Defense Union",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Verteidigungsunion"
+ },
+ "te_pa_oname_19": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Order",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Orden"
+ },
  "te_pa_oname_2": {
   "en": "Workers' Alliance",
   "de": "Arbeiterallianz"
  },
+ "te_pa_oname_20": {
+  "en": "Volunteer Corps",
+  "de": "Freiwilligenkorps"
+ },
+ "te_pa_oname_21": {
+  "en": "Volunteer Legions",
+  "de": "Freiwilligenlegionen"
+ },
+ "te_pa_oname_22": {
+  "en": "Patriotic Militia",
+  "de": "Patriotische Miliz"
+ },
+ "te_pa_oname_23": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Circles",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Zirkel"
+ },
+ "te_pa_oname_24": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Committee",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Komitee"
+ },
+ "te_pa_oname_25": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Society",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Gesellschaft"
+ },
+ "te_pa_oname_26": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] League",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Liga"
+ },
+ "te_pa_oname_27": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Volunteer Bands",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Freiwilligenbanden"
+ },
+ "te_pa_oname_28": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Partisans",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Partisanen"
+ },
+ "te_pa_oname_29": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] National Union",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Nationalunion"
+ },
  "te_pa_oname_3": {
   "en": "Trades Council",
   "de": "Gewerkschaftsrat"
+ },
+ "te_pa_oname_30": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] People's Council",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Volksrat"
+ },
+ "te_pa_oname_31": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Cultural Association",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Kulturverein"
+ },
+ "te_pa_oname_32": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Rights Committee",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Rechtekomitee"
+ },
+ "te_pa_oname_33": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Autonomy Congress",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Autonomiekongress"
+ },
+ "te_pa_oname_34": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Volunteer Army",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Freiwilligenarmee"
+ },
+ "te_pa_oname_35": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Liberation Army",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Befreiungsarmee"
+ },
+ "te_pa_oname_36": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Freedom Fighters",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Freiheitskämpfer"
  },
  "te_pa_oname_4": {
   "en": "Trades Confederation",
@@ -7958,6 +8066,422 @@
  "te_pa_oname_8": {
   "en": "Workers' Self-Defense",
   "de": "Arbeiter-Selbstschutz"
+ },
+ "te_pa_oname_9": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] League",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Liga"
+ },
+ "te_pa_oname_f_10_1": {
+  "en": "$te_pa_oshort_movement_anarchist$ Circle",
+  "de": "$te_pa_oshort_movement_anarchist$-Zirkel"
+ },
+ "te_pa_oname_f_10_30": {
+  "en": "$te_pa_oshort_movement_nihilist$ Circle",
+  "de": "$te_pa_oshort_movement_nihilist$-Zirkel"
+ },
+ "te_pa_oname_f_10_41": {
+  "en": "$te_pa_oshort_movement_socialist$ Circle",
+  "de": "$te_pa_oshort_movement_socialist$-Zirkel"
+ },
+ "te_pa_oname_f_10_8": {
+  "en": "$te_pa_oshort_movement_communist$ Circle",
+  "de": "$te_pa_oshort_movement_communist$-Zirkel"
+ },
+ "te_pa_oname_f_18_11": {
+  "en": "$te_pa_oshort_movement_cultural_majority$ Defense Union",
+  "de": "$te_pa_oshort_movement_cultural_majority$-Verteidigungsunion"
+ },
+ "te_pa_oname_f_18_15": {
+  "en": "$te_pa_oshort_movement_fascist$ Defense Union",
+  "de": "$te_pa_oshort_movement_fascist$-Verteidigungsunion"
+ },
+ "te_pa_oname_f_18_2": {
+  "en": "$te_pa_oshort_movement_anti_communist$ Defense Union",
+  "de": "$te_pa_oshort_movement_anti_communist$-Verteidigungsunion"
+ },
+ "te_pa_oname_f_18_33": {
+  "en": "$te_pa_oshort_movement_pro_slavery$ Defense Union",
+  "de": "$te_pa_oshort_movement_pro_slavery$-Verteidigungsunion"
+ },
+ "te_pa_oname_f_18_35": {
+  "en": "$te_pa_oshort_movement_reactionary$ Defense Union",
+  "de": "$te_pa_oshort_movement_reactionary$-Verteidigungsunion"
+ },
+ "te_pa_oname_f_19_11": {
+  "en": "$te_pa_oshort_movement_cultural_majority$ Order",
+  "de": "$te_pa_oshort_movement_cultural_majority$-Orden"
+ },
+ "te_pa_oname_f_19_15": {
+  "en": "$te_pa_oshort_movement_fascist$ Order",
+  "de": "$te_pa_oshort_movement_fascist$-Orden"
+ },
+ "te_pa_oname_f_19_2": {
+  "en": "$te_pa_oshort_movement_anti_communist$ Order",
+  "de": "$te_pa_oshort_movement_anti_communist$-Orden"
+ },
+ "te_pa_oname_f_19_33": {
+  "en": "$te_pa_oshort_movement_pro_slavery$ Order",
+  "de": "$te_pa_oshort_movement_pro_slavery$-Orden"
+ },
+ "te_pa_oname_f_19_35": {
+  "en": "$te_pa_oshort_movement_reactionary$ Order",
+  "de": "$te_pa_oshort_movement_reactionary$-Orden"
+ },
+ "te_pa_oname_f_23_23": {
+  "en": "$te_pa_oshort_movement_legitimist$ Circles",
+  "de": "$te_pa_oshort_movement_legitimist$-Zirkel"
+ },
+ "te_pa_oname_f_23_25": {
+  "en": "$te_pa_oshort_movement_meiji_restorationist$ Circles",
+  "de": "$te_pa_oshort_movement_meiji_restorationist$-Zirkel"
+ },
+ "te_pa_oname_f_23_26": {
+  "en": "$te_pa_oshort_movement_miguelist$ Circles",
+  "de": "$te_pa_oshort_movement_miguelist$-Zirkel"
+ },
+ "te_pa_oname_f_23_31": {
+  "en": "$te_pa_oshort_movement_orleanist$ Circles",
+  "de": "$te_pa_oshort_movement_orleanist$-Zirkel"
+ },
+ "te_pa_oname_f_23_38": {
+  "en": "$te_pa_oshort_movement_royalist_absolutist$ Circles",
+  "de": "$te_pa_oshort_movement_royalist_absolutist$-Zirkel"
+ },
+ "te_pa_oname_f_23_42": {
+  "en": "$te_pa_oshort_movement_tokugawa_loyalist$ Circles",
+  "de": "$te_pa_oshort_movement_tokugawa_loyalist$-Zirkel"
+ },
+ "te_pa_oname_f_23_5": {
+  "en": "$te_pa_oshort_movement_bonapartist$ Circles",
+  "de": "$te_pa_oshort_movement_bonapartist$-Zirkel"
+ },
+ "te_pa_oname_f_23_6": {
+  "en": "$te_pa_oshort_movement_carlist$ Circles",
+  "de": "$te_pa_oshort_movement_carlist$-Zirkel"
+ },
+ "te_pa_oname_f_24_23": {
+  "en": "$te_pa_oshort_movement_legitimist$ Committee",
+  "de": "$te_pa_oshort_movement_legitimist$-Komitee"
+ },
+ "te_pa_oname_f_24_25": {
+  "en": "$te_pa_oshort_movement_meiji_restorationist$ Committee",
+  "de": "$te_pa_oshort_movement_meiji_restorationist$-Komitee"
+ },
+ "te_pa_oname_f_24_26": {
+  "en": "$te_pa_oshort_movement_miguelist$ Committee",
+  "de": "$te_pa_oshort_movement_miguelist$-Komitee"
+ },
+ "te_pa_oname_f_24_31": {
+  "en": "$te_pa_oshort_movement_orleanist$ Committee",
+  "de": "$te_pa_oshort_movement_orleanist$-Komitee"
+ },
+ "te_pa_oname_f_24_38": {
+  "en": "$te_pa_oshort_movement_royalist_absolutist$ Committee",
+  "de": "$te_pa_oshort_movement_royalist_absolutist$-Komitee"
+ },
+ "te_pa_oname_f_24_42": {
+  "en": "$te_pa_oshort_movement_tokugawa_loyalist$ Committee",
+  "de": "$te_pa_oshort_movement_tokugawa_loyalist$-Komitee"
+ },
+ "te_pa_oname_f_24_5": {
+  "en": "$te_pa_oshort_movement_bonapartist$ Committee",
+  "de": "$te_pa_oshort_movement_bonapartist$-Komitee"
+ },
+ "te_pa_oname_f_24_6": {
+  "en": "$te_pa_oshort_movement_carlist$ Committee",
+  "de": "$te_pa_oshort_movement_carlist$-Komitee"
+ },
+ "te_pa_oname_f_25_23": {
+  "en": "$te_pa_oshort_movement_legitimist$ Society",
+  "de": "$te_pa_oshort_movement_legitimist$-Gesellschaft"
+ },
+ "te_pa_oname_f_25_25": {
+  "en": "$te_pa_oshort_movement_meiji_restorationist$ Society",
+  "de": "$te_pa_oshort_movement_meiji_restorationist$-Gesellschaft"
+ },
+ "te_pa_oname_f_25_26": {
+  "en": "$te_pa_oshort_movement_miguelist$ Society",
+  "de": "$te_pa_oshort_movement_miguelist$-Gesellschaft"
+ },
+ "te_pa_oname_f_25_31": {
+  "en": "$te_pa_oshort_movement_orleanist$ Society",
+  "de": "$te_pa_oshort_movement_orleanist$-Gesellschaft"
+ },
+ "te_pa_oname_f_25_38": {
+  "en": "$te_pa_oshort_movement_royalist_absolutist$ Society",
+  "de": "$te_pa_oshort_movement_royalist_absolutist$-Gesellschaft"
+ },
+ "te_pa_oname_f_25_42": {
+  "en": "$te_pa_oshort_movement_tokugawa_loyalist$ Society",
+  "de": "$te_pa_oshort_movement_tokugawa_loyalist$-Gesellschaft"
+ },
+ "te_pa_oname_f_25_5": {
+  "en": "$te_pa_oshort_movement_bonapartist$ Society",
+  "de": "$te_pa_oshort_movement_bonapartist$-Gesellschaft"
+ },
+ "te_pa_oname_f_25_6": {
+  "en": "$te_pa_oshort_movement_carlist$ Society",
+  "de": "$te_pa_oshort_movement_carlist$-Gesellschaft"
+ },
+ "te_pa_oname_f_26_23": {
+  "en": "$te_pa_oshort_movement_legitimist$ League",
+  "de": "$te_pa_oshort_movement_legitimist$-Liga"
+ },
+ "te_pa_oname_f_26_25": {
+  "en": "$te_pa_oshort_movement_meiji_restorationist$ League",
+  "de": "$te_pa_oshort_movement_meiji_restorationist$-Liga"
+ },
+ "te_pa_oname_f_26_26": {
+  "en": "$te_pa_oshort_movement_miguelist$ League",
+  "de": "$te_pa_oshort_movement_miguelist$-Liga"
+ },
+ "te_pa_oname_f_26_31": {
+  "en": "$te_pa_oshort_movement_orleanist$ League",
+  "de": "$te_pa_oshort_movement_orleanist$-Liga"
+ },
+ "te_pa_oname_f_26_38": {
+  "en": "$te_pa_oshort_movement_royalist_absolutist$ League",
+  "de": "$te_pa_oshort_movement_royalist_absolutist$-Liga"
+ },
+ "te_pa_oname_f_26_42": {
+  "en": "$te_pa_oshort_movement_tokugawa_loyalist$ League",
+  "de": "$te_pa_oshort_movement_tokugawa_loyalist$-Liga"
+ },
+ "te_pa_oname_f_26_5": {
+  "en": "$te_pa_oshort_movement_bonapartist$ League",
+  "de": "$te_pa_oshort_movement_bonapartist$-Liga"
+ },
+ "te_pa_oname_f_26_6": {
+  "en": "$te_pa_oshort_movement_carlist$ League",
+  "de": "$te_pa_oshort_movement_carlist$-Liga"
+ },
+ "te_pa_oname_f_29_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ National Union",
+  "de": "$te_pa_oname_who_movement_cossack$-Nationalunion"
+ },
+ "te_pa_oname_f_29_13": {
+  "en": "$te_pa_oname_who_movement_dominican_national$ National Union",
+  "de": "$te_pa_oname_who_movement_dominican_national$-Nationalunion"
+ },
+ "te_pa_oname_f_29_17": {
+  "en": "$te_pa_oname_who_movement_german_national$ National Union",
+  "de": "$te_pa_oname_who_movement_german_national$-Nationalunion"
+ },
+ "te_pa_oname_f_29_18": {
+  "en": "$te_pa_oname_who_movement_hindu_nationalist$ National Union",
+  "de": "$te_pa_oname_who_movement_hindu_nationalist$-Nationalunion"
+ },
+ "te_pa_oname_f_29_19": {
+  "en": "$te_pa_oname_who_movement_india_pan_national$ National Union",
+  "de": "$te_pa_oname_who_movement_india_pan_national$-Nationalunion"
+ },
+ "te_pa_oname_f_29_20": {
+  "en": "$te_pa_oname_who_movement_italian_national$ National Union",
+  "de": "$te_pa_oname_who_movement_italian_national$-Nationalunion"
+ },
+ "te_pa_oname_f_29_45": {
+  "en": "$te_pa_oname_who_movement_yugoslav_national$ National Union",
+  "de": "$te_pa_oname_who_movement_yugoslav_national$-Nationalunion"
+ },
+ "te_pa_oname_f_30_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ People's Council",
+  "de": "$te_pa_oname_who_movement_cossack$-Volksrat"
+ },
+ "te_pa_oname_f_30_13": {
+  "en": "$te_pa_oname_who_movement_dominican_national$ People's Council",
+  "de": "$te_pa_oname_who_movement_dominican_national$-Volksrat"
+ },
+ "te_pa_oname_f_30_17": {
+  "en": "$te_pa_oname_who_movement_german_national$ People's Council",
+  "de": "$te_pa_oname_who_movement_german_national$-Volksrat"
+ },
+ "te_pa_oname_f_30_18": {
+  "en": "$te_pa_oname_who_movement_hindu_nationalist$ People's Council",
+  "de": "$te_pa_oname_who_movement_hindu_nationalist$-Volksrat"
+ },
+ "te_pa_oname_f_30_19": {
+  "en": "$te_pa_oname_who_movement_india_pan_national$ People's Council",
+  "de": "$te_pa_oname_who_movement_india_pan_national$-Volksrat"
+ },
+ "te_pa_oname_f_30_20": {
+  "en": "$te_pa_oname_who_movement_italian_national$ People's Council",
+  "de": "$te_pa_oname_who_movement_italian_national$-Volksrat"
+ },
+ "te_pa_oname_f_30_45": {
+  "en": "$te_pa_oname_who_movement_yugoslav_national$ People's Council",
+  "de": "$te_pa_oname_who_movement_yugoslav_national$-Volksrat"
+ },
+ "te_pa_oname_f_31_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ Cultural Association",
+  "de": "$te_pa_oname_who_movement_cossack$-Kulturverein"
+ },
+ "te_pa_oname_f_31_13": {
+  "en": "$te_pa_oname_who_movement_dominican_national$ Cultural Association",
+  "de": "$te_pa_oname_who_movement_dominican_national$-Kulturverein"
+ },
+ "te_pa_oname_f_31_17": {
+  "en": "$te_pa_oname_who_movement_german_national$ Cultural Association",
+  "de": "$te_pa_oname_who_movement_german_national$-Kulturverein"
+ },
+ "te_pa_oname_f_31_18": {
+  "en": "$te_pa_oname_who_movement_hindu_nationalist$ Cultural Association",
+  "de": "$te_pa_oname_who_movement_hindu_nationalist$-Kulturverein"
+ },
+ "te_pa_oname_f_31_19": {
+  "en": "$te_pa_oname_who_movement_india_pan_national$ Cultural Association",
+  "de": "$te_pa_oname_who_movement_india_pan_national$-Kulturverein"
+ },
+ "te_pa_oname_f_31_20": {
+  "en": "$te_pa_oname_who_movement_italian_national$ Cultural Association",
+  "de": "$te_pa_oname_who_movement_italian_national$-Kulturverein"
+ },
+ "te_pa_oname_f_31_45": {
+  "en": "$te_pa_oname_who_movement_yugoslav_national$ Cultural Association",
+  "de": "$te_pa_oname_who_movement_yugoslav_national$-Kulturverein"
+ },
+ "te_pa_oname_f_32_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ Rights Committee",
+  "de": "$te_pa_oname_who_movement_cossack$-Rechtekomitee"
+ },
+ "te_pa_oname_f_32_13": {
+  "en": "$te_pa_oname_who_movement_dominican_national$ Rights Committee",
+  "de": "$te_pa_oname_who_movement_dominican_national$-Rechtekomitee"
+ },
+ "te_pa_oname_f_32_17": {
+  "en": "$te_pa_oname_who_movement_german_national$ Rights Committee",
+  "de": "$te_pa_oname_who_movement_german_national$-Rechtekomitee"
+ },
+ "te_pa_oname_f_32_18": {
+  "en": "$te_pa_oname_who_movement_hindu_nationalist$ Rights Committee",
+  "de": "$te_pa_oname_who_movement_hindu_nationalist$-Rechtekomitee"
+ },
+ "te_pa_oname_f_32_19": {
+  "en": "$te_pa_oname_who_movement_india_pan_national$ Rights Committee",
+  "de": "$te_pa_oname_who_movement_india_pan_national$-Rechtekomitee"
+ },
+ "te_pa_oname_f_32_20": {
+  "en": "$te_pa_oname_who_movement_italian_national$ Rights Committee",
+  "de": "$te_pa_oname_who_movement_italian_national$-Rechtekomitee"
+ },
+ "te_pa_oname_f_32_45": {
+  "en": "$te_pa_oname_who_movement_yugoslav_national$ Rights Committee",
+  "de": "$te_pa_oname_who_movement_yugoslav_national$-Rechtekomitee"
+ },
+ "te_pa_oname_f_33_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ Autonomy Congress",
+  "de": "$te_pa_oname_who_movement_cossack$-Autonomiekongress"
+ },
+ "te_pa_oname_f_33_13": {
+  "en": "$te_pa_oname_who_movement_dominican_national$ Autonomy Congress",
+  "de": "$te_pa_oname_who_movement_dominican_national$-Autonomiekongress"
+ },
+ "te_pa_oname_f_33_17": {
+  "en": "$te_pa_oname_who_movement_german_national$ Autonomy Congress",
+  "de": "$te_pa_oname_who_movement_german_national$-Autonomiekongress"
+ },
+ "te_pa_oname_f_33_18": {
+  "en": "$te_pa_oname_who_movement_hindu_nationalist$ Autonomy Congress",
+  "de": "$te_pa_oname_who_movement_hindu_nationalist$-Autonomiekongress"
+ },
+ "te_pa_oname_f_33_19": {
+  "en": "$te_pa_oname_who_movement_india_pan_national$ Autonomy Congress",
+  "de": "$te_pa_oname_who_movement_india_pan_national$-Autonomiekongress"
+ },
+ "te_pa_oname_f_33_20": {
+  "en": "$te_pa_oname_who_movement_italian_national$ Autonomy Congress",
+  "de": "$te_pa_oname_who_movement_italian_national$-Autonomiekongress"
+ },
+ "te_pa_oname_f_33_45": {
+  "en": "$te_pa_oname_who_movement_yugoslav_national$ Autonomy Congress",
+  "de": "$te_pa_oname_who_movement_yugoslav_national$-Autonomiekongress"
+ },
+ "te_pa_oname_f_9_1": {
+  "en": "$te_pa_oshort_movement_anarchist$ League",
+  "de": "$te_pa_oshort_movement_anarchist$-Liga"
+ },
+ "te_pa_oname_f_9_30": {
+  "en": "$te_pa_oshort_movement_nihilist$ League",
+  "de": "$te_pa_oshort_movement_nihilist$-Liga"
+ },
+ "te_pa_oname_f_9_41": {
+  "en": "$te_pa_oshort_movement_socialist$ League",
+  "de": "$te_pa_oshort_movement_socialist$-Liga"
+ },
+ "te_pa_oname_f_9_8": {
+  "en": "$te_pa_oshort_movement_communist$ League",
+  "de": "$te_pa_oshort_movement_communist$-Liga"
+ },
+ "te_pa_oname_fc_29": {
+  "en": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting] National Union",
+  "de": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]-Nationalunion"
+ },
+ "te_pa_oname_fc_30": {
+  "en": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting] People's Council",
+  "de": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]-Volksrat"
+ },
+ "te_pa_oname_fc_31": {
+  "en": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting] Cultural Association",
+  "de": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]-Kulturverein"
+ },
+ "te_pa_oname_fc_32": {
+  "en": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting] Rights Committee",
+  "de": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]-Rechtekomitee"
+ },
+ "te_pa_oname_fc_33": {
+  "en": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting] Autonomy Congress",
+  "de": "[ROOT.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]-Autonomiekongress"
+ },
+ "te_pa_oname_fr_29": {
+  "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] National Union",
+  "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Nationalunion"
+ },
+ "te_pa_oname_fr_30": {
+  "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] People's Council",
+  "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Volksrat"
+ },
+ "te_pa_oname_fr_31": {
+  "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] Cultural Association",
+  "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Kulturverein"
+ },
+ "te_pa_oname_fr_32": {
+  "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] Rights Committee",
+  "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Rechtekomitee"
+ },
+ "te_pa_oname_fr_33": {
+  "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] Autonomy Congress",
+  "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Autonomiekongress"
+ },
+ "te_pa_oname_who_movement_dominican_national": {
+  "en": "Dominican",
+  "de": "Dominikaner"
+ },
+ "te_pa_oname_who_movement_german_national": {
+  "en": "German",
+  "de": "Deutsch"
+ },
+ "te_pa_oname_who_movement_india_pan_national": {
+  "en": "Indian",
+  "de": "Indik"
+ },
+ "te_pa_oname_who_movement_italian_national": {
+  "en": "Italian",
+  "de": "Italienisch"
+ },
+ "te_pa_oname_who_movement_yugoslav_national": {
+  "en": "Yugoslav",
+  "de": "Jugoslawisch"
+ },
+ "te_pa_oname_who_pt": {
+  "en": "[ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]'s organization",
+  "de": "Organisation der Bewegung [ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]"
+ },
+ "te_pa_oshort_movement_carlist": {
+  "en": "Carlist",
+  "de": "Karlisten"
+ },
+ "te_pa_oshort_movement_miguelist": {
+  "en": "Miguelist",
+  "de": "Miguelisten"
  },
  "te_pa_post_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_post_word$",

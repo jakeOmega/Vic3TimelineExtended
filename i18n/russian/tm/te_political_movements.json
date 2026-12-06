@@ -55,6 +55,10 @@
   "en": "Environmental Movement",
   "ru": "Экологическое движение"
  },
+ "movement_technocratic": {
+  "en": "Technocratic Movement",
+  "ru": "Технократическое движение"
+ },
  "movement_transhumanist": {
   "en": "Transhumanist Movement",
   "ru": "Трансгуманистическое движение"

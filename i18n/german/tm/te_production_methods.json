@@ -4980,8 +4980,8 @@
   "de": "Chemischer Start"
  },
  "pm_chemical_launch_building_space_mine_desc": {
-  "en": "Crews, habitats and equipment ride chemical rockets to orbit, and the base pays for every tonne in Launch Capacity.",
-  "de": "Besatzungen, Habitate und Ausrüstung fliegen mit chemischen Raketen in die Umlaufbahn, und die Basis bezahlt jede Tonne in Startkapazität."
+  "en": "Crews, habitats and equipment ride chemical rockets to orbit, and the mine pays for every tonne in Launch Capacity.",
+  "de": "Besatzungen, Habitate und Ausrüstung fliegen mit chemischen Raketen in die Umlaufbahn, und die Mine bezahlt jede Tonne in Startkapazität."
  },
  "pm_chemical_rockets": {
   "en": "Chemical Rockets",
@@ -9388,8 +9388,8 @@
   "de": "Seilgestützter Start"
  },
  "pm_tethered_launch_building_space_mine_desc": {
-  "en": "Cargo climbs to orbit on space elevator ribbons instead of burning propellant, so the base buys far less Launch Capacity.",
-  "de": "Fracht steigt auf Bändern des Weltraumaufzugs in die Umlaufbahn, statt Treibstoff zu verbrennen, sodass die Basis weit weniger Startkapazität einkauft."
+  "en": "Cargo climbs to orbit on space elevator ribbons instead of burning propellant, so the mine buys far less Launch Capacity.",
+  "de": "Fracht steigt auf Bändern des Weltraumaufzugs in die Umlaufbahn, statt Treibstoff zu verbrennen, sodass die Mine weit weniger Startkapazität einkauft."
  },
  "pm_textile_finishing_machinery": {
   "en": "Textile Finishing Machinery",

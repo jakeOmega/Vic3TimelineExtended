@@ -140,8 +140,8 @@
   "ru": "[concept_sr_colony_autonomy] колонии [GetPlayer.GetCustom('sr_aut_alert_ask_name')] равна #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_ask_now')|0]#!, и при нынешнем давлении через #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#! мес. она составит #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_ask_ahead')|0]#!. При #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#! колония требует самоуправления, и мы выбираем между хартией, гарнизоном или тем, чтобы отпустить её.[GetPlayer.GetCustom('sr_aut_alert_ask_more_line')]"
  },
  "alert_sr_colony_demand_ahead_hint": {
-  "en": "The $je_space_race_widget_cv_autonomy$ view of the $je_space_race_widget_colonies_header$ section in $je_space_race_solar_colonization$ shows each colony's autonomy and its drift; hover the drift for its terms. Each staffed Administration level at the colony takes #v 0.15#! a month off it.",
-  "ru": "Вид «$je_space_race_widget_cv_autonomy$» раздела «$je_space_race_widget_colonies_header$» в «$je_space_race_solar_colonization$» показывает автономию каждой колонии и её дрейф; наведите курсор на дрейф, чтобы увидеть его составляющие. Каждый укомплектованный уровень Администрации в колонии снимает с неё #v 0,15#! в месяц."
+  "en": "The $je_space_race_widget_cv_autonomy$ view of the $je_space_race_widget_colonies_header$ section in $je_space_race_solar_colonization$ shows each colony's autonomy and its drift. Hover over the drift for its terms. Each staffed Administration level at the colony takes #v 0.15#! a month off its autonomy.",
+  "ru": "Вид «$je_space_race_widget_cv_autonomy$» раздела «$je_space_race_widget_colonies_header$» в «$je_space_race_solar_colonization$» показывает автономию каждой колонии и её дрейф. Наведите курсор на дрейф, чтобы увидеть его составляющие. Каждый укомплектованный уровень Администрации в колонии снимает с её автономии #v 0,15#! в месяц."
  },
  "alert_sr_colony_demand_ahead_name": {
   "en": "A Colony Will Demand Self-Government",
@@ -152,12 +152,12 @@
   "ru": "$je_space_race_widget_tab_fleets$ на вкладке «$te_window_tab_space_race$» окна «$te_systems_window_title$»"
  },
  "alert_sr_earth_fleet_inbound_desc": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('sr_loc_hostile_inbound_count_earth')|0]#! fleets of powers at war with us are in flight to Earth, and the first lands in #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_weeks')|0]#! weeks. With what is there already, the fleets of powers at war with us at Earth or bound for it come to a strength of #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_total')|0]#!; what we have at Earth comes to #v [GetPlayer.MakeScope.ScriptValue('sr_disp_loc_ours_earth')|0]#!.",
-  "ru": "Флотов держав, воюющих с нами, в полёте к Земле: #v [GetPlayer.MakeScope.ScriptValue('sr_loc_hostile_inbound_count_earth')|0]#!; первый прибывает через #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_weeks')|0]#! нед. С учётом уже находящихся там флоты держав, воюющих с нами, у Земли или идущие к ней, составляют силу #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_total')|0]#!; наша сила у Земли составляет #v [GetPlayer.MakeScope.ScriptValue('sr_disp_loc_ours_earth')|0]#!."
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('sr_loc_hostile_inbound_count_earth')|0]#! fleets of powers at war with us are in flight to Earth. The first lands in #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_weeks')|0]#! weeks. The enemy fleets at Earth or bound for it come to a strength of #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_total')|0]#!. What we have at Earth comes to #v [GetPlayer.MakeScope.ScriptValue('sr_disp_loc_ours_earth')|0]#!.",
+  "ru": "Флотов держав, воюющих с нами, в полёте к Земле: #v [GetPlayer.MakeScope.ScriptValue('sr_loc_hostile_inbound_count_earth')|0]#!. Первый прибывает через #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_weeks')|0]#! нед. Вражеские флоты у Земли или идущие к ней составляют силу #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_total')|0]#!. Наша сила у Земли составляет #v [GetPlayer.MakeScope.ScriptValue('sr_disp_loc_ours_earth')|0]#!."
  },
  "alert_sr_earth_fleet_inbound_hint": {
-  "en": "The $je_space_race_widget_space_fleets_header$ section in $je_space_race_solar_colonization$ orders our fleets to Earth; the overview's Hostile Fleet cell lists every power with a fleet bound there.",
-  "ru": "Раздел «$je_space_race_widget_space_fleets_header$» в «$je_space_race_solar_colonization$» отправляет наши флоты к Земле; ячейка «Враждебный флот» обзора перечисляет каждую державу с флотом, идущим туда."
+  "en": "The $je_space_race_widget_space_fleets_header$ section in $je_space_race_solar_colonization$ orders our fleets to Earth. The overview's Hostile Fleet cell lists every power with a fleet bound there.",
+  "ru": "Раздел «$je_space_race_widget_space_fleets_header$» в «$je_space_race_solar_colonization$» отправляет наши флоты к Земле. Ячейка «Враждебный флот» обзора перечисляет каждую державу с флотом, идущим туда."
  },
  "alert_sr_earth_fleet_inbound_name": {
   "en": "A Hostile Fleet Bound for Earth",
@@ -195,6 +195,22 @@
   "en": "Colony Module Stock Full",
   "ru": "Склад колониальных модулей заполнен"
  },
+ "alert_sr_pers_unfilled_action": {
+  "en": "$je_space_race_widget_sc_header$ in $je_space_race_widget_tab_fleets$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
+  "ru": "«$je_space_race_widget_sc_header$» во вкладке «$je_space_race_widget_tab_fleets$» вкладки «$te_window_tab_space_race$» окна «$te_systems_window_title$»"
+ },
+ "alert_sr_pers_unfilled_desc": {
+  "en": "Every Space Forces Personnel place our Space Forces Bases provide is taken, so hulls in the ground reserve wait for crews, or marines wait to board a fleet of ours at Earth, or both.",
+  "ru": "Все места Личного состава космических сил, которые дают наши Базы космических сил, заняты, поэтому корпуса в наземном резерве ждут экипажей, или морпехи ждут посадки на наш флот у Земли, или и то и другое."
+ },
+ "alert_sr_pers_unfilled_hint": {
+  "en": "More Space Forces Base levels give more personnel. In the $je_space_race_widget_sc_header$ section, the Reserve figure is red while hulls wait, and its hover counts them. Setting the Crews first toggle to Marines fills marines before hulls. A fleet's marines figure is red while its marines wait.",
+  "ru": "Больше уровней Базы космических сил дают больший личный состав. В разделе «$je_space_race_widget_sc_header$» показатель Резерва красный, пока корпуса ждут, и его подсказка их считает. Если переключатель «Сначала экипажи» поставить на «Морпехи», морпехи комплектуются раньше корпусов. Показатель морпехов флота красный, пока его морпехи ждут."
+ },
+ "alert_sr_pers_unfilled_name": {
+  "en": "Hulls or Marines Wait for Personnel",
+  "ru": "Корпуса или морпехи ждут личного состава"
+ },
  "alert_sr_rival_may_lead_action": {
   "en": "$te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
   "ru": "Вкладка «$te_window_tab_space_race$» окна «$te_systems_window_title$»"
@@ -228,8 +244,8 @@
   "ru": "Петиция компании [GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName]: [GetPlayer.GetCustom('te_pa_move_kind_now')] — ответ через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! мес. Мы ни разу не задавали позицию по отношению к компании, поэтому, если мы оставим ответ ей, решает её нынешняя позиция: [GetPlayer.GetCustom('te_pa_move_default_now')]."
  },
  "alert_te_pa_move_due_hint": {
-  "en": "Answer the petition now in the petition box on the firm's page or at the top of the $te_pa_system_name$ tab, or in the event when the countdown ends; or set a posture toward the firm, and its answer becomes our standing one.",
-  "ru": "Ответьте на петицию сейчас в окне петиции на странице компании или вверху вкладки «$te_pa_system_name$», либо в событии, когда закончится отсчёт; либо задайте позицию по отношению к компании, и её ответ станет нашим постоянным."
+  "en": "Answer the petition now in the petition box on the firm's page or at the top of the $te_pa_system_name$ tab, or in the event when the countdown ends. Setting a posture toward the firm instead makes its answer our standing one.",
+  "ru": "Ответьте на петицию сейчас в окне петиции на странице компании или вверху вкладки «$te_pa_system_name$», либо в событии, когда закончится отсчёт. Если вместо этого задать позицию по отношению к компании, её ответ станет нашим постоянным."
  },
  "alert_te_pa_move_due_name": {
   "en": "A Petition Falls Due",
@@ -240,8 +256,8 @@
   "ru": "Окно «$te_pa_system_name$» на странице компании"
  },
  "alert_te_pa_move_pending_desc": {
-  "en": "[GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName] has petitioned the government for [GetPlayer.GetCustom('te_pa_move_kind_now')]. We may answer it now, or in an event in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! months; left unanswered, our posture toward the firm decides: [GetPlayer.GetCustom('te_pa_move_default_now')].",
-  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName] обратилась к правительству с петицией: [GetPlayer.GetCustom('te_pa_move_kind_now')]. Мы можем ответить сейчас или в событии через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! мес.; если ответа нет, решает наша позиция по отношению к компании: [GetPlayer.GetCustom('te_pa_move_default_now')]."
+  "en": "[GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName] has petitioned the government for [GetPlayer.GetCustom('te_pa_move_kind_now')]. We may answer it now, or in an event in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! months. If we leave it unanswered, our posture toward the firm decides: [GetPlayer.GetCustom('te_pa_move_default_now')].",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName] обратилась к правительству с петицией: [GetPlayer.GetCustom('te_pa_move_kind_now')]. Мы можем ответить сейчас или в событии через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! мес. Если мы оставим петицию без ответа, решает наша позиция по отношению к компании: [GetPlayer.GetCustom('te_pa_move_default_now')]."
  },
  "alert_te_pa_move_pending_hint": {
   "en": "The petition box on the firm's page, and at the top of the $te_pa_system_name$ tab of the Timeline Extended window, shows the petition and answers it.",
@@ -262,6 +278,18 @@
  "alert_te_pa_org_armed_name": {
   "en": "An Organization Under Arms",
   "ru": "Организация с оружием в руках"
+ },
+ "alert_te_pa_org_deed_desc": {
+  "en": "An organization in our country has attacked civilians in [GetPlayer.MakeScope.Var('te_pa_c_deed_state').GetState.GetName]. If we take no action against the attack within #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_v_deed_left')|0]#! months, its costs fall on us at their end. If we favored the organization when it attacked, the costs fall on us whatever we do.",
+  "ru": "Организация в нашей стране напала на мирных жителей в области [GetPlayer.MakeScope.Var('te_pa_c_deed_state').GetState.GetName]. Если мы не примем мер против нападения в течение #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_v_deed_left')|0]#! мес., его последствия лягут на нас по истечении срока. Если мы поощряли организацию, когда она напала, последствия лягут на нас, что бы мы ни делали."
+ },
+ "alert_te_pa_org_deed_hint": {
+  "en": "On the organization's page in the Movements section of the $te_pa_system_name$ tab are Prosecute, the ban and the Sweep, and beside Emergency Measures on any organization's page, Protect the State. Any one of them counts as acting.",
+  "ru": "На странице организации в разделе «Движения» вкладки «$te_pa_system_name$» есть «Привлечь к суду», запрет и Зачистка, а рядом с Чрезвычайными мерами на странице любой организации — «Защитить область». Любое из них считается действием."
+ },
+ "alert_te_pa_org_deed_name": {
+  "en": "An Attack on Civilians",
+  "ru": "Нападение на мирных жителей"
  },
  "alert_te_pa_org_pt_due_desc": {
   "en": "The petition of the [GetPlayer.GetCustom('te_pa_org_pt_name_cn')] for [GetPlayer.GetCustom('te_pa_org_ask_cn')] is answered in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! months. We have never set a posture toward the organization, so if we leave the answer to it, the posture it holds decides.",
@@ -2219,6 +2247,38 @@
   "en": "Cultural Ties Funded",
   "ru": "Культурные связи профинансированы"
  },
+ "notification_irr_overlord_allowed_cession_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_overlord').GetName] has allowed its subject [SCOPE.sCountry('target_country').GetName] to cede [SCOPE.sState('irr_demanded_state').GetName] to [SCOPE.sCountry('irr_unifier').GetName].",
+  "ru": "Страна [SCOPE.sCountry('irr_overlord').GetName] позволила своему зависимому государству, стране [SCOPE.sCountry('target_country').GetName], уступить область [SCOPE.sState('irr_demanded_state').GetName] стране [SCOPE.sCountry('irr_unifier').GetName]."
+ },
+ "notification_irr_overlord_allowed_cession_notice_name": {
+  "en": "Cession Allowed",
+  "ru": "Уступка разрешена"
+ },
+ "notification_irr_overlord_forbade_cession_no_play_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_overlord').GetName] has forbidden its subject [SCOPE.sCountry('target_country').GetName] to cede [SCOPE.sState('irr_demanded_state').GetName] to [SCOPE.sCountry('irr_unifier').GetName]. No diplomatic play over [SCOPE.sState('irr_demanded_state').GetName] could open, since one of the two countries is in another play.",
+  "ru": "Страна [SCOPE.sCountry('irr_overlord').GetName] запретила своему зависимому государству, стране [SCOPE.sCountry('target_country').GetName], уступать область [SCOPE.sState('irr_demanded_state').GetName] стране [SCOPE.sCountry('irr_unifier').GetName]. Дипломатическая игра за область [SCOPE.sState('irr_demanded_state').GetName] не могла начаться, так как одна из двух стран участвует в другой игре."
+ },
+ "notification_irr_overlord_forbade_cession_no_play_notice_name": {
+  "en": "Cession Forbidden",
+  "ru": "Уступка запрещена"
+ },
+ "notification_irr_overlord_forbade_cession_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_overlord').GetName] has forbidden its subject [SCOPE.sCountry('target_country').GetName] to cede [SCOPE.sState('irr_demanded_state').GetName] to [SCOPE.sCountry('irr_unifier').GetName]. A diplomatic play over [SCOPE.sState('irr_demanded_state').GetName] has opened.",
+  "ru": "Страна [SCOPE.sCountry('irr_overlord').GetName] запретила своему зависимому государству, стране [SCOPE.sCountry('target_country').GetName], уступать область [SCOPE.sState('irr_demanded_state').GetName] стране [SCOPE.sCountry('irr_unifier').GetName]. Началась дипломатическая игра за область [SCOPE.sState('irr_demanded_state').GetName]."
+ },
+ "notification_irr_overlord_forbade_cession_notice_name": {
+  "en": "Cession Forbidden",
+  "ru": "Уступка запрещена"
+ },
+ "notification_irr_play_against_subject_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], which claims lands of its own culture in [SCOPE.sCountry('target_country').GetName], has opened a diplomatic play against [SCOPE.sCountry('target_country').GetName], our subject. We are in another diplomatic play and cannot join it.",
+  "ru": "Страна [SCOPE.sCountry('irr_unifier').GetName], которая претендует на земли своей культуры в стране [SCOPE.sCountry('target_country').GetName], начала дипломатическую игру против страны [SCOPE.sCountry('target_country').GetName], нашего зависимого государства. Мы участвуем в другой дипломатической игре и не можем присоединиться."
+ },
+ "notification_irr_play_against_subject_notice_name": {
+  "en": "A Play Against Our Subject",
+  "ru": "Игра против нашего зависимого государства"
+ },
  "notification_iw_election_interference_confidence_desc": {
   "en": "Foreign intelligence services have undermined public confidence in our electoral process. [concept_electoral_confidence] has been reduced.",
   "ru": "Иностранные спецслужбы подорвали доверие общества к нашему избирательному процессу. Это снизило значение показателя «[concept_electoral_confidence|l]»."
@@ -2412,12 +2472,156 @@
   "ru": "К Земле движется враждебный флот"
  },
  "notification_sr_ebase_move_notice_desc": {
-  "en": "Assign for the most profit is moving our $building_space_mine$ levels from #b [GetPlayer.GetCustom('sr_eb_place_notice_from')]#! to #b [GetPlayer.GetCustom('sr_eb_place_notice_to')]#!, which earns more a level at today's prices, above all from its #b [GetPlayer.GetCustom('sr_eb_notice_good_name')]#!. Up to #v [GetPlayer.MakeScope.ScriptValue('sr_eb_pace')|0]#! levels a month move while the gain is worth a move; the Colonies section's Bases view follows the move.",
-  "ru": "Режим «Назначать для наибольшей прибыли» переносит уровни здания «$building_space_mine$» с объекта #b [GetPlayer.GetCustom('sr_eb_place_notice_from')]#! на #b [GetPlayer.GetCustom('sr_eb_place_notice_to')]#!, который при сегодняшних ценах даёт больше за уровень, прежде всего благодаря товару #b [GetPlayer.GetCustom('sr_eb_notice_good_name')]#!. До #v [GetPlayer.MakeScope.ScriptValue('sr_eb_pace')|0]#! уровней в месяц переносятся, пока выигрыш стоит перемещения; вид «Базы» раздела «Колонии» следует за переносом."
+  "en": "Assign for the most profit is moving our $building_space_mine$ levels from #b [GetPlayer.GetCustom('sr_eb_place_notice_from')]#! to #b [GetPlayer.GetCustom('sr_eb_place_notice_to')]#!. The new site earns more a level at today's prices, above all from its #b [GetPlayer.GetCustom('sr_eb_notice_good_name')]#!. Up to #v [GetPlayer.MakeScope.ScriptValue('sr_eb_pace')|0]#! levels move each month while the gain is worth a move. The Colonies section's Mines view follows the move.",
+  "ru": "Режим «Назначать для наибольшей прибыли» переносит уровни здания «$building_space_mine$» из #b [GetPlayer.GetCustom('sr_eb_place_notice_from')]#! в #b [GetPlayer.GetCustom('sr_eb_place_notice_to')]#!. Новый объект даёт больше за уровень при сегодняшних ценах, прежде всего благодаря товару #b [GetPlayer.GetCustom('sr_eb_notice_good_name')]#!. Каждый месяц переносится до #v [GetPlayer.MakeScope.ScriptValue('sr_eb_pace')|0]#! уровней, пока выигрыш стоит перемещения. Вид «Шахты» раздела «Колонии» следует за переносом."
  },
  "notification_sr_ebase_move_notice_name": {
-  "en": "Extraplanetary Base Levels Moving",
-  "ru": "Уровни внепланетной базы перемещаются"
+  "en": "Extraplanetary Mine Levels Moving",
+  "ru": "Уровни внепланетных шахт перемещаются"
+ },
+ "notification_sr_fleet_arrived_ceres_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_ceres$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_ceres$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_ceres_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_ceres$",
+  "ru": "Флот прибыл: $sr_loc_name_ceres$"
+ },
+ "notification_sr_fleet_arrived_earth_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_earth$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_earth$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_earth_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_earth$",
+  "ru": "Флот прибыл: $sr_loc_name_earth$"
+ },
+ "notification_sr_fleet_arrived_eris_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_eris$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_eris$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_eris_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_eris$",
+  "ru": "Флот прибыл: $sr_loc_name_eris$"
+ },
+ "notification_sr_fleet_arrived_haumea_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_haumea$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_haumea$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_haumea_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_haumea$",
+  "ru": "Флот прибыл: $sr_loc_name_haumea$"
+ },
+ "notification_sr_fleet_arrived_hygiea_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_hygiea$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_hygiea$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_hygiea_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_hygiea$",
+  "ru": "Флот прибыл: $sr_loc_name_hygiea$"
+ },
+ "notification_sr_fleet_arrived_jupiter_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_jupiter$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_jupiter$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_jupiter_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_jupiter$",
+  "ru": "Флот прибыл: $sr_loc_name_jupiter$"
+ },
+ "notification_sr_fleet_arrived_makemake_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_makemake$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_makemake$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_makemake_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_makemake$",
+  "ru": "Флот прибыл: $sr_loc_name_makemake$"
+ },
+ "notification_sr_fleet_arrived_mars_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_mars$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_mars$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_mars_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_mars$",
+  "ru": "Флот прибыл: $sr_loc_name_mars$"
+ },
+ "notification_sr_fleet_arrived_mercury_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_mercury$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_mercury$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_mercury_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_mercury$",
+  "ru": "Флот прибыл: $sr_loc_name_mercury$"
+ },
+ "notification_sr_fleet_arrived_neptune_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_neptune$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_neptune$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_neptune_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_neptune$",
+  "ru": "Флот прибыл: $sr_loc_name_neptune$"
+ },
+ "notification_sr_fleet_arrived_pallas_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_pallas$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_pallas$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_pallas_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_pallas$",
+  "ru": "Флот прибыл: $sr_loc_name_pallas$"
+ },
+ "notification_sr_fleet_arrived_pluto_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_pluto$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_pluto$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_pluto_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_pluto$",
+  "ru": "Флот прибыл: $sr_loc_name_pluto$"
+ },
+ "notification_sr_fleet_arrived_psyche_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_psyche$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_psyche$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_psyche_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_psyche$",
+  "ru": "Флот прибыл: $sr_loc_name_psyche$"
+ },
+ "notification_sr_fleet_arrived_saturn_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_saturn$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_saturn$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_saturn_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_saturn$",
+  "ru": "Флот прибыл: $sr_loc_name_saturn$"
+ },
+ "notification_sr_fleet_arrived_sedna_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_sedna$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_sedna$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_sedna_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_sedna$",
+  "ru": "Флот прибыл: $sr_loc_name_sedna$"
+ },
+ "notification_sr_fleet_arrived_uranus_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_uranus$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_uranus$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_uranus_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_uranus$",
+  "ru": "Флот прибыл: $sr_loc_name_uranus$"
+ },
+ "notification_sr_fleet_arrived_venus_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_venus$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_venus$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_venus_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_venus$",
+  "ru": "Флот прибыл: $sr_loc_name_venus$"
+ },
+ "notification_sr_fleet_arrived_vesta_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_vesta$. Open Space Fleets to give it new orders.",
+  "ru": "Один из наших флотов прибыл к месту назначения: $sr_loc_name_vesta$. Откройте «Космические флоты», чтобы дать ему новые приказы."
+ },
+ "notification_sr_fleet_arrived_vesta_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_vesta$",
+  "ru": "Флот прибыл: $sr_loc_name_vesta$"
  },
  "notification_sr_space_command_dismantled_notice_desc": {
   "en": "The $building_space_command$ in [SCOPE.sState('sr_sc_dismantled').GetName] was dismantled: a nation runs one $building_space_command$, and ours stays in [SCOPE.sState('sr_sc_keeper').GetName], the larger (or the capital's, if they are the same size).",
@@ -2628,8 +2832,8 @@
   "ru": "Компании [SCOPE.sCompany('te_pa_note_firm').GetName] грозит изгнание"
  },
  "notification_te_pa_firm_big_desc": {
-  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] now has a Market Power of #v [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! or more: it makes much of what its market consumes, and the tariff on its good, its industry's share of the world's or its trade advantage keeps the world price from holding it down. The antitrust laws treat a firm this powerful differently from a small one.",
-  "ru": "Рыночная власть компании [SCOPE.sCompany('te_pa_note_firm').GetName] теперь достигает #v [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! или выше: она производит многое из того, что потребляет её рынок, и пошлина на её товар, доля её отрасли в мировой или её торговое преимущество не дают мировой цене удержать её. Антимонопольные законы относятся к столь могущественной компании иначе, чем к малой."
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] now has a Market Power of #v [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! or more. The firm makes much of what its market consumes. The tariff on its good, its industry's share of the world's output or its trade advantage keeps the world price from holding it down. The antitrust laws treat a firm this powerful differently from a small one.",
+  "ru": "Рыночная власть компании [SCOPE.sCompany('te_pa_note_firm').GetName] теперь достигает #v [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! или выше. Компания производит многое из того, что потребляет её рынок. Пошлина на её товар, доля её отрасли в мировом выпуске или её торговое преимущество не дают мировой цене удержать её. Антимонопольные законы относятся к столь могущественной компании иначе, чем к малой."
  },
  "notification_te_pa_firm_big_name": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Reaches Market Power [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]",
@@ -2680,8 +2884,8 @@
   "ru": "Компания [SCOPE.sCompany('te_pa_note_firm').GetName] проигрывает трудовое дело"
  },
  "notification_te_pa_move_declared_desc": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has petitioned the government for [GetPlayer.GetCustom('te_pa_move_kind_now')]. We answer in #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! months; left unanswered, our posture toward the firm decides.",
-  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] обратилась к правительству с петицией: [GetPlayer.GetCustom('te_pa_move_kind_now')]. Мы отвечаем через #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! мес.; если ответа нет, решает наша позиция по отношению к компании."
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has petitioned the government for [GetPlayer.GetCustom('te_pa_move_kind_now')]. We answer in #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! months. If we leave it unanswered, our posture toward the firm decides.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] обратилась к правительству с петицией: [GetPlayer.GetCustom('te_pa_move_kind_now')]. Мы отвечаем через #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! мес. Если мы оставим петицию без ответа, решает наша позиция по отношению к компании."
  },
  "notification_te_pa_move_declared_name": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] Petitions the Government",
@@ -2703,6 +2907,30 @@
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
   "ru": "Компания [SCOPE.sCompany('te_pa_note_firm').GetName]: её глава убит"
  },
+ "notification_te_pa_org_assn_lead_failed_desc": {
+  "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] tried to kill the leader of the [GetPlayer.GetCustom('te_pa_org_note_ig_name')] and failed. We now know who leads its armed wing.",
+  "ru": "Члены вооружённого крыла организации [GetPlayer.GetCustom('te_pa_org_name_cn')] пытались убить лидера группы интересов [GetPlayer.GetCustom('te_pa_org_note_ig_name')] и потерпели неудачу. Теперь мы знаем, кто возглавляет её вооружённое крыло."
+ },
+ "notification_te_pa_org_assn_lead_failed_name": {
+  "en": "An Attempt on a Group's Leader",
+  "ru": "Покушение на лидера группы"
+ },
+ "notification_te_pa_org_assn_lead_known_desc": {
+  "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] have killed the leader of the [GetPlayer.GetCustom('te_pa_org_note_ig_name')]. The group will choose another.",
+  "ru": "Члены вооружённого крыла организации [GetPlayer.GetCustom('te_pa_org_name_cn')] убили лидера группы интересов [GetPlayer.GetCustom('te_pa_org_note_ig_name')]. Группа выберет другого."
+ },
+ "notification_te_pa_org_assn_lead_known_name": {
+  "en": "A Group's Leader Killed",
+  "ru": "Лидер группы убит"
+ },
+ "notification_te_pa_org_assn_lead_unknown_desc": {
+  "en": "The leader of the [GetPlayer.GetCustom('te_pa_org_note_ig_name')] has been killed, and we do not know by whom. The group will choose another.",
+  "ru": "Лидер группы интересов [GetPlayer.GetCustom('te_pa_org_note_ig_name')] убит, и мы не знаем, кем. Группа выберет другого."
+ },
+ "notification_te_pa_org_assn_lead_unknown_name": {
+  "en": "A Group's Leader Killed",
+  "ru": "Лидер группы убит"
+ },
  "notification_te_pa_org_assn_unknown_desc": {
   "en": "The head of [SCOPE.sCompany('te_pa_note_firm').GetName] has been killed, and we do not know by whom. The company will have a new executive.",
   "ru": "Глава компании [SCOPE.sCompany('te_pa_note_firm').GetName] убит, и мы не знаем, кем. У компании будет новый руководитель."
@@ -2711,6 +2939,54 @@
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
   "ru": "Компания [SCOPE.sCompany('te_pa_note_firm').GetName]: её глава убит"
  },
+ "notification_te_pa_org_assn_voice_failed_desc": {
+  "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] tried to kill the leader of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] and failed. We now know who leads its armed wing.",
+  "ru": "Члены вооружённого крыла организации [GetPlayer.GetCustom('te_pa_org_name_cn')] пытались убить лидера организации движения [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] и потерпели неудачу. Теперь мы знаем, кто возглавляет её вооружённое крыло."
+ },
+ "notification_te_pa_org_assn_voice_failed_name": {
+  "en": "An Attempt on an Organization's Leader",
+  "ru": "Покушение на лидера организации"
+ },
+ "notification_te_pa_org_assn_voice_known_desc": {
+  "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] have killed the leader of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName].",
+  "ru": "Члены вооружённого крыла организации [GetPlayer.GetCustom('te_pa_org_name_cn')] убили лидера организации движения [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName]."
+ },
+ "notification_te_pa_org_assn_voice_known_name": {
+  "en": "An Organization's Leader Killed",
+  "ru": "Лидер организации убит"
+ },
+ "notification_te_pa_org_assn_voice_unknown_desc": {
+  "en": "The leader of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] has been killed, and we do not know by whom.",
+  "ru": "Лидер организации движения [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] убит, и мы не знаем, кем."
+ },
+ "notification_te_pa_org_assn_voice_unknown_name": {
+  "en": "An Organization's Leader Killed",
+  "ru": "Лидер организации убит"
+ },
+ "notification_te_pa_org_attack_known_desc": {
+  "en": "The armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has attacked police stations and tax offices in [SCOPE.sState('te_pa_note_state').GetName]. For a year, taxes there are harder to collect and building is slower.",
+  "ru": "Вооружённое крыло организации [GetPlayer.GetCustom('te_pa_org_name_cn')] напало на полицейские участки и налоговые управления в области [SCOPE.sState('te_pa_note_state').GetName]. В течение года там труднее собирать налоги, а строительство идёт медленнее."
+ },
+ "notification_te_pa_org_attack_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Armed Attacks",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: вооружённые нападения"
+ },
+ "notification_te_pa_org_attack_unknown_desc": {
+  "en": "Armed men have attacked police stations and tax offices in [SCOPE.sState('te_pa_note_state').GetName], and we do not know whose they were. For a year, taxes there are harder to collect and building is slower.",
+  "ru": "Вооружённые люди напали на полицейские участки и налоговые управления в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, чьи они. В течение года там труднее собирать налоги, а строительство идёт медленнее."
+ },
+ "notification_te_pa_org_attack_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Armed Attacks",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: вооружённые нападения"
+ },
+ "notification_te_pa_org_cboy_desc": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] has called a boycott of the foreign concession in [SCOPE.sState('te_pa_note_state').GetName]. For a year, the concession's trouble with us is greater.",
+  "ru": "Организация [GetPlayer.GetCustom('te_pa_org_name_cn')] объявила бойкот иностранной концессии в области [SCOPE.sState('te_pa_note_state').GetName]. В течение года проблемы концессии с нами усиливаются."
+ },
+ "notification_te_pa_org_cboy_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Boycotted",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: бойкот концессии"
+ },
  "notification_te_pa_org_cm_scandal_desc": {
   "en": "We asked the [GetPlayer.GetCustom('te_pa_org_name_cn')] to put its campaign money behind our side, and part of it went in secret. It has come out, and the scandal is ours: our [concept_legitimacy] suffers for five years.",
   "ru": "Мы просили организацию [GetPlayer.GetCustom('te_pa_org_name_cn')] поддержать нашу сторону деньгами кампании, и часть денег ушла тайно. Это вышло наружу, и скандал наш: наша [concept_legitimacy|l] страдает пять лет."
@@ -2718,6 +2994,86 @@
  "notification_te_pa_org_cm_scandal_name": {
   "en": "Money We Asked of the [GetPlayer.GetCustom('te_pa_org_name_cn')] Exposed",
   "ru": "Раскрыты деньги, которые мы просили у организации [GetPlayer.GetCustom('te_pa_org_name_cn')]"
+ },
+ "notification_te_pa_org_csab_known_desc": {
+  "en": "The armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has sabotaged the foreign concession in [SCOPE.sState('te_pa_note_state').GetName]. It is weaker, and for a year its trouble with us is greater.",
+  "ru": "Вооружённое крыло организации [GetPlayer.GetCustom('te_pa_org_name_cn')] устроило диверсию на иностранной концессии в области [SCOPE.sState('te_pa_note_state').GetName]. Она ослаблена, и в течение года её проблемы с нами усиливаются."
+ },
+ "notification_te_pa_org_csab_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Sabotaged",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: диверсия на концессии"
+ },
+ "notification_te_pa_org_csab_unknown_desc": {
+  "en": "Saboteurs have struck the foreign concession in [SCOPE.sState('te_pa_note_state').GetName], and we do not know whose they were. It is weaker, and for a year its trouble with us is greater.",
+  "ru": "Диверсанты ударили по иностранной концессии в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, чьи они. Она ослаблена, и в течение года её проблемы с нами усиливаются."
+ },
+ "notification_te_pa_org_csab_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Sabotaged",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: диверсия на концессии"
+ },
+ "notification_te_pa_org_disobey_known_desc": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] has called on its people in [SCOPE.sState('te_pa_note_state').GetName] to stop paying their taxes. For a year, taxes there are harder to collect.",
+  "ru": "Организация [GetPlayer.GetCustom('te_pa_org_name_cn')] призвала своих людей в области [SCOPE.sState('te_pa_note_state').GetName] перестать платить налоги. В течение года там труднее собирать налоги."
+ },
+ "notification_te_pa_org_disobey_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Refusal",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: отказ платить налоги"
+ },
+ "notification_te_pa_org_disobey_unknown_desc": {
+  "en": "Many in [SCOPE.sState('te_pa_note_state').GetName] have stopped paying their taxes at the call of a secret organization, and we do not know whose. For a year, taxes there are harder to collect.",
+  "ru": "Многие в области [SCOPE.sState('te_pa_note_state').GetName] перестали платить налоги по призыву тайной организации, и мы не знаем, какой. В течение года там труднее собирать налоги."
+ },
+ "notification_te_pa_org_disobey_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Refusal",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: отказ платить налоги"
+ },
+ "notification_te_pa_org_expr_known_desc": {
+  "en": "The network of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has robbed the treasury. The money has gone into its funds, and the ledger records the sum.",
+  "ru": "Сеть организации [GetPlayer.GetCustom('te_pa_org_name_cn')] ограбила казну. Деньги ушли в её средства, а книга учёта фиксирует сумму."
+ },
+ "notification_te_pa_org_expr_known_name": {
+  "en": "The Treasury Robbed",
+  "ru": "Казна ограблена"
+ },
+ "notification_te_pa_org_expr_unknown_desc": {
+  "en": "The treasury has been robbed, and we do not know by whom. The ledger records the sum.",
+  "ru": "Казна ограблена, и мы не знаем, кем. Книга учёта фиксирует сумму."
+ },
+ "notification_te_pa_org_expr_unknown_name": {
+  "en": "The Treasury Robbed",
+  "ru": "Казна ограблена"
+ },
+ "notification_te_pa_org_infra_known_desc": {
+  "en": "The armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has cut railway lines and power lines in [SCOPE.sState('te_pa_note_state').GetName]. For a year, its infrastructure is reduced and building is slower.",
+  "ru": "Вооружённое крыло организации [GetPlayer.GetCustom('te_pa_org_name_cn')] перерезало железные дороги и линии электропередачи в области [SCOPE.sState('te_pa_note_state').GetName]. В течение года её инфраструктура снижена, а строительство идёт медленнее."
+ },
+ "notification_te_pa_org_infra_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: диверсии"
+ },
+ "notification_te_pa_org_infra_unknown_desc": {
+  "en": "Saboteurs have cut railway lines and power lines in [SCOPE.sState('te_pa_note_state').GetName], and we do not know who sent them. For a year, its infrastructure is reduced and building is slower.",
+  "ru": "Диверсанты перерезали железные дороги и линии электропередачи в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, кто их послал. В течение года её инфраструктура снижена, а строительство идёт медленнее."
+ },
+ "notification_te_pa_org_infra_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: диверсии"
+ },
+ "notification_te_pa_org_parallel_known_desc": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] has set up its own courts and tax collectors in [SCOPE.sState('te_pa_note_state').GetName]. For two years, taxes there are harder to collect and our own officials cost more, and what it collects pays for its work.",
+  "ru": "Организация [GetPlayer.GetCustom('te_pa_org_name_cn')] создала в области [SCOPE.sState('te_pa_note_state').GetName] свои суды и сборщиков налогов. В течение двух лет там труднее собирать налоги, а наши собственные чиновники обходятся дороже. Собранное ею оплачивает её работу."
+ },
+ "notification_te_pa_org_parallel_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Parallel Administration",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: параллельная администрация"
+ },
+ "notification_te_pa_org_parallel_unknown_desc": {
+  "en": "Secret courts and tax collectors have appeared in [SCOPE.sState('te_pa_note_state').GetName], and we do not know who runs them. For two years, taxes there are harder to collect and our own officials cost more.",
+  "ru": "В области [SCOPE.sState('te_pa_note_state').GetName] появились тайные суды и сборщики налогов, и мы не знаем, кто ими управляет. В течение двух лет там труднее собирать налоги, а наши собственные чиновники обходятся дороже."
+ },
+ "notification_te_pa_org_parallel_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Parallel Administration",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: параллельная администрация"
  },
  "notification_te_pa_org_pl_broken_desc": {
   "en": "We pledged the [GetPlayer.GetCustom('te_pa_org_name_cn')] that [GetPlayer.GetCustom('te_pa_od_law_cn')] would be in force, and the deadline has passed without it. Its Grievance has risen and its Favor with us has fallen.",
@@ -2750,6 +3106,14 @@
  "notification_te_pa_org_sabotage_unknown_name": {
   "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
   "ru": "Диверсия у компании [SCOPE.sCompany('te_pa_note_firm').GetName]"
+ },
+ "notification_te_pa_org_slot_lost_desc": {
+  "en": "Only the four largest movements of our minorities and faiths keep organizations. The [SCOPE.sPoliticalMovement('te_pa_note_new').GetName] has grown well past the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] and takes its place. The smaller movement's organization disbands, and its holdings and record go with it. It can organize again if its movement grows well past one of the four.",
+  "ru": "Организации сохраняют только четыре крупнейших движения наших меньшинств и вер. Движение [SCOPE.sPoliticalMovement('te_pa_note_new').GetName] намного опередило движение [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] и занимает его место. Организация меньшего движения распускается, а вместе с ней уходят её владения и история. Она может организоваться снова, если её движение намного опередит одно из этих четырёх."
+ },
+ "notification_te_pa_org_slot_lost_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Disbands",
+  "ru": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: организация распускается"
  },
  "notification_te_pa_org_stage_down_desc": {
   "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] has stepped back toward the law. Its stage, its militancy and the terms behind it are in the $te_pa_system_name$ tab's Movements section.",
@@ -3379,6 +3743,10 @@
   "en": "Colony Module Stock Full",
   "ru": "Склад колониальных модулей заполнен"
  },
+ "sr_pers_unfilled_setting_name": {
+  "en": "Hulls or Marines Waiting for Personnel",
+  "ru": "Корпуса или морпехи ждут личного состава"
+ },
  "sr_rival_may_lead_setting_name": {
   "en": "Space Race Rival May Lead",
   "ru": "Соперник в космической гонке может возглавить"
@@ -3398,6 +3766,10 @@
  "te_pa_org_armed_setting_name": {
   "en": "Organization Under Arms",
   "ru": "Организация с оружием в руках"
+ },
+ "te_pa_org_deed_setting_name": {
+  "en": "Attack on Civilians",
+  "ru": "Нападение на мирных жителей"
  },
  "te_pa_org_pt_due_setting_name": {
   "en": "Organization's Petition Falls Due",

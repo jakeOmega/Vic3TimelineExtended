@@ -195,6 +195,10 @@ The first run settled these mod words too, which are too short or too common for
 | a frontier (where trading posts stand) / a concession's host / Involvement in a region / to expel a concession | фронтир («на фронтире») / принимающая страна / Вовлечённость / изгнать (изгнание), not *выдворить* |
 | a movement organization's militancy | воинственность |
 | throughput | пропускная способность |
+| Extraplanetary Mine (the building, once Extraplanetary Base) / its room at a site | Внепланетная шахта, in prose *шахта*, never *база* / «Место для шахт», never *зал*. Its Mine Grade (once Base Grade) is the «Класс шахт» |
+| a colony ship / a fleet's leg / a colony site's stage | колониальный корабль / этап / этап |
+| dispatch (sending colony ships out) and its settings / disband a fleet | отправка, «Автоматически», «Вручную» / расформировать |
+| an organization's local ("a Local") / secret cells / a state Separated from the Capital | местное отделение / тайные ячейки / «Оторванность от столицы», never *отделение* |
 
 Level and band names read as their labels do, quoted or agreeing with *уровень*: UN authority — Угасающий / Оспариваемый / Устоявшийся / Сильный / Надгосударственный; tradecraft — Необстрелянный / Новичок / Состоявшийся / Опытный / Ветеран; nuclear readiness — пониженная / обычная / усиленная; colonial stability — Упрочена / Стабильна / Напряжена / Рушится / Разваливается; UN standing — Образцовый / Уважаемый / Нейтральный / Плохой / Опозоренный; the UN authority pillars — Участие / Приверженность / Финансирование / Политика / Доверие / Результативность; seabed regimes — Открытый / Регулируемый / Схватка.
 

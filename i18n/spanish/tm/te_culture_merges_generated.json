@@ -844,8 +844,8 @@
   "es": "La fusión está completada. $cm_arab$ es la cultura nacional en toda la esfera de influencia, y las culturas que incorporó son un solo pueblo."
  },
  "je_te_cm_arab_reason": {
-  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $maghrebi$, $misri$, $mashriqi$, $bedouin$ and $yemenite$. Over the decades their pops become $cm_arab$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $sudanese$, $haratin$ and $bidan$ pops can join once they qualify as well. The merge begins only once we are not a subject of another country, and the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_sudanese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_haratin')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_bidan')]",
-  "es": "Pueblos muy emparentados pueden llegar a verse como una sola nación. El núcleo de esta fusión lo forman las culturas $maghrebi$, $misri$, $mashriqi$, $bedouin$ y $yemenite$. Con las décadas, sus colectivos pasan a la cultura $cm_arab$, y cuando esta domina la mayor parte de la tierra natal de una cultura integrante, todos los colectivos restantes de esa cultura la siguen. También pueden sumarse los colectivos de cultura $sudanese$, $haratin$ y $bidan$ cuando cumplan los requisitos. La fusión empieza únicamente cuando no seamos súbditos de otro país y la ley $law_public_schools$ esté en vigor o nuestra alfabetización sea de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. Se pausa siempre que esto deje de cumplirse.\\n\\n#b Situación de cada cultura opcional:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_sudanese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_haratin')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_bidan')]"
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $maghrebi$, $misri$, $mashriqi$, $bedouin$ and $yemenite$. Over the decades their pops become $cm_arab$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $sudanese$, $haratin$ and $bidan$ pops can join once they qualify as well. The merge begins only once the $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_sudanese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_haratin')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_bidan')]",
+  "es": "Pueblos muy emparentados pueden llegar a verse como una sola nación. El núcleo de esta fusión lo forman las culturas $maghrebi$, $misri$, $mashriqi$, $bedouin$ y $yemenite$. Con las décadas, sus colectivos pasan a la cultura $cm_arab$, y cuando esta domina la mayor parte de la tierra natal de una cultura integrante, todos los colectivos restantes de esa cultura la siguen. También pueden sumarse los colectivos de cultura $sudanese$, $haratin$ y $bidan$ cuando cumplan los requisitos. La fusión empieza únicamente cuando la ley $law_public_schools$ esté en vigor o nuestra alfabetización sea de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. Se pausa siempre que esto deje de cumplirse.\\n\\n#b Situación de cada cultura opcional:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_sudanese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_haratin')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_bidan')]"
  },
  "je_te_cm_arab_status_accept_bedouin": {
   "en": "$bedouin$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
@@ -892,8 +892,8 @@
   "es": "La fusión está completada: $cm_arab$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
  },
  "je_te_cm_arab_status_gate": {
-  "en": "The shared standard language spread through the schools, whoever ran them, and the broadcasts of independent states, not under foreign rule. The merge begins once we are not a subject of another country, and once the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
-  "es": "La lengua estándar compartida se extendió por las escuelas, las dirigiera quien las dirigiera, y por las emisiones de estados independientes, no bajo dominio extranjero. La fusión empieza cuando no seamos súbditos de otro país y la ley $law_public_schools$ esté en vigor o nuestra alfabetización sea de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
+  "en": "The shared standard language spread through the schools, whoever ran them, and through national broadcasts. The merge begins once the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "es": "La lengua estándar compartida se extendió por las escuelas, las dirigiera quien las dirigiera, y por las emisiones nacionales. La fusión empieza cuando la ley $law_public_schools$ esté en vigor o nuestra alfabetización sea de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
  },
  "je_te_cm_arab_status_hold_bedouin": {
   "en": "$bedouin$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_arab_bedouin').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
@@ -920,8 +920,8 @@
   "es": "La fusión está completada para sus culturas centrales, y $cm_arab$ es su cultura nacional. Una cultura que se sumó más tarde sigue convirtiéndose: en su tierra natal, $cm_arab$ reúne el [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_arab_lowest_dom_all')|%0] de los colectivos, y al llegar al [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] todos los colectivos restantes de esa cultura se pasan a ella. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
  },
  "je_te_cm_arab_status_paused": {
-  "en": "The merge is paused: no constituent culture joins or converts until this holds again. We are not a subject of another country, and the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
-  "es": "La fusión está pausada: ninguna cultura integrante se suma ni se convierte hasta que esto vuelva a cumplirse. No somos súbditos de otro país y la ley $law_public_schools$ está en vigor o nuestra alfabetización es de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
+  "en": "The merge is paused: no constituent culture joins or converts until this holds again. The $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "es": "La fusión está pausada: ninguna cultura integrante se suma ni se convierte hasta que esto vuelva a cumplirse. La ley $law_public_schools$ está en vigor, o nuestra alfabetización es de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
  },
  "je_te_cm_arab_status_running": {
   "en": "The merge is running. In the homeland of the least converted constituent culture, $cm_arab$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_arab_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
@@ -1372,8 +1372,8 @@
   "es": "La fusión está completada. $cm_east_african$ es la cultura nacional en toda la esfera de influencia, y las culturas que incorporó son un solo pueblo."
  },
  "je_te_cm_east_african_reason": {
-  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $swahili$, $nyamwezi$ and $sukuma$. Over the decades their pops become $cm_east_african$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $yao$, $makua$, $lacustrine_bantu$ and $kikuyu$ pops can join once they qualify as well. The merge begins only once we are not a subject of another country, and the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_yao')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_makua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_lacustrine_bantu')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_kikuyu')]",
-  "es": "Pueblos muy emparentados pueden llegar a verse como una sola nación. El núcleo de esta fusión lo forman las culturas $swahili$, $nyamwezi$ y $sukuma$. Con las décadas, sus colectivos pasan a la cultura $cm_east_african$, y cuando esta domina la mayor parte de la tierra natal de una cultura integrante, todos los colectivos restantes de esa cultura la siguen. También pueden sumarse los colectivos de cultura $yao$, $makua$, $lacustrine_bantu$ y $kikuyu$ cuando cumplan los requisitos. La fusión empieza únicamente cuando no seamos súbditos de otro país y la ley $law_public_schools$ esté en vigor o nuestra alfabetización sea de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. Se pausa siempre que esto deje de cumplirse.\\n\\n#b Situación de cada cultura opcional:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_yao')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_makua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_lacustrine_bantu')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_kikuyu')]"
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $swahili$, $nyamwezi$ and $sukuma$. Over the decades their pops become $cm_east_african$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $yao$, $makua$, $lacustrine_bantu$ and $kikuyu$ pops can join once they qualify as well. The merge begins only once the $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_yao')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_makua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_lacustrine_bantu')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_kikuyu')]",
+  "es": "Pueblos muy emparentados pueden llegar a verse como una sola nación. El núcleo de esta fusión lo forman las culturas $swahili$, $nyamwezi$ y $sukuma$. Con las décadas, sus colectivos pasan a la cultura $cm_east_african$, y cuando esta domina la mayor parte de la tierra natal de una cultura integrante, todos los colectivos restantes de esa cultura la siguen. También pueden sumarse los colectivos de cultura $yao$, $makua$, $lacustrine_bantu$ y $kikuyu$ cuando cumplan los requisitos. La fusión empieza únicamente cuando la ley $law_public_schools$ esté en vigor o nuestra alfabetización sea de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. Se pausa siempre que esto deje de cumplirse.\\n\\n#b Situación de cada cultura opcional:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_yao')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_makua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_lacustrine_bantu')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_kikuyu')]"
  },
  "je_te_cm_east_african_status_accept_nyamwezi": {
   "en": "$nyamwezi$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
@@ -1404,8 +1404,8 @@
   "es": "La fusión está completada: $cm_east_african$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
  },
  "je_te_cm_east_african_status_gate": {
-  "en": "The shared standard language spread through the schools, whoever ran them, and the broadcasts of independent states, not under foreign rule. The merge begins once we are not a subject of another country, and once the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
-  "es": "La lengua estándar compartida se extendió por las escuelas, las dirigiera quien las dirigiera, y por las emisiones de estados independientes, no bajo dominio extranjero. La fusión empieza cuando no seamos súbditos de otro país y la ley $law_public_schools$ esté en vigor o nuestra alfabetización sea de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
+  "en": "The shared standard language spread through the schools, whoever ran them, and through national broadcasts. The merge begins once the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "es": "La lengua estándar compartida se extendió por las escuelas, las dirigiera quien las dirigiera, y por las emisiones nacionales. La fusión empieza cuando la ley $law_public_schools$ esté en vigor o nuestra alfabetización sea de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
  },
  "je_te_cm_east_african_status_hold_nyamwezi": {
   "en": "$nyamwezi$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_east_african_nyamwezi').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
@@ -1424,8 +1424,8 @@
   "es": "La fusión está completada para sus culturas centrales, y $cm_east_african$ es su cultura nacional. Una cultura que se sumó más tarde sigue convirtiéndose: en su tierra natal, $cm_east_african$ reúne el [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_east_african_lowest_dom_all')|%0] de los colectivos, y al llegar al [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] todos los colectivos restantes de esa cultura se pasan a ella. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
  },
  "je_te_cm_east_african_status_paused": {
-  "en": "The merge is paused: no constituent culture joins or converts until this holds again. We are not a subject of another country, and the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
-  "es": "La fusión está pausada: ninguna cultura integrante se suma ni se convierte hasta que esto vuelva a cumplirse. No somos súbditos de otro país y la ley $law_public_schools$ está en vigor o nuestra alfabetización es de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
+  "en": "The merge is paused: no constituent culture joins or converts until this holds again. The $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "es": "La fusión está pausada: ninguna cultura integrante se suma ni se convierte hasta que esto vuelva a cumplirse. La ley $law_public_schools$ está en vigor, o nuestra alfabetización es de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
  },
  "je_te_cm_east_african_status_running": {
   "en": "The merge is running. In the homeland of the least converted constituent culture, $cm_east_african$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_east_african_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
@@ -1536,8 +1536,8 @@
   "es": "La fusión está completada. $filipino$ es la cultura nacional en toda la esfera de influencia, y las culturas que incorporó son un solo pueblo."
  },
  "je_te_cm_filipino_reason": {
-  "en": "Closely related peoples can come to see themselves as one nation. Here $visayan$, $tagalog$ and $ilocano$ pops would become part of the existing $filipino$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. The merge begins only once we are not a subject of another country. It pauses whenever that stops being true.",
-  "es": "Pueblos muy emparentados pueden llegar a verse como una sola nación. Aquí los colectivos de cultura $visayan$, $tagalog$ y $ilocano$ pasarían a formar parte de la cultura $filipino$ ya existente: con las décadas se asimilan a ella, y cuando esta domina la mayor parte de la tierra natal de una cultura integrante, todos los colectivos restantes de esa cultura la siguen. La fusión empieza únicamente cuando no seamos súbditos de otro país. Se pausa siempre que esto deje de cumplirse."
+  "en": "Closely related peoples can come to see themselves as one nation. Here $visayan$, $tagalog$ and $ilocano$ pops would become part of the existing $filipino$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "es": "Pueblos muy emparentados pueden llegar a verse como una sola nación. Aquí los colectivos de cultura $visayan$, $tagalog$ y $ilocano$ pasarían a formar parte de la cultura $filipino$ ya existente: con las décadas se asimilan a ella, y cuando esta domina la mayor parte de la tierra natal de una cultura integrante, todos los colectivos restantes de esa cultura la siguen."
  },
  "je_te_cm_filipino_status_accept_filipino": {
   "en": "$filipino$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
@@ -1575,10 +1575,6 @@
   "en": "The merge is complete: $filipino$ is the national culture across the sphere.",
   "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $filipino$."
  },
- "je_te_cm_filipino_status_gate": {
-  "en": "A national culture here was the work of the independence movement and the state it won, not of foreign rule. The merge begins once we are not a subject of another country.",
-  "es": "Una cultura nacional aquí fue obra del movimiento de independencia y del estado que logró, no del dominio extranjero. La fusión empieza cuando no seamos súbditos de otro país."
- },
  "je_te_cm_filipino_status_hold_filipino": {
   "en": "$filipino$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_filipino_filipino').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
   "es": "Los colectivos de cultura $filipino$ están fuera de alcance: nuestra esfera de influencia controla solo el [ROOT.GetCountry.MakeScope.Var('te_cm_held_filipino_filipino').GetValue|%0] de ellos en su tierra natal, y se necesita el [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
@@ -1598,10 +1594,6 @@
  "je_te_cm_filipino_status_late": {
   "en": "The merge is complete for its core cultures, and $filipino$ is their national culture. A culture that joined later is still converting: in its homeland $filipino$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_filipino_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
   "es": "La fusión está completada para sus culturas centrales, y $filipino$ es su cultura nacional. Una cultura que se sumó más tarde sigue convirtiéndose: en su tierra natal, $filipino$ reúne el [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_filipino_lowest_dom_all')|%0] de los colectivos, y al llegar al [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] todos los colectivos restantes de esa cultura se pasan a ella. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
- },
- "je_te_cm_filipino_status_paused": {
-  "en": "The merge is paused: no constituent culture joins or converts until this holds again. We are not a subject of another country.",
-  "es": "La fusión está pausada: ninguna cultura integrante se suma ni se convierte hasta que esto vuelva a cumplirse. No somos súbditos de otro país."
  },
  "je_te_cm_filipino_status_running": {
   "en": "The merge is running. In the homeland of the least converted constituent culture, $filipino$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_filipino_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
@@ -1876,8 +1868,8 @@
   "es": "La fusión está completada. $hindustani$ es la cultura nacional en toda la esfera de influencia, y las culturas que incorporó son un solo pueblo."
  },
  "je_te_cm_hindustani_reason": {
-  "en": "Closely related peoples can come to see themselves as one nation. Here $avadhi$, $bundeli$, $chhattisgarhi$ and $bageli$ pops would become part of the existing $hindustani$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. The merge begins only once we are not a subject of another country. It pauses whenever that stops being true.",
-  "es": "Pueblos muy emparentados pueden llegar a verse como una sola nación. Aquí los colectivos de cultura $avadhi$, $bundeli$, $chhattisgarhi$ y $bageli$ pasarían a formar parte de la cultura $hindustani$ ya existente: con las décadas se asimilan a ella, y cuando esta domina la mayor parte de la tierra natal de una cultura integrante, todos los colectivos restantes de esa cultura la siguen. La fusión empieza únicamente cuando no seamos súbditos de otro país. Se pausa siempre que esto deje de cumplirse."
+  "en": "Closely related peoples can come to see themselves as one nation. Here $avadhi$, $bundeli$, $chhattisgarhi$ and $bageli$ pops would become part of the existing $hindustani$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "es": "Pueblos muy emparentados pueden llegar a verse como una sola nación. Aquí los colectivos de cultura $avadhi$, $bundeli$, $chhattisgarhi$ y $bageli$ pasarían a formar parte de la cultura $hindustani$ ya existente: con las décadas se asimilan a ella, y cuando esta domina la mayor parte de la tierra natal de una cultura integrante, todos los colectivos restantes de esa cultura la siguen."
  },
  "je_te_cm_hindustani_status_accept_avadhi": {
   "en": "$avadhi$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
@@ -1923,10 +1915,6 @@
   "en": "The merge is complete: $hindustani$ is the national culture across the sphere.",
   "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $hindustani$."
  },
- "je_te_cm_hindustani_status_gate": {
-  "en": "A national culture here was the work of the independence movement and the state it won, not of foreign rule. The merge begins once we are not a subject of another country.",
-  "es": "Una cultura nacional aquí fue obra del movimiento de independencia y del estado que logró, no del dominio extranjero. La fusión empieza cuando no seamos súbditos de otro país."
- },
  "je_te_cm_hindustani_status_hold_avadhi": {
   "en": "$avadhi$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_hindustani_avadhi').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
   "es": "Los colectivos de cultura $avadhi$ están fuera de alcance: nuestra esfera de influencia controla solo el [ROOT.GetCountry.MakeScope.Var('te_cm_held_hindustani_avadhi').GetValue|%0] de ellos en su tierra natal, y se necesita el [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
@@ -1950,10 +1938,6 @@
  "je_te_cm_hindustani_status_late": {
   "en": "The merge is complete for its core cultures, and $hindustani$ is their national culture. A culture that joined later is still converting: in its homeland $hindustani$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_hindustani_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
   "es": "La fusión está completada para sus culturas centrales, y $hindustani$ es su cultura nacional. Una cultura que se sumó más tarde sigue convirtiéndose: en su tierra natal, $hindustani$ reúne el [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_hindustani_lowest_dom_all')|%0] de los colectivos, y al llegar al [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] todos los colectivos restantes de esa cultura se pasan a ella. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
- },
- "je_te_cm_hindustani_status_paused": {
-  "en": "The merge is paused: no constituent culture joins or converts until this holds again. We are not a subject of another country.",
-  "es": "La fusión está pausada: ninguna cultura integrante se suma ni se convierte hasta que esto vuelva a cumplirse. No somos súbditos de otro país."
  },
  "je_te_cm_hindustani_status_running": {
   "en": "The merge is running. In the homeland of the least converted constituent culture, $hindustani$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_hindustani_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
@@ -3672,8 +3656,8 @@
   "es": "Los colectivos de cultura $maghrebi$, $misri$, $mashriqi$, $bedouin$ y $yemenite$ se han pasado todos a la cultura $cm_arab$."
  },
  "te_cmg_arab_gate_tt": {
-  "en": "We are not a subject of another country, and the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
-  "es": "No somos súbditos de otro país y la ley $law_public_schools$ está en vigor o nuestra alfabetización es de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
+  "en": "The $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "es": "La ley $law_public_schools$ está en vigor, o nuestra alfabetización es de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
  },
  "te_cmg_arab_opt_bidan_accept": {
   "en": "#b $bidan$#! pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
@@ -4392,8 +4376,8 @@
   "es": "Los colectivos de cultura $swahili$, $nyamwezi$ y $sukuma$ se han pasado todos a la cultura $cm_east_african$."
  },
  "te_cmg_east_african_gate_tt": {
-  "en": "We are not a subject of another country, and the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
-  "es": "No somos súbditos de otro país y la ley $law_public_schools$ está en vigor o nuestra alfabetización es de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
+  "en": "The $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "es": "La ley $law_public_schools$ está en vigor, o nuestra alfabetización es de al menos [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]."
  },
  "te_cmg_east_african_opt_kikuyu_accept": {
   "en": "#b $kikuyu$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
@@ -4790,10 +4774,6 @@
  "te_cmg_filipino_done_core_tt": {
   "en": "$visayan$, $tagalog$ and $ilocano$ pops have all switched to $filipino$.",
   "es": "Los colectivos de cultura $visayan$, $tagalog$ y $ilocano$ se han pasado todos a la cultura $filipino$."
- },
- "te_cmg_filipino_gate_tt": {
-  "en": "We are not a subject of another country.",
-  "es": "No somos súbditos de otro país."
  },
  "te_cmg_filipino_primary_tt": {
   "en": "A core culture of the merge, or its result, is a primary culture here: $filipino$, $visayan$, $tagalog$ or $ilocano$.",
@@ -5262,10 +5242,6 @@
  "te_cmg_hindustani_done_core_tt": {
   "en": "$avadhi$, $bundeli$, $chhattisgarhi$ and $bageli$ pops have all switched to $hindustani$.",
   "es": "Los colectivos de cultura $avadhi$, $bundeli$, $chhattisgarhi$ y $bageli$ se han pasado todos a la cultura $hindustani$."
- },
- "te_cmg_hindustani_gate_tt": {
-  "en": "We are not a subject of another country.",
-  "es": "No somos súbditos de otro país."
  },
  "te_cmg_hindustani_primary_tt": {
   "en": "A core culture of the merge, or its result, is a primary culture here: $hindustani$, $avadhi$, $bundeli$, $chhattisgarhi$ or $bageli$.",

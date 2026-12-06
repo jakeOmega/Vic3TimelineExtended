@@ -60,7 +60,6 @@
  "Excavation Concession": "Concesión de excavación",
  "Excavation Permit": "Permiso de excavación",
  "Existential Deterrence": "Disuasión existencial",
- "Extraplanetary Base Room": "Espacio de la Base extraplanetaria",
  "Family Housing": "Vivienda familiar",
  "Family Policy": "Política familiar",
  "Farmers": "Agricultores",
@@ -279,5 +278,9 @@
  "Cartel Control": "Control del cártel",
  "Investment Reduction": "Reducción de la inversión",
  "Emergency Measures": "Medidas de emergencia",
- "Armed Wing": "brazo armado"
+ "Armed Wing": "brazo armado",
+ "Extraplanetary Mine Room": "Espacio para minas extraplanetarias",
+ "Mine Grade": "Categoría minera",
+ "colony ships": "naves coloniales",
+ "colony ship": "nave colonial"
 }

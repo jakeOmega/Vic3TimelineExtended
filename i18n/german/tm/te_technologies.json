@@ -992,8 +992,8 @@
   "de": "Nukleartermischer Antrieb"
  },
  "nuclear_thermal_propulsion_desc": {
-  "en": "A reactor heats hydrogen to twice the exhaust velocity of the best chemical rockets, so the same burn needs far less propellant. A colony fleet that leaves outside its launch window pays a much smaller premium for it.",
-  "de": "Ein Reaktor erhitzt Wasserstoff auf die doppelte Austrittsgeschwindigkeit der besten chemischen Raketen, sodass derselbe Brennvorgang weit weniger Treibstoff braucht. Eine Kolonieflotte, die außerhalb ihres Startfensters aufbricht, zahlt dafür einen deutlich kleineren Aufschlag."
+  "en": "A reactor heats hydrogen to twice the exhaust velocity of the best chemical rockets, so the same burn needs far less propellant. A colony fleet that uses our [concept_sr_propellant_depots] to leave outside its launch window pays a much smaller premium for it.",
+  "de": "Ein Reaktor erhitzt Wasserstoff auf die doppelte Austrittsgeschwindigkeit der besten chemischen Raketen, sodass derselbe Brennvorgang weit weniger Treibstoff braucht. Eine Kolonieflotte, die unsere [concept_sr_propellant_depots] nutzt, um außerhalb ihres Startfensters aufzubrechen, zahlt dafür einen deutlich kleineren Aufschlag."
  },
  "nuclear_weapons": {
   "en": "Nuclear Weapons",

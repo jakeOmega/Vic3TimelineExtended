@@ -992,8 +992,8 @@
   "ru": "Ядерная тепловая тяга"
  },
  "nuclear_thermal_propulsion_desc": {
-  "en": "A reactor heats hydrogen to twice the exhaust velocity of the best chemical rockets, so the same burn needs far less propellant. A colony fleet that leaves outside its launch window pays a much smaller premium for it.",
-  "ru": "Реактор нагревает водород до скорости истечения вдвое выше, чем у лучших химических ракет, поэтому тому же манёвру нужно гораздо меньше топлива. Колониальный флот, отправляющийся вне стартового окна, платит за это гораздо меньшую надбавку."
+  "en": "A reactor heats hydrogen to twice the exhaust velocity of the best chemical rockets, so the same burn needs far less propellant. A colony fleet that uses our [concept_sr_propellant_depots] to leave outside its launch window pays a much smaller premium for it.",
+  "ru": "Реактор нагревает водород до скорости истечения вдвое выше, чем у лучших химических ракет, поэтому тому же манёвру нужно гораздо меньше топлива. Колониальный флот, который использует наши [concept_sr_propellant_depots|l], чтобы отправиться вне стартового окна, платит за это гораздо меньшую надбавку."
  },
  "nuclear_weapons": {
   "en": "Nuclear Weapons",

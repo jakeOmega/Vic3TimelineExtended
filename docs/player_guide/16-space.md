@@ -276,7 +276,7 @@ shows:
 | Modules | Each colony's crews against the crews it needs (red while short), its Habitats against their cap (red past it) and its Extraplanetary Mine room and grade, then every module's level with a button to queue one more | Fabrication, shipments, module upkeep, Extraplanetary Mine and Resort Colony room, and the queue in a box of its own with when its next module is built |
 | Autonomy | Each colony's autonomy, how much it moves a month (hover it for that colony's terms), what it is building of its own, its charter or garrison, and Abandon | Free colony trade; the free colonies are listed below the rows |
 | Defenses | Each colony's Defenses, integrity and marines, and what threatens it | |
-| Mines | With In-Situ Resource Utilization, the Near-Earth Asteroids and each colony: its ground type and grade, your levels there against its room with − and + to assign them, and a level's profit and output (see [The Bases view](#the-mines-view)) | The Assign for the most profit checkbox, your levels against your room, what is moving and why, and your bases' output and profit a week |
+| Mines | With In-Situ Resource Utilization, the Near-Earth Asteroids and each colony: its ground type and grade, your levels there against its room with − and + to assign them, and a level's profit and output (see [The Mines view](#the-mines-view)) | The Assign for the most profit checkbox, your levels against your room, what is moving and why, and your mines' output and profit a week |
 
 The section stays on the panel when the program is Idle, so you can always see
 where your colony modifiers come from. Under Races Only, Colonies lists your
@@ -588,7 +588,7 @@ and no transit: under every setting, a colony fleet bound for the Moon founds it
 colony the month it leaves, and it never takes one of the six places for fleets
 in flight.
 
-| Site | People room | Habitat cap | Base room | Specializations |
+| Site | People room | Habitat cap | Mine room | Specializations |
 |---|---|---|---|---|
 | Shackleton Crater | 25,000 | 2 | 75 | Propellant Depot, Polar Outpost |
 | Peary Crater | 15,000 | 1 | 50 | Solar Power, Polar Observatory |
@@ -687,7 +687,7 @@ Colony Fleets, in Solar System Colonization, says where your next colony fleet
 goes. Click Choose there (Change once you have a target) to open the Colony
 Target window. It lists the unclaimed sites your program can send its next fleet
 to this month, under their locations, each with who holds it and its launch
-window (under Simple and Full Colonies, also its people room, its Habitat cap, its base room
+window (under Simple and Full Colonies, also its people room, its Habitat cap, its mine room
 and grade, and the fleets on their way); Show all
 lists all 40, and a site you can't target says why on its button. Hover a site's
 name for what it offers: its stage, its two specializations and how long your
@@ -954,7 +954,7 @@ below), so without storage or much fabrication you stop at the fourth past the
 cap, at 500. One already queued is still built if the stock shrinks later. The
 Modules view's Habitats figure turns red past the cap, and its hover gives the
 next one's price. Solar System shows each site's Habitat cap, Extraplanetary
-Base room and Resort Colony room under its name, and the cap's hover the people
+Mine room and Resort Colony room under its name, and the cap's hover the people
 and crews it would hold at the cap, so you can weigh a site before you settle
 it; Colony Fleets' target line does the same for your target. When you choose
 no site, the program favors one with a higher cap.
@@ -1106,7 +1106,7 @@ Under Simple Colonies and Full Colonies, Extraplanetary Mines need room. With
 Asteroid Mining, the near-Earth asteroids give every country room for 10 levels,
 and each colony you hold adds its own, from 50 levels on the small outer moons to 300 at 16 Psyche,
 and 50 more for each staffed level of its Mining Complexes.
-Each colony's room has a base grade (Base Grade, a term you can hover in game),
+Each colony's room has a grade (Mine Grade, a term you can hover in game),
 which raises or lowers the throughput of the levels that work it, their inputs
 with their output:
 
@@ -1143,7 +1143,7 @@ methods (Regolith Processing, then the Asteroid Mine) and when a good is expensi
 glutted: with Glass and Plastics 50% above its base price, Ceres earns almost a
 quarter more a level than 16 Psyche on the Asteroid Mine. Once
 Self-Replicating Miners widen the margin, the best grade nearly always wins. A
-site's base room hover in Solar System gives its type's figures, so you can
+site's mine room hover in Solar System gives its type's figures, so you can
 weigh a site before you colonize or seize it.
 
 Levels past all of your room work at −75% and count as Mixed. Before Asteroid
