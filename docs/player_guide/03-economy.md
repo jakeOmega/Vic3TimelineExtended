@@ -332,8 +332,8 @@ spends as much; the game only has far fewer investment decisions to work out
 each week, which is what makes late-game weeks pass faster. The cost is that
 these investors place fewer levels abroad and buy fewer government-owned levels,
 because both still go one at a time and the queue fills at home first. It stops
-when the investors queue fewer than 400 levels a month at home or no longer fill
-the queue, and the Batched Private Investment game rule turns it off.
+when the investors no longer fill the queue, and the Batched Private Investment
+game rule turns it off.
 
 ## Adaptive standard-of-living expectations
 
