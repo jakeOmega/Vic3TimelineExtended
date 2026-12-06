@@ -28,7 +28,7 @@
 # What happens if one is wrong:
 #   1 wrong  no pick is seen, or the queue is already full when the hook runs: nothing is batched, and
 #            te_bi_selfcheck_hook or te_bi_selfcheck_month says so.
-#   2 wrong  the engine places its thousand whatever script adds, so the first batching pass leaves up to 900 levels
+#   2 wrong  the engine places its thousand whatever script adds, so the first batching pass leaves up to 960 levels
 #            too many in the queue. The first pick that finds more than 1,000 queued trips batching off in every
 #            country (te_bi_trip_limit), so it happens once.
 #   3 wrong  te_bi_selfcheck_queue says what the effect did; a crash at the first batch leaves its START line last.
@@ -48,7 +48,7 @@
 #
 # What script cannot do is batch a pick abroad: the effect takes a state and no investor, so a level it queues in
 # another country's state would be that country's. Picks abroad stay single levels, and with batches filling the queue
-# at home there is room for fewer of them. te_bi_reserve keeps the last hundred slots for the engine to fill a level at
+# at home there is room for fewer of them. te_bi_reserve keeps the last forty slots for the engine to fill a level at
 # a time; the monthly line prints home and other picks so the share lost abroad can be read.
 
 # Building scope, ROOT of on_start_expanding_building, the owner watched (te_bi_on_start_expanding).
