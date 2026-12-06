@@ -12,8 +12,11 @@ this file: set the variables yourself there, or use `scripts/preflight.py`.
 """
 import functools
 import os
+import time
 
 import pytest
+
+import game_running
 
 _DUMMY_ENV = {
     "VIC3_BASE_GAME": "/nonexistent/game",
@@ -215,6 +218,56 @@ class _FileDurations:
                                         f"{total:.0f} s in all)")
         for path, seconds in ranked[:self.shown]:
             terminalreporter.write_line(f"{seconds:8.1f}s {seconds / total:5.1%}  {path} ({self.tests.get(path, 0)} tests)")
+
+
+# --- a test run leaves the game its CPUs ------------------------------------------------------------------------------
+#
+# 32 workers in WSL beside the owner's game tripled its weekly ticks (2026-12-06; game_running.py). While a
+# victoria3.exe is running, `-n auto` starts on fewer workers, and a run that was already going on more has each worker
+# rest after its tests in proportion to the time they took, so the run as a whole uses about that many CPUs. A rest
+# falls between two tests, outside both tests' own timings. VIC3_GAME_THROTTLE=off switches it off.
+
+_OWED = [0.0]           # seconds of tests this worker has run since it last rested (or last found no game)
+_OWED_BEFORE_A_LOOK = 1.0
+
+
+@pytest.hookimpl(optionalhook=True)
+def pytest_xdist_auto_num_workers(config):
+    """xdist, for `-n auto`: fewer workers while the game runs; None leaves xdist its own count."""
+    if game_running.game_running():
+        return game_running.workers_beside_game()
+    return None
+
+
+def pytest_report_header(config):
+    if hasattr(config, "workerinput") or not game_running.game_running():
+        return None
+    return (f"Victoria 3 is running: -n auto uses {game_running.workers_beside_game()} workers, and a larger run rests "
+            f"between tests ({game_running.ENV_SWITCH}=off for full speed)")
+
+
+def _rest_beside_game(worked, workers, sleep=time.sleep):
+    """Called after each test in an xdist worker. Returns the seconds rested."""
+    _OWED[0] += worked
+    if _OWED[0] < _OWED_BEFORE_A_LOOK:
+        return 0.0
+    owed, _OWED[0] = _OWED[0], 0.0
+    rest = game_running.rest_after(owed, workers)
+    if not rest or not game_running.game_running():
+        return 0.0
+    sleep(rest)
+    return rest
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_protocol(item, nextitem):
+    started = time.monotonic()
+    try:
+        return (yield)
+    finally:
+        workers = (getattr(item.config, "workerinput", None) or {}).get("workercount", 0)
+        if workers > 1:
+            _rest_beside_game(time.monotonic() - started, workers)
 
 
 @pytest.fixture(autouse=True)
