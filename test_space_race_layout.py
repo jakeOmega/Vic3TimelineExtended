@@ -699,6 +699,28 @@ class ColoniesTest(unittest.TestCase):
         self.assertIn("subtract = sr_eb_assigned", body)
         self.assertIn("min = 0", body)
 
+    def test_the_profit_of_a_level_past_the_room(self):
+        """The Mines view says what a level past all of our room earns: one line in
+        the Bases block, under the room and unassigned rows and above the move area,
+        always shown (a player weighs queuing past the room before any level is
+        there). Its figure is sr_disp_eb_profit_over, its words say the grade the
+        generator defines, and the hover names the same."""
+        start = self.section.index('text = "je_space_race_widget_eb_unassigned_figure"')
+        end = self.section.index("### What moves and why", start)
+        between = self.section[start:end]
+        self.assertEqual(between.count("te_sr_eb_total_row = {"), 1)
+        line = between[between.index("te_sr_eb_total_row = {"):]
+        self.assertNotIn("visible", line)
+        self.assertIn('tooltip = "je_space_race_widget_eb_over_tt"', line)
+        self.assertIn('text = "je_space_race_widget_eb_over_label"', line)
+        self.assertIn('text = "je_space_race_widget_eb_over_profit"', line)
+        grade = f"{gss.OVERFLOW_GRADE}%".replace("-", "−")
+        self.assertEqual(self.loc["je_space_race_widget_eb_over_label"], f"Past our room ({grade})")
+        self.assertIn("ScriptValue('sr_disp_eb_profit_over')|K+=]", self.loc["je_space_race_widget_eb_over_profit"])
+        self.assertTrue(self.loc["je_space_race_widget_eb_over_profit"].endswith(" a level"))
+        self.assertIn(grade, self.loc["je_space_race_widget_eb_over_tt"])
+        self.assertIn("sr_disp_eb_profit_over = {", _read(SITES_DISPLAY))
+
     def test_every_name_fits_its_row(self):
         row = _type_body(self.gui, "te_sr_colony_row")
         self.assertIn("size = { 180 24 }", row)

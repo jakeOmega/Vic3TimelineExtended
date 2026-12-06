@@ -2391,6 +2391,34 @@ class BasesViewTest(unittest.TestCase):
         tw.vars.update(sr_eb_level_profit_psyche=fx(-10), sr_eb_level_profit_ceres=fx(5))
         self.assertEqual(unfx(tw.num("sr_disp_eb_all_lose")), 1)   # Ceres earns, but doesn't serve us
 
+    def test_a_level_past_the_room_earns_what_the_refresh_says(self):
+        """The Mines view's line for a level past all of our room (sr_disp_eb_profit_over)
+        is the stored near-Earth profit at the overflow grade (a Mixed level at -75%, a
+        quarter of it): the figure the refresh uses past the room (sr_ebi_p_over, which
+        sr_ebase_next_profit carries) and the model's, and a loss shows as one."""
+        self.assertEqual(gss.OVERFLOW_GRADE, -75)   # the line's loc writes the grade by hand
+        tw = self._twin()
+        self.assertEqual(tw.num("sr_disp_eb_profit_over"), 0)   # before any refresh has stored a profit
+        for near, want in ((80, 20), (-40, -10), (0, 0)):
+            with self.subTest(near_earth=near):
+                tw.vars["sr_eb_level_profit_near_earth"] = fx(near)
+                self.assertEqual(unfx(tw.num("sr_disp_eb_profit_over")), want)
+        rng = random.Random(2412)
+        for case in range(6):
+            tw = _market_twin(eg.BaseState(), room={}, built=rng.randint(1, 60), queued=rng.randint(61, 90),
+                              prices={g: rng.uniform(-0.5, 0.5) for g in eg.method_goods()})
+            tw.values = dict(tw.values)
+            for parts in self.FILES:
+                tw.values.update(_top_raw(_raw(*parts)))
+            tw.effect("sr_eb_month")
+            tw.effect("sr_eb_next_place")
+            with self.subTest(case=case):
+                self.assertEqual(unfx(tw.vars["sr_ebase_next_place"]), -1)   # no room at all: past it
+                shown = unfx(tw.num("sr_disp_eb_profit_over"))
+                self.assertAlmostEqual(shown, unfx(tw.vars["sr_ebase_next_profit"]), delta=0.05)
+                self.assertAlmostEqual(shown, eg.margin("mixed", tw.shares, tw.rel, tw.cuts) * (1 + eg.OVERFLOW_GRADE),
+                                       delta=0.05)
+
     def test_the_gap_and_the_years(self):
         """§ 9.1's sketch: 16 Psyche to Ceres, Ceres 23% more a level; the move began in
         March 2071 (te_history_month_index 2071 × 12 + 2)."""

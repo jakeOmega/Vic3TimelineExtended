@@ -5483,6 +5483,20 @@ types space_race_widget_types
 						text = "je_space_race_widget_eb_unassigned_figure"
 					}
 				}
+				### What a level past all of our room earns (a Mixed level at the
+				### overflow grade, −75%): the box's profit figure for the levels no
+				### site has room for, always shown so a player can weigh queuing
+				### past the room (sr_disp_eb_profit_over, the stored near-Earth
+				### figure at 25%).
+				te_sr_eb_total_row = {
+					tooltip = "je_space_race_widget_eb_over_tt"
+					blockoverride "total_label" {
+						text = "je_space_race_widget_eb_over_label"
+					}
+					blockoverride "total_value" {
+						text = "je_space_race_widget_eb_over_profit"
+					}
+				}
 
 				### What moves and why, once a level has been placed: with the
 				### checkbox off, how far our levels are from our assignments;

@@ -14033,6 +14033,14 @@ sr_disp_eb_out_imbrium_copper = { value = sr_eb_view_scale multiply = 78.4032 }
 sr_disp_eb_out_imbrium_lead = { value = sr_eb_view_scale multiply = 8.253 }
 sr_disp_eb_out_imbrium_sulfur = { value = sr_eb_view_scale multiply = 26.7008 }
 sr_disp_eb_out_imbrium_glass = { value = sr_eb_view_scale multiply = 95.1518 }
+# A level past all of our room (the Mines view's line under the room rows): Mixed ground at
+# the overflow grade, so a near-Earth level's profit x 25 / 100, as
+# sr_eb_read_stored_profits has it (OVER_PROFIT). The stored figure, never the margins.
+sr_disp_eb_profit_over = {
+	value = sr_disp_eb_profit_near_earth
+	multiply = 25
+	divide = 100
+}
 # With the checkbox off, the levels the paced moves still have to carry toward our
 # assignments (§ 8.4): the levels above their places' assignments, as far as the places
 # below theirs have room serving us (each pass moves the lesser of the two).

@@ -2398,3 +2398,21 @@ while closing in. The AI's two deletes run the same order. No self-check: the ru
 9. **The AI.** In a long AI run, an AI fleet stranded away from a dock, and an AI colony fleet at Earth with no world
    left anywhere, are disbanded as before (its stranded crews booked dead, nothing returned to the reserve away from
    Earth).
+
+## The Mines view: what a level past the room earns (2026-12-06)
+
+The owner: the Mines view should say what the levels over the cap earn a level, at the −75%. One line sits under
+the levels rows and above the move area, "Past our room (−75%)", with a profit and "a level" on the right
+(`sr_disp_eb_profit_over`: the near-Earth asteroids' stored profit a level at 25%). No self-check: the figure is
+that stored profit times 25 / 100, and `BasesViewTest.test_a_level_past_the_room_earns_what_the_refresh_says` runs
+it in the twin against the refresh's own (`sr_ebase_next_profit` past the room). What only the game shows:
+
+1. **The line.** With the Mines view open, the line shows whether or not any level is past the room, with the
+   checkbox on or off (off adds "Unassigned levels" above it). The label, the "£… a level" figure and the
+   hover's header all read, and nothing is cut off or overlaps the move area under it.
+2. **The figure.** With Asteroid Mining and a month's refresh behind it, the line reads a quarter of the
+   Near-Earth Asteroids' box's profit a level, to the digit the `K` format prints. After a price swing and the next
+   monthly refresh, both move together. A loss shows in red with its sign.
+3. **Past the room.** Queue levels past all of the room: the overview's Mine Room cell reads "next at −75%", and its
+   hover's profit a level matches this line.
+4. **The hover.** The text names Mixed ground and the −75% grade, with the Mine Grade concept link working.

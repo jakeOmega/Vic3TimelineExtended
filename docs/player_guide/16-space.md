@@ -1169,6 +1169,8 @@ make. At the top are:
 
 - the Assign for the most profit checkbox;
 - your levels against your room;
+- what a level past all of your room earns a week, as a profit a level at −75%,
+  so you can weigh queuing past your room;
 - what is moving and why: the pace, the two sites and the gain, or why levels
   stay where they are;
 - what your mines make of each good and their profit a week, before other
