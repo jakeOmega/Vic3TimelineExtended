@@ -1571,14 +1571,17 @@ Scope commander is not assigned to a formation
 
 The law's `on_activate` walks every general and admiral who doesn't back the council republic, saves `commander_military_formation` and, in the 75-weight branch, runs `unassign_from_formation`, with no check that the commander leads a formation. Three lines once, on 2026-11-06.
 
-### `common/journal_entries/00_treaty_of_london.txt:322` — the Conference of London's random votes read a voter's prestige as none (1.15)
+### `common/journal_entries/00_treaty_of_london.txt:249, 295, 313, 322` — the Conference of London's random votes read a voter that is none (1.15)
 - stack: vanilla only
 
 ```
 Got value of type 'none'
+Error: Invalid right side during comparison 'scope'
 ```
 
 When the conference assigns the votes of countries that haven't voted, each involved country saves itself as the temporary scope `voting_country` and one `random_list` branch adds `scope:voting_country.prestige` to a proposal's tally. Once, in June 1838 of the 2026-11-06 observer game, that read came back none at the fourth proposal's branch; the other branches read the same scope the same way and didn't log. The mod neither overrides the file nor writes its variables, and the line has no script frame. That proposal's tally misses one voter's prestige.
+
+2026-12-05, 1838.7.1 of a new 1836 observer game, all in one second: the first and third branches' reads (lines 249 and 295) came back none, and the third branch's `every_country` over the German states compared each country with the unset scope, `NOT = { this ?= scope:voting_country }` (line 313), 31 lines, one for each country it read. Its `change_relations = { country = scope:voting_country value = 10 }` then logged the assert `Attempted to create relations for invalid countries!` in the same second (the watch-list entry for that assert, at the end of this file). No mod frame on any of them.
 
 ### `common/journal_entries/05_montenegro_je.txt:278` — the raiding entry's cleanup removes pacts that were never made (1.15)
 - stack: vanilla only
@@ -1703,6 +1706,26 @@ Error: Invalid right side during comparison 'c'
 ```
 
 `ezo_republic.2` is on vanilla's `on_monthly_pulse_country` list, so its trigger is read for every country every month. Its second branch opens `civil_war_origin_country ?= c:JAP`: the `?=` covers a country that is in no civil war, not a missing Japan, so with no JAP in the world the line logs once a month for each country that is a side in a civil war (the first branch's `c:JAP ?= this` is written the safe way round). 100 lines from 1955.7.18 to 1957.3.20 of a 1949–1957 game, over two launches, one to four at a time (2026-11-14, #1818), none with a mod frame and none before 1955.7, although other countries' civil wars ran all through that game and Japan fought one of its own in 1951. The mod has no copy of the file, no script that removes or re-tags Japan, and the line reads no script value. The game's saves agree as far as they go: JAP is a country on 1947.1.15 and no country holds the tag on 1958.2.27 (`save_country_probe.py --tag JAP`); none from between is kept.
+
+### `events/balkans_events/00_ip3_hungary_events.txt:1294` — the Romanian revolt's monthly trigger looks for plays involving a Hungary that does not exist
+- stack: vanilla only
+
+```
+Error: Invalid right side during comparison 'c'
+```
+
+`hungary_events.8` (the Romanian revolt) is read each month from the Hungarian revolution entry's pulse. Its trigger's first branch ends with `any_diplomatic_play = { OR = { AND = { target = c:HUN initiator = c:AUS } … } }`, which logs once for each play in the world while no country holds HUN, as before any Hungarian revolution. 2026-12-05, a new 1836 observer game: 33 lines on the last day of the month, one to five at a time (as many as there were plays), 1853.1 to 1853.10 and 1857.3 to 1857.6, the months the branch's earlier conditions held. No mod frame. The mod has no copy of the file, doesn't fire the event and doesn't touch the entry; HUN's absence is read from the line itself (`c:HUN` fails only when no country holds the tag).
+
+### `events/law_events/citizenship_laws.txt:633, 634` — the crime-wave option adds a modifier to a movement the event never saved
+- stack: vanilla only
+
+```
+Error: Undefined event target 'discrimination_movement'
+Error: add_modifier effect [ Wrong scope for effect: none, expected country, building, character, institution, interest_group, journal_entry, political_movement, power_bloc, state ]
+Error: Event target link 'scope' returned an unset scope
+```
+
+`citizenship_laws.5` (from `on_law_checkpoint_debate`) passes its trigger on a movement opposed to the law whose culture differs from one pop's, but its `immediate` picks a pop again, at random (`random_scope_pop`, the same limit, not always the pop the trigger found), and then saves as `discrimination_movement` only a movement whose culture differs from that pop's. When every opposed movement shares the new pop's culture, nothing is saved, and option b's `scope:discrimination_movement = { add_modifier = { name = crime_wave_panic … } }` logs the three lines, the first and last at line 633 and the `add_modifier` one at 634. Once, 1857.3.28 of a 2026-12-05 observer game, no mod frame; the enactment modifier `fear_of_crime_wave` in the same option still applies. The mod has no copy of the file.
 
 ## Expected mod-override noise
 
@@ -2515,6 +2538,8 @@ This Law group lawgroup_navy_model has no active law
 
 `lawgroup_navy_model` is the one vanilla law group with an `enable` gate (`any_scope_state = { is_coastal = yes }`, `common/law_groups/00_laws.txt:69`), so a landlocked country has no active law in it. Vanilla's political-movement code walks every law group regardless and warns when one comes back empty. The mod's two extra navy laws (`law_littoral_defense`, `law_auxiliary_fleet`) follow vanilla's own `is_visible = { any_scope_state = { is_coastal = yes } }` shape and don't change the group's membership rules. Six lines per session; cosmetic. The signature names the group so a *different* law group turning up empty still surfaces.
 
+**Not six a session any more, and not settled as vanilla's:** 3,762 lines from the 1880s of the 2026-12-01 AI run, and 3,455 on 2026-12-05 in a new 1836 observer game, nearly all from 1848.6 to 1849.10, up to 45 a second, then a few a minute. That game's 1858.1.1 autosave has Poland (POL) holding Lithuania, a coastal state region, with no law in the group, while every other law it holds dates from 1836.1.1. So the group's gate likely opened when a landlocked country became coastal and no law was put in force. Whether vanilla does the same, or the mod's laws or law sweeps leave it empty, is open in #2211; the line stays hidden here until that issue settles it.
+
 ### `virtualfilesystem.cpp:569` — vanilla `gui/texticons.gui` references `alert_icons/repairing.dds`, which ships in no game files
 - source: `virtualfilesystem.cpp:569`
 
@@ -2755,13 +2780,13 @@ Seen once, 2026-11-09 (July 1876 of an observer game): Goa, one of the mod's cit
 
 ### `pdx_assert.cpp:641` — relations created for invalid countries
 - source: `pdx_assert.cpp:641`
-- check: read error.log at the same second. A `has_attitude trigger [ Invalid Country! ]`, or any script error with a mod file, makes it the mod's (international_relations_events.5 was, 2026-10-17). Vanilla's `create_political_lobby … targeting null country` in that second makes it vanilla's. The assert does not log every time its cause runs, so its count is a floor.
+- check: read error.log at the same second. A `has_attitude trigger [ Invalid Country! ]`, or any script error with a mod file, makes it the mod's (international_relations_events.5 was, 2026-10-17). Vanilla's `create_political_lobby … targeting null country` in that second makes it vanilla's, and so does the Conference of London's `Invalid right side during comparison 'scope'` at line 313 of 00_treaty_of_london.txt. The assert does not log every time its cause runs, so its count is a floor.
 
 ```
 Attempted to create relations for invalid countries!
 ```
 
-Four occurrences across the archives by 2026-10-17: three followed a mod trigger reading the attitude of a country that no longer existed (fixed), one followed vanilla's lobby effect. 2026-11-26 (2046.5.12 of a 2045–2050 game): once, with neither tell in error.log at that second (only two zero-construction-speed lines) and that launch's debug.log already rotated out, so unsettled.
+Four occurrences across the archives by 2026-10-17: three followed a mod trigger reading the attitude of a country that no longer existed (fixed), one followed vanilla's lobby effect. 2026-11-26 (2046.5.12 of a 2045–2050 game): once, with neither tell in error.log at that second (only two zero-construction-speed lines) and that launch's debug.log already rotated out, so unsettled. 2026-12-05 (1838.7.1 of a new 1836 observer game): once, vanilla's, right after the Conference of London's vote compared 31 countries with an unset `voting_country` and then changed relations with it (the Treaty of London entry above).
 
 ### `pdx_assert.cpp:641` — a building auto-downsized that may not be
 - source: `pdx_assert.cpp:641`
