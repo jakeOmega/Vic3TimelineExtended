@@ -6703,13 +6703,14 @@ pm_microgravity_alloying = {
 			# Profit: 8600.0
 			# Profit margin: 40.19%
 			# Zero profit price multiplier: 0.71
-			# Employment: 3000
-			# Wage breakeven: 2.87
+			# Employment: 3500
+			# Wage breakeven: 2.46
 		}
 
 		level_scaled = {
 			# employment
 			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 500
 			building_employment_engineers_add = 1000
 		}
 	}
@@ -6747,13 +6748,14 @@ pm_fusion_torch_reclamation = {
 			# Profit: 10000.0
 			# Profit margin: 50.00%
 			# Zero profit price multiplier: 0.67
-			# Employment: 3000
-			# Wage breakeven: 3.33
+			# Employment: 3500
+			# Wage breakeven: 2.86
 		}
 
 		level_scaled = {
 			# employment
 			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 500
 			building_employment_engineers_add = 1000
 		}
 	}
@@ -6764,8 +6766,9 @@ pm_fusion_torch_reclamation = {
 # Steel automation between vanilla's Rotary Valve Engine (era 3) and Bespoke Alloys
 # (era 13). Continuous Casting cuts Rotary Valve's laborers, which every base method
 # has, and saves metal: slabs cast straight from the furnace lose less than ingots
-# cropped and reheated. Computerized Process Control also cuts machinists, so it skips
-# Microgravity Alloying and Fusion Torch Reclamation, which hire none.
+# cropped and reheated. Computerized Process Control also cuts 500 machinists, which
+# every base method hires too (Microgravity Alloying and Fusion Torch Reclamation took
+# on 500 for it, 2026-12-06), so neither names the base methods it runs beside.
 pm_continuous_casting = {
 	texture = "gfx/interface/icons/production_method_icons/pm_continuous_casting.dds"
 
@@ -6802,18 +6805,6 @@ pm_computerized_process_control = {
 
 	unlocking_technologies = {
 		microprocessor
-	}
-
-	# Gated to base PMs that employ enough to keep employment non-negative (pm_employment_audit)
-	unlocking_production_methods = {
-		pm_blister_steel_process
-		pm_bessemer_process
-		pm_open_hearth_process
-		pm_electric_arc_process
-		pm_aluminum_substitution
-		pm_chromium_substitution
-		pm_basic_oxygen_steelmaking
-		pm_hydrogen_direct_reduction
 	}
 
 	building_modifiers = {
@@ -6872,17 +6863,20 @@ pm_bespoke_alloys = {
 			# Profit: -1400.0
 			# Profit margin: -100.00%
 			# Zero profit price multiplier: 0.00
-			# Employment: -3000
-			# Wage breakeven: 0.47
+			# Employment: -3500
+			# Wage breakeven: 0.40
 		}
 
 		# Flat crew (as pm_ai_managed_fab, #993; owner, 2026-11-13): the cut cancels
-		# the engineers and laborers of every base method (machinists and
-		# shopkeepers stay on the older ones), and a fixed crew runs the building at
-		# any size. It left 10 engineers a level.
+		# the engineers, laborers and 500 machinists of every base method (the rest
+		# of the machinists, and shopkeepers, stay on the older ones), and a fixed
+		# crew runs the building at any size. It left 10 engineers a level. The
+		# machinist cut came with Microgravity Alloying's and Fusion Torch
+		# Reclamation's 500 (2026-12-06), so the cut still clears those two.
 		level_scaled = {
 			# employment
 			building_employment_laborers_add = -2000
+			building_employment_machinists_add = -500
 			building_employment_engineers_add = -1000
 		}
 

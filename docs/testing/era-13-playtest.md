@@ -443,7 +443,7 @@ shock.
    Centralized Control and Integrated Smart Systems leave 30 laborers and 20
    machinists a level on the new base, never a negative count.
 4. **Fusion Torch Reclamation.** A Steel Mill offers it after Microgravity
-   Alloying: 50 iron and 600 electricity for 600 steel a level, 3,000 staff,
+   Alloying: 50 iron and 600 electricity for 600 steel a level, 3,500 staff,
    pollution 10. Bespoke Alloys can run beside it, and its carbon-capture group
    shows only the not-applicable option.
 5. **The Interstellar Probe** in a new game: the Interstellar Mission method,
