@@ -7931,13 +7931,121 @@
   "en": "Labor Assembly",
   "de": "Arbeiterversammlung"
  },
+ "te_pa_oname_10": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Circle",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Zirkel"
+ },
+ "te_pa_oname_11": {
+  "en": "Revolutionary Committee",
+  "de": "Revolutionskomitee"
+ },
+ "te_pa_oname_12": {
+  "en": "Workers' Vanguard",
+  "de": "Arbeitervorhut"
+ },
+ "te_pa_oname_13": {
+  "en": "People's Brigades",
+  "de": "Volksbrigaden"
+ },
+ "te_pa_oname_14": {
+  "en": "Fighting Detachments",
+  "de": "Kampfabteilungen"
+ },
+ "te_pa_oname_15": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Combat Organization",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Kampforganisation"
+ },
+ "te_pa_oname_16": {
+  "en": "Patriotic League",
+  "de": "Patriotische Liga"
+ },
+ "te_pa_oname_17": {
+  "en": "Veterans' Association",
+  "de": "Veteranenverband"
+ },
+ "te_pa_oname_18": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Defense Union",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Verteidigungsunion"
+ },
+ "te_pa_oname_19": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Order",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Orden"
+ },
  "te_pa_oname_2": {
   "en": "Workers' Alliance",
   "de": "Arbeiterallianz"
  },
+ "te_pa_oname_20": {
+  "en": "Volunteer Corps",
+  "de": "Freiwilligenkorps"
+ },
+ "te_pa_oname_21": {
+  "en": "Volunteer Legions",
+  "de": "Freiwilligenlegionen"
+ },
+ "te_pa_oname_22": {
+  "en": "Patriotic Militia",
+  "de": "Patriotische Miliz"
+ },
+ "te_pa_oname_23": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Circles",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Zirkel"
+ },
+ "te_pa_oname_24": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Committee",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Komitee"
+ },
+ "te_pa_oname_25": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Society",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Gesellschaft"
+ },
+ "te_pa_oname_26": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] League",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Liga"
+ },
+ "te_pa_oname_27": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Volunteer Bands",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Freiwilligenbanden"
+ },
+ "te_pa_oname_28": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Partisans",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Partisanen"
+ },
+ "te_pa_oname_29": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] National Union",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Nationalunion"
+ },
  "te_pa_oname_3": {
   "en": "Trades Council",
   "de": "Gewerkschaftsrat"
+ },
+ "te_pa_oname_30": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] People's Council",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Volksrat"
+ },
+ "te_pa_oname_31": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Cultural Association",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Kulturverein"
+ },
+ "te_pa_oname_32": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Rights Committee",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Rechtekomitee"
+ },
+ "te_pa_oname_33": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Autonomy Congress",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Autonomiekongress"
+ },
+ "te_pa_oname_34": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Volunteer Army",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Freiwilligenarmee"
+ },
+ "te_pa_oname_35": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Liberation Army",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Befreiungsarmee"
+ },
+ "te_pa_oname_36": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Freedom Fighters",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Freiheitskämpfer"
  },
  "te_pa_oname_4": {
   "en": "Trades Confederation",
@@ -7958,6 +8066,70 @@
  "te_pa_oname_8": {
   "en": "Workers' Self-Defense",
   "de": "Arbeiter-Selbstschutz"
+ },
+ "te_pa_oname_f_10_1": {
+  "en": "$te_pa_oshort_movement_anarchist$ Circle",
+  "de": "$te_pa_oshort_movement_anarchist$-Zirkel"
+ },
+ "te_pa_oname_f_18_11": {
+  "en": "$te_pa_oshort_movement_cultural_majority$ Defense Union",
+  "de": "$te_pa_oshort_movement_cultural_majority$-Verteidigungsunion"
+ },
+ "te_pa_oname_f_19_11": {
+  "en": "$te_pa_oshort_movement_cultural_majority$ Order",
+  "de": "$te_pa_oshort_movement_cultural_majority$-Orden"
+ },
+ "te_pa_oname_f_23_23": {
+  "en": "$te_pa_oshort_movement_legitimist$ Circles",
+  "de": "$te_pa_oshort_movement_legitimist$-Zirkel"
+ },
+ "te_pa_oname_f_24_23": {
+  "en": "$te_pa_oshort_movement_legitimist$ Committee",
+  "de": "$te_pa_oshort_movement_legitimist$-Komitee"
+ },
+ "te_pa_oname_f_25_23": {
+  "en": "$te_pa_oshort_movement_legitimist$ Society",
+  "de": "$te_pa_oshort_movement_legitimist$-Gesellschaft"
+ },
+ "te_pa_oname_f_26_23": {
+  "en": "$te_pa_oshort_movement_legitimist$ League",
+  "de": "$te_pa_oshort_movement_legitimist$-Liga"
+ },
+ "te_pa_oname_f_29_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ National Union",
+  "de": "$te_pa_oname_who_movement_cossack$-Nationalunion"
+ },
+ "te_pa_oname_f_30_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ People's Council",
+  "de": "$te_pa_oname_who_movement_cossack$-Volksrat"
+ },
+ "te_pa_oname_f_31_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ Cultural Association",
+  "de": "$te_pa_oname_who_movement_cossack$-Kulturverein"
+ },
+ "te_pa_oname_f_32_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ Rights Committee",
+  "de": "$te_pa_oname_who_movement_cossack$-Rechtekomitee"
+ },
+ "te_pa_oname_f_33_10": {
+  "en": "$te_pa_oname_who_movement_cossack$ Autonomy Congress",
+  "de": "$te_pa_oname_who_movement_cossack$-Autonomiekongress"
+ },
+ "te_pa_oname_who_movement_dominican_national": {
+  "en": "Dominican",
+  "de": "Dominikaner"
+ },
+ "te_pa_oname_who_pt": {
+  "en": "[ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]'s organization",
+  "de": "Organisation der Bewegung [ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]"
+ },
+ "te_pa_oshort_movement_carlist": {
+  "en": "Carlist",
+  "de": "Karlisten"
+ },
+ "te_pa_oshort_movement_miguelist": {
+  "en": "Miguelist",
+  "de": "Miguelisten"
  },
  "te_pa_post_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_post_word$",

@@ -79,6 +79,22 @@
   "en": "An increase or decrease to the [concept_bubble_pressure] of the [concept_banking_cycle], affecting the likelihood of a financial bubble causing a [concept_banking_crash].",
   "de": "Erhöht oder verringert den [concept_bubble_pressure] des [concept_banking_cycle] und beeinflusst so die Wahrscheinlichkeit, dass eine Finanzblase einen [concept_banking_crash] auslöst."
  },
+ "country_captured_regulator_exposure_add": {
+  "en": "Chance of Exposing a Captured Regulator",
+  "de": "Chance, eine Vereinnahmte Aufsicht aufzudecken"
+ },
+ "country_captured_regulator_exposure_add_desc": {
+  "en": "An increase or decrease, in points, to the yearly chance that a firm's captured regulator is exposed. An audit of the regulator finds a capture at this chance plus 40. The chance stays between 0% and 50%.",
+  "de": "Eine Erhöhung oder Senkung, in Punkten, der jährlichen Chance, dass die vereinnahmte Aufsicht eines Unternehmens aufgedeckt wird. Eine Prüfung der Aufsicht deckt eine Vereinnahmung mit dieser Chance plus 40 auf. Die Chance bleibt zwischen 0% und 50%."
+ },
+ "country_cartel_ceiling_add": {
+  "en": "Cartel Ceiling",
+  "de": "Kartell-Obergrenze"
+ },
+ "country_cartel_ceiling_add_desc": {
+  "en": "An increase or decrease to the [concept_te_pa_ceiling] of each firm's cartel. A cartel above its ceiling wears down toward it. The ceiling stays between 0 and 100.",
+  "de": "Eine Erhöhung oder Senkung der [concept_te_pa_ceiling] des Kartells jedes Unternehmens. Ein Kartell über seiner Obergrenze wird auf sie abgebaut. Die Obergrenze bleibt zwischen 0 und 100."
+ },
  "country_cartel_suit_chance_add": {
   "en": "Chance in a Suit against a Cartel the Law Forbids",
   "de": "Chance im Prozess gegen ein vom Gesetz verbotenes Kartell"
@@ -438,6 +454,14 @@
  "country_firm_favor_price_mult_desc": {
   "en": "How much more or less [concept_te_pa_favor] each request to a firm costs, on its Favors card or a state's Invest Here, applied to the price the request's own terms give. No request costs less than 1, and together the laws never make one cost more than double what it would.",
   "de": "Wie viel mehr oder weniger [concept_te_pa_favor] jede Anfrage an ein Unternehmen kostet, auf seiner Karte „Gunst“ oder bei „Hier investieren“ eines Staates, angewandt auf den Preis, den die Bedingungen der Anfrage selbst ergeben. Keine Anfrage kostet weniger als 1, und zusammen lassen die Gesetze keine mehr als das Doppelte des sonstigen Preises kosten."
+ },
+ "country_firm_secret_exposure_add": {
+  "en": "Chance of Exposing Firms’ Secrets",
+  "de": "Chance, Geheimnisse von Unternehmen aufzudecken"
+ },
+ "country_firm_secret_exposure_add_desc": {
+  "en": "An increase or decrease, in points, to the yearly chance that each of a firm's secrets is exposed. A captured regulator and secret campaign money are such secrets. Proof against an unproven cartel is found at the same chance. A captured regulator lowers the chance of finding proof against its own firm's cartel. The chance stays between 0% and 50%.",
+  "de": "Eine Erhöhung oder Senkung, in Punkten, der jährlichen Chance, dass jedes Geheimnis eines Unternehmens aufgedeckt wird. Eine vereinnahmte Aufsicht und heimliches Wahlkampfgeld sind solche Geheimnisse. Beweise gegen ein unbewiesenes Kartell werden mit derselben Chance gefunden. Eine vereinnahmte Aufsicht senkt die Chance, Beweise gegen das Kartell ihres eigenen Unternehmens zu finden. Die Chance bleibt zwischen 0% und 50%."
  },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
@@ -1155,6 +1179,10 @@
   "en": "Chance of Exposing Organizations’ Secrets",
   "de": "Chance, Geheimnisse von Organisationen aufzudecken"
  },
+ "country_org_exposure_add_desc": {
+  "en": "An increase or decrease, in points, to the yearly chance that an organization's secret network or armed wing is exposed. When a Sweep starts, each is exposed at this chance plus 40. The chance stays between 0% and 60%.",
+  "de": "Eine Erhöhung oder Senkung, in Punkten, der jährlichen Chance, dass das geheime Netzwerk oder der bewaffnete Arm einer Organisation aufgedeckt wird. Wenn eine Razzia beginnt, wird jeder mit dieser Chance plus 40 aufgedeckt. Die Chance bleibt zwischen 0% und 60%."
+ },
  "country_override_with_algorithmic_governance_add": {
   "en": "[Concept('concept_legislative_override_capacity','Legislative Override Capacity')] under Algorithmic Governance",
   "de": "[Concept('concept_legislative_override_capacity','Legislative Durchsetzungskapazität')] unter Algorithmischer Regierungsführung"
@@ -1752,8 +1780,8 @@
   "de": "Pro Jahr geschaffenes Geld, vom BIP"
  },
  "country_te_mon_minting_gdp_add_desc": {
-  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting], which multiply it as they do everything you mint: with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more, and less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy a step is a fifth again on top of an ordinary mint, and a good deal more for a large one, since the ordinary mint stops growing past a certain size.",
-  "de": "Ausgaben, die Ihre Bank mit selbst geschaffenem Geld statt mit geliehenem Geld bezahlt. Der Wert gilt vor Ihren Boni auf [concept_budget_minting], die ihn ebenso vervielfachen wie alles, was Sie prägen: Mit $law_digital_currency$ und allen fünf Finanztechnologien prägen Sie #v 75%#! mehr, und weniger, solange Ihr $banking_dash_mon_band_label$ „$banking_dash_price_band_very_high$“ oder „$banking_dash_price_band_hyper$“ ist. Für eine kleine Volkswirtschaft ist eine Stufe ein weiteres Fünftel zusätzlich zu einer gewöhnlichen Prägung, für eine große deutlich mehr, da die gewöhnliche Prägung ab einer bestimmten Größe nicht weiter wächst."
+  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting], which multiply it as they do everything you mint: with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more, and less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
+  "de": "Ausgaben, die Ihre Bank mit selbst geschaffenem Geld statt mit geliehenem Geld bezahlt. Der Wert gilt vor Ihren Boni auf [concept_budget_minting], die ihn ebenso vervielfachen wie alles, was Sie prägen: Mit $law_digital_currency$ und allen fünf Finanztechnologien prägen Sie #v 75%#! mehr, und weniger, solange Ihr $banking_dash_mon_band_label$ „$banking_dash_price_band_very_high$“ oder „$banking_dash_price_band_hyper$“ ist. Für eine kleine Volkswirtschaft erhöht eine Stufe eine gewöhnliche Prägung um etwa 20%. Die gewöhnliche Prägung wächst ab einer bestimmten Größe nicht weiter, daher erhöht eine Stufe bei einer großen Volkswirtschaft deutlich mehr."
  },
  "country_te_mon_printing_pressure_add": {
   "en": "Price Pressure from Printed Money",
