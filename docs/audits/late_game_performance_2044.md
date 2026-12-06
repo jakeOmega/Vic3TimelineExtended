@@ -246,9 +246,11 @@ levels), and then two kinds of single level take the time:
   job, leaving room for picks abroad, counts for little here: the
   Logothesion's investors placed 3 to 21 levels a month abroad.
 
-In January and February 2044 the queue turns over far more slowly (about 45
-levels a week), so it never falls under the ceiling of 900 and every pick is
-a reserve single: 172 of 174 picks in the month read (`bi_44`).
+In early 2044 the first pass after the load refills 700 levels, and in the
+weeks after it the queue stays at or near the ceiling of 900 (871, 892 and
+934 at the start of three passes), so nearly every pick is a reserve single:
+172 of 174 in the weeks the country's monthly counters covered (`bi_44`;
+they reset on its own pulse day, not the 1st).
 
 **The reserve alone** (`te_bi_reserve` 100 → 40 and → 20, runs `res40_*`,
 `res20_*`):
@@ -260,7 +262,26 @@ a reserve single: 172 of 174 picks in the month read (`bi_44`).
 | April 2043, the five passes | 16.8 s | 16.7 s | 17.1 s |
 | April 2043, a week (2 to 29 April) | 12.3 to 12.5 s | 11.1 s | 11.1 s |
 
-It helps where the reserve is the whole pass (2044) and not where the
-tenth is: in April 2043 the fifth pass took 7.8 and 8.4 s with the smaller
-reserve against 3.8, its room filled by singles past the tenth instead.
+Over the four passes of 3 to 24 April 2043 the task took 13.4 s unchanged,
+8.9 s at 40 and 8.7 s at 20. The fifth pass (1 May) took 7.8 and 8.4 s with
+the smaller reserve against 3.8, which is finding 6 and not the reserve.
+**Proposed as #2436** (reserve 40): it is the investors' room for single
+levels abroad and for privatization, so the owner's call.
+
+**A batch past the tenth** (variant `over1`: a pick of a building with its
+tenth queued stands for a hundredth of the building, ten levels at most),
+the same save and dates:
+
+| Pass | Picks, unchanged | Picks, past-the-tenth batches | The task, unchanged | With them | With them and a reserve of 20 |
+|---|---|---|---|---|---|
+| 3 April | 226 | 121 | 2.9 s | 1.9 s | 1.3 s (44 picks) |
+| 10 April | 247 | 148 | 3.5 s | 2.5 s | 1.5 s (50) |
+| 17 April | 243 | 116 | 2.7 s | 1.7 s | 1.1 s (45) |
+| 24 April | 216 | 113 | 4.3 s | 2.2 s | 3.6 s (62; finding 6) |
+| A week, 2 to 29 April | | | 12.3 to 12.5 s | 11.2 s | 10.9 s |
+
+The pass of 3 April placed 611 levels of the Construction Sector in all
+three. On the 2044 copy the two together give 10.1 s a week against 10.8 to
+11.1. **Proposed as #2435**: script queues past the tenth for the first
+time, ten levels a pick, so the owner's call.
 
