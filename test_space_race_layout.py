@@ -692,8 +692,11 @@ class ColoniesTest(unittest.TestCase):
 
     def test_unassigned_levels(self):
         """With the checkbox off, one row above the boxes says how many levels no
-        site is assigned (finding 9): built and queued less the assignments."""
+        site is assigned (finding 9): built and queued less the assignments. The
+        player reads them as levels pending reassignment (owner, 2026-12-06): a
+        built one still works at a site, so "unassigned" read as having none."""
         self.assertIn('text = "je_space_race_widget_eb_unassigned_label"', self.section)
+        self.assertEqual(self.loc["je_space_race_widget_eb_unassigned_label"], "Levels pending reassignment")
         body = _block(self.values, "sr_disp_eb_unassigned")
         self.assertIn("sr_ebase_queued_levels", body)
         self.assertIn("subtract = sr_eb_assigned", body)
@@ -701,7 +704,7 @@ class ColoniesTest(unittest.TestCase):
 
     def test_the_profit_of_a_level_past_the_room(self):
         """The Mines view says what a level past all of our room earns: one line in
-        the Bases block, under the room and unassigned rows and above the move area,
+        the Bases block, under the room and pending-reassignment rows and above the move area,
         always shown (a player weighs queuing past the room before any level is
         there). Its figure is sr_disp_eb_profit_over, its words say the grade the
         generator defines, and the hover names the same."""
@@ -715,11 +718,26 @@ class ColoniesTest(unittest.TestCase):
         self.assertIn('text = "je_space_race_widget_eb_over_label"', line)
         self.assertIn('text = "je_space_race_widget_eb_over_profit"', line)
         grade = f"{gss.OVERFLOW_GRADE}%".replace("-", "−")
-        self.assertEqual(self.loc["je_space_race_widget_eb_over_label"], f"Past our room ({grade})")
+        self.assertEqual(self.loc["je_space_race_widget_eb_over_label"], f"Past Capacity ({grade})")
+        self.assertTrue(self.loc["je_space_race_widget_eb_over_tt"].startswith("#header Past Capacity#!"))
         self.assertIn("ScriptValue('sr_disp_eb_profit_over')|K+=]", self.loc["je_space_race_widget_eb_over_profit"])
         self.assertTrue(self.loc["je_space_race_widget_eb_over_profit"].endswith(" a level"))
         self.assertIn(grade, self.loc["je_space_race_widget_eb_over_tt"])
         self.assertIn("sr_disp_eb_profit_over = {", _read(SITES_DISPLAY))
+
+    def test_no_text_of_the_mines_view_says_unassigned(self):
+        """The owner's terms (2026-12-06): levels no assignment takes are "pending
+        reassignment", levels past all of the room "Past Capacity". Every loc value
+        of the view, its hovers, the + tooltips and the place names reads so (the
+        script's own names keep "unassigned")."""
+        keys = [k for k in self.loc if k.startswith(("je_space_race_widget_eb_", "sr_ebase_assign_", "sr_eb_place_"))]
+        self.assertGreater(len(keys), 40)
+        for k in keys:
+            with self.subTest(key=k):
+                words = re.sub(r"\[[^\]]*\]", "", self.loc[k])   # not the script values a figure reads
+                self.assertNotIn("unassigned", words.lower())
+        for k in ("sr_eb_place_past_room", "sr_eb_place_past_room_short"):
+            self.assertEqual(self.loc[k], "past capacity")
 
     def test_every_name_fits_its_row(self):
         row = _type_body(self.gui, "te_sr_colony_row")

@@ -1147,7 +1147,7 @@ Self-Replicating Miners widen the margin, the best grade nearly always wins. A
 site's mine room hover in Solar System gives its type's figures, so you can
 weigh a site before you colonize or seize it.
 
-Levels past all of your room work at −75% and count as Mixed. Before Asteroid
+Levels past all of your room are Past Capacity: they work at −75% and count as Mixed. Before Asteroid
 Mining, a country with no colony has no room at all. One country modifier,
 Extraplanetary Mine Room, carries the average grade over all your levels, so
 only the levels past the room pay the penalty: with room for 10 and 20 levels
@@ -1169,8 +1169,8 @@ make. At the top are:
 
 - the Assign for the most profit checkbox;
 - your levels against your room;
-- what a level past all of your room earns a week, as a profit a level at −75%,
-  so you can weigh queuing past your room;
+- what a level Past Capacity earns a week, as a profit a level at −75%, so you
+  can weigh queuing past your room;
 - what is moving and why: the pace, the two sites and the gain, or why levels
   stay where they are;
 - what your mines make of each good and their profit a week, before other
@@ -1197,8 +1197,8 @@ your levels are now as the starting point, a blockaded colony's levels counted
 as its own. + needs a level no site is assigned, up to the site's room: with
 the checkbox on every built level counts as assigned where it works, so free
 some with − elsewhere or queue more. A level you take off a site keeps working
-there until + assigns it somewhere else, and the view counts your unassigned
-levels above the rows. Queued levels you haven't assigned go to the best grade
+there until + assigns it somewhere else, and the view counts your levels
+pending reassignment above the rows. Queued levels you haven't assigned go to the best grade
 with room when they're built. Switching the checkbox back on drops your
 assignments.
 

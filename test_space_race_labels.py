@@ -348,7 +348,9 @@ def _longest_figure(name):
              "sr_disp_eb_pace": EB_PACE, "sr_disp_eb_months": EB_MONTHS, "sr_disp_eb_to_go": EBASE_LEVELS,
              "sr_disp_eb_gap": EB_GAP, "sr_disp_eb_margin": EB_MARGIN, "sr_disp_eb_move_began_year": END_YEAR,
              "sr_disp_eb_last_began_year": END_YEAR, "sr_disp_eb_last_ended_year": END_YEAR,
-             "sr_disp_eb_now_profit": EB_PROFIT, "sr_disp_eb_end_profit": EB_PROFIT, "sr_disp_eb_unassigned": EBASE_LEVELS}
+             "sr_disp_eb_now_profit": EB_PROFIT, "sr_disp_eb_end_profit": EB_PROFIT, "sr_disp_eb_unassigned": EBASE_LEVELS,
+             # a level Past Capacity: a quarter of the near-Earth level's profit, unbounded by script as the totals are
+             "sr_disp_eb_profit_over": EB_PROFIT}
     assert name in fixed, f"no longest figure known for {name}: add one to _longest_figure"
     return fixed[name]
 
@@ -665,10 +667,10 @@ CELLS = {
         r"je_space_race_widget_eb_elsewhere"),
     "a Bases totals row's name (te_sr_eb_total_row)": (
         ("te_sr_eb_total_row", 'block "total_label"'),
-        r"je_space_race_widget_eb_(now|if_prices_hold|at_assignments)"),
+        r"je_space_race_widget_eb_(now|if_prices_hold|at_assignments|over_label)"),
     "a Bases totals row's profit (te_sr_eb_total_row)": (
         ("te_sr_eb_total_row", 'block "total_value"'),
-        r"je_space_race_widget_eb_(now|end)_profit"),
+        r"je_space_race_widget_eb_(now|end|over)_profit"),
     "a line of the Bases move area (te_sr_eb_move_text)": (
         ("te_sr_eb_move_text", None),
         r"je_space_race_widget_eb_(toward|toward_months|at_assignments_line|moving|stay|all_lose|next_month|last|last_one)"),
