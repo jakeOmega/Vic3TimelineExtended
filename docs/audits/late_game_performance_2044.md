@@ -14,15 +14,29 @@ shows the cost is vanilla's.
 
 ## Status
 
-**2026-12-06 04:45 MST.** The save is copied and the first baseline session
-is loading. The owner's own play is measured (below).
+**2026-12-06 05:10 MST.**
+
+1. **A test run in WSL beside the game is the largest single cost found**
+   (finding 1). The slowest stretch of the owner's session, weekly ticks of
+   15 to 30 s through the spring of 2043, was another Claude session's
+   `preflight.py --changed`, 32 test workers, over the same twelve minutes.
+   The same dates replayed with the machine idle: 1.90 s a day against the
+   owner's 5.76. **Fixed on this branch:** a test run keeps itself to part of
+   the CPUs while Victoria 3 is running (`game_running.py`).
+2. Undisturbed, the owner's own play and the harness agree: 1.6 to 1.9 s a
+   game day, 11 to 13 s a week.
+3. Batched investment is on for the Logothesion (35 months), and the
+   investors' pass is still the largest tick task: 1 to 2.5 s a weekly tick
+   in January 2044, 2.6 to 4.1 s in spring 2043.
 
 ## The save and the method
 
 - **Save:** `te_qa_copy_perf_20261206.v3`, a byte-for-byte copy of the
   owner's exit save of 2026-12-06 04:36 (23 January 2044, the Logothesion of
   the Romans, tag `BYZ`), 1.15.3, `main` at `30ee362e9` deployed. The owner's
-  own save is never loaded.
+  own save is never loaded. A second copy, `te_qa_copy_perf2043q2_20261206.v3`,
+  is the same game's autosave of 1 April 2043, taken from the harness's
+  snapshot store.
 - **Session:** `python3 -m game_qa start --as BYZ --save <copy> --playset
   current --game-arg disable_renderframeifneeded --unresponsive-s 120`, then
   `profile start`, `advance 35`, `profile dump end`. Speed 5, no panel open,
@@ -49,4 +63,78 @@ a game day, 18.2 s a week** over 645 days.
 The weekly day's hour 6 is 1.3 s against 0.1 to 0.2 s for any other
 sub-tick. The session was not even: 1.8 s a day through 2042, 3.3 and 4.7 s
 in the first two quarters of 2043 (weekly hours 0 of 9 and 14 s), 2.1 to
-2.4 s after.
+2.4 s after. Finding 1 explains the slow half-year.
+
+## Baseline
+
+Session `20261206T114154Z` (`base1`), 23 January to 27 February 2044, 35
+days, and `20261206T114734Z` (`long1`), 180 days from the same save.
+
+| Measure | Value |
+|---|---|
+| Wall time | **1.54 s a game day, 10.8 s a week** over the 35 days; 1.57, 1.81, 1.63 and 1.77 s a day over the four stretches of the 180 (no drift with the length of the session) |
+| Tick tasks | 1.11 s a day |
+| Paused frame | 8.3 ms (120 FPS) |
+
+| Frame kind | Tick tasks each | Largest tasks |
+|---|---|---|
+| Weekly day, hour 0 (5 frames) | 4.23 s | `HandleAutonomousInvestment` 1.49 s (0.87 to 2.46), `UpdateStateTrades` 1.26 s, `UpdateEmployment` 0.47 s, `UpdateWorldMarket` 0.29 s, `RecalculateModifierNodes` 0.16 s |
+| Ordinary day, hour 0 | 0.31 s | `RecalculateModifierNodes` 0.15 s, `UpdatePopGrowth` 0.04 s, `CreateNewPoliticalMovements` 0.03 s |
+| Hours 6, 12, 18 | 0.08 s | `ProcessEconomicMigration` 0.044 s |
+| The 1st, hour 0 | 0.54 s | `MonthlyPulseJournalEntries` 0.15 s, `RecalculateModifierNodes` 0.15 s |
+
+So a week is about 7.8 s of tick tasks (the weekly tick 4.2, six other day
+starts 1.9, twenty-one sub-ticks 1.7) and about 3 s outside them. The flat
+script profile holds 17.7 s over the 35 days, CPU summed over threads, with
+no entry above 0.6 s.
+
+The Logothesion on 27 February 2044: GDP 698 billion, an investment pool of
+1.13 trillion taking in 1.6 billion a week, 1,000 private levels queued, a
+cap of 1,410 a project a week (Excess Private Construction's raise 1,145).
+
+## Findings
+
+### 1. A test run on every CPU beside the game triples its ticks
+
+The owner's session ran 1.8 to 2.0 s a day for its first nine months of game
+time, then 3.3 s and 4.7 s in the first two quarters of 2043, then 2.1 to
+2.4 s. Week by week the slow stretch runs from 6 March to about 12 June
+2043, and inside it every kind of frame is slower at once, sub-ticks and
+ordinary day starts as much as the weekly tick: a machine short of CPU, not
+one pass grown heavier.
+
+| | 1 April to 31 May 2043, the owner's play | The same dates replayed, machine idle (`q2base`, `20261206T120054Z`) |
+|---|---|---|
+| A game day | **5.76 s** | **1.90 s** |
+| Weekly hour 0 | 16.1 s (to 29 s) | 7.4 s |
+| Other hours 0 | 1.63 s | 0.51 s |
+| Sub-ticks | 0.57 s | 0.13 s |
+
+The owner's clock puts 6 March 2043 at about 04:10 and 12 June at about
+04:22. Another Claude session, working on the same machine in WSL, ran
+`scripts/preflight.py --changed` from 04:10:03 to about 04:21 (its
+transcript's time stamps): the whole test suite on 32 pytest workers, one per
+CPU thread of a 16-core machine. One of that run's tests failed on its own
+timing (`test_econ_sim_data`'s `test_load_is_fast`), the same contention
+seen from the other side.
+
+WSL's `nice` cannot help here. Windows sees the whole VM as one process and
+gives it every core its processes ask for.
+
+**Fixed on this branch.** `game_running.py` looks for a running
+`victoria3.exe` (one `tasklist.exe` call, 0.16 s, shared between a run's
+workers and reused for 20 s). While one is running:
+
+- `scripts/preflight.py` with no `--jobs` runs its tests and audits on part
+  of the CPUs and says so;
+- `pytest -n auto` starts on that many workers (`conftest.py`);
+- a run that was already going on more workers has each one rest between
+  tests in proportion to the time its tests took, so the run as a whole uses
+  about that many CPUs. That covers a game started in the middle of a run.
+
+`VIC3_GAME_THROTTLE=off` or an explicit `--jobs N` runs at full speed.
+Nothing changes where `tasklist.exe` is not on the PATH (CI, a cloud
+container). How many CPUs a run may keep is from the table below.
+
+*(The table of the game beside 32, 16, 8 and 4 busy processes follows; the
+runs are in progress.)*
