@@ -51,10 +51,8 @@ NEW_PROCESS = ("pm_basic_oxygen_steelmaking", "pm_hydrogen_direct_reduction")
 PROCESS_LADDER = ("pm_chromium_substitution",) + NEW_PROCESS + ("pm_microgravity_alloying",)
 AUTOMATION_LADDER = ("pm_rotary_valve_engine_building_steel_mill", "pm_continuous_casting",
                      "pm_computerized_process_control", "pm_bespoke_alloys")
-# The two that save metal, and the process methods that hire no machinists, which
-# Computerized Process Control's machinist cut leaves out.
+# The two that save metal.
 METAL_SAVERS = ("pm_continuous_casting", "pm_computerized_process_control")
-NO_MACHINISTS = {"pm_microgravity_alloying", "pm_fusion_torch_reclamation"}
 
 
 def _unlockers(data, name):
@@ -150,16 +148,20 @@ class GatingTest(unittest.TestCase):
                 for new in NEW_PROCESS:
                     with self.subTest(method=name, process=new):
                         self.assertIn(new, needs)
-        self.assertGreaterEqual(named, 2, "Bespoke Alloys and Computerized Process Control name it")
+        self.assertGreaterEqual(named, 1, "Bespoke Alloys names it")
 
-    def test_computerized_process_control_skips_only_the_bases_without_machinists(self):
+    def test_both_new_automation_methods_run_on_every_process_method(self):
+        """Neither names a process method, so each process method must hire at least what
+        each cuts, profession by profession. Microgravity Alloying and Fusion Torch
+        Reclamation took on 500 machinists a level so Computerized Process Control fits them
+        (2026-12-06); before that it skipped both."""
         data = _data()
-        cut = -data.staff("pm_computerized_process_control")["machinists"]
-        for base in data.methods(PROCESS):
-            hires = data.staff(base).get("machinists", 0)
-            with self.subTest(process=base):
-                self.assertEqual(base in _unlockers(data, "pm_computerized_process_control"), hires >= cut)
-                self.assertEqual(base in NO_MACHINISTS, hires < cut)
+        for name in ("pm_continuous_casting", "pm_computerized_process_control"):
+            self.assertEqual(_unlockers(data, name), [], name)
+            for profession, change in data.staff(name).items():
+                for base in data.methods(PROCESS):
+                    with self.subTest(method=name, process=base, profession=profession):
+                        self.assertGreaterEqual(data.staff(base).get(profession, 0), -change)
 
 
 class EmploymentTest(unittest.TestCase):
