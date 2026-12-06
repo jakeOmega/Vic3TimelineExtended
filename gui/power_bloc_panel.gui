@@ -1,7 +1,10 @@
 ﻿# TE override of vanilla power_bloc_panel.gui (1.15.2): vanilla's file plus principle slots 5-8, their
 # locked-slot tooltips and the remove button (#787, #836), principle_group widened to 550 for the
 # mod's five-level groups (tiers IV and V), and the Convene a Summit button beside the leader's
-# mandate count (#1442).
+# mandate count (#1442). Both Request to Join buttons are hidden from an observer (the container
+# above the first, the power_bloc_list_item_bottom_buttons type): with no player, the button's
+# acceptance icon reads join_power_bloc's AI score every frame with no actor and logged about 8,300
+# script errors in the seven seconds the logs kept (2026-12-05). test_gui_observer_guard.py holds both gates.
 # Re-diff against the installed file on every vanilla patch (docs/guides/vanilla_patch_runbook.md § 5).
 # COPY-PASTED FOR NOW
 @panel_width_minus_20 = 520
@@ -270,7 +273,7 @@ types power_bloc_panel_types
 				}
 
 				flowcontainer = {
-					visible = "[And(And(Not(GetPlayer.IsInPowerBloc), Not(InformationPanel.IsTabSelected('all_power_blocs'))), PowerBlocPanel.IsPowerBlocSelected)]"
+					visible = "[And( Not( GetMetaPlayer.IsObserver ), And(And(Not(GetPlayer.IsInPowerBloc), Not(InformationPanel.IsTabSelected('all_power_blocs'))), PowerBlocPanel.IsPowerBlocSelected) )]"
 					parentanchor = hcenter
 					direction = vertical
 
@@ -844,6 +847,7 @@ types power_bloc_panel_types
 	}
 
 	type power_bloc_list_item_bottom_buttons = flowcontainer {
+		visible = "[Not( GetMetaPlayer.IsObserver )]" # TE: every button here acts for the player
 		parentanchor = hcenter|bottom
 		direction = vertical
 		margin_bottom = 10

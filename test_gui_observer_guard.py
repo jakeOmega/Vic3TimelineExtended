@@ -20,6 +20,9 @@ so:
   hidden;
 * a GUI file outside the hosts with such a tab button is in ROOT_GATED, its
   window's root hidden for an observer.
+
+The power bloc panel's Request to Join buttons, from vanilla's file, read the
+player's acceptance; both sit under an observer gate (2026-12-05).
 """
 
 import os
@@ -76,7 +79,21 @@ def _visibles(text):
     the visibles of the enclosing blocks, outermost first.
     Comments are skipped; braces and ``#`` inside strings are not structure.
     """
-    out = []
+    return _scan(text)[0]
+
+
+def _gates_of(text, needle):
+    """Every other string holding ``needle``, as ``(line, value, gates)``.
+
+    ``gates`` are the visibles that hide it: those of the enclosing blocks,
+    outermost first, then its own block's set before it (a hidden widget
+    draws nothing in it, its datacontext's readers included).
+    """
+    return [(line, value, gates) for line, value, gates in _scan(text)[1] if needle in value]
+
+
+def _scan(text):
+    out, strings = [], []
     # One frame a block: [header, visibles set directly in it].
     stack = [[None, []]]
     i, n, line = 0, len(text), 1
@@ -98,6 +115,8 @@ def _visibles(text):
                 ancestors = [v for frame in stack[:-1] for v in frame[1]]
                 out.append((line, value, stack[-1][0], ancestors))
                 stack[-1][1].append(value)
+            else:
+                strings.append((line, value, [v for frame in stack for v in frame[1]]))
             line += value.count("\n")
             i = j + 1
             continue
@@ -111,7 +130,7 @@ def _visibles(text):
         i += 1
     if len(stack) != 1:
         raise ValueError("unbalanced '{'")
-    return out
+    return out, strings
 
 
 def _terms(expr):
@@ -263,6 +282,27 @@ class TabsWhoseContentReadsThePlayer(unittest.TestCase):
                                         f"button needs {OBSERVER} first in an And: {value[:120]}")
 
 
+class PowerBlocRequestToJoinIsHiddenFromAnObserver(unittest.TestCase):
+    """The power bloc panel (the mod's copy of vanilla's) draws a Request to
+    Join button whose acceptance icon reads join_power_bloc's AI score for
+    the player. An observer has none, so every frame the panel showed a bloc
+    read the score with no actor: about 8,300 script errors in the seven
+    seconds a 2026-12-05 observer game's logs kept, which rotated error.log and took the
+    launch's load-time lines with it. Vanilla's file has the same buttons;
+    a re-copy after a patch must keep the gates."""
+
+    NEEDLE = "PowerBloc.GetRequestToJoin(GetPlayer.Self)"
+
+    def test_both_request_to_join_buttons_sit_under_an_observer_gate(self):
+        reads = _gates_of(_read("power_bloc_panel.gui"), self.NEEDLE)
+        self.assertEqual(len(reads), 2, "gui/power_bloc_panel.gui: the Request to Join buttons; "
+                                        "guard a new one and update the count")
+        for line, _, gates in reads:
+            self.assertTrue(any(_guards(g, set()) for g in gates),
+                            f"gui/power_bloc_panel.gui:{line}: Request to Join reads the player's "
+                            f"acceptance with no {OBSERVER} first in a visible around it")
+
+
 class TheWalker(unittest.TestCase):
     def test_terms_and_guards(self):
         self.assertEqual(_terms("[And( And( A, B ), C )]"), ["And( A, B )", "A"])
@@ -286,6 +326,17 @@ class TheWalker(unittest.TestCase):
                          [(4, "fifth_button_visibility"), (8, None), (9, None)])
         self.assertFalse(found[0][1].startswith(f"[And( {OBSERVER}, "))
         self.assertEqual(found[2][3], ["[InformationPanel.IsTabSelected('te_x')]"])
+
+    def test_gates_of_a_string_include_its_own_block_and_a_type_root(self):
+        text = ('\ttype t = flowcontainer {\n'
+                f'\t\tvisible = "[{OBSERVER}]"\n'
+                '\t\tbutton = {\n\t\t\tvisible = "[A]"\n\t\t\tdatacontext = "[X.Get(GetPlayer.Self)]"\n\t\t}\n'
+                '\t}\n'
+                'button = { datacontext = "[X.Get(GetPlayer.Self)]" }\n')
+        (l1, _, g1), (l2, _, g2) = _gates_of(text, "X.Get(")
+        self.assertEqual((l1, g1), (5, [f"[{OBSERVER}]", "[A]"]))
+        self.assertTrue(any(_guards(g, set()) for g in g1))
+        self.assertEqual((l2, g2), (8, []))
 
 
 if __name__ == "__main__":
