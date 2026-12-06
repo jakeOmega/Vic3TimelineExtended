@@ -719,8 +719,9 @@ reach its site, and claims it only when it lands. Your drive sets how long:
 Fusion's times are for a departure in the window; a fusion fleet that leaves
 outside one, at the premium, takes longer, much longer to the outer planets.
 Mercury takes 4 months by chemical rocket, and the Moon none (see [The
-Moon](#the-moon)); under Full Colonies a colony fleet flies a fleet's trip, by
-chemical rocket about four years to Mercury by way of Venus. Colony Fleets names your drive, lists
+Moon](#the-moon)); under Full Colonies a colony fleet the program sends lands on
+the same date, but one you send with Go flies a fleet's trip, by chemical rocket
+about four years to Mercury by way of Venus. Colony Fleets names your drive, lists
 each fleet in flight with its site and the month it lands, and holds up to six;
 with six in flight the bar waits. Under Full Colonies colony fleets take the
 fleet slots instead (below).
