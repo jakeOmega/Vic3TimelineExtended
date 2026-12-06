@@ -9108,8 +9108,8 @@
   "de": "Nächstes Fenster"
  },
  "je_space_race_widget_win_col_window_tt": {
-  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now. Under Full Colonies, a launch to Vesta, Psyche, Pallas or Hygiea pays no premium and waits only on propellant.",
-  "de": "#header Nächstes Fenster#!\\nDas nächste [concept_sr_launch_window] des Ziels. Eine Flotte kann dann ohne Aufpreis aufbrechen. Der Mond und Merkur brauchen kein Fenster, ebenso wenig eine Flotte mit Fusionsfackel oder Antimaterieantrieb. Mit [concept_sr_propellant_depots] zeigt die Spalte außerdem den Aufpreis für einen sofortigen Start. Bei „Volle Kolonien“ zahlt ein Start nach Vesta, Psyche, Pallas oder Hygiea keinen Aufpreis und wartet nur auf Treibstoff."
+  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now.",
+  "de": "#header Nächstes Fenster#!\\nDas nächste [concept_sr_launch_window] des Ziels. Eine Flotte kann dann ohne Aufpreis aufbrechen. Der Mond und Merkur brauchen kein Fenster, ebenso wenig eine Flotte mit Fusionsfackel oder Antimaterieantrieb. Mit [concept_sr_propellant_depots] zeigt die Spalte außerdem den Aufpreis für einen sofortigen Start."
  },
  "je_space_race_widget_win_none": {
   "en": "No world we may target is within our drive's reach.",

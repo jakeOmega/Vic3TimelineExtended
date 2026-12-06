@@ -2754,7 +2754,7 @@
  je_space_race_widget_win_col_transit:0 "Transit"
  je_space_race_widget_win_col_transit_tt:0 "#header Transit#!\nHow long a fleet leaving this month takes to get there by our drive. A better drive shortens it: fusion, the fusion torch, antimatter."
  je_space_race_widget_win_col_window:0 "Next Window"
- je_space_race_widget_win_col_window_tt:0 "#header Next Window#!\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now. Under Full Colonies, a launch to Vesta, Psyche, Pallas or Hygiea pays no premium and waits only on propellant."
+ je_space_race_widget_win_col_window_tt:0 "#header Next Window#!\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now."
  je_space_race_widget_win_none:0 "No world we may target is within our drive's reach."
  je_space_race_widget_win_open:0 "#G Open now#!"
  je_space_race_widget_win_paid_ceres:0 "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_ceres')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! mo"

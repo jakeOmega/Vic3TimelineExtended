@@ -8984,8 +8984,8 @@
   "ru": "Следующее окно"
  },
  "je_space_race_widget_win_col_window_tt": {
-  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now. Under Full Colonies, a launch to Vesta, Psyche, Pallas or Hygiea pays no premium and waits only on propellant.",
-  "ru": "#header Следующее окно#!\\nСледующее [concept_sr_launch_window] пункта назначения. Тогда флот может вылететь без надбавки. Луне и Меркурию окно не нужно, как и флоту с термоядерным факелом или антиматериальным двигателем. При наличии [Concept('concept_sr_propellant_depots','топливных складов')] в столбце также показана надбавка за немедленный вылет. При полноценных колониях пуск к Весте, Психее, Палладе или Гигее надбавки не требует и ждёт только топлива."
+  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now.",
+  "ru": "#header Следующее окно#!\\nСледующее [concept_sr_launch_window] пункта назначения. Тогда флот может вылететь без надбавки. Луне и Меркурию окно не нужно, как и флоту с термоядерным факелом или антиматериальным двигателем. При наличии [Concept('concept_sr_propellant_depots','топливных складов')] в столбце также показана надбавка за немедленный вылет."
  },
  "je_space_race_widget_win_none": {
   "en": "No world we may target is within our drive's reach.",

@@ -9072,8 +9072,8 @@
   "es": "Próxima ventana"
  },
  "je_space_race_widget_win_col_window_tt": {
-  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now. Under Full Colonies, a launch to Vesta, Psyche, Pallas or Hygiea pays no premium and waits only on propellant.",
-  "es": "#header Próxima ventana#!\\nLa próxima [concept_sr_launch_window|l] del destino. Entonces una flota puede partir sin prima. La Luna y Mercurio no necesitan ventana, ni tampoco una flota con antorcha de fusión o motor de antimateria. Con [concept_sr_propellant_depots|l], la columna también muestra la prima por salir ya. Con colonias completas, un lanzamiento a Vesta, Psique, Palas o Higía no paga prima y solo espera al propelente."
+  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now.",
+  "es": "#header Próxima ventana#!\\nLa próxima [concept_sr_launch_window|l] del destino. Entonces una flota puede partir sin prima. La Luna y Mercurio no necesitan ventana, ni tampoco una flota con antorcha de fusión o motor de antimateria. Con [concept_sr_propellant_depots|l], la columna también muestra la prima por salir ya."
  },
  "je_space_race_widget_win_none": {
   "en": "No world we may target is within our drive's reach.",
