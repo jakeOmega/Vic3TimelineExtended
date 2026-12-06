@@ -4980,8 +4980,8 @@
   "es": "Lanzamiento químico"
  },
  "pm_chemical_launch_building_space_mine_desc": {
-  "en": "Crews, habitats and equipment ride chemical rockets to orbit, and the base pays for every tonne in Launch Capacity.",
-  "es": "Las tripulaciones, los hábitats y el equipo llegan a la órbita en cohetes químicos, y la base paga cada tonelada con Capacidad de lanzamiento."
+  "en": "Crews, habitats and equipment ride chemical rockets to orbit, and the mine pays for every tonne in Launch Capacity.",
+  "es": "Las tripulaciones, los hábitats y el equipo llegan a la órbita en cohetes químicos, y la mina paga cada tonelada con Capacidad de lanzamiento."
  },
  "pm_chemical_rockets": {
   "en": "Chemical Rockets",
@@ -9388,8 +9388,8 @@
   "es": "Lanzamiento con cable"
  },
  "pm_tethered_launch_building_space_mine_desc": {
-  "en": "Cargo climbs to orbit on space elevator ribbons instead of burning propellant, so the base buys far less Launch Capacity.",
-  "es": "La carga asciende a la órbita por las cintas del ascensor espacial en lugar de quemar propulsante, de modo que la base compra mucha menos Capacidad de lanzamiento."
+  "en": "Cargo climbs to orbit on space elevator ribbons instead of burning propellant, so the mine buys far less Launch Capacity.",
+  "es": "La carga asciende a la órbita por las cintas del ascensor espacial en lugar de quemar propelente, de modo que la mina compra mucha menos Capacidad de lanzamiento."
  },
  "pm_textile_finishing_machinery": {
   "en": "Textile Finishing Machinery",

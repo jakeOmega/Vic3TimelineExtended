@@ -2267,6 +2267,10 @@
   "en": "[SCOPE.sCountry('irr_overlord').GetName] has forbidden its subject [SCOPE.sCountry('target_country').GetName] to cede [SCOPE.sState('irr_demanded_state').GetName] to [SCOPE.sCountry('irr_unifier').GetName]. A diplomatic play over [SCOPE.sState('irr_demanded_state').GetName] has opened.",
   "de": "[SCOPE.sCountry('irr_overlord').GetAltName('NOM')|U] hat [SCOPE.sCountry('target_country').GetAltName('DAT')], seinem Klientelland, verboten, [SCOPE.sState('irr_demanded_state').GetName] an [SCOPE.sCountry('irr_unifier').GetAltName('AKK')] abzutreten. Ein Diplomatiespiel um [SCOPE.sState('irr_demanded_state').GetName] hat begonnen."
  },
+ "notification_irr_overlord_forbade_cession_notice_name": {
+  "en": "Cession Forbidden",
+  "de": "Abtretung verboten"
+ },
  "notification_irr_play_against_subject_notice_desc": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which claims lands of its own culture in [SCOPE.sCountry('target_country').GetName], has opened a diplomatic play against [SCOPE.sCountry('target_country').GetName], our subject. We are in another diplomatic play and cannot join it.",
   "de": "[SCOPE.sCountry('irr_unifier').GetAltName('NOM')|U] erhebt Anspruch auf Land seiner eigenen Kultur [SCOPE.sCountry('target_country').GetAltName('IN')] und hat ein Diplomatiespiel gegen [SCOPE.sCountry('target_country').GetAltName('AKK')], unser Klientelland, eröffnet. Wir befinden uns in einem anderen Diplomatiespiel und können diesem nicht beitreten."
@@ -2482,6 +2486,142 @@
  "notification_sr_fleet_arrived_ceres_notice_name": {
   "en": "Fleet Arrived: $sr_loc_name_ceres$",
   "de": "Flotte angekommen: $sr_loc_name_ceres$"
+ },
+ "notification_sr_fleet_arrived_earth_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_earth$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_earth$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_earth_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_earth$",
+  "de": "Flotte angekommen: $sr_loc_name_earth$"
+ },
+ "notification_sr_fleet_arrived_eris_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_eris$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_eris$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_eris_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_eris$",
+  "de": "Flotte angekommen: $sr_loc_name_eris$"
+ },
+ "notification_sr_fleet_arrived_haumea_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_haumea$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_haumea$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_haumea_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_haumea$",
+  "de": "Flotte angekommen: $sr_loc_name_haumea$"
+ },
+ "notification_sr_fleet_arrived_hygiea_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_hygiea$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_hygiea$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_hygiea_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_hygiea$",
+  "de": "Flotte angekommen: $sr_loc_name_hygiea$"
+ },
+ "notification_sr_fleet_arrived_jupiter_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_jupiter$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_jupiter$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_jupiter_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_jupiter$",
+  "de": "Flotte angekommen: $sr_loc_name_jupiter$"
+ },
+ "notification_sr_fleet_arrived_makemake_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_makemake$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_makemake$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_makemake_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_makemake$",
+  "de": "Flotte angekommen: $sr_loc_name_makemake$"
+ },
+ "notification_sr_fleet_arrived_mars_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_mars$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_mars$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_mars_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_mars$",
+  "de": "Flotte angekommen: $sr_loc_name_mars$"
+ },
+ "notification_sr_fleet_arrived_mercury_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_mercury$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_mercury$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_mercury_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_mercury$",
+  "de": "Flotte angekommen: $sr_loc_name_mercury$"
+ },
+ "notification_sr_fleet_arrived_neptune_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_neptune$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_neptune$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_neptune_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_neptune$",
+  "de": "Flotte angekommen: $sr_loc_name_neptune$"
+ },
+ "notification_sr_fleet_arrived_pallas_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_pallas$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_pallas$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_pallas_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_pallas$",
+  "de": "Flotte angekommen: $sr_loc_name_pallas$"
+ },
+ "notification_sr_fleet_arrived_pluto_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_pluto$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_pluto$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_pluto_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_pluto$",
+  "de": "Flotte angekommen: $sr_loc_name_pluto$"
+ },
+ "notification_sr_fleet_arrived_psyche_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_psyche$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_psyche$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_psyche_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_psyche$",
+  "de": "Flotte angekommen: $sr_loc_name_psyche$"
+ },
+ "notification_sr_fleet_arrived_saturn_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_saturn$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_saturn$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_saturn_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_saturn$",
+  "de": "Flotte angekommen: $sr_loc_name_saturn$"
+ },
+ "notification_sr_fleet_arrived_sedna_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_sedna$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_sedna$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_sedna_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_sedna$",
+  "de": "Flotte angekommen: $sr_loc_name_sedna$"
+ },
+ "notification_sr_fleet_arrived_uranus_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_uranus$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_uranus$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_uranus_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_uranus$",
+  "de": "Flotte angekommen: $sr_loc_name_uranus$"
+ },
+ "notification_sr_fleet_arrived_venus_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_venus$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_venus$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_venus_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_venus$",
+  "de": "Flotte angekommen: $sr_loc_name_venus$"
+ },
+ "notification_sr_fleet_arrived_vesta_notice_desc": {
+  "en": "One of our fleets has reached its destination, $sr_loc_name_vesta$. Open Space Fleets to give it new orders.",
+  "de": "Eine unserer Flotten hat ihr Ziel erreicht: $sr_loc_name_vesta$. Öffnen Sie „Weltraumflotten“, um ihr neue Befehle zu geben."
+ },
+ "notification_sr_fleet_arrived_vesta_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_vesta$",
+  "de": "Flotte angekommen: $sr_loc_name_vesta$"
  },
  "notification_sr_space_command_dismantled_notice_desc": {
   "en": "The $building_space_command$ in [SCOPE.sState('sr_sc_dismantled').GetName] was dismantled: a nation runs one $building_space_command$, and ours stays in [SCOPE.sState('sr_sc_keeper').GetName], the larger (or the capital's, if they are the same size).",
@@ -2787,6 +2927,10 @@
   "en": "The leader of the [GetPlayer.GetCustom('te_pa_org_note_ig_name')] has been killed, and we do not know by whom. The group will choose another.",
   "de": "Der Anführer der Interessengruppe [GetPlayer.GetCustom('te_pa_org_note_ig_name')] wurde getötet, und wir wissen nicht, von wem. Die Gruppe wird einen neuen wählen."
  },
+ "notification_te_pa_org_assn_lead_unknown_name": {
+  "en": "A Group's Leader Killed",
+  "de": "Anführer einer Gruppe getötet"
+ },
  "notification_te_pa_org_assn_unknown_desc": {
   "en": "The head of [SCOPE.sCompany('te_pa_note_firm').GetName] has been killed, and we do not know by whom. The company will have a new executive.",
   "de": "Der Leiter von [SCOPE.sCompany('te_pa_note_firm').GetName] wurde getötet, und wir wissen nicht, von wem. Das Unternehmen bekommt einen neuen Geschäftsführer."
@@ -2815,6 +2959,10 @@
   "en": "The leader of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] has been killed, and we do not know by whom.",
   "de": "Der Anführer der Organisation der Bewegung [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] wurde getötet, und wir wissen nicht, von wem."
  },
+ "notification_te_pa_org_assn_voice_unknown_name": {
+  "en": "An Organization's Leader Killed",
+  "de": "Anführer einer Organisation getötet"
+ },
  "notification_te_pa_org_attack_known_desc": {
   "en": "The armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has attacked police stations and tax offices in [SCOPE.sState('te_pa_note_state').GetName]. For a year, taxes there are harder to collect and building is slower.",
   "de": "Der bewaffnete Arm der Organisation [GetPlayer.GetCustom('te_pa_org_name_cn')] hat in [SCOPE.sState('te_pa_note_state').GetName] Polizeiwachen und Finanzämter angegriffen. Ein Jahr lang sind dort Steuern schwerer einzutreiben, und der Bau ist langsamer."
@@ -2826,6 +2974,10 @@
  "notification_te_pa_org_attack_unknown_desc": {
   "en": "Armed men have attacked police stations and tax offices in [SCOPE.sState('te_pa_note_state').GetName], and we do not know whose they were. For a year, taxes there are harder to collect and building is slower.",
   "de": "Bewaffnete Männer haben in [SCOPE.sState('te_pa_note_state').GetName] Polizeiwachen und Finanzämter angegriffen, und wir wissen nicht, in wessen Auftrag. Ein Jahr lang sind dort Steuern schwerer einzutreiben, und der Bau ist langsamer."
+ },
+ "notification_te_pa_org_attack_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Armed Attacks",
+  "de": "[SCOPE.sState('te_pa_note_state').GetName]: Bewaffnete Angriffe"
  },
  "notification_te_pa_org_cboy_desc": {
   "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] has called a boycott of the foreign concession in [SCOPE.sState('te_pa_note_state').GetName]. For a year, the concession's trouble with us is greater.",
@@ -2855,6 +3007,10 @@
   "en": "Saboteurs have struck the foreign concession in [SCOPE.sState('te_pa_note_state').GetName], and we do not know whose they were. It is weaker, and for a year its trouble with us is greater.",
   "de": "Saboteure haben die ausländische Konzession in [SCOPE.sState('te_pa_note_state').GetName] getroffen, und wir wissen nicht, in wessen Auftrag. Sie ist geschwächt, und ein Jahr lang ist ihr Ärger mit uns größer."
  },
+ "notification_te_pa_org_csab_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Sabotaged",
+  "de": "[SCOPE.sState('te_pa_note_state').GetName]: Konzession sabotiert"
+ },
  "notification_te_pa_org_disobey_known_desc": {
   "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] has called on its people in [SCOPE.sState('te_pa_note_state').GetName] to stop paying their taxes. For a year, taxes there are harder to collect.",
   "de": "Die Organisation [GetPlayer.GetCustom('te_pa_org_name_cn')] hat ihre Leute in [SCOPE.sState('te_pa_note_state').GetName] aufgerufen, keine Steuern mehr zu zahlen. Ein Jahr lang sind dort Steuern schwerer einzutreiben."
@@ -2866,6 +3022,10 @@
  "notification_te_pa_org_disobey_unknown_desc": {
   "en": "Many in [SCOPE.sState('te_pa_note_state').GetName] have stopped paying their taxes at the call of a secret organization, and we do not know whose. For a year, taxes there are harder to collect.",
   "de": "Viele in [SCOPE.sState('te_pa_note_state').GetName] haben auf den Aufruf einer geheimen Organisation hin aufgehört, Steuern zu zahlen, und wir wissen nicht, welcher. Ein Jahr lang sind dort Steuern schwerer einzutreiben."
+ },
+ "notification_te_pa_org_disobey_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Refusal",
+  "de": "[SCOPE.sState('te_pa_note_state').GetName]: Steuerverweigerung"
  },
  "notification_te_pa_org_expr_known_desc": {
   "en": "The network of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has robbed the treasury. The money has gone into its funds, and the ledger records the sum.",
@@ -2879,6 +3039,10 @@
   "en": "The treasury has been robbed, and we do not know by whom. The ledger records the sum.",
   "de": "Die Staatskasse wurde beraubt, und wir wissen nicht, von wem. Das Hauptbuch verzeichnet die Summe."
  },
+ "notification_te_pa_org_expr_unknown_name": {
+  "en": "The Treasury Robbed",
+  "de": "Staatskasse beraubt"
+ },
  "notification_te_pa_org_infra_known_desc": {
   "en": "The armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has cut railway lines and power lines in [SCOPE.sState('te_pa_note_state').GetName]. For a year, its infrastructure is reduced and building is slower.",
   "de": "Der bewaffnete Arm der Organisation [GetPlayer.GetCustom('te_pa_org_name_cn')] hat Eisenbahn- und Stromleitungen in [SCOPE.sState('te_pa_note_state').GetName] durchtrennt. Ein Jahr lang ist die Infrastruktur dort verringert und der Bau langsamer."
@@ -2891,6 +3055,10 @@
   "en": "Saboteurs have cut railway lines and power lines in [SCOPE.sState('te_pa_note_state').GetName], and we do not know who sent them. For a year, its infrastructure is reduced and building is slower.",
   "de": "Saboteure haben Eisenbahn- und Stromleitungen in [SCOPE.sState('te_pa_note_state').GetName] durchtrennt, und wir wissen nicht, wer sie geschickt hat. Ein Jahr lang ist die Infrastruktur dort verringert und der Bau langsamer."
  },
+ "notification_te_pa_org_infra_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage",
+  "de": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage"
+ },
  "notification_te_pa_org_parallel_known_desc": {
   "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] has set up its own courts and tax collectors in [SCOPE.sState('te_pa_note_state').GetName]. For two years, taxes there are harder to collect and our own officials cost more, and what it collects pays for its work.",
   "de": "Die Organisation [GetPlayer.GetCustom('te_pa_org_name_cn')] hat in [SCOPE.sState('te_pa_note_state').GetName] eigene Gerichte und Steuereintreiber eingerichtet. Zwei Jahre lang sind dort Steuern schwerer einzutreiben und unsere eigenen Beamten kosten mehr, und was sie einzieht, bezahlt ihre Arbeit."
@@ -2902,6 +3070,10 @@
  "notification_te_pa_org_parallel_unknown_desc": {
   "en": "Secret courts and tax collectors have appeared in [SCOPE.sState('te_pa_note_state').GetName], and we do not know who runs them. For two years, taxes there are harder to collect and our own officials cost more.",
   "de": "Geheime Gerichte und Steuereintreiber sind in [SCOPE.sState('te_pa_note_state').GetName] aufgetaucht, und wir wissen nicht, wer sie betreibt. Zwei Jahre lang sind dort Steuern schwerer einzutreiben und unsere eigenen Beamten kosten mehr."
+ },
+ "notification_te_pa_org_parallel_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Parallel Administration",
+  "de": "[SCOPE.sState('te_pa_note_state').GetName]: Parallelverwaltung"
  },
  "notification_te_pa_org_pl_broken_desc": {
   "en": "We pledged the [GetPlayer.GetCustom('te_pa_org_name_cn')] that [GetPlayer.GetCustom('te_pa_od_law_cn')] would be in force, and the deadline has passed without it. Its Grievance has risen and its Favor with us has fallen.",
@@ -3594,6 +3766,10 @@
  "te_pa_org_armed_setting_name": {
   "en": "Organization Under Arms",
   "de": "Organisation unter Waffen"
+ },
+ "te_pa_org_deed_setting_name": {
+  "en": "Attack on Civilians",
+  "de": "Anschlag auf Zivilisten"
  },
  "te_pa_org_pt_due_setting_name": {
   "en": "Organization's Petition Falls Due",

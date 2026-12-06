@@ -17811,6 +17811,10 @@
   "en": "#b Countries sharing this market:#!",
   "de": "#b Länder, die sich diesen Markt teilen:#!"
  },
+ "gw_te_more_past": {
+  "en": "+[JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_emitters_past_list')|0] more countries",
+  "de": "+[JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_emitters_past_list')|0] weitere Länder"
+ },
  "gw_te_own_none": {
   "en": "Our country captures at least as much as it emits, so it is not on the list.",
   "de": "Unser Land scheidet mindestens so viel ab, wie es ausstößt, und steht deshalb nicht auf der Liste."
@@ -17830,6 +17834,10 @@
  "gw_te_show_less": {
   "en": "Show Less",
   "de": "Weniger anzeigen"
+ },
+ "gw_te_show_more": {
+  "en": "Show More",
+  "de": "Mehr anzeigen"
  },
  "gw_te_treaty_tt": {
   "en": "[State.GetCountry.GetName] is bound by an [Concept('concept_emissions_reduction_treaty','Emissions Reduction treaty')].",
@@ -25608,56 +25616,56 @@
   "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_copper_penalty": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_glass_bonus": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_glass_penalty": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_gold_bonus": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_gold_penalty": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_iron_bonus": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_iron_penalty": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_lead_bonus": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_lead_penalty": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_sulfur_bonus": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_sulfur_penalty": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_tech_metals_bonus": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_tech_metals_penalty": {
-  "en": "Extraplanetary Base Ground",
-  "de": "Boden des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_room_bonus": {
   "en": "Extraplanetary Mine Room",
@@ -25668,8 +25676,8 @@
   "de": "Unsere Stufen der Außerplanetaren Minen, gebaut und in der Warteschlange, liegen innerhalb unseres Platzes: 10 Stufen von den erdnahen Asteroiden mit $asteroid_mining$ und der Platz jeder Kolonie, die wir halten"
  },
  "sr_ebase_room_penalty": {
-  "en": "Extraplanetary Base Room",
-  "de": "Raum des Außerplanetaren Stützpunkts"
+  "en": "Extraplanetary Mine Room",
+  "de": "Platz für Außerplanetare Minen"
  },
  "sr_emig_at_lowest_tt": {
   "en": "Emigration is not already off",
@@ -27219,6 +27227,14 @@
   "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months.",
   "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! Monaten."
  },
+ "sr_ss_window_line_eris": {
+  "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! months.",
+  "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! Monaten."
+ },
+ "sr_ss_window_line_haumea": {
+  "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! months.",
+  "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! Monaten."
+ },
  "sr_ss_window_line_hygiea": {
   "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! months.",
   "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! Monaten."
@@ -27226,6 +27242,10 @@
  "sr_ss_window_line_jupiter": {
   "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! months.",
   "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! Monaten."
+ },
+ "sr_ss_window_line_makemake": {
+  "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! months.",
+  "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! Monaten."
  },
  "sr_ss_window_line_mars": {
   "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! months.",
@@ -27239,6 +27259,10 @@
   "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! months.",
   "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! Monaten."
  },
+ "sr_ss_window_line_pluto": {
+  "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! months.",
+  "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! Monaten."
+ },
  "sr_ss_window_line_psyche": {
   "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! months.",
   "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! Monaten."
@@ -27246,6 +27270,10 @@
  "sr_ss_window_line_saturn": {
   "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! months.",
   "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! Monaten."
+ },
+ "sr_ss_window_line_sedna": {
+  "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! months.",
+  "de": "Ihr nächstes [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! Monaten."
  },
  "sr_ss_window_line_uranus": {
   "en": "Its next [concept_sr_launch_window]: in #v [GetPlayer.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! months.",
@@ -27291,6 +27319,14 @@
   "en": "$sr_window_name_ceres$: #G window open#!",
   "de": "$sr_window_name_ceres$: #G Fenster offen#!"
  },
+ "sr_window_line_open_eris": {
+  "en": "$sr_window_name_eris$: #G window open#!",
+  "de": "$sr_window_name_eris$: #G Fenster offen#!"
+ },
+ "sr_window_line_open_haumea": {
+  "en": "$sr_window_name_haumea$: #G window open#!",
+  "de": "$sr_window_name_haumea$: #G Fenster offen#!"
+ },
  "sr_window_line_open_hygiea": {
   "en": "$sr_window_name_hygiea$: #G window open#!",
   "de": "$sr_window_name_hygiea$: #G Fenster offen#!"
@@ -27298,6 +27334,10 @@
  "sr_window_line_open_jupiter": {
   "en": "$sr_window_name_jupiter$: #G window open#!",
   "de": "$sr_window_name_jupiter$: #G Fenster offen#!"
+ },
+ "sr_window_line_open_makemake": {
+  "en": "$sr_window_name_makemake$: #G window open#!",
+  "de": "$sr_window_name_makemake$: #G Fenster offen#!"
  },
  "sr_window_line_open_mars": {
   "en": "$sr_window_name_mars$: #G window open#!",
@@ -27311,6 +27351,10 @@
   "en": "$sr_window_name_pallas$: #G window open#!",
   "de": "$sr_window_name_pallas$: #G Fenster offen#!"
  },
+ "sr_window_line_open_pluto": {
+  "en": "$sr_window_name_pluto$: #G window open#!",
+  "de": "$sr_window_name_pluto$: #G Fenster offen#!"
+ },
  "sr_window_line_open_psyche": {
   "en": "$sr_window_name_psyche$: #G window open#!",
   "de": "$sr_window_name_psyche$: #G Fenster offen#!"
@@ -27318,6 +27362,10 @@
  "sr_window_line_open_saturn": {
   "en": "$sr_window_name_saturn$: #G window open#!",
   "de": "$sr_window_name_saturn$: #G Fenster offen#!"
+ },
+ "sr_window_line_open_sedna": {
+  "en": "$sr_window_name_sedna$: #G window open#!",
+  "de": "$sr_window_name_sedna$: #G Fenster offen#!"
  },
  "sr_window_line_open_uranus": {
   "en": "$sr_window_name_uranus$: #G window open#!",
@@ -27335,6 +27383,14 @@
   "en": "$sr_window_name_ceres$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_ceres')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months",
   "de": "$sr_window_name_ceres$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_ceres')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! Monaten"
  },
+ "sr_window_line_paid_eris": {
+  "en": "$sr_window_name_eris$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_eris')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! months",
+  "de": "$sr_window_name_eris$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_eris')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! Monaten"
+ },
+ "sr_window_line_paid_haumea": {
+  "en": "$sr_window_name_haumea$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_haumea')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! months",
+  "de": "$sr_window_name_haumea$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_haumea')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! Monaten"
+ },
  "sr_window_line_paid_hygiea": {
   "en": "$sr_window_name_hygiea$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_hygiea')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! months",
   "de": "$sr_window_name_hygiea$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_hygiea')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! Monaten"
@@ -27342,6 +27398,10 @@
  "sr_window_line_paid_jupiter": {
   "en": "$sr_window_name_jupiter$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_jupiter')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! months",
   "de": "$sr_window_name_jupiter$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_jupiter')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! Monaten"
+ },
+ "sr_window_line_paid_makemake": {
+  "en": "$sr_window_name_makemake$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_makemake')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! months",
+  "de": "$sr_window_name_makemake$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_makemake')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! Monaten"
  },
  "sr_window_line_paid_mars": {
   "en": "$sr_window_name_mars$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_mars')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! months",
@@ -27355,6 +27415,10 @@
   "en": "$sr_window_name_pallas$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pallas')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! months",
   "de": "$sr_window_name_pallas$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pallas')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! Monaten"
  },
+ "sr_window_line_paid_pluto": {
+  "en": "$sr_window_name_pluto$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pluto')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! months",
+  "de": "$sr_window_name_pluto$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pluto')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! Monaten"
+ },
  "sr_window_line_paid_psyche": {
   "en": "$sr_window_name_psyche$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_psyche')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! months",
   "de": "$sr_window_name_psyche$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_psyche')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! Monaten"
@@ -27362,6 +27426,10 @@
  "sr_window_line_paid_saturn": {
   "en": "$sr_window_name_saturn$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_saturn')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! months",
   "de": "$sr_window_name_saturn$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_saturn')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! Monaten"
+ },
+ "sr_window_line_paid_sedna": {
+  "en": "$sr_window_name_sedna$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_sedna')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! months",
+  "de": "$sr_window_name_sedna$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_sedna')|+%0]#! jetzt, Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! Monaten"
  },
  "sr_window_line_paid_uranus": {
   "en": "$sr_window_name_uranus$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_uranus')|+%0]#! now, window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! months",
@@ -27379,6 +27447,14 @@
   "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
   "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
+ "sr_window_line_verdict_eris": {
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+ },
+ "sr_window_line_verdict_haumea": {
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+ },
  "sr_window_line_verdict_hygiea": {
   "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
   "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
@@ -27386,6 +27462,10 @@
  "sr_window_line_verdict_jupiter": {
   "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
   "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+ },
+ "sr_window_line_verdict_makemake": {
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_mars": {
   "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
@@ -27399,6 +27479,10 @@
   "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
   "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
+ "sr_window_line_verdict_pluto": {
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+ },
  "sr_window_line_verdict_psyche": {
   "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
   "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
@@ -27406,6 +27490,10 @@
  "sr_window_line_verdict_saturn": {
   "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
   "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+ },
+ "sr_window_line_verdict_sedna": {
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "de": "    Ein Start jetzt spart #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! Monate und kostet #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_uranus": {
   "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
@@ -27423,6 +27511,14 @@
   "en": "$sr_window_name_ceres$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months",
   "de": "$sr_window_name_ceres$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! Monaten"
  },
+ "sr_window_line_wait_eris": {
+  "en": "$sr_window_name_eris$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! months",
+  "de": "$sr_window_name_eris$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! Monaten"
+ },
+ "sr_window_line_wait_haumea": {
+  "en": "$sr_window_name_haumea$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! months",
+  "de": "$sr_window_name_haumea$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! Monaten"
+ },
  "sr_window_line_wait_hygiea": {
   "en": "$sr_window_name_hygiea$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! months",
   "de": "$sr_window_name_hygiea$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! Monaten"
@@ -27430,6 +27526,10 @@
  "sr_window_line_wait_jupiter": {
   "en": "$sr_window_name_jupiter$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! months",
   "de": "$sr_window_name_jupiter$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! Monaten"
+ },
+ "sr_window_line_wait_makemake": {
+  "en": "$sr_window_name_makemake$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! months",
+  "de": "$sr_window_name_makemake$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! Monaten"
  },
  "sr_window_line_wait_mars": {
   "en": "$sr_window_name_mars$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! months",
@@ -27443,6 +27543,10 @@
   "en": "$sr_window_name_pallas$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! months",
   "de": "$sr_window_name_pallas$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! Monaten"
  },
+ "sr_window_line_wait_pluto": {
+  "en": "$sr_window_name_pluto$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! months",
+  "de": "$sr_window_name_pluto$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! Monaten"
+ },
  "sr_window_line_wait_psyche": {
   "en": "$sr_window_name_psyche$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! months",
   "de": "$sr_window_name_psyche$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! Monaten"
@@ -27450,6 +27554,10 @@
  "sr_window_line_wait_saturn": {
   "en": "$sr_window_name_saturn$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! months",
   "de": "$sr_window_name_saturn$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! Monaten"
+ },
+ "sr_window_line_wait_sedna": {
+  "en": "$sr_window_name_sedna$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! months",
+  "de": "$sr_window_name_sedna$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! Monaten"
  },
  "sr_window_line_wait_uranus": {
   "en": "$sr_window_name_uranus$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! months",
@@ -27475,6 +27583,14 @@
   "en": "Ceres",
   "de": "Ceres"
  },
+ "sr_window_name_eris": {
+  "en": "Eris",
+  "de": "Eris"
+ },
+ "sr_window_name_haumea": {
+  "en": "Haumea",
+  "de": "Haumea"
+ },
  "sr_window_name_hygiea": {
   "en": "Hygiea",
   "de": "Hygiea"
@@ -27482,6 +27598,10 @@
  "sr_window_name_jupiter": {
   "en": "Jupiter system",
   "de": "Jupitersystem"
+ },
+ "sr_window_name_makemake": {
+  "en": "Makemake",
+  "de": "Makemake"
  },
  "sr_window_name_mars": {
   "en": "Mars",
@@ -27514,6 +27634,10 @@
  "sr_window_name_saturn": {
   "en": "Saturn system",
   "de": "Saturnsystem"
+ },
+ "sr_window_name_sedna": {
+  "en": "Sedna",
+  "de": "Sedna"
  },
  "sr_window_name_uranus": {
   "en": "Uranus system",
@@ -38887,6 +39011,10 @@
   "en": "Radicalism",
   "de": "Radikalismus"
  },
+ "te_pa_aw_lab_count": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_n')|0]#! of #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_lab')|0]#! held",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_n')|0]#! von #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_lab')|0]#! gehalten"
+ },
  "te_pa_aw_lab_research_tt": {
   "en": "#b Research#!\\nHow much more the firm's research counts.",
   "de": "#b Forschung#!\\nWie viel mehr die Forschung des Unternehmens zählt."
@@ -39166,6 +39294,10 @@
  "te_pa_aw_town_conn_tt": {
   "en": "#b Connections#!\\nWhat the town adds to the firm's Connections each year.",
   "de": "#b Beziehungen#!\\nWas die Siedlung den Beziehungen des Unternehmens jedes Jahr hinzufügt."
+ },
+ "te_pa_aw_town_count": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_town_n')|0]#! of #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_town')|0]#! held",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_town_n')|0]#! von #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_town')|0]#! gehalten"
  },
  "te_pa_aw_town_migration_tt": {
   "en": "#b Migration Pull#!\\nThe pull of the town's state on migrants, while the town is mild.",
@@ -39643,6 +39775,10 @@
   "en": "\\nClosed by its stage or a conviction: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_arm_stage')|+0]#!",
   "de": "\\nGesperrt durch seine Stufe oder eine Verurteilung: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_arm_stage')|+0]#!"
  },
+ "te_pa_ct_cartel_ip": {
+  "en": "\\n$lawgroup_intellectual_property$ law: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_ip')|+0]#!",
+  "de": "\\nGesetz zu $lawgroup_intellectual_property$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_ip')|+0]#!"
+ },
  "te_pa_ct_cartel_ru": {
   "en": "\\n$law_regulated_utilities$ cap: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_ru')|+0]#!",
   "de": "\\nObergrenze durch $law_regulated_utilities$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_ru')|+0]#!"
@@ -39650,6 +39786,18 @@
  "te_pa_ct_cartel_ru_note": {
   "en": "\\nThe cap on a cartel outside the utilities is #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!. A captured regulator raises the cap toward #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!.",
   "de": "\\nDie Obergrenze für ein Kartell außerhalb der Versorgungsbetriebe beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!. Eine vereinnahmte Aufsicht hebt sie in Richtung #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!."
+ },
+ "te_pa_ct_cell_mil": {
+  "en": "\\nIts militancy: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_mil')|+0]#!",
+  "de": "\\nSeine Militanz: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_mil')|+0]#!"
+ },
+ "te_pa_ct_cell_mil_note": {
+  "en": "\\nEvery #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_cell_mil_div')|0]#! points of militancy add 1.",
+  "de": "\\nJe #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_cell_mil_div')|0]#! Militanzpunkte kommt 1 hinzu."
+ },
+ "te_pa_ct_cell_police": {
+  "en": "\\n$lawgroup_policing$ law: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_police')|+0]#!",
+  "de": "\\nGesetz zu $lawgroup_policing$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_police')|+0]#!"
  },
  "te_pa_ct_cell_stage": {
   "en": "\\nClosed by its stage: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_stage')|+0]#!",
@@ -39670,6 +39818,10 @@
  "te_pa_ct_lab_noedge": {
   "en": "\\n$law_no_ip_protection$, $law_creative_commons$ or $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!",
   "de": "\\n$law_no_ip_protection$, $law_creative_commons$ oder $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!"
+ },
+ "te_pa_ct_n_base": {
+  "en": "Base",
+  "de": "Basis"
  },
  "te_pa_ct_n_ceiling": {
   "en": "Ceiling",
@@ -39695,6 +39847,10 @@
   "en": "\\n$law_combination_acts$ or $law_guild_system$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_org_assoc_banned')|+0]#!",
   "de": "\\n$law_combination_acts$ oder $law_guild_system$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_org_assoc_banned')|+0]#!"
  },
+ "te_pa_ct_org_assoc_free": {
+  "en": "\\n$law_right_to_associate$ or $law_factory_councils$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_org_assoc_free')|+0]#!",
+  "de": "\\n$law_right_to_associate$ oder $law_factory_councils$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_org_assoc_free')|+0]#!"
+ },
  "te_pa_ct_org_recog": {
   "en": "\\nOur recognition: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_org_recog')|+0]#!",
   "de": "\\nUnsere Anerkennung: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_org_recog')|+0]#!"
@@ -39710,6 +39866,10 @@
  "te_pa_ct_press_stake_note": {
   "en": "\\nA law at stake that weighs more with the firm adds more, up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_ct_press_stake_most')|0]#!.",
   "de": "\\nEin Gesetz, das für das Unternehmen mehr Gewicht hat, erhöht den Wert stärker, bis zu #v [GetPlayer.MakeScope.ScriptValue('te_pa_ct_press_stake_most')|0]#!."
+ },
+ "te_pa_ct_reg_admin": {
+  "en": "\\n$law_contracted_administration$ or $amendment_spoils_system$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_reg_admin')|+0]#!",
+  "de": "\\n$law_contracted_administration$ oder $amendment_spoils_system$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_reg_admin')|+0]#!"
  },
  "te_pa_ct_reg_conn_note": {
   "en": "\\nEvery #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_conn_div')|0]#! Connections add 1.",
@@ -40467,6 +40627,22 @@
   "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_gov')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
   "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_gov')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
  },
+ "te_pa_fv_pay_hcn_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_hcn')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_hcn')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
+ "te_pa_fv_pay_hfound_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_hfound')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_hfound')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
+ "te_pa_fv_pay_hlab_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_hlab')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_hlab')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
+ "te_pa_fv_pay_htown_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_htown')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_htown')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
  "te_pa_fv_pay_inv_tt": {
   "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_inv')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
   "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_inv')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
@@ -40544,8 +40720,8 @@
   "de": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_tariff')|0]#! bei [SCOPE.sCompany('te_pa_mv_firm').GetName], wenn der Zoll seine fünf Jahre gehalten hat. Das ist das Doppelte der #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_tariff')|0]#!, die wir erhalten, wenn ein Zoll ungefragt in seinem Sinne verschoben wird."
  },
  "te_pa_fv_refused_tt": {
-  "en": "[concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#! with the firm, never below 0.",
-  "de": "[concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#! beim Unternehmen, nie unter 0."
+  "en": "The firm's [concept_te_pa_favor] with us falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#!, but not below 0.",
+  "de": "Die [concept_te_pa_favor] des Unternehmens uns gegenüber sinkt um #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#!, aber nicht unter 0."
  },
  "te_pa_fv_rescue_tt": {
   "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_rescue')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when its relief line runs its course. Since the firm asked, a rescue earns twice the base of #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rescue')|0]#!. Ending the line early breaks the pledge: [concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!.",
@@ -40602,6 +40778,10 @@
  "te_pa_fw_ask_tt": {
   "en": "#b Legal Basis#!\\nThe firm wants to invest in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask').GetState.GetName], a state of [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName]. No legal basis allows the firm to invest there yet. If we obtain investment rights in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName], the firm's [concept_te_pa_favor] rises by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#!. Any other legal basis there also counts.",
   "de": "#b Rechtsgrundlage#!\\nDas Unternehmen will in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask').GetState.GetName] investieren, einem Staat [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetAltName('GEN')]. Noch erlaubt keine Rechtsgrundlage dem Unternehmen, dort zu investieren. Erwirken wir Investitionsrechte [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetAltName('IN')], steigt die [concept_te_pa_favor] des Unternehmens um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#!. Jede andere Rechtsgrundlage dort zählt ebenfalls."
+ },
+ "te_pa_fw_ask_works": {
+  "en": "Ask",
+  "de": "Nachfragen"
  },
  "te_pa_fw_ask_works_tt": {
   "en": "#b Ask the Firm for a Holding#!\\nOpen the state of the firm's works. On any of our states, the state card's Ask a Firm section asks our firms to found a company town, a foundation or a laboratory there. The price is lowest where the firm employs the most.",
@@ -40891,6 +41071,10 @@
   "en": "This state is ours",
   "de": "Dieser Staat gehört uns"
  },
+ "te_pa_hr_fits_hlab_tt": {
+  "en": "This state is ours",
+  "de": "Dieser Staat gehört uns"
+ },
  "te_pa_hr_fits_htown_tt": {
   "en": "This state is ours and has a level of the firm's building types",
   "de": "Dieser Staat gehört uns und hat eine Stufe der Gebäudetypen des Unternehmens"
@@ -40923,6 +41107,22 @@
   "en": "The firm is not retrenching",
   "de": "Das Unternehmen fährt keinen Sparkurs"
  },
+ "te_pa_hr_t_base_hcn_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_hcn_base')|0]#!",
+  "de": "Preis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_hcn_base')|0]#!"
+ },
+ "te_pa_hr_t_base_hfound_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_hfound_base')|0]#!",
+  "de": "Preis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_hfound_base')|0]#!"
+ },
+ "te_pa_hr_t_base_hlab_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_hlab_base')|0]#!",
+  "de": "Preis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_hlab_base')|0]#!"
+ },
+ "te_pa_hr_t_base_htown_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_htown_base')|0]#!",
+  "de": "Preis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_htown_base')|0]#!"
+ },
  "te_pa_hr_t_cn_bare_tt": {
   "en": "This state has none of the buildings the firm's search looks for: #v [GetPlayer.MakeScope.ScriptValue('te_pa_hr_cn_bare')|+=%0]#!",
   "de": "Dieser Staat hat keines der Gebäude, nach denen die Suche des Unternehmens sucht: #v [GetPlayer.MakeScope.ScriptValue('te_pa_hr_cn_bare')|+=%0]#!"
@@ -40934,6 +41134,18 @@
  "te_pa_hr_t_cost_hcn_tt": {
   "en": "The firm also pays @money!#v [SCOPE.ScriptValue('te_pa_hr_act_cost_hcn')|K]#! from its [concept_te_pa_funds].",
   "de": "Das Unternehmen zahlt außerdem @money!#v [SCOPE.ScriptValue('te_pa_hr_act_cost_hcn')|K]#! aus seinen [concept_te_pa_funds]."
+ },
+ "te_pa_hr_t_cost_hfound_tt": {
+  "en": "The firm also pays @money!#v [SCOPE.ScriptValue('te_pa_hr_act_cost_hfound')|K]#! from its [concept_te_pa_funds].",
+  "de": "Das Unternehmen zahlt außerdem @money!#v [SCOPE.ScriptValue('te_pa_hr_act_cost_hfound')|K]#! aus seinen [concept_te_pa_funds]."
+ },
+ "te_pa_hr_t_cost_hlab_tt": {
+  "en": "The firm also pays @money!#v [SCOPE.ScriptValue('te_pa_hr_act_cost_hlab')|K]#! from its [concept_te_pa_funds].",
+  "de": "Das Unternehmen zahlt außerdem @money!#v [SCOPE.ScriptValue('te_pa_hr_act_cost_hlab')|K]#! aus seinen [concept_te_pa_funds]."
+ },
+ "te_pa_hr_t_cost_htown_tt": {
+  "en": "The firm also pays @money!#v [SCOPE.ScriptValue('te_pa_hr_act_cost_htown')|K]#! from its [concept_te_pa_funds].",
+  "de": "Das Unternehmen zahlt außerdem @money!#v [SCOPE.ScriptValue('te_pa_hr_act_cost_htown')|K]#! aus seinen [concept_te_pa_funds]."
  },
  "te_pa_hr_t_lab_wait_tt": {
   "en": "The firm closed a laboratory less than #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_again_months')|0]#! months ago and would not found another yet: #v [GetPlayer.MakeScope.ScriptValue('te_pa_hr_lab_wait')|+=%0]#!",
@@ -41180,20 +41392,32 @@
   "de": "@disapproves! Unternehmen dagegen: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_against')|0]#!"
  },
  "te_pa_lawtip_enact_against": {
-  "en": "Against: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_against')|0]#!, @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_against')|K]#! put in openly",
-  "de": "Dagegen: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_against')|0]#!, @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_against')|K]#! offen eingesetzt"
+  "en": "@disapproves! Firms opposed: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_against')|0]#!",
+  "de": "@disapproves! Unternehmen dagegen: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_against')|0]#!"
  },
  "te_pa_lawtip_enact_for": {
   "en": "@approves! Firms in favor: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_for')|0]#!",
   "de": "@approves! Unternehmen dafür: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_for')|0]#!"
  },
+ "te_pa_lawtip_enact_more_against": {
+  "en": "and #v [Country.MakeScope.ScriptValue('te_pa_tip_more_against')|0]#! more",
+  "de": "und #v [Country.MakeScope.ScriptValue('te_pa_tip_more_against')|0]#! weitere"
+ },
+ "te_pa_lawtip_enact_more_for": {
+  "en": "and #v [Country.MakeScope.ScriptValue('te_pa_tip_more_for')|0]#! more",
+  "de": "und #v [Country.MakeScope.ScriptValue('te_pa_tip_more_for')|0]#! weitere"
+ },
  "te_pa_lawtip_for": {
-  "en": "For: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for')|0]#!",
-  "de": "Dafür: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for')|0]#!"
+  "en": "@approves! Firms in favor: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for')|0]#!",
+  "de": "@approves! Unternehmen dafür: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for')|0]#!"
  },
  "te_pa_lawtip_given_against": {
   "en": "Money given openly: @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_against')|K]#!",
   "de": "Offen gegebenes Geld: @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_against')|K]#!"
+ },
+ "te_pa_lawtip_given_for": {
+  "en": "Money given openly: @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_for')|K]#!",
+  "de": "Offen gegebenes Geld: @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_for')|K]#!"
  },
  "te_pa_lawtip_header": {
   "en": "Your firms, by what it does to them:",
@@ -41203,6 +41427,14 @@
   "en": "Leading firm: [THIS.GetCompany.GetNameNoFormatting] ($te_pa_aw_power$ #v [THIS.ScriptValue('te_pa_tip_power_points')|0]#!)",
   "de": "Führendes Unternehmen: [THIS.GetCompany.GetNameNoFormatting] ($te_pa_aw_power$ #v [THIS.ScriptValue('te_pa_tip_power_points')|0]#!)"
  },
+ "te_pa_lawtip_more_against": {
+  "en": "and #v [Subtract_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_against'), '(CFixedPoint)3' )|0]#! more",
+  "de": "und #v [Subtract_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_against'), '(CFixedPoint)3' )|0]#! weitere"
+ },
+ "te_pa_lawtip_more_for": {
+  "en": "and #v [Subtract_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for'), '(CFixedPoint)3' )|0]#! more",
+  "de": "und #v [Subtract_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for'), '(CFixedPoint)3' )|0]#! weitere"
+ },
  "te_pa_lc_desc": {
   "en": "A local branch of this movement's organization works in this state. People bring their grievances to the branch's meetings instead of the street, so fewer turn radical, and the branch recruits for the movement, so more people support it. Both grow with the local's strength. The local closes when its organization goes Underground or Armed, or is banned.",
   "de": "Eine örtliche Zweigstelle der Organisation dieser Bewegung arbeitet in diesem Staat. Die Menschen tragen ihre Beschwerden in die Versammlungen der Zweigstelle statt auf die Straße, daher werden weniger radikal, und die Zweigstelle wirbt für die Bewegung, daher unterstützen mehr sie. Beides wächst mit der Stärke der Ortsgruppe. Die Ortsgruppe schließt, wenn ihre Organisation in den „Untergrund“ geht oder „Bewaffnet“ wird oder verboten wird."
@@ -41210,6 +41442,10 @@
  "te_pa_lc_page_cap_tt": {
   "en": "#b Locals by Support#!\\nThe organization may hold more locals as its movement's support grows. It may hold #v [ScriptContainer.GetVariableValue('te_pa_r_lc_cap')|0]#! now, and holds #v [ScriptContainer.GetVariableValue('te_pa_r_lc_n')|0]#!.",
   "de": "#b Ortsgruppen nach Unterstützung#!\\nDie Organisation darf mehr Ortsgruppen halten, wenn die Unterstützung für ihre Bewegung wächst. Jetzt darf sie #v [ScriptContainer.GetVariableValue('te_pa_r_lc_cap')|0]#! halten und hält #v [ScriptContainer.GetVariableValue('te_pa_r_lc_n')|0]#!."
+ },
+ "te_pa_lc_page_count": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_lc_n')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_lc_cap')|0]#! held",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_lc_n')|0]#! von #v [ScriptContainer.GetVariableValue('te_pa_r_lc_cap')|0]#! gehalten"
  },
  "te_pa_lc_page_none": {
   "en": "The organization holds no local yet.",
@@ -41247,6 +41483,10 @@
   "en": "#b Upkeep#!\\nWhat the local costs from the organization's Funds each quarter. It is half the organization's own upkeep, times #v [ScriptContainer.GetVariableValue('te_pa_k_span')|2]#! for the locals it holds.",
   "de": "#b Unterhalt#!\\nWas die Ortsgruppe jedes Quartal aus den Mitteln der Organisation kostet. Er beträgt die Hälfte des eigenen Unterhalts der Organisation, mal #v [ScriptContainer.GetVariableValue('te_pa_k_span')|2]#! für die Ortsgruppen, die sie hält."
  },
+ "te_pa_lc_row_where": {
+  "en": "In [ScriptContainer.MakeScope.Var('te_pa_k_lc_st').GetState.GetName]",
+  "de": "In [ScriptContainer.MakeScope.Var('te_pa_k_lc_st').GetState.GetName]"
+ },
  "te_pa_lc_rq_afford_tt": {
   "en": "The organization's [concept_te_pa_favor] covers the price.",
   "de": "Die [concept_te_pa_favor] der Organisation deckt den Preis."
@@ -41270,6 +41510,10 @@
  "te_pa_lc_rq_pay_c_tt": {
   "en": "The organization spends #v [SCOPE.ScriptValue('te_pa_lc_rq_price_c')|0]#! of its #v [SCOPE.ScriptValue('te_pa_lc_rq_fv_c')|0]#! [concept_te_pa_favor] on the request.",
   "de": "Die Organisation gibt #v [SCOPE.ScriptValue('te_pa_lc_rq_price_c')|0]#! ihrer #v [SCOPE.ScriptValue('te_pa_lc_rq_fv_c')|0]#! [concept_te_pa_favor] für die Anfrage aus."
+ },
+ "te_pa_lc_word": {
+  "en": "Local",
+  "de": "Lokal"
  },
  "te_pa_ledger_auto": {
   "en": ", by standing order",
@@ -42395,9 +42639,21 @@
   "en": "kills the leader of the [ScriptContainer.GetCustom('te_pa_ledger_ig')] through an armed cell, for @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!",
   "de": "tötet durch eine bewaffnete Zelle den Anführer der Interessengruppe [ScriptContainer.GetCustom('te_pa_ledger_ig')], für @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!"
  },
+ "te_pa_ledger_verb_425": {
+  "en": "kills the leader of the [ScriptContainer.GetCustom('te_pa_org_tname_c')], for @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!",
+  "de": "tötet den Anführer der Interessengruppe [ScriptContainer.GetCustom('te_pa_org_tname_c')], für @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!"
+ },
+ "te_pa_ledger_verb_426": {
+  "en": "kills the leader of the [ScriptContainer.GetCustom('te_pa_org_tname_c')] through an armed cell, for @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!",
+  "de": "tötet durch eine bewaffnete Zelle den Anführer der Interessengruppe [ScriptContainer.GetCustom('te_pa_org_tname_c')], für @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!"
+ },
  "te_pa_ledger_verb_427": {
   "en": "fails in an attempt to kill the leader of the [ScriptContainer.GetCustom('te_pa_ledger_ig')], for @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!, and its armed wing is exposed",
   "de": "scheitert bei dem Versuch, den Anführer der Interessengruppe [ScriptContainer.GetCustom('te_pa_ledger_ig')] zu töten, für @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!, und ihr bewaffneter Arm wird aufgedeckt"
+ },
+ "te_pa_ledger_verb_428": {
+  "en": "fails in an attempt to kill the leader of the [ScriptContainer.GetCustom('te_pa_org_tname_c')], for @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!, and its armed wing is exposed",
+  "de": "scheitert bei dem Versuch, den Anführer der Interessengruppe [ScriptContainer.GetCustom('te_pa_org_tname_c')] zu töten, für @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!, und ihr bewaffneter Arm wird aufgedeckt"
  },
  "te_pa_ledger_verb_429": {
   "en": "kills the head of state",
@@ -43299,6 +43555,10 @@
   "en": "On",
   "de": "An"
  },
+ "te_pa_ord_exempt_btn": {
+  "en": "Exempt",
+  "de": "Befreien"
+ },
  "te_pa_ord_exempt_does_tt": {
   "en": "Neither standing order acts on the firm. Bring Suits brings no suit against it, and Oversight opens no inquiry or audit on it, whatever its posture. A suit, an inquiry or an audit already under way runs its course. We can still open an Inquiry into the firm by hand.",
   "de": "Keine der Daueranweisungen wirkt auf das Unternehmen. „Klagen erheben“ erhebt keine Klage gegen es, und „Überwachung“ eröffnet keine Untersuchung und keine Prüfung bei ihm, unabhängig von seiner Haltung. Eine Klage, eine Untersuchung oder eine Prüfung, die schon läuft, wird zu Ende geführt. Wir können dennoch von Hand eine Untersuchung gegen das Unternehmen eröffnen."
@@ -43380,8 +43640,8 @@
   "de": "#b Klagen erheben: $te_pa_ord_btn_low$#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
  },
  "te_pa_ord_suit_low_does_tt": {
-  "en": "Each month we take to court every firm that is not Favored and holds a cartel the law forbids, once our chance in court is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%#! or more.",
-  "de": "Jeden Monat ziehen wir jedes Unternehmen vor Gericht, das nicht begünstigt ist und ein vom Gesetz verbotenes Kartell hält, sobald unsere Chance vor Gericht #v [GetPlayer.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%#! oder mehr beträgt."
+  "en": "Each month we take to court every firm that is not Favored or exempt and holds a cartel the law forbids, once our chance in court is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%#! or more.",
+  "de": "Jeden Monat ziehen wir jedes Unternehmen vor Gericht, das nicht begünstigt oder ausgenommen ist und ein vom Gesetz verbotenes Kartell hält, sobald unsere Chance vor Gericht #v [GetPlayer.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%#! oder mehr beträgt."
  },
  "te_pa_ord_suit_off": {
   "en": "Bring Suits: #v Off#!",
@@ -43654,6 +43914,10 @@
  "te_pa_org_goal_304": {
   "en": "Resistance",
   "de": "Widerstand"
+ },
+ "te_pa_org_goal_305": {
+  "en": "Power",
+  "de": "Energie"
  },
  "te_pa_org_goal_306": {
   "en": "Labor's Share",
@@ -44399,6 +44663,10 @@
   "en": "Loyal forces guard the states where organizations have attacked civilians, and the state holds authority for each while the guard lasts.",
   "de": "Loyale Kräfte bewachen die Staaten, in denen Organisationen Zivilisten angegriffen haben, und der Staat bindet für jeden Autorität, solange die Bewachung dauert."
  },
+ "te_pa_osa_protect_authority_tt": {
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_protect_authority_now')|0]#! authority free",
+  "de": "Wir haben #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_protect_authority_now')|0]#! Autorität frei"
+ },
  "te_pa_osa_protect_btn": {
   "en": "Protect the State",
   "de": "Staat schützen"
@@ -44514,6 +44782,10 @@
  "te_pa_osa_sweep_legit_tt": {
   "en": "Under $law_protected_speech$, for three years: [GetStaticModifier('te_pa_osa_sweep_legit').GetDesc]",
   "de": "Unter $law_protected_speech$, drei Jahre lang: [GetStaticModifier('te_pa_osa_sweep_legit').GetDesc]"
+ },
+ "te_pa_osa_sweep_tech_tt": {
+  "en": "We have researched $identification_documents$",
+  "de": "Wir haben $identification_documents$ erforscht"
  },
  "te_pa_osa_terms_btn": {
   "en": "Offer Terms",
@@ -46042,6 +46314,22 @@
  "te_pa_ties_pat_1_tt": {
   "en": "#b [ScriptContainer.MakeScope.Var('te_pa_r_tie_ig1').GetInterestGroup.GetName]#!\\nThe firm's open money gave the group #v [ScriptContainer.GetVariableValue('te_pa_r_tie_s1')|%0]#! of all the patronage the group holds. Patronage gives the group #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_p1')|%1]#! [concept_political_strength] in all. Therefore the firm's part is #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c1')|%1]#!.\\n[ScriptContainer.GetCustom('te_pa_ties_why_1')]",
   "de": "#b [ScriptContainer.MakeScope.Var('te_pa_r_tie_ig1').GetInterestGroup.GetName]#!\\nDas offene Geld des Unternehmens hat der Gruppe #v [ScriptContainer.GetVariableValue('te_pa_r_tie_s1')|%0]#! der gesamten Förderung verschafft, die die Gruppe hält. Die Förderung gibt der Gruppe insgesamt #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_p1')|%1]#! [concept_political_strength]. Daher beträgt der Anteil des Unternehmens #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c1')|%1]#!.\\n[ScriptContainer.GetCustom('te_pa_ties_why_1')]"
+ },
+ "te_pa_ties_pat_2": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_r_tie_ig2').GetInterestGroup.GetName]: #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c2')|%1]#! political strength",
+  "de": "[ScriptContainer.MakeScope.Var('te_pa_r_tie_ig2').GetInterestGroup.GetName]: #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c2')|%1]#! politische Stärke"
+ },
+ "te_pa_ties_pat_2_tt": {
+  "en": "#b [ScriptContainer.MakeScope.Var('te_pa_r_tie_ig2').GetInterestGroup.GetName]#!\\nThe firm's open money gave the group #v [ScriptContainer.GetVariableValue('te_pa_r_tie_s2')|%0]#! of all the patronage the group holds. Patronage gives the group #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_p2')|%1]#! [concept_political_strength] in all. Therefore the firm's part is #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c2')|%1]#!.\\n[ScriptContainer.GetCustom('te_pa_ties_why_2')]",
+  "de": "#b [ScriptContainer.MakeScope.Var('te_pa_r_tie_ig2').GetInterestGroup.GetName]#!\\nDas offene Geld des Unternehmens hat der Gruppe #v [ScriptContainer.GetVariableValue('te_pa_r_tie_s2')|%0]#! der gesamten Förderung verschafft, die die Gruppe hält. Die Förderung gibt der Gruppe insgesamt #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_p2')|%1]#! [concept_political_strength]. Daher beträgt der Anteil des Unternehmens #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c2')|%1]#!.\\n[ScriptContainer.GetCustom('te_pa_ties_why_2')]"
+ },
+ "te_pa_ties_pat_3": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_r_tie_ig3').GetInterestGroup.GetName]: #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c3')|%1]#! political strength",
+  "de": "[ScriptContainer.MakeScope.Var('te_pa_r_tie_ig3').GetInterestGroup.GetName]: #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c3')|%1]#! politische Stärke"
+ },
+ "te_pa_ties_pat_3_tt": {
+  "en": "#b [ScriptContainer.MakeScope.Var('te_pa_r_tie_ig3').GetInterestGroup.GetName]#!\\nThe firm's open money gave the group #v [ScriptContainer.GetVariableValue('te_pa_r_tie_s3')|%0]#! of all the patronage the group holds. Patronage gives the group #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_p3')|%1]#! [concept_political_strength] in all. Therefore the firm's part is #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c3')|%1]#!.\\n[ScriptContainer.GetCustom('te_pa_ties_why_3')]",
+  "de": "#b [ScriptContainer.MakeScope.Var('te_pa_r_tie_ig3').GetInterestGroup.GetName]#!\\nDas offene Geld des Unternehmens hat der Gruppe #v [ScriptContainer.GetVariableValue('te_pa_r_tie_s3')|%0]#! der gesamten Förderung verschafft, die die Gruppe hält. Die Förderung gibt der Gruppe insgesamt #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_p3')|%1]#! [concept_political_strength]. Daher beträgt der Anteil des Unternehmens #v +[ScriptContainer.GetVariableValue('te_pa_r_tie_c3')|%1]#!.\\n[ScriptContainer.GetCustom('te_pa_ties_why_3')]"
  },
  "te_pa_ties_pat_none": {
   "en": "The firm's open money gives no patronage now.",

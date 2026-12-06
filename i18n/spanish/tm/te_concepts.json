@@ -11028,52 +11028,52 @@
   "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno menos $copper$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_glass_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $glass$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno más $glass$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $glass$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno más $glass$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_glass_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $glass$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno menos $glass$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $glass$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno menos $glass$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_gold_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $gold$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno más $gold$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $gold$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno más $gold$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_gold_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $gold$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno menos $gold$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $gold$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno menos $gold$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_iron_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $iron$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno más $iron$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $iron$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno más $iron$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_iron_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $iron$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno menos $iron$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $iron$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno menos $iron$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_lead_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $lead$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno más $lead$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $lead$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno más $lead$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_lead_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $lead$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno menos $lead$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $lead$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno menos $lead$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_sulfur_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $sulfur$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno más $sulfur$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $sulfur$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno más $sulfur$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_sulfur_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $sulfur$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno menos $sulfur$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $sulfur$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno menos $sulfur$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_tech_metals_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $tech_metals$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno más $tech_metals$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $tech_metals$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno más $tech_metals$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_mix_tech_metals_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $tech_metals$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "es": "Los emplazamientos donde trabajan los niveles de nuestra Base extraplanetaria tienen en su terreno menos $tech_metals$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $tech_metals$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "es": "Los emplazamientos donde trabajan los niveles de nuestras minas extraplanetarias tienen en su terreno menos $tech_metals$ que los asteroides cercanos a la Tierra. Esto se aplica además de $sr_ebase_room_bonus$, que lleva la categoría de los emplazamientos."
  },
  "sr_ebase_room_bonus_desc": {
   "en": "Our $building_space_mine$ levels work at their sites' [concept_sr_base_grade], and the sites the Colonies section's Mines view puts them on are rich.",

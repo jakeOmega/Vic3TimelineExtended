@@ -11028,52 +11028,52 @@
   "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden weniger $copper$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_glass_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $glass$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten mehr $glass$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $glass$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden mehr $glass$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_glass_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $glass$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten weniger $glass$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $glass$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden weniger $glass$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_gold_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $gold$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten mehr $gold$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $gold$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden mehr $gold$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_gold_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $gold$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten weniger $gold$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $gold$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden weniger $gold$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_iron_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $iron$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten mehr $iron$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $iron$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden mehr $iron$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_iron_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $iron$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten weniger $iron$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $iron$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden weniger $iron$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_lead_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $lead$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten mehr $lead$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $lead$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden mehr $lead$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_lead_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $lead$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten weniger $lead$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $lead$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden weniger $lead$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_sulfur_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $sulfur$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten mehr $sulfur$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $sulfur$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden mehr $sulfur$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_sulfur_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $sulfur$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten weniger $sulfur$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $sulfur$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden weniger $sulfur$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_tech_metals_bonus_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold more $tech_metals$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten mehr $tech_metals$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold more $tech_metals$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden mehr $tech_metals$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_mix_tech_metals_penalty_desc": {
-  "en": "The sites where our Extraplanetary Base levels work hold less $tech_metals$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
-  "de": "Die Standorte, an denen unsere Stufen des Außerplanetaren Stützpunkts arbeiten, enthalten weniger $tech_metals$ in ihrem Boden als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
+  "en": "The sites where our Extraplanetary Mine levels work hold less $tech_metals$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
+  "de": "Die Standorte, an denen unsere Stufen der Außerplanetaren Mine arbeiten, enthalten in ihrem Boden weniger $tech_metals$ als die erdnahen Asteroiden. Das gilt zusätzlich zu $sr_ebase_room_bonus$, der die Güteklasse der Standorte trägt."
  },
  "sr_ebase_room_bonus_desc": {
   "en": "Our $building_space_mine$ levels work at their sites' [concept_sr_base_grade], and the sites the Colonies section's Mines view puts them on are rich.",

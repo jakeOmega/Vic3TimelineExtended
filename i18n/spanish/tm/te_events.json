@@ -26383,6 +26383,10 @@
   "en": "Under Arms",
   "es": "En armas"
  },
+ "te_pa_org.20.a": {
+  "en": "Let them march.",
+  "es": "Que marchen."
+ },
  "te_pa_org.20.b": {
   "en": "Let them march, and line the route with police.",
   "es": "Que desfilen, y bordeemos la ruta de policías."
@@ -26443,9 +26447,21 @@
   "en": "Bring its leaders to trial.",
   "es": "Llevar a sus dirigentes ante la justicia."
  },
+ "te_pa_org.30.b": {
+  "en": "Ban the organization.",
+  "es": "Prohibir la organización."
+ },
+ "te_pa_org.30.c": {
+  "en": "Order a sweep of its network.",
+  "es": "Ordenar una redada contra su red."
+ },
  "te_pa_org.30.d": {
   "en": "Our head of state is dead, shot by members of the armed wing of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. The killers were known to the police within the day. The government has passed to the successor the law names, and the country waits to hear what it will do.",
   "es": "Nuestro jefe de Estado ha muerto, abatido a tiros por miembros del brazo armado de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. La policía conocía a los asesinos en el mismo día. El gobierno ha pasado al sucesor que designa la ley, y el país espera saber qué hará."
+ },
+ "te_pa_org.30.e": {
+  "en": "Declare emergency measures.",
+  "es": "Declarar medidas de emergencia."
  },
  "te_pa_org.30.g": {
   "en": "Hold firm. The state goes on.",
@@ -26455,13 +26471,45 @@
   "en": "The Head of State Is Killed",
   "es": "Muere el jefe de Estado"
  },
+ "te_pa_org.31.a": {
+  "en": "Bring its leaders to trial.",
+  "es": "Llevar a sus dirigentes ante la justicia."
+ },
+ "te_pa_org.31.b": {
+  "en": "Ban the organization.",
+  "es": "Prohibir la organización."
+ },
+ "te_pa_org.31.c": {
+  "en": "Order a sweep of its network.",
+  "es": "Ordenar una redada contra su red."
+ },
  "te_pa_org.31.d": {
   "en": "The heir is dead, killed by members of the armed wing of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. The killers were known to the police within the day. The succession passes to the next in line, and the country waits to hear what the government will do.",
   "es": "El heredero ha muerto, asesinado por miembros del brazo armado de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. La policía conocía a los asesinos en el mismo día. La sucesión pasa al siguiente en la línea, y el país espera saber qué hará el gobierno."
  },
+ "te_pa_org.31.e": {
+  "en": "Declare emergency measures.",
+  "es": "Declarar medidas de emergencia."
+ },
+ "te_pa_org.31.g": {
+  "en": "Hold firm. The state goes on.",
+  "es": "Mantenernos firmes. El Estado continúa."
+ },
  "te_pa_org.31.t": {
   "en": "The Heir Is Killed",
   "es": "Muere el heredero"
+ },
+ "te_pa_org.32.a": {
+  "en": "Bring its leaders to trial.",
+  "es": "Llevar a sus dirigentes ante la justicia."
+ },
+ "te_pa_org.32.b": {
+  "en": "Ban the organization.",
+  "es": "Prohibir la organización."
+ },
+ "te_pa_org.32.c": {
+  "en": "Order a sweep of its network.",
+  "es": "Ordenar una redada contra su red."
  },
  "te_pa_org.32.d": {
   "en": "Members of the armed wing of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] tried to kill our head of state and failed. Those taken alive have talked, and the police now know who leads the armed wing. The country is angry, and it waits to hear what the government will do.",
@@ -26470,6 +26518,14 @@
  "te_pa_org.32.d_heir": {
   "en": "Members of the armed wing of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] tried to kill the heir and failed. Those taken alive have talked, and the police now know who leads the armed wing. The country is angry, and it waits to hear what the government will do.",
   "es": "Miembros del brazo armado de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] intentaron matar al heredero y fracasaron. Los capturados con vida han hablado, y la policía sabe ya quién dirige el brazo armado. El país está indignado y espera saber qué hará el gobierno."
+ },
+ "te_pa_org.32.e": {
+  "en": "Declare emergency measures.",
+  "es": "Declarar medidas de emergencia."
+ },
+ "te_pa_org.32.g": {
+  "en": "Hold firm. The state goes on.",
+  "es": "Mantenernos firmes. El Estado continúa."
  },
  "te_pa_org.32.t": {
   "en": "An Attempt Has Failed",
