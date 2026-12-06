@@ -114,8 +114,9 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
   of a chain of switches), ``te_cmg_strip_untouched_results`` and ``te_cmg_carry_traditions`` (``carried_traditions``).
   ``is_candidate`` and ``can_start`` accept the merge's result beside its core cultures (``_primary_cultures``).
 * ``common/country_definitions/zz_te_culture_merge_definitions.txt``: an ``INJECT`` per vanilla formable that lists a
-  part and owns no state in 1836, restating its ``cultures`` list with the merged cultures added
-  (``definition_additions``), so a country whose parts are gone can still form it. The mod's own formables are
+  part and owns no state in 1836, adding the merged cultures to its ``cultures`` list (``definition_additions``; the
+  engine appends an injected list, so the block names only them), so a country whose parts are gone can still form
+  it. The mod's own formables are
   hand-written; ``mod_definition_gaps`` says what they lack.
 * ``common/scripted_triggers/00_a_te_culture_merge_vanilla_triggers.txt``: bare copies of the vanilla triggers in
   ``ledger.TRIGGER_OVERRIDES`` with the merged cultures added (``trigger_override_additions``).
@@ -2473,7 +2474,9 @@ def mod_definition_gaps(root: Path = ROOT, merges: tuple[cfg.Merge, ...] | None 
 
 
 def render_definitions(inventory: dict | None = None) -> str:
-    """``INJECT`` blocks that restate each vanilla formable's ``cultures`` list with the merged cultures added."""
+    """``INJECT`` blocks that add the merged cultures to each vanilla formable's ``cultures`` list. The engine appends an
+    injected list to vanilla's, so a block lists only the additions: restating vanilla's cultures listed each twice, and
+    forming the tag gave the country every copy (Arabia, 2042 in the owner's game, 2026-12-06)."""
     inventory = primary_reads.load() if inventory is None else inventory
     out = _Script()
     out.line(HEADER)
@@ -2483,14 +2486,15 @@ def render_definitions(inventory: dict | None = None) -> str:
     out.line("# each list gains the merged cultures its parts become (owner, 2026-11-09): a Germany that is only German can still")
     out.line("# form the Holy Roman Empire. Only tags that own no state at the 1836 start, so no country begins with a merged")
     out.line("# culture that has no people; a start tag (RUS, PRU, GBR) is left as vanilla has it, so a country that has only")
-    out.line("# the merged culture cannot re-form one. Each block restates vanilla's whole list (from culture_merge_primary_reads.json), so the")
-    out.line("# result is right whether the engine appends an injected list to vanilla's or puts it in its place; the self-check")
-    out.line("# cm_definition_inject reads one tag. Forming adds every listed culture, so te_cmg_strip_untouched_results takes a")
-    out.line("# merged culture whose merge never began off again.")
+    out.line("# the merged culture cannot re-form one. The engine appends an injected `cultures` list to vanilla's, so each block")
+    out.line("# lists only the merged cultures: until 2026-12-06 the blocks restated vanilla's list as well, and a country that")
+    out.line("# formed the tag got each vanilla culture twice (Arabia's four, Germany's two). The self-check cm_definition_inject")
+    out.line("# reads one tag. Forming adds every listed culture, so te_cmg_strip_untouched_results takes a merged culture whose")
+    out.line("# merge never began off again.")
     for tag, gains in definition_additions(inventory).items():
         out.line()
         with out.block("INJECT:%s" % tag):
-            out.line("cultures = { %s }" % " ".join(inventory["formables"][tag]["cultures"] + gains))
+            out.line("cultures = { %s }" % " ".join(gains))
     return out.text()
 
 
