@@ -4987,6 +4987,74 @@
   "en": "Dominion Status for [SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting]",
   "es": "Condición de dominio para [SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting]"
  },
+ "decolonization_events.405.a": {
+  "en": "They have our leave to go ahead.",
+  "es": "Tienen nuestro permiso para seguir adelante."
+ },
+ "decolonization_events.405.b": {
+  "en": "No. Those territories stay under their flag.",
+  "es": "No. Esos territorios siguen bajo su bandera."
+ },
+ "decolonization_events.405.d": {
+  "en": "The government of [SCOPE.sCountry('decol_asking_subject').GetName] asks our leave to release one of its colonies. Its governors have listed the territories it could let go, beginning with the largest, [SCOPE.sState('decol_asked_state').GetName]. The one it releases will form a new nation with the neighboring states [SCOPE.sCountry('decol_asking_subject').GetName] holds where its people are at home.\\n\\n[SCOPE.sCountry('decol_asking_subject').GetName] is our subject, and it will not act without our answer.",
+  "es": "El gobierno de [SCOPE.sCountry('decol_asking_subject').GetName] nos pide permiso para liberar una de sus colonias. Sus gobernadores han enumerado los territorios que podría ceder, empezando por el mayor, [SCOPE.sState('decol_asked_state').GetName]. El que libere formará una nueva nación con los estados vecinos que [SCOPE.sCountry('decol_asking_subject').GetName] posee donde su población está en casa.\\n\\n[SCOPE.sCountry('decol_asking_subject').GetName] es nuestro súbdito y no actuará sin nuestra respuesta."
+ },
+ "decolonization_events.405.d_planned": {
+  "en": "The government of [SCOPE.sCountry('decol_asking_subject').GetName] asks our leave to give up its colonial empire: all [SCOPE.sCountry('decol_asking_subject').MakeScope.Var('decol_asked_count').GetValue|0] of its territories, beginning with the largest, [SCOPE.sState('decol_asked_state').GetName]. Each would form a new nation with the neighboring states where its people are at home, and once the releases begin they cannot be undone.\\n\\n[SCOPE.sCountry('decol_asking_subject').GetName] is our subject, and it will not begin without our answer.",
+  "es": "El gobierno de [SCOPE.sCountry('decol_asking_subject').GetName] nos pide permiso para renunciar a su imperio colonial: los [SCOPE.sCountry('decol_asking_subject').MakeScope.Var('decol_asked_count').GetValue|0] territorios que posee, empezando por el mayor, [SCOPE.sState('decol_asked_state').GetName]. Cada uno formaría una nueva nación con los estados vecinos donde su población está en casa, y una vez que empiecen las liberaciones no podrán deshacerse.\\n\\n[SCOPE.sCountry('decol_asking_subject').GetName] es nuestro súbdito y no empezará sin nuestra respuesta."
+ },
+ "decolonization_events.405.d_round_table": {
+  "en": "The government of [SCOPE.sCountry('decol_asking_subject').GetName] asks our leave to hold a round table with delegates from one of its more peaceful colonies, the largest of them [SCOPE.sState('decol_asked_state').GetName]. The colony it invites would become independent by a negotiated handover and begin on friendly terms with [SCOPE.sCountry('decol_asking_subject').GetName].\\n\\n[SCOPE.sCountry('decol_asking_subject').GetName] is our subject, and it will not open the talks without our answer.",
+  "es": "El gobierno de [SCOPE.sCountry('decol_asking_subject').GetName] nos pide permiso para celebrar una mesa redonda con delegados de una de sus colonias más pacíficas, la mayor de las cuales es [SCOPE.sState('decol_asked_state').GetName]. La colonia invitada se haría independiente mediante una cesión negociada y comenzaría su andadura en términos amistosos con [SCOPE.sCountry('decol_asking_subject').GetName].\\n\\n[SCOPE.sCountry('decol_asking_subject').GetName] es nuestro súbdito y no abrirá las conversaciones sin nuestra respuesta."
+ },
+ "decolonization_events.405.f": {
+  "en": "From the government of [SCOPE.sCountry('decol_asking_subject').GetName] to the government of [ROOT.GetCountry.GetName]. Our governors have reported on each territory we hold: what it costs to keep, what it returns, and how its people regard us. On their advice we have drawn up the instruments to let one or more of them go, beginning with [SCOPE.sState('decol_asked_state').GetName]. Under the terms that bind us to you, our frontiers are not ours alone to change, and the instruments stay unsigned until you answer. Our envoy carries them, with the governors' reports, and will wait in your capital for a reply.",
+  "es": "Del gobierno de [SCOPE.sCountry('decol_asking_subject').GetName] al gobierno de [ROOT.GetCountry.GetName]. Nuestros gobernadores han informado sobre cada territorio que poseemos: lo que cuesta mantenerlo, lo que rinde y cómo nos ve su población. Siguiendo su consejo, hemos preparado los instrumentos para dejar marchar a uno o varios de ellos, empezando por [SCOPE.sState('decol_asked_state').GetName]. Según los términos que nos ligan a ustedes, nuestras fronteras no son solo nuestras para cambiarlas, y los instrumentos seguirán sin firmar hasta que respondan. Nuestro enviado los lleva consigo, junto con los informes de los gobernadores, y esperará en su capital una respuesta."
+ },
+ "decolonization_events.405.t": {
+  "en": "A Subject Asks Leave",
+  "es": "Un súbdito pide permiso"
+ },
+ "decolonization_events.406.a": {
+  "en": "Tell them to let it go.",
+  "es": "Diles que lo dejen marchar."
+ },
+ "decolonization_events.406.a_tt": {
+  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] lets [SCOPE.sState('decol_iw_territory').GetName] go. The territory forms a new nation with the neighboring states [SCOPE.sCountry('decol_iw_subject').GetName] holds where its people are at home.",
+  "es": "[SCOPE.sCountry('decol_iw_subject').GetName] deja marchar [SCOPE.sState('decol_iw_territory').GetName]. El territorio forma una nueva nación con los estados vecinos que [SCOPE.sCountry('decol_iw_subject').GetName] posee donde su población está en casa."
+ },
+ "decolonization_events.406.b": {
+  "en": "Tell them to negotiate the handover.",
+  "es": "Diles que negocien la cesión."
+ },
+ "decolonization_events.406.b_tt": {
+  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] negotiates the handover with the declared government. The territory becomes a new nation, and the talks cost [SCOPE.sCountry('decol_iw_subject').GetName] [concept_authority], easing over a year.",
+  "es": "[SCOPE.sCountry('decol_iw_subject').GetName] negocia la cesión con el gobierno declarado. El territorio se convierte en una nueva nación, y las conversaciones cuestan [concept_authority|l] a [SCOPE.sCountry('decol_iw_subject').GetName], que se recupera a lo largo de un año."
+ },
+ "decolonization_events.406.c": {
+  "en": "Tell them to send their army.",
+  "es": "Diles que envíen su ejército."
+ },
+ "decolonization_events.406.c_slots_tt": {
+  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] is fighting fewer than three wars of independence",
+  "es": "[SCOPE.sCountry('decol_iw_subject').GetName] libra menos de tres guerras de independencia"
+ },
+ "decolonization_events.406.c_tt": {
+  "en": "[SCOPE.sCountry('decol_iw_subject').GetName] fights. The rebels form a nation with the territory, and some three weeks later [SCOPE.sCountry('decol_iw_subject').GetName] is at war to take it back. Each month of the war drains [SCOPE.sCountry('decol_iw_subject').GetName]'s [concept_colonial_stability].",
+  "es": "[SCOPE.sCountry('decol_iw_subject').GetName] combate. Los rebeldes forman una nación con el territorio y, unas tres semanas después, [SCOPE.sCountry('decol_iw_subject').GetName] entra en guerra para recuperarlo. Cada mes de guerra drena la [concept_colonial_stability|l] de [SCOPE.sCountry('decol_iw_subject').GetName]."
+ },
+ "decolonization_events.406.d": {
+  "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence from [SCOPE.sCountry('decol_iw_subject').GetName] and named a provisional government. [SCOPE.sCountry('decol_iw_subject').GetName] rules the territory as our subject, and its government has sent the declaration to us to answer.\\n\\nWe can tell [SCOPE.sCountry('decol_iw_subject').GetName] to let the territory go, to negotiate the handover with those who signed the declaration, or to send its army to put the rising down.",
+  "es": "Un congreso en [SCOPE.sState('decol_iw_territory').GetName] ha declarado la independencia de [SCOPE.sCountry('decol_iw_subject').GetName] y ha nombrado un gobierno provisional. [SCOPE.sCountry('decol_iw_subject').GetName] gobierna el territorio como súbdito nuestro, y su gobierno nos ha remitido la declaración para que respondamos.\\n\\nPodemos decir a [SCOPE.sCountry('decol_iw_subject').GetName] que deje marchar el territorio, que negocie la cesión con quienes firmaron la declaración o que envíe su ejército a sofocar el levantamiento."
+ },
+ "decolonization_events.406.f": {
+  "en": "Remarks heard in [SCOPE.sCountry('decol_iw_subject').GetName] while its government waited for our answer on [SCOPE.sState('decol_iw_territory').GetName].\\n\\n\\\"The garrison in [SCOPE.sState('decol_iw_territory').GetName] holds the towns and has orders to do nothing more until the answer comes from [ROOT.GetCountry.GetName]. Its officers have asked twice what the answer will be.\\\"\\n\\n\\\"My cousin keeps a shop in [SCOPE.sState('decol_iw_territory').GetName]. She writes that the shutters stay down and the congress's flag hangs over the market.\\\"\\n\\n\\\"The congress will talk to us or to [ROOT.GetCountry.GetName], it says, and does not care which, so long as somebody names a date for the withdrawal.\\\"",
+  "es": "Comentarios oídos en [SCOPE.sCountry('decol_iw_subject').GetName] mientras su gobierno esperaba nuestra respuesta sobre [SCOPE.sState('decol_iw_territory').GetName].\\n\\n«La guarnición de [SCOPE.sState('decol_iw_territory').GetName] controla las ciudades y tiene órdenes de no hacer nada más hasta que llegue la respuesta de [ROOT.GetCountry.GetName]. Sus oficiales han preguntado dos veces cuál será.»\\n\\n«Mi prima tiene una tienda en [SCOPE.sState('decol_iw_territory').GetName]. Escribe que las persianas siguen bajadas y que la bandera del congreso ondea sobre el mercado.»\\n\\n«El congreso hablará con nosotros o con [ROOT.GetCountry.GetName], dice, y le da igual con quién, siempre que alguien fije una fecha para la retirada.»"
+ },
+ "decolonization_events.406.t": {
+  "en": "Our Subject's Colony Declares",
+  "es": "La colonia de nuestro súbdito se declara"
+ },
  "decolonization_events.5.a": {
   "en": "Extend the hand of friendship.",
   "es": "Tender la mano de la amistad."
@@ -5282,6 +5350,10 @@
  "decolonization_events.70.d_settlers": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nOur own people there, [SCOPE.sState('decol_iw_territory').MakeScope.ScriptValue('colonial_territory_primary_share_value')|%0] of the territory, are arming in the towns. Their committees have sent word as well: they will not leave, whatever the government decides.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
   "es": "Un congreso en [SCOPE.sState('decol_iw_territory').GetName] ha declarado la independencia y ha nombrado un gobierno provisional. Los combatientes [SCOPE.sCulture('decol_iw_culture').GetName] controlan el campo fuera de nuestras ciudades de guarnición, y el congreso ha hecho saber a nuestra capital que discutirá la fecha de nuestra retirada y nada más.\\n\\nNuestra propia gente allí, el [SCOPE.sState('decol_iw_territory').MakeScope.ScriptValue('colonial_territory_primary_share_value')|%0] del territorio, se está armando en las ciudades. Sus comités también han hecho saber que no se irán, decida lo que decida el gobierno.\\n\\nPodemos dejarlo marchar, negociar el traspaso con quienes firmaron la declaración o enviar al ejército a sofocarlo."
+ },
+ "decolonization_events.70.e": {
+  "en": "Refer it to our overlord.",
+  "es": "Remitirlo a nuestro soberano."
  },
  "decolonization_events.70.f": {
   "en": "To the colonial administration and to the government it answers to, from the national congress of [SCOPE.sState('decol_iw_territory').GetName]. The congress, meeting with delegates from every district, has today declared this territory independent and appointed a provisional government until elections can be held. The officials of the colonial administration may leave with their families and their property. Its soldiers may leave with their personal arms, by routes the provisional government will name. Our delegates are ready to meet yours to settle the date and the terms of the withdrawal. They have no authority to discuss anything else, and they will not attend any meeting at which independence itself is put in question.",
@@ -9139,6 +9211,10 @@
   "en": "Demand the return of [SCOPE.sState('irr_demanded_state').GetName]",
   "es": "Exigir la devolución de [SCOPE.sState('irr_demanded_state').GetName]"
  },
+ "irredentism.1.c.overlord_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] is a subject of [SCOPE.sCountry('irr_target_overlord').GetName]. Therefore, if [SCOPE.sCountry('target_country').GetName] agrees to cede [SCOPE.sState('irr_demanded_state').GetName], [SCOPE.sCountry('irr_target_overlord').GetName] must agree as well. If [SCOPE.sCountry('irr_target_overlord').GetName] forbids the cession, we will open a diplomatic play to take [SCOPE.sState('irr_demanded_state').GetName] by force.",
+  "es": "[SCOPE.sCountry('target_country').GetName] es súbdito de [SCOPE.sCountry('irr_target_overlord').GetName]. Por tanto, si [SCOPE.sCountry('target_country').GetName] accede a ceder [SCOPE.sState('irr_demanded_state').GetName], [SCOPE.sCountry('irr_target_overlord').GetName] también debe acceder. Si [SCOPE.sCountry('irr_target_overlord').GetName] prohíbe la cesión, abriremos una jugada diplomática para tomar [SCOPE.sState('irr_demanded_state').GetName] por la fuerza."
+ },
  "irredentism.1.c.tt": {
   "en": "[SCOPE.sCountry('target_country').GetName] will be asked to return [SCOPE.sState('irr_demanded_state').GetName]. If they refuse, we will open a diplomatic play to take it by force",
   "es": "Se pedirá a [SCOPE.sCountry('target_country').GetName] que devuelva [SCOPE.sState('irr_demanded_state').GetName]. Si se niega, abriremos una jugada diplomática para tomar el territorio por la fuerza"
@@ -9243,6 +9319,74 @@
   "en": "[SCOPE.sCountry('irr_bloc_leader').GetName] Forbids the Union",
   "es": "[SCOPE.sCountry('irr_bloc_leader').GetName] prohíbe la unión"
  },
+ "irredentism.14.a": {
+  "en": "Let [SCOPE.sCountry('target_country').GetName] cede [SCOPE.sState('irr_demanded_state').GetName]",
+  "es": "Que [SCOPE.sCountry('target_country').GetName] ceda [SCOPE.sState('irr_demanded_state').GetName]"
+ },
+ "irredentism.14.a.last_state_tt": {
+  "en": "[SCOPE.sState('irr_demanded_state').GetName] is the last state of [SCOPE.sCountry('target_country').GetName]. Therefore [SCOPE.sCountry('target_country').GetName] will cease to exist.",
+  "es": "[SCOPE.sState('irr_demanded_state').GetName] es el último estado de [SCOPE.sCountry('target_country').GetName]. Por tanto, [SCOPE.sCountry('target_country').GetName] dejará de existir."
+ },
+ "irredentism.14.b": {
+  "en": "Forbid the cession",
+  "es": "Prohibir la cesión"
+ },
+ "irredentism.14.b.no_play_tt": {
+  "en": "Neither [SCOPE.sCountry('irr_unifier').GetName] nor [SCOPE.sCountry('target_country').GetName] can enter a new diplomatic play now. Therefore no play opens, and forbidding the cession costs twice as much.",
+  "es": "Ni [SCOPE.sCountry('irr_unifier').GetName] ni [SCOPE.sCountry('target_country').GetName] pueden entrar ahora en una nueva jugada diplomática. Por tanto, no se abre ninguna jugada, y prohibir la cesión cuesta el doble."
+ },
+ "irredentism.14.b.tt": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play against [SCOPE.sCountry('target_country').GetName] to take [SCOPE.sState('irr_demanded_state').GetName] by force.",
+  "es": "[SCOPE.sCountry('irr_unifier').GetName] abrirá una jugada diplomática contra [SCOPE.sCountry('target_country').GetName] para tomar [SCOPE.sState('irr_demanded_state').GetName] por la fuerza."
+ },
+ "irredentism.14.d": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], which shares a culture with [SCOPE.sCountry('target_country').GetName], has demanded that [SCOPE.sCountry('target_country').GetName] hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. [SCOPE.sCountry('target_country').GetName], our subject, has agreed to cede the state. The cession needs our consent. If we allow it, [SCOPE.sState('irr_demanded_state').GetName] passes to [SCOPE.sCountry('irr_unifier').GetName] without a war. If we forbid it, [SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play against [SCOPE.sCountry('target_country').GetName] to take the state, and the people of [SCOPE.sCountry('target_country').GetName] who wanted to join [SCOPE.sCountry('irr_unifier').GetName] will resent our decision.",
+  "es": "[SCOPE.sCountry('irr_unifier').GetName], que comparte cultura con [SCOPE.sCountry('target_country').GetName], ha exigido que [SCOPE.sCountry('target_country').GetName] le entregue [SCOPE.sState('irr_demanded_state').GetName], donde vive gente de esa cultura. [SCOPE.sCountry('target_country').GetName], súbdito nuestro, ha accedido a ceder el estado. La cesión necesita nuestro consentimiento. Si la permitimos, [SCOPE.sState('irr_demanded_state').GetName] pasará a [SCOPE.sCountry('irr_unifier').GetName] sin guerra. Si la prohibimos, [SCOPE.sCountry('irr_unifier').GetName] abrirá una jugada diplomática contra [SCOPE.sCountry('target_country').GetName] para tomar el estado, y la gente de [SCOPE.sCountry('target_country').GetName] que quería unirse a [SCOPE.sCountry('irr_unifier').GetName] nos guardará rencor por nuestra decisión."
+ },
+ "irredentism.14.f": {
+  "en": "The envoy of [SCOPE.sCountry('target_country').GetName], to our foreign minister:\\n\\n\\\"My government has answered the note from [SCOPE.sCountry('irr_unifier').GetName] and accepted its terms. Under our arrangement with you, the cession is not ours to make alone. The people of [SCOPE.sState('irr_demanded_state').GetName] are divided. Families with relatives in [SCOPE.sCountry('irr_unifier').GetName] would change flags tomorrow. Others have built their lives under our government and want nothing changed. My government chose a cession over a war it cannot win. Whatever you decide, it will carry out, and I will take your answer home on the day you give it.\\\"",
+  "es": "El enviado de [SCOPE.sCountry('target_country').GetName], a nuestro ministro de Exteriores:\\n\\n«Mi gobierno ha respondido a la nota de [SCOPE.sCountry('irr_unifier').GetName] y ha aceptado sus condiciones. Según nuestro acuerdo con ustedes, la cesión no nos corresponde hacerla en solitario. La gente de [SCOPE.sState('irr_demanded_state').GetName] está dividida. Las familias con parientes en [SCOPE.sCountry('irr_unifier').GetName] cambiarían de bandera mañana mismo. Otros han construido su vida bajo nuestro gobierno y no quieren que nada cambie. Mi gobierno prefirió una cesión a una guerra que no puede ganar. Decidan lo que decidan, lo cumplirá, y yo llevaré su respuesta a casa el mismo día en que la den.»"
+ },
+ "irredentism.14.lapsed_tt": {
+  "en": "The demand has lapsed. [SCOPE.sCountry('target_country').GetName] is no longer our subject, or [SCOPE.sState('irr_demanded_state').GetName] has changed hands.",
+  "es": "La exigencia ha caducado. [SCOPE.sCountry('target_country').GetName] ya no es súbdito nuestro, o [SCOPE.sState('irr_demanded_state').GetName] ha cambiado de manos."
+ },
+ "irredentism.14.t": {
+  "en": "[SCOPE.sCountry('target_country').GetName] Agrees to Cede [SCOPE.sState('irr_demanded_state').GetName]",
+  "es": "[SCOPE.sCountry('target_country').GetName] accede a ceder [SCOPE.sState('irr_demanded_state').GetName]"
+ },
+ "irredentism.15.a": {
+  "en": "Stand by [SCOPE.sCountry('target_country').GetName]",
+  "es": "Apoyar a [SCOPE.sCountry('target_country').GetName]"
+ },
+ "irredentism.15.a.tt": {
+  "en": "We join the diplomatic play on the side of [SCOPE.sCountry('target_country').GetName]. If the play ends in war, we will fight in it.",
+  "es": "Nos unimos a la jugada diplomática del lado de [SCOPE.sCountry('target_country').GetName]. Si la jugada acaba en guerra, combatiremos en ella."
+ },
+ "irredentism.15.b": {
+  "en": "Leave [SCOPE.sCountry('target_country').GetName] to answer alone",
+  "es": "Dejar que [SCOPE.sCountry('target_country').GetName] responda en solitario"
+ },
+ "irredentism.15.b.tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] will face the play alone.",
+  "es": "[SCOPE.sCountry('target_country').GetName] afrontará la jugada en solitario."
+ },
+ "irredentism.15.d": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], which claims lands of its own culture in [SCOPE.sCountry('target_country').GetName], has opened a diplomatic play against [SCOPE.sCountry('target_country').GetName], our subject. [SCOPE.sCountry('target_country').GetName] conducts its own foreign affairs. Therefore [SCOPE.sCountry('target_country').GetName] will face the play alone unless we join it. If [SCOPE.sCountry('target_country').GetName] backs down, or loses the war that may follow, [SCOPE.sCountry('irr_unifier').GetName] will take what it demands. A demand to annex [SCOPE.sCountry('target_country').GetName] would end it as a country.",
+  "es": "[SCOPE.sCountry('irr_unifier').GetName], que reclama tierras de su propia cultura en [SCOPE.sCountry('target_country').GetName], ha abierto una jugada diplomática contra [SCOPE.sCountry('target_country').GetName], súbdito nuestro. [SCOPE.sCountry('target_country').GetName] dirige por sí mismo sus asuntos exteriores. Por tanto, [SCOPE.sCountry('target_country').GetName] afrontará la jugada en solitario a menos que nos unamos a ella. Si [SCOPE.sCountry('target_country').GetName] cede, o pierde la guerra que podría seguir, [SCOPE.sCountry('irr_unifier').GetName] se llevará lo que exige. Una exigencia de anexar a [SCOPE.sCountry('target_country').GetName] acabaría con su existencia como país."
+ },
+ "irredentism.15.f": {
+  "en": "From our resident in [SCOPE.sCountry('target_country').GetName], to the Foreign Ministry:\\n\\nThe government here learned of the demand from the evening papers, an hour before the note from [SCOPE.sCountry('irr_unifier').GetName] arrived. The cabinet sat through the night. The army has been told to stay in its barracks, and the prime minister has said in private that the country cannot stand against [SCOPE.sCountry('irr_unifier').GetName] alone. In the border districts some households have put out the flag of [SCOPE.sCountry('irr_unifier').GetName], and others have taken theirs in. The cabinet is proud of conducting its own foreign policy and will not ask for our help outright. It is waiting all the same to learn whether we will stand beside it. My next report follows by the morning bag.",
+  "es": "De nuestro residente en [SCOPE.sCountry('target_country').GetName], al Ministerio de Exteriores:\\n\\nEl gobierno de aquí supo de la exigencia por los periódicos de la tarde, una hora antes de que llegara la nota de [SCOPE.sCountry('irr_unifier').GetName]. El gabinete pasó la noche reunido. Se ha ordenado al ejército permanecer en sus cuarteles, y el primer ministro ha dicho en privado que el país no puede hacer frente a [SCOPE.sCountry('irr_unifier').GetName] en solitario. En los distritos fronterizos, algunos hogares han sacado la bandera de [SCOPE.sCountry('irr_unifier').GetName] y otros han recogido la suya. El gabinete se enorgullece de dirigir su propia política exterior y no pedirá abiertamente nuestra ayuda. Aun así, espera saber si nos pondremos a su lado. Mi próximo informe seguirá por la valija de la mañana."
+ },
+ "irredentism.15.lapsed_tt": {
+  "en": "The moment has passed. The play is over or has become a war, [SCOPE.sCountry('target_country').GetName] is no longer our subject, or we are already in another diplomatic play.",
+  "es": "El momento ha pasado. La jugada ha terminado o se ha convertido en guerra, [SCOPE.sCountry('target_country').GetName] ya no es súbdito nuestro, o ya estamos en otra jugada diplomática."
+ },
+ "irredentism.15.t": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName] Moves Against [SCOPE.sCountry('target_country').GetName]",
+  "es": "[SCOPE.sCountry('irr_unifier').GetName] se mueve contra [SCOPE.sCountry('target_country').GetName]"
+ },
  "irredentism.2.a": {
   "en": "Refuse. They will have to take it by force.",
   "es": "Negarnos. Tendrán que tomarlo por la fuerza."
@@ -9254,6 +9398,10 @@
  "irredentism.2.b": {
   "en": "Cede [SCOPE.sState('irr_demanded_state').GetName] peacefully",
   "es": "Ceder [SCOPE.sState('irr_demanded_state').GetName] pacíficamente"
+ },
+ "irredentism.2.b.overlord_tt": {
+  "en": "Our overlord, [SCOPE.sCountry('irr_target_overlord').GetName], must agree to the cession. If [SCOPE.sCountry('irr_target_overlord').GetName] forbids it, [SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play against us to take [SCOPE.sState('irr_demanded_state').GetName] by force.",
+  "es": "Nuestro soberano, [SCOPE.sCountry('irr_target_overlord').GetName], debe acceder a la cesión. Si [SCOPE.sCountry('irr_target_overlord').GetName] la prohíbe, [SCOPE.sCountry('irr_unifier').GetName] abrirá una jugada diplomática contra nosotros para tomar [SCOPE.sState('irr_demanded_state').GetName] por la fuerza."
  },
  "irredentism.2.d": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] without a war. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to take it.",
@@ -21863,17 +22011,45 @@
   "en": "Note it in the log.",
   "es": "Anotémoslo en el registro."
  },
+ "space_race_events.92.d_caught": {
+  "en": "Forces of [SCOPE.sCountry('sr_cf_enemy').GetName] caught our colony fleet bound for [ROOT.GetCountry.GetCustom('sr_cf_notice_caught_target_name')] at [ROOT.GetCountry.GetCustom('sr_cf_notice_loc_name')]. The colony fleet had no warships to cover it, and it could not slip away. The enemy destroyed all the colony ships aboard. We lost #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_caught')|0]#! points of colony ship strength.",
+  "es": "Fuerzas de [SCOPE.sCountry('sr_cf_enemy').GetName] han dado caza a nuestra flota colonial con destino a [ROOT.GetCountry.GetCustom('sr_cf_notice_caught_target_name')] en [ROOT.GetCountry.GetCustom('sr_cf_notice_loc_name')]. La flota colonial no tenía buques de guerra que la cubrieran y no pudo escabullirse. El enemigo destruyó todas las naves coloniales a bordo. Perdimos #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_caught')|0]#! puntos de fuerza de naves coloniales."
+ },
+ "space_race_events.92.d_caught_here": {
+  "en": "Forces of [SCOPE.sCountry('sr_cf_enemy').GetName] caught our colony fleet at [ROOT.GetCountry.GetCustom('sr_cf_notice_loc_name')]. The colony fleet had no warships to cover it, and it could not slip away. The enemy destroyed all the colony ships aboard. We lost #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_caught')|0]#! points of colony ship strength.",
+  "es": "Fuerzas de [SCOPE.sCountry('sr_cf_enemy').GetName] han dado caza a nuestra flota colonial en [ROOT.GetCountry.GetCustom('sr_cf_notice_loc_name')]. La flota colonial no tenía buques de guerra que la cubrieran y no pudo escabullirse. El enemigo destruyó todas las naves coloniales a bordo. Perdimos #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_caught')|0]#! puntos de fuerza de naves coloniales."
+ },
+ "space_race_events.92.d_caught_many": {
+  "en": "Enemy forces caught #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_caught_fleets')|0]#! of our colony fleets. Those colony fleets had no warships to cover them, and they could not slip away. The enemy destroyed all the colony ships aboard. We lost #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_caught')|0]#! points of colony ship strength in all.",
+  "es": "Fuerzas enemigas han dado caza a #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_caught_fleets')|0]#! de nuestras flotas coloniales. Esas flotas coloniales no tenían buques de guerra que las cubrieran y no pudieron escabullirse. El enemigo destruyó todas las naves coloniales a bordo. En total perdimos #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_caught')|0]#! puntos de fuerza de naves coloniales."
+ },
  "space_race_events.92.d_diverted": {
   "en": "Our colony fleet reached [ROOT.GetCountry.GetCustom('sr_cf_notice_target_name')] to find another power's settlement already standing there. Rather than turn back, its commander took the fleet on to [ROOT.GetCountry.GetCustom('sr_cf_notice_founded_name')], still unclaimed, and founded our colony there.",
   "es": "Nuestra flota colonial llegó a [ROOT.GetCountry.GetCustom('sr_cf_notice_target_name')] y se encontró con que allí ya se alzaba el asentamiento de otra potencia. En lugar de dar media vuelta, su comandante llevó la flota hasta [ROOT.GetCountry.GetCustom('sr_cf_notice_founded_name')], todavía sin reclamar, y fundó allí nuestra colonia."
+ },
+ "space_race_events.92.d_diverted_left": {
+  "en": "$space_race_events.92.d_diverted$ The colony fleet has #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_left')|0]#! points of colony ship strength left. It waits there for our orders.",
+  "es": "$space_race_events.92.d_diverted$ A la flota colonial le quedan #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_cf_notice_left')|0]#! puntos de fuerza de naves coloniales. Espera allí nuestras órdenes."
  },
  "space_race_events.92.d_lost": {
   "en": "Our colony fleet reached [ROOT.GetCountry.GetCustom('sr_cf_notice_target_name')] to find it, and every other site within its reach, already claimed. With no free ground to land on and no propellant to go further, the expedition is lost.",
   "es": "Nuestra flota colonial llegó a [ROOT.GetCountry.GetCustom('sr_cf_notice_target_name')] y descubrió que ese lugar, igual que todos los demás emplazamientos a su alcance, ya estaba reclamado. Sin terreno libre donde posarse ni combustible para ir más lejos, la expedición está perdida."
  },
+ "space_race_events.92.d_waiting": {
+  "en": "Our colony fleet reached [ROOT.GetCountry.GetCustom('sr_cf_notice_target_name')], but we can no longer found our colony there. [ROOT.GetCountry.GetCustom('sr_cf_notice_target_why')] No other site at that location is open to the colony ships the fleet carries. The fleet holds its position and waits for our orders. If a site there of its stage or an earlier one comes free, we can found it with Found. We can also bring the fleet home, where our next automatic launch sends it on in place of a new colony ship. Or we can send it to another location and found a colony there with Found.",
+  "es": "Nuestra flota colonial llegó a [ROOT.GetCountry.GetCustom('sr_cf_notice_target_name')], pero ya no podemos fundar allí nuestra colonia. [ROOT.GetCountry.GetCustom('sr_cf_notice_target_why')] Ningún otro emplazamiento de ese lugar está abierto a las naves coloniales que lleva la flota. La flota mantiene su posición y espera nuestras órdenes. Si queda libre allí un emplazamiento de su fase o de una anterior, podemos fundarlo con «Fundar». También podemos traer la flota de vuelta a casa, donde nuestro próximo lanzamiento automático la enviará de nuevo en lugar de una nave colonial nueva. O podemos enviarla a otro lugar y fundar allí una colonia con «Fundar»."
+ },
  "space_race_events.92.f": {
   "en": "\\\"The fleet's first pictures of the landing site came in this morning, and there was a settlement already on it: habitats, a landing pad, another power's markings. The commander had planned for this, and so had we. We worked through the other sites within reach of the propellant the fleet had left, one at a time, checking each against the latest claims. The commander's reports and our own reckoning are in the log, in the order they were made.\\\"\\n\\n— Flight Director, Mission Control",
   "es": "«Las primeras imágenes de la flota del lugar de aterrizaje llegaron esta mañana, y ya había un asentamiento en él: hábitats, una plataforma de aterrizaje, marcas de otra potencia. El comandante lo había previsto, y nosotros también. Repasamos uno a uno los demás emplazamientos al alcance del propelente que le quedaba a la flota, comprobando cada uno con las últimas reclamaciones. Los informes del comandante y nuestros propios cálculos están en el registro, en el orden en que se hicieron.»\\n\\n— Director de vuelo, Control de misión"
+ },
+ "space_race_events.92.f_caught": {
+  "en": "Report of the Flight Director, Mission Control\\n\\nWe lost the colony fleet's telemetry a little after four in the morning. The last frames show the flash of enemy fire, and then nothing more. The colony ships carried no crews, so no one was aboard to lose. What is gone is the hardware, and the years of work that went into it.\\n\\nThose frames are enclosed, with the tracking data from the hour before.",
+  "es": "Informe del director de vuelo, Control de misión\\n\\nPerdimos la telemetría de la flota colonial poco después de las cuatro de la madrugada. Los últimos fotogramas muestran el destello del fuego enemigo y luego nada más. Las naves coloniales no llevaban tripulación, así que no había nadie a bordo que perder. Lo que se ha ido es el equipo y los años de trabajo que costó.\\n\\nAdjuntamos esos fotogramas, junto con los datos de seguimiento de la hora anterior."
+ },
+ "space_race_events.92.t_caught": {
+  "en": "Colony Fleet Intercepted",
+  "es": "Flota colonial interceptada"
  },
  "space_race_events.92.t_diverted": {
   "en": "Another Flag Already Flies",
@@ -21882,6 +22058,22 @@
  "space_race_events.92.t_lost": {
   "en": "A Fleet With Nowhere to Land",
   "es": "Una flota sin lugar donde posarse"
+ },
+ "space_race_events.92.t_waiting": {
+  "en": "No Ground Left to Settle",
+  "es": "Sin tierra donde asentarse"
+ },
+ "space_race_events.92.why_claimed": {
+  "en": "The site has already been claimed.",
+  "es": "El emplazamiento ya ha sido reclamado."
+ },
+ "space_race_events.92.why_closed": {
+  "en": "Our program may not settle that far out yet.",
+  "es": "Nuestro programa aún no puede asentarse tan lejos."
+ },
+ "space_race_events.92.why_ruined": {
+  "en": "The site lies in ruins.",
+  "es": "El emplazamiento está en ruinas."
  },
  "space_race_events.93.a": {
   "en": "Bring them home.",
@@ -24432,8 +24624,8 @@
   "es": "Poner en cola un módulo de cada tipo en nuestra primera colonia y fabricar ya"
  },
  "te_debug_space_race.4.d": {
-  "en": "Console-only shortcuts for testing colony modules and Extraplanetary Base room under Simple and Full Colonies. The lines go to debug.log as TE_SR_MODULES.",
-  "es": "Atajos solo para consola para probar los módulos coloniales y el espacio de la Base extraplanetaria con colonias simples y colonias completas. Las líneas se escriben en debug.log como TE_SR_MODULES."
+  "en": "Console-only shortcuts for testing colony modules and Extraplanetary Mine room under Simple and Full Colonies. The lines go to debug.log as TE_SR_MODULES.",
+  "es": "Atajos solo para consola para probar los módulos coloniales y el espacio para minas extraplanetarias con colonias simples y colonias completas. Las líneas se escriben en debug.log como TE_SR_MODULES."
  },
  "te_debug_space_race.4.e": {
   "en": "Land every one of our module shipments now",
@@ -24444,8 +24636,8 @@
   "es": "«Atorníllalo, conéctalo, y que alguien me consiga cinco mil personas.»"
  },
  "te_debug_space_race.4.g": {
-  "en": "Recompute our Extraplanetary Base room now",
-  "es": "Recalcular ahora el espacio de nuestra Base extraplanetaria"
+  "en": "Recompute our Extraplanetary Mine room now",
+  "es": "Recalcular ahora el espacio para minas extraplanetarias de nuestro país"
  },
  "te_debug_space_race.4.h": {
   "en": "Finish every module level we are taking down now",
@@ -25760,8 +25952,8 @@
   "es": "Respaldamos a la empresa: su concesión se mantiene bajo nuestra bandera, nuestra Implicación en la región aumenta, y la garantizamos como si la hubiéramos respaldado desde el principio. Nuestro prestigio y nuestra autoridad se resienten durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! años."
  },
  "te_pa.142.a.tt_frontier": {
-  "en": "We back the firm: its trading post stays under our flag, our Involvement in the region rises, and we stake a claim to the land around it and take colonization rights over it, with a ten-year truce, as if we had backed it at first. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years.",
-  "es": "Respaldamos a la empresa: su puesto comercial se mantiene bajo nuestra bandera, nuestra Implicación en la región aumenta, y reclamamos la tierra que lo rodea y obtenemos derechos de colonización sobre ella, con una tregua de diez años, como si la hubiéramos respaldado desde el principio. Nuestro prestigio y nuestra autoridad se resienten durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! años."
+  "en": "We back the firm, as if we had backed it at first. Its trading post stays under our flag, and our Involvement in the region rises. We stake a claim to the land around it and take colonization rights over it, with a ten-year truce. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years.",
+  "es": "Respaldamos a la empresa, como si la hubiéramos respaldado desde el principio. Su puesto comercial se mantiene bajo nuestra bandera y nuestra Implicación en la región aumenta. Reclamamos la tierra que lo rodea y obtenemos derechos de colonización sobre ella, con una tregua de diez años. Nuestro prestigio y nuestra autoridad se resienten durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! años."
  },
  "te_pa.142.b": {
   "en": "Pay them, and close the concession.",
@@ -26191,6 +26383,114 @@
   "en": "Under Arms",
   "es": "En armas"
  },
+ "te_pa_org.20.b": {
+  "en": "Let them march, and line the route with police.",
+  "es": "Que desfilen, y bordeemos la ruta de policías."
+ },
+ "te_pa_org.20.c": {
+  "en": "Forbid the march.",
+  "es": "Prohibir el desfile."
+ },
+ "te_pa_org.20.d": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has announced that its militia will march through the capital. Its members will walk in ranks and in uniform behind their banners. Its leaders say the march is lawful and peaceful. The organizations of the left say it is meant to frighten them, and that they will not stand aside if it comes through their districts.",
+  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] ha anunciado que su milicia desfilará por la capital. Sus miembros marcharán en filas y de uniforme tras sus estandartes. Sus dirigentes dicen que el desfile es legal y pacífico. Las organizaciones de izquierdas dicen que su objetivo es intimidarlas y que no se apartarán si pasa por sus barrios."
+ },
+ "te_pa_org.20.f": {
+  "en": "The tailor on the square had sewn armbands for three weeks and kept them in a box under the counter. On the morning of the march he set the box on the counter and stood behind it. Young men came in by twos, paid, and pinned the bands on at his mirror. One asked whether he meant to close the shop while the column passed. \\\"I will be at the window,\\\" the tailor said, \\\"like everyone else on this street.\\\" He folded the bands as they went, counted the coins into the drawer and wrote each sale in the back of his order book.",
+  "es": "El sastre de la plaza llevaba tres semanas cosiendo brazaletes y los guardaba en una caja bajo el mostrador. La mañana del desfile puso la caja sobre el mostrador y se quedó detrás. Los jóvenes entraban de dos en dos, pagaban y se prendían los brazaletes ante su espejo. Uno le preguntó si pensaba cerrar la tienda mientras pasara la columna. —Estaré en la ventana —dijo el sastre—, como todos en esta calle. Fue doblando los brazaletes a medida que salían, contó las monedas en el cajón y anotó cada venta al final de su libro de pedidos."
+ },
+ "te_pa_org.20.t": {
+  "en": "The Militia Marches",
+  "es": "Marcha la milicia"
+ },
+ "te_pa_org.3.a": {
+  "en": "Bring the organization's leaders to trial.",
+  "es": "Llevar a los dirigentes de la organización ante la justicia."
+ },
+ "te_pa_org.3.b": {
+  "en": "Ban the organization.",
+  "es": "Prohibir la organización."
+ },
+ "te_pa_org.3.c": {
+  "en": "Send the police after its network and its armed wing.",
+  "es": "Lanzar a la policía contra su red y su brazo armado."
+ },
+ "te_pa_org.3.d": {
+  "en": "Armed members of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] have attacked the people of [SCOPE.sState('te_pa_org_ev_state').GetName] who have the lowest [concept_acceptance] in our country. [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_dead').GetValue|K] of them were killed, and [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_fled').GetValue|K] have fled abroad, the largest group of them to [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_dest').GetCountry.GetName]. The attackers did not hide who they were, and the organization's leaders have not denied it.",
+  "es": "Miembros armados de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] han atacado a la gente de [SCOPE.sState('te_pa_org_ev_state').GetName] que tiene la [concept_acceptance|l] más baja de nuestro país. [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_dead').GetValue|K] de ellos murieron y [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_fled').GetValue|K] han huido al extranjero, el grupo más numeroso a [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_dest').GetCountry.GetName]. Los atacantes no ocultaron quiénes eran, y los dirigentes de la organización no lo han negado."
+ },
+ "te_pa_org.3.d_abroad": {
+  "en": "Armed members of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] have attacked the people of [SCOPE.sState('te_pa_org_ev_state').GetName] who have the lowest [concept_acceptance] in our country. [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_dead').GetValue|K] of them were killed, and [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_fled').GetValue|K] have fled abroad, to countries where their own people live or to neighbors that would take them in. The attackers did not hide who they were, and the organization's leaders have not denied it.",
+  "es": "Miembros armados de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] han atacado a la gente de [SCOPE.sState('te_pa_org_ev_state').GetName] que tiene la [concept_acceptance|l] más baja de nuestro país. [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_dead').GetValue|K] de ellos murieron y [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_fled').GetValue|K] han huido al extranjero, a países donde vive su propia gente o a vecinos que los acogerían. Los atacantes no ocultaron quiénes eran, y los dirigentes de la organización no lo han negado."
+ },
+ "te_pa_org.3.d_none_fled": {
+  "en": "Armed members of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] have attacked the people of [SCOPE.sState('te_pa_org_ev_state').GetName] who have the lowest [concept_acceptance] in our country. [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_dead').GetValue|K] of them were killed. None of the survivors has left the country. The attackers did not hide who they were, and the organization's leaders have not denied it.",
+  "es": "Miembros armados de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] han atacado a la gente de [SCOPE.sState('te_pa_org_ev_state').GetName] que tiene la [concept_acceptance|l] más baja de nuestro país. [ROOT.GetCountry.MakeScope.Var('te_pa_c_deed_dead').GetValue|K] de ellos murieron. Ninguno de los supervivientes ha abandonado el país. Los atacantes no ocultaron quiénes eran, y los dirigentes de la organización no lo han negado."
+ },
+ "te_pa_org.3.e": {
+  "en": "Put [SCOPE.sState('te_pa_org_ev_state').GetName] under guard.",
+  "es": "Poner [SCOPE.sState('te_pa_org_ev_state').GetName] bajo vigilancia."
+ },
+ "te_pa_org.3.g": {
+  "en": "We will take no action against them now.",
+  "es": "Por ahora no tomaremos ninguna medida contra ellos."
+ },
+ "te_pa_org.3.t": {
+  "en": "Attack in [SCOPE.sState('te_pa_org_ev_state').GetName]",
+  "es": "Ataque en [SCOPE.sState('te_pa_org_ev_state').GetName]"
+ },
+ "te_pa_org.30.a": {
+  "en": "Bring its leaders to trial.",
+  "es": "Llevar a sus dirigentes ante la justicia."
+ },
+ "te_pa_org.30.d": {
+  "en": "Our head of state is dead, shot by members of the armed wing of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. The killers were known to the police within the day. The government has passed to the successor the law names, and the country waits to hear what it will do.",
+  "es": "Nuestro jefe de Estado ha muerto, abatido a tiros por miembros del brazo armado de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. La policía conocía a los asesinos en el mismo día. El gobierno ha pasado al sucesor que designa la ley, y el país espera saber qué hará."
+ },
+ "te_pa_org.30.g": {
+  "en": "Hold firm. The state goes on.",
+  "es": "Mantenernos firmes. El Estado continúa."
+ },
+ "te_pa_org.30.t": {
+  "en": "The Head of State Is Killed",
+  "es": "Muere el jefe de Estado"
+ },
+ "te_pa_org.31.d": {
+  "en": "The heir is dead, killed by members of the armed wing of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. The killers were known to the police within the day. The succession passes to the next in line, and the country waits to hear what the government will do.",
+  "es": "El heredero ha muerto, asesinado por miembros del brazo armado de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. La policía conocía a los asesinos en el mismo día. La sucesión pasa al siguiente en la línea, y el país espera saber qué hará el gobierno."
+ },
+ "te_pa_org.31.t": {
+  "en": "The Heir Is Killed",
+  "es": "Muere el heredero"
+ },
+ "te_pa_org.32.d": {
+  "en": "Members of the armed wing of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] tried to kill our head of state and failed. Those taken alive have talked, and the police now know who leads the armed wing. The country is angry, and it waits to hear what the government will do.",
+  "es": "Miembros del brazo armado de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] intentaron matar a nuestro jefe de Estado y fracasaron. Los capturados con vida han hablado, y la policía sabe ya quién dirige el brazo armado. El país está indignado y espera saber qué hará el gobierno."
+ },
+ "te_pa_org.32.d_heir": {
+  "en": "Members of the armed wing of the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] tried to kill the heir and failed. Those taken alive have talked, and the police now know who leads the armed wing. The country is angry, and it waits to hear what the government will do.",
+  "es": "Miembros del brazo armado de [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] intentaron matar al heredero y fracasaron. Los capturados con vida han hablado, y la policía sabe ya quién dirige el brazo armado. El país está indignado y espera saber qué hará el gobierno."
+ },
+ "te_pa_org.32.t": {
+  "en": "An Attempt Has Failed",
+  "es": "Un atentado fallido"
+ },
+ "te_pa_org.4.a": {
+  "en": "We will answer for it.",
+  "es": "Responderemos por ello."
+ },
+ "te_pa_org.4.d": {
+  "en": "Six months have passed since the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] attacked civilians in [SCOPE.sStateRegion('te_pa_org_ev_region').GetName], and we have taken no action against it. The governments of the countries that took in those who fled, and of the countries where the victims' own people live, now hold us responsible for the attack. So do the survivors, and many others in [SCOPE.sStateRegion('te_pa_org_ev_region').GetName].",
+  "es": "Han pasado seis meses desde que [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] atacó a civiles en [SCOPE.sStateRegion('te_pa_org_ev_region').GetName], y no hemos tomado medida alguna contra ella. Los gobiernos de los países que acogieron a quienes huyeron, y de los países donde vive la propia gente de las víctimas, nos responsabilizan ahora del ataque. También lo hacen los supervivientes y muchos otros en [SCOPE.sStateRegion('te_pa_org_ev_region').GetName]."
+ },
+ "te_pa_org.4.d_favored": {
+  "en": "Six months have passed since the [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] attacked civilians in [SCOPE.sStateRegion('te_pa_org_ev_region').GetName]. We favored the organization when it attacked, and at home and abroad we are held responsible for the attack, whatever we have done since.",
+  "es": "Han pasado seis meses desde que [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] atacó a civiles en [SCOPE.sStateRegion('te_pa_org_ev_region').GetName]. Favorecimos a la organización cuando atacó, y dentro y fuera del país se nos considera responsables del ataque, hagamos lo que hagamos desde entonces."
+ },
+ "te_pa_org.4.t": {
+  "en": "No Answer Was Given",
+  "es": "No se dio respuesta"
+ },
  "te_pa_org.5.a": {
   "en": "Grant what they ask.",
   "es": "Conceder lo que piden."
@@ -26218,6 +26518,10 @@
  "te_pa_org.5.d_terms": {
   "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], which works in hiding, has sent word that it is ready to come back into the open on terms: an amnesty for its members, and its demands heard. The message reached us through a go-between, who knows only that it came from the organization's leaders.",
   "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], que actúa en la clandestinidad, ha hecho saber que está dispuesta a salir a la luz con condiciones: una amnistía para sus miembros y que se oigan sus demandas. El mensaje nos llegó por un intermediario, que solo sabe que procedía de los dirigentes de la organización."
+ },
+ "te_pa_org.5.d_terms_law": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], which works in hiding, has sent word that it is ready to come back into the open on terms: an amnesty for its members, and our pledge to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. The message reached us through a go-between, who knows only that it came from the organization's leaders.",
+  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], que actúa en la clandestinidad, ha enviado aviso de que está dispuesta a volver a la luz pública con condiciones: una amnistía para sus miembros y nuestra promesa de promulgar [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. El mensaje nos llegó por un intermediario, que solo sabe que procedía de los dirigentes de la organización."
  },
  "te_pa_org.5.e": {
   "en": "Answer as our policy toward the organization has it.",
