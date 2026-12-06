@@ -349,7 +349,11 @@ The April 2043 copy, 2 April to 30 June (`base_90c`, `over1_90`,
   quiet weeks are 0.9 s shorter (11%), and the quarter is 17% longer. In
   2043 the reserve alone came out 4% ahead and both together 4% behind,
   with one more purchase pass each. Why a smaller reserve lengthens the
-  purchase pass is not known (#2437). **#2436 should not merge.**
+  purchase pass is not known (#2437). **#2436 should not merge.** A
+  reserve of 200 (`res200_44_85`) gave 8.5, 2.1 and 2.7 s for the three
+  passes, like the 100, so the harm is below some size and not a slope;
+  that run's quiet weeks came out 0.6 s shorter than the unchanged run's,
+  which is the size of what two single runs differ by for no reason.
 - **The batch past the tenth does no harm and helps where the queue falls
   under its ceiling.** In 2044, where it never does, the quarter is the
   same with it (8.1 s against 8.0, the purchase passes alike). In 2043 it
