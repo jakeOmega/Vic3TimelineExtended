@@ -195,3 +195,70 @@ wall time over 24 January to 26 February):
 The same run shows what batching buys on this save: the first weekly pass
 without it is 7.9 s, with it 2.0.
 
+### 4. Two engine settings tried, neither worth an override
+
+Both as variant mods over the same dates of the 2044 copy, against the
+unchanged runs' 10.8 and 11.1 s a week (`base2`, `bi_44`):
+
+| Run | Setting | What it was meant to cut | Result |
+|---|---|---|---|
+| `tradefail1` (`20261206T130329Z`) | `NAI.AUTONOMOUS_TRADE_WEEKLY_TRADES_FRACTION_USED_FOR_FAILED_TRADE` 0.2 → 1.0 | `UpdateStateTrades`, 1.26 s a week | Nothing: the task's five weekly passes sum to 4.6 s in both. Wall 10.5 s a week, inside the runs' spread |
+| `mig09` (`20261206T130811Z`) | `NPops.MARKET_MIGRATION_STATE_ATTRACTION_FRACTION` 0.75 → 0.9 | `ProcessEconomicMigration`, 0.92 s a week | 0.72 s a week, a fifth less (it was two thirds less in the 1992 save); 2% of the week, for a change to who migrates where. Wall 11.1 s a week |
+
+No vanilla define is overridden. The trade task and the modifier
+recalculation (a flat 150 ms at every day start, shown in 1931 to follow the
+number of countries and no script of the mod's) stay the engine's.
+
+### 5. The investors' pass: most of its picks are single levels the batches turn away
+
+The pass costs what its decisions cost, 11 to 17 ms each here. A variant of
+the batching effect logged every pick of the Logothesion's investors with
+its building, its state and the queue (`biprobe_q2`, `20261206T125845Z`, the
+April 2043 copy, five weekly passes; `picks.py`):
+
+| Pass | Queue at its start | Picks | Got a batch | Single: the building has its tenth queued | Single: the reserve | The task |
+|---|---|---|---|---|---|---|
+| 3 April | 389 | 226 | 5 | 121 | 100 | 2.9 s |
+| 10 April | 244 | 247 | 10 | 137 | 100 | 3.5 s |
+| 17 April | 319 | 243 | 5 | 137 | 101 | 2.7 s |
+| 24 April | 233 | 216 | 10 | 105 | 101 | 4.3 s |
+| 1 May | 352 | 354 | 5 | 248 | 101 | 3.8 s |
+
+Six to seven hundred levels finish every week, so the pass refills that
+many. A handful of picks do most of it (five to ten batches, 300 to 450
+levels), and then two kinds of single level take the time:
+
+- **A building that already has a tenth of its size queued.** The engine
+  goes on choosing it, one level a decision: 121 picks in a row of the
+  Construction Sector on 3 April (all 611 levels of that pass were
+  Construction Sector), 247 of the Software Industry on 1 May. Every one of
+  the 748 such picks was of a building of 345 levels or more; only one pick
+  in the five passes was of a building too small for a batch. The same thing
+  was seen in the first run of batching (2026-11-27, the USA of 2050), when
+  the cap was a hundred levels and 315 of 597 picks were singles; the cap
+  became a tenth of the building then. The Logothesion's investors lean on
+  one building harder than a tenth.
+- **The reserve.** The last hundred slots are the engine's by design, and
+  it fills them with more of the same: the 100 reserve picks of 3 April were
+  all Construction Sector, those of 1 May all Software Industry. Its other
+  job, leaving room for picks abroad, counts for little here: the
+  Logothesion's investors placed 3 to 21 levels a month abroad.
+
+In January and February 2044 the queue turns over far more slowly (about 45
+levels a week), so it never falls under the ceiling of 900 and every pick is
+a reserve single: 172 of 174 picks in the month read (`bi_44`).
+
+**The reserve alone** (`te_bi_reserve` 100 → 40 and → 20, runs `res40_*`,
+`res20_*`):
+
+| | Unchanged | Reserve 40 | Reserve 20 |
+|---|---|---|---|
+| 2044, the five passes | 7.7 s | 4.1 s | 3.4 s |
+| 2044, a week | 10.8 to 11.1 s | 10.4 s | 10.2 s |
+| April 2043, the five passes | 16.8 s | 16.7 s | 17.1 s |
+| April 2043, a week (2 to 29 April) | 12.3 to 12.5 s | 11.1 s | 11.1 s |
+
+It helps where the reserve is the whole pass (2044) and not where the
+tenth is: in April 2043 the fifth pass took 7.8 and 8.4 s with the smaller
+reserve against 3.8, its room filled by singles past the tenth instead.
+
