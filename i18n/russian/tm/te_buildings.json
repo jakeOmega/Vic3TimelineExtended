@@ -2108,8 +2108,8 @@
   "ru": "Космическое командование"
  },
  "building_space_command_desc": {
-  "en": "The yards, crews and staff that build and run a nation's warships in space. Each level builds fleet strength each month, by its production method, and the fleets' upkeep multiplies its maintenance goods.",
-  "ru": "Верфи, экипажи и штабы, строящие и содержащие военные корабли нации в космосе. Каждый уровень ежемесячно наращивает силу флота в зависимости от метода производства, а содержание флотов умножает его товары для обслуживания."
+  "en": "The yards, crews and staff that build and run a nation's warships in space. Each level builds fleet strength each month, by its production method, and the fleets' upkeep multiplies its maintenance goods. A nation runs one: of two, the smaller goes (on a tie, the capital's stays).",
+  "ru": "Верфи, экипажи и штабы, строящие и содержащие военные корабли нации в космосе. Каждый уровень ежемесячно наращивает силу флота в зависимости от метода производства, а содержание флотов умножает его товары для обслуживания. Страна может иметь только одно такое здание: из двух меньшее закрывается (при равенстве остаётся столичное)."
  },
  "building_space_elevator": {
   "en": "Space Elevator",
@@ -2128,8 +2128,8 @@
   "ru": "База космических сил"
  },
  "building_space_forces_base_desc": {
-  "en": "Barracks and training halls for the people who crew our warships in space and fight as their marines. Each staffed level trains #v 1,000#! [concept_sr_space_personnel]. A point of fleet strength needs #v 100#! of them to crew it, #v 50#! with $artificial_intelligence$, and a marine battalion, or a level of Spaceport, Defenses, Black Site, Training Ground or Nuclear Command Center at a colony of ours, #v 1,000#!. When ships are destroyed or marines lost, the base's $spacers_no_icon$ die with them.",
-  "ru": "Казармы и учебные залы для людей, которые составляют экипажи наших боевых кораблей в космосе и воюют в качестве их морпехов. Каждый укомплектованный уровень готовит #v 1 000#! ед. [Concept('concept_sr_space_personnel','личного состава космических сил')]. Каждому пункту силы флота нужно для экипажа #v 100#! из них, а с технологией $artificial_intelligence$ — #v 50#!; батальону морпехов, а также уровню «Космодрома», «Оборонительных сооружений», «Секретного объекта», «Учебного полигона» или «Ядерного командного центра» в нашей колонии — #v 1 000#!. Когда корабли уничтожены или морпехи потеряны, вместе с ними погибают и «$spacers_no_icon$» этой базы."
+  "en": "Barracks and training halls for the people who crew our warships in space and fight as their marines. Each staffed level trains #v 1,000#! [concept_sr_space_personnel]. A point of fleet strength needs #v 100#! of them to crew it, or #v 50#! with $artificial_intelligence$. A marine battalion needs #v 1,000#!. So does a level of Spaceport, Defenses, Black Site, Training Ground or Nuclear Command Center at a colony of ours. When ships are destroyed or marines lost, the base's $spacers_no_icon$ die with them.",
+  "ru": "Казармы и учебные залы для людей, которые составляют экипажи наших боевых кораблей в космосе и воюют в качестве их морпехов. Каждый укомплектованный уровень готовит #v 1 000#! ед. [Concept('concept_sr_space_personnel','личного состава космических сил')]. Каждому пункту силы флота нужно для экипажа #v 100#! из них, а с технологией $artificial_intelligence$ — #v 50#!. Батальону морпехов нужно #v 1 000#!. Столько же нужно уровню «Космодрома», «Оборонительных сооружений», «Секретного объекта», «Учебного полигона» или «Ядерного командного центра» в нашей колонии. Когда корабли уничтожены или морпехи потеряны, вместе с ними погибают и «$spacers_no_icon$» этой базы."
  },
  "building_space_mine": {
   "en": "Extraplanetary Mine",

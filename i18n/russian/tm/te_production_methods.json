@@ -4916,8 +4916,8 @@
   "ru": "Химический запуск"
  },
  "pm_chemical_launch_building_space_mine_desc": {
-  "en": "Crews, habitats and equipment ride chemical rockets to orbit, and the base pays for every tonne in Launch Capacity.",
-  "ru": "Экипажи, жилые модули и оборудование поднимаются на орбиту на химических ракетах, и база расплачивается за каждую тонну пусковой мощностью."
+  "en": "Crews, habitats and equipment ride chemical rockets to orbit, and the mine pays for every tonne in Launch Capacity.",
+  "ru": "Экипажи, жилые модули и оборудование поднимаются на орбиту на химических ракетах, и шахта расплачивается за каждую тонну пусковыми мощностями."
  },
  "pm_chemical_rockets": {
   "en": "Chemical Rockets",
@@ -8792,8 +8792,8 @@
   "ru": "Запуск на привязи"
  },
  "pm_tethered_launch_building_space_mine_desc": {
-  "en": "Cargo climbs to orbit on space elevator ribbons instead of burning propellant, so the base buys far less Launch Capacity.",
-  "ru": "Грузы поднимаются на орбиту по лентам космического лифта, не сжигая топливо, поэтому базе нужно гораздо меньше пусковых мощностей."
+  "en": "Cargo climbs to orbit on space elevator ribbons instead of burning propellant, so the mine buys far less Launch Capacity.",
+  "ru": "Грузы поднимаются на орбиту по лентам космического лифта, не сжигая топливо, поэтому шахте нужно гораздо меньше пусковых мощностей."
  },
  "pm_textile_finishing_machinery": {
   "en": "Textile Finishing Machinery",

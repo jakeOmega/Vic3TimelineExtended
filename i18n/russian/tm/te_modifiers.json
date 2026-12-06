@@ -79,6 +79,22 @@
   "en": "An increase or decrease to the [concept_bubble_pressure] of the [concept_banking_cycle], affecting the likelihood of a financial bubble causing a [concept_banking_crash].",
   "ru": "Рост или снижение [Concept('concept_bubble_pressure','давления пузыря')] в [Concept('concept_banking_cycle','банковском цикле')], влияющее на вероятность того, что финансовый пузырь вызовет [Concept('concept_banking_crash','банковский крах')]."
  },
+ "country_captured_regulator_exposure_add": {
+  "en": "Chance of Exposing a Captured Regulator",
+  "ru": "Шанс раскрытия захваченного регулятора"
+ },
+ "country_captured_regulator_exposure_add_desc": {
+  "en": "An increase or decrease, in points, to the yearly chance that a firm's captured regulator is exposed. An audit of the regulator finds a capture at this chance plus 40. The chance stays between 0% and 50%.",
+  "ru": "Повышение или снижение (в пунктах) годового шанса, что захваченный компанией регулятор будет раскрыт. Проверка регулятора обнаруживает захват с этим шансом плюс 40. Шанс держится между 0% и 50%."
+ },
+ "country_cartel_ceiling_add": {
+  "en": "Cartel Ceiling",
+  "ru": "Потолок картеля"
+ },
+ "country_cartel_ceiling_add_desc": {
+  "en": "An increase or decrease to the [concept_te_pa_ceiling] of each firm's cartel. A cartel above its ceiling wears down toward it. The ceiling stays between 0 and 100.",
+  "ru": "Повышение или снижение [Concept('concept_te_pa_ceiling', 'потолка')] картеля каждой компании. Картель выше потолка сокращается до него. Потолок держится между 0 и 100."
+ },
  "country_cartel_suit_chance_add": {
   "en": "Chance in a Suit against a Cartel the Law Forbids",
   "ru": "Шанс в иске против запрещённого законом картеля"
@@ -438,6 +454,14 @@
  "country_firm_favor_price_mult_desc": {
   "en": "How much more or less [concept_te_pa_favor] each request to a firm costs, on its Favors card or a state's Invest Here, applied to the price the request's own terms give. No request costs less than 1, and together the laws never make one cost more than double what it would.",
   "ru": "Насколько больше или меньше [concept_te_pa_favor|l] стоит каждая просьба к компании, на её карточке «Расположение» или в «Вложиться здесь» области, к цене, которую задают условия самой просьбы. Ни одна просьба не стоит меньше 1, а законы вместе не делают её дороже чем вдвое."
+ },
+ "country_firm_secret_exposure_add": {
+  "en": "Chance of Exposing Firms’ Secrets",
+  "ru": "Шанс раскрытия секретов компаний"
+ },
+ "country_firm_secret_exposure_add_desc": {
+  "en": "An increase or decrease, in points, to the yearly chance that each of a firm's secrets is exposed. A captured regulator and secret campaign money are such secrets. Proof against an unproven cartel is found at the same chance. A captured regulator lowers the chance of finding proof against its own firm's cartel. The chance stays between 0% and 50%.",
+  "ru": "Повышение или снижение (в пунктах) годового шанса раскрытия каждого секрета компании. Такие секреты — захваченный регулятор и тайные деньги на кампанию. Доказательства против недоказанного картеля находятся с тем же шансом. Захваченный регулятор снижает шанс найти доказательства против картеля своей компании. Шанс держится между 0% и 50%."
  },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
@@ -1155,6 +1179,10 @@
   "en": "Chance of Exposing Organizations’ Secrets",
   "ru": "Шанс раскрытия секретов организаций"
  },
+ "country_org_exposure_add_desc": {
+  "en": "An increase or decrease, in points, to the yearly chance that an organization's secret network or armed wing is exposed. When a Sweep starts, each is exposed at this chance plus 40. The chance stays between 0% and 60%.",
+  "ru": "Повышение или снижение (в пунктах) годового шанса раскрытия тайной сети или вооружённого крыла организации. Когда начинается Зачистка, каждое из них раскрывается с этим шансом плюс 40. Шанс держится между 0% и 60%."
+ },
  "country_override_with_algorithmic_governance_add": {
   "en": "[Concept('concept_legislative_override_capacity','Legislative Override Capacity')] under Algorithmic Governance",
   "ru": "[Concept('concept_legislative_override_capacity','Возможность законодательного преодоления')] при алгоритмическом управлении"
@@ -1752,8 +1780,8 @@
   "ru": "Создаваемые деньги за год, в долях ВВП"
  },
  "country_te_mon_minting_gdp_add_desc": {
-  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting], which multiply it as they do everything you mint: with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more, and less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy a step is a fifth again on top of an ordinary mint, and a good deal more for a large one, since the ordinary mint stops growing past a certain size.",
-  "ru": "Расходы, которые ваш банк оплачивает деньгами, созданными им, а не заёмными. Цифра дана до ваших бонусов к [Concept('concept_budget_minting','чеканке')], которые умножают её, как и всё, что вы чеканите: при законе «$law_digital_currency$» и всех пяти финансовых технологиях вы чеканите на #v 75%#! больше, и меньше, пока ваш «$banking_dash_mon_band_label$» — «$banking_dash_price_band_very_high$» или «$banking_dash_price_band_hyper$». Для малой экономики ступень — это ещё пятая часть сверх обычной чеканки, а для крупной намного больше, поскольку обычная чеканка перестаёт расти после определённого размера."
+  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting], which multiply it as they do everything you mint: with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more, and less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
+  "ru": "Расходы, которые ваш банк оплачивает деньгами, созданными им, а не заёмными. Цифра дана до ваших бонусов к [Concept('concept_budget_minting', 'чеканке')], которые умножают её, как и всё, что вы чеканите: при законе «$law_digital_currency$» и всех пяти финансовых технологиях вы чеканите на #v 75%#! больше, и меньше, пока ваш «$banking_dash_mon_band_label$» — «$banking_dash_price_band_very_high$» или «$banking_dash_price_band_hyper$». Для малой экономики ступень добавляет около 20% к обычной чеканке. Обычная чеканка перестаёт расти после определённого размера, поэтому для крупной экономики ступень добавляет намного больше."
  },
  "country_te_mon_printing_pressure_add": {
   "en": "Price Pressure from Printed Money",

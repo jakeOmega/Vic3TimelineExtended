@@ -262,5 +262,9 @@
  "ideology_optimist_transhumanist_desc": {
   "en": "Optimist Transhumanists believe that technology can be used to improve the human condition and that the future is bright.",
   "ru": "Оптимисты-трансгуманисты считают, что технологии можно использовать для улучшения человеческого состояния и что будущее светло."
+ },
+ "ideology_technocratic_movement_desc": {
+  "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
+  "ru": "Это движение хочет, чтобы государством управляли эксперты: инженеры, учёные и профессиональные чиновники, отобранные за свои знания. Оно выступает против власти монархов, элит и выборов."
  }
 }
