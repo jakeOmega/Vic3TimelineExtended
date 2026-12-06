@@ -4825,7 +4825,7 @@
  },
  "je_space_race_widget_cf_costs_tt": {
   "en": "#header Founding a Colony#!\\nThe [concept_sr_colony_fleet] strength a colony fleet uses to found a colony in each place. The rest stays aboard, so one fleet can found several colonies. Each place's figure is its stage's goal. At the site our Moon Landing named, a colony takes a quarter less. An automatic launch outside the place's launch window costs more progress than this, but the fleet carries only this much.",
-  "de": "#header Kolonie gründen#!\\nDie Stärke, die eine [concept_sr_colony_fleet] einsetzt, um an jedem Ort eine Kolonie zu gründen. Der Rest bleibt an Bord, sodass eine Flotte mehrere Kolonien gründen kann. Der Wert jedes Ortes ist das Ziel seiner Stufe. Am Standort, den unsere Mondlandung benannt hat, braucht eine Kolonie ein Viertel weniger. Ein automatischer Start außerhalb des Startfensters des Ortes kostet mehr Fortschritt als dies, aber die Flotte führt nur diesen Betrag mit."
+  "de": "#header Kolonie gründen#!\\nDie Kolonieschiffstärke, die eine [Concept('concept_sr_colony_fleet','Kolonieflotte')] einsetzt, um an jedem Ort eine Kolonie zu gründen. Der Rest bleibt an Bord, sodass eine Flotte mehrere Kolonien gründen kann. Der Wert jedes Ortes ist das Ziel seiner Stufe. Am Standort, den unsere Mondlandung benannt hat, braucht eine Kolonie ein Viertel weniger. Ein automatischer Start außerhalb des Startfensters des Ortes kostet mehr Fortschritt als dies, aber die Flotte führt nur diesen Betrag mit."
  },
  "je_space_race_widget_cf_debt_label": {
   "en": "Setback debt",
@@ -5001,7 +5001,7 @@
  },
  "je_space_race_widget_ch_marines_needed": {
   "en": "Marines Needed",
-  "de": "Marinesoldaten benötigt"
+  "de": "Marineinfanteristen benötigt"
  },
  "je_space_race_widget_ch_people": {
   "en": "People",
@@ -5117,15 +5117,15 @@
  },
  "je_space_race_widget_def_marines_tt": {
   "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, those at our other colonies there. To seize the site, an enemy needs more than 1.5 times these marines and the site's militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, all these marines are lost.",
-  "de": "#header Marineinfanterie#!\\nUnsere [concept_sr_marines] zur Verteidigung des Standorts: die dort stationierte und, auf dem Mond und dem Mars, die an unseren anderen Kolonien dort. Um den Standort einzunehmen, braucht ein Feind mehr als das 1,5-Fache dieser Marinesoldaten und der Miliz des Standorts zusammen (ein Bataillon je 20.000 Einwohner, mindestens eines). Der Angriff tötet feindliche Marinesoldaten in Höhe der Hälfte dieser Summe. Fällt der Standort, gehen alle diese Marinesoldaten verloren."
+  "de": "#header Marineinfanterie#!\\nUnsere [concept_sr_marines] zur Verteidigung des Standorts: die dort stationierte und, auf dem Mond und dem Mars, die an unseren anderen Kolonien dort. Um den Standort einzunehmen, braucht ein Feind mehr als das 1,5-Fache dieser Marineinfanteristen und der Miliz des Standorts zusammen (ein Bataillon je 20.000 Einwohner, mindestens eines). Der Angriff tötet feindliche Marineinfanteristen in Höhe der Hälfte dieser Summe. Fällt der Standort, gehen alle diese Marineinfanteristen verloren."
  },
  "je_space_race_widget_def_marines_tt_mars": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nIf we held every colony of ours there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], our marines would need #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
-  "de": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHielten wir jede unserer Kolonien dort mit Gewalt bei #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], bräuchten unsere Marinesoldaten #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! Bataillone: eines je #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Einwohner."
+  "de": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHielten wir jede unserer Kolonien dort mit Gewalt bei #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], bräuchten unsere Marineinfanteristen #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! Bataillone: eines je #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Einwohner."
  },
  "je_space_race_widget_def_marines_tt_moon": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_moon$\\nIf we held every colony of ours there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], our marines would need #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_moon')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
-  "de": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_moon$\\nHielten wir jede unserer Kolonien dort mit Gewalt bei #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], bräuchten unsere Marinesoldaten #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_moon')|1]#! Bataillone: eines je #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Einwohner."
+  "de": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_moon$\\nHielten wir jede unserer Kolonien dort mit Gewalt bei #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], bräuchten unsere Marineinfanteristen #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_moon')|1]#! Bataillone: eines je #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Einwohner."
  },
  "je_space_race_widget_def_need_label": {
   "en": "Needs",
@@ -5133,7 +5133,7 @@
  },
  "je_space_race_widget_def_need_tt": {
   "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. On the Moon and Mars, the figure counts the people of all our colonies there. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer marines stand there than it needs.",
-  "de": "#header Marinesoldaten benötigt#!\\nDie Zahl nennt die Bataillone der [concept_sr_marines], die wir bräuchten, um diese Kolonie mit Gewalt zu halten, wenn sie bei #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] die Unabhängigkeit erklärte. Sie zu halten erfordert ein Bataillon je #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Einwohner, aufgerundet, sodass jede Kolonie mit Bewohnern eines braucht. Auf dem Mond und dem Mars zählt die Zahl die Bevölkerung all unserer Kolonien dort. Solange ein Garnisonsbefehl wartet, beträgt die Zahl mindestens #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, weil die Garnison erst beginnt, wenn so viele dort stehen. Sie ist rot, solange dort weniger Marinesoldaten stehen, als sie braucht."
+  "de": "#header Marineinfanteristen benötigt#!\\nDie Zahl nennt die Bataillone der [concept_sr_marines], die wir bräuchten, um diese Kolonie mit Gewalt zu halten, wenn sie bei #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] die Unabhängigkeit erklärte. Sie zu halten erfordert ein Bataillon je #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Einwohner, aufgerundet, sodass jede Kolonie mit Bewohnern eines braucht. Auf dem Mond und dem Mars zählt die Zahl die Bevölkerung all unserer Kolonien dort. Solange ein Garnisonsbefehl wartet, beträgt die Zahl mindestens #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, weil die Garnison erst beginnt, wenn so viele dort stehen. Sie ist rot, solange dort weniger Marineinfanteristen stehen, als sie braucht."
  },
  "je_space_race_widget_def_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this site. It gives us nothing, and it goes back to us at the peace unless the treaty cedes it. A fleet of ours closing in with more marines than the occupier's can free it.",
@@ -6161,7 +6161,7 @@
  },
  "je_space_race_widget_fl_intel_shared": {
   "en": "On the Moon and Mars, the figures also count the Defenses and marines at the holder's other colonies on that world.",
-  "de": "Auf dem Mond und dem Mars zählen die Zahlen auch die Verteidigungsanlagen und die Marinesoldaten an den anderen Kolonien des Inhabers auf dieser Welt."
+  "de": "Auf dem Mond und dem Mars zählen die Zahlen auch die Verteidigungsanlagen und die Marineinfanteristen an den anderen Kolonien des Inhabers auf dieser Welt."
  },
  "je_space_race_widget_fl_land": {
   "en": "Land",
@@ -6169,7 +6169,7 @@
  },
  "je_space_race_widget_fl_marines_tt": {
   "en": "#header Marines#!\\n[concept_sr_marines] aboard, of the most the fleet can carry. Assault carriers hold #v 2#! battalions a point of strength. Rapid response hulls hold #v 1#! for every #v 10#! points, rounded down. The marines fill up at Earth.",
-  "de": "#header Marineinfanterie#!\\n[concept_sr_marines] an Bord, von der Höchstzahl, die die Flotte tragen kann. Angriffsträger fassen #v 2#! Bataillone je Stärkepunkt. Schnelle Eingreifschiffe fassen #v 1#! für je #v 10#! Punkte, abgerundet. Die Marinesoldaten füllen sich an der Erde auf."
+  "de": "#header Marineinfanterie#!\\n[concept_sr_marines] an Bord, von der Höchstzahl, die die Flotte tragen kann. Angriffsträger fassen #v 2#! Bataillone je Stärkepunkt. Schnelle Eingreifschiffe fassen #v 1#! für je #v 10#! Punkte, abgerundet. Die Marineinfanteristen füllen sich an der Erde auf."
  },
  "je_space_race_widget_fl_open_tt": {
   "en": "Open this fleet's window: its ships, condition and orders together, with our other fleets a click away.",
@@ -6365,7 +6365,7 @@
  },
  "je_space_race_widget_fw_1_disband_ledger": {
   "en": "#header Disband Fleet I#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_dead')|0]#!",
-  "de": "#header Flotte I auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_dead')|0]#!"
+  "de": "#header Flotte I auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_1_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_leg_dv')|1]#! km/s",
@@ -6377,7 +6377,7 @@
  },
  "je_space_race_widget_fw_2_disband_ledger": {
   "en": "#header Disband Fleet II#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_dead')|0]#!",
-  "de": "#header Flotte II auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_dead')|0]#!"
+  "de": "#header Flotte II auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_2_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_leg_dv')|1]#! km/s",
@@ -6389,7 +6389,7 @@
  },
  "je_space_race_widget_fw_3_disband_ledger": {
   "en": "#header Disband Fleet III#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_dead')|0]#!",
-  "de": "#header Flotte III auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_dead')|0]#!"
+  "de": "#header Flotte III auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_3_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_leg_dv')|1]#! km/s",
@@ -6401,7 +6401,7 @@
  },
  "je_space_race_widget_fw_4_disband_ledger": {
   "en": "#header Disband Fleet IV#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_dead')|0]#!",
-  "de": "#header Flotte IV auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_dead')|0]#!"
+  "de": "#header Flotte IV auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_4_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_leg_dv')|1]#! km/s",
@@ -6413,7 +6413,7 @@
  },
  "je_space_race_widget_fw_5_disband_ledger": {
   "en": "#header Disband Fleet V#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_dead')|0]#!",
-  "de": "#header Flotte V auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_dead')|0]#!"
+  "de": "#header Flotte V auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_5_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_leg_dv')|1]#! km/s",
@@ -6425,7 +6425,7 @@
  },
  "je_space_race_widget_fw_6_disband_ledger": {
   "en": "#header Disband Fleet VI#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_dead')|0]#!",
-  "de": "#header Flotte VI auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_dead')|0]#!"
+  "de": "#header Flotte VI auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_6_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_leg_dv')|1]#! km/s",
@@ -6437,7 +6437,7 @@
  },
  "je_space_race_widget_fw_7_disband_ledger": {
   "en": "#header Disband Fleet VII#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_dead')|0]#!",
-  "de": "#header Flotte VII auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_dead')|0]#!"
+  "de": "#header Flotte VII auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_7_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_leg_dv')|1]#! km/s",
@@ -6449,7 +6449,7 @@
  },
  "je_space_race_widget_fw_8_disband_ledger": {
   "en": "#header Disband Fleet VIII#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_dead')|0]#!",
-  "de": "#header Flotte VIII auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_dead')|0]#!"
+  "de": "#header Flotte VIII auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_8_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_leg_dv')|1]#! km/s",
@@ -6461,7 +6461,7 @@
  },
  "je_space_race_widget_fw_9_disband_ledger": {
   "en": "#header Disband Fleet IX#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_dead')|0]#!",
-  "de": "#header Flotte IX auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marinesoldaten: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_dead')|0]#!"
+  "de": "#header Flotte IX auflösen#!\\nZurück in die Bodenreserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_reserve')|0]#! Schiffe\\nVerschrottet: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_scrapped')|0]#! Schiffe\\nVerlorene Kolonieschiffstärke: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_colony_strength_value')|0]#!\\nGetötete Besatzungen und Marineinfanteristen: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_disband_dead')|0]#!"
  },
  "je_space_race_widget_fw_9_leg": {
   "en": "Weeks: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_leg_weeks')|0]#!, propellant: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_leg_dv')|1]#! km/s",
@@ -8785,7 +8785,7 @@
  },
  "je_space_race_widget_ss_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this colony. It gives its holder nothing until the peace returns it, or a fleet frees it.",
-  "de": "#header Besetzt#!\\nDie Marinesoldaten eines Feindes halten diese Kolonie. Sie bringt ihrem Inhaber nichts, bis der Frieden sie zurückgibt oder eine Flotte sie befreit."
+  "de": "#header Besetzt#!\\nDie Marineinfanteristen eines Feindes halten diese Kolonie. Sie bringt ihrem Inhaber nichts, bis der Frieden sie zurückgibt oder eine Flotte sie befreit."
  },
  "je_space_race_widget_ss_one_location": {
   "en": "One location's sites shown",
@@ -9357,7 +9357,7 @@
  },
  "je_space_race_widget_xf_col_move_tt": {
   "en": "#header Move#!\\nHow much of each role, and how many marines, move. Each button's hover lists its keys. An amount never goes past what the fleet has. The marines never go past what the ships on either side have room for. Therefore, moving more or fewer assault carriers or rapid response hulls can change them. When every ship goes, every marine goes with them.",
-  "de": "#header Verlegen#!\\nWie viel von jeder Rolle und wie viele Marinesoldaten verlegt werden. Der Hinweistext jeder Schaltfläche nennt ihre Tasten. Eine Menge geht nie über das hinaus, was die Flotte hat. Die Marinesoldaten gehen nie über das hinaus, wofür die Schiffe auf beiden Seiten Platz haben. Daher kann das Verlegen von mehr oder weniger Angriffsträgern oder Schnellen Eingreifschiffen sie ändern. Wenn jedes Schiff verlegt wird, gehen alle Marinesoldaten mit ihnen."
+  "de": "#header Verlegen#!\\nWie viel von jeder Rolle und wie viele Marineinfanteristen verlegt werden. Der Hinweistext jeder Schaltfläche nennt ihre Tasten. Eine Menge geht nie über das hinaus, was die Flotte hat. Die Marineinfanteristen gehen nie über das hinaus, wofür die Schiffe auf beiden Seiten Platz haben. Daher kann das Verlegen von mehr oder weniger Angriffsträgern oder Schnellen Eingreifschiffen sie ändern. Wenn jedes Schiff verlegt wird, gehen alle Marineinfanteristen mit ihnen."
  },
  "je_space_race_widget_xf_col_now": {
   "en": "Now",
@@ -9389,7 +9389,7 @@
  },
  "je_space_race_widget_xf_intro": {
   "en": "Move ships and marines from this fleet into a new fleet here, or into another fleet of ours here. All of it into another fleet merges the two.",
-  "de": "Schiffe und Marinesoldaten dieser Flotte hier in eine neue Flotte verlegen oder in eine andere Flotte von uns hier. Alles in eine andere Flotte zu verlegen vereint die beiden."
+  "de": "Schiffe und Marineinfanteristen dieser Flotte hier in eine neue Flotte verlegen oder in eine andere Flotte von uns hier. Alles in eine andere Flotte zu verlegen vereint die beiden."
  },
  "je_space_race_widget_xf_new": {
   "en": "New fleet",

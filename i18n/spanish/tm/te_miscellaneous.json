@@ -41265,7 +41265,7 @@
  },
  "te_pa_lc_word": {
   "en": "Local",
-  "es": "Local"
+  "es": "Sección local"
  },
  "te_pa_ledger_auto": {
   "en": ", by standing order",
@@ -43861,7 +43861,7 @@
  },
  "te_pa_org_page_ord_tt": {
   "en": "#b Standing Orders#!\\nThe government sets standing oversight on the tab, and it acts on every Restrained organization. This page can exempt the organization from it. With Follow Orders, the default, the order acts on the organization. With Exempt, Oversight opens no inquiry into the organization, whatever its posture. An inquiry already open runs its year either way.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]",
-  "es": "#b Órdenes permanentes#!\\nEl gobierno fija en la pestaña una supervisión permanente, que actúa sobre toda organización Restringida. Esta página puede eximir a la organización de ella. Con Seguir órdenes, la opción por defecto, la orden actúa sobre la organización. Con Eximir, Supervisión no abre ninguna investigación sobre la organización, sea cual sea su postura. Una investigación ya abierta sigue su curso durante el año en cualquier caso.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]"
+  "es": "#b Órdenes permanentes#!\\nEl gobierno fija en la pestaña una supervisión permanente, que actúa sobre toda organización Restringida. Esta página puede eximir a la organización de ella. Con Seguir las órdenes, la opción por defecto, la orden actúa sobre la organización. Con Eximir, Supervisión no abre ninguna investigación sobre la organización, sea cual sea su postura. Una investigación ya abierta sigue su curso durante el año en cualquier caso.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]"
  },
  "te_pa_org_page_stage": {
   "en": "Stage: [ScriptContainer.GetCustom('te_pa_org_stage_c')]",
@@ -44669,7 +44669,7 @@
  },
  "te_pa_page_ord_tt": {
   "en": "#b Standing Orders#!\\nThe government sets its standing orders on the tab, and they act on every firm. This page can exempt the firm from them. With Follow Orders, the default, the orders act on the firm. With Exempt, Bring Suits brings no suit against the firm, and Oversight opens no inquiry or audit on it, whatever its posture. A suit, an inquiry or an audit already under way runs its course either way.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]",
-  "es": "#b Órdenes permanentes#!\\nEl gobierno fija en la pestaña sus órdenes permanentes, que actúan sobre toda empresa. Esta página puede eximir a la empresa de ellas. Con Seguir órdenes, la opción por defecto, las órdenes actúan sobre la empresa. Con Eximir, Demandar no presenta ninguna demanda contra la empresa, y Supervisión no abre sobre ella ninguna investigación ni auditoría, sea cual sea su postura. Una demanda, una investigación o una auditoría ya en marcha sigue su curso en cualquier caso.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]"
+  "es": "#b Órdenes permanentes#!\\nEl gobierno fija en la pestaña sus órdenes permanentes, que actúan sobre toda empresa. Esta página puede eximir a la empresa de ellas. Con Seguir las órdenes, la opción por defecto, las órdenes actúan sobre la empresa. Con Eximir, Demandar no presenta ninguna demanda contra la empresa, y Supervisión no abre sobre ella ninguna investigación ni auditoría, sea cual sea su postura. Una demanda, una investigación o una auditoría ya en marcha sigue su curso en cualquier caso.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]"
  },
  "te_pa_patronage_desc": {
   "en": "Money from the country's firms raises this interest group's political strength. The more they give, the larger the rise, up to a cap, and it fades over about three years once the money stops.",

@@ -20033,11 +20033,11 @@
  },
  "space_race_events.102.d_liberated": {
   "en": "Marines have driven the occupiers out of [ROOT.GetCountry.GetCustom('sr_occ_site_name')]. The colony is its holder's again.",
-  "de": "Marinesoldaten haben die Besatzer aus [ROOT.GetCountry.GetCustom('sr_occ_site_name')] vertrieben. Die Kolonie gehört wieder ihrem Inhaber."
+  "de": "Marineinfanteristen haben die Besatzer aus [ROOT.GetCountry.GetCustom('sr_occ_site_name')] vertrieben. Die Kolonie gehört wieder ihrem Inhaber."
  },
  "space_race_events.102.d_occupied": {
   "en": "Marines have come down through the domes of [ROOT.GetCountry.GetCustom('sr_occ_site_name')] and hold its locks and its power. The colony's plant and stores run on under a new flag while the war decides whose it is.",
-  "de": "Marinesoldaten sind durch die Kuppeln von [ROOT.GetCountry.GetCustom('sr_occ_site_name')] herabgekommen und halten nun Schleusen und Energieversorgung der Kolonie. Anlagen und Vorräte der Kolonie laufen unter neuer Flagge weiter, während der Krieg entscheidet, wem sie gehört."
+  "de": "Marineinfanteristen sind durch die Kuppeln von [ROOT.GetCountry.GetCustom('sr_occ_site_name')] herabgekommen und halten nun Schleusen und Energieversorgung der Kolonie. Anlagen und Vorräte der Kolonie laufen unter neuer Flagge weiter, während der Krieg entscheidet, wem sie gehört."
  },
  "space_race_events.102.d_returned": {
   "en": "The war is over and the occupation of [ROOT.GetCountry.GetCustom('sr_occ_site_name')] with it. The occupying garrison has gone home and the colony is back with its holder.",
@@ -20045,7 +20045,7 @@
  },
  "space_race_events.102.f": {
   "en": "In the colony's power plant the maintenance robot kept to its rounds: the pressure gauges, the coolant lines, the battery banks, in the order set in its program. Twice during the night a squad of marines came through and checked the locks on the control room, and the second time they changed the guard at the outer hatch. The robot logged both visits with the time, as it logs everything that moves through the plant. At the end of its round it sent the log to the control center with the plant's readings, and started again at the first gauge.",
-  "de": "Im Kraftwerk der Kolonie hielt der Wartungsroboter seine Runde ein: die Manometer, die Kühlleitungen, die Batteriebänke, in der Reihenfolge, die sein Programm vorgibt. In der Nacht kam zweimal ein Trupp Marinesoldaten durch und prüfte die Schleusen zum Kontrollraum, und beim zweiten Mal wurde die Wache an der äußeren Luke gewechselt. Der Roboter protokollierte beide Besuche mit der Uhrzeit, wie er alles protokolliert, was sich durch die Anlage bewegt. Am Ende seiner Runde sendete er das Protokoll mit den Messwerten der Anlage an das Kontrollzentrum und begann wieder am ersten Manometer."
+  "de": "Im Kraftwerk der Kolonie hielt der Wartungsroboter seine Runde ein: die Manometer, die Kühlleitungen, die Batteriebänke, in der Reihenfolge, die sein Programm vorgibt. In der Nacht kam zweimal ein Trupp Marineinfanteristen durch und prüfte die Schleusen zum Kontrollraum, und beim zweiten Mal wurde die Wache an der äußeren Luke gewechselt. Der Roboter protokollierte beide Besuche mit der Uhrzeit, wie er alles protokolliert, was sich durch die Anlage bewegt. Am Ende seiner Runde sendete er das Protokoll mit den Messwerten der Anlage an das Kontrollzentrum und begann wieder am ersten Manometer."
  },
  "space_race_events.102.t_liberated": {
   "en": "[ROOT.GetCountry.GetCustom('sr_occ_site_name')] Liberated",
@@ -20065,7 +20065,7 @@
  },
  "space_race_events.103.d": {
   "en": "The domes of [ROOT.GetCountry.GetCustom('sr_destroyed_site_name')] are open to space. The fleet that closed in did not land marines: it struck the colony from orbit, and nothing on the surface survived.",
-  "de": "Die Kuppeln von [ROOT.GetCountry.GetCustom('sr_destroyed_site_name')] stehen offen zum Weltraum. Die Flotte, die sich näherte, setzte keine Marinesoldaten ab: Sie hat die Kolonie aus dem Orbit beschossen, und auf der Oberfläche hat nichts überlebt."
+  "de": "Die Kuppeln von [ROOT.GetCountry.GetCustom('sr_destroyed_site_name')] stehen offen zum Weltraum. Die Flotte, die sich näherte, setzte keine Marineinfanteristen ab: Sie hat die Kolonie aus dem Orbit beschossen, und auf der Oberfläche hat nichts überlebt."
  },
  "space_race_events.103.f": {
   "en": "\\\"We had the colony's beacon on the board all through the approach. The fleet closed in, and then the impacts showed on the surface instruments, one after another, faster than we could log them. The beacon stopped after the fourth. We called on every channel the colony used for an hour and had no answer on any of them. The images from the next pass show the habitats open and nothing moving. I have filed the time of each impact and the images with the report.\\\"\\n\\n— Duty Officer, Orbital Tracking Command",
@@ -20081,11 +20081,11 @@
  },
  "space_race_events.104.d": {
   "en": "The free colony of [ROOT.GetCountry.GetCustom('sr_seized_free_site_name')] has fallen to marines. Its council is dissolved, its ties to those who supplied it are cut, and it answers to Earth again.",
-  "de": "Die freie Kolonie [ROOT.GetCountry.GetCustom('sr_seized_free_site_name')] ist an Marinesoldaten gefallen. Ihr Rat ist aufgelöst, ihre Verbindungen zu denen, die sie versorgt haben, sind gekappt, und sie untersteht wieder der Erde."
+  "de": "Die freie Kolonie [ROOT.GetCountry.GetCustom('sr_seized_free_site_name')] ist an Marineinfanteristen gefallen. Ihr Rat ist aufgelöst, ihre Verbindungen zu denen, die sie versorgt haben, sind gekappt, und sie untersteht wieder der Erde."
  },
  "space_race_events.104.f": {
   "en": "\\\"We were three days out with medical stores and spare filters for the colony when its controllers told us not to come in. An hour later a new voice came on the channel and gave us a landing slot, with new paperwork to file before we docked. We filed it and delivered the cargo to the receiving bay as before. I have sent our company the new forms, with a note of who signed for the cargo.\\\"\\n\\n— Captain of a supply ship",
-  "de": "„Wir waren drei Tage von der Kolonie entfernt, mit medizinischem Material und Ersatzfiltern an Bord, als die Kontrolleure der Kolonie uns sagten, wir sollten nicht einfliegen. Eine Stunde später meldete sich eine neue Stimme auf dem Kanal und wies uns einen Landeplatz zu, mit neuen Formularen, die wir vor dem Andocken ausfüllen mussten. Wir haben sie ausgefüllt und die Ladung wie zuvor in der Annahmebucht abgeliefert. Ich habe unserer Firma die neuen Formulare geschickt, mit einem Vermerk, wer die Ladung quittiert hat.“\\n\\n— Kapitän eines Versorgungsschiffs"
+  "de": "„Wir waren drei Tage von der Kolonie entfernt, mit medizinischem Material und Ersatzfiltern an Bord, als die Kontrolleure der Kolonie uns sagten, wir sollten nicht einfliegen. Eine Stunde später meldete sich eine neue Stimme auf dem Kanal und wies uns einen Landeplatz zu, mit neuen Formularen, die wir vor dem Andocken ausfüllen mussten. Wir haben sie ausgefüllt und die Ladung wie zuvor in der Annahmebucht abgeliefert. Ich habe unserer Firma die neuen Formulare geschickt, mit einem Vermerk, wer die Ladung quittiert hat.“\\n\\n— Kapitän eines Tenders"
  },
  "space_race_events.104.t": {
   "en": "[ROOT.GetCountry.GetCustom('sr_seized_free_site_name')] Taken by Force",
@@ -20133,7 +20133,7 @@
  },
  "space_race_events.107.f": {
   "en": "Dear Mother, the garrison we were promised never came. When the council agreed to stay under the government's flag, we were told that marines would land within the year to keep order and to show that home was behind us. For a while we kept a count of the days on the board in the canteen, and then we stopped. The council has written to ask what happened, and has had no answer yet. Do not worry about me: the work goes on as before, and the next supply ship will bring my letters. Write when you can.",
-  "de": "Liebe Mutter, die Garnison, die man uns versprochen hat, ist nie gekommen. Als der Rat zustimmte, unter der Flagge der Regierung zu bleiben, hieß es, innerhalb eines Jahres würden Marinesoldaten landen, um für Ordnung zu sorgen und zu zeigen, dass die Heimat hinter uns steht. Eine Weile haben wir die Tage auf der Tafel in der Kantine gezählt, und dann haben wir aufgehört. Der Rat hat geschrieben, um zu fragen, was geschehen ist, und bisher keine Antwort bekommen. Mach dir keine Sorgen um mich: Die Arbeit geht weiter wie bisher, und das nächste Versorgungsschiff nimmt meine Briefe mit. Schreib, wenn du kannst."
+  "de": "Liebe Mutter, die Garnison, die man uns versprochen hat, ist nie gekommen. Als der Rat zustimmte, unter der Flagge der Regierung zu bleiben, hieß es, innerhalb eines Jahres würden Marineinfanteristen landen, um für Ordnung zu sorgen und zu zeigen, dass die Heimat hinter uns steht. Eine Weile haben wir die Tage auf der Tafel in der Kantine gezählt, und dann haben wir aufgehört. Der Rat hat geschrieben, um zu fragen, was geschehen ist, und bisher keine Antwort bekommen. Mach dir keine Sorgen um mich: Die Arbeit geht weiter wie bisher, und der nächste Tender nimmt meine Briefe mit. Schreib, wenn du kannst."
  },
  "space_race_events.107.t": {
   "en": "Garrison for [ROOT.GetCountry.GetCustom('sr_garrison_lapsed_site_name')] Never Came",

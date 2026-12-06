@@ -21281,7 +21281,7 @@
  },
  "nd_tt_incident_false_pledge": {
   "en": "It would also break our pledge of no first use, for #R 30#! credibility and #R 10#! infamy more",
-  "ru": "Это также нарушило бы наше обязательство не применять оружие первыми: ещё #R 30#! убедительности и #R 10#! дурной славы"
+  "ru": "Это также нарушило бы наше обязательство «Неприменение первым»: ещё #R 30#! убедительности и #R 10#! дурной славы"
  },
  "nd_tt_incident_false_price": {
   "en": "If the warning is false, this is a first strike on [SCOPE.sCountry('nd_warning_suspect').GetName]. If the warhead lands, it costs #R [ROOT.GetCountry.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#! infamy and #R [ROOT.GetCountry.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#! relations with every other country",
@@ -41205,7 +41205,7 @@
  },
  "te_pa_lc_word": {
   "en": "Local",
-  "ru": "Местный"
+  "ru": "Местное отделение"
  },
  "te_pa_ledger_auto": {
   "en": ", by standing order",
@@ -43801,7 +43801,7 @@
  },
  "te_pa_org_page_ord_tt": {
   "en": "#b Standing Orders#!\\nThe government sets standing oversight on the tab, and it acts on every Restrained organization. This page can exempt the organization from it. With Follow Orders, the default, the order acts on the organization. With Exempt, Oversight opens no inquiry into the organization, whatever its posture. An inquiry already open runs its year either way.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]",
-  "ru": "#b Постоянные приказы#!\\nПравительство задаёт на вкладке постоянный надзор, и он действует на каждую организацию в позиции «Ограничивается». Эта страница может исключить организацию из его действия. При «Следовать приказам» (по умолчанию) приказ действует на организацию. При «Исключить» Надзор не начинает расследования в отношении организации при любой её позиции. Уже начатое расследование так или иначе идёт свой год.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]"
+  "ru": "#b Постоянные распоряжения#!\\nПравительство задаёт на вкладке постоянный надзор, и он действует на каждую организацию в позиции «Ограничивается». Эта страница может исключить организацию из его действия. При «Следовать распоряжениям» (по умолчанию) приказ действует на организацию. При «Исключить» Надзор не начинает расследования в отношении организации при любой её позиции. Уже начатое расследование так или иначе идёт свой год.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]"
  },
  "te_pa_org_page_stage": {
   "en": "Stage: [ScriptContainer.GetCustom('te_pa_org_stage_c')]",
@@ -44601,15 +44601,15 @@
  },
  "te_pa_page_ord_exempt": {
   "en": "Standing Orders: Exempt",
-  "ru": "Постоянные приказы: исключение"
+  "ru": "Постоянные распоряжения: исключение"
  },
  "te_pa_page_ord_follow": {
   "en": "Standing Orders: Follow",
-  "ru": "Постоянные приказы: следование"
+  "ru": "Постоянные распоряжения: следование"
  },
  "te_pa_page_ord_tt": {
   "en": "#b Standing Orders#!\\nThe government sets its standing orders on the tab, and they act on every firm. This page can exempt the firm from them. With Follow Orders, the default, the orders act on the firm. With Exempt, Bring Suits brings no suit against the firm, and Oversight opens no inquiry or audit on it, whatever its posture. A suit, an inquiry or an audit already under way runs its course either way.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]",
-  "ru": "#b Постоянные приказы#!\\nПравительство задаёт на вкладке постоянные приказы, и они действуют на каждую компанию. Эта страница может исключить компанию из их действия. При «Следовать приказам» (по умолчанию) приказы действуют на компанию. При «Исключить» «Подать иски» не подаёт иск против компании, а Надзор не начинает расследования или проверки в её отношении при любой позиции. Иск, расследование или проверка, уже начатые, так или иначе идут своим чередом.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]"
+  "ru": "#b Постоянные распоряжения#!\\nПравительство задаёт на вкладке постоянные распоряжения, и они действуют на каждую компанию. Эта страница может исключить компанию из их действия. При «Следовать распоряжениям» (по умолчанию) распоряжения действуют на компанию. При «Исключить» «Подать иски» не подаёт иск против компании, а Надзор не начинает расследования или проверки в её отношении при любой позиции. Иск, расследование или проверка, уже начатые, так или иначе идут своим чередом.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]"
  },
  "te_pa_patronage_desc": {
   "en": "Money from the country's firms raises this interest group's political strength. The more they give, the larger the rise, up to a cap, and it fades over about three years once the money stops.",

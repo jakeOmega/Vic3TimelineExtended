@@ -201,15 +201,15 @@
  },
  "alert_sr_pers_unfilled_desc": {
   "en": "Every Space Forces Personnel place our Space Forces Bases provide is taken, so hulls in the ground reserve wait for crews, or marines wait to board a fleet of ours at Earth, or both.",
-  "de": "Jeder Platz für Weltraumstreitkräfte-Personal, den unsere Weltraumstreitkräfte-Basen bieten, ist besetzt. Daher warten Rümpfe in der Bodenreserve auf Besatzungen, oder Marines warten darauf, an Bord einer unserer Flotten bei der Erde zu gehen, oder beides."
+  "de": "Jeder Platz für Weltraumstreitkräfte-Personal, den unsere Weltraumstreitkräfte-Basen bieten, ist besetzt. Daher warten Rümpfe in der Bodenreserve auf Besatzungen, oder Marineinfanteristen warten darauf, an Bord einer unserer Flotten bei der Erde zu gehen, oder beides."
  },
  "alert_sr_pers_unfilled_hint": {
   "en": "More Space Forces Base levels give more personnel. In the $je_space_race_widget_sc_header$ section, the Reserve figure is red while hulls wait, and its hover counts them. Setting the Crews first toggle to Marines fills marines before hulls. A fleet's marines figure is red while its marines wait.",
-  "de": "Mehr Stufen der Weltraumstreitkräfte-Basis geben mehr Personal. Im Abschnitt $je_space_race_widget_sc_header$ ist die Angabe „Reserve“ rot, solange Rümpfe warten, und ihr Tooltip zählt sie auf. Der Schalter „Besatzungen zuerst“ auf „Marines“ besetzt Marines vor Rümpfen. Die Marines-Angabe einer Flotte ist rot, solange ihre Marines warten."
+  "de": "Mehr Stufen der Weltraumstreitkräfte-Basis geben mehr Personal. Im Abschnitt $je_space_race_widget_sc_header$ ist die Angabe „Reserve“ rot, solange Rümpfe warten, und ihr Tooltip zählt sie auf. Der Schalter „Besatzungen zuerst“ auf „Marineinfanterie“ besetzt Marineinfanteristen vor Rümpfen. Die Marineinfanterie-Angabe einer Flotte ist rot, solange ihre Marineinfanteristen warten."
  },
  "alert_sr_pers_unfilled_name": {
   "en": "Hulls or Marines Wait for Personnel",
-  "de": "Rümpfe oder Marines warten auf Personal"
+  "de": "Rümpfe oder Marineinfanteristen warten auf Personal"
  },
  "alert_sr_rival_may_lead_action": {
   "en": "$te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
@@ -3745,7 +3745,7 @@
  },
  "sr_pers_unfilled_setting_name": {
   "en": "Hulls or Marines Waiting for Personnel",
-  "de": "Rümpfe oder Marines warten auf Personal"
+  "de": "Rümpfe oder Marineinfanteristen warten auf Personal"
  },
  "sr_rival_may_lead_setting_name": {
   "en": "Space Race Rival May Lead",

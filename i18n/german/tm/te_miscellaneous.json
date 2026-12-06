@@ -41261,7 +41261,7 @@
  },
  "te_pa_k_head_local_tt": {
   "en": "#b Local of the [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nA branch of this organization works in this state. Fewer people here turn radical, and more support its movement. Both grow with the local's strength.",
-  "de": "#b Ortsgruppe: [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nEine Zweigstelle dieser Organisation arbeitet in diesem Staat. Hier werden weniger Menschen radikal, und mehr unterstützen ihre Bewegung. Beides wächst mit der Stärke der Ortsgruppe."
+  "de": "#b Ortsgruppe: [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nEine Ortsgruppe dieser Organisation arbeitet in diesem Staat. Hier werden weniger Menschen radikal, und mehr unterstützen ihre Bewegung. Beides wächst mit der Stärke der Ortsgruppe."
  },
  "te_pa_k_head_quiet": {
   "en": "#b A Foreign Firm#!",
@@ -41437,7 +41437,7 @@
  },
  "te_pa_lc_desc": {
   "en": "A local branch of this movement's organization works in this state. People bring their grievances to the branch's meetings instead of the street, so fewer turn radical, and the branch recruits for the movement, so more people support it. Both grow with the local's strength. The local closes when its organization goes Underground or Armed, or is banned.",
-  "de": "Eine örtliche Zweigstelle der Organisation dieser Bewegung arbeitet in diesem Staat. Die Menschen tragen ihre Beschwerden in die Versammlungen der Zweigstelle statt auf die Straße, daher werden weniger radikal, und die Zweigstelle wirbt für die Bewegung, daher unterstützen mehr sie. Beides wächst mit der Stärke der Ortsgruppe. Die Ortsgruppe schließt, wenn ihre Organisation in den „Untergrund“ geht oder „Bewaffnet“ wird oder verboten wird."
+  "de": "Eine Ortsgruppe der Organisation dieser Bewegung arbeitet in diesem Staat. Die Menschen tragen ihre Beschwerden in die Versammlungen der Ortsgruppe statt auf die Straße, daher werden weniger radikal, und die Ortsgruppe wirbt für die Bewegung, daher unterstützen mehr sie. Beides wächst mit der Stärke der Ortsgruppe. Die Ortsgruppe schließt, wenn ihre Organisation in den „Untergrund“ geht oder „Bewaffnet“ wird oder verboten wird."
  },
  "te_pa_lc_page_cap_tt": {
   "en": "#b Locals by Support#!\\nThe organization may hold more locals as its movement's support grows. It may hold #v [ScriptContainer.GetVariableValue('te_pa_r_lc_cap')|0]#! now, and holds #v [ScriptContainer.GetVariableValue('te_pa_r_lc_n')|0]#!.",
@@ -41457,7 +41457,7 @@
  },
  "te_pa_lc_page_title_tt": {
   "en": "#b Locals#!\\nThe organization's branches in our states. Each lowers the radicals from political movements in its state and raises its movement's support there. Both grow with the local's strength.",
-  "de": "#b Ortsgruppen#!\\nDie Zweigstellen der Organisation in unseren Staaten. Jede senkt die Radikalen aus politischen Bewegungen in ihrem Staat und erhöht dort die Unterstützung für ihre Bewegung. Beides wächst mit der Stärke der Ortsgruppe."
+  "de": "#b Ortsgruppen#!\\nDie Ortsgruppen der Organisation in unseren Staaten. Jede senkt die Radikalen aus politischen Bewegungen in ihrem Staat und erhöht dort die Unterstützung für ihre Bewegung. Beides wächst mit der Stärke der Ortsgruppe."
  },
  "te_pa_lc_page_top_where": {
   "en": "The strongest is in #b [ScriptContainer.MakeScope.Var('te_pa_r_lc_top_st').GetState.GetName]#!",
@@ -41513,7 +41513,7 @@
  },
  "te_pa_lc_word": {
   "en": "Local",
-  "de": "Lokal"
+  "de": "Ortsgruppe"
  },
  "te_pa_ledger_auto": {
   "en": ", by standing order",
@@ -44109,7 +44109,7 @@
  },
  "te_pa_org_page_ord_tt": {
   "en": "#b Standing Orders#!\\nThe government sets standing oversight on the tab, and it acts on every Restrained organization. This page can exempt the organization from it. With Follow Orders, the default, the order acts on the organization. With Exempt, Oversight opens no inquiry into the organization, whatever its posture. An inquiry already open runs its year either way.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]",
-  "de": "#b Dauerweisungen#!\\nDie Regierung legt die ständige Überwachung auf dem Reiter fest, und sie wirkt auf jede Organisation mit der Haltung „Eingeschränkt“. Auf dieser Seite kann die Organisation davon ausgenommen werden. Bei „Weisungen folgen“, der Voreinstellung, wirkt die Weisung auf die Organisation. Bei „Ausgenommen“ eröffnet die Überwachung keine Untersuchung gegen die Organisation, gleich welche Haltung sie hat. Eine bereits laufende Untersuchung läuft in jedem Fall ihr Jahr zu Ende.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]"
+  "de": "#b Daueranweisungen#!\\nDie Regierung legt die Dauerüberwachung auf dem Reiter fest, und sie wirkt auf jede Organisation mit der Haltung „Eingeschränkt“. Auf dieser Seite kann die Organisation davon ausgenommen werden. Bei „Anweisungen befolgen“, der Voreinstellung, wirkt die Anweisung auf die Organisation. Bei „Ausgenommen“ eröffnet die Überwachung keine Untersuchung gegen die Organisation, gleich welche Haltung sie hat. Eine bereits laufende Untersuchung läuft in jedem Fall ihr Jahr zu Ende.\\n[ScriptContainer.GetCustom('te_pa_ord_status_org')]"
  },
  "te_pa_org_page_stage": {
   "en": "Stage: [ScriptContainer.GetCustom('te_pa_org_stage_c')]",
@@ -44597,19 +44597,19 @@
  },
  "te_pa_osa_ord_exempt_does_tt": {
   "en": "Standing oversight opens no inquiry into the organization, whatever its posture. An inquiry already open runs its year. We can still open an Inquiry into the organization by hand.",
-  "de": "Die ständige Überwachung eröffnet keine Untersuchung gegen die Organisation, gleich welche Haltung sie hat. Eine bereits offene Untersuchung läuft ihr Jahr zu Ende. Wir können weiterhin von Hand eine Untersuchung gegen die Organisation eröffnen."
+  "de": "Die Dauerüberwachung eröffnet keine Untersuchung gegen die Organisation, gleich welche Haltung sie hat. Eine bereits offene Untersuchung läuft ihr Jahr zu Ende. Wir können weiterhin von Hand eine Untersuchung gegen die Organisation eröffnen."
  },
  "te_pa_osa_ord_follow_does_tt": {
   "en": "The organization follows standing oversight again. From next month, Oversight acts on it as it acts on any other organization.",
-  "de": "Die Organisation unterliegt wieder der ständigen Überwachung. Ab nächstem Monat wirkt die Überwachung auf sie wie auf jede andere Organisation."
+  "de": "Die Organisation unterliegt wieder der Dauerüberwachung. Ab nächstem Monat wirkt die Überwachung auf sie wie auf jede andere Organisation."
  },
  "te_pa_osa_ord_now_exempt_tt": {
   "en": "The organization is exempt from standing oversight",
-  "de": "Die Organisation ist von der ständigen Überwachung ausgenommen"
+  "de": "Die Organisation ist von der Dauerüberwachung ausgenommen"
  },
  "te_pa_osa_ord_now_follows_tt": {
   "en": "The organization follows standing oversight",
-  "de": "Die Organisation unterliegt der ständigen Überwachung"
+  "de": "Die Organisation unterliegt der Dauerüberwachung"
  },
  "te_pa_osa_ours_tt": {
   "en": "It is one of our organizations",
@@ -44909,15 +44909,15 @@
  },
  "te_pa_page_ord_exempt": {
   "en": "Standing Orders: Exempt",
-  "de": "Dauerweisungen: Ausgenommen"
+  "de": "Daueranweisungen: Ausgenommen"
  },
  "te_pa_page_ord_follow": {
   "en": "Standing Orders: Follow",
-  "de": "Dauerweisungen: Folgen"
+  "de": "Daueranweisungen: Folgen"
  },
  "te_pa_page_ord_tt": {
   "en": "#b Standing Orders#!\\nThe government sets its standing orders on the tab, and they act on every firm. This page can exempt the firm from them. With Follow Orders, the default, the orders act on the firm. With Exempt, Bring Suits brings no suit against the firm, and Oversight opens no inquiry or audit on it, whatever its posture. A suit, an inquiry or an audit already under way runs its course either way.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]",
-  "de": "#b Dauerweisungen#!\\nDie Regierung legt ihre Dauerweisungen auf dem Reiter fest, und sie wirken auf jedes Unternehmen. Auf dieser Seite kann das Unternehmen davon ausgenommen werden. Bei „Weisungen folgen“, der Voreinstellung, wirken die Weisungen auf das Unternehmen. Bei „Ausgenommen“ erhebt „Klagen einreichen“ keine Klage gegen das Unternehmen, und die Überwachung eröffnet gegen es weder eine Untersuchung noch eine Prüfung, gleich welche Haltung es hat. Eine bereits laufende Klage, Untersuchung oder Prüfung läuft in jedem Fall zu Ende.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]"
+  "de": "#b Daueranweisungen#!\\nDie Regierung legt ihre Daueranweisungen auf dem Reiter fest, und sie wirken auf jedes Unternehmen. Auf dieser Seite kann das Unternehmen davon ausgenommen werden. Bei „Anweisungen befolgen“, der Voreinstellung, wirken die Anweisungen auf das Unternehmen. Bei „Ausgenommen“ erhebt „Klagen erheben“ keine Klage gegen das Unternehmen, und die Überwachung eröffnet gegen es weder eine Untersuchung noch eine Prüfung, gleich welche Haltung es hat. Eine bereits laufende Klage, Untersuchung oder Prüfung läuft in jedem Fall zu Ende.\\n[ScriptContainer.GetCustom('te_pa_ord_status_firm')]"
  },
  "te_pa_patronage_desc": {
   "en": "Money from the country's firms raises this interest group's political strength. The more they give, the larger the rise, up to a cap, and it fades over about three years once the money stops.",
