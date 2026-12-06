@@ -14,7 +14,7 @@ shows the cost is vanilla's.
 
 ## Status
 
-**2026-12-06 09:55 MST.** Six findings; the branch holds the one neutral
+**2026-12-06 10:17 MST.** Seven findings; the branch holds the one neutral
 change, two gameplay changes are proposed in their own pull requests, and
 no vanilla file or define is overridden.
 
@@ -40,14 +40,21 @@ no vanilla file or define is overridden.
      hundredth of it: shortens the ordinary passes of 2043 (a week of April
      11.2 s against 12.3 to 12.5; nine weeks 11.9 s against 13.2) and
      changes nothing in 2044. A modest gain, the owner's call.
-   - **#2436**, a reserve of 40 slots, not 100: quiet weeks 11% faster, but
-     the purchase passes of item 5 three times longer, and the 2044
-     quarter 17% slower. **Not recommended.**
+   - **#2436**, a reserve of 40 slots, not 100: weeks with batching on
+     are 11% faster, but the month in which batching switched itself off
+     (item 6) cost three times as much, and the 2044 quarter was 17%
+     slower. **Not recommended as it is.**
 5. **About one weekly pass in five takes 8 to 9 s because the investors
    are buying government-owned levels** (finding 6): 1.5 s a week in the
    spring of 2043, and the largest cost left in the pass. The only lever
    found is a vanilla define, and both values tried end such purchases
    altogether, so nothing is proposed. Follow-up: #2437.
+6. **Batching switches itself off for a month while the queue is still
+   full** (finding 7): on 13 March 2044 in every run of the 2044 copy, the
+   unchanged one included, because the investors had placed under 400
+   levels at home that month. The month without it cost about 8 s more
+   than a month with it, then it came back on. Not changed here: when
+   batching should stop is a rule the owner set. Follow-up: #2438.
 
 ## The save and the method
 
@@ -328,8 +335,8 @@ The 2044 copy, 13 weeks from 23 January (`base_44_90b`, `over1_44_90`,
 |---|---|---|---|---|
 | Tick tasks a week | 8.0 s | 8.1 s | 9.4 s | 9.5 s |
 | The investors' task a week | 2.4 s | 2.4 s | 3.8 s | 3.8 s |
-| Tick tasks a week, the first 8 weeks (no purchases) | 7.6 s | 7.7 s | 6.7 s | 6.6 s |
-| The passes of days 61, 68 and 75 (purchases) | 8.1, 3.8, 1.3 s | 7.8, 3.7, 1.3 s | 10.5, 11.7, 15.7 s | 10.5, 11.9, 15.8 s |
+| Tick tasks a week, the first 8 weeks (batching on) | 7.6 s | 7.7 s | 6.7 s | 6.6 s |
+| The passes of days 61, 68 and 75 (batching off, finding 7) | 8.1, 3.8, 1.3 s | 7.8, 3.7, 1.3 s | 10.5, 11.7, 15.7 s | 10.5, 11.9, 15.8 s |
 | Government levels bought | 206 | 221 | 321 | 321 |
 
 The April 2043 copy, 2 April to 30 June (`base_90c`, `over1_90`,
@@ -343,20 +350,22 @@ The April 2043 copy, 2 April to 30 June (`base_90c`, `over1_90`,
 | A week of wall time, the first 9 weeks | 13.2 s | 11.9 s | 13.9 s | 13.0 s |
 | Government levels bought | 2,839 | not read | 2,543 | 1,942 |
 
-- **The smaller reserve makes a purchase pass longer.** In 2044 the same
-  three purchase passes fall on the same days in all four runs, and with
-  the reserve at 40 they take 10 to 16 s where they took 8, 4 and 1 s. The
-  quiet weeks are 0.9 s shorter (11%), and the quarter is 17% longer. In
-  2043 the reserve alone came out 4% ahead and both together 4% behind,
-  with one more purchase pass each. Why a smaller reserve lengthens the
-  purchase pass is not known (#2437). **#2436 should not merge.** A
-  reserve of 200 (`res200_44_85`) gave 8.5, 2.1 and 2.7 s for the three
-  passes, like the 100, so the harm is below some size and not a slope;
-  that run's quiet weeks came out 0.6 s shorter than the unchanged run's,
-  which is the size of what two single runs differ by for no reason.
+- **The smaller reserve makes the month without batching cost three times
+  as much, and makes that month likelier.** In 2044 batching switched
+  itself off on 13 March in all four runs (finding 7), and the three slow
+  passes are the engine filling the queue a level at a time until it came
+  back on. With the reserve at 40 they take 10 to 16 s where they took 8,
+  4 and 1 s (1,666 single picks at home in the month against 995). The
+  weeks with batching on are 0.9 s shorter (11%), and the quarter is 17%
+  longer. A reserve of 200 (`res200_44_85`) gave 8.5, 2.1 and 2.7 s, like
+  the 100; its weeks with batching on came out 0.6 s shorter than the
+  unchanged run's, which is the size of what two single runs differ by for
+  no reason. In 2043, where batching stayed on throughout, the reserve
+  alone came out 4% ahead and both together 4% behind, with one more
+  purchase pass each. **#2436 should not merge as it is.**
 - **The batch past the tenth does no harm and helps where the queue falls
   under its ceiling.** In 2044, where it never does, the quarter is the
-  same with it (8.1 s against 8.0, the purchase passes alike). In 2043 it
+  same with it (8.1 s against 8.0, the month without batching alike). In 2043 it
   shortens the ordinary passes (the April table above) and its nine weeks
   took 11.9 s of wall time a week against 13.2. One run each: **#2435 is
   a modest gain, the owner's call for the gameplay it changes.**
@@ -442,3 +451,52 @@ spring, not a general figure.
 
 What is known, the two guesses at the cause and the tests that would tell
 them apart are in #2437.
+
+### 7. Batching switches itself off for a month while the queue is full
+
+Found last, in the 90-day runs of the 2044 copy (finding 5), and it
+corrects how this report first read their three slow passes: they are not
+purchase passes.
+
+In all five runs of the 2044 copy, the unchanged build included, the log
+has the same two lines:
+
+```
+TE_BI off country=BYZ date=March 13, 2044 placed_home=288 maxq=1000 months_on=45 queue=1000
+TE_BI on  country=BYZ date=April 12, 2044 placed_home=995 picks_home=995 picks_other=178 maxq=1000 queue=1000
+```
+
+Batching had been on for 45 months. It stops when the investors place
+fewer than `te_bi_off_levels` (400) levels at home in a month, and in the
+month to 13 March they placed 288 (241 with the reserve at 40, 202 at
+200), though the queue stood at the engine's 1,000 the whole time. In the
+month without it the engine placed 995 levels at home one decision each
+(1,666 with the reserve at 40), the weekly passes of 25 March, 1 April and
+8 April took 8.1, 3.8 and 1.3 s against 1 to 2.6 s in the weeks before
+(10.5, 11.7 and 15.7 s with the reserve at 40), and on 12 April batching
+came back on, since 995 is over `te_bi_on_levels` (800).
+
+- **The cost** of that month, unchanged build: about 8 s more than a month
+  with batching on. With the reserve at 40, about 35 s more.
+- **It will recur** whenever a month's placements at home fall under 400,
+  and each time costs a month of single picks before the 800 brings
+  batching back. The runs here end on 22 April, so how often is not
+  measured.
+- **Why placements were low is not known.** The queue was full, so the
+  investors were not short of money or decisions; fewer levels finished
+  that month, so fewer slots came free. Whether batches themselves slow
+  the queue's turnover (a hundred levels of one building finish slower
+  than a hundred buildings' single levels) would be worth a look: the
+  month without batching placed three times as many levels.
+- **The reserve feeds the test.** The reserve's single picks count as
+  levels placed at home, so a smaller reserve lowers the count (241
+  against 288) and brings the switch-off nearer, which is part of why
+  #2436 does worse.
+- The 2043 runs have no such lines: batching stayed on throughout, and
+  their slow passes are the purchase passes of finding 6.
+
+**Not changed here.** The thresholds are the owner's rule for when
+batching applies ("once we're building hundreds of levels a week"). One
+form that would keep its meaning and end the flapping: do not switch off
+while the queue still reaches the engine's limit, which the rule already
+reads (`var:te_bi_maxq`). In #2438.
