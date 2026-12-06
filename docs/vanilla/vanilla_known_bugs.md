@@ -2183,12 +2183,14 @@ Engine shutdown trace logging the player cleanup count. Not an error.
 
 ### `application.cpp:1861` — "Quit: Quit from inside game" shutdown trace
 - source: `application.cpp:1861`
+- source: `frontendidlerlogic.cpp:70`
 
 ```
 Quit: Quit from inside game
+Quit: Idler message
 ```
 
-Engine shutdown trace fired when the user exits the game via the in-game menu. Not an error.
+Engine shutdown trace fired when the user exits the game via the in-game menu. Not an error. Quitting from the main menu logs `Quit: Idler message` from the front end's idler on the line before it, in the same second (2026-12-05, a launch quit from the menu after load).
 
 ### `pdx_transition_task.cpp:328` — game→empty transition timing trace
 - source: `pdx_transition_task.cpp:328`
