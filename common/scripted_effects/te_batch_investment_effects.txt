@@ -424,7 +424,7 @@ te_bi_clear = {
 }
 
 # Country scope, a watched country at its monthly pulse: switch batching on or off, log, and start the next month's
-# count. Two tests each way:
+# count. Two tests to start, and the second alone to go on:
 # - Levels placed at home in the month (te_bi_placed: picks the hook saw, and the levels the batches added, so
 #   batching does not end itself by lowering the engine's picks). Picks abroad are left out: a country whose investors
 #   build mostly abroad would have its few home batches crowd the rest out.
@@ -433,6 +433,11 @@ te_bi_clear = {
 #   many. A country held under the limit by its pool's money or by the pass's own update count would have its queue
 #   lengthened by batches, and with it the construction the market buys for it and Excess Private Construction's
 #   entry test. The engine's last levels of a pass are single ones (the reserve), so the reading holds while batching.
+# A batching country is not stopped for a month of few placements while its queue is still full. The Logothesion of
+# March 2044 placed 288 levels in a month with 1,000 queued throughout; batching stopped (the rule then was under 400
+# placed), the engine placed 995 levels one decision each over the next month (weekly passes of 8.1, 3.8 and 1.3 s
+# against 1 to 2.6 s), and batching started again (#2438). A month with no pick at home at all reads te_bi_maxq 0 and
+# stops it.
 te_bi_month_end = {
 	te_bi_selfcheck_hook = yes
 	if = {
@@ -463,13 +468,12 @@ te_bi_month_end = {
 		if = {
 			limit = {
 				OR = {
-					te_bi_placed < te_bi_off_levels
 					var:te_bi_maxq < te_bi_engine_queue_near
 					has_global_variable = te_bi_tripped
 				}
 			}
 			remove_variable = te_bi_on
-			debug_log = "TE_BI off country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] placed_home=[THIS.ScriptValue('te_bi_placed')|0] maxq=[THIS.Var('te_bi_maxq').GetValue|0] months_on=[THIS.Var('te_bi_months_on').GetValue|0] queue=[THIS.ScriptValue('te_bi_queue_now')|0] (under te_bi_off_levels levels placed at home in the month, or the queue no longer reached the engine's limit, or batching tripped)"
+			debug_log = "TE_BI off country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] placed_home=[THIS.ScriptValue('te_bi_placed')|0] maxq=[THIS.Var('te_bi_maxq').GetValue|0] months_on=[THIS.Var('te_bi_months_on').GetValue|0] queue=[THIS.ScriptValue('te_bi_queue_now')|0] (the queue no longer reached the engine's limit at a pick at home, or batching tripped)"
 		}
 	}
 	if = {

@@ -60,9 +60,10 @@ te_bi_watch_queue = 200
 te_bi_unwatch_queue = 100
 
 # Batching starts when the investors placed this many levels at home in a month, about 200 a week ("once we're
-# building hundreds of levels a week", owner, 2026-11-26), and stops under te_bi_off_levels.
+# building hundreds of levels a week", owner, 2026-11-26). Once started it goes on while the queue still reaches the
+# engine's limit (te_bi_month_end): it used to stop under 400 levels placed in a month, which ended it in a slow month
+# with a full queue and cost a month of single decisions each time (#2438).
 te_bi_on_levels = 800
-te_bi_off_levels = 400
 
 # ---- Sizing ---------------------------------------------------------------------------------------------------------
 

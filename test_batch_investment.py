@@ -772,7 +772,6 @@ class TheSizes(unittest.TestCase):
         self.assertEqual([self.size("building_railway", 3000, pending) for pending in (1, 10, 55, 60)], [9, 9, 5, 0])
 
     def test_the_tuning_is_in_order(self):
-        self.assertLess(constant("te_bi_off_levels"), constant("te_bi_on_levels"))
         self.assertLess(constant("te_bi_unwatch_queue"), constant("te_bi_watch_queue"))
         self.assertLess(constant("te_bi_local_share"), constant("te_bi_share"))
         self.assertLess(constant("te_bi_local_batch_max"), constant("te_bi_batch_max"))
@@ -970,6 +969,19 @@ class OnlyAtTheEnginesLimit(unittest.TestCase):
         self.assertFalse(giant.on())
         self.assertEqual(len(engine.lines("TE_BI off country=USA")), 1)
         self.assertLessEqual(len(giant.country.queue), 600)
+        self.assertNotIn("te_bi_tripped", engine.globals)
+
+    def test_a_slow_month_with_the_queue_still_full_does_not_stop_batching(self):
+        # The Logothesion, March 2044 (#2438): 288 levels placed at home in a month with the queue at 1,000
+        # throughout. Batching stopped, the engine placed 995 levels one decision each, and it started again.
+        engine = Engine(SCRIPT)
+        giant = Giant(engine)
+        giant.run(61)
+        self.assertTrue(giant.on())
+        giant.run(120, finish=60)  # about 260 levels a month
+        self.assertTrue(giant.on())
+        self.assertFalse(engine.lines("TE_BI off"))
+        self.assertEqual(len(giant.country.queue), Engine.LIMIT)
         self.assertNotIn("te_bi_tripped", engine.globals)
 
     def test_investors_who_build_mostly_abroad_do_not_batch(self):
