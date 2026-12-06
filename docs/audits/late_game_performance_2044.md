@@ -231,9 +231,11 @@ levels), and then two kinds of single level take the time:
 - **A building that already has a tenth of its size queued.** The engine
   goes on choosing it, one level a decision: 121 picks in a row of the
   Construction Sector on 3 April (all 611 levels of that pass were
-  Construction Sector), 247 of the Software Industry on 1 May. Every one of
-  the 748 such picks was of a building of 345 levels or more; only one pick
-  in the five passes was of a building too small for a batch. The same thing
+  Construction Sector), 247 of the Software Industry on 1 May. Of the 748
+  picks turned away, 747 were of a building of 345 levels or more (41 of
+  them Network Infrastructure, held to a fiftieth as a local good) and one
+  of a building too small for a batch. The singles took such a building to
+  14% of its size queued at the median, 26% at the most. The same thing
   was seen in the first run of batching (2026-11-27, the USA of 2050), when
   the cap was a hundred levels and 315 of 597 picks were singles; the cap
   became a tenth of the building then. The Logothesion's investors lean on
