@@ -6,7 +6,7 @@ against 5 to 6 before and after, and a game day 4.7 s against 2.1
 (`docs/audits/late_game_performance_2044.md`, finding 1). WSL's `nice` does not help: Windows sees the whole VM as one
 process and gives it every core it asks for.
 
-So `scripts/preflight.py` and `conftest.py` ask here. While a `victoria3.exe` is running, a test run starts on
+So `scripts/preflight.py`, `scripts/run_audits.py` and `conftest.py` ask here. While a `victoria3.exe` is running, a test run starts on
 `workers_beside_game()` workers, and a run already going on more than that has each worker rest between tests so that
 the run as a whole uses about that many CPUs (`rest_after`). `VIC3_GAME_THROTTLE=off` switches both off.
 
@@ -29,9 +29,11 @@ ENV_SWITCH = "VIC3_GAME_THROTTLE"
 CACHE_SECONDS = 20.0
 """How long one look is reused. A game takes minutes to load, so a run notices one within its load."""
 
-GAME_SHARE = 0.5
-"""The share of the CPUs a test run leaves the game. Measured on 2026-12-06 (16 cores, 32 threads); the table is in
-`docs/audits/late_game_performance_2044.md`, finding 1."""
+CPU_DIVISOR = 8
+"""A test run beside the game keeps to one CPU in this many (4 of 32). Measured on 2026-12-06 on a 16-core, 32-thread
+machine, a late game's day beside N busy WSL processes: none 1.54 s, 4 1.89 s (+23%), 8 2.16 s (+40%), 16 3.82 s,
+32 5.70 s (`docs/audits/late_game_performance_2044.md`, finding 1). Even a few cost the game time, so the allowance is
+small."""
 
 MOST_REST_S = 120.0
 """The longest a worker rests after one test, so a single very long test cannot park a worker for many minutes."""
@@ -99,10 +101,10 @@ def game_running(*, max_age: float = CACHE_SECONDS, clock=time.time, looker=look
 
 
 def workers_beside_game(cpus: int | None = None) -> int:
-    """How many test workers (or audits at a time) may run while the game does: the CPUs less the game's share, at
-    least 2."""
+    """How many test workers (or audits at a time) may run while the game does: one CPU in `CPU_DIVISOR`, at least
+    2."""
     cpus = cpus or os.cpu_count() or 2
-    return max(2, int(cpus * (1 - GAME_SHARE)))
+    return max(2, cpus // CPU_DIVISOR)
 
 
 def rest_after(seconds_worked: float, workers: int, cpus: int | None = None) -> float:

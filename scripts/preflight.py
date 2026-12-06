@@ -719,8 +719,9 @@ def main(argv=None) -> int:
         return 0
     jobs = jobs_beside_game(args.jobs, args.ci)
     if jobs != args.jobs:
-        print(f"Victoria 3 is running: tests and audits run {jobs} at a time so the game keeps its CPUs. Expect a "
-              f"longer run, and give a full one a longer timeout (about twice the usual). "
+        print(f"Victoria 3 is running: tests and audits run {jobs} at a time so the game keeps its CPUs. A full "
+              f"suite takes over an hour this way: prefer --quick and the system's own test files, and leave the rest to "
+              f"CI. "
               f"{game_running.ENV_SWITCH}=off, or --jobs N, overrides.", flush=True)
     ctx = Ctx(env=run_audits.child_env(args.real_paths), ci=args.ci, changed=changed, jobs=jobs,
               daily=args.daily, shard=args.shard)

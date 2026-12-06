@@ -107,10 +107,10 @@ class Cache(unittest.TestCase):
 
 
 class Workers(unittest.TestCase):
-    def test_the_game_keeps_its_share(self):
-        self.assertEqual(game_running.workers_beside_game(32), int(32 * (1 - game_running.GAME_SHARE)))
-        self.assertLess(game_running.workers_beside_game(32), 32)
-        self.assertEqual(game_running.workers_beside_game(4), max(2, int(4 * (1 - game_running.GAME_SHARE))))
+    def test_the_game_keeps_most_of_the_cpus(self):
+        self.assertEqual(game_running.workers_beside_game(32), 32 // game_running.CPU_DIVISOR)
+        self.assertLessEqual(game_running.workers_beside_game(32), 8, "8 busy processes cost the game 40%")
+        self.assertEqual(game_running.workers_beside_game(4), 2)
         self.assertEqual(game_running.workers_beside_game(1), 2, "never under two")
 
     def test_a_small_run_never_rests(self):

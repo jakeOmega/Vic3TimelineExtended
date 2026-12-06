@@ -21,7 +21,8 @@ shows the cost is vanilla's.
    15 to 30 s through the spring of 2043, was another Claude session's
    `preflight.py --changed`, 32 test workers, over the same twelve minutes.
    The same dates replayed with the machine idle: 1.90 s a day against the
-   owner's 5.76. **Fixed on this branch:** a test run keeps itself to part of
+   owner's 5.76, and beside 32 busy processes 5.70. Even 4 cost the game
+   23%. **Fixed on this branch:** a test run keeps itself to an eighth of
    the CPUs while Victoria 3 is running (`game_running.py`).
 2. Undisturbed, the owner's own play and the harness agree: 1.6 to 1.9 s a
    game day, 11 to 13 s a week.
@@ -125,8 +126,8 @@ gives it every core its processes ask for.
 `victoria3.exe` (one `tasklist.exe` call, 0.16 s, shared between a run's
 workers and reused for 20 s). While one is running:
 
-- `scripts/preflight.py` with no `--jobs` runs its tests and audits on part
-  of the CPUs and says so;
+- `scripts/preflight.py` and `scripts/run_audits.py` with no `--jobs` run
+  their tests and audits on an eighth of the CPUs (4 of 32) and say so;
 - `pytest -n auto` starts on that many workers (`conftest.py`);
 - a run that was already going on more workers has each one rest between
   tests in proportion to the time its tests took, so the run as a whole uses
@@ -134,10 +135,29 @@ workers and reused for 20 s). While one is running:
 
 `VIC3_GAME_THROTTLE=off` or an explicit `--jobs N` runs at full speed.
 Nothing changes where `tasklist.exe` is not on the PATH (CI, a cloud
-container). How many CPUs a run may keep is from the table below.
+container).
 
-*(The table of the game beside 32, 16, 8 and 4 busy processes follows; the
-runs are in progress.)*
+**How many CPUs a run may keep.** The 2044 copy over 24 January to 26
+February beside N processes of allocation-heavy Python in WSL (`burn.py`;
+runs `load32`, `load16`, `load8`, `load4`, against `base2`):
+
+| Busy WSL processes | A game day | A week | Against none | Weekly hour 0 | Other hours 0 | Sub-ticks |
+|---|---|---|---|---|---|---|
+| None | 1.54 s | 10.8 s | | 4.3 s | 0.60 s | 0.13 s |
+| 4 | 1.89 s | 13.3 s | +23% | 5.3 s | 0.75 s | 0.16 s |
+| 8 | 2.16 s | 15.1 s | +40% | 5.3 s | 0.93 s | 0.19 s |
+| 16 | 3.82 s | 26.7 s | +148% | 10.0 s | 1.49 s | 0.35 s |
+| 32 | 5.70 s | 39.9 s | +270% | 14.4 s | 2.25 s | 0.53 s |
+
+Thirty-two reproduce the owner's 5.76 s. The game gives ground long before
+the machine's 16 cores are taken: four busy processes cost it a quarter. The
+tick tasks and the time outside them slow in the same proportion, so it is
+the machine (shared caches and memory, the cores' lower clock when more of
+them are busy, the VM's scheduling), not one contended thread. So the
+allowance is small, one CPU in eight, and a whole suite beside the game is
+left to CI: on four workers it takes over an hour. The owner's alternative,
+if agents' test runs matter more to them than the quarter, is
+`CPU_DIVISOR` in `game_running.py`.
 
 ### 2. Where an undisturbed week goes, to the millisecond
 

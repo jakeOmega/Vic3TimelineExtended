@@ -435,15 +435,17 @@ add `-k 60` for a run that ignores the first signal. On 2026-11-28 a background 
 the out-of-memory killer and then waited at zero CPU. The Bash call's own 40-minute limit was its only bound, and half
 an hour went by before the owner asked.
 
-**While Victoria 3 is running, a test run keeps to half the CPUs** (`game_running.py`, 2026-12-06). A run on every
+**While Victoria 3 is running, a test run keeps to an eighth of the CPUs** (4 of 32) (`game_running.py`, 2026-12-06). A run on every
 CPU in WSL starves the game: a `preflight.py --changed` on 32 workers beside the owner's own play made a game day
 5.76 s against 1.90 for twelve minutes (`docs/audits/late_game_performance_2044.md`, finding 1), and WSL's `nice` does
 nothing about it, since Windows sees the VM as one process. So `preflight.py` with no `--jobs` caps its tests and
 audits and prints "Victoria 3 is running: …", `pytest -n auto` starts on the same number (`conftest.py`'s
 `pytest_xdist_auto_num_workers`; the header says so), and a run already going on more workers rests each worker
 between tests in proportion to the time its tests took, which covers a game started mid-run. The look is one
-`tasklist.exe` call (0.16 s), shared between workers through a file in the temp folder and reused for 20 s. **A capped
-run takes longer: give a full suite or preflight beside the game `timeout 3000`**, or wait for the game to close.
+`tasklist.exe` call (0.16 s), shared between workers through a file in the temp folder and reused for 20 s. The game is
+that sensitive: beside 4 busy WSL processes a late game's day took 23% longer, beside 8 40%, beside 16 two and a half
+times as long. **So beside the game, run the system's own test files and `preflight.py --quick` (give it `timeout
+1200`), and leave the whole suite to CI or to when the game has closed**: on four workers it takes over an hour.
 `VIC3_GAME_THROTTLE=off` or an explicit `--jobs N` runs at full speed; use one only when the owner is not playing (a
 harness game you started yourself is the other case: there the rule is still to run no test at all, since a test run
 moves the timings the session is there to read). Where `tasklist.exe` is not on the PATH (CI, the cloud container)
