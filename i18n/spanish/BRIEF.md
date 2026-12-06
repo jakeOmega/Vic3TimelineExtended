@@ -128,7 +128,7 @@ Earlier passes settled these words too, which are too short or too common for th
 | Hold (a market-power factor) / the Oversight order / retrenchment | «Cuota», not *Control* / «Supervisión» / austeridad |
 | a concession's host / Involvement in a region | anfitrión / Implicación |
 | a movement organization's militancy | combatividad |
-| Extraplanetary Mine (the building, once Extraplanetary Base) / its room at a site | Mina extraplanetaria, in prose *mina*, never *base* / «Espacio para minas» |
+| Extraplanetary Mine (the building, once Extraplanetary Base) / its room at a site | Mina extraplanetaria, in prose *mina*, never *base* / «Espacio para minas». Its Mine Grade (once Base Grade) is the «Categoría minera» |
 | a colony ship / a fleet's leg / a colony site's stage | nave colonial / tramo / fase |
 | dispatch (sending colony ships out) and its settings / disband a fleet | envío, «Automático», «Manual» / disolver |
 | an organization's local ("a Local") / secret cells | sección local / células secretas |

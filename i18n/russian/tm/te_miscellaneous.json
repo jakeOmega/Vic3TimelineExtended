@@ -8520,8 +8520,8 @@
   "ru": "Солнечный коллектор"
  },
  "concept_sr_base_grade": {
-  "en": "Base Grade",
-  "ru": "Класс базы"
+  "en": "Mine Grade",
+  "ru": "Класс шахт"
  },
  "concept_sr_colony_autonomy": {
   "en": "Colony Autonomy",
@@ -26237,7 +26237,7 @@
  },
  "sr_mod_queue_mine_tt": {
   "en": "Queue a Mining Complex: #v 50#! more $building_space_mine$ room here a staffed level, at this colony's [concept_sr_base_grade].",
-  "ru": "Поставить в очередь Добывающий комплекс: ещё #v 50#! ед. места для зданий «$building_space_mine$» здесь за укомплектованный уровень, при [Concept('concept_sr_base_grade','классе базы')] этой колонии."
+  "ru": "Поставить в очередь Добывающий комплекс: ещё #v 50#! ед. места для зданий «$building_space_mine$» здесь за укомплектованный уровень, при [Concept('concept_sr_base_grade','классе шахт')] этой колонии."
  },
  "sr_mod_queue_past_hab_cap_tt": {
   "en": "#R Past its Habitat cap:#! this Habitat costs more fabrication points than the last.",

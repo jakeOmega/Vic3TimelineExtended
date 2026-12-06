@@ -156,7 +156,7 @@ Earlier passes settled these words too, which are too short or too common for th
 | a frontier (where trading posts stand) / a concession's host / Involvement in a region | Grenzgebiet / Gastland / Engagement |
 | a movement organization's militancy | Militanz |
 | a diplomatic play, in plain text | Diplomatiespiel (neuter), as the base game says, not *diplomatisches Spiel* |
-| Extraplanetary Mine (the building, once Extraplanetary Base) / its room at a site | Außerplanetare Mine, in prose *Mine*, never *Stützpunkt* / „Platz für Minen“ |
+| Extraplanetary Mine (the building, once Extraplanetary Base) / its room at a site | Außerplanetare Mine, in prose *Mine*, never *Stützpunkt* / „Platz für Minen“. Its Mine Grade (once Base Grade) is the „Güteklasse“, never *Basisstufe* |
 | a colony ship / a fleet's leg / a colony site's stage | Kolonieschiff / Etappe / Stufe |
 | dispatch (sending colony ships out) and its settings / disband a fleet | Entsendung, „Automatisch“, „Manuell“ / auflösen |
 | an organization's local ("a Local") / secret cells | Ortsgruppe / geheime Zellen |
