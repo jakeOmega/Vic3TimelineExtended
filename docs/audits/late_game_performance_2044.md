@@ -14,7 +14,7 @@ shows the cost is vanilla's.
 
 ## Status
 
-**2026-12-06 09:06 MST.** Six findings; the branch holds the one neutral
+**2026-12-06 09:55 MST.** Six findings; the branch holds the one neutral
 change, two gameplay changes are proposed in their own pull requests, and
 no vanilla file or define is overridden.
 
@@ -34,15 +34,15 @@ no vanilla file or define is overridden.
    gave nothing worth an override (finding 4).
 4. **The investors' pass is still the largest tick task, and most of its
    picks are single levels that batching turns away** (finding 5). Two
-   changes to batching are drafted, #2435 (a pick of a building with its
-   tenth queued stands for a hundredth of it) and #2436 (a reserve of 40
-   slots, not 100). In quiet weeks they help: a week of April 2043 takes
-   10.7 s with both against 12.3 to 12.5, a week of early 2044 9.8 s
-   against 10.8 to 11.1. **Over a quarter they are not shown to help:**
-   in 90-day runs the tick's work was 10.5 s a week unchanged, 10.1 s with
-   the reserve alone and 10.9 s with both, because two or three purchase
-   passes of 6 to 15 s decide the quarter and fell differently in each
-   run. Neither should merge on this evidence.
+   changes to batching were drafted and then run for a quarter on both
+   saves:
+   - **#2435**, a pick of a building with its tenth queued stands for a
+     hundredth of it: shortens the ordinary passes of 2043 (a week of April
+     11.2 s against 12.3 to 12.5; nine weeks 11.9 s against 13.2) and
+     changes nothing in 2044. A modest gain, the owner's call.
+   - **#2436**, a reserve of 40 slots, not 100: quiet weeks 11% faster, but
+     the purchase passes of item 5 three times longer, and the 2044
+     quarter 17% slower. **Not recommended.**
 5. **About one weekly pass in five takes 8 to 9 s because the investors
    are buying government-owned levels** (finding 6): 1.5 s a week in the
    spring of 2043, and the largest cost left in the pass. The only lever
@@ -316,30 +316,46 @@ past-the-tenth batch; runs `both_q2`, `both_44`):
 | Early 2044, tick tasks a week | 7.4 s | 6.7 s |
 | Early 2044, the investors' task over the five weeks | 8.3 s | 4.8 s |
 
-**Over a quarter the gain is not shown.** The windows above are quiet
-weeks. The same April copy run for 90 days (2 April to 30 June 2043; runs
-`base_90c`, `res40_90`, `both_90`, and `over1_90`, which ended on 5 June):
+**Over a quarter: the batch past the tenth holds up, the smaller reserve
+does not.** The windows above are quiet weeks. Both saves were then run
+for 90 days with each change alone and with both (one run each; the 2043
+batch-alone run ended on 5 June).
 
-| | Unchanged | Reserve 40 | Past-the-tenth batch | Both |
+The 2044 copy, 13 weeks from 23 January (`base_44_90b`, `over1_44_90`,
+`res40_44_90`, `both_44_90`):
+
+| | Unchanged | Past-the-tenth batch | Reserve 40 | Both |
 |---|---|---|---|---|
-| Tick tasks a week | 10.5 s | 10.1 s | not read | 10.9 s |
-| The investors' task a week | 4.8 s | 4.6 s | not read | 5.0 s |
-| An ordinary weekly pass, mean | 2.8 s | 2.5 s | | 2.3 s |
-| Passes over 5 s | 8.7, 15.3 | 8.5, 6.0, 11.5 | | 8.6, 11.8, 12.7 |
-| Their sum | 24.0 s | 26.0 s | | 33.1 s |
-| A week of wall time, 12 weeks | 13.6 s | 13.5 s | | 14.3 s |
-| A week of wall time, the first 9 weeks | 13.2 s | 13.9 s | 11.9 s | 13.0 s |
-| Government levels bought | 2,839 | 2,543 | not read | 1,942 |
+| Tick tasks a week | 8.0 s | 8.1 s | 9.4 s | 9.5 s |
+| The investors' task a week | 2.4 s | 2.4 s | 3.8 s | 3.8 s |
+| Tick tasks a week, the first 8 weeks (no purchases) | 7.6 s | 7.7 s | 6.7 s | 6.6 s |
+| The passes of days 61, 68 and 75 (purchases) | 8.1, 3.8, 1.3 s | 7.8, 3.7, 1.3 s | 10.5, 11.7, 15.7 s | 10.5, 11.9, 15.8 s |
+| Government levels bought | 206 | 221 | 321 | 321 |
 
-An ordinary pass is about half a second shorter with the changes, as in
-April. But two or three passes in the quarter are the purchase passes of
-finding 6, each 6 to 15 s, and their sum differed by more between these
-single runs than the changes save. By tick tasks the quarter came out 4%
-slower than unchanged with both changes and 4% faster with the reserve
-alone; by wall time the batch alone was 10% faster over its nine weeks. Whether the changes make the
-purchase passes longer or the runs simply fell differently cannot be told
-from one run each. **So neither PR is shown to be a net gain yet**, and the
-purchase pass is the larger cost.
+The April 2043 copy, 2 April to 30 June (`base_90c`, `over1_90`,
+`res40_90`, `both_90`):
+
+| | Unchanged | Past-the-tenth batch | Reserve 40 | Both |
+|---|---|---|---|---|
+| Tick tasks a week | 10.5 s | not read | 10.1 s | 10.9 s |
+| An ordinary weekly pass, mean | 2.8 s | | 2.5 s | 2.3 s |
+| Passes over 5 s | 8.7, 15.3 | | 8.5, 6.0, 11.5 | 8.6, 11.8, 12.7 |
+| A week of wall time, the first 9 weeks | 13.2 s | 11.9 s | 13.9 s | 13.0 s |
+| Government levels bought | 2,839 | not read | 2,543 | 1,942 |
+
+- **The smaller reserve makes a purchase pass longer.** In 2044 the same
+  three purchase passes fall on the same days in all four runs, and with
+  the reserve at 40 they take 10 to 16 s where they took 8, 4 and 1 s. The
+  quiet weeks are 0.9 s shorter (11%), and the quarter is 17% longer. In
+  2043 the reserve alone came out 4% ahead and both together 4% behind,
+  with one more purchase pass each. Why a smaller reserve lengthens the
+  purchase pass is not known (#2437). **#2436 should not merge.**
+- **The batch past the tenth does no harm and helps where the queue falls
+  under its ceiling.** In 2044, where it never does, the quarter is the
+  same with it (8.1 s against 8.0, the purchase passes alike). In 2043 it
+  shortens the ordinary passes (the April table above) and its nine weeks
+  took 11.9 s of wall time a week against 13.2. One run each: **#2435 is
+  a modest gain, the owner's call for the gameplay it changes.**
 
 The mod's own script in the pass is not a further lever: the `ai_value` of
 a building the investors weigh is one or two reads (1.2 µs a call for the
