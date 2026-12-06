@@ -14,7 +14,9 @@ shows the cost is vanilla's.
 
 ## Status
 
-**2026-12-06 05:10 MST.**
+**2026-12-06 08:00 MST.** Six findings; the branch holds the one neutral
+change, two gameplay changes are proposed in their own pull requests, and
+no vanilla file or define is overridden.
 
 1. **A test run in WSL beside the game is the largest single cost found**
    (finding 1). The slowest stretch of the owner's session, weekly ticks of
@@ -25,10 +27,23 @@ shows the cost is vanilla's.
    23%. **Fixed on this branch:** a test run keeps itself to an eighth of
    the CPUs while Victoria 3 is running (`game_running.py`).
 2. Undisturbed, the owner's own play and the harness agree: 1.6 to 1.9 s a
-   game day, 11 to 13 s a week.
-3. Batched investment is on for the Logothesion (35 months), and the
-   investors' pass is still the largest tick task: 1 to 2.5 s a weekly tick
-   in January 2044, 2.6 to 4.1 s in spring 2043.
+   game day, 11 to 13 s a week (finding 2). A week of early 2044 is 7.5 s
+   of tick tasks and 3.3 s between them.
+3. **The mod's own monthly and yearly pulses are about 6% of the week, and
+   its HUD nothing** (finding 3). Two engine settings tried as knockouts
+   gave nothing worth an override (finding 4).
+4. **The investors' pass is still the largest tick task, and most of its
+   picks are single levels that batching turns away** (finding 5). Two
+   changes to batching, each the owner's call:
+   - **#2435**, a pick of a building with its tenth queued stands for a
+     hundredth of it: April 2043 passes 1.7 to 2.5 s against 2.7 to 4.3,
+     a week 11.2 s against 12.3 to 12.5.
+   - **#2436**, the reserve is 40 slots, not 100: five passes of early
+     2044 take 4.1 s against 7.7, a week 10.4 s against 10.8 to 11.1.
+5. **About one weekly pass in five takes 8 to 9 s because the investors
+   are buying government-owned levels** (finding 6): 1.5 s a week in the
+   spring of 2043. The only lever found is a vanilla define, and both
+   values tried end such purchases altogether, so nothing is proposed.
 
 ## The save and the method
 
@@ -285,3 +300,61 @@ three. On the 2044 copy the two together give 10.1 s a week against 10.8 to
 11.1. **Proposed as #2435**: script queues past the tenth for the first
 time, ten levels a pick, so the owner's call.
 
+### 6. A pass that buys government levels takes 8 to 9 s
+
+About one weekly pass in five takes 8 to 9 s where its neighbors take 3 to
+4: 8 May 2043 in each of the six runs that reached it with batching as it
+is (8.3 to 8.9 s), 1 May in the runs with a smaller reserve. The owner's own weekly ticks of
+the second half of 2043 show the same shape, mostly 5 to 8 s with a 9 to
+11 s one about every fifth. It is the investors buying government-owned
+levels (privatization), which the same engine task does.
+
+**What it is not.** Each was a run of the April 2043 copy to 10 May with
+one thing changed or logged:
+
+| Run | What it showed |
+|---|---|
+| `allprobe_q2`: every country's placements logged | In the slow tick other countries placed 20 levels. The Logothesion placed 16 in the first seconds, then nothing for about 4 s, then 160 in the last 2.5 s. |
+| `refresh175_q2`: `AUTONOMOUS_INVESTMENT_NUM_FAILED_INVESTMENTS_FOR_REFRESH_PLAYER` 20 → 175 | Nothing: the slow pass took 8.57 s against 8.56 s, and the script call counts checked were the same. |
+| `div10_q2`: `AUTONOMOUS_INVESTMENT_UPDATE_COUNT_DIVISOR` × 10 | The slow pass went, but the investors then fill the queue over several ticks of the week and the task took more in all (31.1 s against 28.9 s over 44 days). Not a gain. |
+
+**What it is.** The Logothesion's investors take in 837 million a week, so
+the engine gives them about 1,670 investment decisions a tick (one per
+500,000). A decision to build that finds the queue full costs nothing,
+which is why batching works; a decision to buy government levels does not
+use the queue, so the full queue does not stop it.
+
+- The government owned 36,166 levels in 685 buildings on 1 April 2043
+  (2.7% of the country's 1.35 million), 5,395 of them in the Robotics
+  Industry.
+- Read between game days (`gov_q2`, `govdaily_q2`): 3 levels bought in
+  April; 1,343 between 1 and 2 May, where the task ran for 0.9 s in all
+  outside the weekly pass; 300 levels of the Robotics Industry in the pass
+  of 8 May, the slow one. On the days between, the task took no time and
+  nothing was bought.
+- Sampled during the seconds with no placement (`stall2_q2`), the tick
+  thread is in the engine's scoring of buildings (profit, value produced).
+  The script profiler shows the `possible` and `ai_value` of seven
+  building types read about 300,000 times each in the run with that pass,
+  against 4,000 to 35,000 without it: the Construction Sector, Ports, the
+  Robotics, Software, Radio and Appliance industries and the Advanced
+  Material Fabricator.
+- **With `BUILDING_PRIVATIZATION_CHANCE` at 0** (`priv0_q2`) nothing is
+  bought, the pass of 8 May takes 3.5 s, the task's work outside the weekly
+  pass disappears, and over 2 April to 8 May the task takes 19.9 s against
+  27.6 to 28.5 s: **1.5 s a week, 14% of the tick's work** (53.0 s of tasks
+  against 59.8 to 61.8 s).
+- **At 10** (`priv10_q2`; vanilla is 50) nothing is bought either in those
+  40 days, and the task takes 21.8 s.
+
+So buying 1,646 government levels cost the Logothesion about 8 s over five
+and a half weeks, and the cost does not follow the number bought (0.9 s
+for 1,343 levels, about 5 s for 300). Why one purchase needs so many
+re-scorings and another does not is inside the engine and was not found.
+
+**No change is proposed.** The only lever found is the vanilla define, and
+both values tried stopped the Logothesion's investors buying government
+levels at all, which takes a rule of the game away. In five weeks of
+January and February 2044 no pass was slow (`base2`: 0.9 to 2.5 s). The
+runs are single ones of one save, so the 14% is this country in this
+spring, not a general figure.
