@@ -57,7 +57,6 @@
  "Excavation Concession": "Grabungskonzession",
  "Excavation Permit": "Grabungserlaubnis",
  "Existential Deterrence": "Existenzielle Abschreckung",
- "Extraplanetary Base Room": "Raum des Außerplanetaren Stützpunkts",
  "Family Housing": "Familienwohnungsbau",
  "Family Policy": "Familienpolitik",
  "Fertility Control": "Geburtenkontrolle",
@@ -247,5 +246,8 @@
  "Cartel Control": "Kartellkontrolle",
  "Investment Reduction": "Investitionsminderung",
  "Emergency Measures": "Notmaßnahmen",
- "Armed Wing": "bewaffneter Arm"
+ "Armed Wing": "bewaffneter Arm",
+ "Extraplanetary Mine Room": "Platz für Außerplanetare Minen",
+ "colony ships": "Kolonieschiffe",
+ "colony ship": "Kolonieschiff"
 }

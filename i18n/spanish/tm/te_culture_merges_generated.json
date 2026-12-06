@@ -1575,10 +1575,6 @@
   "en": "The merge is complete: $filipino$ is the national culture across the sphere.",
   "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $filipino$."
  },
- "je_te_cm_filipino_status_gate": {
-  "en": "A national culture here was the work of the independence movement and the state it won, not of foreign rule. The merge begins once we are not a subject of another country.",
-  "es": "Una cultura nacional aquí fue obra del movimiento de independencia y del estado que logró, no del dominio extranjero. La fusión empieza cuando no seamos súbditos de otro país."
- },
  "je_te_cm_filipino_status_hold_filipino": {
   "en": "$filipino$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_filipino_filipino').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
   "es": "Los colectivos de cultura $filipino$ están fuera de alcance: nuestra esfera de influencia controla solo el [ROOT.GetCountry.MakeScope.Var('te_cm_held_filipino_filipino').GetValue|%0] de ellos en su tierra natal, y se necesita el [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
@@ -1598,10 +1594,6 @@
  "je_te_cm_filipino_status_late": {
   "en": "The merge is complete for its core cultures, and $filipino$ is their national culture. A culture that joined later is still converting: in its homeland $filipino$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_filipino_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
   "es": "La fusión está completada para sus culturas centrales, y $filipino$ es su cultura nacional. Una cultura que se sumó más tarde sigue convirtiéndose: en su tierra natal, $filipino$ reúne el [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_filipino_lowest_dom_all')|%0] de los colectivos, y al llegar al [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] todos los colectivos restantes de esa cultura se pasan a ella. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
- },
- "je_te_cm_filipino_status_paused": {
-  "en": "The merge is paused: no constituent culture joins or converts until this holds again. We are not a subject of another country.",
-  "es": "La fusión está pausada: ninguna cultura integrante se suma ni se convierte hasta que esto vuelva a cumplirse. No somos súbditos de otro país."
  },
  "je_te_cm_filipino_status_running": {
   "en": "The merge is running. In the homeland of the least converted constituent culture, $filipino$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_filipino_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
@@ -1923,10 +1915,6 @@
   "en": "The merge is complete: $hindustani$ is the national culture across the sphere.",
   "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $hindustani$."
  },
- "je_te_cm_hindustani_status_gate": {
-  "en": "A national culture here was the work of the independence movement and the state it won, not of foreign rule. The merge begins once we are not a subject of another country.",
-  "es": "Una cultura nacional aquí fue obra del movimiento de independencia y del estado que logró, no del dominio extranjero. La fusión empieza cuando no seamos súbditos de otro país."
- },
  "je_te_cm_hindustani_status_hold_avadhi": {
   "en": "$avadhi$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_hindustani_avadhi').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
   "es": "Los colectivos de cultura $avadhi$ están fuera de alcance: nuestra esfera de influencia controla solo el [ROOT.GetCountry.MakeScope.Var('te_cm_held_hindustani_avadhi').GetValue|%0] de ellos en su tierra natal, y se necesita el [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
@@ -1950,10 +1938,6 @@
  "je_te_cm_hindustani_status_late": {
   "en": "The merge is complete for its core cultures, and $hindustani$ is their national culture. A culture that joined later is still converting: in its homeland $hindustani$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_hindustani_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
   "es": "La fusión está completada para sus culturas centrales, y $hindustani$ es su cultura nacional. Una cultura que se sumó más tarde sigue convirtiéndose: en su tierra natal, $hindustani$ reúne el [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_hindustani_lowest_dom_all')|%0] de los colectivos, y al llegar al [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] todos los colectivos restantes de esa cultura se pasan a ella. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
- },
- "je_te_cm_hindustani_status_paused": {
-  "en": "The merge is paused: no constituent culture joins or converts until this holds again. We are not a subject of another country.",
-  "es": "La fusión está pausada: ninguna cultura integrante se suma ni se convierte hasta que esto vuelva a cumplirse. No somos súbditos de otro país."
  },
  "je_te_cm_hindustani_status_running": {
   "en": "The merge is running. In the homeland of the least converted constituent culture, $hindustani$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_hindustani_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
@@ -4791,10 +4775,6 @@
   "en": "$visayan$, $tagalog$ and $ilocano$ pops have all switched to $filipino$.",
   "es": "Los colectivos de cultura $visayan$, $tagalog$ y $ilocano$ se han pasado todos a la cultura $filipino$."
  },
- "te_cmg_filipino_gate_tt": {
-  "en": "We are not a subject of another country.",
-  "es": "No somos súbditos de otro país."
- },
  "te_cmg_filipino_primary_tt": {
   "en": "A core culture of the merge, or its result, is a primary culture here: $filipino$, $visayan$, $tagalog$ or $ilocano$.",
   "es": "Una cultura central de la fusión, o su resultado, es cultura principal aquí: $filipino$, $visayan$, $tagalog$ o $ilocano$."
@@ -5262,10 +5242,6 @@
  "te_cmg_hindustani_done_core_tt": {
   "en": "$avadhi$, $bundeli$, $chhattisgarhi$ and $bageli$ pops have all switched to $hindustani$.",
   "es": "Los colectivos de cultura $avadhi$, $bundeli$, $chhattisgarhi$ y $bageli$ se han pasado todos a la cultura $hindustani$."
- },
- "te_cmg_hindustani_gate_tt": {
-  "en": "We are not a subject of another country.",
-  "es": "No somos súbditos de otro país."
  },
  "te_cmg_hindustani_primary_tt": {
   "en": "A core culture of the merge, or its result, is a primary culture here: $hindustani$, $avadhi$, $bundeli$, $chhattisgarhi$ or $bageli$.",

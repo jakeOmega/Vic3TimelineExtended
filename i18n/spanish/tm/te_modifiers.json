@@ -1151,6 +1151,10 @@
   "en": "Scales this country's orbital debris removal, up to +100%. It removes nothing on its own: it needs a Space Program running a debris removal method.",
   "es": "Escala la retirada de basura orbital de este país, hasta +100%. No retira nada por sí sola: necesita un Programa espacial que aplique un método de retirada de basura orbital."
  },
+ "country_org_exposure_add": {
+  "en": "Chance of Exposing Organizations’ Secrets",
+  "es": "Probabilidad de revelar los secretos de las organizaciones"
+ },
  "country_override_with_algorithmic_governance_add": {
   "en": "[Concept('concept_legislative_override_capacity','Legislative Override Capacity')] under Algorithmic Governance",
   "es": "[Concept('concept_legislative_override_capacity','Capacidad de anulación legislativa')] con Gobernanza algorítmica"

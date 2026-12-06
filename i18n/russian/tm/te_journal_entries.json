@@ -859,6 +859,10 @@
   "en": "A [concept_great_power] holds its colonies more easily than a lesser power.",
   "ru": "[concept_great_power] удерживает свои колонии легче, чем малая держава."
  },
+ "je_colonial_empire_drift_support": {
+  "en": "Overlord support",
+  "ru": "Поддержка сюзерена"
+ },
  "je_colonial_empire_drift_total": {
   "en": "#bold Projected change#!",
   "ru": "#bold Прогнозируемое изменение#!"
@@ -2118,6 +2122,10 @@
  "je_iw_catch_policy_tt": {
   "en": "#b Standing order#!\\nWhat our counterintelligence does when it catches a foreign operation against us: now #v [GetPlayer.GetCustom('covert_catch_policy_name')]#!. Click to change it.\\n\\n#b $iw_catch_policy_name_0$#!: we decide each time.\\n#b $iw_catch_policy_name_1$#!: we decide about severe operations and expose the rest.\\n#b $iw_catch_policy_name_2$#!: every one is exposed, and our counterintelligence goes on alert.\\n#b $iw_catch_policy_name_3$#!: every one is left to run and watched. They are listed under Known Foreign Operations, each with its Expose button.\\n#b $iw_catch_policy_name_4$#!: we decide about severe operations and watch the rest.",
   "ru": "#b Постоянное распоряжение#!\\nЧто делает наша контрразведка, поймав иностранную операцию против нас: сейчас #v [GetPlayer.GetCustom('covert_catch_policy_name')]#!. Нажмите, чтобы изменить.\\n\\n#b $iw_catch_policy_name_0$#!: решаем каждый раз.\\n#b $iw_catch_policy_name_1$#!: о серьёзных операциях решаем сами, остальные разоблачаем.\\n#b $iw_catch_policy_name_2$#!: разоблачается каждая, а наша контрразведка переходит в режим тревоги.\\n#b $iw_catch_policy_name_3$#!: каждой позволяют идти своим ходом под наблюдением. Они перечислены в разделе «Известные иностранные операции», у каждой есть кнопка «Разоблачить».\\n#b $iw_catch_policy_name_4$#!: о серьёзных операциях решаем сами, за остальными наблюдаем."
+ },
+ "je_iw_ci_counter_label": {
+  "en": "Risk added to foreign operations",
+  "ru": "Риск для зарубежных операций"
  },
  "je_iw_ci_economic_label": {
   "en": "Economic defense",
@@ -4639,6 +4647,38 @@
   "en": "Choose",
   "ru": "Выбрать"
  },
+ "je_space_race_widget_cf_cost_jupiter": {
+  "en": "Venus and the moons of Jupiter",
+  "ru": "Венера и спутники Юпитера"
+ },
+ "je_space_race_widget_cf_cost_kuiper": {
+  "en": "The Kuiper Belt",
+  "ru": "Пояс Койпера"
+ },
+ "je_space_race_widget_cf_cost_landing": {
+  "en": "The Moon, our landing site",
+  "ru": "Луна, наше место посадки"
+ },
+ "je_space_race_widget_cf_cost_mars": {
+  "en": "Mars and the Asteroid Belt",
+  "ru": "Марс и Пояс астероидов"
+ },
+ "je_space_race_widget_cf_cost_moon": {
+  "en": "The Moon",
+  "ru": "Луна"
+ },
+ "je_space_race_widget_cf_cost_saturn": {
+  "en": "Mercury and the moons of Saturn",
+  "ru": "Меркурий и спутники Сатурна"
+ },
+ "je_space_race_widget_cf_cost_uranus": {
+  "en": "The moons of Uranus and Neptune",
+  "ru": "Спутники Урана и Нептуна"
+ },
+ "je_space_race_widget_cf_debt_label": {
+  "en": "Setback debt",
+  "ru": "Долг за неудачи"
+ },
  "je_space_race_widget_cf_destination_auto": {
   "en": "#header Chosen at Launch#!\\nThe program picks a site of the current stage the month our next [concept_sr_colony_fleet] leaves. Choose opens the colony target popup, to pick one.",
   "ru": "#header Выбирается при запуске#!\\nПрограмма выбирает место текущего этапа в месяц отлёта нашего следующего [Concept('concept_sr_colony_fleet','колониального флота')]. «Выбрать» открывает окно цели колонии, чтобы выбрать вручную."
@@ -4646,6 +4686,38 @@
  "je_space_race_widget_cf_destination_auto_contested": {
   "en": "#header Chosen at Launch#!\\nThe program picks the best site it can reach within 15 years, near and cheap first, avoiding sites a rival will reach first. Choose opens the colony target popup, to pick one, even a far one.",
   "ru": "#header Выбирается при запуске#!\\nПрограмма выбирает лучшее место, которого можно достичь за 15 лет: сначала близкое и дешёвое, избегая мест, куда раньше доберётся соперник. «Выбрать» открывает окно цели колонии, чтобы выбрать вручную, пусть даже дальнее."
+ },
+ "je_space_race_widget_cf_dispatch_auto": {
+  "en": "Automatic",
+  "ru": "Автоматически"
+ },
+ "je_space_race_widget_cf_dispatch_hand": {
+  "en": "By Hand",
+  "ru": "Вручную"
+ },
+ "je_space_race_widget_cf_dispatch_label": {
+  "en": "Dispatch",
+  "ru": "Отправка"
+ },
+ "je_space_race_widget_cf_fleet_at_earth": {
+  "en": "used first by our next launch",
+  "ru": "будет задействован первым при нашем следующем пуске"
+ },
+ "je_space_race_widget_cf_fleet_lands_soon": {
+  "en": "lands this week",
+  "ru": "высадка на этой неделе"
+ },
+ "je_space_race_widget_cf_fleet_loading": {
+  "en": "awaiting orders, loading",
+  "ru": "ожидает приказов, загрузка"
+ },
+ "je_space_race_widget_cf_fleet_waiting": {
+  "en": "awaiting orders",
+  "ru": "ожидает приказов"
+ },
+ "je_space_race_widget_cf_hold": {
+  "en": "#b Held:#! [Country.GetCustom('sr_cf_hold_why')]",
+  "ru": "#b Приостановлено:#! [Country.GetCustom('sr_cf_hold_why')]"
  },
  "je_space_race_widget_cf_in_flight_figure": {
   "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_in_flight')|0] of 6",
@@ -4655,13 +4727,25 @@
   "en": "[Concept('concept_sr_colony_fleet','Colony fleets')] in flight",
   "ru": "[Concept('concept_sr_colony_fleet','Колониальные флоты')] в полёте"
  },
+ "je_space_race_widget_cf_legacy_label": {
+  "en": "Launched before colony ships",
+  "ru": "Запущено до появления колониальных кораблей"
+ },
  "je_space_race_widget_cf_next_auto": {
   "en": "chosen at launch",
   "ru": "выбирается при запуске"
  },
+ "je_space_race_widget_cf_next_by_hand": {
+  "en": "sent by hand",
+  "ru": "отправляется вручную"
+ },
  "je_space_race_widget_cf_next_label": {
   "en": "Next fleet",
   "ru": "Следующий флот"
+ },
+ "je_space_race_widget_cf_ships_label": {
+  "en": "[Concept('concept_sr_colony_fleet','Colony ship strength')] in fleets",
+  "ru": "[Concept('concept_sr_colony_fleet','Мощь колониальных кораблей')] во флотах"
  },
  "je_space_race_widget_cf_slot_1_eta": {
   "en": "in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_slot_1_months')|0]#! months ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_slot_1_year')|0])",
@@ -4686,6 +4770,10 @@
  "je_space_race_widget_cf_slot_6_eta": {
   "en": "in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_slot_6_months')|0]#! months ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_slot_6_year')|0])",
   "ru": "через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_slot_6_months')|0]#! мес. ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_slot_6_year')|0])"
+ },
+ "je_space_race_widget_cf_store_label": {
+  "en": "Waiting at Earth",
+  "ru": "Ожидают на Земле"
  },
  "je_space_race_widget_cf_target_habs_tt": {
   "en": "#header Habitat Cap: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target_hab_cap')|0]#!#!\\nAt its cap our target would hold #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target_people_at_cap')|D]#! people, making #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target_crews_at_cap')|0]#! crews to run its modules.",
@@ -4722,6 +4810,10 @@
  "je_space_race_widget_ch_marines": {
   "en": "Marines",
   "ru": "Морпехи"
+ },
+ "je_space_race_widget_ch_marines_needed": {
+  "en": "Marines Needed",
+  "ru": "Нужны морпехи"
  },
  "je_space_race_widget_ch_people": {
   "en": "People",
@@ -4784,8 +4876,8 @@
   "ru": "[concept_sr_colony_autonomy] каждой колонии, хартия или гарнизон; ниже — [Concept('concept_sr_free_colony','свободные колонии')]. Щёлкните по названию колонии, чтобы увидеть всё о ней на одной странице."
  },
  "je_space_race_widget_cv_bases": {
-  "en": "Bases",
-  "ru": "Базы"
+  "en": "Mines",
+  "ru": "Шахты"
  },
  "je_space_race_widget_cv_bases_tt": {
   "en": "Where our $building_space_mine$ levels work, what a level earns and makes at each site, and the levels we assign to each. A level's output is shown for [JournalEntry.GetCountry.GetCustom('sr_eb_method_name')], the method most of our levels run; every mining method makes the same goods in the same proportions. A colony's name opens its page.",
@@ -4838,6 +4930,10 @@
  "je_space_race_widget_def_marines_tt": {
   "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, those at our other colonies there. To seize it, an enemy must bring more than half again these and its militia (a battalion for every 20,000 people, at least one), and loses half as many taking it. If an enemy seizes it, every one of them is lost.",
   "ru": "#header Морпехи#!\\nНаши [concept_sr_marines|l], защищающие объект: те, что на нём, а на Луне и Марсе — ещё и те, что на других наших колониях там же. Чтобы захватить его, врагу нужно привести более чем в полтора раза больше сил, чем эти морпехи и ополчение (батальон на каждые 20 000 жителей, но не менее одного), и при захвате он теряет вдвое меньше. Если враг захватывает объект, все они потеряны."
+ },
+ "je_space_race_widget_def_need_label": {
+  "en": "Needs",
+  "ru": "Потребности"
  },
  "je_space_race_widget_def_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this site. It gives us nothing, and it goes back to us at the peace unless the treaty cedes it. A fleet of ours closing in with more marines than the occupier's can free it.",
@@ -5156,12 +5252,12 @@
   "ru": "Наши уровни $building_space_mine$, построенные и стоящие в очереди, которых не берёт назначение ни одного объекта: + требует свободных уровней, чтобы их разместить, а − возвращает уровни. По мере строительства они идут в лучший класс, где есть место; уже работающие остаются на месте."
  },
  "je_space_race_widget_ebase_label": {
-  "en": "Extraplanetary Base levels / room",
-  "ru": "Уровни внепланетных баз / места"
+  "en": "Extraplanetary Mine levels / room",
+  "ru": "Уровни внепланетных шахт / место"
  },
  "je_space_race_widget_ebase_queued_label": {
-  "en": "Extraplanetary Base levels queued",
-  "ru": "Уровни внепланетных баз в очереди"
+  "en": "Extraplanetary Mine levels queued",
+  "ru": "Уровни внепланетных шахт в очереди"
  },
  "je_space_race_widget_ebase_tt": {
   "en": "#header Extraplanetary Base Room#!\\nWith $asteroid_mining$, the $sr_site_name_near_earth$ give room for 10 $building_space_mine$ levels, and each colony we hold adds its own, from 50 levels to 300 at $sr_site_name_psyche$, and 50 more a staffed level of its Mining Complexes. A level works at its site's [concept_sr_base_grade] and makes the goods that site's [concept_sr_ground_type] holds; the Colonies section's Bases view sets which site each level works. A level past all of our room works at −75%. Our levels now work at [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% throughput on average.",
@@ -5271,25 +5367,13 @@
   "en": "#header Module Fabrication#!\\nThe Space Program's Module Fabrication method gives points each month: $pm_sr_fabrication_orbital_assembly$ 5, $pm_sr_fabrication_lunar_foundries$ 12, $pm_sr_fabrication_fusion_shipyards$ 25. It rises with the program's throughput (its funding) and falls while it is short of staff. The $sr_colony_imbrium_massdriver$ adds points of its own, and each $sr_mq_module_yard$ 4. Each module takes 100, a Habitat past its cap more.\\nFabrication bonus, on every source: #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_mult_pct')|0]%#! ($von_neumann_machines$ gives +100%)\\nThe stock, kept while the queue is stalled, holds up to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_stock_cap')|0]#! points:\\nBase: #v 500#!\\nA year's fabrication at this month's rate: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_stock_year')|0]#!\\n$pmg_space_program_module_storage$: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_storage')|0]#!\\nPoints past it are lost, unless the next module costs more.",
   "ru": "#header Изготовление модулей#!\\nМетод «Изготовление модулей» Космической программы даёт очки каждый месяц: $pm_sr_fabrication_orbital_assembly$ 5, $pm_sr_fabrication_lunar_foundries$ 12, $pm_sr_fabrication_fusion_shipyards$ 25. Он растёт с пропускной способностью программы (её финансированием) и падает при нехватке персонала. $sr_colony_imbrium_massdriver$ даёт собственные очки, каждая $sr_mq_module_yard$ — 4. Каждый модуль стоит 100, жилой модуль сверх предела — больше.\\nНадбавка ко всем источникам изготовления: #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_mult_pct')|0]%#! (технология «$von_neumann_machines$» даёт +100%)\\nСклад, который сохраняется, пока очередь стоит, вмещает до #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_stock_cap')|0]#! очков:\\nБазово: #v 500#!\\nИзготовление за год по темпу этого месяца: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_stock_year')|0]#!\\n$pmg_space_program_module_storage$: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_storage')|0]#!\\nОчки сверх него теряются, если только следующий модуль не стоит больше."
  },
- "je_space_race_widget_fc_asteroids_tt": {
-  "en": "#header Battle at $sr_loc_name_asteroids$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_asteroids')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_asteroids')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_asteroids')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.\\n$sr_fc_pursuit_note$",
-  "ru": "#header Бой: $sr_loc_name_asteroids$#!\\nЕсли этот флот отправится туда и обе стороны вступят в бой:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nНаши силы там и в пути, вместе с этим флотом и флотами держав, воюющих с тем же противником, составляют #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_asteroids')|0]#!; силы противника там и в пути — #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_asteroids')|0]#!. Победившая сторона теряет около #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_asteroids')|0]%#! своей силы к тому времени, как другая потеряет половину.\\n\\nПрогноз Космического командования, сохранённый при открытии этого списка. Он не учитывает батареи у Земли и позицию каждого флота.\\n$sr_fc_pursuit_note$"
- },
  "je_space_race_widget_fc_earth_tt": {
   "en": "#header Battle at $sr_loc_name_earth$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_earth')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_earth')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_earth')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.\\n$sr_fc_pursuit_note$",
   "ru": "#header Бой: $sr_loc_name_earth$#!\\nЕсли этот флот отправится туда и обе стороны вступят в бой:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nНаши силы там и в пути, вместе с этим флотом и флотами держав, воюющих с тем же противником, составляют #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_earth')|0]#!; силы противника там и в пути — #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_earth')|0]#!. Победившая сторона теряет около #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_earth')|0]%#! своей силы к тому времени, как другая потеряет половину.\\n\\nПрогноз Космического командования, сохранённый при открытии этого списка. Он не учитывает батареи у Земли и позицию каждого флота.\\n$sr_fc_pursuit_note$"
  },
- "je_space_race_widget_fc_inner_tt": {
-  "en": "#header Battle at $sr_loc_name_inner$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_inner'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_inner'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_inner'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_inner'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_inner')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_inner')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_inner')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.\\n$sr_fc_pursuit_note$",
-  "ru": "#header Бой: $sr_loc_name_inner$#!\\nЕсли этот флот отправится туда и обе стороны вступят в бой:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_inner'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_inner'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_inner'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_inner'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nНаши силы там и в пути, вместе с этим флотом и флотами держав, воюющих с тем же противником, составляют #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_inner')|0]#!; силы противника там и в пути — #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_inner')|0]#!. Победившая сторона теряет около #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_inner')|0]%#! своей силы к тому времени, как другая потеряет половину.\\n\\nПрогноз Космического командования, сохранённый при открытии этого списка. Он не учитывает батареи у Земли и позицию каждого флота.\\n$sr_fc_pursuit_note$"
- },
  "je_space_race_widget_fc_jupiter_tt": {
   "en": "#header Battle at $sr_loc_name_jupiter$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_jupiter'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_jupiter'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_jupiter'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_jupiter'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_jupiter')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_jupiter')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_jupiter')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.\\n$sr_fc_pursuit_note$",
   "ru": "#header Бой: $sr_loc_name_jupiter$#!\\nЕсли этот флот отправится туда и обе стороны вступят в бой:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_jupiter'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_jupiter'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_jupiter'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_jupiter'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nНаши силы там и в пути, вместе с этим флотом и флотами держав, воюющих с тем же противником, составляют #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_jupiter')|0]#!; силы противника там и в пути — #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_jupiter')|0]#!. Победившая сторона теряет около #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_jupiter')|0]%#! своей силы к тому времени, как другая потеряет половину.\\n\\nПрогноз Космического командования, сохранённый при открытии этого списка. Он не учитывает батареи у Земли и позицию каждого флота.\\n$sr_fc_pursuit_note$"
- },
- "je_space_race_widget_fc_kuiper_tt": {
-  "en": "#header Battle at $sr_loc_name_kuiper$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_kuiper'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_kuiper'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_kuiper'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_kuiper'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_kuiper')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_kuiper')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_kuiper')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.\\n$sr_fc_pursuit_note$",
-  "ru": "#header Бой: $sr_loc_name_kuiper$#!\\nЕсли этот флот отправится туда и обе стороны вступят в бой:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_kuiper'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_kuiper'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_kuiper'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_kuiper'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nНаши силы там и в пути, вместе с этим флотом и флотами держав, воюющих с тем же противником, составляют #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_kuiper')|0]#!; силы противника там и в пути — #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_kuiper')|0]#!. Победившая сторона теряет около #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_kuiper')|0]%#! своей силы к тому времени, как другая потеряет половину.\\n\\nПрогноз Космического командования, сохранённый при открытии этого списка. Он не учитывает батареи у Земли и позицию каждого флота.\\n$sr_fc_pursuit_note$"
  },
  "je_space_race_widget_fc_mars_tt": {
   "en": "#header Battle at $sr_loc_name_mars$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_mars'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_mars'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_mars'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_mars'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_mars')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_mars')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_mars')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.\\n$sr_fc_pursuit_note$",
@@ -5323,6 +5407,14 @@
   "en": "#header Battle at $sr_loc_name_uranus$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_uranus'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_uranus'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_uranus'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_uranus'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_uranus')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_uranus')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_uranus')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.\\n$sr_fc_pursuit_note$",
   "ru": "#header Бой: $sr_loc_name_uranus$#!\\nЕсли этот флот отправится туда и обе стороны вступят в бой:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_uranus'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_uranus'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_uranus'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_uranus'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nНаши силы там и в пути, вместе с этим флотом и флотами держав, воюющих с тем же противником, составляют #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_uranus')|0]#!; силы противника там и в пути — #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_uranus')|0]#!. Победившая сторона теряет около #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_uranus')|0]%#! своей силы к тому времени, как другая потеряет половину.\\n\\nПрогноз Космического командования, сохранённый при открытии этого списка. Он не учитывает батареи у Земли и позицию каждого флота.\\n$sr_fc_pursuit_note$"
  },
+ "je_space_race_widget_fl_1_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_1_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_1_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_1_land_year')|0])"
+ },
  "je_space_race_widget_fl_1_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
   "ru": "Оборонительные сооружения #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_def')|0]#!, целостность #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_integrity')|0]%#!, морпехи #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
@@ -5346,6 +5438,14 @@
  "je_space_race_widget_fl_1_transit": {
   "en": "Lands in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_weeks_left')|0]#! weeks.",
   "ru": "Прибывает через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_2_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_2_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_2_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_2_land_year')|0])"
  },
  "je_space_race_widget_fl_2_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
@@ -5371,6 +5471,14 @@
   "en": "Lands in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_weeks_left')|0]#! weeks.",
   "ru": "Прибывает через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_weeks_left')|0]#! нед."
  },
+ "je_space_race_widget_fl_3_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_3_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_3_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_3_land_year')|0])"
+ },
  "je_space_race_widget_fl_3_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
   "ru": "Оборонительные сооружения #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_def')|0]#!, целостность #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_integrity')|0]%#!, морпехи #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
@@ -5394,6 +5502,14 @@
  "je_space_race_widget_fl_3_transit": {
   "en": "Lands in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_weeks_left')|0]#! weeks.",
   "ru": "Прибывает через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_4_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_4_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_4_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_4_land_year')|0])"
  },
  "je_space_race_widget_fl_4_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
@@ -5419,6 +5535,14 @@
   "en": "Lands in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_weeks_left')|0]#! weeks.",
   "ru": "Прибывает через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_weeks_left')|0]#! нед."
  },
+ "je_space_race_widget_fl_5_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_5_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_5_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_5_land_year')|0])"
+ },
  "je_space_race_widget_fl_5_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
   "ru": "Оборонительные сооружения #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_def')|0]#!, целостность #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_integrity')|0]%#!, морпехи #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
@@ -5442,6 +5566,14 @@
  "je_space_race_widget_fl_5_transit": {
   "en": "Lands in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_weeks_left')|0]#! weeks.",
   "ru": "Прибывает через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_6_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_6_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_6_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_6_land_year')|0])"
  },
  "je_space_race_widget_fl_6_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
@@ -5467,6 +5599,14 @@
   "en": "Lands in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_weeks_left')|0]#! weeks.",
   "ru": "Прибывает через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_weeks_left')|0]#! нед."
  },
+ "je_space_race_widget_fl_7_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_7_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_7_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_7_land_year')|0])"
+ },
  "je_space_race_widget_fl_7_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
   "ru": "Оборонительные сооружения #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_def')|0]#!, целостность #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_integrity')|0]%#!, морпехи #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
@@ -5491,6 +5631,14 @@
   "en": "Lands in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_weeks_left')|0]#! weeks.",
   "ru": "Прибывает через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_weeks_left')|0]#! нед."
  },
+ "je_space_race_widget_fl_8_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_8_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_8_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_8_land_year')|0])"
+ },
  "je_space_race_widget_fl_8_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
   "ru": "Оборонительные сооружения #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_def')|0]#!, целостность #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_integrity')|0]%#!, морпехи #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
@@ -5514,6 +5662,14 @@
  "je_space_race_widget_fl_8_transit": {
   "en": "Lands in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_weeks_left')|0]#! weeks.",
   "ru": "Прибывает через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_9_cf_lands": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_weeks_left')|0]#! weeks",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_weeks_left')|0]#! нед."
+ },
+ "je_space_race_widget_fl_9_cf_lands_months": {
+  "en": "lands in #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_months_left')|0]#! months ([Country.MakeScope.ScriptValue('sr_disp_fl_9_land_year')|0])",
+  "ru": "высадка через #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_months_left')|0]#! мес. ([Country.MakeScope.ScriptValue('sr_disp_fl_9_land_year')|0])"
  },
  "je_space_race_widget_fl_9_intel_known": {
   "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
@@ -5563,6 +5719,18 @@
   "en": "Destroy",
   "ru": "Уничтожить"
  },
+ "je_space_race_widget_fl_disband": {
+  "en": "Disband",
+  "ru": "Расформировать"
+ },
+ "je_space_race_widget_fl_disband_confirm": {
+  "en": "Confirm Disband",
+  "ru": "Подтвердить расформирование"
+ },
+ "je_space_race_widget_fl_disband_keep": {
+  "en": "Keep",
+  "ru": "Оставить"
+ },
  "je_space_race_widget_fl_drive_tt": {
   "en": "#header Drive#!\\nThe fleet's [concept_sr_drive]. Docked at Earth or a Spaceport, while we have a $building_space_command$, it refits to our newest in #v 3#! months.",
   "ru": "#header Двигатель#!\\n[concept_sr_drive] флота. Пока флот стоит у Земли или на космодроме и у нас есть здание $building_space_command$, он переоснащается нашим новейшим за #v 3#! мес."
@@ -5574,6 +5742,10 @@
  "je_space_race_widget_fl_embark": {
   "en": "Embark",
   "ru": "Погрузить"
+ },
+ "je_space_race_widget_fl_found": {
+  "en": "Found",
+  "ru": "Основать"
  },
  "je_space_race_widget_fl_go": {
   "en": "Go",
@@ -5694,6 +5866,26 @@
  "je_space_race_widget_fleets_header": {
   "en": "Colony Fleets",
   "ru": "Колониальные флоты"
+ },
+ "je_space_race_widget_fo_col_cost": {
+  "en": "Uses",
+  "ru": "Использует"
+ },
+ "je_space_race_widget_fo_col_holder": {
+  "en": "Holder",
+  "ru": "Владелец"
+ },
+ "je_space_race_widget_fo_col_site": {
+  "en": "Site",
+  "ru": "Место"
+ },
+ "je_space_race_widget_fo_col_stage": {
+  "en": "Stage",
+  "ru": "Этап"
+ },
+ "je_space_race_widget_fo_title": {
+  "en": "Found a Colony",
+  "ru": "Основать колонию"
  },
  "je_space_race_widget_free_empty": {
   "en": "There is no free colony in the solar system.",
@@ -5819,6 +6011,10 @@
   "en": "Battle",
   "ru": "Бой"
  },
+ "je_space_race_widget_fw_colony": {
+  "en": "Colony Ships",
+  "ru": "Колониальные корабли"
+ },
  "je_space_race_widget_fw_condition": {
   "en": "Condition",
   "ru": "Состояние"
@@ -5830,6 +6026,10 @@
  "je_space_race_widget_fw_destination": {
   "en": "Destination",
   "ru": "Назначение"
+ },
+ "je_space_race_widget_fw_disband_caption": {
+  "en": "Fleet",
+  "ru": "Флот"
  },
  "je_space_race_widget_fw_dock": {
   "en": "Dock",
@@ -5878,6 +6078,10 @@
  "je_space_race_widget_fw_fleet": {
   "en": "Fleet",
   "ru": "Флот"
+ },
+ "je_space_race_widget_fw_found_caption": {
+  "en": "Colony",
+  "ru": "Колония"
  },
  "je_space_race_widget_fw_gone": {
   "en": "This fleet is gone. Choose another from the list.",
@@ -6216,8 +6420,8 @@
   "ru": "Автономия и свободные колонии"
  },
  "je_space_race_widget_howc_sub_bases": {
-  "en": "Extraplanetary Bases",
-  "ru": "Внепланетные базы"
+  "en": "Extraplanetary Mines",
+  "ru": "Внепланетные шахты"
  },
  "je_space_race_widget_howc_sub_defences": {
   "en": "Defenses and Seizure",
@@ -6592,8 +6796,8 @@
   "ru": "II"
  },
  "je_space_race_widget_modules_col_bases": {
-  "en": "Bases",
-  "ru": "Базы"
+  "en": "Mines",
+  "ru": "Шахты"
  },
  "je_space_race_widget_modules_col_black": {
   "en": "Spy",
@@ -6814,6 +7018,10 @@
  "je_space_race_widget_ov_colony_label": {
   "en": "Next Colony",
   "ru": "Следующая колония"
+ },
+ "je_space_race_widget_ov_colony_ships_label": {
+  "en": "Colony Ships",
+  "ru": "Колониальные корабли"
  },
  "je_space_race_widget_ov_first_claimed": {
   "en": "First: #R Claimed#!",
@@ -7060,8 +7268,8 @@
   "ru": "#R Земля через [Country.MakeScope.ScriptValue('sr_disp_earth_hostile_weeks')|0] нед.#!"
  },
  "je_space_race_widget_ovc_ebase_cap": {
-  "en": "Base Room",
-  "ru": "Место для баз"
+  "en": "Mine Room",
+  "ru": "Место для шахт"
  },
  "je_space_race_widget_ovc_ebase_fig": {
   "en": "next at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#!",
@@ -7163,6 +7371,10 @@
   "en": "Upkeep",
   "ru": "Содержание"
  },
+ "je_space_race_widget_ovc_sc_upkeep_word": {
+  "en": "#v @money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_sc_upkeep_cost')|K]#! a week",
+  "ru": "#v @money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_sc_upkeep_cost')|K]#! в неделю"
+ },
  "je_space_race_widget_ovc_window_cap": {
   "en": "Next Window",
   "ru": "Следующее окно"
@@ -7208,8 +7420,8 @@
   "ru": "#header Прогресс в месяц#!\\nКаждый идущий рубеж получает столько каждый месяц, каким бы ни был его подход: добавленное, умноженное на единицу плюс множитель, но не менее 0,5.\\n$TOOLTIP_DELIMITER$\\n#title Добавляется в месяц:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_space_race_progress_add')]\\n#title Финансирование:#! #v [Country.MakeScope.ScriptValue('sr_disp_funding_within_cap')|0]#! уровней в пределах предела, #v [Country.MakeScope.ScriptValue('sr_disp_funding_past_cap')|1]#! эффективных уровней сверх него\\n#title Множитель:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_space_race_progress_mult')]\\n$TOOLTIP_DELIMITER$\\n#bold Темп:#! #v [Country.MakeScope.ScriptValue('sr_progress')|1]#! в месяц"
  },
  "je_space_race_widget_page_bases": {
-  "en": "Base Room",
-  "ru": "Место для баз"
+  "en": "Mine Room",
+  "ru": "Место для шахт"
  },
  "je_space_race_widget_page_resorts": {
   "en": "Resort Room",
@@ -7472,8 +7684,8 @@
   "ru": "#v [Country.MakeScope.ScriptValue('sr_progress_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_probe_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_probe')|1]/мес.)"
  },
  "je_space_race_widget_progress_solar_colonization": {
-  "en": "#v [Country.MakeScope.ScriptValue('sr_progress_solar_colonization_value')|0]#! / [Country.MakeScope.ScriptValue('sr_solar_colonization_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_solar_colonization')|1]/mo)",
-  "ru": "#v [Country.MakeScope.ScriptValue('sr_progress_solar_colonization_value')|0]#! / [Country.MakeScope.ScriptValue('sr_solar_colonization_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_solar_colonization')|1]/мес.)"
+  "en": "#v [Country.MakeScope.ScriptValue('sr_colonization_progress_held')|0]#! / [Country.MakeScope.ScriptValue('sr_solar_colonization_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_solar_colonization')|1]/mo)",
+  "ru": "#v [Country.MakeScope.ScriptValue('sr_colonization_progress_held')|0]#! / [Country.MakeScope.ScriptValue('sr_solar_colonization_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_solar_colonization')|1]/мес.)"
  },
  "je_space_race_widget_progress_suborbital": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_suborbital_value')|0]#! / [Country.MakeScope.ScriptValue('sr_suborbital_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_suborbital')|1]/mo)",
@@ -8427,6 +8639,14 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_ceres')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! mo",
   "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_ceres')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! мес."
  },
+ "je_space_race_widget_win_paid_eris": {
+  "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_eris')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! mo",
+  "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_eris')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! мес."
+ },
+ "je_space_race_widget_win_paid_haumea": {
+  "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_haumea')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! mo",
+  "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_haumea')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! мес."
+ },
  "je_space_race_widget_win_paid_hygiea": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_hygiea')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! mo",
   "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_hygiea')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! мес."
@@ -8435,9 +8655,9 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_jupiter')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! mo",
   "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_jupiter')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! мес."
  },
- "je_space_race_widget_win_paid_kuiper": {
-  "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_kuiper')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_kuiper')|0]#! mo",
-  "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_kuiper')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_kuiper')|0]#! мес."
+ "je_space_race_widget_win_paid_makemake": {
+  "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_makemake')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! mo",
+  "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_makemake')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! мес."
  },
  "je_space_race_widget_win_paid_mars": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_mars')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! mo",
@@ -8451,6 +8671,10 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pallas')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
   "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pallas')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! мес."
  },
+ "je_space_race_widget_win_paid_pluto": {
+  "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pluto')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! mo",
+  "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pluto')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! мес."
+ },
  "je_space_race_widget_win_paid_psyche": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_psyche')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! mo",
   "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_psyche')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! мес."
@@ -8458,6 +8682,10 @@
  "je_space_race_widget_win_paid_saturn": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_saturn')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! mo",
   "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_saturn')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! мес."
+ },
+ "je_space_race_widget_win_paid_sedna": {
+  "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_sedna')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
+  "ru": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_sedna')|%0]#! сейчас, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! мес."
  },
  "je_space_race_widget_win_paid_uranus": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_uranus')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
@@ -8475,6 +8703,14 @@
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_ceres')|0]#! months",
   "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_ceres')|0]#! мес."
  },
+ "je_space_race_widget_win_transit_eris": {
+  "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_eris')|0]#! months",
+  "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_eris')|0]#! мес."
+ },
+ "je_space_race_widget_win_transit_haumea": {
+  "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_haumea')|0]#! months",
+  "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_haumea')|0]#! мес."
+ },
  "je_space_race_widget_win_transit_hygiea": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_hygiea')|0]#! months",
   "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_hygiea')|0]#! мес."
@@ -8483,9 +8719,9 @@
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_jupiter')|0]#! months",
   "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_jupiter')|0]#! мес."
  },
- "je_space_race_widget_win_transit_kuiper": {
-  "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_kuiper')|0]#! months",
-  "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_kuiper')|0]#! мес."
+ "je_space_race_widget_win_transit_makemake": {
+  "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_makemake')|0]#! months",
+  "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_makemake')|0]#! мес."
  },
  "je_space_race_widget_win_transit_mars": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_mars')|0]#! months",
@@ -8507,6 +8743,10 @@
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_pallas')|0]#! months",
   "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_pallas')|0]#! мес."
  },
+ "je_space_race_widget_win_transit_pluto": {
+  "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_pluto')|0]#! months",
+  "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_pluto')|0]#! мес."
+ },
  "je_space_race_widget_win_transit_psyche": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_psyche')|0]#! months",
   "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_psyche')|0]#! мес."
@@ -8514,6 +8754,10 @@
  "je_space_race_widget_win_transit_saturn": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_saturn')|0]#! months",
   "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_saturn')|0]#! мес."
+ },
+ "je_space_race_widget_win_transit_sedna": {
+  "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_sedna')|0]#! months",
+  "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_sedna')|0]#! мес."
  },
  "je_space_race_widget_win_transit_uranus": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_uranus')|0]#! months",
@@ -8531,6 +8775,14 @@
   "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months",
   "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! мес."
  },
+ "je_space_race_widget_win_wait_eris": {
+  "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! months",
+  "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! мес."
+ },
+ "je_space_race_widget_win_wait_haumea": {
+  "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! months",
+  "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! мес."
+ },
  "je_space_race_widget_win_wait_hygiea": {
   "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! months",
   "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! мес."
@@ -8539,9 +8791,9 @@
   "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! months",
   "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! мес."
  },
- "je_space_race_widget_win_wait_kuiper": {
-  "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_kuiper')|0]#! months",
-  "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_kuiper')|0]#! мес."
+ "je_space_race_widget_win_wait_makemake": {
+  "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! months",
+  "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! мес."
  },
  "je_space_race_widget_win_wait_mars": {
   "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! months",
@@ -8555,6 +8807,10 @@
   "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! months",
   "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! мес."
  },
+ "je_space_race_widget_win_wait_pluto": {
+  "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! months",
+  "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! мес."
+ },
  "je_space_race_widget_win_wait_psyche": {
   "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! months",
   "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! мес."
@@ -8562,6 +8818,10 @@
  "je_space_race_widget_win_wait_saturn": {
   "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! months",
   "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! мес."
+ },
+ "je_space_race_widget_win_wait_sedna": {
+  "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! months",
+  "ru": "Через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! мес."
  },
  "je_space_race_widget_win_wait_uranus": {
   "en": "In #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! months",
@@ -8582,6 +8842,18 @@
  "je_space_race_widget_windows_header_tt": {
   "en": "#header Next Windows#!\\nWhere a colony fleet of ours can go now: each destination with a world we may target and within our drive's reach, its next [concept_sr_launch_window] and how long the fleet takes to get there.",
   "ru": "#header Следующие окна#!\\nКуда наш колониальный флот может отправиться сейчас: каждый пункт назначения с миром, который мы вправе выбрать целью, в пределах досягаемости нашего двигателя, его следующее [Concept('concept_sr_launch_window','стартовое окно')] и сколько времени флоту лететь туда."
+ },
+ "je_space_race_widget_world_people_label_mars": {
+  "en": "Our [Concept('concept_sr_planetary_population','Martian Population')]",
+  "ru": "Наше [Concept('concept_sr_planetary_population','марсианское население')]"
+ },
+ "je_space_race_widget_world_people_label_moon": {
+  "en": "Our [Concept('concept_sr_planetary_population','Lunar Population')]",
+  "ru": "Наше [Concept('concept_sr_planetary_population','лунное население')]"
+ },
+ "je_space_race_widget_world_people_mars": {
+  "en": "Our [Concept('concept_sr_planetary_population','Martian Population')]: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_mars')|D0]#!",
+  "ru": "Наше [Concept('concept_sr_planetary_population','марсианское население')]: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_mars')|D0]#!"
  },
  "je_space_race_widget_xf_col_move": {
   "en": "Move",
@@ -8630,6 +8902,10 @@
  "je_space_race_widget_xf_role_carrier": {
   "en": "Assault carriers",
   "ru": "Штурмовые носители"
+ },
+ "je_space_race_widget_xf_role_colony_strength": {
+  "en": "Colony ships",
+  "ru": "Колониальные корабли"
  },
  "je_space_race_widget_xf_role_marines": {
   "en": "Marines",

@@ -156,6 +156,10 @@ Earlier passes settled these words too, which are too short or too common for th
 | a frontier (where trading posts stand) / a concession's host / Involvement in a region | Grenzgebiet / Gastland / Engagement |
 | a movement organization's militancy | Militanz |
 | a diplomatic play, in plain text | Diplomatiespiel (neuter), as the base game says, not *diplomatisches Spiel* |
+| Extraplanetary Mine (the building, once Extraplanetary Base) / its room at a site | Außerplanetare Mine, in prose *Mine*, never *Stützpunkt* / „Platz für Minen“ |
+| a colony ship / a fleet's leg / a colony site's stage | Kolonieschiff / Etappe / Stufe |
+| dispatch (sending colony ships out) and its settings / disband a fleet | Entsendung, „Automatisch“, „Manuell“ / auflösen |
+| an organization's local ("a Local") / secret cells | Ortsgruppe / geheime Zellen |
 
 Proper names stay as they are: companies, people, places, historical buildings, products, real political parties ("Bharatiya Janata Party", "En Marche!"). A generic descriptive name is not a proper name and is translated, as the official German does ("Communist Party" → „Kommunistische Partei", "Technocratic Party" → „Technokratische Partei"). Use an established German name where one exists ("Eiffelturm", "Vereinte Nationen"), and translate the descriptive part of a compound name ("Getzner Bludenz Textile Works" → „Textilwerke Getzner Bludenz“).
 

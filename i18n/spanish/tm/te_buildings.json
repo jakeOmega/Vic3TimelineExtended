@@ -2132,8 +2132,8 @@
   "es": "Cuarteles y salas de instrucción para las personas que dotan nuestras naves de guerra en el espacio y combaten como sus infantes de marina. Cada nivel con personal adiestra a #v 1 000#! de [concept_sr_space_personnel|l]. Un punto de fuerza de la flota necesita #v 100#! de ellos para dotarlo, #v 50#! con $artificial_intelligence$, y un batallón de infantes de marina, o un nivel de Puerto espacial, Defensas, Sitio clandestino, Campo de entrenamiento o Centro de mando nuclear en una colonia nuestra, #v 1 000#!. Cuando se destruyen naves o se pierden infantes de marina, mueren con ellos los $spacers_no_icon$ de la base."
  },
  "building_space_mine": {
-  "en": "Extraplanetary Base",
-  "es": "Base extraplanetaria"
+  "en": "Extraplanetary Mine",
+  "es": "Mina extraplanetaria"
  },
  "building_space_mine_throughput_add_desc": {
   "en": "A bonus or penalty to both input and output of $building_space_mine$ buildings",

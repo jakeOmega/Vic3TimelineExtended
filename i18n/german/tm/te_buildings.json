@@ -2156,8 +2156,8 @@
   "de": "Kasernen und Ausbildungshallen für die Menschen, die unsere Kriegsschiffe im Weltraum bemannen und als deren Marineinfanterie kämpfen. Jede besetzte Stufe bildet #v 1.000#! Angehörige des [Concept('concept_sr_space_personnel', 'Weltraumstreitkräfte-Personals')] aus. Ein Punkt Flottenstärke braucht #v 100#! davon als Besatzung, #v 50#! mit $artificial_intelligence$, und ein Marinebataillon oder eine Stufe Raumhafen, Verteidigungsanlagen, Geheimanlage, Übungsgelände oder Nuklearkommandozentrale an einer unserer Kolonien #v 1.000#!. Wenn Schiffe zerstört werden oder Marineinfanterie verloren geht, sterben die $spacers_no_icon$ der Basis mit ihnen."
  },
  "building_space_mine": {
-  "en": "Extraplanetary Base",
-  "de": "Außerplanetarer Stützpunkt"
+  "en": "Extraplanetary Mine",
+  "de": "Außerplanetare Mine"
  },
  "building_space_mine_throughput_add": {
   "en": "Space Mine [concept_throughput]",

@@ -92,7 +92,6 @@
  "Excavation Permit": "Разрешение на раскопки",
  "Existential Deterrence": "Экзистенциальное сдерживание",
  "Expand Deposit Guarantee": "Расширение гарантий по вкладам",
- "Extraplanetary Base Room": "Зал внепланетной базы",
  "Family Housing": "Жильё для семей",
  "Family Policy": "Семейная политика",
  "Federal Protection": "Федеральная защита",
@@ -352,5 +351,8 @@
  "Cartel Control": "Контроль картелей",
  "Investment Reduction": "Сокращение инвестиций",
  "Emergency Measures": "Чрезвычайные меры",
- "Armed Wing": "вооружённое крыло"
+ "Armed Wing": "вооружённое крыло",
+ "Extraplanetary Mine Room": "Место для внепланетных шахт",
+ "colony ships": "колониальные корабли",
+ "colony ship": "колониальный корабль"
 }
