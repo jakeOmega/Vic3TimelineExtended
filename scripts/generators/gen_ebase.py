@@ -1767,6 +1767,14 @@ def render_view_display() -> list[str]:
                     "}"]
         out += [f"sr_disp_eb_out_{k}_{g} = {{ value = sr_eb_view_scale multiply = {num(output_factor(k, g))} }}"
                 for g in eg.GOODS]
+    out += ["# A level past all of our room (the Mines view's line under the room rows): Mixed ground at",
+            f"# the overflow grade, so a near-Earth level's profit x {OVER_FACTOR} / 100, as",
+            "# sr_eb_read_stored_profits has it (OVER_PROFIT). The stored figure, never the margins.",
+            "sr_disp_eb_profit_over = {",
+            "\tvalue = sr_disp_eb_profit_near_earth",
+            f"\tmultiply = {OVER_FACTOR}",
+            "\tdivide = 100",
+            "}"]
     out += ["# With the checkbox off, the levels the paced moves still have to carry toward our",
             "# assignments (§ 8.4): the levels above their places' assignments, as far as the places",
             "# below theirs have room serving us (each pass moves the lesser of the two).",

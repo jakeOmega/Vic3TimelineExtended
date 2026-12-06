@@ -627,7 +627,7 @@ Colonies, In-Situ Resource Utilization, a few colonies held and a base of 50 lev
 are the refresh's: give a new base a month before reading them.
 
 1. **The look.** The Colonies switch shows five buttons on one line, People to Bases, none clipped. Bases shows the
-   checkbox and "Assign for the most profit"; the levels rows (with the checkbox off, "Unassigned levels" too); the
+   checkbox and "Assign for the most profit"; the levels rows (with the checkbox off, "Levels pending reassignment" too); the
    move lines; "Output a Week, Before Other
    Modifiers" with Now and If prices hold, each a profit on the right and seven goods icons under it; then, with
    Asteroid Mining, the near-Earth asteroids' box; then each colony's box: its name, its ground type and grade on
@@ -661,7 +661,7 @@ are the refresh's: give a new base a month before reading them.
 8. **Frame time.** With Bases open on a large country's save holding about 20 colonies, the panel's frame time is
    about that of People (the wall clock of `docs/audits/late_game_performance.md`, "Reading the wall clock"). Most
    figures are stored variables, but each box's + reads `sr_ebase_queued_levels` for its validity, and the levels
-   rows and the unassigned line read `sr_ebase_levels` and `sr_ebase_queued_levels`: each a walk over the
+   rows and the pending-reassignment line read `sr_ebase_levels` and `sr_ebase_queued_levels`: each a walk over the
    country's states and buildings, up to 41 boxes a frame (final review S2). If it is slower, have the + buttons'
    `enabled` read a free count (queued less assigned) that the refresh and each click store, and keep the live
    check in `is_valid` for the hover and the effect's clamp; a level queued between updates then leaves + greyed
@@ -1256,7 +1256,7 @@ Bases view with In-Situ Resource Utilization and a base of a hundred or more lev
    first".
 10. **Switching off during a blockade.** With 150 levels at 16 Psyche, Ceres and Io and the checkbox on, blockade
     Psyche until its levels work elsewhere, then click − on Io: + at Ceres stays usable (the cuts the refresh stored,
-    `sr_eb_switch_cut_<k>`), the unassigned row reads the 5 levels − freed, and the boxes' arrows show where the
+    `sr_eb_switch_cut_<k>`), the pending-reassignment row reads the 5 levels − freed, and the boxes' arrows show where the
     levels will sit once Psyche is freed. Lift the blockade: the levels come back to Psyche, every site reads its
     assignment with no arrow left, and "At our assignments: no levels left to move".
 11. **Ticked back on mid-month.** With the checkbox off and a site that earns well more than another, tick it on
@@ -2398,3 +2398,21 @@ while closing in. The AI's two deletes run the same order. No self-check: the ru
 9. **The AI.** In a long AI run, an AI fleet stranded away from a dock, and an AI colony fleet at Earth with no world
    left anywhere, are disbanded as before (its stranded crews booked dead, nothing returned to the reserve away from
    Earth).
+
+## The Mines view: what a level past the room earns (2026-12-06)
+
+The owner: the Mines view should say what the levels over the cap earn a level, at the −75%. One line sits under
+the levels rows and above the move area, "Past Capacity (−75%)", with a profit and "a level" on the right
+(`sr_disp_eb_profit_over`: the near-Earth asteroids' stored profit a level at 25%). No self-check: the figure is
+that stored profit times 25 / 100, and `BasesViewTest.test_a_level_past_the_room_earns_what_the_refresh_says` runs
+it in the twin against the refresh's own (`sr_ebase_next_profit` past the room). What only the game shows:
+
+1. **The line.** With the Mines view open, the line shows whether or not any level is past the room, with the
+   checkbox on or off (off adds "Levels pending reassignment" above it). The label, the "£… a level" figure and the
+   hover's header all read, and nothing is cut off or overlaps the move area under it.
+2. **The figure.** With Asteroid Mining and a month's refresh behind it, the line reads a quarter of the
+   Near-Earth Asteroids' box's profit a level, to the digit the `K` format prints. After a price swing and the next
+   monthly refresh, both move together. A loss shows in red with its sign.
+3. **Past the room.** Queue levels past all of the room: the overview's Mine Room cell reads "next at −75%", and its
+   hover's profit a level matches this line.
+4. **The hover.** The text names Mixed ground and the −75% grade, with the Mine Grade concept link working.

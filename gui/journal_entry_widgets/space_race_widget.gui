@@ -5415,7 +5415,7 @@ types space_race_widget_types
 			### clicks' (sr_eb_* variables, the stored profits a level): nothing
 			### here reads a market. Three things do walk the buildings: the levels
 			### rows (sr_ebase_levels, sr_ebase_queued_levels, as in Modules), the
-			### unassigned row (sr_ebase_queued_levels, once) and each box's +,
+			### pending-reassignment row (sr_ebase_queued_levels, once) and each box's +,
 			### whose validity counts the queued levels (sr_ebase_assign_sgui).
 			flowcontainer = {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_shown'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_colony_view', 'bases') ) )]"
@@ -5481,6 +5481,20 @@ types space_race_widget_types
 					}
 					blockoverride "row_value" {
 						text = "je_space_race_widget_eb_unassigned_figure"
+					}
+				}
+				### What a level Past Capacity earns (a Mixed level at the overflow
+				### grade, −75%): the box's profit figure for the levels no site has
+				### room for, always shown so a player can weigh queuing
+				### past the room (sr_disp_eb_profit_over, the stored near-Earth
+				### figure at 25%).
+				te_sr_eb_total_row = {
+					tooltip = "je_space_race_widget_eb_over_tt"
+					blockoverride "total_label" {
+						text = "je_space_race_widget_eb_over_label"
+					}
+					blockoverride "total_value" {
+						text = "je_space_race_widget_eb_over_profit"
 					}
 				}
 
