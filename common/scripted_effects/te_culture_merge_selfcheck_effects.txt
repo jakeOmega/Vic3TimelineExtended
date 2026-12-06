@@ -830,11 +830,15 @@ te_cm_chk_traditions = {
 # No root scope: the global monthly pulse, once a game, at its first pass. No rule gate: the definitions are
 # injected whatever the rule says.
 #
-# cm_definition_inject: zz_te_culture_merge_definitions.txt restates Germany's `cultures` list with cm_german added.
+# cm_definition_inject: zz_te_culture_merge_definitions.txt adds cm_german to Germany's `cultures` list. Its blocks list
+# only the merged cultures, since the engine appends an injected list to vanilla's (read from a save, 2026-12-06: the
+# blocks restated vanilla's list until then, and a country that formed the tag got each vanilla culture twice).
 #   OK       GER's definition lists North German (vanilla's entry survived) and cm_german (the injection applied).
-#   BROKEN   one is missing. `vanilla=no`: the INJECT emptied vanilla's list. `merged=no`: country definitions take no
-#            INJECT, and a country whose parts were removed can't form a tag that lists only them; the fallback is a
-#            hold on every part a formable lists (Holds.unformed for every tag, not only the start tags).
+#   BROKEN   one is missing. `vanilla=no`: the INJECT replaced vanilla's list, so every injected formable now lists
+#            only its merged cultures; restate vanilla's lists in render_definitions again. `merged=no`: country
+#            definitions take no INJECT, and a country whose parts were removed can't form a tag that lists only them;
+#            the fallback is a hold on every part a formable lists (Holds.unformed for every tag, not only the start
+#            tags).
 #   No line: a game begun before the merged cultures existed (cu:cm_german is empty there).
 te_cm_chk_definition_inject = {
 	if = {
@@ -854,7 +858,7 @@ te_cm_chk_definition_inject = {
 		}
 		else_if = {
 			limit = { cd:GER = { any_primary_culture = { this = cu:cm_german } } }
-			debug_log = "TE_SELF_CHECK BROKEN cm_definition_inject vanilla=no merged=yes date=[TimeKeeper.GetCurrentDate.GetString] (the INJECT put its list in place of vanilla's and lost North German)"
+			debug_log = "TE_SELF_CHECK BROKEN cm_definition_inject vanilla=no merged=yes date=[TimeKeeper.GetCurrentDate.GetString] (the INJECT put its list in place of vanilla's and lost North German: every injected formable lists only its merged cultures, so restate vanilla's lists in gen_culture_merges.render_definitions)"
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN cm_definition_inject merged=no date=[TimeKeeper.GetCurrentDate.GetString] (GER's definition does not list cm_german: the INJECT did not apply)"

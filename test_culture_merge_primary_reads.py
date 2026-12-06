@@ -469,20 +469,21 @@ class DefinitionTest(unittest.TestCase):
         cls.inventory = reads.load()
         cls.text = text_of(DEFINITIONS)
 
-    def test_each_block_restates_vanillas_list_and_adds_new_cultures_only(self):
+    def test_each_block_adds_new_cultures_only_and_none_of_vanillas(self):
+        # The engine appends an injected `cultures` list to vanilla's: a block that restated vanilla's cultures listed
+        # each twice, and the country that formed the tag got every copy (Arabia's four, read from a save, 2026-12-06).
         blocks = dict(re.findall(r"^INJECT:(\w+) = \{\n\tcultures = \{ ([^}]*) \}\n\}", self.text, re.M))
         self.assertEqual(blocks.keys(), gen.definition_additions(self.inventory).keys())
         new = new_results()
         for tag, listed in blocks.items():
             formable = self.inventory["formables"][tag]
             self.assertFalse(formable["exists_at_start"], tag + " owns a state in 1836: it would start with an empty culture")
-            cultures = listed.split()
+            added = listed.split()
             vanilla = formable["cultures"]
-            self.assertEqual(cultures[:len(vanilla)], vanilla, tag)
-            added = cultures[len(vanilla):]
             self.assertTrue(added, tag)
+            self.assertFalse(set(added) & set(vanilla), tag + " lists a culture vanilla's definition already has")
             self.assertLessEqual(set(added), new, tag)
-            self.assertEqual(len(set(cultures)), len(cultures), tag)
+            self.assertEqual(len(set(added)), len(added), tag)
             # Every new culture a listed part can become, all the way up its chain.
             wanted = {s for c in vanilla if c in self.inventory["parts"] for s in cfg.successors_of(c)} & new
             self.assertEqual(set(added), wanted, tag)
