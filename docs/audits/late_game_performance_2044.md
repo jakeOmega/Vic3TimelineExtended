@@ -138,3 +138,40 @@ container). How many CPUs a run may keep is from the table below.
 
 *(The table of the game beside 32, 16, 8 and 4 busy processes follows; the
 runs are in progress.)*
+
+### 2. Where an undisturbed week goes, to the millisecond
+
+The game's server log stamps ticks to the second. `stamp.py` follows the log
+and notes when each `Processing Tick` line arrives, good to a few
+milliseconds, so every tick's wall time can be set against its tick tasks
+(`frames_ms.py`). Run `base2` (`20261206T121659Z`), 24 January to 26 February
+2044:
+
+| Frame kind | Wall each | Tick tasks | Outside the tasks | A week: wall, of it outside |
+|---|---|---|---|---|
+| Weekly hour 0 (5) | 4.34 s | 3.80 s | 0.54 s | 4.5 s, 0.6 |
+| Other hours 0 (28) | 0.60 s | 0.31 s | 0.28 s | 3.4 s, 1.6 |
+| Sub-ticks (99) | 0.13 s | 0.08 s | 0.05 s | 2.6 s, 1.0 |
+| Hour 0 of the 1st (1) | 1.23 s | 0.55 s | 0.68 s | 0.25 s, 0.14 |
+| **A week** | | 7.5 s | 3.3 s | **10.8 s** |
+
+By tick task over the five weeks of `base1`: `HandleAutonomousInvestment`
+1.64 s a week (21% of the tasks), `UpdateStateTrades` 1.26 (16%),
+`RecalculateModifierNodes` 1.24 (16%, a flat 150 ms at every day start),
+`ProcessEconomicMigration` 0.94 (12%, on hours 6 and 18 of every day in
+1.15.3, not one weekly frame as in 1.15.2), `UpdateEmployment` 0.47,
+`UpdateWorldMarket` 0.29, `UpdatePopGrowth` 0.28, `UpdateAI` 0.24.
+
+### 3. The mod's pulses and its HUD are not where the time is
+
+Two knockouts over the same dates as the two unchanged runs (52 and 53 s of
+wall time over 24 January to 26 February):
+
+| Run | Change | Wall, same dates | Reading |
+|---|---|---|---|
+| `noact` (`20261206T120739Z`) | All 96 of the mod's `common/on_actions/` files emptied | 53 s | Batched investment's hook went with them, so the first weekly pass took 7.9 s against 2.0 and the weekly ticks 4.5 s more in all. Net of that, the pulses are about 3.5 s of the 33 days: **0.1 s a game day, 6% of the week**, as in 1931 (0.08 s). That is the ceiling for all pulse trimming together |
+| `guivan` (`20261206T121223Z`) | Every mod `gui/` file emptied, or vanilla's copy where vanilla has the file | 53 s | Nothing: the mod's HUD costs no time with no panel open |
+
+The same run shows what batching buys on this save: the first weekly pass
+without it is 7.9 s, with it 2.0.
+
