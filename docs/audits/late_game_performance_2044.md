@@ -344,9 +344,17 @@ the engine gives them about 1,670 investment decisions a tick (one per
 which is why batching works; a decision to buy government levels does not
 use the queue, so the full queue does not stop it.
 
-- The government owned 36,166 levels in 685 buildings on 1 April 2043
-  (2.7% of the country's 1.35 million), 5,395 of them in the Robotics
-  Industry.
+- The Logothesion has Laissez-Faire, which puts every government-owned
+  level up for sale. The government owned 36,166 levels in 685 buildings
+  on 1 April 2043 (2.7% of the country's 1.35 million) and 35,815 in 677
+  on 23 January 2044. Most are not production buildings (`govlist_44`: the
+  Army and Naval Logistics Centers 20,649, Government Administration
+  1,739, Universities 1,240). What investors could buy in January 2044 was
+  about 10,000 levels: the Robotics Industry 2,997 (5,395 in April 2043),
+  the Tourism Industry 2,500, Ports 1,468, the Construction Sector 1,004,
+  and a few hundred each of Cultured Produce, Textile Mills and
+  Glassworks. The Port and Construction Sector figures did not move in
+  the nine months.
 - Read between game days (`gov_q2`, `govdaily_q2`): 3 levels bought in
   April; 1,343 between 1 and 2 May, where the task ran for 0.9 s in all
   outside the weekly pass; 300 levels of the Robotics Industry in the pass
@@ -371,6 +379,10 @@ So buying 1,646 government levels cost the Logothesion about 8 s over five
 and a half weeks, and the cost does not follow the number bought (0.9 s
 for 1,343 levels, about 5 s for 300). Why one purchase needs so many
 re-scorings and another does not is inside the engine and was not found.
+
+The script profiler is not part of it: the same 40 days with the profiler
+off (`noprof_q2`) gave weekly ticks of 6.0, 7.3, 6.3, 7.0, 7.5 and 11.5 s
+of wall time against 5.9, 6.7, 6.3, 7.3, 7.2 and 11.6 s with it on.
 
 **No change is proposed.** The only lever found is the vanilla define, and
 both values tried stopped the Logothesion's investors buying government
