@@ -14,7 +14,7 @@ shows the cost is vanilla's.
 
 ## Status
 
-**2026-12-06 08:00 MST.** Six findings; the branch holds the one neutral
+**2026-12-06 08:04 MST.** Six findings; the branch holds the one neutral
 change, two gameplay changes are proposed in their own pull requests, and
 no vanilla file or define is overridden.
 
@@ -40,6 +40,8 @@ no vanilla file or define is overridden.
      a week 11.2 s against 12.3 to 12.5.
    - **#2436**, the reserve is 40 slots, not 100: five passes of early
      2044 take 4.1 s against 7.7, a week 10.4 s against 10.8 to 11.1.
+   - Both together: a week of April 2043 takes 10.7 s against 12.3 to
+     12.5, and a week of early 2044 9.8 s against 10.8 to 11.1.
 5. **About one weekly pass in five takes 8 to 9 s because the investors
    are buying government-owned levels** (finding 6): 1.5 s a week in the
    spring of 2043. The only lever found is a vanilla define, and both
@@ -299,6 +301,24 @@ The pass of 3 April placed 611 levels of the Construction Sector in all
 three. On the 2044 copy the two together give 10.1 s a week against 10.8 to
 11.1. **Proposed as #2435**: script queues past the tenth for the first
 time, ten levels a pick, so the owner's call.
+
+**Both together, from the two branches' own files** (reserve 40 and the
+past-the-tenth batch; runs `both_q2`, `both_44`):
+
+| | Unchanged | Both |
+|---|---|---|
+| April 2043, a week (2 to 29 April) | 12.3 to 12.5 s | 10.7 s |
+| April 2043, tick tasks a week | 9.5 s | 7.8 s |
+| April 2043, the investors' task over the four weeks | 14.2 s | 8.7 s |
+| Early 2044, a week (25 January to 28 February) | 10.8 to 11.1 s | 9.8 s |
+| Early 2044, tick tasks a week | 7.4 s | 6.7 s |
+| Early 2044, the investors' task over the five weeks | 8.3 s | 4.8 s |
+
+The mod's own script in the pass is not a further lever: the `ai_value` of
+a building the investors weigh is one or two reads (1.2 µs a call for the
+Software Industry under the profiler, 3.6 µs for the Construction Sector),
+and what costs is the number of calls, half a million to a million of each
+in 40 days, which is the engine's.
 
 ### 6. A pass that buys government levels takes 8 to 9 s
 
