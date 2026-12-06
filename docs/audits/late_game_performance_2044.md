@@ -14,7 +14,7 @@ shows the cost is vanilla's.
 
 ## Status
 
-**2026-12-06 10:17 MST.** Seven findings; the branch holds the one neutral
+**2026-12-06 10:40 MST.** Seven findings; the branch holds the one neutral
 change, two gameplay changes are proposed in their own pull requests, and
 no vanilla file or define is overridden.
 
@@ -54,7 +54,9 @@ no vanilla file or define is overridden.
    unchanged one included, because the investors had placed under 400
    levels at home that month. The month without it cost about 8 s more
    than a month with it, then it came back on. Not changed here: when
-   batching should stop is a rule the owner set. Follow-up: #2438.
+   batching should stop is a rule the owner set. **Draft PR #2439** keeps
+   it on while the queue is full: 9% off 11 weeks' tick tasks in its one
+   run (7.6 s a week against 8.4), no fewer levels built. Issue: #2438.
 
 ## The save and the method
 
@@ -495,8 +497,27 @@ came back on, since 995 is over `te_bi_on_levels` (800).
 - The 2043 runs have no such lines: batching stayed on throughout, and
   their slow passes are the purchase passes of finding 6.
 
-**Not changed here.** The thresholds are the owner's rule for when
-batching applies ("once we're building hundreds of levels a week"). One
-form that would keep its meaning and end the flapping: do not switch off
-while the queue still reaches the engine's limit, which the rule already
-reads (`var:te_bi_maxq`). In #2438.
+**Not changed here; draft PR #2439 changes it.** The thresholds are the
+owner's rule for when batching applies ("once we're building hundreds of
+levels a week"), so the change is its own PR for their decision: a
+batching country stops only when its queue no longer reaches the engine's
+limit, which the rule already reads (`var:te_bi_maxq`), and no longer for
+a month under 400 placements. One run of the 2044 copy with it
+(`nooff_44_85`) against the unchanged `base_44_90b`:
+
+| | Unchanged | #2439 |
+|---|---|---|
+| `TE_BI off` lines | 1 (13 March) | 0 |
+| The passes of 25 March, 1 April, 8 April | 8.1, 3.8, 1.3 s | 2.5, 1.5, 1.8 s |
+| Tick tasks a week, the first 8 weeks | 7.55 s | 7.35 s |
+| Tick tasks a week, 11 weeks | 8.44 s | 7.64 s |
+| The investors' task a week, 11 weeks | 2.80 s | 2.10 s |
+| All building levels in the country, day 75 | 1,431,095 | 1,431,956 |
+
+The two runs are the same game for the first eight weeks, so their 0.2 s
+there is noise and the gain is the month that used to go without
+batching: about 9% of the 11 weeks. Batching through the slow month did
+not build less (861 more levels at day 75, every building counted). What
+it gives up: the 400 test also stopped a country whose investors had moved
+most of their building abroad; such a country now goes on batching while
+its queue still fills. Issue: #2438.
