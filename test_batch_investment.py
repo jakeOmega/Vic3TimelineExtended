@@ -645,7 +645,7 @@ class TheAssumedEngine(unittest.TestCase):
 
     def test_the_pass_makes_a_small_fraction_of_its_decisions(self):
         self.assertGreater(min(self.before), 900)
-        # The reserve's hundred single levels, and a dozen or two batches.
+        # The reserve's single levels, and a dozen or two batches.
         self.assertLess(max(self.after), constant("te_bi_reserve") + 60)
         self.assertLess(sum(self.after) / len(self.after), 0.15 * sum(self.before) / len(self.before))
 
@@ -782,7 +782,7 @@ class TheSizes(unittest.TestCase):
         self.assertLessEqual(constant("te_bi_watch_queue"), constant("te_bi_on_levels") / 4)
         # The engine's own single levels are how script sees it reach its limit: they must start under "near".
         self.assertLess(constant("te_bi_ceiling"), constant("te_bi_engine_queue_near"))
-        self.assertEqual(constant("te_bi_ceiling"), 900)
+        self.assertEqual(constant("te_bi_ceiling"), 960)
 
     def test_the_mod_leaves_the_engines_limit_alone(self):
         # The values file names NAI's CONSTRUCTION_MAX_NUM_PRODUCTION_BUILDING_CONSTRUCTIONS defines (1 + at most

@@ -24,7 +24,13 @@ te_bi_engine_queue_near = {
 # where it places them once the batches have filled the rest. Each costs one engine decision a week (about 22 ms in the
 # USA of 2050). They are also how script sees that the engine still fills the queue to its limit (var:te_bi_maxq is
 # read at the engine's picks), so the reserve must stay above the ten of te_bi_engine_queue_near.
-te_bi_reserve = 100
+#
+# A hundred until 2026-12-06. In the owner's Logothesion the engine spent the hundred on more of what the batches had
+# just queued (all 100 of a pass on one Construction Sector, all 100 of another on the Software Industry), its
+# investors placed 3 to 21 levels a month abroad, and in January 2044, with the queue never under the ceiling, the
+# reserve's singles were the whole pass: 7.7 s over five weekly passes at a hundred, 4.1 s at forty, 3.4 s at twenty
+# (docs/audits/late_game_performance_2044.md, finding 5).
+te_bi_reserve = 40
 
 # A batch is never queued past this.
 te_bi_ceiling = {
