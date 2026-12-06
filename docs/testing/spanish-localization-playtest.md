@@ -33,3 +33,12 @@ Run with no game install, so Private Actors' words weren't compared with vanilla
 |---|---|---|
 | **Holding names.** A firm's page in the Private Actors tab and the overview's holdings: a company town, a laboratory, a concession. Also the throughput modifier on a company's own building. | The holding first, then the company: «Poblado de empresa de Krupp»; the throughput concept, then «de» and the building. | The order comes from memory entries for keys `prepare` skips, because they hold no words (`i18n/README.md`, the twelfth pass). Change the pattern in every key of that shape in `i18n/spanish/tm/te_pa_generated.json`, by script. |
 | **Panels fit.** The Private Actors tab: the overview, a firm's page with its ledger, and a movement organization's page. | Labels fit their boxes. | Shorten the label's `"es"` in `i18n/spanish/tm/<file>.json`, keeping its `"en"`. |
+
+## The thirteenth update pass (2026-12-06)
+
+Run with no game install. The pass renamed the Extraplanetary Base to the Extraplanetary Mine («Mina extraplanetaria») and translated the colony ships, Private Actors' Locals and standing orders, and the Separated from the Capital rule.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Panels fit: colony ships.** The Space Race tab: the overview's fleet rows, a fleet's page with its colony ships and dispatch controls, and the disband confirmation. The longest labels are «se usará primero en nuestro próximo lanzamiento», «Infantes de marina necesarios» and «Deuda por contratiempos». | Labels fit their boxes. | Shorten the label's `"es"` in `i18n/spanish/tm/te_journal_entries.json`, keeping its `"en"`. |
+| **Panels fit: Private Actors' organizations.** A movement organization's page: its Locals («Sección local»), standing orders and the Follow Orders button («Seguir las órdenes»). | Labels fit their boxes. | Shorten the label's `"es"` in `i18n/spanish/tm/<file>.json`, keeping its `"en"`. |

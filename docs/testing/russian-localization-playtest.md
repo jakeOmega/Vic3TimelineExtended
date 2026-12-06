@@ -30,7 +30,7 @@ Run with no game install, so the hybrid cultures' language words and the space r
 | Check | Expect | If it fails |
 |---|---|---|
 | **Hybrid culture names.** Under the Assimilation Across Heritages rule's Hybrid Cultures setting, a pop that takes up another heritage's language: hover its culture. The mod writes some names itself («Бирманская $heritage_group_african$», «Банту Великих озёр …»), and the rest insert vanilla's own language and heritage-group names (`$language_akan$ $heritage_group_central_asian$`). | Both kinds read alike: the language word, then the heritage group, in the same case and gender. | Change the mod-written names in `i18n/russian/tm/te_hybrid_cultures_generated.json` to vanilla's form. Each language word repeats in all nine of its heritage-group names (`hc_<language>_<group>`), so swap it in every one, by a script-written correction chunk merged like any other (`i18n/README.md` § Running a translation pass, step 6). |
-| **A world's "room".** The Space Race tab's Extraplanetary Bases tooltips and the colony pages. | One word for the room a world has for base levels and for Resort Colony levels. | The memory calls the bases' room «зал» (hall) in 12 lines and the resorts' «Место для курортных колоний»; settle one and correct the other lines with a correction chunk. |
+| ~~**A world's "room".**~~ (settled in the thirteenth update pass, 2026-12-06: the bases, now Extraplanetary Mines, have «Место для шахт», like the resorts' «Место для курортных колоний») The Space Race tab's Extraplanetary Bases tooltips and the colony pages. | One word for the room a world has for base levels and for Resort Colony levels. | The memory calls the bases' room «зал» (hall) in 12 lines and the resorts' «Место для курортных колоний»; settle one and correct the other lines with a correction chunk. |
 
 ## The twelfth update pass (2026-12-03)
 
@@ -43,3 +43,13 @@ Run with no game install, so Private Actors' words weren't compared with vanilla
 | **Concept display texts.** Private Actors tooltips link three vanilla concepts with an inflected text the agent chose without vanilla's term: market area «рыночной области», decentralized nation «децентрализованной нации», investment pool «инвестиционного фонда». | Vanilla's concept name, inflected. | Correct the display texts across the memory (`grep -h "concept_market_area" i18n/russian/tm/*.json` shows the forms in use) by a correction chunk. |
 | **Panels fit.** The Private Actors tab: the overview, a firm's page with its ledger, and a movement organization's page. | Labels fit their boxes. | Shorten the label's `"ru"` in `i18n/russian/tm/<file>.json`, keeping its `"en"`. |
 | **UN mission notifications.** A UN aid, peacekeeping or stabilization mission that succeeds. | The notice opens with «Миссия помощи ООН», «Миротворческая миссия ООН» or «Стабилизационная миссия ООН», with no English. | Fixed in this pass; report the key if English shows. |
+
+## The thirteenth update pass (2026-12-06)
+
+Run with no game install. The pass renamed the Extraplanetary Base to the Extraplanetary Mine («Внепланетная шахта») and translated the colony ships, Private Actors' Locals and standing orders, and the Separated from the Capital rule.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Panels fit: colony ships.** The Space Race tab: the overview's fleet rows, a fleet's page with its colony ships and dispatch controls, and the disband confirmation. The longest labels are «Запущено до появления колониальных кораблей» (Launched before colony ships), «будет задействован первым при нашем следующем пуске» and «Подтвердить расформирование». | Labels fit their boxes. | Shorten the label's `"ru"` in `i18n/russian/tm/te_journal_entries.json`, keeping its `"en"`. |
+| **Panels fit: Private Actors' organizations.** A movement organization's page: its Locals («Местное отделение»), standing orders («Постоянные распоряжения») and the Follow Orders button («Следовать распоряжениям»). | Labels fit their boxes. | Shorten the label's `"ru"` in `i18n/russian/tm/<file>.json`, keeping its `"en"`. |
+| **No "base" left for the mines.** The Space Race tab's mine tooltips and a world's page. | «шахта» for the building and «Место для шахт» for its room. The English itself still says "base" in four places (the Base Grade concept, "a base level", "our bases' throughput", "as the base moves"), so «Класс базы» and its kin follow the English for now. | Report the key; a line that says «база» where its English says "mine" needs a correction chunk. |
