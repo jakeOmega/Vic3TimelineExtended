@@ -1868,8 +1868,8 @@
   "de": "Die Verschmelzung ist abgeschlossen. Die Kultur $hindustani$ ist in der gesamten Einflusssphäre die Nationalkultur, und die aufgenommenen Kulturen sind ein Volk."
  },
  "je_te_cm_hindustani_reason": {
-  "en": "Closely related peoples can come to see themselves as one nation. Here $avadhi$, $bundeli$, $chhattisgarhi$ and $bageli$ pops would become part of the existing $hindustani$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. The merge begins only once we are not a subject of another country. It pauses whenever that stops being true.",
-  "de": "Eng verwandte Völker können sich irgendwann als eine Nation begreifen. Hier würden Pops der Kulturen $avadhi$, $bundeli$, $chhattisgarhi$ und $bageli$ Teil der bestehenden Kultur $hindustani$: Im Lauf der Jahrzehnte assimilieren sie sich in sie, und sobald sie den Großteil des Heimatlandes einer Teilkultur stellt, folgen alle verbliebenen Pops dieser Kultur. Die Verschmelzung beginnt erst, wenn wir nicht Klientelstaat eines anderen Landes sind. Sie pausiert, sobald das nicht mehr zutrifft."
+  "en": "Closely related peoples can come to see themselves as one nation. Here $avadhi$, $bundeli$, $chhattisgarhi$ and $bageli$ pops would become part of the existing $hindustani$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "de": "Eng verwandte Völker können sich irgendwann als eine Nation begreifen. Hier würden Pops der Kulturen $avadhi$, $bundeli$, $chhattisgarhi$ und $bageli$ Teil der bestehenden Kultur $hindustani$: Im Lauf der Jahrzehnte assimilieren sie sich in sie, und sobald sie den Großteil des Heimatlandes einer Teilkultur stellt, folgen alle verbliebenen Pops dieser Kultur."
  },
  "je_te_cm_hindustani_status_accept_avadhi": {
   "en": "$avadhi$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
