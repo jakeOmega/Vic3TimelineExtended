@@ -37,7 +37,7 @@ spec. Wave 2 (below) holds what needs scoping or measurement first.
 | 1 | Favor's resting level and grace period, and the feedback doc's corrections | F3 | Built 2026-12-07 |
 | 2 | Laboratory research: a quarter grant every year, Firm Research, what it last funded, the country total | F6 | Built 2026-12-07 |
 | 3 | The Concessions map shaded by strength | F5 | Built 2026-12-07 |
-| 4 | A loyal following's term on organizations' militancy, and the sentence that explains a stage | F7.2 | Ready |
+| 4 | A loyal following's term on organizations' militancy, and the sentence that explains a stage | F7.2 | Built 2026-12-07 |
 | 5 | F7's design spec: radicalism at large, immigration's friction, the primary cultures' standard of living | F7 | Ready, last |
 
 ## PR 1. Favor's resting level and grace period (F3)
@@ -196,6 +196,17 @@ of the sum against the script's.
 
 **Self-check:** none needed; the shares are vanilla's documented triggers. The play-test list gets the Byzantine case:
 an organization with exclusion and repression in a loyal country reads Militant, not Armed.
+
+**As built (2026-12-07).** Three changes from the steps above:
+
+- **No ladder.** Vanilla reads both shares as values in a country (`forest_of_bayonets_radicalism`,
+  `war_support_from_loyalists`), so the term reads them straight (`te_pa_org_loyal_net_value`) and is exact, not in
+  steps of 0.05.
+- **The top two are found at the row copy, not at the militancy write.** The row holds every term already
+  (`te_pa_r_ml_<term>`), so `te_pa_org_row_top_terms` walks them there, and the record gains no field. It leaves the
+  kind out: every organization of its type has it, and the sentence says what moves this one (play-test item 791 asks
+  the owner whether to name it).
+- **The sentence shows from Militant up** (`te_pa_org_page_why`), where the question of why it is so militant arises.
 
 **Player guide:** § Organizations (`07-social-movements.md`), updated.
 

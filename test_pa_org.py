@@ -429,6 +429,10 @@ class Eval:
                 out = max(out, self.num(v))
             elif key == "max":
                 out = min(out, self.num(v))
+            elif key == "owner":
+                # a value read in its country (te_pa_org_loyal_net_value): the env's owner.<name> readings
+                owner = {k.removeprefix("owner."): x for k, x in self.env.items() if k.startswith("owner.")}
+                out = Eval(self.values, owner).block(v, out)
             elif key == "if":
                 taken = self.holds(next(x for k, _o, x in items(v) if k == "limit"))
                 if taken:
@@ -457,6 +461,9 @@ def model(r: dict) -> float:
     else:
         out -= 20
     out += max(0.0, 20 * (r["activism"] - 0.25))
+    # F7.2 of the Byzantium play-test feedback (the owner, 2026-12-07): the country's loyalists hold it back and its
+    # radicals drive it on
+    out -= 35 * (r["loyal"] - r["radical"])
     out += min(35, (20 if r["banned"] else 0) + (5 if r["posture"] == -1 else 0) + (8 if r["suppressed"] else 0))
     # hardship: its sources and A2a's easings (a firm's welfare or arbitration in the last year, Keep the Peace asked of
     # a firm, 2 each, the Union's alone) added first, the sum then held to 0 to 10 (A2a's review, the coordinator's
@@ -479,7 +486,7 @@ def reading(**kw) -> dict:
     r = {"base": 10, "arch": 1, "flavor": 0, "bold": 0.0, "force": 0.0, "voice": 0, "griev": 0, "gov": False,
          "marginal": False, "has_ig": True, "activism": 0.0, "support": 0.0, "banned": False, "posture": 0,
          "suppressed": False, "slump": False, "towns": 0, "demand": True, "recog": False, "shut_years": None,
-         "mild": False, "peace": False}
+         "mild": False, "peace": False, "loyal": 0.0, "radical": 0.0}
     r.update(kw)
     if r["shut_years"] is None:
         r["shut_years"] = 0.0
@@ -496,6 +503,7 @@ def env_of(r: dict) -> dict:
            # (te_pa_org_content: no Demand after its turn, else no most desired law), the reading's "demand"
            "te_pa_org_content": not r["demand"],
            "owner.enacting_any_law": False, "law_enactment_stance": False,
+           "owner.loyalist_fraction": r["loyal"], "owner.radical_fraction": r["radical"],
            "var:te_pa_bold_t": r["bold"], "var:te_pa_force": r["force"], "var:te_pa_griev": r["griev"],
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
            "var:te_pa_posture": r["posture"], "var:te_pa_cycle": -1 if r["slump"] else 0,
@@ -561,7 +569,7 @@ class MilitancyTest(unittest.TestCase):
                 (False, True)):
             r = reading(base=20, arch=arch, flavor=flavor, bold=0.3, force=-0.2, voice=2, griev=1, gov=gov,
                         marginal=marginal, activism=0.6, support=0.08, banned=banned, posture=posture,
-                        suppressed=banned, slump=slump, towns=3, demand=demand)
+                        suppressed=banned, slump=slump, towns=3, demand=demand, loyal=0.4, radical=0.1)
             with self.subTest(r=r):
                 self.assertAlmostEqual(script_sum(r)[0], model(r), places=6)
 
@@ -638,6 +646,84 @@ class MilitancyTest(unittest.TestCase):
         # the hover names the years once the fade has begun, and only then
         self.assertIn("value = te_pa_org_shut_years", block(ORG_VALUES, "te_pa_org_shut_shown"))
         self.assertIn("te_pa_ml_lockout_fade > 0", block(ORG_VALUES, "te_pa_org_shut_shown"))
+
+    def test_a_loyal_country_holds_an_organization_back(self):
+        """F7.2 of the Byzantium play-test feedback (the owner, 2026-12-07): -35 x (loyalists - radicals) on every
+        organization's militancy, the country's shares of its people standing in for its movement's supporters'. A
+        country 95% loyal takes 33.25 off; one all radical adds 35."""
+        values = parse(ORG_VALUES)
+
+        def term(**kw):
+            return Eval(values, env_of(reading(**kw))).num("te_pa_ml_loyalty_value")
+
+        for (loyal, radical), want in (((0.0, 0.0), 0.0), ((0.95, 0.0), -33.25), ((0.2, 0.2), 0.0), ((1.0, 0.0), -35.0),
+                                       ((0.0, 1.0), 35.0), ((0.3, 0.1), -7.0)):
+            with self.subTest(loyal=loyal, radical=radical):
+                self.assertAlmostEqual(term(loyal=loyal, radical=radical), want, places=6)
+        self.assertEqual(values["te_pa_ml_loyalty_weight"], ("=", "35"))
+        net = re.sub(r"\s+", " ", block(ORG_VALUES, "te_pa_org_loyal_net_value"))
+        self.assertIn("owner = { add = loyalist_fraction subtract = radical_fraction }", net)
+        # every kind of organization, whatever its archetype, flavor or stage: the term reads nothing else
+        for kw in (dict(), dict(arch=2, flavor=1), dict(arch=2, flavor=2, banned=True), dict(gov=True)):
+            with self.subTest(**kw):
+                r, loyal = reading(**kw), reading(**kw, loyal=0.95)
+                self.assertAlmostEqual(script_sum(loyal)[0] - script_sum(r)[0], -33.25, places=6)
+                self.assertAlmostEqual(script_sum(loyal)[0], model(loyal), places=6)
+
+    def test_the_page_names_the_two_terms_that_raise_it_most(self):
+        """F7.2's explanation: the row copy, its terms copied, walks every term but its kind in ORG_MIL_TERMS' order
+        and keeps the two largest above 0 by their places from 1 (te_pa_r_ml_top1, te_pa_r_ml_top2), a tie to the
+        earlier; the generated te_pa_org_ml_top<N>_c names each place; the page's sentence reads them, from Militant
+        up, "despite a loyal country" where the loyalty term is below -10."""
+        walk = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_top_terms"))
+        calls = re.findall(r"te_pa_org_row_top_one = \{ V = te_pa_r_ml_(\w+) CODE = (\d+) \}", walk)
+        want = [(t, str(n)) for n, t in enumerate(cfg.ORG_MIL_TERMS, 1) if t != "base"]
+        self.assertEqual(calls, want)
+        for slot in (1, 2):
+            self.assertIn(f"set_variable = {{ name = te_pa_r_ml_top{slot} value = 0 }}", walk)
+            self.assertIn(f"set_variable = {{ name = te_pa_r_ml_top{slot}_v value = 0 }}", walk)
+            self.assertTrue(walk.rstrip().endswith("remove_variable = te_pa_r_ml_top1_v remove_variable = "
+                                                   "te_pa_r_ml_top2_v"))
+        one = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_top_one")).strip()
+        self.assertEqual(one, (
+            "if = { limit = { var:$V$ > var:te_pa_r_ml_top1_v } "
+            "set_variable = { name = te_pa_r_ml_top2 value = var:te_pa_r_ml_top1 } "
+            "set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_top1_v } "
+            "set_variable = { name = te_pa_r_ml_top1 value = $CODE$ } "
+            "set_variable = { name = te_pa_r_ml_top1_v value = var:$V$ } } "
+            "else_if = { limit = { var:$V$ > var:te_pa_r_ml_top2_v } "
+            "set_variable = { name = te_pa_r_ml_top2 value = $CODE$ } "
+            "set_variable = { name = te_pa_r_ml_top2_v value = var:$V$ } }"))
+        copy = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_copy"))
+        last = max(copy.index(f"TO = te_pa_r_ml_{t} }}") for t in cfg.ORG_MIL_TERMS)
+        self.assertGreater(copy.index("te_pa_org_row_top_terms = yes"), last)
+        # the generated names, one a place, and each name's key
+        custom = re.sub(r"\s+", " ", text("common/customizable_localization/te_pa_gen_custom_loc.txt"))
+        loc = english_loc()
+        for slot in (1, 2):
+            m = re.search(rf"te_pa_org_ml_top{slot}_c = \{{ type = container random_valid = no (.*?) \}} \}}", custom)
+            self.assertIsNotNone(m, slot)
+            got = re.findall(rf"trigger = \{{ var:te_pa_r_ml_top{slot} \?= (\d+) \}} localization_key = "
+                             r"te_pa_org_ml_name_(\w+)", m.group(1))
+            self.assertEqual([(t, n) for n, t in got], want)
+        for term in cfg.ORG_MIL_TERMS[1:]:
+            with self.subTest(term=term):
+                self.assertIn(f"te_pa_org_ml_name_{term}", loc)
+        # the Byzantine organization of the feedback (its hover of 2026-12-07): its two largest past its kind are its
+        # voice's temperament and repression, 15 each, the temperament first
+        hover = {"temper": 15, "voice_ideo": 3, "griev": 10.8, "lockout": 11.6, "repress": 15, "convict": -12.5}
+        top = sorted((t for t in cfg.ORG_MIL_TERMS[1:] if hover.get(t, 0) > 0),
+                     key=lambda t: (-hover[t], cfg.ORG_MIL_TERMS.index(t)))[:2]
+        self.assertEqual(top, ["temper", "repress"])
+        why = loc["te_pa_org_page_why"]
+        self.assertIn("LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_loyalty'), "
+                      "'(CFixedPoint)-10' ), 'te_pa_org_why_despite'", why)
+        self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_top2'), "
+                      "'(CFixedPoint)0' ), 'te_pa_org_why_two', 'te_pa_org_why_one'", why)
+        gui = re.sub(r"\s+", " ", text("gui/te_pa_widgets.gui"))
+        self.assertIn("visible = \"[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), "
+                      "'(CFixedPoint)1' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_top1'), "
+                      "'(CFixedPoint)0' ) )]\" tooltip = \"te_pa_org_mil_tt\" text = \"te_pa_org_page_why\"", gui)
 
     def test_the_later_slices_terms_read_their_fields_as_0_until_set(self):
         r = reading()
@@ -838,7 +924,7 @@ class UprisingTest(unittest.TestCase):
         # government whose tab this is would rather see fall, so each term is signed and colored as a cost (`|=-1`:
         # a rise red, a fall green), and so is the yearly change of the network and the armed wing on the page.
         loc = text("localization/english/te_miscellaneous_l_english.yml")
-        hover = re.search(r"^ te_pa_org_mil_tt:0 \"(.*)\"$", loc, re.M).group(1)
+        hover = re.search(r"^ te_pa_org_mil_tt:0 \"(.*)\"(?: # REVIEWED [^\"]*)?$", loc, re.M).group(1)
         terms = re.findall(r"te_pa_r_ml_(\w+)'\)\|([^\]]*)\]", hover)
         self.assertEqual([t for t, _f in terms], list(cfg.ORG_MIL_TERMS))
         self.assertEqual({f for _t, f in terms}, {"=-1"})

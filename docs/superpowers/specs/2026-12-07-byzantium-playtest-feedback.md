@@ -488,6 +488,10 @@ characters, not its pops). Backing the shares out of `political_movement_radical
 activism isn't held at 0; where it is, the owner notes that reasonable inferences can usually be made, since activism
 would be 0 whatever the shares.
 
+**Built** (wave 1, PR 4, 2026-12-07): the term, `te_pa_ml_loyalty_value`, read straight from the country's shares
+(vanilla reads both as values in a country, so no ladder), and the page's sentence from Militant up, its kind left out
+(`private_actors.md` § Organizations); play-test items 790 to 793.
+
 ### F7.3 Immigration and cultural friction
 
 **The owner's model.**

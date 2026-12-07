@@ -3687,6 +3687,20 @@ def render_org_custom_loc(plan: Plan) -> str:
                   f"\t\tlocalization_key = {ORG_SHORT_PREFIX}{m}", "\t}"]
     lines += ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]
     out.append(_block(lines))
+    # F7.2 of the Byzantium play-test feedback (2026-12-07): a militancy term's name (te_pa_org_ml_name_<term>) from its
+    # place in ORG_MIL_TERMS, from 1, on a row: the two terms that raise it most (te_pa_r_ml_top1, te_pa_r_ml_top2,
+    # written by te_pa_org_row_top_terms, which leaves its kind out), for the page's sentence (te_pa_org_page_why).
+    for slot, which in ((1, "largest"), (2, "second largest")):
+        lines = [f"# The {which} term raising an organization's militancy, from its place in ORG_MIL_TERMS on a row",
+                 f"# (var:te_pa_r_ml_top{slot}, te_pa_org_row_top_terms), for te_pa_org_page_why.",
+                 f"te_pa_org_ml_top{slot}_c = {{", "\ttype = container", "\trandom_valid = no"]
+        for n, term in enumerate(cfg.ORG_MIL_TERMS, 1):
+            if term == "base":
+                continue
+            lines += ["\ttext = {", f"\t\ttrigger = {{ var:te_pa_r_ml_top{slot} ?= {n} }}",
+                      f"\t\tlocalization_key = te_pa_org_ml_name_{term}", "\t}"]
+        lines += ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]
+        out.append(_block(lines))
     if any(org_who_types(plan, kind) for kind in ("culture", "religion", "name")):
         out.append(render_org_who_custom_loc(plan))
     return "\n".join(out)

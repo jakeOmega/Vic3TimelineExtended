@@ -12018,6 +12018,170 @@ te_pa_org_short_c = {
 	}
 }
 
+# The largest term raising an organization's militancy, from its place in ORG_MIL_TERMS on a row
+# (var:te_pa_r_ml_top1, te_pa_org_row_top_terms), for te_pa_org_page_why.
+te_pa_org_ml_top1_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 2 }
+		localization_key = te_pa_org_ml_name_temper
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 3 }
+		localization_key = te_pa_org_ml_name_voice_ideo
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 4 }
+		localization_key = te_pa_org_ml_name_griev
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 5 }
+		localization_key = te_pa_org_ml_name_lockout
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 6 }
+		localization_key = te_pa_org_ml_name_activism
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 7 }
+		localization_key = te_pa_org_ml_name_loyalty
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 8 }
+		localization_key = te_pa_org_ml_name_enacting
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 9 }
+		localization_key = te_pa_org_ml_name_repress
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 10 }
+		localization_key = te_pa_org_ml_name_outrage
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 11 }
+		localization_key = te_pa_org_ml_name_hardship
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 12 }
+		localization_key = te_pa_org_ml_name_share
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 13 }
+		localization_key = te_pa_org_ml_name_demand
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 14 }
+		localization_key = te_pa_org_ml_name_recog
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 15 }
+		localization_key = te_pa_org_ml_name_deal
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 16 }
+		localization_key = te_pa_org_ml_name_favor
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 17 }
+		localization_key = te_pa_org_ml_name_posture
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 18 }
+		localization_key = te_pa_org_ml_name_defeat
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 19 }
+		localization_key = te_pa_org_ml_name_convict
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The second largest term raising an organization's militancy, from its place in ORG_MIL_TERMS on a row
+# (var:te_pa_r_ml_top2, te_pa_org_row_top_terms), for te_pa_org_page_why.
+te_pa_org_ml_top2_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 2 }
+		localization_key = te_pa_org_ml_name_temper
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 3 }
+		localization_key = te_pa_org_ml_name_voice_ideo
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 4 }
+		localization_key = te_pa_org_ml_name_griev
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 5 }
+		localization_key = te_pa_org_ml_name_lockout
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 6 }
+		localization_key = te_pa_org_ml_name_activism
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 7 }
+		localization_key = te_pa_org_ml_name_loyalty
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 8 }
+		localization_key = te_pa_org_ml_name_enacting
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 9 }
+		localization_key = te_pa_org_ml_name_repress
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 10 }
+		localization_key = te_pa_org_ml_name_outrage
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 11 }
+		localization_key = te_pa_org_ml_name_hardship
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 12 }
+		localization_key = te_pa_org_ml_name_share
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 13 }
+		localization_key = te_pa_org_ml_name_demand
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 14 }
+		localization_key = te_pa_org_ml_name_recog
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 15 }
+		localization_key = te_pa_org_ml_name_deal
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 16 }
+		localization_key = te_pa_org_ml_name_favor
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 17 }
+		localization_key = te_pa_org_ml_name_posture
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 18 }
+		localization_key = te_pa_org_ml_name_defeat
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 19 }
+		localization_key = te_pa_org_ml_name_convict
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
 # The National organization's [Who] (the organizations design § 12.2, § 21.10): a cause's word by the type's
 # number on a row (var:te_pa_r_mvn) or a ledger entry (var:te_pa_l_mvn), or its people's name off the copy
 # the row or the entry holds (var:te_pa_r_who, var:te_pa_l_who), a culture's or a faith's by the type.

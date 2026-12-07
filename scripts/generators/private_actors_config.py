@@ -359,8 +359,8 @@ ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # (common/script_values/te_pa_org_values.txt), written to the record as te_pa_ml_<term> at each quarter and copied to the
 # row as te_pa_r_ml_<term>, so the hover adds up to te_pa_mil before its 0-100 clamp.
 ORG_MIL_TERMS: tuple = (
-    "base", "temper", "voice_ideo", "griev", "lockout", "activism", "enacting", "repress", "outrage", "hardship",
-    "share", "demand", "recog", "deal", "favor", "posture", "defeat", "convict",
+    "base", "temper", "voice_ideo", "griev", "lockout", "activism", "loyalty", "enacting", "repress", "outrage",
+    "hardship", "share", "demand", "recog", "deal", "favor", "posture", "defeat", "convict",
 )
 # An organization's holdings' ceiling terms (the play-test notes' U3), in the order of their lists te_pa_ct_terms_<h>
 # in common/scripted_effects/te_pa_strength_effects.txt § Ceiling terms: the strength step writes each on the record

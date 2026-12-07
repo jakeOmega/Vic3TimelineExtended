@@ -4817,3 +4817,23 @@ the state (`journal_map_modes.md`, row 92). The home color is unchanged.
      another country's reads yours (blue), shaded by yours.
 789. **After a quarter.** A concession whose strength rises over a few quarters deepens on the map as the strength in
      its hover rises.
+
+### Byzantium feedback F7.2: a loyal country holds organizations back (items 790 to 793; 2026-12-07)
+
+The owner's Byzantine organization was Armed at 70 while its following was about 95% loyal
+(`docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md` § F7.2). Every organization's militancy now has a
+nineteenth term, −35 × (the country's loyalists' share − its radicals' share), and from Militant up the organization's
+page names the two terms that raise it most (`private_actors.md` § Organizations, Militancy).
+
+790. **The Byzantine case.** An organization held back by exclusion and repression in a country mostly loyal reads
+     Militant, not Armed, a quarter or two after loading (the term is written at its quarter, and a stage moves after
+     two readings). Its militancy hover's "A loyal or radical country" line reads about −35 × (loyalists − radicals):
+     compare it with the country's loyalist and radical shares in vanilla's Politics panel.
+791. **The sentence.** From Militant up, the page reads "<stage>: X and Y drive it most", X and Y the two largest lines
+     of its hover that raise it, never its kind; "despite a loyal country" follows the stage only where the hover's
+     loyalty line is below −10. A Moderate organization shows no sentence. Say whether it reads well, and whether its
+     kind should be named when it is the largest.
+792. **A radical country.** In a country in turmoil, with more radicals than loyalists, the loyalty line is positive and
+     the sentence may name "a radical country".
+793. **The weight.** Whether 35 points either way feels right, and whether the country's mood stands in well for a
+     movement's own following (a minority's movement in a loyal country is held back as much as the majority's).
