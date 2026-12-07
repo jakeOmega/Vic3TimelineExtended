@@ -4264,6 +4264,9 @@ law_dirigisme = {
 		country_government_dividends_efficiency_add = 0.05
 		state_export_advantage_mult = 0.1
 		state_trade_advantage_mult = 0.1
+		# Private Actors, the privileges spec § 7.2 (grant 7): a National Champion's upkeep is cheaper here
+		# (te_pa_pv_modifier_types.txt; read by te_pa_gen_pv_law_champ).
+		country_pv_champ_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {

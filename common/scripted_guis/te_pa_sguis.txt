@@ -272,6 +272,49 @@ te_pa_sa_charter_sgui = {
 	}
 }
 
+# Privileges and Liabilities (the privileges spec, te_pa_pv_effects.txt), from the grants card on the firm's page.
+# Name a Champion (§ 7.2, grant 7): no cost up front; its upkeep and the Petty Bourgeoisie's resentment while it stands.
+te_pa_pv_champ_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_champ_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_champ_grant_does_tt
+		te_pa_pv_champ_grant = yes
+	}
+}
+
+# Revoke the champion's grant, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_champ_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unchamp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_champ_revoke_does_tt
+		te_pa_pv_champ_revoke = yes
+	}
+}
+
+# Revoke a Monopoly Charter (§ 4.4: new), at a privilege's revocation cost, weight 2.
+te_pa_pv_charter_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_revoke_charter_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_charter_revoke_does_tt
+		te_pa_pv_charter_revoke = yes
+	}
+}
+
 # Close the Press (Task 5a, § 8.7; te_pa_politics_effects.txt): under Censorship, or once a suit against the firm has
 # been won. Its cost is te_pa_sa_cost's by Standing, except a Restrained firm's under Censorship, which costs nothing
 # (te_pa_sa_close_press_cost, § 8.5).

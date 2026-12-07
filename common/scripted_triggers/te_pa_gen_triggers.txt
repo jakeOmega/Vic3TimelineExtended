@@ -4831,13 +4831,13 @@ te_pa_gen_outlaws_cartel_law_regulated_utilities = {
 	te_pa_cartel_utility = yes
 }
 
-# law_dirigisme: unfavored
+# law_dirigisme: unchampioned
 te_pa_gen_outlaws_cartel_law_dirigisme = {
 	has_variable = te_pa_cartel
 	var:te_pa_cartel > 0
 	te_pa_cartel_lawful = yes
 	NOT = { has_variable = te_pa_charter }
-	NOT = { var:te_pa_posture ?= 1 }
+	NOT = { has_variable = te_pa_pv_champ }
 }
 
 # law_command_cooperative_economy: any
@@ -12432,5 +12432,16 @@ te_pa_gen_lc_rq_free = {
 te_pa_gen_lc_any_here = {
 	OR = {
 		has_variable = te_pa_st_lc_movement_labor_str
+	}
+}
+
+# Privileges and Liabilities (private_actors_config.PV_GRANTS). Actor scope: it holds any grant.
+te_pa_gen_pv_holds_any = {
+	OR = {
+		has_variable = te_pa_charter
+		has_variable = te_pa_pv_champ
+		has_variable = te_pa_levy
+		has_variable = te_pa_org_recog
+		has_variable = te_pa_org_banned
 	}
 }

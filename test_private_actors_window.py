@@ -306,10 +306,17 @@ TERMS = {
     # F6 of the 2026-12-07 play-test feedback (the owner: "In vanilla companies do not do any research. The concept says
     # that the company does pay for its research. But what is that research?")
     "firm_research": (None, ("te_pa_research_lab_share", "te_pa_gen_research_lab_extra")),
+    # the privileges spec (§ 11): a firm's and an organization's grants, and the two sums they make
+    "pv_privilege": (None, ("te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
+    "pv_liability": (None, ()),
+    "pv_entr": (None, ("te_pa_pv_tf_entr_rise", "te_pa_pv_tenure_years", "te_pa_bd_entr_most", "te_pa_favor_rest",
+                       "te_pa_fv_rest_most", "te_pa_pv_entr_price", "te_pa_pv_line")),
+    "pv_burden": (None, ("te_pa_ml_burden_least", "te_pa_ml_burden_most")),
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
-              "hold": "Hold", "firm_research": "Firm Research"}
+              "hold": "Hold", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
+              "pv_entr": "Entrenchment", "pv_burden": "Burden"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 TERM_FIGURES = {"strength": {"50", "0"}}
@@ -864,7 +871,9 @@ RIGHT = ["te_pa_page_holdings", "te_pa_page_ties", "te_pa_page_property", "te_pa
 # holding it acts on, or the firm's own group for an action on the firm. An Inquiry and an Audit look for what the
 # state cannot see (a secret holding draws no card), and the workforce's two act on the firm's workers at its seat.
 ACTION_HOME = {
-    "te_pa_card_cartel": ("suit", "levy", "lift", "charter"),
+    "te_pa_card_cartel": ("suit",),
+    # the privileges spec (§ 11): the Levy and the Charter are grants, on the firm's Privileges and Liabilities card
+    "te_pa_page_grants": ("levy", "lift", "charter"),
     "te_pa_card_press": ("close_press",),
     "te_pa_card_town": ("break_town",),
     "te_pa_card_cn": ("enforce",),
@@ -2025,8 +2034,9 @@ class ConcessionSurfacesTest(unittest.TestCase):
                 self.assertNotIn("throughput", text)
                 self.assertNotIn("pays the firm Funds", text)
                 self.assertNotIn("pays its firm Funds", text)
-        self.assertIn("privilege", self.loc["te_pa_chip_concession_tt"])
-        self.assertIn("privilege", self.loc["te_pa_ab_header_tt"])
+        # the privileges spec's package 0: the host's payment is a subsidy ("privilege" is a grant's now)
+        self.assertIn("subsidy", self.loc["te_pa_chip_concession_tt"])
+        self.assertIn("subsidy", self.loc["te_pa_ab_header_tt"])
 
     def test_the_rights_pledge_shows_on_the_firms_page(self):
         goals = _type_body(self.gui, "te_pa_page_goals")
@@ -2212,6 +2222,10 @@ class RosterViewTest(unittest.TestCase):
         writes on the row; every value it reads is the row's (the window's and the tab's readers)."""
         sync = _txt_block(_read(CORE_EFFECTS), "te_pa_row_sync")
         written = set(re.findall(r"\bTO = (te_pa_r_\w+)", sync)) | set(re.findall(r"name = (te_pa_r_\w+)", sync))
+        # the privileges spec: the sync's te_pa_gen_pv_row_copy writes the grants card's fields and Favor's resting level
+        self.assertIn("te_pa_gen_pv_row_copy = yes", sync)
+        pv_copy = _txt_block(_read("common/scripted_effects/te_pa_gen_effects.txt"), "te_pa_gen_pv_row_copy")
+        written |= set(re.findall(r"name = (te_pa_r_\w+)", pv_copy))
         text = self.bodies + "\n" + _loc_closure(self.loc, _keys_shown(self.bodies))
         read = set(re.findall(r"\b(te_pa_r_\w+)", text))
         for name in ("te_pa_r_funds", "te_pa_r_conn", "te_pa_r_stand", "te_pa_r_stand_anchor", "te_pa_r_cartel_ceil",

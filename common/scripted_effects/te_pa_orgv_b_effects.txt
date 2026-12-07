@@ -775,13 +775,14 @@ te_pa_org_march_line = {
 }
 
 # ---------------------------------------------------------------------------
-# The Favored rival rule by side (§ 10.1, § 11.2): a Favored organization's opposite organizations lose Standing
+# The Favored rival rule by side (§ 10.1, § 11.2): a Favored organization's opposite organizations lose Connections
 # ---------------------------------------------------------------------------
 
 # Movement scope, an organization at its quarter, not frozen: where the government Favors an organization of the other
-# side (te_pa_orgv_side_favored: the Union and the Vanguard flavor against the Paramilitary), its Standing falls by the
-# firms' te_pa_favored_rival_stand (2 a quarter), held at 0 or more; once a quarter whatever the number of Favored
-# rivals. The Legitimist has no side, so none.
+# side (te_pa_orgv_side_favored: the Union and the Vanguard flavor against the Paramilitary), its Connections fall by the
+# firms' te_pa_favored_rival_conn (2 a quarter), held at 0 or more; once a quarter whatever the number of Favored
+# rivals. The Legitimist has no side, so none. Standing until the privileges spec (§ 4.5, call 24): access, not the
+# public's regard.
 te_pa_orgv_favored_rival_quarter = {
 	if = {
 		limit = {
@@ -796,7 +797,7 @@ te_pa_orgv_favored_rival_quarter = {
 				}
 			}
 		}
-		te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }
+		te_pa_conn_set = { TO = te_pa_conn_after_favored_rival WHY = ev }
 	}
 }
 

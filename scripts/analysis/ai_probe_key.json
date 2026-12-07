@@ -4442,6 +4442,26 @@
   "474": [
    "routine",
    "folds a local into its secret cells as it goes underground"
+  ],
+  "480": [
+   "state",
+   "is named a National Champion by its government"
+  ],
+  "481": [
+   "state",
+   "is no longer a National Champion: its government revoked the grant"
+  ],
+  "482": [
+   "state",
+   "has its monopoly charter revoked by its government"
+  ],
+  "483": [
+   "outcome",
+   "is no longer a National Champion: no law in force names champions"
+  ],
+  "484": [
+   "outcome",
+   "is named a National Champion under the old rules (a save's migration)"
   ]
  }
 }

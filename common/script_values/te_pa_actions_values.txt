@@ -796,11 +796,21 @@ te_pa_v_audit_found = { value = 0 if = { limit = { has_variable = te_pa_audit_fo
 # treasury, so the money moves once, from the firm to the state.
 te_pa_levy_share = 0.5
 
-# Company scope. A quarter's levy, in pounds: the share of the rents its cartel added this quarter (0 before its first
-# quarter on this build).
+# Company scope. A quarter's levy, in pounds: the share of a quarter's rents at the firm's rate (the privileges spec
+# § 4.4, call 28), te_pa_funds_quarter x (factor - 1) / factor, held to its Funds. Below the cap that is the share of
+# what its cartel added this quarter (te_pa_ret_rent_value), the sum it took until then; at the cap, where the firm
+# keeps nothing back, it still pays, and keeps back the next quarter to refill, so the money still leaves the
+# investment pool. Before, a cartel at its Funds capacity paid no Levy, though imposing it cost Grievance, Favor and
+# approval.
 te_pa_levy_quarter_value = {
-	value = te_pa_v_rent_q
+	value = te_pa_funds_quarter
+	multiply = {
+		value = te_pa_cartel_funds_factor
+		subtract = 1
+		divide = te_pa_cartel_funds_factor
+	}
 	multiply = te_pa_levy_share
+	max = te_pa_v_funds
 	min = 0
 }
 
@@ -818,16 +828,18 @@ te_pa_levy_shown_value = {
 # ---------------------------------------------------------------------------
 # Once a quarter an AI government looks at its firms whose Market Power is at the notice's line (te_pa_gen_big_share,
 # which it sees; second pass § 6.2) and whose good sells this far above its base price: Restrained firms at te_pa_sa_ai_price_restrained,
-# Tolerated ones at te_pa_sa_ai_price_tolerated, Favored ones never. It takes the first action that applies to the
-# first such firm: a suit, a levy, an audit, an inquiry.
+# Tolerated ones at te_pa_sa_ai_price_tolerated, Favored ones at te_pa_sa_ai_price_favored (the privileges spec § 4.5,
+# call 27: a finite line, the political cost of turning on a friend; never until then). It takes the first action that
+# applies to the first such firm: a suit, a levy (never on a Favored firm), an audit, an inquiry.
 te_pa_sa_ai_price_restrained = 0.15
 te_pa_sa_ai_price_tolerated = 0.3
+te_pa_sa_ai_price_favored = 0.6
 
-# Company scope. The price line for this firm's posture (above any price for a Favored firm).
+# Company scope. The price line for this firm's posture.
 te_pa_sa_ai_price_line = {
 	value = te_pa_sa_ai_price_tolerated
 	if = { limit = { var:te_pa_posture ?= -1 } value = te_pa_sa_ai_price_restrained }
-	else_if = { limit = { var:te_pa_posture ?= 1 } value = 1000 }
+	else_if = { limit = { var:te_pa_posture ?= 1 } value = te_pa_sa_ai_price_favored }
 }
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,19 @@
+﻿# ======================================================================
+#  PRIVATE ACTORS: what the laws do to a grant's upkeep
+#  (docs/systems/mod_systems/private_actors.md § Privileges and Liabilities; the privileges spec,
+#  docs/superpowers/specs/2026-12-07-pa-privileges-design.md § 6.1)
+#  The court's pattern (te_pa_court_modifier_types.txt): the law carries the number, so its tooltip says what it does
+#  to the grant, where the player decides. Script reads the country's sum (te_pa_gen_pv_law_<id>,
+#  te_pa_gen_values.txt) and applies it to the grant's upkeep; the engine applies nothing itself. One type a grant
+#  whose upkeep a law prices (private_actors_config.PV_GRANTS' law_priced).
+# ======================================================================
+
+# National Champion (§ 7.2, grant 7): its authority upkeep moves by this share. Dirigiste Policy -0.25. Never below a
+# quarter of its base (te_pa_pv_law_floor). A lower upkeep is good for the government that reads it.
+country_pv_champ_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}

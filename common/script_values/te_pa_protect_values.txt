@@ -243,12 +243,14 @@ te_pa_ladder_bold_value = {
 	add = te_pa_bd_attach_value
 	add = te_pa_bd_cn_value
 	add = te_pa_bd_reach_value
+	add = te_pa_bd_entr_value
+	add = te_pa_bd_favor_value
 	min = 0
 	max = 100
 }
 
 # Company scope. Boldness as the state can know it, for the row (te_pa_bd_write, te_pa_r_ladder_bold): the row's
-# nine terms (te_pa_bd_<term> on the firm, the cn term as its home sees it, te_pa_bd_cn_shown), summed and held to
+# eleven terms (te_pa_bd_<term> on the firm, the cn term as its home sees it, te_pa_bd_cn_shown), summed and held to
 # 0-100, so the row's terms add up to the row's total. Nothing the firm does reads it.
 te_pa_ladder_bold_shown_value = {
 	value = 0
@@ -261,6 +263,8 @@ te_pa_ladder_bold_shown_value = {
 	if = { limit = { has_variable = te_pa_bd_attach } add = var:te_pa_bd_attach }
 	if = { limit = { has_variable = te_pa_bd_cn_shown } add = var:te_pa_bd_cn_shown }
 	if = { limit = { has_variable = te_pa_bd_reach } add = var:te_pa_bd_reach }
+	if = { limit = { has_variable = te_pa_bd_entr } add = var:te_pa_bd_entr }
+	if = { limit = { has_variable = te_pa_bd_favor } add = var:te_pa_bd_favor }
 	min = 0
 	max = 100
 }

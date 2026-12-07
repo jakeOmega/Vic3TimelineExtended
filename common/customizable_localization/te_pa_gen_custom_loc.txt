@@ -12081,22 +12081,26 @@ te_pa_org_ml_top1_c = {
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 16 }
-		localization_key = te_pa_org_ml_name_deal
+		localization_key = te_pa_org_ml_name_burden
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 17 }
-		localization_key = te_pa_org_ml_name_favor
+		localization_key = te_pa_org_ml_name_deal
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 18 }
-		localization_key = te_pa_org_ml_name_posture
+		localization_key = te_pa_org_ml_name_favor
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 19 }
-		localization_key = te_pa_org_ml_name_defeat
+		localization_key = te_pa_org_ml_name_posture
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 20 }
+		localization_key = te_pa_org_ml_name_defeat
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 21 }
 		localization_key = te_pa_org_ml_name_convict
 	}
 	text = {
@@ -12167,22 +12171,26 @@ te_pa_org_ml_top2_c = {
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 16 }
-		localization_key = te_pa_org_ml_name_deal
+		localization_key = te_pa_org_ml_name_burden
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 17 }
-		localization_key = te_pa_org_ml_name_favor
+		localization_key = te_pa_org_ml_name_deal
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 18 }
-		localization_key = te_pa_org_ml_name_posture
+		localization_key = te_pa_org_ml_name_favor
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 19 }
-		localization_key = te_pa_org_ml_name_defeat
+		localization_key = te_pa_org_ml_name_posture
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 20 }
+		localization_key = te_pa_org_ml_name_defeat
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 21 }
 		localization_key = te_pa_org_ml_name_convict
 	}
 	text = {
@@ -15727,5 +15735,63 @@ te_pa_od_law_cn = {
 	}
 	text = {
 		localization_key = te_pa_od_law_none
+	}
+}
+
+# Country scope. The charter grant's name in the country's era (§ 6.3: the second name from
+# corporate_management, the third from computer_networks).
+te_pa_gen_pv_name_charter = {
+	type = country
+	random_valid = no
+	text = {
+		localization_key = te_pa_pv_name_charter
+	}
+}
+
+# Country scope. The champ grant's name in the country's era (§ 6.3: the second name from
+# corporate_management, the third from computer_networks).
+te_pa_gen_pv_name_champ = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_champ_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_champ_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_champ_1
+	}
+}
+
+# Country scope. The levy grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_levy = {
+	type = country
+	random_valid = no
+	text = {
+		localization_key = te_pa_pv_name_levy
+	}
+}
+
+# Country scope. The recog grant's name in the country's era (§ 6.3: the second name from
+# corporate_management, the third from computer_networks).
+te_pa_gen_pv_name_recog = {
+	type = country
+	random_valid = no
+	text = {
+		localization_key = te_pa_pv_name_recog
+	}
+}
+
+# Country scope. The ban grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_ban = {
+	type = country
+	random_valid = no
+	text = {
+		localization_key = te_pa_pv_name_ban
 	}
 }

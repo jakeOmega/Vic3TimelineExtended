@@ -384,19 +384,6 @@ te_pa_fv_back_holds = {
 	}
 }
 
-# Company scope. Ease the Cartel prices its cartel as lawful (te_pa_fv_ease_against): lawful now (te_pa_cartel_lawful),
-# or under Dirigiste Policy whatever its posture, since there the state's own choice of whom to favor makes it lawful
-# and that choice is free and instant (review, finding 4).
-te_pa_fv_ease_priced_lawful = {
-	OR = {
-		te_pa_cartel_lawful = yes
-		AND = {
-			te_pa_cartel_banned = no
-			owner = { has_law = law_type:law_dirigisme }
-		}
-	}
-}
-
 # ===========================================================================
 # Two more requests (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md, §§ 1 and 2): Invest Here and Keep
 # the Peace. Company scope unless noted.

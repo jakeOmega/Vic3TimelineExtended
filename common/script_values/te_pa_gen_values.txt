@@ -593,14 +593,15 @@ te_pa_gen_stance_law_regulated_utilities = {
 	max = 2
 }
 
-# 28. law_dirigisme (lawgroup_antitrust): A cartel legal for a Favored firm only, others as under Antitrust
-# Enforcement (§ 6.2); government dividends +10% taken from every company, export advantage +10%.
+# 28. law_dirigisme (lawgroup_antitrust): A cartel legal for a National Champion only, others as under
+# Antitrust Enforcement (§ 6.2; the privileges spec § 4.5); a Favored firm counts on being named one.
+# Government dividends +10% taken from every company, export advantage +10%.
 te_pa_gen_stance_law_dirigisme = {
 	value = 0
-	if = { limit = { te_pa_v_power >= te_pa_gen_big_share var:te_pa_posture ?= 1 } add = 2 }
-	if = { limit = { te_pa_v_power < te_pa_gen_big_share var:te_pa_posture ?= 1 } add = 1 }
-	if = { limit = { te_pa_v_power >= te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } } add = -2 }
-	if = { limit = { te_pa_v_power < te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } } add = -1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ } } add = 2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ } } add = 1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ } } add = -2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ } } add = -1 }
 	min = -2
 	max = 2
 }
@@ -34335,4 +34336,288 @@ te_pa_gen_od_hostile_n = {
 	else_if = { limit = { var:te_pa_org_demand ?= 170 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_wage_subsidies value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 171 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_ministry_of_refugee_affairs value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 172 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_official_nationality value < neutral } } add = 1 } } }
+}
+
+# Privileges and Liabilities (private_actors_config.PV_GRANTS; the privileges spec, docs/superpowers/specs/
+# 2026-12-07-pa-privileges-design.md; private_actors.md § Privileges and Liabilities). One grant a row: a privilege or
+# a liability, held as a variable on the actor whose value is the month it began. Per grant: its age in months
+# (te_pa_gen_pv_age_<id>, 0 while not held), its tenure factor for Entrenchment (te_pa_gen_pv_tf_<id>, 1 to
+# 1 + te_pa_pv_tf_entr_rise at te_pa_pv_tenure_months) and for revocation (te_pa_gen_pv_tfr_<id>, 1 to
+# 1 + te_pa_pv_tf_revoke_rise), a privilege's part of Entrenchment (te_pa_gen_pv_part_<id>) and its revocation multiple
+# (te_pa_gen_pv_rv_mult_<id>: the revocation tenure factor times 1 + the actor's other Entrenchment over
+# te_pa_pv_fallout_div, so a lone fresh grant costs its base, § 5.5). Per actor, dispatched by kind (te_pa_is_ma):
+# Entrenchment, Burden, the privileges held and the upkeep on each axis. The figures the table holds are here as
+# constants (te_pa_gen_pv_<id>_<what>); the curves are te_pa_pv_values.txt's.
+
+# charter: Grant a Charter (§ 4.4): its grandfathering and the Petty Bourgeoisie's resentment stay its own.
+te_pa_gen_pv_charter_weight = 2
+te_pa_gen_pv_charter_rv_griev = 3
+te_pa_gen_pv_charter_rv_favor = -30
+te_pa_gen_pv_charter_rv_appr = -3
+te_pa_gen_pv_age_charter = {
+	value = 0
+	if = { limit = { has_variable = te_pa_charter } value = te_history_month_index subtract = var:te_pa_charter min = 0 }
+}
+te_pa_gen_pv_tf_charter = {
+	value = te_pa_gen_pv_age_charter
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_charter = {
+	value = te_pa_gen_pv_age_charter
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_charter = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_charter = { value = 0 if = { limit = { has_variable = te_pa_charter } value = 1 } }
+te_pa_gen_pv_years_charter = { value = te_pa_gen_pv_age_charter divide = 12 floor = yes }
+te_pa_gen_pv_part_charter = {
+	value = 0
+	if = { limit = { has_variable = te_pa_charter } value = te_pa_gen_pv_tf_charter multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_charter = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_charter
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_charter
+}
+te_pa_gen_pv_rvg_charter = { value = te_pa_gen_pv_charter_rv_griev multiply = te_pa_gen_pv_rv_mult_charter }
+te_pa_gen_pv_rvf_charter = { value = te_pa_gen_pv_charter_rv_favor multiply = te_pa_gen_pv_rv_mult_charter }
+te_pa_gen_pv_rva_charter = { value = te_pa_gen_pv_charter_rv_appr multiply = te_pa_gen_pv_rv_mult_charter round = yes min = te_pa_pv_appr_most_neg }
+
+# champ: National Champion (§ 7.2, grant 7): the lawful cartel under Dirigiste Policy and the immunity under
+# National Champion Exemption, which the Favored posture gave until the spec.
+te_pa_gen_pv_champ_weight = 2
+te_pa_gen_pv_champ_rv_griev = 3
+te_pa_gen_pv_champ_rv_favor = -30
+te_pa_gen_pv_champ_rv_appr = -3
+te_pa_gen_pv_champ_up_auth = 15
+te_pa_gen_pv_age_champ = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_champ } value = te_history_month_index subtract = var:te_pa_pv_champ min = 0 }
+}
+te_pa_gen_pv_tf_champ = {
+	value = te_pa_gen_pv_age_champ
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_champ = {
+	value = te_pa_gen_pv_age_champ
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_champ = {
+	value = 1
+	owner ?= { add = modifier:country_pv_champ_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_champ = { value = 0 if = { limit = { has_variable = te_pa_pv_champ } value = 1 } }
+te_pa_gen_pv_years_champ = { value = te_pa_gen_pv_age_champ divide = 12 floor = yes }
+te_pa_gen_pv_upk_champ_auth = { value = te_pa_gen_pv_champ_up_auth multiply = te_pa_gen_pv_law_champ }
+te_pa_gen_pv_part_champ = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_champ } value = te_pa_gen_pv_tf_champ multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_champ = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_champ
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_champ
+}
+te_pa_gen_pv_rvg_champ = { value = te_pa_gen_pv_champ_rv_griev multiply = te_pa_gen_pv_rv_mult_champ }
+te_pa_gen_pv_rvf_champ = { value = te_pa_gen_pv_champ_rv_favor multiply = te_pa_gen_pv_rv_mult_champ }
+te_pa_gen_pv_rva_champ = { value = te_pa_gen_pv_champ_rv_appr multiply = te_pa_gen_pv_rv_mult_champ round = yes min = te_pa_pv_appr_most_neg }
+
+# levy: Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28).
+te_pa_gen_pv_levy_weight = 1
+te_pa_gen_pv_age_levy = {
+	value = 0
+	if = { limit = { has_variable = te_pa_levy } value = te_history_month_index subtract = var:te_pa_levy min = 0 }
+}
+te_pa_gen_pv_tf_levy = {
+	value = te_pa_gen_pv_age_levy
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_levy = {
+	value = te_pa_gen_pv_age_levy
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_levy = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_levy = { value = 0 if = { limit = { has_variable = te_pa_levy } value = 1 } }
+te_pa_gen_pv_years_levy = { value = te_pa_gen_pv_age_levy divide = 12 floor = yes }
+
+# recog: Recognize (§ 4.4): Revoke's cost today is the base.
+te_pa_gen_pv_recog_weight = 1
+te_pa_gen_pv_recog_rv_griev = 2
+te_pa_gen_pv_recog_rv_favor = -30
+te_pa_gen_pv_recog_rv_appr = 0
+te_pa_gen_pv_age_recog = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_recog } value = te_history_month_index subtract = var:te_pa_org_recog min = 0 }
+}
+te_pa_gen_pv_tf_recog = {
+	value = te_pa_gen_pv_age_recog
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_recog = {
+	value = te_pa_gen_pv_age_recog
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_recog = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_recog = { value = 0 if = { limit = { has_variable = te_pa_org_recog } value = 1 } }
+te_pa_gen_pv_years_recog = { value = te_pa_gen_pv_age_recog divide = 12 floor = yes }
+te_pa_gen_pv_part_recog = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_recog } value = te_pa_gen_pv_tf_recog multiply = 1 }
+}
+te_pa_gen_pv_rv_mult_recog = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_recog
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_recog
+}
+te_pa_gen_pv_rvg_recog = { value = te_pa_gen_pv_recog_rv_griev multiply = te_pa_gen_pv_rv_mult_recog }
+te_pa_gen_pv_rvf_recog = { value = te_pa_gen_pv_recog_rv_favor multiply = te_pa_gen_pv_rv_mult_recog }
+te_pa_gen_pv_rva_recog = { value = te_pa_gen_pv_recog_rv_appr multiply = te_pa_gen_pv_rv_mult_recog round = yes min = te_pa_pv_appr_most_neg }
+
+# ban: Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years.
+te_pa_gen_pv_ban_weight = 2
+te_pa_gen_pv_age_ban = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_banned } value = te_history_month_index subtract = var:te_pa_org_banned min = 0 }
+}
+te_pa_gen_pv_tf_ban = {
+	value = te_pa_gen_pv_age_ban
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_ban = {
+	value = te_pa_gen_pv_age_ban
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_ban = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_ban = { value = 0 if = { limit = { has_variable = te_pa_org_banned } value = 1 } }
+te_pa_gen_pv_years_ban = { value = te_pa_gen_pv_age_ban divide = 12 floor = yes }
+
+# Actor scope. Entrenchment (§ 5.2): the sum over its privileges of weight x tenure factor.
+te_pa_gen_pv_entr_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		add = te_pa_gen_pv_part_charter
+		add = te_pa_gen_pv_part_champ
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		add = te_pa_gen_pv_part_recog
+	}
+}
+# Actor scope. Burden (§ 5.3): the sum of the weights of its coerced liabilities (a negotiated one,
+# te_pa_pv_<id>_neg, adds nothing).
+te_pa_gen_pv_burden_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_levy } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_org_banned } add = 2 }
+	}
+}
+# Actor scope. The privileges it holds, and the grants of either side (§ 10: an AI government gives one actor
+# at most one privilege).
+te_pa_gen_pv_priv_n = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_charter } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
+	}
+}
+te_pa_gen_pv_held_n = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_charter } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
+		if = { limit = { has_variable = te_pa_levy } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
+		if = { limit = { has_variable = te_pa_org_banned } add = 1 }
+	}
+}
+# Actor scope. Its grants' upkeep on the auth axis (§ 5.1), each by its laws' factor.
+te_pa_gen_pv_up_auth_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_pv_champ } add = { value = te_pa_gen_pv_champ_up_auth multiply = te_pa_gen_pv_law_champ } }
+	}
+}
+# Actor scope. Its grants' upkeep on the bur axis (§ 5.1), each by its laws' factor.
+te_pa_gen_pv_up_bur_value = {
+	value = 0
+}
+# Actor scope. Its grants' upkeep on the exp axis (§ 5.1), each by its laws' factor.
+te_pa_gen_pv_up_exp_value = {
+	value = 0
+}
+# Actor scope. Its grants' upkeep on the legit axis (§ 5.1), each by its laws' factor.
+te_pa_gen_pv_up_legit_value = {
+	value = 0
+}
+# Country scope. The summed weight of the grants the ig_petty_bourgeoisie resent (te_pa_pv_resented).
+te_pa_gen_pv_resent_ig_petty_bourgeoisie = {
+	value = 0
+	every_company = { limit = { has_variable = te_pa_init has_variable = te_pa_pv_champ } add = 2 }
 }

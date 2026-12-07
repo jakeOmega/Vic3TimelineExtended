@@ -1,0 +1,61 @@
+﻿# Private Actors, privileges and liabilities: the triggers (docs/systems/mod_systems/private_actors.md § Privileges and
+# Liabilities; design docs/superpowers/specs/2026-12-07-pa-privileges-design.md). The effects are te_pa_pv_effects.txt,
+# the numbers te_pa_pv_values.txt; the per-grant dispatch is generated (te_pa_gen_pv_*).
+
+# Country scope. A National Champion has a law to work through (§ 7.2, grant 7's hard gate: anywhere else the grant
+# does nothing): Dirigiste Policy in force, or an antitrust law carrying National Champion Exemption; and private
+# ownership not ended (te_pa_dominance_illegal: no cartel at all).
+te_pa_pv_champ_law = {
+	te_pa_dominance_illegal = no
+	OR = {
+		has_law = law_type:law_dirigisme
+		active_law:lawgroup_antitrust ?= { has_amendment = amendment_type:amendment_national_champion_exemption }
+	}
+}
+
+# Company scope (scope:te_pa_home its country, an AI government's). A firm an AI government would name its champion
+# (§ 10): Favored (privileges only to Favored actors), with a cartel, no privilege yet (one an actor at most: a
+# chartered firm's cartel is lawful already), and no grant to it in the last ten years (te_pa_pv_ai_again).
+te_pa_pv_ai_champ_fit = {
+	has_variable = te_pa_init
+	var:te_pa_posture ?= 1
+	te_pa_holds_cartel = yes
+	te_pa_gen_pv_priv_n <= 0
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# ---------------------------------------------------------------------------
+# The grants card's buttons (country scope, the player's; scope:te_pa_row the firm's row). Each condition a line of
+# its own, so a greyed button says why (the actions' pattern, te_pa_actions_triggers.txt).
+# ---------------------------------------------------------------------------
+
+# Name a Champion.
+te_pa_pv_can_champ_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_champ_law_tt
+		te_pa_pv_champ_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_no_champ_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_champ } } }
+	}
+}
+
+# Revoke the champion's grant.
+te_pa_pv_can_unchamp_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_is_champ_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_champ } }
+	}
+}
+
+# Revoke a Monopoly Charter.
+te_pa_pv_can_revoke_charter_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_has_charter_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_charter } }
+	}
+}

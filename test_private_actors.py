@@ -423,9 +423,13 @@ class RowsTest(unittest.TestCase):
         # (ten: holding requests step 4 added an organization's local's, lc, which no row copies: the page's Locals
         # rows are the state card's kind-9 lines, te_pa_k_lc_mv)
         assert len(terms) == 10, terms
+        # the privileges spec: the sync's two branches call te_pa_gen_pv_row_copy, the grants card's fields
+        gen_text = (ROOT / "common/scripted_effects/te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + gen_text + "}"))[0]["te_pa_gen_pv_row_copy"][1])
         for body in bodies:
             for key, value in walk(body):
-                if key in ("te_pa_copy_from", "te_pa_copy_scope"):
+                if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag"):
                     cls.written.add(dict(items(value))["TO"])
                 elif key == "set_variable":
                     cls.written.add(dict(items(value))["name"])
@@ -737,29 +741,31 @@ class VersionTest(unittest.TestCase):
 
 
 class FavoredRivalTest(unittest.TestCase):
-    """Review A's 6, spec § 4.7: while a firm is Favored, the other firms of its country in its sector lose Standing."""
+    """Review A's 6, spec § 4.7: while a firm is Favored, the other firms of its country in its sector lose ground; the
+    privileges spec (§ 4.7) made the loss Connections, the officials' attention, rather than Standing."""
 
-    def test_a_favored_rival_costs_standing_each_quarter(self):
+    def test_a_favored_rival_costs_connections_each_quarter(self):
         values = parse(CORE_VALUES)
-        self.assertEqual(number(values, "te_pa_favored_rival_stand"), 2)
+        self.assertEqual(number(values, "te_pa_favored_rival_conn"), 2)
         accrue = block(CORE, "te_pa_accrue")
         self.assertLess(accrue.index("name = te_pa_stand value = te_pa_stand_after_quarter"),
                         accrue.index("te_pa_favored_rival_quarter = yes"))
         rival = block(CORE, "te_pa_favored_rival_quarter")
         for needed in ("NOT = { this = scope:te_pa_fr_firm }", "var:te_pa_posture ?= 1", "te_pa_v_g_main > 0",
                        "te_pa_v_g_main >= te_pa_fr_g_main", "te_pa_v_g_main <= te_pa_fr_g_main",
-                       "te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }"):
+                       "te_pa_conn_set = { TO = te_pa_conn_after_favored_rival WHY = ev }"):
             self.assertIn(needed, rival)
-        # The loss, held at 0 or more (second pass: through te_pa_stand_set, so the year's tally sees it).
-        after = block(CORE_VALUES, "te_pa_stand_after_favored_rival")
-        for needed in ("subtract = te_pa_favored_rival_stand", "min = 0"):
+        self.assertNotIn("te_pa_stand_set", rival)
+        # The loss, held at 0 or more (through te_pa_conn_set, so the year's tally sees it).
+        after = block(CORE_VALUES, "te_pa_conn_after_favored_rival")
+        for needed in ("subtract = te_pa_favored_rival_conn", "min = 0", "max = 100"):
             self.assertIn(needed, after)
 
     def test_the_posture_says_so(self):
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
         favored = re.search(r"^ te_pa_posture_favored_does_tt:0 \"(.*)\"$", loc, re.M).group(1)
-        self.assertIn("lose 2 Standing a quarter", favored)
-        self.assertIn("te_pa_favored_rival_stand", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
+        self.assertIn("lose 2 Connections a quarter", favored)
+        self.assertIn("te_pa_favored_rival_conn", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
 
     def test_the_posture_buttons_figures_are_the_rules(self):
         """The posture buttons' hovers write their figures (a scripted GUI's custom_tooltip, and a row's custom loc), so

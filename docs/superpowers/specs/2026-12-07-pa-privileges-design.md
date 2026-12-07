@@ -4,8 +4,12 @@ The design for F2 of the owner's Byzantium play-test feedback
 (`docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md` § F2), with the two parts of F3 that waited for it:
 a resting level set by the actor's standing with the government, and a passive bonus from Favor (§ F3, "Decided").
 
-- **Status:** design, for the owner's review. Nothing here is built. Every figure is a first guess, marked
-  "illustrative" where it is only there to show a shape.
+- **Status:** packages 0 and 1 built (2026-12-07), § 15's calls taken as the owner's answers; packages 2 to 5 to
+  come. Built: the rename (§ 13), and the frame, the folded four and National Champion (§ 14's package 1;
+  `docs/systems/mod_systems/private_actors.md` § Privileges and Liabilities, play-test items 806 to 825). Package 1
+  left out the negotiated mode, its charge and the conversion event (§ 5.6) and the grant picker, which no package-1
+  grant needs; they come with the first grant that does. Every figure is a first guess, marked "illustrative" where it
+  is only there to show a shape.
 - **Written against:** `main` at `8819155`.
 - **Input:** a proposal drafted in another session on 2026-12-07 (standing grants on the MEIOU and EU4 estates'
   model, a shared chassis, examples and a later roster), and the owner's review of it the same day. That review set

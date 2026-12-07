@@ -1,0 +1,432 @@
+﻿# Private Actors, privileges and liabilities (docs/systems/mod_systems/private_actors.md § Privileges and Liabilities;
+# design docs/superpowers/specs/2026-12-07-pa-privileges-design.md). A grant is one standing arrangement between the
+# government and one actor, a row of private_actors_config.PV_GRANTS. The frame reads each grant's own variable, whose
+# value is the month it began (§ 4.3): the four existing grants keep theirs (te_pa_charter, te_pa_levy,
+# te_pa_org_recog, te_pa_org_banned), and National Champion is te_pa_pv_champ. The per-grant figures are generated
+# (te_pa_gen_pv_*); the numbers are te_pa_pv_values.txt's, the triggers te_pa_pv_triggers.txt's.
+#
+# On a firm (company variables, unset while unused):
+#   te_pa_pv_champ        the month it was named a National Champion (§ 7.2, grant 7)
+#   te_pa_pv_ai_again     an AI government's ten years: no new grant to it before this month (§ 10)
+# On the country:
+#   te_pa_pv_s_<axis>     the summed upkeep on each axis, the four modifiers' multipliers (kept: a multiplier is read
+#                         again after it is applied)
+#   te_pa_pv_v1           the save's migration has run (§ 7.2, call 22)
+#   te_pa_pv_res_n        staged while te_pa_gen_pv_resent_refresh walks a resentful group
+#
+# Ledger verbs (480-489, the next free block of ten when it was built), each a predicate after the actor's name:
+#   480 is named a National Champion by its government
+#   481 is no longer a National Champion: its government revoked the grant
+#   482 has its monopoly charter revoked by its government
+#   483 is no longer a National Champion: no law in force names champions (no cost)
+#   484 is named a National Champion: its government favored it under the old rules (a save's migration, no cost)
+
+# ---------------------------------------------------------------------------
+# The upkeep: four country modifiers and the resentful groups' (§ 5.1)
+# ---------------------------------------------------------------------------
+
+# Country scope, any site but the monthly pulse's end: a grant, a revocation, an end. The one refresh site of the four
+# modifiers and te_pa_pv_resented is te_pa_pv_refresh_now (dynamic_modifier_pattern.md). A remove cannot see an add
+# made earlier in the same effect, so it runs once an effect: inside the pulse (te_pa_press_in_pulse set) it is left to
+# the pulse's end (te_pa_pv_month, once the mark is cleared), and a multiplier resolves against ROOT, so nothing happens
+# unless ROOT is this country (the month's refresh then catches it up).
+te_pa_pv_refresh = {
+	if = {
+		limit = {
+			this = root
+			NOT = { has_variable = te_pa_press_in_pulse }
+		}
+		te_pa_pv_refresh_now = yes
+	}
+}
+
+# Country scope, ROOT this country. Each axis' summed upkeep stored as its modifier's multiplier, the modifier removed
+# and added again while the rule is on and the sum is above 0; then each resentful group's te_pa_pv_resented.
+te_pa_pv_refresh_now = {
+	if = {
+		limit = { this = root }
+		set_variable = { name = te_pa_pv_s_auth value = te_pa_pv_sum_auth }
+		set_variable = { name = te_pa_pv_s_bur value = te_pa_pv_sum_bur }
+		set_variable = { name = te_pa_pv_s_exp value = te_pa_pv_sum_exp }
+		set_variable = { name = te_pa_pv_s_legit value = te_pa_pv_sum_legit }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_auth }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_exp }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_legit }
+		if = {
+			limit = { te_pa_on = yes }
+			if = {
+				limit = { var:te_pa_pv_s_auth > 0 }
+				add_modifier = { name = te_pa_pv_auth multiplier = var:te_pa_pv_s_auth }
+			}
+			if = {
+				limit = { var:te_pa_pv_s_bur > 0 }
+				add_modifier = { name = te_pa_pv_bur multiplier = var:te_pa_pv_s_bur }
+			}
+			if = {
+				limit = { var:te_pa_pv_s_exp > 0 }
+				add_modifier = { name = te_pa_pv_exp multiplier = var:te_pa_pv_s_exp }
+			}
+			if = {
+				limit = { var:te_pa_pv_s_legit > 0 }
+				add_modifier = { name = te_pa_pv_legit multiplier = var:te_pa_pv_s_legit }
+			}
+			te_pa_gen_pv_resent_refresh = yes
+		}
+	}
+}
+
+# Interest group scope, from te_pa_gen_pv_resent_refresh (its country holds te_pa_pv_res_n, the summed weight of the
+# grants the group resents): te_pa_pv_resented, untimed, at whole points from a ladder of literals up to
+# te_pa_pv_resent_max, removed first. A literal, so nothing reads the staged sum after it is gone.
+te_pa_pv_resent_ladder = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_resented }
+	if = {
+		limit = { owner ?= { var:te_pa_pv_res_n >= 8 } }
+		add_modifier = { name = te_pa_pv_resented multiplier = 8 }
+	}
+	else_if = {
+		limit = { owner ?= { var:te_pa_pv_res_n >= 7 } }
+		add_modifier = { name = te_pa_pv_resented multiplier = 7 }
+	}
+	else_if = {
+		limit = { owner ?= { var:te_pa_pv_res_n >= 6 } }
+		add_modifier = { name = te_pa_pv_resented multiplier = 6 }
+	}
+	else_if = {
+		limit = { owner ?= { var:te_pa_pv_res_n >= 5 } }
+		add_modifier = { name = te_pa_pv_resented multiplier = 5 }
+	}
+	else_if = {
+		limit = { owner ?= { var:te_pa_pv_res_n >= 4 } }
+		add_modifier = { name = te_pa_pv_resented multiplier = 4 }
+	}
+	else_if = {
+		limit = { owner ?= { var:te_pa_pv_res_n >= 3 } }
+		add_modifier = { name = te_pa_pv_resented multiplier = 3 }
+	}
+	else_if = {
+		limit = { owner ?= { var:te_pa_pv_res_n >= 2 } }
+		add_modifier = { name = te_pa_pv_resented multiplier = 2 }
+	}
+	else_if = {
+		limit = { owner ?= { var:te_pa_pv_res_n >= 1 } }
+		add_modifier = { name = te_pa_pv_resented multiplier = 1 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The month, the turn, the save's migration
+# ---------------------------------------------------------------------------
+
+# Country scope, the monthly pulse (te_pa_monthly, scope:te_pa_home), at its end beside the suits' pressure: a
+# champion whose law has gone ends (§ 5.5: the law did it, no cost), then the refresh. A revolution's winner rebuilds
+# the modifiers here from the stamps it inherited (§ 12).
+te_pa_pv_month = {
+	if = {
+		limit = {
+			te_pa_pv_champ_law = no
+			any_company = { has_variable = te_pa_pv_champ }
+		}
+		every_company = {
+			limit = { has_variable = te_pa_pv_champ }
+			te_pa_pv_champ_end = { VERB = 483 }
+		}
+	}
+	te_pa_pv_refresh_now = yes
+}
+
+# Country scope, early in the monthly pulse (te_pa_monthly, after the resume and before any quarter reads a cartel's
+# lawfulness): once a save, the frame's migration (§ 12, call 22). Charter and Levy stored 1 until the spec, so each is
+# stamped with this month. A player's firm whose cartel the Favored posture made lawful under Dirigiste Policy, or
+# immune under National Champion Exemption, is named a champion now, at no cost, with a line: without it an update
+# would end cartels a player had set up on purpose. An AI government chooses by its own rule (te_pa_pv_ai_quarter).
+te_pa_pv_migrate_if = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_v1 } }
+		set_variable = { name = te_pa_pv_v1 value = 1 }
+		every_company = {
+			limit = { has_variable = te_pa_init }
+			if = {
+				limit = { var:te_pa_charter ?= 1 }
+				set_variable = { name = te_pa_charter value = te_history_month_index }
+			}
+			if = {
+				limit = { var:te_pa_levy ?= 1 }
+				set_variable = { name = te_pa_levy value = te_history_month_index }
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no
+				te_pa_dominance_illegal = no
+			}
+			every_company = {
+				limit = {
+					has_variable = te_pa_init
+					var:te_pa_posture ?= 1
+					NOT = { has_variable = te_pa_pv_champ }
+					te_pa_holds_cartel = yes
+					OR = {
+						AND = {
+							owner = { has_law = law_type:law_dirigisme }
+							NOT = { has_variable = te_pa_charter }
+						}
+						owner = {
+							active_law:lawgroup_antitrust ?= {
+								has_amendment = amendment_type:amendment_national_champion_exemption
+							}
+						}
+					}
+				}
+				te_pa_pv_champ_set = { VERB = 484 }
+			}
+		}
+	}
+}
+
+# Company scope, the turn (te_pa_turn, after the year's fade of Grievance): Burden's Grievance (§ 5.3).
+te_pa_pv_turn = {
+	if = {
+		limit = { te_pa_pv_burden_griev_value > 0 }
+		te_pa_pv_griev_add = { BY = te_pa_pv_burden_griev_value }
+	}
+}
+
+# Actor scope. Grievance up by BY (a script value or a number in the actor's scope).
+te_pa_pv_griev_add = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_griev } }
+		set_variable = { name = te_pa_griev value = 0 }
+	}
+	change_variable = { name = te_pa_griev add = $BY$ }
+}
+
+# ---------------------------------------------------------------------------
+# National Champion (§ 7.2, grant 7)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_home its country). The grant: stamped this month; under Dirigiste Policy its cartel is
+# lawful and proven by the grant (te_pa_cartel_lawful, te_pa_cartel_proven_by_grant), under National Champion
+# Exemption immune from suit (te_pa_cartel_immune). Its upkeep and the Petty Bourgeoisie's resentment come with the
+# country's refresh (te_pa_pv_refresh, the caller's). VERB: 480 granted, 484 the save's migration.
+te_pa_pv_champ_set = {
+	custom_tooltip = {
+		text = te_pa_pv_champ_set_tt
+		set_variable = { name = te_pa_pv_champ value = te_history_month_index }
+	}
+	hidden_effect = {
+		if = {
+			limit = {
+				te_pa_holds_cartel = yes
+				owner = { has_law = law_type:law_dirigisme }
+				NOT = { var:te_pa_cartel_proven ?= 1 }
+			}
+			set_variable = { name = te_pa_cartel_proven value = 1 }
+		}
+		if = {
+			limit = { owner = { is_ai = yes } }
+			set_variable = { name = te_pa_pv_ai_again value = te_pa_pv_ai_again_value }
+		}
+		te_pa_ledger_firm = { VERB = $VERB$ }
+		te_pa_row_sync = yes
+	}
+}
+
+# Company scope. The grant's end, at no cost: the law no longer names champions (483), or the record is cleared. Its
+# line, its row. The country's refresh is the caller's.
+te_pa_pv_champ_end = {
+	te_pa_drop = { VAR = te_pa_pv_champ }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_pa_row_sync = yes
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm: Name a Champion, from its page (te_pa_pv_champ_grant_sgui).
+te_pa_pv_champ_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= { te_pa_pv_champ_set = { VERB = 480 } }
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm: Revoke the champion's grant (te_pa_pv_champ_revoke_sgui), at a
+# privilege's revocation cost (§ 5.5): its row's base (Grievance 3, Favor -30, its executive's group -3 for five
+# years) x its revocation factor, read before the grant goes.
+te_pa_pv_champ_revoke = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_pv_revoke_cost = { ID = champ }
+		hidden_effect = {
+			te_pa_drop = { VAR = te_pa_pv_champ }
+			te_pa_ledger_firm = { VERB = 481 }
+			te_pa_row_sync = yes
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# ---------------------------------------------------------------------------
+# Revoking a Monopoly Charter (§ 4.4: new; until the spec only a law that forbids monopolies ended one)
+# ---------------------------------------------------------------------------
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm (te_pa_pv_charter_revoke_sgui): at a privilege's revocation cost,
+# weight 2 (§ 5.5), then the charter's own end (te_pa_charter_end: the engine's monopoly removed, the grandfathering's
+# stamp cleared), with a line of its own.
+te_pa_pv_charter_revoke = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_pv_revoke_cost = { ID = charter }
+		hidden_effect = { te_pa_charter_end = { VERB = 482 } }
+	}
+}
+
+# Company scope (scope:te_pa_home its country; ROOT the government, for the approval's line). A privilege's revocation
+# cost (§ 5.5), ID its PV_GRANTS id: Grievance, the Favor lost and its executive's group's approval, each its row's
+# base x te_pa_gen_pv_rv_mult_<ID> (its revocation factor, up to 2 at fifteen years, and 1 + E / 4 of its other
+# privileges). Read while the grant still stands.
+te_pa_pv_revoke_cost = {
+	custom_tooltip = {
+		text = te_pa_pv_revoke_cost_tt
+		te_pa_pv_griev_add = { BY = te_pa_gen_pv_rvg_$ID$ }
+		te_pa_favor_set = { BY = te_pa_gen_pv_rvf_$ID$ WHY = lost }
+	}
+	save_scope_as = te_pa_pv_rv_firm
+	executive ?= {
+		interest_group ?= { te_pa_pv_appr_apply = { V = te_pa_gen_pv_rva_$ID$ } }
+	}
+	clear_saved_scope = te_pa_pv_rv_firm
+}
+
+# Interest group scope, the firm's executive's group (scope:te_pa_pv_rv_firm the firm). Its five-year approval cost,
+# te_pa_sa_backers at V (a script value of the firm's, negative, whole points held to te_pa_pv_appr_most), from a
+# ladder of literal multipliers: a timed modifier's multiplier is read again after it is applied, when the saved scope
+# is gone (scripting_best_practices.md, "A Timed Modifier's multiplier Must Not Read a Saved Scope").
+te_pa_pv_appr_apply = {
+	if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -0.5 } }
+		hidden_effect = { remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers } }
+	}
+	if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -11.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 12 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -10.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 11 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -9.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 10 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -8.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 9 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -7.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 8 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -6.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 7 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -5.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 6 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -4.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 5 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -3.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 4 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -2.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 3 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -1.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 2 is_decaying = yes }
+	}
+	else_if = {
+		limit = { scope:te_pa_pv_rv_firm = { $V$ <= -0.5 } }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 1 is_decaying = yes }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# An AI government (§ 10): at most one privilege an actor, privileges only to Favored actors, a grant once made not
+# reconsidered for ten years, nothing revoked but by a law
+# ---------------------------------------------------------------------------
+
+# Country scope, the quarter (te_pa_quarter, after te_pa_sa_ai_quarter; scope:te_pa_home the country). National
+# Champion (call 23), under Dirigiste Policy or National Champion Exemption: to its Favored firm with the most Market
+# Power that holds a cartel and no privilege (a charter already makes a cartel lawful; a champion would add only the
+# immunity), while it has named fewer than te_pa_pv_ai_champ_most. At most one grant a quarter.
+te_pa_pv_ai_quarter = {
+	if = {
+		limit = {
+			is_ai = yes
+			te_pa_pv_champ_law = yes
+			te_pa_pv_champ_n < te_pa_pv_ai_champ_most
+			any_company = { te_pa_pv_ai_champ_fit = yes }
+		}
+		ordered_company = {
+			limit = { te_pa_pv_ai_champ_fit = yes }
+			order_by = te_pa_v_power
+			position = 0
+			check_range_bounds = no
+			te_pa_pv_champ_set = { VERB = 480 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The rule's teardown and resume, a firm's clear (§ 12)
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_teardown: the four country modifiers and each group's resentment go; the stamps stay with the
+# records, and the first pulse back refreshes everything (te_pa_pv_month). No upkeep is charged and no Favor drifts
+# while the rule is off.
+te_pa_pv_teardown = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_auth }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_exp }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_legit }
+	every_interest_group = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_resented }
+	}
+}
+
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months it was off): a firm's grants' stamps
+# move on by the months off, so tenure pauses while the rule is off (§ 4.3), and so does an AI government's ten years.
+# An organization's (te_pa_org_recog, te_pa_org_banned) are MA_MONTH_STAMPS, moved by the chassis' shift.
+te_pa_pv_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_charter }
+		te_pa_month_shift = { VAR = te_pa_levy }
+		te_pa_month_shift = { VAR = te_pa_pv_champ }
+		te_pa_month_shift = { VAR = te_pa_pv_ai_again }
+	}
+}
+
+# Company scope, the firm being cleared (te_pa_actions_clear): its grants end with its record, at no cost and with no
+# line (§ 12). The charter is the trust's clear's, the levy the actions' clear's.
+te_pa_pv_clear = {
+	te_pa_drop = { VAR = te_pa_pv_champ }
+	te_pa_drop = { VAR = te_pa_pv_ai_again }
+}
+
+# Row scope (scope:te_pa_sync_firm the firm): a grant's stamp copied as a flag, 1 while held and 0 otherwise, for the
+# readers that compare the row's copy with 1 (te_pa_r_charter, te_pa_r_levy), now that the stamp holds a month.
+te_pa_copy_flag = {
+	if = {
+		limit = { scope:$FIRM$ = { has_variable = $FROM$ } }
+		set_variable = { name = $TO$ value = 1 }
+	}
+	else = {
+		set_variable = { name = $TO$ value = 0 }
+	}
+}

@@ -98,6 +98,10 @@ SOURCES = {
             # (Private Actors, the Concessions track's C3), one line for all.
             "te_pa_cn_host_privileges",
         )),
+        # The upkeep of the grants the government holds out to private actors
+        # (Private Actors, the privileges spec § 5.1), a line of its own beside
+        # the concessions' subsidies.
+        "privileges": ("Privileges", ("te_pa_pv_exp",)),
     },
     "income": {
         "un": ("United Nations", ("un_dev_fund_treasury_grant_modifier",)),

@@ -254,14 +254,18 @@ te_pa_sa_can_charter_row = {
 # ---------------------------------------------------------------------------
 
 # The firm draws an AI government's action: its Market Power is at the notice's line (second pass § 6.2), its good
-# sells at its posture's price line above base or more (a Favored firm never), and some action applies.
+# sells at its posture's price line above base or more (a Favored firm's is the highest, te_pa_sa_ai_price_favored),
+# and some action applies, the Levy never to a Favored firm (the privileges spec § 4.5, call 27).
 te_pa_sa_ai_target = {
 	has_variable = te_pa_init
 	te_pa_v_power >= te_pa_gen_big_share
 	te_pa_v_out_pricier >= te_pa_sa_ai_price_line
 	OR = {
 		te_pa_sa_suable = yes
-		te_pa_sa_can_levy = yes
+		AND = {
+			te_pa_sa_can_levy = yes
+			NOT = { var:te_pa_posture ?= 1 }
+		}
 		AND = {
 			te_pa_holds_cartel = yes
 			te_pa_sa_can_audit = yes

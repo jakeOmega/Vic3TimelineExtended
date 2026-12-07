@@ -290,6 +290,31 @@ te_pa_ml_recog_value = {
 	if = { limit = { has_variable = te_pa_org_recog } value = { value = te_pa_ml_recog_pts multiply = -1 } }
 }
 
+# burden: its coerced liabilities' Burden (te_pa_gen_pv_burden_value, the privileges spec § 5.3), convex: B 1, 2, 3, 4 or
+# more give +3, +8, +18, +30. Proscription weighs 2, so a banned organization under more liabilities climbs toward Armed.
+te_pa_ml_burden_value = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_pv_burden_value >= 4 }
+		value = te_pa_ml_burden_most
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_burden_value >= 3 }
+		value = 18
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_burden_value >= 2 }
+		value = 8
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_burden_value >= 1 }
+		value = te_pa_ml_burden_least
+	}
+}
+# The ladder's ends (the Burden concept reads them).
+te_pa_ml_burden_least = 3
+te_pa_ml_burden_most = 30
+
 # deal: -25 while an amnesty's pledge runs (te_pa_org_deal_until, its end month: A1b's Lay Down Arms and Offer Terms).
 te_pa_ml_deal_pts = 25
 te_pa_ml_deal_value = {
@@ -373,6 +398,7 @@ te_pa_org_mil_raw = {
 	if = { limit = { has_variable = te_pa_ml_share } add = var:te_pa_ml_share }
 	if = { limit = { has_variable = te_pa_ml_demand } add = var:te_pa_ml_demand }
 	if = { limit = { has_variable = te_pa_ml_recog } add = var:te_pa_ml_recog }
+	if = { limit = { has_variable = te_pa_ml_burden } add = var:te_pa_ml_burden }
 	if = { limit = { has_variable = te_pa_ml_deal } add = var:te_pa_ml_deal }
 	if = { limit = { has_variable = te_pa_ml_favor } add = var:te_pa_ml_favor }
 	if = { limit = { has_variable = te_pa_ml_posture } add = var:te_pa_ml_posture }

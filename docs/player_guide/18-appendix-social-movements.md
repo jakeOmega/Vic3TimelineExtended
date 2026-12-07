@@ -168,6 +168,8 @@ Militancy rises with:
   between their shares.
 - Cultural friction, for a cultural majority or fascist organization: 7 points
   for each point of your country's friction, at most 21.
+- Burden, the weight of the liabilities you impose on it: a ban weighs 2,
+  which adds 8 (3, 8, 18 and 30 at a Burden of 1 to 4).
 
 It falls with more loyalists than radicals among your people, by the same
 measure (95% loyalists and no radicals take 33 points off), its group in
@@ -312,7 +314,7 @@ years, or 10 under Publicly Funded Elections.
 | Action | Needs | Does |
 |---|---|---|
 | Open an Inquiry | | A year of +30 on its exposure chance |
-| Recognize | Moderate or Militant, not banned | Militancy −15, 10 Connections and 15 Favor (once in ten years); governing groups against its Demand lose 2 approval for five years. Revoke costs 2 Grievance and 30 Favor |
+| Recognize | Moderate or Militant, not banned | Militancy −15, 10 Connections and 15 Favor (once in ten years); governing groups against its Demand lose 2 approval for five years. Revoke costs 2 Grievance and 30 Favor, up to twice that after fifteen years, and more beside other privileges it holds |
 | Ban It | | Underground at once, half its Favor gone, its group loses 3 approval for five years, and you lose Legitimacy for two years by your speech law (none under Outlawed Dissent). Lift the Ban earns 10 Favor, once in ten years |
 | Prosecute | Its leaders known: always while open, once a hidden holding is exposed | A twelve-month case. Won, its locals and cells are halved and its militia is broken for five years; lost, it is immune for five years |
 | Sweep | Identification Documents researched; a hidden holding exposed in the last three years, or Emergency Measures | Six months that cut its cells and militia and expose them more easily; holds 100 Authority |

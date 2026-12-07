@@ -179,13 +179,15 @@ te_pa_osa_revoke = {
 	save_scope_as = te_pa_act_firm
 	custom_tooltip = {
 		text = te_pa_osa_revoke_does_tt
-		remove_variable = te_pa_org_recog
+		# The privileges spec § 5.5: the costs scale with the recognition's tenure and the organization's other
+		# privileges, so they are read before it goes.
 		if = {
 			limit = { NOT = { has_variable = te_pa_griev } }
 			set_variable = { name = te_pa_griev value = 0 }
 		}
-		change_variable = { name = te_pa_griev add = te_pa_osa_revoke_griev }
+		change_variable = { name = te_pa_griev add = te_pa_osa_revoke_griev_now }
 		te_pa_favor_set = { BY = te_pa_fv_by_orevoke WHY = lost }
+		remove_variable = te_pa_org_recog
 	}
 	hidden_effect = {
 		te_pa_ledger_firm = { VERB = 372 }

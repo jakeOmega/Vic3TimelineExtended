@@ -360,7 +360,7 @@ ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # row as te_pa_r_ml_<term>, so the hover adds up to te_pa_mil before its 0-100 clamp.
 ORG_MIL_TERMS: tuple = (
     "base", "temper", "voice_ideo", "griev", "lockout", "activism", "loyalty", "friction", "enacting", "repress",
-    "outrage", "hardship", "share", "demand", "recog", "deal", "favor", "posture", "defeat", "convict",
+    "outrage", "hardship", "share", "demand", "recog", "burden", "deal", "favor", "posture", "defeat", "convict",
 )
 # An organization's holdings' ceiling terms (the play-test notes' U3), in the order of their lists te_pa_ct_terms_<h>
 # in common/scripted_effects/te_pa_strength_effects.txt § Ceiling terms: the strength step writes each on the record
@@ -1194,6 +1194,10 @@ CONDITIONS = {
     "utility": "OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 }",
     "favored": "var:te_pa_posture ?= 1",
     "not_favored": "NOT = { var:te_pa_posture ?= 1 }",
+    # the privileges spec § 4.5: the Dirigiste stance row counts a National Champion as Favored, so a Restrained
+    # champion still supports the law that makes its cartel lawful
+    "favored_or_champ": "OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ }",
+    "neither_favored_nor_champ": "NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ }",
     "lab": "has_variable = te_pa_lab var:te_pa_lab > 0",
     "patent_pool": "has_variable = te_pa_lab var:te_pa_lab >= te_pa_gen_patent_pool_lab",
     "behind_no_lab": (
@@ -1592,11 +1596,12 @@ LAW_TABLE = {
             ),
         ),
         "law_dirigisme": row(
-            when(("big", "favored"), 2), when(("small", "favored"), 1),
-            when(("big", "not_favored"), -2), when(("small", "not_favored"), -1),
+            when(("big", "favored_or_champ"), 2), when(("small", "favored_or_champ"), 1),
+            when(("big", "neither_favored_nor_champ"), -2), when(("small", "neither_favored_nor_champ"), -1),
             why=(
-                "A cartel legal for a Favored firm only, others as under Antitrust Enforcement (§ 6.2); government "
-                "dividends +10% taken from every company, export advantage +10%."
+                "A cartel legal for a National Champion only, others as under Antitrust Enforcement (§ 6.2; the "
+                "privileges spec § 4.5); a Favored firm counts on being named one. Government dividends +10% taken "
+                "from every company, export advantage +10%."
             ),
         ),
         "law_command_cooperative_economy": row(
@@ -1748,7 +1753,8 @@ LAW_TABLE = {
 #              ends a chartered cartel), so a chartered cartel is never this kind's: its threat is the charter's own,
 #              the monopoly kind below;
 #   utility    the same, only in infrastructure and utilities (te_pa_cartel_utility);
-#   unfavored  the same, only for a firm not Favored (te_pa_posture 1);
+#   unchampioned  the same, only for a firm that is not a National Champion (te_pa_pv_champ: the privileges spec
+#              § 4.5, which moved the lawful cartel under Dirigiste Policy from the Favored posture to the grant);
 #   monopoly   a law that forbids monopolies (country_forbid_monopoly_bool, MONOPOLY_FORBIDDING) takes a chartered
 #              firm's charter, which is the engine's own monopoly on its building type (add_company_monopoly,
 #              te_pa_gen_charter_grant). A law can be of two kinds (Antitrust Enforcement: lawful and monopoly).
@@ -1762,7 +1768,7 @@ CARTEL_OUTLAWING = {
     "law_cooperative_ownership": "any",
     "law_trust_busting": "lawful",
     "law_regulated_utilities": "utility",
-    "law_dirigisme": "unfavored",
+    "law_dirigisme": "unchampioned",
 }
 # The laws whose modifier carries country_forbid_monopoly_bool: the mod's Antitrust Enforcement (common/laws/
 # extra_laws.txt) and vanilla's Laissez-Faire. test_pa_cartel_side.py holds this to the laws that carry it, read from
@@ -1772,8 +1778,8 @@ CARTEL_OUTLAWING_TESTS = {
     "any": (),
     "lawful": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }"),
     "utility": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }", "te_pa_cartel_utility = yes"),
-    "unfavored": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
-                  "NOT = { var:te_pa_posture ?= 1 }"),
+    "unchampioned": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
+                     "NOT = { has_variable = te_pa_pv_champ }"),
     "monopoly": ("has_variable = te_pa_charter",),
 }
 
@@ -2229,3 +2235,54 @@ LAW_PICK_BY_CHANCE = True
 # logging, rubber, whaling, fishing, oil) or land_usage = rural (agriculture, ranching, plantations: arable land);
 # test_private_actors_favor_requests.py holds the list to vanilla's building groups.
 RESOURCE_GROUPS = ("bg_agriculture", "bg_extraction", "bg_plantations", "bg_ranching")
+
+
+# ---------------------------------------------------------------------------
+# Privileges and Liabilities (docs/superpowers/specs/2026-12-07-pa-privileges-design.md; private_actors.md
+# § Privileges and Liabilities): one row a grant, from which gen_private_actors.py writes the grants' dispatch
+# (te_pa_gen_pv_*: tenure, Entrenchment, Burden, upkeep, the revocation multiple, the era names). A grant held is a
+# variable on the actor whose value is the month it began (§ 4.3). A folded grant keeps its own variable, and the frame
+# keeps no second record of it (§ 4.4). test_pa_privileges.py holds the table to the script.
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class PvGrant:
+    id: str             # the short token: te_pa_pv_<id> for a new grant's variable, its loc and its values
+    kind: str           # "firm" (a company's variable) or "org" (an organization's, on its movement)
+    side: str           # "privilege" or "liability"
+    var: str            # the variable that holds it, the month it began
+    weight: int         # its size, read by Entrenchment (a privilege) or Burden (a coerced liability): 1 or 2
+    upkeep: tuple = ()  # (axis, base) pairs: auth, bur (bureaucracy), exp (pounds a week), legit; summed by country
+    modes: tuple = ()   # a liability's: ("coerced",), ("negotiated", "coerced"); a privilege's is ()
+    revoke: tuple = (0, 0, 0)  # (Grievance, Favor, approval) at tenure 0: a privilege's revocation cost (§ 5.5)
+    resented_by: str = ""      # the interest group type that resents it (te_pa_pv_resented), or ""
+    law_priced: bool = False   # a script-only type country_pv_<id>_cost_mult moves its upkeep (§ 6.1)
+    names: tuple = ()   # three loc keys, by era (PV_ERA_TECHS): te_pa_gen_pv_name_<id> picks one
+    why: str = ""
+
+
+# The technologies that move a grant's name to its next era (§ 6.3, E7: the engine has no era trigger): the second
+# name from the first, the third from the second.
+PV_ERA_TECHS: tuple = ("corporate_management", "computer_networks")
+PV_GRANTS: tuple = (
+    PvGrant("charter", "firm", "privilege", "te_pa_charter", 2, revoke=(3, -30, -3),
+            names=("te_pa_pv_name_charter",) * 3,
+            why="Grant a Charter (§ 4.4): its grandfathering and the Petty Bourgeoisie's resentment stay its own"),
+    PvGrant("champ", "firm", "privilege", "te_pa_pv_champ", 2, upkeep=(("auth", 15),), revoke=(3, -30, -3),
+            resented_by="ig_petty_bourgeoisie", law_priced=True,
+            names=("te_pa_pv_name_champ_1", "te_pa_pv_name_champ_2", "te_pa_pv_name_champ_3"),
+            why="National Champion (§ 7.2, grant 7): the lawful cartel under Dirigiste Policy and the immunity under "
+                "National Champion Exemption, which the Favored posture gave until the spec"),
+    PvGrant("levy", "firm", "liability", "te_pa_levy", 1, modes=("coerced",),
+            names=("te_pa_pv_name_levy",) * 3,
+            why="Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28)"),
+    PvGrant("recog", "org", "privilege", "te_pa_org_recog", 1, revoke=(2, -30, 0),
+            names=("te_pa_pv_name_recog",) * 3,
+            why="Recognize (§ 4.4): Revoke's cost today is the base"),
+    PvGrant("ban", "org", "liability", "te_pa_org_banned", 2, modes=("coerced",),
+            names=("te_pa_pv_name_ban",) * 3,
+            why="Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years"),
+)
+# The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.
+PV_AXES: tuple = ("auth", "bur", "exp", "legit")

@@ -1340,7 +1340,7 @@ te_pa_answer_suit_refuse = {
 te_pa_charter_grant = {
 	custom_tooltip = {
 		text = te_pa_charter_grant_tt
-		set_variable = { name = te_pa_charter value = 1 }
+		set_variable = { name = te_pa_charter value = te_history_month_index }
 		if = {
 			limit = { NOT = { var:te_pa_cartel_proven ?= 1 } }
 			set_variable = { name = te_pa_cartel_proven value = 1 }

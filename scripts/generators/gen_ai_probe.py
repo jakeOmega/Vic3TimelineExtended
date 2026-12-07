@@ -768,6 +768,12 @@ PA_LEDGER = {
     # the owner's note of 2026-12-05 (te_pa_lc_fall_one): a local closed at its organization's fall, routine as 471 is
     473: ("routine", "closes a local as it goes underground"),
     474: ("routine", "folds a local into its secret cells as it goes underground"),
+    # The privileges spec (te_pa_pv_effects.txt, 480-489): National Champion and the charter's revocation
+    480: ("state", "is named a National Champion by its government"),
+    481: ("state", "is no longer a National Champion: its government revoked the grant"),
+    482: ("state", "has its monopoly charter revoked by its government"),
+    483: ("outcome", "is no longer a National Champion: no law in force names champions"),
+    484: ("outcome", "is named a National Champion under the old rules (a save's migration)"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

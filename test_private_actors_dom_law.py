@@ -9,9 +9,10 @@ Pinned, by evaluating te_pa_w_dominance_value from the script (test_pa_org's eva
 calls expanded from their own files and the owner's laws read in its country) against a model of the rule:
 
 - where te_pa_cartel_lawful holds (Guilds and Chartered Monopolies, Freedom of Contract, Regulated Utilities outside
-  infrastructure and power, Dirigiste Policy for a Favored firm, a monopoly charter), te_pa_w_dom_lawful is added;
+  infrastructure and power, Dirigiste Policy for a National Champion (the privileges spec § 4.5), a monopoly
+  charter), te_pa_w_dom_lawful is added;
 - where a cartel is unlawful but no law bans it (Antitrust Enforcement, Regulated Utilities in its own sectors,
-  Dirigiste Policy for a firm not Favored), te_pa_w_dom_unlawful times 1 - Boldness / 100, held to 0-1, Boldness being
+  Dirigiste Policy for a firm not a champion), te_pa_w_dom_unlawful times 1 - Boldness / 100, held to 0-1, Boldness being
   the firm page's 0-100 figure (te_pa_ladder_bold_value), never the temperament (te_pa_v_bold): a firm at Boldness 0
   takes all of it, one at 100 none;
 - that Boldness is evaluated at the turn, from the turn's own readings, not read from the row or the stored total;
@@ -50,6 +51,8 @@ def values() -> dict:
     if "values" not in _CACHE:
         merged = dict(parse(PROTECT_VALUES))
         merged.update(parse(GOAL_VALUES))
+        # the privileges spec (§ 5.2): Boldness's Entrenchment and Favor terms
+        merged.update(parse("common/script_values/te_pa_pv_values.txt"))
         _CACHE["values"] = merged
     return _CACHE["values"]
 
@@ -104,7 +107,7 @@ ECONOMY = ("law_laissez_faire", "law_command_economy", "law_cooperative_ownershi
 BOLD_PAIRS = ((-1, 70), (-0.5, 100), (0, 0), (0.5, 40), (1, 15))
 
 
-def regime(antitrust: str, economy: str, utility: bool, favored: bool, charter: bool) -> str:
+def regime(antitrust: str, economy: str, utility: bool, champ: bool, charter: bool) -> str:
     """The rule as § The Trust states it: banned, lawful or unlawful."""
     if economy in ("law_command_economy", "law_cooperative_ownership") or antitrust == "law_command_cooperative_economy":
         return "banned"
@@ -113,7 +116,7 @@ def regime(antitrust: str, economy: str, utility: bool, favored: bool, charter: 
     if antitrust == "law_regulated_utilities":
         return "unlawful" if utility else "lawful"
     if antitrust == "law_dirigisme":
-        return "lawful" if favored else "unlawful"
+        return "lawful" if champ else "unlawful"
     return "unlawful"
 
 
@@ -127,10 +130,12 @@ def model(bold: float, page_bold: float, cond: int, cycle: int, reg: str) -> flo
 
 
 def weight(bold: float, page_bold: float = 40, cond: int = 0, cycle: int = 0, antitrust: str = "law_trust_busting",
-           economy: str = "law_laissez_faire", utility: bool = False, favored: bool = False,
+           economy: str = "law_laissez_faire", utility: bool = False, champ: bool = False,
            charter: bool = False) -> float:
     env = {"te_pa_v_bold": bold, "te_pa_ladder_bold_value": page_bold, "var:te_pa_cond": cond,
-           "var:te_pa_cycle": cycle, "var:te_pa_posture": 1 if favored else 0}
+           "var:te_pa_cycle": cycle}
+    if champ:
+        env["var:te_pa_pv_champ"] = 1000
     if utility:
         env["var:te_pa_g_f_power"] = 1
     if charter:
@@ -181,13 +186,13 @@ class LawTermTest(unittest.TestCase):
         self.assertIn("add = { value = te_pa_v_bold multiply = te_pa_w_dom_bold }", body_of("te_pa_w_dominance_value"))
 
     def test_the_weight_across_laws_and_readings(self):
-        for antitrust, economy, utility, favored, charter in itertools.product(
+        for antitrust, economy, utility, champ, charter in itertools.product(
                 ANTITRUST, ECONOMY, (False, True), (False, True), (False, True)):
-            reg = regime(antitrust, economy, utility, favored, charter)
+            reg = regime(antitrust, economy, utility, champ, charter)
             for (bold, page_bold), cond, cycle in itertools.product(BOLD_PAIRS, (-1, 0, 1), (-1, 0, 1)):
-                with self.subTest(antitrust=antitrust, economy=economy, utility=utility, favored=favored,
+                with self.subTest(antitrust=antitrust, economy=economy, utility=utility, champ=champ,
                                   charter=charter, bold=bold, page_bold=page_bold, cond=cond, cycle=cycle):
-                    got = weight(bold, page_bold, cond, cycle, antitrust, economy, utility, favored, charter)
+                    got = weight(bold, page_bold, cond, cycle, antitrust, economy, utility, champ, charter)
                     self.assertAlmostEqual(got, model(bold, page_bold, cond, cycle, reg), places=6)
 
     def test_the_worked_figures(self):
@@ -226,8 +231,8 @@ class LawTermTest(unittest.TestCase):
     def test_the_posture_arm_counts(self):
         # The decision (pr_body.md): the weight reads te_pa_cartel_lawful whole, so Favoring a firm under Dirigiste
         # Policy makes its cartel lawful for the weight too, as it does for its status on the card.
-        self.assertAlmostEqual(weight(0, 40, antitrust="law_dirigisme", favored=True), 1.2, places=6)
-        self.assertAlmostEqual(weight(0, 40, antitrust="law_dirigisme", favored=False), 0.82, places=6)
+        self.assertAlmostEqual(weight(0, 40, antitrust="law_dirigisme", champ=True), 1.2, places=6)
+        self.assertAlmostEqual(weight(0, 40, antitrust="law_dirigisme", champ=False), 0.82, places=6)
         body = body_of("te_pa_w_dominance_value")
         self.assertIn("if = { limit = { te_pa_cartel_lawful = yes } add = te_pa_w_dom_lawful }", body)
         self.assertIn("else_if = { limit = { te_pa_cartel_banned = no } add = { value = te_pa_w_dom_unlawful "
@@ -240,10 +245,10 @@ class BoldnessFeedTest(unittest.TestCase):
     country (the swing, Funds against the treasury, the state's reach) are given as figures."""
 
     def page_bold(self, power=0.0, griev=0.0, temper=0.0, attach=0.0, cn_yield=0.0, swing=0.0, funds=0.0,
-                  reach=0.0) -> float:
+                  reach=0.0, entr=0.0, favor=0.0) -> float:
         env = {"te_pa_v_bold_t": temper, "te_pa_v_power": power, "te_pa_v_griev": griev, "te_pa_v_attach": attach,
                "te_pa_v_cn_yield": cn_yield, "te_pa_bd_swing_value": swing, "te_pa_bd_funds_value": funds,
-               "te_pa_bd_reach_value": reach}
+               "te_pa_bd_reach_value": reach, "te_pa_gen_pv_entr_value": entr, "te_pa_v_fv": favor}
         return DomEval(env).num("te_pa_ladder_bold_value")
 
     def unlawful_term(self, **kw) -> float:
@@ -258,6 +263,14 @@ class BoldnessFeedTest(unittest.TestCase):
         self.assertAlmostEqual(self.page_bold(temper=1) - self.page_bold(), 25, places=6)
         # outside an answer to Forbid this Forbid's Grievance is not counted (te_pa_ld_now unset at a turn)
         self.assertAlmostEqual(self.page_bold(griev=2), 46, places=6)
+        # the privileges spec (§ 5.2): Entrenchment, convex (0, 5, 15, 35 and 65 at 0 to 4), and Favor, a tenth of it
+        # off, at most 10
+        for entr, pts in ((0, 0), (0.5, 2.5), (1, 5), (1.5, 10), (2, 15), (2.5, 25), (3, 35), (4, 65), (6, 65)):
+            with self.subTest(entr=entr):
+                self.assertAlmostEqual(self.page_bold(entr=entr) - self.page_bold(), pts, places=6)
+        for favor, pts in ((0, 0), (20, -2), (55, -5.5), (100, -10)):
+            with self.subTest(favor=favor):
+                self.assertAlmostEqual(self.page_bold(power=2, favor=favor) - self.page_bold(power=2), pts, places=6)
 
     def test_market_power_and_grievance_soften_the_deterrent(self):
         base = self.unlawful_term()

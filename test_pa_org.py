@@ -11,7 +11,7 @@ Pinned:
   into the organizations' effects from the chassis sits behind the gate, so a hosted type outside it gets no
   organization's field;
 - militancy (§ 8.1): the script's terms, evaluated from te_pa_org_values.txt, equal a Python model of the design's
-  formula and § 8.1's worked readings (the Union 55.6 and 0, the anarchist 95.1, the socialist 26.9 and banned 46.9,
+  formula and § 8.1's worked readings (the Union 55.6 and 0, the anarchist 95.1, the socialist 26.9 and banned 54.9 (46.9 before the privileges spec's Burden),
   the communist 42.9, the fascist 49.4 or 54.4 with a fascist voice, the reactionary 39.4);
 - the stages (§ 8.3, § 8.4): a model of the hysteresis over sequences (56, 54, 56 stays; a fall waits a year; a ban
   floors at Underground), on the constants the script reads, and the script's read in that shape;
@@ -482,6 +482,10 @@ def model(r: dict) -> float:
     out += max(0, min(10, hardship))
     out -= 15 if not r["demand"] else 0
     out -= 15 if r["recog"] else 0
+    # the privileges spec (2026-12-07, § 5.3): Burden, the weights of its coerced liabilities (a ban weighs 2), on a
+    # ladder of 3, 8, 18 and 30 at 1, 2, 3 and 4
+    burden = 2 if r["banned"] else 0
+    out += 30 if burden >= 4 else 18 if burden >= 3 else 8 if burden >= 2 else 3 if burden >= 1 else 0
     out -= 10 if r["posture"] == 1 else 0
     return out
 
@@ -513,7 +517,9 @@ def env_of(r: dict) -> dict:
            "var:te_pa_bold_t": r["bold"], "var:te_pa_force": r["force"], "var:te_pa_griev": r["griev"],
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
            "var:te_pa_posture": r["posture"], "var:te_pa_cycle": -1 if r["slump"] else 0,
-           "te_history_month_index": 1000}
+           "te_history_month_index": 1000,
+           # the privileges spec's Burden (te_pa_gen_values.txt): a ban is the organization's one liability, weight 2
+           "te_pa_gen_pv_burden_value": 2 if r["banned"] else 0}
     # A2a's hardship easings (te_pa_orgv_values.txt), none running; the shut-out stamp where the reading has one (a
     # reading with none reads 0 years, as a record's before its first quarter writes it)
     env.update({"te_pa_orgv_v_mild": 1005 if r["mild"] else -1000, "te_pa_orgv_v_peace": 1005 if r["peace"] else -1000,
@@ -546,7 +552,7 @@ WORKED = {
     "anarchist": (reading(base=32, arch=2, flavor=1, force=0.8, voice=5, griev=1, marginal=True, activism=0.7,
                           support=0.02), 95.1),
     "socialist": (reading(base=22, arch=2, flavor=1, voice=-3, activism=0.3, support=0.15), 26.9),
-    "socialist_banned": (reading(base=22, arch=2, flavor=1, voice=-3, activism=0.3, support=0.15, banned=True), 46.9),
+    "socialist_banned": (reading(base=22, arch=2, flavor=1, voice=-3, activism=0.3, support=0.15, banned=True), 54.9),
     "communist": (reading(base=30, arch=2, flavor=1, voice=5, activism=0.3, support=0.15), 42.9),
     "fascist": (reading(base=30, arch=2, flavor=2, activism=0.5, support=0.05), 49.4),
     "fascist_fascist_voice": (reading(base=30, arch=2, flavor=2, voice=5, activism=0.5, support=0.05), 54.4),
@@ -828,7 +834,7 @@ class HysteresisTest(unittest.TestCase):
 
     def test_the_socialists_ban_and_its_lifting(self):
         lines = (25, 45, 70)
-        stages = hysteresis([26.9, 46.9, 46.9, 46.9, 26.9, 26.9, 26.9, 26.9, 26.9], lines, stage=2, held=24,
+        stages = hysteresis([26.9, 54.9, 54.9, 54.9, 26.9, 26.9, 26.9, 26.9, 26.9], lines, stage=2, held=24,
                             banned={1, 2, 3})
         self.assertEqual(stages[1], 3, "a ban floors it at Underground at once")
         self.assertEqual(stages[-1], 2, "the ban lifted, it falls back to Militant after a year (below 35)")

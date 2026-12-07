@@ -17,6 +17,35 @@ te_pa_charter_resented = {
 	interest_group_approval_add = -2
 }
 
+# On a country, from te_pa_pv_refresh_now only (te_pa_pv_effects.txt; the privileges spec § 5.1): the upkeep of every
+# grant its actors hold, one modifier an axis, each at a unit value with the summed upkeep as its multiplier. Named for
+# no actor; each actor's page shows its grants' share on its Privileges and Liabilities card.
+te_pa_pv_auth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
+te_pa_pv_bur = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_bureaucracy_cost_add = 1
+}
+te_pa_pv_exp = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_privileges_add = 1
+}
+te_pa_pv_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -1
+}
+
+# On an interest group, from te_pa_pv_resent_ladder only (te_pa_pv_effects.txt; the privileges spec § 7): the group
+# resents grants the government holds out to some actors (the Petty Bourgeoisie a National Champion, as a charter),
+# untimed while they stand, at the summed weight of those it resents.
+te_pa_pv_resented = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -1
+}
+
 # On a country, from te_pa_press_refresh only (te_pa_actions_effects.txt): the government presses the courts in its
 # cartel suits, at a multiplier of all the authority its running suits are pressed with (Pressure 100, Heavy Pressure
 # 200 a suit; te_pa_actions_values.txt). A positive cost (CLAUDE.md's rule), paid for as long as it presses. One

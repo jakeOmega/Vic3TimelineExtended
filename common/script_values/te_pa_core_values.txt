@@ -134,11 +134,12 @@ te_pa_sn_price_dear_pts = 10
 te_pa_sn_price_cheap = 0.2
 te_pa_sn_price_cheap_pts = 5
 
-# Favored's third effect (§ 4.7: "rival actors' Standing with the state falls"): while another firm of its country in
-# its sector (the same main building type, te_pa_g_main) is Favored, a firm loses this much Standing a quarter, held
-# at 0 or more (te_pa_favored_rival_quarter). Against the drift toward 50, it settles 20 lower, about 30: where the
-# state's actions against it cost no approval (te_pa_sa_cost_line). A first guess.
-te_pa_favored_rival_stand = 2
+# Favored's third effect (§ 4.7): while another firm of its country in its sector (the same main building type,
+# te_pa_g_main) is Favored, a firm loses this much Connections a quarter, held at 0 or more
+# (te_pa_favored_rival_quarter). Standing until the privileges spec (§ 4.5, call 24): Standing is the public's regard,
+# which how the government treats a competitor doesn't move; as an attitude, the loss is in access, officials'
+# attention going to the favored rival. A first guess.
+te_pa_favored_rival_conn = 2
 
 # Company scope, with scope:te_pa_fr_firm the firm whose rivals are looked for: its main building type's number.
 te_pa_fr_g_main = {
@@ -852,10 +853,10 @@ te_pa_stand_d_ev = {
 		subtract = te_pa_v_stand
 	}
 }
-# Favored's third effect, the Standing it leaves (te_pa_favored_rival_quarter), held at 0 or more.
-te_pa_stand_after_favored_rival = {
-	value = te_pa_v_stand
-	subtract = te_pa_favored_rival_stand
+# Favored's third effect, the Connections it leaves (te_pa_favored_rival_quarter), held at 0 or more.
+te_pa_conn_after_favored_rival = {
+	value = te_pa_v_conn
+	subtract = te_pa_favored_rival_conn
 	min = 0
 	max = 100
 }

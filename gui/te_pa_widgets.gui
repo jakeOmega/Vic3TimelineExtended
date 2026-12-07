@@ -4126,6 +4126,36 @@ types te_pa_widget_types
 					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_reach')|+=0]"
 				}
 			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_entr_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_entr"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_entr'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_entr'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_entr')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_favor_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_favor"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_favor'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_favor'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_favor')|+=0]"
+				}
+			}
 		}
 		te_pa_page_bar_row = {
 			tooltip = "te_pa_det_bold_tt"
@@ -4685,6 +4715,7 @@ types te_pa_widget_types
 			}
 		}
 		te_pa_page_firm = {}
+		te_pa_page_grants = {}
 		te_pa_page_favors = {}
 	}
 
@@ -5007,45 +5038,6 @@ types te_pa_widget_types
 							tooltip = "te_pa_sa_suit_btn_tt"
 							blockoverride "action_text" {
 								text = "te_pa_sa_suit_btn"
-							}
-						}
-						widget = {
-							size = { 228 28 }
-
-							te_pa_card_button = {
-								visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_levy'), '(CFixedPoint)0' ) )]"
-								datacontext = "[GetScriptedGui('te_pa_sa_levy_sgui')]"
-								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-								tooltip = "te_pa_sa_levy_btn_tt"
-								blockoverride "action_text" {
-									text = "te_pa_sa_levy_btn"
-								}
-							}
-							te_pa_card_button = {
-								visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_levy'), '(CFixedPoint)0' )]"
-								datacontext = "[GetScriptedGui('te_pa_sa_lift_sgui')]"
-								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-								tooltip = "te_pa_sa_lift_btn_tt"
-								blockoverride "action_text" {
-									text = "te_pa_sa_lift_btn"
-								}
-							}
-						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						ignoreinvisible = yes
-						spacing = 8
-
-						te_pa_card_button = {
-							datacontext = "[GetScriptedGui('te_pa_sa_charter_sgui')]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-							tooltip = "te_pa_sa_charter_btn_tt"
-							blockoverride "action_text" {
-								text = "te_pa_sa_charter_btn"
 							}
 						}
 					}
@@ -6608,6 +6600,220 @@ types te_pa_widget_types
 	### Under te_own_country_only and the observer test, rooted on the player
 	### with the row as te_pa_row; each grayed with its reasons and its effect
 	### on its hover.
+	### Privileges and Liabilities (the privileges spec § 11; te_pa_pv_effects.txt): the firm's grants, Entrenchment and Burden, and the buttons that grant, impose, revoke and lift them, the folded four's among them (Grant a Charter and the Levy, moved here from the cartel's card).
+	type te_pa_page_grants = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_pa_pv_card_sub"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_pv_card_eb_tt"
+			text = "te_pa_pv_card_eb"
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_n'), '(CFixedPoint)0' ) )]"
+			text = "te_pa_pv_card_none"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_pv_line_charter_tt"
+			text = "te_pa_pv_line_charter"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_pv_line_champ_tt"
+			text = "te_pa_pv_line_champ"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_levy'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_pv_line_levy_tt"
+			text = "te_pa_pv_line_levy"
+		}
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 2
+
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' ) )]"
+						datacontext = "[GetScriptedGui('te_pa_sa_charter_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_sa_charter_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_sa_charter_btn"
+						}
+					}
+					te_pa_action_button = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' )]"
+						datacontext = "[GetScriptedGui('te_pa_pv_charter_revoke_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_pv_charter_revoke_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_pv_charter_revoke_btn"
+						}
+					}
+					te_pa_action_button = {
+						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' ) )]"
+						datacontext = "[GetScriptedGui('te_pa_pv_champ_grant_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_pv_champ_grant_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_pv_champ_grant_btn"
+						}
+					}
+					te_pa_action_button = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' )]"
+						datacontext = "[GetScriptedGui('te_pa_pv_champ_revoke_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_pv_champ_revoke_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_pv_champ_revoke_btn"
+						}
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_levy'), '(CFixedPoint)0' ) )]"
+						datacontext = "[GetScriptedGui('te_pa_sa_levy_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_sa_levy_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_sa_levy_btn"
+						}
+					}
+					te_pa_action_button = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_levy'), '(CFixedPoint)0' )]"
+						datacontext = "[GetScriptedGui('te_pa_sa_lift_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_sa_lift_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_sa_lift_btn"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### Privileges and Liabilities on an organization's page (the privileges spec § 11): its grants, Entrenchment and Burden, and Recognize and Ban with their undoing, moved here from the state's actions.
+	type te_pa_ma_page_grants = flowcontainer {
+		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_pa_pv_card_sub"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ma_pv_card_eb_tt"
+			text = "te_pa_pv_card_eb"
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_n'), '(CFixedPoint)0' ) )]"
+			text = "te_pa_pv_card_none"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_recog'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_pv_line_recog_tt"
+			text = "te_pa_pv_line_recog"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ban'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_pv_line_ban_tt"
+			text = "te_pa_pv_line_ban"
+		}
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 2
+
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_orecog'), '(CFixedPoint)0' ) )]"
+						datacontext = "[GetScriptedGui('te_pa_osa_recognize_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_osa_recognize_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_osa_recognize_btn"
+						}
+					}
+					te_pa_action_button = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_orecog'), '(CFixedPoint)0' )]"
+						datacontext = "[GetScriptedGui('te_pa_osa_revoke_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_osa_revoke_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_osa_revoke_btn"
+						}
+					}
+					te_pa_action_button = {
+						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_obanned'), '(CFixedPoint)0' ) )]"
+						datacontext = "[GetScriptedGui('te_pa_osa_ban_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_osa_ban_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_osa_ban_btn"
+						}
+					}
+					te_pa_action_button = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_obanned'), '(CFixedPoint)0' )]"
+						datacontext = "[GetScriptedGui('te_pa_osa_lift_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_osa_lift_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_osa_lift_btn"
+						}
+					}
+				}
+			}
+		}
+	}
+
 	type te_pa_page_firm = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -8721,6 +8927,7 @@ blockoverride "link_own" {
 			te_pa_ma_page_petition = {}
 			te_pa_ma_page_requests = {}
 			te_pa_ma_page_actions = {}
+			te_pa_ma_page_grants = {}
 			te_pa_ma_page_currencies = {}
 		}
 		flowcontainer = {
@@ -9591,52 +9798,6 @@ blockoverride "link_own" {
 						tooltip = "te_pa_osa_prosecute_btn_tt"
 						blockoverride "action_text" {
 							text = "te_pa_osa_prosecute_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_orecog'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_osa_recognize_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_osa_recognize_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_osa_recognize_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_orecog'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_osa_revoke_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_osa_revoke_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_osa_revoke_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_obanned'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_osa_ban_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_osa_ban_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_osa_ban_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_obanned'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_osa_lift_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_osa_lift_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_osa_lift_btn"
 						}
 					}
 				}

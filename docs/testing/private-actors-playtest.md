@@ -4882,3 +4882,59 @@ flow comes a year after a state's first reading.
 805. **The rule off.** Switched off in a running game, each country's figures and each state's four modifiers go at
      their next yearly pulse, and the organizations' term reads 0; switched back on, the readings start again and the
      first figures come a year later.
+
+### Privileges and liabilities, package 1: the frame, the folded four and National Champion (items 806 to 825; 2026-12-07)
+
+F2 of the Byzantium play-test feedback, built from `docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's
+first package (`private_actors.md` § Privileges and Liabilities). A grant is a privilege or a liability on one actor,
+stamped with its month; the frame reads the Charter, the Levy, Recognize and the ban, and adds National Champion, which
+takes over the Favored posture's legal cartel under Dirigiste Policy and its immunity under National Champion
+Exemption. Every figure is a first guess.
+
+806. **The upkeep.** Under Dirigiste Policy, name a firm with a cartel a Champion from its Privileges and Liabilities
+     card. From the next month the country holds Privilege Authority, 11.25 authority used (15, a quarter off), one
+     copy in All Modifiers. A second champion the same month makes it 22.5, still one copy.
+807. **The resentment.** Each champion takes 2 approval from the Petty Bourgeoisie, untimed (the group's approval hover
+     names the modifier), up to 8; it goes when the last champion does.
+808. **The legal cartel.** Under Dirigiste Policy a champion's cartel reads legal and proven at once; a Favored firm
+     that is no champion has an illegal, unproven cartel, and Favoring or Restraining a firm changes neither.
+809. **The immunity.** Under National Champion Exemption, Bring Suit is grayed for a champion's cartel and Bring Suits
+     passes it by; a Favored firm that is no champion can be sued.
+810. **The law gone.** Leave Dirigiste Policy with no National Champion Exemption: at the next month every champion
+     ends (ledger line 483), at no cost, and the authority modifier and the resentment go.
+811. **Revoking.** Revoke the Champion the month it was named: 3 Grievance, 30 Favor and 3 approval with the
+     executive's group, as the button's hover says. A firm holding a charter too pays half as much again (the
+     charter's Entrenchment, 2, over 4); the hover's figures match what is taken.
+812. **Tenure.** On a save fifteen years after a grant (or with the month stamp set back by console), the card shows the
+     years, the firm's Entrenchment for one champion is 2.5, and revoking costs twice the base.
+813. **Boldness.** A firm's Boldness hover shows two new rows: Entrenchment (+5 at 1, +15 at 2) and Favor (a tenth of
+     its Favor off, at most 10). A charter and a champion together make a firm visibly bolder.
+814. **The resting level.** A firm with a charter (Entrenchment 2) settles at Favor 42: below it, its Favor rises 1 a
+     year (2 if Favored too), with no "won't fade before" line; above it, the fade takes 5% of the excess over 42. The
+     row's Favor hover names the level.
+815. **The price term.** Ease the Cartel for a firm with Entrenchment 2 costs a fifth of its base more than for the same
+     firm with none; an organization's requests read the same term.
+816. **Burden.** Levy on Rents on a firm: its card shows Burden 1 and its Grievance rises 0.2 at its next turn beside the
+     levy's own +1. Ban an organization: its militancy hover shows Burden +8 beside the ban's own +20.
+817. **The levy at the cap.** A cartel firm at its Funds cap still pays the levy each quarter, the treasury receiving
+     what its Funds lost (the ledger and the budget's income agree).
+818. **A save from before.** Load a save made before this change in which a Favored firm holds a cartel under Dirigiste
+     Policy: within a month it is a champion (ledger line 484) at no cost, its cartel still legal; its charter's and
+     levy's years count from the load. Under any other law nothing changes.
+819. **The AI.** In an unattended run, AI countries under Dirigiste Policy each name at most two champions, their
+     largest Favored firms with a cartel and no charter, and none another within ten years of the first. Count the
+     lawful cartels under Dirigiste Policy and the AI's actions against Favored firms before and after this change
+     (the spec's observer run): the first should fall to the champions, the second rise from none.
+820. **One privilege an actor.** An AI country's champion that petitions for a charter is stood aside from, reason 23
+     in the ledger.
+821. **A Favored rival.** While a firm is Favored, its country's other firms in its sector lose 2 Connections a quarter
+     and keep their Standing; an organization of the other side loses Connections the same way.
+822. **The rule off and on.** Switch the Private Actors rule off: at the next month the four country modifiers and the
+     groups' resentment go. Back on two years later, the champions are still named, their years moved on by the two
+     years off, and the modifiers come back at the month.
+823. **A revolution.** A revolution's winner keeps the champions its companies carried over, and the modifiers come
+     back at its first month.
+824. **The names.** Before Corporate Management the champion reads Crown Favorite, then National Champion, and after
+     Computer Networks Sovereign Strategic Enterprise, on the card and the ledger.
+825. **An organization's card.** A Moderate Union's page shows its Privileges and Liabilities card with Recognize and Ban
+     It; Revoke's hover gives the scaled cost (2 Grievance and 30 Favor at first), and the ban shows as Proscription.

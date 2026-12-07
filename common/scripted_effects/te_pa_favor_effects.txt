@@ -107,22 +107,36 @@ te_pa_fv_tally_year = {
 # An actor's scope, the turn (a firm's te_pa_turn, after te_pa_politics_turn; a movement actor's te_pa_ma_turn;
 # scope:te_pa_home): the year's fade, Favored's point, and, for a firm, a tariff that moved its way.
 te_pa_fv_turn = {
-	# The fade: what it holds above the resting level, outside the grace (F3, te_pa_fv_by_fade).
+	# The fade: what it holds above its resting level, outside the grace (F3, te_pa_fv_by_fade). The level is F3's 20
+	# raised by its privileges' Entrenchment (te_pa_fv_rest_value, the privileges spec § 5.4).
 	if = {
 		limit = {
-			te_pa_v_fv > te_pa_favor_rest
+			te_pa_v_fv > te_pa_fv_rest_value
 			te_pa_fv_in_grace = no
 		}
 		te_pa_favor_set = { BY = te_pa_fv_by_fade WHY = fade }
 	}
-	# Favored's point earns but doesn't restart the grace (the owner, 2026-12-07): te_pa_fv_quiet keeps the stamp.
+	# Favored's point earns but doesn't restart the grace (the owner, 2026-12-07): te_pa_fv_quiet keeps the stamp. It
+	# reads the same resting level (call 8).
 	if = {
 		limit = {
 			var:te_pa_posture ?= 1
-			te_pa_v_fv < te_pa_favor_posture_cap
+			te_pa_v_fv < te_pa_fv_rest_value
 		}
 		set_variable = { name = te_pa_fv_quiet value = 1 }
 		te_pa_favor_set = { BY = te_pa_favor_posture WHY = earned }
+		remove_variable = te_pa_fv_quiet
+	}
+	# The privileges spec § 5.4 (call 8): an actor holding a privilege gains a point a year below its resting level,
+	# quiet, the arrangement's beside the attitude's (a Favored actor with a privilege gains two). Read after the
+	# posture's point, so the two never carry it past the level by more than a point.
+	if = {
+		limit = {
+			te_pa_gen_pv_priv_n > 0
+			te_pa_v_fv < te_pa_fv_rest_value
+		}
+		set_variable = { name = te_pa_fv_quiet value = 1 }
+		te_pa_favor_set = { BY = te_pa_pv_fv_drift WHY = earned }
 		remove_variable = te_pa_fv_quiet
 	}
 	# A tariff moved its way earns a firm Favor; tariffs are the firm's (the chassis § 7.5), so a movement actor's turn
@@ -866,10 +880,6 @@ te_pa_fv_ease_terms_tt = {
 	if = {
 		limit = { te_pa_cartel_lawful = yes }
 		custom_tooltip = te_pa_fv_ease_t_lawful_tt
-	}
-	else_if = {
-		limit = { te_pa_fv_ease_priced_lawful = yes }
-		custom_tooltip = te_pa_fv_ease_t_dirigiste_tt
 	}
 	else = {
 		custom_tooltip = te_pa_fv_ease_t_unlawful_tt

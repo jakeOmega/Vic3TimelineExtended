@@ -823,7 +823,7 @@ ledger.
 
 | Posture | What it does |
 |---|---|
-| Favored | Its Connections grow 50% faster, it supports Dirigiste Policy, under which its cartel is legal, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Standing a quarter while it is Favored. A petition you leave unanswered is granted |
+| Favored | Its Connections grow 50% faster, it supports Dirigiste Policy, counting on being named a National Champion, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Connections a quarter while it is Favored. A petition you leave unanswered is granted |
 | Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You stand aside from a petition you leave unanswered |
 | Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. A petition you leave unanswered is refused. Under Censorship it may keep no press, and closing its press costs you nothing |
 
@@ -832,6 +832,45 @@ Favored while the firm's executive's interest group is in government or the
 country has Dirigiste Policy, Restrained while that group is marginalized or
 while the firm holds a cartel under Antitrust Enforcement, Tolerated
 otherwise.
+
+A posture is an attitude, free to change at any time. What changes a firm's
+legal standing, such as a monopoly charter or a National Champion's legal
+cartel, is a grant, which you pay for and which is costly to undo.
+
+### Privileges and liabilities
+
+A **privilege** is a standing arrangement that favors one firm or
+organization, and a **liability** one that restrains it. Each actor's page has
+a Privileges and Liabilities card: what it holds, for how long and at what
+upkeep, with the buttons that grant, impose, revoke and lift them. Some take a
+new name in a later era.
+
+| Grant | For | Kind | What it does |
+|---|---|---|---|
+| Monopoly Charter | A firm with a cartel | Privilege | The charter (see [Petitions and the state's actions](#petitions-and-the-states-actions)) |
+| National Champion | A firm with a cartel, under Dirigiste Policy or National Champion Exemption | Privilege | Under Dirigiste Policy its cartel is legal and proven; under National Champion Exemption it can't be sued. It takes 15 authority, a quarter less under Dirigiste Policy, and the Petty Bourgeoisie resent it. It ends at no cost if you leave both laws |
+| Cartel Rent Levy | A firm with a legal, proven cartel | Liability | Each quarter the treasury takes half of a quarter's cartel rents from the firm's Funds; Grievance +1 when imposed |
+| Legal Recognition | An organization | Privilege | Lowers its militancy (see [Organizations and militancy](07-social-movements.md#organizations-and-militancy)) |
+| Proscription | An organization | Liability | The ban |
+
+Granting a privilege costs nothing at once beyond its upkeep. An actor's
+privileges add up to its **Entrenchment**, their weights growing a quarter
+heavier over fifteen years. Entrenchment makes a firm bolder, raises the level
+its Favor settles at from 20 toward 44, and makes each request of it cost 10%
+more a point. Revoking a privilege costs Grievance, Favor and approval with the
+executive's interest group, twice as much after fifteen years, and more the
+more Entrenchment the actor's other privileges hold.
+
+Liabilities you impose against an actor's will add up to its **Burden**. Each
+year a firm's Grievance rises with it, faster the heavier it is, and an
+organization's militancy rises by 3 to 30 while it lasts. Lifting a liability
+costs nothing.
+
+An AI government gives an actor one privilege at most, never revokes one by
+choice, and names up to two National Champions, its largest Favored firms with
+a cartel and no other privilege. In a game saved before the grants existed, a
+Favored firm whose cartel your law made legal or immune that way becomes a
+National Champion.
 
 ### Holdings and their strength
 
@@ -965,7 +1004,7 @@ is proof. The antitrust law decides:
 | Freedom of Contract | Legal |
 | Antitrust Enforcement | Illegal, and formed unproven |
 | Regulated Utilities | Illegal and unproven for an infrastructure or power firm; legal for the rest, but held to strength 40, which a captured regulator lifts toward 80 |
-| Dirigiste Policy | Legal for a Favored firm, illegal and unproven for the rest |
+| Dirigiste Policy | Legal and proven for a National Champion, illegal and unproven for the rest |
 | Command/Cooperative Economy | None; Command Economy and Cooperative Ownership end them too |
 
 An unproven cartel reads "Unproven" on its card and at the head of its firm's
@@ -977,8 +1016,8 @@ Moderate Data Privacy and Strong Privacy Rights lower, an Inquiry raises by 30
 points, and firms that buy its good raise by paying for it. When it does, the
 ledger says so, and the firm loses 15 Standing and each of its foundations 20 strength.
 A cartel your law allows is proven, and stays proven when a new law makes it
-illegal. Under Dirigiste Policy, Favoring a firm makes its cartel legal but
-proves nothing, so Restraining it afterwards leaves the cartel unproven.
+illegal. Under Dirigiste Policy, naming a firm a National Champion makes its
+cartel legal and proves it.
 
 A cartel firm under a law with a regulator to capture (Antitrust Enforcement,
 Regulated Utilities, Dirigiste Policy) captures the regulator for 5
@@ -1031,15 +1070,16 @@ unanswered waits five years before asking for the same thing again.
 | Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
 
 Your actions against a firm are buttons on its page, each on the card of the
-holding it acts on and the rest after the cards; a grayed one says what it
+holding it acts on (the Levy and the Charter on its Privileges and Liabilities
+card) and the rest after the cards; a grayed one says what it
 lacks, and each says on hover what it does and costs.
 
 | Action | Needs | Does |
 |---|---|---|
 | Inquiry | Nothing open already | For a year, the chance its secret holdings are exposed, and proof against its cartel found, rises 30 points |
-| Bring Suit | A proven cartel that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, 5 more for each level of your Ministry of Consumer Protection, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
+| Bring Suit | A proven cartel that your antitrust law forbids, not a National Champion's under National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, 5 more for each level of your Ministry of Consumer Protection, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
 | Audit the Regulator | A law with a regulator; once a year | Usually finds and breaks a captured regulator; a miss still weakens it, unseen |
-| Levy on Rents | A legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, from those Funds, until you lift it; Grievance +1 |
+| Levy on Rents | A legal cartel | Each quarter the treasury takes half of a quarter's cartel rents from the firm's Funds, even once those Funds are full, until you lift it; Grievance +1 |
 | Grant a Charter | Guilds and Chartered Monopolies, no law that forbids monopolies, and a cartel, while the firm has no charter petition of its own running | The charter above, unasked |
 | Close the Press | A press, and Censorship or a suit you won against the firm in the last ten years | Closes the firm's press; it may found no other for five years. Free for a Restrained firm under Censorship |
 | End the Relief Line | A relief line running | Ends it now, and the firm fails at half strength (see [Relief for a failing firm](#relief-for-a-failing-firm)); costs half |
@@ -1109,8 +1149,8 @@ the cartel's good, their governing groups' stance on antitrust, the Standing
 of a firm they would sue and, for investment rights, their rank against the
 country that grants them, a power bloc they share and their relations with it; the ledger line of
 each answer gives the reason in parentheses. They also sue, levy, audit or inquire into a firm at
-Market Power 40 or more while its good sells well above its base price, never a
-Favored one. They press their suits as hard as their free authority allows,
+Market Power 40 or more while its good sells well above its base price, a
+Favored one only when its good sells far higher, and never with the levy. They press their suits as hard as their free authority allows,
 and not at all where the courts cannot be swayed or the case is already sure.
 With the game rule on, a known cartel can also bring Too Large to
 Break, the petition for National Champion Exemption, in good times as in bad,
@@ -1119,9 +1159,11 @@ naming the firm with the largest one.
 ### Favor
 
 Favor is what your government has in hand with a firm, from 0 to 100. It
-starts at 0, and a Favored firm adds 1 a year while it holds less than 20.
-Favor of 20 or less never fades. Above 20, a twentieth of the excess fades
-each year, but only once ten years have passed since you last earned or spent
+starts at 0. Its resting level is 20, raised by its Entrenchment up to 44 (see
+[Privileges and liabilities](#privileges-and-liabilities)). A Favored firm adds
+1 a year while it holds less than that level, and so does a firm with a
+privilege, the two adding up. Favor at or below the resting level never fades.
+Above it, a twentieth of the excess fades each year, but only once ten years have passed since you last earned or spent
 Favor with the firm; any loss of Favor ends that wait at once. So Favor you
 earn well ahead of a request is still there when you need it. An
 organization's Favor works the same way. A firm counts in your favor what it
@@ -1667,10 +1709,11 @@ lost within those two years shares the same deadline.
 
 **Boldness.** A forbidden firm's answer follows its Boldness, 0 to 100, which
 its page in the Private Actors window shows: higher with a bold executive,
-Grievance, high Market Power, Funds large against your treasury and rescues you
-have paid for; lower with an
-executive attached to home, most of its assets at home, a large navy of yours
-and a strong interest of yours in the concession's region. Most firms comply.
+Grievance, high Market Power, Funds large against your treasury, rescues you
+have paid for and its Entrenchment; lower with an
+executive attached to home, most of its assets at home, a large navy of yours,
+a strong interest of yours in the concession's region and the Favor you hold
+with it (a tenth of it, at most 10). Most firms comply.
 From 30, a firm may keep the concession open at half strength in secret, until
 your own scrutiny exposes it and embarrasses you with the host. From 55, it may
 defy you openly: you pay authority for as long as the concession stands, every

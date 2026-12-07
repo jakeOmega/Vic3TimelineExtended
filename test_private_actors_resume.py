@@ -93,6 +93,8 @@ MA_STAMPS_SHIFT = "te_pa_gen_ma_stamps_shift"
 SECTIONS = {
     "te_pa_trust_resume": {"te_pa_stall_month", "te_pa_stall_law_month"},
     "te_pa_trust_state_resume": {"te_pa_st_found_q"},
+    # the privileges spec (§ 4.3): a firm's grants, each its month, and the AI's wait before it names a firm again
+    "te_pa_pv_resume": {"te_pa_charter", "te_pa_levy", "te_pa_pv_champ", "te_pa_pv_ai_again"},
     "te_pa_workforce_resume": {"te_pa_arb_until", "te_pa_sb_barred_until", "te_pa_sb_secret_until"},
     "te_pa_workforce_state_resume": {"te_pa_st_sb_until", "te_pa_st_town_q"},
     "te_pa_tech_resume": {"te_pa_lab_again"},
@@ -115,8 +117,8 @@ SECTIONS = {
     # Organizations C (§ 14): each identity slot's month taken, through te_pa_gen_ma_each_slot
     "te_pa_org_slots_resume": {"te_pa_mai<P>_since"},
 }
-COUNTRY_RESUMES = {"te_pa_trust_resume", "te_pa_workforce_resume", "te_pa_tech_resume", "te_pa_relief_resume",
-                   "te_pa_abroad_resume", "te_pa_protect_resume"}
+COUNTRY_RESUMES = {"te_pa_trust_resume", "te_pa_pv_resume", "te_pa_workforce_resume", "te_pa_tech_resume",
+                   "te_pa_relief_resume", "te_pa_abroad_resume", "te_pa_protect_resume"}
 STATE_RESUMES = {"te_pa_trust_state_resume", "te_pa_workforce_state_resume", "te_pa_relief_state_resume",
                  "te_pa_abroad_state_resume", "te_pa_protect_state_resume"}
 
