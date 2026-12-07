@@ -11,7 +11,8 @@ a resting level set by the actor's standing with the government, and a passive b
   model, a shared chassis, examples and a later roster), and the owner's review of it the same day. That review set
   three of the changes from the proposal: law pricing and era names stay on every grant, since each is a few lines
   (§ 6); the four existing grants come under the frame's storage and revocation cost (§ 4.4); and the concession
-  payment's name changes so the frame can have the word "privilege" (§ 13).
+  payment's name changes so the frame can have the word "privilege" (§ 13). A later answer the same day defined the
+  posture, and the effects of Favored that give a legal standing move to a grant, National Champion (§ 4.5).
 - **Builds on:**
   - Private Actors (`docs/systems/mod_systems/private_actors.md`): § The State's Actions, § Favor, § Organizations;
   - the chassis (`docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md`), whose kind dispatch
@@ -70,10 +71,11 @@ so unspent Favor isn't wasted. Grants set the first (§ 5.4). The second is a Bo
 
 **Two boundaries** keep the frame from doubling what exists.
 
-- **Standing arrangements, not postures or one-off actions.** The posture (Favored, Tolerated, Restrained) stays the
-  free, general setting, which drives petition defaults, Standing Orders and the Favored cartel's lawfulness under
-  Dirigiste Policy. One-off actions (Inquiry, Bring Suit, Audit, Send Troops, Arbitrate) stay discrete, and a relief
-  line stays a timed rescue. A grant is a specific, paid, revocable arrangement that sits between them (§ 4.5).
+- **Standing arrangements, not postures or one-off actions.** The posture (Favored, Tolerated, Restrained) is the
+  government's attitude in the many small decisions it makes about the actor (owner, 2026-12-07). It is free and
+  general, and drives petition defaults, Standing Orders and the actor's access. One-off actions (Inquiry, Bring Suit,
+  Audit, Send Troops, Arbitrate) stay discrete, and a relief line stays a timed rescue. A grant is a specific, paid,
+  revocable arrangement that sits between them (§ 4.5).
 - **One actor, not the whole country.** Laws set country-wide rules: Human Labor Quotas, Prudential Banking, Donation
   Limits, Open Government. A grant treats one actor differently: it gives it a finite role in the state, bends a
   general law for it, or restrains it alone. An organization is a specific body with leaders, holdings and the
@@ -170,7 +172,7 @@ from it (call 2):
 
 | Field | What it holds |
 |---|---|
-| `id` | A short token: `seat`, `watch`, `proc`, `iplic`, `gold`, `media`, `throttle`, and the four folded ones |
+| `id` | A short token: `seat`, `watch`, `proc`, `iplic`, `gold`, `media`, `throttle`, `champ`, and the four folded ones |
 | `kinds` | Firm, organization, or both |
 | `side` | Privilege or liability |
 | `var` | The variable on the actor that holds it: `te_pa_pv_<id>` for a new grant, its own for a folded one (§ 4.4) |
@@ -237,9 +239,64 @@ Favor earned on granting. None of these is re-plumbed.
 
 ### 4.5 Posture and grants
 
-The posture is free and instant (under Dirigiste Policy the cartel rule already reads that, `private_actors.md` § The
-Trust). A grant is paid, stamped and dear to undo. The two are independent: a player may hold a liability on a Favored
-firm or grant a privilege to a Restrained one. AI governments are held to the coherent pairs (§ 10).
+**What a posture is** (owner, 2026-12-07): the government's attitude toward the actor across the many small decisions
+it makes about it. Which permits move and which stall, whose calls are returned, how thorough an inspection is, how a
+petition is answered when no one decides it by hand. Favored, Tolerated and Restrained are three such attitudes. A
+posture is free, instant and reversible, and most of what it does builds up at a rate, as small decisions do. A grant is
+paid, stamped and dear to undo.
+
+**The rule between them.** Anything that changes an actor's legal standing, or gives it a defined role in the state, is
+a grant. Anything that is discretion within the rules is the posture.
+
+**What already fits.** Checked against all of the posture's readers, in about 30 files:
+
+- **Access and goodwill:** Connections ×1.5 while Favored and ×0.5 while Restrained; Favor +1 a year below the resting
+  level for a Favored actor; a point of Grievance every five years for a Restrained one.
+- **Officials' discretion:**
+  - the holdings' ceilings, ± the posture's term;
+  - a Restrained organization's exposure, and a Restrained firm's dearer routine moves abroad;
+  - under Censorship, a Restrained firm's press closed at no cost;
+  - Arbitrate free for a Favored firm.
+- **What the routine machinery points at:**
+  - the default answer to every petition;
+  - whom Oversight watches and Bring Suits skips;
+  - an AI government's targets;
+  - a Favored firm may ask for relief while small, and petition for a charter with a weaker cartel.
+- **Being seen with the actor:** a Favored firm's bloodshed, or a Favored organization's attack, is blamed on the
+  government.
+- **The actor's side of the relationship:** a Favored firm aims its laboratory at the country's research and its
+  foundation at the least literate state. Compulsory IP Licensing (§ 7.2, grant 4) gets the research result by
+  compulsion instead.
+- **The firm's stance:** a Favored firm supports Dirigiste Policy (the stance row in `private_actors_config.py`). That
+  is the firm's expectation of how it would fare, not a status, so it stays on the posture (call 25).
+
+**What moves to a grant.** Two effects of Favored give a firm a legal standing. They are also where the free toggle
+already needs workarounds: proof by grant and Ease the Cartel's price both leave the posture out, since toggling
+Favored across a quarter would prove any cartel without the roll (`private_actors.md` § The Trust, review of
+2026-12-02).
+
+| Effect of Favored now | Read in | After |
+|---|---|---|
+| Under Dirigiste Policy its cartel is lawful, and so Dominance weighs more at its turn (`private_actors.md` § Goals, "Dominance and the antitrust law") | `te_pa_cartel_lawful` (`te_pa_trust_triggers.txt`); `CARTEL_OUTLAWING`'s `"unfavored"` | The National Champion grant |
+| Under National Champion Exemption its cartel can't be sued | `te_pa_cartel_immune` | The National Champion grant |
+
+Both become **National Champion** (§ 7.2, grant 7), and the workarounds go. Under Dirigiste Policy a champion's cartel is
+proven by its grant, as a charter's is (`te_pa_cartel_proven_by_grant`), and Ease the Cartel prices a cartel as lawful
+only where it is (`te_pa_fv_ease_priced_lawful`).
+
+**A smaller change: a Favored rival.** Today an actor's Standing falls 2 a quarter while the government Favors a firm
+in the same sector (`te_pa_favored_rival_quarter`) or an organization of the other side
+(`te_pa_orgv_favored_rival_quarter`). Standing is the public's regard, which how the government treats a competitor
+doesn't move. As an attitude, the loss is in access: officials' attention goes to the favored rival. So the same 2 a
+quarter (illustrative) comes off Connections instead (call 24), through `te_pa_conn_set` with a cause of its own.
+
+**Switching stays instant** (call 26). In reality an attitude would take time to filter down. But nearly everything the
+posture does builds at a rate, and once National Champion takes the legal effects, only one reading of consequence
+happens at a single moment: an organization's exposure at its yearly roll. If the play-test shows players Restraining
+an organization just before its roll, that term ramps as Special Oversight's does (§ 5.5).
+
+**Posture and grants are independent.** A player may hold a liability on a Favored firm or grant a privilege to a
+Restrained one. AI governments are held to the coherent pairs (§ 10).
 
 ## 5. What a grant costs, and the price of stacking them
 
@@ -403,7 +460,7 @@ effect strength, not a gate, except for grants that belong to an era (Media Acce
 
 As § 4.4. Their effects are today's.
 
-### 7.2 The six new grants
+### 7.2 The seven new grants
 
 Figures are illustrative.
 
@@ -517,6 +574,30 @@ works on any firm, not only a cartel.
 - **How this differs from vanilla's Bolster and Suppress:** those act on the movement's ideas across the country.
   These act through one organization, its spokesmen and its outlets, and reach the movement only through it.
 
+**7. National Champion.** A firm privilege, weight 2. It takes over the two effects of Favored that give a legal standing
+(§ 4.5). Both laws' own texts already speak of champions: Dirigiste Policy "cultivates national champions", and the
+amendment exempts "the nation's largest company" from breakup.
+
+- **Names:** Crown Favorite → National Champion → Sovereign Strategic Enterprise.
+- **Gates:** Dirigiste Policy in force, or an antitrust law carrying National Champion Exemption. This is a hard gate,
+  since anywhere else the grant does nothing. A law change that leaves neither ends it, at no cost (§ 5.5). Not where
+  private ownership has ended.
+- **Law pricing:** cheaper under Dirigiste Policy.
+- **Upkeep:** authority 15.
+- **Effects:**
+  - under Dirigiste Policy its cartel is lawful, and proven by the grant as a charter's is. Dominance's weight follows
+    lawfulness, as now;
+  - under National Champion Exemption its cartel is immune from suit.
+- **With a Monopoly Charter:** both may stand. A charter already makes the cartel lawful under every law but those that
+  forbid monopolies, so a chartered champion gains only the immunity. No special rule.
+- **Resented by:** the Petty Bourgeoisie, as a charter is (`te_pa_charter_resented`), through `te_pa_pv_resented`.
+- **How many:** no cap. Each costs its upkeep and its resentment. AI governments name at most two (§ 10).
+- **Revoke:** Grievance 3, Favor −30, the executive's group −3 for five years.
+- **A save from before the change** (call 22): at the first pulse, a player's firm whose cartel is lawful under
+  Dirigiste Policy, or immune under National Champion Exemption, because it is Favored gets the grant. It is stamped
+  that month, at no cost, with a ledger line. An AI country chooses by its rule instead (§ 10). Without this, an update
+  would end cartels a player had set up on purpose.
+
 ### 7.3 The later roster
 
 The proposal's section 4 stays the roster for later waves, unchanged here. Each entry gets a table row and a review
@@ -592,8 +673,14 @@ can't weigh the trap of stacking grants:
   - Guaranteed Procurement to a Favored firm in a war-industry type while at war or under the Ministry of War;
   - coerced Special Oversight on a Restrained firm at the Market Power notice's line (40);
   - Patronage Appointments to a Militant organization whose group governs;
+  - National Champion, under Dirigiste Policy or National Champion Exemption, to its largest Favored firms with a
+    cartel, at most two a country (call 23);
   - Compulsory IP Licensing, Golden Share and the media pair: none in the first build.
 - **No negotiated liabilities.** The AI's Favor goes to its requests, as now.
+
+An AI government still Favors every firm under Dirigiste Policy (`te_pa_ai_posture`): that is its attitude, and it stays.
+But only its champions now hold a cartel lawfully there, so an AI country under Dirigiste Policy will have fewer lawful
+cartels than it does today. Package 1's observer run counts them before and after.
 
 ## 11. Display
 
@@ -622,6 +709,9 @@ can't weigh the trap of stacking grants:
   and the suits' are.
 - **A firm disbanded:** its grants end with its record, at no cost and with no ledger line (the clear,
   `te_pa_actions_clear`'s place).
+- **A save from before the change:** the four folded grants carry over as they are, with Charter and Levy stamped at
+  the first pulse. A Favored firm whose cartel the posture made lawful or immune becomes a National Champion (§ 7.2,
+  grant 7).
 - **Cost:** a grant adds a few stamp reads to the actor's quarter and turn. The monthly refresh walks only actors that
   hold a grant, in practice a handful a country. The generated dispatch adds a scripted effect or two per grant. The
   mod is far below the line (`scripted_effect_budget.py`).
@@ -647,7 +737,7 @@ Each package is a PR against `main`, in this order.
 | # | Package | Needs | What it holds |
 |---|---|---|---|
 | 0 | **The rename** | Decision 1 | § 13. Independent of the rest, and can land first |
-| 1 | **The chassis and the folded four** | Decisions 2–11, 15–17 | `PV_GRANTS` and its generated dispatch. Storage, with Charter and Levy storing the month. The four cost modifiers and their refresh. `te_pa_pv_resented`. Entrenchment and Burden. The Boldness entrenchment term and Burden's Grievance and militancy. Favor's resting level, drift and price term. F3's Boldness term from Favor (§ 9). The revocation ladder. Negotiated mode. The law and era hooks. The card and picker, the folded four's buttons moved onto it. The rule's teardown and resume, the revolution's rebuild. The AI frame. Concepts, guide, play-test items. The four existing grants behave as now at tenure 0 |
+| 1 | **The chassis, the folded four and National Champion** | Decisions 2–11, 15–17, 21–26 | `PV_GRANTS` and its generated dispatch. Storage, with Charter and Levy storing the month. The four cost modifiers and their refresh. `te_pa_pv_resented`. Entrenchment and Burden. The Boldness entrenchment term and Burden's Grievance and militancy. Favor's resting level, drift and price term. F3's Boldness term from Favor (§ 9). The revocation ladder. Negotiated mode. The law and era hooks. The card and picker, the folded four's buttons moved onto it. The rule's teardown and resume, the revolution's rebuild. The AI frame. National Champion (grant 7): `te_pa_cartel_lawful`, `te_pa_cartel_immune`, `te_pa_cartel_proven_by_grant`, `CARTEL_OUTLAWING` and Ease the Cartel's price read the grant, the save's migration, and the AI's rule. A Favored rival's loss moved from Standing to Connections, for firms and organizations. The posture's texts (`te_pa_posture_favored_does_tt`, `te_pa_how_posture`) and the guide's posture and antitrust tables (`03-economy.md`) say what the posture now is. Concepts, guide, play-test items. The four existing grants behave as now at tenure 0. An observer run counting lawful cartels under Dirigiste Policy before and after |
 | 2 | **Council Seat / Patronage Appointments and Guaranteed Procurement** | Package 1 | Grants 1 and 3: the shared dispatch, the expense axis, the organizations' `grant` militancy term and `te_pa_pv_seat_calm`, their laws' lines, AI rules |
 | 3 | **Special Oversight and Golden Share** | Package 1 | Grants 2 and 5: the ramp, the larger-of rule with an Inquiry, the covert tier and its scandal, the Levy's route for the share, their laws' lines, the AI's Oversight rule |
 | 4 | **Compulsory IP Licensing and the media pair** | Package 1 | Grants 4 and 6: F6's research hooks, the movement modifiers, U1's play-test item, U2's self-check |
@@ -679,6 +769,12 @@ My calls, each with what I'd do.
 | 18 | The overmighty line at E ≥ 3, with counter-polarization in its own package, measured with F7? | Yes |
 | 19 | Three era names per grant per kind, chosen by technology? | Yes |
 | 20 | Covert grants hidden from other countries' pages, and exposure costing a five-year scandal on Favor's pattern? | Yes |
+| 21 | National Champion takes over Favored's lawful cartel under Dirigiste Policy and its immunity under National Champion Exemption, with a hard gate on those two laws (§ 4.5, grant 7)? | Yes |
+| 22 | A save from before: a player's Favored firm whose cartel the posture made lawful or immune becomes a champion at no cost, an AI country choosing by its rule? | Yes |
+| 23 | AI governments keep Favoring every firm under Dirigiste Policy, and name at most two champions, the largest Favored firms with a cartel? | Yes |
+| 24 | A Favored rival's 2 a quarter taken from Connections, not Standing, for firms and organizations? | Yes |
+| 25 | A Favored firm's support for Dirigiste Policy stays on the posture, as the firm's expectation rather than a status? | Yes |
+| 26 | The posture stays instant, with an organization's exposure ramped only if the play-test shows toggling before the roll? | Yes |
 
 ## 16. Left to the builders
 

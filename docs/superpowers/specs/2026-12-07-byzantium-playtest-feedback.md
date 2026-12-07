@@ -163,7 +163,10 @@ raise, and the passive bonus as a Boldness term from Favor.
   moderating.
 - **AI governments** hold at most one privilege per actor. **Covert grants** are hidden from other countries.
 - **"Privilege" as a payment:** the concession payment is renamed a subsidy, so the frame can use the word.
-- Its § 15 holds twenty decisions for the owner.
+- **What a posture is:** the government's attitude in the many small decisions it makes about the actor. Legal
+  standing moves off it to a new grant, National Champion, which takes over the Dirigiste lawful cartel and the
+  National Champion Exemption's immunity.
+- Its § 15 holds twenty-six decisions for the owner.
 
 ## F3. Favor's fade
 
