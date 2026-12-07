@@ -1119,8 +1119,12 @@ naming the firm with the largest one.
 ### Favor
 
 Favor is what your government has in hand with a firm, from 0 to 100. It
-starts at 0, fades by a twentieth of itself each year, and a Favored firm adds
-1 a year while it holds less than 20. A firm counts in your favor what it
+starts at 0, and a Favored firm adds 1 a year while it holds less than 20.
+Favor of 20 or less never fades. Above 20, a twentieth of the excess fades
+each year, but only once ten years have passed since you last earned or spent
+Favor with the firm; any loss of Favor ends that wait at once. So Favor you
+earn well ahead of a request is still there when you need it. An
+organization's Favor works the same way. A firm counts in your favor what it
 wanted, done without its asking:
 
 | What you did | Favor |

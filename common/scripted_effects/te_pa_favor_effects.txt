@@ -1,13 +1,16 @@
 ﻿# Private Actors, Favor (the third pass; docs/systems/mod_systems/private_actors.md § Favor; design
 # docs/superpowers/specs/2026-11-30-pa-third-pass-favor-design.md). What the government has in hand with a firm, 0 to
 # 100 (te_pa_fv on the firm): earned by meeting what the firm wanted, twice over when it keeps a pledge made to the
-# firm's own petition; lost to a refusal, a broken pledge or a hostile action; fading a twentieth a year; spent on four
+# firm's own petition; lost to a refusal, a broken pledge or a hostile action; fading a twentieth a year of what it
+# holds above 20, once ten years pass with no earn or spend (F3 of the 2026-12-07 play-test feedback); spent on four
 # named requests from the firm's page (Ease the Cartel, Stand Down, Back This Law, Back the Groups in Government). The
 # numbers are te_pa_favor_values.txt's, the triggers te_pa_favor_triggers.txt's. Every other file calls in here with
 # one line (a hook); nothing here edits another track's logic.
 #
 # On the firm (company variables, unset while unused):
 #   te_pa_fv                     Favor, 0 to 100; written only by te_pa_favor_set (test_private_actors_favor.py)
+#   te_pa_fv_touch               the month the government last earned or spent Favor with it, for the fade's grace
+#                                (unset: no grace); te_pa_fv_quiet, set only around Favored's point, which keeps it
 #   te_pa_fv_<why>_acc, _y       the year's changes by cause (earned, petition, spent, lost, fade), moved at the turn
 #   te_pa_fv_pl_pts              what a pledge made to its petition pays when kept (a law or a tariff, te_pa_pl_*)
 #   te_pa_fv_bk_pts, _bk_until   Back abroad's pledge: what it pays, and the month its ten years are out
@@ -66,6 +69,26 @@ te_pa_favor_set = {
 	change_variable = { name = te_pa_fv_$WHY$_acc add = te_pa_fv_d_$WHY$ }
 	set_variable = { name = te_pa_fv value = { value = te_pa_v_fv add = $BY$ min = 0 max = te_pa_favor_max } }
 	remove_variable = te_pa_fv_new
+	# The fade's grace (F3, te_pa_fv_in_grace): an earn or a spend restarts it, unless te_pa_fv_quiet marks the
+	# Favored posture's yearly point, which doesn't; a loss ends it.
+	if = {
+		limit = {
+			te_pa_fv_why_restarts_$WHY$ = yes
+			OR = {
+				$BY$ > 0
+				$BY$ < 0
+			}
+			NOT = { has_variable = te_pa_fv_quiet }
+		}
+		set_variable = { name = te_pa_fv_touch value = te_history_month_index }
+	}
+	else_if = {
+		limit = {
+			te_pa_fv_why_ends_$WHY$ = yes
+			has_variable = te_pa_fv_touch
+		}
+		remove_variable = te_pa_fv_touch
+	}
 }
 
 # Company scope, the turn (te_pa_tally_year): the year's tallies become the year's figures the row shows.
@@ -84,16 +107,23 @@ te_pa_fv_tally_year = {
 # An actor's scope, the turn (a firm's te_pa_turn, after te_pa_politics_turn; a movement actor's te_pa_ma_turn;
 # scope:te_pa_home): the year's fade, Favored's point, and, for a firm, a tariff that moved its way.
 te_pa_fv_turn = {
+	# The fade: what it holds above the resting level, outside the grace (F3, te_pa_fv_by_fade).
 	if = {
-		limit = { te_pa_v_fv > 0 }
+		limit = {
+			te_pa_v_fv > te_pa_favor_rest
+			te_pa_fv_in_grace = no
+		}
 		te_pa_favor_set = { BY = te_pa_fv_by_fade WHY = fade }
 	}
+	# Favored's point earns but doesn't restart the grace (the owner, 2026-12-07): te_pa_fv_quiet keeps the stamp.
 	if = {
 		limit = {
 			var:te_pa_posture ?= 1
 			te_pa_v_fv < te_pa_favor_posture_cap
 		}
+		set_variable = { name = te_pa_fv_quiet value = 1 }
 		te_pa_favor_set = { BY = te_pa_favor_posture WHY = earned }
+		remove_variable = te_pa_fv_quiet
 	}
 	# A tariff moved its way earns a firm Favor; tariffs are the firm's (the chassis § 7.5), so a movement actor's turn
 	# (te_pa_ma_turn) takes the fade and Favored's point alone.
@@ -1379,6 +1409,8 @@ te_pa_favor_resume = {
 		te_pa_month_shift = { VAR = te_pa_fv_ts_in1 }
 		te_pa_month_shift = { VAR = te_pa_fv_ts_in2 }
 		te_pa_gen_fv_lg_shift = yes
+		# F3 of the 2026-12-07 play-test feedback: the fade's grace (a movement actor's is te_pa_gen_ma_stamps_shift's).
+		te_pa_month_shift = { VAR = te_pa_fv_touch }
 		# Issue #2160: Leave Them Be's five years.
 		te_pa_month_shift = { VAR = te_pa_fv_leave_until }
 		# P2 of the 2026-12-03 play-test notes: the export market's span and the technology's.
@@ -1395,6 +1427,7 @@ te_pa_favor_resume = {
 # Company scope (te_pa_clear_firm): every Favor record goes with the firm.
 te_pa_favor_clear = {
 	te_pa_drop = { VAR = te_pa_fv }
+	te_pa_drop = { VAR = te_pa_fv_touch }
 	te_pa_drop = { VAR = te_pa_fv_earned_acc }
 	te_pa_drop = { VAR = te_pa_fv_earned_y }
 	te_pa_drop = { VAR = te_pa_fv_petition_acc }

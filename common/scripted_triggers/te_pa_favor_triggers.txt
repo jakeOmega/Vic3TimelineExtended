@@ -2,6 +2,30 @@
 # unless noted. The numbers are te_pa_favor_values.txt's; the effects te_pa_favor_effects.txt's.
 
 # ---------------------------------------------------------------------------
+# The fade's grace (F3 of the 2026-12-07 play-test feedback)
+# ---------------------------------------------------------------------------
+
+# An actor's scope. The government earned or spent Favor with it within te_pa_favor_grace_years: none fades. Unset
+# (a save from before the grace, or a loss ended it) reads 0, before every cut, so no grace.
+te_pa_fv_in_grace = {
+	te_pa_fv_v_touch > te_pa_fv_grace_cut
+}
+
+# Which of te_pa_favor_set's causes (its WHY) restart the grace and which end it, one trigger a cause so the writer can
+# ask by its token: earned, a petition kept and spent restart it (the owner, 2026-12-07: "after the government last
+# earned or spent Favor"); a loss ends it; the fade does neither.
+te_pa_fv_why_restarts_earned = { always = yes }
+te_pa_fv_why_restarts_petition = { always = yes }
+te_pa_fv_why_restarts_spent = { always = yes }
+te_pa_fv_why_restarts_lost = { always = no }
+te_pa_fv_why_restarts_fade = { always = no }
+te_pa_fv_why_ends_earned = { always = no }
+te_pa_fv_why_ends_petition = { always = no }
+te_pa_fv_why_ends_spent = { always = no }
+te_pa_fv_why_ends_lost = { always = yes }
+te_pa_fv_why_ends_fade = { always = no }
+
+# ---------------------------------------------------------------------------
 # The terms in force
 # ---------------------------------------------------------------------------
 

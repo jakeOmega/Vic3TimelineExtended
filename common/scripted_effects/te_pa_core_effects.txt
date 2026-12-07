@@ -1709,6 +1709,7 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_spent_y TO = te_pa_r_fv_spent }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_lost_y TO = te_pa_r_fv_lost }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_fade_y TO = te_pa_r_fv_fade }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_touch TO = te_pa_r_fv_touch }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_ease_until TO = te_pa_r_fv_ease_until }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_down_law TO = te_pa_r_fv_down_law }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_back_law TO = te_pa_r_fv_back_law }
@@ -1792,6 +1793,7 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_spent_y TO = te_pa_r_fv_spent }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_lost_y TO = te_pa_r_fv_lost }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_fade_y TO = te_pa_r_fv_fade }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_touch TO = te_pa_r_fv_touch }
 			# Organizations A1a (§ 16): an organization's name, stage, militancy and its terms, and its holdings.
 			if = {
 				limit = { scope:te_pa_sync_firm = { te_pa_gen_org_built = yes } }

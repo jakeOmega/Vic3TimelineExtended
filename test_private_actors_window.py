@@ -287,7 +287,7 @@ TERMS = {
                                       "te_pa_cn_trade_mult")),
     # the third pass's Favor
     "favor": ("te_pa_rx_l_fv", ("te_pa_favor_petition_mult", "te_pa_favor_refused", "te_pa_favor_broken",
-                                "te_pa_favor_fade")),
+                                "te_pa_favor_fade", "te_pa_favor_rest", "te_pa_favor_grace_years")),
     # the rights track's third pass (R3): how attainable a petition for investment rights is
     "reach": (None, ("te_pa_rp_reach_min", "te_pa_rp_rank_lower", "te_pa_rp_rank_equal", "te_pa_rp_rank_higher",
                      "te_pa_rp_shelter_major", "te_pa_rp_shelter_lesser", "te_pa_rp_no_interest", "te_pa_rp_reach_hard",
