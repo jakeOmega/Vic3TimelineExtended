@@ -466,7 +466,8 @@ class BuyingTest(unittest.TestCase):
 
 
 # Paid verbs that mark no shortage of Funds: the rivals' four (issue #2160; the review's finding 5, 2026-11-30).
-UNNOTED = {"undercut", "press_war", "hire_away", "stir_town"}
+# F6 of the 2026-12-07 play-test feedback: the laboratory's quarter grant, which its upkeep mostly pays for
+UNNOTED = {"undercut", "press_war", "hire_away", "stir_town", "lab_research"}
 
 
 class RolloverTest(unittest.TestCase):

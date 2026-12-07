@@ -1,6 +1,7 @@
 ﻿# Private Actors, technology: research, the laboratory, espionage (docs/systems/mod_systems/private_actors.md
 # § Technology; spec §§ 10, 4.7, 13; plan Task 7). A Technical Lead's verbs (te_pa_act_tech, after te_pa_tech_pick has
-# read what the firm would research and steal), the laboratory's founding and quarter, and the clear and teardown.
+# read what the firm would research and steal), the laboratory's quarter grant whatever the goal (F6 of the 2026-12-07
+# play-test feedback, te_pa_lab_research_turn), the laboratory's founding and quarter, and the clear and teardown.
 # Numbers in te_pa_tech_values.txt, triggers in te_pa_tech_triggers.txt; the per-technology rules (add_technology_progress
 # takes a literal, and script has no technology iterator) and the laboratory's modifiers, one a firm type, are
 # generated (te_pa_gen_effects.txt, te_pa_gen_modifiers.txt; gen_private_actors.py).
@@ -9,6 +10,8 @@
 #   te_pa_rs_tech (the technology its research goes to this turn, every researchable technology's number by key from
 #     1; 0 none), te_pa_rs_size (1 a full grant, te_pa_research_half half), te_pa_rs_steps (the ladder's step),
 #     te_pa_rs_amt (the progress the grant gave)
+#   te_pa_rs_last_tech, te_pa_rs_last_amt, te_pa_rs_last_month (F6: what its last grant funded, the progress and the
+#     month, for its laboratory's card, its page and the country's total; a date in the record, never shifted)
 #   te_pa_sp_cand, te_pa_sp_tech (a theft's candidate and the technology found; 0 none), te_pa_sp_amt (what the
 #     theft gave), te_pa_sp_exposed (1: the target exposed it)
 #   te_pa_lab 0-100, te_pa_lab_state (the seat it stands in), te_pa_lab_mark (1 once the ledger marked it full),
@@ -30,21 +33,37 @@
 # known or unknown and never revealed later. Unexposed it shows nowhere on the thief's row (§ 4.6).
 
 # ---------------------------------------------------------------------------
-# The turn (te_pa_act's A Technical Lead branch, before te_pa_act_tech)
+# The turn (te_pa_act's A Technical Lead branch, before te_pa_act_tech; and the laboratory's quarter grant)
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn (scope:te_pa_firm the firm, scope:te_pa_home its country). What it would research and what it
-# would steal, both behind the gate (te_pa_tech_worth, § 13):
-#   - research: the technology the home country is researching, first for a Favored firm (§ 4.7) and always under
-#     State Intellectual Property (§ 10.3), whatever its list; else that technology while it is on its list; else the
-#     earliest on its list it can research (te_pa_g_tech_cur, _c1);
-#   - a theft, for a firm willing to steal (te_pa_spy_willing): the first of its candidates (the technology being
-#     researched when on its list, then the first three it can research) that a rival firm's country holds
-#     (te_pa_gen_steal_find, te_pa_steal_find), with that country in scope:te_pa_sp_target.
+# Company scope, the turn (scope:te_pa_firm the firm, scope:te_pa_home its country). What it would research
+# (te_pa_rs_pick) and what it would steal, both behind the gate (te_pa_tech_worth, § 13): a theft, for a firm willing
+# to steal (te_pa_spy_willing), is the first of its candidates (the technology being researched when on its list,
+# then the first three it can research) that a rival firm's country holds (te_pa_gen_steal_find, te_pa_steal_find),
+# with that country in scope:te_pa_sp_target.
 te_pa_tech_pick = {
-	set_variable = { name = te_pa_rs_tech value = 0 }
+	te_pa_rs_pick = yes
 	set_variable = { name = te_pa_sp_tech value = 0 }
 	clear_saved_scope = te_pa_sp_target
+	if = {
+		limit = {
+			te_pa_tech_worth = yes
+			te_pa_spy_willing = yes
+		}
+		te_pa_steal_try = { VAR = te_pa_g_tech_cur }
+		te_pa_steal_try = { VAR = te_pa_g_tech_c1 }
+		te_pa_steal_try = { VAR = te_pa_g_tech_c2 }
+		te_pa_steal_try = { VAR = te_pa_g_tech_c3 }
+	}
+}
+
+# Company scope, the turn (te_pa_tech_pick, and te_pa_lab_research_turn for the laboratory's quarter grant). The
+# technology its research goes to, behind the gate (te_pa_tech_worth, which a laboratory passes): the technology the
+# home country is researching, first for a Favored firm (§ 4.7) and always under State Intellectual Property (§ 10.3),
+# whatever its list; else that technology while it is on its list; else the earliest on its list it can research
+# (te_pa_g_tech_cur, _c1). 0 when none.
+te_pa_rs_pick = {
+	set_variable = { name = te_pa_rs_tech value = 0 }
 	if = {
 		limit = { te_pa_tech_worth = yes }
 		if = {
@@ -59,12 +78,23 @@ te_pa_tech_pick = {
 			limit = { var:te_pa_rs_tech ?= 0 }
 			set_variable = { name = te_pa_rs_tech value = te_pa_v_tech_c1 }
 		}
+	}
+}
+
+# Company scope, the turn (te_pa_act, after the goal's verb). F6 of the 2026-12-07 play-test feedback: a firm with a
+# laboratory whose goal is not A Technical Lead picks what it would research and funds the quarter grant
+# (te_pa_can_lab_research). Under A Technical Lead its list funds the full grant instead (te_pa_act_tech). No shortage
+# of Funds is noted: the laboratory's upkeep pays for most of it, and a firm never saves up for the rest.
+te_pa_lab_research_turn = {
+	if = {
+		limit = {
+			NOT = { var:te_pa_goal ?= 7 }
+			te_pa_v_lab > 0
+		}
+		te_pa_rs_pick = yes
 		if = {
-			limit = { te_pa_spy_willing = yes }
-			te_pa_steal_try = { VAR = te_pa_g_tech_cur }
-			te_pa_steal_try = { VAR = te_pa_g_tech_c1 }
-			te_pa_steal_try = { VAR = te_pa_g_tech_c2 }
-			te_pa_steal_try = { VAR = te_pa_g_tech_c3 }
+			limit = { te_pa_can_lab_research = yes }
+			te_pa_do_lab_research = yes
 		}
 	}
 }
@@ -121,8 +151,7 @@ te_pa_act_tech = {
 }
 
 # Company scope, the turn. Research (§ 10.2): the full grant if it can pay for it, else half the grant at half the
-# price, through te_pa_spend_funds; the generated ladder gives the technology its literal progress (the step:
-# te_pa_rs_steps_value, the laboratory's and the open laws' lift on the size), which the country keeps. Ledger 80.
+# price, through te_pa_spend_funds; then the grant (te_pa_rs_grant).
 te_pa_do_research = {
 	if = {
 		limit = { te_pa_v_funds >= te_pa_research_cost_value }
@@ -135,16 +164,48 @@ te_pa_do_research = {
 	}
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
-		set_variable = { name = te_pa_rs_steps value = te_pa_rs_steps_value }
-		set_variable = { name = te_pa_rs_amt value = 0 }
-		te_pa_gen_research_grant = yes
-		if = {
-			limit = { var:te_pa_rs_amt > 0 }
-			save_scope_value_as = { name = te_pa_l_size value = var:te_pa_rs_amt }
-			save_scope_as = te_pa_l_actor
-			scope:te_pa_home = { te_pa_ledger_add = { VERB = 80 KNOWN = 1 } }
-			te_pa_ledger_note_tech = { VAR = te_pa_rs_tech }
+		te_pa_rs_grant = yes
+	}
+}
+
+# Company scope, the turn (te_pa_lab_research_turn). F6: the laboratory's quarter grant, te_pa_research_lab_share of
+# the full one at that share of its price. A year of the laboratory's upkeep pays for it; the firm's Funds pay what the
+# upkeep doesn't cover (te_pa_research_lab_due_value, through te_pa_spend_funds, as research), and nothing when it
+# covers all of it.
+te_pa_do_lab_research = {
+	set_variable = { name = te_pa_rs_size value = te_pa_research_lab_share }
+	if = {
+		limit = { te_pa_research_lab_due_value > 0 }
+		te_pa_spend_funds = { AMOUNT = te_pa_research_lab_due_value USE = tech }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_pa_research_lab_due_value <= 0
+				var:te_pa_spent ?= 1
+			}
 		}
+		te_pa_rs_grant = yes
+	}
+}
+
+# Company scope, a grant paid for (te_pa_rs_size and te_pa_rs_tech set): the generated ladder gives the technology its
+# literal progress (the step: te_pa_rs_steps_value, the laboratory's and the open laws' lift on the size), which the
+# country keeps. Ledger 80, and the record of what it last funded (F6: its laboratory's card, its page, the country's
+# total).
+te_pa_rs_grant = {
+	set_variable = { name = te_pa_rs_steps value = te_pa_rs_steps_value }
+	set_variable = { name = te_pa_rs_amt value = 0 }
+	te_pa_gen_research_grant = yes
+	if = {
+		limit = { var:te_pa_rs_amt > 0 }
+		save_scope_value_as = { name = te_pa_l_size value = var:te_pa_rs_amt }
+		save_scope_as = te_pa_l_actor
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 80 KNOWN = 1 } }
+		te_pa_ledger_note_tech = { VAR = te_pa_rs_tech }
+		set_variable = { name = te_pa_rs_last_tech value = var:te_pa_rs_tech }
+		set_variable = { name = te_pa_rs_last_amt value = var:te_pa_rs_amt }
+		set_variable = { name = te_pa_rs_last_month value = te_history_month_index }
 	}
 }
 
@@ -414,6 +475,9 @@ te_pa_tech_clear = {
 	te_pa_drop = { VAR = te_pa_rs_size }
 	te_pa_drop = { VAR = te_pa_rs_steps }
 	te_pa_drop = { VAR = te_pa_rs_amt }
+	te_pa_drop = { VAR = te_pa_rs_last_tech }
+	te_pa_drop = { VAR = te_pa_rs_last_amt }
+	te_pa_drop = { VAR = te_pa_rs_last_month }
 	te_pa_drop = { VAR = te_pa_sp_cand }
 	te_pa_drop = { VAR = te_pa_sp_tech }
 	te_pa_drop = { VAR = te_pa_sp_amt }

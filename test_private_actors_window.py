@@ -303,10 +303,13 @@ TERMS = {
     # P1 of the 2026-12-03 play-test notes and issue #2289: Hold, the levels a firm counts in its market, a concept of
     # its own since Market Power's rule and Hold's together came to more than 500 characters; it states no figure
     "hold": (None, ()),
+    # F6 of the 2026-12-07 play-test feedback (the owner: "In vanilla companies do not do any research. The concept says
+    # that the company does pay for its research. But what is that research?")
+    "firm_research": (None, ("te_pa_research_lab_share", "te_pa_gen_research_lab_extra")),
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
-              "hold": "Hold"}
+              "hold": "Hold", "firm_research": "Firm Research"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 TERM_FIGURES = {"strength": {"50", "0"}}

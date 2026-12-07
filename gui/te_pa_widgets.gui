@@ -431,6 +431,13 @@ types te_pa_widget_types
 						tooltip = "te_pa_ov_kb_tt"
 						text = "[Country.GetCustom('te_pa_ov_kb_line')]"
 					}
+					### F6 of the 2026-12-07 play-test feedback (the owner: "a
+					### total in the private actor page would be nice"): the
+					### progress the country's firms funded over the last year.
+					te_pa_line = {
+						tooltip = "te_pa_ov_rs_tt"
+						text = "te_pa_ov_rs"
+					}
 				}
 			}
 		}
@@ -5683,31 +5690,44 @@ types te_pa_widget_types
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
-				direction = horizontal
+				direction = vertical
 				ignoreinvisible = yes
-				spacing = 8
+				spacing = 4
 
-				te_pa_card_kv = {
-					blockoverride "kv_tooltip" {
-						tooltip = "te_pa_aw_lab_research_tt"
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_card_kv = {
+						blockoverride "kv_tooltip" {
+							tooltip = "te_pa_aw_lab_research_tt"
+						}
+						blockoverride "kv_label" {
+							text = "te_pa_aw_l_lab_research"
+						}
+						blockoverride "kv_value" {
+							raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_research')|%0]#!"
+						}
 					}
-					blockoverride "kv_label" {
-						text = "te_pa_aw_l_lab_research"
-					}
-					blockoverride "kv_value" {
-						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_research')|%0]#!"
+					te_pa_card_kv = {
+						blockoverride "kv_tooltip" {
+							tooltip = "te_pa_aw_lab_tp_tt"
+						}
+						blockoverride "kv_label" {
+							text = "te_pa_aw_l_throughput"
+						}
+						blockoverride "kv_value" {
+							raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_tp')|%0]#!"
+						}
 					}
 				}
-				te_pa_card_kv = {
-					blockoverride "kv_tooltip" {
-						tooltip = "te_pa_aw_lab_tp_tt"
-					}
-					blockoverride "kv_label" {
-						text = "te_pa_aw_l_throughput"
-					}
-					blockoverride "kv_value" {
-						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_tp')|%0]#!"
-					}
+				### F6 of the 2026-12-07 play-test feedback (the owner: "both
+				### would be nice"): what the firm's last research grant funded,
+				### the technology, the progress and the year, from its row.
+				te_pa_card_line = {
+					tooltip = "te_pa_aw_rs_last_tt"
+					text = "te_pa_aw_rs_last"
 				}
 			}
 		}

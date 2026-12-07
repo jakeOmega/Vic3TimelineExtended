@@ -736,7 +736,7 @@ Global Warming. With the game rule off the tab is not shown.
 
 The overview counts your firms, how many are prospering and failing, the firm
 with the most Market Power and its Market Power, and the goal most of your
-firms pursue. While one of your firms has a petition under way, the petition
+firms pursue, and totals the research your firms funded over the last year. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
 actions](#petitions-and-the-states-actions)). Under it, Standing Orders holds
 the two policies that act on your firms each month without a click (also under
@@ -1361,8 +1361,12 @@ With Funds to spare such a firm founds a laboratory in its seat, at strength 5,
 which a Ministry of Science lets grow stronger (see [Holdings and their
 strength](#holdings-and-their-strength)). At strength 100, in proportion below that, the firm's research
 counts double and its building types' throughput across your country rises 5%,
-shown as a modifier under its name, such as Siemens & Halske Laboratory. Your
-Intellectual Property law shapes the edge:
+shown as a modifier under its name, such as Siemens & Halske Laboratory. A firm
+keeps its laboratory working whatever its goal: in any year it doesn't seek A
+Technical Lead, it funds a quarter of a grant, which the laboratory's upkeep
+pays for, with the firm's Funds making up any shortfall. The laboratory's card
+says what the firm last funded, and the tab's overview totals what your firms
+funded over the last year. Your Intellectual Property law shapes the edge:
 
 | Intellectual Property law | For firms |
 |---|---|

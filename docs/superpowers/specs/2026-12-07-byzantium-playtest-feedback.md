@@ -344,6 +344,10 @@ holdings' strengths are not kept on the state. The brainstorm waits for wave 2.
 - **A country total** on the Private Actors page: the research the country's firms funded this year, in research
   points. Not in vanilla's research panel.
 
+**Built** (wave 1, PR 2, 2026-12-07): as decided. The total is over the last twelve months rather than the calendar
+year (a firm funds one grant a turn, so it sums the firms' last grants, with no tally to reset). `private_actors.md`
+§ Technology, "The laboratory's quarter grant"; play-test items 780 to 786.
+
 ## F7. What draws people to extreme movements and their organizations
 
 > "Extreme movement attraction

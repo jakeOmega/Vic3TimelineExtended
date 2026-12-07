@@ -75,6 +75,9 @@ NOT_MOVED = {
     # F3 of the 2026-12-07 play-test feedback: a row's copy of the record's te_pa_fv_touch (which te_pa_favor_resume
     # and te_pa_gen_ma_stamps_shift move), written afresh from the record at every sync of the row (te_pa_row_sync)
     "te_pa_r_fv_touch": "the row's copy, written from the record at each sync",
+    # F6 of the 2026-12-07 play-test feedback: the month of a firm's last research grant, which its row copies for the
+    # card and the country's total reads: a date in the record
+    "te_pa_rs_last_month": "a date in the record",
     **{name: "dropped by the teardown" for name in DROPPED_BY_TEARDOWN},
 }
 # A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait. The movement host's mirror

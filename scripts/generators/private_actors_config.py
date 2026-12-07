@@ -2199,6 +2199,9 @@ NAME_LOCS = (
     NameLoc("te_pa_fw_law_name", "law", "te_pa_r_fw_law"),
     NameLoc("te_pa_fw_tech_name", "tech", "te_pa_r_fw_tech"),
     NameLoc("te_pa_fw_good_name", "good", "te_pa_r_fw_good"),
+    # F6 of the 2026-12-07 play-test feedback: the technology a firm's last research grant went to, from its row (its
+    # laboratory's card, its page's research hover)
+    NameLoc("te_pa_rs_last_tech_name", "tech", "te_pa_r_rs_last_tech"),
 )
 
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at
