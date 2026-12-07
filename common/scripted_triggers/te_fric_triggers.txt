@@ -1,0 +1,13 @@
+﻿# Cultural Friction (docs/systems/mod_systems/cultural_friction.md). Every read of cultural_friction_rule is this one,
+# written against the disabled setting: a game begun before the rule runs friction (On by default, decision 12). It
+# reads only a game rule, so it works from any scope.
+te_fric_on = {
+	NOT = { has_game_rule = te_cultural_friction_disabled }
+}
+
+# Country scope: friction at 1 or more, the nativist event's second path (social_tensions_events.12; the design's
+# package 4, decision 10). The figure exists only while the rule is on.
+te_fric_high = {
+	has_variable = te_fr_xe
+	var:te_fr_xe >= 1
+}

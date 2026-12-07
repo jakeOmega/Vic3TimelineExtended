@@ -24,7 +24,7 @@ follow them.
 | F4 | A Friendly Law pressing for long-settled law groups | rules | Wave 2: a short scope (the clock is decided), then one package |
 | F5 | Private actors on the map | display | Wave 1: strength shading; wave 2: the brainstorm |
 | F6 | The laboratory's research bonus is unexplained | display and rules | Wave 1 (decided) |
-| F7 | What draws people to extreme movements and their organizations | new mechanic | Wave 1: F7.2's term and a design spec for the rest; wave 2: the build |
+| F7 | What draws people to extreme movements and their organizations | new mechanic | Wave 1: F7.2's term and a design spec for the rest; wave 2: the build (built 2026-12-07) |
 
 **The order, as the owner set it on 2026-12-07** (`docs/superpowers/plans/2026-12-07-byzantium-wave-1.md`). Wave 1
 builds the small parts: F3's resting level and grace period, F6's laboratory research (a rule change and its display),
@@ -573,5 +573,11 @@ The design spec for F7.1, F7.3 and F7.4 is wave 1's last package; the build wait
   culture.
 - **The rest:** the weights, distance, the era factor, the levers and the overlaps are in its § 10's seventeen decisions
   for the owner.
+
+**Built** (wave 2, 2026-12-07, after the owner's review of #2447): all four of the spec's packages in one PR, as
+Cultural Friction (`docs/systems/mod_systems/cultural_friction.md`), behind its own rule, on by default. The owner took
+every call of the spec's § 10 but two: Cultural Plurality lowers the heritage part a further 0.25 at every tier,
+through a new script-only modifier type so other content can reuse it; and the standard-of-living baseline keeps SoL
+Expectations' ten-year half-life, not a generation's 25 years. Play-test items 794 to 805.
 
 The build is wave 2.

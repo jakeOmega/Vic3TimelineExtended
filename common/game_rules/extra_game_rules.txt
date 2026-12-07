@@ -710,3 +710,28 @@ te_private_actors_rule = {
 		flag = te_private_actors_enabled
 	}
 }
+
+# Cultural Friction (docs/systems/mod_systems/cultural_friction.md; spec
+# docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md): a yearly
+# national figure of the backlash among the primary cultures against arrivals,
+# weighted by how distinct the newcomers are, which raises support for the
+# cultural-majority and fascist movements and adds a term to their
+# organizations' militancy. With it, the country's radical or loyal mood and the
+# primary cultures' hard times move the same two movements' support. On by
+# default (the owner, 2026-12-07, decision 12). Read only through te_fric_on
+# (te_fric_triggers.txt), written against the disabled setting, so a game begun
+# before the rule runs it, and the measure starts afresh there with nothing to
+# jump. Switched off mid-game, each state's next yearly pulse takes its four
+# modifiers and readings off and each country's next yearly pulse its figures,
+# and the militancy term reads 0; on again, the measure starts afresh.
+cultural_friction_rule = {
+	default = te_cultural_friction_enabled
+
+	te_cultural_friction_enabled = {
+		flag = te_cultural_friction_enabled
+	}
+
+	te_cultural_friction_disabled = {
+		flag = te_cultural_friction_disabled
+	}
+}

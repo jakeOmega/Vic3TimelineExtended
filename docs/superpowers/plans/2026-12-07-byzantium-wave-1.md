@@ -253,7 +253,7 @@ feel right (793). Read their answers before F7's build, since F7.1 adds to the s
 | Item | Why it waits | What's decided | First step |
 |---|---|---|---|
 | F4, A Friendly Law's clock | It changes the generated law pick and adds a stamp per law | The clock: years a law has been within reach and not enacted, from the first month a firm named it, reset when its group changes (`on_law_activated`). Organizations' Demand: a weak discount at low militancy, none higher | A short scope, then one package |
-| F7's build | Waits on the owner's review of PR 5's spec | The spec's decisions, once reviewed | The spec's packages, in its order |
+| F7's build | Built 2026-12-07, all four of the spec's packages in one PR (the owner's review of #2447: every call but decisions 4 and 6) | Cultural Plurality −0.25 off the heritage factor through a script-only modifier type; the SoL baseline at ten years | Play-test items 794 to 805; calibrate from `TE_FRICTION` (`cultural_friction.md`) |
 | F1, event frequency | A counting hook in every mod event, an unproven way to count vanilla's, and a harness run | The measurement's shape (feedback doc § F1) | Find how to count vanilla's events |
 | F2, privileges, with F3's passive bonus and a resting level set by attitude | A design spec; the two F3 parts touch Favor, as privileges will | F3's wave 1 rule stays | The spec |
 | F5's brainstorm | Nothing blocks it; the owner wants ideas before a build | Strength shading (PR 3) is built | A short list for the owner, F7's organizations among it |

@@ -160,6 +160,29 @@ te_pa_ml_loyalty_value = {
 	multiply = -1
 }
 
+# friction: 7 x the country's cultural friction, at most 21, on the cultural-majority and fascist organizations only
+# (te_pa_org_friction_kind; the Byzantium play-test feedback's F7.3 and F7.4, the design
+# docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md § 5.2): many distinct newcomers arriving or not yet
+# settled in, more so in hard times for the primary cultures, feed the movements of the cultural majority and the
+# fascists. It reads only the country's stored figure, var:te_fr_xe (Cultural Friction, te_fric_effects.txt: X_eff, 0 to
+# 3, absent while its rule is off), never a culture: friction is a system of its own, which the organizations read only
+# as a number (§ 8.1; test_pa_org.py holds the read to the variable).
+te_pa_ml_friction_pts = 7
+te_pa_ml_friction_max = 21
+te_pa_ml_friction_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_org_friction_kind = yes
+			owner = { has_variable = te_fr_xe }
+		}
+		value = owner.var:te_fr_xe
+		multiply = te_pa_ml_friction_pts
+	}
+	max = te_pa_ml_friction_max
+	min = 0
+}
+
 # enacting: +8 while a law its movement opposes is being enacted (its enactment stance on the law in enactment below
 # neutral: the fight itself). The law is read only while one is being enacted.
 te_pa_ml_enacting_pts = 8
@@ -342,6 +365,7 @@ te_pa_org_mil_raw = {
 	if = { limit = { has_variable = te_pa_ml_lockout } add = var:te_pa_ml_lockout }
 	if = { limit = { has_variable = te_pa_ml_activism } add = var:te_pa_ml_activism }
 	if = { limit = { has_variable = te_pa_ml_loyalty } add = var:te_pa_ml_loyalty }
+	if = { limit = { has_variable = te_pa_ml_friction } add = var:te_pa_ml_friction }
 	if = { limit = { has_variable = te_pa_ml_enacting } add = var:te_pa_ml_enacting }
 	if = { limit = { has_variable = te_pa_ml_repress } add = var:te_pa_ml_repress }
 	if = { limit = { has_variable = te_pa_ml_outrage } add = var:te_pa_ml_outrage }

@@ -258,6 +258,8 @@ te_demog_walks = {
 	te_demog_work_walk_init = yes
 	# the Map Room's own sums (te_journal_map_effects.txt), whatever the rule
 	te_jmap_walk_init = yes
+	# Cultural Friction's weighted newcomers (te_fric_effects.txt), whatever the Demographics rule
+	te_fric_walk_init = yes
 	every_scope_pop = {
 		change_local_variable = { name = te_dg_w_pop add = total_size }
 		change_local_variable = { name = te_dg_w_lit add = te_demog_pop_literate }
@@ -319,6 +321,7 @@ te_demog_walks = {
 		}
 		te_demog_work_walk_pop = yes
 		te_jmap_walk_pop = yes
+		te_fric_walk_pop = yes
 	}
 	set_variable = { name = te_dg_walk_pop value = local_var:te_dg_w_pop }
 	set_variable = { name = te_dg_lit value = { value = local_var:te_dg_w_lit divide = { value = local_var:te_dg_w_pop min = 1 } } }
@@ -359,6 +362,7 @@ te_demog_walks = {
 	te_demog_gini_band_store = yes
 	te_demog_work_walk_store = yes
 	te_jmap_walk_store = yes
+	te_fric_walk_store = yes
 	# buildings: capital in private, cooperative and state hands; ownership levels
 	set_local_variable = { name = te_dg_w_priv value = 0 }
 	set_local_variable = { name = te_dg_w_self value = 0 }

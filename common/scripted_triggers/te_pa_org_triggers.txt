@@ -155,3 +155,13 @@ te_pa_org_not_shut = {
 		te_pa_org_pl_kept_lately = yes
 	}
 }
+
+# Scope: a political movement, an organization. One of the two kinds Cultural Friction feeds (its militancy term,
+# te_pa_ml_friction_value; the design docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md § 5.2): the
+# cultural-majority movement, "nationalist" in the owner's note (2026-12-07), and the fascists.
+te_pa_org_friction_kind = {
+	OR = {
+		is_political_movement_type = movement_cultural_majority
+		is_political_movement_type = movement_fascist
+	}
+}

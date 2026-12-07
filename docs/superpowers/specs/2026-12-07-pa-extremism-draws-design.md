@@ -5,7 +5,9 @@ The design for F7.1, F7.3 and F7.4 of the owner's Byzantium play-test feedback
 (`docs/superpowers/plans/2026-12-07-byzantium-wave-1.md`). F7.2, the loyal following's term on militancy, was built in wave
 1's PR 4 (#2446).
 
-- **Status:** design only, for the owner to review. Nothing is built; the build is wave 2.
+- **Status:** built, all four packages of § 9 in one PR (the owner, 2026-12-07, in review of #2447: every call of
+  § 10 but decisions 4 and 6, whose answers are in the table). The map and panel line of decision 13 wait for the
+  play-test. The system as built: `docs/systems/mod_systems/cultural_friction.md`.
 - **Written against:** `main` at `e3159a7`.
 - **Builds on:**
   - the Private Actors organizations (`docs/systems/mod_systems/private_actors.md` § Organizations;
@@ -491,27 +493,28 @@ Estimates: package 1 adds about ten scripted effects, package 2 two and package 
 
 ## 10. Decisions for the owner
 
-My calls, each with what I'd do. The owner's answer goes in the last column.
+My calls, each with what I'd do. The owner's answers (2026-12-07, in review of #2447: "Couple comments below, otherwise
+agree with suggestions") are in the last column.
 
 | # | Question | My call | The owner's answer |
 |---|---|---|---|
-| 1 | Count arrivals in incorporated states only? | Yes: the backlash is the home public's | |
-| 2 | Traditions only as a step closer, since most vanilla cultures carry none? | Yes, −0.1 for a shared one | |
-| 3 | Distance's weights: heritage 0.4, language 0.3, religion 0.3, half for a shared group? | Yes; package 1's table shows them on real cultures | |
-| 4 | The era factor: the country's Civil Rights Movement and Social Justice Movements (1.0, 0.75, 0.5), on heritage only? Or by date? Should religion fade too? | Technology, heritage only | |
-| 5 | The stock: newcomers by recency (a decaying sum of arrivals, its half-life 15 to 25 years by acceptance), not every unaccepted minority? | Yes | |
-| 6 | "A generation ago": a separate 25-year baseline of the primary cultures' standard of living, not SoL Expectations' ten-year one? | Yes | |
-| 7 | F7.1: radicalism at large moves support (±0.25), with no new militancy term, since activism and PR 4's term already count it? | Yes | |
-| 8 | The weights between support and the organization (§ 5.3), and twice the fascists' friction for the cultural majority? | Yes, as starting values; package 1's log calibrates them | |
-| 9 | Add an integration policy of its own (a decree, a law, an institution), or rely on the levers of § 6 and F2? | Rely on § 6 and F2 for now | |
-| 10 | The nativist event (`social_tensions_events.12`): a second path at friction 1, its answers unchanged? | Yes | |
-| 11 | Keep the census wave's open-borders +0.10 beside friction? | Keep: it is the choice's signal | |
-| 12 | A rule of its own, On by default, or under Social Movements? | Its own | |
-| 13 | A map or a panel line, beyond the modifiers, the concept and the militancy hover? | Wait for package 2's play-test | |
-| 14 | Other movements: reactionary (vanilla registers its support keys) at half the fascists' weight? The religious nationalists have no registered keys | Not in the first build | |
-| 15 | National only, or a state's own newcomers weighting its share (for example national × (0.75 + 0.25 × the state's share against the country's))? | National first; local later if the play-test wants it | |
-| 16 | Should friction also radicalize the newcomers themselves, a backlash both ways? | Not here: a later design on the minority movements | |
-| 17 | The identity bar (§ 8.1): friction as a national measure of backlash in a system of its own, which the organizations read only as a number. Within the bar? | Yes: no people is chosen for any action | |
+| 1 | Count arrivals in incorporated states only? | Yes: the backlash is the home public's | Agreed |
+| 2 | Traditions only as a step closer, since most vanilla cultures carry none? | Yes, −0.1 for a shared one | Agreed |
+| 3 | Distance's weights: heritage 0.4, language 0.3, religion 0.3, half for a shared group? | Yes; package 1's table shows them on real cultures | Agreed |
+| 4 | The era factor: the country's Civil Rights Movement and Social Justice Movements (1.0, 0.75, 0.5), on heritage only? Or by date? Should religion fade too? | Technology, heritage only | Technology, heritage only; and Cultural Plurality lowers the heritage factor further, by 0.25 at every tier ("Might want cultural plurality to reduce further"), through a new script-only modifier type, `country_friction_heritage_weight_add`, so it can be reused |
+| 5 | The stock: newcomers by recency (a decaying sum of arrivals, its half-life 15 to 25 years by acceptance), not every unaccepted minority? | Yes | Agreed |
+| 6 | "A generation ago": a separate 25-year baseline of the primary cultures' standard of living, not SoL Expectations' ten-year one? | Yes | No: SoL Expectations' ten-year half-life ("I think just the 10 year one is okay") |
+| 7 | F7.1: radicalism at large moves support (±0.25), with no new militancy term, since activism and PR 4's term already count it? | Yes | Agreed |
+| 8 | The weights between support and the organization (§ 5.3), and twice the fascists' friction for the cultural majority? | Yes, as starting values; package 1's log calibrates them | Agreed |
+| 9 | Add an integration policy of its own (a decree, a law, an institution), or rely on the levers of § 6 and F2? | Rely on § 6 and F2 for now | Agreed |
+| 10 | The nativist event (`social_tensions_events.12`): a second path at friction 1, its answers unchanged? | Yes | Agreed |
+| 11 | Keep the census wave's open-borders +0.10 beside friction? | Keep: it is the choice's signal | Agreed |
+| 12 | A rule of its own, On by default, or under Social Movements? | Its own | Agreed |
+| 13 | A map or a panel line, beyond the modifiers, the concept and the militancy hover? | Wait for package 2's play-test | Agreed |
+| 14 | Other movements: reactionary (vanilla registers its support keys) at half the fascists' weight? The religious nationalists have no registered keys | Not in the first build | Agreed |
+| 15 | National only, or a state's own newcomers weighting its share (for example national × (0.75 + 0.25 × the state's share against the country's))? | National first; local later if the play-test wants it | Agreed |
+| 16 | Should friction also radicalize the newcomers themselves, a backlash both ways? | Not here: a later design on the minority movements | Agreed |
+| 17 | The identity bar (§ 8.1): friction as a national measure of backlash in a system of its own, which the organizations read only as a number. Within the bar? | Yes: no people is chosen for any action | Agreed |
 
 ## 11. Left to the builders
 

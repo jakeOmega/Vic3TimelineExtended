@@ -1057,6 +1057,10 @@ social_tensions_events.12 = {
 				is_interest_group_type = ig_rural_folk
 				ig_clout >= 0.10
 			}
+			# Or Cultural Friction at 1 or more, whatever the laws: many distinct newcomers arriving or not yet
+			# settled in (cultural_friction.md; the design's package 4, decision 10). The discriminated pops stay
+			# required on both paths, as the description speaks of "our discriminated communities".
+			te_fric_high = yes
 		}
 	}
 

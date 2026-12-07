@@ -1,0 +1,210 @@
+﻿# Cultural Friction (docs/systems/mod_systems/cultural_friction.md; the design,
+# docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md § 4 and § 5): a yearly national figure of the backlash
+# among the primary cultures against arrivals, weighted by how distinct the newcomers are. Its own system (te_fr_
+# variables, te_fric_ names): the organizations read only its stored figure, var:te_fr_xe (§ 8.1, the identity bar).
+# scripts/analysis/cultural_friction_model.py is the Python twin of this arithmetic, and test_cultural_friction.py
+# holds the script to it. Every size here is the design's starting value, for package 1's log (TE_FRICTION) to
+# calibrate.
+
+# ---------------------------------------------------------------------------
+# Distance (§ 4.1): a pop not of a primary culture, 0 to 1. Heritage, language and religion, each its full weight for
+# neither, half for a shared group (a religion sharing a heritage trait with the state religion), none for a shared
+# trait (the state religion); a shared tradition a step closer, never below 0.
+# ---------------------------------------------------------------------------
+te_fric_heritage_weight = 0.4
+te_fric_language_weight = 0.3
+te_fric_religion_weight = 0.3
+te_fric_group_share = 0.5
+te_fric_tradition_step = 0.1
+
+# The era factor (§ 4.2): the heritage part fades a step at Civil Rights Movement (era 7) and another at Social
+# Justice Movements (era 9), the two technologies the mod's citizenship laws read to raise acceptance across heritage
+# lines, and further by country_friction_heritage_weight_add (Cultural Plurality's, -0.25 at every tier: the owner,
+# 2026-12-07, on decision 4). Language and religion don't fade. Country scope.
+te_fric_era_step = 0.25
+te_fric_heritage_factor = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = civil_rights_movement }
+		subtract = te_fric_era_step
+	}
+	if = {
+		limit = { has_technology_researched = social_justice_movements }
+		subtract = te_fric_era_step
+	}
+	add = modifier:country_friction_heritage_weight_add
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The flow (§ 4.3): a state's weighted net arrivals over a year, from its readings a year apart. A reading younger
+# than te_fric_min_months makes no flow and is kept (fast mode's and the console's walks, § 11); a flow larger than
+# te_fric_guard_share of the state's people is a change of primary cultures, not migration, and counts nothing (U3).
+# ---------------------------------------------------------------------------
+te_fric_min_months = 11
+te_fric_guard_share = 0.25
+
+# ---------------------------------------------------------------------------
+# The country's yearly step (§ 4.3 to § 4.6). The half-lives convert with rate = ln 2 / half-life, a yearly rate, as
+# sol_expectations_adaptation_rate_value does a monthly one (script has no exponent).
+# ---------------------------------------------------------------------------
+te_fric_ln2 = 0.69315
+# B, the usual level of arrivals: a ten-year half-life, SoL Expectations' (§ 4.5)
+te_fric_usual_half_life = 10
+# G, the primary cultures' standard of living a while ago: SoL Expectations' ten-year half-life too (the owner,
+# 2026-12-07, on decision 6: "I think just the 10 year one is okay"), in place of the design's 25-year generation
+te_fric_generation_half_life = 10
+# The stock's half-life (§ 4.4): 25 years at no acceptance, 15 at full, h = 25 - 0.1 x the newcomers' acceptance
+te_fric_stock_half_life_max = 25
+te_fric_stock_half_life_per_acceptance = 0.1
+# X (§ 4.5): 0.4 x f / 5 + 0.3 x max(0, f - B) / 5 + 0.3 x s / 100, at most 3
+te_fric_rate_weight = 0.4
+te_fric_rate_scale = 5
+te_fric_surprise_weight = 0.3
+te_fric_surprise_scale = 5
+te_fric_stock_weight = 0.3
+te_fric_stock_scale = 100
+te_fric_max = 3
+# The SoL factor (§ 4.6): m = 1 - 0.1 x (P - G), held to 0.5 to 1.5
+te_fric_sol_slope = 0.1
+te_fric_sol_factor_min = 0.5
+te_fric_sol_factor_max = 1.5
+
+te_fric_usual_rate = {
+	value = te_fric_ln2
+	divide = te_fric_usual_half_life
+}
+te_fric_generation_rate = {
+	value = te_fric_ln2
+	divide = te_fric_generation_half_life
+}
+# Country scope, in the step, its newcomers' acceptance stored (te_fr_acc, 0 to 100): ln 2 / h.
+te_fric_stock_rate = {
+	value = te_fric_ln2
+	divide = {
+		value = var:te_fr_acc
+		multiply = te_fric_stock_half_life_per_acceptance
+		multiply = -1
+		add = te_fric_stock_half_life_max
+	}
+}
+# Country scope, in the step, f, s and B (where it has one) stored: X.
+te_fric_x_value = {
+	value = var:te_fr_f
+	multiply = te_fric_rate_weight
+	divide = te_fric_rate_scale
+	if = {
+		limit = { has_variable = te_fr_b }
+		add = {
+			value = var:te_fr_f
+			subtract = var:te_fr_b
+			min = 0
+			multiply = te_fric_surprise_weight
+			divide = te_fric_surprise_scale
+		}
+	}
+	add = {
+		value = var:te_fr_sp
+		multiply = te_fric_stock_weight
+		divide = te_fric_stock_scale
+	}
+	max = te_fric_max
+}
+# Country scope, in the step, the gap stored (te_fr_gp, P - G): m.
+te_fric_sol_factor = {
+	value = var:te_fr_gp
+	multiply = te_fric_sol_slope
+	multiply = -1
+	add = 1
+	min = te_fric_sol_factor_min
+	max = te_fric_sol_factor_max
+}
+
+# ---------------------------------------------------------------------------
+# What it moves (§ 5.1): four state modifiers, from each incorporated state's yearly pulse (te_fric_state_refresh).
+# Their per-unit lines are in te_fric_modifiers.txt; these are their thresholds and caps, and each one's
+# cultural-majority line per unit, which the self-check friction_support_read adds up.
+# ---------------------------------------------------------------------------
+# Cultural Friction shows from X_eff 0.05
+te_fric_show_min = 0.05
+# Radical Mood and Loyal Mood: the country's radical share less its loyalist share (or the reverse), from 0.01, at most
+# 0.5
+te_fric_mood_min = 0.01
+te_fric_mood_max = 0.5
+# Hard Times: the primary cultures' standard of living below its baseline, from 0.1 of a point, at most 5 points
+te_fric_hard_min = 0.1
+te_fric_hard_max = 5
+# The modifiers' cultural-majority lines per unit (te_fric_modifiers.txt; test_cultural_friction.py holds them equal)
+te_fric_cm_friction_unit = 0.3
+te_fric_cm_mood_unit = 0.5
+te_fric_cm_hard_unit = 0.03
+
+# State scope: the owner's radical share less its loyalist share, -1 to 1 (both run 0 to 1 and read as values in a
+# country, as the organizations' loyalty term reads them).
+te_fric_mood_value = {
+	value = 0
+	owner = {
+		add = radical_fraction
+		subtract = loyalist_fraction
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Display (the concept's hover, concept_cultural_friction): the player's figures, 0 while the country has none.
+# ---------------------------------------------------------------------------
+te_fric_show_f = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fr_f }
+		value = var:te_fr_f
+	}
+}
+te_fric_show_b = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fr_b }
+		value = var:te_fr_b
+	}
+}
+te_fric_show_s = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fr_sp }
+		value = var:te_fr_sp
+	}
+}
+te_fric_show_acc = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fr_acc }
+		value = var:te_fr_acc
+	}
+}
+te_fric_show_gap = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fr_gp }
+		value = var:te_fr_gp
+	}
+}
+te_fric_show_m = {
+	value = 1
+	if = {
+		limit = { has_variable = te_fr_sm }
+		value = var:te_fr_sm
+	}
+}
+te_fric_show_x = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fr_x }
+		value = var:te_fr_x
+	}
+}
+te_fric_show_xe = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fr_xe }
+		value = var:te_fr_xe
+	}
+}

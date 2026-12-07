@@ -149,6 +149,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `pa_ties_ranked` (playtest notes U1, 2026-12-04) | the first row sync of a firm the Politics section names as a group's largest patron (`te_pa_pv_f1`), giving half the group's patronage or more (`te_pa_pv_u1` 0.5) of a group whose multiplier is 0.1 or more, so its record is far above the floor a quarter's fade could take it under | `n` 1 or more: the Political Ties' `ordered_interest_group` reads the firm's records through `te_pa_gen_tie_pu` and `scope:te_pa_tie_firm` | `n` 0: the value reads nothing through the saved scope, and every firm's page says it gives no patronage | a generated `if` chain a group on the firm, writing each group's record onto the row and ranking there |
 | `od_movement_ideology` (the follow-up of 2026-12-04, items 626 to 630) | the first turn in a game of an organization whose type may hold more than one ideology (`te_pa_gen_od_ideology_several`: the cultural minority, the socialist, the fascist, the pro-slavery, absolutist, Carlist and Miguelist types) | `has_ideology` on the movement reads true for one of its type's ideologies and false for the labor ideology, which none of those types holds: `te_pa_gen_od_best` picks the Demand by the ideology the movement holds | none of its type's ideologies reads true, or the labor ideology does: `has_ideology` does not read a movement's ideology | built: the choice's last branch, the type's own ideology, so a cultural minority asks by its first pluralist ideology (the National Supremacy one) whatever its core; to drop the read, generate one branch a type |
 | `org_local_modifier` **OK 2026-12-04** (a harness session on a copy of the owner's November 2029 save: a local asked for in Byzantium's capital through the button's own script; at the next state pulse `mult=0.10 radicals=-0.889>-0.895 support=0.395>0.419`) (holding requests step 4, an organization's locals) | armed in the state pulse at the first local in a game about to take its modifier (`te_pa_local_<type>`) where the state has none, its multiplier above 0 (`te_pa_lc_sc_one`), with the state's sums of `state_radicals_from_political_movements_mult` and `state_pop_support_<type>_mult` read before; read at that state's next pulse, before its refresh, while that copy still stands (a copy gone in between, or the local ended outside the pulse, `te_pa_lc_end`, lets the arm go, and the next local arms it again). The sums are a month apart: a law or technology that moves either sum that month, or the state changing owner, opens a gap, so a first miss logs `TE_SELF_CHECK RETRY` and the next local is read again; BROKEN needs two misses in a row (item 763) | each sum moved by its line times the multiplier, −0.1 and +0.2 (within 0.005; the line prints `mult`, and each sum before and after) | the sums did not move, or moved by other amounts: the engine does not read a script-applied state modifier's movement support or radicals lines | the movement's support through its country-wide money modifier (`te_pa_mvmoney_<type>`, scaled by the locals' strength), and no radicals line |
+| `friction_flow_bounded` (Cultural Friction's U1, its own rule, on by default: `cultural_friction.md`) | the first incorporated state whose people grew by net arrivals of more than 1% in a year and whose newcomers weigh 5% of its people or more, at its yearly walk a year after its first reading (from the first full year after loading) | the weighted flow is at most the state's own net arrivals (5% over, plus a thousandth of the people): the newcomers weigh at most 1 a head and are among the people. The line gives `flow`, `residual` and `weighted_share`; a negative flow in a growing state (its natives arriving while its newcomers settle in) is no failure | the walk's natural rate or the readings are off: the flow counts more newcomers than the state gained | the census's own net migration × the state's weighted share of non-primary people |
+| `friction_support_read` (Cultural Friction's U2) | the first state refresh with a country's friction (`te_fr_xe`) at 0.2 or more whose four modifiers' cultural-majority part moved by 0.05 or more since the last (a `START` line gives the figure wanted); the verdict a week later, through the owner (`te_fric.1`) | the state's `state_pop_support_movement_cultural_majority_mult` is the one before, less the last refresh's part, plus this one's, to 0.01: the engine sums the four modifiers' lines at their multipliers | the sum is off, or another line moved in the week (the line names both figures: read the state's modifiers) | a ladder of static modifiers at tenths, the census's pattern |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -4837,3 +4839,46 @@ page names the two terms that raise it most (`private_actors.md` § Organization
      the sentence may name "a radical country".
 793. **The weight.** Whether 35 points either way feels right, and whether the country's mood stands in well for a
      movement's own following (a minority's movement in a loyal country is held back as much as the majority's).
+
+### Byzantium feedback F7: Cultural Friction (items 794 to 805; 2026-12-07)
+
+A yearly figure of the primary cultures' backlash against arrivals, weighted by how unlike them the newcomers are
+(`docs/systems/mod_systems/cultural_friction.md`; the design, `docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md`).
+Its own rule, Cultural Friction, on by default. All four packages are built: the measure, the four state modifiers,
+the organizations' friction term and the nativist event's second path. The sizes are the design's starting values:
+read the figures before judging what they move. Nothing appears in the first year after loading, and the first
+flow comes a year after a state's first reading.
+
+794. **The log line.** In an observer run, each great power logs `TE_FRICTION tag=… f= B= s= acc= X= gap= m= Xe=` once
+     a year. Tabulate them with `python3 scripts/analysis/cultural_friction_model.py log <debug.log>`. Say whether the
+     countries known for immigration (the United States, Argentina, Brazil) read above the rest from the 1850s, and
+     whether any country sits at the cap of 3 for decades.
+795. **The concept's figures.** The Cultural Friction concept's hover lists the player's figures: Arrivals, Usual
+     Arrivals, Unsettled Newcomers, Newcomer Acceptance, the change in standard of living and Friction. They read 0 in
+     the first year, then match the player's `TE_FRICTION` line.
+796. **A trickle of the like.** A country whose newcomers are mostly of its heritage group and language (British into
+     the United States) reads friction under about 0.4; one taking as many newcomers of another heritage, language and
+     religion reads much higher.
+797. **The era.** After Civil Rights Movement, and again after Social Justice Movements, the same arrivals read lower
+     (the heritage part counts three quarters, then half). A Cultural Plurality bloc member reads lower again.
+798. **Cultural Friction, the modifier.** An incorporated state of a country with friction of 0.05 or more shows
+     Cultural Friction, raising the cultural majority movement's support by 0.30 and the fascists' by 0.15 per point
+     of friction. It is replaced, not stacked, at each yearly pulse.
+799. **The two moods.** A country with more radicals than loyalists shows Radical Mood in its states, one with more
+     loyalists Loyal Mood (each at the gap, at most half), never both. Compare the gap with vanilla's Politics panel.
+800. **Hard Times.** A country whose primary cultures' standard of living falls below its level of recent years shows
+     Hard Times in its states, a little more support for both movements per point of the fall, at most 5 points.
+801. **The movements.** Over a decade of heavy arrivals, the cultural majority and fascist movements' support rises in
+     the states that receive them. Say whether the rise is too slow, too fast or about right.
+802. **The organizations' term.** A cultural majority or fascist organization's militancy hover shows a Cultural
+     Friction line, 7 per point of the country's friction, at most 21; no other kind of organization shows it.
+803. **The nativist event.** "The Man on the Platform" (`social_tensions_events.12`) can fire in a country with
+     friction of 1 or more and a pop below half acceptance, even with no discriminatory law in force and the Rural
+     Folk weak.
+804. **A conquest.** A state just conquered or released counts no arrivals for its first year under its new owner:
+     annexation is not immigration. A formation that makes the newcomers a primary culture logs a
+     `TE_INFO friction_guard` line for each state where it moved more than a quarter of the people, and counts nothing
+     there that year.
+805. **The rule off.** Switched off in a running game, each country's figures and each state's four modifiers go at
+     their next yearly pulse, and the organizations' term reads 0; switched back on, the readings start again and the
+     first figures come a year later.

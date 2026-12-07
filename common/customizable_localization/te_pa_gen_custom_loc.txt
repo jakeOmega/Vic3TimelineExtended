@@ -12049,50 +12049,54 @@ te_pa_org_ml_top1_c = {
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 8 }
-		localization_key = te_pa_org_ml_name_enacting
+		localization_key = te_pa_org_ml_name_friction
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 9 }
-		localization_key = te_pa_org_ml_name_repress
+		localization_key = te_pa_org_ml_name_enacting
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 10 }
-		localization_key = te_pa_org_ml_name_outrage
+		localization_key = te_pa_org_ml_name_repress
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 11 }
-		localization_key = te_pa_org_ml_name_hardship
+		localization_key = te_pa_org_ml_name_outrage
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 12 }
-		localization_key = te_pa_org_ml_name_share
+		localization_key = te_pa_org_ml_name_hardship
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 13 }
-		localization_key = te_pa_org_ml_name_demand
+		localization_key = te_pa_org_ml_name_share
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 14 }
-		localization_key = te_pa_org_ml_name_recog
+		localization_key = te_pa_org_ml_name_demand
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 15 }
-		localization_key = te_pa_org_ml_name_deal
+		localization_key = te_pa_org_ml_name_recog
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 16 }
-		localization_key = te_pa_org_ml_name_favor
+		localization_key = te_pa_org_ml_name_deal
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 17 }
-		localization_key = te_pa_org_ml_name_posture
+		localization_key = te_pa_org_ml_name_favor
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 18 }
-		localization_key = te_pa_org_ml_name_defeat
+		localization_key = te_pa_org_ml_name_posture
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 19 }
+		localization_key = te_pa_org_ml_name_defeat
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 20 }
 		localization_key = te_pa_org_ml_name_convict
 	}
 	text = {
@@ -12131,50 +12135,54 @@ te_pa_org_ml_top2_c = {
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 8 }
-		localization_key = te_pa_org_ml_name_enacting
+		localization_key = te_pa_org_ml_name_friction
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 9 }
-		localization_key = te_pa_org_ml_name_repress
+		localization_key = te_pa_org_ml_name_enacting
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 10 }
-		localization_key = te_pa_org_ml_name_outrage
+		localization_key = te_pa_org_ml_name_repress
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 11 }
-		localization_key = te_pa_org_ml_name_hardship
+		localization_key = te_pa_org_ml_name_outrage
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 12 }
-		localization_key = te_pa_org_ml_name_share
+		localization_key = te_pa_org_ml_name_hardship
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 13 }
-		localization_key = te_pa_org_ml_name_demand
+		localization_key = te_pa_org_ml_name_share
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 14 }
-		localization_key = te_pa_org_ml_name_recog
+		localization_key = te_pa_org_ml_name_demand
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 15 }
-		localization_key = te_pa_org_ml_name_deal
+		localization_key = te_pa_org_ml_name_recog
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 16 }
-		localization_key = te_pa_org_ml_name_favor
+		localization_key = te_pa_org_ml_name_deal
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 17 }
-		localization_key = te_pa_org_ml_name_posture
+		localization_key = te_pa_org_ml_name_favor
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 18 }
-		localization_key = te_pa_org_ml_name_defeat
+		localization_key = te_pa_org_ml_name_posture
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 19 }
+		localization_key = te_pa_org_ml_name_defeat
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 20 }
 		localization_key = te_pa_org_ml_name_convict
 	}
 	text = {

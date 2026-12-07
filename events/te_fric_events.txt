@@ -1,0 +1,16 @@
+﻿# Cultural Friction (docs/systems/mod_systems/cultural_friction.md): hidden events only.
+namespace = te_fric
+
+# The self-check friction_support_read's verdict, a week after its reading (te_fric_selfcheck_support_arm, which fires
+# this on the state's owner: a delayed state event never runs). Every state holding a reading gives its verdict.
+te_fric.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		every_scope_state = {
+			limit = { has_variable = te_fr_u2_want }
+			te_fric_selfcheck_support_verdict = yes
+		}
+	}
+}

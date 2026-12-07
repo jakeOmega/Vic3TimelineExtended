@@ -1919,6 +1919,8 @@ principle_cultural_plurality_1 = {
 		country_mass_migration_attraction_mult = 0.25
 		state_pop_support_movement_cultural_majority_mult = -0.25
 		state_pop_support_movement_cultural_minority_mult = -0.1
+		# Cultural Friction's heritage weight (cultural_friction.md; the owner, 2026-12-07)
+		country_friction_heritage_weight_add = -0.25
 	}
 
 	leader_modifier = {
@@ -1962,6 +1964,8 @@ principle_cultural_plurality_2 = {
 		country_mass_migration_attraction_mult = 0.25
 		state_pop_support_movement_cultural_majority_mult = -0.5
 		state_pop_support_movement_cultural_minority_mult = -0.2
+		# Cultural Friction's heritage weight (cultural_friction.md; the owner, 2026-12-07)
+		country_friction_heritage_weight_add = -0.25
 		state_education_access_add = 0.05
 	}
 
@@ -1991,6 +1995,8 @@ principle_cultural_plurality_3 = {
 		country_mass_migration_attraction_mult = 0.25
 		state_pop_support_movement_cultural_majority_mult = -0.5
 		state_pop_support_movement_cultural_minority_mult = -0.2
+		# Cultural Friction's heritage weight (cultural_friction.md; the owner, 2026-12-07)
+		country_friction_heritage_weight_add = -0.25
 		state_education_access_add = 0.05
 		country_tech_spread_mult = 0.25
 		state_min_cultural_acceptance_delta_add = 5
@@ -2020,6 +2026,8 @@ principle_cultural_plurality_4 = {
 		country_mass_migration_attraction_mult = 0.25
 		state_pop_support_movement_cultural_majority_mult = -0.5
 		state_pop_support_movement_cultural_minority_mult = -0.3
+		# Cultural Friction's heritage weight (cultural_friction.md; the owner, 2026-12-07)
+		country_friction_heritage_weight_add = -0.25
 		state_education_access_add = 0.05
 		country_tech_spread_mult = 0.25
 		state_min_cultural_acceptance_delta_add = 10
@@ -2055,6 +2063,8 @@ principle_cultural_plurality_5 = {
 		country_mass_migration_attraction_mult = 0.25
 		state_pop_support_movement_cultural_majority_mult = -0.75
 		state_pop_support_movement_cultural_minority_mult = -0.4
+		# Cultural Friction's heritage weight (cultural_friction.md; the owner, 2026-12-07)
+		country_friction_heritage_weight_add = -0.25
 		state_education_access_add = 0.05
 		country_tech_spread_mult = 0.25
 		state_min_cultural_acceptance_delta_add = 10
