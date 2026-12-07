@@ -359,21 +359,52 @@ strong term for radicals against loyalists.
 **What the script does now.** This is most likely the cultural-majority movement. Since slice B2 it is hosted as a
 Vanguard in the paramilitary flavor (`ORG_VANGUARD_B2`, `ORG_ARCHETYPE` in `private_actors_config.py`). Its base
 militancy is 27, second only to the fascists' 30, before any other term counts, and its armed wing opens from
-Militant. Activism reads the loyal following only indirectly, and other terms (the base, the voice's ideology, lockout,
-repression, outrage) can carry an organization to Armed with a loyal movement behind it. The row's hover lists the
-terms but doesn't say why they outweigh a loyal base.
+Militant. The row's hover lists the terms but doesn't say why they outweigh a loyal base.
+
+**The organization's terms in this game** (the owner's screenshot of its militancy hover, 2026-12-07):
+
+| Term | Points |
+|---|---|
+| Its kind | +27.0 |
+| Its voice's temperament | +15.0 |
+| Its voice's ideology | +3.0 |
+| Grievance | +10.8 |
+| Shut out of power, for 21 years | +11.6 |
+| Activism | 0.0 |
+| Repression | +15.0 |
+| Its leaders convicted | −12.5 |
+| Every other term | 0.0 |
+| **Militancy** | **70** |
+
+- **It sits exactly on Armed's line.** The paramilitary flavor's lines are 25 (Militant), 50 (Underground) and 70
+  (Armed) (`ORG_LINES`). It steps down only after two quarterly readings below 60, once it has held the stage a year.
+- **42 of the 70 come from who it is** (its kind and its voice), **37.4 from how the government has treated it**
+  (Grievance, 21 years shut out, repression), less 12.5 for its convicted leaders.
+- **The contented following has no term.** Activism counts vanilla's movement radicalism only above 25% (20 × (activism
+  − 0.25), floored at 0, `te_pa_ml_activism_value`), and "Shut out of power" scales slightly with activism (25 ×
+  activism × the size factor, + 5, × 1.5 when marginalized, `te_pa_org_values.txt`). A loyal following can at most
+  bring those to their floors; nothing it does takes militancy below them.
+
+**The owner's reading** (2026-12-07): "I think it makes sense that there is some militancy in the organization ... It
+just seems rather extreme when their members or at least the population sympathetic to them is generally extremely
+happy with the government. But I have been excluding them and restraining them for a while. So it does make sense
+they're not happy." The government's treatment counts and should; what is missing is the counterweight of a content
+following.
 
 **Directions to weigh.**
 
-- **A direct term on the supporters' radical share against their loyalist share,** strong (the owner's word): positive
-  for radicals and negative for loyalists.
+- **A signed term on the supporters' radical share against their loyalist share,** strong (the owner's word): radicals
+  add, loyalists subtract. A 95% loyal following should pull an organization like this one well below Armed, while
+  exclusion and repression still keep it above Moderate.
+- **Or, besides that, the following limits the organization's reach:** a small hard core can stay militant while its
+  sympathizers are content, but finds few recruits. A loyal following could lower the ceilings of its cells and armed
+  wing, so it may be Armed and weak.
 - **An explanation:** the organization's page names the leading terms in a sentence, such as "Armed despite a loyal
-  following: its leaders' ideology and years shut out of government drive it." This follows the 2026-12-03 notes'
+  following: its leaders' temperament and years shut out of government drive it." This follows the 2026-12-03 notes'
   U3, which gave the holdings' ceilings a breakdown.
-- **First step:** read this game's save with `scripts/analysis/pa_save_scan.py` for the organization's eighteen terms,
-  to see which carried it to Armed.
 
-**Open.** Whether script can read a movement's supporters' radical and loyalist shares directly is unverified.
+**Open.** Whether script can read a movement's supporters' radical and loyalist shares directly is unverified;
+vanilla's movement radicalism reads them only mixed with its other sources.
 
 ### F7.3 Immigration and cultural friction
 
