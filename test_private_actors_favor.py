@@ -182,6 +182,64 @@ class WriterTest(unittest.TestCase):
         self.assertLess(core_turn.index("te_pa_politics_turn = yes"), core_turn.index("te_pa_fv_turn = yes"))
 
 
+class FadeGraceTest(unittest.TestCase):
+    """F3 of the 2026-12-07 play-test feedback: the fade's resting level and grace period, the owner's figures."""
+
+    def test_the_numbers(self):
+        n = numbers()
+        self.assertEqual((n["te_pa_favor_rest"], n["te_pa_favor_grace_years"]), (20, 10))
+        # the resting level is the level Favored's point builds to, so a Favored firm's point never fades away
+        self.assertEqual(n["te_pa_favor_rest"], n["te_pa_favor_posture_cap"])
+
+    def test_the_fade_takes_a_share_of_the_excess_outside_the_grace(self):
+        fade = flat(block(VA, "te_pa_fv_by_fade"))
+        self.assertIn("limit = { te_pa_fv_in_grace = no } value = te_pa_v_fv subtract = te_pa_favor_rest min = 0 "
+                      "multiply = te_pa_favor_fade multiply = -1", fade)
+        turn = flat(block(FX, "te_pa_fv_turn"))
+        self.assertIn("limit = { te_pa_v_fv > te_pa_favor_rest te_pa_fv_in_grace = no } "
+                      "te_pa_favor_set = { BY = te_pa_fv_by_fade WHY = fade }", turn)
+        # unset reads 0, before every cut: a save from before the grace, or one a loss ended, has none
+        self.assertIn("te_pa_fv_v_touch > te_pa_fv_grace_cut", flat(block(TR, "te_pa_fv_in_grace")))
+        self.assertIn("has_variable = te_pa_fv_touch", flat(block(VA, "te_pa_fv_v_touch")))
+
+    def test_an_earn_or_a_spend_restarts_the_grace_and_a_loss_ends_it(self):
+        restarts = {"earned": "yes", "petition": "yes", "spent": "yes", "lost": "no", "fade": "no"}
+        ends = {"earned": "no", "petition": "no", "spent": "no", "lost": "yes", "fade": "no"}
+        for why in WHYS:
+            with self.subTest(why=why):
+                self.assertEqual(flat(block(TR, f"te_pa_fv_why_restarts_{why}")), f"always = {restarts[why]}")
+                self.assertEqual(flat(block(TR, f"te_pa_fv_why_ends_{why}")), f"always = {ends[why]}")
+        writer = flat(block(FX, "te_pa_favor_set"))
+        self.assertIn("te_pa_fv_why_restarts_$WHY$ = yes OR = { $BY$ > 0 $BY$ < 0 } "
+                      "NOT = { has_variable = te_pa_fv_quiet } } "
+                      "set_variable = { name = te_pa_fv_touch value = te_history_month_index }", writer)
+        self.assertIn("te_pa_fv_why_ends_$WHY$ = yes has_variable = te_pa_fv_touch } "
+                      "remove_variable = te_pa_fv_touch", writer)
+        # the stamp comes after Favor is written, so the grace never reads a half-made change
+        self.assertLess(writer.index("name = te_pa_fv value ="), writer.index("name = te_pa_fv_touch"))
+
+    def test_favoreds_point_does_not_restart_the_grace(self):
+        turn = flat(block(FX, "te_pa_fv_turn"))
+        self.assertIn("set_variable = { name = te_pa_fv_quiet value = 1 } "
+                      "te_pa_favor_set = { BY = te_pa_favor_posture WHY = earned } "
+                      "remove_variable = te_pa_fv_quiet", turn)
+        # the flag is set nowhere else, so every other earn restarts the grace
+        sets = [p.name for p in te_files("common", "events") if "name = te_pa_fv_quiet" in read(p.relative_to(ROOT))]
+        self.assertEqual(sets, ["te_pa_favor_effects.txt"])
+
+    def test_the_rows_carry_the_stamp_and_the_hovers_name_the_rule(self):
+        sync = flat(block(CORE_EFFECTS, "te_pa_row_sync"))
+        self.assertEqual(sync.count("FROM = te_pa_fv_touch TO = te_pa_r_fv_touch "), 2)  # a firm's row and an actor's
+        strings = loc()
+        for key in ("concept_te_pa_favor_desc", "te_pa_aw_fv_fade_tt", "te_pa_ma_row_fv_tt", "te_pa_row_fv_tt"):
+            with self.subTest(key=key):
+                self.assertIn("'te_pa_favor_rest')", strings[key])
+                self.assertIn("'te_pa_favor_grace_years')", strings[key])
+        for key in ("te_pa_ma_row_fv_tt", "te_pa_row_fv_tt"):
+            self.assertIn("$te_pa_row_fv_grace_line$", strings[key])
+        self.assertIn("'te_pa_row_fv_grace_year'", strings["te_pa_row_fv_grace_line"])
+
+
 class EarnTest(unittest.TestCase):
     """F2: the bases, the petition's double at the keep, the spans, the losses."""
 
@@ -934,7 +992,7 @@ class RuleAndClearTest(unittest.TestCase):
         self.assertIn("te_pa_favor_clear = yes", flat(block(CORE_EFFECTS, "te_pa_clear_firm")))
         resume = flat(block(FX, "te_pa_favor_resume"))
         for var in ("te_pa_fv_ease_until", "te_pa_fv_gov_again", "te_pa_fv_bk_until", "te_pa_fv_charter_month",
-                    "te_pa_fv_suit_month", "te_pa_fv_ts_out", "te_pa_fv_ts_in1", "te_pa_fv_ts_in2"):
+                    "te_pa_fv_suit_month", "te_pa_fv_ts_out", "te_pa_fv_ts_in1", "te_pa_fv_ts_in2", "te_pa_fv_touch"):
             self.assertIn(f"te_pa_month_shift = {{ VAR = {var} }}", resume)
         self.assertIn("te_pa_gen_fv_lg_shift = yes", resume)
 
@@ -944,6 +1002,8 @@ class RuleAndClearTest(unittest.TestCase):
         written = {w.replace("$S$", "out") for w in written if "$WHY$" not in w}
         transient = {"te_pa_fv_new", "te_pa_fv_g", "te_pa_fv_law", "te_pa_fv_lg", "te_pa_fv_n", "te_pa_fv_line_law",
                      "te_pa_fv_paid"}
+        # F3 of the 2026-12-07 play-test feedback: Favored's point's flag, removed in the same effect (te_pa_fv_turn)
+        transient |= {"te_pa_fv_quiet"}
         # the scandal's two are the country's, not the firm's: its refresh drops them once its month has passed
         # (MarkAndScandalTest), and a rule-off keeps them for the resume
         transient |= {"te_pa_fv_scandal_until", "te_pa_fv_scandal_kind"}

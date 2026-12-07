@@ -9,10 +9,39 @@
 # ---------------------------------------------------------------------------
 
 te_pa_favor_max = 100
-# A year's fade at the firm's turn, a share of what it holds (Grievance's pattern), so it is not banked for a
-# generation.
+# A year's fade at the actor's turn, a share of what it holds above the resting level (Grievance's pattern), so it is
+# not banked for a generation.
 te_pa_favor_fade = 0.05
+# The fade's resting level and grace period (F3 of the 2026-12-07 play-test feedback; the owner's figures,
+# docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md § F3): Favor at or below the level never fades, and
+# none fades for this many years after the government last earned or spent Favor with the actor (te_pa_fv_touch). The
+# level is the one the Favored posture builds to (te_pa_favor_posture_cap).
+te_pa_favor_rest = 20
+te_pa_favor_grace_years = 10
 te_pa_v_fv = { value = 0 if = { limit = { has_variable = te_pa_fv } value = var:te_pa_fv } }
+# The month the government last earned or spent Favor with the actor, 0 while it has none (a save from before the
+# grace period, or one a loss ended: no grace).
+te_pa_fv_v_touch = { value = 0 if = { limit = { has_variable = te_pa_fv_touch } value = var:te_pa_fv_touch } }
+# Any scope: the month the grace began for one still running (a stamp after it is within the grace).
+te_pa_fv_grace_cut = {
+	value = te_history_month_index
+	subtract = { value = te_pa_favor_grace_years multiply = 12 }
+}
+# Container scope, an actor's row (te_pa_row_sync copies te_pa_fv_touch to te_pa_r_fv_touch): the year the grace runs
+# out, the stamp's year plus the grace, for the Favor hovers; 0 with no grace running.
+te_pa_row_fv_grace_year = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_fv_touch
+			var:te_pa_r_fv_touch > te_pa_fv_grace_cut
+		}
+		value = var:te_pa_r_fv_touch
+		divide = 12
+		floor = yes
+		add = te_pa_favor_grace_years
+	}
+}
 
 # A change through te_pa_favor_set (te_pa_fv_new staged): earned and petition, what came in; spent, lost and faded,
 # what went out. Each 0 where the change was the other way (a floor at 0 can make a loss smaller than asked).
@@ -30,11 +59,17 @@ te_pa_fv_d_spent = { value = te_pa_fv_d_signed multiply = -1 min = 0 }
 te_pa_fv_d_lost = { value = te_pa_fv_d_signed multiply = -1 min = 0 }
 te_pa_fv_d_fade = { value = te_pa_fv_d_signed multiply = -1 min = 0 }
 
-# The year's fade, signed for te_pa_favor_set.
+# The year's fade, signed for te_pa_favor_set: the share of what it holds above the resting level, none within the grace.
 te_pa_fv_by_fade = {
-	value = te_pa_v_fv
-	multiply = te_pa_favor_fade
-	multiply = -1
+	value = 0
+	if = {
+		limit = { te_pa_fv_in_grace = no }
+		value = te_pa_v_fv
+		subtract = te_pa_favor_rest
+		min = 0
+		multiply = te_pa_favor_fade
+		multiply = -1
+	}
 }
 
 # ---------------------------------------------------------------------------

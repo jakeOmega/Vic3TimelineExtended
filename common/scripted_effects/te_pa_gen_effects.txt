@@ -129452,6 +129452,8 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_posture_hand_$MV$ } remove_variable = te_pa_mam_posture_hand_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv } } set_variable = { name = te_pa_mam_fv_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv } }
 		else_if = { limit = { has_variable = te_pa_mam_fv_$MV$ } remove_variable = te_pa_mam_fv_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_touch } } set_variable = { name = te_pa_mam_fv_touch_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_touch } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_touch_$MV$ } remove_variable = te_pa_mam_fv_touch_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_ret_acc } } set_variable = { name = te_pa_mam_inc_ret_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_ret_acc } }
 		else_if = { limit = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } remove_variable = te_pa_mam_inc_ret_acc_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_ret_y } } set_variable = { name = te_pa_mam_inc_ret_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_ret_y } }
@@ -129824,6 +129826,8 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_posture_hand } remove_variable = te_pa_posture_hand }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_$MV$ } } set_variable = { name = te_pa_fv value = scope:te_pa_home.var:te_pa_mam_fv_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_fv } remove_variable = te_pa_fv }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_touch_$MV$ } } set_variable = { name = te_pa_fv_touch value = scope:te_pa_home.var:te_pa_mam_fv_touch_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_touch } remove_variable = te_pa_fv_touch }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } } set_variable = { name = te_pa_inc_ret_acc value = scope:te_pa_home.var:te_pa_mam_inc_ret_acc_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_inc_ret_acc } remove_variable = te_pa_inc_ret_acc }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_ret_y_$MV$ } } set_variable = { name = te_pa_inc_ret_y value = scope:te_pa_home.var:te_pa_mam_inc_ret_y_$MV$ } }
@@ -130195,6 +130199,7 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_posture_$MV$ } remove_variable = te_pa_mam_posture_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_posture_hand_$MV$ } remove_variable = te_pa_mam_posture_hand_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_fv_$MV$ } remove_variable = te_pa_mam_fv_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_touch_$MV$ } remove_variable = te_pa_mam_fv_touch_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } remove_variable = te_pa_mam_inc_ret_acc_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_inc_ret_y_$MV$ } remove_variable = te_pa_mam_inc_ret_y_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_inc_rent_acc_$MV$ } remove_variable = te_pa_mam_inc_rent_acc_$MV$ }
@@ -130412,6 +130417,8 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_posture_hand_$MV$ } remove_variable = te_pa_mam_posture_hand_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_$MV$ } } set_variable = { name = te_pa_mam_fv_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_fv_$MV$ } remove_variable = te_pa_mam_fv_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_touch_$MV$ } } set_variable = { name = te_pa_mam_fv_touch_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_touch_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_touch_$MV$ } remove_variable = te_pa_mam_fv_touch_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_ret_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_ret_acc_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } remove_variable = te_pa_mam_inc_ret_acc_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_ret_y_$MV$ } } set_variable = { name = te_pa_mam_inc_ret_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_ret_y_$MV$ } }
@@ -131041,6 +131048,13 @@ te_pa_gen_ma_stamps_shift = {
 			scope:te_pa_home = { has_variable = te_pa_ma_gap }
 		}
 		change_variable = { name = te_pa_ma_sc_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_fv_touch
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_fv_touch add = scope:te_pa_home.var:te_pa_ma_gap }
 	}
 	if = {
 		limit = {

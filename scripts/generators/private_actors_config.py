@@ -388,6 +388,9 @@ MA_MIRROR_FIELDS: tuple = (
     # the three currencies, Grievance and the Restrained count, the posture and the player's hand on it, Favor
     "te_pa_funds", "te_pa_conn", "te_pa_stand", "te_pa_griev", "te_pa_restrained_q", "te_pa_posture",
     "te_pa_posture_hand", "te_pa_fv",
+    # the month the government last earned or spent Favor with it, for the fade's grace (F3 of the 2026-12-07
+    # play-test feedback; a month stamp, MA_MONTH_STAMPS)
+    "te_pa_fv_touch",
     *(f"te_pa_{k}_{end}" for k in MA_TALLIES for end in ("acc", "y")),
     # the holdings' strengths (none until S5)
     "te_pa_cartel", "te_pa_reg", "te_pa_press", "te_pa_found", "te_pa_town", "te_pa_lab",
@@ -418,6 +421,8 @@ MA_MIRROR_FIELDS: tuple = (
 # stamp is the one entry until S5 brings a module's.
 MA_MONTH_STAMPS: tuple = (
     "te_pa_ma_sc_month",
+    # Favor's grace (F3 of the 2026-12-07 play-test feedback): the month Favor was last earned or spent
+    "te_pa_fv_touch",
     # organizations (A1a): the stage's month (a stage is held a year before it falls), the defeat's and the year after
     # it; and the stamps A1a's terms and ceilings compare with the month that A1b's actions write (an amnesty's
     # pledge's end, a conviction's month, the months a network and a wing were exposed)
@@ -499,6 +504,8 @@ MA_DERIVED_FIELDS: tuple = (
 # in the same definition).
 MA_STAGED_FIELDS: tuple = (
     "te_pa_conn_new", "te_pa_fv_new", "te_pa_inc_amt", "te_pa_st_q0",
+    # Favor's grace (F3 of the 2026-12-07 play-test feedback): Favored's point, which doesn't restart it (te_pa_fv_turn)
+    "te_pa_fv_quiet",
     # organizations (A1a): the stage a change moves from and to, its reason and its ledger line's code, while
     # te_pa_org_stage_set runs
     "te_pa_org_from", "te_pa_org_to", "te_pa_org_why", "te_pa_org_verb",

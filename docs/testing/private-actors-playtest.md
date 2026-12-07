@@ -1641,8 +1641,9 @@ money without elections; and one country under Command Economy for item 307.
 316. **Losses.** Break a pledge (let a law pledge's deadline pass, or End the Relief Line early): -30, the End the
     Relief Line hover saying so first. Bring Suit, Levy on Rents, Close the Press, Send Troops or Break the Town: each
     hover says the firm's Favor falls by 5, and it does.
-317. **Fade and Favored.** A firm at Favor 40 holds 38 a turn later. A Favored firm below 20 gains 1 a year; at 20 or
-    more, nothing.
+317. **Fade and Favored.** A firm at Favor 40 that the government has not earned or spent Favor with for ten years
+    holds 39 a turn later (item 774 has the rule of 2026-12-07). A Favored firm below 20 gains 1 a year; at 20 or more,
+    nothing.
 318. **The Favors card.** On a firm's page, after the state's actions: "Favors", its Favor, and four buttons, Ease the
     Cartel and Stand Down, Back This Law and Back the Groups in Government, each its price and the firm's Favor on its
     hover, greyed with a reason a condition. "Back the Groups in Government" fits its button.
@@ -4747,3 +4748,26 @@ of the world's GDP, the same firms as before (`te_pa_dv_cap_min`). Items 659 to 
      firm branches out once its holdings at home are all at their ceilings. A firm is large when it may hold 3 or more
      concessions." Each figure shows as a number, not 0 or a raw key (the floor and the line are read through the
      player, as the step is).
+
+### Byzantium feedback F3: Favor rests at 20 and keeps for ten years (items 774 to 779; 2026-12-07)
+
+The owner's play-test of 2026-12-07 found Favor faded too fast to be saved for a request
+(`docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md` § F3). Now Favor of 20 or less never fades; above
+it, 5% of the excess fades a year, and none fades within ten years of the government earning or spending Favor with the
+firm or organization (`te_pa_fv_touch`). A loss of Favor ends the wait; Favored's yearly point does not restart it
+(`private_actors.md` § Favor).
+
+774. **The rest and the share.** On a save from before the change (no firm has a stamp, so none is in its grace), a
+     firm at Favor 60 holds 58 a turn later, one at 30 holds 29.5, and one at 20 or less holds what it had. The row's
+     hover and the Favor bar's "faded" line give the same figure.
+775. **An earn starts the wait.** Meet a firm's petition, or earn Favor with it by a law it wanted: at its next turns
+     nothing fades for ten years, and the row's Favor hover ends "Its Favor won't fade before <year>", ten years after
+     the earn. Spend Favor with it (Ease the Cartel, say): the year moves to ten years after the spend.
+776. **A loss ends it.** Refuse a petition of a firm in its grace: the hover's "won't fade before" line goes, and at its
+     next turn its Favor above 20 fades again.
+777. **Favored's point doesn't count.** Favor a firm with no stamp and Favor under 20: each year it gains 1, and the
+     hover shows no "won't fade before" line.
+778. **Organizations.** The same three readings on a Moderate organization (the Union's Favor hover on the
+     organization's row), with its own earns, a request (a spend) and a refusal.
+779. **The rule off and back on.** Switch the Private Actors rule off for two years and on again with a firm in its
+     grace: its "won't fade before" year moves on by the two years, as its other month stamps do.

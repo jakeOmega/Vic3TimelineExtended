@@ -18,16 +18,19 @@ follow them.
 
 | # | Note | Kind | Next step |
 |---|---|---|---|
-| F1 | Event frequency and repeats | measurement, then tuning | Measure in the next harness play-test; tune on the data |
-| F2 | Privileges for firms and organizations | new mechanic | Design spec |
-| F3 | Favor's fade feels bad | rules | Small design; could share F2's spec, since both touch Favor |
-| F4 | A Friendly Law pressing for long-settled law groups | rules | Small design, then one package |
-| F5 | Private actors on the map | display | Brainstorm, then a design |
-| F6 | The laboratory's research bonus is unexplained | display, maybe rules | Small design |
-| F7 | What draws people to extreme movements and their organizations | new mechanic | Design spec, the largest here |
+| F1 | Event frequency and repeats | measurement, then tuning | Wave 2: measure in a harness play-test; tune on the data |
+| F2 | Privileges for firms and organizations | new mechanic | Wave 2: design spec |
+| F3 | Favor's fade feels bad | rules | Wave 1: resting level and grace period (decided); the passive bonus with F2 |
+| F4 | A Friendly Law pressing for long-settled law groups | rules | Wave 2: a short scope (the clock is decided), then one package |
+| F5 | Private actors on the map | display | Wave 1: strength shading; wave 2: the brainstorm |
+| F6 | The laboratory's research bonus is unexplained | display and rules | Wave 1 (decided) |
+| F7 | What draws people to extreme movements and their organizations | new mechanic | Wave 1: F7.2's term and a design spec for the rest; wave 2: the build |
 
-Suggested order: F1's measurement first, since its tuning waits on the data; F6 and F4, which are small; F3; F5's
-brainstorm; then F2 and F7, which need full designs.
+**The order, as the owner set it on 2026-12-07** (`docs/superpowers/plans/2026-12-07-byzantium-wave-1.md`). Wave 1
+builds the small parts: F3's resting level and grace period, F6's laboratory research (a rule change and its display),
+F5's strength shading, F7.2's term for a loyal following, and the design spec for the rest of F7. Wave 2: F4, F1's
+measurement, the rest of F7, F3's passive bonus (with F2), F5's brainstorm and F2. The owner calls F7 the most
+important of the seven, and not the largest: the note went into most detail there, but the build need not be big.
 
 ## F1. Event frequency and repeats
 
@@ -81,9 +84,11 @@ brainstorm; then F2 and F7, which need full designs.
 **Open for the plan.**
 
 - **How to count vanilla's events.** The mod's events can be counted by a generated hook in each `immediate`, but
-  vanilla's can't without overriding them. Whether any game log names each event as it fires (the `event_scopes`
-  log family is a candidate), or whether a save keeps a usable history, is unverified. Without one of those, only the
-  mod's side can be measured directly.
+  vanilla's can't without overriding them. Whether any game log names each event as it fires, or whether a save keeps
+  a usable history, is unverified. The `event_scopes` log is an unlikely source: everything the repository has read
+  from it is the engine's startup list of the scope each hook and event expects (`scripting_best_practices.md`, the
+  treaty articles' hooks and `on_wargoal_added`), not a record of firings. Without one of those, only the mod's side
+  can be measured directly.
 - The run's shape: one long observer game or several, and from which start dates.
 - How to classify an event that is hidden for some countries, or shown only to players.
 
@@ -180,7 +185,18 @@ in a year against 54 earned unasked and 16 from petitions kept. Organizations ho
   requests; readier support for the government's laws. Whatever is picked should show on the firm's page, so the
   player can see what the balance is doing.
 
-**Open.** Does the same apply to organizations' Favor?
+**Decided (owner, 2026-12-07), for wave 1.**
+
+- **A fixed resting level of 20,** the level the Favored posture builds to. Favor at or below it never fades.
+- **Above it, 5% of the excess fades a year,** at the actor's turn as now.
+- **A grace period of 10 years** after the government last earned or spent Favor with the actor: no fade while it
+  runs. A loss (a refusal, a broken pledge, a hostile action) ends it at once. The Favored posture's yearly point does
+  not restart it.
+- **Organizations follow the same rule;** they share the code.
+- **A save from before the change starts with no grace:** an actor with no record of its last earn or spend fades by
+  the new rule at its next turn.
+- The resting level set by the actor's attitude, and the passive bonus, wait for wave 2, beside F2's design, since both
+  touch Favor.
 
 ## F4. A Friendly Law and long-settled law groups
 
@@ -201,6 +217,14 @@ petitions for a law and campaign money (§ Politics at Home). Nothing reads how 
 P3's stamp of the month each law group last earned Favor (`te_pa_fv_lg_<n>`) is a different thing: it tracks Favor,
 not the law.
 
+**What the firm already weighs, and what it misses.** Since pa5 a firm names the law it could move to by its side on
+the law times the law's chance to advance if enacted now (vanilla's `enactment_chance_for_law`), and drops a law below
+a 5% chance (§ Politics at Home, "Which law a firm names"). That chance answers whether the law would get through if
+the government started it, and reads mostly the interest groups' support. It says nothing of whether the government
+wants to start it. The owner's case (2026-12-07): a player who could have passed Freedom of Contract at any time for
+two centuries and never did. The chance can sit at 30 to 60% all that while, and the firm keeps pressing. A staleness
+factor reads what the chance can't: the government had the law within reach and declined it.
+
 **Directions to weigh.**
 
 - **Where the factor applies:** to the terms that seek a change (the worst law in force, the best law to move to), not
@@ -215,11 +239,18 @@ not the law.
 - **Related, beyond the note:** feasibility could also read the government's stance (the interest groups in
   government opposing the law).
 
-**Open.**
+**Decided (owner, 2026-12-07), for wave 2.**
 
-- How to stamp a group's last change: each law's activation, or a periodic comparison of the law in force. Which
-  works for every law, vanilla's included, needs checking.
-- Organizations' Demand, as above.
+- **The clock is the years a law has been within reach and not enacted,** not the years since its group last changed.
+  It starts the first time one of the country's firms names the law as the one to press for, and stops when any law of
+  the group comes into force (`on_law_activated`, which fires for enactment and for `activate_law` alike). This
+  replaces the exemption above: a law that has just become available starts at 0, so no record of when each law
+  became available is needed. Years in which no firm named it, because it had no backing or wasn't available, don't
+  count, since the government could not have passed it then. Only laws firms name are stamped.
+- **Organizations' Demand:** the provisional rule above (a weak discount at the low militancy stages, none at the
+  higher ones).
+
+**Open.** Whether a law that falls out of every firm's pick for some years keeps its clock or starts again.
 
 ## F5. Private actors on the map
 
@@ -227,11 +258,11 @@ not the law.
 > but in practice I have not found it very useful. One simple improvement might be to have shading based on the
 > strength of the holding. I think we need brainstorming here for how we can visualize on the map these entities."
 
-**What exists.** One map, Concessions (map 92), in the Map Room and on the system's page: the viewer's firms'
-concessions abroad in blue, foreign firms' in the viewer's states in vermilion, other countries' in a muted violet,
-and the viewer's own states with a seat, laboratory, company town, foundation or organization's local in sage
-(`journal_map_modes.md` § The Systems' Maps). Each state takes one flat color, so the map shows where something is,
-but not how much of it or whose.
+**What exists.** One map, Concessions (map 92), in the Map Room only (Private Actors has no journal entry to draw it,
+`journal_map_modes.md` row 92): the viewer's firms' concessions abroad in blue, foreign firms' in the viewer's states
+in vermilion, other countries' in a muted violet, and the viewer's own states with a seat, laboratory, company town,
+foundation or organization's local in sage (`journal_map_modes.md` § The Systems' Maps). Each state takes one flat
+color, so the map shows where something is, but not how much of it or whose.
 
 **Clarified.** The owner asks for a brainstorm; strength shading is one simple improvement.
 
@@ -255,6 +286,10 @@ already offer (the area drawn, outliers left out); and secrecy per viewer (a sec
 
 **Open.** Which questions a player should be able to answer from the map; whether F7's organizations get a map of
 their own.
+
+**Decided (owner, 2026-12-07).** Idea 1 goes in wave 1 if it is easy: the three concession colors (ours, foreign,
+other) graded by the strongest concession in the state, on a fixed 0 to 100 scale. The home color stays flat, since its
+holdings' strengths are not kept on the state. The brainstorm waits for wave 2.
 
 ## F6. The laboratory's research bonus
 
@@ -281,7 +316,10 @@ their own.
   multiplies nothing, and the hover doesn't say so.
 - **The throughput modifier applies every quarter,** whatever the goal, which is why that half reads clearly.
 - **A firm's research shows only as ledger line 80,** in the firm's recent lines and the tab's ledger. No concept
-  explains that firms fund research.
+  explains that firms fund research. A Technical Lead's concept says that a firm "pays for its research" and that a
+  laboratory "makes its research count for more", but not what that research is: progress on one of the country's
+  technologies. In vanilla, companies research nothing, so a new player has no reason to guess it (the owner,
+  2026-12-07). The player guide's § Technology (`03-economy.md`) explains it; nothing in game does.
 
 **Directions to weigh.**
 
@@ -293,6 +331,18 @@ their own.
 - **A country total:** research funded by firms this year, where the player looks at research.
 - **A rules question:** should a laboratory fund a smaller sum every year, whatever the goal, so its bonus is steady
   and visible? That changes balance and needs the design's view.
+
+**Decided (owner, 2026-12-07), for wave 1.**
+
+- **A laboratory always does some research.** "Is the laboratory just sitting around doing nothing when the company is
+  not focused on research? The company still has to pay the upkeep on the laboratory." A firm with a laboratory funds
+  a quarter of the full grant each year whatever its goal; under A Technical Lead it funds the full grant, as now. The
+  laboratory's lift applies to both. Theft stays with A Technical Lead.
+- **The quarter grant is paid from the laboratory's upkeep,** with the firm's Funds making up any shortfall.
+- **A new concept, Firm Research,** linked from the laboratory's card and from A Technical Lead's concept.
+- **What the firm last funded** (the technology, the progress, the year) on the laboratory's card and the firm's page.
+- **A country total** on the Private Actors page: the research the country's firms funded this year, in research
+  points. Not in vanilla's research panel.
 
 ## F7. What draws people to extreme movements and their organizations
 
@@ -334,7 +384,12 @@ their own.
 - **Distinctness is a cultural distance of our own,** from heritage, language, religion and traditions, scaled by era
   or technology. Backlash happens under multicultural laws too. Laws may influence it, but as a secondary effect in
   most circumstances; the owner doesn't want to rule that out.
-- **The movement types named:** nationalist, cultural majority and fascist.
+- **The movement types named:** nationalist, cultural majority and fascist. "Nationalist" means the cultural-majority
+  movements primarily (owner, 2026-12-07), not vanilla's national unification movements.
+- **The most important of the seven notes, and not the largest** (owner, 2026-12-07). The support half has a ready
+  lever: vanilla registers a state modifier per movement type for pops' attraction to it
+  (`state_pop_support_movement_cultural_majority_add`, `_fascist_add` and their `_mult`s; the mod already registers
+  and reads some of the family, `movement_modifier_types.txt`). Only F7.3's friction needs real design.
 
 ### F7.1 Radicalism
 
@@ -403,8 +458,27 @@ following.
   following: its leaders' temperament and years shut out of government drive it." This follows the 2026-12-03 notes'
   U3, which gave the holdings' ceilings a breakdown.
 
-**Open.** Whether script can read a movement's supporters' radical and loyalist shares directly is unverified;
-vanilla's movement radicalism reads them only mixed with its other sources.
+**What the engine shows.** Vanilla's Movement Activism hover lists the movement's radical and loyalist supporters,
+with their number, their share and their pull on activism's target (the owner's screenshot of the Civil Rights
+Movement, 2026-12-07: "+0.00% from 8.03K (0.0%) Radical supporters", "−20.23% from 150M (80.9%) Loyalist
+supporters"). So the engine keeps those shares, and the loyalist pull there is exactly −25% × the loyalist share
+(80.9% × 25% = 20.2%).
+
+**Decided (owner, 2026-12-07), for wave 1.**
+
+- **A signed term,** −35 × (loyalist share − radical share), on **every** organization's militancy, not only the three
+  extreme kinds' ("an argument could be made for different scaling, but I think the logic makes sense for all"). The
+  Byzantine organization, 70 with a following about 95% loyal, would read about 37: Militant, below Underground and
+  Armed and still above Moderate.
+- **The country's loyalist and radical shares stand in** for the following's own until script can read those.
+- **The organization's page names its leading terms in a sentence,** as above.
+
+**Open.** Whether script can read a movement's supporters' radical and loyalist shares: the hover shows them, but
+no trigger or script value known to the repository reads them (`loyalist_fraction` and `radical_fraction` compare a
+country's or a state's pops, filtered by culture or pop type, and a movement's scope reaches its supporting
+characters, not its pops). Backing the shares out of `political_movement_radicalism`, which they feed, works only where
+activism isn't held at 0; where it is, the owner notes that reasonable inferences can usually be made, since activism
+would be 0 whatever the shares.
 
 ### F7.3 Immigration and cultural friction
 
@@ -471,6 +545,8 @@ is national, not by culture.
   25 years.
 
 ### F7: open for the design
+
+The design spec for F7.1, F7.3 and F7.4 is wave 1's last package; the build waits for wave 2.
 
 - The weights between support and the organization for each of the three draws.
 - Whether other movement types beyond the three named should read friction.

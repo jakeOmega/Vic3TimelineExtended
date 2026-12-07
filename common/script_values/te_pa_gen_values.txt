@@ -25788,6 +25788,7 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_posture } add = 1 }
 	if = { limit = { has_variable = te_pa_posture_hand } add = 1 }
 	if = { limit = { has_variable = te_pa_fv } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_touch } add = 1 }
 	if = { limit = { has_variable = te_pa_inc_ret_acc } add = 1 }
 	if = { limit = { has_variable = te_pa_inc_ret_y } add = 1 }
 	if = { limit = { has_variable = te_pa_inc_rent_acc } add = 1 }
