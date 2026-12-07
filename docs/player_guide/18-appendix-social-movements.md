@@ -166,6 +166,8 @@ Militancy rises with:
 - Hardship in a slump or under a harsh company town.
 - More radicals than loyalists among your people: 35 times the difference
   between their shares.
+- Cultural friction, for a cultural majority or fascist organization: 7 points
+  for each point of your country's friction, at most 21.
 
 It falls with more loyalists than radicals among your people, by the same
 measure (95% loyalists and no radicals take 33 points off), its group in

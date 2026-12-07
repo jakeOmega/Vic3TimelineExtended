@@ -480,3 +480,6 @@ concept_te_pa_reach_outranks = {}
 concept_te_pa_reach_peer = {}
 concept_te_pa_reach_sheltered = {}
 concept_te_pa_reach_no_interest = {}
+
+# Cultural Friction (docs/systems/mod_systems/cultural_friction.md)
+concept_cultural_friction = {}

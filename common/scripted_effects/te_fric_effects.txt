@@ -1,0 +1,849 @@
+﻿# Cultural Friction (docs/systems/mod_systems/cultural_friction.md; the design,
+# docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md): a yearly national figure of the backlash among the
+# primary cultures against arrivals, weighted by how distinct the newcomers are (§ 4), which raises support for the
+# cultural-majority and fascist movements and adds a term to their organizations' militancy (§ 5). Its own system:
+# te_fr_ variables and te_fric_ names, which pa_identity_audit.py doesn't scan; the organizations read only the stored
+# figure var:te_fr_xe (§ 8.1). The arithmetic's values are in te_fric_values.txt, and its Python twin is
+# scripts/analysis/cultural_friction_model.py (test_cultural_friction.py runs this file against it).
+#
+# Variables. On an incorporated state, written by its yearly walk (te_demog_walks) while the rule is on:
+#   te_fr_w     the weighted people at its last reading: the sum of size x distance over its pops of no primary culture
+#   te_fr_a     the same, x each pop's acceptance (0 to 100)
+#   te_fr_p     the people at that reading (te_dg_walk_pop)
+#   te_fr_m     the month of that reading (te_history_month_index)
+#   te_fr_fl    its weighted net arrivals over a year since (F_s), until its owner's yearly step takes them
+#   te_fr_cmm   the cultural-majority support its four modifiers gave at the last refresh (friction_support_read)
+# On a country, written by its yearly step (te_fric_country_yearly); variables, so a revolution's winner continues
+# them (§ 8.3):
+#   te_fr_f     f, the weighted net arrivals per 1,000 people a year
+#   te_fr_b     B, the usual level of f (none until the first full year of flows)
+#   te_fr_s     S, the newcomers not yet settled, in weighted people; te_fr_sp the same per 1,000 people (s)
+#   te_fr_acc   the newcomers' acceptance, 0 to 100 (A over W)
+#   te_fr_g     G, the primary cultures' standard of living a while ago; te_fr_gp the gap, P - G
+#   te_fr_x     X, friction before standard of living; te_fr_sm the SoL factor m; te_fr_xe X_eff, the figure
+# Locals in the walk (te_fric_walk_*): te_fr_won 1 while it counts, te_fr_lw and te_fr_la its sums, te_fr_era the
+# owner's era factor, te_fr_hf, te_fr_hh, te_fr_lh, te_fr_rh the heritage steps and the half steps, te_fr_pd a pop's
+# distance, te_fr_el the months since the last reading.
+
+# ===========================================================================
+# The walk's hooks (te_demog_walks, te_demog_effects.txt), under every Demographics rule. Three calls in the walk,
+# which test_demographics_golden.py leaves out of the walk it pins.
+# ===========================================================================
+
+# THIS = a state, before the walk's pop loop. It counts only in an incorporated state while the rule is on (§ 4: the
+# backlash is the home public's, decision 1): the owner saved as scope:te_fric_owner and the heritage part's steps at
+# the owner's era factor (§ 4.2).
+te_fric_walk_init = {
+	set_local_variable = { name = te_fr_won value = 0 }
+	if = {
+		limit = {
+			te_fric_on = yes
+			is_incorporated = yes
+			exists = owner
+		}
+		set_local_variable = { name = te_fr_won value = 1 }
+		set_local_variable = { name = te_fr_lw value = 0 }
+		set_local_variable = { name = te_fr_la value = 0 }
+		owner = {
+			save_scope_as = te_fric_owner
+			set_local_variable = { name = te_fr_era value = te_fric_heritage_factor }
+		}
+		set_local_variable = {
+			name = te_fr_hf
+			value = {
+				value = te_fric_heritage_weight
+				multiply = local_var:te_fr_era
+			}
+		}
+		set_local_variable = {
+			name = te_fr_hh
+			value = {
+				value = local_var:te_fr_hf
+				multiply = te_fric_group_share
+			}
+		}
+		set_local_variable = {
+			name = te_fr_lh
+			value = {
+				value = te_fric_language_weight
+				multiply = te_fric_group_share
+			}
+		}
+		set_local_variable = {
+			name = te_fr_rh
+			value = {
+				value = te_fric_religion_weight
+				multiply = te_fric_group_share
+			}
+		}
+	}
+}
+
+# THIS = a pop, in the walk's pop loop. A pop of a primary culture costs one test and adds nothing, whatever its
+# religion. Any other adds its size x its distance d (§ 4.1), and that x its acceptance: heritage (a shared trait 0, a
+# shared group half, neither the full step, at the era factor), then language the same way, then religion (the state
+# religion 0, one sharing a heritage trait with it half, neither the full step), a shared tradition a step closer,
+# never below 0.
+te_fric_walk_pop = {
+	if = {
+		limit = {
+			local_var:te_fr_won = 1
+			culture = {
+				NOT = { is_primary_culture_of = scope:te_fric_owner }
+			}
+		}
+		set_local_variable = { name = te_fr_pd value = 0 }
+		if = {
+			limit = {
+				culture = {
+					NOT = { shares_heritage_trait_with_any_primary_culture = scope:te_fric_owner }
+				}
+			}
+			if = {
+				limit = {
+					culture = { shares_heritage_trait_group_with_any_primary_culture = scope:te_fric_owner }
+				}
+				change_local_variable = { name = te_fr_pd add = local_var:te_fr_hh }
+			}
+			else = {
+				change_local_variable = { name = te_fr_pd add = local_var:te_fr_hf }
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					NOT = { shares_language_trait_with_any_primary_culture = scope:te_fric_owner }
+				}
+			}
+			if = {
+				limit = {
+					culture = { shares_language_trait_group_with_any_primary_culture = scope:te_fric_owner }
+				}
+				change_local_variable = { name = te_fr_pd add = local_var:te_fr_lh }
+			}
+			else = {
+				change_local_variable = { name = te_fr_pd add = te_fric_language_weight }
+			}
+		}
+		if = {
+			limit = { has_state_religion = no }
+			if = {
+				limit = {
+					religion = { shares_heritage_trait_with_state_religion = scope:te_fric_owner }
+				}
+				change_local_variable = { name = te_fr_pd add = local_var:te_fr_rh }
+			}
+			else = {
+				change_local_variable = { name = te_fr_pd add = te_fric_religion_weight }
+			}
+		}
+		if = {
+			limit = {
+				culture = { shares_tradition_trait_with_any_primary_culture = scope:te_fric_owner }
+			}
+			change_local_variable = { name = te_fr_pd subtract = te_fric_tradition_step }
+			if = {
+				limit = { local_var:te_fr_pd < 0 }
+				set_local_variable = { name = te_fr_pd value = 0 }
+			}
+		}
+		change_local_variable = {
+			name = te_fr_lw
+			add = {
+				value = total_size
+				multiply = local_var:te_fr_pd
+			}
+		}
+		change_local_variable = {
+			name = te_fr_la
+			add = {
+				value = total_size
+				multiply = local_var:te_fr_pd
+				multiply = pop_acceptance
+			}
+		}
+	}
+}
+
+# THIS = a state, after the walk's pop loop, which has stored te_dg_walk_pop and the step's te_dg_eb and te_dg_ed. A
+# reading te_fric_min_months old or more makes a flow (te_fric_state_flow) and is replaced; a younger one is kept and
+# makes none, so a walk from fast mode or the console doesn't double a year's flow (§ 11); a state with none takes its
+# first, and has no flow that year (§ 4.3's first guard). Outside the count (the rule off, a state not incorporated)
+# its readings go.
+te_fric_walk_store = {
+	if = {
+		limit = { local_var:te_fr_won = 1 }
+		set_local_variable = { name = te_fr_el value = -1 }
+		if = {
+			limit = { has_variable = te_fr_m }
+			set_local_variable = {
+				name = te_fr_el
+				value = {
+					value = te_history_month_index
+					subtract = var:te_fr_m
+				}
+			}
+		}
+		if = {
+			limit = { local_var:te_fr_el >= te_fric_min_months }
+			te_fric_state_flow = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					local_var:te_fr_el < 0
+					local_var:te_fr_el >= te_fric_min_months
+				}
+			}
+			set_variable = { name = te_fr_w value = local_var:te_fr_lw }
+			set_variable = { name = te_fr_a value = local_var:te_fr_la }
+			set_variable = { name = te_fr_p value = var:te_dg_walk_pop }
+			set_variable = { name = te_fr_m value = te_history_month_index }
+		}
+	}
+	else = {
+		te_fric_state_clear = yes
+	}
+}
+
+# THIS = a state, te_fric_walk_store, its reading te_fric_min_months or more old (local te_fr_el months). F_s, its
+# weighted net arrivals over a year (§ 4.3): the weighted people now, less those of the last reading grown at the
+# walk's natural rate (the step's births less deaths over its people), scaled to a year. The census's own residual,
+# restricted to the weighted people: a native emigrating doesn't read as an arrival, and assimilation and conversion
+# read as departures. The natural change is taken per 100,000 people first, so the product with the weighted people
+# stays small (values are i64 x 1e-5). A year's flow larger than te_fric_guard_share of the state's people, either way,
+# is a change of the country's primary cultures (a formation, a law, an event), not migration: it counts as none and
+# logs a line (U3). Otherwise it waits on the state for the owner's yearly step (te_fr_fl).
+te_fric_state_flow = {
+	set_local_variable = {
+		name = te_fr_nat
+		value = {
+			value = var:te_dg_eb
+			subtract = var:te_dg_ed
+			multiply = 100000
+			divide = {
+				value = var:te_dg_walk_pop
+				min = 1
+			}
+			multiply = local_var:te_fr_el
+			divide = te_demog_step_months
+		}
+	}
+	set_local_variable = {
+		name = te_fr_fs
+		value = {
+			value = var:te_fr_w
+			multiply = local_var:te_fr_nat
+			divide = 100000
+			add = var:te_fr_w
+			multiply = -1
+			add = local_var:te_fr_lw
+			multiply = 12
+			divide = local_var:te_fr_el
+		}
+	}
+	set_local_variable = {
+		name = te_fr_gd
+		value = {
+			value = var:te_dg_walk_pop
+			multiply = te_fric_guard_share
+		}
+	}
+	set_local_variable = { name = te_fr_fa value = local_var:te_fr_fs }
+	if = {
+		limit = { local_var:te_fr_fa < 0 }
+		set_local_variable = {
+			name = te_fr_fa
+			value = {
+				value = local_var:te_fr_fs
+				multiply = -1
+			}
+		}
+	}
+	if = {
+		limit = { local_var:te_fr_fa > local_var:te_fr_gd }
+		set_variable = { name = te_fr_lg value = local_var:te_fr_fs }
+		debug_log = "TE_INFO friction_guard state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] flow=[THIS.Var('te_fr_lg').GetValue|0] people=[THIS.Var('te_dg_walk_pop').GetValue|0] (a year's weighted flow beyond a quarter of the state's people, read as a change of the country's primary cultures and counted as none: cultural_friction.md, U3) date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_variable = te_fr_lg
+	}
+	else = {
+		if = {
+			limit = { has_variable = te_fr_fl }
+			change_variable = { name = te_fr_fl add = local_var:te_fr_fs }
+		}
+		else = {
+			set_variable = { name = te_fr_fl value = local_var:te_fr_fs }
+		}
+		te_fric_selfcheck_flow = yes
+	}
+}
+
+# THIS = a state: its readings and flow go (the rule off, a state not incorporated, a new owner).
+te_fric_state_clear = {
+	if = {
+		limit = { has_variable = te_fr_w }
+		remove_variable = te_fr_w
+	}
+	if = {
+		limit = { has_variable = te_fr_a }
+		remove_variable = te_fr_a
+	}
+	if = {
+		limit = { has_variable = te_fr_p }
+		remove_variable = te_fr_p
+	}
+	if = {
+		limit = { has_variable = te_fr_m }
+		remove_variable = te_fr_m
+	}
+	if = {
+		limit = { has_variable = te_fr_fl }
+		remove_variable = te_fr_fl
+	}
+}
+
+# THIS = a state, on_state_owner_change: annexation is not immigration, so a state that changes hands (a conquest, a
+# release, a revolution's winner) starts its readings again and has no flow for a year (§ 4.3, § 8.3).
+te_fric_on_owner_change = {
+	te_fric_state_clear = yes
+}
+
+# ===========================================================================
+# The country's yearly step (§ 4.3 to § 4.6), on its yearly pulse, AI countries too
+# ===========================================================================
+
+# THIS = a country. Its incorporated states' flows (taken, so each counts once), readings and people summed; then f,
+# B, S, s, the newcomers' acceptance, X, G and the gap, m and X_eff (§ 4.7: B starts at the first full year of flows,
+# the stock at 0, G at the first P, so nothing jumps when the build reaches a save). A full year is one where every
+# incorporated state with a reading gave a flow: in the first year after the readings start, the states that pulse
+# after their owner have none yet, and a B started then would read the next year's full flow as a surprise. With the
+# rule off its figures go (§ 8.2).
+te_fric_country_yearly = {
+	if = {
+		limit = { te_fric_on = yes }
+		set_local_variable = { name = te_fr_cf value = 0 }
+		set_local_variable = { name = te_fr_cw value = 0 }
+		set_local_variable = { name = te_fr_ca value = 0 }
+		set_local_variable = { name = te_fr_cp value = 0 }
+		set_local_variable = { name = te_fr_cn value = 0 }
+		set_local_variable = { name = te_fr_cr value = 0 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			change_local_variable = { name = te_fr_cp add = state_population }
+			if = {
+				limit = { has_variable = te_fr_w }
+				change_local_variable = { name = te_fr_cw add = var:te_fr_w }
+				change_local_variable = { name = te_fr_ca add = var:te_fr_a }
+				change_local_variable = { name = te_fr_cr add = 1 }
+			}
+			if = {
+				limit = { has_variable = te_fr_fl }
+				change_local_variable = { name = te_fr_cf add = var:te_fr_fl }
+				change_local_variable = { name = te_fr_cn add = 1 }
+				remove_variable = te_fr_fl
+			}
+		}
+		if = {
+			limit = { local_var:te_fr_cp >= 1 }
+			te_fric_country_step = yes
+		}
+		else = {
+			te_fric_country_clear = yes
+		}
+	}
+	else = {
+		te_fric_country_clear = yes
+	}
+}
+
+# THIS = a country, te_fric_country_yearly, its sums in the locals te_fr_cf (F), te_fr_cw and te_fr_ca (its states'
+# W and A), te_fr_cp (its incorporated people), te_fr_cn (states that gave a flow) and te_fr_cr (states with a
+# reading).
+te_fric_country_step = {
+	# f = 1,000 x max(0, F) / people (§ 4.3)
+	set_variable = {
+		name = te_fr_f
+		value = {
+			value = local_var:te_fr_cf
+			min = 0
+			multiply = 1000
+			divide = local_var:te_fr_cp
+		}
+	}
+	# B (§ 4.5): from the first full year of flows, then ten years' half-life; a year with no flow leaves it
+	if = {
+		limit = { has_variable = te_fr_b }
+		if = {
+			limit = { local_var:te_fr_cn > 0 }
+			change_variable = {
+				name = te_fr_b
+				add = {
+					value = var:te_fr_f
+					subtract = var:te_fr_b
+					multiply = te_fric_usual_rate
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			local_var:te_fr_cn > 0
+			local_var:te_fr_cn >= local_var:te_fr_cr
+		}
+		set_variable = { name = te_fr_b value = var:te_fr_f }
+	}
+	# the newcomers' acceptance, A over W (0 with none), which sets the stock's half-life (§ 4.4)
+	set_variable = { name = te_fr_acc value = 0 }
+	if = {
+		limit = { local_var:te_fr_cw > 0 }
+		set_variable = {
+			name = te_fr_acc
+			value = {
+				value = local_var:te_fr_ca
+				divide = local_var:te_fr_cw
+				max = 100
+				min = 0
+			}
+		}
+	}
+	# S = S x (1 - ln 2 / h) + F, held to 0 to the weighted people (§ 4.4); s per 1,000
+	if = {
+		limit = {
+			NOT = { has_variable = te_fr_s }
+		}
+		set_variable = { name = te_fr_s value = 0 }
+	}
+	set_variable = {
+		name = te_fr_s
+		value = {
+			value = 1
+			subtract = te_fric_stock_rate
+			multiply = var:te_fr_s
+			add = local_var:te_fr_cf
+			max = local_var:te_fr_cw
+			min = 0
+		}
+	}
+	set_variable = {
+		name = te_fr_sp
+		value = {
+			value = var:te_fr_s
+			multiply = 1000
+			divide = local_var:te_fr_cp
+		}
+	}
+	# X (§ 4.5)
+	set_variable = { name = te_fr_x value = te_fric_x_value }
+	# G, the primary cultures' standard of living with a ten-year half-life (the owner, decision 6), and the gap
+	set_local_variable = { name = te_fr_sol value = average_sol_for_primary_cultures }
+	if = {
+		limit = { has_variable = te_fr_g }
+		change_variable = {
+			name = te_fr_g
+			add = {
+				value = local_var:te_fr_sol
+				subtract = var:te_fr_g
+				multiply = te_fric_generation_rate
+			}
+		}
+	}
+	else = {
+		set_variable = { name = te_fr_g value = local_var:te_fr_sol }
+	}
+	set_variable = {
+		name = te_fr_gp
+		value = {
+			value = local_var:te_fr_sol
+			subtract = var:te_fr_g
+		}
+	}
+	# m and X_eff (§ 4.6)
+	set_variable = { name = te_fr_sm value = te_fric_sol_factor }
+	set_variable = {
+		name = te_fr_xe
+		value = {
+			value = var:te_fr_x
+			multiply = var:te_fr_sm
+			max = te_fric_max
+		}
+	}
+	te_fric_country_log = yes
+}
+
+# THIS = a country: its figures go (the rule off; no incorporated people). The militancy term then reads 0, and each
+# state's next refresh takes its Cultural Friction and Hard Times off.
+te_fric_country_clear = {
+	if = {
+		limit = { has_variable = te_fr_f }
+		remove_variable = te_fr_f
+	}
+	if = {
+		limit = { has_variable = te_fr_b }
+		remove_variable = te_fr_b
+	}
+	if = {
+		limit = { has_variable = te_fr_s }
+		remove_variable = te_fr_s
+	}
+	if = {
+		limit = { has_variable = te_fr_sp }
+		remove_variable = te_fr_sp
+	}
+	if = {
+		limit = { has_variable = te_fr_acc }
+		remove_variable = te_fr_acc
+	}
+	if = {
+		limit = { has_variable = te_fr_g }
+		remove_variable = te_fr_g
+	}
+	if = {
+		limit = { has_variable = te_fr_gp }
+		remove_variable = te_fr_gp
+	}
+	if = {
+		limit = { has_variable = te_fr_x }
+		remove_variable = te_fr_x
+	}
+	if = {
+		limit = { has_variable = te_fr_sm }
+		remove_variable = te_fr_sm
+	}
+	if = {
+		limit = { has_variable = te_fr_xe }
+		remove_variable = te_fr_xe
+	}
+}
+
+# THIS = a country, after its step: a TE_FRICTION line for the player and the great powers, to calibrate the sizes from
+# observer runs (package 1; scripts/analysis/cultural_friction_model.py reads them).
+te_fric_country_log = {
+	if = {
+		limit = {
+			OR = {
+				is_player = yes
+				country_rank >= rank_value:great_power
+			}
+		}
+		debug_log = "TE_FRICTION tag=[THIS.GetCountry.GetTagName] f=[THIS.ScriptValue('te_fric_show_f')|2] B=[THIS.ScriptValue('te_fric_show_b')|2] s=[THIS.ScriptValue('te_fric_show_s')|1] acc=[THIS.ScriptValue('te_fric_show_acc')|1] X=[THIS.ScriptValue('te_fric_show_x')|3] gap=[THIS.ScriptValue('te_fric_show_gap')|2] m=[THIS.ScriptValue('te_fric_show_m')|3] Xe=[THIS.ScriptValue('te_fric_show_xe')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# ===========================================================================
+# What it moves (§ 5.1): four state modifiers, from each incorporated state's yearly pulse
+# ===========================================================================
+
+# THIS = a state, on its yearly pulse (te_fric_on_actions.txt): the four modifiers' one refresh site, each removed and
+# added again at its multiplier (the dynamic-modifier pattern), from the owner's figures. Cultural Friction at X_eff
+# from 0.05; Radical Mood or Loyal Mood at the gap between the owner's radical and loyalist shares, from 0.01, at most
+# 0.5 (each with a positive multiplier, so none needs a negative one: U4); Hard Times at the primary cultures' fall
+# below their baseline, from 0.1 of a point, at most 5. Only in an incorporated state while the rule is on: otherwise
+# (the rule switched off, § 8.2) the four come off here and nothing goes back.
+te_fric_state_refresh = {
+	# the self-check friction_support_read's reading, before anything is removed (removals aren't visible in the block)
+	te_fric_selfcheck_support_before = yes
+	if = {
+		limit = { has_modifier = te_fric_friction }
+		remove_modifier = te_fric_friction
+	}
+	if = {
+		limit = { has_modifier = te_fric_radical_mood }
+		remove_modifier = te_fric_radical_mood
+	}
+	if = {
+		limit = { has_modifier = te_fric_loyal_mood }
+		remove_modifier = te_fric_loyal_mood
+	}
+	if = {
+		limit = { has_modifier = te_fric_hard_times }
+		remove_modifier = te_fric_hard_times
+	}
+	if = {
+		limit = {
+			te_fric_on = yes
+			is_incorporated = yes
+			exists = owner
+		}
+		# the cultural-majority support the four give (friction_support_read)
+		set_local_variable = { name = te_fr_cm value = 0 }
+		if = {
+			limit = {
+				owner = {
+					has_variable = te_fr_xe
+					var:te_fr_xe >= te_fric_show_min
+				}
+			}
+			set_local_variable = { name = te_fr_mx value = owner.var:te_fr_xe }
+			add_modifier = { name = te_fric_friction multiplier = local_var:te_fr_mx }
+			change_local_variable = {
+				name = te_fr_cm
+				add = {
+					value = local_var:te_fr_mx
+					multiply = te_fric_cm_friction_unit
+				}
+			}
+		}
+		set_local_variable = { name = te_fr_md value = te_fric_mood_value }
+		if = {
+			limit = { local_var:te_fr_md >= te_fric_mood_min }
+			set_local_variable = {
+				name = te_fr_mx
+				value = {
+					value = local_var:te_fr_md
+					max = te_fric_mood_max
+				}
+			}
+			add_modifier = { name = te_fric_radical_mood multiplier = local_var:te_fr_mx }
+			change_local_variable = {
+				name = te_fr_cm
+				add = {
+					value = local_var:te_fr_mx
+					multiply = te_fric_cm_mood_unit
+				}
+			}
+		}
+		else = {
+			set_local_variable = {
+				name = te_fr_mx
+				value = {
+					value = local_var:te_fr_md
+					multiply = -1
+					max = te_fric_mood_max
+				}
+			}
+			if = {
+				limit = { local_var:te_fr_mx >= te_fric_mood_min }
+				add_modifier = { name = te_fric_loyal_mood multiplier = local_var:te_fr_mx }
+				change_local_variable = {
+					name = te_fr_cm
+					subtract = {
+						value = local_var:te_fr_mx
+						multiply = te_fric_cm_mood_unit
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner = { has_variable = te_fr_gp }
+			}
+			set_local_variable = {
+				name = te_fr_mx
+				value = {
+					value = owner.var:te_fr_gp
+					multiply = -1
+					max = te_fric_hard_max
+				}
+			}
+			if = {
+				limit = { local_var:te_fr_mx >= te_fric_hard_min }
+				add_modifier = { name = te_fric_hard_times multiplier = local_var:te_fr_mx }
+				change_local_variable = {
+					name = te_fr_cm
+					add = {
+						value = local_var:te_fr_mx
+						multiply = te_fric_cm_hard_unit
+					}
+				}
+			}
+		}
+		te_fric_selfcheck_support_arm = yes
+		set_variable = { name = te_fr_cmm value = local_var:te_fr_cm }
+	}
+	else_if = {
+		limit = { has_variable = te_fr_cmm }
+		remove_variable = te_fr_cmm
+	}
+}
+
+# ===========================================================================
+# Self-checks (CLAUDE.md § In-game checks; the design's § 2.2)
+# ===========================================================================
+
+# U1, friction_flow_bounded. THIS = a state, te_fric_state_flow, a flow just counted (local te_fr_fs). Once a game, in
+# the first incorporated state whose own people grew by net arrivals of more than 1% in a year (its people less the
+# last reading's grown at the walk's natural rate, local te_fr_rs: the census's residual over all its people) and whose
+# newcomers weigh 5% of its people or more (so neither figure is near 0, and an OK can't be a false pass), the weighted
+# flow is no larger than that residual (5% over it, plus a thousandth of the people, for the rounding): the newcomers
+# weigh at most 1 a head and are among the people. The line gives the two figures and the weighted share; a negative
+# flow in a state gaining people (its natives arriving while its newcomers settle in) is no failure, and the line shows
+# it. A state just conquered or new has no reading, and so no flow, so the census's reseeds and changes of hands are
+# left out. If BROKEN, the fallback is the census's own net migration x the state's weighted share of non-primary
+# people (cultural_friction.md, Self-checks).
+te_fric_selfcheck_flow = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_fric_u1_done }
+		}
+		set_local_variable = {
+			name = te_fr_rs
+			value = {
+				value = var:te_fr_p
+				multiply = local_var:te_fr_nat
+				divide = 100000
+				add = var:te_fr_p
+				multiply = -1
+				add = var:te_dg_walk_pop
+				multiply = 12
+				divide = local_var:te_fr_el
+			}
+		}
+		set_local_variable = {
+			name = te_fr_c1
+			value = {
+				value = var:te_dg_walk_pop
+				multiply = 0.01
+			}
+		}
+		set_local_variable = {
+			name = te_fr_c5
+			value = {
+				value = var:te_dg_walk_pop
+				multiply = 0.05
+			}
+		}
+		if = {
+			limit = {
+				local_var:te_fr_rs > local_var:te_fr_c1
+				local_var:te_fr_lw >= local_var:te_fr_c5
+			}
+			set_global_variable = { name = te_fric_u1_done value = yes }
+			set_variable = { name = te_fr_u1_f value = local_var:te_fr_fs }
+			set_variable = { name = te_fr_u1_r value = local_var:te_fr_rs }
+			set_variable = {
+				name = te_fr_u1_sh
+				value = {
+					value = local_var:te_fr_lw
+					divide = {
+						value = var:te_dg_walk_pop
+						min = 1
+					}
+				}
+			}
+			set_local_variable = {
+				name = te_fr_c1
+				value = {
+					value = local_var:te_fr_rs
+					multiply = 1.05
+					add = {
+						value = var:te_dg_walk_pop
+						multiply = 0.001
+					}
+				}
+			}
+			if = {
+				limit = { local_var:te_fr_fs <= local_var:te_fr_c1 }
+				debug_log = "TE_SELF_CHECK OK friction_flow_bounded state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] flow=[THIS.Var('te_fr_u1_f').GetValue|0] residual=[THIS.Var('te_fr_u1_r').GetValue|0] weighted_share=[THIS.Var('te_fr_u1_sh').GetValue|3] (the weighted flow is within the state's net arrivals; a negative flow is no failure) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN friction_flow_bounded state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] flow=[THIS.Var('te_fr_u1_f').GetValue|0] residual=[THIS.Var('te_fr_u1_r').GetValue|0] weighted_share=[THIS.Var('te_fr_u1_sh').GetValue|3] (the weighted flow exceeds the state's net arrivals: the walk's natural rate or the readings are off; the fallback is the census's net migration x the weighted share, cultural_friction.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_variable = te_fr_u1_f
+			remove_variable = te_fr_u1_r
+			remove_variable = te_fr_u1_sh
+		}
+	}
+}
+
+# U2, friction_support_read. THIS = a state, te_fric_state_refresh, before it removes anything: the state's
+# cultural-majority support multiplier as the engine reads it now (local te_fr_u2b), its four modifiers' part of it
+# given at the last refresh (te_fr_cmm) still in it.
+te_fric_selfcheck_support_before = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_fric_u2_done }
+		}
+		set_local_variable = { name = te_fr_u2b value = modifier:state_pop_support_movement_cultural_majority_mult }
+	}
+}
+
+# THIS = a state, te_fric_state_refresh, its four modifiers added again (local te_fr_cm their cultural-majority part).
+# Once a game, at the first refresh with X_eff of 0.2 or more whose part moved by 0.05 or more since the last (so a
+# modifier the engine doesn't read can't pass as one that moved nothing), the multiplier the engine should read is
+# the one before, less the last refresh's part, plus this one's (te_fr_u2_want); a week later (a modifier's sum can
+# lag a day; a delayed state event never runs, so the week waits on the owner: te_fric.1) the state reads it again
+# (te_fric_selfcheck_support_verdict). If BROKEN, the fallback is a ladder of static modifiers at tenths, the census's
+# pattern (cultural_friction.md, Self-checks).
+te_fric_selfcheck_support_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_fric_u2_done }
+			has_local_variable = te_fr_u2b
+			owner = {
+				has_variable = te_fr_xe
+				var:te_fr_xe >= 0.2
+			}
+		}
+		set_local_variable = { name = te_fr_u2o value = 0 }
+		if = {
+			limit = { has_variable = te_fr_cmm }
+			set_local_variable = { name = te_fr_u2o value = var:te_fr_cmm }
+		}
+		set_local_variable = {
+			name = te_fr_u2d
+			value = {
+				value = local_var:te_fr_cm
+				subtract = local_var:te_fr_u2o
+			}
+		}
+		if = {
+			limit = { local_var:te_fr_u2d < 0 }
+			set_local_variable = {
+				name = te_fr_u2d
+				value = {
+					value = local_var:te_fr_u2d
+					multiply = -1
+				}
+			}
+		}
+		if = {
+			limit = { local_var:te_fr_u2d >= 0.05 }
+			set_global_variable = { name = te_fric_u2_done value = yes }
+			set_variable = {
+				name = te_fr_u2_want
+				value = {
+					value = local_var:te_fr_u2b
+					subtract = local_var:te_fr_u2o
+					add = local_var:te_fr_cm
+				}
+			}
+			debug_log = "TE_SELF_CHECK START friction_support_read state=[THIS.GetState.GetNameNoFormatting] want=[THIS.Var('te_fr_u2_want').GetValue|3] (the verdict follows in a week; none means the state changed hands first) date=[TimeKeeper.GetCurrentDate.GetString]"
+			owner = {
+				trigger_event = { id = te_fric.1 days = 7 }
+			}
+		}
+	}
+}
+
+# THIS = a state holding te_fr_u2_want (te_fric.1, a week after te_fric_selfcheck_support_arm): the engine's
+# cultural-majority support multiplier against the one wanted, to 0.01 (other lines may have moved in the week: a
+# BROKEN line names both figures).
+te_fric_selfcheck_support_verdict = {
+	set_variable = { name = te_fr_u2_now value = modifier:state_pop_support_movement_cultural_majority_mult }
+	set_local_variable = {
+		name = te_fr_u2d
+		value = {
+			value = var:te_fr_u2_now
+			subtract = var:te_fr_u2_want
+		}
+	}
+	if = {
+		limit = { local_var:te_fr_u2d < 0 }
+		set_local_variable = {
+			name = te_fr_u2d
+			value = {
+				value = local_var:te_fr_u2d
+				multiply = -1
+			}
+		}
+	}
+	if = {
+		limit = { local_var:te_fr_u2d <= 0.01 }
+		debug_log = "TE_SELF_CHECK OK friction_support_read state=[THIS.GetState.GetNameNoFormatting] read=[THIS.Var('te_fr_u2_now').GetValue|3] want=[THIS.Var('te_fr_u2_want').GetValue|3] (the state sums the four modifiers' support lines at their multipliers) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN friction_support_read state=[THIS.GetState.GetNameNoFormatting] read=[THIS.Var('te_fr_u2_now').GetValue|3] want=[THIS.Var('te_fr_u2_want').GetValue|3] (the state's sum is not the four modifiers at their multipliers, or another line moved in the week; the fallback is a ladder of static modifiers at tenths: cultural_friction.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	remove_variable = te_fr_u2_now
+	remove_variable = te_fr_u2_want
+}

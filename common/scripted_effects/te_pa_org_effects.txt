@@ -158,6 +158,7 @@ te_pa_org_mil_write = {
 	set_variable = { name = te_pa_ml_lockout value = te_pa_ml_lockout_value }
 	set_variable = { name = te_pa_ml_activism value = te_pa_ml_activism_value }
 	set_variable = { name = te_pa_ml_loyalty value = te_pa_ml_loyalty_value }
+	set_variable = { name = te_pa_ml_friction value = te_pa_ml_friction_value }
 	set_variable = { name = te_pa_ml_enacting value = te_pa_ml_enacting_value }
 	set_variable = { name = te_pa_ml_repress value = te_pa_ml_repress_value }
 	set_variable = { name = te_pa_ml_outrage value = te_pa_ml_outrage_value }
@@ -794,6 +795,7 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_lockout TO = te_pa_r_ml_lockout }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_activism TO = te_pa_r_ml_activism }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_loyalty TO = te_pa_r_ml_loyalty }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_friction TO = te_pa_r_ml_friction }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_enacting TO = te_pa_r_ml_enacting }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_repress TO = te_pa_r_ml_repress }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_outrage TO = te_pa_r_ml_outrage }
@@ -884,18 +886,19 @@ te_pa_org_row_top_terms = {
 	te_pa_org_row_top_one = { V = te_pa_r_ml_lockout CODE = 5 }
 	te_pa_org_row_top_one = { V = te_pa_r_ml_activism CODE = 6 }
 	te_pa_org_row_top_one = { V = te_pa_r_ml_loyalty CODE = 7 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_enacting CODE = 8 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_repress CODE = 9 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_outrage CODE = 10 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_hardship CODE = 11 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_share CODE = 12 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_demand CODE = 13 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_recog CODE = 14 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_deal CODE = 15 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_favor CODE = 16 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_posture CODE = 17 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 18 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 19 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_friction CODE = 8 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_enacting CODE = 9 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_repress CODE = 10 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_outrage CODE = 11 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_hardship CODE = 12 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_share CODE = 13 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_demand CODE = 14 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_recog CODE = 15 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_deal CODE = 16 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_favor CODE = 17 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_posture CODE = 18 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 19 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 20 }
 	remove_variable = te_pa_r_ml_top1_v
 	remove_variable = te_pa_r_ml_top2_v
 }

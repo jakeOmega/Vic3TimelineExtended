@@ -464,6 +464,10 @@ def model(r: dict) -> float:
     # F7.2 of the Byzantium play-test feedback (the owner, 2026-12-07): the country's loyalists hold it back and its
     # radicals drive it on
     out -= 35 * (r["loyal"] - r["radical"])
+    # F7's package 3 (the owner, 2026-12-07): the country's cultural friction, felt as a mood, drives the two kinds that
+    # speak against newcomers, 7 a point of it, at most 21
+    if r["fric_kind"] and r["xe"] is not None:
+        out += min(21.0, 7 * r["xe"])
     out += min(35, (20 if r["banned"] else 0) + (5 if r["posture"] == -1 else 0) + (8 if r["suppressed"] else 0))
     # hardship: its sources and A2a's easings (a firm's welfare or arbitration in the last year, Keep the Peace asked of
     # a firm, 2 each, the Union's alone) added first, the sum then held to 0 to 10 (A2a's review, the coordinator's
@@ -486,7 +490,7 @@ def reading(**kw) -> dict:
     r = {"base": 10, "arch": 1, "flavor": 0, "bold": 0.0, "force": 0.0, "voice": 0, "griev": 0, "gov": False,
          "marginal": False, "has_ig": True, "activism": 0.0, "support": 0.0, "banned": False, "posture": 0,
          "suppressed": False, "slump": False, "towns": 0, "demand": True, "recog": False, "shut_years": None,
-         "mild": False, "peace": False, "loyal": 0.0, "radical": 0.0}
+         "mild": False, "peace": False, "loyal": 0.0, "radical": 0.0, "fric_kind": False, "xe": None}
     r.update(kw)
     if r["shut_years"] is None:
         r["shut_years"] = 0.0
@@ -504,6 +508,8 @@ def env_of(r: dict) -> dict:
            "te_pa_org_content": not r["demand"],
            "owner.enacting_any_law": False, "law_enactment_stance": False,
            "owner.loyalist_fraction": r["loyal"], "owner.radical_fraction": r["radical"],
+           # F7's package 3: a cultural majority or fascist movement's organization, and its country's felt friction
+           "te_pa_org_friction_kind": r["fric_kind"], "owner.has_variable:te_fr_xe": r["xe"] is not None,
            "var:te_pa_bold_t": r["bold"], "var:te_pa_force": r["force"], "var:te_pa_griev": r["griev"],
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
            "var:te_pa_posture": r["posture"], "var:te_pa_cycle": -1 if r["slump"] else 0,
@@ -514,6 +520,8 @@ def env_of(r: dict) -> dict:
                 "te_pa_ml_hardship_ease": 2})
     if not r.get("_no_stamp"):
         env["var:te_pa_org_shut_since"] = 1000 - r["shut_years"] * 12
+    if r["xe"] is not None:
+        env["owner.var:te_fr_xe"] = r["xe"]
     if r["has_ig"]:
         env["var:te_pa_ma_ig"] = 1
     if r["banned"]:
@@ -669,6 +677,35 @@ class MilitancyTest(unittest.TestCase):
                 r, loyal = reading(**kw), reading(**kw, loyal=0.95)
                 self.assertAlmostEqual(script_sum(loyal)[0] - script_sum(r)[0], -33.25, places=6)
                 self.assertAlmostEqual(script_sum(loyal)[0], model(loyal), places=6)
+
+    def test_cultural_friction_drives_the_two_kinds_that_speak_against_newcomers(self):
+        """F7's package 3 (the spec's § 8, the owner's answers of 2026-12-07): 7 x the country's felt friction
+        (te_fr_xe, 0 to 3) on a cultural majority or fascist movement's organization, at most 21, none on any other
+        kind and none before the country's first reading. The term reads its country's stored figure alone, so the
+        identity audit's bar holds: an organization learns of friction only through owner.var:te_fr_xe."""
+        values = parse(ORG_VALUES)
+
+        def term(**kw):
+            return Eval(values, env_of(reading(**kw))).num("te_pa_ml_friction_value")
+
+        for xe, want in ((None, 0.0), (0.0, 0.0), (0.5, 3.5), (1.0, 7.0), (2.0, 14.0), (3.0, 21.0), (3.5, 21.0)):
+            with self.subTest(xe=xe):
+                self.assertAlmostEqual(term(fric_kind=True, xe=xe), want, places=6)
+                self.assertEqual(term(fric_kind=False, xe=xe), 0.0)
+        self.assertEqual(values["te_pa_ml_friction_pts"], ("=", "7"))
+        self.assertEqual(values["te_pa_ml_friction_max"], ("=", "21"))
+        kinds = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_friction_kind"))
+        self.assertEqual(set(re.findall(r"is_political_movement_type = (\w+)", kinds)),
+                         {"movement_cultural_majority", "movement_fascist"})
+        src = re.sub(r"\s+", " ", block(ORG_VALUES, "te_pa_ml_friction_value"))
+        self.assertEqual(set(re.findall(r"te_fr_\w+", src)), {"te_fr_xe"})
+        self.assertIn("value = owner.var:te_fr_xe", src)
+        # the sum, every archetype: the term adds to the rest and nothing else moves
+        for kw in (dict(), dict(arch=2, flavor=1), dict(arch=2, flavor=2, banned=True), dict(gov=True)):
+            with self.subTest(**kw):
+                r, felt = reading(**kw, fric_kind=True), reading(**kw, fric_kind=True, xe=1.5)
+                self.assertAlmostEqual(script_sum(felt)[0] - script_sum(r)[0], 10.5, places=6)
+                self.assertAlmostEqual(script_sum(felt)[0], model(felt), places=6)
 
     def test_the_page_names_the_two_terms_that_raise_it_most(self):
         """F7.2's explanation: the row copy, its terms copied, walks every term but its kind in ORG_MIL_TERMS' order

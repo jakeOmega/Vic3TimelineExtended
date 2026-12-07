@@ -273,6 +273,54 @@ Once you have Decline of Organized Religion and any embrace modifier, the
 Secularization Campaign decision appears. It removes all seven embrace modifiers
 at once, radicalizes Devout pops, and leaves the moderate modifiers in place.
 
+## Cultural friction
+
+Each year your country measures how strongly your primary cultures resent the
+newcomers arriving among them: its **Cultural Friction**, from 0 to 3. The
+Cultural Friction concept's tooltip explains it and shows your figures. It grows
+with three things:
+
+- The year's arrivals in your incorporated states, for each thousand of your
+  people.
+- Arrivals above your usual level of recent years. A country used to
+  immigration reacts less to the same numbers.
+- Newcomers of past decades who have not yet settled in. Accepted newcomers
+  settle sooner.
+
+Each newcomer counts by how unlike your primary cultures they are in heritage,
+language and religion. A shared heritage group, language group or religious
+family counts half, and a shared tradition brings them a little closer. Into
+the United States of 1836, British settlers count a fifth, Germans a third to a
+half, Irish and Italians two thirds, and Han, Japanese or Yoruba newcomers in
+full. The heritage part counts three quarters after Civil Rights Movement (era 7)
+and half after Social Justice Movements (era 9), and a member of a power bloc
+with the Cultural Plurality principle takes another quarter off. A state you
+conquer or release counts nothing for its first year: annexation is not
+immigration. Your primary cultures' standard of living moves it too. Each point
+by which their standard of living falls below what they have grown used to over
+ten years raises friction by 10%, to 150% at most, and each point above lowers
+it by 10%, to half.
+
+Your incorporated states carry up to four modifiers, renewed each year:
+
+| Modifier | When | Support |
+|---|---|---|
+| Cultural Friction | Friction of 0.05 or more | Cultural majority movement +30% per point of friction, fascist movement +15% |
+| Radical Mood | More radicals than loyalists among your people | Both movements +5% per 10 points of the gap, at most +25% |
+| Loyal Mood | More loyalists than radicals | Both movements −5% per 10 points of the gap, at most −25% |
+| Hard Times | Your primary cultures' standard of living below what they are used to | Both movements +3% per point of the fall, at most +15% |
+
+Under the Private Actors rule, a cultural majority or fascist organization's
+militancy also gains 7 points for each point of friction, at most 21 (see
+[Militancy and the four stages](#militancy-and-the-four-stages)). At friction 1
+or more, The Man on the Platform, the nativist backlash event, can fire with no
+discriminatory law in force, wherever a people of yours is poorly accepted.
+
+To keep friction down, raise your newcomers' acceptance with citizenship and
+minority rights laws, so they settle sooner, and keep your primary cultures'
+standard of living rising. The Cultural Friction game rule, on by default, turns
+the whole system off.
+
 ## Organizations and militancy
 
 With the Private Actors game rule on, a labor movement that reaches 3% support
@@ -299,8 +347,10 @@ its row lists every part. Grievance, being shut out of power, a law it opposes
 being enacted, repression, outrage at bloodshed and hardship raise it. Its group
 in government, recognition, a deal with you, Favor and a Favored posture lower
 it. Your country's mood counts for every organization: loyalists among your
-people hold it back and radicals drive it on, up to 35 points either way. From
-Militant up, its page names the two things that drive it most. The terms are listed in [Organization
+people hold it back and radicals drive it on, up to 35 points either way, and
+[cultural friction](#cultural-friction) drives a cultural majority or fascist
+organization, up to 21 points. From Militant up, its page names the two things
+that drive it most. The terms are listed in [Organization
 details](18-appendix-social-movements.md#organization-details).
 
 | Stage | The Union reaches it at | What it does there |
