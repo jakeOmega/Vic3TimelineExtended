@@ -487,6 +487,8 @@ law_intrusive_surveillance = {
 		# these should be shown"): the yearly chance that an organization's secret holdings are exposed
 		# (te_pa_osa_expose_laws). A firm's chance takes nothing here, as under Minimal Privacy Protection.
 		country_org_exposure_add = 10
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -3547,6 +3549,7 @@ law_directed_credit_development_banks = {
 		# Development banks co-finance priority sectors: two directed-credit
 		# sectors at once instead of one (banking_directed_credit_slots_free).
 		country_directed_credit_sectors_add = 1
+		country_pv_gold_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4182,6 +4185,7 @@ law_freedom_of_contract = {
 		country_wealth_concentration_economy_add = 5                    # Wealth Concentration's economic laws term (spec §4.2)
 		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a procurement contract's authority is dearer here.
 		country_pv_proc_cost_mult = 0.25
+		country_pv_gold_cost_mult = 0.5
 	}
 
 	ai_enact_weight_modifier = {
@@ -4216,6 +4220,7 @@ law_trust_busting = {
 		# Small business against the trusts (ig attraction design § 6.4,
 		# docs/superpowers/specs/2026-11-28-ig-attraction-expectations-design.md)
 		interest_group_ig_petty_bourgeoisie_pop_attraction_mult = 0.15
+		country_pv_ovs_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4276,6 +4281,7 @@ law_dirigisme = {
 		country_pv_champ_cost_mult = -0.25
 		country_pv_seat_cost_mult = -0.25
 		country_pv_proc_cost_mult = -0.25
+		country_pv_gold_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4888,6 +4894,8 @@ law_ministry_of_intelligence_and_security = {
 	modifier = {
 		country_institution_ministry_of_intelligence_and_security_max_investment_add = 2
 		country_legislative_override_capacity_add = 1
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -5225,6 +5233,7 @@ law_ministry_of_consumer_protection = {
 
 	modifier = {
 		country_institution_ministry_of_consumer_protection_max_investment_add = 2
+		country_pv_ovs_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {

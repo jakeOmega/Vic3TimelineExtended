@@ -263,7 +263,10 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
          # reach, against a local's where a verb lands (te_pa_lc_reach_value)
          "te_pa_org_h_open", "te_pa_org_reach_org",
          # and whether it is frozen in its movement's uprising, for Open a Local Here's test (te_pa_lc_rq_can)
-         "te_pa_org_frozen"}
+         "te_pa_org_frozen",
+         # the privileges spec (§ 6.2): a covert grant's yearly roll, from the organization's turn, at its exposure
+         # chance (te_pa_pv_ovo_roll)
+         "te_pa_org_expose_value"}
 
 
 class GateTest(unittest.TestCase):

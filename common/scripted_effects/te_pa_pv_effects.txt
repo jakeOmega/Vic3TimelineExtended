@@ -220,6 +220,26 @@ te_pa_pv_month = {
 		}
 		te_pa_pv_grant_end = { VAR = te_pa_pv_pat VERB = 493 }
 	}
+	# Package 3: a Golden Share ends where private ownership has ended (§ 7.2, grant 5's gate), and Special Oversight
+	# on a banned organization (te_pa_osa_ban ends it at once; this is the net).
+	if = {
+		limit = { te_pa_pv_proc_law = no }
+		every_company = {
+			limit = { has_variable = te_pa_pv_gold }
+			te_pa_pv_liab_end = { ID = gold VAR = te_pa_pv_gold VERB = 516 }
+		}
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_pv_ovo
+			has_variable = te_pa_org_banned
+		}
+		te_pa_pv_ovo_lapse = yes
+	}
+	# A negotiated liability whose Favor ran out goes to the player (te_pa.480), and a covert oversight's scandal runs
+	# its five years (§ 6.2).
+	te_pa_pv_ask_month = yes
+	te_pa_pv_scandal_refresh = yes
 	te_pa_pv_refresh_now = yes
 }
 
@@ -278,6 +298,8 @@ te_pa_pv_turn = {
 		limit = { te_pa_pv_burden_griev_value > 0 }
 		te_pa_pv_griev_add = { BY = te_pa_pv_burden_griev_value }
 	}
+	# Package 3 (§ 5.6): its negotiated liabilities' Favor charge, or the government's answer asked.
+	te_pa_pv_neg_turn = yes
 }
 
 # Actor scope. Grievance up by BY (a script value or a number in the actor's scope).
@@ -424,6 +446,15 @@ te_pa_pv_pat_lapse = {
 		limit = { has_variable = te_pa_pv_pat }
 		te_pa_pv_grant_end = { VAR = te_pa_pv_pat VERB = 493 }
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm }
+	}
+}
+
+# Political movement scope. A Proscribed organization holds no Special Oversight (§ 7.2, grant 2's gate): a ban ends it
+# at no cost (te_pa_osa_ban; te_pa_pv_month is the net). Ledger 517.
+te_pa_pv_ovo_lapse = {
+	if = {
+		limit = { has_variable = te_pa_pv_ovo }
+		te_pa_pv_liab_end = { ID = ovo VAR = te_pa_pv_ovo VERB = 517 }
 	}
 }
 
@@ -632,7 +663,8 @@ te_pa_pv_appr_apply = {
 #   Guaranteed Procurement: to its Favored war-industry firm with the most Market Power, at war or under a Ministry of
 #   War;
 #   Patronage Appointments: to its Militant organization whose group governs (one it Favors, te_pa_org_ai_posture), the
-#   most militant first.
+#   most militant first;
+#   Special Oversight (package 3), coerced: on its Restrained firm with the most Market Power at the notice's line.
 te_pa_pv_ai_quarter = {
 	if = {
 		limit = { is_ai = yes }
@@ -693,6 +725,19 @@ te_pa_pv_ai_quarter = {
 				te_pa_pv_grant_set = { VAR = te_pa_pv_pat VERB = 491 }
 			}
 		}
+		# Package 3 (§ 10): a Restrained firm at the Market Power notice's line is put under oversight, coerced (an AI
+		# government negotiates no liability).
+		else_if = {
+			limit = { any_company = { te_pa_pv_ai_ovs_fit = yes } }
+			ordered_company = {
+				limit = { te_pa_pv_ai_ovs_fit = yes }
+				order_by = te_pa_v_power
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_act_firm
+			}
+			te_pa_pv_impose_coerced = { ID = ovs VAR = te_pa_pv_ovs VERB = 501 KIND = firm }
+		}
 	}
 }
 
@@ -716,6 +761,11 @@ te_pa_pv_teardown = {
 	every_political_movement = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm }
 	}
+	# Package 3: a covert oversight's scandal (its end month stays, so the rule's return applies what is left of it),
+	# and an ask staged for te_pa.480.
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_scandal }
+	te_pa_drop = { VAR = te_pa_pv_ask_actor }
+	te_pa_drop = { VAR = te_pa_pv_ask_id }
 }
 
 # Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months it was off): a firm's grants' stamps
@@ -724,6 +774,8 @@ te_pa_pv_teardown = {
 # (te_pa_org_recog, te_pa_org_banned, te_pa_pv_pat and its te_pa_pv_ai_again) are MA_MONTH_STAMPS, moved by the
 # chassis' shift.
 te_pa_pv_resume = {
+	# Package 3: a covert oversight's scandal runs its five years with the rule on, as Favor's does.
+	te_pa_month_shift = { VAR = te_pa_pv_scandal_until }
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		te_pa_month_shift = { VAR = te_pa_charter }
@@ -732,6 +784,8 @@ te_pa_pv_resume = {
 		te_pa_month_shift = { VAR = te_pa_pv_seat }
 		te_pa_month_shift = { VAR = te_pa_pv_proc }
 		te_pa_month_shift = { VAR = te_pa_pv_proc_paid }
+		te_pa_month_shift = { VAR = te_pa_pv_ovs }
+		te_pa_month_shift = { VAR = te_pa_pv_gold }
 		te_pa_month_shift = { VAR = te_pa_pv_ai_again }
 	}
 }
@@ -743,6 +797,12 @@ te_pa_pv_clear = {
 	te_pa_drop = { VAR = te_pa_pv_seat }
 	te_pa_drop = { VAR = te_pa_pv_proc }
 	te_pa_drop = { VAR = te_pa_pv_proc_paid }
+	te_pa_drop = { VAR = te_pa_pv_ovs }
+	te_pa_drop = { VAR = te_pa_pv_ovs_neg }
+	te_pa_drop = { VAR = te_pa_pv_ovs_ask }
+	te_pa_drop = { VAR = te_pa_pv_gold }
+	te_pa_drop = { VAR = te_pa_pv_gold_neg }
+	te_pa_drop = { VAR = te_pa_pv_gold_ask }
 	te_pa_drop = { VAR = te_pa_pv_ai_again }
 }
 
@@ -755,5 +815,324 @@ te_pa_copy_flag = {
 	}
 	else = {
 		set_variable = { name = $TO$ value = 0 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Liabilities with two modes (§ 5.6): Special Oversight (ovs a firm's, ovo an organization's) and Golden Share (gold)
+# ---------------------------------------------------------------------------
+
+# Country scope (ROOT), scope:te_pa_act_firm the actor: impose liability ID (its variable VAR) by agreement. No
+# Grievance and no Burden; the government pays the actor's Favor each year at its turn (te_pa_pv_neg_turn). Ledger
+# VERB.
+te_pa_pv_impose_neg = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_$ID$_neg_set_tt
+			set_variable = { name = te_pa_pv_$ID$_neg value = 1 }
+			te_pa_pv_liab_set = { VAR = $VAR$ VERB = $VERB$ }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the actor: impose liability ID against its will (§ 5.5's imposition:
+# te_pa_pv_coerce_cost_firm or _org, by KIND = firm | org), its weight on Burden and its authority upkeep. Ledger VERB.
+te_pa_pv_impose_coerced = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_$ID$_imp_set_tt
+			te_pa_drop = { VAR = te_pa_pv_$ID$_neg }
+			te_pa_pv_liab_set = { VAR = $VAR$ VERB = $VERB$ }
+		}
+	}
+	te_pa_pv_coerce_cost_$KIND$ = yes
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Actor scope. A liability imposed: its stamp this month, an AI government's ten years, its line, its row.
+te_pa_pv_liab_set = {
+	set_variable = { name = $VAR$ value = te_history_month_index }
+	if = {
+		limit = { owner ?= { is_ai = yes } }
+		set_variable = { name = te_pa_pv_ai_again value = te_pa_pv_ai_again_value }
+	}
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_pa_row_sync = yes
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the actor: § 5.5's cost of imposing a coerced liability, a firm's and an
+# organization's apart (te_pa_pv_impose_coerced's KIND), since a firm's Favor and approval lines name a firm. Its
+# Grievance +1 (an organization's militancy rises with it), Favor's hostile action, and approval at the actions'
+# scale: a firm's executive's group and radicals at its seat (te_pa_sa_cost), an organization's own group.
+te_pa_pv_coerce_cost_firm = {
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_coerce_griev_tt
+			te_pa_pv_griev_add = { BY = 1 }
+		}
+		te_pa_fv_hostile = yes
+	}
+	te_pa_sa_cost = { SIZE = full }
+}
+te_pa_pv_coerce_cost_org = {
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_coerce_griev_tt
+			te_pa_pv_griev_add = { BY = 1 }
+		}
+		custom_tooltip = {
+			text = te_pa_pv_coerce_ofv_tt
+			te_pa_favor_set = { BY = te_pa_fv_by_hostile WHY = lost }
+		}
+	}
+	custom_tooltip = te_pa_pv_coerce_org_tt
+	hidden_effect = {
+		scope:te_pa_act_firm ?= { var:te_pa_ma_ig ?= { te_pa_sa_backers_apply = { SIZE = full } } }
+	}
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the actor: lift liability ID, at no cost (§ 5.5). Ledger VERB.
+te_pa_pv_lift = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_pv_liab_end = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Actor scope. A two-mode liability ends at no cost (lifted, lapsed, a law, a ban): its stamp, its mode, its ask and
+# its exposure mark, its line, its row. The country's refresh is the caller's.
+te_pa_pv_liab_end = {
+	te_pa_drop = { VAR = te_pa_pv_$ID$_neg }
+	te_pa_drop = { VAR = te_pa_pv_$ID$_ask }
+	te_pa_drop = { VAR = te_pa_pv_$ID$_out }
+	te_pa_pv_grant_end = { VAR = $VAR$ VERB = $VERB$ }
+}
+
+# Company scope, a firm's turn (te_pa_pv_turn): its negotiated liabilities' charge. An organization's turn calls
+# te_pa_pv_neg_charge for its own oversight directly (te_pa_org_turn), so neither walks the other's fields.
+te_pa_pv_neg_turn = {
+	te_pa_pv_neg_charge = { ID = ovs VAR = te_pa_pv_ovs }
+	te_pa_pv_neg_charge = { ID = gold VAR = te_pa_pv_gold }
+}
+# Actor scope, its yearly turn: a negotiated liability's Favor charge (§ 5.6), spent quietly so the fade's grace doesn't
+# restart (call 29). Where its Favor can't cover the charge, nothing is paid and the liability waits on the
+# government's answer (te_pa_pv_<id>_ask, te_pa.480 at the month); where it covers this year's but not next year's, a
+# player's country is told a year ahead.
+te_pa_pv_neg_charge = {
+	if = {
+		limit = {
+			has_variable = $VAR$
+			has_variable = te_pa_pv_$ID$_neg
+			NOT = { has_variable = te_pa_pv_$ID$_ask }
+		}
+		if = {
+			limit = { te_pa_v_fv >= te_pa_gen_pv_$ID$_neg_favor }
+			te_pa_fv_pv_charge = { ID = $ID$ }
+			if = {
+				limit = {
+					te_pa_v_fv < te_pa_gen_pv_$ID$_neg_favor
+					owner ?= { is_ai = no }
+				}
+				te_pa_pv_neg_short_note = yes
+			}
+		}
+		else = {
+			set_variable = { name = te_pa_pv_$ID$_ask value = 1 }
+		}
+	}
+}
+
+# Actor scope: the notice a year ahead that its Favor won't cover the next charge (§ 5.6), a player's only. An
+# organization is named by its own name, as its other notices are (te_pa_org_ev_stage).
+te_pa_pv_neg_short_note = {
+	if = {
+		limit = { te_pa_is_ma = yes }
+		save_scope_as = te_pa_note_mv
+		owner = {
+			te_pa_org_ev_stage = { MV = te_pa_note_mv }
+			post_notification = te_pa_pv_neg_short_org
+		}
+	}
+	else = {
+		save_scope_as = te_pa_note_firm
+		owner = { post_notification = te_pa_pv_neg_short }
+	}
+}
+
+# Country scope, the month (te_pa_pv_month): one asked liability at a time goes to te_pa.480, a firm's before an
+# organization's. Only a player negotiates (§ 10); an AI country left holding one (a player's, after a switch) gets
+# the event too and lets it lapse (its ai_chance).
+te_pa_pv_ask_month = {
+	# A staged ask whose event never fired (the actor ended first) clears, so the queue moves on.
+	if = {
+		limit = {
+			has_variable = te_pa_pv_ask_actor
+			NOT = { var:te_pa_pv_ask_actor ?= { te_pa_pv_asks = yes } }
+		}
+		te_pa_drop = { VAR = te_pa_pv_ask_actor }
+		te_pa_drop = { VAR = te_pa_pv_ask_id }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_ask_actor } }
+		if = {
+			limit = { any_company = { te_pa_pv_asks = yes } }
+			random_company = {
+				limit = { te_pa_pv_asks = yes }
+				te_pa_pv_ask_stage = yes
+			}
+		}
+		else_if = {
+			limit = { any_political_movement = { te_pa_pv_asks = yes } }
+			random_political_movement = {
+				limit = { te_pa_pv_asks = yes }
+				te_pa_pv_ask_stage = yes
+			}
+		}
+	}
+}
+# Actor scope: the first of its asked liabilities is staged on its country (te_pa_pv_ask_actor, te_pa_pv_ask_id: 1
+# ovs, 2 gold, 3 ovo) and the event fires.
+te_pa_pv_ask_stage = {
+	save_scope_as = te_pa_pv_ask_on
+	owner = {
+		set_variable = { name = te_pa_pv_ask_actor value = scope:te_pa_pv_ask_on }
+		if = {
+			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_ovs_ask } }
+			set_variable = { name = te_pa_pv_ask_id value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_gold_ask } }
+			set_variable = { name = te_pa_pv_ask_id value = 2 }
+		}
+		else = {
+			set_variable = { name = te_pa_pv_ask_id value = 3 }
+		}
+		trigger_event = { id = te_pa.480 popup = yes }
+	}
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the actor, te_pa.480's Enforce It: the asked liability (te_pa_pv_ask_id)
+# becomes coerced, at § 5.5's imposition (te_pa_pv_coerce_cost_firm or _org). Ledger 503, 508 or 513.
+te_pa_pv_enforce = {
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_enforce_set_tt
+			if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 1 } }
+				te_pa_drop = { VAR = te_pa_pv_ovs_neg }
+				te_pa_drop = { VAR = te_pa_pv_ovs_ask }
+				te_pa_ledger_firm = { VERB = 503 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 2 } }
+				te_pa_drop = { VAR = te_pa_pv_gold_neg }
+				te_pa_drop = { VAR = te_pa_pv_gold_ask }
+				te_pa_ledger_firm = { VERB = 508 }
+			}
+			else = {
+				te_pa_drop = { VAR = te_pa_pv_ovo_neg }
+				te_pa_drop = { VAR = te_pa_pv_ovo_ask }
+				te_pa_ledger_firm = { VERB = 513 }
+			}
+			te_pa_row_sync = yes
+		}
+	}
+	if = {
+		limit = { var:te_pa_pv_ask_id ?= 3 }
+		te_pa_pv_coerce_cost_org = yes
+	}
+	else = {
+		te_pa_pv_coerce_cost_firm = yes
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the actor, te_pa.480's Let It Lapse: the asked liability ends at no cost.
+# Ledger 504, 509 or 514.
+te_pa_pv_lapse = {
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_lapse_set_tt
+			if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 1 } }
+				te_pa_pv_liab_end = { ID = ovs VAR = te_pa_pv_ovs VERB = 504 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 2 } }
+				te_pa_pv_liab_end = { ID = gold VAR = te_pa_pv_gold VERB = 509 }
+			}
+			else = {
+				te_pa_pv_liab_end = { ID = ovo VAR = te_pa_pv_ovo VERB = 514 }
+			}
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# ---------------------------------------------------------------------------
+# Special Oversight's covert tier (§ 6.2), an organization's under Guaranteed Liberties or Strong Privacy Rights
+# ---------------------------------------------------------------------------
+
+# Political movement scope, its turn (te_pa_org_turn): while its oversight is covert, a yearly roll at its exposure
+# chance (te_pa_org_expose_value). Exposed: the country takes a five-year scandal (te_pa_pv_scandal, Favor's pattern,
+# applied at the month by te_pa_pv_scandal_refresh),
+# the organization's Grievance jumps by te_pa_pv_ovo_out_griev, and the oversight stays, known (te_pa_pv_ovo_out: no
+# more rolls). Ledger 515.
+te_pa_pv_ovo_roll = {
+	if = {
+		limit = { te_pa_gen_pv_cov_ovo > 0 }
+		random = {
+			chance = te_pa_org_expose_value
+			set_variable = { name = te_pa_pv_ovo_out value = 1 }
+			te_pa_pv_griev_add = { BY = te_pa_pv_ovo_out_griev }
+			te_pa_ledger_firm = { VERB = 515 }
+			owner = {
+				set_variable = { name = te_pa_pv_scandal_until value = te_pa_pv_scandal_until_value }
+			}
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# Country scope, the month (te_pa_pv_month): the scandal's one refresh site. Its copy goes, and comes back while
+# its end month is ahead; once past, its variable goes too.
+te_pa_pv_scandal_refresh = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_scandal }
+	if = {
+		limit = { has_variable = te_pa_pv_scandal_until }
+		if = {
+			limit = { te_pa_cn_w_open = { VAR = te_pa_pv_scandal_until } }
+			add_modifier = { name = te_pa_pv_scandal }
+		}
+		else = {
+			remove_variable = te_pa_pv_scandal_until
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Golden Share (§ 7.2, grant 5)
+# ---------------------------------------------------------------------------
+
+# Company scope, the quarter (beside the Levy, te_pa_levy_quarter; scope:te_pa_home its country). A fifth of a
+# quarter's earnings at the firm's rate, outside its cartel's rents, moves from its Funds to the treasury, by the
+# Levy's route (call 13). It ends at the month where private ownership has ended (te_pa_pv_month, 516).
+te_pa_pv_gold_quarter = {
+	if = {
+		limit = { has_variable = te_pa_pv_gold }
+		save_scope_as = te_pa_gold_firm
+		te_pa_spend_funds = { AMOUNT = te_pa_pv_gold_quarter_value USE = other }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			owner = {
+				set_variable = { name = te_pa_pv_gold_take value = scope:te_pa_gold_firm.var:te_pa_spend_amt }
+				add_treasury = var:te_pa_pv_gold_take
+				remove_variable = te_pa_pv_gold_take
+			}
+		}
 	}
 }

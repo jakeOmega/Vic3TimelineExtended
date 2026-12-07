@@ -356,6 +356,9 @@ automated_surveillance = {
 		# surveillance finds networks, so an organization's yearly chance of exposure is 5 points higher, on top of Mass
 		# Surveillance's 5 (te_pa_osa_expose_laws reads the type; a first guess)
 		country_org_exposure_add = 5
+		# Private Actors' privileges (spec 2026-12-07 § 7.2, grant 2): Special Oversight's bureaucracy is cheaper
+		country_pv_ovs_cost_mult = -0.1
+		country_pv_ovo_cost_mult = -0.1
 		# Colonial empire: a garrison that watches dissent (see globalization).
 		country_colonial_garrison_effectiveness_add = 0.25
 	}

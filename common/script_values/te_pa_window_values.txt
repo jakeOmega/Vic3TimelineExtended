@@ -680,6 +680,7 @@ te_pa_page_bold_read = {
 				AND = { has_variable = te_pa_r_bd_reach NOT = { var:te_pa_r_bd_reach = 0 } }
 				AND = { has_variable = te_pa_r_bd_entr NOT = { var:te_pa_r_bd_entr = 0 } }
 				AND = { has_variable = te_pa_r_bd_favor NOT = { var:te_pa_r_bd_favor = 0 } }
+				AND = { has_variable = te_pa_r_bd_gold NOT = { var:te_pa_r_bd_gold = 0 } }
 			}
 		}
 		value = 1

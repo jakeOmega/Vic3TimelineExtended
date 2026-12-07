@@ -10,7 +10,8 @@
 # On the firm (company variables, unset while unused):
 #   te_pa_fv                     Favor, 0 to 100; written only by te_pa_favor_set (test_private_actors_favor.py)
 #   te_pa_fv_touch               the month the government last earned or spent Favor with it, for the fade's grace
-#                                (unset: no grace); te_pa_fv_quiet, set only around Favored's point, which keeps it
+#                                (unset: no grace); te_pa_fv_quiet, set only around the changes that keep it:
+#                                Favored's point, the privileges' drift and a negotiated liability's charge
 #   te_pa_fv_<why>_acc, _y       the year's changes by cause (earned, petition, spent, lost, fade), moved at the turn
 #   te_pa_fv_pl_pts              what a pledge made to its petition pays when kept (a law or a tariff, te_pa_pl_*)
 #   te_pa_fv_bk_pts, _bk_until   Back abroad's pledge: what it pays, and the month its ten years are out
@@ -2764,4 +2765,13 @@ te_pa_fv_p2_clear = {
 		limit = { has_variable_list = te_pa_fv_mk_seen }
 		clear_variable_list = te_pa_fv_mk_seen
 	}
+}
+
+# Actor scope: a negotiated liability's yearly Favor charge (the privileges spec § 5.6, call 29; te_pa_pv_neg_charge),
+# ID its PV_GRANTS id. A spend that leaves the fade's grace as it was (te_pa_fv_quiet), as Favored's point does: the
+# government pays for a standing arrangement and does the actor no new turn.
+te_pa_fv_pv_charge = {
+	set_variable = { name = te_pa_fv_quiet value = 1 }
+	te_pa_favor_set = { BY = te_pa_fv_by_pv_$ID$_neg WHY = spent }
+	remove_variable = te_pa_fv_quiet
 }

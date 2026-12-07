@@ -108,7 +108,9 @@ te_pa_osa_expose_support_term = {
 te_pa_org_expose_value = {
 	value = te_pa_org_expose_base
 	owner ?= { add = te_pa_osa_expose_laws }
+	# an inquiry's term, and Special Oversight's excess over it (the privileges spec § 7.2, grant 2: the larger counts)
 	add = te_pa_osa_expose_inquiry_term
+	add = te_pa_pv_ovo_over_inq_value
 	add = te_pa_osa_expose_emergency_term
 	add = te_pa_osa_expose_restrained_term
 	add = te_pa_osa_expose_decree_term

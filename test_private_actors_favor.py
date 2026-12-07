@@ -142,6 +142,9 @@ class WriterTest(unittest.TestCase):
             calls += re.findall(r"te_pa_favor_set = \{ BY = ([\w$]+) WHY = (\w+) \}",
                                 code(path.read_text(encoding="utf-8-sig")))
         calls = [(by.replace("$REQ$", r), why) for by, why in calls for r in (REQUESTS if "$REQ$" in by else ("",))]
+        # the privileges spec (§ 5.6): a negotiated liability's yearly charge, one a grant with that mode
+        negotiated = tuple(g.id for g in cfg.PV_GRANTS if "negotiated" in g.modes)
+        calls = [(by.replace("$ID$", g), why) for by, why in calls for g in (negotiated if "$ID$" in by else ("",))]
         self.assertGreaterEqual(len(calls), 10)
         self.assertEqual({why for _by, why in calls}, set(WHYS))
         values = {name: flat(body) for name, body in blocks(code(read(VA)))}
@@ -155,6 +158,8 @@ class WriterTest(unittest.TestCase):
         values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_orgv_b_values.txt")))}
         # holding requests step 5: Open a Local Here's price (te_pa_lc_rq)
         values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_lc_values.txt")))}
+        # the privileges spec: a negotiated liability's yearly charge (te_pa_fv_by_pv_<id>_neg)
+        values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_pv_values.txt")))}
         for by, why in calls:
             with self.subTest(by=by, why=why):
                 if by.startswith("te_pa_gen_pv_rvf_"):

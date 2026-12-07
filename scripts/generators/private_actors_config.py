@@ -280,7 +280,10 @@ ORG_RECORD_READ: tuple = (
 # disbanding the record outlives and a civil war, and moved at the rule's return (MA_MONTH_STAMPS), with an AI
 # government's ten years before it grants the organization anything again. Recognition and the ban are
 # ORG_RECORD_READ's. The test holds every organization grant of PV_GRANTS to the mirror.
-ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ai_again")
+ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_ai_again")
+# Its grants' flags, mirrored but no month (package 3): a negotiated Special Oversight (te_pa_pv_ovo_neg), one whose
+# Favor ran out and waits on the government's answer (te_pa_pv_ovo_ask), and a covert one exposed (te_pa_pv_ovo_out).
+ORG_RECORD_PV_FLAGS: tuple = ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out")
 # Organizations A1b (the organizations design § 10.2, § 10.3, § 10.5, § 21.2): the state's actions' and the requests'
 # own marks on the record. Month stamps all but the free ban's flag: an inquiry's end, a case's end (§ 21.6: a month
 # stamp, never a `days =` variable, which a movement keeps for ever), a Sweep's end, Hold Back's end, the last time
@@ -406,8 +409,8 @@ MA_MIRROR_FIELDS: tuple = (
     "te_pa_ma_sc_month", "te_pa_ma_sc_funds", "te_pa_ma_sc_turns", "te_pa_ma_sc_n",
     # organizations (A1a): ORG_RECORD_LASTING below, and the stamps A1a's terms read that A1b's actions write
     *ORG_RECORD_LASTING, *ORG_RECORD_READ,
-    # the privileges spec: an organization's own grants
-    *ORG_RECORD_PV,
+    # the privileges spec: an organization's own grants, and their flags
+    *ORG_RECORD_PV, *ORG_RECORD_PV_FLAGS,
     # organizations (A1b): the state's actions' and the requests' marks, and the two stamps of slice B's it reads
     *ORG_RECORD_STATE, *ORG_RECORD_READ_B,
     # organizations (A2a): the Union's turn's and the firms' hooks' marks
@@ -2281,6 +2284,13 @@ class PvGrant:
     law_priced: bool = False   # a script-only type country_pv_<id>_cost_mult moves its upkeep (§ 6.1)
     law_axes: tuple = ()       # the upkeep axes that law price moves; () every axis
     law_legit: bool = False    # a script-only type country_pv_<id>_legit_add charges legitimacy under some laws (§ 6.1)
+    # A liability with both modes (§ 5.6): the upkeep axes charged only while it is coerced (te_pa_pv_<id>_neg absent),
+    # and the Favor a negotiated one costs the government each year at the actor's turn
+    coerced_axes: tuple = ()
+    neg_favor: int = 0
+    # A country-scope trigger under which the grant is covert (§ 6.2): it rolls for exposure each year and hides from
+    # other countries' pages; "" for none
+    covert_law: str = ""
     names: tuple = ()   # three loc keys, by era (PV_ERA_TECHS): te_pa_gen_pv_name_<id> picks one
     why: str = ""
 
@@ -2309,6 +2319,17 @@ PV_GRANTS: tuple = (
             why="Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the "
                 "firm's share of the country's building levels and is paid into its Funds; a law prices its authority, "
                 "not the contract"),
+    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 20), ("auth", 10)),
+            modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_ovs_1", "te_pa_pv_name_ovs_2", "te_pa_pv_name_ovs_3"),
+            why="Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year (the "
+                "larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap "
+                "halved"),
+    PvGrant("gold", "firm", "liability", "te_pa_pv_gold", 1, upkeep=(("bur", 10),), modes=("negotiated", "coerced"),
+            law_priced=True, neg_favor=8,
+            names=("te_pa_pv_name_gold_1", "te_pa_pv_name_gold_2", "te_pa_pv_name_gold_3"),
+            why="Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the "
+                "treasury each quarter, by the Levy's route; Boldness -5"),
     PvGrant("levy", "firm", "liability", "te_pa_levy", 1, modes=("coerced",),
             names=("te_pa_pv_name_levy",) * 3,
             why="Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28)"),
@@ -2321,6 +2342,13 @@ PV_GRANTS: tuple = (
             why="Patronage Appointments (§ 7.2, grant 1, the organizations' Council Seat: call 6): its people in office. "
                 "Militancy -15, Connections faster, the open body's ceiling higher and the cells' and wing's lower, its "
                 "movement calmer and its group pleased; legitimacy under the laws of a merit bureaucracy"),
+    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 20), ("auth", 10)),
+            modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
+            covert_law="te_pa_pv_ovo_covert_law",
+            names=("te_pa_pv_name_ovo_1", "te_pa_pv_name_ovo_2", "te_pa_pv_name_ovo_3"),
+            why="Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year (the "
+                "larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong "
+                "Privacy Rights"),
     PvGrant("ban", "org", "liability", "te_pa_org_banned", 2, modes=("coerced",),
             names=("te_pa_pv_name_ban",) * 3,
             why="Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years"),

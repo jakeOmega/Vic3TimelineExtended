@@ -784,6 +784,26 @@ PA_LEDGER = {
     491: ("state", "is given patronage appointments by its government"),
     492: ("state", "loses its patronage appointments: its government revoked them"),
     493: ("outcome", "loses its patronage appointments: the law no longer allows them, or it was banned"),
+    # The privileges spec's package 3 (te_pa_pv_effects.txt, 500-517): Special Oversight (a firm's 500-504, an
+    # organization's 510-514), Golden Share (505-509), a covert oversight exposed, the law and the ban's ends
+    500: ("state", "accepts special oversight by agreement with its government"),
+    501: ("state", "is put under special oversight by its government against its will"),
+    502: ("state", "is released from special oversight by its government"),
+    503: ("state", "stays under special oversight, now enforced against its will"),
+    504: ("state", "is released from special oversight: its government let the agreement lapse"),
+    505: ("state", "accepts a golden share for the state by agreement with its government"),
+    506: ("state", "has a golden share imposed by its government against its will"),
+    507: ("state", "is freed of the state's golden share by its government"),
+    508: ("state", "keeps the state's golden share, now enforced against its will"),
+    509: ("state", "is freed of the state's golden share: its government let the agreement lapse"),
+    510: ("state", "accepts special oversight by agreement with its government"),
+    511: ("state", "is put under special oversight by its government against its will"),
+    512: ("state", "is released from special oversight by its government"),
+    513: ("state", "stays under special oversight, now enforced against its will"),
+    514: ("state", "is released from special oversight: its government let the agreement lapse"),
+    515: ("outcome", "learns of the state's covert oversight of it, and the scandal breaks"),
+    516: ("outcome", "is freed of the state's golden share: no law in force allows one"),
+    517: ("outcome", "is released from special oversight as it is banned"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

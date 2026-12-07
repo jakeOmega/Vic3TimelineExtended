@@ -195,6 +195,8 @@ te_pa_ct_org_pv_value = {
 te_pa_ct_cell_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_pat } subtract = te_pa_pv_seat_ceiling }
+	# Special Oversight (§ 7.2, grant 2): its cells are watched.
+	if = { limit = { has_variable = te_pa_pv_ovo } subtract = te_pa_pv_ovo_cell_ceiling }
 }
 te_pa_ct_arm_pv_value = {
 	value = 0
@@ -365,3 +367,109 @@ te_pa_pv_resent_max = 8
 # to this many at most; the card's figure (te_pa_gen_pv_rva_<id>) is held the same way.
 te_pa_pv_appr_most = 12
 te_pa_pv_appr_most_neg = -12
+
+# ---------------------------------------------------------------------------
+# Special Oversight (§ 7.2, grant 2): te_pa_pv_ovs on a firm, te_pa_pv_ovo on an organization
+# ---------------------------------------------------------------------------
+
+# Its exposure term at full, reached over its first year from its stamp (§ 5.5: a ramp, not a lock-in); the larger of
+# it and an inquiry's counts (call 14).
+te_pa_pv_ovs_expose = 20
+te_pa_pv_ovs_ramp_months = 12
+# The captured regulator's ceiling under oversight (a firm's), and the cells' (an organization's).
+te_pa_pv_ovs_reg_ceiling = 15
+te_pa_pv_ovo_cell_ceiling = 10
+# The open campaign money's cap under oversight (te_pa_cm_cap_room): halved.
+te_pa_pv_ovs_cm_mult = 0.5
+# A covert oversight exposed (§ 6.2): the organization's Grievance jumps, and the government's scandal lasts five years.
+te_pa_pv_ovo_out_griev = 2
+te_pa_pv_scandal_months = 60
+
+# Company scope. Its oversight's exposure term now: te_pa_pv_ovs_expose x the months held over the ramp, at most 1.
+te_pa_pv_ovs_expose_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_ovs }
+		value = te_pa_gen_pv_age_ovs
+		divide = te_pa_pv_ovs_ramp_months
+		max = 1
+		multiply = te_pa_pv_ovs_expose
+	}
+}
+# Political movement scope. An organization's, the same.
+te_pa_pv_ovo_expose_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_ovo }
+		value = te_pa_gen_pv_age_ovo
+		divide = te_pa_pv_ovs_ramp_months
+		max = 1
+		multiply = te_pa_pv_ovs_expose
+	}
+}
+# Company scope. The exposure hook's oversight term (te_pa_expose_hook_value): what the oversight adds above an
+# inquiry's term, which the hook adds beside it, so the larger of the two counts and they never stack.
+te_pa_pv_ovs_over_inq_value = {
+	value = te_pa_pv_ovs_expose_value
+	subtract = te_pa_inquiry_term
+	min = 0
+}
+# Political movement scope. An organization's (te_pa_org_expose_value), the same.
+te_pa_pv_ovo_over_inq_value = {
+	value = te_pa_pv_ovo_expose_value
+	subtract = te_pa_osa_expose_inquiry_term
+	min = 0
+}
+# Company scope. The captured regulator's ceiling term (te_pa_ct_terms_reg).
+te_pa_ct_reg_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ovs } subtract = te_pa_pv_ovs_reg_ceiling }
+}
+# Company scope. The open campaign money's cap factor.
+te_pa_pv_ovs_cm_value = {
+	value = 1
+	if = { limit = { has_variable = te_pa_pv_ovs } value = te_pa_pv_ovs_cm_mult }
+}
+# Country scope. A new scandal's end month.
+te_pa_pv_scandal_until_value = {
+	value = te_history_month_index
+	add = te_pa_pv_scandal_months
+}
+
+# ---------------------------------------------------------------------------
+# Golden Share (§ 7.2, grant 5): te_pa_pv_gold
+# ---------------------------------------------------------------------------
+
+# A fifth of a quarter's earnings at the firm's rate, outside its cartel's rents (call 13), and its Boldness term.
+te_pa_pv_gold_share = 0.2
+te_pa_bd_gold_points = 5
+# Company scope. A quarter's take: the quarter's earnings at the rate over the cartel's factor (what the Levy leaves),
+# a fifth of it, held to its Funds.
+te_pa_pv_gold_quarter_value = {
+	value = te_pa_funds_quarter
+	divide = te_pa_cartel_funds_factor
+	multiply = te_pa_pv_gold_share
+	max = te_pa_v_funds
+	min = 0
+}
+# Company scope (a row). A quarter's Golden Share as the row's hover shows it (te_pa_r_gold_take).
+te_pa_pv_gold_shown_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_gold }
+		value = te_pa_pv_gold_quarter_value
+	}
+}
+# Company scope. Boldness's Golden Share term (te_pa_bd_gold): the state can veto at the board.
+te_pa_bd_gold_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_gold } subtract = te_pa_bd_gold_points }
+}
+
+# ---------------------------------------------------------------------------
+# A negotiated liability's yearly Favor charge (§ 5.6), a loss for te_pa_favor_set (te_pa_fv_pv_charge, the Favor file's:
+# a loss is a te_pa_fv_by_ value, signed)
+# ---------------------------------------------------------------------------
+te_pa_fv_by_pv_ovs_neg = { value = te_pa_gen_pv_ovs_neg_favor multiply = -1 }
+te_pa_fv_by_pv_gold_neg = { value = te_pa_gen_pv_gold_neg_favor multiply = -1 }
+te_pa_fv_by_pv_ovo_neg = { value = te_pa_gen_pv_ovo_neg_favor multiply = -1 }

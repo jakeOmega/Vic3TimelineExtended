@@ -28,6 +28,36 @@ country_pv_seat_cost_mult = {
 	game_data = { ai_value = 0 }
 }
 
+# Special Oversight (§ 7.2, grant 2), a firm's and an organization's: its bureaucracy upkeep moves by this share. Secret
+# Police, Extraordinary Commission, the Ministry of Intelligence and Security and Intrusive Surveillance lower both;
+# Trust Busting and the Ministry of Consumer Protection a firm's; Central Archives, Mass Surveillance and Automated
+# Surveillance both.
+country_pv_ovs_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+country_pv_ovo_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# Golden Share (§ 7.2, grant 5): its bureaucracy upkeep moves by this share. Interventionism, Dirigiste Policy and
+# Directed Credit lower it; Laissez-Faire and Freedom of Contract raise it steeply.
+country_pv_gold_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
 # Patronage Appointments (§ 7.2, grant 1): its bureaucracy and authority upkeep move by this share. Hereditary and
 # Appointed Bureaucrats, Oligarchy, Autocracy, Single-Party State and Corporate State lower it.
 country_pv_pat_cost_mult = {

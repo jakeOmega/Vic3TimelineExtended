@@ -1244,6 +1244,82 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 493 }
 		localization_key = te_pa_ledger_verb_493
 	}
+	# The privileges spec's package 3 (500-517): Special Oversight imposed by agreement or against its will, lifted,
+	# enforced and lapsed (a firm's 500-504, an organization's 510-514), a Golden Share the same (505-509), a covert
+	# oversight exposed (515), a Golden Share ended by the economic law (516) and an organization's oversight by its
+	# ban (517).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 500 }
+		localization_key = te_pa_ledger_verb_500
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 501 }
+		localization_key = te_pa_ledger_verb_501
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 502 }
+		localization_key = te_pa_ledger_verb_502
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 503 }
+		localization_key = te_pa_ledger_verb_503
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 504 }
+		localization_key = te_pa_ledger_verb_504
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 505 }
+		localization_key = te_pa_ledger_verb_505
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 506 }
+		localization_key = te_pa_ledger_verb_506
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 507 }
+		localization_key = te_pa_ledger_verb_507
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 508 }
+		localization_key = te_pa_ledger_verb_508
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 509 }
+		localization_key = te_pa_ledger_verb_509
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 510 }
+		localization_key = te_pa_ledger_verb_510
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 511 }
+		localization_key = te_pa_ledger_verb_511
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 512 }
+		localization_key = te_pa_ledger_verb_512
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 513 }
+		localization_key = te_pa_ledger_verb_513
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 514 }
+		localization_key = te_pa_ledger_verb_514
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 515 }
+		localization_key = te_pa_ledger_verb_515
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 516 }
+		localization_key = te_pa_ledger_verb_516
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 517 }
+		localization_key = te_pa_ledger_verb_517
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

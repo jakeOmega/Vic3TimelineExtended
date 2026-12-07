@@ -171,3 +171,110 @@ te_pa_pv_can_unpat_row = {
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_pat } }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Package 3: Special Oversight (ovs a firm's, ovo an organization's) and Golden Share (gold), § 7.2 grants 2 and 5
+# ---------------------------------------------------------------------------
+
+# Country scope. Special Oversight of an organization is covert (§ 6.2): under Guaranteed Liberties or Strong Privacy
+# Rights it still works, but rolls for exposure each year and is hidden from other countries' pages.
+te_pa_pv_ovo_covert_law = {
+	OR = {
+		has_law = law_type:law_guaranteed_liberties
+		has_law = law_type:law_strong_privacy_rights
+	}
+}
+
+# Company scope, an AI government's (§ 10). A firm it would place under coerced Special Oversight: Restrained
+# (liabilities only to Restrained actors), at the Market Power notice's line, not under oversight, no grant to it in
+# ten years.
+te_pa_pv_ai_ovs_fit = {
+	has_variable = te_pa_init
+	var:te_pa_posture ?= -1
+	te_pa_v_power >= te_pa_gen_big_share
+	NOT = { has_variable = te_pa_pv_ovs }
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# The negotiated, coerced and lift buttons of the three (a firm's row, te_pa_sa_row_ours; an organization's,
+# te_pa_osa_row_ours). Negotiating needs the actor's Favor to cover a year's charge.
+te_pa_pv_can_ovs_neg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovs TT = te_pa_pv_no_ovs_tt }
+	te_pa_pv_row_favor_covers = { ID = ovs }
+}
+te_pa_pv_can_ovs_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovs TT = te_pa_pv_no_ovs_tt }
+}
+te_pa_pv_can_ovs_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ovs TT = te_pa_pv_has_ovs_tt }
+}
+te_pa_pv_can_gold_neg_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gold TT = te_pa_pv_no_gold_tt }
+	te_pa_pv_row_favor_covers = { ID = gold }
+}
+te_pa_pv_can_gold_imp_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gold TT = te_pa_pv_no_gold_tt }
+}
+te_pa_pv_can_gold_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_gold TT = te_pa_pv_has_gold_tt }
+}
+te_pa_pv_can_ovo_neg_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovo TT = te_pa_pv_no_ovo_tt }
+	te_pa_pv_row_favor_covers = { ID = ovo }
+}
+te_pa_pv_can_ovo_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovo TT = te_pa_pv_no_ovo_tt }
+}
+te_pa_pv_can_ovo_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ovo TT = te_pa_pv_has_ovo_tt }
+}
+
+# Helpers (country scope, scope:te_pa_row the row): its actor holds VAR, or doesn't; its Favor covers a year of the
+# negotiated charge of grant ID.
+te_pa_pv_row_holds = {
+	custom_tooltip = {
+		text = $TT$
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = $VAR$ } }
+	}
+}
+te_pa_pv_row_lacks = {
+	custom_tooltip = {
+		text = $TT$
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = $VAR$ } } }
+	}
+}
+te_pa_pv_row_favor_covers = {
+	custom_tooltip = {
+		text = te_pa_pv_favor_covers_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_v_fv >= te_pa_gen_pv_$ID$_neg_favor } }
+	}
+}
+
+# Actor scope (a company or a political movement): a negotiated liability whose yearly charge its Favor could not
+# cover (te_pa_pv_neg_charge set te_pa_pv_<id>_ask), waiting for te_pa.480 to ask the player whether to enforce it.
+te_pa_pv_asks = {
+	OR = {
+		has_variable = te_pa_pv_ovs_ask
+		has_variable = te_pa_pv_gold_ask
+		has_variable = te_pa_pv_ovo_ask
+	}
+}

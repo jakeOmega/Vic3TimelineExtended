@@ -6141,7 +6141,13 @@ def _pv_upk(g, axis) -> str:
     parts = []
     if axis in dict(g.upkeep):
         priced = g.law_priced and (not g.law_axes or axis in g.law_axes)
-        parts.append(f"value = te_pa_gen_pv_{g.id}_up_{axis}" + (f" multiply = te_pa_gen_pv_law_{g.id}" if priced else ""))
+        base = f"te_pa_gen_pv_{g.id}_up_{axis}" + (f" multiply = te_pa_gen_pv_law_{g.id}" if priced else "")
+        if axis in g.coerced_axes:
+            # charged only while coerced (§ 5.6): a negotiated one costs Favor instead
+            parts.append(f"value = 0 if = {{ limit = {{ NOT = {{ has_variable = te_pa_pv_{g.id}_neg }} }} "
+                         f"add = {{ value = {base} }} }}")
+        else:
+            parts.append(f"value = {base}")
     else:
         parts.append("value = 0")
     if axis == "legit" and g.law_legit:
@@ -6199,6 +6205,15 @@ def render_pv_values(plan: Plan) -> str:
         ]
         for axis in _pv_axes(g):
             lines.append(f"te_pa_gen_pv_upk_{g.id}_{axis} = {{ {_pv_upk(g, axis)} }}")
+        if "negotiated" in g.modes:
+            # negotiated (1) or coerced (0), and the Favor a negotiated one costs a year (§ 5.6)
+            lines += [f"te_pa_gen_pv_{g.id}_neg_favor = {g.neg_favor}",
+                      f"te_pa_gen_pv_neg_{g.id} = {{ value = 0 if = {{ limit = {{ has_variable = {g.var} "
+                      f"has_variable = te_pa_pv_{g.id}_neg }} value = 1 }} }}"]
+        if g.covert_law:
+            # covert (1): held under a law that makes it secret, and not yet exposed (§ 6.2)
+            lines.append(f"te_pa_gen_pv_cov_{g.id} = {{ value = 0 if = {{ limit = {{ has_variable = {g.var} "
+                         f"NOT = {{ has_variable = te_pa_pv_{g.id}_out }} owner ?= {{ {g.covert_law} = yes }} }} value = 1 }} }}")
         if g.side == "privilege":
             lines += [
                 f"te_pa_gen_pv_part_{g.id} = {{",
@@ -6295,6 +6310,10 @@ def _pv_row_fields(g) -> list:
     """The row's fields for one grant (§ 11): (the row variable's suffix, the actor's value)."""
     out = [("", f"te_pa_gen_pv_has_{g.id}"), ("_y", f"te_pa_gen_pv_years_{g.id}")]
     out += [(f"_up_{axis}", f"te_pa_gen_pv_upk_{g.id}_{axis}") for axis in _pv_axes(g)]
+    if "negotiated" in g.modes:
+        out.append(("_neg", f"te_pa_gen_pv_neg_{g.id}"))
+    if g.covert_law:
+        out.append(("_cov", f"te_pa_gen_pv_cov_{g.id}"))
     if g.side == "privilege":
         out += [("_rg", f"te_pa_gen_pv_rvg_{g.id}"), ("_rf", f"te_pa_gen_pv_rvf_{g.id}"),
                 ("_ra", f"te_pa_gen_pv_rva_{g.id}")]

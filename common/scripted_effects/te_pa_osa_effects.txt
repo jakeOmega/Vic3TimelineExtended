@@ -220,6 +220,7 @@ te_pa_osa_ban = {
 		te_pa_osa_recog_lapse = yes
 		# The privileges spec § 6.2: a Proscribed organization holds no privilege.
 		te_pa_pv_pat_lapse = yes
+		te_pa_pv_ovo_lapse = yes
 		set_variable = { name = te_pa_org_banned value = te_history_month_index }
 		if = {
 			limit = {
@@ -743,6 +744,9 @@ te_pa_org_turn = {
 		te_pa_osa_expose_roll = { H = arm VERB = 380 CHANCE = te_pa_org_expose_value }
 		# Slice A2b: its secret campaign money rolls the same chance (§ 21.7).
 		te_pa_org_cm_expose_roll = yes
+		# The privileges spec § 5.6 and § 6.2: its negotiated oversight's Favor charge, and a covert one's roll.
+		te_pa_pv_neg_charge = { ID = ovo VAR = te_pa_pv_ovo }
+		te_pa_pv_ovo_roll = yes
 		if = {
 			limit = { has_variable = te_pa_org_repress_pts }
 			set_variable = { name = te_pa_org_repress_pts value = te_pa_osa_repress_after_fade }

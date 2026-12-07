@@ -345,7 +345,7 @@ An organization stands at one of four stages: Moderate, Militant, Underground
 and Armed. Its **militancy**, 0 to 100, is read each quarter, and the hover on
 its row lists every part. Grievance, being shut out of power, a law it opposes
 being enacted, repression, outrage at bloodshed, hardship and the Burden of a
-ban raise it (see [Privileges and
+ban or imposed oversight raise it (see [Privileges and
 liabilities](03-economy.md#privileges-and-liabilities)). Its group
 in government, recognition, patronage appointments, a deal with you, Favor and
 a Favored posture lower it. Your country's mood counts for every organization: loyalists among your
@@ -611,8 +611,8 @@ button is grayed with its reason and priced in its hover; the figures are in
   yours.
 - Actions work against it: an inquiry, prosecution, Sweeps once you have
   researched Identification Documents, Emergency Measures while one is armed,
-  and an offer of terms. Recognition, patronage appointments and a ban are on
-  its Privileges and Liabilities card; revoking a privilege costs more the
+  and an offer of terms. Recognition, patronage appointments, special oversight
+  and a ban are on its Privileges and Liabilities card; revoking a privilege costs more the
   longer it has stood. After
   an attack on civilians, Protect the State guards the state it struck.
 

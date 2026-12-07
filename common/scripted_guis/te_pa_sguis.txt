@@ -399,6 +399,142 @@ te_pa_pv_charter_revoke_sgui = {
 	}
 }
 
+# Impose by agreement: Special Oversight of a firm (§ 7.2, § 5.6).
+te_pa_pv_ovs_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovs_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovs_neg_does_tt
+		te_pa_pv_impose_neg = { ID = ovs VAR = te_pa_pv_ovs VERB = 500 }
+	}
+}
+
+# Impose against its will: Special Oversight of a firm (§ 7.2, § 5.6).
+te_pa_pv_ovs_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovs_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovs_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = ovs VAR = te_pa_pv_ovs VERB = 501 KIND = firm }
+	}
+}
+
+# Lift: Special Oversight of a firm (§ 7.2, § 5.6).
+te_pa_pv_ovs_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovs_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovs_lift_does_tt
+		te_pa_pv_lift = { ID = ovs VAR = te_pa_pv_ovs VERB = 502 }
+	}
+}
+
+# Impose by agreement: a Golden Share (§ 7.2, § 5.6).
+te_pa_pv_gold_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_gold_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_gold_neg_does_tt
+		te_pa_pv_impose_neg = { ID = gold VAR = te_pa_pv_gold VERB = 505 }
+	}
+}
+
+# Impose against its will: a Golden Share (§ 7.2, § 5.6).
+te_pa_pv_gold_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_gold_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_gold_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = gold VAR = te_pa_pv_gold VERB = 506 KIND = firm }
+	}
+}
+
+# Lift: a Golden Share (§ 7.2, § 5.6).
+te_pa_pv_gold_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_gold_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_gold_lift_does_tt
+		te_pa_pv_lift = { ID = gold VAR = te_pa_pv_gold VERB = 507 }
+	}
+}
+
+# Impose by agreement: Special Oversight of an organization (§ 7.2, § 5.6).
+te_pa_pv_ovo_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovo_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovo_neg_does_tt
+		# § 6.2: covert under laws that guarantee liberties or privacy, and the roll's chance shown before it is imposed
+		if = {
+			limit = { te_pa_pv_ovo_covert_law = yes }
+			custom_tooltip = te_pa_pv_ovo_covert_tt
+		}
+		te_pa_pv_impose_neg = { ID = ovo VAR = te_pa_pv_ovo VERB = 510 }
+	}
+}
+
+# Impose against its will: Special Oversight of an organization (§ 7.2, § 5.6).
+te_pa_pv_ovo_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovo_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovo_imp_does_tt
+		# § 6.2: covert under laws that guarantee liberties or privacy, and the roll's chance shown before it is imposed
+		if = {
+			limit = { te_pa_pv_ovo_covert_law = yes }
+			custom_tooltip = te_pa_pv_ovo_covert_tt
+		}
+		te_pa_pv_impose_coerced = { ID = ovo VAR = te_pa_pv_ovo VERB = 511 KIND = org }
+	}
+}
+
+# Lift: Special Oversight of an organization (§ 7.2, § 5.6).
+te_pa_pv_ovo_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovo_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovo_lift_does_tt
+		te_pa_pv_lift = { ID = ovo VAR = te_pa_pv_ovo VERB = 512 }
+	}
+}
+
 # Close the Press (Task 5a, § 8.7; te_pa_politics_effects.txt): under Censorship, or once a suit against the firm has
 # been won. Its cost is te_pa_sa_cost's by Standing, except a Restrained firm's under Censorship, which costs nothing
 # (te_pa_sa_close_press_cost, § 8.5).

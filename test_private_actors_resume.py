@@ -93,9 +93,11 @@ MA_STAMPS_SHIFT = "te_pa_gen_ma_stamps_shift"
 SECTIONS = {
     "te_pa_trust_resume": {"te_pa_stall_month", "te_pa_stall_law_month"},
     "te_pa_trust_state_resume": {"te_pa_st_found_q"},
-    # the privileges spec (§ 4.3): a firm's grants, each its month, and the AI's wait before it names a firm again
+    # the privileges spec (§ 4.3): a firm's grants, each its month, and the AI's wait before it names a firm again;
+    # its package 3: the oversight and the golden share, each its month, and the end of a covert warrant's scandal
     "te_pa_pv_resume": {"te_pa_charter", "te_pa_levy", "te_pa_pv_champ", "te_pa_pv_seat", "te_pa_pv_proc",
-                        "te_pa_pv_proc_paid", "te_pa_pv_ai_again"},
+                        "te_pa_pv_proc_paid", "te_pa_pv_ai_again", "te_pa_pv_ovs", "te_pa_pv_gold",
+                        "te_pa_pv_scandal_until"},
     "te_pa_workforce_resume": {"te_pa_arb_until", "te_pa_sb_barred_until", "te_pa_sb_secret_until"},
     "te_pa_workforce_state_resume": {"te_pa_st_sb_until", "te_pa_st_town_q"},
     "te_pa_tech_resume": {"te_pa_lab_again"},
@@ -185,13 +187,17 @@ class Sweep:
         self.stamps = self._stamp_values()
         # every call of a scripted effect or trigger with its single-token arguments
         self.calls = {}
-        for body in bodies.values():
+        # and the effect each call sits in, so an argument that is itself a parameter ($VAR$ passed on) is followed up
+        # one more level (te_pa_pv_impose_neg passes its VAR to te_pa_pv_liab_set, which stamps it)
+        self.call_sites = {}
+        for name, body in bodies.items():
             if isinstance(body, str):
                 continue
             for key, _op, value in walk(body):
                 if (key in self.effects or key in self.triggers) and isinstance(value, (dict, list)):
                     args = {k: v for k, _o, v in items(value) if isinstance(v, str)}
                     self.calls.setdefault(key, []).append(args)
+                    self.call_sites.setdefault(key, []).append((args, name))
         self.written = self._written()
         self.read = self._read(bodies)
 
@@ -227,17 +233,20 @@ class Sweep:
                     grown = True
         return self.stamps
 
-    def _expand(self, name: str, caller: str) -> set:
+    def _expand(self, name: str, caller: str, depth: int = 0) -> set:
         params = re.findall(r"\$([A-Z_0-9]+)\$", name)
         if not params or name.startswith("te_pa_c$N$_"):
             return {norm(name)}
         out = set()
-        for args in self.calls.get(caller, []):
+        for args, site in self.call_sites.get(caller, []):
             expanded = name
             for param in params:
                 if param in args:
                     expanded = expanded.replace(f"${param}$", args[param])
-            out.add(norm(expanded))
+            if "$" in expanded and depth < 3 and not expanded.startswith("te_pa_c$N$_"):
+                out |= self._expand(expanded, site, depth + 1)
+            else:
+                out.add(norm(expanded))
         return out or {norm(name)}
 
     def _value_is_stamp(self, value, written: set) -> bool:

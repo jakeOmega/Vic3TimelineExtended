@@ -25881,7 +25881,11 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_cell_known } add = 1 }
 	if = { limit = { has_variable = te_pa_org_arm_known } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ovo } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ai_again } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ovo_neg } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ovo_ask } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ovo_out } add = 1 }
 	if = { limit = { has_variable = te_pa_org_inquiry_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_case_end } add = 1 }
 	if = { limit = { has_variable = te_pa_org_sweep_until } add = 1 }
@@ -34546,6 +34550,75 @@ te_pa_gen_pv_rvg_proc = { value = te_pa_gen_pv_proc_rv_griev multiply = te_pa_ge
 te_pa_gen_pv_rvf_proc = { value = te_pa_gen_pv_proc_rv_favor multiply = te_pa_gen_pv_rv_mult_proc }
 te_pa_gen_pv_rva_proc = { value = te_pa_gen_pv_proc_rv_appr multiply = te_pa_gen_pv_rv_mult_proc round = yes min = te_pa_pv_appr_most_neg }
 
+# ovs: Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year
+# (the larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap
+# halved.
+te_pa_gen_pv_ovs_weight = 1
+te_pa_gen_pv_ovs_up_bur = 20
+te_pa_gen_pv_ovs_up_auth = 10
+te_pa_gen_pv_age_ovs = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ovs } value = te_history_month_index subtract = var:te_pa_pv_ovs min = 0 }
+}
+te_pa_gen_pv_tf_ovs = {
+	value = te_pa_gen_pv_age_ovs
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_ovs = {
+	value = te_pa_gen_pv_age_ovs
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_ovs = {
+	value = 1
+	owner ?= { add = modifier:country_pv_ovs_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_ovs = { value = 0 if = { limit = { has_variable = te_pa_pv_ovs } value = 1 } }
+te_pa_gen_pv_years_ovs = { value = te_pa_gen_pv_age_ovs divide = 12 floor = yes }
+te_pa_gen_pv_upk_ovs_bur = { value = te_pa_gen_pv_ovs_up_bur multiply = te_pa_gen_pv_law_ovs min = 0 }
+te_pa_gen_pv_upk_ovs_auth = { value = 0 if = { limit = { NOT = { has_variable = te_pa_pv_ovs_neg } } add = { value = te_pa_gen_pv_ovs_up_auth } } min = 0 }
+te_pa_gen_pv_ovs_neg_favor = 8
+te_pa_gen_pv_neg_ovs = { value = 0 if = { limit = { has_variable = te_pa_pv_ovs has_variable = te_pa_pv_ovs_neg } value = 1 } }
+
+# gold: Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the
+# treasury each quarter, by the Levy's route; Boldness -5.
+te_pa_gen_pv_gold_weight = 1
+te_pa_gen_pv_gold_up_bur = 10
+te_pa_gen_pv_age_gold = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_gold } value = te_history_month_index subtract = var:te_pa_pv_gold min = 0 }
+}
+te_pa_gen_pv_tf_gold = {
+	value = te_pa_gen_pv_age_gold
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_gold = {
+	value = te_pa_gen_pv_age_gold
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_gold = {
+	value = 1
+	owner ?= { add = modifier:country_pv_gold_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_gold = { value = 0 if = { limit = { has_variable = te_pa_pv_gold } value = 1 } }
+te_pa_gen_pv_years_gold = { value = te_pa_gen_pv_age_gold divide = 12 floor = yes }
+te_pa_gen_pv_upk_gold_bur = { value = te_pa_gen_pv_gold_up_bur multiply = te_pa_gen_pv_law_gold min = 0 }
+te_pa_gen_pv_gold_neg_favor = 8
+te_pa_gen_pv_neg_gold = { value = 0 if = { limit = { has_variable = te_pa_pv_gold has_variable = te_pa_pv_gold_neg } value = 1 } }
+
 # levy: Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28).
 te_pa_gen_pv_levy_weight = 1
 te_pa_gen_pv_age_levy = {
@@ -34671,6 +34744,43 @@ te_pa_gen_pv_rvg_pat = { value = te_pa_gen_pv_pat_rv_griev multiply = te_pa_gen_
 te_pa_gen_pv_rvf_pat = { value = te_pa_gen_pv_pat_rv_favor multiply = te_pa_gen_pv_rv_mult_pat }
 te_pa_gen_pv_rva_pat = { value = te_pa_gen_pv_pat_rv_appr multiply = te_pa_gen_pv_rv_mult_pat round = yes min = te_pa_pv_appr_most_neg }
 
+# ovo: Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year
+# (the larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong
+# Privacy Rights.
+te_pa_gen_pv_ovo_weight = 1
+te_pa_gen_pv_ovo_up_bur = 20
+te_pa_gen_pv_ovo_up_auth = 10
+te_pa_gen_pv_age_ovo = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ovo } value = te_history_month_index subtract = var:te_pa_pv_ovo min = 0 }
+}
+te_pa_gen_pv_tf_ovo = {
+	value = te_pa_gen_pv_age_ovo
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_ovo = {
+	value = te_pa_gen_pv_age_ovo
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_ovo = {
+	value = 1
+	owner ?= { add = modifier:country_pv_ovo_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_ovo = { value = 0 if = { limit = { has_variable = te_pa_pv_ovo } value = 1 } }
+te_pa_gen_pv_years_ovo = { value = te_pa_gen_pv_age_ovo divide = 12 floor = yes }
+te_pa_gen_pv_upk_ovo_bur = { value = te_pa_gen_pv_ovo_up_bur multiply = te_pa_gen_pv_law_ovo min = 0 }
+te_pa_gen_pv_upk_ovo_auth = { value = 0 if = { limit = { NOT = { has_variable = te_pa_pv_ovo_neg } } add = { value = te_pa_gen_pv_ovo_up_auth } } min = 0 }
+te_pa_gen_pv_ovo_neg_favor = 8
+te_pa_gen_pv_neg_ovo = { value = 0 if = { limit = { has_variable = te_pa_pv_ovo has_variable = te_pa_pv_ovo_neg } value = 1 } }
+te_pa_gen_pv_cov_ovo = { value = 0 if = { limit = { has_variable = te_pa_pv_ovo NOT = { has_variable = te_pa_pv_ovo_out } owner ?= { te_pa_pv_ovo_covert_law = yes } } value = 1 } }
+
 # ban: Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years.
 te_pa_gen_pv_ban_weight = 2
 te_pa_gen_pv_age_ban = {
@@ -34720,10 +34830,13 @@ te_pa_gen_pv_burden_value = {
 	value = 0
 	if = {
 		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_pv_ovs NOT = { has_variable = te_pa_pv_ovs_neg } } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_gold NOT = { has_variable = te_pa_pv_gold_neg } } add = 1 }
 		if = { limit = { has_variable = te_pa_levy } add = 1 }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_ovo NOT = { has_variable = te_pa_pv_ovo_neg } } add = 1 }
 		if = { limit = { has_variable = te_pa_org_banned } add = 2 }
 	}
 }
@@ -34752,12 +34865,15 @@ te_pa_gen_pv_held_n = {
 		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_proc } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_ovs } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_gold } add = 1 }
 		if = { limit = { has_variable = te_pa_levy } add = 1 }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
 		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_ovo } add = 1 }
 		if = { limit = { has_variable = te_pa_org_banned } add = 1 }
 	}
 }
@@ -34769,18 +34885,26 @@ te_pa_gen_pv_up_auth_value = {
 		if = { limit = { has_variable = te_pa_pv_champ } add = te_pa_gen_pv_upk_champ_auth }
 		if = { limit = { has_variable = te_pa_pv_seat } add = te_pa_gen_pv_upk_seat_auth }
 		if = { limit = { has_variable = te_pa_pv_proc } add = te_pa_gen_pv_upk_proc_auth }
+		if = { limit = { has_variable = te_pa_pv_ovs } add = te_pa_gen_pv_upk_ovs_auth }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
 		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_auth }
+		if = { limit = { has_variable = te_pa_pv_ovo } add = te_pa_gen_pv_upk_ovo_auth }
 	}
 }
 # Actor scope. Its grants' upkeep on the bur axis (§ 5.1), each by its laws' factor.
 te_pa_gen_pv_up_bur_value = {
 	value = 0
 	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_pv_ovs } add = te_pa_gen_pv_upk_ovs_bur }
+		if = { limit = { has_variable = te_pa_pv_gold } add = te_pa_gen_pv_upk_gold_bur }
+	}
+	else_if = {
 		limit = { te_pa_is_ma = yes }
 		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_bur }
+		if = { limit = { has_variable = te_pa_pv_ovo } add = te_pa_gen_pv_upk_ovo_bur }
 	}
 }
 # Actor scope. Its grants' upkeep on the exp axis (§ 5.1), each by its laws' factor.

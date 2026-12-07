@@ -402,6 +402,7 @@ te_pa_ct_terms_reg = {
 	te_pa_ct_do_$DO$ = { H = reg T = posture }
 	te_pa_ct_do_$DO$ = { H = reg T = admin }
 	te_pa_ct_do_$DO$ = { H = reg T = conn }
+	te_pa_ct_do_$DO$ = { H = reg T = pv }
 	te_pa_ct_do_$DO$ = { H = reg T = held }
 }
 te_pa_ct_terms_press = {

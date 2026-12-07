@@ -152,6 +152,14 @@ te_pa_fv_scandal_public = {
 	country_legitimacy_base_add = -10
 }
 
+# On a country, from te_pa_pv_scandal_refresh only (te_pa_pv_effects.txt; the privileges spec § 6.2): a covert Special
+# Oversight of an organization has come out, under laws that guarantee its liberties or its privacy. Untimed with its
+# end month (te_pa_pv_scandal_until), five years, as Favor's scandals are; one copy, however many come out.
+te_pa_pv_scandal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
 # On a country, from te_pa_ch_monthly's one refresh only (te_pa_trust_effects.txt; issue #2202): the government let its
 # firms' monopoly charters stand ten more years under a law that forbids monopolies it had just brought into force
 # (te_pa.5's "Existing charters stand", or an AI government's choice), against the spirit of that law, for five years

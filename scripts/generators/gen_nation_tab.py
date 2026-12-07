@@ -256,6 +256,9 @@ KEEP_IN_LIST = {
     "te_pa_pv_bur": "Private Actors' privileges: the bureaucracy the grants to private actors take, as te_pa_pv_auth",
     "te_pa_pv_legit": "Private Actors' privileges: the legitimacy the grants cost under the laws in force, as "
                       "te_pa_pv_auth",
+    "te_pa_pv_scandal": "Private Actors' privileges: the legitimacy a government loses for five years when a covert "
+                        "grant against an organization comes out, which the system's own monthly refresh adds and "
+                        "removes; the Private Actors ledger names the organization, and All Modifiers the modifier",
     "te_pa_ch_grandfathered": "Private Actors (issue #2202): the legitimacy the government loses for five years for "
                               "letting its firms' monopoly charters stand under a law that forbids monopolies, which "
                               "the system's own monthly refresh adds and removes; the Private Actors ledger names the "

@@ -273,6 +273,8 @@ te_pa_cm_cap = {
 te_pa_cm_cap_room = {
 	value = 0
 	owner = { add = te_pa_cm_cap }
+	# Special Oversight (the privileges spec § 7.2, grant 2): its open cap halved.
+	multiply = te_pa_pv_ovs_cm_value
 	subtract = te_pa_v_cm_open_year
 	min = 0
 }

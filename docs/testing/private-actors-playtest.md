@@ -4987,3 +4987,49 @@ first guess.
      and Prefects; after it Sectoral Advisory Board, Defense and Infrastructure Prime Contractor and Coalition Ministry
      and Civil-Service Quotas; after Computer Networks Strategic Resource Directorate, Megaproject Anchor Tenant and
      Technocratic Directorate Appointments, on the cards and in the ceilings' and militancy's hovers.
+
+### Privileges and liabilities, package 3: Special Oversight and Golden Share (items 842 to 857; 2026-12-07)
+
+`docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's third package (`private_actors.md` § Privileges and
+Liabilities): the negotiated mode and its conversion event (te_pa.480), Special Oversight on a firm and on an
+organization (covert under the liberal rights laws), and Golden Share. Every figure is a first guess.
+
+842. **Oversight by agreement.** With 8 Favor or more held with a firm, Oversight by Agreement is open; under it the
+     card's line reads "by agreement" with 8 Favor a year, its Burden is unchanged and it pays no Grievance. At its next
+     turn its Favor falls by 8 with no Favor notice and no reset of the fade's grace.
+843. **Imposing oversight.** Impose Oversight on a firm: Grievance +1, Favor's hostile action and approval lost with its
+     executive's group (the button's hover lists them); its Burden rises by 1 and Privilege Authority gains 10.
+844. **Oversight's effects.** A firm under oversight: its secret holdings' exposure chance rises with months held, up
+     to +20 at a year (+30 while an inquiry is open, not 50); its captured regulator's ceiling hover shows −15; its open
+     campaign money's cap is half what it was.
+845. **The charge falls short.** Let a negotiated firm's Favor fall below 8: a player gets the notice that next year's
+     charge is short; at its turn short of it, the next month brings te_pa.480 (one a month at most, the firm named).
+     Let It Lapse ends the oversight free (ledger 504); Enforce It keeps it, now imposed, at the imposition's cost (503).
+846. **The AI and te_pa.480.** In an unattended run an AI government never agrees a liability; given one by console, it
+     lets the agreement lapse.
+847. **Oversight's price.** Under the Ministry of Intelligence and Security a firm's 20 bureaucracy reads 15; with
+     Central Archives researched too, 13.
+848. **An organization's oversight.** Impose Oversight on a Militant organization: Grievance +1, its own group's approval
+     falls (no executive's), the hover names no firm; its militancy hover gains Burden's 3; its cells' ceiling hover
+     shows −10; its exposure chance hover rises as a firm's does.
+849. **Covert.** Under Guaranteed Liberties, its line shows on our own page with the covert note and not on another
+     player's view of the organization. Over years with its exposure chance high, it comes out: Grievance +2, ledger
+     515, and the Covert Surveillance Exposed scandal (−5 legitimacy) for five years; a second exposure extends it, not stacks.
+850. **A ban.** Ban an organization under oversight: the oversight ends at once (ledger 517); its three oversight
+     buttons are grayed while the ban stands, the two that impose it naming the ban.
+851. **Golden Share.** Impose a Golden Share on a firm with Funds: at the next quarter, after the Levy, its Funds fall by
+     a fifth of its earnings outside its cartel's rents, and the card's line shows the take; its Boldness hover shows
+     −5.
+852. **Golden Share's laws.** Under Laissez-Faire its 10 bureaucracy reads 15; under Interventionism 7.5. Enact Command
+     Economy: it ends at the month (ledger 516), and the buttons are grayed with the law named.
+853. **Lifting.** Lift the Oversight and Give Up the Share cost nothing, in either mode (ledger 502, 507, 512); a
+     negotiated one's yearly charge stops.
+854. **The AI's oversight.** In an unattended run an AI government that has nothing else to grant puts its most powerful
+     Restrained firm at the Market Power line under imposed oversight (ledger 501), none again to the same firm within
+     ten years.
+855. **The names.** Before Corporate Management the three read Crown Auditor, Police Surveillance Warrant and Crown
+     Shareholding; after it Antitrust Consent Decree and Monitor, Foreign-Agent Designation and State Golden Share; after
+     Computer Networks Algorithmic Compliance Telemetry, Civic-Mesh Risk Flagging and Sovereign Equity Stake.
+856. **Off and on.** Switch the rule off with oversight, a golden share and a scandal standing, and on again a year
+     later: the years held read as before the switch, and the scandal's months left are what they were.
+857. **Teardown.** Switch the rule off with a scandal standing: the modifier goes, and any pending ask is dropped.

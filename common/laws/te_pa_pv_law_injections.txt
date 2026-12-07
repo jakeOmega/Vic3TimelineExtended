@@ -78,16 +78,53 @@ INJECT:law_elected_bureaucrats = {
 	}
 }
 
-# The economic system: a state that steers industry seats it and buys from it; one that leaves the market alone does
-# neither cheaply.
+# The economic system: a state that steers industry seats it, buys from it and holds its shares; one that leaves the
+# market alone does none of it cheaply (a Golden Share's veto dearest of all).
 INJECT:law_interventionism = {
 	modifier = {
 		country_pv_proc_cost_mult = -0.25
+		country_pv_gold_cost_mult = -0.25
 	}
 }
 INJECT:law_laissez_faire = {
 	modifier = {
 		country_pv_seat_cost_mult = 0.25
 		country_pv_proc_cost_mult = 0.25
+		country_pv_gold_cost_mult = 0.5
+	}
+}
+
+# Special Oversight (§ 7.2, grant 2): a secret police or a commission watches whom it is told to, cheaply. The mod's own
+# laws (the Ministry of Intelligence and Security, Intrusive Surveillance, Trust Busting, the Ministry of Consumer
+# Protection) carry their lines in place (extra_laws.txt).
+INJECT:law_secret_police = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+# Secret Police's variants (law_variant_parity).
+INJECT:law_shinsengumi = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+INJECT:law_third_section = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+INJECT:law_okhrana = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+INJECT:law_extraordinary_commission = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
 	}
 }

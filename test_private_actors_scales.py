@@ -35,7 +35,7 @@ POLITICS_EFFECTS = "common/scripted_effects/te_pa_politics_effects.txt"
 ABROAD_EFFECTS = "common/scripted_effects/te_pa_abroad_effects.txt"
 
 # the privileges spec (§ 5.2) adds Entrenchment, which raises it, and Favor, which lowers it
-TERMS = ("base", "temper", "swing", "griev", "power", "funds", "attach", "cn", "reach", "entr", "favor")
+TERMS = ("base", "temper", "swing", "griev", "power", "funds", "attach", "cn", "reach", "entr", "favor", "gold")
 
 
 def read(rel) -> str:

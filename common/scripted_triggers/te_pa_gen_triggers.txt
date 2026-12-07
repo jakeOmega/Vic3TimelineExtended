@@ -12447,9 +12447,12 @@ te_pa_gen_pv_holds_any = {
 		has_variable = te_pa_pv_champ
 		has_variable = te_pa_pv_seat
 		has_variable = te_pa_pv_proc
+		has_variable = te_pa_pv_ovs
+		has_variable = te_pa_pv_gold
 		has_variable = te_pa_levy
 		has_variable = te_pa_org_recog
 		has_variable = te_pa_pv_pat
+		has_variable = te_pa_pv_ovo
 		has_variable = te_pa_org_banned
 	}
 }
