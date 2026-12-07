@@ -414,12 +414,13 @@ class UnderWayTest(unittest.TestCase):
                           "te_pa_org.30", "te_pa_org.31", "te_pa_org.32"})
         # the technology is read only through the gates (and Protect's figure), never by a running clock; the firms'
         # research and espionage read every technology by key from generated lists (te_pa_gen_*, te_pa_ledger_tech),
-        # as What Our Firms Want names one (te_pa_fw_tech_name, P2 of the play-test notes of 2026-12-03)
+        # as What Our Firms Want names one (te_pa_fw_tech_name, P2 of the play-test notes of 2026-12-03) and a firm's
+        # last research grant does (te_pa_rs_last_tech_name, F6 of the 2026-12-07 play-test feedback)
         for tech in (EXPLOSIVES, SWEEP_TECH, PROTECT_TECH):
             with self.subTest(tech=tech):
                 got = {r for r in readers(tech)
                        if r.startswith("te_pa_") and not r.startswith("te_pa_gen_")
-                       and r not in ("te_pa_ledger_tech", "te_pa_fw_tech_name")}
+                       and r not in ("te_pa_ledger_tech", "te_pa_fw_tech_name", "te_pa_rs_last_tech_name")}
                 self.assertEqual(got, {{EXPLOSIVES: "te_pa_orgv_explosives", SWEEP_TECH: "te_pa_osa_sweep_tech",
                                         PROTECT_TECH: "te_pa_osa_protect_tech"}[tech]})
 

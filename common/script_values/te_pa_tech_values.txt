@@ -47,6 +47,58 @@ te_pa_research_half_value = {
 	multiply = te_pa_research_half
 }
 
+# F6 of the 2026-12-07 play-test feedback (the owner: "any firm that has a laboratory contributes at least a small
+# amount to research regardless of their goal. It should be significantly larger under the technical lead goal"): a
+# firm with a laboratory funds this share of a full grant at every turn whatever its goal (te_pa_do_lab_research), at
+# this share of the full grant's price, which the laboratory's upkeep pays for ("out of upkeep but maybe plus funds if
+# it is insufficient"): its Funds pay only what a year of the upkeep it paid at its last quarter doesn't cover.
+te_pa_research_lab_share = 0.25
+
+# Company scope. The quarter grant's price, what a year of its laboratory's upkeep covers of it (te_pa_lab_upk, the
+# quarter's upkeep its strength step wrote: the strongest laboratory's, with several), and what Funds pay, at least 0.
+te_pa_research_lab_cost_value = {
+	value = te_pa_research_cost_value
+	multiply = te_pa_research_lab_share
+}
+te_pa_research_lab_credit_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_lab_upk }
+		value = var:te_pa_lab_upk
+		multiply = te_pa_quarters_a_year
+	}
+}
+te_pa_research_lab_due_value = {
+	value = te_pa_research_lab_cost_value
+	subtract = te_pa_research_lab_credit_value
+	min = 0
+}
+
+# F6: what a firm last funded (te_pa_rs_last_tech, _amt, _month, written by te_pa_rs_grant), for its laboratory's card,
+# its page and the country's total. A grant counts in the total for this many months: one turn's, since a firm funds
+# at most one grant a turn (te_pa_turn_months).
+te_pa_rs_recent_months = 12
+te_pa_rs_recent_cut = {
+	value = te_history_month_index
+	subtract = te_pa_rs_recent_months
+}
+# Country scope, the Private Actors page's overview: the progress its firms funded in research over the last year,
+# and how many firms funded it.
+te_pa_rs_country_year_value = {
+	value = 0
+	every_company = {
+		limit = { te_pa_rs_recent = yes }
+		add = var:te_pa_rs_last_amt
+	}
+}
+te_pa_rs_country_firms_value = {
+	value = 0
+	every_company = {
+		limit = { te_pa_rs_recent = yes }
+		add = 1
+	}
+}
+
 # Company scope. The laboratory's lift: 1, up to 1 + te_pa_gen_research_lab_extra (double) at strength 100.
 te_pa_rs_lab_factor = {
 	value = te_pa_v_lab
@@ -314,6 +366,19 @@ te_pa_row_lab_research = {
 		value = var:te_pa_r_lab
 		divide = 100
 		multiply = te_pa_gen_research_lab_extra
+	}
+}
+# F6: the year a row's firm last funded research (te_pa_r_rs_last_month, a month index), 0 while it never has.
+te_pa_row_rs_last_year = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_rs_last_amt
+			var:te_pa_r_rs_last_amt > 0
+		}
+		value = var:te_pa_r_rs_last_month
+		divide = 12
+		floor = yes
 	}
 }
 te_pa_row_lab_tp = {

@@ -35,7 +35,7 @@ spec. Wave 2 (below) holds what needs scoping or measurement first.
 | PR | Package | Note | Status |
 |---|---|---|---|
 | 1 | Favor's resting level and grace period, and the feedback doc's corrections | F3 | Built 2026-12-07 |
-| 2 | Laboratory research: a quarter grant every year, Firm Research, what it last funded, the country total | F6 | Ready |
+| 2 | Laboratory research: a quarter grant every year, Firm Research, what it last funded, the country total | F6 | Built 2026-12-07 |
 | 3 | The Concessions map shaded by strength | F5 | Ready (stop and report if it grows) |
 | 4 | A loyal following's term on organizations' militancy, and the sentence that explains a stage | F7.2 | Ready |
 | 5 | F7's design spec: radicalism at large, immigration's friction, the primary cultures' standard of living | F7 | Ready, last |
@@ -109,9 +109,10 @@ world factor, under even a new laboratory's upkeep; an upper-quartile firm's is 
    `te_pa_rs_last_month`. `te_pa_tech_clear` drops them, the resume needs none (a date in the record), and
    `te_pa_row_sync` copies them (`te_pa_r_rs_last_*`; `te_pa_rs_*` reach no row today).
 5. **The country total.** No country tally of a year exists (the `_acc`/`_y` tallies are each firm's, moved at its own
-   turn). Add one: each grant adds its progress to a country variable, and the monthly pulse moves it to last year's
-   figure in January, so the page shows the last calendar year and the year so far. On the Private Actors page's
-   overview box (`te_pa_overview_panel`), one `te_pa_line` beside the kept-back total (`te_pa_ov_kb_line`).
+   turn). As built: no new country variable. A firm funds one grant a turn, once a year, so the total over the last
+   twelve months is the sum of the firms' last grants made within them (`te_pa_rs_country_year_value`, from each
+   firm's `te_pa_rs_last_amt` and `_month`), with no January reset to keep. On the Private Actors page's overview box
+   (`te_pa_overview_panel`), one `te_pa_line` under the kept-back total (`te_pa_ov_kb_line`).
 6. **Generator.** One `NameLoc` in `private_actors_config.NAME_LOCS`, beside `te_pa_fw_tech_name`, naming the
    technology from `te_pa_r_rs_last_tech`; rerun `gen_private_actors.py`.
 7. **Text.** A new concept, Firm Research (`concept_te_pa_firm_research`, `common/game_concepts/extra_concepts.txt`,

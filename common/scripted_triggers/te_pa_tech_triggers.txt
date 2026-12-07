@@ -75,6 +75,34 @@ te_pa_can_research = {
 	te_pa_v_funds >= te_pa_research_half_value
 }
 
+# F6 of the 2026-12-07 play-test feedback: the laboratory's quarter grant (te_pa_do_lab_research), at a turn whose goal
+# is not A Technical Lead (whose list funds the full grant): a laboratory whose upkeep was paid at its last quarter
+# (te_pa_lab_st 1 is unpaid; a retrenching firm pays none), private ownership standing, a technology to put it into
+# (te_pa_rs_pick), and Funds for what a year of the upkeep doesn't cover of the price. Like pressing a rival it notes no
+# shortage of Funds (te_pa_note_short): the upkeep pays for most of it, and a firm never saves up for the rest.
+te_pa_can_lab_research_but_money = {
+	NOT = { var:te_pa_goal ?= 7 }
+	te_pa_v_lab > 0
+	NOT = { var:te_pa_lab_st ?= 1 }
+	te_pa_retrenching = no
+	owner = { te_pa_private_ownership_ended = no }
+	has_variable = te_pa_rs_tech
+	var:te_pa_rs_tech > 0
+}
+
+te_pa_can_lab_research = {
+	te_pa_can_lab_research_but_money = yes
+	te_pa_v_funds >= te_pa_research_lab_due_value
+}
+
+# Company scope. Its last grant counts in its country's total (te_pa_rs_country_year_value): one funded within the
+# last te_pa_rs_recent_months.
+te_pa_rs_recent = {
+	has_variable = te_pa_rs_last_month
+	has_variable = te_pa_rs_last_amt
+	var:te_pa_rs_last_month > te_pa_rs_recent_cut
+}
+
 # ---------------------------------------------------------------------------
 # The laboratory (§ 10.2)
 # ---------------------------------------------------------------------------

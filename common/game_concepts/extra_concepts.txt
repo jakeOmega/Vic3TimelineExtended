@@ -459,6 +459,10 @@ concept_te_pa_market_power = {}
 # P1 of the 2026-12-03 play-test notes and issue #2289: Hold, the levels a firm counts, its own concept since Market
 # Power's rule and Hold's together came to more than one hover holds.
 concept_te_pa_hold = {}
+# F6 of the 2026-12-07 play-test feedback (the owner: "In vanilla companies do not do any research. The concept says
+# that the company does pay for its research. But what is that research?"): what a firm's research is, the full grant
+# under A Technical Lead and the laboratory's quarter grant in any other year (te_pa_tech_effects.txt).
+concept_te_pa_firm_research = {}
 concept_te_pa_posture = {}
 concept_te_pa_petition = {}
 # The Concessions track's two, the same way: Legal Basis (no plain label names it alone, so its name is its own) and

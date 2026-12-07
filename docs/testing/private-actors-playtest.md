@@ -4771,3 +4771,34 @@ firm or organization (`te_pa_fv_touch`). A loss of Favor ends the wait; Favored'
      organization's row), with its own earns, a request (a spend) and a refusal.
 779. **The rule off and back on.** Switch the Private Actors rule off for two years and on again with a firm in its
      grace: its "won't fade before" year moves on by the two years, as its other month stamps do.
+
+### Byzantium feedback F6: a laboratory's research whatever the goal (items 780 to 786; 2026-12-07)
+
+The owner's play-test of 2026-12-07 found a laboratory did nothing for research outside A Technical Lead, and nothing in
+game said what a firm's research was (`docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md` § F6). Now a
+firm with a laboratory funds a quarter of a grant at every turn whose goal is not A Technical Lead, paid by a year of its
+laboratory's upkeep with Funds making up the rest; the concept Firm Research says what the research is; the laboratory's
+card and the firm's page say what it last funded; the overview totals the year (`private_actors.md` § Technology, "The
+laboratory's quarter grant").
+
+780. **The quarter grant.** A firm with a laboratory and another goal (Cheaper Inputs, say) writes ledger line 80 at
+     its yearly turn, "funds research on <technology>, +N progress", N about a quarter of what a firm of A Technical
+     Lead with the same laboratory gets (two eighths of the base at a new laboratory, four at strength 100). The
+     technology is your current research for a Favored firm or under State Intellectual Property, else one its sector
+     uses, else (its sector's technologies all researched) your current research again. No theft follows from it. In a
+     late save (the Byzantine one of 2020), say how many laboratories fund a line 80 a year against how many exist.
+781. **Who pays.** A small firm's research spending (its page, Research in the year's spending) doesn't rise at the
+     grant: its laboratory's upkeep covers the price. A large firm's rises by the price less a year of the upkeep.
+     A firm whose laboratory went unpaid last quarter, or a retrenching one, funds nothing.
+782. **The laboratory's card.** Under Research and Throughput: "Last funded: <technology>, +N progress, in <year>",
+     matching the ledger line; before its first grant, "Last funded: none yet". The technology's name is a name, never
+     a raw key or blank.
+783. **The firm's page.** The Research figure's hover in the year's spending ends with the same line, for a firm
+     without a laboratory too (one of A Technical Lead's).
+784. **The overview.** "Firm Research: +N progress over the last year" under Investment Reduction, N the sum of the
+     ledger's line 80 figures over the last twelve months; its hover gives how many firms funded it. A country whose
+     firms funded nothing reads "none over the last year".
+785. **The concept.** Firm Research's hover reads 25% and 100% as figures, and links from A Technical Lead's concept,
+     the laboratory's hover and the Research figures.
+786. **Under A Technical Lead.** A firm with a laboratory that seeks A Technical Lead funds the full grant (or half),
+     never the quarter grant besides: one line 80 a turn.

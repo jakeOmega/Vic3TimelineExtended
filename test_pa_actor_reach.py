@@ -538,6 +538,10 @@ WALKS = {
     "te_pa_holds_twice_rescued": {"any_company": ["own"]},
     "te_pa_pr_ai_quarter": {"random_company": ["own"]},
     "te_pa_pr_country_defied": {"any_company": ["own"]},
+    # F6 of the 2026-12-07 play-test feedback: the overview's sum of the firms' research grants over the last year (a
+    # movement actor researches nothing)
+    "te_pa_rs_country_firms_value": {"every_company": ["own"]},
+    "te_pa_rs_country_year_value": {"every_company": ["own"]},
     "te_pa_rd_break": {"every_company": ["own"]},
     "te_pa_relief_nominate_standing": {"every_company": ["own"]},
     "te_pa_rights_monthly": {"every_company": ["own"]},

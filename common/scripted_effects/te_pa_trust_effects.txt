@@ -122,6 +122,9 @@ te_pa_act = {
 		limit = { te_pa_can_found_lab = yes }
 		te_pa_do_found_lab = yes
 	}
+	# F6 of the 2026-12-07 play-test feedback (te_pa_tech_effects.txt): a laboratory funds a quarter grant whatever the
+	# goal; A Technical Lead's list above funds the full one.
+	te_pa_lab_research_turn = yes
 	# Task 9 (te_pa_abroad_effects.txt): a concession abroad, for a firm seeking Cheaper Inputs or Dominance with Funds
 	# to spare (§ 7.1), after the goal's verb like the laboratory.
 	te_pa_note_short = { VERB = open_concession }
