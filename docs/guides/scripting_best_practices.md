@@ -514,11 +514,11 @@ The mod's Migration Crowding measures density as people ÷ land ÷ (1 + `state_m
 
 ### Mod-Added Political Movements Need Modifier Type Registration
 
-Vanilla auto-registers `state_pop_support_movement_<X>_(add|mult)` and `country_pop_support_movement_<X>_(add|mult)` for every vanilla movement (in `common/modifier_type_definitions/08_movement_modifier_types.txt`). **Mod-added movements** defined in `common/political_movements/` get no such treatment — their support modifiers must be registered explicitly, otherwise references in laws / techs / events produce `Unknown modifier type: state_pop_support_movement_<X>_mult` and silently no-op (per the same rule as `_bool` modifiers).
+Vanilla registers `state_pop_support_movement_<X>_(add|mult)` for its movements in `common/modifier_type_definitions/08_movement_modifier_types.txt`: 33 of the 41 the engine's `modifiers.log` lists (`docs/engine/modifiers_summary.txt`, 1.15.3). **There is no `country_pop_support_movement_*`** in the engine's list, vanilla's definitions or the mod (checked 2026-12-07; this section said otherwise until then). A country lever is the `state_` key on a modifier the country holds, which reaches every state it owns (§ "A `state_`-Masked Key Works Inside a Modifier a COUNTRY Holds"). **Mod-added movements** defined in `common/political_movements/` get no such treatment — their support modifiers must be registered explicitly, otherwise references in laws / techs / events produce `Unknown modifier type: state_pop_support_movement_<X>_mult` and silently no-op (per the same rule as `_bool` modifiers).
 
 The mod hit this with `movement_civil_rights`, `movement_anti_war`, and `movement_transhumanist` — all referenced in `common/laws/movement_attraction_modifiers.txt` and `common/laws/extra_laws.txt` for several commits before validation surfaced the issue. Fix lives in `common/modifier_type_definitions/movement_modifier_types.txt`.
 
-When introducing any new mod-side movement, also register the modifier types you intend to use (state-scope and/or country-scope, `_add` / `_mult`). Vanilla shape:
+When introducing any new mod-side movement, also register the modifier types you intend to use (the `state_` ones, `_add` / `_mult`). Vanilla shape:
 
 ```
 state_pop_support_movement_<name>_mult = {

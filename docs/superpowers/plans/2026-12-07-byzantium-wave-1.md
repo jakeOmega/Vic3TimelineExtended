@@ -38,7 +38,7 @@ spec. Wave 2 (below) holds what needs scoping or measurement first.
 | 2 | Laboratory research: a quarter grant every year, Firm Research, what it last funded, the country total | F6 | Built 2026-12-07 |
 | 3 | The Concessions map shaded by strength | F5 | Built 2026-12-07 |
 | 4 | A loyal following's term on organizations' militancy, and the sentence that explains a stage | F7.2 | Built 2026-12-07 |
-| 5 | F7's design spec: radicalism at large, immigration's friction, the primary cultures' standard of living | F7 | Ready, last |
+| 5 | F7's design spec: radicalism at large, immigration's friction, the primary cultures' standard of living | F7 | Written 2026-12-07 |
 
 ## PR 1. Favor's resting level and grace period (F3)
 
@@ -212,7 +212,7 @@ an organization with exclusion and repression in a loyal country reads Militant,
 
 ## PR 5. F7's design spec
 
-A design spec, `docs/superpowers/specs/2026-12-??-pa-extremism-draws-design.md`, for F7.1 (radicalism at large), F7.3
+A design spec, `docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md`, for F7.1 (radicalism at large), F7.3
 (immigration's friction: the flow against an adaptive baseline and per capita, the stock not yet accepted, a cultural
 distance of our own scaled by era, laws as a secondary factor) and F7.4 (the primary cultures' standard of living
 against a generation ago). It answers the feedback doc's "F7: open for the design": the weights between support and
@@ -221,6 +221,25 @@ a yearly comparison), the identity bar (friction computed outside the organizati
 number), and the support lever (`state_pop_support_movement_cultural_majority_add` and `_fascist_add` from a state
 pulse, on the dynamic-modifier pattern). "Nationalist" is the cultural-majority movement. The owner reviews it before
 any build; the build is wave 2.
+
+**As written** (2026-12-07):
+
+- **The measure.** Cultural friction is a yearly national figure with three parts:
+  - arrivals weighted by distance, read as each state's year-on-year change in its distance-weighted people, less
+    natural change, since the engine counts no arrivals;
+  - their surprise against a ten-year usual level;
+  - a stock of newcomers that fades by acceptance.
+
+  The primary cultures' standard of living against a 25-year baseline scales it, between 0.5 and 1.5.
+- **Distance** is heritage, language and religion, by trait or group, with the heritage part fading at the era 7 and
+  era 9 social technologies. Traditions count only as a step closer, since most vanilla cultures carry none.
+- **F7.1's organization half is already built.** Activism and PR 4's term read radicalism there, so radicalism at large
+  moves only support.
+- **The support lever** is four state modifiers from the state pulse: Cultural Friction, Radical Mood, Loyal Mood and
+  Hard Times.
+- **The engine facts are in § 2.** Two are unread, each behind a self-check.
+- **Seventeen decisions are in § 10, and four packages in § 9.** The first package moves nothing until its figures are
+  read in a game.
 
 ## Wave 2: notes for the next session
 

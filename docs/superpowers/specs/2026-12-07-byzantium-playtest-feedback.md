@@ -564,3 +564,14 @@ The design spec for F7.1, F7.3 and F7.4 is wave 1's last package; the build wait
 - Whether other movement types beyond the three named should read friction.
 - The engine facts F7.2, F7.3 and F7.4 name: the supporters' radical share, arrivals by culture, standard of living
   by culture.
+
+**Spec written** (wave 1, PR 5, 2026-12-07): `2026-12-07-pa-extremism-draws-design.md`.
+
+- **Arrivals by culture:** the engine counts none. The spec reads each state's distance-weighted people year on year,
+  less natural change, which needs neither the census's booking nor a variable per culture.
+- **Standard of living:** the primary cultures' own figure (`average_sol_for_primary_cultures`) stands in for one by
+  culture.
+- **The rest:** the weights, distance, the era factor, the levers and the overlaps are in its § 10's seventeen decisions
+  for the owner.
+
+The build is wave 2.
