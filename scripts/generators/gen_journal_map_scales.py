@@ -365,6 +365,14 @@ TABLE = [
          note="Ownership, the leading holder's share of the state's capital levels (private, their own workers', the "
               "state's), its color pale at 40% and full at 100%. Fixed: the map is categorical, and this only fades "
               "each holder's color, as the leading cause's"),
+    # Concessions (92; F5 of the 2026-12-07 play-test feedback): each class of concession by its strongest in the state.
+    dict(name="pa_ours", input="te_jmap_pa_ours_str", guards=[], three=False, knots=linear(5, 100),
+         note="Concessions, the strongest of the viewer's firms' concessions in the state, its color pale at strength 5 "
+              "(a new concession's) and full at 100. Fixed: the map is categorical, and this only fades each class's "
+              "color, as Ownership's"),
+    dict(name="pa_foreign", input="te_jmap_pa_foreign_str", guards=[], three=False, knots=linear(5, 100),
+         note="Concessions, the strongest of other countries' firms' concessions in the state (foreign firms' in the "
+              "viewer's states, and the rest elsewhere), pale at strength 5 and full at 100. Fixed, as the viewer's"),
     dict(name="growth", input="te_jmap_pop_growth", guards=[], three=True, sel=37,
          where=["has_variable = te_dg_walk_pop", "has_variable = te_dg_walk_pop_prev",
                 "var:te_dg_walk_pop_prev > 0"],

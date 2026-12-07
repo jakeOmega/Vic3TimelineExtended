@@ -36,7 +36,7 @@ spec. Wave 2 (below) holds what needs scoping or measurement first.
 |---|---|---|---|
 | 1 | Favor's resting level and grace period, and the feedback doc's corrections | F3 | Built 2026-12-07 |
 | 2 | Laboratory research: a quarter grant every year, Firm Research, what it last funded, the country total | F6 | Built 2026-12-07 |
-| 3 | The Concessions map shaded by strength | F5 | Ready (stop and report if it grows) |
+| 3 | The Concessions map shaded by strength | F5 | Built 2026-12-07 |
 | 4 | A loyal following's term on organizations' militancy, and the sentence that explains a stage | F7.2 | Ready |
 | 5 | F7's design spec: radicalism at large, immigration's friction, the primary cultures' standard of living | F7 | Ready, last |
 

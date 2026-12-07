@@ -4802,3 +4802,18 @@ laboratory's quarter grant").
      the laboratory's hover and the Research figures.
 786. **Under A Technical Lead.** A firm with a laboratory that seeks A Technical Lead funds the full grant (or half),
      never the quarter grant besides: one line 80 a turn.
+
+### Byzantium feedback F5: the Concessions map shaded by strength (items 787 to 789; 2026-12-07)
+
+The owner asked for the Map Room's Concessions map to show how strong concessions are
+(`docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md` § F5). Each of its three concession colors now
+fades from a pale end of its hue at strength 5 to the full color at 100, by the strongest concession of that class in
+the state (`journal_map_modes.md`, row 92). The home color is unchanged.
+
+787. **Weak and strong.** On Concessions, a state with a new concession of yours (strength about 5) reads a pale blue,
+     and one at 100 the full blue of before; a foreign firm's at 5 in your state a pale vermilion. Say whether the pale
+     ends still read as blue, vermilion and violet against the map's empty grey and the home sage.
+788. **Two in one state.** A state holding two concessions of one class takes the stronger's shade; one with yours and
+     another country's reads yours (blue), shaded by yours.
+789. **After a quarter.** A concession whose strength rises over a few quarters deepens on the map as the strength in
+     its hover rises.
