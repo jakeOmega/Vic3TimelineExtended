@@ -380,7 +380,11 @@ class RowsTest(unittest.TestCase):
             p = ParadoxFileParser()
             bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$H$", h) + "}"))[0]["te_pa_org_row_secret"][1])
         p = ParadoxFileParser()
-        bodies.append(p.parse_object(p.tokenize("{" + org_text + "}"))[0]["te_pa_org_row_copy"][1])
+        org_parsed = p.parse_object(p.tokenize("{" + org_text + "}"))[0]
+        bodies.append(org_parsed["te_pa_org_row_copy"][1])
+        # F7.2 of the Byzantium play-test feedback: te_pa_org_row_copy calls te_pa_org_row_top_terms, the two terms the
+        # page's sentence names (te_pa_r_ml_top1, te_pa_r_ml_top2)
+        bodies.append(org_parsed["te_pa_org_row_top_terms"][1])
         # Organizations A2a: te_pa_org_row_copy ends with te_pa_orgv_row_copy (its aim and its years shut out)
         orgv_text = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()

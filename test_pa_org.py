@@ -676,7 +676,7 @@ class MilitancyTest(unittest.TestCase):
         earlier; the generated te_pa_org_ml_top<N>_c names each place; the page's sentence reads them, from Militant
         up, "despite a loyal country" where the loyalty term is below -10."""
         walk = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_top_terms"))
-        calls = re.findall(r"te_pa_org_row_top_one = \{ T = (\w+) CODE = (\d+) \}", walk)
+        calls = re.findall(r"te_pa_org_row_top_one = \{ V = te_pa_r_ml_(\w+) CODE = (\d+) \}", walk)
         want = [(t, str(n)) for n, t in enumerate(cfg.ORG_MIL_TERMS, 1) if t != "base"]
         self.assertEqual(calls, want)
         for slot in (1, 2):
@@ -686,14 +686,14 @@ class MilitancyTest(unittest.TestCase):
                                                    "te_pa_r_ml_top2_v"))
         one = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_top_one")).strip()
         self.assertEqual(one, (
-            "if = { limit = { var:te_pa_r_ml_$T$ > var:te_pa_r_ml_top1_v } "
+            "if = { limit = { var:$V$ > var:te_pa_r_ml_top1_v } "
             "set_variable = { name = te_pa_r_ml_top2 value = var:te_pa_r_ml_top1 } "
             "set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_top1_v } "
             "set_variable = { name = te_pa_r_ml_top1 value = $CODE$ } "
-            "set_variable = { name = te_pa_r_ml_top1_v value = var:te_pa_r_ml_$T$ } } "
-            "else_if = { limit = { var:te_pa_r_ml_$T$ > var:te_pa_r_ml_top2_v } "
+            "set_variable = { name = te_pa_r_ml_top1_v value = var:$V$ } } "
+            "else_if = { limit = { var:$V$ > var:te_pa_r_ml_top2_v } "
             "set_variable = { name = te_pa_r_ml_top2 value = $CODE$ } "
-            "set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_$T$ } }"))
+            "set_variable = { name = te_pa_r_ml_top2_v value = var:$V$ } }"))
         copy = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_copy"))
         last = max(copy.index(f"TO = te_pa_r_ml_{t} }}") for t in cfg.ORG_MIL_TERMS)
         self.assertGreater(copy.index("te_pa_org_row_top_terms = yes"), last)

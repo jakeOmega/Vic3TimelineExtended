@@ -878,42 +878,42 @@ te_pa_org_row_top_terms = {
 	set_variable = { name = te_pa_r_ml_top2 value = 0 }
 	set_variable = { name = te_pa_r_ml_top1_v value = 0 }
 	set_variable = { name = te_pa_r_ml_top2_v value = 0 }
-	te_pa_org_row_top_one = { T = temper CODE = 2 }
-	te_pa_org_row_top_one = { T = voice_ideo CODE = 3 }
-	te_pa_org_row_top_one = { T = griev CODE = 4 }
-	te_pa_org_row_top_one = { T = lockout CODE = 5 }
-	te_pa_org_row_top_one = { T = activism CODE = 6 }
-	te_pa_org_row_top_one = { T = loyalty CODE = 7 }
-	te_pa_org_row_top_one = { T = enacting CODE = 8 }
-	te_pa_org_row_top_one = { T = repress CODE = 9 }
-	te_pa_org_row_top_one = { T = outrage CODE = 10 }
-	te_pa_org_row_top_one = { T = hardship CODE = 11 }
-	te_pa_org_row_top_one = { T = share CODE = 12 }
-	te_pa_org_row_top_one = { T = demand CODE = 13 }
-	te_pa_org_row_top_one = { T = recog CODE = 14 }
-	te_pa_org_row_top_one = { T = deal CODE = 15 }
-	te_pa_org_row_top_one = { T = favor CODE = 16 }
-	te_pa_org_row_top_one = { T = posture CODE = 17 }
-	te_pa_org_row_top_one = { T = defeat CODE = 18 }
-	te_pa_org_row_top_one = { T = convict CODE = 19 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_temper CODE = 2 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_voice_ideo CODE = 3 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_griev CODE = 4 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_lockout CODE = 5 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_activism CODE = 6 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_loyalty CODE = 7 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_enacting CODE = 8 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_repress CODE = 9 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_outrage CODE = 10 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_hardship CODE = 11 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_share CODE = 12 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_demand CODE = 13 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_recog CODE = 14 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_deal CODE = 15 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_favor CODE = 16 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_posture CODE = 17 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 18 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 19 }
 	remove_variable = te_pa_r_ml_top1_v
 	remove_variable = te_pa_r_ml_top2_v
 }
 
-# Row (container) scope, te_pa_org_row_top_terms: term T (var:te_pa_r_ml_<T>, its place CODE) against the two largest
-# so far.
+# Row (container) scope, te_pa_org_row_top_terms: a term's row copy (V, te_pa_r_ml_<term>, its place CODE) against the
+# two largest so far.
 te_pa_org_row_top_one = {
 	if = {
-		limit = { var:te_pa_r_ml_$T$ > var:te_pa_r_ml_top1_v }
+		limit = { var:$V$ > var:te_pa_r_ml_top1_v }
 		set_variable = { name = te_pa_r_ml_top2 value = var:te_pa_r_ml_top1 }
 		set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_top1_v }
 		set_variable = { name = te_pa_r_ml_top1 value = $CODE$ }
-		set_variable = { name = te_pa_r_ml_top1_v value = var:te_pa_r_ml_$T$ }
+		set_variable = { name = te_pa_r_ml_top1_v value = var:$V$ }
 	}
 	else_if = {
-		limit = { var:te_pa_r_ml_$T$ > var:te_pa_r_ml_top2_v }
+		limit = { var:$V$ > var:te_pa_r_ml_top2_v }
 		set_variable = { name = te_pa_r_ml_top2 value = $CODE$ }
-		set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_$T$ }
+		set_variable = { name = te_pa_r_ml_top2_v value = var:$V$ }
 	}
 }
 
