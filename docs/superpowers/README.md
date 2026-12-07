@@ -112,6 +112,7 @@ The first playable milestone shipped behind the experimental, default-off `te_ta
 | Doc | Status | What's left |
 |-----|--------|-------------|
 | [plans/2026-12-03-playtest-notes.md](plans/2026-12-03-playtest-notes.md): the owner's play-test notes of 2026-12-03, one package each: decolonization and subjects (D1–D2), the space race's personnel alert, Marines concept, world population and colony fleets (S1–S3), treaty AI by length (T1), Private Actors' rules (P1–P6: Dominance everywhere, Favor earned and spent, giant firms' holdings, technology gates, Oversight) and display and text (U1–U6) | Plan only (2026-12-03); ten owner's calls in its § Decisions | Every package |
+| [specs/2026-12-07-byzantium-playtest-feedback.md](specs/2026-12-07-byzantium-playtest-feedback.md): the owner's play-test feedback of 2026-12-07 (Byzantium), with their answers to the clarifying questions, as input for designs: event frequency and repeats measured against vanilla (F1), privileges for firms and organizations (F2), Favor's fade (F3), A Friendly Law and long-settled law groups (F4), private actors on the map (F5), the laboratory's research bonus (F6), and what draws people to extreme movements and their organizations: radicalism, a loyal following, immigration's friction, the primary cultures' standard of living (F7) | Feedback only (2026-12-07); nothing designed | F1's measurement; a design or scope for each of F2–F7 |
 
 ## Archived — `archive/`
 
