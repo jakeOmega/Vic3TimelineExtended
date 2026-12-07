@@ -1542,6 +1542,83 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 93. One Firm (Private Actors, 2026-12-07; idea 2 of F5): the holdings of the firm chosen on its page, from the
+		# marks the click and the month leave on each state (te_jmap_fp_store, te_journal_map_effects.txt), so the paint
+		# reaches no firm. A state shows the first kind it holds in the order headquarters or seat, concession,
+		# laboratory, company town, foundation, regional headquarters (te_jmap_fp_lead); the four with a strength fade
+		# as Concessions' do (te_jmap_fp_factor), and a second kind stripes (map_color_second). The rest of the firm's
+		# country is pale sage, the rest of the world te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				var:te_jmap_fp_lead ?= 1
+			}
+			value = "te_jmap_fp_hq"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				var:te_jmap_fp_lead ?= 2
+			}
+			lerp = {
+				min_color = "te_jmap_fp_cn_pale"
+				max_color = "te_jmap_fp_cn"
+				factor = te_jmap_fp_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				var:te_jmap_fp_lead ?= 3
+			}
+			lerp = {
+				min_color = "te_jmap_fp_lab_pale"
+				max_color = "te_jmap_fp_lab"
+				factor = te_jmap_fp_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				var:te_jmap_fp_lead ?= 4
+			}
+			lerp = {
+				min_color = "te_jmap_fp_town_pale"
+				max_color = "te_jmap_fp_town"
+				factor = te_jmap_fp_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				var:te_jmap_fp_lead ?= 5
+			}
+			lerp = {
+				min_color = "te_jmap_fp_found_pale"
+				max_color = "te_jmap_fp_found"
+				factor = te_jmap_fp_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				var:te_jmap_fp_lead ?= 6
+			}
+			value = "te_jmap_fp_rhq"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				te_jmap_fp_owner_is_home = yes
+			}
+			value = "te_jmap_fp_country"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -2477,7 +2554,8 @@ je_te_map_room = {
 	# half the leader's deaths (te_jmap_cause_second_ratio; owner, 2026-11-06). 31, Power Grids: white on each grid's
 	# hub. 34, Company Headquarters: gold where a company keeps a regional headquarters (owner, 2026-11-08), over the
 	# grey of a state with no headquarters of its own too. 90, Nuclear Reach: the submarines' bluish green over the
-	# bombers' orange on a coast both legs reach (2026-11-26). No other map stripes, and a state no branch takes has none
+	# bombers' orange on a coast both legs reach (2026-11-26). 93, One Firm: the full color of the second kind a state
+	# holds (te_jmap_fp_second), over the first's (2026-12-07). No other map stripes, and a state no branch takes has none
 	# (Trade Capacity striped its Trade Centers while it painted the owner's trade, until 2026-11-11). A state outside
 	# the Map Room's area has none either (te_jmap_in_area, in every branch: a first branch of its own would have to
 	# name a color to stripe with). Under the Color option's Greyscale (2026-11-14) a fitted map stripes every state
@@ -2517,6 +2595,46 @@ je_te_map_room = {
 				te_jmap_reach_subs = yes
 			}
 			value = "te_jmap_reach_subs"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				te_jmap_in_area = yes
+				var:te_jmap_fp_second ?= 2
+			}
+			value = "te_jmap_fp_cn"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				te_jmap_in_area = yes
+				var:te_jmap_fp_second ?= 3
+			}
+			value = "te_jmap_fp_lab"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				te_jmap_in_area = yes
+				var:te_jmap_fp_second ?= 4
+			}
+			value = "te_jmap_fp_town"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				te_jmap_in_area = yes
+				var:te_jmap_fp_second ?= 5
+			}
+			value = "te_jmap_fp_found"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				te_jmap_in_area = yes
+				var:te_jmap_fp_second ?= 6
+			}
+			value = "te_jmap_fp_rhq"
 		}
 		else_if = {
 			limit = {
@@ -3467,6 +3585,70 @@ je_te_map_room = {
 				te_jmap_selector = 92
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_pa_none
+		}
+		# 93. One Firm: the state and the firm, then a line for each kind it holds here, in the paint's order; in the
+		# rest of its country, or elsewhere, that it holds nothing; with no firm chosen, how to choose one.
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				te_jmap_fp_ready = 0
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_fp_no_firm
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				has_variable = te_jmap_fp_on
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_fp_head
+			if = {
+				limit = { has_variable = te_jmap_fp_hq }
+				custom_tooltip_no_bullet = te_jmap_tt_fp_hq
+			}
+			if = {
+				limit = { has_variable = te_jmap_fp_seat }
+				custom_tooltip_no_bullet = te_jmap_tt_fp_seat
+			}
+			if = {
+				limit = { has_variable = te_jmap_fp_cn }
+				custom_tooltip_no_bullet = te_jmap_tt_fp_cn
+			}
+			if = {
+				limit = { has_variable = te_jmap_fp_lab }
+				custom_tooltip_no_bullet = te_jmap_tt_fp_lab
+			}
+			if = {
+				limit = {
+					has_variable = te_jmap_fp_town
+					has_variable = te_jmap_fp_town_harsh
+				}
+				custom_tooltip_no_bullet = te_jmap_tt_fp_town_harsh
+			}
+			else_if = {
+				limit = { has_variable = te_jmap_fp_town }
+				custom_tooltip_no_bullet = te_jmap_tt_fp_town
+			}
+			if = {
+				limit = { has_variable = te_jmap_fp_found }
+				custom_tooltip_no_bullet = te_jmap_tt_fp_found
+			}
+			if = {
+				limit = { has_variable = te_jmap_fp_rhq }
+				custom_tooltip_no_bullet = te_jmap_tt_fp_rhq
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+				te_jmap_fp_owner_is_home = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_fp_country
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 93
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_fp_none
 		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {

@@ -8561,6 +8561,14 @@ te_jmap_pa_foreign_factor = {
 	max = 1
 }
 
+# One Firm, the strength of the holding a state is painted by (a concession, laboratory, company town or foundation), its color pale at strength 5 and full at 100; a headquarters, seat or regional headquarters reads 100. Fixed, as Concessions'.
+# Fixed. Knots: 5 -> 0, 100 -> 1.
+te_jmap_fp_factor = {
+	value = te_jmap_fp_str subtract = 5 divide = 95
+	min = 0
+	max = 1
+}
+
 # Population Growth, the change in people from one yearly walk to the next per 1,000, split at none; war, famine and land changing hands run far out.
 # Fitted to the world on each side of 0; before the first measure, -80 to 100.
 te_jmap_growth_input = {

@@ -739,8 +739,8 @@ types te_map_room_picks_generated
 		# Economy: output (GDP, GDP per capita) and work (unemployment, the jobs open); how wealth is spread (the
 		# walk's Gini and Dynastic Wealth) and who owns the capital; where the companies keep their headquarters, what
 		# the owners invest and the trade a state can carry; its infrastructure to spare and the market access it
-		# buys, and the firms' concessions abroad while Private Actors runs; the power grids, and what each station
-		# sends or receives on them.
+		# buys; the firms' concessions abroad and one firm's holdings, while Private Actors runs; the power grids, and
+		# what each station sends or receives on them.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_economy"
@@ -899,6 +899,14 @@ types te_map_room_picks_generated
 					onclick = "[GetScriptedGui('te_jmap_pick_market_access_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
+			}
+
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_jmap_pick_concessions_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
 
 				te_jmap_pick_button = {
 					text = "te_jmap_pick_concessions"
@@ -906,6 +914,16 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_concessions_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_concessions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_concessions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_firm_holdings"
+					tooltip = "te_jmap_pick_firm_holdings_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_firm_holdings_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)93' )]"
+					enabled = "[Or( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)93' ), GetScriptedGui('te_jmap_pick_firm_holdings_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" # REVIEWED 2026-12-07 (missing_reason): greyed only until its map's choice is made elsewhere, which the description's last sentence names; the pick's is_valid would print the selector raw
+					onclick = "[GetScriptedGui('te_jmap_pick_firm_holdings_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}

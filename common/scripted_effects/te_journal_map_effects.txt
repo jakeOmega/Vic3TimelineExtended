@@ -21,6 +21,11 @@ te_jmap_set_selector = {
 		limit = { global_var:te_jmap_sel ?= 78 }
 		te_jmap_store_unemp = yes
 	}
+	# And One Firm marks the chosen firm's states (2026-12-07): at the click on its page and at the Map Room's pick.
+	if = {
+		limit = { global_var:te_jmap_sel ?= 93 }
+		te_jmap_fp_store = yes
+	}
 	# The player who picks is the maps' viewer, and the Map Room's area is drawn around the viewer (its market, its
 	# power bloc, its country), so the area is marked again before the range that reads the marks.
 	te_jmap_note_viewer = yes
@@ -1081,4 +1086,360 @@ te_jmap_walk_store = {
 		}
 	}
 	set_variable = { name = te_dg_unacc value = local_var:te_jmap_w_unacc }
+}
+
+# ---------------------------------------------------------------------------
+# One firm's holdings (93; idea 2 of F5, the 2026-12-07 play-test feedback)
+# ---------------------------------------------------------------------------
+# The map of one firm, chosen from its page in the Private Actors window (te_jmap_fp_map_button, te_map_widgets.gui):
+# its headquarters and its seat, its regional headquarters, its concessions abroad, its laboratories, company towns and
+# foundations. A paint reaches no firm, so the click resolves the firm and marks its states, and the paint asks only a
+# state's own variables (journal_map_modes.md § The Systems' Maps, "One firm's holdings"). The cartel, the regulator and the
+# press stand in no state, and script can't tell which company owns a building, so neither is on the map.
+# Globals: te_jmap_fp_firm (the company) and te_jmap_fp_home (its country), one for every player in a multiplayer game,
+# as the pick is; te_jmap_fp_states, the states marked, so the next store clears them without walking the world.
+# On a marked state, each set by the store and all removed by te_jmap_fp_clear:
+#   te_jmap_fp_on               the state is marked, and on te_jmap_fp_states
+#   te_jmap_fp_hq, te_jmap_fp_seat
+#                               1: its headquarters' state (te_pa_hq_state); its seat, the home state with most of its
+#                               works (te_pa_seat)
+#   te_jmap_fp_rhq              1: a regional headquarters, outside the headquarters' own state
+#   te_jmap_fp_cn, _cn_tr       a concession's strength and Trouble, never one kept quietly (te_pa_cn_is_quiet): its
+#                               government believes it closed, and its host's lists name no firm
+#   te_jmap_fp_lab, _town, _found
+#                               a laboratory's, a company town's, a foundation's strength (its record's, te_pa_rec_s;
+#                               one of a kind and firm a state)
+#   te_jmap_fp_town_harsh       1: the town is harsh
+#   te_jmap_fp_lead, _lead_s    the kind the paint shows, the first in this order: 1 headquarters or seat, 2
+#                               concession, 3 laboratory, 4 company town, 5 foundation, 6 regional headquarters; and,
+#                               for kinds 2 to 5, its strength, which fades its color (te_jmap_fp_factor)
+#   te_jmap_fp_second           the next kind it holds in that order, which map_color_second stripes; unset with one
+# Global te_jmap_fp_count: the states the last store marked (the self-check's figure).
+
+# Country scope, the player (te_jmap_fp_choose_sgui; scope:te_pa_row the page's row). The page's firm becomes the map's,
+# with its country. The store runs after, from te_jmap_set_selector's pick of 93.
+te_jmap_fp_choose = {
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= {
+			if = {
+				limit = { te_jmap_fp_is_firm = yes }
+				save_scope_as = te_jmap_fp_clicked
+				set_global_variable = { name = te_jmap_fp_firm value = this }
+				owner ?= { set_global_variable = { name = te_jmap_fp_home value = this } }
+			}
+		}
+	}
+}
+
+# No root: the globals. The firm's states marked again from what it holds now; at a pick of 93 (te_jmap_set_selector,
+# so the chooser's click and the Map Room's own pick both land here) and from the global monthly pulse while 93 is the
+# pick. A firm no longer there, or the rule off, clears the marks and the firm, and the pick greys (te_jmap_fp_ready).
+te_jmap_fp_store = {
+	# The click-only marker: a pick's tooltip walks this while 93 is the pick, writing nothing, so every read after a
+	# write here would find nothing (scripting_best_practices.md § "An Option's Tooltip Walks Its Effects").
+	set_global_variable = te_jmap_fp_running
+	if = {
+		limit = { has_global_variable = te_jmap_fp_running }
+		remove_global_variable = te_jmap_fp_running
+		te_jmap_fp_clear = yes
+		if = {
+			limit = { te_jmap_fp_ready = 1 }
+			set_global_variable = { name = te_jmap_fp_count value = 0 }
+			global_var:te_jmap_fp_firm = {
+				save_scope_as = te_jmap_fp_f
+				# Its country again, after a revolution or an annexation.
+				owner ?= { set_global_variable = { name = te_jmap_fp_home value = this } }
+				te_jmap_fp_mark_firm = yes
+			}
+			if = {
+				limit = { has_global_variable_list = te_jmap_fp_states }
+				every_in_global_list = {
+					variable = te_jmap_fp_states
+					te_jmap_fp_lead_set = yes
+				}
+			}
+			te_jmap_fp_selfcheck = yes
+		}
+		else = {
+			remove_global_variable = te_jmap_fp_firm
+			remove_global_variable = te_jmap_fp_home
+		}
+	}
+}
+
+# No root. Every mark the last store left, and its list.
+te_jmap_fp_clear = {
+	if = {
+		limit = { has_global_variable_list = te_jmap_fp_states }
+		every_in_global_list = {
+			variable = te_jmap_fp_states
+			remove_variable = te_jmap_fp_on
+			remove_variable = te_jmap_fp_hq
+			remove_variable = te_jmap_fp_seat
+			remove_variable = te_jmap_fp_rhq
+			remove_variable = te_jmap_fp_cn
+			remove_variable = te_jmap_fp_cn_tr
+			remove_variable = te_jmap_fp_lab
+			remove_variable = te_jmap_fp_town
+			remove_variable = te_jmap_fp_town_harsh
+			remove_variable = te_jmap_fp_found
+			remove_variable = te_jmap_fp_lead
+			remove_variable = te_jmap_fp_lead_s
+			remove_variable = te_jmap_fp_second
+		}
+		clear_global_variable_list = te_jmap_fp_states
+	}
+}
+
+# State scope: the state on the list, once.
+te_jmap_fp_mark = {
+	if = {
+		limit = { NOT = { has_variable = te_jmap_fp_on } }
+		set_variable = te_jmap_fp_on
+		add_to_global_variable_list = { name = te_jmap_fp_states target = this }
+		change_global_variable = { name = te_jmap_fp_count add = 1 }
+	}
+}
+
+# Company scope, the firm (scope:te_jmap_fp_f). Each of its holdings' states marked, the headquarters first, so a
+# regional headquarters' walk can leave out the headquarters' own state.
+te_jmap_fp_mark_firm = {
+	var:te_pa_hq_state ?= {
+		te_jmap_fp_mark = yes
+		set_variable = { name = te_jmap_fp_hq value = 1 }
+	}
+	var:te_pa_seat ?= {
+		te_jmap_fp_mark = yes
+		set_variable = { name = te_jmap_fp_seat value = 1 }
+	}
+	# The walk may reach the headquarters itself (te_pa_profit_year_now leaves it out by its building).
+	every_scope_regional_hqs = {
+		state ?= {
+			if = {
+				limit = { NOT = { has_variable = te_jmap_fp_hq } }
+				te_jmap_fp_mark = yes
+				set_variable = { name = te_jmap_fp_rhq value = 1 }
+			}
+		}
+	}
+	te_jmap_fp_mark_kind = { H = lab }
+	te_jmap_fp_mark_kind = { H = town }
+	te_jmap_fp_mark_kind = { H = found }
+	te_jmap_fp_mark_harsh = yes
+	if = {
+		limit = { has_global_variable_list = te_pa_concession_states }
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			te_jmap_fp_mark_cn = { N = 1 }
+			te_jmap_fp_mark_cn = { N = 2 }
+		}
+	}
+}
+
+# Company scope, the firm (scope:te_jmap_fp_f); H lab, town or found. Each holding of kind H, as the Concessions map
+# finds a firm's laboratories (te_pa_cn_map_marks): with several, each record on its list (te_pa_rec_list), by the
+# record's strength; with one, the firm's own variables, which are its loaded record.
+te_jmap_fp_mark_kind = {
+	if = {
+		limit = {
+			te_pa_rec_many = { H = $H$ }
+			has_variable_list = te_pa_rec_list
+		}
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = {
+				has_tag = te_pa_rec_$H$
+				has_variable = te_pa_rec_s
+				var:te_pa_rec_s > 0
+			}
+			save_scope_as = te_jmap_fp_rec
+			var:te_pa_rec_state ?= {
+				te_jmap_fp_mark = yes
+				set_variable = { name = te_jmap_fp_$H$ value = scope:te_jmap_fp_rec.var:te_pa_rec_s }
+			}
+		}
+	}
+	else_if = {
+		limit = { te_pa_v_$H$ > 0 }
+		var:te_pa_$H$_state ?= {
+			te_jmap_fp_mark = yes
+			set_variable = { name = te_jmap_fp_$H$ value = scope:te_jmap_fp_f.var:te_pa_$H$ }
+		}
+	}
+}
+
+# Company scope, the firm, after te_jmap_fp_mark_kind = { H = town }: each harsh town's state.
+te_jmap_fp_mark_harsh = {
+	if = {
+		limit = {
+			te_pa_rec_many = { H = town }
+			has_variable_list = te_pa_rec_list
+		}
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = {
+				has_tag = te_pa_rec_town
+				var:te_pa_rec_harsh ?= 1
+			}
+			var:te_pa_rec_state ?= {
+				if = {
+					limit = { has_variable = te_jmap_fp_town }
+					set_variable = { name = te_jmap_fp_town_harsh value = 1 }
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			te_pa_v_town > 0
+			var:te_pa_town_harsh ?= 1
+		}
+		var:te_pa_town_state ?= {
+			if = {
+				limit = { has_variable = te_jmap_fp_town }
+				set_variable = { name = te_jmap_fp_town_harsh value = 1 }
+			}
+		}
+	}
+}
+
+# State scope, a state on the concessions' index (te_pa_concession_states). Slot N, where it holds the firm's
+# concession, standing and not kept quietly.
+te_jmap_fp_mark_cn = {
+	if = {
+		limit = {
+			var:te_pa_c$N$_firm ?= scope:te_jmap_fp_f
+			has_variable = te_pa_c$N$_str
+			var:te_pa_c$N$_str > 0
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+		}
+		te_jmap_fp_mark = yes
+		set_variable = { name = te_jmap_fp_cn value = var:te_pa_c$N$_str }
+		set_variable = { name = te_jmap_fp_cn_tr value = 0 }
+		if = {
+			limit = { has_variable = te_pa_c$N$_trouble }
+			set_variable = { name = te_jmap_fp_cn_tr value = var:te_pa_c$N$_trouble }
+		}
+	}
+}
+
+# State scope, a marked state: the kind the paint shows, with its strength, and the kind its stripes show.
+te_jmap_fp_lead_set = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_jmap_fp_hq
+				has_variable = te_jmap_fp_seat
+			}
+		}
+		set_variable = { name = te_jmap_fp_lead value = 1 }
+	}
+	else_if = {
+		limit = { has_variable = te_jmap_fp_cn }
+		set_variable = { name = te_jmap_fp_lead value = 2 }
+		set_variable = { name = te_jmap_fp_lead_s value = var:te_jmap_fp_cn }
+	}
+	else_if = {
+		limit = { has_variable = te_jmap_fp_lab }
+		set_variable = { name = te_jmap_fp_lead value = 3 }
+		set_variable = { name = te_jmap_fp_lead_s value = var:te_jmap_fp_lab }
+	}
+	else_if = {
+		limit = { has_variable = te_jmap_fp_town }
+		set_variable = { name = te_jmap_fp_lead value = 4 }
+		set_variable = { name = te_jmap_fp_lead_s value = var:te_jmap_fp_town }
+	}
+	else_if = {
+		limit = { has_variable = te_jmap_fp_found }
+		set_variable = { name = te_jmap_fp_lead value = 5 }
+		set_variable = { name = te_jmap_fp_lead_s value = var:te_jmap_fp_found }
+	}
+	else = {
+		set_variable = { name = te_jmap_fp_lead value = 6 }
+	}
+	# The second: the first kind after the lead that the state holds, so a lead of 6 has none.
+	if = {
+		limit = {
+			var:te_jmap_fp_lead < 2
+			has_variable = te_jmap_fp_cn
+		}
+		set_variable = { name = te_jmap_fp_second value = 2 }
+	}
+	else_if = {
+		limit = {
+			var:te_jmap_fp_lead < 3
+			has_variable = te_jmap_fp_lab
+		}
+		set_variable = { name = te_jmap_fp_second value = 3 }
+	}
+	else_if = {
+		limit = {
+			var:te_jmap_fp_lead < 4
+			has_variable = te_jmap_fp_town
+		}
+		set_variable = { name = te_jmap_fp_second value = 4 }
+	}
+	else_if = {
+		limit = {
+			var:te_jmap_fp_lead < 5
+			has_variable = te_jmap_fp_found
+		}
+		set_variable = { name = te_jmap_fp_second value = 5 }
+	}
+	else_if = {
+		limit = {
+			var:te_jmap_fp_lead < 6
+			has_variable = te_jmap_fp_rhq
+		}
+		set_variable = { name = te_jmap_fp_second value = 6 }
+	}
+}
+
+# Global monthly pulse (te_journal_map_on_actions.txt): while 93 is the pick, the firm's states marked again, so a
+# holding gained, lost or grown shows within a month; otherwise the marks go, and the firm stays chosen for the next
+# pick. With the rule off the firm goes too, and the pick hides with its gate.
+te_jmap_fp_monthly = {
+	if = {
+		limit = { te_jmap_selector = 93 }
+		te_jmap_fp_store = yes
+	}
+	else = {
+		te_jmap_fp_clear = yes
+		if = {
+			limit = { NOT = { te_pa_on = yes } }
+			remove_global_variable = te_jmap_fp_firm
+			remove_global_variable = te_jmap_fp_home
+		}
+	}
+}
+
+# TE_SELF_CHECK jmap_firm_store (docs/testing/journal-map-modes-playtest.md, check 39). The map rests on a global
+# variable holding a company, which no other part of the mod keeps (companies are kept in state, container and company
+# variables). Once a game, at the first store a click asked for (scope:te_jmap_fp_clicked) of a firm with a seat, which
+# every store marks: OK when the global reads back as the clicked company and its seat's state was marked, BROKEN
+# otherwise. The fallback, if BROKEN: keep the firm's row container (te_pa_r_firm's holder) in the global and read the
+# firm through it.
+te_jmap_fp_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_jmap_fp_selfcheck_done }
+			exists = scope:te_jmap_fp_clicked
+			scope:te_jmap_fp_clicked = { has_variable = te_pa_seat }
+		}
+		set_global_variable = te_jmap_fp_selfcheck_done
+		if = {
+			limit = {
+				global_var:te_jmap_fp_firm ?= scope:te_jmap_fp_clicked
+				has_global_variable_list = te_jmap_fp_states
+				any_in_global_list = {
+					variable = te_jmap_fp_states
+					has_variable = te_jmap_fp_seat
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK jmap_firm_store states=[GetGlobalVariable('te_jmap_fp_count').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (the chosen firm reads back from the global and its seat's state is marked)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN jmap_firm_store states=[GetGlobalVariable('te_jmap_fp_count').GetValue|0] (a click chose a firm with a seat, but the global did not read back as it or its seat's state was not marked: the One Firm map is empty; take the fallback in docs/testing/journal-map-modes-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
 }

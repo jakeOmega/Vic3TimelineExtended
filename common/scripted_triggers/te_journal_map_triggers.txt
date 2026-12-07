@@ -613,3 +613,17 @@ te_jmap_pa_local_here = {
 	global_var:te_jmap_viewer ?= { save_temporary_scope_as = te_pa_lc_by }
 	te_pa_gen_lc_held_by = yes
 }
+
+# One Firm (93): the scope is a Private Actors firm (a company with its actor's variables, te_pa_init), not a movement's
+# organization (te_pa_is_ma), whose page names no holdings this map can show. Company scope.
+te_jmap_fp_is_firm = {
+	has_variable = te_pa_init
+	NOT = { te_pa_is_ma = yes }
+}
+
+# One Firm (93): the state is in the chosen firm's country (global te_jmap_fp_home, te_jmap_fp_choose), as
+# te_jmap_owner_is_viewer compares the viewer. State scope.
+te_jmap_fp_owner_is_home = {
+	global_var:te_jmap_fp_home ?= { save_temporary_scope_as = te_jmap_fp_home_scope }
+	owner ?= { this = scope:te_jmap_fp_home_scope }
+}

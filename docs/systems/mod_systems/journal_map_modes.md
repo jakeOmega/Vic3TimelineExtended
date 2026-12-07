@@ -801,7 +801,7 @@ works (the owner saw the page fade, 2026-11-06).
 ## The Systems' Maps
 
 Eight of the mod's systems have a map (sixth pass, owner's ask, 2026-11-06), selectors 18-25, and the Power Grids a
-ninth (31, 2026-11-07) and a tenth, Grid Flows (91, 2026-11-27); Private Actors' Concessions is 92 (2026-11-28). Each but the Seabed's, the Power Grids' and the Concessions map (which only the Map Room draws: Private Actors has no journal entry of its own) is drawn twice: by the system's own entry, whenever its page is open, and by the Map Room, on a pick. Both ask the same
+ninth (31, 2026-11-07) and a tenth, Grid Flows (91, 2026-11-27); Private Actors' Concessions is 92 (2026-11-28) and its Firm Holdings 93 (2026-12-07). Each but the Seabed's, the Power Grids' and Private Actors' two (which only the Map Room draws: Private Actors has no journal entry of its own) is drawn twice: by the system's own entry, whenever its page is open, and by the Map Room, on a pick. Both ask the same
 state-scope triggers in the same order (`common/scripted_triggers/te_journal_map_triggers.txt`, one per color band), so
 the two pages paint alike; `test_journal_map_modes.py`'s parity test compares the entry's ladder with the Map Room's
 branches for its selector. Each map ends in a branch that takes every state left, so none needs the "no data" `OR`.
@@ -820,6 +820,7 @@ Each pick shows while its system's rule is on.
 | 31 | Power Grids | none | Each station's state on a grid this month (`te_grid_hub`) in its grid's color, one of twelve (`te_grid_map_color`, `te_jmap_grid_<n>`), the hub striped white (`te_grid_rec_supply`, the record only a hub holds; the Map Room's second `map_color_second` branch); a station on no grid grey (`te_grid_flow` without a hub); the hover names the hub and the grid's stations (`te_grid_region_size_disp`). No game rule, as the Power Grids tab has none (owner's ask, 2026-11-07) |
 | 91 | Grid Flows | none | Each station's state by what its station does this month, as the Power Grids tab's Stations table reads it (`te_jmap_grid_mode`: `te_grid_mode_disp` behind `has_building`, since the mode reads 4 where there is no station): sending blue, receiving orange, idle on a grid pale, on no grid the Power Grids map's grey (`te_jmap_grid_send`, `_receive`, `_idle`, `_offline`); the hover gives the flow, or why the station moves nothing (`te_jmap_tt_grid_why`, the idle reason read through `THIS`). Beside Power Grids under Economy; no game rule either. The owner's ask for an import/export map (2026-11-27), where vanilla's goods map already shows Electricity's price |
 | 92 | Concessions | none | Private Actors' concessions abroad, for the viewer (`global_var:te_jmap_viewer`): its firms' concessions in other countries blue (not one its firm keeps quietly against its orders, `te_pa_cn_is_quiet`), foreign firms' in its states vermilion, other countries' a muted violet, each faded to a pale end of its hue by the strongest concession of the class in the state (F5 of the 2026-12-07 play-test feedback: `te_jmap_pa_ours_str` and `te_jmap_pa_foreign_str`, the latter for both foreign classes, through the fixed factors `te_jmap_pa_ours_factor` and `te_jmap_pa_foreign_factor`, pale at strength 5 and full at 100, as Ownership fades its holders), and at home its states with a firm's seat or laboratory (timed marks each firm's quarter leaves, `te_pa_st_seat`, `te_pa_st_lab`), company town or foundation, or a local of one of its organizations (`te_pa_gen_lc_held_by`, holding requests step 5), sage (`te_jmap_pa_ours`, `_foreign`, `_other`, `_home`, the last of `te_jmap_pa_firm_here` and `te_jmap_pa_local_here`, the hover telling the three cases apart; the state's slots `te_pa_c<N>_*`, `private_actors.md` § Abroad); the hover names each slot's firm, its country, strength and Trouble, a branch a slot. While the Private Actors rule is on (`te_pa_on`). Not one color a home country: a paint takes named colors, so the colors are whose concession it is and the hover names the home (plan Task 9, 2026-11-28) |
+| 93 | Firm Holdings | none | One firm's holdings, the firm chosen on its page in the Private Actors window (`te_jmap_fp_map_button`; below, "One firm's holdings"): a state by the first kind it holds in the order headquarters or seat crimson, concession blue (not one kept quietly, `te_pa_cn_is_quiet`), laboratory teal, company town ochre, foundation violet, regional headquarters gold (`te_jmap_fp_lead`), the four with a strength faded as Concessions' are (`te_jmap_fp_str`, the fixed `te_jmap_fp_factor`, pale at 5 and full at 100); a second kind stripes in its full color (`te_jmap_fp_second`); the rest of the firm's country pale sage (`te_jmap_fp_owner_is_home`, the global `te_jmap_fp_home` compared as the viewer is). The hover names the firm and lists every kind the state holds, with its strength (a concession's Trouble too). The pick greys until a firm is chosen (`te_jmap_fp_ready`, the generator's `ready`). While the Private Actors rule is on |
 
 **The viewer.** A paint can't reach the player (`is_player` drew nothing under `owner`, 2026-11-05), so the maps of
 "your" country (19, 20) are drawn for `global_var:te_jmap_viewer`: every pick and map button sets it to the player's
@@ -832,6 +833,27 @@ networks, and another player looking at those maps sees the same viewer's until 
 `global_var:` holding a country compares in a paint (`this = scope:…`, or `var:… ?= scope:…`, after
 `save_temporary_scope_as`): the owner saw their own country drawn apart from the rest on Nuclear Weapons, and their
 firms' concessions blue on Concessions (row 92), reported 2026-12-07 (play-test check 12).
+
+**One firm's holdings (93, 2026-12-07; idea 2 of F5 of that day's play-test feedback).** A paint can't reach a firm:
+the only scopes it reaches are the state and globals, and a firm's holdings are spread over its company, its records
+and the host states' concession slots. So the map is stored, not computed: the click on the firm's page (scripted GUI
+`te_jmap_fp_choose_sgui`, rooted on the player with the page's row as `te_pa_row`) sets the globals `te_jmap_fp_firm`
+and `te_jmap_fp_home` (`te_jmap_fp_choose`) and picks 93, whose `te_jmap_set_selector` branch marks the firm's states
+(`te_jmap_fp_store`); the global monthly pulse marks them again while 93 is the pick (`te_jmap_fp_monthly`, which
+clears them otherwise and drops the firm when the rule is off). The store clears the last marks from its list
+(`te_jmap_fp_states`, so it never walks the world), then marks the headquarters' state (`te_pa_hq_state`), the seat
+(`te_pa_seat`), each regional headquarters' state outside it (`every_scope_regional_hqs`), each laboratory, company
+town and foundation (with several of a kind, each record on `te_pa_rec_list` at its `te_pa_rec_s`; with one, the
+firm's own `te_pa_<h>` and `te_pa_<h>_state`), a harsh town, and each concession slot on the index
+(`te_pa_concession_states`) naming the firm, standing and not kept quietly. Then each marked state takes its lead
+kind and its second (`te_jmap_fp_lead_set`). The paint and the hover read only those state variables; the effects
+file's header lists them. The store runs behind the click-only marker (`te_jmap_fp_running`): a pick's tooltip walks
+`te_jmap_set_selector` while 93 is the pick. Not on the map: the cartel, the regulator and the press, which stand in no
+state, and the buildings a firm owns, since script can't tell which company owns a building. Like the pick, the firm is
+one for every player in a multiplayer game, a known limit: the player who last chose one sees theirs, and so does every
+other player. A global holding a company is new to the mod (companies were kept in state, container and company
+variables): `TE_SELF_CHECK jmap_firm_store` (play-test check 39) reads the global back at the first store a click asks
+for, for a firm with a seat, and finds the seat's state marked.
 
 **What the systems keep for the maps.** A paint can't walk pops, so two systems now store a figure where they already
 computed it:
@@ -874,6 +896,10 @@ fails at load whether bare or ended with `.AccessSelf` (`gui_modding_guide.md` g
   the system's entry: several entries are held by only some countries or not yet (the nuclear program before its
   technology, covert warfare before its slots, a monument's owner, an empire with colonies), and a button on an entry
   nobody holds has nothing to open. The entry paints the same map when it is opened from the journal.
+- `te_jmap_fp_map_button`, on a firm's page in the Private Actors window (`te_pa_page_header`, right of the firm's name,
+  which gives it 37 of its 432): one click makes the page's firm Firm Holdings' (93, above), picks it and opens the Map
+  Room, then closes the window, last, as the Timeline Extended window's button does. The Map Room is its
+  `datacontext`, and the row's `ScriptContainer` stays reachable under it, as under the petition box's `GetPlayer`.
 - `te_jmap_window_button`, in the Timeline Extended window, left of its Full Screen / Side Panel toggle in both frames
   (`te_systems_window_toggle`): opens the Map Room on the last pick, then closes the window, which would cover the page.
   The close comes last, in case a button whose window hides mid-click loses the lines after it.
@@ -890,7 +916,7 @@ Every map button clears the see-through flag before it opens a page.
   Balance); Living Conditions (Standard of Living, Wealth, SoL vs Wealth; SoL vs Expected, Below Expected SoL, Literacy; Life Expectancy,
   Infant Mortality, Leading Cause; Health Care); Classes (every pop type since #1975, five rows of three by theme,
   each class's two picks in one place: § The Class Maps); Economy (GDP, GDP per Capita; Unemployment, Vacant Jobs; Gini,
-  Dynastic Wealth, Ownership; Company HQs, Investment, Trade Capacity; Infrastructure, Market Access; Power Grids, Grid Flows);
+  Dynastic Wealth, Ownership; Company HQs, Investment, Trade Capacity; Infrastructure, Market Access; Concessions, Firm Holdings; Power Grids, Grid Flows);
   Politics (Turmoil, Radicals vs Loyalists, Discrimination; Political Models, United Nations, Colonies); Military and Security (Armed
   Forces, Fighting-Age Men, War Dead; Devastation, Nuclear Weapons, Nuclear Reach; Agent Networks); Land and Environment (Base Comfort,
   Current Comfort, Tourism Appeal; Pollution, Emissions; Ocean Basins, Grandeur). Each button keeps its own gate, so a census map
@@ -898,7 +924,10 @@ Every map button clears the see-through flag before it opens a page.
   with them, header and all (`te_jmap_cat_<key>_sgui`, generated where a group has no map every player sees: today
   Families and Ages, and Living Conditions too until #1976 gave it maps of its own), and a row whose maps share a gate hides with it, so a closed census leaves
   no empty row's spacing. Until #1974 the Census header stayed with nothing under it. `test_journal_map_modes.py`'s
-  `CategoriesTest` holds every pick to one group; `test_journal_map_picks.py` holds the generator.
+  `CategoriesTest` holds every pick to one group; `test_journal_map_picks.py` holds the generator. A map that can't be
+  drawn until something is chosen elsewhere names that in its `MAPS` row's `ready` (Firm Holdings: `te_jmap_fp_ready =
+  1`, a firm chosen on its page): its pick is invalid until it holds, and its button draws pressed from the selector
+  itself and greys while neither the pick nor ready, where every other pick draws pressed from its own `is_valid`.
 - `te_jmap_options`: the Map Room's options (2026-11-14, § The Map Room's Options), one more collapsible section in
   the picks' form, mounted below `te_jmap_pick_row` on the page (`te_map_room_widget.gui`) and closed at first
   (`te_jmap_options_open`), with the options in force at the header's right. Open: an Area row of five buttons

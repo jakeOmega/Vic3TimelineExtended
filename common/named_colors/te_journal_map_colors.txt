@@ -376,4 +376,20 @@ colors = {
 	te_jmap_pa_other = hsv360 { 270 26 70 }
 	te_jmap_pa_other_pale = hsv360 { 270 10 92 }
 	te_jmap_pa_home = hsv360 { 120 28 72 }
+	# One Firm (93, Private Actors, 2026-12-07): one firm's holdings, a hue a kind. Its headquarters and its seat
+	# crimson, a concession blue (as Concessions' own firms'), a laboratory teal, a company town ochre, a foundation
+	# violet, a regional headquarters gold (as Company Headquarters' stripe), and the rest of its country a pale sage.
+	# The four with a strength fade to a pale end of their hue at strength 5 (te_jmap_fp_factor); a state holding two
+	# kinds stripes the second's full color (map_color_second).
+	te_jmap_fp_hq = hsv360 { 352 78 64 }
+	te_jmap_fp_cn = hsv360 { 208 72 82 }
+	te_jmap_fp_cn_pale = hsv360 { 208 22 96 }
+	te_jmap_fp_lab = hsv360 { 172 72 58 }
+	te_jmap_fp_lab_pale = hsv360 { 172 20 94 }
+	te_jmap_fp_town = hsv360 { 30 84 88 }
+	te_jmap_fp_town_pale = hsv360 { 30 22 98 }
+	te_jmap_fp_found = hsv360 { 282 52 70 }
+	te_jmap_fp_found_pale = hsv360 { 282 14 94 }
+	te_jmap_fp_rhq = hsv360 { 45 90 96 }
+	te_jmap_fp_country = hsv360 { 110 16 80 }
 }
