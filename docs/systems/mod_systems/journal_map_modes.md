@@ -828,8 +828,10 @@ sets it only when there is no viewer, the viewer is no longer a player (it left,
 player is the viewer already (which rebuilds the Nuclear Reach store each month), so an entry's page opened from the
 journal has one too, and the pulse never takes the view from one player to give it to another (#1809). Like the pick,
 it is one for every player in a multiplayer game: there the player who last clicked sees their own deterrent and
-networks, and another player looking at those maps sees the same viewer's until they click, a known limit. Whether `global_var:` holding a country compares
-in a paint (`this = scope:…` after `save_temporary_scope_as`) is unverified (play-test).
+networks, and another player looking at those maps sees the same viewer's until they click, a known limit. A
+`global_var:` holding a country compares in a paint (`this = scope:…`, or `var:… ?= scope:…`, after
+`save_temporary_scope_as`): the owner saw their own country drawn apart from the rest on Nuclear Weapons, and their
+firms' concessions blue on Concessions (row 92), reported 2026-12-07 (play-test check 12).
 
 **What the systems keep for the maps.** A paint can't walk pops, so two systems now store a figure where they already
 computed it:

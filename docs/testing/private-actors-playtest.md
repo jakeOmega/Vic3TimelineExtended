@@ -722,7 +722,10 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 133. **The map.** The Map Room's Economy group shows Concessions while the rule is on: our firms' concessions blue,
     foreign ones in our states vermilion, other countries' violet, and at home our states with a firm's seat, town,
     laboratory or foundation green; the hover names the firm, its country, its strength and Trouble. Seats and
-    laboratories drop off the map within about a hundred days of moving.
+    laboratories drop off the map within about a hundred days of moving. *Seen in part, reported by the owner
+    2026-12-07*: our firms' concessions blue, so the test against the stored viewer
+    (`var:te_pa_c<N>_home ?= scope:…`) holds in a paint. The other colors, the hover and the marks' timing are
+    unreported.
 134. **A firm dissolved, a state taken.** A disbanded firm's concessions end at once (the state's modifier goes at the
     next month); a concession whose state its home annexes ends at its next quarter ("no longer keeps its concession").
 
