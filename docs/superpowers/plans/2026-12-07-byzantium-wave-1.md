@@ -222,16 +222,63 @@ number), and the support lever (`state_pop_support_movement_cultural_majority_ad
 pulse, on the dynamic-modifier pattern). "Nationalist" is the cultural-majority movement. The owner reviews it before
 any build; the build is wave 2.
 
-## Wave 2
+## Wave 2: notes for the next session
 
-| Item | Why it waits | What's decided |
-|---|---|---|
-| F4, A Friendly Law's clock | It changes the generated law pick (the near-tie draw, the keep rule) and adds a stamp per law | The clock: years a law has been within reach and not enacted, from the first month a firm named it, reset when its group changes (`on_law_activated`). Organizations' Demand: a weak discount at low militancy, none higher. Needs a short scope, not a spec |
-| F1, event frequency | A counting hook in every mod event, an unproven way to count vanilla's, and a harness run | The measurement's shape (feedback doc § F1) |
-| F7's build | Waits on PR 5's spec | |
-| F3's passive bonus, and a resting level set by attitude | Pairs with F2's design | |
-| F5's brainstorm | | Strength shading (PR 3) first |
-| F2, privileges | A design spec | |
+**Where wave 1 left things** (2026-12-07). PRs 1 to 4 are merged: #2443 (F3), #2444 (F6), #2445 (F5) and #2446
+(F7.2); PR 5 is the F7 spec, `docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md`, which the owner reviews
+before any of F7's build. Nothing of wave 2 is started. Play-test items 774 to 793 (`docs/testing/private-actors-playtest.md`)
+wait for the next play-test, and two of them ask the owner something: whether the militancy sentence should name an
+organization's kind when it is the largest term (791), and whether 35 points and the country's mood as the stand-in
+feel right (793). Read their answers before F7's build, since F7.1 adds to the same terms.
+
+| Item | Why it waits | What's decided | First step |
+|---|---|---|---|
+| F4, A Friendly Law's clock | It changes the generated law pick and adds a stamp per law | The clock: years a law has been within reach and not enacted, from the first month a firm named it, reset when its group changes (`on_law_activated`). Organizations' Demand: a weak discount at low militancy, none higher | A short scope, then one package |
+| F7's build | Waits on the owner's review of PR 5's spec | The spec's decisions, once reviewed | The spec's packages, in its order |
+| F1, event frequency | A counting hook in every mod event, an unproven way to count vanilla's, and a harness run | The measurement's shape (feedback doc § F1) | Find how to count vanilla's events |
+| F2, privileges, with F3's passive bonus and a resting level set by attitude | A design spec; the two F3 parts touch Favor, as privileges will | F3's wave 1 rule stays | The spec |
+| F5's brainstorm | Nothing blocks it; the owner wants ideas before a build | Strength shading (PR 3) is built | A short list for the owner, F7's organizations among it |
+
+**The order suggested** (the owner sets it): F4 first, as the smallest and fully decided; F7's build once its spec is
+reviewed, since the owner calls F7 the most important; F1 when the owner can run a harness play-test; F2 with F3's two
+parts; F5's brainstorm beside F7 (an organizations map, idea 6, needs F7's figures to be worth drawing).
+
+**F4.** Read `private_actors.md` § Goals (A Friendly Law's five terms) and § Politics at Home, "Which law a firm names"
+(pa5: both law picks weigh each law by its chance to advance, `te_pa_gen_law_pick_open` and
+`te_pa_gen_labor_pick_open`, generated from `private_actors_config.py`; a firm's choice is `te_pa_want_law`, its stake
+`te_pa_stake_pick`). The scope decides:
+
+- **The stamp.** A country variable per law the table numbers, set the first month any of its firms names that law
+  (`te_pa_want_law`) and dropped for every law of the group when one of them comes into force. P3's per-law-group Favor
+  stamp (`te_pa_fv_lg_<n>`) is the precedent for a family of per-law variables. A month stamp moves with the rule's pause
+  and is dropped by the clear (the plan's global constraints).
+- **The factor's shape.** 1 for a fresh clock, falling over decades to a floor above 0. The owner set no figures; the
+  scope proposes them.
+- **Where it applies.** The worst law in force (×25) and the best law to move to (×15), not a law being enacted
+  (×35, ×20): the government opened that question itself.
+- **The open question.** Whether a law that drops out of every firm's pick for some years keeps its clock or starts
+  again.
+- **Organizations' Demand.** The provisional rule: a weak discount at Moderate and Militant, none at Underground and
+  Armed.
+
+**F7's build.** The spec lists its packages and what each needs (§ 9). The engine facts it rests on are in its § 2;
+any it marks unverified gets a `TE_SELF_CHECK` line, per `CLAUDE.md` § In-game checks.
+
+**F1.** The mod's events can be counted by a generated `debug_log` line in each event's `immediate`; vanilla's can't
+without overriding them. Candidates to try in a harness session (the `game-qa` skill; the owner's go-ahead first): the
+console's `log list` for a category that logs each event fired; failing that, the harness's `events` verb, which lists
+the player's pending events with their ids, polled as days advance, counts the popups the player sees, mod and vanilla
+alike, which is what the note complains of. Neither is verified.
+
+**F2.** The feedback doc's § F2 holds the frame, the examples and four open questions; § F3 the passive bonus's
+examples. The spec answers those and keeps the owner's defaults: soft caps (slots as a rising price, not a ban), and
+revoking at a cost, so a privilege isn't free to toggle.
+
+**How wave 1 ran, for the next session.** Each package was a branch on the one before and a PR against `main`; the
+owner merged the first and Claude the rest, each after its parent's squash by the refresh in `git_workflow.md`
+§ "Merging a stack of squash-merged PRs" (done with `git commit-tree`, so no checkout). A full preflight takes about
+fifteen minutes and a CI run about the same; edit nothing while a preflight runs, since it reads the tree. Fetch named
+branches (`git fetch origin main <branch>`): a bare `git fetch origin` took over two minutes here.
 
 ## Decisions (the owner, 2026-12-07)
 
