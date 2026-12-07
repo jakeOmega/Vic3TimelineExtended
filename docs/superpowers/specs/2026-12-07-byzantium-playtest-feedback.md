@@ -19,7 +19,7 @@ follow them.
 | # | Note | Kind | Next step |
 |---|---|---|---|
 | F1 | Event frequency and repeats | measurement, then tuning | Wave 2: measure in a harness play-test; tune on the data |
-| F2 | Privileges for firms and organizations | new mechanic | Wave 2: design spec |
+| F2 | Privileges for firms and organizations | new mechanic | Wave 2: design spec (written 2026-12-07) |
 | F3 | Favor's fade feels bad | rules | Wave 1: resting level and grace period (decided); the passive bonus with F2 |
 | F4 | A Friendly Law pressing for long-settled law groups | rules | Wave 2: a short scope (the clock is decided), then one package |
 | F5 | Private actors on the map | display | Wave 1: strength shading; wave 2: the brainstorm |
@@ -150,6 +150,20 @@ important of the seven, and not the largest: the note went into most detail ther
   friendly law; a patronized organization's aims shift)?
 - How AI governments grant and revoke privileges.
 - Which privileges other countries can see, and whether any are secret.
+
+**Spec written** (wave 2, 2026-12-07): `2026-12-07-pa-privileges-design.md`, from a proposal drafted in another session
+and the owner's review of it the same day. It also carries F3's two deferred parts: a resting level that privileges
+raise, and the passive bonus as a Boldness term from Favor.
+
+- **The frame takes in the existing grants:** their storage, their place on the page and their revocation cost. Their
+  mechanics stay as they are.
+- **No slots:** flat upkeep, adjusted by law, with stacking priced by Entrenchment, which pushes Boldness and clout
+  up, and by Favor gains that flatten.
+- **Both numbers and behavior:** each grant names its hooks, and an overmighty actor's petitions and Demand stop
+  moderating.
+- **AI governments** hold at most one privilege per actor. **Covert grants** are hidden from other countries.
+- **"Privilege" as a payment:** the concession payment is renamed a subsidy, so the frame can use the word.
+- Its § 15 holds twenty decisions for the owner.
 
 ## F3. Favor's fade
 
