@@ -1364,7 +1364,9 @@ counts double and its building types' throughput across your country rises 5%,
 shown as a modifier under its name, such as Siemens & Halske Laboratory. A firm
 keeps its laboratory working whatever its goal: in any year it doesn't seek A
 Technical Lead, it funds a quarter of a grant, which the laboratory's upkeep
-pays for, with the firm's Funds making up any shortfall. The laboratory's card
+pays for, with the firm's Funds making up any shortfall. A laboratory whose
+firm has none of its own technologies left to research works on your current
+research. The laboratory's card
 says what the firm last funded, and the tab's overview totals what your firms
 funded over the last year. Your Intellectual Property law shapes the edge:
 

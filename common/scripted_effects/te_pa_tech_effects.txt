@@ -61,7 +61,8 @@ te_pa_tech_pick = {
 # technology its research goes to, behind the gate (te_pa_tech_worth, which a laboratory passes): the technology the
 # home country is researching, first for a Favored firm (§ 4.7) and always under State Intellectual Property (§ 10.3),
 # whatever its list; else that technology while it is on its list; else the earliest on its list it can research
-# (te_pa_g_tech_cur, _c1). 0 when none.
+# (te_pa_g_tech_cur, _c1); else, for a firm with a laboratory (F6 of the 2026-12-07 play-test feedback: a laboratory
+# never sits idle), the technology the home country is researching. 0 when none.
 te_pa_rs_pick = {
 	set_variable = { name = te_pa_rs_tech value = 0 }
 	if = {
@@ -77,6 +78,13 @@ te_pa_rs_pick = {
 		if = {
 			limit = { var:te_pa_rs_tech ?= 0 }
 			set_variable = { name = te_pa_rs_tech value = te_pa_v_tech_c1 }
+		}
+		if = {
+			limit = {
+				var:te_pa_rs_tech ?= 0
+				te_pa_v_lab > 0
+			}
+			set_variable = { name = te_pa_rs_tech value = te_pa_firm_research_now }
 		}
 	}
 }

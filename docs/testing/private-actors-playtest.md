@@ -4785,7 +4785,8 @@ laboratory's quarter grant").
      its yearly turn, "funds research on <technology>, +N progress", N about a quarter of what a firm of A Technical
      Lead with the same laboratory gets (two eighths of the base at a new laboratory, four at strength 100). The
      technology is your current research for a Favored firm or under State Intellectual Property, else one its sector
-     uses. No theft follows from it.
+     uses, else (its sector's technologies all researched) your current research again. No theft follows from it. In a
+     late save (the Byzantine one of 2020), say how many laboratories fund a line 80 a year against how many exist.
 781. **Who pays.** A small firm's research spending (its page, Research in the year's spending) doesn't rise at the
      grant: its laboratory's upkeep covers the price. A large firm's rises by the price less a year of the upkeep.
      A firm whose laboratory went unpaid last quarter, or a retrenching one, funds nothing.

@@ -432,6 +432,16 @@ class LabResearchTest(unittest.TestCase):
         money = dict(items(self.triggers["te_pa_can_lab_research"][1]))
         self.assertEqual(money["te_pa_can_lab_research_but_money"], "yes")
 
+    def test_a_laboratory_with_none_of_its_own_works_on_the_countrys(self):
+        pick = self.text[self.text.index("te_pa_rs_pick = {"):]
+        pick = pick[:pick.index("\n}\n")]
+        last = pick[pick.rindex("if = {"):]
+        self.assertIn("var:te_pa_rs_tech ?= 0", last)
+        self.assertIn("te_pa_v_lab > 0", last)
+        self.assertIn("set_variable = { name = te_pa_rs_tech value = te_pa_firm_research_now }", last)
+        # after the firm's own candidates
+        self.assertGreater(pick.rindex("te_pa_firm_research_now"), pick.index("te_pa_v_tech_c1"))
+
     def test_the_turn_picks_then_funds_with_no_theft(self):
         turn = self.text[self.text.index("te_pa_lab_research_turn = {"):]
         turn = turn[:turn.index("\n}\n")]
