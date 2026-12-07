@@ -68,14 +68,28 @@ te_bi_off_levels = 400
 
 # Building scope: the levels a batch adds. The room is a share of the building's built levels less what is queued for
 # it already, in any queue, the level the engine has just queued included; a batch takes that room, up to a hundred
-# levels a pick with the engine's own. So a building never has more than a tenth of its size queued, however long its
-# levels take; each further pick of it in the same pass adds another hundred until the tenth is reached; and a new
-# building or one under twenty levels (a hundred, for a local good's) gets no batch.
+# levels a pick with the engine's own. Each further pick of it in the same pass adds another hundred until the tenth
+# is reached, and a new building or one under twenty levels (a hundred, for a local good's) gets no batch.
+#
+# Past the tenth an ordinary building's pick still stands for a few levels (te_bi_over_extra, below); a local good's
+# is a single level, as before.
 #
 # Until the first run in game (2026-11-27) the hundred also capped what a building could have queued, so every
 # further pick of a building that held its hundred was a single level: 315 of the 597 picks of the USA's first two
 # batching passes were such picks, of buildings of several thousand levels, at 22 ms each.
 te_bi_batch_extra = {
+	value = te_bi_tenth_extra
+	if = {
+		limit = {
+			NOT = { te_bi_local_goods_building = yes }
+			te_bi_tenth_extra < te_bi_over_extra
+		}
+		value = te_bi_over_extra
+	}
+}
+
+# Building scope: the room left under the tenth (a fiftieth, for a local good's), at most a pick's hundred (ten).
+te_bi_tenth_extra = {
 	value = level
 	if = {
 		limit = { te_bi_local_goods_building = yes }
@@ -94,6 +108,32 @@ te_bi_batch_extra = {
 	else = {
 		max = te_bi_batch_extra_max
 	}
+	min = 0
+}
+
+# Past the tenth. The engine goes on picking a building it favors whatever is queued for it, a level a decision: in the
+# Logothesion of April 2043 (the owner's game, 2026-12-06) 105 to 248 picks of each weekly pass were single levels of
+# a building that already had its tenth queued, 121 in a row of one Construction Sector, and they took such a building
+# to 14% of its size queued at the median and 26% at the most. So a pick past the tenth stands for a hundredth of the
+# building, ten levels at the most with the engine's own: the engine still decides how far past the tenth a building
+# goes, in a tenth of the decisions, and overshoots its own stopping point by nine levels at the most. Nothing but the
+# ceiling bounds how much of a building can be queued this way, as nothing but the engine's limit bounded the single
+# levels. Under two hundred levels a hundredth is one level, the engine's own.
+te_bi_over_share = 0.01
+te_bi_over_batch_max = 10
+
+te_bi_over_batch_extra_max = {
+	value = te_bi_over_batch_max
+	subtract = 1
+}
+
+# Building scope: what a pick past the tenth adds beside the engine's own level.
+te_bi_over_extra = {
+	value = level
+	multiply = te_bi_over_share
+	floor = yes
+	subtract = 1
+	max = te_bi_over_batch_extra_max
 	min = 0
 }
 

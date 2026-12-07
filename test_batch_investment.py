@@ -689,13 +689,17 @@ class WhatABatchIs(unittest.TestCase):
     def setUp(self):
         self.engine = Engine(SCRIPT)
         self.giant = Giant(self.engine)
-        self.queued, self.most_pending = [], {}
+        self.queued, self.most_pending, self.pending_before, self.pending_after = [], {}, {}, {}
         original = self.engine.script_queues
 
         def spy(state, kind):
             building = state.buildings[kind]
+            key = (self.engine.calls, building)
+            # What was queued for the building before this batch's first level, the engine's own included.
+            self.pending_before.setdefault(key, building.pending)
             self.queued.append((self.engine.day, building, len(state.owner.queue), self.engine.calls))
             original(state, kind)
+            self.pending_after[key] = building.pending
             self.most_pending[building] = max(self.most_pending.get(building, 0), building.pending / building.level)
 
         self.engine.script_queues = spy
@@ -728,22 +732,55 @@ class WhatABatchIs(unittest.TestCase):
         self.assertIn((False, int(constant("te_bi_batch_max"))), sizes)
         self.assertIn((True, int(constant("te_bi_local_batch_max"))), sizes)
 
-    def test_no_building_has_more_than_a_tenth_of_its_size_queued(self):
+    def past_the_tenth(self, key):
+        """Whether the batch `key` was queued for a building that already had its tenth queued."""
+        return self.pending_before[key] >= constant("te_bi_share") * key[1].level
+
+    def favourites_of_a_few_hundred_levels(self):
+        home = [b for b in self.giant.usa.buildings if b.kind not in LOCAL and b.level >= 300]
+        self.giant.usa.favourites = sorted(home, key=lambda b: b.level)[:3]
+        self.giant.usa.share_favourites = 0.95
+
+    def test_a_hundred_a_pick_stops_at_a_tenth_of_the_building(self):
+        self.favourites_of_a_few_hundred_levels()
+        self.giant.run(70, finish=650)
+        past = large = 0
+        for key, levels in self.batches().items():
+            building = key[1]
+            past += self.past_the_tenth(key)
+            # A batch of more than the ten a pick past the tenth gets is one of the hundreds.
+            if building.kind not in LOCAL and len(levels) + 1 > constant("te_bi_over_batch_max"):
+                large += 1
+                self.assertLessEqual(self.pending_after[key], constant("te_bi_share") * building.level, building.kind)
+        self.assertTrue(past, "no pick of the favourites went past the tenth")
+        self.assertTrue(large)
+
+    def test_past_the_tenth_a_pick_stands_for_ten_levels_at_most(self):
+        self.favourites_of_a_few_hundred_levels()
+        self.giant.run(70, finish=650)
+        over = [len(levels) + 1 for key, levels in self.batches().items() if self.past_the_tenth(key)]
+        self.assertTrue(over, "no batch was queued past the tenth")
+        self.assertLessEqual(max(over), constant("te_bi_over_batch_max"))
+
+    def test_a_local_goods_building_never_has_more_than_a_fiftieth_queued_by_script(self):
         self.giant.usa.favours(10, 0.8)
         self.giant.run(100)
-        for building, share in self.most_pending.items():
-            local = building.kind in LOCAL
-            self.assertLessEqual(share, constant("te_bi_local_share" if local else "te_bi_share"), building.kind)
-        # A favourite is picked many times in a pass, and takes more than one batch.
-        self.assertGreater(max(self.most_pending.values()), 0.05)
+        local = {building: share for building, share in self.most_pending.items() if building.kind in LOCAL}
+        self.assertTrue(local)
+        for building, share in local.items():
+            self.assertLessEqual(share, constant("te_bi_local_share"), building.kind)
 
-    def test_slow_levels_do_not_stack_batch_on_batch(self):
+    def test_slow_levels_do_not_stack_hundred_on_hundred(self):
         # Three levels in ten finish a week, so a level waits three weeks and more: a building picked again while
-        # its batch is still queued gets no second one.
+        # its batch is still queued gets no second hundred, only the ten of a pick past the tenth.
         self.giant.run(160, finish=300)
         self.assertTrue(self.giant.on())
         self.assertTrue(self.queued)
-        self.assertLessEqual(max(self.most_pending.values()), constant("te_bi_share"))
+        for key, levels in self.batches().items():
+            if self.past_the_tenth(key):
+                self.assertLessEqual(len(levels) + 1, constant("te_bi_over_batch_max"), key[1].kind)
+            elif key[1].kind not in LOCAL and len(levels) + 1 > constant("te_bi_over_batch_max"):
+                self.assertLessEqual(self.pending_after[key], constant("te_bi_share") * key[1].level, key[1].kind)
 
 
 class TheSizes(unittest.TestCase):
@@ -752,6 +789,21 @@ class TheSizes(unittest.TestCase):
         building = Building(kind, State("s", Country("AAA")), level)
         building.pending = pending  # the engine's own level, just queued
         return Run(engine, building).value("te_bi_batch_extra", building)
+
+    def tenth(self, kind, level, pending=1):
+        engine = Engine(SCRIPT)
+        building = Building(kind, State("s", Country("AAA")), level)
+        building.pending = pending
+        return Run(engine, building).value("te_bi_tenth_extra", building)
+
+    def test_past_the_tenth_a_pick_adds_a_hundredth_of_the_building_nine_at_most(self):
+        # The engine's own level makes it a hundredth, ten at the most. Under 200 levels a hundredth is that level.
+        self.assertEqual([self.size("building_steel_mill", level, level) for level in (20, 199, 200, 345, 822, 999, 1000,
+                                                                                     1402, 9000)],
+                         [0, 0, 1, 2, 7, 8, 9, 9, 9])
+        # A local good's building gets nothing past its fiftieth (owner, 2026-11-26: the overshoot risk is there).
+        self.assertEqual([self.size("building_railway", level, level) for level in (150, 672, 3000, 9000)],
+                         [0, 0, 0, 0])
 
     def test_an_ordinary_building(self):
         self.assertEqual([self.size("building_steel_mill", level) for level in (0, 19, 20, 29, 30, 555, 999, 1000, 9000)],
@@ -762,12 +814,14 @@ class TheSizes(unittest.TestCase):
                          [0, 0, 1, 1, 2, 8, 9, 9])
 
     def test_what_is_queued_already_comes_off(self):
-        self.assertEqual([self.size("building_steel_mill", 1000, pending) for pending in (1, 40, 99, 100, 250)],
+        self.assertEqual([self.size("building_steel_mill", 1000, pending) for pending in (1, 40, 90, 91, 99, 100, 250)],
+                         [99, 60, 10, 9, 9, 9, 9])
+        self.assertEqual([self.tenth("building_steel_mill", 1000, pending) for pending in (1, 40, 99, 100, 250)],
                          [99, 60, 1, 0, 0])
 
     def test_a_large_building_takes_a_hundred_a_pick_until_a_tenth_is_queued(self):
         # The first batch in game was for a building of 6,579 levels (2026-11-27).
-        self.assertEqual([self.size("building_steel_mill", 6579, pending) for pending in (1, 100, 500, 600, 657, 700)],
+        self.assertEqual([self.tenth("building_steel_mill", 6579, pending) for pending in (1, 100, 500, 600, 657, 700)],
                          [99, 99, 99, 57, 0, 0])
         self.assertEqual([self.size("building_railway", 3000, pending) for pending in (1, 10, 55, 60)], [9, 9, 5, 0])
 
@@ -776,6 +830,8 @@ class TheSizes(unittest.TestCase):
         self.assertLess(constant("te_bi_unwatch_queue"), constant("te_bi_watch_queue"))
         self.assertLess(constant("te_bi_local_share"), constant("te_bi_share"))
         self.assertLess(constant("te_bi_local_batch_max"), constant("te_bi_batch_max"))
+        self.assertLess(constant("te_bi_over_batch_max"), constant("te_bi_batch_max"))
+        self.assertLess(constant("te_bi_over_share"), constant("te_bi_share"))
         # A batch's own levels come back through the hook inside one `while`, which the engine stops at 1,000 passes.
         self.assertLess(constant("te_bi_batch_max"), 1000)
         # A country placing te_bi_on_levels a month holds a week's worth in its queue, so it is watched by then.
@@ -830,6 +886,41 @@ class AnEngineWithFavourites(unittest.TestCase):
         decisions, small, batches = self.run_with(first)
         self.assertGreater(min(decisions), constant("te_bi_reserve") + 60)
         self.assertGreater(small, 5 * batches)
+
+
+class FavouritesOfAFewHundredLevels(unittest.TestCase):
+    """What the owner's Logothesion showed in April 2043 (2026-12-06,
+    docs/audits/late_game_performance_2044.md, finding 5): 600 to 750 levels finish a week, and the engine refills them
+    with a few buildings of some hundreds to a few thousand levels, picking each on and on after its tenth is queued.
+    With a single level for every such pick, 105 to 248 picks of each pass were singles."""
+
+    def run_with(self, script):
+        engine = Engine(script)
+        giant = Giant(engine, abroad=0.02)
+        home = [b for b in giant.usa.buildings if b.kind not in LOCAL and b.level >= 300]
+        giant.usa.favourites = sorted(home, key=lambda b: b.level)[:3]
+        giant.usa.share_favourites = 0.95
+        giant.run(70, finish=650)
+        self.assertTrue(giant.on())
+        month = dict(part.split("=") for part in engine.lines("TE_BI month")[-1].split()[2:])
+        # The passes of the first whole month of batching.
+        return engine.decisions["USA"][5:9], int(month["small"]), int(month["batches"])
+
+    def test_a_pick_past_the_tenth_is_not_a_single_level(self):
+        decisions, small, batches = self.run_with(SCRIPT)
+        self.assertLess(small, batches / 4)
+        self.assertLess(max(decisions), constant("te_bi_reserve") + 60)
+
+    def test_the_model_shows_the_singles_under_the_rule_before(self):
+        # The rule until 2026-12-06: nothing past the tenth. This holds the model to the game's failure, so the test
+        # above means something.
+        before = Script()
+        before.values["te_bi_batch_extra"] = before.values["te_bi_tenth_extra"]
+        decisions, small, batches = self.run_with(before)
+        self.assertGreater(small, 2 * batches)
+        self.assertGreater(max(decisions), constant("te_bi_reserve") + 60)
+        now, _, _ = self.run_with(SCRIPT)
+        self.assertLess(sum(now), sum(decisions))
 
 
 class ASmallReserve(unittest.TestCase):
