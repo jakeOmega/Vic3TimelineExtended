@@ -1664,7 +1664,12 @@ class AuditsTest(unittest.TestCase):
               # Step 3 of the holding requests: the next town's or laboratory's state test (te_pa_gen_next_pick)
               "common/scripted_triggers/te_pa_rec_triggers.txt",
               # Step 4: a local's test the generated refresh reads (te_pa_gen_lc_refresh's te_pa_lc_on)
-              "common/scripted_triggers/te_pa_lc_triggers.txt")
+              "common/scripted_triggers/te_pa_lc_triggers.txt",
+              # The privileges frame: the resentment ladder the generated refresh calls, and the tenure and law-price
+              # values the generated te_pa_gen_pv_* read
+              "common/scripted_effects/te_pa_pv_effects.txt",
+              "common/scripted_triggers/te_pa_pv_triggers.txt",
+              "common/script_values/te_pa_pv_values.txt")
 
     @classmethod
     def setUpClass(cls):
