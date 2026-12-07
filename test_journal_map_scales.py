@@ -220,9 +220,10 @@ class ScalesTest(unittest.TestCase):
         # the paleness of the leading cause and of Ownership's leading holder (a share on a categorical map) and City
         # Rank (a rank is already a place in the world, and its first 20 are tourism's Cities bonus) keep fixed curves;
         # and the Concessions map's fade by strength (pa_ours, pa_foreign: a concession's strength already runs 0 to
-        # 100, so 5 to 100 is its whole range wherever it is; the owner's F5 choice, 2026-12-07).
+        # 100, so 5 to 100 is its whole range wherever it is; the owner's F5 choice, 2026-12-07), and One Firm's by the
+        # same strength (fp, 2026-12-07).
         self.assertEqual({s["name"] for s in FIXED},
-                         {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign"})
+                         {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign", "fp"})
 
     def test_each_fixed_tree_follows_its_knots(self):
         for scale in FIXED:

@@ -722,7 +722,10 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 133. **The map.** The Map Room's Economy group shows Concessions while the rule is on: our firms' concessions blue,
     foreign ones in our states vermilion, other countries' violet, and at home our states with a firm's seat, town,
     laboratory or foundation green; the hover names the firm, its country, its strength and Trouble. Seats and
-    laboratories drop off the map within about a hundred days of moving.
+    laboratories drop off the map within about a hundred days of moving. *Seen in part, reported by the owner
+    2026-12-07*: our firms' concessions blue, so the test against the stored viewer
+    (`var:te_pa_c<N>_home ?= scope:…`) holds in a paint. The other colors, the hover and the marks' timing are
+    unreported.
 134. **A firm dissolved, a state taken.** A disbanded firm's concessions end at once (the state's modifier goes at the
     next month); a concession whose state its home annexes ends at its next quarter ("no longer keeps its concession").
 
@@ -4882,3 +4885,21 @@ flow comes a year after a state's first reading.
 805. **The rule off.** Switched off in a running game, each country's figures and each state's four modifiers go at
      their next yearly pulse, and the organizations' term reads 0; switched back on, the readings start again and the
      first figures come a year later.
+
+### Byzantium feedback F5, idea 2: one firm's holdings on the map (items 806 to 809; 2026-12-07)
+
+The owner asked for idea 2 of F5's brainstorm (`docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md`
+§ F5): a firm's page in the Private Actors window has a map button right of its name, which opens the Map Room on Firm
+Holdings for that firm (`journal_map_modes.md`, row 93). The map play-test's check 39 has the map itself.
+
+806. **The button.** On one of our firms' pages, the round map button right of the firm's name; a long name elides
+     before it. Its hover says it opens the Map Room on the firm's holdings. A click closes the window and opens the Map
+     Room on the firm, paused too.
+807. **What the map shows.** The firm's headquarters and seat crimson, each concession blue, laboratory teal, company
+     town ochre, foundation violet and regional headquarters gold, compared with the page's holding cards: every card
+     with a state has its state on the map, at the card's strength. A concession kept quietly against our orders
+     (item 142) is not on the map.
+808. **Another firm.** A second firm's button replaces the first on the map; the Map Room's own Firm Holdings pick
+     shows the last firm chosen, and is greyed until one is.
+809. **A firm gone.** A firm that disbands while its map is the pick: within a month the map is pale and its hover
+     says no firm is chosen; the pick greys.

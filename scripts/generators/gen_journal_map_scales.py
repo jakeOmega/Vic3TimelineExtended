@@ -373,6 +373,11 @@ TABLE = [
     dict(name="pa_foreign", input="te_jmap_pa_foreign_str", guards=[], three=False, knots=linear(5, 100),
          note="Concessions, the strongest of other countries' firms' concessions in the state (foreign firms' in the "
               "viewer's states, and the rest elsewhere), pale at strength 5 and full at 100. Fixed, as the viewer's"),
+    # One Firm (93; idea 2 of F5): the kind a state is painted by, faded by its strength.
+    dict(name="fp", input="te_jmap_fp_str", guards=[], three=False, knots=linear(5, 100),
+         note="One Firm, the strength of the holding a state is painted by (a concession, laboratory, company town or "
+              "foundation), its color pale at strength 5 and full at 100; a headquarters, seat or regional "
+              "headquarters reads 100. Fixed, as Concessions'"),
     dict(name="growth", input="te_jmap_pop_growth", guards=[], three=True, sel=37,
          where=["has_variable = te_dg_walk_pop", "has_variable = te_dg_walk_pop_prev",
                 "var:te_dg_walk_pop_prev > 0"],

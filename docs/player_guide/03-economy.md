@@ -1625,7 +1625,10 @@ bribes taken in your country with their author unknown. The Map Room's Concessio
 concessions, foreign ones in your states, other countries', and at home your
 firms' seats, company towns, laboratories and foundations, and your
 organizations' locals. The stronger a state's strongest concession, the deeper
-its color.
+its color. For one firm's holdings, click the map button right of its name on
+its page: the Map Room opens on Firm Holdings, which shows that firm's
+headquarters, seat, concessions, laboratories, company towns, foundations and
+regional headquarters.
 
 A newly independent country that nationalizes foreign property ends or
 troubles the concessions in it, and a retrenching firm stops paying for its

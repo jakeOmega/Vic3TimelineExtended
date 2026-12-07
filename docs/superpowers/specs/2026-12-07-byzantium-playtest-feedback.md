@@ -315,6 +315,12 @@ holdings' strengths are not kept on the state. The brainstorm waits for wave 2.
 full at 100, by the strongest concession of the class in the state (`journal_map_modes.md`, row 92); play-test items
 787 to 789.
 
+**Built, idea 2** (the owner asked for it, 2026-12-07): Firm Holdings, map 93. The map button on a firm's page in the
+Private Actors window opens the Map Room on that firm: its headquarters and seat, concessions, laboratories, company
+towns, foundations and regional headquarters, a color a kind, the four with a strength faded by it, a second kind
+striped (`journal_map_modes.md`, row 93 and "One firm's holdings"). Its building types are left out: script can't tell
+which company owns a building. Play-test items 806 to 809 and the map play-test's check 39.
+
 ## F6. The laboratory's research bonus
 
 > "I think we adequately explain most types of firm holdings. The one exception, I think, is the laboratory. With all
