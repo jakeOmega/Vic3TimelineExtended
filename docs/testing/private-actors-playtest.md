@@ -37,7 +37,7 @@ Standing breakdown (item 214), the roster's two views (item 215), the goal's cha
 readings (items 216 to 220), Grievance's fade (item 221), trade policies as laws a firm asks for and the draw among
 equally favored laws (items 222 and 223), the cartel suit's odds and the pressure on the court (items 224 to 231), the system's terms as
 concepts (item 232), and what the two reviews of the branch changed (items 233 to 240). The concessions track adds the
-legal bases, privilege and the host's Concession Privileges, frontier trade, the draw of investment, the petition for
+legal bases, subsidies and the host's Concession Subsidies, frontier trade, the draw of investment, the petition for
 investment rights and Corporate Concessions (items 250 to 264, and the `rights_treaty`, `cn_privilege_cost`,
 `concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271, and its two
 terms as concepts item 272. The firms in the law tooltip add items 273 to 276, and the `law_tooltip` self-check.
@@ -114,7 +114,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `state_card_list` (spec § 7 fact 4; the second pass, Task W3) | armed at the end of a country's quarterly `te_pa_cards_refresh` on the first state it gave the state card's lines, with their count and the month they were made (`te_pa_st_cards_q`); read at that country's first monthly pulse a month or more later | `lines` = `read`, one or more: the state's own variable list `te_pa_st_cards` still holds every line (a script container parented to the state, tag `te_pa_card`) a month on. Whether the state view draws them (`State.MakeScope.GetList`, as `gm_trophies_here` does) is the in-game item's, which no script can read | `read` below `lines`: the containers did not last on the state's list. A list rebuilt since (a click's refresh, the quarter), cleared (the rule off) or rebuilt by another owner disarms the check, which then arms at the next refresh | the card filters the owner's firm rows (`te_pa_rows`) by state, and a host's concessions by its Abroad rows (`te_pa_ab_here`), with no list on the state |
 | `rights_treaty` (spec § 7 fact 2; the Concessions track, Task C5) | armed at the first investment rights treaty an AI government signs for a firm's pledge (`te_pa_rights_ai_treaty`, once its guard passed: the host, the home and the month) and read at once; if the article is not there yet, read again at the home's monthly pulse a month later. No line while the case says nothing: the home gone, or at the later read the host gone, the two at war or one the other's subject; the check then arms at the next such treaty | `article=1` (`months=0` when read at once): the host holds a `foreign_investment_rights` article with source the host and target the home, so `create_treaty` from a pulse makes an in-force investment rights treaty between two AI countries without the host's acceptance, and the pledge is kept at that month's read (line 162) | `article=0`: no such article at once nor a month on, the two at peace and neither the other's subject: the treaty was not made, was made as a draft, or waits on the host's acceptance; the AI's pledge then stands as a player's would, kept only by a basis made otherwise. A host that broke the treaty within its first month can still read here: check the host's treaties in the save before calling it | the spec's (§ 7 fact 2): an AI government's Grant weighed only where it already holds leverage or rank over the host, making the article directly; or no AI government grants this kind |
 | `rights_overlord_basis` (the third pass's rights track, R1) | after the legal basis is written for a candidate site (`te_pa_cn_site_weigh`) or a concession's quarter (`te_pa_cn_basis_read`): the first host that is a subject, not of the firm's home, not decentralized, whose top overlord holds a `foreign_investment_rights` article whose target is the home, found by a walk of the overlord's treaties apart from the trigger it checks. No line while no such host and article turn up | `via=1 code=2`: `te_pa_cn_rights_via_overlord` reads the overlord's grant (its `top_overlord ?=` scope and its `source_country = <host>.top_overlord` chain work), and the state's basis is 2, Investment Rights through its overlord; `own=` says whether the host had granted its own as well | `via=0`: the trigger missed the article the walk found (the scope or the chain failed); or `via=1` with another code (a basis read before it, or none) | basis 2 reads the host's own article only, the behavior before the third pass, so a subject's firms ask in vain (the owner's report of 2026-11-30); the overlord's grant then needs another reading, such as a walk of its treaties as the self-check's |
-| `cn_privilege_cost` **OK 2026-11-29** (a harness run on a copy of a 1936 save: wanted 30.7, the budget line moved 0.0 to 30.7, 20 of 27 levels owned) (plan fact 7, with fact 5's reading; the Concessions track, Task C3) | armed at the first host refresh (`te_pa_cn_host_refresh`, the host's quarter) whose weekly sum of its foreign concessions' privilege is a pound or more and that does not hold Concession Privileges yet, before the modifier is applied (the host's Energy and Industry Programs mirror read before); read at that host's next monthly pulse (`te_pa_ex_monthly`) | `after` is at least `before` plus 99% of `want`: `te_pa_cn_host_privileges`' `country_expenses_add = 1` at the multiplier held in `var:te_pa_cn_priv_wk` reaches the host's budget, and its mirror the Breakdown. `levels_read=yes`, `owned` of `of` (the slots under a basis for real investment priced so far, and the `levels` summed) above 0: `"levels_owned_by_country(scope:te_pa_home)"` reads as a value (fact 5). `levels_read=untested` (`owned=0`) tests nothing of fact 5, though OK still holds for the budget: look for the `TE_PA_INFO cn_privilege_cost_levels` line that follows when a slot first reads owned levels; none in a long game with many slots priced is a lead to check in a save, not proof, since the home's investors may own nothing there | `after` short: the multiplier didn't resolve against the host, or `modifier:` doesn't read the mirror (read the budget panel: a "Concession Privileges" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too. A host whose concessions closed before the read disarms it for the next | the cost as a monthly `add_treasury` from the host's refresh, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py`; for fact 5, privilege at the base multiple everywhere (the owned-levels term 0) |
+| `cn_privilege_cost` **OK 2026-11-29** (a harness run on a copy of a 1936 save: wanted 30.7, the budget line moved 0.0 to 30.7, 20 of 27 levels owned) (plan fact 7, with fact 5's reading; the Concessions track, Task C3) | armed at the first host refresh (`te_pa_cn_host_refresh`, the host's quarter) whose weekly sum of its foreign concessions' privilege is a pound or more and that does not hold Concession Subsidies yet, before the modifier is applied (the host's Energy and Industry Programs mirror read before); read at that host's next monthly pulse (`te_pa_ex_monthly`) | `after` is at least `before` plus 99% of `want`: `te_pa_cn_host_privileges`' `country_expenses_add = 1` at the multiplier held in `var:te_pa_cn_priv_wk` reaches the host's budget, and its mirror the Breakdown. `levels_read=yes`, `owned` of `of` (the slots under a basis for real investment priced so far, and the `levels` summed) above 0: `"levels_owned_by_country(scope:te_pa_home)"` reads as a value (fact 5). `levels_read=untested` (`owned=0`) tests nothing of fact 5, though OK still holds for the budget: look for the `TE_PA_INFO cn_privilege_cost_levels` line that follows when a slot first reads owned levels; none in a long game with many slots priced is a lead to check in a save, not proof, since the home's investors may own nothing there | `after` short: the multiplier didn't resolve against the host, or `modifier:` doesn't read the mirror (read the budget panel: a "Concession Subsidies" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too. A host whose concessions closed before the read disarms it for the next | the cost as a monthly `add_treasury` from the host's refresh, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py`; for fact 5, privilege at the base multiple everywhere (the owned-levels term 0) |
 | `concession_draw` **OK 2026-11-29** (the same run: wanted 0.062, the state's sum moved 0.100 to 0.162) (plan facts 2 and 8; the Concessions track, Task C4) | armed in the state pulse at the first concession that draws (a legal basis, not kept quietly, strength 10 or more, of a firm type with a draw group) whose modifier was not on the month before (a new concession, a basis regained, a quiet one exposed), in a state with no other concession, before its modifier is applied: the state's construction efficiency of the type's first draw group (`before`, `te_pa_gen_cn_draw_read`) and the state's levels in that group (`levels`); read at that state's next monthly pulse, before the re-apply. A `TE_PA_INFO concession_draw_levels` line follows twelve months after arming | `after` is at least `before` plus 99% of `want` (the multiplier last applied times `concession_draw`): `te_pa_concession_<type>`'s `building_group_<group>_construction_efficiency_add`, at the multiplier held in `var:te_pa_st_cn_mult<N>`, reaches the state's sum and `modifier:` reads it in state scope; `after` minus `before` equal to `want` says nothing else moved it. The info line's `levels` then and a year on (whoever built them) are data for the owner on whether the draw brings investment, not a verdict | `after` short: the multiplier didn't resolve against the state, a state modifier's building group field doesn't reach the state's sum, or `modifier:` doesn't read it in state scope (the state's modifiers tooltip, "<company> Concession", says which); another source of that group's construction efficiency falling in the same month moves the sum too. A slot that stops drawing before the read disarms the check for the next | no draw: `concession_draw` 0 in `private_actors_config.py` and a rerun of `gen_private_actors.py`, which writes the concession modifiers with no line; the state card hides the figure at 0 |
 | `cc_names_firm` (plan facts 3 and 4, spec § 7 fact 3; the Concessions track, Task C6) | the first monthly pulse (`te_pa_rights_monthly`, its end) of a country that is the target of an in-force Corporate Concessions article, found by the article's type and that party alone; it waits, with no line, while the named company is not a firm of that country with a record, or while no third country has a company to compare | `input=1 named=1 other=0`: the article's `input_company` resolves to a firm of the target, and the basis trigger itself (`te_pa_cn_b_cc`, the article's source as the host) holds for that firm and not for another country's company, so basis 4 licenses the named firm alone; and a firm was named at all, so the treaty window (or the AI) offered the target's companies (fact 3). Item 262 looks at the window itself | `input=0`: the company input read as nothing, or the company it named is gone (the diplomacy panel shows which); `named=0`: `input_company ?= <a company>` failed for the named firm; `other=1`: it held for a company the article does not name | the plan's: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4 |
 | `law_tooltip` (the firms in the law tooltip, 2026-11-29). **OK 2026-11-29** (a harness run on a copy of a 1936 save: `number=11 want=11 for=0/0 against=5/5 shown=1`, a country enacting a covered law) | the first monthly pulse, with the rule on, of a country enacting a covered law on which some firm stands (`te_pa_debug_lawtip_read`, from `te_pa_debug_politics_monthly`) | `number` = `want`, above 0: the enacting law, a law scope (`currently_enacting_law`), saved as `scope:te_pa_tip_law` as the tooltip saves the hovered law, matches the law table through `scope:te_pa_tip_law.type = law_type:<law>`; `for` and `against` each equal the Politics section's live count (`te_pa_side_count_<side>`); `shown=1`. Whether the tooltip's `Law.MakeScope` arrives as a law at all, script cannot see: item 273 | `number=0`: a saved law's type does not compare to a law type that way; counts that differ: the generated ladder misses a law (a generator bug) | `number=0`: the block's first level alone, the law being enacted from the Politics section's stored figures, a side with no spender yet shown by its count alone: `FIRMS_ANY_LAW = False` in `gen_law_effects_gui.py`, then rerun it and `organize_loc.py` |
@@ -671,7 +671,7 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 120. **Growth and the yield.** A paid concession grows 5 a year (7.5 under investment rights in the host); its firm's
     Funds accrue a quarter faster at strength 100; in a weaker country the state shows "<company> Concession" in its
     modifiers and the firm's building types there run at up to +10% throughput, in that state alone (probe 12, the
-    `state_throughput_reach` check, is the same question). Since the concessions track a concession pays privilege
+    `state_throughput_reach` check, is the same question). Since the concessions track a concession pays a subsidy
     and draws investment in place of the Funds and the throughput: items 250 to 264.
 121. **The frontier.** A concession among a decentralized nation's people shows no throughput; where its home grows a
     colony in the same state region, the colony's state shows "<company> Trading Post" and grows faster. Judge whether
@@ -1265,7 +1265,7 @@ good (−10 to +5).
 ### Second pass: concessions (the Concessions track, Tasks C1 to C7)
 
 A concession now stands on a legal basis its home holds in the host, read each quarter. For each quarter its upkeep
-is paid, its host pays it privilege through a budget line (a trading post earns frontier trade instead); it draws
+is paid, its host pays it a subsidy through a budget line (a trading post earns frontier trade instead); it draws
 investment to its state by construction efficiency, and it decays once its basis goes. A firm can petition for
 investment rights, and Corporate Concessions licenses one firm. These items replace item 120's yields: a concession
 no longer speeds its firm's Funds or raises throughput. Every figure is a first guess; § Self-checks has the track's
@@ -1278,7 +1278,7 @@ four lines.
     home holds no basis (three of the owner's four: Middle Egypt, Blue Nile, Virginia). At its first quarter both
     ledgers read "loses the legal basis for its concession in <state>" once, and not again at the next quarter,
     and its home's player gets "<firm> Loses Its Legal Basis". The card's head reads No Basis, the home's row
-    "Basis: None. It is owed no privilege.", and the hover on that line lists what would give one (Investment
+    "Basis: None. It is owed no subsidy.", and the hover on that line lists what would give one (Investment
     Rights, Corporate Concessions, the host as a subject, a power bloc, Globalization). Each quarter it buys no
     points, is billed no upkeep and loses 1.25 strength, and at the first quarter its Trouble rises by 30, other
     things equal. Once its Trouble reaches 60 its firm can still petition for protection (item 135).
@@ -1287,9 +1287,9 @@ four lines.
     `te_pa_funds`): its next concession opens in that state, even where a state elsewhere would cost less, and no
     state keeps a `te_pa_cn_rhq_of` after its search. No self-check reads `every_scope_regional_hqs`' `state` link
     (plan P10), so this is the only check of it.
-253. **Concession Privileges on the host's budget.** A host with a paid foreign concession on a basis: from its next
-    quarter its budget's expenses carry a "Concession Privileges" line, and the Budget Breakdown's Energy and
-    Industry Programs row includes it. The line's weekly figure is the sum of "Its privilege costs this country £… a
+253. **Concession Subsidies on the host's budget.** A host with a paid foreign concession on a basis: from its next
+    quarter its budget's expenses carry a "Concession Subsidies" line, and the Budget Breakdown's Energy and
+    Industry Programs row includes it. The line's weekly figure is the sum of "Its subsidy costs this country £… a
     week" over the foreign rows of its Abroad section. The host's line is set at its own quarter and its firms'
     figures at theirs, so after a change the two can differ for up to a quarter. Read the `cn_privilege_cost` line
     first.
@@ -1301,17 +1301,17 @@ four lines.
     Concessions income line is about four quarters of it.
 255. **A basis that ends.** Cancel the Investment Rights treaty under item 254's concession: at its next quarter both
     ledgers read "loses the legal basis…", the card's head reads No Basis and its Privilege row hides, and at the
-    host's next quarter its Concession Privileges fall by that concession's share, or go if it was the only one.
-    Sign the treaty again: "regains a legal basis…" at the next quarter, which pays the privilege again.
+    host's next quarter its Concession Subsidies fall by that concession's share, or go if it was the only one.
+    Sign the treaty again: "regains a legal basis…" at the next quarter, which pays the subsidy again.
 256. **An unpaid quarter.** A firm short of Funds before its quarter (the console can set its `te_pa_funds` to 0)
-    with a concession that does not pay for itself: after the quarter its card shows Unpaid for the privilege, the
-    Abroad rows read "Unpaid: it is owed no privilege this quarter.", the host's state card shows Unpaid in its Cost
-    a Week cell, the concession loses 1.25 strength, and at the host's next quarter its Concession Privileges fall
+    with a concession that does not pay for itself: after the quarter its card shows Unpaid for the subsidy, the
+    Abroad rows read "Unpaid: it is owed no subsidy this quarter.", the host's state card shows Unpaid in its Cost
+    a Week cell, the concession loses 1.25 strength, and at the host's next quarter its Concession Subsidies fall
     by that concession's share. A concession that pays for itself is paid in the same quarter, Funds at 0 or not.
 257. **A quiet concession seen by its host.** A concession its firm keeps quietly (item 142): on the host's Abroad
-    section and state card it reads "A Foreign Firm", "Basis: Undisclosed" and its privilege's cost a week, with no
-    Construction figure and neither the firm nor its home named, and the host's Concession Privileges include it.
-    On its firm's own page no concession row shows it, and a year on its privilege is in the Funds section's
+    section and state card it reads "A Foreign Firm", "Basis: Undisclosed" and its subsidy's cost a week, with no
+    Construction figure and neither the firm nor its home named, and the host's Concession Subsidies include it.
+    On its firm's own page no concession row shows it, and a year on its subsidy is in the Funds section's
     Earnings line, not Concessions.
 258. **A trading post.** A concession among a decentralized nation's people: its card reads "Basis: Frontier" and
     Frontier Trade a quarter (half its upkeep), its home's Abroad row "Frontier Trade £… a week, new money.", and a
@@ -1348,7 +1348,7 @@ four lines.
     freezes within a month; say whether the concession still reads Corporate Concessions while it is frozen.
     The logs hold no line on the AI block's `company_input_filter`; read the `cc_names_firm` line, and say whether
     an AI proposes the article naming a firm.
-263. **The rule off with privileges on a budget.** Switch the rule off while a host pays Concession Privileges:
+263. **The rule off with subsidies on a budget.** Switch the rule off while a host pays Concession Subsidies:
     within a month the line is gone from its budget and from the Budget Breakdown's Energy and Industry Programs
     row. Switch it on again: the line returns at the host's first quarter after each concession's firm has had its
     own. A firm holding a pledge of investment rights at the switch keeps it, its `te_pa_rp_until` later by the
@@ -1381,13 +1381,13 @@ four lines.
     for the second.
 270. **An old ledger line keeps its host.** After a petition for investment rights and a signed treaty (item 261),
     let the state pass to another country: the old lines still name the host they were about.
-271. **An AI host names the cost.** In a long game with privilege paid in AI hosts, look for an expulsion declared
-    "over what its privileges cost the country"; say whether any comes, and how often.
-272. **Legal Basis and Privilege as concepts.** Hover the concession card's "Basis:" line and each Abroad row's
+271. **An AI host names the cost.** In a long game with subsidies paid in AI hosts, look for an expulsion declared
+    "over what its subsidies cost the country"; say whether any comes, and how often.
+272. **Legal Basis and Subsidy as concepts.** Hover the concession card's "Basis:" line and each Abroad row's
     second line: "Basis" opens Legal Basis, with the ceiling's +20 and +10 and the no-basis +30 Trouble read live;
     each basis hover's heading carries the same link, and its body says only which basis stands. Hover the card's
-    Privilege (or a trading post's Frontier Trade) cell, Pays for Itself, the state card's Cost a Week, the Funds
-    section's Concessions and Frontier Trade lines and the Abroad rows' privilege figure: each opens Privilege, with
+    Subsidy (or a trading post's Frontier Trade) cell, Pays for Itself, the state card's Cost a Week, the Funds
+    section's Concessions and Frontier Trade lines and the Abroad rows' subsidy figure: each opens Subsidy, with
     75% rising to 150% at 4 levels and the trading post's 50% read live. The hovers beside them now give only this
     concession's figures (its pay a week and a quarter; Pays for Itself, its pay against its upkeep). As in item 232,
     note what the game shows where the link sits in a textbox with a hover of its own (the Basis line, the cells),
@@ -1503,7 +1503,7 @@ United States under Antitrust Enforcement), the rule on, for a year or two.
 ### The third pass: investment rights through an overlord, asks within reach (2026-11-30)
 
 A firm's petition for investment rights reads the overlord's grant, asks the country that can grant, prefers asks
-within reach, and says what would meet it (private_actors.md § Legal Bases and Privilege, "The third pass's rights
+within reach, and says what would meet it (private_actors.md § Legal Bases and Subsidies, "The third pass's rights
 track"). Play a great power of the mid twentieth century with private ownership, several firms and investment rights
 in another great power that has puppets (the owner's case: rights in Russia, a firm that wanted Iraq, Russia's
 puppet), the Private Actors rule on, for two or three years.

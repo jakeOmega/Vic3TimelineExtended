@@ -466,7 +466,8 @@ concept_te_pa_firm_research = {}
 concept_te_pa_posture = {}
 concept_te_pa_petition = {}
 # The Concessions track's two, the same way: Legal Basis (no plain label names it alone, so its name is its own) and
-# Privilege (named from te_pa_aw_l_priv, which the labels that name it print as te_pa_link_privilege).
+# Subsidy, the concession payment (named from te_pa_aw_l_priv, which the labels that name it print as
+# te_pa_link_privilege; the key keeps its old name, the privileges spec § 13).
 concept_te_pa_basis = {}
 concept_te_pa_privilege = {}
 # The third pass's Favor: what the government has in hand with a firm (te_pa_favor_effects.txt).

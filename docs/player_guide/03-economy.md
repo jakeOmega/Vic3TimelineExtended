@@ -752,7 +752,7 @@ with the level it drifts to), and each holding by name with its strength over
 its ceiling, in red while it stands above its ceiling or went unpaid. On the
 tab and in the window, hover a term where a label names it (Funds, Connections,
 Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holding's
-strength and ceiling, a concession's Trouble, legal basis and privilege) for
+strength and ceiling, a concession's Trouble, legal basis and subsidy) for
 what it means and the figures behind it.
 
 The Private Actors window lists your firms at the left, in a list that scrolls
@@ -1557,11 +1557,11 @@ building at once.
 A concession starts at strength 10, and its firm buys its strength after its
 holdings at home, a point costing a third less where you hold investment rights
 in the host. For each quarter whose upkeep its firm pays, the host pays the
-firm a privilege: 75% of that upkeep, rising to 150% where your investors own
+firm a subsidy: 75% of that upkeep, rising to 150% where your investors own
 four levels of the firm's building types in the state under one of the first
-three bases. A concession whose privilege covers its upkeep shows Pays for
+three bases. A concession whose subsidy covers its upkeep shows Pays for
 Itself: it needs none of its firm's Funds, and retrenchment never cuts it. The
-host's budget shows what it pays as one line, Concession Privileges, under
+host's budget shows what it pays as one line, Concession Subsidies, under
 Energy and Industry Programs in the Budget Breakdown, and its Abroad section
 gives each concession's cost a week. A trading post earns its firm Frontier
 Trade instead, new money worth half its upkeep. An unpaid quarter earns
@@ -1579,7 +1579,7 @@ nothing and costs the host nothing. At full strength a concession also:
 
 If its basis ends, as when your subject breaks free or the treaty is canceled,
 both ledgers say so and you are told. The concession then shows No Basis: it
-is owed no privilege, draws nothing, adds no Involvement, speeds no colony,
+is owed no subsidy, draws nothing, adds no Involvement, speeds no colony,
 pays no upkeep, buys no strength, loses 5 a year and has 30 more Trouble, until
 a basis stands again. Its firm may still open a concession elsewhere, and it
 asks first to restore the one it holds: a firm whose concession has lost its
@@ -1620,7 +1620,7 @@ For a foreign concession in your states, Expel in the tab's Abroad section, or
 on the state's Private Actors card, does the same for you: after six months you decide whether to carry it out. The
 Abroad section lists the foreign concessions in your country and your firms'
 concessions abroad by host, with each one's strength, Trouble and the country
-whose flag it is under, and under it its basis and privilege, and counts the
+whose flag it is under, and under it its basis and subsidy, and counts the
 bribes taken in your country with their author unknown. The Map Room's Concessions map shows the same: your firms'
 concessions, foreign ones in your states, other countries', and at home your
 firms' seats, company towns, laboratories and foundations, and your

@@ -1019,7 +1019,7 @@ te_pa_quarter = {
 	# (te_pa_abroad_effects.txt).
 	te_pa_ex_ai_quarter = yes
 	te_pa_ab_refresh = yes
-	# The Concessions track's C3: Concession Privileges, this country's cost of the foreign concessions in its states,
+	# The Concessions track's C3: Concession Subsidies, this country's cost of the foreign concessions in its states,
 	# from what each paid its firm a week at its last quarter (plan P11; te_pa_abroad_effects.txt).
 	te_pa_cn_host_refresh = yes
 	# Task 10: the country modifiers of defiance, a broken pledge, a reversal and a play pressed; an AI government's

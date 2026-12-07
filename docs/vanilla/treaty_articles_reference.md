@@ -180,7 +180,7 @@ Rights for one named company (Private Actors second pass, 2026-11-29; the owner:
 ### Effects
 No `source_modifier` or `target_modifier`: the article does nothing itself. The country-wide company throughput, radicals, authority cost, prestige and company construction efficiency it carried before went with the revival (spec § 11 call 7), since the privilege is the concession's own. The named firm's concessions read the article as their legal basis 4, `te_pa_cn_b_cc` in `common/scripted_triggers/te_pa_abroad_triggers.txt`: an article in force, source the host, target the home, `input_company ?= scope:te_pa_cn_firm`, so two firms of one home in one state read it apart. Under basis 4 a concession:
 - may open, the firm's search trying the host's states, and stands when the host later closes (plan P4: closure takes the open world and new openings only);
-- is paid privilege at a license's multiple, `te_pa_cn_priv_mult_base` (0.75) times its upkeep at its strength, which the host pays on its budget as Concession Privileges;
+- is paid a subsidy at a license's multiple, `te_pa_cn_priv_mult_base` (0.75) times its upkeep at its strength, which the host pays on its budget as Concession Subsidies;
 - gains `te_pa_ceiling_cn_legal_cc` (10) on its ceiling, against 20 for investment rights, a subject or a power bloc.
 
 The basis code (`te_pa_cn_basis_code`) takes the first basis that holds, in the order subject, investment rights, bloc, this article, the open world, so where the home holds a stronger basis in the host the article adds nothing. A firm's pledge of rights (the petition for investment rights) is kept by any basis, this article included.

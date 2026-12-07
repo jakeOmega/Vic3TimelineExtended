@@ -615,7 +615,7 @@ te_pa_funds_year_firm = {
 	if = { limit = { var:te_pa_cond ?= -1 } multiply = te_pa_funds_failing_mult }
 	# A cartel's rents (§ 6.1 stage 4): at strength 100, 1 + its ratio, so up to five times (te_pa_trust_values.txt; the
 	# capacity below is this year's worth times five, so it grows with them). Its concessions abroad
-	# no longer raise it (the Concessions track, C3): their hosts pay their privilege at each concession's quarter.
+	# no longer raise it (the Concessions track, C3): their hosts pay their subsidy at each concession's quarter.
 	multiply = te_pa_cartel_funds_factor
 	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
 	min = 0
@@ -675,7 +675,7 @@ te_pa_v_rent_q = { value = 0 if = { limit = { has_variable = te_pa_rent_q } valu
 
 # The retained sum in two parts that add up to it, for the year's tallies (te_pa_inc_<src>_acc): the cartel's,
 # rent = q (c - 1) / c, and the rest, q / c, the firm's retained earnings as such (ret); the factor is 1 or more. A
-# concession's privilege is no part of it (the Concessions track, C3): its host pays it at the concession's quarter
+# concession's subsidy is no part of it (the Concessions track, C3): its host pays it at the concession's quarter
 # (te_pa_cn_pay, source conc), and a concession kept quietly's share joins te_pa_inc_conc_hid_acc there, so the row
 # shows it as retained earnings (te_pa_inc_ret_shown_value).
 te_pa_ret_rent_value = {

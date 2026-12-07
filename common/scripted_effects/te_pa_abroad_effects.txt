@@ -2,7 +2,7 @@
 # 7.6, 12.2, 13, 14, probes 1 and 3; plan Task 9). A firm seeking Cheaper Inputs or Dominance opens a concession in
 # another country's state, routine and needing nothing of its government; the concession grows, is paid privilege by
 # its host or, on the frontier, frontier trade (the second pass's Concessions track, C3: te_pa_cn_pay, and the host's
-# Concession Privileges, te_pa_cn_host_refresh), draws investment to its state while it stands on a legal basis (C4:
+# Concession Subsidies, te_pa_cn_host_refresh), draws investment to its state while it stands on a legal basis (C4:
 # the construction efficiency of its firm type's building groups there) or speeds its home's colony on the frontier,
 # and builds its home's Involvement in the region; two of different homes in one state
 # or state region are rivals; Trouble rises and the firm answers it (bribes, hired force) under Security of Its Assets
@@ -67,7 +67,7 @@
 #   country lists te_pa_ab_here and te_pa_ab_out (containers, rebuilt each quarter: te_pa_ab_refresh), and the most
 #   troubled of te_pa_ab_out for the closed list's line (te_pa_ab_worst_tr, _state, _firm). Its cost of the
 #   foreign concessions in its states (C3): te_pa_cn_priv_wk, the weekly sum of their te_pa_c<N>_pw at its own
-#   quarter, the multiplier of its country modifier te_pa_cn_host_privileges ("Concession Privileges").
+#   quarter, the multiplier of its country modifier te_pa_cn_host_privileges ("Concession Subsidies").
 #
 # Ledger verbs (Task 9's 120-139), each a predicate after the firm's name, in its home's ledger and, but where marked,
 # its host's (te_pa_l_target the state; te_pa_l_country the other country the line names):
@@ -722,7 +722,7 @@ te_pa_cn_map_marks = {
 
 # Any scope. The index again from the states when it is missing (an older save; the teardown clears it, and the rule
 # back on finds it gone): every state with a slot. A world walk, once, at the first of a firm's quarter, an opening, a
-# host's refresh of its Concession Privileges or the teardown to find it gone.
+# host's refresh of its Concession Subsidies or the teardown to find it gone.
 te_pa_cn_index_check = {
 	if = {
 		limit = { NOT = { has_global_variable_list = te_pa_concession_states } }
@@ -2537,7 +2537,7 @@ te_pa_cn_nationalize_trouble = {
 # The rule off and the firm cleared
 # ---------------------------------------------------------------------------
 
-# Country scope, te_pa_teardown (the rule switched off). This country's expulsion, its Concession Privileges and its
+# Country scope, te_pa_teardown (the rule switched off). This country's expulsion, its Concession Subsidies and its
 # Abroad rows; and, once for the
 # world (te_pa_cn_torn, cleared by te_pa_monthly when the rule is on again), every concession modifier and trading post
 # off the states of the two indexes, which are then cleared (te_pa_cn_index_check rebuilds the concessions' when a firm
@@ -2548,7 +2548,7 @@ te_pa_abroad_teardown = {
 		limit = { has_variable = te_pa_ex_months }
 		te_pa_ex_clear = yes
 	}
-	# The Concessions track's C3 (plan Review Focus 5): its Concession Privileges off its budget.
+	# The Concessions track's C3 (plan Review Focus 5): its Concession Subsidies off its budget.
 	remove_modifier = te_pa_cn_host_privileges
 	te_pa_drop = { VAR = te_pa_cn_priv_wk }
 	te_pa_ab_clear = yes
@@ -2890,11 +2890,11 @@ te_pa_cn_priv_debug_read = {
 						global_var:te_pa_sc_cnp_after >= te_pa_cn_priv_check_line
 						global_var:te_pa_sc_cnp_owned > 0
 					}
-					debug_log = "TE_SELF_CHECK OK cn_privilege_cost levels_read=yes want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=[GetGlobalVariable('te_pa_sc_cnp_owned').GetValue|0] of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (Concession Privileges' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror; owned above 0 says levels_owned_by_country(scope:te_pa_home) reads as a value) date=[TimeKeeper.GetCurrentDate.GetString]"
+					debug_log = "TE_SELF_CHECK OK cn_privilege_cost levels_read=yes want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=[GetGlobalVariable('te_pa_sc_cnp_owned').GetValue|0] of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (Concession Subsidies' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror; owned above 0 says levels_owned_by_country(scope:te_pa_home) reads as a value) date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
 				else_if = {
 					limit = { global_var:te_pa_sc_cnp_after >= te_pa_cn_priv_check_line }
-					debug_log = "TE_SELF_CHECK OK cn_privilege_cost levels_read=untested want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=0 of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (Concession Privileges' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror. No slot read any owned level, so this tests nothing of levels_owned_by_country(scope:te_pa_home): a TE_PA_INFO cn_privilege_cost_levels line follows when a slot first does) date=[TimeKeeper.GetCurrentDate.GetString]"
+					debug_log = "TE_SELF_CHECK OK cn_privilege_cost levels_read=untested want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=0 of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (Concession Subsidies' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror. No slot read any owned level, so this tests nothing of levels_owned_by_country(scope:te_pa_home): a TE_PA_INFO cn_privilege_cost_levels line follows when a slot first does) date=[TimeKeeper.GetCurrentDate.GetString]"
 					set_global_variable = { name = te_pa_sc_cnp_lv_wait value = 1 }
 				}
 				else = {

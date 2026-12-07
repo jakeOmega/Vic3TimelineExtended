@@ -4,7 +4,11 @@
 # quarter loads a slot into the state's work variables (te_pa_cn_w_*) and saves it back, so one set of values serves
 # both slots (a script value takes no argument). State scope reads the work variables; company scope the firm.
 #
-# Privilege (second pass § 6.5, "What it yields"; the Concessions track's C3, sized on the owner's word of 2026-11-29,
+# "Priv" in this file and in the te_pa_cn_priv* keys means the subsidy a host pays a concession (the privileges spec,
+# docs/superpowers/specs/2026-12-07-pa-privileges-design.md § 13): the payment was called a privilege until the
+# Privileges and Liabilities frame (te_pa_pv_*) took the word. The keys kept their names, since a save holds them.
+#
+# The subsidy (second pass § 6.5, "What it yields"; the Concessions track's C3, sized on the owner's word of 2026-11-29,
 # "Agreed - size against upkeep"): each quarter a concession's host pays, and its firm receives, the concession's own
 # upkeep that quarter at its strength times a multiple by what stands behind it. The working, in 1836 pounds (times
 # the world factor, as upkeep is), beside te_pa_strength_values.txt's medians (a median firm's income 707 a year):
@@ -1147,7 +1151,7 @@ te_pa_sc_inv_added = {
 }
 
 # cn_privilege_cost (plan fact 7; the Concessions track, C3): the host's Energy and Industry Programs mirror, read
-# before Concession Privileges is first applied and at the host's next month; of the weekly cost asked, this much must
+# before Concession Subsidies is first applied and at the host's next month; of the weekly cost asked, this much must
 # show (a modifier's sum is read a tick late at most), as relief_line_cost asks.
 te_pa_cn_priv_mirror_read = {
 	value = modifier:country_te_budget_expense_energy_industry_add

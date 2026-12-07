@@ -349,7 +349,7 @@ class RuleTest(unittest.TestCase):
         branch = list(items(monthly[1][1]))
         self.assertEqual(branch[0][0], "limit")
         self.assertEqual(list(items(branch[0][1])), [("is_country_alive", "yes"), ("exists", "market")])
-        # such a country's Concession Privileges come off there: its quarter, their one refresh site, never comes
+        # such a country's Concession Subsidies come off there: its quarter, their one refresh site, never comes
         # (the Concessions track's C3; the reviewers' item 6, 2026-11-29)
         last = list(items(monthly[2][1]))
         self.assertEqual(last, [("limit", {"has_modifier": ("=", "te_pa_cn_host_privileges")}),
