@@ -8545,6 +8545,22 @@ te_jmap_own_factor = {
 	max = 1
 }
 
+# Concessions, the strongest of the viewer's firms' concessions in the state, its color pale at strength 5 (a new concession's) and full at 100. Fixed: the map is categorical, and this only fades each class's color, as Ownership's.
+# Fixed. Knots: 5 -> 0, 100 -> 1.
+te_jmap_pa_ours_factor = {
+	value = te_jmap_pa_ours_str subtract = 5 divide = 95
+	min = 0
+	max = 1
+}
+
+# Concessions, the strongest of other countries' firms' concessions in the state (foreign firms' in the viewer's states, and the rest elsewhere), pale at strength 5 and full at 100. Fixed, as the viewer's.
+# Fixed. Knots: 5 -> 0, 100 -> 1.
+te_jmap_pa_foreign_factor = {
+	value = te_jmap_pa_foreign_str subtract = 5 divide = 95
+	min = 0
+	max = 1
+}
+
 # Population Growth, the change in people from one yearly walk to the next per 1,000, split at none; war, famine and land changing hands run far out.
 # Fitted to the world on each side of 0; before the first measure, -80 to 100.
 te_jmap_growth_input = {

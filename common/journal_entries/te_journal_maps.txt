@@ -1493,26 +1493,41 @@ je_te_map_room = {
 		}
 		# 92. Concessions (Private Actors, 2026-11-28): for the viewer, its firms' concessions abroad, foreign firms' in its
 		# states, other countries' elsewhere, and at home its firms' seats, company towns, laboratories and foundations.
+		# Each class of concession fades from a pale end of its hue at strength 5 to its full color at 100, by the
+		# strongest of the class in the state (F5 of the 2026-12-07 play-test feedback; te_jmap_pa_ours_factor and
+		# te_jmap_pa_foreign_factor, as Ownership fades its holders).
 		else_if = {
 			limit = {
 				te_jmap_selector = 92
 				te_jmap_pa_ours = yes
 			}
-			value = "te_jmap_pa_ours"
+			lerp = {
+				min_color = "te_jmap_pa_ours_pale"
+				max_color = "te_jmap_pa_ours"
+				factor = te_jmap_pa_ours_factor
+			}
 		}
 		else_if = {
 			limit = {
 				te_jmap_selector = 92
 				te_jmap_pa_foreign = yes
 			}
-			value = "te_jmap_pa_foreign"
+			lerp = {
+				min_color = "te_jmap_pa_foreign_pale"
+				max_color = "te_jmap_pa_foreign"
+				factor = te_jmap_pa_foreign_factor
+			}
 		}
 		else_if = {
 			limit = {
 				te_jmap_selector = 92
 				te_jmap_pa_other = yes
 			}
-			value = "te_jmap_pa_other"
+			lerp = {
+				min_color = "te_jmap_pa_other_pale"
+				max_color = "te_jmap_pa_other"
+				factor = te_jmap_pa_foreign_factor
+			}
 		}
 		else_if = {
 			limit = {

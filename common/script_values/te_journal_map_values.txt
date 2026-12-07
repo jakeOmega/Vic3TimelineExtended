@@ -229,6 +229,33 @@ te_jmap_net_strength = {
 	max = 100
 }
 
+# Concessions (92; F5 of the 2026-12-07 play-test feedback): the strongest concession in the state of the viewer's
+# firms (a slot te_jmap_pa_ours_slot passes: one its home knows of) and of other countries' firms (a slot
+# te_jmap_pa_foreign_slot passes), 0-100, 0 with none. Each fades its color from a pale end at strength 5 to full at
+# 100 (te_jmap_pa_ours_factor, te_jmap_pa_foreign_factor, fixed rows in gen_journal_map_scales.py).
+te_jmap_pa_ours_str = {
+	value = 0
+	if = {
+		limit = { te_jmap_pa_ours_slot = { N = 1 } }
+		min = var:te_pa_c1_str
+	}
+	if = {
+		limit = { te_jmap_pa_ours_slot = { N = 2 } }
+		min = var:te_pa_c2_str
+	}
+}
+te_jmap_pa_foreign_str = {
+	value = 0
+	if = {
+		limit = { te_jmap_pa_foreign_slot = { N = 1 } }
+		min = var:te_pa_c1_str
+	}
+	if = {
+		limit = { te_jmap_pa_foreign_slot = { N = 2 } }
+		min = var:te_pa_c2_str
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The Map Room's own figures (state scope: the state being painted or hovered)
 # ---------------------------------------------------------------------------

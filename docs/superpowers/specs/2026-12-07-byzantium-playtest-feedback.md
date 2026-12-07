@@ -291,6 +291,10 @@ their own.
 other) graded by the strongest concession in the state, on a fixed 0 to 100 scale. The home color stays flat, since its
 holdings' strengths are not kept on the state. The brainstorm waits for wave 2.
 
+**Built** (wave 1, PR 3, 2026-12-07): the three concession colors fade from a pale end of their hue at strength 5 to
+full at 100, by the strongest concession of the class in the state (`journal_map_modes.md`, row 92); play-test items
+787 to 789.
+
 ## F6. The laboratory's research bonus
 
 > "I think we adequately explain most types of firm holdings. The one exception, I think, is the laboratory. With all

@@ -218,8 +218,11 @@ class ScalesTest(unittest.TestCase):
     def test_nearly_every_map_is_fitted_to_the_world(self):
         # owner, 2026-11-07: the regional differences, not the world's level. Only the agent networks (their tiers),
         # the paleness of the leading cause and of Ownership's leading holder (a share on a categorical map) and City
-        # Rank (a rank is already a place in the world, and its first 20 are tourism's Cities bonus) keep fixed curves.
-        self.assertEqual({s["name"] for s in FIXED}, {"net", "cause", "own", "city_top", "city_rest"})
+        # Rank (a rank is already a place in the world, and its first 20 are tourism's Cities bonus) keep fixed curves;
+        # and the Concessions map's fade by strength (pa_ours, pa_foreign: a concession's strength already runs 0 to
+        # 100, so 5 to 100 is its whole range wherever it is; the owner's F5 choice, 2026-12-07).
+        self.assertEqual({s["name"] for s in FIXED},
+                         {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign"})
 
     def test_each_fixed_tree_follows_its_knots(self):
         for scale in FIXED:

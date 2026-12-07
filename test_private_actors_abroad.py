@@ -511,8 +511,17 @@ class MapTest(unittest.TestCase):
         room = text("common/journal_entries/te_journal_maps.txt")
         color = block(room, "je_te_map_room")
         colors = re.findall(r"te_jmap_selector = 92\s*(?:te_jmap_pa_(\w+) = yes)?\s*\}\s*value = \"(\w+)\"", color)
-        self.assertEqual(colors, [("ours", "te_jmap_pa_ours"), ("foreign", "te_jmap_pa_foreign"),
-                                  ("other", "te_jmap_pa_other"), ("home", "te_jmap_pa_home"), ("", "te_jmap_none")])
+        self.assertEqual(colors, [("home", "te_jmap_pa_home"), ("", "te_jmap_none")])
+        # F5 of the 2026-12-07 play-test feedback: the three concession classes fade by strength (FadeTest below)
+        faded = re.findall(r"te_jmap_selector = 92\s*te_jmap_pa_(\w+) = yes\s*\}\s*lerp = \{\s*min_color = "
+                           r"\"(\w+)\"\s*max_color = \"(\w+)\"\s*factor = (\w+)\s*\}", color)
+        self.assertEqual(faded, [("ours", "te_jmap_pa_ours_pale", "te_jmap_pa_ours", "te_jmap_pa_ours_factor"),
+                                 ("foreign", "te_jmap_pa_foreign_pale", "te_jmap_pa_foreign",
+                                  "te_jmap_pa_foreign_factor"),
+                                 ("other", "te_jmap_pa_other_pale", "te_jmap_pa_other", "te_jmap_pa_foreign_factor")])
+        self.assertLess(color.index("te_jmap_pa_ours = yes"), color.index("te_jmap_pa_foreign = yes"))
+        self.assertLess(color.index("te_jmap_pa_foreign = yes"), color.index("te_jmap_pa_other = yes"))
+        self.assertLess(color.index("te_jmap_pa_other = yes"), color.index("te_jmap_pa_home = yes"))
         hovers = re.findall(r"custom_tooltip_no_bullet = (te_jmap_tt_pa_\w+)", color)
         self.assertEqual(hovers[-1], "te_jmap_tt_pa_none")
         # (ten: holding requests step 5 split the home's hover into a local's, a firm's holdings' and both)
@@ -526,6 +535,41 @@ class MapTest(unittest.TestCase):
         triggers = text("common/scripted_triggers/te_journal_map_triggers.txt")
         for name in ("te_jmap_pa_ours", "te_jmap_pa_foreign", "te_jmap_pa_other", "te_jmap_pa_home"):
             self.assertIn(f"{name} = {{", triggers)
+
+    def test_the_concessions_fade_by_strength(self):
+        """F5 of the 2026-12-07 play-test feedback ("if it is easy, might as well do it now"; "strongest sounds
+        good"): each class's color from a pale end of its hue at strength 5 to full at 100, by the strongest concession
+        of the class in the state, on a fixed scale as Ownership's."""
+        named = text("common/named_colors/te_journal_map_colors.txt")
+        for c in ("ours", "foreign", "other"):
+            with self.subTest(color=c):
+                full = re.search(rf"\bte_jmap_pa_{c} = hsv360 \{{ (\d+) (\d+) (\d+) \}}", named)
+                pale = re.search(rf"\bte_jmap_pa_{c}_pale = hsv360 \{{ (\d+) (\d+) (\d+) \}}", named)
+                self.assertEqual(pale.group(1), full.group(1), "the pale end keeps the hue")
+                self.assertLess(int(pale.group(2)), int(full.group(2)), "the pale end is paler")
+                self.assertGreaterEqual(int(pale.group(3)), int(full.group(3)), "and no darker")
+        values = text("common/script_values/te_journal_map_values.txt")
+        for cls in ("ours", "foreign"):
+            with self.subTest(cls=cls):
+                body = block(values, f"te_jmap_pa_{cls}_str")
+                for n in (1, 2):
+                    self.assertIn(f"limit = {{ te_jmap_pa_{cls}_slot = {{ N = {n} }} }}\n\t\tmin = var:te_pa_c{n}_str",
+                                  body)
+        sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+        import gen_journal_map_scales as scales
+        rows = {r["name"]: r for r in scales.TABLE}
+        for cls in ("ours", "foreign"):
+            with self.subTest(row=cls):
+                row = rows[f"pa_{cls}"]
+                self.assertEqual(row["input"], f"te_jmap_pa_{cls}_str")
+                self.assertEqual(row["knots"], scales.linear(5, 100))
+                # a fixed row: no selector, so the Color option's ramps leave it out
+                self.assertNotIn("sel", row)
+                self.assertNotIn("world", row)
+        generated = text("common/script_values/te_journal_map_scales_generated.txt")
+        for cls in ("ours", "foreign"):
+            self.assertIn(f"te_jmap_pa_{cls}_factor = {{\n\tvalue = te_jmap_pa_{cls}_str subtract = 5 divide = 95",
+                          generated)
 
     def test_the_home_marks_lapse_by_themselves(self):
         body = block(text(EFFECTS), "te_pa_cn_map_marks")
