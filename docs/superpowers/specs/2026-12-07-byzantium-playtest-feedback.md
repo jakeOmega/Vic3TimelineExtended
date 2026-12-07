@@ -166,7 +166,10 @@ raise, and the passive bonus as a Boldness term from Favor.
 - **What a posture is:** the government's attitude in the many small decisions it makes about the actor. Legal
   standing moves off it to a new grant, National Champion, which takes over the Dirigiste lawful cartel and the
   National Champion Exemption's immunity.
-- Its § 15 holds twenty-six decisions for the owner.
+- **A review of the spec** the same day capped how much an old grant adds to Entrenchment, put the conversion of a
+  negotiated liability to the player as an event, and based Golden Share and the Levy on the firm's rate, so a firm
+  at its Funds cap still pays. An AI government may now act against a firm it Favors, at a higher line.
+- Its § 15 holds twenty-nine decisions for the owner.
 
 ## F3. Favor's fade
 
