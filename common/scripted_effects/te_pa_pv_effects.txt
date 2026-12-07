@@ -60,34 +60,41 @@ te_pa_pv_refresh = {
 te_pa_pv_refresh_now = {
 	if = {
 		limit = { this = root }
-		set_variable = { name = te_pa_pv_s_auth value = te_pa_pv_sum_auth }
-		set_variable = { name = te_pa_pv_s_bur value = te_pa_pv_sum_bur }
-		set_variable = { name = te_pa_pv_s_exp value = te_pa_pv_sum_exp }
-		set_variable = { name = te_pa_pv_s_legit value = te_pa_pv_sum_legit }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_auth }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_exp }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_legit }
+		# Behind a click-only marker (scripting_best_practices.md, "An Option's Tooltip Walks Its Effects"): a button's
+		# tooltip walks this and writes nothing, so the staged sums below would read as unset each frame.
+		set_variable = te_pa_pv_click
 		if = {
-			limit = { te_pa_on = yes }
+			limit = { has_variable = te_pa_pv_click }
+			remove_variable = te_pa_pv_click
+			set_variable = { name = te_pa_pv_s_auth value = te_pa_pv_sum_auth }
+			set_variable = { name = te_pa_pv_s_bur value = te_pa_pv_sum_bur }
+			set_variable = { name = te_pa_pv_s_exp value = te_pa_pv_sum_exp }
+			set_variable = { name = te_pa_pv_s_legit value = te_pa_pv_sum_legit }
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_auth }
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur }
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_exp }
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_legit }
 			if = {
-				limit = { var:te_pa_pv_s_auth > 0 }
-				add_modifier = { name = te_pa_pv_auth multiplier = var:te_pa_pv_s_auth }
+				limit = { te_pa_on = yes }
+				if = {
+					limit = { var:te_pa_pv_s_auth > 0 }
+					add_modifier = { name = te_pa_pv_auth multiplier = var:te_pa_pv_s_auth }
+				}
+				if = {
+					limit = { var:te_pa_pv_s_bur > 0 }
+					add_modifier = { name = te_pa_pv_bur multiplier = var:te_pa_pv_s_bur }
+				}
+				if = {
+					limit = { var:te_pa_pv_s_exp > 0 }
+					add_modifier = { name = te_pa_pv_exp multiplier = var:te_pa_pv_s_exp }
+				}
+				if = {
+					limit = { var:te_pa_pv_s_legit > 0 }
+					add_modifier = { name = te_pa_pv_legit multiplier = var:te_pa_pv_s_legit }
+				}
+				te_pa_gen_pv_resent_refresh = yes
+				te_pa_pv_patron_refresh = yes
 			}
-			if = {
-				limit = { var:te_pa_pv_s_bur > 0 }
-				add_modifier = { name = te_pa_pv_bur multiplier = var:te_pa_pv_s_bur }
-			}
-			if = {
-				limit = { var:te_pa_pv_s_exp > 0 }
-				add_modifier = { name = te_pa_pv_exp multiplier = var:te_pa_pv_s_exp }
-			}
-			if = {
-				limit = { var:te_pa_pv_s_legit > 0 }
-				add_modifier = { name = te_pa_pv_legit multiplier = var:te_pa_pv_s_legit }
-			}
-			te_pa_gen_pv_resent_refresh = yes
-			te_pa_pv_patron_refresh = yes
 		}
 	}
 }

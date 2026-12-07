@@ -413,7 +413,9 @@ WALKS = {
     "te_pa_pv_sum_bur": {"every_company": ["S5"]},
     "te_pa_pv_sum_exp": {"every_company": ["S5"]},
     "te_pa_pv_sum_legit": {"every_company": ["S5"]},
-    "te_pa_gen_pv_resent_ig_petty_bourgeoisie": {"every_company": ("S5", "*")},
+    # a group's resentment counts the firm grants it resents, one company walk each (an organization's grant walks
+    # movements beside them), generated from PV_GRANTS
+    "te_pa_gen_pv_resent_refresh": {"every_company": ("firm", "*")},
     "te_pa_answer_law_refuse": {"every_company": ["S5"]},
     "te_pa_camp_resume": {"every_company": ["S5"]},
     "te_pa_cards_refresh": {"every_company": ["S5"]},
@@ -490,9 +492,9 @@ WALKS = {
     "te_pa_ord_exempt_n": {"every_company": ["firm"]},
     # the privileges spec: a National Champion, the Charter and the Levy are a firm's grants (an organization's are
     # its movement's variables, shifted and stamped by its own module), and the AI names champions among its firms
-    "te_pa_pv_month": {"any_company": ["firm"], "every_company": ["firm"]},
+    "te_pa_pv_month": {"any_company": ["firm"], "every_company": ["firm", "firm", "firm"]},
     "te_pa_pv_migrate_if": {"every_company": ["firm", "firm"]},
-    "te_pa_pv_ai_quarter": {"any_company": ["firm"], "ordered_company": ["firm"]},
+    "te_pa_pv_ai_quarter": {"any_company": ["firm", "firm", "firm"], "ordered_company": ["firm", "firm", "firm"]},
     "te_pa_pv_resume": {"every_company": ["firm"]},
     "te_pa_pv_champ_n": {"every_company": ["firm"]},
     "te_pa_press_month": {"every_company": ["firm"]},

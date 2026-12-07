@@ -123,6 +123,8 @@ SPEC_LAWS = {
             "country_constitutional_law_enactment_success_add": "-0.15",
             "country_rights_law_enactment_success_add": "-0.15",
             "country_court_reviews_forced_laws_bool": "yes",
+            # Private Actors' privileges (spec 2026-12-07 § 7.2): a court that answers to no one prices patronage.
+            "country_pv_pat_legit_add": "3",
         },
     },
     "law_algorithmic_jurisprudence": {

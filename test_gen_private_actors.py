@@ -1026,11 +1026,13 @@ class TradePolicyTest(unittest.TestCase):
 
     def test_a_friendly_laws_pressure_reads_each_trade_policy_once(self):
         goals = read(Path("common/script_values/te_pa_goals_values.txt"))
-        ops = [line.strip() for line in block(goals, "te_pa_p_law_value").strip().splitlines()]
+        ops = [line.strip() for line in block(goals, "te_pa_p_law_value").strip().splitlines()
+               if not line.strip().startswith("#")]
+        # The privileges spec § 7.2: a council seat scales what it presses for (te_pa_pv_law_press_mult).
         self.assertEqual(ops, ["value = te_pa_p_law_in_force", "min = te_pa_p_law_trade",
                                "min = te_pa_p_law_enacting_against", "min = te_pa_p_law_enacting_for",
-                               "min = te_pa_p_law_open", "add = te_pa_p_law_tariff_want", "min = 0",
-                               "max = te_pa_pressure_max"])
+                               "min = te_pa_p_law_open", "add = te_pa_p_law_tariff_want",
+                               "multiply = te_pa_pv_law_press_mult", "min = 0", "max = te_pa_pressure_max"])
         enacting = block(goals, "te_pa_trade_enacting_burden_value")
         self.assertIn("te_pa_gen_trade_enacting_closed = yes", enacting)
         for key in self.candidates:

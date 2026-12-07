@@ -39,9 +39,30 @@ INJECT:law_autocracy = {
 		country_pv_pat_cost_mult = -0.25
 	}
 }
+# Autocracy's and oligarchy's variants (law_variant_parity).
+INJECT:law_bakufu = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_neo_absolutism = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_organic_regulation = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
 
 # The bureaucracy: an office bought or appointed is patronage's own ground; an elected one answers for it.
 INJECT:law_hereditary_bureaucrats = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_crownland_diets = {
 	modifier = {
 		country_pv_pat_cost_mult = -0.25
 	}
