@@ -141,6 +141,25 @@ te_pa_ml_activism_value = {
 	min = 0
 }
 
+# loyalty: -35 x (loyalists - radicals), -35 to +35, on every organization (the owner, F7.2 of the Byzantium play-test
+# feedback, 2026-12-07): a content following holds an organization back and a radical one drives it on. The country's
+# loyalist and radical shares of its people stand in for its movement's own supporters', which no trigger reads (vanilla's
+# Movement Activism hover shows them). Both run 0 to 1 and read as values in a country, as vanilla's
+# forest_of_bayonets_radicalism and war_support_from_loyalists read them.
+te_pa_ml_loyalty_weight = 35
+te_pa_org_loyal_net_value = {
+	value = 0
+	owner = {
+		add = loyalist_fraction
+		subtract = radical_fraction
+	}
+}
+te_pa_ml_loyalty_value = {
+	value = te_pa_org_loyal_net_value
+	multiply = te_pa_ml_loyalty_weight
+	multiply = -1
+}
+
 # enacting: +8 while a law its movement opposes is being enacted (its enactment stance on the law in enactment below
 # neutral: the fight itself). The law is read only while one is being enacted.
 te_pa_ml_enacting_pts = 8
@@ -322,6 +341,7 @@ te_pa_org_mil_raw = {
 	if = { limit = { has_variable = te_pa_ml_griev } add = var:te_pa_ml_griev }
 	if = { limit = { has_variable = te_pa_ml_lockout } add = var:te_pa_ml_lockout }
 	if = { limit = { has_variable = te_pa_ml_activism } add = var:te_pa_ml_activism }
+	if = { limit = { has_variable = te_pa_ml_loyalty } add = var:te_pa_ml_loyalty }
 	if = { limit = { has_variable = te_pa_ml_enacting } add = var:te_pa_ml_enacting }
 	if = { limit = { has_variable = te_pa_ml_repress } add = var:te_pa_ml_repress }
 	if = { limit = { has_variable = te_pa_ml_outrage } add = var:te_pa_ml_outrage }

@@ -298,7 +298,9 @@ and Armed. Its **militancy**, 0 to 100, is read each quarter, and the hover on
 its row lists every part. Grievance, being shut out of power, a law it opposes
 being enacted, repression, outrage at bloodshed and hardship raise it. Its group
 in government, recognition, a deal with you, Favor and a Favored posture lower
-it. The terms are listed in [Organization
+it. Your country's mood counts for every organization: loyalists among your
+people hold it back and radicals drive it on, up to 35 points either way. From
+Militant up, its page names the two things that drive it most. The terms are listed in [Organization
 details](18-appendix-social-movements.md#organization-details).
 
 | Stage | The Union reaches it at | What it does there |

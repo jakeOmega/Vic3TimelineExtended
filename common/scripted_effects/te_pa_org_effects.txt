@@ -157,6 +157,7 @@ te_pa_org_mil_write = {
 	set_variable = { name = te_pa_ml_griev value = te_pa_ml_griev_value }
 	set_variable = { name = te_pa_ml_lockout value = te_pa_ml_lockout_value }
 	set_variable = { name = te_pa_ml_activism value = te_pa_ml_activism_value }
+	set_variable = { name = te_pa_ml_loyalty value = te_pa_ml_loyalty_value }
 	set_variable = { name = te_pa_ml_enacting value = te_pa_ml_enacting_value }
 	set_variable = { name = te_pa_ml_repress value = te_pa_ml_repress_value }
 	set_variable = { name = te_pa_ml_outrage value = te_pa_ml_outrage_value }
@@ -792,6 +793,7 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_griev TO = te_pa_r_ml_griev }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_lockout TO = te_pa_r_ml_lockout }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_activism TO = te_pa_r_ml_activism }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_loyalty TO = te_pa_r_ml_loyalty }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_enacting TO = te_pa_r_ml_enacting }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_repress TO = te_pa_r_ml_repress }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_outrage TO = te_pa_r_ml_outrage }
@@ -804,6 +806,8 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_posture TO = te_pa_r_ml_posture }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_defeat TO = te_pa_r_ml_defeat }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_convict TO = te_pa_r_ml_convict }
+	# The Byzantium feedback's F7.2: the two terms that raise it most, for the page's sentence.
+	te_pa_org_row_top_terms = yes
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org TO = te_pa_r_org }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_ceil TO = te_pa_r_org_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_upk TO = te_pa_r_org_upk }
@@ -861,6 +865,56 @@ te_pa_org_row_copy = {
 	# Holding requests step 5: the Locals card's head (te_pa_lc_effects.txt).
 	te_pa_lc_row_copy = yes
 	te_pa_orgv_row_copy = yes
+}
+
+# Row (container) scope, te_pa_org_row_copy, its militancy's terms just copied (F7.2 of the Byzantium play-test feedback,
+# 2026-12-07): the two largest terms that raise its militancy, by their places in private_actors_config.ORG_MIL_TERMS
+# from 1 (te_pa_r_ml_top1, te_pa_r_ml_top2; 0 where fewer raise it), for the page's sentence (te_pa_org_page_why, which
+# the generated te_pa_org_ml_top1_c and te_pa_org_ml_top2_c name). Its kind is left out: every organization of its type
+# has it, and the sentence says what moves this one. A tie goes to the earlier term; te_pa_r_ml_top1_v and
+# te_pa_r_ml_top2_v hold the two figures while the walk runs.
+te_pa_org_row_top_terms = {
+	set_variable = { name = te_pa_r_ml_top1 value = 0 }
+	set_variable = { name = te_pa_r_ml_top2 value = 0 }
+	set_variable = { name = te_pa_r_ml_top1_v value = 0 }
+	set_variable = { name = te_pa_r_ml_top2_v value = 0 }
+	te_pa_org_row_top_one = { T = temper CODE = 2 }
+	te_pa_org_row_top_one = { T = voice_ideo CODE = 3 }
+	te_pa_org_row_top_one = { T = griev CODE = 4 }
+	te_pa_org_row_top_one = { T = lockout CODE = 5 }
+	te_pa_org_row_top_one = { T = activism CODE = 6 }
+	te_pa_org_row_top_one = { T = loyalty CODE = 7 }
+	te_pa_org_row_top_one = { T = enacting CODE = 8 }
+	te_pa_org_row_top_one = { T = repress CODE = 9 }
+	te_pa_org_row_top_one = { T = outrage CODE = 10 }
+	te_pa_org_row_top_one = { T = hardship CODE = 11 }
+	te_pa_org_row_top_one = { T = share CODE = 12 }
+	te_pa_org_row_top_one = { T = demand CODE = 13 }
+	te_pa_org_row_top_one = { T = recog CODE = 14 }
+	te_pa_org_row_top_one = { T = deal CODE = 15 }
+	te_pa_org_row_top_one = { T = favor CODE = 16 }
+	te_pa_org_row_top_one = { T = posture CODE = 17 }
+	te_pa_org_row_top_one = { T = defeat CODE = 18 }
+	te_pa_org_row_top_one = { T = convict CODE = 19 }
+	remove_variable = te_pa_r_ml_top1_v
+	remove_variable = te_pa_r_ml_top2_v
+}
+
+# Row (container) scope, te_pa_org_row_top_terms: term T (var:te_pa_r_ml_<T>, its place CODE) against the two largest
+# so far.
+te_pa_org_row_top_one = {
+	if = {
+		limit = { var:te_pa_r_ml_$T$ > var:te_pa_r_ml_top1_v }
+		set_variable = { name = te_pa_r_ml_top2 value = var:te_pa_r_ml_top1 }
+		set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_top1_v }
+		set_variable = { name = te_pa_r_ml_top1 value = $CODE$ }
+		set_variable = { name = te_pa_r_ml_top1_v value = var:te_pa_r_ml_$T$ }
+	}
+	else_if = {
+		limit = { var:te_pa_r_ml_$T$ > var:te_pa_r_ml_top2_v }
+		set_variable = { name = te_pa_r_ml_top2 value = $CODE$ }
+		set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_$T$ }
+	}
 }
 
 # Row (container) scope, te_pa_org_row_copy: holding H's strength, ceiling, upkeep and trend as the state knows them,

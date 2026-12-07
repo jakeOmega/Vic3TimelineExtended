@@ -164,10 +164,13 @@ Militancy rises with:
 - Repression: a ban, a Restrained posture, suppression, prosecutions and Sweeps.
 - Outrage at bloodshed and strikebreaking.
 - Hardship in a slump or under a harsh company town.
+- More radicals than loyalists among your people: 35 times the difference
+  between their shares.
 
-It falls with its group in government, its movement wanting no further law
-(−15), recognition (−15), a deal with you, Favor, a Favored posture, and a
-recent defeat or conviction. An organization that wins its movement's
+It falls with more loyalists than radicals among your people, by the same
+measure (95% loyalists and no radicals take 33 points off), its group in
+government, its movement wanting no further law (−15), recognition (−15), a
+deal with you, Favor, a Favored posture, and a recent defeat or conviction. An organization that wins its movement's
 revolution comes back Moderate, its Grievance cleared; one that loses is driven
 underground.
 

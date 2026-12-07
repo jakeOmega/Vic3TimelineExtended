@@ -8950,6 +8950,15 @@ blockoverride "link_own" {
 				text = "te_pa_org_page_mil"
 			}
 		}
+		### F7.2 of the Byzantium play-test feedback (2026-12-07): from Militant up, a
+		### sentence naming the two terms that raise its militancy most
+		### (te_pa_org_row_top_terms), "despite a loyal country" where the country's
+		### loyalists hold it back by more than 10.
+		te_pa_line = {
+			visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)1' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_top1'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_org_mil_tt"
+			text = "te_pa_org_page_why"
+		}
 		te_pa_note = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_org_cw'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_org_cw_tt"
