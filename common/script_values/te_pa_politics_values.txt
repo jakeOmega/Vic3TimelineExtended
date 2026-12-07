@@ -845,6 +845,7 @@ te_pa_ct_press_raw = {
 	add = te_pa_ct_press_assembly_value
 	add = te_pa_ct_press_censorship_value
 	add = te_pa_ct_press_stake_value
+	add = te_pa_ct_press_pv_value
 }
 te_pa_press_ceiling_bare = {
 	value = te_pa_ct_press_raw

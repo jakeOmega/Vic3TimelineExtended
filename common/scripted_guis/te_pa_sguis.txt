@@ -301,6 +301,90 @@ te_pa_pv_champ_revoke_sgui = {
 	}
 }
 
+# Give a Council Seat (§ 7.2, grant 1).
+te_pa_pv_seat_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_seat_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_seat_grant_does_tt
+		te_pa_pv_seat_grant = yes
+	}
+}
+
+# Revoke the council seat, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_seat_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unseat_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_seat_revoke_does_tt
+		te_pa_pv_revoke = { ID = seat VAR = te_pa_pv_seat VERB = 486 }
+	}
+}
+
+# Award a Procurement Contract (§ 7.2, grant 3).
+te_pa_pv_proc_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_proc_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_proc_grant_does_tt
+		te_pa_pv_proc_grant = yes
+	}
+}
+
+# Revoke the contract, at a privilege's revocation cost, weight 2.
+te_pa_pv_proc_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unproc_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_proc_revoke_does_tt
+		te_pa_pv_proc_revoke = yes
+	}
+}
+
+# Give Patronage Appointments, from the grants card on an organization's page (§ 7.2, grant 1, call 6).
+te_pa_pv_pat_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pat_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pat_grant_does_tt
+		te_pa_pv_pat_grant = yes
+	}
+}
+
+# Revoke the patronage, at a privilege's revocation cost.
+te_pa_pv_pat_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unpat_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pat_revoke_does_tt
+		te_pa_pv_revoke = { ID = pat VAR = te_pa_pv_pat VERB = 492 }
+	}
+}
+
 # Revoke a Monopoly Charter (§ 4.4: new), at a privilege's revocation cost, weight 2.
 te_pa_pv_charter_revoke_sgui = {
 	scope = country

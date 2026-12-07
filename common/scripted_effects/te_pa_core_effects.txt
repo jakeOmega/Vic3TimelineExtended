@@ -971,6 +971,9 @@ te_pa_quarter = {
 		# a concession's privilege is paid at its own step in te_pa_abroad_firm_quarter, after the buying at home.
 		te_pa_accrue = yes
 		te_pa_strength_quarter_start = yes
+		# The privileges spec § 7.2, grant 3: a procurement contract's payments since the last credit, before the
+		# relief line's quarter moves the sums credited into the Funds cap's room (te_pa_pv_effects.txt).
+		te_pa_pv_proc_quarter = yes
 		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
 		# (te_pa_relief_effects.txt).
 		te_pa_relief_firm_quarter = yes

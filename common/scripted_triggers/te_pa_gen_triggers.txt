@@ -36,6 +36,11 @@ te_pa_gen_is_automatable = { var:te_pa_g_f_automatable ?= 1 }
 # construction).
 te_pa_gen_is_manufacturing = { var:te_pa_g_f_manufacturing ?= 1 }
 
+# military: bg_military_industry and bg_ship_construction and below (arms, munitions, ordnance, shipyards):
+# the war industry an AI government gives Guaranteed Procurement at war or under a Ministry of War (the
+# privileges spec § 10).
+te_pa_gen_is_military = { var:te_pa_g_f_military ?= 1 }
+
 # extraction: bg_extraction and below (mines, logging, rubber, whaling, fishing, oil): what Extraction Economy
 # names.
 te_pa_gen_is_extraction = { var:te_pa_g_f_extraction ?= 1 }
@@ -12440,8 +12445,11 @@ te_pa_gen_pv_holds_any = {
 	OR = {
 		has_variable = te_pa_charter
 		has_variable = te_pa_pv_champ
+		has_variable = te_pa_pv_seat
+		has_variable = te_pa_pv_proc
 		has_variable = te_pa_levy
 		has_variable = te_pa_org_recog
+		has_variable = te_pa_pv_pat
 		has_variable = te_pa_org_banned
 	}
 }

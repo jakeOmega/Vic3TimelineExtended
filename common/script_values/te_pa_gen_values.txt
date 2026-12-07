@@ -25880,6 +25880,8 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_immune_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_cell_known } add = 1 }
 	if = { limit = { has_variable = te_pa_org_arm_known } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ai_again } add = 1 }
 	if = { limit = { has_variable = te_pa_org_inquiry_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_case_end } add = 1 }
 	if = { limit = { has_variable = te_pa_org_sweep_until } add = 1 }
@@ -34426,7 +34428,7 @@ te_pa_gen_pv_law_champ = {
 }
 te_pa_gen_pv_has_champ = { value = 0 if = { limit = { has_variable = te_pa_pv_champ } value = 1 } }
 te_pa_gen_pv_years_champ = { value = te_pa_gen_pv_age_champ divide = 12 floor = yes }
-te_pa_gen_pv_upk_champ_auth = { value = te_pa_gen_pv_champ_up_auth multiply = te_pa_gen_pv_law_champ }
+te_pa_gen_pv_upk_champ_auth = { value = te_pa_gen_pv_champ_up_auth multiply = te_pa_gen_pv_law_champ min = 0 }
 te_pa_gen_pv_part_champ = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_champ } value = te_pa_gen_pv_tf_champ multiply = 2 }
@@ -34442,6 +34444,107 @@ te_pa_gen_pv_rv_mult_champ = {
 te_pa_gen_pv_rvg_champ = { value = te_pa_gen_pv_champ_rv_griev multiply = te_pa_gen_pv_rv_mult_champ }
 te_pa_gen_pv_rvf_champ = { value = te_pa_gen_pv_champ_rv_favor multiply = te_pa_gen_pv_rv_mult_champ }
 te_pa_gen_pv_rva_champ = { value = te_pa_gen_pv_champ_rv_appr multiply = te_pa_gen_pv_rv_mult_champ round = yes min = te_pa_pv_appr_most_neg }
+
+# seat: Council Seat (§ 7.2, grant 1): a voice where laws are made. A Friendly Law's pressure x0.75, the
+# press's and the foundation's ceilings higher, Connections faster; the groups hostile to business resent it.
+te_pa_gen_pv_seat_weight = 1
+te_pa_gen_pv_seat_rv_griev = 2
+te_pa_gen_pv_seat_rv_favor = -20
+te_pa_gen_pv_seat_rv_appr = -2
+te_pa_gen_pv_seat_up_auth = 15
+te_pa_gen_pv_age_seat = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_seat } value = te_history_month_index subtract = var:te_pa_pv_seat min = 0 }
+}
+te_pa_gen_pv_tf_seat = {
+	value = te_pa_gen_pv_age_seat
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_seat = {
+	value = te_pa_gen_pv_age_seat
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_seat = {
+	value = 1
+	owner ?= { add = modifier:country_pv_seat_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_seat = { value = 0 if = { limit = { has_variable = te_pa_pv_seat } value = 1 } }
+te_pa_gen_pv_years_seat = { value = te_pa_gen_pv_age_seat divide = 12 floor = yes }
+te_pa_gen_pv_upk_seat_auth = { value = te_pa_gen_pv_seat_up_auth multiply = te_pa_gen_pv_law_seat min = 0 }
+te_pa_gen_pv_part_seat = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_seat } value = te_pa_gen_pv_tf_seat multiply = 1 }
+}
+te_pa_gen_pv_rv_mult_seat = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_seat
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_seat
+}
+te_pa_gen_pv_rvg_seat = { value = te_pa_gen_pv_seat_rv_griev multiply = te_pa_gen_pv_rv_mult_seat }
+te_pa_gen_pv_rvf_seat = { value = te_pa_gen_pv_seat_rv_favor multiply = te_pa_gen_pv_rv_mult_seat }
+te_pa_gen_pv_rva_seat = { value = te_pa_gen_pv_seat_rv_appr multiply = te_pa_gen_pv_rv_mult_seat round = yes min = te_pa_pv_appr_most_neg }
+
+# proc: Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the
+# firm's share of the country's building levels and is paid into its Funds; a law prices its authority, not
+# the contract.
+te_pa_gen_pv_proc_weight = 2
+te_pa_gen_pv_proc_rv_griev = 3
+te_pa_gen_pv_proc_rv_favor = -30
+te_pa_gen_pv_proc_rv_appr = -3
+te_pa_gen_pv_proc_up_exp = { value = te_pa_pv_proc_week_value }
+te_pa_gen_pv_proc_up_auth = 5
+te_pa_gen_pv_age_proc = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_proc } value = te_history_month_index subtract = var:te_pa_pv_proc min = 0 }
+}
+te_pa_gen_pv_tf_proc = {
+	value = te_pa_gen_pv_age_proc
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_proc = {
+	value = te_pa_gen_pv_age_proc
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_proc = {
+	value = 1
+	owner ?= { add = modifier:country_pv_proc_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_proc = { value = 0 if = { limit = { has_variable = te_pa_pv_proc } value = 1 } }
+te_pa_gen_pv_years_proc = { value = te_pa_gen_pv_age_proc divide = 12 floor = yes }
+te_pa_gen_pv_upk_proc_exp = { value = te_pa_gen_pv_proc_up_exp min = 0 }
+te_pa_gen_pv_upk_proc_auth = { value = te_pa_gen_pv_proc_up_auth multiply = te_pa_gen_pv_law_proc min = 0 }
+te_pa_gen_pv_part_proc = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_proc } value = te_pa_gen_pv_tf_proc multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_proc = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_proc
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_proc
+}
+te_pa_gen_pv_rvg_proc = { value = te_pa_gen_pv_proc_rv_griev multiply = te_pa_gen_pv_rv_mult_proc }
+te_pa_gen_pv_rvf_proc = { value = te_pa_gen_pv_proc_rv_favor multiply = te_pa_gen_pv_rv_mult_proc }
+te_pa_gen_pv_rva_proc = { value = te_pa_gen_pv_proc_rv_appr multiply = te_pa_gen_pv_rv_mult_proc round = yes min = te_pa_pv_appr_most_neg }
 
 # levy: Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28).
 te_pa_gen_pv_levy_weight = 1
@@ -34515,6 +34618,59 @@ te_pa_gen_pv_rvg_recog = { value = te_pa_gen_pv_recog_rv_griev multiply = te_pa_
 te_pa_gen_pv_rvf_recog = { value = te_pa_gen_pv_recog_rv_favor multiply = te_pa_gen_pv_rv_mult_recog }
 te_pa_gen_pv_rva_recog = { value = te_pa_gen_pv_recog_rv_appr multiply = te_pa_gen_pv_rv_mult_recog round = yes min = te_pa_pv_appr_most_neg }
 
+# pat: Patronage Appointments (§ 7.2, grant 1, the organizations' Council Seat: call 6): its people in office.
+# Militancy -15, Connections faster, the open body's ceiling higher and the cells' and wing's lower, its
+# movement calmer and its group pleased; legitimacy under the laws of a merit bureaucracy.
+te_pa_gen_pv_pat_weight = 1
+te_pa_gen_pv_pat_rv_griev = 2
+te_pa_gen_pv_pat_rv_favor = -20
+te_pa_gen_pv_pat_rv_appr = -2
+te_pa_gen_pv_pat_up_bur = 20
+te_pa_gen_pv_pat_up_auth = 10
+te_pa_gen_pv_age_pat = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } value = te_history_month_index subtract = var:te_pa_pv_pat min = 0 }
+}
+te_pa_gen_pv_tf_pat = {
+	value = te_pa_gen_pv_age_pat
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_pat = {
+	value = te_pa_gen_pv_age_pat
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_pat = {
+	value = 1
+	owner ?= { add = modifier:country_pv_pat_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_pat = { value = 0 if = { limit = { has_variable = te_pa_pv_pat } value = 1 } }
+te_pa_gen_pv_years_pat = { value = te_pa_gen_pv_age_pat divide = 12 floor = yes }
+te_pa_gen_pv_upk_pat_bur = { value = te_pa_gen_pv_pat_up_bur multiply = te_pa_gen_pv_law_pat min = 0 }
+te_pa_gen_pv_upk_pat_auth = { value = te_pa_gen_pv_pat_up_auth multiply = te_pa_gen_pv_law_pat min = 0 }
+te_pa_gen_pv_upk_pat_legit = { value = 0 owner ?= { add = modifier:country_pv_pat_legit_add } min = 0 }
+te_pa_gen_pv_part_pat = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } value = te_pa_gen_pv_tf_pat multiply = 1 }
+}
+te_pa_gen_pv_rv_mult_pat = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_pat
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_pat
+}
+te_pa_gen_pv_rvg_pat = { value = te_pa_gen_pv_pat_rv_griev multiply = te_pa_gen_pv_rv_mult_pat }
+te_pa_gen_pv_rvf_pat = { value = te_pa_gen_pv_pat_rv_favor multiply = te_pa_gen_pv_rv_mult_pat }
+te_pa_gen_pv_rva_pat = { value = te_pa_gen_pv_pat_rv_appr multiply = te_pa_gen_pv_rv_mult_pat round = yes min = te_pa_pv_appr_most_neg }
+
 # ban: Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years.
 te_pa_gen_pv_ban_weight = 2
 te_pa_gen_pv_age_ban = {
@@ -34549,10 +34705,13 @@ te_pa_gen_pv_entr_value = {
 		limit = { te_pa_is_ma = no }
 		add = te_pa_gen_pv_part_charter
 		add = te_pa_gen_pv_part_champ
+		add = te_pa_gen_pv_part_seat
+		add = te_pa_gen_pv_part_proc
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
 		add = te_pa_gen_pv_part_recog
+		add = te_pa_gen_pv_part_pat
 	}
 }
 # Actor scope. Burden (§ 5.3): the sum of the weights of its coerced liabilities (a negotiated one,
@@ -34576,10 +34735,13 @@ te_pa_gen_pv_priv_n = {
 		limit = { te_pa_is_ma = no }
 		if = { limit = { has_variable = te_pa_charter } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_proc } add = 1 }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
 		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
 	}
 }
 te_pa_gen_pv_held_n = {
@@ -34588,11 +34750,14 @@ te_pa_gen_pv_held_n = {
 		limit = { te_pa_is_ma = no }
 		if = { limit = { has_variable = te_pa_charter } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_proc } add = 1 }
 		if = { limit = { has_variable = te_pa_levy } add = 1 }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
 		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
 		if = { limit = { has_variable = te_pa_org_banned } add = 1 }
 	}
 }
@@ -34601,23 +34766,36 @@ te_pa_gen_pv_up_auth_value = {
 	value = 0
 	if = {
 		limit = { te_pa_is_ma = no }
-		if = { limit = { has_variable = te_pa_pv_champ } add = { value = te_pa_gen_pv_champ_up_auth multiply = te_pa_gen_pv_law_champ } }
+		if = { limit = { has_variable = te_pa_pv_champ } add = te_pa_gen_pv_upk_champ_auth }
+		if = { limit = { has_variable = te_pa_pv_seat } add = te_pa_gen_pv_upk_seat_auth }
+		if = { limit = { has_variable = te_pa_pv_proc } add = te_pa_gen_pv_upk_proc_auth }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_auth }
 	}
 }
 # Actor scope. Its grants' upkeep on the bur axis (§ 5.1), each by its laws' factor.
 te_pa_gen_pv_up_bur_value = {
 	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_bur }
+	}
 }
 # Actor scope. Its grants' upkeep on the exp axis (§ 5.1), each by its laws' factor.
 te_pa_gen_pv_up_exp_value = {
 	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_pv_proc } add = te_pa_gen_pv_upk_proc_exp }
+	}
 }
 # Actor scope. Its grants' upkeep on the legit axis (§ 5.1), each by its laws' factor.
 te_pa_gen_pv_up_legit_value = {
 	value = 0
-}
-# Country scope. The summed weight of the grants the ig_petty_bourgeoisie resent (te_pa_pv_resented).
-te_pa_gen_pv_resent_ig_petty_bourgeoisie = {
-	value = 0
-	every_company = { limit = { has_variable = te_pa_init has_variable = te_pa_pv_champ } add = 2 }
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_legit }
+	}
 }

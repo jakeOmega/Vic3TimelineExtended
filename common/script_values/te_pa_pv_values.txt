@@ -142,6 +142,127 @@ te_pa_pv_burden_griev_value = {
 }
 
 # ---------------------------------------------------------------------------
+# Council Seat and Patronage Appointments (§ 7.2, grant 1): one grant, a firm's seat (te_pa_pv_seat) and an
+# organization's patronage (te_pa_pv_pat)
+# ---------------------------------------------------------------------------
+
+# A Friendly Law's pressure on a firm with a council seat: it has a voice where laws are made.
+te_pa_pv_seat_law_mult = 0.75
+# The ceilings (te_pa_ct_<h>_pv): a firm's press and foundation, and an organization's open body, this much higher; an
+# organization's secret network and armed wing this much lower, its people now in office.
+te_pa_pv_seat_ceiling = 10
+# Connections a year it adds to the inflow (te_pa_conn_inflow_year), after the posture's factor.
+te_pa_pv_seat_conn_year = 5
+# The organizations' militancy term grant (te_pa_ml_grant_value): this much lower under patronage.
+te_pa_pv_pat_mil = 15
+
+# Actor scope. The Connections a year its seat or its patronage adds.
+te_pa_pv_conn_year_value = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_pv_seat
+				has_variable = te_pa_pv_pat
+			}
+		}
+		value = te_pa_pv_seat_conn_year
+	}
+}
+
+# Company scope. A Friendly Law's pressure factor (te_pa_p_law_value): x0.75 with a council seat.
+te_pa_pv_law_press_mult = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_pv_seat }
+		value = te_pa_pv_seat_law_mult
+	}
+}
+
+# The ceilings' terms (te_pa_ct_terms_<h>, te_pa_strength_effects.txt; added to each holding's raw sum).
+te_pa_ct_press_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_seat } value = te_pa_pv_seat_ceiling }
+}
+te_pa_ct_found_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_seat } value = te_pa_pv_seat_ceiling }
+}
+te_pa_ct_org_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } value = te_pa_pv_seat_ceiling }
+}
+te_pa_ct_cell_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } subtract = te_pa_pv_seat_ceiling }
+}
+te_pa_ct_arm_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } subtract = te_pa_pv_seat_ceiling }
+}
+
+# ---------------------------------------------------------------------------
+# Guaranteed State Procurement (§ 7.2, grant 3): te_pa_pv_proc, and te_pa_pv_proc_paid the month its payments were last
+# credited
+# ---------------------------------------------------------------------------
+
+# Survival's and A Protected Market's pressure on a firm with an assured buyer.
+te_pa_pv_proc_press_mult = 0.5
+# The contract's size a year, as a share of GDP: a tenth of the firm's share of the country's building levels, held to
+# a quarter of a percent. A relief line's figures halved (te_pa_relief_gdp_per_share, te_pa_relief_gdp_cap), since a
+# contract has no end.
+te_pa_pv_proc_gdp_per_share = 0.1
+te_pa_pv_proc_gdp_cap = 0.0025
+
+# Company scope. Survival's and A Protected Market's pressure factor: x0.5 under a contract.
+te_pa_pv_proc_press_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_pv_proc }
+		value = te_pa_pv_proc_press_mult
+	}
+}
+# Company scope. The contract's share of GDP a year.
+te_pa_pv_proc_share_value = {
+	value = te_pa_funds_level_share
+	multiply = te_pa_pv_proc_gdp_per_share
+	min = 0
+	max = te_pa_pv_proc_gdp_cap
+}
+# Company scope. The contract a year, pounds (GDP is yearly).
+te_pa_pv_proc_year_value = {
+	value = 0
+	owner ?= { add = gdp }
+	multiply = te_pa_pv_proc_share_value
+	min = 0
+}
+# Company scope. The contract a week, pounds: its upkeep on the treasury axis (te_pa_gen_pv_proc_up_exp; the
+# te_pa_pv_exp modifier's unit is a weekly pound).
+te_pa_pv_proc_week_value = {
+	value = te_pa_pv_proc_year_value
+	divide = te_pa_weeks_a_year
+	min = 0
+}
+# Company scope. What the treasury has paid the contract since its payments were last credited (te_pa_pv_proc_paid): its
+# weekly sum over the weeks since, so the firm's Funds get what the budget paid.
+te_pa_pv_proc_due_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_pv_proc
+			has_variable = te_pa_pv_proc_paid
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_pv_proc_paid
+		min = 0
+		multiply = te_pa_weeks_a_year
+		divide = te_pa_months_a_year
+		multiply = te_pa_gen_pv_upk_proc_exp
+	}
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
 # The country's sums (§ 5.1): one untimed modifier an axis, its multiplier the sum (te_pa_pv_refresh)
 # ---------------------------------------------------------------------------
 

@@ -774,6 +774,16 @@ PA_LEDGER = {
     482: ("state", "has its monopoly charter revoked by its government"),
     483: ("outcome", "is no longer a National Champion: no law in force names champions"),
     484: ("outcome", "is named a National Champion under the old rules (a save's migration)"),
+    # The privileges spec's package 2 (te_pa_pv_effects.txt, 485-493): Council Seat, Guaranteed Procurement, Patronage
+    485: ("state", "is given a council seat by its government"),
+    486: ("state", "loses its council seat: its government revoked it"),
+    487: ("state", "is given a guaranteed procurement contract by its government"),
+    488: ("state", "loses its procurement contract: its government revoked it"),
+    489: ("outcome", "loses its council seat: no law in force allows one"),
+    490: ("outcome", "loses its procurement contract: no law in force allows one"),
+    491: ("state", "is given patronage appointments by its government"),
+    492: ("state", "loses its patronage appointments: its government revoked them"),
+    493: ("outcome", "loses its patronage appointments: the law no longer allows them, or it was banned"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

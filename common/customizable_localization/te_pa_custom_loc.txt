@@ -1206,6 +1206,44 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 484 }
 		localization_key = te_pa_ledger_verb_484
 	}
+	# The privileges spec's package 2 (485-493): a council seat, a procurement contract and patronage given, revoked
+	# and ended by a law (patronage also by a ban).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 485 }
+		localization_key = te_pa_ledger_verb_485
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 486 }
+		localization_key = te_pa_ledger_verb_486
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 487 }
+		localization_key = te_pa_ledger_verb_487
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 488 }
+		localization_key = te_pa_ledger_verb_488
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 489 }
+		localization_key = te_pa_ledger_verb_489
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 490 }
+		localization_key = te_pa_ledger_verb_490
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 491 }
+		localization_key = te_pa_ledger_verb_491
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 492 }
+		localization_key = te_pa_ledger_verb_492
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 493 }
+		localization_key = te_pa_ledger_verb_493
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

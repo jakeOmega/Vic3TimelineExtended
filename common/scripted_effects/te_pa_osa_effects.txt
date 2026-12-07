@@ -218,6 +218,8 @@ te_pa_osa_ban = {
 	custom_tooltip = {
 		text = te_pa_osa_ban_does_tt
 		te_pa_osa_recog_lapse = yes
+		# The privileges spec § 6.2: a Proscribed organization holds no privilege.
+		te_pa_pv_pat_lapse = yes
 		set_variable = { name = te_pa_org_banned value = te_history_month_index }
 		if = {
 			limit = {
@@ -838,6 +840,8 @@ te_pa_osa_quarter = {
 	}
 	# Slice B1: the March's attraction and the revulsion after a head of state's killing (te_pa_orgv_b_effects.txt).
 	te_pa_orgv_b_quarter = yes
+	# The privileges spec § 7.2, grant 1: its patronage's calm on its movement (te_pa_pv_effects.txt).
+	te_pa_pv_org_quarter = yes
 	if = {
 		limit = {
 			te_pa_org_frozen = no
@@ -1515,6 +1519,7 @@ te_pa_org_suspend = {
 	remove_modifier = te_pa_org_backlash
 	remove_modifier = te_pa_org_march
 	remove_modifier = te_pa_org_revulsion
+	remove_modifier = te_pa_pv_seat_calm
 	# Organizations A2a (§ 21.8): its authorship of a firm's town pressure goes.
 	te_pa_orgv_suspend = yes
 	# Holding requests step 4: its locals' modifiers come off at their states' next pulse; the locals wait.

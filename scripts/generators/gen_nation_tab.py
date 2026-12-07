@@ -373,6 +373,8 @@ NOT_ON_COUNTRY = {
     "te_pa_osa_em_ig": "interest groups",
     # Private Actors' privileges: a group's resentment of the grants (te_pa_pv_resent_ladder)
     "te_pa_pv_resented": "interest groups",
+    "te_pa_pv_patron": "interest groups",
+    "te_pa_pv_seat_calm": "political movements",
     # Private Actors' organizations (slice A2a): a Union's strike on the struck firm's seat, from the state pulse
     "te_pa_org_strike": "states",
     "te_pa_org_strike_secret": "states",

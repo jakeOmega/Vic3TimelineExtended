@@ -6118,11 +6118,35 @@ def _pv_kind_test(kind: str) -> str:
 def _pv_by_kind(lines_for) -> list:
     """An actor-scope body dispatched once by kind: lines_for(kind) gives each branch's lines."""
     out = ["\tvalue = 0"]
-    for word, kind in (("if", "firm"), ("else_if", "org")):
+    word = "if"
+    for kind in ("firm", "org"):
         body = lines_for(kind)
         if body:
             out += [f"\t{word} = {{", f"\t\tlimit = {{ {_pv_kind_test(kind)} }}", *(f"\t\t{b}" for b in body), "\t}"]
+            word = "else_if"
     return out
+
+
+def _pv_axes(g) -> list:
+    """The upkeep axes a grant charges on: its upkeep's, and legitimacy where a law charges it (law_legit)."""
+    axes = [axis for axis, _ in g.upkeep]
+    if g.law_legit and "legit" not in axes:
+        axes.append("legit")
+    return axes
+
+
+def _pv_upk(g, axis) -> str:
+    """A grant's upkeep on one axis now, actor scope: its base by its laws' factor where the law prices that axis, and
+    the legitimacy a law charges (country_pv_<id>_legit_add)."""
+    parts = []
+    if axis in dict(g.upkeep):
+        priced = g.law_priced and (not g.law_axes or axis in g.law_axes)
+        parts.append(f"value = te_pa_gen_pv_{g.id}_up_{axis}" + (f" multiply = te_pa_gen_pv_law_{g.id}" if priced else ""))
+    else:
+        parts.append("value = 0")
+    if axis == "legit" and g.law_legit:
+        parts.append(f"owner ?= {{ add = modifier:country_pv_{g.id}_legit_add }}")
+    return " ".join(parts) + " min = 0"
 
 
 def _pv_coerced_test(g) -> str:
@@ -6142,7 +6166,7 @@ def render_pv_values(plan: Plan) -> str:
             lines += [f"te_pa_gen_pv_{g.id}_rv_griev = {griev}", f"te_pa_gen_pv_{g.id}_rv_favor = {favor}",
                       f"te_pa_gen_pv_{g.id}_rv_appr = {appr}"]
         for axis, base in g.upkeep:
-            lines.append(f"te_pa_gen_pv_{g.id}_up_{axis} = {base}")
+            lines.append(f"te_pa_gen_pv_{g.id}_up_{axis} = " + (f"{{ value = {base} }}" if isinstance(base, str) else str(base)))
         lines += [
             f"te_pa_gen_pv_age_{g.id} = {{",
             "\tvalue = 0",
@@ -6173,9 +6197,8 @@ def render_pv_values(plan: Plan) -> str:
             f"te_pa_gen_pv_has_{g.id} = {{ value = 0 if = {{ limit = {{ has_variable = {g.var} }} value = 1 }} }}",
             f"te_pa_gen_pv_years_{g.id} = {{ value = te_pa_gen_pv_age_{g.id} divide = 12 floor = yes }}",
         ]
-        for axis, base in g.upkeep:
-            lines.append(f"te_pa_gen_pv_upk_{g.id}_{axis} = {{ value = te_pa_gen_pv_{g.id}_up_{axis} "
-                         f"multiply = te_pa_gen_pv_law_{g.id} }}")
+        for axis in _pv_axes(g):
+            lines.append(f"te_pa_gen_pv_upk_{g.id}_{axis} = {{ {_pv_upk(g, axis)} }}")
         if g.side == "privilege":
             lines += [
                 f"te_pa_gen_pv_part_{g.id} = {{",
@@ -6221,18 +6244,9 @@ def render_pv_values(plan: Plan) -> str:
         lines += _comment(f"Actor scope. Its grants' upkeep on the {axis} axis (§ 5.1), each by its laws' factor.")
         lines += [f"te_pa_gen_pv_up_{axis}_value = {{",
                   *_pv_by_kind(lambda k, axis=axis: [
-                      f"if = {{ limit = {{ has_variable = {g.var} }} add = {{ value = te_pa_gen_pv_{g.id}_up_{axis} "
-                      f"multiply = te_pa_gen_pv_law_{g.id} }} }}"
-                      for g in cfg.PV_GRANTS if g.kind == k and dict(g.upkeep).get(axis)]),
+                      f"if = {{ limit = {{ has_variable = {g.var} }} add = te_pa_gen_pv_upk_{g.id}_{axis} }}"
+                      for g in cfg.PV_GRANTS if g.kind == k and axis in _pv_axes(g)]),
                   "}"]
-    for ig in sorted({g.resented_by for g in cfg.PV_GRANTS if g.resented_by}):
-        lines += _comment(f"Country scope. The summed weight of the grants the {ig} resent (te_pa_pv_resented).")
-        lines += [f"te_pa_gen_pv_resent_{ig} = {{", "\tvalue = 0"]
-        for g in cfg.PV_GRANTS:
-            if g.resented_by == ig:
-                walk = "every_company" if g.kind == "firm" else "every_political_movement"
-                lines.append(f"\t{walk} = {{ limit = {{ has_variable = te_pa_init has_variable = {g.var} }} add = {g.weight} }}")
-        lines.append("}")
     return _block(lines)
 
 
@@ -6243,22 +6257,36 @@ def render_pv_triggers(plan: Plan) -> str:
     return _block(lines)
 
 
+def _pv_resent_test(g) -> str:
+    """The interest group scope's test for a group that resents grant g (PvGrant.resented_by)."""
+    if g.resented_by.startswith("ig_"):
+        return f"is_interest_group_type = {g.resented_by}"
+    if g.resented_by == "demand_hostile":
+        return "is_in_government = yes te_pa_gen_od_ig_hostile = { MV = te_pa_osa_dmv }"
+    return f"{g.resented_by} = yes"
+
+
 def render_pv_effects(plan: Plan) -> str:
     lines = _comment(
         "Privileges and Liabilities (private_actors_config.PV_GRANTS). Country scope, ROOT this country "
-        "(te_pa_pv_refresh): each resentful interest group's te_pa_pv_resented, removed and added again at the summed "
-        "weight of the grants it resents, a literal from a ladder of whole points (te_pa_pv_resent_ladder) held to "
-        "te_pa_pv_resent_max, while the rule is on.")
-    lines.append("te_pa_gen_pv_resent_refresh = {")
-    for ig in sorted({g.resented_by for g in cfg.PV_GRANTS if g.resented_by}):
-        lines += [
-            f"\tset_variable = {{ name = te_pa_pv_res_n value = te_pa_gen_pv_resent_{ig} }}",
-            "\tevery_interest_group = {",
-            f"\t\tlimit = {{ is_interest_group_type = {ig} }}",
-            "\t\tte_pa_pv_resent_ladder = yes",
-            "\t}",
-        ]
-    lines += ["\tremove_variable = te_pa_pv_res_n", "}"]
+        "(te_pa_pv_refresh): each interest group's te_pa_pv_resented, removed and added again at the summed weight of "
+        "the grants it resents (te_pa_pv_res_ig, staged on the group: each holder of a resented grant adds its weight "
+        "to every group that resents it), a literal from a ladder of whole points (te_pa_pv_resent_ladder) held to "
+        "te_pa_pv_resent_max, while the rule is on. An organization's grant that its Demand's opponents resent saves the "
+        "organization as te_pa_osa_dmv for te_pa_gen_od_ig_hostile, Recognize's rule.")
+    lines += ["te_pa_gen_pv_resent_refresh = {",
+              "\tevery_interest_group = { set_variable = { name = te_pa_pv_res_ig value = 0 } }"]
+    for g in cfg.PV_GRANTS:
+        if not g.resented_by:
+            continue
+        walk = "every_company" if g.kind == "firm" else "every_political_movement"
+        lines += [f"\t{walk} = {{", f"\t\tlimit = {{ has_variable = te_pa_init has_variable = {g.var} }}"]
+        if g.resented_by == "demand_hostile":
+            lines.append("\t\tsave_scope_as = te_pa_osa_dmv")
+        lines += ["\t\troot = {", "\t\t\tevery_interest_group = {", f"\t\t\t\tlimit = {{ {_pv_resent_test(g)} }}",
+                  f"\t\t\t\tchange_variable = {{ name = te_pa_pv_res_ig add = {g.weight} }}", "\t\t\t}", "\t\t}", "\t}"]
+    lines += ["\tevery_interest_group = {", "\t\tte_pa_pv_resent_ladder = yes", "\t\tremove_variable = te_pa_pv_res_ig",
+              "\t}", "}"]
     lines += render_pv_row_copy()
     return _block(lines)
 
@@ -6266,7 +6294,7 @@ def render_pv_effects(plan: Plan) -> str:
 def _pv_row_fields(g) -> list:
     """The row's fields for one grant (§ 11): (the row variable's suffix, the actor's value)."""
     out = [("", f"te_pa_gen_pv_has_{g.id}"), ("_y", f"te_pa_gen_pv_years_{g.id}")]
-    out += [(f"_up_{axis}", f"te_pa_gen_pv_upk_{g.id}_{axis}") for axis, _ in g.upkeep]
+    out += [(f"_up_{axis}", f"te_pa_gen_pv_upk_{g.id}_{axis}") for axis in _pv_axes(g)]
     if g.side == "privilege":
         out += [("_rg", f"te_pa_gen_pv_rvg_{g.id}"), ("_rf", f"te_pa_gen_pv_rvf_{g.id}"),
                 ("_ra", f"te_pa_gen_pv_rva_{g.id}")]

@@ -13,6 +13,19 @@ te_pa_pv_champ_law = {
 	}
 }
 
+# Country scope. A Council Seat or Patronage Appointments has a state to sit in (§ 7.2, grant 1's hard gate): not under
+# Anarchy.
+te_pa_pv_seat_law = {
+	NOT = { has_law = law_type:law_anarchy }
+}
+
+# Country scope. Guaranteed State Procurement has a private seller to buy from (§ 7.2, grant 3's hard gate): not under
+# Command Economy or Cooperative Ownership.
+te_pa_pv_proc_law = {
+	NOT = { has_law = law_type:law_command_economy }
+	NOT = { has_law = law_type:law_cooperative_ownership }
+}
+
 # Company scope (scope:te_pa_home its country, an AI government's). A firm an AI government would name its champion
 # (§ 10): Favored (privileges only to Favored actors), with a cartel, no privilege yet (one an actor at most: a
 # chartered firm's cartel is lawful already), and no grant to it in the last ten years (te_pa_pv_ai_again).
@@ -20,6 +33,38 @@ te_pa_pv_ai_champ_fit = {
 	has_variable = te_pa_init
 	var:te_pa_posture ?= 1
 	te_pa_holds_cartel = yes
+	te_pa_gen_pv_priv_n <= 0
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# Company scope, an AI government's (§ 10). A firm it would give a council seat: Favored, its executive's group in
+# government, no privilege yet, no grant to it in the last ten years.
+te_pa_pv_ai_seat_fit = {
+	has_variable = te_pa_init
+	var:te_pa_posture ?= 1
+	var:te_pa_ig_gov ?= 1
+	te_pa_gen_pv_priv_n <= 0
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# Company scope, an AI government's (§ 10). A firm it would give a procurement contract: Favored, in the war industry
+# (te_pa_gen_is_military: arms, munitions, ordnance, shipyards), no privilege yet, no grant in the last ten years.
+te_pa_pv_ai_proc_fit = {
+	has_variable = te_pa_init
+	var:te_pa_posture ?= 1
+	te_pa_gen_is_military = yes
+	te_pa_gen_pv_priv_n <= 0
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# Political movement scope, an AI government's (§ 10). An organization it would give patronage: one of the system's,
+# Favored, Militant, its group in government, not banned, no privilege yet (recognition counts), no grant in ten years.
+te_pa_pv_ai_pat_fit = {
+	te_pa_osa_is_org = yes
+	var:te_pa_posture ?= 1
+	te_pa_v_stage = 2
+	var:te_pa_ig_gov ?= 1
+	NOT = { has_variable = te_pa_org_banned }
 	te_pa_gen_pv_priv_n <= 0
 	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
 }
@@ -57,5 +102,72 @@ te_pa_pv_can_revoke_charter_row = {
 	custom_tooltip = {
 		text = te_pa_pv_has_charter_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_charter } }
+	}
+}
+
+# Give a Council Seat.
+te_pa_pv_can_seat_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_seat_law_tt
+		te_pa_pv_seat_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_no_seat_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_seat } } }
+	}
+}
+
+# Revoke the council seat.
+te_pa_pv_can_unseat_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_has_seat_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_seat } }
+	}
+}
+
+# Award a Procurement Contract.
+te_pa_pv_can_proc_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_no_proc_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_proc } } }
+	}
+}
+
+# Revoke the contract.
+te_pa_pv_can_unproc_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_has_proc_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_proc } }
+	}
+}
+
+# Give Patronage Appointments (an organization's row, te_pa_osa_triggers.txt's helpers).
+te_pa_pv_can_pat_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_seat_law_tt
+		te_pa_pv_seat_law = yes
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	custom_tooltip = {
+		text = te_pa_pv_no_pat_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_pat } } }
+	}
+}
+
+# Revoke the patronage.
+te_pa_pv_can_unpat_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_has_pat_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_pat } }
 	}
 }

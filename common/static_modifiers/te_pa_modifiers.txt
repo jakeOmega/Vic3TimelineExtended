@@ -39,11 +39,27 @@ te_pa_pv_legit = {
 }
 
 # On an interest group, from te_pa_pv_resent_ladder only (te_pa_pv_effects.txt; the privileges spec § 7): the group
-# resents grants the government holds out to some actors (the Petty Bourgeoisie a National Champion, as a charter),
+# resents grants the government holds out to some actors (the Petty Bourgeoisie a National Champion, as a charter; the
+# groups hostile to business a council seat; the governing groups opposed to an organization's Demand its patronage),
 # untimed while they stand, at the summed weight of those it resents.
 te_pa_pv_resented = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	interest_group_approval_add = -1
+}
+
+# On an interest group, from te_pa_pv_patron_ladder only (te_pa_pv_effects.txt; the privileges spec § 7.2, grant 1): the
+# group's own organization holds patronage appointments, untimed while it does, one point a grant.
+te_pa_pv_patron = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 1
+}
+
+# On a movement, untimed while its organization holds patronage appointments (te_pa_pv_org_quarter, the one refresh
+# site; the privileges spec § 7.2, grant 1): its people in office calm it. Dropped when the movement dissolves
+# (te_pa_org_suspend) and when the rule is switched off (te_pa_pv_teardown).
+te_pa_pv_seat_calm = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = -0.1
 }
 
 # On a country, from te_pa_press_refresh only (te_pa_actions_effects.txt): the government presses the courts in its

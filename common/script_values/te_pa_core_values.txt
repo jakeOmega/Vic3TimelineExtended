@@ -788,7 +788,8 @@ te_pa_age_years = {
 	divide = te_pa_quarters_a_year
 }
 
-# A year's inflow: age, the executive's interest group in government (te_pa_ig_gov), the posture.
+# A year's inflow: age, the executive's interest group in government (te_pa_ig_gov), the posture; then a council seat's
+# or patronage's (the privileges spec § 7.2, grant 1: te_pa_pv_conn_year_value), which the posture doesn't scale.
 te_pa_conn_inflow_year = {
 	value = te_pa_age_years
 	max = te_pa_conn_age_cap_years
@@ -796,6 +797,7 @@ te_pa_conn_inflow_year = {
 	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_conn_ig_gov_per_year }
 	if = { limit = { var:te_pa_posture ?= 1 } multiply = te_pa_conn_favored_mult }
 	else_if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_conn_restrained_mult }
+	add = te_pa_pv_conn_year_value
 }
 
 te_pa_conn_after_quarter = {

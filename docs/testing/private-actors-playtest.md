@@ -4938,3 +4938,52 @@ Exemption. Every figure is a first guess.
      Computer Networks Sovereign Strategic Enterprise, on the card and the ledger.
 825. **An organization's card.** A Moderate Union's page shows its Privileges and Liabilities card with Recognize and Ban
      It; Revoke's hover gives the scaled cost (2 Grievance and 30 Favor at first), and the ban shows as Proscription.
+
+### Privileges and liabilities, package 2: Council Seat, Patronage Appointments and Guaranteed Procurement (items 826 to 841; 2026-12-07)
+
+`docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's second package (`private_actors.md` § Privileges and
+Liabilities): a council seat for a firm, its organizations' twin, patronage appointments, and a firm's guaranteed
+procurement contract, which the treasury pays each week and the firm's Funds receive each quarter. Every figure is a
+first guess.
+
+826. **A seat's upkeep.** Grant a Council Seat to a firm under Laissez-Faire: from the next month Privilege Authority
+     carries 18.75 (15, a quarter more); its card's line shows the same.
+827. **A seat's effects.** With a seat, a firm whose goal is A Friendly Law presses its law three quarters as hard (the
+     goals hover); its press and foundation ceilings' hovers show the seat's +10; its Connections grow 5 a year faster.
+828. **A seat's resentment.** The groups hostile to business lose a point of approval for each seat (Resented
+     Privileges), with the champions' points counted in for the Petty Bourgeoisie; it goes with the last seat.
+829. **Anarchy.** Under Anarchy every seat and every patronage grant ends at the month (ledger lines 489 and 493), at no
+     cost, and the grant buttons are grayed with the law named.
+830. **The contract's payments.** Grant a Contract to a firm with 2% of the country's building levels: the budget's
+     Privileges line rises by about GDP × 0.002 ÷ 52 a week (a tenth of its share; the 0.25% cap binds from 2.5%); at the next
+     quarter the firm's Funds hover shows a State Payments line of what the treasury paid since the grant, and its
+     Funds cap rises by as much.
+831. **The contract's pressure.** A contracted firm's Survival and A Protected Market read half their pressure in the
+     goals hover.
+832. **Cancelling.** Cancel the Contract mid-quarter: the firm receives what the treasury paid since the last quarter at
+     once, then pays 3 Grievance, 30 Favor and 3 approval with its executive's group (the button's hover); the weekly
+     expense stops at the next month.
+833. **Command Economy.** Enact Command Economy or Cooperative Ownership with a contract standing: it ends at the month
+     (ledger 490), settled first, at no cost; the button is grayed with the law named.
+834. **Procurement's law price.** Under the Ministry of War a contract's 5 authority reads 3.75; with Supply Chain
+     Management researched too, 3.25. The weekly sum doesn't change.
+835. **Patronage's figures.** Grant Patronage to a Militant organization: its militancy hover shows the grant's −15 at
+     its next quarter, its ceilings' hovers +10 on the open body and −10 on the cells and armed wing, and its Connections
+     grow 5 a year faster.
+836. **The movement and the group.** With patronage, its movement shows Posts in the State (radicalism −10%) from the
+     grant, kept at each quarter; its interest group shows Patronage (+1 approval, up to 3 for three organizations).
+     Revoke it: both go.
+837. **Patronage's price.** Under Elected Bureaucrats and Open Government a grant costs 6 legitimacy (Privilege
+     Legitimacy); under Appointed Bureaucrats its 20 bureaucracy and 10 authority read 15 and 7.5.
+838. **Patronage's resentment.** The governing groups that oppose the organization's Demand each lose a point of
+     approval; a group that backs it or stands neutral does not.
+839. **Banning.** Ban an organization holding patronage: the grant ends at once (ledger 493), and its movement's calm and
+     its group's Patronage go at the next refresh. Revoke Patronage: its own group, not an executive's, loses approval.
+840. **The AI.** In an unattended run, an AI government with no champion to name gives a Favored firm whose group governs
+     a seat; at war, a Favored arms or shipbuilding firm a contract; and a Favored, Militant organization whose group
+     governs patronage. One grant a quarter, none to an actor that already holds a privilege, none again to the same one
+     within ten years.
+841. **The names.** Before Corporate Management the three read Royal Trade Council, Royal Purveyor and Royal Sinecures
+     and Prefects; after it Sectoral Advisory Board, Defense and Infrastructure Prime Contractor and Coalition Ministry
+     and Civil-Service Quotas; after Computer Networks Strategic Resource Directorate, Megaproject Anchor Tenant and
+     Technocratic Directorate Appointments, on the cards and in the ceilings' and militancy's hovers.

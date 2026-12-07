@@ -49,6 +49,7 @@ te_pa_gen_assess = {
 	set_variable = { name = te_pa_g_f_financial value = 0 }
 	set_variable = { name = te_pa_g_f_automatable value = 0 }
 	set_variable = { name = te_pa_g_f_manufacturing value = 0 }
+	set_variable = { name = te_pa_g_f_military value = 0 }
 	set_variable = { name = te_pa_g_f_extraction value = 0 }
 	set_variable = { name = te_pa_g_f_agriculture value = 0 }
 	set_variable = { name = te_pa_g_f_plantation value = 0 }
@@ -211,7 +212,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_aker_mek }
-		# shipyard, motor_industry, aker_oslo_shipyard | in steel, wood | out clippers | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# shipyard, motor_industry, aker_oslo_shipyard | in steel, wood | out clippers | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 4 }
 		set_variable = {
@@ -232,6 +233,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -534,7 +536,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_ansaldo }
-		# artillery_foundry, steel_mill, tooling_workshop, ansaldo_sestri_ponente_works | in iron, coal | out steel | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# artillery_foundry, steel_mill, tooling_workshop, ansaldo_sestri_ponente_works | in iron, coal | out steel | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 11 }
 		set_variable = {
@@ -556,6 +558,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = steel IDX = 55 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -596,7 +599,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_ap_moller }
-		# shipyard, ap_moller_copenhagen_wharf | in wood, fabric | out clippers | manufacturing, collectivizable
+		# shipyard, ap_moller_copenhagen_wharf | in wood, fabric | out clippers | manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 12 }
 		set_variable = {
@@ -615,6 +618,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = in2 GOOD = fabric IDX = 20 }
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 9 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
@@ -705,7 +709,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_armstrong_whitworth }
-		# shipyard, motor_industry, munition_plant, armstrong_elswick_works | in steel, explosives | out ammunition | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# shipyard, motor_industry, munition_plant, armstrong_elswick_works | in steel, explosives | out ammunition | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 15 }
 		set_variable = {
@@ -727,6 +731,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = ammunition IDX = 3 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -975,7 +980,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_bae_systems }
-		# aerospace_industry, arms_industry, artillery_foundry, shipyard, bae_samlesbury_aerodrome | in iron, steel | out aeroplanes | automatable, manufacturing, collectivizable
+		# aerospace_industry, arms_industry, artillery_foundry, shipyard, bae_samlesbury_aerodrome | in iron, steel | out aeroplanes | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 21 }
 		set_variable = {
@@ -998,6 +1003,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = aeroplanes IDX = 2 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -1963,7 +1969,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_munitions }
-		# munition_plant, explosives_factory, generic_ordnance_depot | in steel, sulfur | out ammunition | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# munition_plant, explosives_factory, generic_ordnance_depot | in steel, sulfur | out ammunition | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 45 }
 		set_variable = {
@@ -1984,6 +1990,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = ammunition IDX = 3 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -2133,7 +2140,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_shipyards }
-		# shipyard, generic_dry_dock | in wood, steel | out merchant_marine | manufacturing, collectivizable
+		# shipyard, generic_dry_dock | in wood, steel | out merchant_marine | manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 49 }
 		set_variable = {
@@ -2152,6 +2159,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = in2 GOOD = steel IDX = 55 }
 		te_pa_gen_read_good = { SLOT = out GOOD = merchant_marine IDX = 42 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 9 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
@@ -2351,7 +2359,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_weapons }
-		# arms_industry, artillery_foundry, generic_arsenal | in iron, steel | out small_arms | automatable, manufacturing, collectivizable
+		# arms_industry, artillery_foundry, generic_arsenal | in iron, steel | out small_arms | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 55 }
 		set_variable = {
@@ -2372,6 +2380,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -2429,7 +2438,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basileiades }
-		# motor_industry, shipyard, basileiades_piraeus_works | in steel, wood | out engines | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# motor_industry, shipyard, basileiades_piraeus_works | in steel, wood | out engines | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 57 }
 		set_variable = {
@@ -2450,6 +2459,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = engines IDX = 18 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -3610,7 +3620,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_colt_firearms }
-		# arms_industry, colt_hartford_armory | in steel, hardwood | out small_arms | automatable, manufacturing, collectivizable
+		# arms_industry, colt_hartford_armory | in steel, hardwood | out small_arms | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 83 }
 		set_variable = {
@@ -3630,6 +3640,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 14 }
 		te_pa_gen_tech_check = { TECH = rifling N = 132 R = 296 }
@@ -3875,7 +3886,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_dassault_aviation }
-		# aerospace_industry, arms_industry, artillery_foundry, dassault_merignac_plant | in iron, steel | out aeroplanes | automatable, manufacturing, collectivizable
+		# aerospace_industry, arms_industry, artillery_foundry, dassault_merignac_plant | in iron, steel | out aeroplanes | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 89 }
 		set_variable = {
@@ -3897,6 +3908,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = aeroplanes IDX = 2 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 29 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -4710,7 +4722,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_estaleiro_maua }
-		# shipyard, artillery_foundry, estaleiro_maua_niteroi_dockyard | in wood, steel | out clippers | automatable, manufacturing, collectivizable
+		# shipyard, artillery_foundry, estaleiro_maua_niteroi_dockyard | in wood, steel | out clippers | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 108 }
 		set_variable = {
@@ -4731,6 +4743,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -4801,7 +4814,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_famae }
-		# arms_industry, artillery_foundry, munition_plant, famae_santiago_arsenal | in explosives, iron | out small_arms | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# arms_industry, artillery_foundry, munition_plant, famae_santiago_arsenal | in explosives, iron | out small_arms | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 110 }
 		set_variable = {
@@ -4823,6 +4836,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -4899,7 +4913,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_fcm }
-		# shipyard, automotive_industry, fcm_la_seyne_shipyard | in engines, wood | out automobiles | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# shipyard, automotive_industry, fcm_la_seyne_shipyard | in engines, wood | out automobiles | automatable, manufacturing, military, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 112 }
 		set_variable = {
@@ -4920,6 +4934,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = automobiles IDX = 5 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -5161,7 +5176,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_foochow_arsenal }
-		# shipyard, artillery_foundry, foochow_mawei_dockyard | in wood, steel | out clippers | automatable, manufacturing, collectivizable
+		# shipyard, artillery_foundry, foochow_mawei_dockyard | in wood, steel | out clippers | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 117 }
 		set_variable = {
@@ -5182,6 +5197,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -5756,7 +5772,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_gotaverken }
-		# shipyard, motor_industry, tooling_workshop, gotaverken_gothenburg_shipyard | in steel, wood | out tools | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# shipyard, motor_industry, tooling_workshop, gotaverken_gothenburg_shipyard | in steel, wood | out tools | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 129 }
 		set_variable = {
@@ -5778,6 +5794,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = tools IDX = 63 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -6130,7 +6147,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_hanyang_arsenal }
-		# arms_industry, artillery_foundry, munition_plant, hanyang_arsenal_iron_works | in explosives, iron | out small_arms | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# arms_industry, artillery_foundry, munition_plant, hanyang_arsenal_iron_works | in explosives, iron | out small_arms | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 138 }
 		set_variable = {
@@ -6152,6 +6169,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -6358,7 +6376,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_hyundai }
-		# automotive_industry, motor_industry, shipyard, hyundai_ulsan_factory | in steel, wood | out automobiles | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# automotive_industry, motor_industry, shipyard, hyundai_ulsan_factory | in steel, wood | out automobiles | automatable, manufacturing, military, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 143 }
 		set_variable = {
@@ -6380,6 +6398,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = automobiles IDX = 5 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -6565,7 +6584,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_imperial_arsenal }
-		# shipyard, artillery_foundry, imperial_arsenal_golden_horn | in wood, steel | out clippers | automatable, manufacturing, collectivizable
+		# shipyard, artillery_foundry, imperial_arsenal_golden_horn | in wood, steel | out clippers | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 147 }
 		set_variable = {
@@ -6586,6 +6605,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -6918,7 +6938,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_izhevsk_arms_plant }
-		# arms_industry, munition_plant, izhevsk_arms_factory | in explosives, steel | out small_arms | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# arms_industry, munition_plant, izhevsk_arms_factory | in explosives, steel | out small_arms | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 156 }
 		set_variable = {
@@ -6939,6 +6959,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -7171,7 +7192,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_john_brown }
-		# shipyard, steel_mill, john_brown_clydebank_yard | in iron, coal | out steel | manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# shipyard, steel_mill, john_brown_clydebank_yard | in iron, coal | out steel | manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 162 }
 		set_variable = {
@@ -7191,6 +7212,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = in2 GOOD = coal IDX = 8 }
 		te_pa_gen_read_good = { SLOT = out GOOD = steel IDX = 55 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -7889,7 +7911,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_krupp }
-		# munition_plant, artillery_foundry, steel_mill, krupp_essen_works | in iron, explosives | out ammunition | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# munition_plant, artillery_foundry, steel_mill, krupp_essen_works | in iron, explosives | out ammunition | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 177 }
 		set_variable = {
@@ -7911,6 +7933,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = ammunition IDX = 3 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -7950,7 +7973,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_la_rosada }
-		# steel_mill, arms_industry, artillery_foundry, la_rosada_buenos_aires_arsenal | in iron, coal | out small_arms | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# steel_mill, arms_industry, artillery_foundry, la_rosada_buenos_aires_arsenal | in iron, coal | out small_arms | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 178 }
 		set_variable = {
@@ -7972,6 +7995,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -8222,7 +8246,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_lockheed_martin }
-		# arms_industry, artillery_foundry, aerospace_industry, lockheed_skunk_works | in steel, iron | out aeroplanes | automatable, manufacturing, collectivizable
+		# arms_industry, artillery_foundry, aerospace_industry, lockheed_skunk_works | in steel, iron | out aeroplanes | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 183 }
 		set_variable = {
@@ -8244,6 +8268,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = aeroplanes IDX = 2 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 29 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -8448,7 +8473,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_manfred_weiss }
-		# steel_mill, munition_plant, automotive_industry, manfred_weiss_csepel_works | in iron, explosives | out ammunition | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# steel_mill, munition_plant, automotive_industry, manfred_weiss_csepel_works | in iron, explosives | out ammunition | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 188 }
 		set_variable = {
@@ -8470,6 +8495,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = ammunition IDX = 3 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -9125,7 +9151,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_mitsubishi }
-		# shipyard, iron_mine, paper_mill, mitsubishi_nagasaki_shipyard | in wood, steel | out merchant_marine | financial, manufacturing, extraction, collectivizable
+		# shipyard, iron_mine, paper_mill, mitsubishi_nagasaki_shipyard | in wood, steel | out merchant_marine | financial, manufacturing, military, extraction, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 202 }
 		set_variable = {
@@ -9147,6 +9173,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = merchant_marine IDX = 42 }
 		set_variable = { name = te_pa_g_f_financial value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_extraction value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 31 }
@@ -9994,7 +10021,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_oevg }
-		# arms_industry, artillery_foundry, oevg_steyr_arms_works | in iron, hardwood | out small_arms | automatable, manufacturing, collectivizable
+		# arms_industry, artillery_foundry, oevg_steyr_arms_works | in iron, hardwood | out small_arms | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 221 }
 		set_variable = {
@@ -10015,6 +10042,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -10894,7 +10922,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_putilov_company }
-		# motor_industry, artillery_foundry, shipyard, putilov_works | in steel, iron | out engines | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# motor_industry, artillery_foundry, shipyard, putilov_works | in steel, iron | out engines | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 244 }
 		set_variable = {
@@ -10916,6 +10944,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = engines IDX = 18 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -11296,7 +11325,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_rheinmetall }
-		# artillery_foundry, munition_plant, explosives_factory, rheinmetall_unterluss_proving_ground | in sulfur, steel | out ammunition | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# artillery_foundry, munition_plant, explosives_factory, rheinmetall_unterluss_proving_ground | in sulfur, steel | out ammunition | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 252 }
 		set_variable = {
@@ -11318,6 +11347,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = ammunition IDX = 3 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -11695,7 +11725,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_rossi }
-		# arms_industry, munition_plant, rossi_sao_leopoldo_arms_factory | in explosives, steel | out small_arms | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# arms_industry, munition_plant, rossi_sao_leopoldo_arms_factory | in explosives, steel | out small_arms | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 261 }
 		set_variable = {
@@ -11716,6 +11746,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -11826,7 +11857,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_saint_etienne }
-		# arms_industry, artillery_foundry, munition_plant, saint_etienne_arms_manufactory | in explosives, iron | out small_arms | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# arms_industry, artillery_foundry, munition_plant, saint_etienne_arms_manufactory | in explosives, iron | out small_arms | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 264 }
 		set_variable = {
@@ -11848,6 +11879,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -11879,7 +11911,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_samsung }
-		# electrics_industry_appliances, electrics_industry_radio, shipyard, samsung_digital_city | in electronic_components, copper | out consumer_appliances | automatable, manufacturing, consumer_good, collectivizable
+		# electrics_industry_appliances, electrics_industry_radio, shipyard, samsung_digital_city | in electronic_components, copper | out consumer_appliances | automatable, manufacturing, military, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 265 }
 		set_variable = {
@@ -11901,6 +11933,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = consumer_appliances IDX = 11 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 20 }
@@ -12131,7 +12164,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_schichau }
-		# motor_industry, shipyard, schichau_elbing_shipyard | in steel, wood | out clippers | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# motor_industry, shipyard, schichau_elbing_shipyard | in steel, wood | out clippers | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 271 }
 		set_variable = {
@@ -12152,6 +12185,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -12178,7 +12212,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_schneider_creusot }
-		# steel_mill, artillery_foundry, motor_industry, schneider_le_creusot | in iron, coal | out artillery | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# steel_mill, artillery_foundry, motor_industry, schneider_le_creusot | in iron, coal | out artillery | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 272 }
 		set_variable = {
@@ -12200,6 +12234,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = artillery IDX = 4 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -12240,7 +12275,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_secn }
-		# shipyard, steel_mill, secn_ferrol_shipyard | in iron, coal | out steel | manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# shipyard, steel_mill, secn_ferrol_shipyard | in iron, coal | out steel | manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 273 }
 		set_variable = {
@@ -12260,6 +12295,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = in2 GOOD = coal IDX = 8 }
 		te_pa_gen_read_good = { SLOT = out GOOD = steel IDX = 55 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -12595,7 +12631,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_skoda }
-		# steel_mill, motor_industry, artillery_foundry, skoda_pilsen_works | in iron, coal | out steel | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# steel_mill, motor_industry, artillery_foundry, skoda_pilsen_works | in iron, coal | out steel | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 281 }
 		set_variable = {
@@ -12617,6 +12653,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = steel IDX = 55 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -12878,7 +12915,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume }
-		# shipyard, explosives_factory, stf_fiume_torpedo_works | in sulfur, wood | out explosives | automatable, manufacturing, collectivizable
+		# shipyard, explosives_factory, stf_fiume_torpedo_works | in sulfur, wood | out explosives | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 287 }
 		set_variable = {
@@ -12899,6 +12936,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = explosives IDX = 19 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 16 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13019,7 +13057,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_stt }
-		# shipyard, artillery_foundry, stt_haskoy_shipyard | in wood, steel | out clippers | automatable, manufacturing, collectivizable
+		# shipyard, artillery_foundry, stt_haskoy_shipyard | in wood, steel | out clippers | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 290 }
 		set_variable = {
@@ -13040,6 +13078,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -13066,7 +13105,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_sudamericana_de_vapores }
-		# shipyard, sudamericana_valparaiso_pier | in wood, fabric | out clippers | manufacturing, collectivizable
+		# shipyard, sudamericana_valparaiso_pier | in wood, fabric | out clippers | manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 291 }
 		set_variable = {
@@ -13085,6 +13124,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = in2 GOOD = fabric IDX = 20 }
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 9 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
@@ -13582,7 +13622,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_trubia }
-		# arms_industry, artillery_foundry, trubia_cannon_foundry | in iron, hardwood | out small_arms | automatable, manufacturing, collectivizable
+		# arms_industry, artillery_foundry, trubia_cannon_foundry | in iron, hardwood | out small_arms | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 302 }
 		set_variable = {
@@ -13603,6 +13643,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -14080,7 +14121,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel }
-		# motor_industry, tooling_workshop, shipyard, van_vlissingen_oostenburg_works | in steel, wood | out engines | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# motor_industry, tooling_workshop, shipyard, van_vlissingen_oostenburg_works | in steel, wood | out engines | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 313 }
 		set_variable = {
@@ -14102,6 +14143,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = engines IDX = 18 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -14282,7 +14324,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_wadia_shipbuilders }
-		# shipyard, artillery_foundry, wadia_bombay_dockyard | in wood, steel | out clippers | automatable, manufacturing, collectivizable
+		# shipyard, artillery_foundry, wadia_bombay_dockyard | in wood, steel | out clippers | automatable, manufacturing, military, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 317 }
 		set_variable = {
@@ -14303,6 +14345,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -14399,7 +14442,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_william_cramp }
-		# shipyard, motor_industry, cramp_philadelphia_shipyard | in steel, wood | out clippers | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# shipyard, motor_industry, cramp_philadelphia_shipyard | in steel, wood | out clippers | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 320 }
 		set_variable = {
@@ -14420,6 +14463,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = clippers IDX = 6 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -14695,7 +14739,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_zastava }
-		# arms_industry, munition_plant, zastava_kragujevac_arsenal | in explosives, steel | out small_arms | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# arms_industry, munition_plant, zastava_kragujevac_arsenal | in explosives, steel | out small_arms | automatable, manufacturing, military, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 326 }
 		set_variable = {
@@ -14716,6 +14760,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -129634,6 +129679,10 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_org_cell_known_$MV$ } remove_variable = te_pa_mam_org_cell_known_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_arm_known } } set_variable = { name = te_pa_mam_org_arm_known_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_arm_known } }
 		else_if = { limit = { has_variable = te_pa_mam_org_arm_known_$MV$ } remove_variable = te_pa_mam_org_arm_known_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_pv_pat } } set_variable = { name = te_pa_mam_pv_pat_$MV$ value = scope:te_pa_mam_actor.var:te_pa_pv_pat } }
+		else_if = { limit = { has_variable = te_pa_mam_pv_pat_$MV$ } remove_variable = te_pa_mam_pv_pat_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_pv_ai_again } } set_variable = { name = te_pa_mam_pv_ai_again_$MV$ value = scope:te_pa_mam_actor.var:te_pa_pv_ai_again } }
+		else_if = { limit = { has_variable = te_pa_mam_pv_ai_again_$MV$ } remove_variable = te_pa_mam_pv_ai_again_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_inquiry_until } } set_variable = { name = te_pa_mam_org_inquiry_until_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_inquiry_until } }
 		else_if = { limit = { has_variable = te_pa_mam_org_inquiry_until_$MV$ } remove_variable = te_pa_mam_org_inquiry_until_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_case_end } } set_variable = { name = te_pa_mam_org_case_end_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_case_end } }
@@ -130008,6 +130057,10 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_org_cell_known } remove_variable = te_pa_org_cell_known }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_arm_known_$MV$ } } set_variable = { name = te_pa_org_arm_known value = scope:te_pa_home.var:te_pa_mam_org_arm_known_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_arm_known } remove_variable = te_pa_org_arm_known }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_pv_pat_$MV$ } } set_variable = { name = te_pa_pv_pat value = scope:te_pa_home.var:te_pa_mam_pv_pat_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_pv_pat } remove_variable = te_pa_pv_pat }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_pv_ai_again_$MV$ } } set_variable = { name = te_pa_pv_ai_again value = scope:te_pa_home.var:te_pa_mam_pv_ai_again_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_pv_ai_again } remove_variable = te_pa_pv_ai_again }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_inquiry_until_$MV$ } } set_variable = { name = te_pa_org_inquiry_until value = scope:te_pa_home.var:te_pa_mam_org_inquiry_until_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_inquiry_until } remove_variable = te_pa_org_inquiry_until }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_case_end_$MV$ } } set_variable = { name = te_pa_org_case_end value = scope:te_pa_home.var:te_pa_mam_org_case_end_$MV$ } }
@@ -130290,6 +130343,8 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_org_immune_until_$MV$ } remove_variable = te_pa_mam_org_immune_until_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_cell_known_$MV$ } remove_variable = te_pa_mam_org_cell_known_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_arm_known_$MV$ } remove_variable = te_pa_mam_org_arm_known_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_pv_pat_$MV$ } remove_variable = te_pa_mam_pv_pat_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_pv_ai_again_$MV$ } remove_variable = te_pa_mam_pv_ai_again_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_inquiry_until_$MV$ } remove_variable = te_pa_mam_org_inquiry_until_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_case_end_$MV$ } remove_variable = te_pa_mam_org_case_end_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_sweep_until_$MV$ } remove_variable = te_pa_mam_org_sweep_until_$MV$ }
@@ -130599,6 +130654,10 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_org_cell_known_$MV$ } remove_variable = te_pa_mam_org_cell_known_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_arm_known_$MV$ } } set_variable = { name = te_pa_mam_org_arm_known_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_arm_known_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_arm_known_$MV$ } remove_variable = te_pa_mam_org_arm_known_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_pv_pat_$MV$ } } set_variable = { name = te_pa_mam_pv_pat_$MV$ value = scope:te_cw_loser.var:te_pa_mam_pv_pat_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_pv_pat_$MV$ } remove_variable = te_pa_mam_pv_pat_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_pv_ai_again_$MV$ } } set_variable = { name = te_pa_mam_pv_ai_again_$MV$ value = scope:te_cw_loser.var:te_pa_mam_pv_ai_again_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_pv_ai_again_$MV$ } remove_variable = te_pa_mam_pv_ai_again_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_inquiry_until_$MV$ } } set_variable = { name = te_pa_mam_org_inquiry_until_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_inquiry_until_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_inquiry_until_$MV$ } remove_variable = te_pa_mam_org_inquiry_until_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_case_end_$MV$ } } set_variable = { name = te_pa_mam_org_case_end_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_case_end_$MV$ } }
@@ -131371,6 +131430,20 @@ te_pa_gen_ma_stamps_shift = {
 		}
 		change_variable = { name = te_pa_org_parallel_until add = scope:te_pa_home.var:te_pa_ma_gap }
 	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_pat
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_pat add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_ai_again
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_ai_again add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
 }
 
 # Scope: a political movement, an organization, at its founding (te_pa_org_found). Its name's part, drawn once
@@ -131505,16 +131578,45 @@ te_pa_gen_lc_remove_all = {
 }
 
 # Privileges and Liabilities (private_actors_config.PV_GRANTS). Country scope, ROOT this country
-# (te_pa_pv_refresh): each resentful interest group's te_pa_pv_resented, removed and added again at the summed
-# weight of the grants it resents, a literal from a ladder of whole points (te_pa_pv_resent_ladder) held to
-# te_pa_pv_resent_max, while the rule is on.
+# (te_pa_pv_refresh): each interest group's te_pa_pv_resented, removed and added again at the summed weight of
+# the grants it resents (te_pa_pv_res_ig, staged on the group: each holder of a resented grant adds its weight
+# to every group that resents it), a literal from a ladder of whole points (te_pa_pv_resent_ladder) held to
+# te_pa_pv_resent_max, while the rule is on. An organization's grant that its Demand's opponents resent saves
+# the organization as te_pa_osa_dmv for te_pa_gen_od_ig_hostile, Recognize's rule.
 te_pa_gen_pv_resent_refresh = {
-	set_variable = { name = te_pa_pv_res_n value = te_pa_gen_pv_resent_ig_petty_bourgeoisie }
-	every_interest_group = {
-		limit = { is_interest_group_type = ig_petty_bourgeoisie }
-		te_pa_pv_resent_ladder = yes
+	every_interest_group = { set_variable = { name = te_pa_pv_res_ig value = 0 } }
+	every_company = {
+		limit = { has_variable = te_pa_init has_variable = te_pa_pv_champ }
+		root = {
+			every_interest_group = {
+				limit = { is_interest_group_type = ig_petty_bourgeoisie }
+				change_variable = { name = te_pa_pv_res_ig add = 2 }
+			}
+		}
 	}
-	remove_variable = te_pa_pv_res_n
+	every_company = {
+		limit = { has_variable = te_pa_init has_variable = te_pa_pv_seat }
+		root = {
+			every_interest_group = {
+				limit = { te_pa_gen_ig_business_hostile = yes }
+				change_variable = { name = te_pa_pv_res_ig add = 1 }
+			}
+		}
+	}
+	every_political_movement = {
+		limit = { has_variable = te_pa_init has_variable = te_pa_pv_pat }
+		save_scope_as = te_pa_osa_dmv
+		root = {
+			every_interest_group = {
+				limit = { is_in_government = yes te_pa_gen_od_ig_hostile = { MV = te_pa_osa_dmv } }
+				change_variable = { name = te_pa_pv_res_ig add = 1 }
+			}
+		}
+	}
+	every_interest_group = {
+		te_pa_pv_resent_ladder = yes
+		remove_variable = te_pa_pv_res_ig
+	}
 }
 # Privileges and Liabilities (private_actors_config.PV_GRANTS). A row's scope (scope:te_pa_sync_firm its
 # actor, te_pa_row_sync and te_pa_org_row_copy): the grants card's fields (§ 11), each read on the actor as a
@@ -131537,6 +131639,19 @@ te_pa_gen_pv_row_copy = {
 		save_scope_value_as = { name = te_pa_r_pv_champ_rg_now value = te_pa_gen_pv_rvg_champ }
 		save_scope_value_as = { name = te_pa_r_pv_champ_rf_now value = te_pa_gen_pv_rvf_champ }
 		save_scope_value_as = { name = te_pa_r_pv_champ_ra_now value = te_pa_gen_pv_rva_champ }
+		save_scope_value_as = { name = te_pa_r_pv_seat_now value = te_pa_gen_pv_has_seat }
+		save_scope_value_as = { name = te_pa_r_pv_seat_y_now value = te_pa_gen_pv_years_seat }
+		save_scope_value_as = { name = te_pa_r_pv_seat_up_auth_now value = te_pa_gen_pv_upk_seat_auth }
+		save_scope_value_as = { name = te_pa_r_pv_seat_rg_now value = te_pa_gen_pv_rvg_seat }
+		save_scope_value_as = { name = te_pa_r_pv_seat_rf_now value = te_pa_gen_pv_rvf_seat }
+		save_scope_value_as = { name = te_pa_r_pv_seat_ra_now value = te_pa_gen_pv_rva_seat }
+		save_scope_value_as = { name = te_pa_r_pv_proc_now value = te_pa_gen_pv_has_proc }
+		save_scope_value_as = { name = te_pa_r_pv_proc_y_now value = te_pa_gen_pv_years_proc }
+		save_scope_value_as = { name = te_pa_r_pv_proc_up_exp_now value = te_pa_gen_pv_upk_proc_exp }
+		save_scope_value_as = { name = te_pa_r_pv_proc_up_auth_now value = te_pa_gen_pv_upk_proc_auth }
+		save_scope_value_as = { name = te_pa_r_pv_proc_rg_now value = te_pa_gen_pv_rvg_proc }
+		save_scope_value_as = { name = te_pa_r_pv_proc_rf_now value = te_pa_gen_pv_rvf_proc }
+		save_scope_value_as = { name = te_pa_r_pv_proc_ra_now value = te_pa_gen_pv_rva_proc }
 		save_scope_value_as = { name = te_pa_r_pv_levy_now value = te_pa_gen_pv_has_levy }
 		save_scope_value_as = { name = te_pa_r_pv_levy_y_now value = te_pa_gen_pv_years_levy }
 		save_scope_value_as = { name = te_pa_r_pv_recog_now value = te_pa_gen_pv_has_recog }
@@ -131544,6 +131659,14 @@ te_pa_gen_pv_row_copy = {
 		save_scope_value_as = { name = te_pa_r_pv_recog_rg_now value = te_pa_gen_pv_rvg_recog }
 		save_scope_value_as = { name = te_pa_r_pv_recog_rf_now value = te_pa_gen_pv_rvf_recog }
 		save_scope_value_as = { name = te_pa_r_pv_recog_ra_now value = te_pa_gen_pv_rva_recog }
+		save_scope_value_as = { name = te_pa_r_pv_pat_now value = te_pa_gen_pv_has_pat }
+		save_scope_value_as = { name = te_pa_r_pv_pat_y_now value = te_pa_gen_pv_years_pat }
+		save_scope_value_as = { name = te_pa_r_pv_pat_up_bur_now value = te_pa_gen_pv_upk_pat_bur }
+		save_scope_value_as = { name = te_pa_r_pv_pat_up_auth_now value = te_pa_gen_pv_upk_pat_auth }
+		save_scope_value_as = { name = te_pa_r_pv_pat_up_legit_now value = te_pa_gen_pv_upk_pat_legit }
+		save_scope_value_as = { name = te_pa_r_pv_pat_rg_now value = te_pa_gen_pv_rvg_pat }
+		save_scope_value_as = { name = te_pa_r_pv_pat_rf_now value = te_pa_gen_pv_rvf_pat }
+		save_scope_value_as = { name = te_pa_r_pv_pat_ra_now value = te_pa_gen_pv_rva_pat }
 		save_scope_value_as = { name = te_pa_r_pv_ban_now value = te_pa_gen_pv_has_ban }
 		save_scope_value_as = { name = te_pa_r_pv_ban_y_now value = te_pa_gen_pv_years_ban }
 	}
@@ -131563,6 +131686,19 @@ te_pa_gen_pv_row_copy = {
 	set_variable = { name = te_pa_r_pv_champ_rg value = scope:te_pa_r_pv_champ_rg_now }
 	set_variable = { name = te_pa_r_pv_champ_rf value = scope:te_pa_r_pv_champ_rf_now }
 	set_variable = { name = te_pa_r_pv_champ_ra value = scope:te_pa_r_pv_champ_ra_now }
+	set_variable = { name = te_pa_r_pv_seat value = scope:te_pa_r_pv_seat_now }
+	set_variable = { name = te_pa_r_pv_seat_y value = scope:te_pa_r_pv_seat_y_now }
+	set_variable = { name = te_pa_r_pv_seat_up_auth value = scope:te_pa_r_pv_seat_up_auth_now }
+	set_variable = { name = te_pa_r_pv_seat_rg value = scope:te_pa_r_pv_seat_rg_now }
+	set_variable = { name = te_pa_r_pv_seat_rf value = scope:te_pa_r_pv_seat_rf_now }
+	set_variable = { name = te_pa_r_pv_seat_ra value = scope:te_pa_r_pv_seat_ra_now }
+	set_variable = { name = te_pa_r_pv_proc value = scope:te_pa_r_pv_proc_now }
+	set_variable = { name = te_pa_r_pv_proc_y value = scope:te_pa_r_pv_proc_y_now }
+	set_variable = { name = te_pa_r_pv_proc_up_exp value = scope:te_pa_r_pv_proc_up_exp_now }
+	set_variable = { name = te_pa_r_pv_proc_up_auth value = scope:te_pa_r_pv_proc_up_auth_now }
+	set_variable = { name = te_pa_r_pv_proc_rg value = scope:te_pa_r_pv_proc_rg_now }
+	set_variable = { name = te_pa_r_pv_proc_rf value = scope:te_pa_r_pv_proc_rf_now }
+	set_variable = { name = te_pa_r_pv_proc_ra value = scope:te_pa_r_pv_proc_ra_now }
 	set_variable = { name = te_pa_r_pv_levy value = scope:te_pa_r_pv_levy_now }
 	set_variable = { name = te_pa_r_pv_levy_y value = scope:te_pa_r_pv_levy_y_now }
 	set_variable = { name = te_pa_r_pv_recog value = scope:te_pa_r_pv_recog_now }
@@ -131570,6 +131706,14 @@ te_pa_gen_pv_row_copy = {
 	set_variable = { name = te_pa_r_pv_recog_rg value = scope:te_pa_r_pv_recog_rg_now }
 	set_variable = { name = te_pa_r_pv_recog_rf value = scope:te_pa_r_pv_recog_rf_now }
 	set_variable = { name = te_pa_r_pv_recog_ra value = scope:te_pa_r_pv_recog_ra_now }
+	set_variable = { name = te_pa_r_pv_pat value = scope:te_pa_r_pv_pat_now }
+	set_variable = { name = te_pa_r_pv_pat_y value = scope:te_pa_r_pv_pat_y_now }
+	set_variable = { name = te_pa_r_pv_pat_up_bur value = scope:te_pa_r_pv_pat_up_bur_now }
+	set_variable = { name = te_pa_r_pv_pat_up_auth value = scope:te_pa_r_pv_pat_up_auth_now }
+	set_variable = { name = te_pa_r_pv_pat_up_legit value = scope:te_pa_r_pv_pat_up_legit_now }
+	set_variable = { name = te_pa_r_pv_pat_rg value = scope:te_pa_r_pv_pat_rg_now }
+	set_variable = { name = te_pa_r_pv_pat_rf value = scope:te_pa_r_pv_pat_rf_now }
+	set_variable = { name = te_pa_r_pv_pat_ra value = scope:te_pa_r_pv_pat_ra_now }
 	set_variable = { name = te_pa_r_pv_ban value = scope:te_pa_r_pv_ban_now }
 	set_variable = { name = te_pa_r_pv_ban_y value = scope:te_pa_r_pv_ban_y_now }
 }

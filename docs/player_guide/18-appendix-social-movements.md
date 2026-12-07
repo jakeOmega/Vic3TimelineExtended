@@ -173,7 +173,8 @@ Militancy rises with:
 
 It falls with more loyalists than radicals among your people, by the same
 measure (95% loyalists and no radicals take 33 points off), its group in
-government, its movement wanting no further law (−15), recognition (−15), a
+government, its movement wanting no further law (−15), recognition (−15),
+patronage appointments (−15), a
 deal with you, Favor, a Favored posture, and a recent defeat or conviction. An organization that wins its movement's
 revolution comes back Moderate, its Grievance cleared; one that loses is driven
 underground.

@@ -167,6 +167,7 @@ te_pa_org_mil_write = {
 	set_variable = { name = te_pa_ml_demand value = te_pa_ml_demand_value }
 	set_variable = { name = te_pa_ml_recog value = te_pa_ml_recog_value }
 	set_variable = { name = te_pa_ml_burden value = te_pa_ml_burden_value }
+	set_variable = { name = te_pa_ml_grant value = te_pa_ml_grant_value }
 	set_variable = { name = te_pa_ml_deal value = te_pa_ml_deal_value }
 	set_variable = { name = te_pa_ml_favor value = te_pa_ml_favor_value }
 	set_variable = { name = te_pa_ml_posture value = te_pa_ml_posture_value }
@@ -805,6 +806,7 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_demand TO = te_pa_r_ml_demand }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_recog TO = te_pa_r_ml_recog }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_burden TO = te_pa_r_ml_burden }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_grant TO = te_pa_r_ml_grant }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_deal TO = te_pa_r_ml_deal }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_favor TO = te_pa_r_ml_favor }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_posture TO = te_pa_r_ml_posture }
@@ -897,11 +899,12 @@ te_pa_org_row_top_terms = {
 	te_pa_org_row_top_one = { V = te_pa_r_ml_demand CODE = 14 }
 	te_pa_org_row_top_one = { V = te_pa_r_ml_recog CODE = 15 }
 	te_pa_org_row_top_one = { V = te_pa_r_ml_burden CODE = 16 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_deal CODE = 17 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_favor CODE = 18 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_posture CODE = 19 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 20 }
-	te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 21 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_grant CODE = 17 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_deal CODE = 18 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_favor CODE = 19 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_posture CODE = 20 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 21 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 22 }
 	remove_variable = te_pa_r_ml_top1_v
 	remove_variable = te_pa_r_ml_top2_v
 }

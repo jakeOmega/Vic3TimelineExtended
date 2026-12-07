@@ -179,6 +179,8 @@ supply_chain_management = {
 		country_supply_chain_pb_principles_bool = yes
 		country_st_res_oil_decay_add = -0.001
 		country_st_res_fertilizer_decay_add = -0.001
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a procurement contract's authority is cheaper once supply chains are managed.
+		country_pv_proc_cost_mult = -0.1
 	}
 
 	ai_weight = {

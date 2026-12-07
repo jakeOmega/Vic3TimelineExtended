@@ -849,8 +849,11 @@ new name in a later era.
 |---|---|---|---|
 | Monopoly Charter | A firm with a cartel | Privilege | The charter (see [Petitions and the state's actions](#petitions-and-the-states-actions)) |
 | National Champion | A firm with a cartel, under Dirigiste Policy or National Champion Exemption | Privilege | Under Dirigiste Policy its cartel is legal and proven; under National Champion Exemption it can't be sued. It takes 15 authority, a quarter less under Dirigiste Policy, and the Petty Bourgeoisie resent it. It ends at no cost if you leave both laws |
+| Council Seat | A firm, except under Anarchy | Privilege | A Friendly Law presses it a quarter less, its press and foundation ceilings rise by 10 and its Connections grow 5 a year faster. It takes 15 authority, more or less under some laws, and the groups hostile to business resent it |
+| Guaranteed Procurement | A firm, except under Command Economy or Cooperative Ownership | Privilege | The treasury pays it a weekly sum set by its share of your buildings, up to 0.25% of GDP a year, credited to its Funds each quarter, and Survival and A Protected Market press it half as hard. It also takes 5 authority, more or less under some laws |
 | Cartel Rent Levy | A firm with a legal, proven cartel | Liability | Each quarter the treasury takes half of a quarter's cartel rents from the firm's Funds; Grievance +1 when imposed |
 | Legal Recognition | An organization | Privilege | Lowers its militancy (see [Organizations and militancy](07-social-movements.md#organizations-and-militancy)) |
+| Patronage Appointments | An organization that isn't banned, except under Anarchy | Privilege | Its militancy falls by 15, its Connections grow 5 a year faster, its open body's ceiling rises by 10 and its cells' and armed wing's fall by 10. Its movement is calmer and its group approves of you a little more. It takes 20 bureaucracy and 10 authority, less under some laws, and 3 legitimacy under each of five laws that open the state to scrutiny, and the governing groups that oppose its Demand resent it |
 | Proscription | An organization | Liability | The ban |
 
 Granting a privilege costs nothing at once beyond its upkeep. An actor's
@@ -858,8 +861,9 @@ privileges add up to its **Entrenchment**, their weights growing a quarter
 heavier over fifteen years. Entrenchment makes a firm bolder, raises the level
 its Favor settles at from 20 toward 44, and makes each request of it cost 10%
 more a point. Revoking a privilege costs Grievance, Favor and approval with the
-executive's interest group, twice as much after fifteen years, and more the
-more Entrenchment the actor's other privileges hold.
+executive's interest group (an organization's own group), twice as much after
+fifteen years, and more the more Entrenchment the actor's other privileges
+hold.
 
 Liabilities you impose against an actor's will add up to its **Burden**. Each
 year a firm's Grievance rises with it, faster the heavier it is, and an
@@ -867,8 +871,11 @@ organization's militancy rises by 3 to 30 while it lasts. Lifting a liability
 costs nothing.
 
 An AI government gives an actor one privilege at most, never revokes one by
-choice, and names up to two National Champions, its largest Favored firms with
-a cartel and no other privilege. In a game saved before the grants existed, a
+choice, and makes one grant a quarter: up to two National Champions, its
+largest Favored firms with a cartel and no other privilege; failing that, a
+council seat for a Favored firm whose group governs, a contract for a Favored
+arms or shipbuilding firm while at war or under Ministry of War, or patronage
+for a Favored, Militant organization whose group governs. In a game saved before the grants existed, a
 Favored firm whose cartel your law made legal or immune that way becomes a
 National Champion.
 

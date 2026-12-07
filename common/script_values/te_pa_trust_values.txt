@@ -617,6 +617,7 @@ te_pa_ct_found_raw = {
 	add = te_pa_ct_found_posture_value
 	add = te_pa_ct_found_patern_value
 	add = te_pa_ct_found_literacy_value
+	add = te_pa_ct_found_pv_value
 }
 te_pa_found_ceiling_value = {
 	value = te_pa_ct_found_raw

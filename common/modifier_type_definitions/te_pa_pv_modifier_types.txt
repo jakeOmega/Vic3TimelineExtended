@@ -17,3 +17,43 @@ country_pv_champ_cost_mult = {
 	script_only = yes
 	game_data = { ai_value = 0 }
 }
+
+# Council Seat (§ 7.2, grant 1): its authority upkeep moves by this share. Corporate State, Dirigiste Policy,
+# Technocracy, Single-Party State and Neocameralism lower it; Laissez-Faire and Liquid Democracy raise it.
+country_pv_seat_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# Patronage Appointments (§ 7.2, grant 1): its bureaucracy and authority upkeep move by this share. Hereditary and
+# Appointed Bureaucrats, Oligarchy, Autocracy, Single-Party State and Corporate State lower it.
+country_pv_pat_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# Patronage Appointments: the legitimacy each costs while it stands, under the laws of a merit bureaucracy or an open
+# state (Elected Bureaucrats, Open Government, Judicial Supremacy, Liquid Democracy, Automated Bureaucracy).
+country_pv_pat_legit_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# Guaranteed State Procurement (§ 7.2, grant 3): its authority upkeep moves by this share (the contract's sum follows
+# the firm, not the law). Interventionism, Dirigiste Policy, Guilds and Chartered Monopolies and the Ministries of War
+# and Commerce lower it; Laissez-Faire, Freedom of Contract and Open Government raise it.
+country_pv_proc_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
