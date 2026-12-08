@@ -25885,6 +25885,8 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_pv_media } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_thr } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ai_again } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_pat_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_media_fv_month } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ovo_neg } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ovo_ask } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ovo_out } add = 1 }
@@ -34644,7 +34646,8 @@ te_pa_gen_pv_champ_weight = 2
 te_pa_gen_pv_champ_rv_griev = 3
 te_pa_gen_pv_champ_rv_favor = -30
 te_pa_gen_pv_champ_rv_appr = -3
-te_pa_gen_pv_champ_up_auth = 15
+te_pa_gen_pv_gfv_champ = { value = te_pa_gen_pv_champ_weight multiply = te_pa_pv_grant_favor }
+te_pa_gen_pv_champ_up_auth = 75
 te_pa_gen_pv_age_champ = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_champ } value = te_history_month_index subtract = var:te_pa_pv_champ min = 0 }
@@ -34693,7 +34696,8 @@ te_pa_gen_pv_seat_weight = 1
 te_pa_gen_pv_seat_rv_griev = 2
 te_pa_gen_pv_seat_rv_favor = -20
 te_pa_gen_pv_seat_rv_appr = -2
-te_pa_gen_pv_seat_up_auth = 15
+te_pa_gen_pv_gfv_seat = { value = te_pa_gen_pv_seat_weight multiply = te_pa_pv_grant_favor }
+te_pa_gen_pv_seat_up_auth = 75
 te_pa_gen_pv_age_seat = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_seat } value = te_history_month_index subtract = var:te_pa_pv_seat min = 0 }
@@ -34743,8 +34747,9 @@ te_pa_gen_pv_proc_weight = 2
 te_pa_gen_pv_proc_rv_griev = 3
 te_pa_gen_pv_proc_rv_favor = -30
 te_pa_gen_pv_proc_rv_appr = -3
+te_pa_gen_pv_gfv_proc = { value = te_pa_gen_pv_proc_weight multiply = te_pa_pv_grant_favor }
 te_pa_gen_pv_proc_up_exp = { value = te_pa_pv_proc_week_value }
-te_pa_gen_pv_proc_up_auth = 5
+te_pa_gen_pv_proc_up_auth = 25
 te_pa_gen_pv_age_proc = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_proc } value = te_history_month_index subtract = var:te_pa_pv_proc min = 0 }
@@ -34793,7 +34798,7 @@ te_pa_gen_pv_rva_proc = { value = te_pa_gen_pv_proc_rv_appr multiply = te_pa_gen
 # halved.
 te_pa_gen_pv_ovs_weight = 1
 te_pa_gen_pv_ovs_up_bur = 20
-te_pa_gen_pv_ovs_up_auth = 10
+te_pa_gen_pv_ovs_up_auth = 50
 te_pa_gen_pv_age_ovs = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_ovs } value = te_history_month_index subtract = var:te_pa_pv_ovs min = 0 }
@@ -34970,8 +34975,9 @@ te_pa_gen_pv_pat_weight = 1
 te_pa_gen_pv_pat_rv_griev = 2
 te_pa_gen_pv_pat_rv_favor = -20
 te_pa_gen_pv_pat_rv_appr = -2
+te_pa_gen_pv_gfv_pat = { value = te_pa_gen_pv_pat_weight multiply = te_pa_pv_grant_favor }
 te_pa_gen_pv_pat_up_bur = 20
-te_pa_gen_pv_pat_up_auth = 10
+te_pa_gen_pv_pat_up_auth = 50
 te_pa_gen_pv_age_pat = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_pat } value = te_history_month_index subtract = var:te_pa_pv_pat min = 0 }
@@ -35022,7 +35028,8 @@ te_pa_gen_pv_media_weight = 1
 te_pa_gen_pv_media_rv_griev = 2
 te_pa_gen_pv_media_rv_favor = -20
 te_pa_gen_pv_media_rv_appr = -2
-te_pa_gen_pv_media_up_auth = 10
+te_pa_gen_pv_gfv_media = { value = te_pa_gen_pv_media_weight multiply = te_pa_pv_grant_favor }
+te_pa_gen_pv_media_up_auth = 50
 te_pa_gen_pv_age_media = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_media } value = te_history_month_index subtract = var:te_pa_pv_media min = 0 }
@@ -35071,7 +35078,7 @@ te_pa_gen_pv_rva_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_g
 # Privacy Rights.
 te_pa_gen_pv_ovo_weight = 1
 te_pa_gen_pv_ovo_up_bur = 20
-te_pa_gen_pv_ovo_up_auth = 10
+te_pa_gen_pv_ovo_up_auth = 50
 te_pa_gen_pv_age_ovo = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_ovo } value = te_history_month_index subtract = var:te_pa_pv_ovo min = 0 }
@@ -35107,7 +35114,7 @@ te_pa_gen_pv_cov_ovo = { value = 0 if = { limit = { has_variable = te_pa_pv_ovo 
 # Media, its open body's ceiling -10; covert under Protected Speech, Right of Assembly, Open Government or Net
 # Neutrality.
 te_pa_gen_pv_thr_weight = 1
-te_pa_gen_pv_thr_up_auth = 10
+te_pa_gen_pv_thr_up_auth = 50
 te_pa_gen_pv_age_thr = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_thr } value = te_history_month_index subtract = var:te_pa_pv_thr min = 0 }

@@ -438,19 +438,35 @@ grounds that the actor now takes favors as its due.
 
 **Raising the resting level alone gives nothing.** Today Favor at or below the resting level never fades, but only a
 Favored actor's point a year pulls it up. A privilege that lifts the level from 20 to 35 would only protect Favor the
-player had already earned. So an actor with any privilege gains 1 Favor a year while below its resting level, and the
-Favored posture's point reads the same level (call 8). The two add: a Favored actor with a privilege gains 2 a year
-below the level, one for the attitude and one for the arrangement, since posture and grants are independent (§ 4.5).
-The drift runs inside `te_pa_fv_quiet`, so it never restarts the grace. The rate is slow on purpose: a fast drift would make a privilege a tap that refills Favor after every
-request.
+player had already earned. So an actor with any privilege drifts toward its resting level, and the Favored posture's
+point reads the same level (call 8). The two add: a Favored actor with a privilege gains its point and the drift,
+since posture and grants are independent (§ 4.5). The drift runs inside `te_pa_fv_quiet`, so it never restarts the
+grace.
+
+**The drift is a share of the gap** (issue #2455, the owner, 2026-12-08: "about 5%"), `te_pa_pv_fv_drift` of the gap to
+the resting level each year, not a flat point. A second privilege at first drifted no faster, it only raised the level,
+and covering 40 points took about 40 years. As a share, a higher level, which more Entrenchment gives, is also a bigger
+gap and a faster climb, with no rule of its own: a gap of 40 gains 2 a year, a gap of 10 half a point, and the share of a
+gap never carries it past the level. It is still slow on purpose: a fast drift would make a privilege a tap that refills
+Favor after every request. Favored's point stays a point (the owner's choice), and the drift still needs a privilege.
+
+**The page shows the level** (issue #2455): the Favor section of a firm's and of an organization's page prints *Rests
+At* beside the figures, with a hover that says what Entrenchment has done to it. The Favor hover and the concepts name
+the drift.
 
 **Request prices** rise with E (§ 5.2): an overmighty actor no longer needs the government's goodwill and won't bend
 cheaply. The term joins the request's `against` count beside Grievance's.
 
 ### 5.5 Granting, imposing and revoking
 
-- **Granting a privilege** costs nothing up front beyond its first month of upkeep. Its hostile groups' resentment
-  starts at once.
+- **Granting a privilege** earns the actor's Favor at once (issue #2455, the owner, 2026-12-08: "a short-term benefit, a
+  long-term cost": revoking is dear, so a grant is semi-permanent and its immediate benefit should be significant): its
+  weight × `te_pa_pv_grant_favor` (10), so 20 for a weight-2 grant and 10 for a weight-1 grant
+  (`te_pa_gen_pv_gfv_<id>`). Once in ten years a grant an actor (`te_pa_pv_<id>_fv_month`, as the charter's
+  `te_pa_fv_charter_month`), so granting, revoking and granting again pays nothing more; a revocation costs more than
+  a grant pays (Favor −30 or −20 at its least), so making and revoking one never gains. It is earned Favor, so it
+  restarts the fade's grace. The Charter and Recognize keep their own rules (15 once in ten years each). Its hostile
+  groups' resentment and its first month of upkeep come at once.
 - **Imposing a coerced liability** costs, at once, Grievance +1 for a firm or militancy +5 for an organization
   (illustrative), Favor −5 (Favor's hostile action), and the executive's group's approval at `te_pa_sa_cost`'s scale.
   The Levy and the Ban keep their own costs, which are already of this kind.
@@ -546,7 +562,8 @@ name. It is distinct from the era-6 Political Patronage decree.
 - **Names:** firms, Royal Trade Council → Sectoral Advisory Board → Strategic Resource Directorate; organizations,
   Royal Sinecures and Prefects → Coalition Ministry and Civil-Service Quotas → Technocratic Directorate Appointments.
 - **Gates:** not under Anarchy; not on a Proscribed organization.
-- **Upkeep:** authority 15 (firms); bureaucracy 20 and authority 10 (organizations).
+- **Upkeep:** authority 75 (firms); bureaucracy 20 and authority 50 (organizations). Five times the first draft's 15
+  and 10 (issue #2455, the owner: about 5×).
 - **Law pricing:**
   - firms are cheaper under Corporate State, Dirigiste Policy, Technocracy, Single-Party State and Neocameralism, and
     dearer under Laissez-Faire and Liquid Democracy;
@@ -572,7 +589,7 @@ name. It is distinct from the era-6 Political Patronage decree.
     Enforcement or the Ministry of Consumer Protection (firms), and Intrusive Surveillance;
   - covert for organizations under Guaranteed Liberties or Strong Privacy Rights;
   - Central Archives, Mass Surveillance and Automated Surveillance make its bureaucracy cheaper.
-- **Upkeep:** bureaucracy 20. Negotiated: Favor 8 a year. Coerced: authority 10 and Burden.
+- **Upkeep:** bureaucracy 20. Negotiated: Favor 8 a year. Coerced: authority 50 and Burden.
 - **Firms:** exposure +20 at full, ramped over twelve months (§ 5.5), on the exposure hook; with an Inquiry open, the
   larger counts. The captured regulator's ceiling −15. The open campaign-money cap (`te_pa_cm_cap`) halved.
 - **Organizations:** exposure +20 at full, ramped. The cells' ceiling −10.
@@ -586,7 +603,9 @@ name. It is distinct from the era-6 Political Patronage decree.
 - **Law pricing:** cheaper under Interventionism, Dirigiste Policy, Guilds and Chartered Monopolies, the Ministries of
   War and Commerce, and Supply Chain Management; dearer under Laissez-Faire, Freedom of Contract and Open Government.
 - **Upkeep:** a weekly sum scaled by the firm's share of the country's building levels (`te_pa_funds_level_share`) and
-  held to a share of GDP, as a relief line's is (`te_pa_relief_values.txt`), in `te_pa_pv_exp`; and authority 5.
+  held to a share of GDP, as a relief line's is (`te_pa_relief_values.txt`), in `te_pa_pv_exp`; and authority 25 (5 at
+  first, a rounding error beside the sum paid: issue #2455). The share reads the firm's levels as they stand when the
+  contract is awarded, since a firm reads them only at its yearly turn and a new firm's contract read 0 a week.
 - **Effects:** the same sum, quarterly, credited to the firm's Funds as new money from the state, as a relief line's
   payments are, and raising the Funds cap's room the same way. Survival's and A Protected Market's pressure ×0.5:
   the firm has an assured buyer. It adds no Boldness of its own: its weight of 2 does that through E.
@@ -604,7 +623,7 @@ research.
   Open Source Innovation or State Intellectual Property it would change nothing.
 - **Law pricing:** cheaper at war and under Antitrust Enforcement, the Ministry of Science and National Licensing;
   dearer under Strict IP Protection with Laissez-Faire. Coerced, the Industrialists' approval −1.
-- **Upkeep:** coerced, authority 15 and Burden; negotiated, Favor 8 a year.
+- **Upkeep:** coerced, authority 75 and Burden; negotiated, Favor 8 a year.
 - **Effects:**
   - the firm's research goes to the country's current technology first (`te_pa_rs_state_first`), and its grant counts
     ×1.25 (`te_pa_rs_steps_value`), the laboratory's quarter grant included;
@@ -641,12 +660,12 @@ works on any firm, not only a cartel.
   - under Protected Speech, Right of Assembly, Open Government or Net Neutrality, Throttling is covert, and Media
     Access costs more authority and 2 legitimacy;
   - Mass Media and Social Media scale both effects.
-- **Media Access** (a privilege, upkeep authority 10):
+- **Media Access** (a privilege, upkeep authority 50):
   - on its movement, `te_pa_pv_media`: pop attraction +0.10, Rally's figure, untimed and refreshed at the quarter;
   - Standing's anchor +10.
   - Its dues rise through its movement's support. If the organization turns against the government later, the state
     will have subsidized its own opposition.
-- **Targeted Throttling** (a liability, coerced, upkeep authority 10 and Burden):
+- **Targeted Throttling** (a liability, coerced, upkeep authority 50 and Burden):
   - on its movement, `te_pa_pv_throttle`: pop attraction −0.10, a static modifier with a negative unit value (U1);
   - the open body's ceiling −10;
   - Burden's militancy, far milder than a ban: it starves the organization of recruits without making martyrs.
@@ -662,7 +681,7 @@ amendment exempts "the nation's largest company" from breakup.
   since anywhere else the grant does nothing. A law change that leaves neither ends it, at no cost (§ 5.5). Not where
   private ownership has ended.
 - **Law pricing:** cheaper under Dirigiste Policy.
-- **Upkeep:** authority 15.
+- **Upkeep:** authority 75.
 - **Effects:**
   - under Dirigiste Policy its cartel is lawful, and proven by the grant as a charter's is. Dominance's weight follows
     lawfulness, as now;
@@ -842,7 +861,7 @@ My calls, each with what I'd do.
 | 5 | Entrenchment: weight × a tenure factor up to 1.25 at 15 years, so no one grant and no pair of weight-1 grants reaches the line however old (§ 5.2), or weight alone? | With tenure, so an old arrangement weighs more; capped, so age alone never makes an actor overmighty |
 | 6 | Council Seat and Patronage Appointments one grant for organizations, under the patronage name? | Yes |
 | 7 | The resting level's curve (+15, +22, +24, flat): should a fourth privilege lower it, the actor taking favors as its due? | Flat |
-| 8 | Favor drifts up 1 a year to the resting level for any actor with a privilege, quietly (no grace restart), and the Favored point reads the same level, the two adding to 2 a year? | Yes |
+| 8 | Favor drifts up to the resting level for any actor with a privilege, quietly (no grace restart), and the Favored point reads the same level, the two adding? | Yes. The drift was 1 a year; since issue #2455 it is 5% of the gap a year |
 | 9 | F3's passive bonus: firms' Boldness −Favor ÷ 10, at most −10, mirroring organizations' militancy term? | Yes |
 | 10 | A negotiated liability whose Favor runs out: after a year's warning, an event with Enforce It (convert to coerced) and Let It Lapse (the default), or convert without asking? | The event |
 | 11 | No lock-in on any liability; Special Oversight's exposure ramps over its first year instead? | Yes |

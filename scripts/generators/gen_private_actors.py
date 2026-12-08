@@ -6267,6 +6267,10 @@ def render_pv_values(plan: Plan) -> str:
         if g.side == "privilege":
             lines += [f"te_pa_gen_pv_{g.id}_rv_griev = {griev}", f"te_pa_gen_pv_{g.id}_rv_favor = {favor}",
                       f"te_pa_gen_pv_{g.id}_rv_appr = {appr}"]
+            if g.pays_favor:
+                # the Favor its grant pays (te_pa_pv_grant_pay): the weight x te_pa_pv_grant_favor
+                lines.append(f"te_pa_gen_pv_gfv_{g.id} = {{ value = te_pa_gen_pv_{g.id}_weight "
+                             "multiply = te_pa_pv_grant_favor }")
         for axis, base in g.upkeep:
             lines.append(f"te_pa_gen_pv_{g.id}_up_{axis} = " + (f"{{ value = {base} }}" if isinstance(base, str) else str(base)))
         lines += [

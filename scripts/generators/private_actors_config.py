@@ -280,7 +280,9 @@ ORG_RECORD_READ: tuple = (
 # disbanding the record outlives and a civil war, and moved at the rule's return (MA_MONTH_STAMPS), with an AI
 # government's ten years before it grants the organization anything again. Recognition and the ban are
 # ORG_RECORD_READ's. The test holds every organization grant of PV_GRANTS to the mirror.
-ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_media", "te_pa_pv_thr", "te_pa_pv_ai_again")
+ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_media", "te_pa_pv_thr", "te_pa_pv_ai_again",
+                        # the month each of its privileges last paid its Favor (te_pa_pv_grant_pay, issue #2455)
+                        "te_pa_pv_pat_fv_month", "te_pa_pv_media_fv_month")
 # Its grants' flags, mirrored but no month (package 3): a negotiated Special Oversight (te_pa_pv_ovo_neg), one whose
 # Favor ran out and waits on the government's answer (te_pa_pv_ovo_ask), and a covert one exposed (te_pa_pv_ovo_out);
 # package 4's covert throttling exposed (te_pa_pv_thr_out).
@@ -2289,6 +2291,10 @@ class PvGrant:
     # A two-mode liability whose resentment comes only while it is coerced (te_pa_pv_<id>_neg absent): Compulsory IP
     # Licensing's Industrialists, who resent an order but not a firm's own agreement
     resent_coerced: bool = False
+    # A privilege that pays its government Favor when it is made (te_pa_pv_grant_pay, te_pa_gen_pv_gfv_<id>: its weight x
+    # te_pa_pv_grant_favor, once in ten years a grant an actor, issue #2455). The charter and Recognize pay by rules of
+    # their own (te_pa_favor_charter, te_pa_osa_recog_fv) and leave it False.
+    pays_favor: bool = False
     law_priced: bool = False   # a script-only type country_pv_<id>_cost_mult moves its upkeep (§ 6.1)
     law_axes: tuple = ()       # the upkeep axes that law price moves; () every axis
     law_legit: bool = False    # a script-only type country_pv_<id>_legit_add charges legitimacy under some laws (§ 6.1)
@@ -2310,24 +2316,24 @@ PV_GRANTS: tuple = (
     PvGrant("charter", "firm", "privilege", "te_pa_charter", 2, revoke=(3, -30, -3),
             names=("te_pa_pv_name_charter",) * 3,
             why="Grant a Charter (§ 4.4): its grandfathering and the Petty Bourgeoisie's resentment stay its own"),
-    PvGrant("champ", "firm", "privilege", "te_pa_pv_champ", 2, upkeep=(("auth", 15),), revoke=(3, -30, -3),
+    PvGrant("champ", "firm", "privilege", "te_pa_pv_champ", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3), pays_favor=True,
             resented_by="ig_petty_bourgeoisie", law_priced=True,
             names=("te_pa_pv_name_champ_1", "te_pa_pv_name_champ_2", "te_pa_pv_name_champ_3"),
             why="National Champion (§ 7.2, grant 7): the lawful cartel under Dirigiste Policy and the immunity under "
                 "National Champion Exemption, which the Favored posture gave until the spec"),
-    PvGrant("seat", "firm", "privilege", "te_pa_pv_seat", 1, upkeep=(("auth", 15),), revoke=(2, -20, -2),
+    PvGrant("seat", "firm", "privilege", "te_pa_pv_seat", 1, upkeep=(("auth", 75),), revoke=(2, -20, -2), pays_favor=True,
             resented_by="te_pa_gen_ig_business_hostile", law_priced=True,
             names=("te_pa_pv_name_seat_1", "te_pa_pv_name_seat_2", "te_pa_pv_name_seat_3"),
             why="Council Seat (§ 7.2, grant 1): a voice where laws are made. A Friendly Law's pressure x0.75, the press's "
                 "and the foundation's ceilings higher, Connections faster; the groups hostile to business resent it"),
     PvGrant("proc", "firm", "privilege", "te_pa_pv_proc", 2,
-            upkeep=(("exp", "te_pa_pv_proc_week_value"), ("auth", 5)), revoke=(3, -30, -3),
+            upkeep=(("exp", "te_pa_pv_proc_week_value"), ("auth", 25)), revoke=(3, -30, -3), pays_favor=True,
             law_priced=True, law_axes=("auth",),
             names=("te_pa_pv_name_proc_1", "te_pa_pv_name_proc_2", "te_pa_pv_name_proc_3"),
             why="Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the "
                 "firm's share of the country's building levels and is paid into its Funds; a law prices its authority, "
                 "not the contract"),
-    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 20), ("auth", 10)),
+    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 20), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             names=("te_pa_pv_name_ovs_1", "te_pa_pv_name_ovs_2", "te_pa_pv_name_ovs_3"),
             why="Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year (the "
@@ -2351,25 +2357,27 @@ PV_GRANTS: tuple = (
     PvGrant("recog", "org", "privilege", "te_pa_org_recog", 1, revoke=(2, -30, 0),
             names=("te_pa_pv_name_recog",) * 3,
             why="Recognize (§ 4.4): Revoke's cost today is the base"),
-    PvGrant("pat", "org", "privilege", "te_pa_pv_pat", 1, upkeep=(("bur", 20), ("auth", 10)), revoke=(2, -20, -2),
+    PvGrant("pat", "org", "privilege", "te_pa_pv_pat", 1, upkeep=(("bur", 20), ("auth", 50)), revoke=(2, -20, -2),
+            pays_favor=True,
             resented_by="demand_hostile", law_priced=True, law_legit=True,
             names=("te_pa_pv_name_pat_1", "te_pa_pv_name_pat_2", "te_pa_pv_name_pat_3"),
             why="Patronage Appointments (§ 7.2, grant 1, the organizations' Council Seat: call 6): its people in office. "
                 "Militancy -15, Connections faster, the open body's ceiling higher and the cells' and wing's lower, its "
                 "movement calmer and its group pleased; legitimacy under the laws of a merit bureaucracy"),
-    PvGrant("media", "org", "privilege", "te_pa_pv_media", 1, upkeep=(("auth", 10),), revoke=(2, -20, -2),
+    PvGrant("media", "org", "privilege", "te_pa_pv_media", 1, upkeep=(("auth", 50),), revoke=(2, -20, -2),
+            pays_favor=True,
             law_priced=True, law_legit=True,
             names=("te_pa_pv_name_media_1", "te_pa_pv_name_media_2", "te_pa_pv_name_media_3"),
             why="State Media Access (§ 7.2, grant 6): its movement's attraction +0.10, more with Mass Media and Social "
                 "Media, Standing's anchor +10; dearer, and legitimacy, under the laws that protect speech"),
-    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 20), ("auth", 10)),
+    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 20), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             covert_law="te_pa_pv_ovo_covert_law",
             names=("te_pa_pv_name_ovo_1", "te_pa_pv_name_ovo_2", "te_pa_pv_name_ovo_3"),
             why="Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year (the "
                 "larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong "
                 "Privacy Rights"),
-    PvGrant("thr", "org", "liability", "te_pa_pv_thr", 1, upkeep=(("auth", 10),), modes=("coerced",),
+    PvGrant("thr", "org", "liability", "te_pa_pv_thr", 1, upkeep=(("auth", 50),), modes=("coerced",),
             law_priced=True, covert_law="te_pa_pv_thr_covert_law",
             names=("te_pa_pv_name_thr_1", "te_pa_pv_name_thr_2", "te_pa_pv_name_thr_3"),
             why="Targeted Throttling (§ 7.2, grant 6): its movement's attraction -0.10, more with Mass Media and Social "
