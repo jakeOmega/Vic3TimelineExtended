@@ -258,11 +258,13 @@ class LineTest(unittest.TestCase):
     def test_the_cost_never_passes_half_a_percent_of_gdp_a_year(self):
         self.assertEqual(self.values["te_pa_relief_gdp_cap"][1], "0.005")
         self.assertEqual(self.values["te_pa_relief_gdp_per_share"][1], "0.2")
-        share = dict(items(self.values["te_pa_rl_gdp_share_value"][1]))
-        self.assertEqual((share["max"], share["min"]), ("te_pa_relief_gdp_cap", "0"))
-        year = block(RELIEF_VALUES, "te_pa_rl_year_value")
-        self.assertIn("owner = { add = gdp }", year)
-        self.assertIn("multiply = te_pa_rl_gdp_share_value", year)
+        cap = block(RELIEF_VALUES, "te_pa_rl_cap_value")
+        self.assertIn("multiply = te_pa_relief_gdp_cap", cap)
+        # GDP over the country's levels first, then the firm's levels and a fifth, then the cap: the engine stores
+        # units of 1e-5, so a small firm's share times a fifth (0.00004 x 0.2) was 0 and its line cost nothing
+        year = " ".join(block(RELIEF_VALUES, "te_pa_rl_year_value").split())
+        self.assertIn("value = 0 owner ?= { add = gdp } divide = te_pa_home_levels_floor multiply = te_pa_v_levels "
+                      "multiply = te_pa_relief_gdp_per_share min = 0 max = te_pa_rl_cap_value", year)
         weekly = dict(items(self.values["te_pa_rl_weekly_value"][1]))
         self.assertEqual((weekly["value"], weekly["divide"]), ("te_pa_rl_year_value", "te_pa_weeks_a_year"))
         # the multiplier is set from that value or 0, nowhere else
