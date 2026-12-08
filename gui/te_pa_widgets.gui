@@ -2654,7 +2654,8 @@ types te_pa_widget_types
 	}
 
 	### The page's head: the company's icon (vanilla's company tooltip; a
-	### click closes the window and opens its panel) and its name; its posture
+	### click closes the window and opens its panel), its name and the map
+	### button (its holdings on the Map Room's One Firm map); its posture
 	### with the three buttons that set it (192, 4, 284: the posture's
 	### scripted GUIs, rooted on the player with the row as te_pa_row); its
 	### executive; where it is (its headquarters' state, and its works' state
@@ -2686,12 +2687,14 @@ types te_pa_widget_types
 				autoresize = yes
 				multiline = yes
 				elide = right
-				maximumsize = { 432 44 }
+				maximumsize = { 395 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
 				default_format = "#title"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
+			### The firm's holdings on the Map Room's One Firm map (te_map_widgets.gui), 8 right of the name's 395.
+			te_jmap_fp_map_button = {}
 		}
 		divider_clean = {
 			blockoverride "size" {

@@ -268,15 +268,18 @@ class CauseColorsTest(unittest.TestCase):
                              short)
         cause_stripes = [body for limit, body in branches_of(stripes) if re.search(r"te_jmap_selector = 11\b", limit)]
         self.assertEqual(len(cause_stripes), len(self.CAUSES), "a stripe that isn't a cause's")
-        # the only other stripes: Power Grids' hubs, Company Headquarters' regional headquarters and Nuclear Reach's
-        # submarines over the bombers (Trade Capacity striped its Trade Centers only while it painted the owner's trade)
+        # the only other stripes: Power Grids' hubs, Company Headquarters' regional headquarters, Nuclear Reach's
+        # submarines over the bombers and One Firm's second kind (Trade Capacity striped its Trade Centers only while it
+        # painted the owner's trade)
         others = [limit for limit, _body in branches_of(stripes) if not re.search(r"te_jmap_selector = 11\b", limit)]
         self.assertEqual(others, [ColorTest.GREY_STRIPES,     # Greyscale's, first (the Color option)
                                   "te_jmap_selector = 31 te_jmap_in_area = yes te_jmap_grid_hub = yes",
                                   "te_jmap_selector = 34 te_jmap_in_area = yes has_variable = te_jmap_rhq_n "
                                   "te_jmap_color < 2",
                                   "te_jmap_selector = 90 te_jmap_in_area = yes te_jmap_reach_bombers = yes "
-                                  "te_jmap_reach_subs = yes"])
+                                  "te_jmap_reach_subs = yes"] +
+                         [f"te_jmap_selector = 93 te_jmap_in_area = yes var:te_jmap_fp_second ?= {n}"
+                          for n in range(2, 7)])
 
     def test_the_census_stores_the_runner_up(self):
         # te_dg_dc_second is the largest slice but the leader's, in te_dg_dc_lead's codes, for every slice
@@ -313,8 +316,9 @@ class MapRoomTest(unittest.TestCase):
         # 2 was literacy, retired in the fifth pass (vanilla's literacy map mode shows it) and back in the first tier
         # 48-73 the class maps (#1975); 2 literacy again and 74-82 the first tier's (#1976); 83-87 the second tier's
         # (#1977); 88-89 the class maps' Spacers, the mod's own pop type (space forces personnel, 2026-11-24); 90
-        # Nuclear Reach (2026-11-26); 91 Grid Flows (2026-11-27); 92 Concessions (Private Actors, 2026-11-28)
-        self.assertEqual(sorted(picks.values()), list(range(1, 93)), "one pick per selector")
+        # Nuclear Reach (2026-11-26); 91 Grid Flows (2026-11-27); 92 Concessions (Private Actors, 2026-11-28); 93 One
+        # Firm (Private Actors, 2026-12-07)
+        self.assertEqual(sorted(picks.values()), list(range(1, 94)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -1445,7 +1449,7 @@ class CategoriesTest(unittest.TestCase):
             "classes": tuple(f"class_{c['pop']}_{kind}" for c in class_table().CLASSES for kind in ("count", "share")),
             "economy": ("gdp", "gdp_per_capita", "unemployment", "vacant_jobs", "gini", "dynastic_wealth", "ownership",
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
-                        "concessions", "power_grids", "grid_flows"),
+                        "concessions", "firm_holdings", "power_grids", "grid_flows"),
             "politics": ("turmoil", "radicals_loyalists", "discrimination", "political_models", "united_nations",
                          "colonies"),
             "military": ("armed_forces", "fighting_age_men", "war_dead", "devastation", "nuclear", "nuclear_reach",
@@ -1555,8 +1559,8 @@ class OptionsTest(unittest.TestCase):
 
     def test_no_stripes_and_no_second_line_outside_the_area(self):
         stripes = branches_of(block(self.room, "map_color_second"))
-        self.assertEqual(len(stripes), 11)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes and
-        # Nuclear Reach's submarines over the bombers
+        self.assertEqual(len(stripes), 16)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
+        # Nuclear Reach's submarines over the bombers and One Firm's five second kinds
         self.assertEqual(stripes[0][0], ColorTest.GREY_STRIPES)
         for limit, _body in stripes:
             self.assertIn(" te_jmap_in_area = yes ", limit)

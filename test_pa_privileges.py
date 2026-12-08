@@ -1217,10 +1217,10 @@ class PackageFiveTest(unittest.TestCase):
 
     def test_the_playtest_and_the_docs(self):
         playtest = text("docs/testing/private-actors-playtest.md")
-        self.assertIn("package 5: the overmighty line (items 872 to 881", playtest)
-        for n in range(872, 882):
+        self.assertIn("package 5: the overmighty line (items 876 to 885", playtest)
+        for n in range(876, 886):
             self.assertIn(f"\n{n}. **", playtest)
-        self.assertIn("Cultural Friction", playtest[playtest.index("\n881. **"):])
+        self.assertIn("Cultural Friction", playtest[playtest.index("\n885. **"):])
         self.assertIn("**The overmighty line**", text("docs/systems/mod_systems/private_actors.md"))
 
 

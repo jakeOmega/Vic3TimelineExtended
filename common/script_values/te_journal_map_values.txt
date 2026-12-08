@@ -24,8 +24,8 @@
 # second tier's (#1977): 83 market access, 84 pollution, 85 vacant jobs, 86 below expected SoL, 87 discrimination; 88-89
 # the Spacers' people and share (2026-11-24, journal_map_classes.py); 90 nuclear reach (the viewer's, by the leg that
 # carries its weapons; 2026-11-26); 91 grid flows (what each power grid station sends or receives; 2026-11-27); 92
-# concessions (Private Actors' concessions abroad, for the viewer, and its firms' holdings at home; 2026-11-28); 0
-# none. 6
+# concessions (Private Actors' concessions abroad, for the viewer, and its firms' holdings at home; 2026-11-28); 93
+# one firm's holdings (the firm chosen on its page in the Private Actors window; 2026-12-07); 0 none. 6
 # was the scope probe until the fourth session. A global variable (te_jmap_set_selector), since a state's map_color reaches neither the
 # entry nor a country (the scope probe painted blue, 2026-11-05): one player's pick is every player's in multiplayer.
 # Root-free, so the Map Room's state roots and the pick buttons' country roots read the same number.
@@ -253,6 +253,31 @@ te_jmap_pa_foreign_str = {
 	if = {
 		limit = { te_jmap_pa_foreign_slot = { N = 2 } }
 		min = var:te_pa_c2_str
+	}
+}
+
+# One Firm (93; idea 2 of F5, the 2026-12-07 play-test feedback). Root-free: 1 while a firm is chosen (the globals
+# te_jmap_fp_firm and te_jmap_fp_home, set from its page: te_jmap_fp_choose) and still one, with the rule on; else 0,
+# and the Map Room's pick of the map greys. The store reads it too, and clears the globals at 0.
+te_jmap_fp_ready = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_on = yes
+			global_var:te_jmap_fp_firm ?= { te_jmap_fp_is_firm = yes }
+		}
+		value = 1
+	}
+}
+# State scope, a state the store marked: the strength of the kind it is painted by (te_jmap_fp_lead_s, a concession's,
+# laboratory's, company town's or foundation's, 0-100), which fades its color from a pale end at 5 to full at 100
+# (te_jmap_fp_factor, a fixed row in gen_journal_map_scales.py); 100 for a headquarters, a seat or a regional
+# headquarters, which have no strength and paint in full.
+te_jmap_fp_str = {
+	value = 100
+	if = {
+		limit = { has_variable = te_jmap_fp_lead_s }
+		value = var:te_jmap_fp_lead_s
 	}
 }
 

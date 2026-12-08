@@ -1575,8 +1575,10 @@ class WindowWidthTest(unittest.TestCase):
             with self.subTest(posture=posture):
                 # at its smallest, 15 of the row's 17
                 self.assertLessEqual(len(f"Posture: {posture}") * self.units["row"] * 15 / 17 * 1.1, 164)
-        self.assertIn("maximumsize = { 432 44 }", head)
-        self.assertEqual(40 + 8 + 432, 480)
+        # the name between the icon and the map button (One Firm's, 2026-12-07): icon 40, 8, name 395, 8, button 29
+        self.assertIn("maximumsize = { 395 44 }", head)
+        self.assertIn("te_jmap_fp_map_button = {}", head)
+        self.assertEqual(40 + 8 + 395 + 8 + 29, 480)
         self.fits("te_pa_row_exec_none", 480)
         self.fits("te_pa_det_seat_none", 480)
 

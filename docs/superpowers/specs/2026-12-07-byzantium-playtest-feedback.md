@@ -173,7 +173,7 @@ raise, and the passive bonus as a Boldness term from Favor.
 
 **Built** (2026-12-07, its § 15's calls taken as the owner's answers): package 0, the rename, and package 1, the
 frame with the four existing grants and National Champion, F3's resting level and drift and the Boldness term from
-Favor (`private_actors.md` § Privileges and Liabilities; play-test items 806 to 825). Packages 2 to 5, the six other
+Favor (`private_actors.md` § Privileges and Liabilities; play-test items 810 to 829). Packages 2 to 5, the six other
 new grants and the overmighty line, are still to come.
 
 ## F3. Favor's fade
@@ -319,6 +319,12 @@ holdings' strengths are not kept on the state. The brainstorm waits for wave 2.
 **Built** (wave 1, PR 3, 2026-12-07): the three concession colors fade from a pale end of their hue at strength 5 to
 full at 100, by the strongest concession of the class in the state (`journal_map_modes.md`, row 92); play-test items
 787 to 789.
+
+**Built, idea 2** (the owner asked for it, 2026-12-07): Firm Holdings, map 93. The map button on a firm's page in the
+Private Actors window opens the Map Room on that firm: its headquarters and seat, concessions, laboratories, company
+towns, foundations and regional headquarters, a color a kind, the four with a strength faded by it, a second kind
+striped (`journal_map_modes.md`, row 93 and "One firm's holdings"). Its building types are left out: script can't tell
+which company owns a building. Play-test items 806 to 809 and the map play-test's check 39.
 
 ## F6. The laboratory's research bonus
 

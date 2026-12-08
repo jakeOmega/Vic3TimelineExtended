@@ -6360,8 +6360,10 @@ Seen in game on 2026-11-05:
 - **A map of "your" country needs the player in a global variable.** The Map Room's Nuclear Weapons and Agent
   Networks maps compare each state's owner with `global_var:te_jmap_viewer` (saved as a temporary scope, then
   `this = scope:…`), which every pick and map button and a player's monthly pulse set to the player's country. One
-  viewer for every player in multiplayer, as the pick is. That the comparison works in a paint is unverified (sixth
-  pass, checks 12–13).
+  viewer for every player in multiplayer, as the pick is. The comparison works in a paint: the owner saw their own
+  country drawn apart from the rest on Nuclear Weapons, and their firms' concessions blue on Concessions, whose test
+  is `var:te_pa_c<N>_home ?= scope:…` against the same saved viewer (reported 2026-12-07). So a scope a click stores
+  in a global can be what a paint compares a state's owner or a state's variable with.
 - **A map can't walk pops, so keep the figure where it is already computed.** The Emissions map reads each state's
   yearly snapshot (`gw_state_emis`), written in the pass that sums the country's emissions, and the Colonies map a
   monthly colony mark written in the pass that counts colonies: one walk each, as before.

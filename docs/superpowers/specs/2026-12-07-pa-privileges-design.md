@@ -5,11 +5,11 @@ The design for F2 of the owner's Byzantium play-test feedback
 a resting level set by the actor's standing with the government, and a passive bonus from Favor (§ F3, "Decided").
 
 - **Status:** packages 0 to 5 built (2026-12-07 and 08), § 15's calls taken as the owner's answers. Built: the rename (§ 13); the frame, the folded four and National Champion (§ 14's package 1;
-  `docs/systems/mod_systems/private_actors.md` § Privileges and Liabilities, play-test items 806 to 825); Council Seat,
-  Patronage Appointments and Guaranteed Procurement (package 2, items 826 to 841); the negotiated mode, its charge and
-  the conversion event, Special Oversight and Golden Share (package 3, items 842 to 857); Compulsory IP Licensing and
-  the media pair (package 4, items 858 to 871, the self-check `pv_movement_sum`); the overmighty line (package 5,
-  items 872 to 881, the run beside F7 item 881). The grant picker is not built:
+  `docs/systems/mod_systems/private_actors.md` § Privileges and Liabilities, play-test items 810 to 829); Council Seat,
+  Patronage Appointments and Guaranteed Procurement (package 2, items 830 to 845); the negotiated mode, its charge and
+  the conversion event, Special Oversight and Golden Share (package 3, items 846 to 861); Compulsory IP Licensing and
+  the media pair (package 4, items 862 to 875, the self-check `pv_movement_sum`); the overmighty line (package 5,
+  items 876 to 885, the run beside F7 item 885). The grant picker is not built:
   each grant has its own buttons. Package 2's choices where this spec left them open: the shared grant is two
   rows of the table (`seat`, `pat`); the contract's payments reach the firm's Funds as relief income and the relief
   line's cap room; the law prices the contract's authority, not its sum; a contract is half a relief line's size, since
