@@ -102,10 +102,22 @@ class PopupTypeTest(unittest.TestCase):
         behind = re.search(r"button_normal = \{\s*size = \{ 100% 100% \}\s*block \"popup_close\" \{\s*"
                            + re.escape(CLEAR) + r"\s*\}", self.shell)
         self.assertIsNotNone(behind, "no full-size close button behind the body")
-        body = re.search(r"\twidget = \{\s*parentanchor = center", self.shell)
+        body = re.search(r"\twindow = \{\s*parentanchor = center", self.shell)
         self.assertIsNotNone(body, "no centred body")
         self.assertLess(behind.start(), body.start())
         self.assertIn("alwaystransparent = no", self.shell[body.start():])
+
+    def test_the_body_is_a_movable_window_and_the_dim_is_not(self):
+        """The body is a `window` with vanilla's default_popup attributes, so a drag moves it (owner, 2026-12-08:
+        "if it is draggable, you can drag it out of the way"). The dim and the click-outside button sit in the
+        widget around it and so stay put; the block lets one popup say `movable = no`."""
+        body_at = self.shell.index("\twindow = {")
+        body = self.shell[body_at:]
+        self.assertRegex(body, r'block "popup_movable" \{\s*movable = yes\s*allow_outside = yes\s*\}')
+        self.assertEqual(self.shell.count("movable = yes"), 1)
+        self.assertLess(self.shell.index("button_normal = {"), body_at)
+        self.assertLess(self.shell.index("using = Background_Full_Dim"), body_at)
+        self.assertNotIn("movable", self.shell[:body_at])
 
     def test_the_header_close_button_closes(self):
         # Escape comes with it: vanilla's close button carries
