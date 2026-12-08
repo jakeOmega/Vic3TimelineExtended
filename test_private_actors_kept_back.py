@@ -126,7 +126,31 @@ class ValuesTest(unittest.TestCase):
             firm = Scope("company", owner=country)
             self.assertAlmostEqual(e.ev("te_pa_pool_income_year", firm), max(weekly, 0.0) * WEEKS)
             self.assertAlmostEqual(e.ev("te_pa_home_pool_income_year", country), max(weekly, 0.0) * WEEKS)
-        self.assertIn("multiply = te_pa_pool_income_year", block(CORE_VALUES, "te_pa_funds_year_firm"))
+        self.assertIn("value = te_pa_pool_income_year", block(CORE_VALUES, "te_pa_funds_year_firm"))
+
+    def test_a_small_firms_funds_rate_keeps_its_digits(self):
+        """The Funds rate is the pool's yearly income over the country's levels times the firm's levels, not the
+        firm's share of the levels times the income: the engine stores units of 1e-5, so a share under 0.00001 was
+        stored as 0 and a small firm's Funds never grew. A firm's levels past the country's count as the country's
+        (the old share's ceiling of 1)."""
+        e = Engine(te_pa_funds_prosperity_factor=1.0, te_pa_cartel_funds_factor=1.0, te_pa_banking_slump=0,
+                   te_pa_private_ownership_ended=0)
+        weekly, home = 4.0e8, 200000.0
+        for levels, want_levels in ((1, 1), (3, 3), (4000, 4000), (200000, 200000), (500000, 200000)):
+            with self.subTest(levels=levels):
+                country = Scope("country")
+                country.values["investment_pool_gross_income"] = weekly
+                country.values["building_levels"] = home
+                firm = Scope("company", owner=country, te_pa_levels=levels)
+                self.assertAlmostEqual(e.ev("te_pa_funds_year_firm", firm), weekly * WEEKS * want_levels / home * 0.1,
+                                       places=3)
+        # in the engine's units the old order is 0 for the smallest firms and the new one is not
+        unit = 100000
+        share = int(1 / home * unit)                        # 0.00000 for a firm of one level
+        self.assertEqual(share, 0)
+        year = block(CORE_VALUES, "te_pa_funds_year_firm")
+        self.assertLess(year.index("divide = te_pa_home_levels_floor"), year.index("multiply = te_pa_funds_levels_value"))
+        self.assertNotIn("te_pa_funds_level_share", year)
 
 
 class QuarterTest(unittest.TestCase):

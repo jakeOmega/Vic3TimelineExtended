@@ -5339,3 +5339,14 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
 935. **A small firm's relief line.** Petition for relief as the smallest failing firm: the line's quoted cost in the
      event and the Budget's relief line read a nonzero sum (they read 0), and a large firm's stay at half a percent of
      GDP a year at most.
+936. **A small firm's Funds grow.** The Funds rate was the firm's share of the country's levels times the pool's yearly
+     income; a share under 0.00001 was stored as 0, so the smallest firms accrued nothing. It is now the pool's income
+     over the country's levels times the firm's levels (`te_pa_funds_year_firm`). Late game, a firm of a few levels:
+     its Funds rise at the quarter (they sat at 0), its Funds bar's capacity is nonzero, and a large firm's rate is as
+     before.
+937. **Pounds read K/M across the pages.** The owner's rule of 2026-12-08, one pass: a firm's and an organization's
+     Funds, dues, the Golden Share's take, the levy, the relief line's weekly sum and what it has paid, a concession's
+     pay and upkeep, the ledger's relief sums, and the relief event's yearly cost and prepayment all print as `42M`,
+     not `42000000`, and under 1,000 whole (`850`, not `0.85K`). A raw `te_pa_fig_` key in any of them means the
+     switch's branches lost their data context there (the two script-printed event tooltips take plain `|K` for that
+     reason).
