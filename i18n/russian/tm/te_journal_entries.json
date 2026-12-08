@@ -5224,8 +5224,8 @@
   "ru": "Последнее перемещение наших уровней: объект, который они покинули, объект, куда они ушли, и годы первого и последнего месяцев перемещения."
  },
  "je_space_race_widget_eb_levels_tt": {
-  "en": "Our $building_space_mine$ levels working here, out of the site's room. With the checkbox off, the figure after the arrow is the levels we have assigned here. Levels move toward that figure only from a site above its assignment to a site below its own, at our pace. Levels that no assignment calls for keep working where they are, and count as unassigned.",
-  "ru": "Наши уровни здания «$building_space_mine$», работающие здесь, из места объекта. При снятом флажке цифра после стрелки — это уровни, которые мы назначили здесь. Уровни переходят к этой цифре только с объекта выше его назначения на объект ниже своего, в нашем темпе. Уровни, которые не требуются ни одному назначению, продолжают работать там, где работают, и считаются неназначенными."
+  "en": "Our $building_space_mine$ levels working here, out of the site's room. With the checkbox off, the figure after the arrow is the levels we have assigned here. Levels move toward that figure only from a site above its assignment to a site below its own, at our pace. Levels that no assignment calls for keep working where they are, and count as pending reassignment.",
+  "ru": "Наши уровни здания «$building_space_mine$», работающие здесь, из места, имеющегося на объекте. При снятом флажке цифра после стрелки — это уровни, которые мы назначили здесь. Уровни переходят к этой цифре только с объекта выше его назначения на объект ниже своего, в нашем темпе. Уровни, которые не требуются ни одному назначению, продолжают работать там, где работают, и считаются ожидающими перераспределения."
  },
  "je_space_race_widget_eb_loss": {
   "en": "[JournalEntry.GetCountry.GetCustom('sr_eb_place_move_from')] loses money a level",
@@ -5260,8 +5260,8 @@
   "ru": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_profit')|K+=] в неделю"
  },
  "je_space_race_widget_eb_now_tt": {
-  "en": "What our $building_space_mine$ levels make and earn a week from where they work now, the levels past our room included.",
-  "ru": "Что производят и приносят в неделю наши уровни $building_space_mine$ там, где они работают сейчас, включая уровни сверх нашего места."
+  "en": "What our $building_space_mine$ levels make and earn a week from where they work now, the levels past capacity included.",
+  "ru": "Что производят и приносят в неделю наши уровни здания «$building_space_mine$» там, где они работают сейчас, включая уровни сверх вместимости."
  },
  "je_space_race_widget_eb_occupied": {
   "en": "Occupied:",
@@ -5302,6 +5302,10 @@
  "je_space_race_widget_eb_over_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] a level",
   "ru": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] за уровень"
+ },
+ "je_space_race_widget_eb_over_tt": {
+  "en": "#header Past Capacity#!\\nWhat a $building_space_mine$ level past all of our room earns a week at today's prices, before other modifiers. It works as $sr_ground_mixed$ ground at a [concept_sr_base_grade] of #v −75%#!. It makes a quarter of a near-Earth level's goods and earns a quarter of its profit.",
+  "ru": "#header Сверх вместимости#!\\nСколько в неделю по сегодняшним ценам приносит уровень здания «$building_space_mine$» сверх всего нашего места, до учёта других модификаторов. Он работает как грунт типа $sr_ground_mixed$ при [Concept('concept_sr_base_grade','классе шахт')] #v −75%#!. Он производит четверть товаров, которые производит уровень на околоземных астероидах, и приносит четверть его прибыли."
  },
  "je_space_race_widget_eb_profit_tt": {
   "en": "What a level working here earns a week at today's prices, before other modifiers: the value of its goods less the cost of its inputs, at the site's [concept_sr_base_grade] and [concept_sr_ground_type], for the methods our levels run. The checkbox compares sites by this figure.",
@@ -5344,8 +5348,8 @@
   "ru": "Уровни, ожидающие перераспределения"
  },
  "je_space_race_widget_eb_unassigned_tt": {
-  "en": "Our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Unassigned levels go to the best grade with room as they are built. Those already working stay where they are.",
-  "ru": "Наши уровни здания «$building_space_mine$», построенные и стоящие в очереди, которых не берёт назначение ни одного объекта. «+» объекта требует таких уровней, чтобы их разместить, а «−» возвращает уровни. Неназначенные уровни по мере строительства идут в лучший класс, где есть место. Уже работающие остаются на месте."
+  "en": "Levels pending reassignment are our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Those already working stay where they are. The rest go to the best grade with room as they are built.",
+  "ru": "Уровни, ожидающие перераспределения, — это наши уровни здания «$building_space_mine$», построенные и стоящие в очереди, которых не берёт назначение ни одного объекта. «+» объекта требует таких уровней, чтобы их разместить, а «−» возвращает уровни. Уже работающие остаются на месте. Остальные по мере строительства идут в лучший класс, где есть место."
  },
  "je_space_race_widget_ebase_label": {
   "en": "Extraplanetary Mine levels / room",
@@ -5356,8 +5360,8 @@
   "ru": "Уровни внепланетных шахт в очереди"
  },
  "je_space_race_widget_ebase_tt": {
-  "en": "#header Extraplanetary Mine Room#!\\nWith $asteroid_mining$, the $sr_site_name_near_earth$ give room for 10 $building_space_mine$ levels. Each colony we hold adds its own room, from 50 levels up to 300 at $sr_site_name_psyche$. Each staffed level of a colony's Mining Complexes adds 50 more. A level works at its site's [concept_sr_base_grade], and makes the goods that site's [concept_sr_ground_type] holds. The Colonies section's Mines view sets which site each level works. A level past all of our room works at −75%. Our levels now work at [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% throughput on average.",
-  "ru": "#header Место для внепланетных шахт#!\\nС технологией $asteroid_mining$ $sr_site_name_near_earth$ дают место для 10 уровней здания «$building_space_mine$». Каждая наша колония добавляет своё место: от 50 уровней до 300 на объекте $sr_site_name_psyche$. Каждый укомплектованный уровень «Добывающих комплексов» колонии добавляет ещё 50. Уровень работает при [Concept('concept_sr_base_grade','классе шахт')] своего объекта и производит товары, которые содержит [concept_sr_ground_type|l] этого объекта. Вид «Шахты» раздела «Колонии» задаёт, где работает каждый уровень. Уровень сверх всего нашего места работает на −75%. Наши уровни сейчас в среднем работают с пропускной способностью [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]%."
+  "en": "#header Extraplanetary Mine Room#!\\nWith $asteroid_mining$, the $sr_site_name_near_earth$ give room for 10 $building_space_mine$ levels. Each colony we hold adds its own room, from 50 levels up to 300 at $sr_site_name_psyche$. Each staffed level of a colony's Mining Complexes adds 50 more. A level works at its site's [concept_sr_base_grade], and makes the goods that site's [concept_sr_ground_type] holds. The Colonies section's Mines view sets which site each level works. A level past capacity works at −75%. Our levels now work at [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% throughput on average.",
+  "ru": "#header Место для внепланетных шахт#!\\nС технологией $asteroid_mining$ $sr_site_name_near_earth$ дают место для 10 уровней здания «$building_space_mine$». Каждая наша колония добавляет своё место: от 50 уровней до 300 на объекте $sr_site_name_psyche$. Каждый укомплектованный уровень «Добывающих комплексов» колонии добавляет ещё 50. Уровень работает при [Concept('concept_sr_base_grade','классе шахт')] своего объекта и производит товары, которые содержит [concept_sr_ground_type|l] этого объекта. Вид «Шахты» раздела «Колонии» задаёт, где работает каждый уровень. Уровень сверх вместимости работает на −75%. Наши уровни сейчас в среднем работают с пропускной способностью [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]%."
  },
  "je_space_race_widget_effects_header": {
   "en": "Program Effects",
@@ -7644,8 +7648,8 @@
   "ru": "#b Следующий уровень#!, с учётом стоящих в очереди, идёт на #b [Country.GetCustom('sr_eb_place_next')]#!:\\n[concept_sr_ground_type]: [Country.GetCustom('sr_eb_place_next_type')]\\n[concept_sr_base_grade]: #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|+0]%#!\\nДоход уровня: @money!#v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_profit')|D]#! в неделю по нынешним ценам"
  },
  "je_space_race_widget_ovc_ebase_tt_past": {
-  "en": "#b The next level#!, queued levels counted, is past all of our room, where a level works at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! and counts as $sr_ground_mixed$ ground.",
-  "ru": "#b Следующий уровень#!, с учётом стоящих в очереди, выходит за всё наше место: там уровень работает на #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! и считается грунтом типа $sr_ground_mixed$."
+  "en": "#b The next level#!, queued levels counted, is past capacity, where a level works at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! and counts as $sr_ground_mixed$ ground.",
+  "ru": "#b Следующий уровень#!, с учётом стоящих в очереди, выходит за пределы вместимости: там уровень работает на #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! и считается грунтом типа $sr_ground_mixed$."
  },
  "je_space_race_widget_ovc_modules_cap": {
   "en": "Modules",
