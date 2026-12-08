@@ -355,5 +355,19 @@
  "Extraplanetary Mine Room": "Место для внепланетных шахт",
  "Mine Grade": "Класс шахт",
  "colony ships": "колониальные корабли",
- "colony ship": "колониальный корабль"
+ "colony ship": "колониальный корабль",
+ "Monopoly Charter": "Монопольная хартия",
+ "Golden Share": "Золотая акция",
+ "Special Oversight": "Особый надзор",
+ "Patronage Appointments": "Назначения по протекции",
+ "Procurement Contract": "Государственный контракт",
+ "Legal Recognition": "Правовое признание",
+ "Targeted Throttling": "Точечное ограничение",
+ "State Media Access": "Доступ к государственным СМИ",
+ "Cartel Rent Levy": "Сбор с картельной ренты",
+ "Compulsory IP Licensing": "Принудительное лицензирование интеллектуальной собственности",
+ "Secret Network": "Тайная сеть",
+ "Open Body": "Открытая часть",
+ "Cultural Friction": "Культурное трение",
+ "Proscription": "Запрет"
 }

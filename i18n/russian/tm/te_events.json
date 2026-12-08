@@ -26199,6 +26199,38 @@
   "en": "Asked to Take Sides",
   "ru": "Просят выбрать сторону"
  },
+ "te_pa.480.a": {
+  "en": "Let it lapse.",
+  "ru": "Пусть соглашение утратит силу."
+ },
+ "te_pa.480.b": {
+  "en": "Enforce it.",
+  "ru": "Навязать его."
+ },
+ "te_pa.480.d": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] accepted a state monitor on its books in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the monitor in place against its will, or let the agreement lapse.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] согласилась принять государственного наблюдателя в своей бухгалтерии в обмен на наше расположение, а теперь у нас его недостаточно, чтобы продолжать платить. Мы можем оставить наблюдателя на месте против её воли или позволить соглашению истечь."
+ },
+ "te_pa.480.d_gold": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to give the state a share with a veto at its board, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the share against its will, or let the agreement lapse.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] согласилась дать государству долю с правом вето в своём совете директоров в обмен на наше расположение, а теперь у нас его недостаточно, чтобы продолжать платить. Мы можем сохранить долю против её воли или позволить соглашению истечь."
+ },
+ "te_pa.480.d_ip": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to license its patents to all comers in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the licenses in force against its will, or let the agreement lapse.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] согласилась лицензировать свои патенты всем желающим в обмен на наше расположение, а теперь у нас его недостаточно, чтобы продолжать платить. Мы можем сохранить лицензии в силе против её воли или позволить соглашению истечь."
+ },
+ "te_pa.480.d_org": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] accepted that the police watch it, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep watching it against its will, or let the agreement lapse.",
+  "ru": "Организация «[GetPlayer.GetCustom('te_pa_org_name_cn')]» согласилась на полицейское наблюдение за собой в обмен на наше расположение, а теперь у нас его недостаточно, чтобы продолжать платить. Мы можем сохранить наблюдение против её воли или позволить соглашению истечь."
+ },
+ "te_pa.480.f": {
+  "en": "\\\"They signed because we were their friends,\\\" the undersecretary said. \\\"We have spent the friendship. Either the arrangement becomes an order, or it ends.\\\"",
+  "ru": "«Они подписали, потому что мы были им друзьями», — сказал заместитель министра. «Мы растратили эту дружбу. Либо договорённость станет приказом, либо она закончится»."
+ },
+ "te_pa.480.t": {
+  "en": "An Agreement Comes Due",
+  "ru": "Соглашение требует расчёта"
+ },
  "te_pa.5.a": {
   "en": "The law applies to all, chartered or not.",
   "ru": "Закон применяется ко всем, с хартией или без."
@@ -29878,6 +29910,10 @@
  "wonder_events.23.b": {
   "en": "Classify the incident. National security demands it.",
   "ru": "Засекретить инцидент. Этого требует национальная безопасность."
+ },
+ "wonder_events.23.c": {
+  "en": "Relieve the station's command and open an inquiry.",
+  "ru": "Отстранить командование станции и начать расследование."
  },
  "wonder_events.23.d": {
   "en": "A targeting fault on the orbital battlestation released a kinetic impactor on a path nobody had ordered. It came down in the sea off a coastal city, and the shock broke windows along the waterfront, overturned small boats in the harbor and injured dozens of people on shore.",

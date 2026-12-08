@@ -3203,6 +3203,30 @@
   "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
   "ru": "Подходит срок обязательства перед компанией [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
+ "notification_te_pa_pv_counter_note_desc": {
+  "en": "Our privileges have made the organization of the [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] entitled, and its Demand runs against what the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wants. The [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] turns toward revolt, and stays more radical while the organization is past the line.",
+  "ru": "Наши привилегии избаловали организацию политического движения «[SCOPE.sPoliticalMovement('te_pa_note_by').GetName]», и её Требование противоречит тому, чего хочет движение «[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]». Движение «[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]» склоняется к мятежу и остаётся более радикальным, пока организация остаётся за чертой."
+ },
+ "notification_te_pa_pv_counter_note_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Turned Toward Revolt",
+  "ru": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: тяга к мятежу"
+ },
+ "notification_te_pa_pv_neg_short_desc": {
+  "en": "Our Favor with [SCOPE.sCompany('te_pa_note_firm').GetName] won't cover another year of the liability it accepted. At the next charge we must enforce it against the firm's will or let it lapse.",
+  "ru": "Нашего Расположения с компанией [SCOPE.sCompany('te_pa_note_firm').GetName] не хватит ещё на год принятого ею обременения. При следующем списании мы должны навязать его против воли компании или дать ему истечь."
+ },
+ "notification_te_pa_pv_neg_short_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Favor Running Short",
+  "ru": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Расположение на исходе"
+ },
+ "notification_te_pa_pv_neg_short_org_desc": {
+  "en": "Our Favor with the [GetPlayer.GetCustom('te_pa_org_name_cn')] won't cover another year of the oversight it accepted. At the next charge we must enforce it against the organization's will or let it lapse.",
+  "ru": "Нашего Расположения с организацией «[GetPlayer.GetCustom('te_pa_org_name_cn')]» не хватит ещё на год принятого ею надзора. При следующем списании мы должны навязать его против воли организации или дать ему истечь."
+ },
+ "notification_te_pa_pv_neg_short_org_name": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')]: Favor Running Short",
+  "ru": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: Расположение на исходе"
+ },
  "notification_te_pa_rights_broken_desc": {
   "en": "We pledged [SCOPE.sCompany('te_pa_note_firm').GetName] a legal basis for a concession in [SCOPE.sState('te_pa_note_state').GetName] and did not obtain one in time. It counts as a refusal: the company's Grievance rises by #v 1#! and it loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! Connections.",
   "ru": "Мы обещали компании [SCOPE.sCompany('te_pa_note_firm').GetName] правовую основу для концессии в области [SCOPE.sState('te_pa_note_state').GetName] и не получили её вовремя. Это считается отказом: Недовольство компании растёт на #v 1#!, а её Связи падают на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#!."

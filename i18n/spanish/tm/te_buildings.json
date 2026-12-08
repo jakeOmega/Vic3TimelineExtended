@@ -1660,8 +1660,8 @@
   "es": "Batería tierra-órbita"
  },
  "building_orbital_defense_battery_desc": {
-  "en": "Interceptor silos, and later lasers, aimed at the sky over our own territory. Each level fires on every enemy fleet in Earth orbit every month, by its production method, from states we control. Ground lasers also sweep small debris out of low orbit while we are at peace.",
-  "es": "Silos de interceptores y, más adelante, láseres, apuntados al cielo sobre nuestro propio territorio. Cada nivel dispara cada mes contra todas las flotas enemigas en órbita terrestre, según su método de producción, desde Estados que controlamos. Los láseres terrestres también barren los restos pequeños de la órbita baja mientras estemos en paz."
+  "en": "Interceptor silos, and later lasers, aimed at the sky over our own territory. One battery can stand in each state. Each fires on every enemy fleet in Earth orbit every month, by its production method, from states we control. Ground lasers also sweep small debris out of low orbit while we are at peace. Either method adds to its state's defense against a [concept_nuclear_strike], scaled by staffing.",
+  "es": "Silos de interceptores y, más adelante, láseres, apuntados al cielo sobre nuestro propio territorio. Cada estado puede tener una batería. Cada una dispara cada mes contra todas las flotas enemigas en órbita terrestre, según su método de producción, desde estados que controlamos. Los láseres terrestres también barren los restos pequeños de la órbita baja mientras estemos en paz. Cualquiera de los dos métodos refuerza la defensa de su estado contra un [concept_nuclear_strike|l], en proporción al personal."
  },
  "building_orient_express_sirkeci_terminal": {
   "en": "Orient Express Sirkeci Terminal",

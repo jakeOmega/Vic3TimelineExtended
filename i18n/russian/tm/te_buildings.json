@@ -1660,8 +1660,8 @@
   "ru": "Наземно-орбитальная батарея"
  },
  "building_orbital_defense_battery_desc": {
-  "en": "Interceptor silos, and later lasers, aimed at the sky over our own territory. Each level fires on every enemy fleet in Earth orbit every month, by its production method, from states we control. Ground lasers also sweep small debris out of low orbit while we are at peace.",
-  "ru": "Ракеты-перехватчики, а позднее лазеры, нацеленные в небо над нашей территорией. Каждый уровень ежемесячно поражает каждый вражеский флот на околоземной орбите, в зависимости от метода производства, из подконтрольных нам областей. Наземные лазеры также расчищают мелкий мусор на низкой орбите, пока мы живём в мире."
+  "en": "Interceptor silos, and later lasers, aimed at the sky over our own territory. One battery can stand in each state. Each fires on every enemy fleet in Earth orbit every month, by its production method, from states we control. Ground lasers also sweep small debris out of low orbit while we are at peace. Either method adds to its state's defense against a [concept_nuclear_strike], scaled by staffing.",
+  "ru": "Ракеты-перехватчики, а позднее лазеры, нацеленные в небо над нашей территорией. В каждой области может стоять одна батарея. Каждая ежемесячно поражает каждый вражеский флот на околоземной орбите, в зависимости от метода производства, из подконтрольных нам областей. Наземные лазеры также расчищают мелкий мусор на низкой орбите, пока мы живём в мире. Любой из методов повышает защиту своей области от [Concept('concept_nuclear_strike','ядерного удара')] пропорционально укомплектованности."
  },
  "building_orient_express_sirkeci_terminal": {
   "en": "Orient Express Sirkeci Terminal",

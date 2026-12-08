@@ -11,6 +11,10 @@
   "en": "Covert Warfare",
   "es": "Guerra encubierta"
  },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "es": "Fricción cultural"
+ },
  "rule_cultural_hegemony_rule": {
   "en": "Cultural Hegemony",
   "es": "Hegemonía cultural"
@@ -347,6 +351,14 @@
   "en": "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy.",
   "es": "Los países pueden erigir Grandes monumentos a su corona, república, revolución, líder, fe o nación. Lo que honra un monumento puede caer con el régimen que lo erigió, y el siguiente gobierno decide si lo derriba, lo reconsagra o lo conserva como patrimonio. Un ejército de ocupación puede llevárselo como trofeo."
  },
+ "setting_grand_monuments_historical": {
+  "en": "Grand Monuments: Historical Only",
+  "es": "Grandes monumentos: solo históricos"
+ },
+ "setting_grand_monuments_historical_desc": {
+  "en": "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies.",
+  "es": "Los Grandes monumentos que existían en 1836 siguen en pie, y la arqueología aún puede desenterrar los enterrados, pero ningún país puede construir uno nuevo ni se le pide que lo haga. Los regímenes aún caen, y los monumentos aún se rededican, se derriban o se llevan como trofeos."
+ },
  "setting_heir_education_disabled": {
   "en": "Heir Education Disabled",
   "es": "Educación del heredero desactivada"
@@ -466,6 +478,22 @@
  "setting_te_batch_investment_enabled_desc": {
   "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
   "es": "Acelera la fase tardía. Cuando los inversores de un país ponen en cola cientos de niveles de edificio a la semana, cada edificio que eligen en su propio país crece de golpe hasta una décima parte de su tamaño, en lugar de un nivel. En el extranjero siguen invirtiendo un nivel cada vez, así que va menos dinero allí."
+ },
+ "setting_te_cultural_friction_disabled": {
+  "en": "Cultural Friction Disabled",
+  "es": "Fricción cultural desactivada"
+ },
+ "setting_te_cultural_friction_disabled_desc": {
+  "en": "Newcomers cost a country nothing politically beyond what the base game gives. The national mood and hard times do not move the cultural majority and fascist movements either. Turned off mid-game, it applies within a year.",
+  "es": "Los recién llegados no cuestan nada a un país en lo político más allá de lo que da el juego base. El estado de ánimo nacional y las épocas difíciles tampoco mueven a los movimientos de mayoría cultural y fascista. Si se desactiva a mitad de partida, surte efecto en el plazo de un año."
+ },
+ "setting_te_cultural_friction_enabled": {
+  "en": "Cultural Friction Enabled",
+  "es": "Fricción cultural activada"
+ },
+ "setting_te_cultural_friction_enabled_desc": {
+  "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
+  "es": "Cada año un país mide cuántos recién llegados distintos de sus culturas principales llegan y se asientan. Esta fricción aumenta el apoyo a los movimientos de mayoría cultural y fascista, y la combatividad de sus organizaciones. Un ánimo radical y las épocas difíciles también aumentan ese apoyo."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

@@ -1684,8 +1684,8 @@
   "de": "Boden-Orbit-Batterie"
  },
  "building_orbital_defense_battery_desc": {
-  "en": "Interceptor silos, and later lasers, aimed at the sky over our own territory. Each level fires on every enemy fleet in Earth orbit every month, by its production method, from states we control. Ground lasers also sweep small debris out of low orbit while we are at peace.",
-  "de": "Abfangraketensilos und später Laser, die auf den Himmel über unserem eigenen Gebiet gerichtet sind. Jede Stufe feuert jeden Monat je nach Produktionsmethode auf jede feindliche Flotte im Erdorbit, und zwar aus Staaten, die wir kontrollieren. Bodenlaser fegen zudem in Friedenszeiten kleine Trümmerteile aus dem niedrigen Orbit."
+  "en": "Interceptor silos, and later lasers, aimed at the sky over our own territory. One battery can stand in each state. Each fires on every enemy fleet in Earth orbit every month, by its production method, from states we control. Ground lasers also sweep small debris out of low orbit while we are at peace. Either method adds to its state's defense against a [concept_nuclear_strike], scaled by staffing.",
+  "de": "Abfangraketensilos und später Laser, die auf den Himmel über unserem eigenen Gebiet gerichtet sind. In jedem Staat kann eine Batterie stehen. Jede feuert jeden Monat je nach Produktionsmethode auf jede feindliche Flotte im Erdorbit, und zwar aus Staaten, die wir kontrollieren. Bodenlaser fegen zudem in Friedenszeiten kleine Trümmerteile aus dem niedrigen Orbit. Beide Methoden erhöhen die Abwehr ihres Staates gegen einen [concept_nuclear_strike], skaliert nach der Besetzung."
  },
  "building_orient_express_sirkeci_terminal": {
   "en": "Orient Express Sirkeci Terminal",

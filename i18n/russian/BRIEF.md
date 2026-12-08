@@ -199,6 +199,12 @@ The first run settled these mod words too, which are too short or too common for
 | a colony ship / a fleet's leg / a colony site's stage | колониальный корабль / этап / этап |
 | dispatch (sending colony ships out) and its settings / disband a fleet | отправка, «Автоматически», «Вручную» / расформировать |
 | an organization's local ("a Local") / secret cells / a state Separated from the Capital | местное отделение / тайные ячейки / «Оторванность от столицы», never *отделение* |
+| Private Actors: a privilege / a liability, Imposed or Negotiated / the Burden of liabilities | привилегия / обременение («навязанное», «согласованное») / бремя |
+| Entrenchment / Tenure / Entitled | укоренённость (never *окапывание*, the military option) / срок владения / избалованность, a noun: «впала в избалованность» |
+| an organization's three parts: open body / secret network / armed wing | открытая часть / тайная сеть / вооружённое крыло, never «открытая организация» |
+| Proscription / Golden Share / Monopoly Charter / National Champion | запрет / золотая акция / монопольная хартия / национальный чемпион |
+| State Payments (a firm's relief) | Государственные выплаты, on the label and in prose |
+| a firm's seat and its headquarters | штаб-квартира for both in prose; only the Map Room legend, which lists them side by side, says «Основная база» for the seat |
 
 Level and band names read as their labels do, quoted or agreeing with *уровень*: UN authority — Угасающий / Оспариваемый / Устоявшийся / Сильный / Надгосударственный; tradecraft — Необстрелянный / Новичок / Состоявшийся / Опытный / Ветеран; nuclear readiness — пониженная / обычная / усиленная; colonial stability — Упрочена / Стабильна / Напряжена / Рушится / Разваливается; UN standing — Образцовый / Уважаемый / Нейтральный / Плохой / Опозоренный; the UN authority pillars — Участие / Приверженность / Финансирование / Политика / Доверие / Результативность; seabed regimes — Открытый / Регулируемый / Схватка.
 

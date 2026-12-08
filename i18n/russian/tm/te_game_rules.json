@@ -11,6 +11,10 @@
   "en": "Covert Warfare",
   "ru": "Тайная война"
  },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "ru": "Культурное трение"
+ },
  "rule_cultural_hegemony_rule": {
   "en": "Cultural Hegemony",
   "ru": "Культурная гегемония"
@@ -347,6 +351,14 @@
   "en": "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy.",
   "ru": "Страны могут возводить Великие монументы в честь своей короны, республики, революции, лидера, веры или нации. То, что чтит монумент, может пасть вместе с режимом, который его воздвиг, а следующее правительство решает, снести ли его, посвятить заново или сохранить как наследие. Оккупационная армия может увезти его как трофей."
  },
+ "setting_grand_monuments_historical": {
+  "en": "Grand Monuments: Historical Only",
+  "ru": "Великие монументы: только исторические"
+ },
+ "setting_grand_monuments_historical_desc": {
+  "en": "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies.",
+  "ru": "Великие монументы, стоявшие в 1836 году, остаются на месте, а археология по-прежнему может откопать погребённые, но ни одна страна не может построить новый, и никто этого не требует. Режимы по-прежнему падают, монументы по-прежнему переосвящаются, сносятся или увозятся как трофеи."
+ },
  "setting_heir_education_disabled": {
   "en": "Heir Education Disabled",
   "ru": "Образование наследника отключено"
@@ -466,6 +478,22 @@
  "setting_te_batch_investment_enabled_desc": {
   "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
   "ru": "Ускоряет позднюю игру. Когда инвесторы страны ставят в очередь сотни уровней зданий в неделю, каждое выбранное ими дома здание растёт сразу до десятой доли своего размера, а не на один уровень. За рубежом они по-прежнему инвестируют по одному уровню, поэтому туда уходит меньше их денег."
+ },
+ "setting_te_cultural_friction_disabled": {
+  "en": "Cultural Friction Disabled",
+  "ru": "Культурное трение отключено"
+ },
+ "setting_te_cultural_friction_disabled_desc": {
+  "en": "Newcomers cost a country nothing politically beyond what the base game gives. The national mood and hard times do not move the cultural majority and fascist movements either. Turned off mid-game, it applies within a year.",
+  "ru": "Приезжие ничего не стоят стране в политическом плане сверх того, что даёт базовая игра. Настроение нации и тяжёлые времена также не влияют на движения культурного большинства и фашистов. Если отключить правило посреди игры, оно начнёт действовать в течение года."
+ },
+ "setting_te_cultural_friction_enabled": {
+  "en": "Cultural Friction Enabled",
+  "ru": "Культурное трение включено"
+ },
+ "setting_te_cultural_friction_enabled_desc": {
+  "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
+  "ru": "Каждый год страна измеряет, сколько приезжих, не похожих на её основные культуры, прибывает и оседает. Это трение повышает поддержку движений культурного большинства и фашистов, а также воинственность их организаций. Радикальное настроение и тяжёлые времена тоже повышают эту поддержку."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
