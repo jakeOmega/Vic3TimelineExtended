@@ -2438,3 +2438,20 @@ cells. What only the game shows:
 4. **No gaps.** Exactly one figure shows in each row and on each page, and nothing jumps in width when the color
    changes (a yellow `bold` figure doesn't elide at the widest "999.9K / 999.9K").
 5. **The hover.** The People hover names the three colors and their shares, with Green and Yellow in their colors.
+
+## A colony's banner in the Colonies window (2026-12-08)
+
+The owner: "we have an event image for the founding of each colony in the space race. Can we insert a cutout from each
+as a banner image for each colony?" Each colony's page now opens on a 960 × 140 strip of its founding picture
+(`colony_banner_<key>.dds`, cut by `scripts/image_pipeline/gen_colony_banners.py`), with its icon, name and location
+over the strip's left end on a dark fade. `test_colony_banners.py` holds the strips, the files and the slot together;
+no self-check. What only the game shows:
+
+1. **It draws.** Open the Colonies window on several colonies (Moon, Mars, a Jovian and a Saturnian one): each page
+   shows its own picture, not magenta and not another world's, and switching colonies in the list switches it.
+2. **The name reads.** The name and the location under it read clearly over the fade on the brightest strips
+   (Hygiea's ice, Iapetus's snow, Shackleton's regolith), and the world's icon sits in its box at the lower left.
+3. **Nothing is stretched or cut.** The strip fills the header edge to edge at its own shape; the divider still runs
+   under it.
+4. **The page.** The columns start under the banner; on a world with Terraforming the last module lines are a scroll
+   down (the window kept its 860 height).
