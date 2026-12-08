@@ -463,6 +463,14 @@
   "en": "An increase or decrease, in points, to the yearly chance that each of a firm's secrets is exposed. A captured regulator and secret campaign money are such secrets. Proof against an unproven cartel is found at the same chance. A captured regulator lowers the chance of finding proof against its own firm's cartel. The chance stays between 0% and 50%.",
   "ru": "Повышение или снижение (в пунктах) годового шанса раскрытия каждого секрета компании. Такие секреты — захваченный регулятор и тайные деньги на кампанию. Доказательства против недоказанного картеля находятся с тем же шансом. Захваченный регулятор снижает шанс найти доказательства против картеля своей компании. Шанс держится между 0% и 50%."
  },
+ "country_friction_heritage_weight_add": {
+  "en": "[concept_cultural_friction] Heritage Weight",
+  "ru": "Вес наследия в [Concept('concept_cultural_friction','культурном трении')]"
+ },
+ "country_friction_heritage_weight_add_desc": {
+  "en": "An increase or decrease to how much a newcomer's heritage counts toward Cultural Friction.",
+  "ru": "Увеличивает или уменьшает, насколько наследие вновь прибывшего учитывается в Культурном трении."
+ },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
   "ru": "Величие каждого монумента для легитимности и авторитета"
@@ -1222,6 +1230,102 @@
  "country_policy_rate_floor_add_desc": {
   "en": "The lowest rate your central bank is able to set. Normally nothing below zero: charge savers to keep money in a bank and they will keep it in cash instead. A currency with no cash to keep can be pushed past that point.",
   "ru": "Наименьшая ставка, которую способен установить ваш центральный банк. Обычно не ниже нуля: если брать со вкладчиков плату за хранение денег в банке, они станут держать их наличными. Валюту, у которой нет наличных, можно опустить ниже этой отметки."
+ },
+ "country_pv_champ_cost_mult": {
+  "en": "National Champion Upkeep",
+  "ru": "Содержание национальных чемпионов"
+ },
+ "country_pv_champ_cost_mult_desc": {
+  "en": "How much more or less authority each National Champion takes. A champion never costs less than a quarter of its base.",
+  "ru": "Насколько больше или меньше авторитета требует каждый национальный чемпион. Чемпион никогда не обходится дешевле четверти от базовой стоимости."
+ },
+ "country_pv_gold_cost_mult": {
+  "en": "Golden Share Upkeep",
+  "ru": "Содержание золотых акций"
+ },
+ "country_pv_gold_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",
+  "ru": "Насколько больше или меньше бюрократии требует каждая золотая акция, которой государство владеет в компании."
+ },
+ "country_pv_ip_cost_mult": {
+  "en": "Compulsory Licensing Upkeep",
+  "ru": "Содержание принудительного лицензирования"
+ },
+ "country_pv_ip_cost_mult_desc": {
+  "en": "How much more or less authority each firm whose patents are licensed by order takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая компания, патенты которой лицензируются по приказу."
+ },
+ "country_pv_media_cost_mult": {
+  "en": "State Media Access Upkeep",
+  "ru": "Содержание доступа к государственным СМИ"
+ },
+ "country_pv_media_cost_mult_desc": {
+  "en": "How much more or less authority each organization with access to the state's media takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая организация с доступом к государственным СМИ."
+ },
+ "country_pv_media_legit_add": {
+  "en": "State Media Access Legitimacy Cost",
+  "ru": "Цена легитимности за доступ к государственным СМИ"
+ },
+ "country_pv_media_legit_add_desc": {
+  "en": "The legitimacy each grant of access to the state's media costs while it stands.",
+  "ru": "Легитимность, которой стоит каждое предоставление доступа к государственным СМИ, пока оно действует."
+ },
+ "country_pv_ovo_cost_mult": {
+  "en": "Special Oversight Upkeep, Organizations",
+  "ru": "Содержание особого надзора: организации"
+ },
+ "country_pv_ovo_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each organization under special oversight takes.",
+  "ru": "Насколько больше или меньше бюрократии требует каждая организация под особым надзором."
+ },
+ "country_pv_ovs_cost_mult": {
+  "en": "Special Oversight Upkeep, Firms",
+  "ru": "Содержание особого надзора: компании"
+ },
+ "country_pv_ovs_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each firm under special oversight takes.",
+  "ru": "Насколько больше или меньше бюрократии требует каждая компания под особым надзором."
+ },
+ "country_pv_pat_cost_mult": {
+  "en": "Patronage Upkeep",
+  "ru": "Содержание покровительства"
+ },
+ "country_pv_pat_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than a quarter of its base.",
+  "ru": "Насколько больше или меньше бюрократии и авторитета требует каждое предоставление назначений по протекции. Предоставление никогда не обходится дешевле четверти от базовой стоимости."
+ },
+ "country_pv_pat_legit_add": {
+  "en": "Patronage Legitimacy Cost",
+  "ru": "Цена легитимности за покровительство"
+ },
+ "country_pv_pat_legit_add_desc": {
+  "en": "The legitimacy each grant of patronage appointments costs while it stands.",
+  "ru": "Легитимность, которой стоит каждое предоставление назначений по протекции, пока оно действует."
+ },
+ "country_pv_proc_cost_mult": {
+  "en": "Procurement Contract Upkeep",
+  "ru": "Содержание государственных контрактов"
+ },
+ "country_pv_proc_cost_mult_desc": {
+  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than a quarter of its base authority.",
+  "ru": "Насколько больше или меньше авторитета требует каждый государственный контракт. Еженедельные выплаты по контракту зависят от компании, а не от закона. Контракт никогда не требует меньше четверти базового авторитета."
+ },
+ "country_pv_seat_cost_mult": {
+  "en": "Council Seat Upkeep",
+  "ru": "Содержание мест в совете"
+ },
+ "country_pv_seat_cost_mult_desc": {
+  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than a quarter of its base.",
+  "ru": "Насколько больше или меньше авторитета требует каждое место в совете, предоставленное компании. Место никогда не обходится дешевле четверти от базовой стоимости."
+ },
+ "country_pv_thr_cost_mult": {
+  "en": "Throttling Upkeep",
+  "ru": "Содержание ограничений СМИ"
+ },
+ "country_pv_thr_cost_mult_desc": {
+  "en": "How much more or less authority each organization whose outlets are throttled takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая организация, чьи СМИ ограничены."
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",

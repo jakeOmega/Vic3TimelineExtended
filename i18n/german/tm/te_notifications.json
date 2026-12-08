@@ -3203,6 +3203,30 @@
   "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
   "de": "Eine Zusage an [SCOPE.sCompany('te_pa_note_firm').GetName] wird fällig"
  },
+ "notification_te_pa_pv_counter_note_desc": {
+  "en": "Our privileges have made the organization of the [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] entitled, and its Demand runs against what the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wants. The [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] turns toward revolt, and stays more radical while the organization is past the line.",
+  "de": "Unsere Privilegien haben bei der Organisation der Bewegung [SCOPE.sPoliticalMovement('te_pa_note_by').GetName] eine Anspruchshaltung entstehen lassen, und ihre Forderung läuft dem zuwider, was die Bewegung [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] will. Die Bewegung [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] wendet sich dem Aufstand zu und bleibt radikaler, solange die Organisation über der Grenze liegt."
+ },
+ "notification_te_pa_pv_counter_note_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Turned Toward Revolt",
+  "de": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Dem Aufstand zugeneigt"
+ },
+ "notification_te_pa_pv_neg_short_desc": {
+  "en": "Our Favor with [SCOPE.sCompany('te_pa_note_firm').GetName] won't cover another year of the liability it accepted. At the next charge we must enforce it against the firm's will or let it lapse.",
+  "de": "Unsere Gunst bei [SCOPE.sCompany('te_pa_note_firm').GetName] reicht nicht für ein weiteres Jahr der Auflage, die das Unternehmen akzeptiert hat. Bei der nächsten Belastung müssen wir sie gegen den Willen des Unternehmens durchsetzen oder verfallen lassen."
+ },
+ "notification_te_pa_pv_neg_short_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Favor Running Short",
+  "de": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Gunst wird knapp"
+ },
+ "notification_te_pa_pv_neg_short_org_desc": {
+  "en": "Our Favor with the [GetPlayer.GetCustom('te_pa_org_name_cn')] won't cover another year of the oversight it accepted. At the next charge we must enforce it against the organization's will or let it lapse.",
+  "de": "Unsere Gunst bei der Organisation [GetPlayer.GetCustom('te_pa_org_name_cn')] reicht nicht für ein weiteres Jahr der Sonderaufsicht, die sie akzeptiert hat. Bei der nächsten Belastung müssen wir sie gegen den Willen der Organisation durchsetzen oder verfallen lassen."
+ },
+ "notification_te_pa_pv_neg_short_org_name": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')]: Favor Running Short",
+  "de": "Organisation [GetPlayer.GetCustom('te_pa_org_name_cn')]: Gunst wird knapp"
+ },
  "notification_te_pa_rights_broken_desc": {
   "en": "We pledged [SCOPE.sCompany('te_pa_note_firm').GetName] a legal basis for a concession in [SCOPE.sState('te_pa_note_state').GetName] and did not obtain one in time. It counts as a refusal: the company's Grievance rises by #v 1#! and it loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! Connections.",
   "de": "Wir haben [SCOPE.sCompany('te_pa_note_firm').GetName] eine Rechtsgrundlage für eine Konzession in [SCOPE.sState('te_pa_note_state').GetName] zugesagt und keine rechtzeitig beschafft. Es zählt als Ablehnung: Der Missstand des Unternehmens steigt um #v 1#!, und es verliert #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! Beziehungen."

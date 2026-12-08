@@ -45407,6 +45407,222 @@
   "en": "We can no longer set the tariff: our trade policy, a treaty, the Tax Code's customs or our place in another country's market forbids it. Nothing is pledged.",
   "de": "Wir können den Zoll nicht mehr festlegen: Unsere Handelspolitik, ein Vertrag, die Zölle der Steuerordnung oder unser Platz auf dem Markt eines anderen Landes verbieten es. Nichts wird zugesagt."
  },
+ "te_pa_pv_name_pat_1": {
+  "en": "Royal Sinecures and Prefects",
+  "de": "Königliche Pfründen und Präfekten"
+ },
+ "te_pa_pv_name_pat_2": {
+  "en": "Coalition Ministry and Civil-Service Quotas",
+  "de": "Koalitionsministerien und Beamtenquoten"
+ },
+ "te_pa_pv_name_pat_3": {
+  "en": "Technocratic Directorate Appointments",
+  "de": "Ernennungen im technokratischen Direktorat"
+ },
+ "te_pa_pv_name_proc_1": {
+  "en": "Royal Purveyor",
+  "de": "Königlicher Hoflieferant"
+ },
+ "te_pa_pv_name_proc_2": {
+  "en": "Defense and Infrastructure Prime Contractor",
+  "de": "Hauptauftragnehmer für Verteidigung und Infrastruktur"
+ },
+ "te_pa_pv_name_proc_3": {
+  "en": "Megaproject Anchor Tenant",
+  "de": "Ankerkunde für Megaprojekte"
+ },
+ "te_pa_pv_name_recog": {
+  "en": "Legal Recognition",
+  "de": "Rechtliche Anerkennung"
+ },
+ "te_pa_pv_name_seat_1": {
+  "en": "Royal Trade Council",
+  "de": "Königlicher Handelsrat"
+ },
+ "te_pa_pv_name_seat_2": {
+  "en": "Sectoral Advisory Board",
+  "de": "Branchenbeirat"
+ },
+ "te_pa_pv_name_seat_3": {
+  "en": "Strategic Resource Directorate",
+  "de": "Direktorat für strategische Ressourcen"
+ },
+ "te_pa_pv_name_thr_1": {
+  "en": "Stamp-Duty Harassment",
+  "de": "Stempelsteuer-Schikanen"
+ },
+ "te_pa_pv_name_thr_2": {
+  "en": "Fairness Exclusion",
+  "de": "Fairness-Ausschluss"
+ },
+ "te_pa_pv_name_thr_3": {
+  "en": "Algorithmic Shadow-Banning",
+  "de": "Algorithmisches Shadow-Banning"
+ },
+ "te_pa_pv_no_champ_tt": {
+  "en": "It is not a National Champion already",
+  "de": "Es ist noch kein Nationaler Vorzeigekonzern"
+ },
+ "te_pa_pv_no_gold_tt": {
+  "en": "The state holds no golden share in it already",
+  "de": "Der Staat hält noch keine goldene Aktie daran"
+ },
+ "te_pa_pv_no_ip_tt": {
+  "en": "Its patents are not under compulsory licensing already",
+  "de": "Seine Patente unterliegen noch keiner Zwangslizenzierung"
+ },
+ "te_pa_pv_no_media_tt": {
+  "en": "It has no access to the state's media already",
+  "de": "Es hat noch keinen Zugang zu den Staatsmedien"
+ },
+ "te_pa_pv_no_ovo_tt": {
+  "en": "It is not under special oversight already",
+  "de": "Es steht noch nicht unter Sonderaufsicht"
+ },
+ "te_pa_pv_no_pat_tt": {
+  "en": "It holds no patronage appointments already",
+  "de": "Es hat noch keine Ämterpatronage"
+ },
+ "te_pa_pv_no_proc_tt": {
+  "en": "It holds no procurement contract already",
+  "de": "Es hat noch keinen Beschaffungsvertrag"
+ },
+ "te_pa_pv_no_seat_tt": {
+  "en": "It holds no council seat already",
+  "de": "Es hat noch keinen Ratssitz"
+ },
+ "te_pa_pv_no_thr_tt": {
+  "en": "Its outlets are not throttled",
+  "de": "Seine Kanäle werden nicht gedrosselt"
+ },
+ "te_pa_pv_om_griev_tt": {
+  "en": "The actor is [concept_te_pa_pv_entitled], so its [concept_te_pa_grievance] also rises by half its [concept_te_pa_pv_entr].",
+  "de": "Der Akteur hat eine [concept_te_pa_pv_entitled], daher steigt auch sein [concept_te_pa_grievance] um die Hälfte seiner [concept_te_pa_pv_entr]."
+ },
+ "te_pa_pv_om_talks_tt": {
+  "en": "The organization is [concept_te_pa_pv_entitled]. Therefore, it will turn down any counter that drops its Demand.",
+  "de": "Die Organisation hat eine [concept_te_pa_pv_entitled]. Daher lehnt sie jedes Gegenangebot ab, das ihre Forderung fallen lässt."
+ },
+ "te_pa_pv_ovo_covert_tt": {
+  "en": "Under $law_guaranteed_liberties$ or $law_strong_privacy_rights$ it is covert. Each year it may come out, at the organization's exposure chance. If it does, its Grievance jumps by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_out_griev')|0]#! and we lose #v 5#! legitimacy for five years.",
+  "de": "Unter einem der Gesetze $law_guaranteed_liberties$ oder $law_strong_privacy_rights$ erfolgt sie verdeckt. Jedes Jahr kann sie mit dem Aufdeckungsrisiko der Organisation ans Licht kommen. Geschieht das, springt der Missstand der Organisation um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_out_griev')|0]#! nach oben, und wir verlieren fünf Jahre lang #v 5#! Legitimität."
+ },
+ "te_pa_pv_ovo_imp_btn": {
+  "en": "Impose Oversight",
+  "de": "Sonderaufsicht auferlegen"
+ },
+ "te_pa_pv_ovo_imp_btn_tt": {
+  "en": "#b $te_pa_pv_ovo_imp_btn$#!\\nIts exposure chance is #v [ScriptContainer.GetVariableValue('te_pa_r_oexpose')|0]%#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_pv_ovo_imp_btn$#!\\nDas Aufdeckungsrisiko beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_oexpose')|0]%#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_pv_ovo_imp_does_tt": {
+  "en": "We put the organization under [concept_te_pa_pv_oversight] by the police, against its will. The chance its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] are found out rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! over the year. Its cells' [Concept('concept_te_pa_ceiling','ceiling')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_up_bur')|0]#! bureaucracy, less under some laws, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_up_auth')|0]#! authority while it holds.",
+  "de": "Wir stellen die Organisation gegen ihren Willen durch die Polizei unter [concept_te_pa_pv_oversight]. Das Risiko, dass ihre [Concept('concept_te_pa_cells','geheimen Zellen')] und ihr [Concept('concept_te_pa_armed_wing','bewaffneter Arm')] aufgedeckt werden, steigt im Lauf des Jahres um bis zu #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!. Die [Concept('concept_te_pa_ceiling','Obergrenze')] ihrer geheimen Zellen liegt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! niedriger. Der Unterhalt beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_up_bur')|0]#! Bürokratie, unter manchen Gesetzen weniger, und #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_up_auth')|0]#! Autorität, solange sie besteht."
+ },
+ "te_pa_pv_ovo_imp_set_tt": {
+  "en": "The organization is put under [concept_te_pa_pv_oversight].",
+  "de": "Die Organisation wird unter [concept_te_pa_pv_oversight] gestellt."
+ },
+ "te_pa_pv_ovo_lift_btn": {
+  "en": "Lift the Oversight",
+  "de": "Sonderaufsicht aufheben"
+ },
+ "te_pa_pv_ovo_lift_does_tt": {
+  "en": "We call off the police and end its [concept_te_pa_pv_oversight]. It costs nothing.",
+  "de": "Wir rufen die Polizei zurück und beenden die [concept_te_pa_pv_oversight]. Das kostet nichts."
+ },
+ "te_pa_pv_ovo_neg_btn": {
+  "en": "Oversight by Agreement",
+  "de": "Sonderaufsicht per Vereinbarung"
+ },
+ "te_pa_pv_ovo_neg_btn_tt": {
+  "en": "#b $te_pa_pv_ovo_neg_btn$#!\\nIt costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_neg_favor')|0]#! Favor a year; the government holds #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#! with it.\\nIts exposure chance is #v [ScriptContainer.GetVariableValue('te_pa_r_oexpose')|0]%#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_pv_ovo_neg_btn$#!\\nSie kostet #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_neg_favor')|0]#! Gunst im Jahr; die Regierung hat dort #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\nDas Aufdeckungsrisiko beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_oexpose')|0]%#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_pv_ovo_neg_does_tt": {
+  "en": "The organization accepts [concept_te_pa_pv_oversight] by the police. The chance its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] are found out rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! over the year. Its cells' [Concept('concept_te_pa_ceiling','ceiling')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_up_bur')|0]#! bureaucracy while it holds, less under some laws, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_neg_favor')|0]#! of our Favor with it each year.",
+  "de": "Die Organisation akzeptiert [concept_te_pa_pv_oversight] durch die Polizei. Das Risiko, dass ihre [Concept('concept_te_pa_cells','geheimen Zellen')] und ihr [Concept('concept_te_pa_armed_wing','bewaffneter Arm')] aufgedeckt werden, steigt im Lauf des Jahres um bis zu #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!. Die [Concept('concept_te_pa_ceiling','Obergrenze')] ihrer geheimen Zellen liegt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! niedriger. Der Unterhalt beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_up_bur')|0]#! Bürokratie, solange sie besteht, unter manchen Gesetzen weniger, und jedes Jahr #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovo_neg_favor')|0]#! unserer Gunst bei ihr."
+ },
+ "te_pa_pv_ovo_neg_set_tt": {
+  "en": "The organization accepts [concept_te_pa_pv_oversight].",
+  "de": "Die Organisation akzeptiert [concept_te_pa_pv_oversight]."
+ },
+ "te_pa_pv_ovs_imp_does_tt": {
+  "en": "We put the firm under [concept_te_pa_pv_oversight] by a state monitor, against its will. The chance its secrets come out rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! over the year. Its [Concept('concept_te_pa_regulator','captured regulator')]'s [Concept('concept_te_pa_ceiling','ceiling')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower, and its open campaign money is capped at half. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy, less under some laws, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority while it holds.",
+  "de": "Wir stellen das Unternehmen gegen seinen Willen durch einen staatlichen Kontrolleur unter [concept_te_pa_pv_oversight]. Das Risiko, dass seine Geheimnisse ans Licht kommen, steigt im Lauf des Jahres um bis zu #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!. Die [Concept('concept_te_pa_ceiling','Obergrenze')] seiner [Concept('concept_te_pa_regulator','vereinnahmten Aufsicht')] liegt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! niedriger, und sein offen eingesetztes Kampagnengeld ist auf die Hälfte begrenzt. Der Unterhalt beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! Bürokratie, unter manchen Gesetzen weniger, und #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! Autorität, solange sie besteht."
+ },
+ "te_pa_pv_ovs_imp_set_tt": {
+  "en": "The firm is put under [concept_te_pa_pv_oversight].",
+  "de": "Das Unternehmen wird unter [concept_te_pa_pv_oversight] gestellt."
+ },
+ "te_pa_pv_ovs_lift_does_tt": {
+  "en": "We withdraw the monitor and end its [concept_te_pa_pv_oversight]. It costs nothing.",
+  "de": "Wir ziehen den Kontrolleur ab und beenden die [concept_te_pa_pv_oversight]. Das kostet nichts."
+ },
+ "te_pa_pv_ovs_neg_does_tt": {
+  "en": "The firm accepts [concept_te_pa_pv_oversight] by a state monitor. The chance its secrets come out rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! over the year. Its [Concept('concept_te_pa_regulator','captured regulator')]'s [Concept('concept_te_pa_ceiling','ceiling')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower, and its open campaign money is capped at half. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy while it holds, less under some laws, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_neg_favor')|0]#! of our [concept_te_pa_favor] with it each year.",
+  "de": "Das Unternehmen akzeptiert [concept_te_pa_pv_oversight] durch einen staatlichen Kontrolleur. Das Risiko, dass seine Geheimnisse ans Licht kommen, steigt im Lauf des Jahres um bis zu #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!. Die [Concept('concept_te_pa_ceiling','Obergrenze')] seiner [Concept('concept_te_pa_regulator','vereinnahmten Aufsicht')] liegt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! niedriger, und sein offen eingesetztes Kampagnengeld ist auf die Hälfte begrenzt. Der Unterhalt beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! Bürokratie, solange sie besteht, unter manchen Gesetzen weniger, und jedes Jahr #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_neg_favor')|0]#! unserer [concept_te_pa_favor] bei ihm."
+ },
+ "te_pa_pv_pat_grant_btn": {
+  "en": "Grant Patronage",
+  "de": "Ämterpatronage gewähren"
+ },
+ "te_pa_pv_pat_grant_does_tt": {
+  "en": "We give the organization [concept_te_pa_pv_pat], posts in the state for its leaders. Its [Concept('concept_te_pa_militancy','militancy')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_pat_mil')|0]#! lower, its movement grows calmer, and its interest group approves of us a little more. Its [Concept('concept_te_pa_open_body','open body')]'s [Concept('concept_te_pa_ceiling','ceiling')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_ceiling')|0]#! higher, and its [Concept('concept_te_pa_cells','cells')]' and [Concept('concept_te_pa_armed_wing','armed wing')]'s #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_ceiling')|0]#! lower. Its [concept_te_pa_connections] grow by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_conn_year')|0]#! a year more. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_bur')|0]#! bureaucracy and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_auth')|0]#! authority, more or less under the laws in force. Under laws that open the state to scrutiny it also costs legitimacy. The governing groups that oppose its demand resent it. Making it earns the organization's Favor #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_pat')|0]#!, once in #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years for the same grant.",
+  "de": "Wir geben der Organisation [concept_te_pa_pv_pat], Posten im Staat für ihre Führung. Ihre [Concept('concept_te_pa_militancy','Militanz')] liegt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_pat_mil')|0]#! niedriger, ihre Bewegung wird ruhiger, und die Zustimmung ihrer Interessengruppe zu uns steigt ein wenig. Die [Concept('concept_te_pa_ceiling','Obergrenze')] ihres [Concept('concept_te_pa_open_body','offenen Verbands')] liegt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_ceiling')|0]#! höher, die ihrer [Concept('concept_te_pa_cells','geheimen Zellen')] und ihres [Concept('concept_te_pa_armed_wing','bewaffneten Arms')] #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_ceiling')|0]#! niedriger. Ihre [concept_te_pa_connections] wachsen pro Jahr um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_conn_year')|0]#! stärker. Der Unterhalt beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_bur')|0]#! Bürokratie und #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_auth')|0]#! Autorität, je nach geltenden Gesetzen mehr oder weniger. Unter Gesetzen, die den Staat der Kontrolle öffnen, kostet sie außerdem Legitimität. Die regierenden Gruppen, die ihre Forderung ablehnen, nehmen das übel. Die Gewährung bringt uns #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_pat')|0]#! Gunst bei der Organisation ein, einmal alle #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! Jahre für dieselbe Gewährung."
+ },
+ "te_pa_pv_pat_revoke_btn": {
+  "en": "Revoke Patronage",
+  "de": "Ämterpatronage entziehen"
+ },
+ "te_pa_pv_pat_revoke_does_tt": {
+  "en": "We take back its [concept_te_pa_pv_pat].",
+  "de": "Wir nehmen zurück: [concept_te_pa_pv_pat]."
+ },
+ "te_pa_pv_patron": {
+  "en": "Patronage",
+  "de": "Patronage"
+ },
+ "te_pa_pv_patron_desc": {
+  "en": "Leaders of organizations this group backs hold posts in the state: a point of approval for each, up to three.",
+  "de": "Führungspersonen von Organisationen, die diese Gruppe unterstützt, haben Posten im Staat: ein Punkt Zustimmung für jede, bis zu drei."
+ },
+ "te_pa_pv_proc_grant_btn": {
+  "en": "Grant a Contract",
+  "de": "Vertrag gewähren"
+ },
+ "te_pa_pv_proc_grant_does_tt": {
+  "en": "We give the firm a [concept_te_pa_pv_proc], so the state becomes a standing buyer of its goods. The treasury pays the firm a weekly sum, set by its share of our buildings and held to a quarter of a percent of GDP a year. The sum reaches its [concept_te_pa_funds] each quarter. The firm therefore presses half as hard for [concept_te_pa_goal_survival] and [concept_te_pa_goal_market]. Its upkeep is the payments and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_proc_up_auth')|0]#! authority, more or less under the laws in force. Making it earns the firm's [concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_proc')|0]#!, once in #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years for the same grant.",
+  "de": "Wir geben dem Unternehmen einen [concept_te_pa_pv_proc], sodass der Staat zum ständigen Abnehmer seiner Güter wird. Die Staatskasse zahlt dem Unternehmen eine wöchentliche Summe, die sich nach seinem Anteil an unseren Gebäuden richtet und auf ein Viertelprozent des BIP im Jahr begrenzt ist. Die Summe fließt jedes Quartal in seine [concept_te_pa_funds]. Daher drängt das Unternehmen nur halb so stark auf [concept_te_pa_goal_survival] und [concept_te_pa_goal_market]. Der Unterhalt besteht aus den Zahlungen und #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_proc_up_auth')|0]#! Autorität, je nach geltenden Gesetzen mehr oder weniger. Die Gewährung bringt uns #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_proc')|0]#! [concept_te_pa_favor] beim Unternehmen ein, einmal alle #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! Jahre für dieselbe Gewährung."
+ },
+ "te_pa_pv_proc_law_tt": {
+  "en": "Neither $law_command_economy$ nor $law_cooperative_ownership$ is in force",
+  "de": "Weder $law_command_economy$ noch $law_cooperative_ownership$ ist in Kraft"
+ },
+ "te_pa_pv_proc_revoke_btn": {
+  "en": "Cancel the Contract",
+  "de": "Vertrag kündigen"
+ },
+ "te_pa_pv_proc_revoke_does_tt": {
+  "en": "We cancel its [concept_te_pa_pv_proc]. What the treasury has paid on it since the last quarter reaches the firm first.",
+  "de": "Wir kündigen seinen [concept_te_pa_pv_proc]. Was die Staatskasse seit dem letzten Quartal darauf gezahlt hat, geht zuerst an das Unternehmen."
+ },
+ "te_pa_pv_proc_set_tt": {
+  "en": "The firm gains a [concept_te_pa_pv_proc].",
+  "de": "Das Unternehmen erhält: [concept_te_pa_pv_proc]."
+ },
+ "te_pa_pv_resented": {
+  "en": "Resented Privileges",
+  "de": "Verübelte Privilegien"
+ },
+ "te_pa_pv_resented_desc": {
+  "en": "This group resents the grants the government holds out to some private actors, a point for each unit of their weight, for as long as they stand.",
+  "de": "Diese Gruppe nimmt der Regierung die Zuwendungen übel, die sie manchen privaten Akteuren zukommen lässt: ein Punkt für jede Einheit ihres Gewichts, solange sie bestehen."
+ },
+ "te_pa_pv_revoke_cost_tt": {
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
+  "de": "Sein [concept_te_pa_grievance] steigt und seine Gunst sinkt um die oben genannten Entzugskosten, die mit den Jahren, die es das Privileg hält, und mit seinen anderen Privilegien wachsen."
+ },
  "te_pa_pv_role_1_l": {
   "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_1')]",
   "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_1')]"
@@ -45467,6 +45683,38 @@
   "en": "its owners' group and its executive's own",
   "de": "die Gruppe seiner Eigentümer und die seines Geschäftsführers"
  },
+ "te_pa_pv_scandal": {
+  "en": "Covert Measures Exposed",
+  "de": "Verdeckte Maßnahmen aufgedeckt"
+ },
+ "te_pa_pv_scandal_desc": {
+  "en": "Our government acted against an organization in secret, under laws that guarantee its liberties, its privacy or its speech, and it has come out.",
+  "de": "Unsere Regierung ist heimlich gegen eine Organisation vorgegangen, unter Gesetzen, die deren Freiheiten, Privatsphäre oder Meinungsäußerung schützen, und das ist ans Licht gekommen."
+ },
+ "te_pa_pv_seat_calm": {
+  "en": "Posts in the State",
+  "de": "Posten im Staat"
+ },
+ "te_pa_pv_seat_calm_desc": {
+  "en": "The organization behind this movement holds patronage appointments, which calms the movement.",
+  "de": "Die Organisation hinter dieser Bewegung genießt Ämterpatronage, was die Bewegung beruhigt."
+ },
+ "te_pa_pv_seat_grant_btn": {
+  "en": "Grant a Council Seat",
+  "de": "Ratssitz gewähren"
+ },
+ "te_pa_pv_seat_grant_does_tt": {
+  "en": "We give the firm a [concept_te_pa_pv_seat], a place where laws are made. The firm presses a quarter less hard for [concept_te_pa_goal_law]. The [Concept('concept_te_pa_ceiling','ceilings')] of its [Concept('concept_te_pa_press','press')] and [Concept('concept_te_pa_foundation','foundation')] are #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_ceiling')|0]#! higher, and its [concept_te_pa_connections] grow by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_conn_year')|0]#! a year more. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_seat_up_auth')|0]#! authority while it holds, more or less under the laws in force. The interest groups hostile to business resent it. Making it earns the firm's [concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_seat')|0]#!, once in #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years for the same grant.",
+  "de": "Wir geben dem Unternehmen einen [concept_te_pa_pv_seat], einen Ort, an dem Gesetze gemacht werden. Das Unternehmen drängt ein Viertel weniger stark auf [concept_te_pa_goal_law]. Die [Concept('concept_te_pa_ceiling','Obergrenzen')] seiner [Concept('concept_te_pa_press','Presse')] und [Concept('concept_te_pa_foundation','Stiftung')] liegen #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_ceiling')|0]#! höher, und seine [concept_te_pa_connections] wachsen pro Jahr um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_seat_conn_year')|0]#! stärker. Der Unterhalt beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_seat_up_auth')|0]#! Autorität, solange er besteht, je nach geltenden Gesetzen mehr oder weniger. Die wirtschaftsfeindlichen Interessengruppen nehmen das übel. Die Gewährung bringt uns #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_seat')|0]#! [concept_te_pa_favor] beim Unternehmen ein, einmal alle #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! Jahre für dieselbe Gewährung."
+ },
+ "te_pa_pv_seat_law_tt": {
+  "en": "$law_anarchy$ is not in force",
+  "de": "$law_anarchy$ ist nicht in Kraft"
+ },
+ "te_pa_pv_seat_revoke_btn": {
+  "en": "Revoke the Seat",
+  "de": "Sitz entziehen"
+ },
  "te_pa_pv_side_1_against": {
   "en": "that most opposes [ScriptContainer.GetCustom('te_pa_pv_law_1')], as it does",
   "de": "die sich am stärksten gegen [ScriptContainer.GetCustom('te_pa_pv_law_1')] stellt, wie es selbst"
@@ -45499,6 +45747,34 @@
   "en": "that most favors $law_free_trade$, which it wants",
   "de": "die sich am stärksten für $law_free_trade$ einsetzt, das es will"
  },
+ "te_pa_pv_thr_covert_tt": {
+  "en": "Under $law_protected_speech$, $law_right_of_assembly$, $law_open_government$ or $law_net_neutrality$ it is covert. Each year it may come out, at the organization's exposure chance. If it does, its Grievance jumps by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_out_griev')|0]#! and we lose #v 5#! legitimacy for five years.",
+  "de": "Unter einem der Gesetze $law_protected_speech$, $law_right_of_assembly$, $law_open_government$ oder $law_net_neutrality$ erfolgt sie verdeckt. Jedes Jahr kann sie mit dem Aufdeckungsrisiko der Organisation ans Licht kommen. Geschieht das, springt der Missstand der Organisation um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_out_griev')|0]#! nach oben, und wir verlieren fünf Jahre lang #v 5#! Legitimität."
+ },
+ "te_pa_pv_thr_imp_btn": {
+  "en": "Throttle Its Outlets",
+  "de": "Kanäle drosseln"
+ },
+ "te_pa_pv_thr_imp_does_tt": {
+  "en": "We impose [concept_te_pa_pv_thr] on the organization, and the state chokes its outlets. Its movement draws people #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! slower, more with mass media and social media. Its [Concept('concept_te_pa_open_body','open body')]'s [Concept('concept_te_pa_ceiling','ceiling')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#! lower. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_thr_up_auth')|0]#! authority, less under the laws that control speech.",
+  "de": "Wir erlegen der Organisation [concept_te_pa_pv_thr] auf, und der Staat würgt ihre Kanäle ab. Ihre Bewegung zieht Menschen #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! langsamer an, mit Massenmedien und sozialen Medien noch stärker. Die [Concept('concept_te_pa_ceiling','Obergrenze')] ihres [Concept('concept_te_pa_open_body','offenen Verbands')] liegt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#! niedriger. Der Unterhalt beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_thr_up_auth')|0]#! Autorität, unter den Gesetzen zur Kontrolle der Meinungsäußerung weniger."
+ },
+ "te_pa_pv_thr_lift_btn": {
+  "en": "Stop the Throttling",
+  "de": "Drosselung beenden"
+ },
+ "te_pa_pv_thr_lift_does_tt": {
+  "en": "We lift its [concept_te_pa_pv_thr] and let its outlets be. It costs nothing.",
+  "de": "Wir heben die [concept_te_pa_pv_thr] auf und lassen ihre Kanäle gewähren. Das kostet nichts."
+ },
+ "te_pa_pv_throttle": {
+  "en": "Outlets Throttled",
+  "de": "Kanäle gedrosselt"
+ },
+ "te_pa_pv_throttle_desc": {
+  "en": "The state chokes the outlets of an organization of this movement.",
+  "de": "Der Staat würgt die Kanäle einer Organisation dieser Bewegung ab."
+ },
  "te_pa_pv_why_1_part": {
   "en": ", from [ScriptContainer.GetCustom('te_pa_pv_shw_1')] of its money, as [ScriptContainer.GetCustom('te_pa_pv_role_1')][ScriptContainer.GetCustom('te_pa_pv_nl_1')]",
   "de": ", von [ScriptContainer.GetCustom('te_pa_pv_shw_1')] seines Geldes, für [ScriptContainer.GetCustom('te_pa_pv_role_1')][ScriptContainer.GetCustom('te_pa_pv_nl_1')]"
@@ -45526,6 +45802,594 @@
  "te_pa_pv_why_old": {
   "en": ", from earlier money, which is fading: its money goes elsewhere now",
   "de": ", von früherem Geld, das verblasst: Sein Geld geht jetzt anderswohin"
+ },
+ "te_pa_pvg_at_15": {
+  "en": "at fifteen years",
+  "de": "nach fünfzehn Jahren"
+ },
+ "te_pa_pvg_axis_auth": {
+  "en": "authority",
+  "de": "Autorität"
+ },
+ "te_pa_pvg_axis_bur": {
+  "en": "bureaucracy",
+  "de": "Bürokratie"
+ },
+ "te_pa_pvg_axis_exp": {
+  "en": "a week",
+  "de": "pro Woche"
+ },
+ "te_pa_pvg_axis_legit": {
+  "en": "legitimacy",
+  "de": "Legitimität"
+ },
+ "te_pa_pvg_ban_dues": {
+  "en": "Its dues",
+  "de": "Seine Beiträge"
+ },
+ "te_pa_pvg_ban_dues_v": {
+  "en": "Cut by half",
+  "de": "Halbiert"
+ },
+ "te_pa_pvg_ban_lift_v": {
+  "en": "Nothing. The first lifting in ten years earns #G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#! Favor, and the legitimacy the ban cost ends.",
+  "de": "Nichts. Die erste Aufhebung innerhalb von zehn Jahren bringt #G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#! Gunst, und die vom Verbot verursachten Legitimitätskosten entfallen."
+ },
+ "te_pa_pvg_ban_mil_v": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_repress_banned')|0]#! higher",
+  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_repress_banned')|0]#! höher"
+ },
+ "te_pa_pvg_ban_now": {
+  "en": "At once",
+  "de": "Sofort"
+ },
+ "te_pa_pvg_ban_now_tt": {
+  "en": "The organization's [Concept('concept_te_pa_open_body','open body')] closes, and half that body's strength goes into its [Concept('concept_te_pa_cells','network')]. It loses half its Favor, and any recognition lapses. The button's hover lists each cost.",
+  "de": "Der [Concept('concept_te_pa_open_body','offene Verband')] der Organisation wird geschlossen, und die Hälfte der Stärke dieses Verbands geht in ihr [Concept('concept_te_pa_cells','geheimes Netzwerk')]. Sie verliert die Hälfte ihrer Gunst, und jede Anerkennung erlischt. Der Tooltip der Schaltfläche listet jeden Kostenpunkt auf."
+ },
+ "te_pa_pvg_ban_now_v": {
+  "en": "Its open body closes",
+  "de": "Ihr offener Verband wird geschlossen"
+ },
+ "te_pa_pvg_ban_under": {
+  "en": "Underground",
+  "de": "Untergrund"
+ },
+ "te_pa_pvg_ban_under_tt": {
+  "en": "The organization goes underground at once and stays there while the ban stands, though an armed one stays armed.",
+  "de": "Die Organisation geht sofort in den Untergrund und bleibt dort, solange das Verbot gilt; eine bewaffnete bleibt jedoch bewaffnet."
+ },
+ "te_pa_pvg_ban_under_v": {
+  "en": "While the ban stands",
+  "de": "Solange das Verbot gilt"
+ },
+ "te_pa_pvg_bgriev_tt": {
+  "en": "Each year the [concept_te_pa_pv_burden] adds to the firm's Grievance, more steeply the heavier it is. The first figure is today's, and the second is the figure with this liability imposed.",
+  "de": "Jedes Jahr erhöht die [concept_te_pa_pv_burden] den Missstand des Unternehmens, umso steiler, je schwerer sie wiegt. Die erste Zahl ist die heutige, die zweite gilt, wenn diese Auflage auferlegt wird."
+ },
+ "te_pa_pvg_bmil_tt": {
+  "en": "The organization's [Concept('concept_te_pa_militancy','militancy')] rises with its [concept_te_pa_pv_burden]. The first figure is today's, and the second is the figure with this liability imposed.",
+  "de": "Die [Concept('concept_te_pa_militancy','Militanz')] der Organisation steigt mit ihrer [concept_te_pa_pv_burden]. Die erste Zahl ist die heutige, die zweite gilt, wenn diese Auflage auferlegt wird."
+ },
+ "te_pa_pvg_bold_tt": {
+  "en": "A firm grows bolder as its [concept_te_pa_pv_entr] rises, and faster at higher levels. The first figure is today's, and the second is the figure with this privilege in force.",
+  "de": "Ein Unternehmen wird wagemutiger, je höher seine [concept_te_pa_pv_entr] ist, und bei höheren Werten schneller. Die erste Zahl ist die heutige, die zweite gilt, wenn dieses Privileg in Kraft ist."
+ },
+ "te_pa_pvg_burden_none_v": {
+  "en": "Unchanged",
+  "de": "Unverändert"
+ },
+ "te_pa_pvg_burden_tt": {
+  "en": "The summed weight of the liabilities imposed on the actor against its will. The first figure is today's, and the second is the figure with this one imposed.",
+  "de": "Das Gesamtgewicht der Auflagen, die dem Akteur gegen seinen Willen auferlegt werden. Die erste Zahl ist die heutige, die zweite gilt, wenn diese hier auferlegt wird."
+ },
+ "te_pa_pvg_card_hint": {
+  "en": "Click a privilege or liability to see what it would do under our laws, and to grant, impose, revoke or lift it.",
+  "de": "Klicken Sie auf ein Privileg oder eine Auflage, um zu sehen, was sie unter unseren Gesetzen bewirken würden, und um sie zu gewähren, aufzuerlegen, zu entziehen oder aufzuheben."
+ },
+ "te_pa_pvg_champ_immune": {
+  "en": "Under $amendment_national_champion_exemption$",
+  "de": "Unter $amendment_national_champion_exemption$"
+ },
+ "te_pa_pvg_champ_immune_tt": {
+  "en": "Under $amendment_national_champion_exemption$ a National Champion's cartel can't be sued. A firm can be named only while this or $law_dirigisme$ is in force.",
+  "de": "Unter $amendment_national_champion_exemption$ kann das Kartell eines Nationalen Vorzeigekonzerns nicht verklagt werden. Ein Unternehmen kann nur ernannt werden, solange diese Ausnahme oder $law_dirigisme$ in Kraft ist."
+ },
+ "te_pa_pvg_champ_immune_yes": {
+  "en": "#P In force:#! its cartel can't be sued",
+  "de": "#P In Kraft:#! Sein Kartell kann nicht verklagt werden"
+ },
+ "te_pa_pvg_champ_lawful_tt": {
+  "en": "Under $law_dirigisme$ a National Champion's cartel is lawful.",
+  "de": "Unter $law_dirigisme$ ist das Kartell eines Nationalen Vorzeigekonzerns rechtmäßig."
+ },
+ "te_pa_pvg_champ_lawful_yes": {
+  "en": "#P In force:#! its cartel is lawful",
+  "de": "#P In Kraft:#! Sein Kartell ist rechtmäßig"
+ },
+ "te_pa_pvg_charter_cartel": {
+  "en": "Its cartel",
+  "de": "Sein Kartell"
+ },
+ "te_pa_pvg_charter_cartel_tt": {
+  "en": "Its cartel is lawful under any antitrust law that allows a cartel at all. It is also permanent, so it no longer ends when the firm's [concept_te_pa_market_power] falls.",
+  "de": "Sein Kartell ist unter jedem Kartellrecht rechtmäßig, das ein Kartell überhaupt zulässt. Es ist außerdem dauerhaft und endet daher nicht mehr, wenn die [concept_te_pa_market_power] des Unternehmens sinkt."
+ },
+ "te_pa_pvg_charter_cartel_v": {
+  "en": "Lawful and permanent",
+  "de": "Rechtmäßig und dauerhaft"
+ },
+ "te_pa_pvg_charter_mono": {
+  "en": "Monopoly",
+  "de": "Monopol"
+ },
+ "te_pa_pvg_charter_mono_tt": {
+  "en": "The firm holds the engine's own monopoly on its main building type.",
+  "de": "Das Unternehmen hält das spieleigene Monopol auf seinen wichtigsten Gebäudetyp."
+ },
+ "te_pa_pvg_charter_mono_v": {
+  "en": "On its main building type",
+  "de": "Auf seinen wichtigsten Gebäudetyp"
+ },
+ "te_pa_pvg_charter_resent": {
+  "en": "Resented by",
+  "de": "Verübelt von"
+ },
+ "te_pa_pvg_charter_resent_tt": {
+  "en": "The $ig_petty_bourgeoisie$ resent a charter: their approval of the government falls at once and recovers over #v [GetPlayer.MakeScope.ScriptValue('display_normal_modifier_time')|0]#! years. A second charter starts the recovery over.",
+  "de": "Die Interessengruppe $ig_petty_bourgeoisie$ nimmt eine Charta übel: Ihre Zustimmung zur Regierung sinkt sofort und erholt sich innerhalb von #v [GetPlayer.MakeScope.ScriptValue('display_normal_modifier_time')|0]#! Jahren. Eine zweite Charta beginnt die Erholung von vorn."
+ },
+ "te_pa_pvg_charter_resent_v": {
+  "en": "$ig_petty_bourgeoisie$, #R -2#! approval, fading",
+  "de": "$ig_petty_bourgeoisie$, #R -2#! Zustimmung, abklingend"
+ },
+ "te_pa_pvg_covert_yes": {
+  "en": "#R Covert:#! a scandal follows if it comes out",
+  "de": "#R Verdeckt:#! Ein Skandal folgt, wenn es ans Licht kommt"
+ },
+ "te_pa_pvg_entr_tt_a": {
+  "en": "The privilege adds its weight,",
+  "de": "Das Privileg trägt sein Gewicht bei:"
+ },
+ "te_pa_pvg_entr_tt_b": {
+  "en": "at once, which grows to",
+  "de": "sofort, wachsend auf"
+ },
+ "te_pa_pvg_entr_tt_c": {
+  "en": "after fifteen years of [concept_te_pa_pv_tenure]. The first figure is today's [concept_te_pa_pv_entr], and the second is the figure with this privilege in force.",
+  "de": "nach fünfzehn Jahren [concept_te_pa_pv_tenure]. Die erste Zahl ist die heutige [concept_te_pa_pv_entr], die zweite gilt, wenn dieses Privileg in Kraft ist."
+ },
+ "te_pa_pvg_favor_none": {
+  "en": "None, since it was granted within ten years",
+  "de": "Keine, da es innerhalb von zehn Jahren gewährt wurde"
+ },
+ "te_pa_pvg_favor_tt": {
+  "en": "A privilege earns the actor's Favor when it is granted, once in ten years for the same grant. Granted again within ten years, it earns none.",
+  "de": "Ein Privileg bringt uns die Gunst des Akteurs ein, wenn es gewährt wird, einmal alle zehn Jahre für dieselbe Gewährung. Wird es innerhalb von zehn Jahren erneut gewährt, bringt es keine ein."
+ },
+ "te_pa_pvg_gold_bold_v": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! lower",
+  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! niedriger"
+ },
+ "te_pa_pvg_gold_take": {
+  "en": "The treasury's share",
+  "de": "Anteil der Staatskasse"
+ },
+ "te_pa_pvg_gold_take_tt": {
+  "en": "Each quarter the treasury takes this share of the firm's earnings outside its cartel's rents, out of its Funds.",
+  "de": "Jedes Quartal entnimmt die Staatskasse den Mitteln des Unternehmens diesen Anteil seiner Erträge außerhalb der Renten seines Kartells."
+ },
+ "te_pa_pvg_gold_take_v": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#! of its earnings outside cartel rents",
+  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#! seiner Erträge außerhalb der Kartellrenten"
+ },
+ "te_pa_pvg_h_age": {
+  "en": "As It Ages",
+  "de": "Mit der Zeit"
+ },
+ "te_pa_pvg_h_grant": {
+  "en": "On Granting",
+  "de": "Bei Gewährung"
+ },
+ "te_pa_pvg_h_lift": {
+  "en": "On Lifting",
+  "de": "Bei Aufhebung"
+ },
+ "te_pa_pvg_h_revoke": {
+  "en": "On Revoking",
+  "de": "Bei Entzug"
+ },
+ "te_pa_pvg_h_year": {
+  "en": "Each Year While It Holds",
+  "de": "Jedes Jahr, solange es besteht"
+ },
+ "te_pa_pvg_imp_once_firm_tt": {
+  "en": "Imposed against its will, the liability raises the firm's Grievance and costs Favor with it, and its executive's interest group approves of us less. The button's hover lists each cost.",
+  "de": "Gegen seinen Willen auferlegt, erhöht die Auflage den Missstand des Unternehmens und kostet Gunst bei ihm, und die Zustimmung der Interessengruppe seines Geschäftsführers zu uns sinkt. Der Tooltip der Schaltfläche listet jeden Kostenpunkt auf."
+ },
+ "te_pa_pvg_imp_once_firm_v": {
+  "en": "#R +1#! Grievance, #R -[GetPlayer.MakeScope.ScriptValue('te_pa_favor_hostile')|0]#! Favor and some approval",
+  "de": "#R +1#! Missstand, #R -[GetPlayer.MakeScope.ScriptValue('te_pa_favor_hostile')|0]#! Gunst und etwas Zustimmung"
+ },
+ "te_pa_pvg_imp_once_org_tt": {
+  "en": "Imposed against its will, the liability raises the organization's Grievance and costs Favor with it, and its interest group approves of us less. The button's hover lists each cost.",
+  "de": "Gegen ihren Willen auferlegt, erhöht die Auflage den Missstand der Organisation und kostet Gunst bei ihr, und die Zustimmung ihrer Interessengruppe zu uns sinkt. Der Tooltip der Schaltfläche listet jeden Kostenpunkt auf."
+ },
+ "te_pa_pvg_ip_ceil": {
+  "en": "Laboratory and cartel ceilings",
+  "de": "Obergrenzen für Labor und Kartell"
+ },
+ "te_pa_pvg_ip_lab": {
+  "en": "Its [Concept('concept_te_pa_laboratory','laboratory')]",
+  "de": "Sein [Concept('concept_te_pa_laboratory','Labor')]"
+ },
+ "te_pa_pvg_ip_lab_tt": {
+  "en": "The firm's patents are open to all comers at a set fee. Its laboratory works first on the technology we are researching, and its edge over rivals is cut by half.",
+  "de": "Die Patente des Unternehmens stehen allen Interessenten gegen eine festgelegte Gebühr offen. Sein Labor arbeitet zuerst an der Technologie, die wir gerade erforschen, und sein Vorsprung vor Rivalen wird halbiert."
+ },
+ "te_pa_pvg_ip_lab_v": {
+  "en": "Works first on our research",
+  "de": "Arbeitet zuerst an unserer Forschung"
+ },
+ "te_pa_pvg_ip_research": {
+  "en": "Its research",
+  "de": "Seine Forschung"
+ },
+ "te_pa_pvg_ip_research_v": {
+  "en": "Counts for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_research_more')|%0]#! more",
+  "de": "Zählt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_research_more')|%0]#! mehr"
+ },
+ "te_pa_pvg_l_ages": {
+  "en": "As it ages",
+  "de": "Mit der Zeit"
+ },
+ "te_pa_pvg_l_bgriev": {
+  "en": "Grievance a year from Burden",
+  "de": "Missstand pro Jahr durch Last"
+ },
+ "te_pa_pvg_l_bmil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')] from Burden",
+  "de": "[Concept('concept_te_pa_militancy','Militanz')] durch Last"
+ },
+ "te_pa_pvg_l_bold": {
+  "en": "[concept_te_pa_boldness] from Entrenchment",
+  "de": "[concept_te_pa_boldness] durch Verfestigung"
+ },
+ "te_pa_pvg_l_favor": {
+  "en": "Favor it earns",
+  "de": "Erzielte Gunst"
+ },
+ "te_pa_pvg_l_held": {
+  "en": "Years held",
+  "de": "Besitzdauer in Jahren"
+ },
+ "te_pa_pvg_l_lift": {
+  "en": "It costs",
+  "de": "Kosten"
+ },
+ "te_pa_pvg_l_negfv": {
+  "en": "Favor a year",
+  "de": "Gunst pro Jahr"
+ },
+ "te_pa_pvg_l_part": {
+  "en": "Its part of [concept_te_pa_pv_entr]",
+  "de": "Sein Anteil an der [concept_te_pa_pv_entr]"
+ },
+ "te_pa_pvg_l_rest": {
+  "en": "Favor it settles at",
+  "de": "Gunst, auf die sie sich einpendelt"
+ },
+ "te_pa_pvg_l_rv_15": {
+  "en": "Revoking it after fifteen years",
+  "de": "Entzug nach fünfzehn Jahren"
+ },
+ "te_pa_pvg_l_rv_later": {
+  "en": "Revoking it at once",
+  "de": "Entzug sofort"
+ },
+ "te_pa_pvg_l_rv_now": {
+  "en": "Revoking it now costs",
+  "de": "Ein Entzug jetzt kostet"
+ },
+ "te_pa_pvg_l_upk_exp": {
+  "en": "Payments to it",
+  "de": "Zahlungen an das Unternehmen"
+ },
+ "te_pa_pvg_law_no": {
+  "en": "Not in force here",
+  "de": "Hier nicht in Kraft"
+ },
+ "te_pa_pvg_legit_tt": {
+  "en": "Our laws charge legitimacy for it:",
+  "de": "Unsere Gesetze berechnen dafür Legitimität:"
+ },
+ "te_pa_pvg_levy_now_tt": {
+  "en": "Imposing a levy is a hostile act, so Favor with the firm falls. Where the firm stands high, its executive's interest group approves of us less. The button's hover lists each cost.",
+  "de": "Eine Abschöpfung zu verhängen ist ein feindseliger Akt, daher sinkt die Gunst beim Unternehmen. Steht das Unternehmen hoch, sinkt die Zustimmung der Interessengruppe seines Geschäftsführers zu uns. Der Tooltip der Schaltfläche listet jeden Kostenpunkt auf."
+ },
+ "te_pa_pvg_levy_now_v": {
+  "en": "#R -[GetPlayer.MakeScope.ScriptValue('te_pa_favor_hostile')|0]#! Favor and some approval",
+  "de": "#R -[GetPlayer.MakeScope.ScriptValue('te_pa_favor_hostile')|0]#! Gunst und etwas Zustimmung"
+ },
+ "te_pa_pvg_levy_take": {
+  "en": "The treasury's take",
+  "de": "Entnahme der Staatskasse"
+ },
+ "te_pa_pvg_levy_take_tt": {
+  "en": "Each quarter the treasury takes this share of the rents the firm's cartel added to its Funds that quarter. The levy ends if the cartel ends or becomes illegal.",
+  "de": "Jedes Quartal nimmt die Staatskasse diesen Anteil der Renten, die das Kartell des Unternehmens in diesem Quartal seinen Mitteln zugeführt hat. Die Abschöpfung endet, wenn das Kartell endet oder illegal wird."
+ },
+ "te_pa_pvg_levy_take_v": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_levy_share')|%0]#! of its cartel's rents",
+  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_levy_share')|%0]#! der Renten seines Kartells"
+ },
+ "te_pa_pvg_liab_ages_tt": {
+  "en": "A liability builds no [concept_te_pa_pv_entr], and its weight in the [concept_te_pa_pv_burden] stays the same however long it stands.",
+  "de": "Eine Auflage baut keine [concept_te_pa_pv_entr] auf, und ihr Gewicht in der [concept_te_pa_pv_burden] bleibt gleich, wie lange sie auch besteht."
+ },
+ "te_pa_pvg_liab_ages_v": {
+  "en": "Nothing changes",
+  "de": "Nichts ändert sich"
+ },
+ "te_pa_pvg_media_attract": {
+  "en": "Its movement's draw",
+  "de": "Sog seiner Bewegung"
+ },
+ "te_pa_pvg_media_attract_tt": {
+  "en": "Its movement draws people faster, more with mass media and more again with social media. Its dues rise with its movement, so a state that grants access may be paying for its own opposition.",
+  "de": "Ihre Bewegung gewinnt Menschen schneller, mit Massenmedien mehr und mit sozialen Medien noch mehr. Ihre Beiträge steigen mit ihrer Bewegung, sodass ein Staat, der Zugang gewährt, womöglich für seine eigene Opposition zahlt."
+ },
+ "te_pa_pvg_media_attract_v": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! faster",
+  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! schneller"
+ },
+ "te_pa_pvg_media_stand": {
+  "en": "Standing it settles toward",
+  "de": "Ansehen, auf das es sich einpendelt"
+ },
+ "te_pa_pvg_neg_burden_tt": {
+  "en": "An agreed liability adds nothing to the [concept_te_pa_pv_burden].",
+  "de": "Eine vereinbarte Auflage trägt nichts zur [concept_te_pa_pv_burden] bei."
+ },
+ "te_pa_pvg_neg_once_tt": {
+  "en": "Agreed with the actor, it costs nothing at once.",
+  "de": "Mit dem Akteur vereinbart, kostet sie sofort nichts."
+ },
+ "te_pa_pvg_negfv_tt": {
+  "en": "By agreement the actor accepts it in return for Favor each year. If our Favor with it runs short, we are asked whether to impose the liability instead or lift it.",
+  "de": "Per Vereinbarung nimmt der Akteur sie im Gegenzug für Gunst jedes Jahr an. Wird unsere Gunst bei ihm knapp, werden wir gefragt, ob wir die Auflage stattdessen auferlegen oder aufheben wollen."
+ },
+ "te_pa_pvg_nothing_v": {
+  "en": "Nothing",
+  "de": "Nichts"
+ },
+ "te_pa_pvg_over_v": {
+  "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] or more",
+  "de": "Ja, bei #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] oder mehr"
+ },
+ "te_pa_pvg_ovo_cells": {
+  "en": "[Concept('concept_te_pa_cells','Cells')] ceiling",
+  "de": "Obergrenze: [Concept('concept_te_pa_cells','Cells')]"
+ },
+ "te_pa_pvg_ovo_covert": {
+  "en": "Under our laws",
+  "de": "Unter unseren Gesetzen"
+ },
+ "te_pa_pvg_ovo_covert_tt": {
+  "en": "Oversight of an organization is covert under $law_guaranteed_liberties$ or $law_strong_privacy_rights$. If it comes out, as it may each year, the organization's Grievance jumps by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_out_griev')|0]#! and our legitimacy suffers for five years.",
+  "de": "Die Sonderaufsicht über eine Organisation erfolgt unter einem der Gesetze $law_guaranteed_liberties$ oder $law_strong_privacy_rights$ verdeckt. Kommt sie ans Licht, was jedes Jahr geschehen kann, springt der Missstand der Organisation um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_out_griev')|0]#! nach oben, und unsere Legitimität leidet fünf Jahre lang."
+ },
+ "te_pa_pvg_ovo_expose": {
+  "en": "Chance its cells come out",
+  "de": "Risiko, dass ihre Zellen auffliegen"
+ },
+ "te_pa_pvg_ovo_expose_tt": {
+  "en": "The chance that its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] are found out rises by up to this much. Where an inquiry's chance is larger, that one counts instead.",
+  "de": "Das Risiko, dass ihre [Concept('concept_te_pa_cells','geheimen Zellen')] und ihr [Concept('concept_te_pa_armed_wing','bewaffneter Arm')] aufgedeckt werden, steigt um bis zu diesen Wert. Ist das Risiko einer Untersuchung größer, zählt stattdessen dieses."
+ },
+ "te_pa_pvg_ovo_expose_v": {
+  "en": "#v +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! at most",
+  "de": "#v +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! höchstens"
+ },
+ "te_pa_pvg_ovo_ramp": {
+  "en": "Over its first year",
+  "de": "Im ersten Jahr"
+ },
+ "te_pa_pvg_ovo_ramp_v": {
+  "en": "The chance of exposure builds to its full size",
+  "de": "Das Aufdeckungsrisiko steigt bis zur vollen Höhe an"
+ },
+ "te_pa_pvg_ovs_expose": {
+  "en": "Chance its secrets come out",
+  "de": "Risiko, dass seine Geheimnisse ans Licht kommen"
+ },
+ "te_pa_pvg_ovs_expose_tt": {
+  "en": "The chance that the firm's secrets come out rises by up to this much. Where an inquiry's chance is larger, that one counts instead.",
+  "de": "Das Risiko, dass die Geheimnisse des Unternehmens ans Licht kommen, steigt um bis zu diesen Wert. Ist das Risiko einer Untersuchung größer, zählt stattdessen dieses."
+ },
+ "te_pa_pvg_ovs_money": {
+  "en": "Campaign money in the open",
+  "de": "Kampagnengeld im Offenen"
+ },
+ "te_pa_pvg_ovs_money_v": {
+  "en": "Only half as much",
+  "de": "Nur halb so viel"
+ },
+ "te_pa_pvg_pat_ceil": {
+  "en": "Ceilings",
+  "de": "Obergrenzen"
+ },
+ "te_pa_pvg_pat_ceil_tt": {
+  "en": "Its [Concept('concept_te_pa_open_body','open body')] can grow larger, while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.",
+  "de": "Ihr [Concept('concept_te_pa_open_body','offener Verband')] kann größer werden, während ihre [Concept('concept_te_pa_cells','geheimen Zellen')] und ihr [Concept('concept_te_pa_armed_wing','bewaffneter Arm')] schrumpfen."
+ },
+ "te_pa_pvg_pat_ceil_v": {
+  "en": "Open body #v 10#! higher, cells and armed wing #v 10#! lower",
+  "de": "Offener Verband #v 10#! höher, geheime Zellen und bewaffneter Arm #v 10#! niedriger"
+ },
+ "te_pa_pvg_pat_conn": {
+  "en": "Connections a year",
+  "de": "Beziehungen pro Jahr"
+ },
+ "te_pa_pvg_pat_mil_tt": {
+  "en": "Its leaders hold posts in the state, so the organization is calmer, and so is its movement.",
+  "de": "Ihre Führung hat Posten im Staat, daher ist die Organisation ruhiger, und ihre Bewegung ebenso."
+ },
+ "te_pa_pvg_proc_goals": {
+  "en": "[concept_te_pa_goal_survival] and [concept_te_pa_goal_market]",
+  "de": "[concept_te_pa_goal_survival] und [concept_te_pa_goal_market]"
+ },
+ "te_pa_pvg_proc_goals_tt": {
+  "en": "With the state as an assured buyer, the firm presses half as hard for these goals. The payments follow the firm's share of the country's buildings, and they are held to 0.25% of GDP a year.",
+  "de": "Da der Staat ein sicherer Abnehmer ist, drängt das Unternehmen nur halb so stark auf diese Ziele. Die Zahlungen richten sich nach dem Anteil des Unternehmens an den Gebäuden des Landes und sind auf 0,25% des BIP im Jahr begrenzt."
+ },
+ "te_pa_pvg_proc_goals_v": {
+  "en": "Pressed half as hard",
+  "de": "Nur halb so stark verfolgt"
+ },
+ "te_pa_pvg_resent_business": {
+  "en": "The interest groups hostile to business",
+  "de": "Die wirtschaftsfeindlichen Interessengruppen"
+ },
+ "te_pa_pvg_resent_demand": {
+  "en": "The governing groups that oppose its demand",
+  "de": "Die regierenden Gruppen, die ihre Forderung ablehnen"
+ },
+ "te_pa_pvg_resent_tt_a": {
+  "en": "Each group that resents it approves of the government",
+  "de": "Jede Gruppe, die es übelnimmt, stimmt der Regierung"
+ },
+ "te_pa_pvg_resent_tt_b": {
+  "en": "less while it stands, and at most #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_resent_max')|0]#! less from all the grants it resents.",
+  "de": "weniger zu, solange es besteht, und insgesamt höchstens #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_resent_max')|0]#! weniger durch alle Zuwendungen, die sie übelnimmt."
+ },
+ "te_pa_pvg_rest_tt": {
+  "en": "The Favor an actor settles toward rises with its [concept_te_pa_pv_entr]. The first figure is today's, and the second is the figure with this privilege in force.",
+  "de": "Die Gunst, auf die sich ein Akteur einpendelt, steigt mit seiner [concept_te_pa_pv_entr]. Die erste Zahl ist die heutige, die zweite gilt, wenn dieses Privileg in Kraft ist."
+ },
+ "te_pa_pvg_rv_15_label": {
+  "en": "After fifteen years:",
+  "de": "Nach fünfzehn Jahren:"
+ },
+ "te_pa_pvg_rv_tt": {
+  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. The figure for fifteen years assumes nothing else changes.",
+  "de": "Der Entzug eines Privilegs erhöht den Missstand des Akteurs und kostet ihn Gunst, und die Zustimmung der Interessengruppe seiner Führung zu uns sinkt fünf Jahre lang. Die Kosten verdoppeln sich im Lauf von fünfzehn Jahren [concept_te_pa_pv_tenure] und steigen mit den anderen Privilegien des Akteurs. Hat das Unternehmen eine [concept_te_pa_pv_entitled], erhält es außerdem die Hälfte seiner [concept_te_pa_pv_entr] als Missstand hinzu. Der Wert für fünfzehn Jahre setzt voraus, dass sich sonst nichts ändert."
+ },
+ "te_pa_pvg_seat_ceil": {
+  "en": "Press and foundation ceilings",
+  "de": "Obergrenzen für Presse und Stiftung"
+ },
+ "te_pa_pvg_seat_ceil_tt": {
+  "en": "Its [Concept('concept_te_pa_press','press')] and [Concept('concept_te_pa_foundation','foundation')] can grow this much larger.",
+  "de": "Seine [Concept('concept_te_pa_press','Presse')] und [Concept('concept_te_pa_foundation','Stiftung')] können um diesen Betrag größer werden."
+ },
+ "te_pa_pvg_seat_law_tt": {
+  "en": "With a seat where laws are made, the firm presses 25% less hard for the laws it wants.",
+  "de": "Mit einem Sitz, wo Gesetze gemacht werden, drängt das Unternehmen 25% weniger stark auf die Gesetze, die es will."
+ },
+ "te_pa_pvg_seat_law_v": {
+  "en": "Pressed 25% less",
+  "de": "25% weniger stark verfolgt"
+ },
+ "te_pa_pvg_side_liab_firm": {
+  "en": "A [concept_te_pa_pv_liability] on #b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!.",
+  "de": "Eine [concept_te_pa_pv_liability] für #b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!."
+ },
+ "te_pa_pvg_side_liab_org": {
+  "en": "A [concept_te_pa_pv_liability] on the #b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!.",
+  "de": "Eine [concept_te_pa_pv_liability] für die #b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!."
+ },
+ "te_pa_pvg_side_priv_firm": {
+  "en": "A [concept_te_pa_pv_privilege] for #b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!.",
+  "de": "Ein [concept_te_pa_pv_privilege] für #b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!."
+ },
+ "te_pa_pvg_side_priv_org": {
+  "en": "A [concept_te_pa_pv_privilege] for the #b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!.",
+  "de": "Ein [concept_te_pa_pv_privilege] für die #b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!."
+ },
+ "te_pa_pvg_status_cov": {
+  "en": "Covert under our laws.",
+  "de": "Verdeckt unter unseren Gesetzen."
+ },
+ "te_pa_pvg_status_held": {
+  "en": "In force. Years held:",
+  "de": "In Kraft. Besitzdauer in Jahren:"
+ },
+ "te_pa_pvg_status_imp": {
+  "en": "[concept_te_pa_pv_imposed], so its weight is part of the [concept_te_pa_pv_burden].",
+  "de": "[concept_te_pa_pv_imposed], daher zählt ihr Gewicht zur [concept_te_pa_pv_burden]."
+ },
+ "te_pa_pvg_status_neg": {
+  "en": "[concept_te_pa_pv_negotiated], so it adds nothing to the [concept_te_pa_pv_burden].",
+  "de": "[concept_te_pa_pv_negotiated], daher trägt sie nichts zur [concept_te_pa_pv_burden] bei."
+ },
+ "te_pa_pvg_status_off": {
+  "en": "Not in force.",
+  "de": "Nicht in Kraft."
+ },
+ "te_pa_pvg_thr_attract_tt": {
+  "en": "Its movement draws people more slowly, more so with mass media and more again with social media.",
+  "de": "Ihre Bewegung gewinnt Menschen langsamer, mit Massenmedien noch langsamer und mit sozialen Medien nochmals langsamer."
+ },
+ "te_pa_pvg_thr_attract_v": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! slower",
+  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! langsamer"
+ },
+ "te_pa_pvg_thr_covert_tt": {
+  "en": "Throttling is covert under $law_protected_speech$, $law_right_of_assembly$, $law_open_government$ or $law_net_neutrality$. If it comes out, as it may each year, the organization's Grievance jumps by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_out_griev')|0]#! and our legitimacy suffers for five years.",
+  "de": "Die Drosselung erfolgt unter einem der Gesetze $law_protected_speech$, $law_right_of_assembly$, $law_open_government$ oder $law_net_neutrality$ verdeckt. Kommt sie ans Licht, was jedes Jahr geschehen kann, springt der Missstand der Organisation um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_out_griev')|0]#! nach oben, und unsere Legitimität leidet fünf Jahre lang."
+ },
+ "te_pa_pvg_tile_click": {
+  "en": "Click to see what it would do under our laws.",
+  "de": "Klicken, um zu sehen, was es unter unseren Gesetzen bewirken würde."
+ },
+ "te_pa_pvg_tile_why": {
+  "en": "It can't be put in place now, for these reasons:",
+  "de": "Es kann derzeit aus diesen Gründen nicht eingeführt werden:"
+ },
+ "te_pa_pvg_upk_base": {
+  "en": "Its base is",
+  "de": "Die Basis beträgt"
+ },
+ "te_pa_pvg_upk_breakdown": {
+  "en": "The laws that change it:",
+  "de": "Die Gesetze, die den Wert verändern:"
+ },
+ "te_pa_pvg_upk_coerced": {
+  "en": "It is charged only while the liability is imposed.",
+  "de": "Er wird nur berechnet, solange die Auflage auferlegt ist."
+ },
+ "te_pa_pvg_upk_no_law": {
+  "en": "No law changes it.",
+  "de": "Kein Gesetz verändert ihn."
+ },
+ "te_pa_pvg_upk_times": {
+  "en": "and our laws multiply it by",
+  "de": "und unsere Gesetze multiplizieren ihn mit"
+ },
+ "te_pa_pvg_w_appr": {
+  "en": "approval",
+  "de": "Zustimmung"
+ },
+ "te_pa_pvg_word_held": {
+  "en": "Years:",
+  "de": "Jahre:"
+ },
+ "te_pa_pvg_word_imp": {
+  "en": "Imposed",
+  "de": "Auferlegt"
+ },
+ "te_pa_pvg_word_neg": {
+  "en": "Negotiated",
+  "de": "Ausgehandelt"
+ },
+ "te_pa_pvg_word_none": {
+  "en": "Not in force",
+  "de": "Nicht in Kraft"
+ },
+ "te_pa_pvg_word_shut": {
+  "en": "Unavailable",
+  "de": "Nicht verfügbar"
  },
  "te_pa_rd_free_tt": {
   "en": "We are not committed to another diplomatic play",
@@ -45660,12 +46524,12 @@
   "de": "Notstandsarbeiten"
  },
  "te_pa_relief_line_tt": {
-  "en": "The treasury pays [SCOPE.sCompany('te_pa_mv_firm').GetName] a relief line for #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_years')|0]#! years: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0]#! a year at today's figures, a weekly budget line from the next quarter. The money goes to the firm's Funds, its building types at its seat run at #v +[GetPlayer.MakeScope.ScriptValue('te_pa_gen_relief_lift')|%0]#! throughput, and its record of failing is cleared. The line ends early if Survival is no longer the firm's goal, or if we end it.",
-  "de": "Die Staatskasse zahlt [SCOPE.sCompany('te_pa_mv_firm').GetName] #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_years')|0]#! Jahre lang ein Hilfsprogramm: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0]#! im Jahr nach den heutigen Zahlen, als wöchentlicher Haushaltsposten ab dem nächsten Quartal. Das Geld geht in die Mittel des Unternehmens, seine Gebäudetypen an seinem Sitz laufen mit #v +[GetPlayer.MakeScope.ScriptValue('te_pa_gen_relief_lift')|%0]#! Durchsatz, und seine Bilanz als angeschlagenes Unternehmen wird gelöscht. Das Programm endet vorzeitig, wenn „Überleben“ nicht mehr das Ziel des Unternehmens ist oder wenn wir es beenden."
+  "en": "The treasury pays [SCOPE.sCompany('te_pa_mv_firm').GetName] a relief line for #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_years')|0]#! years: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|K]#! a year at today's figures, a weekly budget line from the next quarter. The money goes to the firm's Funds, its building types at its seat run at #v +[GetPlayer.MakeScope.ScriptValue('te_pa_gen_relief_lift')|%0]#! throughput, and its record of failing is cleared. The line ends early if Survival is no longer the firm's goal, or if we end it.",
+  "de": "Die Staatskasse zahlt [SCOPE.sCompany('te_pa_mv_firm').GetName] #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_years')|0]#! Jahre lang ein Hilfsprogramm: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|K]#! im Jahr nach den heutigen Zahlen, als wöchentlicher Haushaltsposten ab dem nächsten Quartal. Das Geld geht in die Mittel des Unternehmens, seine Gebäudetypen an seinem Sitz laufen mit #v +[GetPlayer.MakeScope.ScriptValue('te_pa_gen_relief_lift')|%0]#! Durchsatz, und seine Bilanz als angeschlagenes Unternehmen wird gelöscht. Das Programm endet vorzeitig, wenn „Überleben“ nicht mehr das Ziel des Unternehmens ist oder wenn wir es beenden."
  },
  "te_pa_relief_prepay_tt": {
-  "en": "In the banking panic, the first #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_panic_years')|0]#! years are paid now: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_prepay_value')|0]#! from the treasury.",
-  "de": "In der Bankenpanik werden die ersten #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_panic_years')|0]#! Jahre jetzt gezahlt: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_prepay_value')|0]#! aus der Staatskasse."
+  "en": "In the banking panic, the first #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_panic_years')|0]#! years are paid now: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_prepay_value')|K]#! from the treasury.",
+  "de": "In der Bankenpanik werden die ersten #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_panic_years')|0]#! Jahre jetzt gezahlt: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_prepay_value')|K]#! aus der Staatskasse."
  },
  "te_pa_relief_retrench_stops_tt": {
   "en": "It pays for its holdings again at once.",
@@ -45771,9 +46635,13 @@
   "en": "#b Funds#!\\n[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_funds'), '(CFixedPoint)999' ), 'te_pa_row_funds', 'te_pa_row_funds_small' )], #v [ScriptContainer.GetVariableValue('te_pa_r_funds_fill')|%0]#! of capacity. The capacity is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_funds_cap_years')|0]#! years' worth of the dividends it keeps back, at today's rate, and is where the bar ends.[ScriptContainer.GetCustom('te_pa_kb_line')]",
   "de": "#b Mittel#!\\n[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_funds'), '(CFixedPoint)999' ), 'te_pa_row_funds', 'te_pa_row_funds_small' )], #v [ScriptContainer.GetVariableValue('te_pa_r_funds_fill')|%0]#! der Kapazität. Die Kapazität entspricht dem Gegenwert von #v [ScriptContainer.MakeScope.ScriptValue('te_pa_funds_cap_years')|0]#! Jahren der Dividenden, die das Unternehmen zurückhält, zum heutigen Satz, und liegt dort, wo der Balken endet.[ScriptContainer.GetCustom('te_pa_kb_line')]"
  },
+ "te_pa_row_fv_grace": {
+  "en": " Its Favor won't fade before #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_fv_grace_year')|0]#!.",
+  "de": " Seine Gunst schwindet nicht vor #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_fv_grace_year')|0]#!."
+ },
  "te_pa_row_fv_tt": {
-  "en": "#b Favor#!\\n$te_pa_row_fv$ of 100: what its government has in hand with the firm, earned by meeting what it wanted and spent on the requests on its page. Over the year to its last turn: #v +[ScriptContainer.GetVariableValue('te_pa_r_fv_earned')|0]#! unasked, #v +[ScriptContainer.GetVariableValue('te_pa_r_fv_petition')|0]#! for its petitions met, #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_spent')|0]#! spent, #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_lost')|0]#! lost and #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]#! faded.",
-  "de": "#b Gunst#!\\n$te_pa_row_fv$ von 100: was seine Regierung beim Unternehmen gut hat, verdient dadurch, dass sie seine Wünsche erfüllt, und ausgegeben für die Anfragen auf seiner Seite. Im Jahr bis zu seinem letzten Zug: #v +[ScriptContainer.GetVariableValue('te_pa_r_fv_earned')|0]#! ungefragt, #v +[ScriptContainer.GetVariableValue('te_pa_r_fv_petition')|0]#! für erfüllte Petitionen, #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_spent')|0]#! ausgegeben, #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_lost')|0]#! verloren und #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]#! verblasst."
+  "en": "#b Favor#!\\n$te_pa_row_fv$ of 100: what its government has in hand with the firm, earned by meeting what it wanted and spent on the requests on its page. Its resting level is #v [ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]#!, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! raised by its [concept_te_pa_pv_entr]. With a [concept_te_pa_pv_privilege], it gains #v [ScriptContainer.MakeScope.ScriptValue('te_pa_pv_fv_drift')|%0]#! of the gap below it a year. Each year, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_fade')|%0]#! of its Favor above that level fades. None fades within #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_grace_years')|0]#! years of the government earning or spending Favor with it, and a loss of Favor ends that wait.$te_pa_row_fv_grace_line$\\nOver the year to its last turn: #v +[ScriptContainer.GetVariableValue('te_pa_r_fv_earned')|0]#! unasked, #v +[ScriptContainer.GetVariableValue('te_pa_r_fv_petition')|0]#! for its petitions met, #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_spent')|0]#! spent, #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_lost')|0]#! lost and #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]#! faded.",
+  "de": "#b Gunst#!\\n$te_pa_row_fv$ von 100: was seine Regierung beim Unternehmen gut hat, verdient dadurch, dass sie seine Wünsche erfüllt, und ausgegeben für die Anfragen auf seiner Seite. Sein Ruhewert liegt bei #v [ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]#!; das sind #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#!, angehoben durch seine [concept_te_pa_pv_entr]. Mit einem [concept_te_pa_pv_privilege] holt es jedes Jahr #v [ScriptContainer.MakeScope.ScriptValue('te_pa_pv_fv_drift')|%0]#! der Lücke unter diesem Wert auf. Jedes Jahr schwinden #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_fade')|%0]#! seiner Gunst über diesem Wert. Innerhalb von #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_grace_years')|0]#! Jahren, nachdem die Regierung Gunst bei ihm verdient oder ausgegeben hat, schwindet nichts, und ein Verlust an Gunst beendet diese Wartezeit.$te_pa_row_fv_grace_line$\\nIm Jahr bis zu seinem letzten Zug: #v +[ScriptContainer.GetVariableValue('te_pa_r_fv_earned')|0]#! ungefragt, #v +[ScriptContainer.GetVariableValue('te_pa_r_fv_petition')|0]#! für erfüllte Petitionen, #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_spent')|0]#! ausgegeben, #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_lost')|0]#! verloren und #v -[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]#! verblasst."
  },
  "te_pa_row_goal_kw_tt": {
   "en": "#b Goal: [ScriptContainer.GetCustom('te_pa_goal_name')]#!\\n[ScriptContainer.GetCustom('te_pa_row_goal_why')]\\nWhat the firm pursues now: of its eight goals, the one that scored highest at its last turn. Its page in the $te_pa_system_name$ window, which opens on the player's own firms, gives each goal's score.",
@@ -46064,8 +46932,8 @@
   "de": "Charta gewähren"
  },
  "te_pa_sa_charter_does_tt": {
-  "en": "We grant the firm a monopoly charter without waiting to be asked: a monopoly on its main building type, and a cartel lawful and permanent. Its Connections rise by #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!.",
-  "de": "Wir gewähren dem Unternehmen ungefragt eine Monopolcharta: ein Monopol auf seinen wichtigsten Gebäudetyp und ein rechtmäßiges, dauerhaftes Kartell. Seine Beziehungen steigen um #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!."
+  "en": "We grant the firm a [concept_te_pa_pv_charter] without waiting to be asked: a monopoly on its main building type, and a cartel lawful and permanent. Its [concept_te_pa_connections] rise by #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!.",
+  "de": "Wir gewähren dem Unternehmen ungefragt eine [concept_te_pa_pv_charter]: ein Monopol auf seinen wichtigsten Gebäudetyp und ein rechtmäßiges, dauerhaftes Kartell. Seine [concept_te_pa_connections] steigen um #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!."
  },
  "te_pa_sa_charter_forbid_tt": {
   "en": "Neither $law_trust_busting$ nor $law_laissez_faire$ is in force: each forbids monopolies",
@@ -46156,8 +47024,8 @@
   "de": "Kartellrenten abschöpfen"
  },
  "te_pa_sa_levy_does_tt": {
-  "en": "Until we lift it, each quarter the treasury takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_levy_share')|%0]#! of the rents the firm's cartel added to its Funds that quarter, and the firm pays it out of its Funds. It ends if the cartel ends or becomes illegal. The firm's Grievance rises by #v 1#!: a ruling against it.",
-  "de": "Bis wir sie aufheben, nimmt die Staatskasse jedes Quartal #v [GetPlayer.MakeScope.ScriptValue('te_pa_levy_share')|%0]#! der Kartellrenten, die das Kartell des Unternehmens in diesem Quartal seinen Mitteln zugeführt hat, und das Unternehmen zahlt sie aus seinen Mitteln. Die Abschöpfung endet, wenn das Kartell endet oder illegal wird. Der Missstand des Unternehmens steigt um #v 1#!: ein Urteil gegen es."
+  "en": "We impose a [concept_te_pa_pv_levy] on the firm. Until we lift it, each quarter the treasury takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_levy_share')|%0]#! of the rents the firm's cartel added to its [concept_te_pa_funds] that quarter, and the firm pays it out of its Funds. It ends if the cartel ends or becomes illegal. The firm's [concept_te_pa_grievance] rises by #v 1#!: a ruling against it.",
+  "de": "Wir erheben eine [concept_te_pa_pv_levy] beim Unternehmen. Bis wir sie aufheben, nimmt die Staatskasse jedes Quartal #v [GetPlayer.MakeScope.ScriptValue('te_pa_levy_share')|%0]#! der Kartellrenten, die das Kartell des Unternehmens in diesem Quartal seinen [Concept('concept_te_pa_funds','Mitteln')] zugeführt hat, und das Unternehmen zahlt sie aus seinen Mitteln. Die Abschöpfung endet, wenn das Kartell endet oder illegal wird. Der [concept_te_pa_grievance] des Unternehmens steigt um #v 1#!: ein Urteil gegen es."
  },
  "te_pa_sa_lift_btn": {
   "en": "Lift the Levy",
@@ -46654,6 +47522,10 @@
  "te_pa_why_22": {
   "en": " (no investment rights treaty it could sign with the host now)",
   "de": " (derzeit kein Investitionsrechtsabkommen, das es mit dem Gastland unterzeichnen könnte)"
+ },
+ "te_pa_why_23": {
+  "en": " (it holds another privilege, and the government grants a firm no more than one)",
+  "de": " (es hält ein anderes Privileg, und die Regierung gewährt einem Unternehmen höchstens eines)"
  },
  "te_pa_why_245": {
   "en": " (the firm with the most [concept_te_pa_favor], for the capital, a year after any other request)",
@@ -51091,13 +51963,17 @@
   "en": "Allied Intelligence Sharing",
   "de": "Geteilte Aufklärung mit Verbündeten"
  },
+ "we_ob_weapons_test_blame": {
+  "en": "Station Command Relieved",
+  "de": "Stationskommando abgelöst"
+ },
  "we_ob_weapons_test_classify": {
   "en": "Classified Orbital Incident",
   "de": "Geheimer Orbital-Zwischenfall"
  },
  "we_ob_weapons_test_relief": {
-  "en": "Debris Rain Relief Effort",
-  "de": "Hilfseinsatz nach Trümmerregen"
+  "en": "Orbital Misfire Relief Effort",
+  "de": "Hilfseinsatz nach orbitalem Fehlschuss"
  },
  "we_sc_beam_compensate": {
   "en": "Beam Accident Compensation",

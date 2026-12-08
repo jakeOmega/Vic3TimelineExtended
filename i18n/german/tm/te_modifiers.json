@@ -463,6 +463,14 @@
   "en": "An increase or decrease, in points, to the yearly chance that each of a firm's secrets is exposed. A captured regulator and secret campaign money are such secrets. Proof against an unproven cartel is found at the same chance. A captured regulator lowers the chance of finding proof against its own firm's cartel. The chance stays between 0% and 50%.",
   "de": "Eine Erhöhung oder Senkung, in Punkten, der jährlichen Chance, dass jedes Geheimnis eines Unternehmens aufgedeckt wird. Eine vereinnahmte Aufsicht und heimliches Wahlkampfgeld sind solche Geheimnisse. Beweise gegen ein unbewiesenes Kartell werden mit derselben Chance gefunden. Eine vereinnahmte Aufsicht senkt die Chance, Beweise gegen das Kartell ihres eigenen Unternehmens zu finden. Die Chance bleibt zwischen 0% und 50%."
  },
+ "country_friction_heritage_weight_add": {
+  "en": "[concept_cultural_friction] Heritage Weight",
+  "de": "[concept_cultural_friction]: Gewicht des Erbes"
+ },
+ "country_friction_heritage_weight_add_desc": {
+  "en": "An increase or decrease to how much a newcomer's heritage counts toward Cultural Friction.",
+  "de": "Eine Erhöhung oder Senkung dessen, wie stark das Erbe eines Neuankömmlings zur Kulturellen Reibung zählt."
+ },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
   "de": "Grandeur jedes Monuments bei Legitimität und Autorität"
@@ -1222,6 +1230,102 @@
  "country_policy_rate_floor_add_desc": {
   "en": "The lowest rate your central bank is able to set. Normally nothing below zero: charge savers to keep money in a bank and they will keep it in cash instead. A currency with no cash to keep can be pushed past that point.",
   "de": "Der niedrigste Zinssatz, den Ihre Zentralbank festlegen kann. Normalerweise nichts unter null: Wer Sparern Gebühren fürs Geldhalten berechnet, treibt sie ins Bargeld. Eine Währung ohne Bargeld zum Horten lässt sich über diesen Punkt hinaus drücken."
+ },
+ "country_pv_champ_cost_mult": {
+  "en": "National Champion Upkeep",
+  "de": "Unterhalt Nationaler Vorzeigekonzerne"
+ },
+ "country_pv_champ_cost_mult_desc": {
+  "en": "How much more or less authority each National Champion takes. A champion never costs less than a quarter of its base.",
+  "de": "Wie viel mehr oder weniger Autorität jeder Nationale Vorzeigekonzern beansprucht. Ein Vorzeigekonzern kostet nie weniger als ein Viertel seiner Basis."
+ },
+ "country_pv_gold_cost_mult": {
+  "en": "Golden Share Upkeep",
+  "de": "Unterhalt der Goldenen Aktie"
+ },
+ "country_pv_gold_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",
+  "de": "Wie viel mehr oder weniger Bürokratie jede goldene Aktie beansprucht, die der Staat an einem Unternehmen hält."
+ },
+ "country_pv_ip_cost_mult": {
+  "en": "Compulsory Licensing Upkeep",
+  "de": "Unterhalt der Zwangslizenzierung"
+ },
+ "country_pv_ip_cost_mult_desc": {
+  "en": "How much more or less authority each firm whose patents are licensed by order takes.",
+  "de": "Wie viel mehr oder weniger Autorität jedes Unternehmen beansprucht, dessen Patente per Anordnung lizenziert werden."
+ },
+ "country_pv_media_cost_mult": {
+  "en": "State Media Access Upkeep",
+  "de": "Unterhalt des Zugangs zu Staatsmedien"
+ },
+ "country_pv_media_cost_mult_desc": {
+  "en": "How much more or less authority each organization with access to the state's media takes.",
+  "de": "Wie viel mehr oder weniger Autorität jede Organisation mit Zugang zu den Staatsmedien beansprucht."
+ },
+ "country_pv_media_legit_add": {
+  "en": "State Media Access Legitimacy Cost",
+  "de": "Legitimitätskosten des Zugangs zu Staatsmedien"
+ },
+ "country_pv_media_legit_add_desc": {
+  "en": "The legitimacy each grant of access to the state's media costs while it stands.",
+  "de": "Die Legitimität, die jede Gewährung von Zugang zu den Staatsmedien kostet, solange sie besteht."
+ },
+ "country_pv_ovo_cost_mult": {
+  "en": "Special Oversight Upkeep, Organizations",
+  "de": "Unterhalt der Sonderaufsicht, Organisationen"
+ },
+ "country_pv_ovo_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each organization under special oversight takes.",
+  "de": "Wie viel mehr oder weniger Bürokratie jede Organisation unter Sonderaufsicht beansprucht."
+ },
+ "country_pv_ovs_cost_mult": {
+  "en": "Special Oversight Upkeep, Firms",
+  "de": "Unterhalt der Sonderaufsicht, Unternehmen"
+ },
+ "country_pv_ovs_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each firm under special oversight takes.",
+  "de": "Wie viel mehr oder weniger Bürokratie jedes Unternehmen unter Sonderaufsicht beansprucht."
+ },
+ "country_pv_pat_cost_mult": {
+  "en": "Patronage Upkeep",
+  "de": "Unterhalt der Ämterpatronage"
+ },
+ "country_pv_pat_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than a quarter of its base.",
+  "de": "Wie viel mehr oder weniger Bürokratie und Autorität jede Gewährung von Ämterpatronage beansprucht. Eine Gewährung kostet nie weniger als ein Viertel ihrer Basis."
+ },
+ "country_pv_pat_legit_add": {
+  "en": "Patronage Legitimacy Cost",
+  "de": "Legitimitätskosten der Ämterpatronage"
+ },
+ "country_pv_pat_legit_add_desc": {
+  "en": "The legitimacy each grant of patronage appointments costs while it stands.",
+  "de": "Die Legitimität, die jede Gewährung von Ämterpatronage kostet, solange sie besteht."
+ },
+ "country_pv_proc_cost_mult": {
+  "en": "Procurement Contract Upkeep",
+  "de": "Unterhalt des Beschaffungsvertrags"
+ },
+ "country_pv_proc_cost_mult_desc": {
+  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than a quarter of its base authority.",
+  "de": "Wie viel mehr oder weniger Autorität jeder Beschaffungsvertrag beansprucht. Die wöchentlichen Zahlungen des Vertrags richten sich nach dem Unternehmen, nicht nach dem Gesetz. Ein Vertrag kostet nie weniger als ein Viertel seiner Basisautorität."
+ },
+ "country_pv_seat_cost_mult": {
+  "en": "Council Seat Upkeep",
+  "de": "Unterhalt des Ratssitzes"
+ },
+ "country_pv_seat_cost_mult_desc": {
+  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than a quarter of its base.",
+  "de": "Wie viel mehr oder weniger Autorität jeder einem Unternehmen gewährte Ratssitz beansprucht. Ein Sitz kostet nie weniger als ein Viertel seiner Basis."
+ },
+ "country_pv_thr_cost_mult": {
+  "en": "Throttling Upkeep",
+  "de": "Unterhalt der Drosselung"
+ },
+ "country_pv_thr_cost_mult_desc": {
+  "en": "How much more or less authority each organization whose outlets are throttled takes.",
+  "de": "Wie viel mehr oder weniger Autorität jede Organisation beansprucht, deren Kanäle gedrosselt werden."
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",
