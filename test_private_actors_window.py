@@ -315,6 +315,10 @@ TERMS = {
     "pv_tenure": (None, ("te_pa_pv_tf_entr_rise", "te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
     "pv_entitled": (None, ("te_pa_pv_line", "te_pa_pv_om_law_extra")),
     "pv_burden": (None, ("te_pa_ml_burden_least", "te_pa_ml_burden_most")),
+    # the grant picker (the owner, 2026-12-08: "negotiate and imposed as concepts, so players know that they apply when
+    # you do/don't have favors"): a liability's two modes, its popup's column heads
+    "pv_negotiated": (None, ("te_pa_gen_pv_ovs_neg_favor",)),
+    "pv_imposed": (None, ("te_pa_favor_hostile",)),
     # the owner, 2026-12-08 ("'Firm gains a procurement contract' - procurement contract should be a concept. Same for
     # others"): each grant's own, a firm's and an organization's Special Oversight one (test_pa_privileges.py holds each
     # to its grant's side and weight and to the lines that link it)
@@ -361,7 +365,7 @@ TERMS = {
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
               "hold": "Hold", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
-              "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
+              "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
               "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
               "pv_oversight": "Special Oversight", "pv_gold": "Golden Share", "pv_ip": "Compulsory IP Licensing",
               "pv_levy": "Cartel Rent Levy", "pv_recog": "Legal Recognition", "pv_pat": "Patronage Appointments",
@@ -950,8 +954,9 @@ RIGHT = COLUMNS[2]
 # state cannot see (a secret holding draws no card), and the workforce's two act on the firm's workers at its seat.
 ACTION_HOME = {
     "te_pa_card_cartel": ("suit",),
-    # the privileges spec (§ 11): the Levy and the Charter are grants, on the firm's Privileges and Liabilities card
-    "te_pa_page_grants": ("levy", "lift", "charter"),
+    # the privileges spec (§ 11): the Levy and the Charter are grants, their buttons in the grant picker's popup
+    # (gui/te_pa_grants_generated.gui), in a button slot of a shape that holds the guard and the observer test
+    "te_pa_pv_popup_firm": ("levy", "lift", "charter"),
     "te_pa_card_press": ("close_press",),
     "te_pa_card_town": ("break_town",),
     "te_pa_card_cn": ("enforce",),
@@ -1122,7 +1127,17 @@ class WindowTest(unittest.TestCase):
             self.assertEqual(sguis.count(f"te_pa_posture_{posture}_sgui"), 1, posture)
         for shape in SHAPES:
             self.assertIn(f"te_pa_move_{shape}_sgui", sguis)
+        picker = _read(os.path.join(REPO, "gui", "te_pa_grants_generated.gui"))
         for home, actions in ACTION_HOME.items():
+            if home == "te_pa_pv_popup_firm":
+                body = _type_body(picker, home)
+                for action in actions:
+                    with self.subTest(action=action, home=home):
+                        at = body.index(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\"")
+                        self.assertEqual(body.count(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\""), 1)
+                        slot = body[:at][body[:at].rindex("blockoverride "):]
+                        self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "column_button"')))
+                continue
             body = _type_body(self.gui, home)
             for action in actions:
                 with self.subTest(action=action, home=home):

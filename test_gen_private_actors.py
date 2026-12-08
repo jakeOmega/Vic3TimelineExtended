@@ -28,7 +28,7 @@ COVERED = (
 )
 SCRIPT_OUTPUTS = (gen.EFFECTS_OUT, gen.TRIGGERS_OUT, gen.VALUES_OUT, gen.CUSTOM_LOC_OUT, gen.STATIC_MODIFIERS_OUT,
                   gen.MODIFIER_TYPES_OUT)
-OUTPUTS = (*SCRIPT_OUTPUTS, gen.LOC_OUT)
+OUTPUTS = (*SCRIPT_OUTPUTS, gen.LOC_OUT, gen.PICKER_GUI_OUT)
 
 _STATE = None
 
@@ -1671,7 +1671,11 @@ class AuditsTest(unittest.TestCase):
               # values the generated te_pa_gen_pv_* read
               "common/scripted_effects/te_pa_pv_effects.txt",
               "common/scripted_triggers/te_pa_pv_triggers.txt",
-              "common/script_values/te_pa_pv_values.txt")
+              "common/script_values/te_pa_pv_values.txt",
+              # The grant picker: the curves' ends its "with it" copies read (te_pa_ml_burden_most) and Recognize's
+              # Favor rule (te_pa_osa_recog_fv, te_pa_osa_v_recog_fv)
+              "common/script_values/te_pa_org_values.txt",
+              "common/script_values/te_pa_osa_values.txt")
 
     @classmethod
     def setUpClass(cls):

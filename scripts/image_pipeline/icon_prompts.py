@@ -3436,6 +3436,52 @@ ICONS: dict[str, dict[str, dict]] = {
         "org_deed": {"from": "pa/org_armed", "base": {"scale": 0.78, "at": (0.6, 0.4)},
                      "marks": [{"part": "pa/move_due", "at": (0.34, 0.66), "scale": 0.62}],
                      "now": f"{_GI}/alert_icons/revolution.dds"},
+        # The grant picker (2026-12-08, private_actors_gui_icons.md § The grant picker): a tile a grant, 44 px in a 52 px
+        # box, and the popup's head at 64. None repeats the overview's or the holdings' objects (no crown, bulb, gavel,
+        # medal, strongbox, manacles, handshake, petition), and the two Special Oversights differ, an audit for a firm
+        # and watching for an organization. The Ban's doors are the open body's hall (ohold_org) shut. Seat s2, not s3:
+        # s3's carved crest read as the letters DMC when zoomed. Ban s2, not s1: s1's dark doors and bars read as a cage
+        # on the card's dark ground.
+        "pv_charter": {"subject": "a large ornate antique gold key with a round openwork bow, a red silk tassel tied "
+                                  "through the bow", "seed": 3,
+                       "now": f"{_GI}/company_charter_icons/monopoly_charter.dds"},
+        "pv_champ": {"subject": "a tall polished gold trophy cup with two big curved handles on a square dark wooden "
+                                "plinth", "seed": 3, "now": f"{_GI}/law_icons/state_capitalism.dds"},
+        "pv_seat": {"subject": "a tall-backed carved dark wooden council chair with deep red leather upholstery fixed "
+                               "with brass studs, seen from the front at a slight angle",
+                    "seed": 2, "now": f"{_GI}/law_icons/corporate_state.dds"},
+        "pv_proc": {"subject": "a closed wooden supply crate with dark iron corner bands, a neat stack of plain gold "
+                               "coins each stamped with a small star standing on its lid",
+                    "seed": 2, "now": f"{_GI}/law_icons/interventionism.dds"},
+        "pv_ovs": {"subject": "a large magnifying glass with a thick dark iron rim and a black wooden handle, tilted, "
+                              "a cold pale blue glint on its lens", "seed": 2,
+                   "now": f"{_GI}/law_icons/regulatory_bodies.dds"},
+        "pv_gold": {"subject": "a big round plain gold coin stamped with a small star, cut like a pie into slices, one "
+                               "slice pulled a little way out from the rest",
+                    "seed": 3, "now": f"{_GI}/company_charter_icons/investment_charter.dds"},
+        # Broken, not open: the IP grants are a liability (compulsory licensing), the invention forced open, and two
+        # rounds asking for an open padlock drew shut ones. s0 signed the lock's foot, painted out of the raw (untouched
+        # copy ~/flux_runs/originals/pa__pv_ip__s0.png).
+        "pv_ip": {"subject": "a heavy dark iron padlock broken apart, its U-shaped shackle snapped off and lying on "
+                             "its side beside the square lock body, a bright brass cogwheel standing in front of them",
+                  "seed": 0, "now": f"{_GI}/company_charter_icons/industry_charter.dds"},
+        "pv_levy": {"subject": "a squat dark iron money box with a slot in its lid, two plain gold coins each stamped "
+                               "with a small star dropping into the slot",
+                    "seed": 3, "now": f"{_GI}/law_icons/graduated_taxation.dds"},
+        "pv_recog": {"subject": "a kite-shaped knight's shield with a pointed bottom, painted deep green, a broad "
+                                "bright gold stripe running down its middle and a thick bronze rim", "seed": 0,
+                     "now": f"{_GI}/law_icons/right_to_associate.dds"},
+        "pv_pat": {"subject": "a heavy gold chain of office made of large flat links, a round red enamel medallion "
+                              "hanging at its centre", "seed": 1, "now": f"{_GI}/law_icons/appointed_bureaucrats.dds"},
+        "pv_media": {"subject": "a vintage chrome broadcast microphone with a round grille on a short black stand",
+                     "seed": 1, "now": f"{_GI}/law_icons/protected_speech.dds"},
+        "pv_ovo": {"subject": "a big ornate brass keyhole plate on a dark wooden door, a watchful human eye peering "
+                              "through the keyhole", "seed": 2, "now": f"{_GI}/law_icons/secret_police.dds"},
+        "pv_thr": {"subject": "a dented dark iron megaphone with its wide mouth bound shut by several tight loops of "
+                              "rusty barbed wire", "seed": 1, "now": f"{_GI}/law_icons/censorship.dds"},
+        "pv_ban": {"subject": "a pair of closed arched dark wooden double doors chained shut with a heavy rusty iron "
+                              "chain and a big black padlock", "seed": 2,
+                   "now": f"{_GI}/law_icons/outlawed_dissent.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.

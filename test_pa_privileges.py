@@ -458,11 +458,18 @@ class ReadingsTest(unittest.TestCase):
 
 class SurfacesTest(unittest.TestCase):
     def test_the_buttons_are_the_players_own(self):
+        # The grant picker: each button sits in the popup's generated sections, in a block of a shape that guards it
+        # (te_pa_pv_buttons' "buttons", te_pa_pv_column's "column_button"), and each kind's in its own popup.
         gui = text(GUI)
-        card = gui[gui.index("type te_pa_page_grants = "):gui.index("type te_pa_ma_page_grants = ")]
+        picker = text(PICKER_GUI)
+        card = picker[picker.index("type te_pa_pv_popup_firm = "):picker.index("type te_pa_pv_grid_org = ")]
         sguis = re.findall(r"(?m)^(te_pa_pv_\w+_sgui) = \{", text(SGUIS))
-        org_card = gui[gui.index("type te_pa_ma_page_grants = "):]
-        org_card = org_card[:org_card.index("\n\ttype ")]
+        org_card = picker[picker.index("type te_pa_pv_popup_org = "):]
+        for shape, slot in (("te_pa_pv_buttons", "buttons"), ("te_pa_pv_column", "column_button")):
+            body = gui[gui.index(f"type {shape} = "):]
+            body = body[:body.index("\n\ttype ")]
+            guard = body.rindex("using = te_own_country_only", 0, body.index(f'block "{slot}"'))
+            self.assertNotIn("}", body[guard:body.index(f'block "{slot}"')], f"{shape}: the guard holds its block")
         self.assertEqual(set(sguis), {"te_pa_pv_champ_grant_sgui", "te_pa_pv_champ_revoke_sgui",
                                       "te_pa_pv_charter_revoke_sgui", "te_pa_pv_seat_grant_sgui",
                                       "te_pa_pv_seat_revoke_sgui", "te_pa_pv_proc_grant_sgui",
@@ -476,7 +483,8 @@ class SurfacesTest(unittest.TestCase):
                 home = org_card if sgui.startswith(("te_pa_pv_pat_", "te_pa_pv_ovo_", "te_pa_pv_media_",
                                                     "te_pa_pv_thr_")) else card
                 at = home.index(f"GetScriptedGui('{sgui}')")
-                self.assertIn("using = te_own_country_only", home[:at])
+                slot = home[:at][home[:at].rindex("blockoverride "):]
+                self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "column_button"')), sgui)
                 body = flat(block(SGUIS, sgui))
                 self.assertIn(f"custom_tooltip = {sgui.replace('_sgui', '_does_tt')}", body)
 
@@ -955,11 +963,9 @@ class PackageThreeTest(unittest.TestCase):
         self.assertIn("te_pa_month_shift = { VAR = te_pa_pv_scandal_until }", flat(block(PV_EFFECTS, "te_pa_pv_resume")))
         self.assertIn("MODIFIER = te_pa_pv_scandal", flat(block(PV_EFFECTS, "te_pa_pv_teardown")))
         # a covert one shows on its own government's page only
-        gui = text(GUI)
-        at = gui.index("'te_pa_pv_line_ovo_neg', 'te_pa_pv_line_ovo'")
-        line = gui[gui.rindex("te_pa_line = {", 0, at):at]
-        self.assertIn("Country.IsLocalPlayer", line)
-        self.assertIn("te_pa_r_pv_ovo_cov", line)
+        tile = picker_tile("ovo")
+        self.assertIn("Country.IsLocalPlayer", tile)
+        self.assertIn("te_pa_r_pv_ovo_cov", tile)
 
     def test_the_golden_share(self):
         n = numbers(PV_VALUES)
@@ -1131,11 +1137,9 @@ class PackageFourTest(unittest.TestCase):
             self.assertIn("IS = te_pa_osa_banned_now", body)
             self.assertIn(f"te_pa_pv_row_lacks = {{ VAR = {other} ", body, "the pair is exclusive")
         self.assertIn("te_pa_pv_cov_roll = { ID = thr VERB = 531 }", flat(block(self.OSA_EFFECTS, "te_pa_org_turn")))
-        gui = text(GUI)
-        at = gui.index('text = "te_pa_pv_line_thr"')
-        line = gui[gui.rindex("te_pa_line = {", 0, at):at]
-        self.assertIn("Country.IsLocalPlayer", line)
-        self.assertIn("te_pa_r_pv_thr_cov", line)
+        tile = picker_tile("thr")
+        self.assertIn("Country.IsLocalPlayer", tile)
+        self.assertIn("te_pa_r_pv_thr_cov", tile)
 
     def test_the_laws_price_the_three(self):
         want = {
@@ -1467,6 +1471,271 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
         for part in ("concept_te_pa_pv_entr", "te_pa_pv_fv_drift", "te_pa_favor_fade", "te_pa_r_fv_rest"):
             self.assertIn(part, tip)
 
+
+# ---------------------------------------------------------------------------
+# The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): the display table beside PV_GRANTS,
+# the "with it" figures and their curve copies, the generated tiles and popup sections.
+# ---------------------------------------------------------------------------
+PICKER_GUI = "gui/te_pa_grants_generated.gui"
+LOC_GENERATED = "localization/english/te_pa_generated_l_english.yml"
+ORG_VALUES = "common/script_values/te_pa_org_values.txt"
+# Each "with it" curve copy: (source file, source value, its input) -> the copies' names and inputs (§ 6).
+CURVES = {
+    "bd_entr": (PV_VALUES, "te_pa_bd_entr_value", "te_pa_gen_pv_entr_value", "te_pa_gen_pvp_e"),
+    "rest": (PV_VALUES, "te_pa_fv_rest_value", "te_pa_gen_pv_entr_value", "te_pa_gen_pvp_e"),
+    "bgriev": (PV_VALUES, "te_pa_pv_burden_griev_value", "te_pa_gen_pv_burden_value", "te_pa_gen_pvp_b"),
+    "bmil": (ORG_VALUES, "te_pa_ml_burden_value", "te_pa_gen_pv_burden_value", "te_pa_gen_pvp_b"),
+}
+
+
+class PickerTableTest(unittest.TestCase):
+    def test_every_grant_has_one_pick(self):
+        self.assertEqual([p.id for p in cfg.PV_PICKER], [g.id for g in cfg.PV_GRANTS])
+
+    def test_each_pick_acts_by_its_grants_modes(self):
+        grants = {g.id: g for g in cfg.PV_GRANTS}
+        for pick in cfg.PV_PICKER:
+            g = grants[pick.id]
+            roles = [a[0] for a in pick.actions]
+            with self.subTest(grant=g.id):
+                if g.side == "privilege":
+                    self.assertEqual(roles, ["grant", "revoke"])
+                elif "negotiated" in g.modes:
+                    self.assertEqual(roles, ["neg", "imp", "lift"])
+                else:
+                    self.assertEqual(roles, ["imp", "lift"])
+
+    def test_each_pick_names_existing_sguis_and_keys(self):
+        sguis = set(re.findall(r"(?m)^(te_pa_\w+_sgui) = \{", text(SGUIS) + text("common/scripted_guis/te_pa_osa_sguis.txt")))
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        for pick in cfg.PV_PICKER:
+            for role, sgui, label, tip in pick.actions:
+                with self.subTest(grant=pick.id, role=role):
+                    self.assertIn(sgui, sguis)
+                    self.assertRegex(loc, rf"(?m)^ {label}:0 ")
+                    self.assertRegex(loc, rf"(?m)^ {tip}:0 ")
+
+    def test_effect_rows_unique(self):
+        for pick in cfg.PV_PICKER:
+            rows = [r for part in (pick.now_rows, pick.year_rows, pick.age_rows) for r, _ in part]
+            self.assertEqual(len(rows), len(set(rows)), pick.id)
+
+
+class CurveCopyTest(unittest.TestCase):
+    """A grant's "with it" figures read copies of the hand-written curves at E + 1, E + 2, B + 1 and B + 2, written by
+    the generator from each source's own body with its input renamed, so a retuned curve can't leave its copy behind."""
+
+    def test_copies_follow_sources(self):
+        for name, (src, value, given, shifted) in CURVES.items():
+            body = flat(block(src, value))
+            for n in (1, 2):
+                with self.subTest(curve=name, plus=n):
+                    copy = flat(block(GEN_VALUES, f"te_pa_gen_pvp_{name}_p{n}"))
+                    self.assertEqual(copy, body.replace(given, f"{shifted}_p{n}"))
+
+    def test_the_shifted_inputs(self):
+        for n in (1, 2):
+            self.assertEqual(flat(block(GEN_VALUES, f"te_pa_gen_pvp_e_p{n}")), f"value = te_pa_gen_pv_entr_value add = {n}")
+            self.assertEqual(flat(block(GEN_VALUES, f"te_pa_gen_pvp_b_p{n}")), f"value = te_pa_gen_pv_burden_value add = {n}")
+
+    def test_row_wrappers_read_the_rows_actor(self):
+        gen = text(GEN_VALUES)
+        names = ["e", "b", "bd_entr", "rest", "bgriev", "bmil"]
+        names += [f"{c}_p{n}" for c in ("e", "b", "bd_entr", "rest", "bgriev", "bmil") for n in (1, 2)]
+        for g in cfg.PV_GRANTS:
+            names += [f"upk_{g.id}_{axis}" for axis in [a for a, _ in g.upkeep] + (["legit"] if g.law_legit else [])]
+            if g.side == "privilege":
+                names += [f"{k}_{g.id}" for k in ("rvg", "rvf", "rva", "rvg15", "rvf15", "rva15", "part")]
+            if g.pays_favor:
+                names.append(f"gfv_{g.id}")
+        for name in dict.fromkeys(names):
+            with self.subTest(value=name):
+                self.assertRegex(gen, rf"(?m)^te_pa_gen_pvr_{name} = \{{ value = 0 var:te_pa_r_firm \?= \{{ add = \w+ \}} \}}$")
+
+    def test_the_favor_a_grant_pays_now_reads_its_stamp(self):
+        for g in cfg.PV_GRANTS:
+            if not g.pays_favor:
+                continue
+            body = flat(block(GEN_VALUES, f"te_pa_gen_pvp_gfv_{g.id}"))
+            self.assertIn(f"has_variable = {g.var}_fv_month", body)
+            self.assertIn(f"var:{g.var}_fv_month <= te_pa_fv_again_cut", body)
+            self.assertIn(f"value = te_pa_gen_pv_gfv_{g.id}", body)
+
+
+def picker_tile(grant: str) -> str:
+    """A grant's tile in the generated grid."""
+    gui = text(PICKER_GUI)
+    at = gui.index(f"Set( 'te_pa_pv_pick', '{grant}' )")
+    end = gui.index("\n\t\t\t}", at)
+    return gui[gui.rindex("te_pa_pv_tile = {", 0, at):end]
+
+
+class PickerGuiTest(unittest.TestCase):
+    """The grant picker's GUI (the picker spec §§ 4, 5): a tile a grant in its kind's grid, a section a grant in its
+    kind's popup, each button acting and closing the pick, the window's close hidden under it, the key cleared by
+    whatever opens the window."""
+
+    def test_each_kind_has_a_tile_a_grant(self):
+        gui = text(PICKER_GUI)
+        for kind in ("firm", "org"):
+            grid = gui[gui.index(f"type te_pa_pv_grid_{kind} = "):]
+            grid = grid[:grid.index("\n\t}\n")]
+            want = [g.id for g in cfg.PV_GRANTS if g.kind == kind]
+            got = re.findall(r"Set\( 'te_pa_pv_pick', '(\w+)' \)", grid)
+            self.assertEqual(sorted(got), sorted(want), kind)
+            # privileges first, then liabilities
+            self.assertEqual(got, [g.id for g in cfg.PV_GRANTS if g.kind == kind and g.side == "privilege"]
+                             + [g.id for g in cfg.PV_GRANTS if g.kind == kind and g.side == "liability"])
+
+    def test_each_section_shows_on_its_pick(self):
+        gui = text(PICKER_GUI)
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                popup = gui[gui.index(f"type te_pa_pv_popup_{g.kind} = "):]
+                self.assertEqual(popup.count(f"HasValue( 'te_pa_pv_pick', '{g.id}' )"), 1)
+
+    def test_a_held_upkeep_row_hides_at_nothing(self):
+        # seen in game 2026-12-08: Special Oversight held by agreement drew "Upkeep 0 authority" beside its
+        # bureaucracy, the authority being charged only while imposed. A held upkeep row shows only while its own
+        # held figure is above 0 (the held figures are never negative: each upkeep value has min = 0).
+        gui = text(PICKER_GUI)
+        held = list(re.finditer(r'text = "te_pa_pvgen_(\w+?)_upk_(\w+)_held_v"', gui))
+        self.assertTrue(held)
+        for m in held:
+            grant, axis = m.groups()
+            with self.subTest(grant=grant, axis=axis):
+                row = gui[gui.rindex("te_pa_pv_", 0, m.start()):m.start()]
+                self.assertIn(f"GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_{grant}_up_{axis}'),"
+                              " '(CFixedPoint)0' )", row)
+
+    def test_each_button_acts_and_closes_the_pick(self):
+        gui = text(PICKER_GUI)
+        for p in cfg.PV_PICKER:
+            for role, sgui, label, tip in p.actions:
+                with self.subTest(grant=p.id, role=role):
+                    at = gui.index(f"datacontext = \"[GetScriptedGui('{sgui}')]\"")
+                    button = gui[at:gui.index("\n\t", gui.index('blockoverride "action_text"', at))]
+                    self.assertIn("ScriptedGui.Execute(", button)
+                    self.assertIn("GetVariableSystem.Clear('te_pa_pv_pick')", button)
+                    self.assertIn(f'tooltip = "{tip}"', button)
+                    self.assertIn(f'text = "{label}"', button)
+
+    def test_the_tiles_are_ours_to_click(self):
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                self.assertIn('enabled = "[And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )]"',
+                              picker_tile(g.id))
+
+    def test_the_window_yields_to_the_pick(self):
+        gui = text(GUI)
+        window = gui[gui.index("type te_pa_actor_popup = "):]
+        close = window[window.index('blockoverride "popup_close"'):]
+        close = close[:close.index("}")]
+        self.assertIn("Not( GetVariableSystem.Exists('te_pa_pv_pick') )", close)
+        popups = text("gui/te_popups.gui")
+        self.assertLess(popups.index("te_pa_actor_popup = {}"), popups.index("te_pa_pv_popup = {}"))
+        popup = gui[gui.index("type te_pa_pv_popup = "):]
+        popup = popup[:popup.index("\n\ttype ")]
+        self.assertIn("GetVariableSystem.Clear('te_pa_pv_pick')", popup[popup.index('blockoverride "popup_close"'):])
+        self.assertIn("GetVariableSystem.HasValue('te_popup', 'pa_actor')", popup)
+
+    def test_whatever_opens_the_window_clears_the_pick(self):
+        for path in ("gui/te_pa_widgets.gui", "gui/00_te_alert_clicks.gui"):
+            lines = text(path).splitlines()
+            for n, line in enumerate(lines):
+                if "GetVariableSystem.Set( 'te_pa_actor_focus'" in line:
+                    with self.subTest(path=path, line=n + 1):
+                        self.assertIn("GetVariableSystem.Clear( 'te_pa_pv_pick' )", lines[n + 1])
+
+    def test_the_figures_are_generated(self):
+        loc = text(LOC_GENERATED)
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                for key in ("name", "side", "status", "word", "tile_tt"):
+                    self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_{key}:0 ")
+
+
+    @staticmethod
+    def _loc(loc: str, key: str) -> str:
+        return re.search(rf'(?m)^ {key}:0 "(.*)"$', loc).group(1)
+
+    def test_a_tile_hover_keeps_the_covert_test(self):
+        # the tile draws a covert grant as held on its own government's page only (§ 6.2); its hover must choose
+        # the held line by the same test, or another country's page shows the covert grant's line on hover
+        loc = text(LOC_GENERATED)
+        for g in cfg.PV_GRANTS:
+            if g.covert_law:
+                with self.subTest(grant=g.id):
+                    tip = self._loc(loc, f"te_pa_pvgen_{g.id}_tile_tt")
+                    self.assertIn(f"te_pa_r_pv_{g.id}_cov", tip)
+                    self.assertIn("GetVariableSystem.Exists('te_pa_actor_foreign')", tip)
+
+    def test_resentment_shows_where_the_script_charges_it(self):
+        # the review of 2026-12-08: a grant some group resents says so in the popup, in the part where the script
+        # charges it (te_pa_gen_pv_resent_refresh): a privilege on granting, a liability charged only while imposed
+        # (resent_coerced) in the Imposed column and, held, only while it is not negotiated
+        gui = text(PICKER_GUI)
+        loc = text(LOC_GENERATED)
+        for g in cfg.PV_GRANTS:
+            if not g.resented_by:
+                continue
+            with self.subTest(grant=g.id):
+                popup = gui[gui.index(f"HasValue( 'te_pa_pv_pick', '{g.id}' )"):]
+                popup = popup[:popup.index("HasValue( 'te_pa_pv_pick'", 10) if "HasValue( 'te_pa_pv_pick'" in popup[10:]
+                              else len(popup)]
+                rows = popup.count(f'text = "te_pa_pvgen_{g.id}_resent_v"')
+                self.assertEqual(rows, 2 if g.side == "liability" else 1)
+                self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_resent_v:0 ")
+                if g.resent_coerced:
+                    imposed = popup[popup.index('text = "te_pa_pvg_mode_imp"'):]
+                    self.assertIn(f'text = "te_pa_pvgen_{g.id}_resent_v"', imposed[:imposed.index('"column_button"')])
+                    held = popup[popup.rindex(f'te_pa_pvgen_{g.id}_resent_v', 0) - 400:]
+                    self.assertIn(f"te_pa_r_pv_{g.id}_neg", held[:400])
+
+    def test_the_charter_names_the_petty_bourgeoisie(self):
+        # granting a charter puts te_pa_charter_resented on the Petty Bourgeoisie (te_pa_charter_cost); its On Granting
+        # part says so, with the modifier's own figure
+        charter = next(p for p in cfg.PV_PICKER if p.id == "charter")
+        self.assertIn(("resent", True), charter.now_rows)
+        mod = re.search(r"te_pa_charter_resented = \{[^}]*interest_group_approval_add = (-?\d+)",
+                        text("common/static_modifiers/te_pa_modifiers.txt")).group(1)
+        misc = text("localization/english/te_miscellaneous_l_english.yml")
+        self.assertIn(f"#R {mod}#!", self._loc(misc, "te_pa_pvg_charter_resent_v"))
+
+    def test_no_space_before_a_full_stop(self):
+        # the upkeep hover read "our laws multiply it by 1.00 ." in game (2026-12-08): te_pa_pvg_upk_laws is the
+        # sentence's full stop alone, spliced after a space
+        misc = text("localization/english/te_miscellaneous_l_english.yml")
+        stop = self._loc(misc, "te_pa_pvg_upk_laws")
+        loc = text(LOC_GENERATED)
+        for m in re.finditer(r'(?m)^ (te_pa_pvgen_\w+):0 "(.*)"$', loc):
+            with self.subTest(key=m.group(1)):
+                self.assertNotRegex(m.group(2).replace("$te_pa_pvg_upk_laws$", stop), r"(#!|\]) \.")
+
+    def test_the_picker_text_reads_no_country(self):
+        # a tooltip on a datamodel item's widget sees ScriptContainer and the globals, never Country (GUI guide
+        # gotcha #24): the tile hovers' "Country.IsLocalPlayer" failed every frame in game on 2026-12-08 (481
+        # "FetchData failed" lines in a few seconds of hover). "Our own page" is the foreign view's key instead.
+        loc = text(LOC_GENERATED)
+        for m in re.finditer(r'(?m)^ (te_pa_pvgen_\w+):0 "(.*)"$', loc):
+            with self.subTest(key=m.group(1)):
+                self.assertNotIn("Country.", m.group(2))
+
+    def test_a_shut_tile_says_why(self):
+        # the picker spec § 4: a tile not held gives "why it is unavailable where it is" (seen missing in game
+        # 2026-12-08): on our own page, when no offer is valid, the hover lists each offer's reasons
+        loc = text(LOC_GENERATED)
+        for p in cfg.PV_PICKER:
+            g = next(x for x in cfg.PV_GRANTS if x.id == p.id)
+            offers = ["grant"] if g.side == "privilege" else ["neg", "imp"]
+            with self.subTest(grant=p.id):
+                self.assertIn(f"te_pa_pvgen_{p.id}_tile_mine_tt", self._loc(loc, f"te_pa_pvgen_{p.id}_tile_off_tt"))
+                self.assertIn(f"te_pa_pvgen_{p.id}_tile_why", self._loc(loc, f"te_pa_pvgen_{p.id}_tile_mine_tt"))
+                why = self._loc(loc, f"te_pa_pvgen_{p.id}_tile_why")
+                for role, sgui, _, _ in p.actions:
+                    if role in offers:
+                        self.assertIn(f"GetScriptedGui('{sgui}').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope )"
+                                      ".AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )", why)
 
 if __name__ == "__main__":
     unittest.main()

@@ -695,7 +695,10 @@ PA_GENERATED_PREFIXES = ("te_pa_cut_building_", "te_pa_cartel_rents_company_", "
                          # a type's short name for the parts that splice one
                          "te_pa_oname_", "te_pa_oshort_movement_",
                          # holding requests step 4: an organization's local's state modifier, one a movement type
-                         "te_pa_local_movement_")
+                         "te_pa_local_movement_",
+                         # the grant picker: each grant's figure strings and the figures shared by weight (the
+                         # labels and prose beside them are hand-written, te_pa_pvg_)
+                         "te_pa_pvgen_")
 PA_GENERATED_TYPES_FILE = os.path.join("common", "modifier_type_definitions", "te_pa_gen_modifier_types.txt")
 _pa_generated_types_cache: dict = {}
 

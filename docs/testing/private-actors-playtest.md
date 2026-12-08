@@ -5246,3 +5246,74 @@ checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Noth
 912. **The rest of the shell.** Open a Help page (the "?" on a tab) and a chart viewer: they drag too and still close
      with Escape and the click outside. The Fleets window and a picker over it (Destination): the picker draws over the
      window, and closing the picker leaves the Fleets window open, still where it was.
+
+### The grant picker: tiles on the card and a popup on each (items 913 to 932; 2026-12-08)
+
+`docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md`. The Privileges and Liabilities card's lines and buttons
+gave way to a grid of tiles; a tile opens a popup with what the grant does under our laws, and its buttons. The icons
+were checked as vanilla placeholders and painted afterwards (`docs/systems/private_actors_gui_icons.md` § The grant
+picker; item 932).
+
+913. **The grid.** Open a firm's page: under Entrenchment and Burden, a row of four privilege tiles (Monopoly Charter,
+     National Champion, Council Seat, Procurement Contract) and a row of four liability tiles (Special Oversight, Golden
+     Share, Compulsory IP Licensing, Cartel Rent Levy), each name whole on at most two lines. An organization's page (from
+     its stage): three and three (Legal Recognition, Patronage Appointments, State Media Access; Special Oversight,
+     Targeted Throttling, Proscription).
+914. **Held and not.** A tile the actor holds is lit with a gold frame and says its years (Years: 3) or, for an oversight,
+     share or licensing, Negotiated or Imposed. One it doesn't hold is dimmed and says Available when its button would
+     work now, Unavailable when not. Grant one and the tile lights at the next refresh.
+915. **The hovers.** A held tile's hover is the grant's line as the card printed it (its upkeep and what revoking it costs
+     now); an unheld tile's is its name for this era, what it does and "Click to see…".
+916. **Another country's firm.** Open a foreign firm's page (the arrow beside its name elsewhere): the tiles show what it
+     holds, can't be clicked, and an unheld one says Not in force. A covert oversight or throttling on a foreign
+     organization doesn't show as held.
+917. **The popup opens over the window.** Click a tile: the popup draws over the window, the window stays up behind it,
+     and its head shows the icon, the grant's name for this era, Privilege or Liability for the actor (by name) with its
+     weight, and whether it is in force and for how long.
+918. **A privilege not held.** Council Seat on a firm without one: On Granting gives the Favor it earns (or "None, since
+     it was granted within ten years"), and Resented by; Each Year gives the authority upkeep, its hover the base, the
+     multiplier and the laws that change it, the seat's three effects and the Favor the firm settles at today → with
+     it; As It Ages gives Entrenchment today → with it, Boldness from Entrenchment today → with it, and what revoking it
+     would cost at once, its hover the cost after fifteen years. Grant a Council Seat sits at the foot.
+919. **The figures add up.** With the seat granted, the card's Entrenchment reads what the popup's "with it" read, and the
+     firm's Rests At (Favor section) matches the popup's settles-at figure, to the rounding.
+920. **A privilege held.** Click the held seat's tile: On Revoking gives the cost now (the same as the tile's hover),
+     Each Year its upkeep as the row holds it, As It Ages its years, its part of Entrenchment now → at fifteen years and
+     the cost of revoking it then. Revoke the Seat sits at the foot.
+921. **Your laws.** National Champion's two law rows read "In force" for Dirigiste Policy or the National Champion
+     Exemption you have, "Not in force here" for the other; enact or repeal one and reopen the popup. An organization's
+     Special Oversight and Targeted Throttling say Covert or Open under the privacy and speech laws in force.
+922. **The two modes.** Special Oversight on a firm: the bureaucracy upkeep above, then two columns, Negotiated (nothing
+     at once, Favor a year, Burden unchanged, Oversight by Agreement) and Imposed (Grievance and Favor at once, the
+     authority upkeep, Burden today → with it, its Grievance a year today → with it, Impose Oversight). The column heads
+     are concept links; their hovers say when each applies.
+923. **The one-mode liabilities.** The Levy, Throttling and the Ban show one Imposed column. The Ban's says its open
+     body closes, and Militancy from Burden today → with it.
+924. **A button acts and closes.** Click a button in the popup: it acts as the card's button did (the same hover first,
+     with every cost), and the popup closes, leaving the window on the same page. A grayed button's hover gives its
+     reasons.
+925. **Closing.** Escape, a click outside the popup, its close button and Cancel each close the popup alone: the window
+     stays open. Close the window, open another firm's page, switch firms in the window's list: no popup is left open.
+926. **The look.** Rows don't overlap; long figures wrap inside the popup; nothing ends in "..."; the popup fits a
+     1920 × 1080 screen at UI scale 1.0 and scrolls when a section is long.
+927. **Why a tile is shut.** Hover an Unavailable tile: under its name and what it does, "It can't be put in place now,
+     for these reasons:" and the reasons the button would give (a two-mode liability's under Negotiated and Imposed
+     each). An Available tile's hover ends "Click to see…" with no reasons. With `debug.log` open, hover tiles on our
+     own firm's page and on an organization's: no `does not contain a 'Country' data context` line.
+928. **Who resents it.** Compulsory IP Licensing, not held: the Imposed column has Resented by, the Industrialists, and
+     the Negotiated column doesn't. Held negotiated, the held popup has no Resented by; held imposed, it does. Monopoly
+     Charter, not held: On Granting names the Petite Bourgeoisie's -2 approval, fading over five years.
+929. **Upkeep at nothing.** A negotiated Special Oversight held: the held popup's Each Year shows no authority row (its
+     authority upkeep is charged only imposed), not "Upkeep 0 authority".
+930. **The Ban lifted.** A held Proscription's popup: On Lifting says it costs nothing, the Favor the first lifting in ten
+     years earns, and that the ban's legitimacy cost ends.
+931. **An organization's name.** Open an organization's page and leave it open a minute: its Name line reads the
+     country's adjective and the name (a National organization's, no adjective), and `error.log` gains no
+     `te_pa_org_page_name` line. Hover the organization's name in the roster row: the hover names it with the article
+     alone ("The Labor Assembly", one space), and `error.log` gains no `does not contain a 'Country'` line.
+932. **The icons.** A firm's page and an organization's: each tile draws its own painted icon (a gold key, a trophy,
+     a red chair, a crate with coins; a magnifying glass, a cut coin, a broken padlock, a money box; a green shield, a
+     chain of office, a microphone; an eye at a keyhole, a bound megaphone, chained doors), each telling its grant at
+     44 px on the card's ground: whole on a held tile, and still made out on one not held, which the tile fades to 45%
+     (in the session of 2026-12-08 the dark ones, the money box, the padlock and the chair, read weakest faded). Open a
+     popup: its head draws the same icon at 64 px, unfaded.

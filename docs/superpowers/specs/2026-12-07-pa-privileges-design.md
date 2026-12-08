@@ -9,8 +9,9 @@ a resting level set by the actor's standing with the government, and a passive b
   Patronage Appointments and Guaranteed Procurement (package 2, items 830 to 845); the negotiated mode, its charge and
   the conversion event, Special Oversight and Golden Share (package 3, items 846 to 861); Compulsory IP Licensing and
   the media pair (package 4, items 862 to 875, the self-check `pv_movement_sum`); the overmighty line (package 5,
-  items 876 to 885, the run beside F7 item 885). The grant picker is not built:
-  each grant has its own buttons. Package 2's choices where this spec left them open: the shared grant is two
+  items 876 to 885, the run beside F7 item 885). The grant picker (§ 11) is built as its own design,
+  `docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md` (play-test items 913 to 926): a grid of tiles on the
+  card, each opening a popup with what the grant does under our laws and its buttons. Package 2's choices where this spec left them open: the shared grant is two
   rows of the table (`seat`, `pat`); the contract's payments reach the firm's Funds as relief income and the relief
   line's cap room; the law prices the contract's authority, not its sum; a contract is half a relief line's size, since
   it has no end; revoking patronage costs the organization's own group; patronage lapses at a ban; the AI's

@@ -5210,7 +5210,7 @@ te_pa_ma_posture_does = {
 # An organization's name (te_pa_org_name_c, generated) is its part alone, with no country's adjective: text that custom
 # loc picks sees only the ScriptContainer it is called on, not the widget's Country (gui_modding_guide.md, "Text a
 # Custom Localization Picks Reads a Data Context Only When Called Directly on It"). A widget's own key puts the adjective first
-# (te_pa_org_row_name, te_pa_org_page_name, te_pa_org_row_name_tt); a ledger line names it with the article alone
+# (te_pa_org_row_name, te_pa_org_page_name); a hover, as a ledger line, names it with the article alone
 # (te_pa_ma_ledger_row_org), since a country's ledger holds only its own organizations.
 
 # The reason on a stage's ledger line (te_pa_l_why: 1 its militancy, 2 a ban, 5 a request of the government's).

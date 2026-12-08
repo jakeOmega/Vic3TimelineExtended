@@ -187,6 +187,8 @@ CUSTOM_LOC_OUT = Path("common/customizable_localization/te_pa_gen_custom_loc.txt
 STATIC_MODIFIERS_OUT = Path("common/static_modifiers/te_pa_gen_modifiers.txt")
 MODIFIER_TYPES_OUT = Path("common/modifier_type_definitions/te_pa_gen_modifier_types.txt")
 LOC_OUT = Path("localization/english/te_pa_generated_l_english.yml")
+# The grant picker's tiles and popup sections (render_pv_picker_gui).
+PICKER_GUI_OUT = Path("gui/te_pa_grants_generated.gui")
 LOC_CATEGORY = "PA_GENERATED"
 VANILLA_MODIFIER_TYPES = Path("vanilla_parsed/common/modifier_types.json")
 MODIFIER_TYPES_DIR = Path("common/modifier_type_definitions")
@@ -3186,7 +3188,7 @@ ORG_NAME_PREFIX = "te_pa_oname_"
 ORG_SHORT_PREFIX = "te_pa_oshort_"
 # Slice C: the archetype whose parts name its people or cause ([Who] <part>, the template "who") and take no country's
 # adjective; the widgets that put the adjective before the other archetypes' names leave it out for the row's
-# archetype number (te_pa_r_oarch) of this one (te_pa_org_page_name, te_pa_org_row_name_tt; test_pa_org_names.py).
+# archetype number (te_pa_r_oarch) of this one (te_pa_org_page_name; test_pa_org_names.py).
 ORG_NO_ADJ_ARCH = "national"
 # The [Who] keys (all under ORG_NAME_PREFIX, so organize_loc files them with the parts): a cause's word by type
 # (te_pa_oname_who_<type>); the people read off a row's or a ledger line's display copy, a culture's name or a
@@ -3283,7 +3285,7 @@ def org_check(plan: Plan) -> None:
             raise ValueError(f"ORG_BUILT names {m}, which has no organization")
         if m not in ma_debug_hosted(plan):
             raise ValueError(f"ORG_BUILT names {m}, which the movement host cannot hold")
-        # The widgets put the country's adjective before the part's key (te_pa_org_page_name, te_pa_org_row_name_tt):
+        # The widgets put the country's adjective before the part's key (te_pa_org_page_name):
         # custom loc cannot read it (org_part_text). They leave it out for the National organization alone, whose
         # parts name their people or cause instead ("who", slice C: the widgets test the row's archetype,
         # te_pa_r_oarch, against ORG_NO_ADJ_ARCH's number), so a built kind's parts all take the adjective, or all
@@ -4654,6 +4656,8 @@ def loc_entries(plan: Plan) -> dict[str, str]:
         entries[name] = _name(plan, f"{group} [concept_political_strength]", True)
         entries[f"{name}_desc"] = f'0 "The political strength of the {group}"'
     entries.update(movement_name_entries(plan))
+    # The grant picker's per-grant figure strings (PV_PICKER).
+    entries.update(pv_picker_loc_entries())
     # Organizations (A1a): the built kinds' name parts and the short names they splice.
     entries.update(org_loc_entries(plan))
     # The Concessions track's C7: the draw's groups by name (te_pa_cn_draw_groups).
@@ -5951,6 +5955,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_org_demand(plan)[0])
     parts.append(render_org_demand_best(plan)[0])
     parts.append(render_pv_values(plan))
+    parts.append(render_pv_picker_values())
     return "\n".join(parts)
 
 
@@ -6365,6 +6370,543 @@ def render_pv_values(plan: Plan) -> str:
     return _block(lines)
 
 
+
+# ---------------------------------------------------------------------------
+# The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md)
+# ---------------------------------------------------------------------------
+
+# The curves the popup reads "with it" (§ 6): (the copy's stem, the hand file, its value, its input, the shifted
+# input's stem). A new privilege's tenure factor is 1, so Entrenchment with it is E plus its weight (1 or 2); a coerced
+# liability adds its weight to Burden. Each copy is its source's body with the input renamed, read from the hand file
+# when the generator runs, so a retuned curve regenerates its copies (test_pa_privileges.py's CurveCopyTest).
+PV_PICKER_CURVES = (
+    ("bd_entr", "common/script_values/te_pa_pv_values.txt", "te_pa_bd_entr_value", "te_pa_gen_pv_entr_value",
+     "te_pa_gen_pvp_e"),
+    ("rest", "common/script_values/te_pa_pv_values.txt", "te_pa_fv_rest_value", "te_pa_gen_pv_entr_value",
+     "te_pa_gen_pvp_e"),
+    ("bgriev", "common/script_values/te_pa_pv_values.txt", "te_pa_pv_burden_griev_value", "te_pa_gen_pv_burden_value",
+     "te_pa_gen_pvp_b"),
+    ("bmil", "common/script_values/te_pa_org_values.txt", "te_pa_ml_burden_value", "te_pa_gen_pv_burden_value",
+     "te_pa_gen_pvp_b"),
+)
+PV_PICKER_PREAMBLE = """\
+# The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md § 6):
+# what the popup on a grant reads. Actor scope, te_pa_gen_pvp_*: Entrenchment and Burden with one or two more
+# (te_pa_gen_pvp_e_p<n>, te_pa_gen_pvp_b_p<n>) and the curves at them, copied from their hand-written sources; per
+# grant, the Favor its making pays now (0 within its ten years), its part of Entrenchment at fifteen years and what
+# revoking it will cost then. Container scope, a row (te_pa_rows, te_pa_ma_rows), te_pa_gen_pvr_*: each of those, and
+# each grant's upkeep under the laws, law price and revocation cost now, read live on the row's actor, as the page
+# reads a figure the player acts on (gui_style_guide.md rule 5).
+"""
+
+
+def _source_block(root: Path, rel: str, name: str) -> list:
+    """The body lines of a top-level `name = { ... }` in a hand-written file, as written (tabs kept, comments
+    dropped)."""
+    lines = (root / rel).read_text(encoding="utf-8-sig").splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith(f"{name} = {{"))
+    body, depth = [], 0
+    for line in lines[start:]:
+        code = line.split("#", 1)[0]
+        depth += code.count("{") - code.count("}")
+        body.append(code.rstrip())
+        if depth == 0:
+            break
+    return [b for b in body[1:-1] if b.strip()]
+
+
+def _pvr(name: str, actor_value: str) -> str:
+    return f"te_pa_gen_pvr_{name} = {{ value = 0 var:te_pa_r_firm ?= {{ add = {actor_value} }} }}"
+
+
+def render_pv_picker_values(root: Path = ROOT) -> str:
+    lines = [PV_PICKER_PREAMBLE]
+    for n in (1, 2):
+        lines += [f"te_pa_gen_pvp_e_p{n} = {{ value = te_pa_gen_pv_entr_value add = {n} }}",
+                  f"te_pa_gen_pvp_b_p{n} = {{ value = te_pa_gen_pv_burden_value add = {n} }}"]
+    for stem, rel, value, given, shifted in PV_PICKER_CURVES:
+        body = _source_block(root, rel, value)
+        for n in (1, 2):
+            lines += _comment(f"{value} ({rel}) at {shifted}_p{n}.")
+            lines += [f"te_pa_gen_pvp_{stem}_p{n} = {{", *(b.replace(given, f"{shifted}_p{n}") for b in body), "}"]
+    picks = {p.id: p for p in cfg.PV_PICKER}
+    for g in cfg.PV_GRANTS:
+        if g.side != "privilege":
+            continue
+        p = picks[g.id]
+        if g.pays_favor:
+            lines.append(f"te_pa_gen_pvp_gfv_{g.id} = {{ value = 0 if = {{ limit = {{ trigger_if = {{ limit = {{ "
+                         f"has_variable = {g.var}_fv_month }} var:{g.var}_fv_month <= te_pa_fv_again_cut }} }} "
+                         f"value = te_pa_gen_pv_gfv_{g.id} }} }}")
+        elif p.favor:
+            amount, test = p.favor
+            lines.append(f"te_pa_gen_pvp_gfv_{g.id} = {{ value = 0 if = {{ limit = {{ {test} }} value = {amount} }} }}")
+        lines.append(f"te_pa_gen_pvp_part15_{g.id} = {{ value = te_pa_gen_pv_{g.id}_weight "
+                     "multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }")
+        # its revocation at fifteen years: the base x the revocation factor's top x the others' fallout
+        lines.append(f"te_pa_gen_pvp_rv15_mult_{g.id} = {{ value = te_pa_gen_pv_entr_value "
+                     f"subtract = te_pa_gen_pv_part_{g.id} min = 0 divide = te_pa_pv_fallout_div add = 1 "
+                     "multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }")
+        lines.append(f"te_pa_gen_pvp_rvg15_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_griev "
+                     f"multiply = te_pa_gen_pvp_rv15_mult_{g.id} }}")
+        lines.append(f"te_pa_gen_pvp_rvf15_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_favor "
+                     f"multiply = te_pa_gen_pvp_rv15_mult_{g.id} }}")
+        lines.append(f"te_pa_gen_pvp_rva15_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_appr "
+                     f"multiply = te_pa_gen_pvp_rv15_mult_{g.id} round = yes min = te_pa_pv_appr_most_neg }}")
+    lines += _comment("Container scope, a row: the same, read on the row's actor (te_pa_r_firm: a company, or an "
+                      "organization's movement).")
+    lines += [_pvr("e", "te_pa_gen_pv_entr_value"), _pvr("b", "te_pa_gen_pv_burden_value"),
+              _pvr("bd_entr", "te_pa_bd_entr_value"), _pvr("rest", "te_pa_fv_rest_value"),
+              _pvr("bgriev", "te_pa_pv_burden_griev_value"), _pvr("bmil", "te_pa_ml_burden_value")]
+    for stem in ("e", "b", "bd_entr", "rest", "bgriev", "bmil"):
+        lines += [_pvr(f"{stem}_p{n}", f"te_pa_gen_pvp_{stem}_p{n}") for n in (1, 2)]
+    for g in cfg.PV_GRANTS:
+        lines += [_pvr(f"upk_{g.id}_{axis}", f"te_pa_gen_pv_upk_{g.id}_{axis}") for axis in _pv_axes(g)]
+        lines += [_pvr(f"base_{g.id}_{axis}", f"te_pa_gen_pv_{g.id}_up_{axis}") for axis, _ in g.upkeep]
+        if g.law_priced:
+            lines.append(_pvr(f"law_{g.id}", f"te_pa_gen_pv_law_{g.id}"))
+        if g.side == "privilege":
+            lines += [_pvr(f"{k}_{g.id}", f"te_pa_gen_pv_{k}_{g.id}") for k in ("rvg", "rvf", "rva", "part")]
+            lines += [_pvr(f"{k}15_{g.id}", f"te_pa_gen_pvp_{k}15_{g.id}") for k in ("rvg", "rvf", "rva", "part")]
+            if g.pays_favor or picks[g.id].favor:
+                lines.append(_pvr(f"gfv_{g.id}", f"te_pa_gen_pvp_gfv_{g.id}"))
+    return _block(lines)
+
+# The grant picker's GUI and figure strings (PV_PICKER; the picker spec §§ 4, 5). The shapes are te_pa_widgets.gui's
+# hand-written types (te_pa_pv_tile, te_pa_pv_head, te_pa_pv_part_head, te_pa_pv_row, te_pa_pv_mrow, te_pa_pv_column,
+# te_pa_action_button); this writes an instance a grant: its tile in its kind's grid and its section of the popup.
+PV_CONCEPT = {"ovs": "oversight", "ovo": "oversight"}
+PV_AXIS_WORD = {"auth": "authority", "bur": "bureaucracy", "exp": "treasury", "legit": "legit"}
+
+
+def _gt0(expr: str) -> str:
+    return f"GreaterThan_CFixedPoint( {expr}, '(CFixedPoint)0' )"
+
+
+def _rv(name: str) -> str:
+    """A row's copy of its actor (te_pa_r_*), read on the row."""
+    return f"ScriptContainer.GetVariableValue('{name}')"
+
+
+def _sv(name: str) -> str:
+    """A value read live on the row (te_pa_gen_pvr_*, or a constant)."""
+    return f"ScriptContainer.MakeScope.ScriptValue('{name}')"
+
+
+def _pv_held(g) -> str:
+    return _gt0(_rv(f"te_pa_r_pv_{g.id}"))
+
+
+def _pv_root() -> str:
+    return "GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End"
+
+
+def _pv_offers(g) -> list:
+    """The roles a grant's tile is "Available" by: its grant, or either of a liability's modes."""
+    return ["grant"] if g.side == "privilege" else ["neg", "imp"]
+
+
+def _pv_axes_charged(g, mode: str) -> list:
+    """The upkeep axes a mode pays: every axis, less those charged only while coerced (§ 5.6) when negotiated."""
+    return [a for a in _pv_axes(g) if mode != "neg" or a not in g.coerced_axes]
+
+
+def _pv_row(label: str, value: str, tip: str | None = None, visible: str | None = None, kind: str = "te_pa_pv_row",
+            indent: str = "\t\t\t") -> list:
+    out = [f"{indent}{kind} = {{"]
+    if visible:
+        out.append(f'{indent}\tvisible = "[{visible}]"')
+    if tip:
+        out.append(f'{indent}\tblockoverride "row_tip" {{ tooltip = "{tip}" }}')
+    out += [f'{indent}\tblockoverride "row_label" {{ text = "{label}" }}',
+            f'{indent}\tblockoverride "row_value" {{ text = "{value}" }}', f"{indent}}}"]
+    return out
+
+
+def _pv_hand_rows(g, rows, indent: str, kind: str = "te_pa_pv_row") -> list:
+    out = []
+    for row, has_tip in rows:
+        key = f"te_pa_pvg_{g.id}_{row}"
+        out += _pv_row(key, f"{key}_v", f"{key}_tt" if has_tip else None, kind=kind, indent=indent)
+    return out
+
+
+def _pv_part(key: str, indent: str) -> list:
+    return [f"{indent}te_pa_pv_part_head = {{", f'{indent}\tblockoverride "part_text" {{ text = "{key}" }}',
+            f"{indent}}}"]
+
+
+def _pv_button(pick, role: str, indent: str) -> list:
+    _, sgui, label, tip = next(a for a in pick.actions if a[0] == role)
+    return [
+        f"{indent}te_pa_action_button = {{",
+        f"{indent}\tdatacontext = \"[GetScriptedGui('{sgui}')]\"",
+        f'{indent}\tenabled = "[ScriptedGui.IsValid( {_pv_root()} )]"',
+        f'{indent}\tonclick = "[ScriptedGui.Execute( {_pv_root()} )]"',
+        f"{indent}\tonclick = \"[GetVariableSystem.Clear('te_pa_pv_pick')]\"",
+        f'{indent}\ttooltip = "{tip}"',
+        f'{indent}\tblockoverride "action_text" {{ text = "{label}" }}',
+        f"{indent}}}",
+    ]
+
+
+def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row") -> list:
+    """An upkeep row an axis. Held, a row shows only while the row's held figure is above 0: an axis charged only
+    while a liability is imposed reads 0 under an agreement ("Upkeep 0 authority" beside the bureaucracy, seen in
+    game 2026-12-08). The held figures have min = 0, so 0 is "not charged"."""
+    out = []
+    for axis in axes:
+        key = f"te_pa_pvgen_{g.id}_upk_{axis}"
+        out += _pv_row(f"te_pa_pvg_l_upk_{axis}", f"{key}_{'v' if live else 'held_v'}", f"{key}_tt", kind=kind,
+                       visible=None if live else _gt0(_rv(f"te_pa_r_pv_{g.id}_up_{axis}")), indent=indent)
+    return out
+
+
+def _pv_section(g, pick) -> list:
+    i3 = "\t\t\t"
+    held = _pv_held(g)
+    firm = g.kind == "firm"
+    lines = [
+        "\t\tflowcontainer = {",
+        f"\t\t\tvisible = \"[GetVariableSystem.HasValue( 'te_pa_pv_pick', '{g.id}' )]\"",
+        "\t\t\tdirection = vertical",
+        "\t\t\tignoreinvisible = yes",
+        "\t\t\tspacing = 4",
+        "",
+        "\t\t\tte_pa_pv_head = {",
+        f'\t\t\t\tblockoverride "head_icon" {{ texture = "{pick.icon}" }}',
+        f'\t\t\t\tblockoverride "head_name" {{ text = "te_pa_pvgen_{g.id}_name" }}',
+        f'\t\t\t\tblockoverride "head_name_tip" {{ tooltip = "concept_te_pa_pv_{PV_CONCEPT.get(g.id, g.id)}_desc" }}',
+        f'\t\t\t\tblockoverride "head_side" {{ text = "te_pa_pvgen_{g.id}_side" }}',
+        f'\t\t\t\tblockoverride "head_status" {{ text = "te_pa_pvgen_{g.id}_status" }}',
+        "\t\t\t}",
+    ]
+    # --- not held ---
+    off = [f"{i3}flowcontainer = {{", f'{i3}\tvisible = "[Not( {held} )]"', f"{i3}\tdirection = vertical",
+           f"{i3}\tignoreinvisible = yes", f"{i3}\tspacing = 4", ""]
+    j = i3 + "\t"
+    if g.side == "privilege":
+        off += _pv_part("te_pa_pvg_h_grant", j)
+        if g.pays_favor or pick.favor:
+            off += _pv_row("te_pa_pvg_l_favor", f"te_pa_pvgen_{g.id}_favor_v", f"te_pa_pvgen_{g.id}_favor_tt", indent=j)
+        off += _pv_hand_rows(g, pick.now_rows, j)
+        if g.resented_by:
+            off += _pv_row("te_pa_pvg_l_resent", f"te_pa_pvgen_{g.id}_resent_v", f"te_pa_pvgen_{g.id}_resent_tt", indent=j)
+        off += _pv_part("te_pa_pvg_h_year", j)
+        off += _pv_upkeep_rows(g, _pv_axes(g), True, j)
+        off += _pv_hand_rows(g, pick.year_rows, j)
+        off += _pv_row("te_pa_pvg_l_rest", f"te_pa_pvgen_w{g.weight}_rest_v", "te_pa_pvg_rest_tt", indent=j)
+        off += _pv_part("te_pa_pvg_h_age", j)
+        off += _pv_row("te_pa_pvg_l_entr", f"te_pa_pvgen_w{g.weight}_entr_v", f"te_pa_pvgen_{g.id}_entr_tt", indent=j)
+        if firm:
+            off += _pv_row("te_pa_pvg_l_bold", f"te_pa_pvgen_w{g.weight}_bold_v", "te_pa_pvg_bold_tt", indent=j)
+        off += _pv_row("te_pa_pvg_l_over", "te_pa_pvg_over_v", "te_pa_pv_card_om_tt" if firm else "te_pa_pv_card_om_org_tt",
+                       visible="GreaterThanOrEqualTo_CFixedPoint( "
+                               f"{_sv(f'te_pa_gen_pvr_e_p{g.weight}')}, '(CFixedPoint)3' )", indent=j)
+        off += _pv_row("te_pa_pvg_l_rv_later", f"te_pa_pvgen_{g.id}_rv_v", f"te_pa_pvgen_{g.id}_rv_tt", indent=j)
+        off += _pv_hand_rows(g, pick.age_rows, j)
+        off += [f"{j}te_pa_pv_buttons = {{", f'{j}\tblockoverride "buttons" {{']
+        off += _pv_button(pick, "grant", j + "\t\t")
+        off += [f"{j}\t}}", f"{j}}}"]
+    else:
+        modes = ["neg", "imp"] if "negotiated" in g.modes else ["imp"]
+        shared_axes = [a for a in _pv_axes(g) if a not in g.coerced_axes] if len(modes) == 2 else []
+        off += _pv_part("te_pa_pvg_h_year", j)
+        off += _pv_upkeep_rows(g, shared_axes, True, j)
+        off += _pv_hand_rows(g, pick.year_rows, j)
+        off += _pv_row("te_pa_pvg_l_ages", "te_pa_pvg_liab_ages_v", "te_pa_pvg_liab_ages_tt", indent=j)
+        off += _pv_hand_rows(g, pick.age_rows, j)
+        off += [f"{j}te_pa_pv_columns = {{", f'{j}\tblockoverride "columns" {{']
+        k = j + "\t\t"
+        for mode in modes:
+            m = k + "\t\t"
+            off += [f"{k}te_pa_pv_column = {{",
+                    f'{k}\tblockoverride "column_head" {{ text = "te_pa_pvg_mode_{mode}" }}',
+                    f'{k}\tblockoverride "column_rows" {{']
+            if mode == "neg":
+                off += _pv_row("te_pa_pvg_l_once", "te_pa_pvg_nothing_v", "te_pa_pvg_neg_once_tt", kind="te_pa_pv_mrow",
+                               indent=m)
+                off += _pv_row("te_pa_pvg_l_negfv", f"te_pa_pvgen_{g.id}_negfv_v", "te_pa_pvg_negfv_tt",
+                               kind="te_pa_pv_mrow", indent=m)
+                off += _pv_upkeep_rows(g, [a for a in _pv_axes_charged(g, "neg") if a not in shared_axes], True, m,
+                                       kind="te_pa_pv_mrow")
+                off += _pv_row("te_pa_pvg_l_burden", "te_pa_pvg_burden_none_v", "te_pa_pvg_neg_burden_tt",
+                               kind="te_pa_pv_mrow", indent=m)
+            else:
+                if pick.now_rows:
+                    off += _pv_hand_rows(g, pick.now_rows, m, kind="te_pa_pv_mrow")
+                else:
+                    off += _pv_row("te_pa_pvg_l_once", f"te_pa_pvg_imp_once_{g.kind}_v", f"te_pa_pvg_imp_once_{g.kind}_tt",
+                                   kind="te_pa_pv_mrow", indent=m)
+                if g.resented_by:
+                    # te_pa_gen_pv_resent_refresh charges it only while imposed (resent_coerced: IP Licensing)
+                    off += _pv_row("te_pa_pvg_l_resent", f"te_pa_pvgen_{g.id}_resent_v", f"te_pa_pvgen_{g.id}_resent_tt",
+                                   kind="te_pa_pv_mrow", indent=m)
+                off += _pv_upkeep_rows(g, [a for a in _pv_axes(g) if a not in shared_axes], True, m,
+                                       kind="te_pa_pv_mrow")
+                off += _pv_row("te_pa_pvg_l_burden", f"te_pa_pvgen_w{g.weight}_burden_v", "te_pa_pvg_burden_tt",
+                               kind="te_pa_pv_mrow", indent=m)
+                if firm:
+                    off += _pv_row("te_pa_pvg_l_bgriev", f"te_pa_pvgen_w{g.weight}_bgriev_v", "te_pa_pvg_bgriev_tt",
+                                   kind="te_pa_pv_mrow", indent=m)
+                else:
+                    off += _pv_row("te_pa_pvg_l_bmil", f"te_pa_pvgen_w{g.weight}_bmil_v", "te_pa_pvg_bmil_tt",
+                                   kind="te_pa_pv_mrow", indent=m)
+            off += [f"{k}\t}}", f'{k}\tblockoverride "column_button" {{']
+            off += _pv_button(pick, mode, k + "\t\t")
+            off += [f"{k}\t}}", f"{k}}}"]
+        off += [f"{j}\t}}", f"{j}}}"]
+    off.append(f"{i3}}}")
+    # --- held ---
+    on = [f"{i3}flowcontainer = {{", f'{i3}\tvisible = "[{held}]"', f"{i3}\tdirection = vertical",
+          f"{i3}\tignoreinvisible = yes", f"{i3}\tspacing = 4", ""]
+    if g.side == "privilege":
+        on += _pv_part("te_pa_pvg_h_revoke", j)
+        on += _pv_row("te_pa_pvg_l_rv_now", f"te_pa_pvgen_{g.id}_rv_held_v", "te_pa_pvg_rv_held_tt", indent=j)
+        on += _pv_part("te_pa_pvg_h_year", j)
+        on += _pv_upkeep_rows(g, _pv_axes(g), False, j)
+        on += _pv_hand_rows(g, pick.year_rows, j)
+        on += _pv_part("te_pa_pvg_h_age", j)
+        on += _pv_row("te_pa_pvg_l_held", f"te_pa_pvgen_{g.id}_years_v", None, indent=j)
+        on += _pv_row("te_pa_pvg_l_part", f"te_pa_pvgen_{g.id}_part_v", f"te_pa_pvgen_{g.id}_entr_tt", indent=j)
+        on += _pv_row("te_pa_pvg_l_rv_15", f"te_pa_pvgen_{g.id}_rv15_v", f"te_pa_pvgen_{g.id}_rv_tt", indent=j)
+        on += [f"{j}te_pa_pv_buttons = {{", f'{j}\tblockoverride "buttons" {{']
+        on += _pv_button(pick, "revoke", j + "\t\t")
+        on += [f"{j}\t}}", f"{j}}}"]
+    else:
+        neg = _gt0(_rv(f"te_pa_r_pv_{g.id}_neg")) if "negotiated" in g.modes else None
+        on += _pv_part("te_pa_pvg_h_lift", j)
+        on += _pv_row("te_pa_pvg_l_lift", f"te_pa_pvgen_{g.id}_lift_v", None, indent=j)
+        on += _pv_part("te_pa_pvg_h_year", j)
+        if neg:
+            on += _pv_row("te_pa_pvg_l_negfv", f"te_pa_pvgen_{g.id}_negfv_v", "te_pa_pvg_negfv_tt", visible=neg, indent=j)
+        on += _pv_upkeep_rows(g, _pv_axes(g), False, j)
+        on += _pv_hand_rows(g, pick.year_rows, j)
+        on += _pv_part("te_pa_pvg_h_age", j)
+        on += _pv_row("te_pa_pvg_l_held", f"te_pa_pvgen_{g.id}_years_v", None, indent=j)
+        on += _pv_row("te_pa_pvg_l_burden", f"te_pa_pvgen_{g.id}_burden_held_v", "te_pa_pvg_burden_tt", indent=j)
+        if g.resented_by:
+            # while it stands imposed (an agreement draws no resentment: te_pa_gen_pv_resent_refresh)
+            on += _pv_row("te_pa_pvg_l_resent", f"te_pa_pvgen_{g.id}_resent_v", f"te_pa_pvgen_{g.id}_resent_tt",
+                          visible=f"Not( {_gt0(_rv(f'te_pa_r_pv_{g.id}_neg'))} )" if "negotiated" in g.modes else None,
+                          indent=j)
+        on += [f"{j}te_pa_pv_buttons = {{", f'{j}\tblockoverride "buttons" {{']
+        on += _pv_button(pick, "lift", j + "\t\t")
+        on += [f"{j}\t}}", f"{j}}}"]
+    on.append(f"{i3}}}")
+    return lines + off + on + ["\t\t}"]
+
+
+_PV_MINE = "And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )"
+# "Our own page" in text: a tooltip on a datamodel item's widget sees ScriptContainer and the globals, never Country
+# (GUI guide gotcha #24; the tiles' hovers failed every frame on Country.IsLocalPlayer in game, 2026-12-08). The
+# foreign view (te_pa_actor_foreign) is the one page of another country's actor, and every other opener clears it.
+_PV_OURS_LOC = "Not( GetVariableSystem.Exists('te_pa_actor_foreign') )"
+_PV_MINE_LOC = f"And( {_PV_OURS_LOC}, Not( GetMetaPlayer.IsObserver ) )"
+
+
+def _pv_tile_held(g, loc: bool = False) -> str:
+    """The tile's "held": a covert grant shows as held on its own government's page only (§ 6.2), as its line did.
+    The tile's hover chooses the held line by this same test (loc: read without Country)."""
+    held = _pv_held(g)
+    if g.covert_law:
+        ours = _PV_OURS_LOC if loc else "Country.IsLocalPlayer"
+        held = f"And( {held}, Or( Not( {_gt0(_rv(f'te_pa_r_pv_{g.id}_cov'))} ), {ours} ) )"
+    return held
+
+
+def _pv_tile_offers(g, pick) -> list:
+    """The actions a tile is "Available" by, as (role, scripted GUI)."""
+    return [(role, sgui) for role, sgui, _, _ in pick.actions if role in _pv_offers(g)]
+
+
+def _pv_tile_valid(g, pick) -> str:
+    valid = [f"GetScriptedGui('{sgui}').IsValid( {_pv_root()} )" for _, sgui in _pv_tile_offers(g, pick)]
+    return valid[0] if len(valid) == 1 else f"Or( {valid[0]}, {valid[1]} )"
+
+
+def _pv_tile(g, pick) -> list:
+    held = _pv_tile_held(g)
+    valid_any = _pv_tile_valid(g, pick)
+    mine = _PV_MINE
+    return [
+        "\t\t\tte_pa_pv_tile = {",
+        f"\t\t\t\tonclick = \"[GetVariableSystem.Set( 'te_pa_pv_pick', '{g.id}' )]\"",
+        f'\t\t\t\tenabled = "[{mine}]"',
+        f'\t\t\t\ttooltip = "te_pa_pvgen_{g.id}_tile_tt"',
+        f'\t\t\t\tblockoverride "tile_icon" {{ texture = "{pick.icon}" }}',
+        f'\t\t\t\tblockoverride "tile_alpha" {{ alpha = "[Select_float( {held}, \'(float)1\', \'(float)0.45\' )]" }}',
+        f'\t\t\t\tblockoverride "tile_held" {{ visible = "[{held}]" }}',
+        f'\t\t\t\tblockoverride "tile_name" {{ text = "concept_te_pa_pv_{PV_CONCEPT.get(g.id, g.id)}" }}',
+        f'\t\t\t\tblockoverride "tile_word_held" {{ visible = "[{held}]" text = "te_pa_pvgen_{g.id}_word" }}',
+        f'\t\t\t\tblockoverride "tile_word_open" {{ visible = "[And( Not( {held} ), And( {mine}, {valid_any} ) )]" }}',
+        f'\t\t\t\tblockoverride "tile_word_shut" {{ visible = "[And( Not( {held} ), And( {mine}, Not( {valid_any} ) ) )]" }}',
+        f'\t\t\t\tblockoverride "tile_word_other" {{ visible = "[And( Not( {held} ), Not( {mine} ) )]" }}',
+        "\t\t\t}",
+    ]
+
+
+def render_pv_picker_gui() -> str:
+    out = [HEADER.replace("# ", "### ", 1).replace("\n# ", "\n### "),
+           "### The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md):",
+           "### each kind's grid of tiles, for its card (te_pa_page_grants, te_pa_ma_page_grants), and each kind's sections",
+           "### of the popup (te_pa_pv_popup), one a grant, shown on the client-side key te_pa_pv_pick. The shapes are",
+           "### te_pa_widgets.gui's. Every figure reads the row: its copy of the actor, or a value read live on it",
+           "### (te_pa_gen_pvr_*).", "", "types te_pa_grants_generated", "{"]
+    picks = {p.id: p for p in cfg.PV_PICKER}
+    for kind in ("firm", "org"):
+        grants = [g for g in cfg.PV_GRANTS if g.kind == kind]
+        out += [f"\t### The {kind}'s grid: its privileges, then its liabilities, a row each.",
+                f"\ttype te_pa_pv_grid_{kind} = flowcontainer {{", "\t\tdirection = vertical", "\t\tignoreinvisible = yes",
+                "\t\tspacing = 4", ""]
+        for side, word in (("privilege", "priv"), ("liability", "liab")):
+            out += [f'\t\tte_pa_pv_grid_label = {{ blockoverride "label_text" {{ text = "te_pa_pvg_row_{word}" }} }}',
+                    "\t\tflowcontainer = {", "\t\t\tdirection = horizontal", "\t\t\tspacing = 8", ""]
+            for g in grants:
+                if g.side == side:
+                    out += _pv_tile(g, picks[g.id])
+            out.append("\t\t}")
+        out += ["\t}", ""]
+        out += [f"\t### The popup's sections for a {kind}'s grants: the one the key names shows.",
+                f"\ttype te_pa_pv_popup_{kind} = flowcontainer {{", "\t\tdirection = vertical", "\t\tignoreinvisible = yes",
+                ""]
+        for g in grants:
+            out += _pv_section(g, picks[g.id])
+        out += ["\t}", ""]
+    out.append("}")
+    return _block(out)
+
+
+def pv_picker_loc_entries() -> dict:
+    """The picker's per-grant figure strings (te_pa_pvg_<id>_*): what each row reads, from the table. The labels and
+    the prose are hand-written (te_miscellaneous_l_english.yml)."""
+    e = {}
+    picks = {p.id: p for p in cfg.PV_PICKER}
+
+    def put(key, text):
+        e[key] = f'0 "{text}"'
+
+    for g in cfg.PV_GRANTS:
+        p, i = picks[g.id], g.id
+        name = f"[GetPlayer.GetCustom('te_pa_gen_pv_name_{i}')]"
+        put(f"te_pa_pvgen_{i}_name", name)
+        put(f"te_pa_pvgen_{i}_side", f"$te_pa_pvg_side_{'priv' if g.side == 'privilege' else 'liab'}_{g.kind}$ "
+                                   f"$te_pa_pvg_weight$ #v {g.weight}#!.")
+        held = _pv_held(g)
+        years = f"#v [{_rv(f'te_pa_r_pv_{i}_y')}|0]#!"
+        if "negotiated" in g.modes:
+            neg = _gt0(_rv(f"te_pa_r_pv_{i}_neg"))
+            put(f"te_pa_pvgen_{i}_word", f"[SelectLocalization( {neg}, 'te_pa_pvg_word_neg', 'te_pa_pvg_word_imp' )]")
+            put(f"te_pa_pvgen_{i}_status", f"[SelectLocalization( {held}, SelectLocalization( {neg}, "
+                                         f"'te_pa_pvgen_{i}_status_neg', 'te_pa_pvgen_{i}_status_imp' ), 'te_pa_pvg_status_off' )]")
+            put(f"te_pa_pvgen_{i}_status_neg", f"$te_pa_pvg_status_held$ {years}. $te_pa_pvg_status_neg$")
+            put(f"te_pa_pvgen_{i}_status_imp", f"$te_pa_pvg_status_held$ {years}. $te_pa_pvg_status_imp$")
+        elif g.covert_law:
+            cov = _gt0(_rv(f"te_pa_r_pv_{i}_cov"))
+            put(f"te_pa_pvgen_{i}_word", f"[SelectLocalization( {cov}, 'te_pa_pvg_word_cov', 'te_pa_pvg_word_imp' )]")
+            put(f"te_pa_pvgen_{i}_status", f"[SelectLocalization( {held}, SelectLocalization( {cov}, "
+                                         f"'te_pa_pvgen_{i}_status_cov', 'te_pa_pvgen_{i}_status_on' ), 'te_pa_pvg_status_off' )]")
+            put(f"te_pa_pvgen_{i}_status_cov", f"$te_pa_pvg_status_held$ {years}. $te_pa_pvg_status_cov$")
+            put(f"te_pa_pvgen_{i}_status_on", f"$te_pa_pvg_status_held$ {years}.")
+        else:
+            put(f"te_pa_pvgen_{i}_word", f"$te_pa_pvg_word_held$ {years}")
+            put(f"te_pa_pvgen_{i}_status", f"[SelectLocalization( {held}, 'te_pa_pvgen_{i}_status_on', 'te_pa_pvg_status_off' )]")
+            put(f"te_pa_pvgen_{i}_status_on", f"$te_pa_pvg_status_held$ {years}.")
+        put(f"te_pa_pvgen_{i}_years_v", years)
+        put(f"te_pa_pvgen_{i}_tile_tt",
+            f"[SelectLocalization( {_pv_tile_held(g, loc=True)}, 'te_pa_pv_line_{i}_tt', 'te_pa_pvgen_{i}_tile_off_tt' )]")
+        # not held: the grant's text, then on our own page the click and, while no offer is valid, its reasons
+        # (§ 4: "why it is unavailable where it is")
+        put(f"te_pa_pvgen_{i}_tile_off_tt", f"#b {name}#!\\n$concept_te_pa_pv_{PV_CONCEPT.get(i, i)}_desc$"
+                                           f"[SelectLocalization( {_PV_MINE_LOC}, 'te_pa_pvgen_{i}_tile_mine_tt', 'te_pa_empty' )]")
+        put(f"te_pa_pvgen_{i}_tile_mine_tt", f"\\n\\n$te_pa_pvg_tile_click$"
+                                            f"[SelectLocalization( {_pv_tile_valid(g, p)}, 'te_pa_empty', 'te_pa_pvgen_{i}_tile_why' )]")
+        offers = _pv_tile_offers(g, p)
+        if len(offers) == 1:
+            why = f"[GetScriptedGui('{offers[0][1]}').IsValidTooltip( {_pv_root()} )]"
+        else:
+            why = "\\n".join(f"$te_pa_pvg_mode_{role}$\\n[GetScriptedGui('{sgui}').IsValidTooltip( {_pv_root()} )]"
+                              for role, sgui in offers)
+        put(f"te_pa_pvgen_{i}_tile_why", f"\\n\\n$te_pa_pvg_tile_why$\\n{why}")
+        # upkeep, live and as the row holds it
+        for axis in _pv_axes(g):
+            live = f"[{_sv(f'te_pa_gen_pvr_upk_{i}_{axis}')}|0]"
+            held_fig = f"[{_rv(f'te_pa_r_pv_{i}_up_{axis}')}|0]"
+            word = f"$te_pa_pvg_axis_{axis}$"
+            put(f"te_pa_pvgen_{i}_upk_{axis}_v", f"#v {live}#! {word}")
+            put(f"te_pa_pvgen_{i}_upk_{axis}_held_v", f"#v {held_fig}#! {word}")
+            tip = [f"#b $te_pa_pvg_l_upk_{axis}$#!"]
+            if axis == "legit":
+                tip.append(f"$te_pa_pvg_legit_tt$ [GetPlayer.GetModifier.GetValueWithBreakdownFor('country_pv_{i}_legit_add')]")
+            else:
+                base = f"#v [{_sv(f'te_pa_gen_pvr_base_{i}_{axis}')}|0]#!"
+                priced = g.law_priced and (not g.law_axes or axis in g.law_axes)
+                if priced:
+                    tip.append(f"$te_pa_pvg_upk_base$ {base}, $te_pa_pvg_upk_times$ #v [{_sv(f'te_pa_gen_pvr_law_{i}')}|2]#!"
+                               f"$te_pa_pvg_upk_laws$")
+                    tip.append(f"$te_pa_pvg_upk_breakdown$ [GetPlayer.GetModifier.GetValueWithBreakdownFor('country_pv_{i}_cost_mult')]")
+                else:
+                    tip.append(f"$te_pa_pvg_upk_base$ {base}. $te_pa_pvg_upk_no_law$")
+                if axis in g.coerced_axes:
+                    tip.append("$te_pa_pvg_upk_coerced$")
+            put(f"te_pa_pvgen_{i}_upk_{axis}_tt", "\\n".join(tip))
+        if g.resented_by:
+            who = (f"${g.resented_by}$" if g.resented_by.startswith("ig_") else
+                   "$te_pa_pvg_resent_demand$" if g.resented_by == "demand_hostile" else "$te_pa_pvg_resent_business$")
+            put(f"te_pa_pvgen_{i}_resent_v", who)
+            put(f"te_pa_pvgen_{i}_resent_tt", f"$te_pa_pvg_resent_tt_a$ #v {g.weight}#! $te_pa_pvg_resent_tt_b$")
+        if g.side == "privilege":
+            if g.pays_favor or p.favor:
+                gfv = f"[{_sv(f'te_pa_gen_pvr_gfv_{i}')}|0]"
+                put(f"te_pa_pvgen_{i}_favor_v", f"[SelectLocalization( {_gt0(_sv(f'te_pa_gen_pvr_gfv_{i}'))}, "
+                                              f"'te_pa_pvgen_{i}_favor_pay', 'te_pa_pvg_favor_none' )]")
+                put(f"te_pa_pvgen_{i}_favor_pay", f"#P +{gfv}#!")
+                put(f"te_pa_pvgen_{i}_favor_tt", "$te_pa_pvg_favor_tt$")
+            w = g.weight
+            put(f"te_pa_pvgen_{i}_entr_tt", f"$te_pa_pvg_entr_tt_a$ #v {w}#! $te_pa_pvg_entr_tt_b$ "
+                                          f"#v [{_sv(f'te_pa_gen_pvr_part15_{i}')}|2]#! $te_pa_pvg_entr_tt_c$")
+            rv = lambda s: (f"#R +[{_sv(f'te_pa_gen_pvr_rvg{s}_{i}')}|1]#! $te_pa_pvg_w_griev$, "  # noqa: E731
+                            f"#R [{_sv(f'te_pa_gen_pvr_rvf{s}_{i}')}|0]#! $te_pa_pvg_w_favor$, "
+                            f"#R [{_sv(f'te_pa_gen_pvr_rva{s}_{i}')}|0]#! $te_pa_pvg_w_appr$")
+            put(f"te_pa_pvgen_{i}_rv_v", rv(""))
+            put(f"te_pa_pvgen_{i}_rv15_v", rv("15"))
+            put(f"te_pa_pvgen_{i}_rv_tt", f"$te_pa_pvg_rv_tt$\\n$te_pa_pvg_rv_15_label$ {rv('15')}")
+            put(f"te_pa_pvgen_{i}_rv_held_v", f"#R +[{_rv(f'te_pa_r_pv_{i}_rg')}|1]#! $te_pa_pvg_w_griev$, "
+                                            f"#R [{_rv(f'te_pa_r_pv_{i}_rf')}|0]#! $te_pa_pvg_w_favor$, "
+                                            f"#R [{_rv(f'te_pa_r_pv_{i}_ra')}|0]#! $te_pa_pvg_w_appr$")
+            put(f"te_pa_pvgen_{i}_part_v", f"#v [{_sv(f'te_pa_gen_pvr_part_{i}')}|2]#! → #v [{_sv(f'te_pa_gen_pvr_part15_{i}')}|2]#! "
+                                         "$te_pa_pvg_at_15$")
+        else:
+            if "negotiated" in g.modes:
+                put(f"te_pa_pvgen_{i}_negfv_v", f"#R -[{_sv(f'te_pa_gen_pv_{i}_neg_favor')}|0]#!")
+            put(f"te_pa_pvgen_{i}_lift_v", "$te_pa_pvg_nothing_v$" if i != "ban" else "$te_pa_pvg_ban_lift_v$")
+            if "negotiated" in g.modes:
+                put(f"te_pa_pvgen_{i}_burden_held_v", f"[SelectLocalization( {_gt0(_rv(f'te_pa_r_pv_{i}_neg'))}, "
+                                                    f"'te_pa_pvg_burden_none_v', 'te_pa_pvgen_{i}_burden_w' )]")
+                put(f"te_pa_pvgen_{i}_burden_w", f"#v {g.weight}#!")
+            else:
+                put(f"te_pa_pvgen_{i}_burden_held_v", f"#v {g.weight}#!")
+    # the figures shared by weight: Entrenchment, Boldness, the resting level and Burden's, now and with it
+    priv = {g.weight for g in cfg.PV_GRANTS if g.side == "privilege"}
+    firm_priv = {g.weight for g in cfg.PV_GRANTS if g.side == "privilege" and g.kind == "firm"}
+    liab = {g.weight for g in cfg.PV_GRANTS if g.side == "liability"}
+    firm_liab = {g.weight for g in cfg.PV_GRANTS if g.side == "liability" and g.kind == "firm"}
+    org_liab = {g.weight for g in cfg.PV_GRANTS if g.side == "liability" and g.kind == "org"}
+    for w in (1, 2):
+        if w in priv:
+            put(f"te_pa_pvgen_w{w}_entr_v", f"#v [{_sv('te_pa_gen_pvr_e')}|1]#! → #v [{_sv(f'te_pa_gen_pvr_e_p{w}')}|1]#!")
+        if w in firm_priv:
+            put(f"te_pa_pvgen_w{w}_bold_v", f"[{_sv('te_pa_gen_pvr_bd_entr')}|=-0] → [{_sv(f'te_pa_gen_pvr_bd_entr_p{w}')}|=-0]")
+        if w in priv:
+            put(f"te_pa_pvgen_w{w}_rest_v", f"#v [{_sv('te_pa_gen_pvr_rest')}|0]#! → #v [{_sv(f'te_pa_gen_pvr_rest_p{w}')}|0]#!")
+        if w in liab:
+            put(f"te_pa_pvgen_w{w}_burden_v", f"#v [{_sv('te_pa_gen_pvr_b')}|0]#! → #v [{_sv(f'te_pa_gen_pvr_b_p{w}')}|0]#!")
+        if w in firm_liab:
+            put(f"te_pa_pvgen_w{w}_bgriev_v", f"[{_sv('te_pa_gen_pvr_bgriev')}|=-1] → [{_sv(f'te_pa_gen_pvr_bgriev_p{w}')}|=-1]")
+        if w in org_liab:
+            put(f"te_pa_pvgen_w{w}_bmil_v", f"[{_sv('te_pa_gen_pvr_bmil')}|=-0] → [{_sv(f'te_pa_gen_pvr_bmil_p{w}')}|=-0]")
+    return e
+
 def render_pv_triggers(plan: Plan) -> str:
     lines = _comment("Privileges and Liabilities (private_actors_config.PV_GRANTS). Actor scope: it holds any grant.")
     lines += ["te_pa_gen_pv_holds_any = {", "\tOR = {", *(f"\t\thas_variable = {g.var}" for g in cfg.PV_GRANTS),
@@ -6469,6 +7011,7 @@ def plan_outputs(mod_state, root: Path = ROOT) -> dict[Path, str]:
         STATIC_MODIFIERS_OUT: render_static_modifiers(plan),
         MODIFIER_TYPES_OUT: render_modifier_types(plan),
         LOC_OUT: render_loc(plan),
+        PICKER_GUI_OUT: render_pv_picker_gui(),
     }
 
 

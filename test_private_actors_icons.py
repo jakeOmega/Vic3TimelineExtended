@@ -196,5 +196,25 @@ class PrivateActorsIconsTest(unittest.TestCase):
                 self.assertIn(f'texture = "{PA}{alert}.dds"', self.alerts)
 
 
+
+class GrantPickerIconsTest(unittest.TestCase):
+    """The grant picker (2026-12-08): each grant's tile and popup head draw its painted icon, pv_<id>, set in
+    private_actors_config.PV_PICKER; none of the vanilla placeholders the doc listed is left."""
+
+    def test_each_grant_draws_its_own_painted_icon(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts", "generators"))
+        import private_actors_config as cfg
+        generated = _read(os.path.join(ROOT, "gui", "te_pa_grants_generated.gui"))
+        for pick in cfg.PV_PICKER:
+            with self.subTest(grant=pick.id):
+                path = f"{PA}pv_{pick.id}.dds"
+                self.assertEqual(pick.icon, path)
+                self.assertTrue(_tracked(path), f"{path} is not in the repository")
+                self.assertIsInstance(ip.ICONS["pa"][f"pv_{pick.id}"]["seed"], int, f"pv_{pick.id} has no pick")
+                self.assertIn(f'"{path}"', generated)
+                placeholder = ip.ICONS["pa"][f"pv_{pick.id}"]["now"]
+                self.assertNotIn(f'"{placeholder}"', generated)
+
+
 if __name__ == "__main__":
     unittest.main()
