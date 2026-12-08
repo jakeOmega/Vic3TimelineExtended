@@ -14,8 +14,8 @@ journal entry, wartime demand for ammunition and the mod's new mineral deposits.
 ## The construction market
 
 In the base game, each Construction Sector adds construction points straight to
-a national pool. Under Free Market Construction, the default setting of the game
-rule of the same name, construction is a tradeable good instead. Construction
+a national pool. Under Free Market Construction, which the game rule of the same name
+turns on by default, construction is a tradeable good instead. Construction
 Sectors sell it on the market like any factory, your government and your
 investors buy it every week, and what they buy becomes the points your two
 construction queues spend. The system is based on TOGFan's
@@ -105,11 +105,14 @@ also use construction in their production. This upkeep competes with your queues
 growing economy needs a growing construction sector, and a country built around
 railways and power pays more than one built around trade.
 
-When a building switches production method it gets the Production Method
-Retooling modifier, which raises its construction use by +1,000% right after the
-switch, falling steadily to nothing over five years (260 weeks); the building
-shows when the modifier expires. Just after switching methods, a 20-level
-factory goes from 2 construction a week to 22, before cost scaling.
+Retooling applies under the Enabled setting, and to players under Without AI
+Retooling Costs; the default setting, Without Retooling Costs, waives it (see
+[Free Market Construction settings](#free-market-construction-settings)). Where
+it applies, a building that switches production method gets the Production
+Method Retooling modifier, which raises its construction use by +1,000% right
+after the switch, falling steadily to nothing over five years (260 weeks); the
+building shows when the modifier expires. Just after switching methods, a
+20-level factory goes from 2 construction a week to 22, before cost scaling.
 
 That adds up. Over the five years the 20-level factory buys 10 extra
 construction a week on average, about £10,000 a week at base prices, so the
@@ -174,9 +177,9 @@ The game rule has five settings, fixed when you start the campaign.
 
 | Setting | Construction good | Maintenance | Retooling | Private share of construction |
 |---|---|---|---|---|
-| Enabled (default) | Traded on the market | By building type | +1,000%, fading over five years | Follows the two purchases |
+| Enabled | Traded on the market | By building type | +1,000%, fading over five years | Follows the two purchases |
 | Without AI Retooling Costs | Traded on the market | By building type | None for AI countries; normal costs for players | Follows the two purchases |
-| Without Retooling Costs | Traded on the market | By building type | None | Follows the two purchases |
+| Without Retooling Costs (default) | Traded on the market | By building type | None | Follows the two purchases |
 | Without Maintenance | Traded on the market; a few company buildings still use it in production | None | None | Follows the two purchases |
 | Disabled | None | None | None | Set by your economic-system law |
 
@@ -222,9 +225,10 @@ you need more Construction Sector levels or a better production method. Cheap wo
 construction cheaper, because the sector buys them.
 - Construction Sectors make a small profit at the base price and a large one
 when the price is high, and investors then build them on their own.
-- Spread production-method switches out. Every switch adds five years of
-retooling upkeep, heaviest in the first months, and switching a whole industry
-at once can take the construction your queues were counting on.
+- Where retooling applies (not under the default setting), spread
+production-method switches out. Every switch adds five years of retooling
+upkeep, heaviest in the first months, and switching a whole industry at once
+can take the construction your queues were counting on.
 - Don't downsize Construction Sites at all. They can be downsized only because
 the Disabled setting uses them as an ordinary government building. Under the
 market settings the game places and removes them as needed, and if you downsize

@@ -31,7 +31,8 @@ typical country last; its headline compares the 20 largest with the rest.
    there; "A run from a save", below).
 
 - **Read the save's game rules before judging a result** (`rules.settings` in `start`'s reply). The 1925 all-AI
-  fixture plays with `free_market_construction_no_retooling`, not the default, so every run from it switches
+  fixture plays with `free_market_construction_no_retooling`, which has been the default since 2026-12-08 (it was
+  `enabled`), so every run from it, and from any game left on the default, switches
   production methods for free and the probe's `rt_*` fields read 0 whatever the arm does (2026-11-28: noticed only
   after a method-choice arm had been compared on it).
 - **Run no test suite or audit beside a game, and say so in every subagent's brief.** On 2026-11-28 two runs stopped

@@ -1,12 +1,12 @@
 ﻿# Construction-market subsystem — which construction model this game runs.
 #
 # free_market_construction_rule (common/game_rules/extra_game_rules.txt):
-#   enabled         -> the construction market (the default, and the only model
-#                      before the rule existed)
+#   enabled         -> the construction market with retooling costs (the only
+#                      model before the rule existed)
 #   no_ai_retooling -> the market, without the retooling surcharge for AI
 #                      countries; players still pay it
 #   no_retooling    -> the market, without the retooling surcharge on
-#                      construction maintenance
+#                      construction maintenance (the default since 2026-12-08)
 #   no_maintenance  -> the market, without construction maintenance (and so
 #                      without retooling costs)
 #   disabled        -> "direct construction": Construction Sectors provide
