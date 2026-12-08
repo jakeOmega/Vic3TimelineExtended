@@ -378,6 +378,10 @@ NOT_ON_COUNTRY = {
     "te_pa_pv_resented": "interest groups",
     "te_pa_pv_patron": "interest groups",
     "te_pa_pv_seat_calm": "political movements",
+    # Private Actors' privileges (packages 4 and 5): State Media Access's and Targeted Throttling's attraction, and
+    # counter-polarization's radicalism, on the movement
+    "te_pa_pv_media": "political movements", "te_pa_pv_throttle": "political movements",
+    "te_pa_pv_counter": "political movements",
     # Private Actors' organizations (slice A2a): a Union's strike on the struck firm's seat, from the state pulse
     "te_pa_org_strike": "states",
     "te_pa_org_strike_secret": "states",
