@@ -316,7 +316,14 @@ types te_history_chart_types
 	type te_history_plot = flowcontainer {
 		direction = horizontal
 		parentanchor = right|vcenter
-		margin_right = 8
+		### 8 px from the frame's right edge, plus half of what a range's bars
+		### leave of the plot (the viewer's, gen_te_history_charts.py, bars): a
+		### range whose sample count doesn't divide the plot is padded to
+		### either side, so its bars sit in the middle of the frame. The panel's
+		### charts keep the 8.
+		block "plot_margin" {
+			margin_right = 8
+		}
 		ignoreinvisible = yes
 		spacing = 0
 

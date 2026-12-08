@@ -368,16 +368,21 @@ class RegistryTest(unittest.TestCase):
             gen.substitute("${frmae}", gen.CHARTS[0], gen.SMALL)
 
     def test_the_bars_fill_the_plot(self):
-        """At each size, every range's bars fill the plot exactly (integer
-        widths: a remainder goes to the newest bar, history_charts.md), and the
-        frame is the plot plus its margins, the bars 6 px clear of their box."""
+        """At each size, every range's bars fill the plot to a whole pixel a
+        bar: exactly at the panel's size, and at the viewer's what the bars
+        leave of the plot is padded to either side (the owner, 2026-12-08:
+        "can't we just pad?"; history_charts.md). The frame is the plot plus
+        its margins, the bars 6 px clear of their box."""
         for size in gen.SIZES:
             for chart in {c.kind: c for c in gen.CHARTS}.values():
                 dims, rng = size[chart.kind], gen.RANGES[chart.range]
                 with self.subTest(size=size.name, kind=chart.kind):
-                    widths = gen.bars(dims, rng)
+                    widths, pad = gen.bars(dims, rng), gen.pads(dims, rng)
                     for value, n in zip(rng.values, rng.samples):
-                        self.assertEqual(widths[value] * n, dims.plot)
+                        self.assertEqual(widths[value] * n + pad[value], dims.plot)
+                        self.assertLess(pad[value], n)        # as wide a bar as the plot allows
+                        if size is gen.SMALL:
+                            self.assertEqual(pad[value], 0)   # the panel's plots divide, as they always did
                     self.assertEqual(dims.frame[0], dims.left + dims.plot + 8)
                     box = dims.box_h if dims.box_h is not None else dims.frame[1]
                     self.assertEqual(box, dims.bar_h + 12)
@@ -386,10 +391,35 @@ class RegistryTest(unittest.TestCase):
                     # the title: beside the open button on the panel, the type's 484 in the viewer
                     self.assertEqual(dims.title_w, 484 - gen.OPEN_BUTTON - gen.OPEN_GAP if size is gen.SMALL else 484)
         self.assertIn("margin_right = 8", _type_body(_read(CHART_GUI), "te_history_plot"))
-        self.assertEqual({gen.LARGE[k].plot for k in gen.KINDS}, {1200})   # owner call 7
-        with self.assertRaisesRegex(ValueError, "don't divide"):
-            gen.bars(gen.Dims(plot=500, left=8, frame=(516, 96), bar_h=84, text_w=0, title_w=0, empty_w=0),
-                     gen.RANGES["te_hist_range"])
+        # the viewer's plot, one width for every chart (owner call 7 was 1200, which every range divides; the
+        # owner, 2026-12-08, padded instead): the widest whose annual popup is the Private Actors window's 1840
+        self.assertEqual({gen.LARGE[k].plot for k in gen.KINDS}, {1680})
+        monthly = gen.RANGES["te_hist_range"]
+        self.assertEqual(gen.bars(gen.LARGE["monthly"], monthly), {"1": 140, "5": 28, "20": 7})
+        self.assertEqual(gen.pads(gen.LARGE["monthly"], monthly), {"1": 0, "5": 0, "20": 0})
+        yearly = gen.RANGES["te_demog_hist_range"]
+        self.assertEqual(gen.bars(gen.LARGE["annual"], yearly), {"5": 336, "20": 84, "100": 16})
+        self.assertEqual(gen.pads(gen.LARGE["annual"], yearly), {"5": 0, "20": 0, "100": 80})
+        # a plot that doesn't divide a range pads it, an odd remainder leaving the extra pixel at the left
+        odd = gen.Dims(plot=500, left=8, frame=(516, 96), bar_h=84, text_w=0, title_w=0, empty_w=0)
+        self.assertEqual(gen.bars(odd, monthly), {"1": 41, "5": 8, "20": 2})
+        self.assertEqual(gen.pads(odd, monthly), {"1": 8, "5": 20, "20": 20})
+        with self.assertRaisesRegex(ValueError, "pixel each"):
+            gen.bars(gen.Dims(plot=200, left=8, frame=(216, 96), bar_h=84, text_w=0, title_w=0, empty_w=0), monthly)
+
+    def test_a_padded_range_moves_its_plot_in_by_half_the_pad(self):
+        """The plot is a flow anchored at the frame's right, 8 px in (te_history_plot's plot_margin block), so a
+        range with a pad takes 8 + pad // 2 there and sits in the middle of the frame; a range with none keeps the
+        default. At the viewer's size that is the 100-year range of the Demographics and Cultural Hegemony charts,
+        40 px each side, and the panel's charts have none."""
+        generated = _read(GENERATED)
+        margins = re.findall(r'blockoverride "plot_margin" \{\s*margin_right = (\d+)\s*\}', generated)
+        self.assertTrue(margins)
+        self.assertEqual(set(margins), {"48"})
+        self.assertEqual(len(margins), 9)        # the 100-year range's one plot: the eight Demographics charts and the model one
+        for dims, rng in ((gen.SMALL["annual"], gen.RANGES["te_demog_hist_range"]),
+                          (gen.SMALL["monthly"], gen.RANGES["te_hist_range"])):
+            self.assertEqual(set(gen.pads(dims, rng).values()), {0})
 
     def test_the_large_caps_scale(self):
         """A cap or floor in the axis's units draws as many pixels at LARGE:
@@ -687,8 +717,9 @@ class ViewerTest(unittest.TestCase):
 
     def test_the_size_fits_the_chart_and_the_screen(self):
         """The large frame plus the shell's margins, a scrollbar and the list's
-        margin: 1320 wide for a monthly chart, 1360 for an annual one, as tall
-        as its rows, and every popup within a 1600 x 900 screen at UI scale 1."""
+        margin: 1800 wide for a monthly chart, 1840 for an annual one, as tall
+        as its rows, and every popup within a 1920 x 1080 screen at UI scale 1
+        (the owner, 2026-12-08; 1320, 1360 and 1600 x 900 before)."""
         sizes = {}
         for chart in gen.CHARTS:
             width, height = gen.popup_size(chart)
@@ -710,8 +741,8 @@ class ViewerTest(unittest.TestCase):
                 self.assertLessEqual((width, height), gen.SCREEN)
                 self.assertLessEqual(height, gen.SCREEN[1])
             sizes.setdefault(chart.kind, set()).add(width)
-        self.assertEqual(sizes, {"monthly": {1320}, "annual": {1360}, "annual_pips": {1360}})
-        self.assertEqual(gen.SCREEN, (1600, 900))
+        self.assertEqual(sizes, {"monthly": {1800}, "annual": {1840}, "annual_pips": {1840}})
+        self.assertEqual(gen.SCREEN, (1920, 1080))
 
     def test_the_range_rows_are_the_sections_buttons(self):
         """Each row sets the variable, the values and the labels the sections'
@@ -896,7 +927,7 @@ class ChartWidthTest(unittest.TestCase):
         self.assertEqual({k: gen.SMALL[k].width for k in gen.KINDS},
                          {"monthly": 496, "annual": 488, "annual_pips": 488})
         self.assertEqual({k: gen.LARGE[k].width for k in gen.KINDS},
-                         {"monthly": 1216, "annual": 1256, "annual_pips": 1256})
+                         {"monthly": 1696, "annual": 1736, "annual_pips": 1736})
 
     def test_a_sections_charts_share_one_width(self):
         """Centered at one width, a section's charts share one left edge."""

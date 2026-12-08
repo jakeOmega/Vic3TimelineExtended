@@ -443,3 +443,23 @@ Private Actors window's own items are 900 to 905 in `private-actors-playtest.md`
 | **4. The wheel and right-click.** Scroll the page's text and right-click on it. | The text scrolls; nothing on the map or panel behind reacts. | The shell's `filter_mouse` sits on the widget around the window: say which input reaches the screen behind. |
 | **5. A chart viewer and the Fleets window.** Drag a full-screen chart's viewer; drag the Fleets window, open a picker from it, close the picker. | Both move; the picker draws over the Fleets window and closes alone, and the Fleets window is where it was left. | A moved window is raised or lowered under its sibling picker: note the order of the instances in `te_popups.gui`. |
 | **6. Off the screen.** Drag a popup mostly off an edge, release, close it and open it again. | It stays where it is let go; on reopening it is either there or centered. Say which. | Lost off the screen with its header out of reach: take `allow_outside = yes` out of `popup_movable`, so it stays inside the screen. |
+
+## Chart viewers at 1680, with the odd range padded (2026-12-08)
+
+The owner, 2026-12-08: "Can't we just pad? I.e. if we make it 1900 wide but a given range is only divisible by 1800, we
+pad 50 on each side." The full-screen viewers' plot is 1680 wide (was 1200, which every range's samples divide; owner
+call 7) in a popup of 1800 (monthly charts) or 1840 (annual ones), sized for a 1920 × 1080 screen
+(`gen_te_history_charts.py`, `LARGE` and `pads`; `history_charts.md` § The two sizes). Only the 100-year range of the
+Demographics charts and the Cultural Hegemony model chart leaves a pad: bars of 16 px, 1600 of the 1680, 40 px either
+side. The panels' own charts are unchanged. None of it has been seen in game.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **1. Monthly viewer.** Open a Banking or Monetary chart's viewer at 1920 × 1080 and press 1, 5 and 20 Years. | A popup about 1800 wide inside the screen; the plot fills the frame at each range, bars of 140, 28 and 7 px, the newest at the right, nothing cut at either edge. | A gap at the left or right at a range that has no pad: the frame is `left + plot + 8`, so a range whose bars are less than the plot is the one at fault; say which. |
+| **2. Annual viewer, 5 and 20 years.** Open a Demographics chart's viewer on 5 and 20 Years. | Bars of 336 and 84 px, filling the frame; the axis labels at its left edge. | As item 1. |
+| **3. The padded range.** The same on 100 Years. | Bars of 16 px with the same blank, about 40 px, at each side of the bars, the axis labels at the frame's left edge clear of the bars, the newest bar 40 px in from the right edge. | The bars flush right with 80 px of blank at the left: the instance's `margin_right = 48` did not take (a plot overriding a block in the type); say so. Bars flush left: the anchor is not right. |
+| **4. A short history.** Open a chart for a country with a few years of history on 100 Years. | The bars gather at the right of the padded plot, as before, the blank at the left. | |
+| **5. Pips and markers.** On Demographics' pip charts and Banking's, with its marker key under the chart. | Pips sit over their bars, the key's row is under the frame and not wider than it. | Pips off their bars: they are placed at fixed offsets above each bar's top, which the pad does not move; say which chart. |
+| **6. Legend and empty state.** A chart with a long legend, and one for a country that keeps no history. | The legend wraps at about the frame's width; the empty-state line is centered in the frame. | |
+| **7. The panels.** The same charts in their panels, side panel and full screen. | As before: 480 and 400 px plots, the open button, no padding. | A change: `plot_margin`'s default is 8, as the plot's own margin was. |
+| **8. Fits the screen.** The tallest viewer (Cultural Hegemony's, with its key) at 1920 × 1080. | Inside the screen, with no scrollbar. | |

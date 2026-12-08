@@ -99,7 +99,9 @@ KINDS = ("monthly", "annual", "annual_pips")
 class Dims:
     """One kind of chart at one size.
 
-    plot     the bars' width over a full range: every range's bar count divides it
+    plot     the widest the bars of a full range may be: each range's bars are its plot over its
+             samples, rounded down to a whole pixel, and what is left is padded to either side
+             (bars, pads)
     left     the frame's left of the bars: 8, or 48 where axis labels sit there
     frame    plot_size: left + plot + te_history_plot's 8 px right margin, and the
              height (the bars' box, plus the pip lane over it for annual_pips)
@@ -142,6 +144,7 @@ OPEN_BUTTON = 24
 OPEN_GAP = 4
 TITLE_W = 484   # te_history_chart's chart_title_width default
 TEXT_MARGIN = 4   # the margin_left of te_history_chart's title and legend column
+PLOT_MARGIN = 8   # te_history_plot's margin_right (its plot_margin block's default), and the frame's 8 beside the bars
 
 # THE WIDTH IS FIXED (Dims.width), on the chart (block "chart_width") and on its
 # wrapper. C1's wrapper, sized by its content, was centered in its column at the
@@ -160,13 +163,20 @@ SMALL = Size("small", "", {
                         box_h=96),
 })
 
-# The viewer's: one plot width for every chart, 1200, which divides 240 / 60 / 12
-# months and 100 / 20 / 5 years (owner call 7), the bars 336 tall. The title
-# keeps the type's 484 (no button beside it, and no title comes near it).
+# The viewer's: one plot width for every chart, 1680, the bars 336 tall (the
+# owner, 2026-12-08: "we can fairly size for at least 1920x1080 ... can't we just
+# pad?"). 1680 is the widest plot whose annual popup, 1680 + 56 + the shell's 98,
+# is the 1840 the Private Actors window is, and it divides 240 / 60 / 12 months
+# and 20 / 5 years, so only the 100-year range is padded: its bars are 16 px,
+# 1600 of the 1680, and 40 px is left to either side (bars). Before it the plot
+# was 1200, which every range's samples divide (owner call 7), and the popup 1320.
+# The legend and the empty state's width follow the frame (the text 12 in from
+# it, as before), the title keeps the type's 484 (no button beside it, and no
+# title comes near it).
 LARGE = Size("large", "_large", {
-    "monthly": Dims(plot=1200, left=8, frame=(1216, 348), bar_h=336, text_w=1204, title_w=484, empty_w=1000),
-    "annual": Dims(plot=1200, left=48, frame=(1256, 348), bar_h=336, text_w=1244, title_w=484, empty_w=1000),
-    "annual_pips": Dims(plot=1200, left=48, frame=(1256, 384), bar_h=336, text_w=1244, title_w=484, empty_w=1000,
+    "monthly": Dims(plot=1680, left=8, frame=(1696, 348), bar_h=336, text_w=1684, title_w=484, empty_w=1000),
+    "annual": Dims(plot=1680, left=48, frame=(1736, 348), bar_h=336, text_w=1724, title_w=484, empty_w=1000),
+    "annual_pips": Dims(plot=1680, left=48, frame=(1736, 384), bar_h=336, text_w=1724, title_w=484, empty_w=1000,
                         box_h=348),
 })
 
@@ -262,13 +272,25 @@ STORES = {
 
 
 def bars(dims: Dims, rng: Range) -> dict[str, int]:
-    """A bar's width at each of the range's values: the plot over its samples."""
+    """A bar's width at each of the range's values: the plot over its samples,
+    to a whole pixel (the engine lays a flow of fixed widths: a bar of 7.5 would
+    draw as 7 or 8 unevenly). A range whose samples don't divide the plot is
+    narrower than it, by pads(); a plot too narrow for a pixel a bar is an error."""
     out = {}
     for value, n in zip(rng.values, rng.samples):
-        if dims.plot % n:
-            raise ValueError(f"{rng.var}={value}: {n} samples don't divide a {dims.plot} px plot")
+        if dims.plot < n:
+            raise ValueError(f"{rng.var}={value}: a {dims.plot} px plot can't give {n} samples a pixel each")
         out[value] = dims.plot // n
     return out
+
+
+def pads(dims: Dims, rng: Range) -> dict[str, int]:
+    """What each range's bars leave of the plot when full: the plot less its
+    samples at their width. Half of it, rounded down, is added to the plot's
+    right margin (plot_margin) and the rest is left of the bars, so the bars sit
+    in the middle of the frame, the odd pixel at the left."""
+    return {value: dims.plot - n * width
+            for (value, width), n in zip(bars(dims, rng).items(), rng.samples)}
 
 
 # --- the registry ---------------------------------------------------------------
@@ -466,6 +488,7 @@ def plot_layouts(dims: Dims, rng: Range, store: Store) -> list[str]:
     more than a list holds logs an error every frame. Both test each sample's
     age."""
     widths = bars(dims, rng)
+    pad = pads(dims, rng)
     out = []
     for v, n in zip(rng.values, rng.samples):
         shown = rng.shown(v)
@@ -477,6 +500,8 @@ def plot_layouts(dims: Dims, rng: Range, store: Store) -> list[str]:
         for visible, datamodel, aged in plots:
             out += ["te_history_plot = {", f'\tvisible = "[{visible}]"']
             out += [f"\t{ln}" for ln in _override("bar_size", [f"size = {{ {widths[v]} {dims.bar_h} }}"])]
+            if pad[v] // 2:
+                out += [f"\t{ln}" for ln in _override("plot_margin", [f"margin_right = {PLOT_MARGIN + pad[v] // 2}"])]
             out += [f"\t{ln}" for ln in _override("sample_datamodel", [f'datamodel = "{datamodel}"'])]
             if aged:
                 out += [f"\t{ln}" for ln in _override(
@@ -626,7 +651,8 @@ POPUP_MARGIN_H = 56 + 18 + 20 + 2 * 6    # header_pattern, Window_Margins' top a
 RANGE_ROW_H = 26 + 2 * 4                 # a te_history_range_button, the row's margin
 CHART_TEXT_H = 2 * 4 + 28 + 2 * 18 + 2 * 2   # the chart's margin, its title, two legend lines, their spacing
 POPUP_SPACING = 4                        # between the popup's rows
-SCREEN = (1600, 900)                     # the smallest screen it is for, at UI scale 1 (spec § 4.2)
+SCREEN = (1920, 1080)                   # the smallest screen it is for, at UI scale 1: 1600 x 900 until the owner's
+                                        # 2026-12-08 "we can fairly size for at least 1920x1080" (spec § 4.2 had 1600 x 900)
 RANGE_BUTTON_W = 72                      # te_history_range_button's own width
 
 

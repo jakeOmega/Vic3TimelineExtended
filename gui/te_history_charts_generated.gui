@@ -131,8 +131,8 @@ types te_history_charts_generated_types
 	type te_hist_bank_value_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -162,13 +162,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -180,7 +180,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -192,7 +192,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -204,7 +204,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -216,7 +216,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -224,14 +224,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -374,8 +374,8 @@ types te_history_charts_generated_types
 	type te_hist_bank_momentum_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -431,13 +431,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -449,7 +449,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -461,7 +461,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -473,7 +473,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -485,7 +485,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -493,14 +493,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -624,8 +624,8 @@ types te_history_charts_generated_types
 	type te_hist_bank_bubble_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -662,13 +662,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -680,7 +680,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -692,7 +692,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -704,7 +704,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -716,7 +716,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -724,14 +724,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -855,8 +855,8 @@ types te_history_charts_generated_types
 	type te_hist_mon_policy_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -893,13 +893,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -911,7 +911,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -923,7 +923,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -935,7 +935,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -947,7 +947,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -955,14 +955,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -1099,8 +1099,8 @@ types te_history_charts_generated_types
 	type te_hist_mon_policy_digital_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -1150,13 +1150,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -1168,7 +1168,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1180,7 +1180,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -1192,7 +1192,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1204,7 +1204,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1212,14 +1212,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -1343,8 +1343,8 @@ types te_history_charts_generated_types
 	type te_hist_mon_rate_paid_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -1381,13 +1381,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -1399,7 +1399,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1411,7 +1411,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -1423,7 +1423,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1435,7 +1435,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1443,14 +1443,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -1587,8 +1587,8 @@ types te_history_charts_generated_types
 	type te_hist_mon_inflation_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -1638,13 +1638,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -1656,7 +1656,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1668,7 +1668,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -1680,7 +1680,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1692,7 +1692,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1700,14 +1700,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -1843,8 +1843,8 @@ types te_history_charts_generated_types
 	type te_hist_mon_fx_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -1893,13 +1893,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -1911,7 +1911,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1923,7 +1923,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -1935,7 +1935,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1947,7 +1947,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -1955,14 +1955,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -2078,8 +2078,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_grain_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -2108,13 +2108,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -2126,7 +2126,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2138,7 +2138,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -2150,7 +2150,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2162,7 +2162,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2170,14 +2170,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -2293,8 +2293,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_ammunition_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -2323,13 +2323,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -2341,7 +2341,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2353,7 +2353,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -2365,7 +2365,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2377,7 +2377,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2385,14 +2385,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -2508,8 +2508,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_oil_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -2538,13 +2538,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -2556,7 +2556,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2568,7 +2568,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -2580,7 +2580,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2592,7 +2592,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2600,14 +2600,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -2723,8 +2723,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_small_arms_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -2753,13 +2753,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -2771,7 +2771,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2783,7 +2783,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -2795,7 +2795,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2807,7 +2807,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2815,14 +2815,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -2938,8 +2938,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_artillery_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -2968,13 +2968,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -2986,7 +2986,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -2998,7 +2998,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -3010,7 +3010,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3022,7 +3022,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3030,14 +3030,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -3153,8 +3153,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_aeroplanes_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -3183,13 +3183,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -3201,7 +3201,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3213,7 +3213,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -3225,7 +3225,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3237,7 +3237,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3245,14 +3245,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -3368,8 +3368,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_tanks_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -3398,13 +3398,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -3416,7 +3416,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3428,7 +3428,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -3440,7 +3440,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3452,7 +3452,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3460,14 +3460,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -3583,8 +3583,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_fertilizer_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -3613,13 +3613,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -3631,7 +3631,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3643,7 +3643,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -3655,7 +3655,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3667,7 +3667,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3675,14 +3675,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -3798,8 +3798,8 @@ types te_history_charts_generated_types
 	type te_hist_st_res_copper_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -3828,13 +3828,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -3846,7 +3846,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3858,7 +3858,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -3870,7 +3870,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3882,7 +3882,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -3890,14 +3890,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -4147,8 +4147,8 @@ types te_history_charts_generated_types
 	type te_hist_demog_births_deaths_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -4213,7 +4213,7 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1256 384 }
+				size = { 1736 384 }
 			}
 			blockoverride "plot_layouts" {
 				widget = {
@@ -4226,7 +4226,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -4250,7 +4250,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -4274,7 +4274,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -4298,7 +4298,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -4322,7 +4322,13 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 12 336 }
+							size = { 16 336 }
+
+						}
+
+						blockoverride "plot_margin" {
+
+							margin_right = 48
 
 						}
 
@@ -4356,14 +4362,14 @@ types te_history_charts_generated_types
 				text = "[SelectLocalization( GetScriptedGui('te_history_tracked_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_hist_empty', 'te_history_untracked' )]"
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -4620,8 +4626,8 @@ types te_history_charts_generated_types
 	type te_hist_demog_migration_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -4692,7 +4698,7 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1256 384 }
+				size = { 1736 384 }
 			}
 			blockoverride "plot_layouts" {
 				widget = {
@@ -4705,7 +4711,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -4729,7 +4735,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -4753,7 +4759,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -4777,7 +4783,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -4801,7 +4807,13 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 12 336 }
+							size = { 16 336 }
+
+						}
+
+						blockoverride "plot_margin" {
+
+							margin_right = 48
 
 						}
 
@@ -4835,14 +4847,14 @@ types te_history_charts_generated_types
 				text = "[SelectLocalization( GetScriptedGui('te_history_tracked_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_hist_empty', 'te_history_untracked' )]"
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -5060,8 +5072,8 @@ types te_history_charts_generated_types
 	type te_hist_demog_e0_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -5101,7 +5113,7 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1256 384 }
+				size = { 1736 384 }
 			}
 			blockoverride "plot_layouts" {
 				widget = {
@@ -5114,7 +5126,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -5138,7 +5150,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -5162,7 +5174,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -5186,7 +5198,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -5210,7 +5222,13 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 12 336 }
+							size = { 16 336 }
+
+						}
+
+						blockoverride "plot_margin" {
+
+							margin_right = 48
 
 						}
 
@@ -5244,14 +5262,14 @@ types te_history_charts_generated_types
 				text = "[SelectLocalization( GetScriptedGui('te_history_tracked_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_hist_empty', 'te_history_untracked' )]"
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -5469,8 +5487,8 @@ types te_history_charts_generated_types
 	type te_hist_demog_tfr_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -5510,7 +5528,7 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1256 384 }
+				size = { 1736 384 }
 			}
 			blockoverride "plot_layouts" {
 				widget = {
@@ -5523,7 +5541,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -5547,7 +5565,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -5571,7 +5589,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -5595,7 +5613,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -5619,7 +5637,13 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 12 336 }
+							size = { 16 336 }
+
+						}
+
+						blockoverride "plot_margin" {
+
+							margin_right = 48
 
 						}
 
@@ -5653,14 +5677,14 @@ types te_history_charts_generated_types
 				text = "[SelectLocalization( GetScriptedGui('te_history_tracked_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_hist_empty', 'te_history_untracked' )]"
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -5878,8 +5902,8 @@ types te_history_charts_generated_types
 	type te_hist_demog_median_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -5919,7 +5943,7 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1256 384 }
+				size = { 1736 384 }
 			}
 			blockoverride "plot_layouts" {
 				widget = {
@@ -5932,7 +5956,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -5956,7 +5980,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -5980,7 +6004,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -6004,7 +6028,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -6028,7 +6052,13 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 12 336 }
+							size = { 16 336 }
+
+						}
+
+						blockoverride "plot_margin" {
+
+							margin_right = 48
 
 						}
 
@@ -6062,14 +6092,14 @@ types te_history_charts_generated_types
 				text = "[SelectLocalization( GetScriptedGui('te_history_tracked_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_hist_empty', 'te_history_untracked' )]"
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -6368,8 +6398,8 @@ types te_history_charts_generated_types
 	type te_hist_demog_causes_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -6489,7 +6519,7 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1256 384 }
+				size = { 1736 384 }
 			}
 			blockoverride "plot_layouts" {
 				widget = {
@@ -6502,7 +6532,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -6526,7 +6556,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -6550,7 +6580,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -6574,7 +6604,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -6598,7 +6628,13 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 12 336 }
+							size = { 16 336 }
+
+						}
+
+						blockoverride "plot_margin" {
+
+							margin_right = 48
 
 						}
 
@@ -6632,14 +6668,14 @@ types te_history_charts_generated_types
 				text = "[SelectLocalization( GetScriptedGui('te_history_tracked_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_hist_empty', 'te_history_untracked' )]"
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -6855,8 +6891,8 @@ types te_history_charts_generated_types
 	type te_hist_demog_gini_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -6896,7 +6932,7 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1256 384 }
+				size = { 1736 384 }
 			}
 			blockoverride "plot_layouts" {
 				widget = {
@@ -6909,7 +6945,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -6933,7 +6969,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -6957,7 +6993,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -6981,7 +7017,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -7005,7 +7041,13 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 12 336 }
+							size = { 16 336 }
+
+						}
+
+						blockoverride "plot_margin" {
+
+							margin_right = 48
 
 						}
 
@@ -7039,14 +7081,14 @@ types te_history_charts_generated_types
 				text = "[SelectLocalization( GetScriptedGui('te_history_tracked_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_hist_empty', 'te_history_untracked' )]"
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -7262,8 +7304,8 @@ types te_history_charts_generated_types
 	type te_hist_demog_wc_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title_font" {
@@ -7303,7 +7345,7 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1256 384 }
+				size = { 1736 384 }
 			}
 			blockoverride "plot_layouts" {
 				widget = {
@@ -7316,7 +7358,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -7340,7 +7382,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 240 336 }
+							size = { 336 336 }
 
 						}
 
@@ -7364,7 +7406,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -7388,7 +7430,7 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 60 336 }
+							size = { 84 336 }
 
 						}
 
@@ -7412,7 +7454,13 @@ types te_history_charts_generated_types
 
 						blockoverride "bar_size" {
 
-							size = { 12 336 }
+							size = { 16 336 }
+
+						}
+
+						blockoverride "plot_margin" {
+
+							margin_right = 48
 
 						}
 
@@ -7446,14 +7494,14 @@ types te_history_charts_generated_types
 				text = "[SelectLocalization( GetScriptedGui('te_history_tracked_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_hist_empty', 'te_history_untracked' )]"
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -7777,8 +7825,8 @@ types te_history_charts_generated_types
 	type te_hist_ch_models_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1256 -1 }
-		maximumsize = { 1256 -1 }
+		minimumsize = { 1736 -1 }
+		maximumsize = { 1736 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" { text = "ch_model_hist_title" }
@@ -7982,12 +8030,12 @@ types te_history_charts_generated_types
 					color = { 0.294118 0.607843 0.811765 1.0 }
 				}
 			}
-			blockoverride "plot_size" { size = { 1256 348 } }
+			blockoverride "plot_size" { size = { 1736 348 } }
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'ch_model_hist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 240 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist'), '(int32)5' )]"
@@ -7999,7 +8047,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'ch_model_hist_range', '5' ), LessThan_int32( GetDataModelSize( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 240 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')]"
@@ -8011,7 +8059,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'ch_model_hist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 60 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist'), '(int32)20' )]"
@@ -8023,7 +8071,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'ch_model_hist_range', '20' ), LessThan_int32( GetDataModelSize( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 60 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')]"
@@ -8035,7 +8083,10 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[Not( Or( GetVariableSystem.HasValue( 'ch_model_hist_range', '5' ), GetVariableSystem.HasValue( 'ch_model_hist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 12 336 }
+						size = { 16 336 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')]"
@@ -8059,14 +8110,14 @@ types te_history_charts_generated_types
 			}
 			blockoverride "empty_text" { text = "ch_model_hist_empty" }
 			blockoverride "chart_text_width" {
-				max_width = 1244
+				max_width = 1724
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1256 -1 }
-				maximumsize = { 1256 -1 }
+				minimumsize = { 1736 -1 }
+				maximumsize = { 1736 -1 }
 			}
 		}
 	}
@@ -8186,8 +8237,8 @@ types te_history_charts_generated_types
 	type te_hist_nd_taboo_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -8219,13 +8270,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -8237,7 +8288,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8249,7 +8300,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -8261,7 +8312,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8273,7 +8324,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8281,14 +8332,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -8408,8 +8459,8 @@ types te_history_charts_generated_types
 	type te_hist_nd_taboo_tgt_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -8441,13 +8492,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -8459,7 +8510,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8471,7 +8522,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -8483,7 +8534,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8495,7 +8546,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8503,14 +8554,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -8631,8 +8682,8 @@ types te_history_charts_generated_types
 	type te_hist_un_auth_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -8664,13 +8715,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -8682,7 +8733,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8694,7 +8745,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -8706,7 +8757,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8718,7 +8769,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8726,14 +8777,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -8854,8 +8905,8 @@ types te_history_charts_generated_types
 	type te_hist_un_target_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -8887,13 +8938,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -8905,7 +8956,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8917,7 +8968,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -8929,7 +8980,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8941,7 +8992,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -8949,14 +9000,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -9077,8 +9128,8 @@ types te_history_charts_generated_types
 	type te_hist_gw_temp_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -9110,13 +9161,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -9128,7 +9179,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9140,7 +9191,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -9152,7 +9203,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9164,7 +9215,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9172,14 +9223,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -9300,8 +9351,8 @@ types te_history_charts_generated_types
 	type te_hist_gw_share_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -9333,13 +9384,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -9351,7 +9402,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9363,7 +9414,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -9375,7 +9426,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9387,7 +9438,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9395,14 +9446,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -9523,8 +9574,8 @@ types te_history_charts_generated_types
 	type te_hist_ce_stability_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -9556,13 +9607,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -9574,7 +9625,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9586,7 +9637,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -9598,7 +9649,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9610,7 +9661,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9618,14 +9669,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -9765,8 +9816,8 @@ types te_history_charts_generated_types
 	type te_hist_ce_drift_large = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
-		minimumsize = { 1216 -1 }
-		maximumsize = { 1216 -1 }
+		minimumsize = { 1696 -1 }
+		maximumsize = { 1696 -1 }
 
 		te_history_chart = {
 			blockoverride "chart_title" {
@@ -9817,13 +9868,13 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "plot_size" {
-				size = { 1216 348 }
+				size = { 1696 348 }
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
@@ -9835,7 +9886,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
 					blockoverride "bar_size" {
-						size = { 100 336 }
+						size = { 140 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9847,7 +9898,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
@@ -9859,7 +9910,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
 					blockoverride "bar_size" {
-						size = { 20 336 }
+						size = { 28 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9871,7 +9922,7 @@ types te_history_charts_generated_types
 				te_history_plot = {
 					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
 					blockoverride "bar_size" {
-						size = { 5 336 }
+						size = { 7 336 }
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
@@ -9879,14 +9930,14 @@ types te_history_charts_generated_types
 				}
 			}
 			blockoverride "chart_text_width" {
-				max_width = 1204
+				max_width = 1684
 			}
 			blockoverride "empty_width" {
 				max_width = 1000
 			}
 			blockoverride "chart_width" {
-				minimumsize = { 1216 -1 }
-				maximumsize = { 1216 -1 }
+				minimumsize = { 1696 -1 }
+				maximumsize = { 1696 -1 }
 			}
 		}
 	}
@@ -10039,7 +10090,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_bank_value_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10065,7 +10116,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10081,7 +10132,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_bank_momentum_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10107,7 +10158,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10123,7 +10174,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_bank_bubble_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10149,7 +10200,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10165,7 +10216,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_policy_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10191,7 +10242,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10207,7 +10258,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_policy_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10233,7 +10284,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10249,7 +10300,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_rate_paid_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10275,7 +10326,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10291,7 +10342,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_inflation_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10317,7 +10368,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10333,7 +10384,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_fx_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10359,7 +10410,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10375,7 +10426,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_grain_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10400,7 +10451,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10416,7 +10467,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_ammunition_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10441,7 +10492,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10457,7 +10508,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_oil_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10482,7 +10533,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10498,7 +10549,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_small_arms_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10523,7 +10574,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10539,7 +10590,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_artillery_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10564,7 +10615,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10580,7 +10631,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_aeroplanes_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10605,7 +10656,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10621,7 +10672,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_tanks_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10646,7 +10697,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10662,7 +10713,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_fertilizer_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10687,7 +10738,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10703,7 +10754,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_copper_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10728,7 +10779,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10744,7 +10795,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_bd_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10763,7 +10814,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10779,7 +10830,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_mig_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10798,7 +10849,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10814,7 +10865,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_e0_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10833,7 +10884,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10849,7 +10900,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_tfr_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10868,7 +10919,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10884,7 +10935,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_median_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10903,7 +10954,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10919,7 +10970,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_causes_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10938,7 +10989,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10954,7 +11005,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_gini_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -10973,7 +11024,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -10989,7 +11040,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_wc_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11008,7 +11059,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11024,7 +11075,7 @@ types te_history_charts_generated_types
 			text = "ch_model_hist_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 760 }
+			size = { 1840 760 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11050,7 +11101,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1244
+				max_width = 1724
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11066,7 +11117,7 @@ types te_history_charts_generated_types
 			text = "nd_taboo_hist_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11091,7 +11142,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11107,7 +11158,7 @@ types te_history_charts_generated_types
 			text = "nd_taboo_hist_target_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11132,7 +11183,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11148,7 +11199,7 @@ types te_history_charts_generated_types
 			text = "un_hist_chart_auth_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11173,7 +11224,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11189,7 +11240,7 @@ types te_history_charts_generated_types
 			text = "un_hist_chart_target_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11214,7 +11265,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11230,7 +11281,7 @@ types te_history_charts_generated_types
 			text = "gw_hist_chart_temp_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11255,7 +11306,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11271,7 +11322,7 @@ types te_history_charts_generated_types
 			text = "gw_hist_chart_share_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11296,7 +11347,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11312,7 +11363,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_colonial_stability_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11337,7 +11388,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11353,7 +11404,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_colonial_drift_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11378,7 +11429,7 @@ types te_history_charts_generated_types
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
-				max_width = 1204
+				max_width = 1684
 				align = hcenter|nobaseline
 				using = fontsize_large
 				text = "te_chart_gone"
@@ -11438,7 +11489,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_bank_value_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11464,7 +11515,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_bank_momentum_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11490,7 +11541,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_bank_bubble_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11516,7 +11567,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_policy_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11542,7 +11593,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_policy_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11568,7 +11619,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_rate_paid_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11594,7 +11645,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_inflation_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11620,7 +11671,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_mon_fx_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 660 }
+			size = { 1800 660 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11646,7 +11697,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_grain_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11671,7 +11722,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_ammunition_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11696,7 +11747,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_oil_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11721,7 +11772,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_small_arms_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11746,7 +11797,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_artillery_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11771,7 +11822,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_aeroplanes_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11796,7 +11847,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_tanks_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11821,7 +11872,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_fertilizer_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11846,7 +11897,7 @@ types te_history_charts_generated_types
 			text = "te_chart_st_res_copper_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11871,7 +11922,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_bd_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11897,7 +11948,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_mig_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11923,7 +11974,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_e0_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11949,7 +12000,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_tfr_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -11975,7 +12026,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_median_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12001,7 +12052,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_causes_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12027,7 +12078,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_gini_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12053,7 +12104,7 @@ types te_history_charts_generated_types
 			text = "te_demog_hist_wc_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 640 }
+			size = { 1840 640 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12079,7 +12130,7 @@ types te_history_charts_generated_types
 			text = "ch_model_hist_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1360 760 }
+			size = { 1840 760 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12105,7 +12156,7 @@ types te_history_charts_generated_types
 			text = "nd_taboo_hist_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12130,7 +12181,7 @@ types te_history_charts_generated_types
 			text = "nd_taboo_hist_target_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12155,7 +12206,7 @@ types te_history_charts_generated_types
 			text = "un_hist_chart_auth_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12180,7 +12231,7 @@ types te_history_charts_generated_types
 			text = "un_hist_chart_target_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12205,7 +12256,7 @@ types te_history_charts_generated_types
 			text = "gw_hist_chart_temp_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12230,7 +12281,7 @@ types te_history_charts_generated_types
 			text = "gw_hist_chart_share_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12255,7 +12306,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_colonial_stability_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -12280,7 +12331,7 @@ types te_history_charts_generated_types
 			text = "te_hist_chart_colonial_drift_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 580 }
+			size = { 1800 580 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
