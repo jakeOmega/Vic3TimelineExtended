@@ -1879,36 +1879,50 @@ te_apply_pm_retooling = {
 	}
 }
 
-# The self-check of retooling's two engine facts (building scope), a day after
-# the hook that scheduled it (te_construction_market_building_events.3), once
-# each in a game (the globals, which also end the scheduling):
-# - te_pm_retooling_engine_off: the engine puts no pm_retooling on a building
-#   that changed method (RETOOLING_WEEKS = 0 and an empty modifier). BROKEN is
-#   cosmetic, an empty "Retooling" on the building; the fix is to take it off
-#   from the hook a day later, as the removal this replaced did.
-# - te_pm_retooling_cost: the building the hook charged carries te_pm_retooling,
-#   so add_modifier works from a building-scope hook with no multiplier. BROKEN
-#   means no retooling is charged anywhere: put the cost on from a state pulse
-#   instead (on_actions.md, "Scope Chain Limitation").
-# The hook strips an old empty pm_retooling first, so one found here is the
-# engine's.
-te_pm_retooling_self_check = {
+# The self-checks of retooling's two engine facts (building scope: the building
+# whose change queued them, a day later, from
+# te_construction_market_building_events.3 and .4). Each gives one verdict a
+# game, and its global then ends the queueing.
+#
+# te_pm_retooling_engine_off: the engine puts no pm_retooling on a building that
+# changed method (RETOOLING_WEEKS = 0 and an empty modifier). Queued only by a
+# change somebody chose (te_building_pm_switch_chosen): the engine never charged
+# script's switches or the rule's own moves, so reading one of those would say OK
+# whatever the engine does. Nothing tells a chosen switch from one the engine
+# made for another reason, so OK waits for ten clean reads, and one pm_retooling
+# is BROKEN at once. The hook strips an old empty pm_retooling first, so one
+# found here is the engine's. BROKEN is cosmetic, an empty "Retooling" on the
+# building; the fix is to take it off from a country event a day later.
+te_pm_retooling_check_engine = {
 	if = {
 		limit = { NOT = { has_global_variable = te_pm_retool_check_engine } }
-		set_global_variable = te_pm_retool_check_engine
 		if = {
 			limit = { has_modifier = pm_retooling }
+			set_global_variable = te_pm_retool_check_engine
 			debug_log = "TE_SELF_CHECK BROKEN te_pm_retooling_engine_off: the engine still puts pm_retooling on a building that changed production method (empty, so it costs nothing, but it reads as Retooling)"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK OK te_pm_retooling_engine_off: a building a day after its production method changed carries no pm_retooling"
+			if = {
+				limit = { NOT = { has_global_variable = te_pm_retool_engine_reads } }
+				set_global_variable = { name = te_pm_retool_engine_reads value = 0 }
+			}
+			change_global_variable = { name = te_pm_retool_engine_reads add = 1 }
+			if = {
+				limit = { global_var:te_pm_retool_engine_reads >= 10 }
+				set_global_variable = te_pm_retool_check_engine
+				debug_log = "TE_SELF_CHECK OK te_pm_retooling_engine_off: ten buildings, each a day after a production-method change somebody chose, carry no pm_retooling"
+			}
 		}
 	}
+}
+
+# te_pm_retooling_cost: the building the hook charged carries te_pm_retooling, so
+# add_modifier works from a building-scope hook with no multiplier. BROKEN means
+# no retooling is charged anywhere: put the cost on from a state pulse instead
+# (on_actions.md, "Scope Chain Limitation").
+te_pm_retooling_check_cost = {
 	if = {
-		limit = {
-			NOT = { has_global_variable = te_pm_retool_check_cost }
-			te_building_retooling_charged = yes
-		}
+		limit = { NOT = { has_global_variable = te_pm_retool_check_cost } }
 		set_global_variable = te_pm_retool_check_cost
 		if = {
 			limit = { has_modifier = te_pm_retooling }

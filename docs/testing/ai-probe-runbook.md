@@ -112,7 +112,7 @@ and a version-1 to -3 log is not asked for them.
 | `check` line | Good | If not |
 |---|---|---|
 | W: game rules | the settings the run's lobby had (`run_start.json`'s `rules`), each a name | `none (0)`: no `has_game_rule` or trigger test held, so the index reads something else |
-| rt_* | under `no_retooling`, `no_ai_retooling` or `no_maintenance`: "reads 0 by design"; under `enabled`: above 0 in many snapshots | 0 in every snapshot with production-method changes under `enabled`: `has_modifier = te_pm_retooling` does not read in a building walk |
+| rt_* | under `no_retooling`, `no_ai_retooling`, `no_maintenance` or `disabled`: "reads 0 by design"; under `enabled`: above 0 in many snapshots | 0 in every snapshot with production-method changes under `enabled`: `has_modifier = te_pm_retooling` does not read in a building walk |
 | bt_company_headquarter equals bg_company_headquarter | in all | the group read in `BUILDING_TYPE_READS` reads something else |
 | H2: technology flags held | Electrical Generation and Steam Turbine held by most of the 20 largest economies (run 4: 20 of the 21 held every era-3 production technology in 1947) | a flag 0 everywhere where the T line's cell holding it is complete |
 | pp_states at most the states; above 0 where power levels are | all; nearly all | `te_state_has_a_power_plant` does not read from a country's `every_scope_state` |
@@ -262,8 +262,8 @@ last report.
   `every_decentralized_country` (version 2's `every_country` never reached them, so its `dn` and `dn_states` are 0),
   and adds `states` (every state in the world) and `c_states` (the states of every other country), so
   `states - c_states` reads the same land a second way.
-- **Retooling (`rt_*`, O1) reads 0 under three of Free Market Construction's five settings.** `no_retooling` and
-  `no_maintenance` charge no building, `no_ai_retooling` no AI-owned one (`te_building_retooling_waived`, read by the
+- **Retooling (`rt_*`, O1) reads 0 under four of Free Market Construction's five settings.** `no_retooling`,
+  `no_maintenance` and `disabled` charge no building, `no_ai_retooling` no AI-owned one (`te_building_retooling_waived`, read by the
   production-method hook), so a yearly snapshot finds none. Until 2026-12-08 the engine's own `pm_retooling` was the
   cost and script took it off again at the change, a day later and in a weekly sweep; a run before that reads it by
   that name, and from then the read is `te_pm_retooling`. Every run before version 4 was made under `no_retooling`, the

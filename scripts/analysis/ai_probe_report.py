@@ -326,8 +326,8 @@ def rule_settings(parsed: Parsed, key: dict) -> dict[str, list[str]]:
 # Every run before version 4 was made under the owner's last lobby rules, which on 2026-11-16 held
 # free_market_construction_no_retooling (the harness's run4_start.json, `rules`).
 RUN_RULE_BEFORE_V4 = "free_market_construction_no_retooling"
-# The settings that charge no retooling, for a key from before version 4, which does not list them (the generator's
-# RETOOLING_WAIVED; test_ai_probe.py holds the two equal).
+# The settings that charged no retooling for a key from before version 4, which does not list them. The generator's
+# RETOOLING_WAIVED adds Disabled, which charged until 2026-12-08 (test_ai_probe.py holds the two to that).
 RETOOLING_WAIVED_BEFORE_V4 = ["free_market_construction_no_ai_retooling", "free_market_construction_no_retooling",
                               "free_market_construction_no_maintenance"]
 

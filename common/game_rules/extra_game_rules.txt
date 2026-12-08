@@ -263,7 +263,8 @@ universal_aptitude_traits_rule = {
 #   disabled        vanilla-style construction; the Construction Site is the
 #                   buildable Construction Sector and provides points
 #                   directly, no construction good anywhere, laws set the
-#                   private share.
+#                   private share. Script charges no retooling
+#                   (te_pm_retooling_waived).
 #
 # The production methods of each mode are locked with vanilla's rule flags
 # (as monument_effects does in vanilla 00_game_rules.txt):
