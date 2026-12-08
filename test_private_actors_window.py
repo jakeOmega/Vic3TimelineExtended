@@ -375,8 +375,10 @@ TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter"
                                               "thr")}}
 # A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
 # actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to
-# fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave.
-TERM_ROOM = {"pv_entr": 650, "pv_entitled": 650}
+# fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave. Favor and Privilege
+# came to 565 and 577 with the grant-pays-Favor change (#2455, #2458), over the 500 on main itself; the owner, 2026-12-08,
+# had them given room here rather than clipped, until the cap is decided (#2459).
+TERM_ROOM = {"pv_entr": 650, "pv_entitled": 650, "favor": 600, "pv_privilege": 600}
 SCRIPT_VALUES_DIR = os.path.join(REPO, "common", "script_values")
 VANILLA_CONCEPTS = os.path.join(REPO, "vanilla_parsed", "common", "game_concepts.json")
 
