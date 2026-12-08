@@ -558,8 +558,9 @@ class PackageTwoTest(unittest.TestCase):
         self.assertEqual(n["te_pa_pv_seat_ceiling"], 10)
         self.assertEqual(n["te_pa_pv_seat_conn_year"], 5)
         self.assertEqual(n["te_pa_pv_pat_mil"], 15)
-        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_law_press_mult")),
-                         "value = 1 if = { limit = { has_variable = te_pa_pv_seat } value = te_pa_pv_seat_law_mult }")
+        # (package 5 multiplies it by 1.5 past the overmighty line: PackageFiveTest)
+        self.assertTrue(flat(block(PV_VALUES, "te_pa_pv_law_press_mult")).startswith(
+            "value = 1 if = { limit = { has_variable = te_pa_pv_seat } value = te_pa_pv_seat_law_mult }"))
         goals = "common/script_values/te_pa_goals_values.txt"
         self.assertIn("multiply = te_pa_pv_law_press_mult", flat(block(goals, "te_pa_p_law_value")))
         for h, var, sign in (("press", "te_pa_pv_seat", "value ="), ("found", "te_pa_pv_seat", "value ="),
@@ -1062,6 +1063,165 @@ class PackageFourTest(unittest.TestCase):
         self.assertEqual(rally.count("add_modifier = { name = te_pa_org_rally"),
                          rally.count("name = te_pa_org_rally_m value ="))
         self.assertIn("pv_movement_sum", text("docs/testing/private-actors-playtest.md"))
+
+
+class PackageFiveTest(unittest.TestCase):
+    """The overmighty line (spec § 8): a firm's petitions and its refusals past it, an organization's clout at any
+    Entrenchment, its Demand's far end and its talks past it, and counter-polarization with its ledger line, its notice
+    and its one refresh site."""
+
+    ORGV_EFFECTS = "common/scripted_effects/te_pa_orgv_effects.txt"
+    GEN_TRIGGERS = "common/scripted_triggers/te_pa_gen_triggers.txt"
+    MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
+
+    def test_the_line(self):
+        nums = numbers(PV_VALUES)
+        self.assertEqual(nums["te_pa_pv_line"], 3)
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_overmighty")), "te_pa_gen_pv_entr_value >= te_pa_pv_line")
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_om_firm")), "te_pa_is_ma = no te_pa_pv_overmighty = yes")
+        # both cards show it at the line, each with its kind's effects
+        gui = text(GUI)
+        shown = "GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), '(CFixedPoint)3' )"
+        self.assertEqual(gui.count(shown), 2)
+        for tt in ("te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt"):
+            self.assertEqual(gui.count(f'tooltip = "{tt}"'), 1)
+        loc = text(self.MISC_LOC)
+        for key in ("te_pa_pv_card_om", "te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt", "te_pa_pv_om_griev_tt",
+                    "te_pa_pv_om_talks_tt", "te_pa_pv_counter", "te_pa_pv_counter_desc"):
+            self.assertIn(f" {key}:0 ", loc)
+
+    def test_a_firm_past_the_line(self):
+        ripe = flat(block("common/scripted_triggers/te_pa_campaign_triggers.txt", "te_pa_want_ripe"))
+        self.assertIn("trigger_if = { limit = { te_pa_pv_overmighty = no } NOT = { te_pa_gen_want_against = "
+                      "{ TEST = te_pa_mv_backfires } } }", ripe)
+        self.assertEqual(numbers(PV_VALUES)["te_pa_pv_om_law_mult"], 1.5)
+        self.assertIn("if = { limit = { te_pa_pv_overmighty = yes } multiply = te_pa_pv_om_law_mult }",
+                      flat(block(PV_VALUES, "te_pa_pv_law_press_mult")))
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_om_griev_value")),
+                         "value = te_pa_gen_pv_entr_value divide = 2 round = yes")
+        self.assertEqual(flat(block(PV_EFFECTS, "te_pa_pv_om_refused")),
+                         "if = { limit = { te_pa_pv_om_firm = yes } custom_tooltip = { text = te_pa_pv_om_griev_tt "
+                         "te_pa_pv_griev_add = { BY = te_pa_pv_om_griev_value } } }")
+        # a refused petition and a revocation, each once
+        self.assertEqual(flat(block("common/scripted_effects/te_pa_moves_effects.txt", "te_pa_move_refuse"))
+                         .count("te_pa_pv_om_refused = yes"), 1)
+        self.assertEqual(flat(block(PV_EFFECTS, "te_pa_pv_revoke_cost")).count("te_pa_pv_om_refused = yes"), 1)
+
+    def test_an_organizations_clout(self):
+        nums = numbers(PV_VALUES)
+        self.assertEqual((nums["te_pa_pv_clout_ceiling"], nums["te_pa_pv_clout_conn"]), (3, 2))
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_clout_ceiling_value")),
+                         "value = te_pa_gen_pv_entr_value multiply = te_pa_pv_clout_ceiling")
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_clout_conn_value")),
+                         "value = te_pa_gen_pv_entr_value multiply = te_pa_pv_clout_conn")
+        self.assertIn("add = te_pa_pv_clout_ceiling_value", flat(block(PV_VALUES, "te_pa_ct_org_pv_value")))
+        self.assertIn("if = { limit = { te_pa_is_ma = yes } add = te_pa_pv_clout_conn_value }",
+                      flat(block(PV_VALUES, "te_pa_pv_conn_year_value")))
+
+    def test_the_demands_far_end(self):
+        turn = flat(block(self.ORGV_EFFECTS, "te_pa_orgv_turn"))
+        far = ("if = { limit = { has_variable = te_pa_org_demand te_pa_pv_overmighty = yes te_pa_gen_od_far > 0 } "
+               "set_variable = { name = te_pa_org_demand value = te_pa_gen_od_far } }")
+        self.assertIn(far, turn)
+        self.assertLess(turn.index(far), turn.index("te_pa_orgv_od_selfcheck = yes"))
+        gen = no_comments(text(GEN_VALUES))
+        odf = dict(re.findall(r"(?m)^(te_pa_gen_odf_\w+) = \{(.*?)^\}", gen, re.S))
+        self.assertTrue(odf)
+        # te_pa_gen_od_far reads only values that exist
+        for name in set(re.findall(r"\bte_pa_gen_odf_\w+", block(GEN_VALUES, "te_pa_gen_od_far"))):
+            self.assertIn(name, odf)
+        rung = {law: (group, r) for group, ladder in cfg.ORG_DEMAND_LADDERS.items()
+                for r, keys in enumerate(ladder) for law in keys}
+        for name, body in odf.items():
+            with self.subTest(value=name):
+                way = name.rsplit("_", 1)[1]
+                self.assertIn(way, ("widen", "narrow"))
+                laws = re.findall(r"owner = \{ NOT = \{ has_law = law_type:(\w+) \}", body)
+                self.assertTrue(laws)
+                self.assertEqual(len({rung[law][0] for law in laws}), 1)
+                rungs = [rung[law][1] for law in laws]
+                # farthest first in the type's way
+                self.assertEqual(rungs, sorted(rungs, reverse=(way == "widen")))
+                # never a law ruled out by one as far or farther in force
+                for law, branch in zip(laws, re.split(r"\belse_if\b", body)):
+                    ruled = re.search(r"NOT = \{ OR = \{ (.*?) \} \}", branch).group(1)
+                    self.assertIn(f"law_type:{law}", ruled)
+
+    def test_the_talks(self):
+        answer = flat(block("common/script_values/te_pa_org_pt_values.txt", "te_pa_org_talks_answer_value"))
+        self.assertTrue(answer.endswith("if = { limit = { te_pa_pv_overmighty = yes OR = { var:te_pa_org_talks_d1 ?= 1 "
+                                        "var:te_pa_org_talks_d2 ?= 1 } } value = 0 }"))
+        events = flat(text("events/te_pa_org_events.txt"))
+        self.assertEqual(events.count("te_pa_org_talks_counter = { A = 1 } if = { limit = { te_pa_pv_overmighty = yes } "
+                                      "custom_tooltip = te_pa_pv_om_talks_tt }"), 2)
+
+    def test_counter_polarization(self):
+        mods = flat(block(MODIFIERS, "te_pa_pv_counter"))
+        self.assertIn("political_movement_radicalism_add = 0.05", mods)
+        nums = numbers(PV_VALUES)
+        self.assertEqual((nums["te_pa_pv_counter_less"], nums["te_pa_pv_counter_most"]), (2, 3))
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_counter_part_value")),
+                         "value = te_pa_gen_pv_entr_value subtract = te_pa_pv_counter_less min = 0")
+        # the ladder: removed first, then literal quarter steps from the most down to 0.25, each at its own reading
+        ladder = flat(block(PV_EFFECTS, "te_pa_pv_counter_ladder"))
+        self.assertTrue(ladder.startswith("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_counter }"))
+        rungs = re.findall(r"var:te_pa_pv_counter_w >= ([\d.]+) \} add_modifier = \{ name = te_pa_pv_counter "
+                           r"multiplier = ([\d.]+) \}", ladder)
+        self.assertEqual([float(a) for a, _b in rungs], [3 - 0.25 * i for i in range(12)])
+        self.assertTrue(all(a == b for a, b in rungs))
+        self.assertEqual(float(rungs[0][0]), nums["te_pa_pv_counter_most"])
+        # its one refresh site: the quarter, after the movement actors' turns
+        quarter = flat(block(CORE_EFFECTS, "te_pa_quarter"))
+        self.assertEqual(quarter.count("te_pa_pv_counter_quarter = yes"), 1)
+        self.assertLess(quarter.index("te_pa_ma_quarter_one = yes"), quarter.index("te_pa_pv_counter_quarter = yes"))
+        for rel in ("common/scripted_effects", "events"):
+            for path in (ROOT / rel).glob("*.txt"):
+                if path.name != "te_pa_pv_effects.txt":
+                    self.assertNotIn("te_pa_pv_counter_ladder", path.read_text(encoding="utf-8-sig"), path.name)
+        cq = flat(block(PV_EFFECTS, "te_pa_pv_counter_quarter"))
+        for needed in ("remove_variable = te_pa_pv_counter_w", "te_pa_pv_overmighty = yes",
+                       "save_scope_value_as = { name = te_pa_pv_cr_part value = te_pa_pv_counter_part_value }",
+                       "te_pa_gen_od_mv_against = { MV = te_pa_pv_cr_org }",
+                       "change_variable = { name = te_pa_pv_counter_w add = scope:te_pa_pv_cr_part }",
+                       "te_pa_pv_counter_note = yes", "te_pa_pv_counter_ladder = yes"):
+            self.assertIn(needed, cq)
+        self.assertLess(cq.index("te_pa_pv_counter_note = yes"), cq.index("te_pa_pv_counter_ladder = yes"))
+        # a movement stands against the Demand when its stance on enacting the law is below neutral
+        against = flat(block(self.GEN_TRIGGERS, "te_pa_gen_od_mv_against"))
+        self.assertIn("AND = { scope:$MV$ = { var:te_pa_org_demand ?= 1 } law_enactment_stance = { law = "
+                      "law_type:law_worker_protections value < neutral } }", against)
+        self.assertEqual(against.count("AND = {"), len(cfg.ORG_DEMAND_LAWS))
+        # the teardown takes it off
+        teardown = flat(block(PV_EFFECTS, "te_pa_pv_teardown"))
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_counter }", teardown)
+
+    def test_the_ledger_line_and_the_notice(self):
+        note = flat(block(PV_EFFECTS, "te_pa_pv_counter_note"))
+        self.assertIn("te_pa_ledger_firm = { VERB = 540 } scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rival "
+                      "value = scope:te_pa_pv_cr_org } }", note)
+        self.assertIn("scope:te_pa_pv_cr_org = { te_pa_ledger_firm = { VERB = 541 } } scope:te_pa_l_new ?= { "
+                      "set_variable = { name = te_pa_l_rival value = scope:te_pa_pv_cr_mv } }", note)
+        self.assertIn("NOT = { has_variable = te_pa_pv_counter_told }", note)
+        self.assertIn("owner = { post_notification = te_pa_pv_counter_note }", note)
+        self.assertIn("te_pa_pv_counter_note = {", text("common/messages/te_pa_messages.txt"))
+        loc = text(self.MISC_LOC)
+        custom = flat(text(CUSTOM_LOC))
+        for verb in (540, 541):
+            self.assertIn(f"var:te_pa_l_verb ?= {verb} }} localization_key = te_pa_ledger_verb_{verb}", custom)
+            line = re.search(rf"(?m)^ te_pa_ledger_verb_{verb}:0 \"(.*)\"$", loc).group(1)
+            self.assertIn("Var('te_pa_l_rival').GetPoliticalMovement", line)
+        notes = text("localization/english/te_notifications_l_english.yml")
+        for part in ("name", "desc", "tooltip"):
+            self.assertIn(f" notification_te_pa_pv_counter_note_{part}:0 ", notes)
+        self.assertIn("te_pa_note_by", notes)
+
+    def test_the_playtest_and_the_docs(self):
+        playtest = text("docs/testing/private-actors-playtest.md")
+        self.assertIn("package 5: the overmighty line (items 872 to 881", playtest)
+        for n in range(872, 882):
+            self.assertIn(f"\n{n}. **", playtest)
+        self.assertIn("Cultural Friction", playtest[playtest.index("\n881. **"):])
+        self.assertIn("**The overmighty line**", text("docs/systems/mod_systems/private_actors.md"))
 
 
 if __name__ == "__main__":

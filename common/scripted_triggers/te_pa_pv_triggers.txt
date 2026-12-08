@@ -368,3 +368,17 @@ te_pa_pv_row_ip_fits = {
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_v_lab > 0 } }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The overmighty line (§ 8; package 5)
+# ---------------------------------------------------------------------------
+
+# Actor scope, a firm or an organization: past the overmighty line, its Entrenchment at te_pa_pv_line (3) or more.
+te_pa_pv_overmighty = {
+	te_pa_gen_pv_entr_value >= te_pa_pv_line
+}
+# A firm past the line: the frame's firm-only effects (§ 8.1) test the kind first.
+te_pa_pv_om_firm = {
+	te_pa_is_ma = no
+	te_pa_pv_overmighty = yes
+}

@@ -1376,6 +1376,16 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 532 }
 		localization_key = te_pa_ledger_verb_532
 	}
+	# The privileges spec's package 5 (540, 541): counter-polarization, on the rival's line when the rival is an
+	# organization (540) and else on the overmighty organization's (541), the other named by te_pa_l_rival.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 540 }
+		localization_key = te_pa_ledger_verb_540
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 541 }
+		localization_key = te_pa_ledger_verb_541
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

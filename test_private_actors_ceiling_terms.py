@@ -252,6 +252,9 @@ def sample(rng: random.Random):
         "te_pa_gen_org_arch": rng.choice((1, 2, 3)),
         "te_pa_cn_w_basis": rng.choice((0, 1, 2, 3, 4, 5, 6)),
         "te_pa_found_state": 1,
+        # the actor's Entrenchment: an organization's clout raises its open body's ceiling 3 a point (the privileges
+        # spec § 8.2, te_pa_pv_clout_ceiling_value)
+        "te_pa_gen_pv_entr_value": rng.choice((0, 0, 1, 2, 2.5, 3.25)),
         # the weak IP laws' country_cartel_ceiling_add (te_pa_secrets_modifier_types.txt), the cartel's IP term
         "modifier:country_cartel_ceiling_add": -20 if "te_pa_ip_no_edge" in triggers else 0,
     }
@@ -302,7 +305,8 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
                 assoc = (20 if laws & {"law_factory_councils", "law_right_to_associate"}
                          else 10 if "law_corporatized_unions" in laws else -10 if "law_anti_strike_laws" in laws
                          else -20 if laws & {"law_combination_acts", "law_guild_system"} else 0)
-            bare = clamp(40 + post + speech + assoc + 10 * ("te_pa_org_recog" in f.vars), 0, 100)
+            bare = clamp(40 + post + speech + assoc + 10 * ("te_pa_org_recog" in f.vars)
+                         + 3 * e["te_pa_gen_pv_entr_value"], 0, 100)
         return bare - cut(rv, bare)
     if h == "cell":
         bare = 0
@@ -368,7 +372,7 @@ class ArithmeticTest(unittest.TestCase):
         """Outside its open stages a holding's ceiling is 0: the stage term takes the whole sum off, nothing else."""
         facts = Facts(laws={"law_protected_speech"}, open_=())
         env = {"te_pa_posture": -1, "te_pa_v_mil": 50, "te_pa_org_police_above_local": 1,
-               "te_pa_org_home_affairs_level": 0, "te_pa_gen_org_arch": 1}
+               "te_pa_org_home_affairs_level": 0, "te_pa_gen_org_arch": 1, "te_pa_gen_pv_entr_value": 2}
         for h in ORG:
             ceiling, terms = self.ceiling_and_terms(h, facts, env)
             with self.subTest(holding=h):

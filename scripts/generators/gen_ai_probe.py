@@ -819,6 +819,10 @@ PA_LEDGER = {
     530: ("state", "is freed of its government's throttling"),
     531: ("outcome", "learns of the state's covert throttling of it, and the scandal breaks"),
     532: ("outcome", "is freed of throttling as it is banned"),
+    # The privileges spec's package 5 (te_pa_pv_effects.txt, 540-541): counter-polarization against an overmighty
+    # organization, on the rival organization's line (540) or the overmighty one's (541)
+    540: ("state", "turns toward revolt against the privileges its government gives a rival organization"),
+    541: ("state", "is so privileged by its government that a rival movement turns toward revolt against it"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

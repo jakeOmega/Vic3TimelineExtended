@@ -447,6 +447,8 @@ te_pa_move_refuse = {
 		text = te_pa_move_griev_tt
 		change_variable = { name = te_pa_griev add = 1 }
 	}
+	# The privileges spec § 8.1: past the overmighty line, half its Entrenchment in Grievance on top (te_pa_pv_effects.txt).
+	te_pa_pv_om_refused = yes
 	# The third pass's Favor: a refusal's cost (te_pa_favor_effects.txt).
 	te_pa_fv_refused = yes
 	# The ledger line and the row's copy: bookkeeping, which the tab shows.

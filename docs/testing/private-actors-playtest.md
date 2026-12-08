@@ -5078,3 +5078,43 @@ organization (Throttling covert under the speech and assembly laws). Every figur
 871. **The names.** Before Corporate Management: Crown Patent Override, Official Gazette License and Stamp-Duty
      Harassment; after it Compulsory Pharmaceutical and Semiconductor Licensing, Public Broadcast Access and Fairness
      Exclusion; after Computer Networks Open-Weights Mandate, Civic-Mesh Priority and Algorithmic Shadow-Banning.
+
+### Privileges and liabilities, package 5: the overmighty line (items 872 to 881; 2026-12-08)
+
+`docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's fifth package (`private_actors.md` § Privileges and
+Liabilities, "The overmighty line"): what an actor does at Entrenchment 3 or more, an organization's clout below it,
+and counter-polarization. Every figure is a first guess, to be tuned only after item 881.
+
+872. **The line.** Name a firm a National Champion and give it a council seat: its card reads Entrenchment 3 and,
+     below it, Overmighty in red, whose hover lists a firm's effects. Revoke the seat: the line goes. An organization
+     with Legal Recognition, Patronage Appointments and State Media Access reads the same, its hover an organization's.
+873. **A firm's petitions.** An overmighty firm petitions for a law that a movement would rise against, which below the
+     line it waits on. A Friendly Law's pressure on its goal hover reads half again what it read below the line.
+874. **Refusing it.** Refuse an overmighty firm's petition: the hover has a second Grievance line, and its Grievance
+     rises by half its Entrenchment, rounded (2 at Entrenchment 3), on top of the 1. Revoking one of its privileges
+     adds the same on top of the revocation's cost; revoking an organization's adds nothing.
+875. **An organization's clout.** Grant an organization Legal Recognition: its open body's ceiling hover shows the
+     privileges term 3 higher, each local's ceiling follows it, and its Connections grow 2 a year faster. With
+     patronage as well, 6 and 4, beside patronage's own 10 and 5.
+876. **The Demand's far end.** Make a minority's organization overmighty while its Demand is in citizenship or minority
+     rights: at its next turn it asks for the widest law of that ladder its ideology does not oppose and the country
+     can enact, not the next step; a paramilitary that ranks peoples asks for the narrowest. Its page and any petition
+     show the new Demand. Bring it below the line: its next turn's Demand is the next step again.
+877. **The talks.** In talks with an overmighty organization, the counter that drops its Demand says it will refuse.
+     Take it: the organization does not accept that round, as for any counter it would not take.
+878. **Counter-polarization.** With an overmighty organization whose Demand another movement of the country opposes,
+     at the next quarter that movement shows An Overmighty Rival among its modifiers: radicalism +0.05 times the
+     organization's Entrenchment less 2, in quarter steps. Two overmighty organizations it opposes add their parts, up
+     to 3 times. A movement indifferent to the law, or for it, shows nothing.
+879. **The ledger and the notice.** The quarter a movement first shows it, the ledger has a line: on the rival's own
+     line naming the overmighty organization's movement when the rival has an organization, else on the overmighty
+     organization's line naming the rival. The first time in the game, a feed notice names both. Bring the
+     organization below the line and back over: another ledger line, no second notice.
+880. **Off and on.** Switch the rule off: An Overmighty Rival leaves every movement; on again, the next quarter puts it
+     back.
+881. **Beside Cultural Friction.** An AI government gives an actor one privilege at most, so in an observer run no actor
+     crosses the line: confirm that no movement shows An Overmighty Rival by 1900. Then, playing a country with high
+     friction (the United States in the 1880s, say), make a cultural majority or fascist organization overmighty and
+     watch the movements that oppose its Demand for a decade: their radicalism under An Overmighty Rival while Cultural
+     Friction strengthens the organization's own movement. Say whether the two together drive the country toward
+     revolt too fast; the figures are tuned from this.

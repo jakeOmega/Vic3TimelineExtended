@@ -34167,6 +34167,241 @@ te_pa_gen_od_best = {
 	modulo = 1000
 }
 
+# Scope: a political movement, an organization. The farthest law down the lawgroup_citizenship ladder that
+# ideology_integralist_movement does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_integralist_movement_citizenship_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_subjecthood } } } } value = 172 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 133 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_minority_rights ladder that
+# ideology_integralist_movement does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_integralist_movement_minority_rights_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility } } } } value = 137 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 139 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 144 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 146 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_violent_hostility } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_violent_hostility } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_violent_hostility } } } } value = 125 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_citizenship ladder that
+# ideology_fascist_movement does not oppose, one its country could move to and with no law as far or farther
+# in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_fascist_movement_citizenship_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate } } } } value = 138 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_subjecthood } } } } value = 140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 141 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_minority_rights ladder that
+# ideology_fascist_movement does not oppose, one its country could move to and with no law as far or farther
+# in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_fascist_movement_minority_rights_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility } } } } value = 137 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 139 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 144 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_citizenship ladder that
+# ideology_ethno_nationalist_movement does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_ethno_nationalist_movement_citizenship_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate } } } } value = 138 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_subjecthood } } } } value = 140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 141 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_minority_rights ladder that
+# ideology_ethno_nationalist_movement does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_ethno_nationalist_movement_minority_rights_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility } } } } value = 137 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 139 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 144 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_pluralist_movement_2 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_2_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 146 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_pluralist_movement_2 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_2_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } } value = 133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_racial_segregation } } } } value = 141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_pluralist_movement_3 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_3_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 146 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_pluralist_movement_3 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_3_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } } value = 133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_pluralist_movement_4 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_4_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_pluralist_movement_4 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_4_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_pluralist_movement_1 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_1_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 146 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_pluralist_movement_1 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_1_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } } value = 133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_racial_segregation } } } } value = 141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_traditionalist_minoritarian_movement does not oppose, one its country could move to and with no law
+# as far or farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_traditionalist_minoritarian_movement_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 146 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 144 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 139 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_violent_hostility } } } } value = 137 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_traditionalist_minoritarian_movement does not oppose, one its country could move to and with no law
+# as far or farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_traditionalist_minoritarian_movement_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } } value = 133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_racial_segregation } } } } value = 141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 138 }
+}
+
+# Scope: a political movement, an organization. The privileges spec § 8.2: past the overmighty line, where its
+# Demand (te_pa_org_demand) is a law of a breadth ladder its type has a way on (ORG_DEMAND_LADDERS), the
+# ladder's farthest law its way that its ideology does not oppose and its country could move to, by number in
+# ORG_DEMAND_LAWS; 0 otherwise (te_pa_orgv_turn keeps its Demand then). The ideology is read as
+# te_pa_gen_od_best reads it.
+te_pa_gen_od_far = {
+	value = 0
+	if = {
+		limit = { is_political_movement_type = movement_fascist }
+		if = {
+			limit = { has_ideology = ideology:ideology_integralist_movement }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_integralist_movement_citizenship_narrow }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_integralist_movement_minority_rights_narrow }
+		}
+		else = {
+			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_fascist_movement_citizenship_narrow }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_fascist_movement_minority_rights_narrow }
+		}
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_cultural_majority }
+		if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_ethno_nationalist_movement_citizenship_narrow }
+		else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_ethno_nationalist_movement_minority_rights_narrow }
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_cultural_minority }
+		if = {
+			limit = { has_ideology = ideology:ideology_pluralist_movement_2 }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_2_minority_rights_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_2_citizenship_widen }
+		}
+		else_if = {
+			limit = { has_ideology = ideology:ideology_pluralist_movement_3 }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_3_minority_rights_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_3_citizenship_widen }
+		}
+		else_if = {
+			limit = { has_ideology = ideology:ideology_pluralist_movement_4 }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_4_minority_rights_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_4_citizenship_widen }
+		}
+		else = {
+			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_1_minority_rights_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_1_citizenship_widen }
+		}
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_religious_minority }
+		if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_traditionalist_minoritarian_movement_minority_rights_widen }
+		else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_traditionalist_minoritarian_movement_citizenship_widen }
+	}
+}
+
 # Scope: a political movement, an organization. The governing groups whose stance on its Demand
 # (te_pa_org_demand, a number in ORG_DEMAND_LAWS) is below neutral, counted live; 0 with no Demand.
 # te_pa_org_pt_demand_hostile_n reads it: the count of the groups te_pa_osa_hostile_govt charges, for

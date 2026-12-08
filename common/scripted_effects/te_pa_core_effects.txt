@@ -1003,6 +1003,9 @@ te_pa_quarter = {
 		}
 		te_pa_ma_quarter_one = yes
 	}
+	# The privileges spec § 8.2: counter-polarization, once every movement actor's quarter has run, so each reads its
+	# Demand as its turn left it (te_pa_pv_effects.txt).
+	te_pa_pv_counter_quarter = yes
 	# Organizations C (§ 14): the identity slots ranked, once every movement actor's quarter has run, before the rows'
 	# sweep (te_pa_org_slots_rank, te_pa_org_slot_effects.txt). Never on an uprising while its war runs, so it holds no
 	# slot the merge could give a government that won.

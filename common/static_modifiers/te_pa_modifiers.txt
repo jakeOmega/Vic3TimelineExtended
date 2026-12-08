@@ -67,6 +67,14 @@ te_pa_pv_seat_calm = {
 # x2 with Social Media; the privileges spec § 7.2, grant 6). Rally's figure either way, the throttle's a negative unit
 # (the spec's U1). Dropped when the movement dissolves (te_pa_org_suspend), when the organization is banned
 # (te_pa_pv_media_lapse) and when the rule is switched off (te_pa_pv_teardown).
+# te_pa_pv_counter: counter-polarization (the privileges spec § 8.2), on a movement that stands against an overmighty
+# organization's Demand, at a multiplier of the summed Entrenchment past 2 of every such organization (te_pa_pv_counter_ladder's
+# literal rungs, 0.25 to 3), refreshed at the country's quarter (te_pa_pv_counter_quarter, its one site) and dropped when
+# the rule is switched off (te_pa_pv_teardown).
+te_pa_pv_counter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_radicalism_add = 0.05
+}
 te_pa_pv_media = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	political_movement_pop_attraction_mult = 0.10

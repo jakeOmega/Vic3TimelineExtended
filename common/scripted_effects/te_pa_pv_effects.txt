@@ -35,6 +35,8 @@
 #   491 is given patronage appointments by the government (an organization)
 #   492 loses its patronage appointments: the government revoked them
 #   493 loses its patronage appointments: the law no longer allows them, or it was banned (no cost)
+# Packages 3 to 5 list theirs at their sections: 500-517 and 520-532, the grants; 540 and 541, counter-polarization
+# (te_pa_pv_counter_note).
 
 # ---------------------------------------------------------------------------
 # The upkeep: four country modifiers and the resentful groups' (§ 5.1)
@@ -613,6 +615,8 @@ te_pa_pv_revoke_cost = {
 		te_pa_pv_griev_add = { BY = te_pa_gen_pv_rvg_$ID$ }
 		te_pa_favor_set = { BY = te_pa_gen_pv_rvf_$ID$ WHY = lost }
 	}
+	# § 8.1: an overmighty firm's, read with the grant still held.
+	te_pa_pv_om_refused = yes
 	save_scope_as = te_pa_pv_rv_firm
 	if = {
 		limit = { te_pa_is_ma = yes }
@@ -798,6 +802,9 @@ te_pa_pv_teardown = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm }
 		# package 4: the media pair's (their stamps stay; each organization's quarter applies them again)
 		te_pa_pv_media_clear = yes
+		# package 5: counter-polarization's (the next quarter with the rule on reads it again)
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_counter }
+		te_pa_drop = { VAR = te_pa_pv_counter_w }
 	}
 	# Package 3: a covert oversight's scandal (its end month stays, so the rule's return applies what is left of it),
 	# and an ask staged for te_pa.480.
@@ -1273,3 +1280,111 @@ te_pa_pv_media_apply = {
 	}
 }
 
+
+# ---------------------------------------------------------------------------
+# The overmighty line (§ 8; package 5)
+# ---------------------------------------------------------------------------
+
+# Company scope, a firm whose petition is refused (te_pa_move_refuse) or a grant of it revoked (te_pa_pv_revoke_cost):
+# past the overmighty line (§ 8.1), half its Entrenchment in Grievance on top. An organization's is none.
+te_pa_pv_om_refused = {
+	if = {
+		limit = { te_pa_pv_om_firm = yes }
+		custom_tooltip = {
+			text = te_pa_pv_om_griev_tt
+			te_pa_pv_griev_add = { BY = te_pa_pv_om_griev_value }
+		}
+	}
+}
+
+# Country scope, the quarter (te_pa_quarter, after the movement actors'): counter-polarization (§ 8.2), its one refresh
+# site. Each movement that stands against an overmighty organization's Demand (te_pa_gen_od_mv_against) gets
+# te_pa_pv_counter, radicalism +0.05, at the summed Entrenchment past 2 of every such organization
+# (te_pa_pv_counter_part_value, summed in te_pa_pv_counter_w). A rival newly touched gets a ledger line: its own where
+# it is an organization (540, naming the organization), else the organization's (541, naming the movement); the first
+# time a movement is ever touched, its country gets a notice (te_pa_pv_counter_told).
+te_pa_pv_counter_quarter = {
+	every_political_movement = {
+		limit = { has_variable = te_pa_pv_counter_w }
+		remove_variable = te_pa_pv_counter_w
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ma = yes
+			has_variable = te_pa_org_demand
+			te_pa_pv_overmighty = yes
+		}
+		save_scope_as = te_pa_pv_cr_org
+		save_scope_value_as = { name = te_pa_pv_cr_part value = te_pa_pv_counter_part_value }
+		owner = {
+			every_political_movement = {
+				limit = {
+					NOT = { this = scope:te_pa_pv_cr_org }
+					te_pa_gen_od_mv_against = { MV = te_pa_pv_cr_org }
+				}
+				if = {
+					limit = { NOT = { has_variable = te_pa_pv_counter_w } }
+					set_variable = { name = te_pa_pv_counter_w value = 0 }
+				}
+				change_variable = { name = te_pa_pv_counter_w add = scope:te_pa_pv_cr_part }
+				if = {
+					limit = {
+						NOT = { has_modifier = te_pa_pv_counter }
+						NOT = { has_variable = te_pa_pv_counter_noted }
+					}
+					set_variable = { name = te_pa_pv_counter_noted value = 1 }
+					te_pa_pv_counter_note = yes
+				}
+			}
+		}
+		clear_saved_scope = te_pa_pv_cr_org
+	}
+	every_political_movement = {
+		te_pa_pv_counter_ladder = yes
+		te_pa_drop = { VAR = te_pa_pv_counter_noted }
+	}
+}
+
+# Political movement scope, a rival newly touched; scope:te_pa_pv_cr_org the organization, scope:te_pa_home its country.
+te_pa_pv_counter_note = {
+	save_scope_as = te_pa_pv_cr_mv
+	if = {
+		limit = { te_pa_is_ma = yes }
+		te_pa_ledger_firm = { VERB = 540 }
+		scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rival value = scope:te_pa_pv_cr_org } }
+	}
+	else = {
+		scope:te_pa_pv_cr_org = { te_pa_ledger_firm = { VERB = 541 } }
+		scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rival value = scope:te_pa_pv_cr_mv } }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_counter_told } }
+		set_variable = { name = te_pa_pv_counter_told value = 1 }
+		save_scope_as = te_pa_note_mv
+		scope:te_pa_pv_cr_org = { save_scope_as = te_pa_note_by }
+		owner = { post_notification = te_pa_pv_counter_note }
+	}
+	clear_saved_scope = te_pa_pv_cr_mv
+}
+
+# Political movement scope: te_pa_pv_counter at its summed weight (te_pa_pv_counter_w), in literal quarter steps (a
+# movement modifier's multiplier resolves against ROOT, so a script value would read the country), none below 0.25.
+te_pa_pv_counter_ladder = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_counter }
+	if = {
+		limit = { has_variable = te_pa_pv_counter_w }
+		if = { limit = { var:te_pa_pv_counter_w >= 3 } add_modifier = { name = te_pa_pv_counter multiplier = 3 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 2.75 } add_modifier = { name = te_pa_pv_counter multiplier = 2.75 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 2.5 } add_modifier = { name = te_pa_pv_counter multiplier = 2.5 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 2.25 } add_modifier = { name = te_pa_pv_counter multiplier = 2.25 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 2 } add_modifier = { name = te_pa_pv_counter multiplier = 2 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 1.75 } add_modifier = { name = te_pa_pv_counter multiplier = 1.75 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 1.5 } add_modifier = { name = te_pa_pv_counter multiplier = 1.5 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 1.25 } add_modifier = { name = te_pa_pv_counter multiplier = 1.25 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 1 } add_modifier = { name = te_pa_pv_counter multiplier = 1 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 0.75 } add_modifier = { name = te_pa_pv_counter multiplier = 0.75 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 0.5 } add_modifier = { name = te_pa_pv_counter multiplier = 0.5 } }
+		else_if = { limit = { var:te_pa_pv_counter_w >= 0.25 } add_modifier = { name = te_pa_pv_counter multiplier = 0.25 } }
+	}
+}

@@ -168,14 +168,24 @@ te_pa_pv_conn_year_value = {
 		}
 		value = te_pa_pv_seat_conn_year
 	}
+	# § 8.2: an organization's clout
+	if = {
+		limit = { te_pa_is_ma = yes }
+		add = te_pa_pv_clout_conn_value
+	}
 }
 
-# Company scope. A Friendly Law's pressure factor (te_pa_p_law_value): x0.75 with a council seat.
+# Company scope. A Friendly Law's pressure factor (te_pa_p_law_value): x0.75 with a council seat; x1.5 past the
+# overmighty line (§ 8.1).
 te_pa_pv_law_press_mult = {
 	value = 1
 	if = {
 		limit = { has_variable = te_pa_pv_seat }
 		value = te_pa_pv_seat_law_mult
+	}
+	if = {
+		limit = { te_pa_pv_overmighty = yes }
+		multiply = te_pa_pv_om_law_mult
 	}
 }
 
@@ -191,6 +201,8 @@ te_pa_ct_found_pv_value = {
 te_pa_ct_org_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_pat } value = te_pa_pv_seat_ceiling }
+	# § 8.2: its clout, 3 a point of Entrenchment.
+	add = te_pa_pv_clout_ceiling_value
 	# Targeted Throttling (§ 7.2, grant 6): its outlets choked.
 	if = { limit = { has_variable = te_pa_pv_thr } subtract = te_pa_pv_thr_ceiling }
 }
@@ -531,4 +543,40 @@ te_pa_ct_lab_pv_value = {
 te_pa_ct_cartel_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }
+}
+
+# ---------------------------------------------------------------------------
+# The overmighty line (§ 8; package 5)
+# ---------------------------------------------------------------------------
+
+# § 8.1, a firm past the line: A Friendly Law's pressure x1.5 (te_pa_pv_law_press_mult), and a refusal of its petition
+# or the revocation of a grant adds half its Entrenchment in Grievance, rounded (te_pa_pv_om_refused).
+te_pa_pv_om_law_mult = 1.5
+te_pa_pv_om_griev_value = {
+	value = te_pa_gen_pv_entr_value
+	divide = 2
+	round = yes
+}
+# § 8.2, an organization at any Entrenchment, its clout: its open body's ceiling, and so its locals', this much higher
+# a point of it (te_pa_ct_org_pv_value), and its Connections a year this much more (te_pa_pv_conn_year_value).
+te_pa_pv_clout_ceiling = 3
+te_pa_pv_clout_conn = 2
+# Organization scope. Its clout's ceiling term and its Connections a year.
+te_pa_pv_clout_ceiling_value = {
+	value = te_pa_gen_pv_entr_value
+	multiply = te_pa_pv_clout_ceiling
+}
+te_pa_pv_clout_conn_value = {
+	value = te_pa_gen_pv_entr_value
+	multiply = te_pa_pv_clout_conn
+}
+# § 8.2, counter-polarization: an overmighty organization's part of a rival movement's te_pa_pv_counter multiplier, its
+# Entrenchment less this; the multiplier is the parts summed, in quarter steps up to te_pa_pv_counter_most
+# (te_pa_pv_counter_ladder's literal rungs).
+te_pa_pv_counter_less = 2
+te_pa_pv_counter_most = 3
+te_pa_pv_counter_part_value = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_pv_counter_less
+	min = 0
 }
