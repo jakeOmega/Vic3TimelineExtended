@@ -308,7 +308,7 @@ te_pa_pv_migrate_if = {
 						}
 					}
 				}
-				te_pa_pv_champ_set = { VERB = 484 }
+				te_pa_pv_champ_set = { VERB = 484 PAY = no }
 			}
 		}
 	}
@@ -340,7 +340,9 @@ te_pa_pv_griev_add = {
 # Company scope (scope:te_pa_home its country). The grant: stamped this month; under Dirigiste Policy its cartel is
 # lawful and proven by the grant (te_pa_cartel_lawful, te_pa_cartel_proven_by_grant), under National Champion
 # Exemption immune from suit (te_pa_cartel_immune). Its upkeep and the Petty Bourgeoisie's resentment come with the
-# country's refresh (te_pa_pv_refresh, the caller's). VERB: 480 granted, 484 the save's migration.
+# country's refresh (te_pa_pv_refresh, the caller's). VERB: 480 granted, 484 the save's migration. PAY: yes where the
+# grant pays its Favor (te_pa_pv_grant_pay: a grant made now), no for the migration, which names a grant the old rules
+# already gave.
 te_pa_pv_champ_set = {
 	custom_tooltip = {
 		text = te_pa_pv_champ_set_tt
@@ -359,6 +361,10 @@ te_pa_pv_champ_set = {
 			limit = { owner = { is_ai = yes } }
 			set_variable = { name = te_pa_pv_ai_again value = te_pa_pv_ai_again_value }
 		}
+		if = {
+			limit = { always = $PAY$ }
+			te_pa_pv_grant_pay = { VAR = te_pa_pv_champ ID = champ }
+		}
 		te_pa_ledger_firm = { VERB = $VERB$ }
 		te_pa_row_sync = yes
 	}
@@ -375,7 +381,7 @@ te_pa_pv_champ_end = {
 # Country scope (ROOT), scope:te_pa_act_firm the firm: Name a Champion, from its page (te_pa_pv_champ_grant_sgui).
 te_pa_pv_champ_grant = {
 	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= { te_pa_pv_champ_set = { VERB = 480 } }
+	scope:te_pa_act_firm ?= { te_pa_pv_champ_set = { VERB = 480 PAY = yes } }
 	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
@@ -400,16 +406,37 @@ te_pa_pv_champ_revoke = {
 # ---------------------------------------------------------------------------
 
 # Actor scope, a firm or an organization (scope:te_pa_home its country). A privilege granted: its stamp this month, an
-# AI government's ten years, its line and its row. Its upkeep, and its groups' resentment and pleasure, come with the
-# country's refresh (the caller's). VAR its variable, VERB its line.
+# AI government's ten years, the Favor it pays (te_pa_pv_grant_pay), its line and its row. Its upkeep, and its groups'
+# resentment and pleasure, come with the country's refresh (the caller's). VAR its variable, VERB its line, ID its
+# PV_GRANTS id.
 te_pa_pv_grant_set = {
 	set_variable = { name = $VAR$ value = te_history_month_index }
 	if = {
 		limit = { owner ?= { is_ai = yes } }
 		set_variable = { name = te_pa_pv_ai_again value = te_pa_pv_ai_again_value }
 	}
+	te_pa_pv_grant_pay = { VAR = $VAR$ ID = $ID$ }
 	te_pa_ledger_firm = { VERB = $VERB$ }
 	te_pa_row_sync = yes
+}
+
+# Actor scope, a firm or an organization. A privilege made pays its government Favor (the owner's play-test note of
+# 2026-12-08, issue #2455: a short-term benefit against a long-term cost, since revoking one is dear): the grant's
+# weight x te_pa_pv_grant_favor (te_pa_gen_pv_gfv_<ID>), earned, so it restarts the fade's grace as any earn does. Once
+# in te_pa_favor_again_years a grant an actor (the stamp $VAR$_fv_month, as the charter's te_pa_fv_charter_month), so a
+# grant revoked and made again pays nothing more. The charter and Recognize pay by their own rules (te_pa_favor_charter,
+# te_pa_osa_recog_fv) and make no call. The stamp reads only while set: an actor never paid is due.
+te_pa_pv_grant_pay = {
+	if = {
+		limit = {
+			trigger_if = {
+				limit = { has_variable = $VAR$_fv_month }
+				var:$VAR$_fv_month <= te_pa_fv_again_cut
+			}
+		}
+		set_variable = { name = $VAR$_fv_month value = te_history_month_index }
+		te_pa_favor_set = { BY = te_pa_gen_pv_gfv_$ID$ WHY = earned }
+	}
 }
 
 # Actor scope. A grant ends at no cost (a law, a ban, or after its revocation's cost): its stamp, its line, its row.
@@ -441,7 +468,7 @@ te_pa_pv_seat_grant = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
 			text = te_pa_pv_seat_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_seat VERB = 485 }
+			te_pa_pv_grant_set = { VAR = te_pa_pv_seat VERB = 485 ID = seat }
 		}
 	}
 	hidden_effect = { te_pa_pv_refresh = yes }
@@ -454,7 +481,7 @@ te_pa_pv_pat_grant = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
 			text = te_pa_pv_pat_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_pat VERB = 491 }
+			te_pa_pv_grant_set = { VAR = te_pa_pv_pat VERB = 491 ID = pat }
 		}
 		hidden_effect = { te_pa_pv_org_quarter = yes }
 	}
@@ -530,9 +557,13 @@ te_pa_pv_proc_grant = {
 	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
-# Company scope (scope:te_pa_home its country). The contract begins: its stamp, and its payments' month.
+# Company scope (scope:te_pa_home its country). The contract begins: its stamp, and its payments' month. Its size is
+# read first, from the firm's levels as they stand now: the weekly sum follows the firm's share of the country's
+# building levels, which a firm reads only at its yearly turn, so a firm founded since then held none and its first
+# contract read 0 a week (issue #2455). Its row's copy, made by the grant's end, reads the same.
 te_pa_pv_proc_set = {
-	te_pa_pv_grant_set = { VAR = te_pa_pv_proc VERB = 487 }
+	te_pa_read_levels = yes
+	te_pa_pv_grant_set = { VAR = te_pa_pv_proc VERB = 487 ID = proc }
 	set_variable = { name = te_pa_pv_proc_paid value = te_history_month_index }
 }
 
@@ -719,7 +750,7 @@ te_pa_pv_ai_quarter = {
 				order_by = te_pa_v_power
 				position = 0
 				check_range_bounds = no
-				te_pa_pv_champ_set = { VERB = 480 }
+				te_pa_pv_champ_set = { VERB = 480 PAY = yes }
 			}
 		}
 		else_if = {
@@ -732,7 +763,7 @@ te_pa_pv_ai_quarter = {
 				order_by = te_pa_v_power
 				position = 0
 				check_range_bounds = no
-				te_pa_pv_grant_set = { VAR = te_pa_pv_seat VERB = 485 }
+				te_pa_pv_grant_set = { VAR = te_pa_pv_seat VERB = 485 ID = seat }
 			}
 		}
 		else_if = {
@@ -762,7 +793,7 @@ te_pa_pv_ai_quarter = {
 				order_by = te_pa_v_mil
 				position = 0
 				check_range_bounds = no
-				te_pa_pv_grant_set = { VAR = te_pa_pv_pat VERB = 491 }
+				te_pa_pv_grant_set = { VAR = te_pa_pv_pat VERB = 491 ID = pat }
 			}
 		}
 		# Package 3 (§ 10): a Restrained firm at the Market Power notice's line is put under oversight, coerced (an AI
@@ -828,6 +859,10 @@ te_pa_pv_resume = {
 		te_pa_month_shift = { VAR = te_pa_pv_champ }
 		te_pa_month_shift = { VAR = te_pa_pv_seat }
 		te_pa_month_shift = { VAR = te_pa_pv_proc }
+		# The ten years between two payments of a grant's Favor (te_pa_pv_grant_pay) pause with the rule too.
+		te_pa_month_shift = { VAR = te_pa_pv_champ_fv_month }
+		te_pa_month_shift = { VAR = te_pa_pv_seat_fv_month }
+		te_pa_month_shift = { VAR = te_pa_pv_proc_fv_month }
 		te_pa_month_shift = { VAR = te_pa_pv_proc_paid }
 		te_pa_month_shift = { VAR = te_pa_pv_ovs }
 		te_pa_month_shift = { VAR = te_pa_pv_gold }
@@ -843,6 +878,9 @@ te_pa_pv_clear = {
 	te_pa_drop = { VAR = te_pa_pv_seat }
 	te_pa_drop = { VAR = te_pa_pv_proc }
 	te_pa_drop = { VAR = te_pa_pv_proc_paid }
+	te_pa_drop = { VAR = te_pa_pv_champ_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_seat_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_proc_fv_month }
 	te_pa_drop = { VAR = te_pa_pv_ovs }
 	te_pa_drop = { VAR = te_pa_pv_ovs_neg }
 	te_pa_drop = { VAR = te_pa_pv_ovs_ask }
@@ -1214,7 +1252,7 @@ te_pa_pv_media_grant = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
 			text = te_pa_pv_media_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_media VERB = 526 }
+			te_pa_pv_grant_set = { VAR = te_pa_pv_media VERB = 526 ID = media }
 		}
 		hidden_effect = { te_pa_pv_org_quarter = yes }
 	}

@@ -4914,8 +4914,8 @@ takes over the Favored posture's legal cartel under Dirigiste Policy and its imm
 Exemption. Every figure is a first guess.
 
 810. **The upkeep.** Under Dirigiste Policy, name a firm with a cartel a Champion from its Privileges and Liabilities
-     card. From the next month the country holds Privilege Authority, 11.25 authority used (15, a quarter off), one
-     copy in All Modifiers. A second champion the same month makes it 22.5, still one copy.
+     card. From the next month the country holds Privilege Authority, 56.25 authority used (75, a quarter off), one
+     copy in All Modifiers. A second champion the same month makes it 112.5, still one copy.
 811. **The resentment.** Each champion takes 2 approval from the Petty Bourgeoisie, untimed (the group's approval hover
      names the modifier), up to 8; it goes when the last champion does.
 812. **The legal cartel.** Under Dirigiste Policy a champion's cartel reads legal and proven at once; a Favored firm
@@ -4969,7 +4969,7 @@ procurement contract, which the treasury pays each week and the firm's Funds rec
 first guess.
 
 830. **A seat's upkeep.** Grant a Council Seat to a firm under Laissez-Faire: from the next month Privilege Authority
-     carries 18.75 (15, a quarter more); its card's line shows the same.
+     carries 93.75 (75, a quarter more); its card's line shows the same.
 831. **A seat's effects.** With a seat, a firm whose goal is A Friendly Law presses its law three quarters as hard (the
      goals hover); its press and foundation ceilings' hovers show the seat's +10; its Connections grow 5 a year faster.
 832. **A seat's resentment.** The groups hostile to business lose a point of approval for each seat (Resented
@@ -4987,8 +4987,8 @@ first guess.
      expense stops at the next month.
 837. **Command Economy.** Enact Command Economy or Cooperative Ownership with a contract standing: it ends at the month
      (ledger 490), settled first, at no cost; the button is grayed with the law named.
-838. **Procurement's law price.** Under the Ministry of War a contract's 5 authority reads 3.75; with Supply Chain
-     Management researched too, 3.25. The weekly sum doesn't change.
+838. **Procurement's law price.** Under the Ministry of War a contract's 25 authority reads 18.75; with Supply Chain
+     Management researched too, 16.25. The weekly sum doesn't change.
 839. **Patronage's figures.** Grant Patronage to a Militant organization: its militancy hover shows the grant's −15 at
      its next quarter, its ceilings' hovers +10 on the open body and −10 on the cells and armed wing, and its Connections
      grow 5 a year faster.
@@ -4996,7 +4996,7 @@ first guess.
      grant, kept at each quarter; its interest group shows Patronage (+1 approval, up to 3 for three organizations).
      Revoke it: both go.
 841. **Patronage's price.** Under Elected Bureaucrats and Open Government a grant costs 6 legitimacy (Privilege
-     Legitimacy); under Appointed Bureaucrats its 20 bureaucracy and 10 authority read 15 and 7.5.
+     Legitimacy); under Appointed Bureaucrats its 20 bureaucracy and 50 authority read 15 and 37.5.
 842. **Patronage's resentment.** The governing groups that oppose the organization's Demand each lose a point of
      approval; a group that backs it or stands neutral does not.
 843. **Banning.** Ban an organization holding patronage: the grant ends at once (ledger 493), and its movement's calm and
@@ -5020,7 +5020,7 @@ organization (covert under the liberal rights laws), and Golden Share. Every fig
      card's line reads "by agreement" with 8 Favor a year, its Burden is unchanged and it pays no Grievance. At its next
      turn its Favor falls by 8 with no Favor notice and no reset of the fade's grace.
 847. **Imposing oversight.** Impose Oversight on a firm: Grievance +1, Favor's hostile action and approval lost with its
-     executive's group (the button's hover lists them); its Burden rises by 1 and Privilege Authority gains 10.
+     executive's group (the button's hover lists them); its Burden rises by 1 and Privilege Authority gains 50.
 848. **Oversight's effects.** A firm under oversight: its secret holdings' exposure chance rises with months held, up
      to +20 at a year (+30 while an inquiry is open, not 50); its captured regulator's ceiling hover shows −15; its open
      campaign money's cap is half what it was.
@@ -5067,8 +5067,8 @@ organization (Throttling covert under the speech and assembly laws). Every figur
      the Industrialists' approval is unchanged. A firm without a laboratory, or under No IP Protection, has the
      three buttons grayed with the reason named.
 863. **Compelled licensing.** Compel Licensing on a firm: Grievance +1, Favor's hostile action and its executive's group's
-     approval lost; the button's hover shows 15 authority (11 at war, 19 under Strict IP Protection with Laissez-Faire,
-     11 under Antitrust Enforcement); the Industrialists' approval falls by 1 while it holds and not while it holds by
+     approval lost; the button's hover shows 75 authority (56 at war, 94 under Strict IP Protection with Laissez-Faire,
+     56 under Antitrust Enforcement); the Industrialists' approval falls by 1 while it holds and not while it holds by
      agreement.
 864. **Its research.** A licensed firm's laboratory works on the technology we are researching, whatever its posture,
      and its quarter's grant reads a quarter more than before; its laboratory's edge over rivals is half what it was.
@@ -5079,9 +5079,9 @@ organization (Throttling covert under the speech and assembly laws). Every figur
      (524) and Enforce It (523) as for oversight.
 867. **Media Access.** With Mass Communication researched, Grant Media Access to an organization: its movement shows the
      State Media Access modifier at once (+10% attraction before Mass Media, +15% after it, +20% after Social Media), its
-     Standing's hover gains +10, and the authority hover 10.
-868. **Media Access's laws.** Under Protected Speech the grant's authority reads 12.5 and it charges 2 legitimacy; under
-     the Ministry of Propaganda, 7.5 and none.
+     Standing's hover gains +10, and the authority hover 50.
+868. **Media Access's laws.** Under Protected Speech the grant's authority reads 62.5 and it charges 2 legitimacy; under
+     the Ministry of Propaganda, 37.5 and none.
 869. **Revoking.** Revoke Media Access: the modifier goes at once; Grievance, Favor and approval as the button's hover
      says (ledger 527).
 870. **Throttling.** Throttle an organization's outlets (Grievance +1, its own group's approval down): its movement shows
@@ -5193,3 +5193,56 @@ Liabilities, "The terms they name").
      does) shows, as the Strength label beside it does today.
 899. **An organization reaches no firm's goals.** From an organization's page, through Liability and Compulsory IP
      Licensing to Laboratory: Laboratory's hover links nothing further, so the firm goals' concepts don't open there.
+
+Grants that pay Favor, the drift and the contract's size (issue #2455, the owner's play-test note of 2026-12-08):
+
+900. **A new firm's contract.** Within a month of a firm appearing, before its first yearly turn, Grant it a Contract:
+     its card's line reads a weekly sum above £0, near GDP × a tenth of its share of the country's building levels ÷ 52
+     (item 834's figure), not £0 a week, and the budget's Privileges line rises by the same. Say whether the card read
+     0 before the click: the fix reads the firm's levels as the contract is awarded, and the card before it is the
+     grant's own hover, which names no sum.
+901. **A grant pays Favor.** Grant a Council Seat to a firm holding Favor 0: its Favor reads 10 at once and the Earned
+     line counts 10; a Contract or a Champion pays 20. Grant Patronage or Media Access to an organization: 10. Each
+     button's hover says what it pays. The fade's grace restarts, as for any earn.
+902. **Once in ten years.** Revoke the seat and grant it again within ten years: the second grant pays nothing, and the
+     revocation cost more Favor than the grant paid; a different grant to the same actor pays at once; after ten years
+     a grant pays again.
+903. **No pay where none is due.** Load a save from before this change: a Favored firm the migration names a champion
+     (ledger 484) gains no Favor. A Monopoly Charter pays 15 and Recognize 15, as before; liabilities pay none.
+904. **The drift.** A firm holding one weight-1 privilege, with Favor 0 and its resting level 35, gains about 1.75 Favor at
+     its turn (5% of the gap) and 5% of what is left the year after; a Favored firm gains its point as well. A firm
+     holding two (level 42) gains 2.1 from 0, so more Entrenchment is a faster climb. A firm holding no privilege gains
+     nothing from it. The turn's Earned hover counts it, and the grace is not restarted.
+905. **Rests At.** The Favor section of a firm's page and of an organization's page prints Rests At with the level: 20
+     holding no privilege, 35 with one weight-1 grant, rising at once with a grant. Its hover names the base level,
+     Entrenchment, the fade and the drift.
+906. **The authority upkeep.** Grant a Contract: Privilege Authority gains 25 (25 under no law's price, 18.75 under the
+     Ministry of War), the Contract's does line says 25; a Seat or Champion 75, Patronage and Media Access 50.
+
+### The owner's notes of 2026-12-08: the window at 1840, three columns, and dragging (items 907 to 912; 2026-12-08)
+
+The owner, 2026-12-08: "I think we can fairly size for at least 1920x1080, so I'd suggest making the window have three
+columns instead of 2, so 1900 ... if it is draggable, you can drag it out of the way of something else you are looking
+at." (`private_actors.md` § The Window, "Widths" and "Draggable"; `te_ui_popup`'s body is now a `window`, the shell's own
+checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Nothing here has been seen in game.
+
+907. **Size.** Open the window on a 1920 × 1080 screen at UI scale 1.0 (or note your scale and resolution). It is about
+     1840 wide, 90% of the screen high, inside the screen with a margin on each side, the list at the left and the page
+     filling the rest. Say if it is cut off at either edge, or leaves a gap at the foot of the page's scroll box.
+908. **Three columns.** A firm's page draws three columns of equal width with a gap between: the head, petition and
+     currencies; Market Power, Boldness, goals and the interest-group ties; the holdings, property and recent lines.
+     Nothing overlaps or is cut at the right of the third, and no horizontal scrollbar. Say which column runs longest
+     on a firm with three holdings and on one with all seven (Show All), and whether any section looks in the wrong
+     column; moving a section is one line in `te_pa_actor_page`.
+909. **A movement's page.** Open a movement actor (a Union or other organization): three columns as well, who it is and
+     what it holds, then its petition, requests, actions and grants, then its currencies and recent lines.
+910. **Drag.** Press on the window's header and drag. It moves with the mouse and the dim behind it stays put. Try a
+     bare part of the body too, and a button, a scroll bar and the list (they should keep their own click). Drag it so
+     it is partly off the screen, then let go: it stays there. Say if nothing moves, if the dim moves with it, or if the
+     body jumps on the first drag.
+911. **Close and reopen.** Escape closes it after a move; the click outside closes it; opening it again, by the arrow on
+     a roster row, shows it where it was left or centered (say which). If it reopens off the screen with no way to grab
+     it, say so (the fix is `allow_outside` off in the shell's `popup_movable`).
+912. **The rest of the shell.** Open a Help page (the "?" on a tab) and a chart viewer: they drag too and still close
+     with Escape and the click outside. The Fleets window and a picker over it (Destination): the picker draws over the
+     window, and closing the picker leaves the Fleets window open, still where it was.

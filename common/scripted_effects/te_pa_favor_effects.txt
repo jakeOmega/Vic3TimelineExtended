@@ -128,16 +128,17 @@ te_pa_fv_turn = {
 		te_pa_favor_set = { BY = te_pa_favor_posture WHY = earned }
 		remove_variable = te_pa_fv_quiet
 	}
-	# The privileges spec § 5.4 (call 8): an actor holding a privilege gains a point a year below its resting level,
-	# quiet, the arrangement's beside the attitude's (a Favored actor with a privilege gains two). Read after the
-	# posture's point, so the two never carry it past the level by more than a point.
+	# The privileges spec § 5.4 (call 8), as issue #2455 changed it: an actor holding a privilege gains a share of the gap
+	# to its resting level a year (te_pa_pv_fv_drift, 5%), quiet, the arrangement's beside the attitude's (a Favored
+	# actor with a privilege gains both). Read after the posture's point, so the gap is what that left, and a share of a
+	# gap never carries it past the level.
 	if = {
 		limit = {
 			te_pa_gen_pv_priv_n > 0
 			te_pa_v_fv < te_pa_fv_rest_value
 		}
 		set_variable = { name = te_pa_fv_quiet value = 1 }
-		te_pa_favor_set = { BY = te_pa_pv_fv_drift WHY = earned }
+		te_pa_favor_set = { BY = te_pa_pv_fv_drift_value WHY = earned }
 		remove_variable = te_pa_fv_quiet
 	}
 	# A tariff moved its way earns a firm Favor; tariffs are the firm's (the chassis § 7.5), so a movement actor's turn

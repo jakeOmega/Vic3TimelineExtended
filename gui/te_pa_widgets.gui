@@ -2011,13 +2011,20 @@ types te_pa_widget_types
 	### National Info a way to open it). Every control on the page sits under
 	### te_own_country_only and the observer test even so.
 	###
-	### WIDTHS. The window's 1320 less its margins (2 x 35) leaves 1250 for two
+	### WIDTHS. The window's 1840 less its margins (2 x 35) leaves 1770 for two
 	### scroll boxes side by side, each with vanilla's scrollbar of 8 (the
 	### owner, 2026-12-02: the list scrolls apart from the page): the list's
-	### 240 (212 between margins of 10) and the page's 1010 (480 + 16 + 480 =
-	### 976 between margins of 10, 6 to spare). The plan's 1300 held 472
-	### columns; these are 480, so the tab's 480 types and the petition box
-	### fit them. Rows 17, headings 20; test_private_actors_window holds each
+	### 240 (212 between margins of 10) and the page's 1528 (480 + 30 + 480 +
+	### 30 + 480 = 1500 between margins of 10, 2 to spare in the window). The
+	### owner, 2026-12-08: "we can fairly size for at least 1920x1080, so ...
+	### three columns instead of 2, so 1900" and "if it is draggable, you can
+	### drag it out of the way of something else you are looking at"; three
+	### columns of the 480 the cells were built for (the plan's 1300 held 472,
+	### the tab's 480 types and the petition box fit these) and the 30 the
+	### library's columns keep apart come to 1838, so 1840, not the 1900 whose
+	### 60 more would be dead space. The height is a share of the screen, 90%,
+	### so a taller screen shows more of the two scroll boxes before they
+	### scroll. Rows 17, headings 20; test_private_actors_window holds each
 	### fixed cell to its longest text.
 	### ----------------------------------------------------------------------
 	type te_pa_actor_popup = te_ui_popup {
@@ -2028,7 +2035,7 @@ types te_pa_widget_types
 			text = "te_pa_aw_title"
 		}
 		blockoverride "popup_size" {
-			size = { 1320 860 }
+			size = { 1840 90% }
 		}
 		### Two scroll boxes in place of the shell's one (the owner, 2026-12-02:
 		### "it'd be nice to have the firms list on the left on a different
@@ -2158,8 +2165,8 @@ types te_pa_widget_types
 				using = horizontal_scrollbar
 			}
 		}
-		### The page's: the rest of the window's 1250 inside its margins,
-		### 1010, which holds the page's 976 between margins of 10 and its
+		### The page's: the rest of the window's 1770 inside its margins,
+		### 1528, which holds the page's 1500 between margins of 10 and its
 		### scrollbar.
 		scrollarea = {
 			layoutpolicy_horizontal = expanding
@@ -2176,7 +2183,7 @@ types te_pa_widget_types
 					flowcontainer = {
 						direction = vertical
 						ignoreinvisible = yes
-						minimumsize = { 976 -1 }
+						minimumsize = { 1500 -1 }
 
 						te_pa_note = {
 							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_focus') )]"
@@ -2334,16 +2341,22 @@ types te_pa_widget_types
 		}
 	}
 
-	### One firm's page (the row's container the datacontext): two 480 columns,
-	### 16 between. The left reads the firm itself: who it is and its posture,
-	### its petition, its three currencies, Market Power, Boldness and its
-	### goals. The right, what it holds: its holdings as cards, the most
-	### pressing first, with the state's actions under the holding each acts
-	### on and the firm's own after them; its property; its recent ledger lines.
+	### One firm's page (the row's container the datacontext): three 480
+	### columns, 30 between (the owner, 2026-12-08: the window sized for a
+	### 1920 x 1080 screen, so three columns where it had two). The first
+	### reads the firm itself: who it is and its posture, its petition and
+	### its three currencies. The second, where it stands: Market Power,
+	### Boldness, its goals and the interest groups it is tied to. The third,
+	### what it holds: its holdings as cards, the most pressing first, with
+	### the state's actions under the holding each acts on and the firm's own
+	### after them; its property; its recent ledger lines. The columns are
+	### as long as their sections, so the holdings' cards run the third down
+	### past the others while the first two are shorter; no section moves
+	### between columns by itself.
 	type te_pa_actor_page = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
-		spacing = 16
+		spacing = 30
 
 		flowcontainer = {
 			direction = vertical
@@ -2354,9 +2367,17 @@ types te_pa_widget_types
 			te_pa_page_header = {}
 			te_pa_page_petition = {}
 			te_pa_page_currencies = {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 10
+			minimumsize = { 480 -1 }
+
 			te_pa_page_power = {}
 			te_pa_page_boldness = {}
 			te_pa_page_goals = {}
+			te_pa_page_ties = {}
 		}
 		flowcontainer = {
 			direction = vertical
@@ -2365,7 +2386,6 @@ types te_pa_widget_types
 			minimumsize = { 480 -1 }
 
 			te_pa_page_holdings = {}
-			te_pa_page_ties = {}
 			te_pa_page_property = {}
 			te_pa_page_recent = {}
 		}
@@ -3805,6 +3825,17 @@ types te_pa_widget_types
 					}
 					blockoverride "kv_value" {
 						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_rest_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_rest"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]"
 					}
 				}
 			}
@@ -9247,16 +9278,17 @@ blockoverride "link_own" {
 	}
 
 	### A movement actor's page (its row container the datacontext), as
-	### te_pa_actor_page is a firm's: two columns of 480, 16 between. The
-	### left: who it is, its posture, voice, condition, support and
-	### Grievance, then its currencies. The right: its recent ledger lines.
-	### A hosted type's sections (its goals, holdings and petitions, S5) join
-	### here. Every figure is the row's copy (te_pa_row_sync's movement
+	### te_pa_actor_page is a firm's: three columns of 480, 30 between. The
+	### first: who it is, its posture, voice, condition, support and
+	### Grievance, then what it holds. The second: its petition, requests,
+	### the state's actions and its grants. The third: its currencies, then
+	### its recent ledger lines. A hosted type's sections (its goals,
+	### holdings and petitions, S5) join here. Every figure is the row's copy (te_pa_row_sync's movement
 	### branch); every hover reads the row, the movement or a ledger line.
 	type te_pa_ma_page = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
-		spacing = 16
+		spacing = 30
 
 		flowcontainer = {
 			direction = vertical
@@ -9268,11 +9300,6 @@ blockoverride "link_own" {
 			te_pa_ma_page_org = {}
 			te_pa_ma_page_holdings = {}
 			te_pa_ma_page_locals = {}
-			te_pa_ma_page_petition = {}
-			te_pa_ma_page_requests = {}
-			te_pa_ma_page_actions = {}
-			te_pa_ma_page_grants = {}
-			te_pa_ma_page_currencies = {}
 		}
 		flowcontainer = {
 			direction = vertical
@@ -9280,6 +9307,18 @@ blockoverride "link_own" {
 			spacing = 10
 			minimumsize = { 480 -1 }
 
+			te_pa_ma_page_petition = {}
+			te_pa_ma_page_requests = {}
+			te_pa_ma_page_actions = {}
+			te_pa_ma_page_grants = {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 10
+			minimumsize = { 480 -1 }
+
+			te_pa_ma_page_currencies = {}
 			te_pa_ma_page_recent = {}
 		}
 	}
@@ -10511,6 +10550,23 @@ blockoverride "link_own" {
 				}
 				blockoverride "kv_value" {
 					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]"
+				}
+			}
+		}
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_aw_fv_rest_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_fv_rest"
+				}
+				blockoverride "kv_value" {
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]"
 				}
 			}
 		}

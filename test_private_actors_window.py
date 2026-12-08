@@ -937,9 +937,12 @@ WINDOW_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_window_valu
 GUI_PATH = "gui/te_pa_widgets.gui"
 # A card a holding, in the chips' order, the fixed order the holdings' ties fall back on.
 CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
-LEFT = ["te_pa_page_header", "te_pa_page_petition", "te_pa_page_currencies", "te_pa_page_power",
-        "te_pa_page_boldness", "te_pa_page_goals"]
-RIGHT = ["te_pa_page_holdings", "te_pa_page_ties", "te_pa_page_property", "te_pa_page_recent"]
+# The page's three columns (the owner, 2026-12-08): the firm itself and its money; where it stands; what it holds.
+COLUMNS = [["te_pa_page_header", "te_pa_page_petition", "te_pa_page_currencies"],
+           ["te_pa_page_power", "te_pa_page_boldness", "te_pa_page_goals", "te_pa_page_ties"],
+           ["te_pa_page_holdings", "te_pa_page_property", "te_pa_page_recent"]]
+LEFT = COLUMNS[0] + COLUMNS[1]
+RIGHT = COLUMNS[2]
 # Where each of the state's actions sits (spec § 6.6, "grouped under the holding each acts on"): the card of the
 # holding it acts on, or the firm's own group for an action on the firm. An Inquiry and an Audit look for what the
 # state cannot see (a secret holding draws no card), and the workforce's two act on the firm's workers at its seat.
@@ -1003,7 +1006,7 @@ class WindowTest(unittest.TestCase):
         popup = _type_body(self.gui, "te_pa_actor_popup")
         self.assertRegex(popup, r'blockoverride "popup_visible" \{\s*visible = '
                                 r'"\[GetVariableSystem\.HasValue\(\'te_popup\', \'pa_actor\'\)\]"\s*\}')
-        self.assertRegex(popup, r'blockoverride "popup_size" \{\s*size = \{ 1320 860 \}')
+        self.assertRegex(popup, r'blockoverride "popup_size" \{\s*size = \{ 1840 90% \}')
         # the tab's scope-free gate and the player as Country on the body's parent; a line when the rule is off
         gate = "GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )"
         at = popup.index(f'visible = "[{gate}]"')
@@ -1048,6 +1051,9 @@ class WindowTest(unittest.TestCase):
         page = _type_body(self.gui, "te_pa_actor_page")
         sections = re.findall(r"(te_pa_page_\w+) = \{\}", page)
         self.assertEqual(sections, LEFT + RIGHT)
+        # and each in its own column: the page's three flowcontainers, in order
+        columns = [re.findall(r"(te_pa_page_\w+) = \{\}", chunk) for chunk in page.split("minimumsize = { 480 -1 }")[1:]]
+        self.assertEqual(columns, COLUMNS)
         self.assertIn("te_pa_page_firm = {}", _type_body(self.gui, "te_pa_page_holdings"))
 
     def test_the_petition_box_is_on_its_firms_page_only(self):
@@ -1576,21 +1582,25 @@ class WindowWidthTest(unittest.TestCase):
 
     def test_the_window_holds_its_columns(self):
         popup = _type_body(self.gui, "te_pa_actor_popup")
-        self.assertIn("size = { 1320 860 }", popup)
+        self.assertIn("size = { 1840 90% }", popup)
         body = _type_body(self.gui, "te_pa_actor_popup_body")
         self.assertIn("minimumsize = { 212 -1 }", body)
-        self.assertIn("minimumsize = { 976 -1 }", body)
-        page = _type_body(self.gui, "te_pa_actor_page")
-        self.assertIn("spacing = 16", page)
-        self.assertEqual(page.count("minimumsize = { 480 -1 }"), 2)
-        self.assertEqual(480 + 16 + 480, 976)
-        # pa7 (the owner, 2026-12-02): two scroll boxes in the window's 1250 inside its margins (2 x 35), each with
+        self.assertIn("minimumsize = { 1500 -1 }", body)
+        for name in ("te_pa_actor_page", "te_pa_ma_page"):
+            page = _type_body(self.gui, name)
+            with self.subTest(page=name):
+                self.assertIn("spacing = 30", page)
+                self.assertEqual(page.count("minimumsize = { 480 -1 }"), 3)
+        self.assertEqual(480 + 30 + 480 + 30 + 480, 1500)
+        # pa7 (the owner, 2026-12-02): two scroll boxes in the window's 1770 inside its margins (2 x 35), each with
         # its margins (2 x 10) and vanilla's scrollbar of 8 (core.gui's vertical_scrollbar, min_width 8). The 14
         # that stood between the list and the page in one scroll box is now the list's margin, its bar and the page's
         # margin, 28.
         self.assertIn("size = { 240 -1 }", body)
         self.assertEqual(10 + 212 + 10 + 8, 240)
-        self.assertLessEqual(240 + (10 + 976 + 10 + 8) + 70, 1320)
+        self.assertLessEqual(240 + (10 + 1500 + 10 + 8) + 70, 1840)
+        # sized for a 1920 x 1080 screen (the owner, 2026-12-08), with room to spare for a drag
+        self.assertLess(1840, 1920)
 
     def test_the_firms_list(self):
         """212: 4, the icon 28, 4, the name 150, 4, the mark 18, 4. The name wraps rather than ending in "..." (style

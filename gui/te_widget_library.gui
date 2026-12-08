@@ -15,7 +15,21 @@
 ###              (gui/te_popups.gui). Blocks:
 ###                popup_visible  its visible (on te_popup's value)
 ###                popup_title    the header's text
-###                popup_size     the body's size, 640 × 620 by default
+###                popup_size     the body's size, 640 × 620 by default; a
+###                               window sized for a 1920 × 1080 screen takes
+###                               its height as a share of the screen
+###                               (`size = { 1900 90% }`, the Private Actors
+###                               window's)
+###                popup_movable  the body's `movable = yes` and
+###                               `allow_outside = yes` (vanilla's
+###                               default_popup has both): the body is a
+###                               `window`, dragged by its header or any bare
+###                               part of it, and may be dragged part way off
+###                               the screen, so a window as wide as the
+###                               screen can still be moved aside. The dim and
+###                               the click-outside button stay where they
+###                               are. A popup that should not move
+###                               overrides it with `movable = no`
 ###                popup_list     the scrolled content
 ###                popup_scroll   the scrollarea that holds popup_list; a
 ###                               window that scrolls two panes apart
@@ -87,9 +101,22 @@ types te_widget_library_types
 			using = close_button_sound
 		}
 
-		widget = {
+		### The body is a `window`, as vanilla's default_popup is, so a drag on
+		### its header or any bare part of it moves it; the dim and the
+		### click-outside button above stay put. Not yet seen in game: whether
+		### a window nested in a widget drags, and where it reopens. If it does
+		### not, this `window` back to `widget` and the `layer` line and the
+		### popup_movable block dropped restore the fixed popup (the
+		### "Draggable popups" section of docs/testing/
+		### charts-help-national-info-playtest.md).
+		window = {
 			parentanchor = center
 			alwaystransparent = no
+			layer = popups
+			block "popup_movable" {
+				movable = yes
+				allow_outside = yes
+			}
 			block "popup_size" {
 				size = { 640 620 }
 			}
