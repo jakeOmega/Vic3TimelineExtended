@@ -37,7 +37,7 @@ WHAT EACH REPORT COUNTS
              with any tech acquired. --tech X lists its holders and who is
              researching it.
   buildings  Buildings and retooling share by type. Retooling = the timed
-             modifier pm_retooling in the building's modifier list (all 3,039 on
+             modifier pm_retooling (te_pm_retooling since 2026-12-08) in the building's modifier list (all 3,039 on
              the 2015.6.1 observer save had an end date after the save date and a
              1,820-day span; a stale one is counted apart as "ended"). --type X
              adds its PM usage, by PM group.
@@ -168,7 +168,9 @@ REPO = Path(__file__).resolve().parents[2]
 DEFAULT_SERVER = "http://localhost:8950"
 NO_COUNTRY = 0xFFFFFFFF
 MILITARY_PACTS = ("alliance", "defensive_pact")
-RETOOLING = "pm_retooling"
+# The timed modifier a retooling building carries. The engine's own `pm_retooling` until 2026-12-08, the mod's
+# `te_pm_retooling` (put on by script) after: a save can hold either.
+RETOOLING = ("pm_retooling", "te_pm_retooling")
 
 # Binary token -> the key a text save writes for the same field (BINARY LAYOUT).
 ARTICLE_KEYS = {0x2F11: "article", 0x57D6: "treaty", 0x60C9: "source_country", 0x321F: "target_country",
@@ -317,7 +319,7 @@ def decode_building(bid, items):
     retool = None
     modifiers = field(field(items, "timed_modifiers") or [], "modifiers")
     for _, mod in modifiers if isinstance(modifiers, list) else []:
-        if isinstance(mod, list) and field(mod, "modifier") == RETOOLING:
+        if isinstance(mod, list) and field(mod, "modifier") in RETOOLING:
             retool = (date_hours(field(mod, "start_date")), date_hours(field(mod, "end_date")))
     return {
         "id": bid,

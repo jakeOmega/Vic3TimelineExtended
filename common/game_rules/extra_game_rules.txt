@@ -245,20 +245,21 @@ universal_aptitude_traits_rule = {
 #                   it, the government and investors buy it, Construction
 #                   Sites turn it into points, buildings pay construction as
 #                   maintenance (and a retooling surcharge on it after a
-#                   production-method switch, pm_retooling in
+#                   production-method switch, te_pm_retooling in
 #                   extra_modifiers.txt), and the private share follows the
 #                   two purchases.
 #   no_ai_retooling the market with maintenance and player retooling costs;
-#                   script removes pm_retooling only from AI-owned buildings.
+#                   script charges te_pm_retooling only on a building whose
+#                   owner is a player.
 #   no_retooling    (default) the market with maintenance, without the
-#                   retooling surcharge: script removes pm_retooling as the
-#                   engine applies it (te_pm_retooling_waived).
+#                   retooling surcharge: script charges none
+#                   (te_pm_retooling_waived).
 #   no_maintenance  the market without construction maintenance: every
 #                   maintenance group (pmg_maintenance, _light, _heavy, _intensive,
 #                   _mine)
 #                   runs pm_no_maintenance, as in direct games. Retooling has
-#                   no construction to multiply then; script removes the
-#                   modifier anyway, so no building shows a penalty.
+#                   no construction to multiply then; script charges it
+#                   nowhere anyway, so no building shows a penalty.
 #   disabled        vanilla-style construction; the Construction Site is the
 #                   buildable Construction Sector and provides points
 #                   directly, no construction good anywhere, laws set the
@@ -340,8 +341,8 @@ free_market_construction_rule = {
 		flag = disable_pm_engineering_and_logistics_no_effect_direct
 	}
 
-	# The enabled setting's methods; the retooling surcharge is removed by
-	# script instead (te_pm_retooling_waived).
+	# The enabled setting's methods; script charges no retooling surcharge
+	# (te_pm_retooling_waived).
 	free_market_construction_no_retooling = {
 		flag = free_market_construction_no_retooling
 

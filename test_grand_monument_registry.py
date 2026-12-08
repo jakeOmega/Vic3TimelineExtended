@@ -1683,7 +1683,7 @@ class CeremonyTests(unittest.TestCase):
     def test_wrappers(self):
         e = read(EFFECTS)
         base = squash(block(e, "gm_state_dedicate"))
-        self.assertIn("production_method = pm_monument_$KEY$", base)
+        self.assertIn("PM = pm_monument_$KEY$", base)
         self.assertIn("set_variable = gm_seen", base)
         self.assertIn("set_variable = { name = gm_raised_by value = owner }", squash(block(e, "gm_state_dedicate_regime")))
         leader = squash(block(e, "gm_state_dedicate_leader"))
@@ -2718,8 +2718,8 @@ class GiftTests(unittest.TestCase):
         # Read back: the flag goes; else one switch (with the creation
         # self-check around both, CreatedOnDedicationTests).
         self.assertIn("remove_variable = gm_restore_pm } else = {", one)
-        self.assertTrue(one.endswith("activate_production_method = { building_type = building_grand_monument "
-                                     "production_method = pm_monument_$KEY$ } } }"), one[-200:])
+        self.assertTrue(one.endswith("te_activate_production_method = { BUILDING = building_grand_monument "
+                                     "PM = pm_monument_$KEY$ } } }"), one[-200:])
         e = read(EFFECTS)
         refresh = squash(block(e, "gm_country_refresh"))
         self.assertIn("every_scope_state = { limit = { has_building = building_grand_monument } "
@@ -3526,16 +3526,16 @@ class CopiedDedicationTests(unittest.TestCase):
         self.assertIn("gm_state_undedicate = yes", squash(block(self.e, "gm_state_ceremony_not_yet")))
         self.assertEqual(squash(block(self.e, "gm_state_undedicate")),
                          "if = { limit = { NOT = { gm_state_has_pm = { PM = pm_monument_undedicated } } } "
-                         "activate_production_method = { building_type = building_grand_monument "
-                         "production_method = pm_monument_undedicated } } "
+                         "te_activate_production_method = { BUILDING = building_grand_monument "
+                         "PM = pm_monument_undedicated } } "
                          "gm_remove_state_var = { VAR = gm_restore_pm } "
                          "set_variable = { name = gm_picture_code value = 1 } gm_state_picture_landmarks = yes")
         # One switch, past the lock, after the site's or Rededicate's records
         # (SiteDedicationTests); none on a building just created.
         self.assertIn("if = { limit = { NOT = { has_variable = gm_site_created } "
                       "NOT = { gm_state_has_pm = { PM = pm_monument_$KEY$ } } } "
-                      "activate_production_method = { building_type = building_grand_monument "
-                      "production_method = pm_monument_$KEY$ } }", squash(block(self.e, "gm_state_dedicate")))
+                      "te_activate_production_method = { BUILDING = building_grand_monument "
+                      "PM = pm_monument_$KEY$ } }", squash(block(self.e, "gm_state_dedicate")))
         # Nothing switches a monument from a production-method hook.
         self.assertIsNone(block(read(ON_ACTIONS), "on_production_method_changed"))
         self.assertEqual(len(re.findall(r"activate_production_method\s*=", strip_comments(self.e))), 2,
@@ -7356,9 +7356,11 @@ class WalkedRefreshTests(unittest.TestCase):
     swaps a building or a container: that work is the hidden events'
     (monument_events.29, .31, .32). The one method switch it reaches is the
     restore of a dedication script recorded (gm_state_restore_dedication),
-    which reads back nothing in the same effect."""
+    which reads back nothing in the same effect. It goes through the mod's
+    switch wrapper (te_activate_production_method), which is why the wrapper,
+    holding the engine effect, is allowed here too."""
 
-    ALLOWED = {"gm_state_restore_dedication_one"}
+    ALLOWED = {"gm_state_restore_dedication_one", "te_activate_production_method"}
 
     def test_refresh_writes_nothing_structural(self):
         effects = {}

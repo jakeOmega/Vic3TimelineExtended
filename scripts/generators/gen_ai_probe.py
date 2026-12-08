@@ -236,10 +236,11 @@ BUDGET_INCOMES = ["pension_reform", "reserve", "tax_code", "un", "war_tax"]
 # carrying the retooling modifier). The same study read AI manufacturing at 48% staffed and 46% retooling in 1958.
 STAFFING_CLASSES = [("mfg", "bg_manufacturing"), ("infra", "bg_infrastructure"), ("power", "bg_power"),
                     ("mine", "bg_mining")]
-# The rt_* fields (levels carrying pm_retooling) read 0 by design under three of free_market_construction_rule's five
-# settings: no_retooling and no_maintenance remove the modifier from every building as the engine applies it, and
-# no_ai_retooling from every AI-owned one (te_remove_waived_pm_retooling: at the production-method change, a day
-# later, and in a sweep four times a month), so a yearly snapshot finds none. Every run before version 4 was made
+# The rt_* fields (levels carrying te_pm_retooling, the retooling script puts on a building) read 0 by design under
+# three of free_market_construction_rule's five settings: no_retooling and no_maintenance charge no building,
+# and no_ai_retooling no AI-owned one (te_building_retooling_waived, read by the production-method hook), so
+# a yearly snapshot finds none. Until 2026-12-08 the engine's own pm_retooling was the cost and script took it
+# off again a day later; runs before that read it. Every run before version 4 was made
 # under no_retooling (the owner's last lobby rules, 2026-11-16), which is why rt_* read 0 in all of them; the save
 # study's 36-52% retooling was of a game under `enabled`. Version 4 logs the setting on the W line (RULES).
 RETOOLING_WAIVED = ["free_market_construction_no_ai_retooling", "free_market_construction_no_retooling",
@@ -1408,9 +1409,9 @@ def field_groups(cat: dict) -> list[tuple[str, list[Field]]]:
     )
     staffing = (
         [levels("low_" + name, f"is_building_group = {group} occupancy < 0.5") for name, group in STAFFING_CLASSES]
-        + [levels("rt_" + name, f"is_building_group = {group} has_modifier = pm_retooling")
+        + [levels("rt_" + name, f"is_building_group = {group} has_modifier = te_pm_retooling")
            for name, group in STAFFING_CLASSES]
-        + [levels("rt_all", "has_modifier = pm_retooling"), levels("sub_all", "is_subsidized = yes")]
+        + [levels("rt_all", "has_modifier = te_pm_retooling"), levels("sub_all", "is_subsidized = yes")]
         + [levels(key, f"is_building_type = {building} has_active_production_method = {method}")
            for key, building, method in STALE_METHODS if building in cat["building_types"]]
         # Version 2: manufacturing without the Construction Sector, which the mod puts under bg_heavy_industry

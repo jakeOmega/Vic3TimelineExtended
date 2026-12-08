@@ -1065,15 +1065,15 @@ minor_events_timelineextended.9 = {
 	}
 }
 
-# Hidden country event: weekly PM retooling cleanup (te_remove_waived_pm_retooling).
-# Fired with delays from on_monthly_pulse_country to simulate weekly state cleanup.
-minor_events_timelineextended.100 = {
+# Retired 2026-12-08: the weekly PM retooling cleanup. The engine no longer puts
+# retooling on a building (te_pm_retooling_self_check, extra_effects.txt), so
+# nothing schedules this any more. It stays, empty, for the copies a save made
+# earlier still has queued: an event the game cannot find is an error in the
+# log for each.
+minor_events_timelineextended.100 = { # REVIEWED 2026-12-08: retired stub, nothing fires it; kept so an older save's queued copy still finds it
 	type = country_event
 	hidden = yes
 
 	immediate = {
-		every_scope_state = {
-			te_remove_waived_pm_retooling_from_state_buildings = yes
-		}
 	}
 }

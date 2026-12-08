@@ -413,18 +413,30 @@ overinvestment_modifier = {
 	state_soldiers_investment_pool_contribution_add = -1
 }
 
-# pm_retooling is auto-applied by the engine when a building changes PM. Vanilla
-# leaves the modifier empty (no penalty). This REPLACE imposes a 10× multiplier
-# on the building's construction-good consumption while retooling — representing
-# the real-world cost of switching how a factory operates. Construction is a
-# small input on most buildings via the maintenance PM, so 10× is a meaningful
-# but not crippling switching tax. INJECT would be cleaner but the rebalance
-# work is the same either way if vanilla ever sets this field. Keep as REPLACE.
-# free_market_construction_rule's no_retooling and no_maintenance settings
-# waive it globally; no_ai_retooling waives it only for AI-owned buildings.
-# Script removes the modifier as the engine applies it
-# (te_remove_waived_pm_retooling, extra_effects.txt).
+# Retooling: the cost of a building switching production methods.
+#
+# pm_retooling is the engine's own, put on a building that changes PM for
+# NEconomy.RETOOLING_WEEKS (0 here, as in vanilla, so the engine puts it on
+# nothing). It stays EMPTY, as vanilla's is: this REPLACE keeps it so should a
+# patch fill it, and a copy that does turn up (a save from before 2026-12-08
+# holds some) costs nothing. The engine applied it AFTER on_production_method_changed
+# fired (the owner's observation, 2026-12-08), so script could only take it off a
+# day later, and the engine could not be told to charge by rule.
+#
+# te_pm_retooling is the cost, put on the building by script from that hook
+# (te_apply_pm_retooling, extra_effects.txt) where free_market_construction_rule
+# charges it, so it is never there to remove: a 10x multiplier on the building's
+# construction-good consumption, representing the real-world cost of switching
+# how a factory operates, for five years and decaying (the engine's did). Construction
+# is a small input on most buildings via the maintenance PM, so 10x is a meaningful
+# but not crippling switching tax. The no_retooling and no_maintenance settings
+# charge nothing; no_ai_retooling charges only a building whose owner is a player.
+# Its name and description are vanilla's for pm_retooling.
 REPLACE:pm_retooling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+}
+
+te_pm_retooling = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	goods_input_construction_mult = 10
 }

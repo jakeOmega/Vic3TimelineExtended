@@ -145,6 +145,7 @@ gm_seed_landmark = {
 			set_variable = gm_migrated
 			# Its unique dedication (signatures spec §4.4), on its historical one.
 			gm_state_sig_backfill = yes
+			te_mark_script_pm_switch = yes
 			create_building = {
 				building = building_grand_monument
 				level = 1

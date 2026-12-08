@@ -1,0 +1,75 @@
+﻿# Retooling, the cost of a building switching production methods
+# (te_pm_retooling, extra_modifiers.txt), is charged by script from
+# on_production_method_changed (te_on_production_method_changed_retooling,
+# te_construction_market_on_actions.txt; te_building_retooling_charged decides).
+# That hook fires for every change, and the engine charged only the ones a
+# player or the AI chose. This file keeps the ones that were not chosen out:
+#   - te_activate_production_method, which every switch the mod makes goes
+#     through, marks the state or the country for two days;
+#   - te_pm_retooling_follow_rule opens a ten-day global window when
+#     free_market_construction_rule changes the family of methods its setting
+#     runs, which the engine answers at its weekly tick by moving every building.
+# Spec and evidence: docs/systems/mod_systems/construction.md, "Retooling".
+
+# State or country scope. Mark this scope, for two days, as one where script
+# switches production methods: te_building_retooling_charged reads the marker (in
+# the building's state, and in its owner), so the hook charges no retooling for
+# what script moved. Two days, not the length of the call: whether the hook runs
+# inside the effect or after it is not established (gm_effects.txt,
+# gm_state_dedicate), and a state or a country has no switch of a player's
+# choosing in that time worth keeping. The marker is a variable, which a tooltip
+# does not show. Put it ahead of a create_building that carries
+# activate_production_methods (a building made at a level may fire the hook for
+# its first methods); test_pm_switch_wrappers.py fails on one without.
+te_mark_script_pm_switch = {
+	set_variable = { name = te_script_pm_switch days = 2 }
+}
+
+# State or country scope. activate_production_method, for a switch the mod makes:
+# this scope's building of type BUILDING onto PM, marked first
+# (te_mark_script_pm_switch). Every switch the mod makes goes through here:
+# test_pm_switch_wrappers.py fails on a raw activate_production_method.
+te_activate_production_method = {
+	te_mark_script_pm_switch = yes
+	activate_production_method = {
+		building_type = $BUILDING$
+		production_method = $PM$
+	}
+}
+
+# Any scope, daily (te_construction_market_pulse_events.1) and at game start
+# (te_construction_market_on_game_started_after_lobby). The rule's setting
+# decides which methods a building may run, and a game rule changed in a running
+# game is answered by the engine's weekly tick, which moves each building onto
+# the new setting's methods and charges nothing for it (935 buildings, read live,
+# 2026-11-13). The hook sees those moves, and nothing marks them, so a change of
+# the rule's family opens a ten-day window (te_pm_retooling_rule_window, longer
+# than the week the tick takes) in which no retooling is charged. The families
+# follow the methods' flags: the three market settings share them, no
+# maintenance and disabled each have their own. A game's first day counts as a
+# change, and so does the first day of a save from before this effect. The
+# record (te_pm_retool_family) is also what the charge waits for
+# (te_building_retooling_charged): until it exists the game has not started.
+te_pm_retooling_follow_rule = {
+	if = {
+		limit = { te_free_market_construction_off = yes }
+		te_pm_retooling_note_family = { FAMILY = 3 }
+	}
+	else_if = {
+		limit = { has_game_rule = free_market_construction_no_maintenance }
+		te_pm_retooling_note_family = { FAMILY = 2 }
+	}
+	else = {
+		te_pm_retooling_note_family = { FAMILY = 1 }
+	}
+}
+
+te_pm_retooling_note_family = {
+	if = {
+		limit = {
+			NOT = { global_var:te_pm_retool_family ?= $FAMILY$ }
+		}
+		set_global_variable = { name = te_pm_retool_family value = $FAMILY$ }
+		set_global_variable = { name = te_pm_retooling_rule_window days = 10 }
+	}
+}

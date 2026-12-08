@@ -7,8 +7,9 @@
 # - Border / geopolitical hooks fan out a recalc to every affected country so
 #   sector placement can re-converge on the new map.
 # - Building lifecycle hooks add/remove the construction-site building when
-#   work in a state starts or finishes, and remove pm_retooling where it is
-#   waived (te_remove_waived_pm_retooling).
+#   work in a state starts or finishes, and put the retooling cost on a
+#   building that switches production methods where the rule charges it
+#   (te_apply_pm_retooling).
 
 # ============================================================================
 # GAME START
@@ -37,6 +38,10 @@ te_construction_market_on_game_started_after_lobby = {
 		# The setting's methods from the first day, not the first weekly tick
 		# (te_construction_rule_set_methods).
 		te_construction_rule_set_methods = yes
+		# After the methods above, which are script's switches and mark
+		# themselves: the retooling window and the record that says the game
+		# has started (te_pm_retooling_follow_rule).
+		te_pm_retooling_follow_rule = yes
 	}
 }
 
@@ -345,49 +350,66 @@ te_construction_market_on_war_end = {
 # ============================================================================
 # BUILDING LIFECYCLE
 # ============================================================================
-# This system also co-hooks on_start_expanding_building with PM-retooling
-# cleanup (te_on_building_retooling_cleanup, defined here because it shares
-# the same hook surface).
-
-te_on_building_retooling_cleanup = {
-	effect = {
-		te_remove_waived_pm_retooling = yes
-	}
-}
+# The retooling cost is not a building lifecycle matter: see
+# on_production_method_changed below.
 
 on_start_expanding_building = {
-	on_actions = {
-		te_on_building_retooling_cleanup
-	}
 	events = {
 		te_construction_market_building_events.1
 	}
 }
 
-# free_market_construction_rule no_retooling / no_maintenance, or
-# no_ai_retooling for an AI-owned building: the engine puts pm_retooling on a
-# building that switches production methods; take it off
-# again (root = the building). Whether the engine applies the modifier before
-# or after this hook fires is unverified, so the building also re-checks a day
-# later (te_construction_market_building_events.3); the weekly sweep
-# (minor_events_timelineextended.100) catches anything else under the rule.
-# For the railway waiver the sweep is a fallback only when this hook missed the
-# swap (the record is then stale and the sweep sees it). If the hook fired and
-# the engine applied pm_retooling more than a day later, the record is already
-# current and only the day-later re-check, inside the two-day marker, helps.
+# Retooling, the cost of a building switching production methods
+# (te_pm_retooling, extra_modifiers.txt), is the mod's own since 2026-12-08:
+# the engine puts nothing on the building (NEconomy.RETOOLING_WEEKS = 0, and its
+# pm_retooling is empty), and this hook decides whether the change is charged
+# (te_building_retooling_charged) and puts te_pm_retooling on it (root = the
+# building). Until then the engine applied pm_retooling after this hook had
+# fired (the owner's observation), so script could only take it off a day
+# later, from a hidden event and a weekly sweep over every building.
+#
+# The hook fires for every change, switches script made included, and the
+# engine charged only some of them (te_building_retooling_charged says which
+# are left out and how: the script wrappers' two-day marker, and the ten-day
+# window after the rule changes). Whether the hook fires for a rule's weekly
+# tick move is not read: the window covers it either way.
+#
 # Railways also get the waiver, in any game, for the automatic Transport
 # principle tier 3 swap only (te_railway_note_train_method records the train
 # method and decides; te_building_retooling_waived reads its marker). It runs
-# first, so the marker is in place before the removal below.
+# first, so the marker is in place before the charge is decided.
+#
+# A day later the self-check reads what the engine and this hook did
+# (te_construction_market_building_events.3); it is scheduled only until each
+# fact has been read once in a game.
 te_on_production_method_changed_retooling = {
 	effect = {
+		# An empty pm_retooling an earlier version left (an engine copy from a
+		# save made before 2026-12-08): off, so the self-check's read a day later
+		# sees only what the engine put there since.
+		if = {
+			limit = { has_modifier = pm_retooling }
+			remove_modifier = pm_retooling
+		}
 		if = {
 			limit = { is_building_type = building_railway }
 			te_railway_note_train_method = yes
 		}
 		if = {
-			limit = { te_building_retooling_waived = yes }
-			te_remove_waived_pm_retooling = yes
+			limit = { te_building_retooling_charged = yes }
+			te_apply_pm_retooling = yes
+		}
+		if = {
+			limit = {
+				level > 0
+				OR = {
+					NOT = { has_global_variable = te_pm_retool_check_engine }
+					AND = {
+						NOT = { has_global_variable = te_pm_retool_check_cost }
+						te_building_retooling_charged = yes
+					}
+				}
+			}
 			trigger_event = {
 				id = te_construction_market_building_events.3
 				days = 1

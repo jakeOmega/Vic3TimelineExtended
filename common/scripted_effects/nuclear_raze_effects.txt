@@ -171,9 +171,9 @@ nd_raze_pm_record = {
 nd_raze_pm_restore = {
 	if = {
 		limit = { has_variable = nd_raze_pm_$PM$ }
-		activate_production_method = {
-			building_type = $BUILDING$
-			production_method = $PM$
+		te_activate_production_method = {
+			BUILDING = $BUILDING$
+			PM = $PM$
 		}
 		remove_variable = nd_raze_pm_$PM$
 	}

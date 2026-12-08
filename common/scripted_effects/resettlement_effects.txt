@@ -680,22 +680,22 @@ resettlement_switch_to_best_voluntary = {
 				NOT = { has_law = law_type:law_laissez_faire }
 			}
 		}
-		activate_production_method = {
-			building_type = building_resettlement_colony
-			production_method = pm_resettlement_development_program
+		te_activate_production_method = {
+			BUILDING = building_resettlement_colony
+			PM = pm_resettlement_development_program
 		}
 	}
 	else_if = {
 		limit = { owner = { has_technology_researched = railways } }
-		activate_production_method = {
-			building_type = building_resettlement_colony
-			production_method = pm_resettlement_organized_colonization
+		te_activate_production_method = {
+			BUILDING = building_resettlement_colony
+			PM = pm_resettlement_organized_colonization
 		}
 	}
 	else = {
-		activate_production_method = {
-			building_type = building_resettlement_colony
-			production_method = pm_resettlement_land_grants
+		te_activate_production_method = {
+			BUILDING = building_resettlement_colony
+			PM = pm_resettlement_land_grants
 		}
 	}
 }

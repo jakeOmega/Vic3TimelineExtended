@@ -389,22 +389,22 @@ te_asat_strike_effect = {
 te_debris_activate_best_removal = {
 	if = {
 		limit = { has_technology_researched = compact_fusion_reactors }
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_debris_fusion_sweepers
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_debris_fusion_sweepers
 		}
 	}
 	else_if = {
 		limit = { has_technology_researched = directed_energy_weapons }
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_debris_laser_broom
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_debris_laser_broom
 		}
 	}
 	else = {
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_debris_active_removal
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_debris_active_removal
 		}
 	}
 }

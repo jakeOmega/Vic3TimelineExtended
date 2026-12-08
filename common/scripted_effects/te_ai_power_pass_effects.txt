@@ -82,9 +82,9 @@ te_ai_power_pass_effect = {
 						change_variable = { name = te_ai_power_rneed subtract = scope:te_ai_power_sw.te_ai_power_light_need }
 					}
 				}
-				activate_production_method = {
-					building_type = building_urban_center
-					production_method = pm_electric_streetlights
+				te_activate_production_method = {
+					BUILDING = building_urban_center
+					PM = pm_electric_streetlights
 				}
 				set_variable = te_ai_power_lit
 				set_variable = { name = te_ai_power_lit_window value = yes days = 180 }

@@ -2040,10 +2040,11 @@ Live example: `common/production_methods/grand_monument_pms.txt` (`pmg_monument_
 the self-reference is unusual. Verify in-game that siblings really do disappear after a pick
 (the owner's report that a copied dedication left only one choice says they do). Secondary
 deterrent if it ever loosens:
-this mod's `pm_retooling` override applies `goods_input_construction_mult = 10`
+this mod's `te_pm_retooling` applies `goods_input_construction_mult = 10`
 (`common/static_modifiers/extra_modifiers.txt`), which taxes any PM change in proportion to the
 building's construction-goods input (except in `free_market_construction_rule`'s no-retooling and
-no-maintenance settings, which remove it).
+no-maintenance settings, which charge nothing; a switch script makes goes through
+`te_activate_production_method`, which the hook does not charge either).
 
 To set such a PM from script, use `activate_production_method` (country/state scope):
 
@@ -5959,9 +5960,38 @@ A game rule reaches script through `has_game_rule` and reaches production method
 - **When a define names the building, make that building serve both settings.** `NCountry.CONSTRUCTION_CAMP_BUILDING` cannot follow a rule, so the camp (`te_construction_market_site`) is the market's converter in one setting and the buildable construction sector in the other. Its rule-dependent build permission goes in `can_build_government` / `possible` (both take `has_game_rule`), and its building properties (`downsizeable`, infrastructure, economy of scale) have to suit both settings, so check each one against the setting it was not written for. Where one setting needs a property that is risky for the other, give that one a guard: direct games need `downsizeable = yes`, so the market's weekly pulse re-places the last site if a player or the AI removes it (`te_construction_market_ensure_site`). `create_building` checks at least the unlocking technology since 1.13.9 (below); whether it also checks `can_build_government` is unverified, so script that places the building in the setting where the trigger is false raises a global flag the trigger accepts (`te_cm_placing_site`). The Grand Monument's expansion gate (`gm_state_can_expand`) does the same with the state's one-day `gm_rebuilding`, set before every rebuild, so a rebuild in a contested state cannot remove the building and fail to put it back.
 - **A downsizeable government building the AI depends on needs a guard against the AI.** In direct games play-testing saw the AI remove every Construction Site it had, and a country without a site may have no construction to build one with. Script cannot steer the AI's downsizing, and `downsizeable` is a plain flag (no trigger), so taking it away takes it from players too. Undo the AI's removals after the fact instead. Record each state's level (and PM) in state variables every week, for players as well, so that a player's own downsizing is never undone. Put back what an AI country lost, with exceptions where shedding is legitimate (`in_default`) (`te_direct_construction_keep_ai_sites`). Give every country a small flat base from script, added where it is missing at setup and from the weekly pulse, so that a country with none still has something to build with (`te_direct_construction_ensure_base`; it was the rule setting's `apply_modifier` until 2026-11-13, below). To raise an existing building without firing its workers, use `create_building` with the target level (the engine documents max semantics), then check the level and rebuild exactly if it overshot, since the semantics are disputed ("Building Lifecycle Effect Gotchas").
 - **Convert what history placed after the lobby, and again whenever the rule changes.** A rule read during history may still change in the lobby; `on_game_started_after_lobby` (engine scope: none) runs once the rules are final. `te_direct_construction_convert_sectors` replaces the history's Construction Sectors there, and sets a global the sector's `can_build_*` read so the history's own seeding still works before it. That global is also the record of which model the buildings are in: a rule can be changed in a running game, so a daily test compares it with the rule and converts in either direction (`te_construction_market_follow_rule`). The conversion ran only at game start until 2026-11-13; a market game switched to Disabled kept its sectors, and its sites kept the market's last throughput modifier, −100% in France's case, so nothing the country built gave construction. Whatever a rule's setup builds needs the same: a marker for the state it left, and a pass that makes the world follow the rule both ways.
-- **An engine-applied static modifier has no rule gate either; remove it from script.** `pm_retooling` (applied by the engine on a PM switch) can't be made conditional in `static_modifiers/`. The no-retooling settings of `free_market_construction_rule` remove it with a building-scope `remove_modifier` from the matching code on_action (`on_production_method_changed`), again a day later from a hidden `building_event` in case the engine applies it after the hook, and from a weekly sweep for switches the hook misses (`te_remove_waived_pm_retooling`, `extra_effects.txt`).
+- **An engine-applied static modifier has no rule gate either; take the engine out of it and apply it from script** ("An Engine-Applied Modifier Can Be Taken Out of the Engine's Hands" below). `pm_retooling` (applied by the engine on a PM switch) can't be made conditional in `static_modifiers/`, and the engine puts it on a building after `on_production_method_changed` has fired, so a removal from that hook cannot work and one a day later shows the penalty for a day. The no-retooling settings of `free_market_construction_rule` now leave the engine nothing to apply (`RETOOLING_WEEKS = 0`, an empty `pm_retooling`) and charge a modifier of their own from the hook (`te_pm_retooling`, `te_building_retooling_charged`).
 - **Test the setting that did not exist before.** Write the trigger as `has_game_rule = X_disabled` and `NOT = { has_game_rule = X_disabled }`, never `has_game_rule = X_enabled`. A save made before the rule was added may set neither, and it should keep the behaviour it was started with. **The converse holds when the rule arrives with a system that older saves never had** (the tax code, the census): name the settings that turn it on (`OR = { has_game_rule = X_full has_game_rule = X_display_only }`), since a negated check would start the new system in a running campaign (#876). The culture merges shipped negated (#1509), and their new cultures exist only in a game begun with them, so a merge in an older save added an empty primary culture (#1518 made the gate positive and the default off; the default came back on in 1.4.0 with the gate kept positive). Game rules can also be changed mid-game (owner, 2026-10-11), so a running campaign can switch a system on or off at any time, and a test can compare two settings on one save (console option d's `full=`).
 
+
+## An Engine-Applied Modifier Can Be Taken Out of the Engine's Hands: Empty It, Zero Its Define, Charge From the Hook
+
+The case is `pm_retooling` (2026-12-08); the pattern is any modifier the engine puts on something at an event
+script can also see, where the cost should follow a game rule the engine cannot read.
+
+- **The engine can apply after the hook.** `on_production_method_changed` fired before the engine put `pm_retooling`
+  on the building (the owner's observation), so `remove_modifier` from the hook removed nothing, and the fallbacks
+  (a hidden event a day later, a weekly sweep over every building) left the penalty showing, and costing, for a day.
+- **Empty the engine's modifier and zero its define, then apply a modifier of your own.** `REPLACE:pm_retooling` with
+  only an icon (vanilla's is empty) and `NEconomy.RETOOLING_WEEKS = 0` (vanilla's value) leave the engine nothing to
+  charge; `te_pm_retooling` carries the cost, under the same name and description (a loc copy of the vanilla
+  text). Whether 0 weeks stops the engine applying the empty one at all is not read; it costs nothing either way, and
+  the self-check `te_pm_retooling_engine_off` reads it.
+- **A hook that sees every event must leave out the ones the engine did not charge.** `on_production_method_changed`
+  fires for a switch script makes (`activate_production_method`, and perhaps `create_building`'s
+  `activate_production_methods`) and for the engine's own weekly move after a rule changes; the engine charged
+  neither (935 rule-moved buildings and 375 script-set sectors drew none, read live 2026-11-13). Send every script
+  switch through one wrapper that marks the scope for two days (`te_activate_production_method`, `te_mark_script_pm_switch`);
+  a test fails on a raw call. Mark by a variable with `days`, never set-then-clear around the call: whether the hook
+  runs inside the effect or after it is not established. A building scope holds no variable reliably, so the marker
+  is on the state, or on the country for a country-scope call, and the trigger reads both from the building.
+- **The engine's own moves after a rule changes need a window, not a marker.** Record the rule's family of
+  methods in a global, and on a change open a global window longer than the engine's weekly tick
+  (`te_pm_retooling_follow_rule`, ten days). Until the record exists the game has not started: charge nothing.
+- **Keep an event the old design queued.** The weekly sweep had four copies a month per country in every save;
+  an event the game cannot find is an error in the log for each, so the retired event stays as an empty stub.
+- **Tell the owner what an old save loses.** The engine's timed copies of the modifier in a save are empty now: what a
+  building was still paying when the update landed ends there.
 
 ## A Game Rule's `apply_modifier` Does Not Follow the Save
 

@@ -933,13 +933,13 @@ class DeclarationTests(unittest.TestCase):
             (tech,) = p.techs
             owner = " ".join([f"has_technology_researched = {tech}"]
                              + [f"NOT = {{ has_law = law_type:{law} }}" for law in p.disallowed])
-            self.assertIn(f"limit = {{ owner = {{ {owner} }} }} activate_production_method = "
-                          f"{{ building_type = building_resettlement_colony production_method = {pm(key)} }}", helper)
+            self.assertIn(f"limit = {{ owner = {{ {owner} }} }} te_activate_production_method = "
+                          f"{{ BUILDING = building_resettlement_colony PM = {pm(key)} }}", helper)
         land_grants = gates["land_grants"]
         self.assertEqual((land_grants.techs, land_grants.laws, land_grants.disallowed), ((), (), ()),
                          "Land Grants is the fallback, so nothing may gate it")
-        self.assertIn("else = { activate_production_method = { building_type = building_resettlement_colony "
-                      "production_method = pm_resettlement_land_grants } }", helper)
+        self.assertIn("else = { te_activate_production_method = { BUILDING = building_resettlement_colony "
+                      "PM = pm_resettlement_land_grants } }", helper)
         order = [helper.index(pm(k)) for k in ("development_program", "organized_colonization", "land_grants")]
         self.assertEqual(order, sorted(order))
         end = squash(block(text, "resettlement_end_coercive_programmes"))

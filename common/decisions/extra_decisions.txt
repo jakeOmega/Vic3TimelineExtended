@@ -507,6 +507,7 @@ te_decision_found_space_program = {
 		custom_tooltip = {
 			text = te_decision_tt_create_space_program
 			capital = {
+				te_mark_script_pm_switch = yes
 				create_building = {
 					building = building_space_program
 					level = 1
@@ -621,9 +622,9 @@ te_decision_space_mission_moon = {
 				limit = { is_ai = no }
 				sr_ai_mission_ceiling_lift = yes
 			}
-			activate_production_method = {
-				building_type = building_space_program
-				production_method = pm_moon_mission
+			te_activate_production_method = {
+				BUILDING = building_space_program
+				PM = pm_moon_mission
 			}
 		}
 	}
@@ -678,9 +679,9 @@ te_decision_space_mission_mars = {
 				limit = { is_ai = no }
 				sr_ai_mission_ceiling_lift = yes
 			}
-			activate_production_method = {
-				building_type = building_space_program
-				production_method = pm_mars_mission
+			te_activate_production_method = {
+				BUILDING = building_space_program
+				PM = pm_mars_mission
 			}
 		}
 	}
@@ -761,9 +762,9 @@ te_decision_space_mission_solar = {
 				limit = { is_ai = no }
 				sr_ai_mission_ceiling_lift = yes
 			}
-			activate_production_method = {
-				building_type = building_space_program
-				production_method = pm_solar_colonization
+			te_activate_production_method = {
+				BUILDING = building_space_program
+				PM = pm_solar_colonization
 			}
 			# With the race over and a lunar world free, taking this is the
 			# choice to colonize the Moon (sr_colonization_by_choice), and it
@@ -889,9 +890,9 @@ te_decision_space_mission_deep_space = {
 				limit = { is_ai = no }
 				sr_ai_mission_ceiling_lift = yes
 			}
-			activate_production_method = {
-				building_type = building_space_program
-				production_method = pm_deep_space_exploration
+			te_activate_production_method = {
+				BUILDING = building_space_program
+				PM = pm_deep_space_exploration
 			}
 		}
 	}
@@ -947,9 +948,9 @@ te_decision_space_mission_interstellar = {
 				limit = { is_ai = no }
 				sr_ai_mission_ceiling_lift = yes
 			}
-			activate_production_method = {
-				building_type = building_space_program
-				production_method = pm_interstellar_mission
+			te_activate_production_method = {
+				BUILDING = building_space_program
+				PM = pm_interstellar_mission
 			}
 		}
 	}

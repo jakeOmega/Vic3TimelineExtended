@@ -326,7 +326,7 @@ def rule_settings(parsed: Parsed, key: dict) -> dict[str, list[str]]:
 # Every run before version 4 was made under the owner's last lobby rules, which on 2026-11-16 held
 # free_market_construction_no_retooling (the harness's run4_start.json, `rules`).
 RUN_RULE_BEFORE_V4 = "free_market_construction_no_retooling"
-# The settings that remove pm_retooling, for a key from before version 4, which does not list them (the generator's
+# The settings that charge no retooling, for a key from before version 4, which does not list them (the generator's
 # RETOOLING_WAIVED; test_ai_probe.py holds the two equal).
 RETOOLING_WAIVED_BEFORE_V4 = ["free_market_construction_no_ai_retooling", "free_market_construction_no_retooling",
                               "free_market_construction_no_maintenance"]
@@ -345,7 +345,7 @@ def dead_field_notes(parsed: Parsed, key: dict, dead: list[str], version: int) -
         if settings:
             if all(s in waived for s in settings):
                 notes.append(f"rt_*: 0 by the rule: the run's free_market_construction setting ({', '.join(settings)}) "
-                             "removes pm_retooling as the engine applies it (te_remove_waived_pm_retooling)")
+                             "charges no retooling (te_building_retooling_waived)")
             else:
                 notes.append(f"rt_*: 0 although the setting ({', '.join(settings)}) leaves AI retooling in place: the "
                              "read fails, if production methods changed (n_pm) in these snapshots")
@@ -488,7 +488,7 @@ def check_version_4(parsed: Parsed, key: dict, records: list[dict]) -> list[str]
                                                  for name, seen in rules.items()))
         fmc = rules.get("r_fmc", [])
         if fmc and all(s in retooling_waived(key) for s in fmc):
-            out.append("  rt_*: this run's setting removes pm_retooling as the engine applies it, so rt_* reads 0 by "
+            out.append("  rt_*: this run's setting charges no retooling, so rt_* reads 0 by "
                        "design")
         if any("none" in s for seen in rules.values() for s in seen):
             out.append("  W: a rule read no setting (index 0): has_game_rule does not read the setting as written")
@@ -507,7 +507,7 @@ def check_version_4(parsed: Parsed, key: dict, records: list[dict]) -> list[str]
         changing = [r for r in rows if num(r, "n_pm") > 0]
         if changing and all(not num(r, "rt_all") for r in changing):
             out.append(f"  rt_*: 0 in all {len(changing)} snapshots with production-method changes under a setting "
-                       "that keeps retooling: `has_modifier = pm_retooling` does not read in a building walk")
+                       "that keeps retooling: `has_modifier = te_pm_retooling` does not read in a building walk")
         else:
             out.append(f"  rt_all above 0 in {count(lambda r: num(r, 'rt_all') > 0)} of {n}")
     out.append(f"  bt_company_headquarter equals bg_company_headquarter in "

@@ -929,9 +929,9 @@ gm_state_restore_dedication_one = {
 				}
 				remove_variable = gm_created_check
 			}
-			activate_production_method = {
-				building_type = building_grand_monument
-				production_method = pm_monument_$KEY$
+			te_activate_production_method = {
+				BUILDING = building_grand_monument
+				PM = pm_monument_$KEY$
 			}
 		}
 	}
