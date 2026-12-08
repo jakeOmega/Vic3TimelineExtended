@@ -8508,8 +8508,8 @@
   "de": "Die Besatzungen, die die Module der Kolonie nutzen, im Vergleich zu den Besatzungen, die ihre Bevölkerung stellt: eine je 10.000 Menschen, oder je 5.000 mit $artificial_intelligence$. Jedes Modul außer dem Habitat braucht eine Besatzung, und die Gründungsspezialisierung läuft ohne.\\n#G Grün#!: Besatzungen im Überfluss, die eingereihten und unterwegs befindlichen Module mitgezählt. #bold;yellow Gelb#!: gerade genug dafür. #R Rot#!: zu wenige für alle. Hat eine Kolonie zu wenige Besatzungen, läuft jedes bemannte Modul mit einem Anteil."
  },
  "je_space_race_widget_settlers_people_tt": {
-  "en": "The colony's people, and the room it has for them.",
-  "de": "Die Bevölkerung der Kolonie und der Raum, den sie dafür hat."
+  "en": "The colony's people, and the room it has for them. The figure changes color as the people fill the room.\\n#G Green#!: the people fill less than 75% of the room. White: the people fill 75% to 95% of the room. #bold;yellow Yellow#!: the people fill 95% or more of the room, so the colony needs more room. A Habitat adds it.",
+  "de": "Die Bevölkerung der Kolonie und der Raum, den sie dafür hat. Die Zahl ändert ihre Farbe, je mehr die Bevölkerung den Raum füllt.\\n#G Grün#!: Die Bevölkerung füllt weniger als 75% des Raums. Weiß: Die Bevölkerung füllt 75% bis 95% des Raums. #bold;yellow Gelb#!: Die Bevölkerung füllt 95% des Raums oder mehr, die Kolonie braucht also mehr Raum. Ein Habitat schafft ihn."
  },
  "je_space_race_widget_shipments_label": {
   "en": "Shipments waiting / in flight",

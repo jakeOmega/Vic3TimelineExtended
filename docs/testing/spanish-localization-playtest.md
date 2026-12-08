@@ -42,3 +42,15 @@ Run with no game install. The pass renamed the Extraplanetary Base to the Extrap
 |---|---|---|
 | **Panels fit: colony ships.** The Space Race tab: the overview's fleet rows, a fleet's page with its colony ships and dispatch controls, and the disband confirmation. The longest labels are «se usará primero en nuestro próximo lanzamiento», «Infantes de marina necesarios» and «Deuda por contratiempos». | Labels fit their boxes. | Shorten the label's `"es"` in `i18n/spanish/tm/te_journal_entries.json`, keeping its `"en"`. |
 | **Panels fit: Private Actors' organizations.** A movement organization's page: its Locals («Sección local»), standing orders and the Follow Orders button («Seguir las órdenes»). | Labels fit their boxes. | Shorten the label's `"es"` in `i18n/spanish/tm/<file>.json`, keeping its `"en"`. |
+
+## The fourteenth update pass (2026-12-08)
+
+Run with no game install, before the release. The pass translated about 640 Private Actors keys (privileges, liabilities, burdens, the ledger and its verbs), the Cultural Friction concept and readouts (17 keys), 14 space race keys and the Colonies People tooltip's colors.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Cultural Friction.** The country modifier «Fricción cultural» where a country has it (hover it in the country's modifier list), and the concept its tooltip links. | The concept's page opens from the link; no line shows `concept_` or `te_fric_`, and the sentences on radicals and loyalists name each group once. | Correct the display text in `i18n/spanish/tm/te_concepts.json` (`te_fric_radical_mood_desc` and its neighbors), keeping its `"en"`. |
+| **Concept links read as words.** Private Actors tooltips that link a concept inside a longer line («Red secreta», «Carta de monopolio», «Acción de oro»). | The link's text is Spanish, and a click opens the concept; no line shows `concept_` or an English display text. | Rewrite the `[Concept('id','text')]` display text in the key's `"es"`; `merge` cannot see the display text, so it is checked here. |
+| **Ledger lines.** A firm's page in the Private Actors tab, once it has a ledger: the rows for a grant, a levy, a seizure and a payment. | Each row reads as a short sentence about the firm, with no English left in the row. | Report the key; correct the key's `"es"` in its `i18n/spanish/tm/` file. |
+| **Panels fit: privileges and burdens.** A firm's page: the privilege, liability and burden rows, and the Open Body («Cuerpo abierto») and Secret Network labels on an organization's page. | Labels fit their boxes. | Shorten the label's `"es"` in `i18n/spanish/tm/<file>.json`, keeping its `"en"`. |
+| **Colonies People tooltip.** Hover the people figure on a colony in the Space Race tab. | The text ends with the three colors: «Verde», «Blanco», «Amarillo», the first and last in their colors, and says a «hábitat» adds room. | Correct `je_space_race_widget_settlers_people_tt` in `i18n/spanish/tm/te_journal_entries.json`. |

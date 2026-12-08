@@ -8384,8 +8384,8 @@
   "ru": "Экипажи, которые используют модули колонии, и экипажи, которые создают её люди: один на каждые 10 000 человек или на каждые 5 000 с технологией $artificial_intelligence$. Экипаж нужен каждому модулю, кроме жилого, а специализация при основании работает без него.\\n#G Зелёный#!: экипажей с запасом, считая модули в очереди и в пути. #bold;yellow Жёлтый#!: ровно столько, сколько нужно. #R Красный#!: на все не хватает. Когда колонии не хватает экипажей, каждый модуль с экипажем работает в доле."
  },
  "je_space_race_widget_settlers_people_tt": {
-  "en": "The colony's people, and the room it has for them.",
-  "ru": "Люди колонии и место для них."
+  "en": "The colony's people, and the room it has for them. The figure changes color as the people fill the room.\\n#G Green#!: the people fill less than 75% of the room. White: the people fill 75% to 95% of the room. #bold;yellow Yellow#!: the people fill 95% or more of the room, so the colony needs more room. A Habitat adds it.",
+  "ru": "Люди колонии и место для них. Цвет числа меняется по мере того, как люди заполняют место.\\n#G Зелёный#!: люди заполняют менее 75% места. Белый: люди заполняют от 75% до 95% места. #bold;yellow Жёлтый#!: люди заполняют 95% места или больше, поэтому колонии нужно больше места. Его даёт жилой модуль."
  },
  "je_space_race_widget_shipments_label": {
   "en": "Shipments waiting / in flight",

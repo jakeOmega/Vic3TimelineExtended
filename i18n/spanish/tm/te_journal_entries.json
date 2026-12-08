@@ -8472,8 +8472,8 @@
   "es": "Las dotaciones que usan los módulos de la colonia, frente a las que produce su población: una por cada 10 000 habitantes, o 5 000 con $artificial_intelligence$. Todos los módulos salvo el Hábitat necesitan una dotación, y la especialización fundacional funciona sin ella.\\n#G Verde#!: dotaciones de sobra, contando los módulos en cola y en camino. #bold;yellow Amarillo#!: justo las necesarias. #R Rojo#!: muy pocas para todos. Cuando una colonia no tiene dotaciones suficientes, cada módulo con dotación funciona en una proporción."
  },
  "je_space_race_widget_settlers_people_tt": {
-  "en": "The colony's people, and the room it has for them.",
-  "es": "La población de la colonia y el espacio que tiene para ella."
+  "en": "The colony's people, and the room it has for them. The figure changes color as the people fill the room.\\n#G Green#!: the people fill less than 75% of the room. White: the people fill 75% to 95% of the room. #bold;yellow Yellow#!: the people fill 95% or more of the room, so the colony needs more room. A Habitat adds it.",
+  "es": "La población de la colonia y el espacio que tiene para ella. La cifra cambia de color a medida que la población llena el espacio.\\n#G Verde#!: la población llena menos del 75% del espacio. Blanco: la población llena entre el 75% y el 95% del espacio. #bold;yellow Amarillo#!: la población llena el 95% del espacio o más, así que la colonia necesita más espacio. Un hábitat lo aporta."
  },
  "je_space_race_widget_shipments_label": {
   "en": "Shipments waiting / in flight",
