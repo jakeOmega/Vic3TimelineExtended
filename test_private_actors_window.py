@@ -330,6 +330,30 @@ TERMS = {
     "pv_media": (None, ("te_pa_pv_media_attract", "te_pa_pv_media_stand", "te_pa_gen_pv_media_up_auth")),
     "pv_thr": (None, ("te_pa_pv_media_attract", "te_pa_pv_thr_ceiling", "te_pa_gen_pv_thr_up_auth")),
     "pv_ban": (None, ("te_pa_ml_repress_banned",)),
+    # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
+    # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
+    # kind), and a firm's four holdings beside its cartel and town, named from te_pa_holding_<h>
+    "militancy": (None, ("te_pa_org_up_readings", "te_pa_org_down_readings", "te_pa_org_down_margin",
+                         "te_pa_org_hold_months")),
+    "open_body": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
+                         "te_pa_ceiling_base", "te_pa_ceiling_org_recog")),
+    "cells": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
+                     "te_pa_ceiling_cell_base", "te_pa_ceiling_cell_mil_div", "te_pa_ceiling_police_step",
+                     "te_pa_ceiling_cell_home_affairs", "te_pa_org_known_months")),
+    "armed_wing": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
+                          "te_pa_ceiling_arm_base", "te_pa_ceiling_arm_mil_div", "te_pa_ceiling_police_step",
+                          "te_pa_org_convict_hold_months")),
+    "regulator": ("te_pa_holding_reg", ("te_pa_reg_capture_conn", "te_pa_cartel_ru_cap", "te_pa_cartel_ru_cap_max",
+                                        "te_pa_ceiling_reg_conn_div", "te_pa_ceiling_reg_admin")),
+    "press": ("te_pa_holding_press", ("te_pa_press_own_cut", "te_pa_press_push", "te_pa_press_cm_extra",
+                                      "te_pa_press_stand_cut", "te_pa_press_discredit")),
+    "foundation": ("te_pa_holding_found", ("te_pa_found_stand_below", "te_pa_gen_found_education",
+                                           "te_pa_gen_found_mortality", "te_pa_found_stand_year",
+                                           "te_pa_ceiling_found_literacy", "te_pa_ceiling_found_literacy_line",
+                                           "te_pa_found_taint")),
+    "laboratory": ("te_pa_holding_lab", ("te_pa_gen_research_lab_extra", "te_pa_gen_lab_throughput",
+                                         "te_pa_lab_strict_factor", "te_pa_ceiling_lab_ip", "te_pa_ceiling_lab_mos",
+                                         "te_pa_lab_robbed")),
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
@@ -338,7 +362,8 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
               "pv_oversight": "Special Oversight", "pv_gold": "Golden Share", "pv_ip": "Compulsory IP Licensing",
               "pv_levy": "Cartel Rent Levy", "pv_recog": "Legal Recognition", "pv_pat": "Patronage Appointments",
-              "pv_media": "State Media Access", "pv_thr": "Targeted Throttling", "pv_ban": "Proscription"}
+              "pv_media": "State Media Access", "pv_thr": "Targeted Throttling", "pv_ban": "Proscription",
+              "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
@@ -555,7 +580,9 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
 
 # The labels' links, for the labels whose plain key is a concept's name (a label can't print its own concept).
 TERM_LINKS = {"funds": "funds", "conn": "connections", "stand": "standing", "power": "market_power",
-              "bold": "boldness", "griev": "grievance", "trouble": "trouble", "privilege": "privilege"}
+              "bold": "boldness", "griev": "grievance", "trouble": "trouble", "privilege": "privilege",
+              # issue #2453: the four holding cards' names
+              "reg": "regulator", "press": "press", "found": "foundation", "lab": "laboratory"}
 BASIS_HOVERS = ("none", "hidden", "subject", "rights", "bloc", "cc", "open", "frontier")
 HOLDINGS = ("cartel", "reg", "press", "town", "lab", "found")
 # Every label that names a term, by its key, and the terms it prints as their concepts (gui_style_guide.md rule 3).
@@ -608,6 +635,13 @@ TERM_SURFACES = {
     "te_pa_aw_l_conc": ("privilege",),
     "te_pa_cn_pay_here_cost": ("privilege",),
     "te_pa_cn_pay_out_priv": ("privilege",),
+    # issue #2453: an organization's militancy on its row and page, and its holdings' hovers on its page (the lines
+    # name each holding by kind, so the hover links the generic term)
+    "te_pa_org_row_mil": ("militancy",),
+    "te_pa_org_page_mil": ("militancy",),
+    "te_pa_org_h_org_tt": ("open_body",),
+    "te_pa_org_h_cell_tt": ("cells", "militancy"),
+    "te_pa_org_h_arm_tt": ("armed_wing", "militancy"),
 }
 # The hovers cut to the firm's own figures once a concept said the rest, each by a phrase of the rule it gave.
 TERM_CUTS = {
@@ -684,6 +718,12 @@ class TermLinkTest(_TermTexts, unittest.TestCase):
             with self.subTest(shown=key):
                 self.assertTrue(f'"{key}"' in everything or f"'{key}'" in picked
                                 or re.search(rf"localization_key = {key}\b", custom), key)
+        # the four holding cards print their names as links (issue #2453); the row's chips keep the plain name
+        for h in ("reg", "press", "found", "lab"):
+            with self.subTest(card=h):
+                card = _type_body(self.gui, f"te_pa_card_{h}")
+                self.assertIn(f'text = "te_pa_link_{h}"', card)
+                self.assertNotIn(f'text = "te_pa_holding_{h}"', card)
         # the concession card's privilege cell prints the link key, Frontier Trade for a trading post
         row = _type_body(self.gui, "te_pa_card_cn_row")
         self.assertIn("'te_pa_aw_l_trade', 'te_pa_link_privilege' )]", row)

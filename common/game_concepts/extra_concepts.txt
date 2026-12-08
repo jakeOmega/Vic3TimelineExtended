@@ -495,6 +495,20 @@ concept_te_pa_pv_pat = {}
 concept_te_pa_pv_media = {}
 concept_te_pa_pv_thr = {}
 concept_te_pa_pv_ban = {}
+# Issue #2453 (the owner's play-test note of 2026-12-08: a mod term that's only named, never explained, is as helpful as
+# "we give the firm a sproink"): the terms the grant concepts and the privilege lines name. An organization's militancy
+# and its three holdings (te_pa_org_values.txt § Holdings), and a firm's four holdings beside its cartel and company
+# town (te_pa_trust_values.txt, te_pa_politics_values.txt, te_pa_tech_values.txt). A holding's name is spliced from
+# te_pa_holding_<h>, which the pages print as te_pa_link_<h>; an organization's holdings are named by kind on its page,
+# so their concepts take the generic name and are linked from the holding's hover.
+concept_te_pa_militancy = {}
+concept_te_pa_open_body = {}
+concept_te_pa_cells = {}
+concept_te_pa_armed_wing = {}
+concept_te_pa_regulator = {}
+concept_te_pa_press = {}
+concept_te_pa_foundation = {}
+concept_te_pa_laboratory = {}
 # The rights track's third pass (2026-11-30): the reach of a petition for investment rights, how attainable the rights
 # are against the country that grants them, and its words as keywords, as the reasons are (te_pa_rp_box_word,
 # te_pa_rp_row_word, te_pa.160's reach sentence; te_pa_rights_triggers.txt § The grantor and the reach).

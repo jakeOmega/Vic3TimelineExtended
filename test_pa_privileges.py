@@ -532,6 +532,43 @@ class SurfacesTest(unittest.TestCase):
                     self.assertIsNotNone(line, key)
                     self.assertIn(f"[{concept}]", line.group(1), key)
 
+    # Issue #2453: the terms the grants' lines and concepts name, each a concept of its own (test_private_actors_window
+    # TERMS), and the words that name each. "press" is the holding only after "its", "a" or "the": a goal that presses
+    # a firm is a verb.
+    TERM_WORDS = {
+        "militancy": r"militancy", "open_body": r"open body", "cells": r"cells|network", "armed_wing": r"armed wing",
+        "regulator": r"captured regulator", "press": r"(?:its|a|the) press", "foundation": r"foundation",
+        "laboratory": r"laboratory",
+    }
+
+    def test_every_grant_line_links_the_terms_it_names(self):
+        """A grant's concept, its line on the grants card, its buttons' lines and the Recognize, Ban and Lift lines
+        link each of these terms where they name it, as the first mention, so no player meets one unexplained."""
+        loc = {}
+        for p in (ROOT / "localization/english").glob("*.yml"):
+            for m in re.finditer(r'(?m)^ (\w+):\d* "(.*)"', p.read_text(encoding="utf-8-sig")):
+                loc[m.group(1)] = m.group(2)
+        keys = [k for k in loc if re.match(r"concept_te_pa_pv_\w+_desc$|te_pa_pv_(line_\w+_tt|\w+_does_tt|card_eb_tt)$"
+                                           r"|te_pa_osa_(recognize|ban|lift)_does_tt$", k)]
+        self.assertGreater(len(keys), 50)
+        linked = 0
+        for key in keys:
+            value = loc[key]
+            prose = re.sub(r"\[[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*\]|\$[\w|.]+\$", "\x00", value)
+            for term, words in self.TERM_WORDS.items():
+                first = re.search(rf"(?i)\b(?:{words})\b", prose)
+                link = re.search(rf"\[Concept\('concept_te_pa_{term}',|\[concept_te_pa_{term}\]", value)
+                if not first and not link:
+                    continue
+                with self.subTest(key=key, term=term):
+                    self.assertIsNotNone(link, f"{key} names {term} without its concept")
+                    # the link comes before any plain mention
+                    before = re.sub(r"\[[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*\]|\$[\w|.]+\$", "\x00",
+                                    value[:link.start()])
+                    self.assertIsNone(re.search(rf"(?i)\b(?:{words})\b", before), key)
+                    linked += 1
+        self.assertGreater(linked, 30)
+
 
 def law_bodies(law: str) -> str:
     """Every block that names a law (its definition or an INJECT: of it) in common/laws/, flattened together."""
