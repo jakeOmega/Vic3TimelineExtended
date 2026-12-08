@@ -308,18 +308,43 @@ TERMS = {
     "firm_research": (None, ("te_pa_research_lab_share", "te_pa_gen_research_lab_extra")),
     # the privileges spec (§ 11): a firm's and an organization's grants, and the two sums they make
     "pv_privilege": (None, ("te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
-    "pv_liability": (None, ()),
+    "pv_liability": (None, ("te_pa_gen_pv_ovs_neg_favor",)),
     "pv_entr": (None, ("te_pa_pv_tf_entr_rise", "te_pa_pv_tenure_years", "te_pa_bd_entr_most", "te_pa_favor_rest",
                        "te_pa_fv_rest_most", "te_pa_pv_entr_price", "te_pa_pv_line")),
     "pv_burden": (None, ("te_pa_ml_burden_least", "te_pa_ml_burden_most")),
+    # the owner, 2026-12-08 ("'Firm gains a procurement contract' - procurement contract should be a concept. Same for
+    # others"): each grant's own, a firm's and an organization's Special Oversight one (test_pa_privileges.py holds each
+    # to its grant's side and weight and to the lines that link it)
+    "pv_charter": (None, ("te_pa_charter_conn",)),
+    "pv_champ": (None, ("te_pa_gen_pv_champ_up_auth",)),
+    "pv_seat": (None, ("te_pa_pv_seat_ceiling", "te_pa_pv_seat_conn_year", "te_pa_gen_pv_seat_up_auth")),
+    "pv_proc": (None, ("te_pa_gen_pv_proc_up_auth",)),
+    "pv_oversight": (None, ("te_pa_pv_ovs_expose", "te_pa_pv_ovs_reg_ceiling", "te_pa_pv_ovo_cell_ceiling",
+                            "te_pa_gen_pv_ovs_up_bur", "te_pa_gen_pv_ovs_up_auth")),
+    "pv_gold": (None, ("te_pa_pv_gold_share", "te_pa_bd_gold_points", "te_pa_gen_pv_gold_up_bur")),
+    "pv_ip": (None, ("te_pa_pv_ip_research_more", "te_pa_pv_ip_ceiling", "te_pa_pv_ip_auth")),
+    "pv_levy": (None, ("te_pa_levy_share",)),
+    "pv_recog": (None, ("te_pa_ml_recog_pts", "te_pa_ceiling_org_recog", "te_pa_org_stand_recog",
+                        "te_pa_osa_recog_conn", "te_pa_osa_recog_fv")),
+    "pv_pat": (None, ("te_pa_pv_pat_mil", "te_pa_gen_pv_pat_up_bur", "te_pa_gen_pv_pat_up_auth")),
+    "pv_media": (None, ("te_pa_pv_media_attract", "te_pa_pv_media_stand", "te_pa_gen_pv_media_up_auth")),
+    "pv_thr": (None, ("te_pa_pv_media_attract", "te_pa_pv_thr_ceiling", "te_pa_gen_pv_thr_up_auth")),
+    "pv_ban": (None, ("te_pa_ml_repress_banned",)),
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
               "hold": "Hold", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
-              "pv_entr": "Entrenchment", "pv_burden": "Burden"}
+              "pv_entr": "Entrenchment", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
+              "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
+              "pv_oversight": "Special Oversight", "pv_gold": "Golden Share", "pv_ip": "Compulsory IP Licensing",
+              "pv_levy": "Cartel Rent Levy", "pv_recog": "Legal Recognition", "pv_pat": "Patronage Appointments",
+              "pv_media": "State Media Access", "pv_thr": "Targeted Throttling", "pv_ban": "Proscription"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
-TERM_FIGURES = {"strength": {"50", "0"}}
+# A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
+TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "proc", "ban")},
+                **{f"pv_{g}": {"1"} for g in ("seat", "oversight", "gold", "ip", "levy", "recog", "pat", "media",
+                                              "thr")}}
 SCRIPT_VALUES_DIR = os.path.join(REPO, "common", "script_values")
 VANILLA_CONCEPTS = os.path.join(REPO, "vanilla_parsed", "common", "game_concepts.json")
 

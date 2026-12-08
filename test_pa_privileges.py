@@ -653,10 +653,13 @@ class PackageTwoTest(unittest.TestCase):
         # and the text names those two, Survival (goal 8) and A Protected Market (goal 2): it named Cheaper Inputs
         # (goal 1) until 2026-12-08
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
-        for key in ("te_pa_pv_proc_grant_does_tt", "te_pa_pv_line_proc_tt", "concept_te_pa_pv_proc_desc"):
+        for key in ("te_pa_pv_proc_grant_does_tt", "te_pa_pv_line_proc_tt"):
             line = re.search(rf"(?m)^ {key}:0 \"(.*)\"", loc).group(1)
             self.assertIn("$te_pa_goal_8$ and $te_pa_goal_2$", line, key)
             self.assertNotIn("$te_pa_goal_1$", line, key)
+        concept = re.search(r"(?m)^ concept_te_pa_pv_proc_desc:0 \"(.*)\"", loc).group(1)
+        self.assertIn("[concept_te_pa_goal_survival] and [concept_te_pa_goal_market]", concept)
+        self.assertNotIn("goal_inputs", concept)
         # the treasury's weekly sum is the contract's upkeep; the law moves its authority, not the sum
         g = {g.id: g for g in cfg.PV_GRANTS}["proc"]
         self.assertEqual(dict(g.upkeep)["exp"], "te_pa_pv_proc_week_value")

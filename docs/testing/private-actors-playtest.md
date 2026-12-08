@@ -5160,8 +5160,8 @@ and Liabilities, "Each grant a concept".)
      a …". The owner saw nothing of what a grant does before enacting it; the lines are in script, so if one is
      missing, say which.
 890. **The concepts.** In each of those tooltips the grant's name (Procurement Contract, Council Seat, Special
-     Oversight, …) is a link, and its hover gives what the grant does, its upkeep, its gate and its weight, with
-     today's figures. No raw key, no "[GetPlayer…]".
+     Oversight, …) is a link, and its hover gives what the grant does, its upkeep and its weight, with today's
+     figures. No raw key, no "[GetPlayer…]".
 891. **The ledger.** A firm's history after a grant reads "is given a Procurement Contract by the government" with the
      name linked.
 892. **Privilege and Liability.** Their concepts link a few grants by name, and Liability's gives the 8 Favor a year
