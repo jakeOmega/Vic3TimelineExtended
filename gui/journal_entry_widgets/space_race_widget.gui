@@ -2642,8 +2642,9 @@ types space_race_widget_types
 	### A colony's page (colony management design § 8, rebuilt on the owner's
 	### review of 2026-10-30; a window of its own since the owner's of
 	### 2026-11-23, "clicking on a base should open the base in a new window"):
-	### one colony in the Colonies window (te_sr_colony_popup): the colony's
-	### icon, name and place across the top, then two columns of 472. Left,
+	### one colony in the Colonies window (te_sr_colony_popup): a strip of its
+	### founding event's picture across the top with the colony's icon, name
+	### and place over its left end, then two columns of 472. Left,
 	### People, Autonomy, under Full Colonies Defenses, and with In-Situ
 	### Resource Utilization its Extraplanetary Base levels (the Bases view's
 	### own lines, so a base is assigned here too); right, Modules, the long
@@ -2661,18 +2662,45 @@ types space_race_widget_types
 		spacing = 6
 		block "page_visible" {}
 
-		### The colony: its world's icon, its name (its hover the site's
-		### specializations) and where it is.
+		### The colony: a strip of the picture its founding event shows (the
+		### owner, 2026-12-08: "Can we insert a cutout from each as a banner
+		### image for each colony?"), and over its left end, on a dark fade,
+		### its world's icon, its name (its hover the site's specializations)
+		### and where it is. Each strip is cut by
+		### scripts/image_pipeline/gen_colony_banners.py at this size, 960 x
+		### 140, so it is drawn as it was cut, with what it shows chosen to sit
+		### right of the fade.
 		widget = {
-			size = { 960 58 }
+			size = { 960 140 }
 
+			icon = {
+				size = { 100% 100% }
+				block "colony_banner" {}
+			}
+			### The fade the name reads on: vanilla's dark_area under its
+			### fade_horizontal_right mask, darkest at the left and gone by
+			### 560, as vanilla's sea region panel lays one under its header.
 			widget = {
-				size = { 48 48 }
-				position = { 0 2 }
+				size = { 560 100% }
 
 				background = {
 					using = dark_area
-					alpha = 0.3
+					alpha = 0.8
+
+					modify_texture = {
+						texture = "gfx/interface/masks/fade_horizontal_right.dds"
+						blend_mode = alphamultiply
+						alpha = 1
+					}
+				}
+			}
+			widget = {
+				size = { 48 48 }
+				position = { 8 84 }
+
+				background = {
+					using = dark_area
+					alpha = 0.5
 				}
 				icon = {
 					size = { 40 40 }
@@ -2681,9 +2709,9 @@ types space_race_widget_types
 				}
 			}
 			textbox = {
-				position = { 58 3 }
+				position = { 66 85 }
 				autoresize = yes
-				max_width = 880
+				max_width = 480
 				align = left|nobaseline
 				using = te_sr_fontsize_heading
 				default_format = "#title"
@@ -2691,9 +2719,9 @@ types space_race_widget_types
 				block "colony_name" {}
 			}
 			textbox = {
-				position = { 58 30 }
+				position = { 66 112 }
 				autoresize = yes
-				max_width = 880
+				max_width = 480
 				align = left|nobaseline
 				using = te_sr_fontsize_overview
 				default_format = "#lore"
@@ -4025,7 +4053,9 @@ types space_race_widget_types
 	### header (58) over the taller column, Modules, which is its heading,
 	### three rows of tiles and sixteen module lines on a world that takes
 	### Terraforming (30 + 3 × 54 + 16 × 32 = 704); the list scrolls with the
-	### page past twenty-five colonies or so.
+	### page past twenty-five colonies or so. The header became the founding
+	### picture's banner, 140 high (2026-12-08), and the window kept its
+	### height: such a world's last module lines are a scroll down.
 	type te_sr_colony_popup = te_ui_popup {
 		blockoverride "popup_visible" {
 			visible = "[GetVariableSystem.HasValue('te_popup', 'sr_colony')]"

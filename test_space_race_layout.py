@@ -1343,6 +1343,8 @@ VANILLA_KEPT = {"gfx/interface/backgrounds/round_frame_dec.dds",
                 # the Fleets window's Disband, the base game's Disband Formation's (#2387)
                 "gfx/interface/icons/military_icons/disband_formation.dds",
                 "gfx/interface/progressbar/progressbar_marker.dds",
+                # the mask of the fade a colony's name reads on over its banner (the Colonies window)
+                "gfx/interface/masks/fade_horizontal_right.dds",
                 # the Bases view's goods (ground types design § 9.1), each by its own good's icon
                 *(f"gfx/interface/icons/goods_icons/{g}.dds"
                   for g in ("iron", "tech_metals", "gold", "copper", "lead", "sulfur", "glass"))}

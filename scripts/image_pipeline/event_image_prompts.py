@@ -1620,12 +1620,24 @@ IMAGES = {
     "colony_saturn_icy_moon": {
         "prompt": "A small outpost on one of Saturn's mid-sized icy moons. A cratered, ice-covered landscape stretches under Saturn's magnificent ring system visible edge-on across the sky. Limited facilities, essential science, breathtaking view.",
         "style": "digital painting, cinematic light, hard sci-fi",
-        "events": [
-            "space_race_colony_events.21",
-            "space_race_colony_events.22",
-            "space_race_colony_events.23",
-        ],
+        "events": ["space_race_colony_events.21"],
         "reframed": "mirror",
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a world that shares its founding picture with others. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_mimas": {
+        "prompt": "At the left of the frame, a cluster of small pressure domes sits on the floor of a vast crater on Mimas, sheltered by the crater's steep icy walls, with the crater's tall central peak rising behind them. Saturn and its rings fill much of the black sky above. The right of the frame is the curving crater wall and grey ice.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.22"],
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a world that shares its founding picture with others. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_iapetus": {
+        "prompt": "At the left of the frame, a small research outpost of linked modules stands on Iapetus exactly where nearly black ground meets bright white ice, the boundary running past it in a sharp line. A colossal ridge runs along the horizon like a wall. The right of the frame is the dark plain fading into the bright ice under a black sky with Saturn small and far off.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.23"],
     },
 
     # =========================================================================
@@ -1634,14 +1646,32 @@ IMAGES = {
     "colony_uranus_moon": {
         "prompt": "A remote colony on a moon of Uranus. The pale blue-green ice giant hangs sideways in the sky — its extreme axial tilt making it unique among planets. The icy moon's surface is ancient and cold.",
         "style": "digital painting, cinematic light, hard sci-fi",
-        "events": [
-            "space_race_colony_events.24",
-            "space_race_colony_events.25",
-            "space_race_colony_events.26",
-            "space_race_colony_events.27",
-            "space_race_discovery_events.18",
-        ],
+        "events": ["space_race_colony_events.24", "space_race_discovery_events.18"],
         "reframed": "mirror",
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a world that shares its founding picture with others. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_oberon": {
+        "prompt": "At the left of the frame, a lonely outpost on Oberon with a large white relay dish aimed into the black sky, beside a few half-buried habitat modules on old, heavily cratered grey ice. A crater with a dark floor lies just beyond it. The right of the frame is cratered ice under a black sky where the pale blue-green disc of Uranus hangs small and distant.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.25"],
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a world that shares its founding picture with others. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_miranda": {
+        "prompt": "At the left of the frame, a drilling rig and a few pressurized modules stand at the foot of an immense ice cliff on Miranda, the cliff face rising sheer out of sight. Grooved, broken terrain stretches around them. The right of the frame is the base of the cliff fading into shadow and a black sky with the pale blue-green crescent of Uranus.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.26"],
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a world that shares its founding picture with others. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_ariel": {
+        "prompt": "At the left of the frame, a quarry cut into bright, fresh white ice on Ariel, with heavy excavators and a small habitat on its edge. Long straight fault valleys run off toward the horizon across smooth icy plains. The right of the frame is the open bright plain under a black sky with the pale blue-green disc of Uranus low on the horizon.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.27"],
     },
 
     # =========================================================================
@@ -1670,12 +1700,23 @@ IMAGES = {
     "colony_deep_kuiper": {
         "prompt": "A deep Kuiper Belt object colony: a small, dark, icy world billions of kilometers from the sun. The colony is entirely enclosed and nuclear-powered. Outside, the surface is so cold that atmospheric gases freeze solid. Stars everywhere, unblinking.",
         "style": "digital painting, cinematic light, hard sci-fi",
-        "events": [
-            "space_race_colony_events.31",
-            "space_race_colony_events.32",
-            "space_race_colony_events.33",
-            "space_race_discovery_events.20",
-        ],
+        "events": ["space_race_colony_events.31", "space_race_discovery_events.20"],
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a world that shares its founding picture with others. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_makemake": {
+        "prompt": "At the left of the frame, a small enclosed laboratory station sits on Makemake's reddish-brown frozen methane plain, its lit windows the only warm color. A tiny dark moon hangs above the horizon and the distant Sun is only a bright star. The right of the frame is the frozen reddish plain and black sky.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.32"],
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a world that shares its founding picture with others. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_haumea": {
+        "prompt": "At the left of the frame, a compact research station anchored to the icy surface of Haumea, a small elongated world, its modules braced with cables against the rapid spin. A thin bright ring arcs across the black sky above it, with two small moons beside it. The right of the frame is the curving icy horizon and the ring fading into the stars.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.33"],
     },
     "colony_sedna": {
         "prompt": "The most remote human outpost: a colony on Sedna, which takes 11,000 years to orbit the sun. Currently near perihelion, even the sun is barely a pinpoint.",
@@ -1724,6 +1765,30 @@ IMAGES = {
         "prompt": "A permanent lunar base taking shape: inflatable habitat modules connected by pressurized tunnels, a small greenhouse dome, solar panels and communications arrays. Astronauts in suits work outside. Earth visible on the horizon.",
         "style": "digital painting, cinematic light, hard sci-fi",
         "events": ["space_race_events.6", "space_race_events.36", "space_race_events.46"],
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a lunar world whose founding event showed another event's picture. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_peary": {
+        "prompt": "At the left of the frame, rows of solar arrays line the sunlit rim of a crater near the Moon's north pole, catching a Sun that skims along the horizon. Below the rim the crater floor lies in deep black shadow, with a small observatory dome at its edge. The right of the frame is the dark crater floor and the long shadows across grey regolith.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.36"],
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a lunar world whose founding event showed another event's picture. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_daedalus": {
+        "prompt": "At the left of the frame, a large radio telescope dish stands on the floor of a crater on the far side of the Moon, cables running to a small habitat beside it. No Earth in the sky, only dense stars over the crater's ringed walls. The right of the frame is grey crater floor and the distant crater wall under the stars.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.39"],
+    },
+    # Pending (owner, 2026-12-08): a picture of its own, for a lunar world whose founding event showed another event's picture. Its colony's banner in the Colonies window is a strip of
+    # its founding picture (gen_colony_banners.py), so once phase 3 wires this one,
+    # test_colony_banners.py fails until that world's strip is chosen again from it.
+    "colony_imbrium": {
+        "prompt": "At the left of the frame, the start of a long electromagnetic launch track, a mass driver, rises gently across the flat grey basalt plain of Mare Imbrium, with a cargo capsule on its rails and a small industrial base beside it. The track runs off toward distant mountains. The right of the frame is the flat plain and the mountains under a black sky with the Earth above the horizon.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_colony_events.40"],
     },
     "mars_dusty_landing": {
         "prompt": "The first crewed Mars landing: a spacecraft touching down in a cloud of red Martian dust, retro-rockets firing. Through the settling dust, the rust-colored landscape of another world emerges. History being made 225 million kilometers from home.",

@@ -25837,6 +25837,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_earth"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_shackleton.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
 			}
@@ -26599,6 +26602,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_earth"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_peary.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
@@ -27363,6 +27369,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_earth"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_tranquility.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
 			}
@@ -28125,6 +28134,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_earth"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_marius_hills.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
@@ -28889,6 +28901,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_earth"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_daedalus.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
 			}
@@ -29652,6 +29667,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_earth"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_imbrium.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
 			}
@@ -30414,6 +30432,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_inner"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_venus.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
@@ -31194,6 +31215,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_inner"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_mercury.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
 			}
@@ -31973,6 +31997,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_mars"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_valles_marineris.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
 			}
@@ -32750,6 +32777,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_mars"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_olympus_mons.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
@@ -33545,6 +33575,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_mars"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_hellas_planitia.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
 			}
@@ -34338,6 +34371,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_mars"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_utopia_planitia.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
@@ -35133,6 +35169,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_mars"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_arcadia_planitia.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
 			}
@@ -35927,6 +35966,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_asteroids"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_ceres.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
 			}
@@ -36656,6 +36698,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_asteroids"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_vesta.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
@@ -37387,6 +37432,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_asteroids"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_psyche.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
 			}
@@ -38116,6 +38164,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_asteroids"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_pallas.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
@@ -38847,6 +38898,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_asteroids"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_hygiea.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_asteroid.dds"
 			}
@@ -39560,6 +39614,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_jupiter"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_io.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_jovian.dds"
@@ -40290,6 +40347,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_jupiter"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_europa.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_jovian.dds"
@@ -41083,6 +41143,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_jupiter"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_ganymede.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_jovian.dds"
 			}
@@ -41861,6 +41924,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_jupiter"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_callisto.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_jovian.dds"
@@ -42641,6 +42707,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_jupiter"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_himalia.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_jovian.dds"
 			}
@@ -43355,6 +43424,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_jupiter"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_amalthea.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_jovian.dds"
 			}
@@ -44068,6 +44140,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_saturn"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_titan.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
@@ -44848,6 +44923,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_saturn"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_enceladus.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
 			}
@@ -45578,6 +45656,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_saturn"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_rhea.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
 			}
@@ -46291,6 +46372,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_saturn"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_mimas.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
@@ -47006,6 +47090,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_saturn"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_iapetus.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
 			}
@@ -47719,6 +47806,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_uranus"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_titania.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_uranian.dds"
@@ -48450,6 +48540,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_uranus"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_oberon.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_uranian.dds"
 			}
@@ -49163,6 +49256,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_uranus"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_miranda.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_uranian.dds"
@@ -49878,6 +49974,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_uranus"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_ariel.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_uranian.dds"
 			}
@@ -50591,6 +50690,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_neptune"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_triton.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_neptunian.dds"
@@ -51322,6 +51424,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_neptune"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_proteus.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_neptunian.dds"
 			}
@@ -52035,6 +52140,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_kuiper"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_pluto.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
@@ -52766,6 +52874,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_kuiper"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_eris.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
 			}
@@ -53479,6 +53590,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_kuiper"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_makemake.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
@@ -54194,6 +54308,9 @@ types sr_sites_generated_rows_types
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_kuiper"
 			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_haumea.dds"
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
 			}
@@ -54907,6 +55024,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "page_place" {
 				text = "je_space_race_widget_ss_loc_kuiper"
+			}
+			blockoverride "colony_banner" {
+				texture = "gfx/interface/illustrations/space_race/colony_banner_sedna.dds"
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_dwarf.dds"
