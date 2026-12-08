@@ -196,9 +196,6 @@ class PrivateActorsIconsTest(unittest.TestCase):
                 self.assertIn(f'texture = "{PA}{alert}.dds"', self.alerts)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class GrantPickerIconsTest(unittest.TestCase):
     """The grant picker (2026-12-08): each grant's tile and popup head draw its painted icon, pv_<id>, set in
@@ -217,3 +214,7 @@ class GrantPickerIconsTest(unittest.TestCase):
                 self.assertIn(f'"{path}"', generated)
                 placeholder = ip.ICONS["pa"][f"pv_{pick.id}"]["now"]
                 self.assertNotIn(f'"{placeholder}"', generated)
+
+
+if __name__ == "__main__":
+    unittest.main()
