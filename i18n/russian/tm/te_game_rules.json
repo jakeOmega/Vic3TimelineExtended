@@ -11,6 +11,10 @@
   "en": "Covert Warfare",
   "ru": "Тайная война"
  },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "ru": "Культурное трение"
+ },
  "rule_cultural_hegemony_rule": {
   "en": "Cultural Hegemony",
   "ru": "Культурная гегемония"

@@ -5344,8 +5344,8 @@
   "de": "Die letzte Verlagerung unserer Stufen: der Standort, den sie verließen, der Standort, an den sie gingen, und die Jahre des ersten und letzten Monats der Verlagerung."
  },
  "je_space_race_widget_eb_levels_tt": {
-  "en": "Our $building_space_mine$ levels working here, out of the site's room. With the checkbox off, the figure after the arrow is the levels we have assigned here. Levels move toward that figure only from a site above its assignment to a site below its own, at our pace. Levels that no assignment calls for keep working where they are, and count as unassigned.",
-  "de": "Unsere Stufen des Gebäudes $building_space_mine$, die hier arbeiten, vom Platz des Standorts. Ist das Häkchen aus, ist die Zahl nach dem Pfeil die Zahl der Stufen, die wir hier zugewiesen haben. Stufen wandern nur von einem Standort über seiner Zuweisung zu einem Standort unter seiner eigenen zu dieser Zahl hin, in unserem Tempo. Stufen, die keine Zuweisung braucht, arbeiten weiter, wo sie sind, und zählen als nicht zugewiesen."
+  "en": "Our $building_space_mine$ levels working here, out of the site's room. With the checkbox off, the figure after the arrow is the levels we have assigned here. Levels move toward that figure only from a site above its assignment to a site below its own, at our pace. Levels that no assignment calls for keep working where they are, and count as pending reassignment.",
+  "de": "Unsere Stufen des Gebäudes $building_space_mine$, die hier arbeiten, vom Platz des Standorts. Ist das Häkchen aus, ist die Zahl nach dem Pfeil die Zahl der Stufen, die wir hier zugewiesen haben. Stufen wandern nur von einem Standort über seiner Zuweisung zu einem Standort unter seiner eigenen zu dieser Zahl hin, in unserem Tempo. Stufen, die keine Zuweisung braucht, arbeiten weiter, wo sie sind, und zählen als Stufen, die auf Neuzuweisung warten."
  },
  "je_space_race_widget_eb_loss": {
   "en": "[JournalEntry.GetCountry.GetCustom('sr_eb_place_move_from')] loses money a level",
@@ -5380,8 +5380,8 @@
   "de": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_profit')|K+=] pro Woche"
  },
  "je_space_race_widget_eb_now_tt": {
-  "en": "What our $building_space_mine$ levels make and earn a week from where they work now, the levels past our room included.",
-  "de": "Was unsere Stufen des Gebäudes $building_space_mine$ pro Woche herstellen und einbringen, dort, wo sie jetzt arbeiten, die Stufen jenseits unseres Platzes eingeschlossen."
+  "en": "What our $building_space_mine$ levels make and earn a week from where they work now, the levels past capacity included.",
+  "de": "Was unsere Stufen des Gebäudes $building_space_mine$ pro Woche herstellen und einbringen, dort, wo sie jetzt arbeiten, die Stufen jenseits der Kapazität eingeschlossen."
  },
  "je_space_race_widget_eb_occupied": {
   "en": "Occupied:",
@@ -5422,6 +5422,10 @@
  "je_space_race_widget_eb_over_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] a level",
   "de": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] je Stufe"
+ },
+ "je_space_race_widget_eb_over_tt": {
+  "en": "#header Past Capacity#!\\nWhat a $building_space_mine$ level past all of our room earns a week at today's prices, before other modifiers. It works as $sr_ground_mixed$ ground at a [concept_sr_base_grade] of #v −75%#!. It makes a quarter of a near-Earth level's goods and earns a quarter of its profit.",
+  "de": "#header Jenseits der Kapazität#!\\nWas eine Stufe des Gebäudes $building_space_mine$ jenseits unserer gesamten Kapazität pro Woche zu heutigen Preisen einbringt, vor weiteren Modifikatoren. Sie arbeitet als Boden „$sr_ground_mixed$“ mit einer [concept_sr_base_grade] von #v −75%#!. Sie stellt ein Viertel der Güter einer erdnahen Stufe her und bringt ein Viertel ihres Gewinns ein."
  },
  "je_space_race_widget_eb_profit_tt": {
   "en": "What a level working here earns a week at today's prices, before other modifiers: the value of its goods less the cost of its inputs, at the site's [concept_sr_base_grade] and [concept_sr_ground_type], for the methods our levels run. The checkbox compares sites by this figure.",
@@ -5464,8 +5468,8 @@
   "de": "Stufen, die auf Neuzuweisung warten"
  },
  "je_space_race_widget_eb_unassigned_tt": {
-  "en": "Our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Unassigned levels go to the best grade with room as they are built. Those already working stay where they are.",
-  "de": "Unsere Stufen des Gebäudes $building_space_mine$, gebaut und in der Warteschlange, die keine Zuweisung eines Standorts aufnimmt. Das + eines Standorts braucht einige dieser Stufen zum Zuweisen, und sein − gibt Stufen zurück. Nicht zugewiesene Stufen gehen beim Bau an die beste Güteklasse mit Platz. Die bereits arbeitenden bleiben, wo sie sind."
+  "en": "Levels pending reassignment are our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Those already working stay where they are. The rest go to the best grade with room as they are built.",
+  "de": "Stufen, die auf Neuzuweisung warten, sind unsere Stufen des Gebäudes $building_space_mine$, gebaut und in der Warteschlange, die keine Zuweisung eines Standorts aufnimmt. Das + eines Standorts braucht einige dieser Stufen zum Zuweisen, und sein − gibt Stufen zurück. Die bereits arbeitenden bleiben, wo sie sind. Die übrigen gehen beim Bau an die beste Güteklasse mit Platz."
  },
  "je_space_race_widget_ebase_label": {
   "en": "Extraplanetary Mine levels / room",
@@ -5476,8 +5480,8 @@
   "de": "Stufen der Außerplanetaren Minen in der Warteschlange"
  },
  "je_space_race_widget_ebase_tt": {
-  "en": "#header Extraplanetary Mine Room#!\\nWith $asteroid_mining$, the $sr_site_name_near_earth$ give room for 10 $building_space_mine$ levels. Each colony we hold adds its own room, from 50 levels up to 300 at $sr_site_name_psyche$. Each staffed level of a colony's Mining Complexes adds 50 more. A level works at its site's [concept_sr_base_grade], and makes the goods that site's [concept_sr_ground_type] holds. The Colonies section's Mines view sets which site each level works. A level past all of our room works at −75%. Our levels now work at [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% throughput on average.",
-  "de": "#header Platz für Außerplanetare Minen#!\\nMit $asteroid_mining$ bieten die $sr_site_name_near_earth$ Platz für 10 Stufen des Gebäudes $building_space_mine$. Jede Kolonie, die wir halten, fügt ihren eigenen Platz hinzu, von 50 Stufen bis zu 300 bei $sr_site_name_psyche$. Jede besetzte Stufe der Bergbaukomplexe einer Kolonie fügt 50 weitere hinzu. Eine Stufe arbeitet mit der [concept_sr_base_grade] ihres Standorts und stellt die Güter her, die die [concept_sr_ground_type] dieses Standorts enthält. Die Ansicht „Minen“ im Abschnitt „Kolonien“ legt fest, an welchem Standort jede Stufe arbeitet. Eine Stufe jenseits unseres gesamten Platzes arbeitet mit −75%. Unsere Stufen arbeiten derzeit im Durchschnitt mit [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% Durchsatz."
+  "en": "#header Extraplanetary Mine Room#!\\nWith $asteroid_mining$, the $sr_site_name_near_earth$ give room for 10 $building_space_mine$ levels. Each colony we hold adds its own room, from 50 levels up to 300 at $sr_site_name_psyche$. Each staffed level of a colony's Mining Complexes adds 50 more. A level works at its site's [concept_sr_base_grade], and makes the goods that site's [concept_sr_ground_type] holds. The Colonies section's Mines view sets which site each level works. A level past capacity works at −75%. Our levels now work at [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% throughput on average.",
+  "de": "#header Platz für Außerplanetare Minen#!\\nMit $asteroid_mining$ bieten die $sr_site_name_near_earth$ Platz für 10 Stufen des Gebäudes $building_space_mine$. Jede Kolonie, die wir halten, fügt ihren eigenen Platz hinzu, von 50 Stufen bis zu 300 bei $sr_site_name_psyche$. Jede besetzte Stufe der Bergbaukomplexe einer Kolonie fügt 50 weitere hinzu. Eine Stufe arbeitet mit der [concept_sr_base_grade] ihres Standorts und stellt die Güter her, die die [concept_sr_ground_type] dieses Standorts enthält. Die Ansicht „Minen“ im Abschnitt „Kolonien“ legt fest, an welchem Standort jede Stufe arbeitet. Eine Stufe jenseits der Kapazität arbeitet mit −75%. Unsere Stufen arbeiten derzeit im Durchschnitt mit [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% Durchsatz."
  },
  "je_space_race_widget_effects_header": {
   "en": "Program Effects",
@@ -7768,8 +7772,8 @@
   "de": "#b Die nächste Stufe#!, eingereihte Stufen mitgezählt, geht an #b [Country.GetCustom('sr_eb_place_next')]#!:\\n[concept_sr_ground_type]: [Country.GetCustom('sr_eb_place_next_type')]\\n[concept_sr_base_grade]: #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|+0]%#!\\nGewinn pro Stufe: @money!#v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_profit')|D]#! pro Woche bei den heutigen Preisen"
  },
  "je_space_race_widget_ovc_ebase_tt_past": {
-  "en": "#b The next level#!, queued levels counted, is past all of our room, where a level works at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! and counts as $sr_ground_mixed$ ground.",
-  "de": "#b Die nächste Stufe#!, eingereihte Stufen mitgezählt, liegt jenseits unseres gesamten Raums, wo eine Stufe mit #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! arbeitet und als Boden „$sr_ground_mixed$“ zählt."
+  "en": "#b The next level#!, queued levels counted, is past capacity, where a level works at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! and counts as $sr_ground_mixed$ ground.",
+  "de": "#b Die nächste Stufe#!, eingereihte Stufen mitgezählt, liegt jenseits der Kapazität, wo eine Stufe mit #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! arbeitet und als Boden „$sr_ground_mixed$“ zählt."
  },
  "je_space_race_widget_ovc_modules_cap": {
   "en": "Modules",

@@ -11,6 +11,10 @@
   "en": "Covert Warfare",
   "de": "Verdeckte Kriegsführung"
  },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "de": "Kulturelle Reibung"
+ },
  "rule_cultural_hegemony_rule": {
   "en": "Cultural Hegemony",
   "de": "Kulturelle Hegemonie"
@@ -347,6 +351,14 @@
   "en": "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy.",
   "de": "Länder können Große Monumente zu Ehren ihrer Krone, Republik, Revolution, ihres Anführers, Glaubens oder ihrer Nation errichten. Was ein Monument ehrt, kann mit dem Regime fallen, das es errichtet hat, und die nächste Regierung entscheidet, ob sie es abreißt, umwidmet oder als Kulturerbe erhält. Eine Besatzungsarmee kann eines als Trophäe fortschaffen."
  },
+ "setting_grand_monuments_historical": {
+  "en": "Grand Monuments: Historical Only",
+  "de": "Große Monumente: Nur historisch"
+ },
+ "setting_grand_monuments_historical_desc": {
+  "en": "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies.",
+  "de": "Die Großen Monumente, die 1836 standen, stehen weiter, und die Archäologie kann noch vergrabene ausgraben, aber kein Land kann ein neues bauen, und keines wird dazu aufgefordert. Regime stürzen weiterhin, Monumente werden weiterhin umgewidmet, abgerissen oder als Trophäen davongetragen."
+ },
  "setting_heir_education_disabled": {
   "en": "Heir Education Disabled",
   "de": "Erbenerziehung deaktiviert"
@@ -466,6 +478,22 @@
  "setting_te_batch_investment_enabled_desc": {
   "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
   "de": "Beschleunigt die späte Spielphase. Sobald die Investoren eines Landes pro Woche Hunderte von Gebäudestufen einreihen, wächst jedes Gebäude, das sie im Inland wählen, sofort um bis zu ein Zehntel seiner Größe statt um eine Stufe. Im Ausland investieren sie weiterhin Stufe für Stufe, daher fließt weniger ihres Geldes dorthin."
+ },
+ "setting_te_cultural_friction_disabled": {
+  "en": "Cultural Friction Disabled",
+  "de": "Kulturelle Reibung deaktiviert"
+ },
+ "setting_te_cultural_friction_disabled_desc": {
+  "en": "Newcomers cost a country nothing politically beyond what the base game gives. The national mood and hard times do not move the cultural majority and fascist movements either. Turned off mid-game, it applies within a year.",
+  "de": "Neuankömmlinge kosten ein Land politisch nichts über das hinaus, was das Basisspiel vorsieht. Auch die Stimmung im Land und schwere Zeiten bewegen die Bewegungen der kulturellen Mehrheit und der Faschisten nicht. Wird die Regel mitten im Spiel abgeschaltet, wirkt sich das innerhalb eines Jahres aus."
+ },
+ "setting_te_cultural_friction_enabled": {
+  "en": "Cultural Friction Enabled",
+  "de": "Kulturelle Reibung aktiviert"
+ },
+ "setting_te_cultural_friction_enabled_desc": {
+  "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
+  "de": "Jedes Jahr misst ein Land, wie viele Neuankömmlinge, die seinen Hauptkulturen nicht ähneln, ankommen und sich niederlassen. Diese Reibung erhöht die Unterstützung für die Bewegungen der kulturellen Mehrheit und der Faschisten sowie die Militanz ihrer Organisationen. Eine radikale Stimmung und schwere Zeiten erhöhen diese Unterstützung ebenfalls."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

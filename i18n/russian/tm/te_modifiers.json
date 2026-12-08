@@ -4827,6 +4827,14 @@
   "en": "Increases the maximum number of levels that [GetBuildingType('building_orbital_battlestation').GetName] can expand to in this state",
   "ru": "Увеличивает максимальное число уровней, до которых может расшириться здание «[GetBuildingType('building_orbital_battlestation').GetName]» в этой области"
  },
+ "state_building_orbital_defense_battery_max_level_add": {
+  "en": "[GetBuildingType('building_orbital_defense_battery').GetName] Max Level",
+  "ru": "[GetBuildingType('building_orbital_defense_battery').GetName]: максимальный уровень"
+ },
+ "state_building_orbital_defense_battery_max_level_add_desc": {
+  "en": "Increases the maximum number of levels that [GetBuildingType('building_orbital_defense_battery').GetName] can expand to in this state",
+  "ru": "Увеличивает максимальное число уровней, до которых может расшириться здание «[GetBuildingType('building_orbital_defense_battery').GetName]» в этой области"
+ },
  "state_building_orient_express_sirkeci_terminal_max_level_add": {
   "en": "[GetBuildingType('building_orient_express_sirkeci_terminal').GetName] Max Level",
   "ru": "[GetBuildingType('building_orient_express_sirkeci_terminal').GetName]: максимальный уровень"

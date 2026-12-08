@@ -160,6 +160,12 @@ Earlier passes settled these words too, which are too short or too common for th
 | a colony ship / a fleet's leg / a colony site's stage | Kolonieschiff / Etappe / Stufe |
 | dispatch (sending colony ships out) and its settings / disband a fleet | Entsendung, „Automatisch“, „Manuell“ / auflösen |
 | an organization's local ("a Local") / secret cells | Ortsgruppe / geheime Zellen |
+| Private Actors: a privilege / a liability, Imposed or Negotiated / the Burden of liabilities | Privileg / Auflage („Auferlegt“, „Ausgehandelt“) / Last |
+| Entrenchment / Tenure / Entitled | Verfestigung (never *Verschanzung*, which is the military option) / Besitzdauer / Anspruchshaltung, a noun: „hat eine Anspruchshaltung“ |
+| an organization's three parts: open body / secret network / armed wing | Offener Verband / Geheimes Netzwerk / Bewaffneter Arm, never *offener Körper* or *offener Teil* |
+| Proscription / Golden Share / Monopoly Charter / National Champion | Verbot / Goldene Aktie / Monopolcharta / Nationaler Vorzeigekonzern |
+| a state monitor (Special Oversight) / Favor's resting level | staatlicher Kontrolleur, not *Aufseher* / Ruheniveau, not *Ruhewert* |
+| a culture's heritage | Erbe, not *Herkunft* |
 
 Proper names stay as they are: companies, people, places, historical buildings, products, real political parties ("Bharatiya Janata Party", "En Marche!"). A generic descriptive name is not a proper name and is translated, as the official German does ("Communist Party" → „Kommunistische Partei", "Technocratic Party" → „Technokratische Partei"). Use an established German name where one exists ("Eiffelturm", "Vereinte Nationen"), and translate the descriptive part of a compound name ("Getzner Bludenz Textile Works" → „Textilwerke Getzner Bludenz“).
 

@@ -26199,6 +26199,38 @@
   "en": "Asked to Take Sides",
   "de": "Aufgefordert, Partei zu ergreifen"
  },
+ "te_pa.480.a": {
+  "en": "Let it lapse.",
+  "de": "Wir lassen sie auslaufen."
+ },
+ "te_pa.480.b": {
+  "en": "Enforce it.",
+  "de": "Wir setzen sie durch."
+ },
+ "te_pa.480.d": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] accepted a state monitor on its books in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the monitor in place against its will, or let the agreement lapse.",
+  "de": "[SCOPE.sCompany('te_pa_act_firm').GetName] hat im Gegenzug für unser Wohlwollen einen staatlichen Kontrolleur in seinen Büchern zugelassen, und wir haben davon nicht mehr genug, um es weiter zu bezahlen. Wir können den Aufseher gegen den Willen des Unternehmens im Amt halten oder die Vereinbarung auslaufen lassen."
+ },
+ "te_pa.480.d_gold": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to give the state a share with a veto at its board, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the share against its will, or let the agreement lapse.",
+  "de": "[SCOPE.sCompany('te_pa_act_firm').GetName] hat eingewilligt, dem Staat im Gegenzug für unser Wohlwollen eine Aktie mit Vetorecht im Vorstand zu überlassen, und wir haben davon nicht mehr genug, um es weiter zu bezahlen. Wir können die Aktie gegen den Willen des Unternehmens behalten oder die Vereinbarung auslaufen lassen."
+ },
+ "te_pa.480.d_ip": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to license its patents to all comers in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the licenses in force against its will, or let the agreement lapse.",
+  "de": "[SCOPE.sCompany('te_pa_act_firm').GetName] hat eingewilligt, seine Patente im Gegenzug für unser Wohlwollen für alle Interessenten zu lizenzieren, und wir haben davon nicht mehr genug, um es weiter zu bezahlen. Wir können die Lizenzen gegen den Willen des Unternehmens in Kraft halten oder die Vereinbarung auslaufen lassen."
+ },
+ "te_pa.480.d_org": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] accepted that the police watch it, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep watching it against its will, or let the agreement lapse.",
+  "de": "Die Organisation [GetPlayer.GetCustom('te_pa_org_name_cn')] hat im Gegenzug für unser Wohlwollen hingenommen, dass die Polizei sie überwacht, und wir haben davon nicht mehr genug, um es weiter zu bezahlen. Wir können sie gegen ihren Willen weiter überwachen oder die Vereinbarung auslaufen lassen."
+ },
+ "te_pa.480.f": {
+  "en": "\\\"They signed because we were their friends,\\\" the undersecretary said. \\\"We have spent the friendship. Either the arrangement becomes an order, or it ends.\\\"",
+  "de": "„Sie haben unterschrieben, weil wir ihre Freunde waren“, sagte der Staatssekretär. „Wir haben die Freundschaft aufgebraucht. Entweder wird aus der Abmachung ein Befehl, oder sie endet.“"
+ },
+ "te_pa.480.t": {
+  "en": "An Agreement Comes Due",
+  "de": "Eine Vereinbarung wird fällig"
+ },
  "te_pa.5.a": {
   "en": "The law applies to all, chartered or not.",
   "de": "Das Gesetz gilt für alle, ob mit Charta oder ohne."
@@ -29878,6 +29910,10 @@
  "wonder_events.23.b": {
   "en": "Classify the incident. National security demands it.",
   "de": "Den Vorfall als geheim einstufen. Die nationale Sicherheit verlangt es."
+ },
+ "wonder_events.23.c": {
+  "en": "Relieve the station's command and open an inquiry.",
+  "de": "Wir setzen das Kommando der Station ab und leiten eine Untersuchung ein."
  },
  "wonder_events.23.d": {
   "en": "A targeting fault on the orbital battlestation released a kinetic impactor on a path nobody had ordered. It came down in the sea off a coastal city, and the shock broke windows along the waterfront, overturned small boats in the harbor and injured dozens of people on shore.",

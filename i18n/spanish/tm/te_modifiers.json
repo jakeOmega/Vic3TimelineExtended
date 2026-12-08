@@ -1241,7 +1241,7 @@
  },
  "country_pv_gold_cost_mult": {
   "en": "Golden Share Upkeep",
-  "es": "Mantenimiento de acciones de oro"
+  "es": "Mantenimiento de la acción de oro"
  },
  "country_pv_gold_cost_mult_desc": {
   "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",
@@ -4826,6 +4826,14 @@
  "state_building_orbital_battlestation_max_level_add_desc": {
   "en": "Increases the maximum number of levels that [GetBuildingType('building_orbital_battlestation').GetName] can expand to in this state",
   "es": "Aumenta el número máximo de niveles a los que puede ampliarse [GetBuildingType('building_orbital_battlestation').GetName] en este estado"
+ },
+ "state_building_orbital_defense_battery_max_level_add": {
+  "en": "[GetBuildingType('building_orbital_defense_battery').GetName] Max Level",
+  "es": "Nivel máximo de [GetBuildingType('building_orbital_defense_battery').GetName]"
+ },
+ "state_building_orbital_defense_battery_max_level_add_desc": {
+  "en": "Increases the maximum number of levels that [GetBuildingType('building_orbital_defense_battery').GetName] can expand to in this state",
+  "es": "Aumenta el número máximo de niveles a los que puede ampliarse [GetBuildingType('building_orbital_defense_battery').GetName] en este estado"
  },
  "state_building_orient_express_sirkeci_terminal_max_level_add": {
   "en": "[GetBuildingType('building_orient_express_sirkeci_terminal').GetName] Max Level",

@@ -3165,7 +3165,7 @@
  },
  "notification_te_pa_osa_verdict_won_desc": {
   "en": "The court has convicted the leaders of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]. Its open body and its network are halved, and its armed wing is disbanded and cannot form again for five years.",
-  "de": "Das Gericht hat die Anführer der Organisation von [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] verurteilt. Ihr offener Teil und ihr Netzwerk sind halbiert, und ihr bewaffneter Arm ist aufgelöst und kann sich fünf Jahre lang nicht neu bilden."
+  "de": "Das Gericht hat die Anführer der Organisation von [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] verurteilt. Ihr offener Verband und ihr Netzwerk sind halbiert, und ihr bewaffneter Arm ist aufgelöst und kann sich fünf Jahre lang nicht neu bilden."
  },
  "notification_te_pa_osa_verdict_won_name": {
   "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Leaders Convicted",
