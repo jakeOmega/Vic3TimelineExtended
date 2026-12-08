@@ -1789,6 +1789,23 @@ class BatteryTest(unittest.TestCase):
         self.assertIn("directed_energy_weapons", _block(self.methods, "pm_orbital_battery_lasers"))
         self.assertIn("goods_input_electricity_add", _block(self.methods, "pm_orbital_battery_lasers"))
 
+    def test_each_method_defends_its_own_state_against_a_nuclear_strike_by_five_percent(self):
+        # Owner, 2026-12-08: a modest local defence, 5%. The battery is one level a state, where the
+        # military base's Missile Defense (0.02 / 0.03 a level) stacks with the base's levels. The
+        # state modifier is the one nuclear_strike_success_chance subtracts, read off the struck state.
+        for pm in ("pm_orbital_battery_kinetic", "pm_orbital_battery_lasers"):
+            body = _block(self.methods, pm)
+            state = _block("x = {" + body.split("state_modifiers = {", 1)[1], "x")
+            building = _block("x = {" + body.split("building_modifiers = {", 1)[1].split("state_modifiers = {", 1)[0], "x")
+            with self.subTest(pm=pm):
+                self.assertEqual([float(v) for v in re.findall(r"state_nuclear_weapon_defense_chance_add = ([\d.]+)", state)], [0.05])
+                self.assertIn("workforce_scaled", state)
+                # One field, no building-scoped copy, which the game would list a second time.
+                self.assertNotIn("nuclear_weapon_defense", building)
+        strike = _strip(_raw(ROOT / "common/script_values/extra_script_values.txt"))
+        self.assertRegex(_block(strike, "nuclear_strike_success_chance"),
+                         r"scope:target_state = \{\s*subtract = modifier:state_nuclear_weapon_defense_chance_add\s*\}")
+
     def test_the_types_are_script_only_with_their_decimals(self):
         types = _strip(_raw(MODIFIER_TYPES))
         for name, decimals in (("state_orbital_battery_fire_add", 1), ("state_orbital_debris_sweep_add", 2)):

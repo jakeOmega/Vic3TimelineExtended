@@ -40,7 +40,7 @@ At least one source is a decree or a building's `state_modifiers`.
 | `state_yearly_cultural_acceptance_add` | 1 decree, plus principles and the cultural exchange treaty | `state_yearly_cultural_acceptance_add_on_action` (`extra_on_actions.txt`) |
 | `state_violence_against_minorities_bool` | 1 decree, 1 law | `violent_hostility_on_action` (`extra_on_actions.txt`) |
 | `state_monthly_loyalists_add` | the Consciousness Network's social-control production method (`state_modifiers`), plus the Ministry of Thought Control institution | `thought_control_loyalists_update` (`extra_effects.txt`), from `on_monthly_pulse_state`, incorporated states only |
-| `state_nuclear_weapon_defense_chance_add` | the military base's Missile Defense production methods (plus national techs, the NPT guarantee, the orbital battlestation) | `nuclear_strike_success_chance` from `scope:target_state`; strike planners rank states by `nuclear_strike_target_score`; the journal entry's figure reads the capital |
+| `state_nuclear_weapon_defense_chance_add` | the military base's Missile Defense production methods and both Ground-to-Orbit Battery methods (`state_modifiers`; plus national techs, the NPT guarantee, the orbital battlestation) | `nuclear_strike_success_chance` from `scope:target_state`; strike planners rank states by `nuclear_strike_target_score`; the journal entry's figure reads the capital |
 
 ### 2b. State-typed, but only national grants
 

@@ -69,9 +69,9 @@ country_nd_silo_penetration_add = {
 
 # State-level: a strike's success chance subtracts the defence of the state it
 # lands on (nuclear_strike_success_chance). Techs, the NPT guarantee and the
-# orbital battlestation grant it nationally, so today every state of a country
-# carries the same value; a local grant (a building's state_modifiers) would
-# defend one state.
+# orbital battlestation grant it nationally; a local grant (a building's
+# state_modifiers) defends one state: the military base's Missile Defense
+# methods and the ground-to-orbit battery's methods (0.05, one level a state).
 state_nuclear_weapon_defense_chance_add = {
 	color = good
 	percent = yes

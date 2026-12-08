@@ -447,7 +447,9 @@ us put a fleet of 100 of each role at Earth (with none of ours there, a blockade
    state's modifiers show "Fire on Hostile Fleets at Earth" (and with Ground Lasers "Low-Orbit Debris Swept in Peace",
    +0.01 a level, not +0). With an enemy fleet at Earth the battle report comes each month and the enemy loses about
    0.1 × the batteries' fire a month; the batteries lose nothing and don't lift a blockade. Kinetic Interceptors raise
-   the low debris pool a little (0.02 a point fired); Ground Lasers don't.
+   the low debris pool a little (0.02 a point fired); Ground Lasers don't. Either method also shows "Nuclear Strike
+   Defense Chance +5%" (less at partial staffing): with an enemy nuclear strike aimed at that state, the strike's
+   defense line and success chance are 5 points better for us than for a neighbouring state with no battery.
 5. **Sweeping.** At peace with Ground Lasers running, the Orbit row's low pool falls each month by 0.01 a level beyond
    its decay and the high pool is untouched; at war the sweep stops. The `battery_sweep` line above reads OK.
 6. **Orbital superiority.** At war with our fleets at Earth and the enemy's weaker there (or absent): our country's
