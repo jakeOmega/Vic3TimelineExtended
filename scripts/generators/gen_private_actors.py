@@ -6777,6 +6777,16 @@ def render_pv_picker_gui() -> str:
     return _block(out)
 
 
+def _pv_money_fig_loc(put, key: str, expr: str) -> str:
+    """A pounds figure in K/M form: ``key`` picks ``key_n`` (whole, under 1,000, either sign) or ``key_k`` (|K) and is
+    spliced where the figure goes as ``$key$``. Returns that splice."""
+    put(key, f"[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( {expr} ), '(CFixedPoint)1000' ), "
+             f"'{key}_n', '{key}_k' )]")
+    put(f"{key}_n", f"[{expr}|0]")
+    put(f"{key}_k", f"[{expr}|K]")
+    return f"${key}$"
+
+
 def pv_picker_loc_entries() -> dict:
     """The picker's per-grant figure strings (te_pa_pvg_<id>_*): what each row reads, from the table. The labels and
     the prose are hand-written (te_miscellaneous_l_english.yml)."""
@@ -6828,10 +6838,16 @@ def pv_picker_loc_entries() -> dict:
             why = "\\n".join(f"$te_pa_pvg_mode_{role}$\\n[GetScriptedGui('{sgui}').IsValidTooltip( {_pv_root()} )]"
                               for role, sgui in offers)
         put(f"te_pa_pvgen_{i}_tile_why", f"\\n\\n$te_pa_pvg_tile_why$\\n{why}")
-        # upkeep, live and as the row holds it
+        # upkeep, live and as the row holds it. Pounds read K/M (42M, not 42000000), through a switch that prints a
+        # figure under 1,000 whole, since |K prints a small one as 0.00K (scripting_best_practices.md, "`|K`
+        # Abbreviates Every Figure, Zero Included"); the three figures take a key each (_pv_money_fig_loc), spliced as $key$.
         for axis in _pv_axes(g):
-            live = f"[{_sv(f'te_pa_gen_pvr_upk_{i}_{axis}')}|0]"
-            held_fig = f"[{_rv(f'te_pa_r_pv_{i}_up_{axis}')}|0]"
+            if axis == "exp":
+                live = _pv_money_fig_loc(put, f"te_pa_pvgen_{i}_upk_exp_live_fig", _sv(f"te_pa_gen_pvr_upk_{i}_exp"))
+                held_fig = _pv_money_fig_loc(put, f"te_pa_pvgen_{i}_upk_exp_held_fig", _rv(f"te_pa_r_pv_{i}_up_exp"))
+            else:
+                live = f"[{_sv(f'te_pa_gen_pvr_upk_{i}_{axis}')}|0]"
+                held_fig = f"[{_rv(f'te_pa_r_pv_{i}_up_{axis}')}|0]"
             word = f"$te_pa_pvg_axis_{axis}$"
             put(f"te_pa_pvgen_{i}_upk_{axis}_v", f"#v {live}#! {word}")
             put(f"te_pa_pvgen_{i}_upk_{axis}_held_v", f"#v {held_fig}#! {word}")
@@ -6839,7 +6855,11 @@ def pv_picker_loc_entries() -> dict:
             if axis == "legit":
                 tip.append(f"$te_pa_pvg_legit_tt$ [GetPlayer.GetModifier.GetValueWithBreakdownFor('country_pv_{i}_legit_add')]")
             else:
-                base = f"#v [{_sv(f'te_pa_gen_pvr_base_{i}_{axis}')}|0]#!"
+                if axis == "exp":
+                    base = "#v " + _pv_money_fig_loc(put, f"te_pa_pvgen_{i}_upk_exp_base_fig",
+                                                     _sv(f"te_pa_gen_pvr_base_{i}_exp")) + "#!"
+                else:
+                    base = f"#v [{_sv(f'te_pa_gen_pvr_base_{i}_{axis}')}|0]#!"
                 priced = g.law_priced and (not g.law_axes or axis in g.law_axes)
                 if priced:
                     tip.append(f"$te_pa_pvg_upk_base$ {base}, $te_pa_pvg_upk_times$ #v [{_sv(f'te_pa_gen_pvr_law_{i}')}|2]#!"

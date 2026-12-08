@@ -260,19 +260,26 @@ te_pa_pv_proc_press_value = {
 		value = te_pa_pv_proc_press_mult
 	}
 }
-# Company scope. The contract's share of GDP a year.
-te_pa_pv_proc_share_value = {
-	value = te_pa_funds_level_share
-	multiply = te_pa_pv_proc_gdp_per_share
+# Company scope. The most a contract can be a year, pounds: the cap's share of GDP.
+te_pa_pv_proc_cap_value = {
+	value = 0
+	owner ?= { add = gdp }
+	multiply = te_pa_pv_proc_gdp_cap
 	min = 0
-	max = te_pa_pv_proc_gdp_cap
 }
-# Company scope. The contract a year, pounds (GDP is yearly).
+# Company scope. The contract a year, pounds (GDP is yearly): GDP per building level, times the firm's levels, times a
+# tenth, held to the cap. Values are stored in units of 1e-5, so the firm's share of the country's levels is never
+# multiplied in as a fraction: a small firm's share (0.00004) times a tenth is 0.000004, which the engine stores as 0,
+# and its contract read 0 a week however much GDP the country had. GDP over the country's levels is a large figure
+# that keeps its digits, so it goes first (scripting_best_practices.md, "Values are stored in units of 1e-5").
 te_pa_pv_proc_year_value = {
 	value = 0
 	owner ?= { add = gdp }
-	multiply = te_pa_pv_proc_share_value
+	divide = te_pa_home_levels_floor
+	multiply = te_pa_v_levels
+	multiply = te_pa_pv_proc_gdp_per_share
 	min = 0
+	max = te_pa_pv_proc_cap_value
 }
 # Company scope. The contract a week, pounds: its upkeep on the treasury axis (te_pa_gen_pv_proc_up_exp; the
 # te_pa_pv_exp modifier's unit is a weekly pound).

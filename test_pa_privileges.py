@@ -719,9 +719,14 @@ class PackageTwoTest(unittest.TestCase):
         self.assertEqual(n["te_pa_pv_proc_press_mult"], 0.5)
         self.assertAlmostEqual(n["te_pa_pv_proc_gdp_per_share"], relief["te_pa_relief_gdp_per_share"] / 2)
         self.assertAlmostEqual(n["te_pa_pv_proc_gdp_cap"], relief["te_pa_relief_gdp_cap"] / 2)
-        share = flat(block(PV_VALUES, "te_pa_pv_proc_share_value"))
-        self.assertEqual(share, "value = te_pa_funds_level_share multiply = te_pa_pv_proc_gdp_per_share min = 0 "
-                                "max = te_pa_pv_proc_gdp_cap")
+        # GDP over the country's levels first, then the firm's levels and a tenth, then the cap: the engine stores
+        # units of 1e-5, so a small firm's share times a tenth (0.00004 x 0.1) was 0 and its contract read 0 a week
+        year = flat(block(PV_VALUES, "te_pa_pv_proc_year_value"))
+        self.assertEqual(year, "value = 0 owner ?= { add = gdp } divide = te_pa_home_levels_floor "
+                               "multiply = te_pa_v_levels multiply = te_pa_pv_proc_gdp_per_share min = 0 "
+                               "max = te_pa_pv_proc_cap_value")
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_proc_cap_value")),
+                         "value = 0 owner ?= { add = gdp } multiply = te_pa_pv_proc_gdp_cap min = 0")
         goals = "common/script_values/te_pa_goals_values.txt"
         for goal in ("te_pa_p_market_value", "te_pa_p_survival_value"):
             self.assertIn("multiply = te_pa_pv_proc_press_value", flat(block(goals, goal)), goal)
@@ -752,6 +757,43 @@ class PackageTwoTest(unittest.TestCase):
         resume = flat(block(PV_EFFECTS, "te_pa_pv_resume"))
         for var in ("te_pa_pv_seat", "te_pa_pv_proc", "te_pa_pv_proc_paid"):
             self.assertIn(f"te_pa_month_shift = {{ VAR = {var} }}", resume)
+
+    def test_a_small_firms_contract_survives_the_engines_units(self):
+        """The engine stores values in units of 1e-5 (scripting_best_practices.md), truncating each step. The old
+        order, GDP x (levels / home levels x a tenth), cut a small firm's share to 0 and its contract read 0 a week
+        (the Megaproject Anchor Tenant tooltip, 2026-12-08); the new order is run here in those units."""
+        unit = 100000
+
+        def fx(x):
+            return int(x * unit)
+
+        def mul(a, b):
+            return a * b // unit
+
+        def div(a, b):
+            return a * unit // b
+
+        gdp, home, per_share, cap, weeks = fx(2.4e12), fx(60000), fx(0.1), fx(0.0025), fx(52)
+
+        def old_week(levels):
+            share = min(div(fx(levels), home), fx(1))
+            share = min(mul(share, per_share), cap)
+            return div(mul(gdp, share), weeks)
+
+        def new_week(levels):
+            year = mul(mul(div(gdp, home), fx(levels)), per_share)
+            return div(min(year, mul(gdp, cap)), weeks)
+
+        for levels in (1, 2, 3):
+            self.assertEqual(old_week(levels), 0, "the old order's weekly sum for a firm of %d levels" % levels)
+            # a tenth of the firm's levels' share of GDP, a week: 2.4e12 / 60000 x levels x 0.1 / 52
+            self.assertAlmostEqual(new_week(levels) / unit, 2.4e12 / 60000 * levels * 0.1 / 52, delta=1)
+        # a large firm still meets the cap: a quarter of a percent of GDP a year, a week
+        self.assertAlmostEqual(new_week(5000) / unit, 2.4e12 * 0.0025 / 52, delta=1)
+        # and the order in the files is the new one: nothing under 1 is multiplied in before GDP
+        year = flat(block(PV_VALUES, "te_pa_pv_proc_year_value"))
+        self.assertLess(year.index("add = gdp"), year.index("divide = te_pa_home_levels_floor"))
+        self.assertLess(year.index("divide = te_pa_home_levels_floor"), year.index("multiply = te_pa_pv_proc_gdp_per_share"))
 
     def test_an_ai_governments_rules(self):
         quarter = flat(block(PV_EFFECTS, "te_pa_pv_ai_quarter"))

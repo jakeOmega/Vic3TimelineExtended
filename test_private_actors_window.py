@@ -2031,7 +2031,9 @@ class ConcessionSurfacesTest(unittest.TestCase):
         self.assertIn("'te_pa_link_privilege'", self.row)
         self.assertIn("'te_pa_aw_l_trade'", self.row)
         self.assertIn("'te_pa_aw_cn_pay_value'", self.row)
-        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')|D0", self.loc["te_pa_aw_cn_pay_value"])
+        # in K/M through the small-figure switch (test_pa_money_figures.py), which reads the same value
+        self.assertIn("$te_pa_fig_page_cn_pay_q$", self.loc["te_pa_aw_cn_pay_value"])
+        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')|K", self.loc["te_pa_fig_page_cn_pay_q_k"])
         # unpaid: the word, never a bare 0
         self.assertIn("'te_pa_aw_cn_unpaid_value'", self.row)
         value = self.row[self.row.index("'te_pa_aw_cn_unpaid_value'") - 300:self.row.index("'te_pa_aw_cn_unpaid_value'")]
@@ -2042,8 +2044,12 @@ class ConcessionSurfacesTest(unittest.TestCase):
         branches = _custom_branches("te_pa_cn_pay_hover")
         self.assertIn("te_pa_cn_priv_tt", branches.values())
         priv = self.loc["te_pa_cn_priv_tt"]
+        # each figure in K/M through its small-figure switch (test_pa_money_figures.py), which reads the same value
         for name in ("te_pa_page_cn_pay_q", "te_pa_ab_pw"):
-            self.assertIn(f"ScriptValue('{name}')" if not name.startswith("te_pa_ab_") else f"('{name}')", priv, name)
+            fig = "te_pa_fig_" + name[len("te_pa_"):]
+            self.assertIn(f"${fig}$", priv, name)
+            self.assertIn(f"ScriptValue('{name}')" if not name.startswith("te_pa_ab_") else f"('{name}')",
+                          self.loc[fig], name)
         self.assertIn("$te_pa_cn_host_privileges$", priv)
         rule = self.loc["concept_te_pa_privilege_desc"]
         for name in ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
@@ -2053,7 +2059,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
             self.assertIn(words, rule)
         self.assertIn("te_pa_cn_unpaid_tt", branches.values())
         # the host's Abroad row shows the privilege as its cost, a week, as its budget does
-        self.assertIn("te_pa_ab_pw", self.loc["te_pa_cn_pay_here_cost"])
+        self.assertIn("$te_pa_fig_ab_pw$", self.loc["te_pa_cn_pay_here_cost"])
         self.assertIn("a week", self.loc["te_pa_cn_pay_here_cost"])
         self.assertIn("GetCustom('te_pa_cn_pay_here')", self.loc["te_pa_ab_here_line2"])
         self.assertIn("GetCustom('te_pa_cn_pay_out')", self.loc["te_pa_ab_out_line2"])
@@ -2072,8 +2078,10 @@ class ConcessionSurfacesTest(unittest.TestCase):
         self.assertEqual(self.loc["te_pa_aw_cn_sf"], "[Concept('concept_te_pa_privilege','Pays for Itself')]")
         # the hover: its own pay and upkeep; what it means, the concept
         tt = self.loc["te_pa_cn_sf_tt"]
-        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')", tt)
-        self.assertIn("GetVariableValue('te_pa_ab_upk')", tt)
+        self.assertIn("$te_pa_fig_page_cn_pay_q$", tt)
+        self.assertIn("$te_pa_fig_ab_upk$", tt)
+        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')", self.loc["te_pa_fig_page_cn_pay_q"])
+        self.assertIn("GetVariableValue('te_pa_ab_upk')", self.loc["te_pa_fig_ab_upk"])
         rule = self.loc["concept_te_pa_privilege_desc"]
         self.assertIn("Pays for Itself", rule)
         self.assertIn("retrenchment", rule)
@@ -2091,7 +2099,8 @@ class ConcessionSurfacesTest(unittest.TestCase):
                       _txt_block(self.values, "te_pa_page_funds_read"))
         # a trading post's own figure on its Abroad row: new money too, and on the card its week's and quarter's
         self.assertIn("new money", self.loc["te_pa_cn_pay_out_trade"])
-        self.assertIn("GetVariableValue('te_pa_ab_tw')", self.loc["te_pa_cn_trade_tt"])
+        self.assertIn("$te_pa_fig_ab_tw$", self.loc["te_pa_cn_trade_tt"])
+        self.assertIn("GetVariableValue('te_pa_ab_tw')", self.loc["te_pa_fig_ab_tw"])
 
     def test_a_quiet_concession_hides_its_basis(self):
         at = self.fill.index("limit = { var:te_pa_ab_quiet ?= 1 }")
