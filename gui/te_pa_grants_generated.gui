@@ -170,6 +170,11 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_charter_conn" }
 					blockoverride "row_value" { text = "te_pa_pvg_charter_conn_v" }
 				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_charter_resent_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_charter_resent" }
+					blockoverride "row_value" { text = "te_pa_pvg_charter_resent_v" }
+				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
 				}
@@ -393,6 +398,7 @@ types te_pa_grants_generated
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_champ_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_champ_upk_auth_held_v" }
@@ -552,6 +558,7 @@ types te_pa_grants_generated
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_seat_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_seat_upk_auth_held_v" }
@@ -706,11 +713,13 @@ types te_pa_grants_generated
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc_up_exp'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_proc_upk_exp_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_exp" }
 					blockoverride "row_value" { text = "te_pa_pvgen_proc_upk_exp_held_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_proc_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_proc_upk_auth_held_v" }
@@ -893,11 +902,13 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_ovs_negfv_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs_up_bur'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovs_upk_bur_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
 					blockoverride "row_value" { text = "te_pa_pvgen_ovs_upk_bur_held_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovs_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_ovs_upk_auth_held_v" }
@@ -1070,6 +1081,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_gold_negfv_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold_up_bur'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_gold_upk_bur_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
 					blockoverride "row_value" { text = "te_pa_pvgen_gold_upk_bur_held_v" }
@@ -1190,6 +1202,11 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvg_imp_once_firm_v" }
 								}
 								te_pa_pv_mrow = {
+									blockoverride "row_tip" { tooltip = "te_pa_pvgen_ip_resent_tt" }
+									blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
+									blockoverride "row_value" { text = "te_pa_pvgen_ip_resent_v" }
+								}
+								te_pa_pv_mrow = {
 									blockoverride "row_tip" { tooltip = "te_pa_pvgen_ip_upk_auth_tt" }
 									blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 									blockoverride "row_value" { text = "te_pa_pvgen_ip_upk_auth_v" }
@@ -1242,6 +1259,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_ip_negfv_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ip_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_ip_upk_auth_held_v" }
@@ -1270,6 +1288,12 @@ types te_pa_grants_generated
 					blockoverride "row_tip" { tooltip = "te_pa_pvg_burden_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_burden" }
 					blockoverride "row_value" { text = "te_pa_pvgen_ip_burden_held_v" }
+				}
+				te_pa_pv_row = {
+					visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip_neg'), '(CFixedPoint)0' ) )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ip_resent_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ip_resent_v" }
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
@@ -1766,16 +1790,19 @@ types te_pa_grants_generated
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat_up_bur'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_pat_upk_bur_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
 					blockoverride "row_value" { text = "te_pa_pvgen_pat_upk_bur_held_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_pat_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_pat_upk_auth_held_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat_up_legit'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_pat_upk_legit_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_legit" }
 					blockoverride "row_value" { text = "te_pa_pvgen_pat_upk_legit_held_v" }
@@ -1929,11 +1956,13 @@ types te_pa_grants_generated
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_media_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_media_upk_auth_held_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media_up_legit'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_media_upk_legit_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_legit" }
 					blockoverride "row_value" { text = "te_pa_pvgen_media_upk_legit_held_v" }
@@ -2121,11 +2150,13 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_ovo_negfv_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_up_bur'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovo_upk_bur_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
 					blockoverride "row_value" { text = "te_pa_pvgen_ovo_upk_bur_held_v" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovo_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_ovo_upk_auth_held_v" }
@@ -2268,6 +2299,7 @@ types te_pa_grants_generated
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
 				}
 				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_up_auth'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_thr_upk_auth_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
 					blockoverride "row_value" { text = "te_pa_pvgen_thr_upk_auth_held_v" }

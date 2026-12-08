@@ -6551,11 +6551,14 @@ def _pv_button(pick, role: str, indent: str) -> list:
 
 
 def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row") -> list:
+    """An upkeep row an axis. Held, a row shows only while the row's held figure is above 0: an axis charged only
+    while a liability is imposed reads 0 under an agreement ("Upkeep 0 authority" beside the bureaucracy, seen in
+    game 2026-12-08). The held figures have min = 0, so 0 is "not charged"."""
     out = []
     for axis in axes:
         key = f"te_pa_pvgen_{g.id}_upk_{axis}"
         out += _pv_row(f"te_pa_pvg_l_upk_{axis}", f"{key}_{'v' if live else 'held_v'}", f"{key}_tt", kind=kind,
-                       indent=indent)
+                       visible=None if live else _gt0(_rv(f"te_pa_r_pv_{g.id}_up_{axis}")), indent=indent)
     return out
 
 
@@ -6635,6 +6638,10 @@ def _pv_section(g, pick) -> list:
                 else:
                     off += _pv_row("te_pa_pvg_l_once", f"te_pa_pvg_imp_once_{g.kind}_v", f"te_pa_pvg_imp_once_{g.kind}_tt",
                                    kind="te_pa_pv_mrow", indent=m)
+                if g.resented_by:
+                    # te_pa_gen_pv_resent_refresh charges it only while imposed (resent_coerced: IP Licensing)
+                    off += _pv_row("te_pa_pvg_l_resent", f"te_pa_pvgen_{g.id}_resent_v", f"te_pa_pvgen_{g.id}_resent_tt",
+                                   kind="te_pa_pv_mrow", indent=m)
                 off += _pv_upkeep_rows(g, [a for a in _pv_axes(g) if a not in shared_axes], True, m,
                                        kind="te_pa_pv_mrow")
                 off += _pv_row("te_pa_pvg_l_burden", f"te_pa_pvgen_w{g.weight}_burden_v", "te_pa_pvg_burden_tt",
@@ -6678,6 +6685,11 @@ def _pv_section(g, pick) -> list:
         on += _pv_part("te_pa_pvg_h_age", j)
         on += _pv_row("te_pa_pvg_l_held", f"te_pa_pvgen_{g.id}_years_v", None, indent=j)
         on += _pv_row("te_pa_pvg_l_burden", f"te_pa_pvgen_{g.id}_burden_held_v", "te_pa_pvg_burden_tt", indent=j)
+        if g.resented_by:
+            # while it stands imposed (an agreement draws no resentment: te_pa_gen_pv_resent_refresh)
+            on += _pv_row("te_pa_pvg_l_resent", f"te_pa_pvgen_{g.id}_resent_v", f"te_pa_pvgen_{g.id}_resent_tt",
+                          visible=f"Not( {_gt0(_rv(f'te_pa_r_pv_{g.id}_neg'))} )" if "negotiated" in g.modes else None,
+                          indent=j)
         on += [f"{j}te_pa_pv_buttons = {{", f'{j}\tblockoverride "buttons" {{']
         on += _pv_button(pick, "lift", j + "\t\t")
         on += [f"{j}\t}}", f"{j}}}"]
@@ -6685,15 +6697,38 @@ def _pv_section(g, pick) -> list:
     return lines + off + on + ["\t\t}"]
 
 
-def _pv_tile(g, pick) -> list:
+_PV_MINE = "And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )"
+# "Our own page" in text: a tooltip on a datamodel item's widget sees ScriptContainer and the globals, never Country
+# (GUI guide gotcha #24; the tiles' hovers failed every frame on Country.IsLocalPlayer in game, 2026-12-08). The
+# foreign view (te_pa_actor_foreign) is the one page of another country's actor, and every other opener clears it.
+_PV_OURS_LOC = "Not( GetVariableSystem.Exists('te_pa_actor_foreign') )"
+_PV_MINE_LOC = f"And( {_PV_OURS_LOC}, Not( GetMetaPlayer.IsObserver ) )"
+
+
+def _pv_tile_held(g, loc: bool = False) -> str:
+    """The tile's "held": a covert grant shows as held on its own government's page only (§ 6.2), as its line did.
+    The tile's hover chooses the held line by this same test (loc: read without Country)."""
     held = _pv_held(g)
     if g.covert_law:
-        # a covert grant shows as held on its own government's page only (§ 6.2), as its line did
-        held = f"And( {held}, Or( Not( {_gt0(_rv(f'te_pa_r_pv_{g.id}_cov'))} ), Country.IsLocalPlayer ) )"
-    offers = [a for a in pick.actions if a[0] in _pv_offers(g)]
-    valid = [f"GetScriptedGui('{sgui}').IsValid( {_pv_root()} )" for _, sgui, _, _ in offers]
-    valid_any = valid[0] if len(valid) == 1 else f"Or( {valid[0]}, {valid[1]} )"
-    mine = "And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )"
+        ours = _PV_OURS_LOC if loc else "Country.IsLocalPlayer"
+        held = f"And( {held}, Or( Not( {_gt0(_rv(f'te_pa_r_pv_{g.id}_cov'))} ), {ours} ) )"
+    return held
+
+
+def _pv_tile_offers(g, pick) -> list:
+    """The actions a tile is "Available" by, as (role, scripted GUI)."""
+    return [(role, sgui) for role, sgui, _, _ in pick.actions if role in _pv_offers(g)]
+
+
+def _pv_tile_valid(g, pick) -> str:
+    valid = [f"GetScriptedGui('{sgui}').IsValid( {_pv_root()} )" for _, sgui in _pv_tile_offers(g, pick)]
+    return valid[0] if len(valid) == 1 else f"Or( {valid[0]}, {valid[1]} )"
+
+
+def _pv_tile(g, pick) -> list:
+    held = _pv_tile_held(g)
+    valid_any = _pv_tile_valid(g, pick)
+    mine = _PV_MINE
     return [
         "\t\t\tte_pa_pv_tile = {",
         f"\t\t\t\tonclick = \"[GetVariableSystem.Set( 'te_pa_pv_pick', '{g.id}' )]\"",
@@ -6778,8 +6813,21 @@ def pv_picker_loc_entries() -> dict:
             put(f"te_pa_pvgen_{i}_status", f"[SelectLocalization( {held}, 'te_pa_pvgen_{i}_status_on', 'te_pa_pvg_status_off' )]")
             put(f"te_pa_pvgen_{i}_status_on", f"$te_pa_pvg_status_held$ {years}.")
         put(f"te_pa_pvgen_{i}_years_v", years)
-        put(f"te_pa_pvgen_{i}_tile_tt", f"[SelectLocalization( {_pv_held(g)}, 'te_pa_pv_line_{i}_tt', 'te_pa_pvgen_{i}_tile_off_tt' )]")
-        put(f"te_pa_pvgen_{i}_tile_off_tt", f"#b {name}#!\\n$concept_te_pa_pv_{PV_CONCEPT.get(i, i)}_desc$\\n\\n$te_pa_pvg_tile_click$")
+        put(f"te_pa_pvgen_{i}_tile_tt",
+            f"[SelectLocalization( {_pv_tile_held(g, loc=True)}, 'te_pa_pv_line_{i}_tt', 'te_pa_pvgen_{i}_tile_off_tt' )]")
+        # not held: the grant's text, then on our own page the click and, while no offer is valid, its reasons
+        # (§ 4: "why it is unavailable where it is")
+        put(f"te_pa_pvgen_{i}_tile_off_tt", f"#b {name}#!\\n$concept_te_pa_pv_{PV_CONCEPT.get(i, i)}_desc$"
+                                           f"[SelectLocalization( {_PV_MINE_LOC}, 'te_pa_pvgen_{i}_tile_mine_tt', 'te_pa_empty' )]")
+        put(f"te_pa_pvgen_{i}_tile_mine_tt", f"\\n\\n$te_pa_pvg_tile_click$"
+                                            f"[SelectLocalization( {_pv_tile_valid(g, p)}, 'te_pa_empty', 'te_pa_pvgen_{i}_tile_why' )]")
+        offers = _pv_tile_offers(g, p)
+        if len(offers) == 1:
+            why = f"[GetScriptedGui('{offers[0][1]}').IsValidTooltip( {_pv_root()} )]"
+        else:
+            why = "\\n".join(f"$te_pa_pvg_mode_{role}$\\n[GetScriptedGui('{sgui}').IsValidTooltip( {_pv_root()} )]"
+                              for role, sgui in offers)
+        put(f"te_pa_pvgen_{i}_tile_why", f"\\n\\n$te_pa_pvg_tile_why$\\n{why}")
         # upkeep, live and as the row holds it
         for axis in _pv_axes(g):
             live = f"[{_sv(f'te_pa_gen_pvr_upk_{i}_{axis}')}|0]"
@@ -6802,6 +6850,11 @@ def pv_picker_loc_entries() -> dict:
                 if axis in g.coerced_axes:
                     tip.append("$te_pa_pvg_upk_coerced$")
             put(f"te_pa_pvgen_{i}_upk_{axis}_tt", "\\n".join(tip))
+        if g.resented_by:
+            who = (f"${g.resented_by}$" if g.resented_by.startswith("ig_") else
+                   "$te_pa_pvg_resent_demand$" if g.resented_by == "demand_hostile" else "$te_pa_pvg_resent_business$")
+            put(f"te_pa_pvgen_{i}_resent_v", who)
+            put(f"te_pa_pvgen_{i}_resent_tt", f"$te_pa_pvg_resent_tt_a$ #v {g.weight}#! $te_pa_pvg_resent_tt_b$")
         if g.side == "privilege":
             if g.pays_favor or p.favor:
                 gfv = f"[{_sv(f'te_pa_gen_pvr_gfv_{i}')}|0]"
@@ -6809,11 +6862,6 @@ def pv_picker_loc_entries() -> dict:
                                               f"'te_pa_pvgen_{i}_favor_pay', 'te_pa_pvg_favor_none' )]")
                 put(f"te_pa_pvgen_{i}_favor_pay", f"#P +{gfv}#!")
                 put(f"te_pa_pvgen_{i}_favor_tt", "$te_pa_pvg_favor_tt$")
-            if g.resented_by:
-                who = (f"${g.resented_by}$" if g.resented_by.startswith("ig_") else
-                       "$te_pa_pvg_resent_demand$" if g.resented_by == "demand_hostile" else "$te_pa_pvg_resent_business$")
-                put(f"te_pa_pvgen_{i}_resent_v", who)
-                put(f"te_pa_pvgen_{i}_resent_tt", f"$te_pa_pvg_resent_tt_a$ #v {g.weight}#! $te_pa_pvg_resent_tt_b$")
             w = g.weight
             put(f"te_pa_pvgen_{i}_entr_tt", f"$te_pa_pvg_entr_tt_a$ #v {w}#! $te_pa_pvg_entr_tt_b$ "
                                           f"#v [{_sv(f'te_pa_gen_pvr_part15_{i}')}|2]#! $te_pa_pvg_entr_tt_c$")

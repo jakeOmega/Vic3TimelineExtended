@@ -2415,7 +2415,7 @@ PV_PICKER: tuple = (
     PvPick("charter", _ICONS + "company_charter_icons/monopoly_charter.dds",
            (("grant", "te_pa_sa_charter_sgui", "te_pa_sa_charter_btn", "te_pa_sa_charter_btn_tt"),
             ("revoke", "te_pa_pv_charter_revoke_sgui", "te_pa_pv_charter_revoke_btn", "te_pa_pv_charter_revoke_btn_tt")),
-           now_rows=(("conn", False),), year_rows=(("mono", True), ("cartel", True)),
+           now_rows=(("conn", False), ("resent", True)), year_rows=(("mono", True), ("cartel", True)),
            favor=("te_pa_favor_charter", "OR = { NOT = { has_variable = te_pa_fv_charter_month } "
                                          "var:te_pa_fv_charter_month <= te_pa_fv_again_cut }")),
     PvPick("champ", _ICONS + "law_icons/state_capitalism.dds",

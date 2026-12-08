@@ -6666,9 +6666,11 @@ types te_pa_widget_types
 	### te_pa_pv_grid_org, te_pa_pv_popup_firm, te_pa_pv_popup_org), one instance
 	### a grant from private_actors_config.PV_PICKER; these are their shapes.
 
-	### A grant's tile, 114 x 124, four to the card's 480 (spacing 8): its icon
+	### A grant's tile, 114 x 132, four to the card's 480 (spacing 8): its icon
 	### in a 52 inset box, its concept name at 16 (two lines at most; the
-	### longest, "Patronage Appointments", takes two) and a status word. Lit
+	### longest, "Patronage Appointments", takes two: a line is 22 high at 16,
+	### so the box is 46, and at 40 the game cut each long name to one line
+	### with "...", seen 2026-12-08) and a status word. Lit
 	### with the selection frame while the actor holds it ("tile_held"),
 	### dimmed to 0.45 while not ("tile_alpha", on each of its parts so the
 	### button's own hover stays whole). A click opens the popup on it; the
@@ -6679,7 +6681,7 @@ types te_pa_widget_types
 	### country's firm, read-only).
 	type te_pa_pv_tile = button {
 		using = clean_button
-		size = { 114 124 }
+		size = { 114 132 }
 
 		icon = {
 			size = { 100% 100% }
@@ -6706,7 +6708,7 @@ types te_pa_widget_types
 		textbox = {
 			position = { 0 64 }
 			parentanchor = hcenter
-			size = { 108 40 }
+			size = { 108 46 }
 			multiline = yes
 			align = hcenter|top
 			using = te_pa_fontsize_overview
@@ -6714,7 +6716,7 @@ types te_pa_widget_types
 			block "tile_alpha" {}
 		}
 		textbox = {
-			position = { 0 104 }
+			position = { 0 110 }
 			parentanchor = hcenter
 			size = { 108 18 }
 			align = hcenter|nobaseline
@@ -6723,7 +6725,7 @@ types te_pa_widget_types
 			block "tile_word_held" {}
 		}
 		textbox = {
-			position = { 0 104 }
+			position = { 0 110 }
 			parentanchor = hcenter
 			size = { 108 18 }
 			align = hcenter|nobaseline
@@ -6732,7 +6734,7 @@ types te_pa_widget_types
 			block "tile_word_open" {}
 		}
 		textbox = {
-			position = { 0 104 }
+			position = { 0 110 }
 			parentanchor = hcenter
 			size = { 108 18 }
 			align = hcenter|nobaseline
@@ -6742,7 +6744,7 @@ types te_pa_widget_types
 			block "tile_word_shut" {}
 		}
 		textbox = {
-			position = { 0 104 }
+			position = { 0 110 }
 			parentanchor = hcenter
 			size = { 108 18 }
 			align = hcenter|nobaseline

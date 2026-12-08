@@ -1594,6 +1594,20 @@ class PickerGuiTest(unittest.TestCase):
                 popup = gui[gui.index(f"type te_pa_pv_popup_{g.kind} = "):]
                 self.assertEqual(popup.count(f"HasValue( 'te_pa_pv_pick', '{g.id}' )"), 1)
 
+    def test_a_held_upkeep_row_hides_at_nothing(self):
+        # seen in game 2026-12-08: Special Oversight held by agreement drew "Upkeep 0 authority" beside its
+        # bureaucracy, the authority being charged only while imposed. A held upkeep row shows only while its own
+        # held figure is above 0 (the held figures are never negative: each upkeep value has min = 0).
+        gui = text(PICKER_GUI)
+        held = list(re.finditer(r'text = "te_pa_pvgen_(\w+?)_upk_(\w+)_held_v"', gui))
+        self.assertTrue(held)
+        for m in held:
+            grant, axis = m.groups()
+            with self.subTest(grant=grant, axis=axis):
+                row = gui[gui.rindex("te_pa_pv_", 0, m.start()):m.start()]
+                self.assertIn(f"GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_{grant}_up_{axis}'),"
+                              " '(CFixedPoint)0' )", row)
+
     def test_each_button_acts_and_closes_the_pick(self):
         gui = text(PICKER_GUI)
         for p in cfg.PV_PICKER:
@@ -1640,6 +1654,78 @@ class PickerGuiTest(unittest.TestCase):
                 for key in ("name", "side", "status", "word", "tile_tt"):
                     self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_{key}:0 ")
 
+
+    @staticmethod
+    def _loc(loc: str, key: str) -> str:
+        return re.search(rf'(?m)^ {key}:0 "(.*)"$', loc).group(1)
+
+    def test_a_tile_hover_keeps_the_covert_test(self):
+        # the tile draws a covert grant as held on its own government's page only (§ 6.2); its hover must choose
+        # the held line by the same test, or another country's page shows the covert grant's line on hover
+        loc = text(LOC_GENERATED)
+        for g in cfg.PV_GRANTS:
+            if g.covert_law:
+                with self.subTest(grant=g.id):
+                    tip = self._loc(loc, f"te_pa_pvgen_{g.id}_tile_tt")
+                    self.assertIn(f"te_pa_r_pv_{g.id}_cov", tip)
+                    self.assertIn("GetVariableSystem.Exists('te_pa_actor_foreign')", tip)
+
+    def test_resentment_shows_where_the_script_charges_it(self):
+        # the review of 2026-12-08: a grant some group resents says so in the popup, in the part where the script
+        # charges it (te_pa_gen_pv_resent_refresh): a privilege on granting, a liability charged only while imposed
+        # (resent_coerced) in the Imposed column and, held, only while it is not negotiated
+        gui = text(PICKER_GUI)
+        loc = text(LOC_GENERATED)
+        for g in cfg.PV_GRANTS:
+            if not g.resented_by:
+                continue
+            with self.subTest(grant=g.id):
+                popup = gui[gui.index(f"HasValue( 'te_pa_pv_pick', '{g.id}' )"):]
+                popup = popup[:popup.index("HasValue( 'te_pa_pv_pick'", 10) if "HasValue( 'te_pa_pv_pick'" in popup[10:]
+                              else len(popup)]
+                rows = popup.count(f'text = "te_pa_pvgen_{g.id}_resent_v"')
+                self.assertEqual(rows, 2 if g.side == "liability" else 1)
+                self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_resent_v:0 ")
+                if g.resent_coerced:
+                    imposed = popup[popup.index('text = "te_pa_pvg_mode_imp"'):]
+                    self.assertIn(f'text = "te_pa_pvgen_{g.id}_resent_v"', imposed[:imposed.index('"column_button"')])
+                    held = popup[popup.rindex(f'te_pa_pvgen_{g.id}_resent_v', 0) - 400:]
+                    self.assertIn(f"te_pa_r_pv_{g.id}_neg", held[:400])
+
+    def test_the_charter_names_the_petty_bourgeoisie(self):
+        # granting a charter puts te_pa_charter_resented on the Petty Bourgeoisie (te_pa_charter_cost); its On Granting
+        # part says so, with the modifier's own figure
+        charter = next(p for p in cfg.PV_PICKER if p.id == "charter")
+        self.assertIn(("resent", True), charter.now_rows)
+        mod = re.search(r"te_pa_charter_resented = \{[^}]*interest_group_approval_add = (-?\d+)",
+                        text("common/static_modifiers/te_pa_modifiers.txt")).group(1)
+        misc = text("localization/english/te_miscellaneous_l_english.yml")
+        self.assertIn(f"#R {mod}#!", self._loc(misc, "te_pa_pvg_charter_resent_v"))
+
+    def test_the_picker_text_reads_no_country(self):
+        # a tooltip on a datamodel item's widget sees ScriptContainer and the globals, never Country (GUI guide
+        # gotcha #24): the tile hovers' "Country.IsLocalPlayer" failed every frame in game on 2026-12-08 (481
+        # "FetchData failed" lines in a few seconds of hover). "Our own page" is the foreign view's key instead.
+        loc = text(LOC_GENERATED)
+        for m in re.finditer(r'(?m)^ (te_pa_pvgen_\w+):0 "(.*)"$', loc):
+            with self.subTest(key=m.group(1)):
+                self.assertNotIn("Country.", m.group(2))
+
+    def test_a_shut_tile_says_why(self):
+        # the picker spec § 4: a tile not held gives "why it is unavailable where it is" (seen missing in game
+        # 2026-12-08): on our own page, when no offer is valid, the hover lists each offer's reasons
+        loc = text(LOC_GENERATED)
+        for p in cfg.PV_PICKER:
+            g = next(x for x in cfg.PV_GRANTS if x.id == p.id)
+            offers = ["grant"] if g.side == "privilege" else ["neg", "imp"]
+            with self.subTest(grant=p.id):
+                self.assertIn(f"te_pa_pvgen_{p.id}_tile_mine_tt", self._loc(loc, f"te_pa_pvgen_{p.id}_tile_off_tt"))
+                self.assertIn(f"te_pa_pvgen_{p.id}_tile_why", self._loc(loc, f"te_pa_pvgen_{p.id}_tile_mine_tt"))
+                why = self._loc(loc, f"te_pa_pvgen_{p.id}_tile_why")
+                for role, sgui, _, _ in p.actions:
+                    if role in offers:
+                        self.assertIn(f"GetScriptedGui('{sgui}').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope )"
+                                      ".AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )", why)
 
 if __name__ == "__main__":
     unittest.main()

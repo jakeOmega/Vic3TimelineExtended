@@ -42,17 +42,21 @@ does to the actor over the years: Entrenchment, Boldness, Favor's resting level,
 
 ## 4. The grid
 
-The card keeps its subheading and its Entrenchment, overmighty and "none held" lines. The grant lines and the five
-button rows give way to two rows of tiles, each under a small heading that links its concept:
+The card keeps its subheading and its Entrenchment and overmighty lines. The grant lines, the "none held" line (the
+dimmed tiles say it) and the five button rows give way to two rows of tiles, each under a small heading that links its
+concept:
 
 | Actor | Privileges | Liabilities |
 |---|---|---|
 | Firm | Monopoly Charter, National Champion, Council Seat, Procurement Contract | Special Oversight, Golden Share, Compulsory IP Licensing, Cartel Rent Levy |
 | Organization | Legal Recognition, Patronage Appointments, State Media Access | Special Oversight, Targeted Throttling, Proscription |
 
-- **A tile** is 114 × 118, four to a 480 row (4 × 114 + 3 × 8); an organization's three sit in fixed slots centred
-  (style rule 8). Its icon (44) in an inset box (52), as the overview's boxes; under it the grant's concept name at
-  16, two lines at most ("Compulsory IP Licensing" is the longest, 23 letters, about 200 at 16: two lines of 106);
+- **A tile** is 114 × 132, four to a 480 row (4 × 114 + 3 × 8); an organization's three sit in the first three
+  slots, left-aligned under the row's heading, which is left-aligned too, so each slot sits where a firm's does
+  (as built, against the centring first planned). Its icon (44) in an inset box (52), as the overview's boxes; under it the
+  grant's concept name at 16 in a box of 108 × 46, two lines at most ("Compulsory IP Licensing" is the longest, 23
+  letters, about 200 at 16: two lines of 106; a line at 16 is 22 high, and a box of 40 cut each name to one line in
+  game, 2026-12-08);
   under that one status word. The era name, up to 53 letters, is the popup's title and the tile's hover, not the
   tile's caption (call: style rule 3, nothing ends in "...").
 - **States** (style rule 4: lit when it exists, dimmed when not):

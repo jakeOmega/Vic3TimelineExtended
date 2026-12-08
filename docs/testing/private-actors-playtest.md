@@ -5247,7 +5247,7 @@ checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Noth
      with Escape and the click outside. The Fleets window and a picker over it (Destination): the picker draws over the
      window, and closing the picker leaves the Fleets window open, still where it was.
 
-### The grant picker: tiles on the card and a popup on each (items 913 to 926; 2026-12-08)
+### The grant picker: tiles on the card and a popup on each (items 913 to 931; 2026-12-08)
 
 `docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md`. The Privileges and Liabilities card's lines and buttons
 gave way to a grid of tiles; a tile opens a popup with what the grant does under our laws, and its buttons. The icons
@@ -5295,3 +5295,18 @@ are vanilla placeholders (`docs/systems/private_actors_gui_icons.md` § The gran
      stays open. Close the window, open another firm's page, switch firms in the window's list: no popup is left open.
 926. **The look.** Rows don't overlap; long figures wrap inside the popup; nothing ends in "..."; the popup fits a
      1920 × 1080 screen at UI scale 1.0 and scrolls when a section is long.
+927. **Why a tile is shut.** Hover an Unavailable tile: under its name and what it does, "It can't be put in place now,
+     for these reasons:" and the reasons the button would give (a two-mode liability's under Negotiated and Imposed
+     each). An Available tile's hover ends "Click to see…" with no reasons. With `debug.log` open, hover tiles on our
+     own firm's page and on an organization's: no `does not contain a 'Country' data context` line.
+928. **Who resents it.** Compulsory IP Licensing, not held: the Imposed column has Resented by, the Industrialists, and
+     the Negotiated column doesn't. Held negotiated, the held popup has no Resented by; held imposed, it does. Monopoly
+     Charter, not held: On Granting names the Petty Bourgeoisie's -2 approval, fading over five years.
+929. **Upkeep at nothing.** A negotiated Special Oversight held: the held popup's Each Year shows no authority row (its
+     authority upkeep is charged only imposed), not "Upkeep 0 authority".
+930. **The Ban lifted.** A held Proscription's popup: On Lifting says it costs nothing, the Favor the first lifting in ten
+     years earns, and that the ban's legitimacy cost ends.
+931. **An organization's name.** Open an organization's page and leave it open a minute: its Name line reads the
+     country's adjective and the name (a National organization's, no adjective), and `error.log` gains no
+     `te_pa_org_page_name` line. Hover the organization's name in the roster row: the hover names it, and `error.log`
+     gains no `te_pa_org_row_name_tt` line.
