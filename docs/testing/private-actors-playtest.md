@@ -5314,5 +5314,6 @@ picker; item 932).
 932. **The icons.** A firm's page and an organization's: each tile draws its own painted icon (a gold key, a trophy,
      a red chair, a crate with coins; a magnifying glass, a cut coin, a broken padlock, a money box; a green shield, a
      chain of office, a microphone; an eye at a keyhole, a bound megaphone, chained doors), each telling its grant at
-     44 px on the card's ground, a held tile's and a blocked one's as legible as a free one's. Open a popup: its head
-     draws the same icon at 64 px, unblurred.
+     44 px on the card's ground: whole on a held tile, and still made out on one not held, which the tile fades to 45%
+     (in the session of 2026-12-08 the dark ones, the money box, the padlock and the chair, read weakest faded). Open a
+     popup: its head draws the same icon at 64 px, unfaded.

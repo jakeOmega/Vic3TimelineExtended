@@ -114,8 +114,9 @@ the Privileges and Liabilities card (`te_pa_pv_tile`, 44 px in a 52 px box) and 
 `.gui`: each is `private_actors_config.PV_PICKER`'s `icon`, written by `gen_private_actors.py` into
 `gui/te_pa_grants_generated.gui`, and `test_private_actors_icons.py` (`GrantPickerIconsTest`) holds each grant to its
 `pv_<id>` file. Painted on 2026-12-08 and checked on the GUI with vanilla placeholders first, as the owner asked; the
-owner's sheet of that night is `~/flux_runs/for_owner/pa_grant_picker_1208/`. A firm's four privileges are its first
-row and its four liabilities its second; an organization's three and three.
+owner's sheet of that night is `~/flux_runs/for_owner/pa_grant_picker_1208/`. A tile not held draws its icon at 45%
+(`tile_alpha`), where the darkest (the money box, the padlock, the chair) read weakest; seen in game the same morning. A
+firm's four privileges are its first row and its four liabilities its second; an organization's three and three.
 
 | Grant | Key | Shows | Replaced (`gfx/interface/icons/…`) |
 |---|---|---|---|
