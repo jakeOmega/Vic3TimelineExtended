@@ -5247,11 +5247,12 @@ checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Noth
      with Escape and the click outside. The Fleets window and a picker over it (Destination): the picker draws over the
      window, and closing the picker leaves the Fleets window open, still where it was.
 
-### The grant picker: tiles on the card and a popup on each (items 913 to 931; 2026-12-08)
+### The grant picker: tiles on the card and a popup on each (items 913 to 932; 2026-12-08)
 
 `docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md`. The Privileges and Liabilities card's lines and buttons
 gave way to a grid of tiles; a tile opens a popup with what the grant does under our laws, and its buttons. The icons
-are vanilla placeholders (`docs/systems/private_actors_gui_icons.md` § The grant picker).
+were checked as vanilla placeholders and painted afterwards (`docs/systems/private_actors_gui_icons.md` § The grant
+picker; item 932).
 
 913. **The grid.** Open a firm's page: under Entrenchment and Burden, a row of four privilege tiles (Monopoly Charter,
      National Champion, Council Seat, Procurement Contract) and a row of four liability tiles (Special Oversight, Golden
@@ -5310,3 +5311,8 @@ are vanilla placeholders (`docs/systems/private_actors_gui_icons.md` § The gran
      country's adjective and the name (a National organization's, no adjective), and `error.log` gains no
      `te_pa_org_page_name` line. Hover the organization's name in the roster row: the hover names it with the article
      alone ("The Labor Assembly", one space), and `error.log` gains no `does not contain a 'Country'` line.
+932. **The icons.** A firm's page and an organization's: each tile draws its own painted icon (a gold key, a trophy,
+     a red chair, a crate with coins; a magnifying glass, a cut coin, a broken padlock, a money box; a green shield, a
+     chain of office, a microphone; an eye at a keyhole, a bound megaphone, chained doors), each telling its grant at
+     44 px on the card's ground, a held tile's and a blocked one's as legible as a free one's. Open a popup: its head
+     draws the same icon at 64 px, unblurred.

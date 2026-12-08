@@ -11,8 +11,8 @@ shows and the vanilla texture it replaced.
 `hold_cartel` is `gfx/interface/icons/private_actors_icons/hold_cartel.dds`. The Shows column paraphrases its subject,
 which the registry holds in full. Thirty-three were painted on 2026-11-29 (the owner's sheets of that day, from
 `~/flux_runs/for_owner/pa_icons_1128/`) and wired on 2026-12-02 (the three alerts since #2197); the Condition box,
-Favor and an organization's holdings and first two stages were painted on 2026-12-02, and the two organization
-alerts came with #2255.
+Favor and an organization's holdings and first two stages were painted on 2026-12-02, the two organization alerts
+came with #2255, and the grant picker's fourteen were painted on 2026-12-08.
 
 **Where each is set.** Every icon is a literal `texture = "…"` line: the tab's and the window's in
 `gui/te_pa_widgets.gui`, the state card's in `gui/te_state_panel_widgets.gui` (`te_state_pa_line`), the alerts' in
@@ -106,30 +106,36 @@ Underground and Armed the two organization alerts' own pictures, `org_undergroun
 `org_armed` (crossed rifles with a red armband), so a stage and its alert say one thing. The row's stage slot (88, the
 word over its militancy) has no room for one.
 
-## The grant picker (placeholders)
+## The grant picker
 
 The grant picker (`docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md`) draws one icon a grant: on its tile in
 the Privileges and Liabilities card (`te_pa_pv_tile`, 44 px in a 52 px box) and at the head of its popup
-(`te_pa_pv_head`, 64 px in a 72 px box). They are vanilla textures for now, as `gui_style_guide.md` rule 10 allows, set in
-`private_actors_config.PV_PICKER` (`icon`) and written by `gen_private_actors.py` into
-`gui/te_pa_grants_generated.gui`; the painted set will be a `pa` entry each and replace these.
+(`te_pa_pv_head`, 64 px in a 72 px box). Unlike the rest of the set, the paths are not literal lines in a hand-written
+`.gui`: each is `private_actors_config.PV_PICKER`'s `icon`, written by `gen_private_actors.py` into
+`gui/te_pa_grants_generated.gui`, and `test_private_actors_icons.py` (`GrantPickerIconsTest`) holds each grant to its
+`pv_<id>` file. Painted on 2026-12-08 and checked on the GUI with vanilla placeholders first, as the owner asked; the
+owner's sheet of that night is `~/flux_runs/for_owner/pa_grant_picker_1208/`. A firm's four privileges are its first
+row and its four liabilities its second; an organization's three and three.
 
-| Grant | Placeholder (`gfx/interface/icons/…`) |
-|---|---|
-| Monopoly Charter | `company_charter_icons/monopoly_charter.dds` |
-| National Champion | `law_icons/state_capitalism.dds` |
-| Council Seat | `law_icons/corporate_state.dds` |
-| Procurement Contract | `law_icons/interventionism.dds` |
-| Special Oversight (a firm's) | `law_icons/regulatory_bodies.dds` |
-| Golden Share | `company_charter_icons/investment_charter.dds` |
-| Compulsory IP Licensing | `company_charter_icons/industry_charter.dds` |
-| Cartel Rent Levy | `law_icons/graduated_taxation.dds` |
-| Legal Recognition | `law_icons/right_to_associate.dds` |
-| Patronage Appointments | `law_icons/appointed_bureaucrats.dds` |
-| State Media Access | `law_icons/protected_speech.dds` |
-| Special Oversight (an organization's) | `law_icons/secret_police.dds` |
-| Targeted Throttling | `law_icons/censorship.dds` |
-| Proscription | `law_icons/outlawed_dissent.dds` |
+| Grant | Key | Shows | Replaced (`gfx/interface/icons/…`) |
+|---|---|---|---|
+| Monopoly Charter | `pv_charter` | an ornate gold key, a red silk tassel through its bow | `company_charter_icons/monopoly_charter.dds` |
+| National Champion | `pv_champ` | a two-handled gold trophy cup on a dark wooden plinth | `law_icons/state_capitalism.dds` |
+| Council Seat | `pv_seat` | a tall-backed council chair in tufted red leather | `law_icons/corporate_state.dds` |
+| Procurement Contract | `pv_proc` | a wooden supply crate with a stack of gold coins on its lid | `law_icons/interventionism.dds` |
+| Special Oversight (a firm's) | `pv_ovs` | a magnifying glass with a dark iron rim, a pale blue glint on its lens | `law_icons/regulatory_bodies.dds` |
+| Golden Share | `pv_gold` | a gold coin cut like a pie, one slice pulled out | `company_charter_icons/investment_charter.dds` |
+| Compulsory IP Licensing | `pv_ip` | a dark iron padlock with its shackle broken open, a brass cogwheel before it | `company_charter_icons/industry_charter.dds` |
+| Cartel Rent Levy | `pv_levy` | a dark iron money box, two gold coins dropping into its slot | `law_icons/graduated_taxation.dds` |
+| Legal Recognition | `pv_recog` | a green knight's shield with a gold band and a bronze rim | `law_icons/right_to_associate.dds` |
+| Patronage Appointments | `pv_pat` | a gold chain of office with a red enamel medallion | `law_icons/appointed_bureaucrats.dds` |
+| State Media Access | `pv_media` | a chrome broadcast microphone on a short stand | `law_icons/protected_speech.dds` |
+| Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
+| Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
+| Proscription | `pv_ban` | wooden double doors, a chain across them and a black padlock | `law_icons/outlawed_dissent.dds` |
+
+The two Special Oversights differ on purpose: a firm's is an audit (the glass), an organization's is watching (the eye).
+Proscription's doors are the open meeting hall of an organization's holdings (`ohold_org`) shut.
 
 ## Not placeholders
 
