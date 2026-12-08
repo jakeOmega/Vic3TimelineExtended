@@ -463,6 +463,14 @@
   "en": "An increase or decrease, in points, to the yearly chance that each of a firm's secrets is exposed. A captured regulator and secret campaign money are such secrets. Proof against an unproven cartel is found at the same chance. A captured regulator lowers the chance of finding proof against its own firm's cartel. The chance stays between 0% and 50%.",
   "es": "Un aumento o una disminución, en puntos, de la probabilidad anual de que se revele cada uno de los secretos de una empresa. Un regulador cooptado y el dinero de campaña secreto son secretos de este tipo. Las pruebas contra un cártel sin pruebas se encuentran con la misma probabilidad. Un regulador cooptado reduce la probabilidad de encontrar pruebas contra el cártel de su propia empresa. La probabilidad se mantiene entre 0% y 50%."
  },
+ "country_friction_heritage_weight_add": {
+  "en": "[concept_cultural_friction] Heritage Weight",
+  "es": "Peso de la herencia en la [concept_cultural_friction|l]"
+ },
+ "country_friction_heritage_weight_add_desc": {
+  "en": "An increase or decrease to how much a newcomer's heritage counts toward Cultural Friction.",
+  "es": "Aumento o reducción de cuánto cuenta la herencia de un recién llegado para la Fricción cultural."
+ },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
   "es": "Grandeza de todo monumento en legitimidad y autoridad"
@@ -1222,6 +1230,102 @@
  "country_policy_rate_floor_add_desc": {
   "en": "The lowest rate your central bank is able to set. Normally nothing below zero: charge savers to keep money in a bank and they will keep it in cash instead. A currency with no cash to keep can be pushed past that point.",
   "es": "El tipo más bajo que tu banco central puede fijar. Normalmente nada por debajo de cero: si cobras a los ahorradores por tener dinero en un banco, lo guardarán en efectivo. Una moneda sin efectivo que guardar puede llevarse más allá de ese punto."
+ },
+ "country_pv_champ_cost_mult": {
+  "en": "National Champion Upkeep",
+  "es": "Mantenimiento de Campeones nacionales"
+ },
+ "country_pv_champ_cost_mult_desc": {
+  "en": "How much more or less authority each National Champion takes. A champion never costs less than a quarter of its base.",
+  "es": "Cuánta más o menos autoridad consume cada Campeón nacional. Un campeón nunca cuesta menos de una cuarta parte de su base."
+ },
+ "country_pv_gold_cost_mult": {
+  "en": "Golden Share Upkeep",
+  "es": "Mantenimiento de acciones de oro"
+ },
+ "country_pv_gold_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",
+  "es": "Cuánta más o menos burocracia consume cada acción de oro que el Estado tiene en una empresa."
+ },
+ "country_pv_ip_cost_mult": {
+  "en": "Compulsory Licensing Upkeep",
+  "es": "Mantenimiento de licencias obligatorias"
+ },
+ "country_pv_ip_cost_mult_desc": {
+  "en": "How much more or less authority each firm whose patents are licensed by order takes.",
+  "es": "Cuánta más o menos autoridad consume cada empresa cuyas patentes se licencian por orden."
+ },
+ "country_pv_media_cost_mult": {
+  "en": "State Media Access Upkeep",
+  "es": "Mantenimiento del acceso a los medios estatales"
+ },
+ "country_pv_media_cost_mult_desc": {
+  "en": "How much more or less authority each organization with access to the state's media takes.",
+  "es": "Cuánta más o menos autoridad consume cada organización con acceso a los medios del Estado."
+ },
+ "country_pv_media_legit_add": {
+  "en": "State Media Access Legitimacy Cost",
+  "es": "Coste de legitimidad del acceso a los medios estatales"
+ },
+ "country_pv_media_legit_add_desc": {
+  "en": "The legitimacy each grant of access to the state's media costs while it stands.",
+  "es": "La legitimidad que cuesta cada concesión de acceso a los medios del Estado mientras dure."
+ },
+ "country_pv_ovo_cost_mult": {
+  "en": "Special Oversight Upkeep, Organizations",
+  "es": "Mantenimiento de la supervisión especial: organizaciones"
+ },
+ "country_pv_ovo_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each organization under special oversight takes.",
+  "es": "Cuánta más o menos burocracia consume cada organización bajo supervisión especial."
+ },
+ "country_pv_ovs_cost_mult": {
+  "en": "Special Oversight Upkeep, Firms",
+  "es": "Mantenimiento de la supervisión especial: empresas"
+ },
+ "country_pv_ovs_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each firm under special oversight takes.",
+  "es": "Cuánta más o menos burocracia consume cada empresa bajo supervisión especial."
+ },
+ "country_pv_pat_cost_mult": {
+  "en": "Patronage Upkeep",
+  "es": "Mantenimiento del clientelismo"
+ },
+ "country_pv_pat_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than a quarter of its base.",
+  "es": "Cuánta más o menos burocracia y autoridad consume cada concesión de nombramientos clientelares. Una concesión nunca cuesta menos de una cuarta parte de su base."
+ },
+ "country_pv_pat_legit_add": {
+  "en": "Patronage Legitimacy Cost",
+  "es": "Coste de legitimidad del clientelismo"
+ },
+ "country_pv_pat_legit_add_desc": {
+  "en": "The legitimacy each grant of patronage appointments costs while it stands.",
+  "es": "La legitimidad que cuesta cada concesión de nombramientos clientelares mientras dure."
+ },
+ "country_pv_proc_cost_mult": {
+  "en": "Procurement Contract Upkeep",
+  "es": "Mantenimiento de contratos de compras públicas"
+ },
+ "country_pv_proc_cost_mult_desc": {
+  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than a quarter of its base authority.",
+  "es": "Cuánta más o menos autoridad consume cada contrato de compras públicas. Los pagos semanales del contrato dependen de la empresa, no de la ley. Un contrato nunca cuesta menos de una cuarta parte de su autoridad base."
+ },
+ "country_pv_seat_cost_mult": {
+  "en": "Council Seat Upkeep",
+  "es": "Mantenimiento de escaños en el consejo"
+ },
+ "country_pv_seat_cost_mult_desc": {
+  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than a quarter of its base.",
+  "es": "Cuánta más o menos autoridad consume cada escaño en el consejo concedido a una empresa. Un escaño nunca cuesta menos de una cuarta parte de su base."
+ },
+ "country_pv_thr_cost_mult": {
+  "en": "Throttling Upkeep",
+  "es": "Mantenimiento del estrangulamiento"
+ },
+ "country_pv_thr_cost_mult_desc": {
+  "en": "How much more or less authority each organization whose outlets are throttled takes.",
+  "es": "Cuánta más o menos autoridad consume cada organización cuyos medios de difusión están estrangulados."
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",

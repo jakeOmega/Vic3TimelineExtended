@@ -26199,6 +26199,38 @@
   "en": "Asked to Take Sides",
   "es": "Se nos pide tomar partido"
  },
+ "te_pa.480.a": {
+  "en": "Let it lapse.",
+  "es": "Dejar que caduque."
+ },
+ "te_pa.480.b": {
+  "en": "Enforce it.",
+  "es": "Hacerlo cumplir."
+ },
+ "te_pa.480.d": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] accepted a state monitor on its books in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the monitor in place against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] aceptó que un supervisor estatal revisara sus libros a cambio de nuestra buena voluntad, y ya no tenemos suficiente para seguir pagándola. Podemos mantener al supervisor en su puesto contra la voluntad de la empresa, o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_gold": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to give the state a share with a veto at its board, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the share against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] accedió a dar al Estado una participación con derecho de veto en su consejo, a cambio de nuestra buena voluntad, y ya no tenemos suficiente para seguir pagándola. Podemos conservar la participación contra su voluntad, o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_ip": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to license its patents to all comers in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the licenses in force against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] accedió a licenciar sus patentes a cualquiera a cambio de nuestra buena voluntad, y ya no tenemos suficiente para seguir pagándola. Podemos mantener las licencias en vigor contra su voluntad, o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_org": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] accepted that the police watch it, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep watching it against its will, or let the agreement lapse.",
+  "es": "[GetPlayer.GetCustom('te_pa_org_name_cn')] aceptó la vigilancia policial a cambio de nuestra buena voluntad, y ya no tenemos suficiente para seguir pagándola. Podemos mantener la vigilancia contra su voluntad, o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.f": {
+  "en": "\\\"They signed because we were their friends,\\\" the undersecretary said. \\\"We have spent the friendship. Either the arrangement becomes an order, or it ends.\\\"",
+  "es": "—Firmaron porque éramos sus amigos —dijo el subsecretario—. Hemos gastado la amistad. O el acuerdo se convierte en una orden, o se acaba."
+ },
+ "te_pa.480.t": {
+  "en": "An Agreement Comes Due",
+  "es": "Vence un acuerdo"
+ },
  "te_pa.5.a": {
   "en": "The law applies to all, chartered or not.",
   "es": "La ley se aplica a todos, con carta o sin ella."
@@ -29878,6 +29910,10 @@
  "wonder_events.23.b": {
   "en": "Classify the incident. National security demands it.",
   "es": "Clasifiquemos el incidente. La seguridad nacional lo exige."
+ },
+ "wonder_events.23.c": {
+  "en": "Relieve the station's command and open an inquiry.",
+  "es": "Destituir al mando de la estación y abrir una investigación."
  },
  "wonder_events.23.d": {
   "en": "A targeting fault on the orbital battlestation released a kinetic impactor on a path nobody had ordered. It came down in the sea off a coastal city, and the shock broke windows along the waterfront, overturned small boats in the harbor and injured dozens of people on shore.",

@@ -5312,8 +5312,8 @@
   "es": "El último movimiento de nuestros niveles: el emplazamiento que dejaron, el emplazamiento al que fueron y los años del primer y del último mes del movimiento."
  },
  "je_space_race_widget_eb_levels_tt": {
-  "en": "Our $building_space_mine$ levels working here, out of the site's room. With the checkbox off, the figure after the arrow is the levels we have assigned here. Levels move toward that figure only from a site above its assignment to a site below its own, at our pace. Levels that no assignment calls for keep working where they are, and count as unassigned.",
-  "es": "Nuestros niveles de $building_space_mine$ que trabajan aquí, del espacio del emplazamiento. Con la casilla desmarcada, la cifra tras la flecha son los niveles que hemos asignado aquí. Los niveles se mueven hacia esa cifra solo desde un emplazamiento por encima de su asignación hacia otro por debajo de la suya, a nuestro ritmo. Los niveles que ninguna asignación reclama siguen trabajando donde están y cuentan como sin asignar."
+  "en": "Our $building_space_mine$ levels working here, out of the site's room. With the checkbox off, the figure after the arrow is the levels we have assigned here. Levels move toward that figure only from a site above its assignment to a site below its own, at our pace. Levels that no assignment calls for keep working where they are, and count as pending reassignment.",
+  "es": "Nuestros niveles de $building_space_mine$ que trabajan aquí, del espacio del emplazamiento. Con la casilla desmarcada, la cifra tras la flecha son los niveles que hemos asignado aquí. Los niveles se mueven hacia esa cifra solo desde un emplazamiento por encima de su asignación hacia otro por debajo de la suya, a nuestro ritmo. Los niveles que ninguna asignación reclama siguen trabajando donde están y cuentan como niveles pendientes de reasignación."
  },
  "je_space_race_widget_eb_loss": {
   "en": "[JournalEntry.GetCountry.GetCustom('sr_eb_place_move_from')] loses money a level",
@@ -5348,8 +5348,8 @@
   "es": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_profit')|K+=] a la semana"
  },
  "je_space_race_widget_eb_now_tt": {
-  "en": "What our $building_space_mine$ levels make and earn a week from where they work now, the levels past our room included.",
-  "es": "Lo que producen y ganan a la semana nuestros niveles de $building_space_mine$ donde trabajan ahora, incluidos los niveles que exceden nuestro espacio."
+  "en": "What our $building_space_mine$ levels make and earn a week from where they work now, the levels past capacity included.",
+  "es": "Lo que producen y ganan a la semana nuestros niveles de $building_space_mine$ donde trabajan ahora, incluidos los niveles que superan la capacidad."
  },
  "je_space_race_widget_eb_occupied": {
   "en": "Occupied:",
@@ -5390,6 +5390,10 @@
  "je_space_race_widget_eb_over_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] a level",
   "es": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] por nivel"
+ },
+ "je_space_race_widget_eb_over_tt": {
+  "en": "#header Past Capacity#!\\nWhat a $building_space_mine$ level past all of our room earns a week at today's prices, before other modifiers. It works as $sr_ground_mixed$ ground at a [concept_sr_base_grade] of #v −75%#!. It makes a quarter of a near-Earth level's goods and earns a quarter of its profit.",
+  "es": "#header Por encima de la capacidad#!\\nLo que gana a la semana, a los precios de hoy y antes de otros modificadores, un nivel de $building_space_mine$ que supera todo nuestro espacio. Funciona como terreno $sr_ground_mixed$ con una [concept_sr_base_grade|l] de #v −75%#!. Produce una cuarta parte de los bienes de un nivel cercano a la Tierra y gana una cuarta parte de su beneficio."
  },
  "je_space_race_widget_eb_profit_tt": {
   "en": "What a level working here earns a week at today's prices, before other modifiers: the value of its goods less the cost of its inputs, at the site's [concept_sr_base_grade] and [concept_sr_ground_type], for the methods our levels run. The checkbox compares sites by this figure.",
@@ -5432,8 +5436,8 @@
   "es": "Niveles pendientes de reasignación"
  },
  "je_space_race_widget_eb_unassigned_tt": {
-  "en": "Our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Unassigned levels go to the best grade with room as they are built. Those already working stay where they are.",
-  "es": "Nuestros niveles de $building_space_mine$, construidos y en cola, que ninguna asignación de un emplazamiento reclama. El + de un emplazamiento necesita alguno de estos niveles para colocarlo, y su − devuelve niveles. Los niveles sin asignar van a la mejor categoría con espacio a medida que se construyen. Los que ya trabajan se quedan donde están."
+  "en": "Levels pending reassignment are our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Those already working stay where they are. The rest go to the best grade with room as they are built.",
+  "es": "Los niveles pendientes de reasignación son nuestros niveles de $building_space_mine$, construidos y en cola, que ninguna asignación de un emplazamiento reclama. El + de un emplazamiento necesita alguno de estos niveles para colocarlo, y su − devuelve niveles. Los que ya trabajan se quedan donde están. El resto va a la mejor categoría con espacio a medida que se construyen."
  },
  "je_space_race_widget_ebase_label": {
   "en": "Extraplanetary Mine levels / room",
@@ -5444,8 +5448,8 @@
   "es": "Niveles de mina extraplanetaria en cola"
  },
  "je_space_race_widget_ebase_tt": {
-  "en": "#header Extraplanetary Mine Room#!\\nWith $asteroid_mining$, the $sr_site_name_near_earth$ give room for 10 $building_space_mine$ levels. Each colony we hold adds its own room, from 50 levels up to 300 at $sr_site_name_psyche$. Each staffed level of a colony's Mining Complexes adds 50 more. A level works at its site's [concept_sr_base_grade], and makes the goods that site's [concept_sr_ground_type] holds. The Colonies section's Mines view sets which site each level works. A level past all of our room works at −75%. Our levels now work at [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% throughput on average.",
-  "es": "#header Espacio para minas extraplanetarias#!\\nCon $asteroid_mining$, los $sr_site_name_near_earth$ ofrecen espacio para 10 niveles de $building_space_mine$. Cada colonia que poseemos añade su propio espacio, desde 50 niveles hasta 300 en $sr_site_name_psyche$. Cada nivel con personal de los Complejos mineros de una colonia añade 50 más. Un nivel trabaja con la [concept_sr_base_grade|l] de su emplazamiento y produce los bienes que contiene el [concept_sr_ground_type|l] de ese emplazamiento. La vista Minas de la sección Colonias fija en qué emplazamiento trabaja cada nivel. Un nivel que exceda todo nuestro espacio funciona con un −75%. Nuestros niveles funcionan ahora, de media, con un [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% de rendimiento."
+  "en": "#header Extraplanetary Mine Room#!\\nWith $asteroid_mining$, the $sr_site_name_near_earth$ give room for 10 $building_space_mine$ levels. Each colony we hold adds its own room, from 50 levels up to 300 at $sr_site_name_psyche$. Each staffed level of a colony's Mining Complexes adds 50 more. A level works at its site's [concept_sr_base_grade], and makes the goods that site's [concept_sr_ground_type] holds. The Colonies section's Mines view sets which site each level works. A level past capacity works at −75%. Our levels now work at [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% throughput on average.",
+  "es": "#header Espacio para minas extraplanetarias#!\\nCon $asteroid_mining$, los $sr_site_name_near_earth$ ofrecen espacio para 10 niveles de $building_space_mine$. Cada colonia que poseemos añade su propio espacio, desde 50 niveles hasta 300 en $sr_site_name_psyche$. Cada nivel con personal de los Complejos mineros de una colonia añade 50 más. Un nivel trabaja con la [concept_sr_base_grade|l] de su emplazamiento y produce los bienes que contiene el [concept_sr_ground_type|l] de ese emplazamiento. La vista Minas de la sección Colonias fija en qué emplazamiento trabaja cada nivel. Un nivel que supera la capacidad funciona con un −75%. Nuestros niveles funcionan ahora, de media, con un [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% de rendimiento."
  },
  "je_space_race_widget_effects_header": {
   "en": "Program Effects",
@@ -7732,8 +7736,8 @@
   "es": "#b El siguiente nivel#!, contando los niveles en cola, va a #b [Country.GetCustom('sr_eb_place_next')]#!:\\n[concept_sr_ground_type]: [Country.GetCustom('sr_eb_place_next_type')]\\n[concept_sr_base_grade]: #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|+0]%#!\\nBeneficio por nivel: @money!#v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_profit')|D]#! a la semana a los precios de hoy"
  },
  "je_space_race_widget_ovc_ebase_tt_past": {
-  "en": "#b The next level#!, queued levels counted, is past all of our room, where a level works at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! and counts as $sr_ground_mixed$ ground.",
-  "es": "#b El siguiente nivel#!, contando los niveles en cola, queda fuera de todo nuestro espacio, donde un nivel funciona con #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! y cuenta como terreno $sr_ground_mixed$."
+  "en": "#b The next level#!, queued levels counted, is past capacity, where a level works at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! and counts as $sr_ground_mixed$ ground.",
+  "es": "#b El siguiente nivel#!, contando los niveles en cola, supera la capacidad, donde un nivel funciona con #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#! y cuenta como terreno $sr_ground_mixed$."
  },
  "je_space_race_widget_ovc_modules_cap": {
   "en": "Modules",
