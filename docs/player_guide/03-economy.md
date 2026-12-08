@@ -866,21 +866,21 @@ history, so its hover says what it does before you grant it.
 
 Granting a privilege costs nothing at once beyond its upkeep. An actor's
 privileges add up to its **Entrenchment**, their weights growing a quarter
-heavier over fifteen years. Entrenchment makes a firm bolder, raises the level
-its Favor settles at from 20 toward 44, and makes each request of it cost 10%
-more a point. Revoking a privilege costs Grievance, Favor and approval with the
-executive's interest group (an organization's own group), twice as much after
-fifteen years, and more the more Entrenchment the actor's other privileges
-hold.
+heavier over fifteen years of **Tenure**. Entrenchment makes a firm bolder,
+raises the level its Favor settles at from 20 toward 44, and makes each
+request of it cost 10% more a point. Revoking a privilege costs Grievance,
+Favor and approval with the executive's interest group (an organization's own
+group), twice as much after fifteen years, and more the more Entrenchment the
+actor's other privileges hold.
 
 An organization's Entrenchment is also its **clout**: each point raises its
 open body's ceiling, and its locals', by 3, and its Connections grow 2 a year
-faster. At Entrenchment 3 an actor is **overmighty**, and its card says so. An
-overmighty firm petitions for the law it wants even when a movement would rise
-against it, presses for it half again as hard, and takes a refused petition or
-a revoked privilege harder: its Grievance rises by half its Entrenchment more.
-An overmighty organization stops moderating its Demand and pushes the
-movements that oppose it toward revolt (see [Petitions from an
+faster. At Entrenchment 3 an actor is **Entitled**, and its card says so. An
+Entitled firm petitions for the law it wants even when a movement would rise
+against it, its pressure for the law counts 50% more, and it takes a refused
+petition or a revoked privilege harder: its Grievance rises by half its
+Entrenchment more. An Entitled organization stops moderating its Demand and
+pushes the movements that oppose it toward revolt (see [Petitions from an
 organization](07-social-movements.md#petitions-from-an-organization)).
 
 Liabilities you impose against an actor's will add up to its **Burden**. Each

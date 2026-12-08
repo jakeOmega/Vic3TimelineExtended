@@ -1185,6 +1185,14 @@ class PackageFiveTest(unittest.TestCase):
                     "te_pa_pv_om_talks_tt", "te_pa_pv_counter", "te_pa_pv_counter_desc"):
             self.assertIn(f" {key}:0 ", loc)
 
+    def test_the_text_figures_are_the_script_figures(self):
+        """The Entrenchment and Entitled concepts print these as shares, so each follows the factor it restates."""
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_fallout_per_point")), "value = 1 divide = te_pa_pv_fallout_div")
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_om_law_extra")), "value = te_pa_pv_om_law_mult subtract = 1")
+        nums = numbers(PV_VALUES)
+        self.assertEqual(1 / nums["te_pa_pv_fallout_div"], 0.25)
+        self.assertEqual(nums["te_pa_pv_om_law_mult"] - 1, 0.5)
+
     def test_a_firm_past_the_line(self):
         ripe = flat(block("common/scripted_triggers/te_pa_campaign_triggers.txt", "te_pa_want_ripe"))
         self.assertIn("trigger_if = { limit = { te_pa_pv_overmighty = no } NOT = { te_pa_gen_want_against = "

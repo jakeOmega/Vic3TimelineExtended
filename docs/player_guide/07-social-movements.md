@@ -593,7 +593,7 @@ Grant, Stand Aside and Refuse, and its event comes six months later. Refusing
 costs Grievance, Connections and Favor, and a Union you stood aside on or
 refused waits five years to ask again.
 
-An organization your privileges have made overmighty (see [Privileges and
+An organization your privileges have made Entitled (see [Privileges and
 liabilities](03-economy.md#privileges-and-liabilities)) stops moderating. In
 citizenship or minority rights its Demand is the far end of its cause, not the
 next step, and in talks it refuses any counter that drops that Demand. Every

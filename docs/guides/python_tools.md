@@ -265,7 +265,7 @@ Two more checks in the `content` group hold new in-game text to `loc_style_guide
 committed baseline, so the mod's older text passes and only new text is judged. `scripts/analysis/check_loc_style.py`
 (`--check`, `--update`, `--rule`, `--key`) flags stock metaphors, verdict words, the player-guide lint's inflated
 words and phrases, ` - ` as a dash and a text ending in an ellipsis or `\n`, and in rules text the habits of
-`tooltip_style_guide.md` a pattern can see (`but-except`, `relative-figure`, `fronted-fragment`); its baseline is
+`tooltip_style_guide.md` a pattern can see (`but-except`, `relative-figure`, `fronted-fragment`, and since 2026-12-08 `wall-of-text`, `colon-opener` and `spelled-fraction`, each held to vanilla's rate by `test_check_loc_style.py`); its baseline is
 `scripts/analysis/loc_style_baseline.txt` (`rule<TAB>key`), and a baseline line whose finding is gone also fails, so
 the file only shrinks. Its own report-only rules (`REPORT_RULES`: `long-sentence`, `semicolon`, `conjunction-pileup`,
 `pronoun-pileup`, each with its threshold as a named constant) never fail and join the Vale `report` rules below;

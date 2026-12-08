@@ -309,8 +309,11 @@ TERMS = {
     # the privileges spec (§ 11): a firm's and an organization's grants, and the two sums they make
     "pv_privilege": (None, ("te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
     "pv_liability": (None, ("te_pa_gen_pv_ovs_neg_favor",)),
-    "pv_entr": (None, ("te_pa_pv_tf_entr_rise", "te_pa_pv_tenure_years", "te_pa_bd_entr_most", "te_pa_favor_rest",
-                       "te_pa_fv_rest_most", "te_pa_pv_entr_price", "te_pa_pv_line")),
+    "pv_entr": (None, ("te_pa_favor_rest", "te_pa_fv_rest_most", "te_pa_pv_entr_price", "te_pa_pv_fallout_per_point",
+                       "te_pa_bd_entr_most", "te_pa_pv_clout_ceiling", "te_pa_pv_clout_conn", "te_pa_pv_line")),
+    # the owner, 2026-12-08: Entrenchment's tenure and the state at its line were named inline in four texts
+    "pv_tenure": (None, ("te_pa_pv_tf_entr_rise", "te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
+    "pv_entitled": (None, ("te_pa_pv_line", "te_pa_pv_om_law_extra")),
     "pv_burden": (None, ("te_pa_ml_burden_least", "te_pa_ml_burden_most")),
     # the owner, 2026-12-08 ("'Firm gains a procurement contract' - procurement contract should be a concept. Same for
     # others"): each grant's own, a firm's and an organization's Special Oversight one (test_pa_privileges.py holds each
@@ -358,7 +361,7 @@ TERMS = {
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
               "hold": "Hold", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
-              "pv_entr": "Entrenchment", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
+              "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
               "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
               "pv_oversight": "Special Oversight", "pv_gold": "Golden Share", "pv_ip": "Compulsory IP Licensing",
               "pv_levy": "Cartel Rent Levy", "pv_recog": "Legal Recognition", "pv_pat": "Patronage Appointments",
@@ -370,6 +373,10 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
 TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "proc", "ban")},
                 **{f"pv_{g}": {"1"} for g in ("seat", "oversight", "gold", "ip", "levy", "recog", "pat", "media",
                                               "thr")}}
+# A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
+# actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to
+# fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave.
+TERM_ROOM = {"pv_entr": 600, "pv_entitled": 650}
 SCRIPT_VALUES_DIR = os.path.join(REPO, "common", "script_values")
 VANILLA_CONCEPTS = os.path.join(REPO, "vanilla_parsed", "common", "game_concepts.json")
 
@@ -551,7 +558,8 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
                 desc = self.loc[f"{concept}_desc"]
                 shown = self.rendered(desc)
                 self.assertGreaterEqual(len(shown.split()), 40, "the rule, enough to act on")
-                self.assertLess(len(shown), 500, f"long_tooltip_audit's limit, names rendered: {len(shown)}")
+                room = TERM_ROOM.get(term, 499)
+                self.assertLessEqual(len(shown), room, f"long_tooltip_audit's limit, names rendered: {len(shown)}")
                 self.assertNotIn("—", desc)
                 self.assertNotRegex(shown, r"(?i)\b(we|our|us)\b")
                 # every figure a named value states is read live, and the text writes none of its own

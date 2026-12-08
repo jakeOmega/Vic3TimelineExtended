@@ -478,6 +478,11 @@ concept_te_pa_pv_privilege = {}
 concept_te_pa_pv_liability = {}
 concept_te_pa_pv_entr = {}
 concept_te_pa_pv_burden = {}
+# Entrenchment's two parts that were named inline in four texts (the owner, 2026-12-08, after the Entrenchment
+# concept read as a formula with no meaning): how long a privilege has stood, and the state an actor reaches at
+# the line (named Overmighty until then; the script's ids keep that word).
+concept_te_pa_pv_tenure = {}
+concept_te_pa_pv_entitled = {}
 # Each grant's own (owner, 2026-12-08: "'Firm gains a procurement contract' - procurement contract should be a
 # concept. Same for others"): what it does, its upkeep, its gate and who resents it, linked from the line its grant
 # prints (te_pa_pv_*_set_tt) and from the buttons' does lines. Special Oversight is one for a firm's and an
