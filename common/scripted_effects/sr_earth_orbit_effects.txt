@@ -304,9 +304,9 @@ sr_fl_ai_batteries = {
 						NOT = { has_active_production_method = pm_orbital_battery_lasers }
 					}
 				}
-				activate_production_method = {
-					building_type = building_orbital_defense_battery
-					production_method = pm_orbital_battery_lasers
+				te_activate_production_method = {
+					BUILDING = building_orbital_defense_battery
+					PM = pm_orbital_battery_lasers
 				}
 			}
 		}
@@ -317,9 +317,9 @@ sr_fl_ai_batteries = {
 					NOT = { has_active_production_method = pm_orbital_battery_kinetic }
 				}
 			}
-			activate_production_method = {
-				building_type = building_orbital_defense_battery
-				production_method = pm_orbital_battery_kinetic
+			te_activate_production_method = {
+				BUILDING = building_orbital_defense_battery
+				PM = pm_orbital_battery_kinetic
 			}
 		}
 	}

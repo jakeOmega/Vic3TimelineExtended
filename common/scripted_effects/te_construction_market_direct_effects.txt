@@ -264,9 +264,9 @@ te_direct_construction_activate_site_tier = {
 				NOT = { has_active_production_method = $PM$ }
 			}
 		}
-		activate_production_method = {
-			building_type = te_construction_market_site
-			production_method = $PM$
+		te_activate_production_method = {
+			BUILDING = te_construction_market_site
+			PM = $PM$
 		}
 	}
 }
@@ -282,9 +282,9 @@ te_direct_construction_activate_sector_tier = {
 				NOT = { has_active_production_method = $PM$ }
 			}
 		}
-		activate_production_method = {
-			building_type = building_construction_sector
-			production_method = $PM$
+		te_activate_production_method = {
+			BUILDING = building_construction_sector
+			PM = $PM$
 		}
 	}
 }
@@ -695,9 +695,9 @@ te_construction_rule_activate_method = {
 				NOT = { has_active_production_method = $PM$ }
 			}
 		}
-		activate_production_method = {
-			building_type = $BUILDING$
-			production_method = $PM$
+		te_activate_production_method = {
+			BUILDING = $BUILDING$
+			PM = $PM$
 		}
 	}
 }
@@ -713,9 +713,9 @@ te_construction_rule_swap_method = {
 				has_active_production_method = $FROM$
 			}
 		}
-		activate_production_method = {
-			building_type = $BUILDING$
-			production_method = $TO$
+		te_activate_production_method = {
+			BUILDING = $BUILDING$
+			PM = $TO$
 		}
 	}
 }

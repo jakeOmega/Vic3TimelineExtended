@@ -44,7 +44,7 @@
 # program on a mission its ceiling doesn't allow.
 #
 # What a step down costs: the Space Program buys no construction, so the
-# mod's retooling surcharge (pm_retooling, a construction input multiplier)
+# mod's retooling surcharge (te_pm_retooling, a construction input multiplier)
 # costs it nothing. But a lower mission fails every milestone the higher one
 # carried (space_race.md, Programme loss), and that progress is lost; hence
 # the six months' wait and the five years before it may climb again.
@@ -141,9 +141,9 @@ sr_ai_mission_ceiling_lift = {
 			sr_has_space_program = yes
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_none } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_sr_mission_ceiling_none
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_sr_mission_ceiling_none
 		}
 	}
 }
@@ -279,9 +279,9 @@ sr_ai_mission_set_mission = {
 			var:sr_ai_mission_target ?= 1
 			NOT = { sr_space_program_runs = { PM = pm_earth_orbit } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_earth_orbit
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_earth_orbit
 		}
 	}
 	else_if = {
@@ -289,9 +289,9 @@ sr_ai_mission_set_mission = {
 			var:sr_ai_mission_target ?= 2
 			NOT = { sr_space_program_runs = { PM = pm_moon_mission } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_moon_mission
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_moon_mission
 		}
 	}
 	else_if = {
@@ -299,9 +299,9 @@ sr_ai_mission_set_mission = {
 			var:sr_ai_mission_target ?= 3
 			NOT = { sr_space_program_runs = { PM = pm_mars_mission } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_mars_mission
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_mars_mission
 		}
 	}
 	else_if = {
@@ -309,9 +309,9 @@ sr_ai_mission_set_mission = {
 			var:sr_ai_mission_target ?= 4
 			NOT = { sr_space_program_runs = { PM = pm_solar_colonization } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_solar_colonization
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_solar_colonization
 		}
 	}
 	else_if = {
@@ -319,9 +319,9 @@ sr_ai_mission_set_mission = {
 			var:sr_ai_mission_target ?= 5
 			NOT = { sr_space_program_runs = { PM = pm_deep_space_exploration } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_deep_space_exploration
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_deep_space_exploration
 		}
 	}
 	else_if = {
@@ -329,9 +329,9 @@ sr_ai_mission_set_mission = {
 			var:sr_ai_mission_target ?= 6
 			NOT = { sr_space_program_runs = { PM = pm_interstellar_mission } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_interstellar_mission
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_interstellar_mission
 		}
 	}
 }
@@ -344,9 +344,9 @@ sr_ai_mission_set_ceiling = {
 			var:sr_ai_mission_ceiling ?= 1
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_earth_orbit } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_sr_mission_ceiling_earth_orbit
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_sr_mission_ceiling_earth_orbit
 		}
 	}
 	else_if = {
@@ -354,9 +354,9 @@ sr_ai_mission_set_ceiling = {
 			var:sr_ai_mission_ceiling ?= 2
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_moon } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_sr_mission_ceiling_moon
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_sr_mission_ceiling_moon
 		}
 	}
 	else_if = {
@@ -364,9 +364,9 @@ sr_ai_mission_set_ceiling = {
 			var:sr_ai_mission_ceiling ?= 3
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_mars } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_sr_mission_ceiling_mars
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_sr_mission_ceiling_mars
 		}
 	}
 	else_if = {
@@ -374,9 +374,9 @@ sr_ai_mission_set_ceiling = {
 			var:sr_ai_mission_ceiling ?= 4
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_solar } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_sr_mission_ceiling_solar
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_sr_mission_ceiling_solar
 		}
 	}
 	else_if = {
@@ -384,9 +384,9 @@ sr_ai_mission_set_ceiling = {
 			var:sr_ai_mission_ceiling ?= 5
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_deep_space } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_sr_mission_ceiling_deep_space
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_sr_mission_ceiling_deep_space
 		}
 	}
 	else_if = {
@@ -394,9 +394,9 @@ sr_ai_mission_set_ceiling = {
 			var:sr_ai_mission_ceiling ?= 6
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_interstellar } }
 		}
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = pm_sr_mission_ceiling_interstellar
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = pm_sr_mission_ceiling_interstellar
 		}
 	}
 }

@@ -3046,9 +3046,9 @@ nd_deploy_bar_enforce = {
 # State scope: switch the military base's Missile Defense group to its "none"
 # method (state-scoped activate_production_method, as nuclear_strike_pm_restore).
 nd_missile_defense_off = {
-	activate_production_method = {
-		building_type = building_military_base
-		production_method = pm_no_missile_defense
+	te_activate_production_method = {
+		BUILDING = building_military_base
+		PM = pm_no_missile_defense
 	}
 }
 

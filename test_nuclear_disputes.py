@@ -450,7 +450,7 @@ class TestDeployment(unittest.TestCase):
         self.assertIn("every_scope_state = { limit = { nd_state_has_missile_defense = yes any_neighbouring_state = { owner = scope:nd_issuer } }"
                       " nd_missile_defense_off = yes }", body)
         off = squash(block(self.effects, "nd_missile_defense_off"))
-        self.assertIn("activate_production_method = { building_type = building_military_base production_method = pm_no_missile_defense }", off)
+        self.assertIn("te_activate_production_method = { BUILDING = building_military_base PM = pm_no_missile_defense }", off)
 
     def test_bar_set_for_ten_years(self):
         body = squash(block(self.crisis, "nd_crisis_concede_deployment"))

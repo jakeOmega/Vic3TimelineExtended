@@ -358,9 +358,12 @@ class Script:
                 self.globals.add(field(value, "name"))
             elif key == "debug_log":
                 self.log.append(value.strip('"'))
-            elif key == "activate_production_method":
-                assert field(value, "building_type") == "building_space_program"
-                pm = field(value, "production_method")
+            elif key in ("activate_production_method", "te_activate_production_method"):
+                # The mod's switches go through the wrapper (#retooling): its BUILDING / PM are
+                # the engine effect's building_type / production_method.
+                wrapped = key == "te_activate_production_method"
+                assert field(value, "BUILDING" if wrapped else "building_type") == "building_space_program"
+                pm = field(value, "PM" if wrapped else "production_method")
                 group = "ceiling" if pm.startswith("pm_sr_mission_ceiling_") else "mission"
                 assert pm in (CEILING.values() if group == "ceiling" else MISSION.values()) or pm == NONE, pm
                 assert pm != c.pms[group], f"a switch to the method already active: {pm}"
@@ -515,7 +518,7 @@ class StructureTest(unittest.TestCase):
                 taken = decisions[name][decisions[name].index("when_taken"):decisions[name].index("ai_chance")]
                 lift = re.search(r"limit = \{ is_ai = no \}\s*sr_ai_mission_ceiling_lift = yes", taken)
                 self.assertIsNotNone(lift)
-                self.assertLess(lift.start(), taken.index(f"production_method = {MISSION[tier]}"))
+                self.assertLess(lift.start(), taken.index(f"PM = {MISSION[tier]}"))
 
     def test_funding_buttons_follow_the_budget(self):
         buttons = blocks(read(BUTTONS))
@@ -539,7 +542,7 @@ class StructureTest(unittest.TestCase):
                 self.assertIn("sr_ai_space_budget_in_trouble = no", ai_chance)
                 self.assertNotIn("net_fixed_income", ai_chance)
                 tier = next(t for t, v in TIERS.items() if v[0] == key)
-                self.assertIn(f"production_method = {MISSION[tier]}", text[:text.index("ai_chance")])
+                self.assertIn(f"PM = {MISSION[tier]}", text[:text.index("ai_chance")])
         found = decisions["te_decision_found_space_program"]
         self.assertIn("sr_ai_may_found_space_program = yes", found[found.index("ai_chance"):])
 

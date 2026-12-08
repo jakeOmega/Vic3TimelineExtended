@@ -2126,9 +2126,9 @@ gm_state_undedicate = {
 		limit = {
 			NOT = { gm_state_has_pm = { PM = pm_monument_undedicated } }
 		}
-		activate_production_method = {
-			building_type = building_grand_monument
-			production_method = pm_monument_undedicated
+		te_activate_production_method = {
+			BUILDING = building_grand_monument
+			PM = pm_monument_undedicated
 		}
 	}
 	# The answer stands (gm_state_dedicate's note).
@@ -2321,9 +2321,9 @@ gm_state_dedicate = {
 			NOT = { has_variable = gm_site_created }
 			NOT = { gm_state_has_pm = { PM = pm_monument_$KEY$ } }
 		}
-		activate_production_method = {
-			building_type = building_grand_monument
-			production_method = pm_monument_$KEY$
+		te_activate_production_method = {
+			BUILDING = building_grand_monument
+			PM = pm_monument_$KEY$
 		}
 	}
 	gm_remove_state_var = { VAR = gm_ceremony_pending }
@@ -2445,6 +2445,7 @@ gm_state_finish_site = {
 		if = {
 			limit = { NOT = { has_building = building_grand_monument } }
 			remove_building = building_grand_monument_site
+			te_mark_script_pm_switch = yes
 			create_building = {
 				building = building_grand_monument
 				level = 1

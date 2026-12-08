@@ -389,9 +389,9 @@ sr_ms_count_slot = {
 sr_mod_run_method = {
 	if = {
 		limit = { NOT = { sr_mod_fabrication_runs = { PM = $PM$ } } }
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = $PM$
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = $PM$
 		}
 	}
 }

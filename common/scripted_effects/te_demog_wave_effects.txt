@@ -329,9 +329,9 @@ te_demog_wave_pick_city = {
 te_demog_wave_plan_towns = {
 	every_scope_state = {
 		limit = { has_building = building_resettlement_colony }
-		activate_production_method = {
-			building_type = building_resettlement_colony
-			production_method = pm_resettlement_planned_towns
+		te_activate_production_method = {
+			BUILDING = building_resettlement_colony
+			PM = pm_resettlement_planned_towns
 		}
 	}
 }

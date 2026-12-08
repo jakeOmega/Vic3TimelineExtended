@@ -121,10 +121,10 @@ build all 20 levels of the cheapest kind of building (100 construction a level)
 from scratch. You pay it, or the building's owners do. Switch production methods
 when the new one earns that back, not on a whim.
 
-A building that has no finished level yet can switch for free: the mod removes
-the retooling modifier from it, once a week and whenever it changes method. Set
-a new building's production methods while it is still under construction. A
-building that is only adding levels already has finished ones, so it pays.
+A building that has no finished level yet can switch for free: the mod charges
+no retooling on it. Set a new building's production methods while it is still
+under construction. A building that is only adding levels already has finished
+ones, so it pays.
 
 ### Reading the construction panel
 
@@ -184,11 +184,10 @@ The game rule has five settings, fixed when you start the campaign.
 | Disabled | None | None | None | Set by your economic-system law |
 
 Without AI Retooling Costs keeps normal maintenance for every country, but
-removes the retooling surcharge from AI countries after a production-method
-change, with a weekly cleanup for any lingering penalty. Every human player
-still pays it, including in multiplayer. AI subjects are exempt even when their
-overlord is a player. If you take control of an AI country, future changes pay
-normal retooling costs; penalties already removed stay removed.
+charges AI countries no retooling surcharge after a production-method change.
+Every human player still pays it, including in multiplayer. AI subjects are
+exempt even when their overlord is a player. If you take control of an AI
+country, its later changes pay normal retooling costs.
 
 With the rule disabled, construction works as in the base game, but the
 Construction Site takes the Construction Sector's place. The government builds,

@@ -16,9 +16,10 @@ SOURCES
 -------
   common/script_values/extra_script_values.txt   curve constants, cost tiers
   vanilla_parsed/ (script values)                construction_cost_very_low ... high
-  common/static_modifiers/extra_modifiers.txt    pm_retooling (a REPLACE of vanilla's)
-  common/defines/extra_defines.txt               RETOOLING_WEEKS (read with a regex;
-                                                 the parser does not load defines)
+  common/static_modifiers/extra_modifiers.txt    te_pm_retooling (the cost; pm_retooling
+                                                 itself is empty since 2026-12-08)
+  common/scripted_effects/extra_effects.txt      te_apply_pm_retooling's `days` (read with a
+                                                 regex; the parser does not load effect bodies)
   Modifiers  base_values                         base project and economy-of-scale caps
   Technologies                                   cap steps by era, tech -> era
   Goods                                          base price (`cost`)
@@ -62,7 +63,8 @@ WANTED = (
     "Modifiers",
 )
 
-DEFINES_FILE = "common/defines/extra_defines.txt"
+RETOOL_EFFECT_FILE = "common/scripted_effects/extra_effects.txt"
+RETOOL_EFFECT = "te_apply_pm_retooling"
 
 # Which sector a building group belongs to. The first group in a building's chain
 # (its own group, then each parent) that appears here decides the sector, so
@@ -310,15 +312,25 @@ def _cap_steps(ms, tech_era: dict[str, int], modifier: str) -> tuple[tuple[int, 
 
 
 def _retool_weeks(repo: Path) -> int:
-    path = repo / DEFINES_FILE
+    """The weeks the retooling modifier lasts: the `days` of te_apply_pm_retooling's add_modifier, over 7.
+
+    Since 2026-12-08 the engine applies no retooling of its own (RETOOLING_WEEKS is 0), so the length is
+    the mod's, in the scripted effect that puts it on a building."""
+    path = repo / RETOOL_EFFECT_FILE
     text = path.read_text(encoding="utf-8-sig")
-    m = re.search(r"^[ \t]*RETOOLING_WEEKS[ \t]*=[ \t]*([^\s#]+)", text, re.MULTILINE)
+    body = re.search(r"^" + RETOOL_EFFECT + r"[ \t]*=[ \t]*\{(.*?)^\}", text, re.MULTILINE | re.DOTALL)
+    if not body:
+        raise KeyError(RETOOL_EFFECT_FILE + ": " + RETOOL_EFFECT)
+    m = re.search(r"\bdays[ \t]*=[ \t]*([^\s#}]+)", body.group(1))
     if not m:
-        raise KeyError(DEFINES_FILE + ": RETOOLING_WEEKS")
+        raise KeyError(RETOOL_EFFECT_FILE + ": " + RETOOL_EFFECT + " days")
     try:
-        return int(m.group(1))
+        days = int(m.group(1))
     except ValueError:
-        raise ValueError("RETOOLING_WEEKS in " + DEFINES_FILE + " is not an integer: " + m.group(1)) from None
+        raise ValueError(RETOOL_EFFECT + " days in " + RETOOL_EFFECT_FILE + " is not an integer: " + m.group(1)) from None
+    if days % 7:
+        raise ValueError(RETOOL_EFFECT + " days in " + RETOOL_EFFECT_FILE + " is not a whole number of weeks: " + m.group(1))
+    return days // 7
 
 
 def read_numbers(ms, repo: Path = REPO) -> ModNumbers:
@@ -345,10 +357,10 @@ def read_numbers(ms, repo: Path = REPO) -> ModNumbers:
         except ValueError:
             cost_tiers[name] = script_number(ms, name)
 
-    retool = _entry(ms, "Modifiers", "pm_retooling")
+    retool = _entry(ms, "Modifiers", "te_pm_retooling")
     retool_mult = _number(
-        _need(retool, "goods_input_construction_mult", "Modifiers pm_retooling"),
-        "pm_retooling goods_input_construction_mult",
+        _need(retool, "goods_input_construction_mult", "Modifiers te_pm_retooling"),
+        "te_pm_retooling goods_input_construction_mult",
     )
 
     prices = {}

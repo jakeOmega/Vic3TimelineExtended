@@ -252,35 +252,35 @@ te_aip_low_mine = {
 te_aip_rt_mfg = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_manufacturing has_modifier = pm_retooling }
+		limit = { is_building_group = bg_manufacturing has_modifier = te_pm_retooling }
 		add = level
 	}
 }
 te_aip_rt_infra = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_infrastructure has_modifier = pm_retooling }
+		limit = { is_building_group = bg_infrastructure has_modifier = te_pm_retooling }
 		add = level
 	}
 }
 te_aip_rt_power = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_power has_modifier = pm_retooling }
+		limit = { is_building_group = bg_power has_modifier = te_pm_retooling }
 		add = level
 	}
 }
 te_aip_rt_mine = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_mining has_modifier = pm_retooling }
+		limit = { is_building_group = bg_mining has_modifier = te_pm_retooling }
 		add = level
 	}
 }
 te_aip_rt_all = {
 	value = 0
 	every_scope_building = {
-		limit = { has_modifier = pm_retooling }
+		limit = { has_modifier = te_pm_retooling }
 		add = level
 	}
 }

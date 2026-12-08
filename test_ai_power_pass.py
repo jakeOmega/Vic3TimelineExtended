@@ -200,7 +200,7 @@ class Gates(unittest.TestCase):
 
     def test_electric_lights_only(self):
         effects = _code(EFFECTS)
-        self.assertEqual(re.findall(r"production_method = (\w+)", effects), ["pm_electric_streetlights"])
+        self.assertEqual(re.findall(r"\bPM = (\w+)", effects), ["pm_electric_streetlights"])
         unswitched = _norm(_block(_code(TRIGGERS), "te_ai_power_lights_unswitched"))
         self.assertIn("pm_no_street_lighting", unswitched)
         self.assertIn("pm_gas_streetlights", unswitched)
@@ -251,7 +251,7 @@ class Reach(unittest.TestCase):
                         effect.index("limit = { te_ai_power_light_site = yes }"))
         self.assertLess(effect.index("change_variable = { name = te_ai_power_ruse add = "
                                      "scope:te_ai_power_sw.te_ai_power_light_need }"),
-                        effect.index("activate_production_method"))
+                        effect.index("te_activate_production_method"))
         # Each switch is read again inside the loop, after the ones before it added their need.
         self.assertIn("every_scope_state = { limit = { te_ai_power_light_site = yes } if = { limit = { "
                       "te_ai_power_light_site = yes }", effect)

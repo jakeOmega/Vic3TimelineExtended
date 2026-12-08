@@ -218,7 +218,7 @@ class CleanupTest(unittest.TestCase):
     def test_the_decision_picks_the_best_method(self):
         effects = strip_comments(read(EFFECTS))
         body = block(effects, "te_debris_activate_best_removal")
-        order = re.findall(r"production_method = (pm_\w+)", body)
+        order = re.findall(r"\bPM = (pm_\w+)", body)
         self.assertEqual(order, list(reversed(list(METHODS))))
         decision = strip_comments(read(DECISIONS))
         self.assertIn("te_debris_activate_best_removal = yes", block(decision, "when_taken"))

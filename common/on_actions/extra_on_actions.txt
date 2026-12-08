@@ -352,7 +352,6 @@ on_monthly_pulse_country = {
 		society_technology_events_on_action
 		world_war_events_on_action
 		overbuild_protection_on_action
-		te_pm_retooling_weekly_schedule
 		st_dp_escalation_weekly_schedule
 		te_fix_inconsistent_laws_country_pulse
 		te_collective_governance_country_pulse
@@ -406,28 +405,6 @@ te_nation_source_flags_seed_on_action = {
 te_fix_inconsistent_laws_country_pulse = {
 	effect = {
 		te_fix_inconsistent_laws = yes
-	}
-}
-
-# PM RETOOLING - schedule country events at day 0/7/14/21 from the monthly
-# country pulse. Each event iterates all states and removes pm_retooling where
-# it is waived: level-0 building sites, every building in games whose
-# free_market_construction_rule setting waives retooling globally, AI-owned
-# buildings under no_ai_retooling, and a railway just
-# through the Transport principle swap (te_remove_waived_pm_retooling). It
-# first records each state's railway train method
-# (te_state_note_railway_train_method), which catches a swap the
-# production-method hook missed. The on_start_expanding_building and
-# on_production_method_changed hooks in te_construction_market_on_actions.txt
-# handle single-building cleanup immediately; this sweep catches the rest,
-# except a railway whose hook fired but whose pm_retooling arrived more than a
-# day later (the record is current by then).
-te_pm_retooling_weekly_schedule = {
-	effect = {
-		trigger_event = { id = minor_events_timelineextended.100 }
-		trigger_event = { id = minor_events_timelineextended.100 days = 7 }
-		trigger_event = { id = minor_events_timelineextended.100 days = 14 }
-		trigger_event = { id = minor_events_timelineextended.100 days = 21 }
 	}
 }
 
