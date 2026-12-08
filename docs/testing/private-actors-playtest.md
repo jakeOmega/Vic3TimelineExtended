@@ -5317,3 +5317,25 @@ picker; item 932).
      44 px on the card's ground: whole on a held tile, and still made out on one not held, which the tile fades to 45%
      (in the session of 2026-12-08 the dark ones, the money box, the padlock and the chair, read weakest faded). Open a
      popup: its head draws the same icon at 64 px, unfaded.
+
+### A small firm's contract and relief line, and the K/M figure (items 933 to 935; 2026-12-08)
+
+The engine stores units of 1e-5, so a small firm's share of the country's levels times a tenth (the contract) or a fifth
+(the relief line) was stored as 0 and its Procurement Contract read 0 a week. The year is now GDP over the country's
+levels times the firm's levels times the factor, held to the cap in pounds, and the contract's weekly sum prints as K/M
+(`te_pa_pvgen_proc_upk_exp_held_fig`, a switch that prints under 1,000 whole). Unit-tested in 1e-5 units
+(`test_a_small_firms_contract_survives_the_engines_units`); the game shows the rest.
+
+933. **A small firm's contract.** Late game, with GDP in the trillions, give a Procurement Contract to the smallest firm
+     in the country (one with a few building levels): its tile's tooltip reads a nonzero sum a week (it read 0), and a
+     large firm's, one with 2.5% or more of the country's levels, still reads a quarter of a percent of GDP a year over
+     52. The Budget's expense line for the contract moves by the same sum, and the firm's Funds are credited it at the
+     quarter.
+934. **K/M, and the switch.** The same tooltip and the popup's upkeep row print the sum as 42M or 116M, not
+     116226285: the £ icon, then the figure. In 1836 or on a tiny economy, where the sum is under 1,000 a week, it
+     prints whole (`850`), not `0.85K`. Check the branch keys render inside the tile's tooltip (the guide's warning
+     about a tooltip's datacontext): a raw `te_pa_pvgen_proc_upk_exp_held_fig` in the text means they do not, and the
+     figure falls back to `|D0`.
+935. **A small firm's relief line.** Petition for relief as the smallest failing firm: the line's quoted cost in the
+     event and the Budget's relief line read a nonzero sum (they read 0), and a large firm's stay at half a percent of
+     GDP a year at most.
