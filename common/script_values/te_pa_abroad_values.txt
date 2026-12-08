@@ -91,6 +91,8 @@ te_pa_cn_max_firm = {
 	divide = gm_world_gdp_1836
 	ceiling = yes
 	min = te_pa_cn_cap_min
+	# an Extraterritorial Administrative Charter: one more than its size allows (te_pa_pv_values.txt)
+	if = { limit = { has_variable = te_pa_pv_ext } add = te_pa_pv_ext_cn_more }
 }
 # A firm that opened one (or found no site) looks again no sooner than this.
 te_pa_cn_again_months = 24
@@ -218,6 +220,8 @@ te_pa_cn_again_months_value = {
 		limit = { te_pa_cn_max_firm > te_pa_cn_again_big_cap }
 		value = te_pa_cn_again_big_months
 	}
+	# a Limited Liability Charter: half the wait (te_pa_pv_values.txt)
+	if = { limit = { has_variable = te_pa_pv_llc } multiply = te_pa_pv_llc_again_mult }
 }
 
 # State scope, a candidate site (scope:te_pa_home, scope:te_pa_cn_firm): the search's order, the larger first. Its tier
@@ -478,6 +482,8 @@ te_pa_ct_cn_raw = {
 	add = te_pa_ct_cn_posture_value
 	add = te_pa_ct_cn_legal_value
 	add = te_pa_ct_cn_interest_value
+	# its firm's Extraterritorial Administrative Charter (te_pa_pv_values.txt)
+	add = te_pa_ct_cn_pv_value
 }
 te_pa_cn_ceiling_value = {
 	value = te_pa_ct_cn_raw
@@ -867,6 +873,12 @@ te_pa_cn_trouble_value = {
 	# Organizations B2 (§ 13.3 D2; te_pa_orgv_b2_values.txt): an attack on civilians' unrest in the state, while it
 	# stands (te_pa_org_unrest).
 	if = { limit = { has_modifier = te_pa_org_unrest } add = te_pa_cn_t_org_unrest }
+	# Its firm's Extraterritorial Administrative Charter: the firm keeps order itself, and half the Trouble reaches it
+	# (te_pa_pv_values.txt).
+	if = {
+		limit = { scope:te_pa_cn_firm ?= { has_variable = te_pa_pv_ext } }
+		multiply = te_pa_pv_ext_trouble_mult
+	}
 	min = 0
 	max = 100
 }

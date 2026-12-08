@@ -5397,3 +5397,33 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
      government lets one firm hold" on the ledger line (reason 23).
 947. **Recognition.** An AI government recognizes an organization only with room for it, which every organization has
      until organizations' weight-2 privileges exist.
+
+### The four firm privileges (items 948 to 956; 2026-12-08)
+
+948. **The grid.** A firm's card shows its privileges in two rows of four under one heading, then its liabilities;
+     every tile's name sits inside its box ("Regulatory Autonomy", "Overseas Charter", "Limited Liability" on two
+     lines at most, no word cut at the box's edge). An organization's card is unchanged. The four new tiles draw
+     borrowed icons (a regulator, a concession, funds, Boldness) until their paint run.
+949. **The charter at the start.** A new 1836 game: the East India, Hudson's Bay and Russian-American companies' cards
+     hold an Overseas Charter from the first month, with a ledger line once the country's ledger exists, and the country
+     paid no Favor for it. An older save: the same firms hold it after the first month, once (`te_pa_pv_v2`).
+950. **The give-back.** Grant Regulatory Autonomy to a firm in a country with no other grant: the Budget's
+     bureaucracy shows a line from the privileges' give-back, about 10% of an institution level times the firm's size,
+     with a positive flag icon; the popup's held upkeep row reads a negative bureaucracy figure and its hover says it
+     is given back. Add Golden Share on another firm (10%): the give-back nets to about nothing and neither modifier
+     line shows a stray 0. Revoke it: the give-back line goes the same month.
+951. **Self-governance's limits.** With Regulatory Autonomy held, Audit the Regulator is greyed out with its reason,
+     Special Oversight's buttons say they can't stand beside it, and the captured regulator's ceiling hover shows +20
+     on its own line. Switch to an antitrust law without a regulator: the grant ends at the month (ledger 552).
+952. **The charter abroad.** A firm with a concession and the charter: the concession's ceiling hover shows +20 on a
+     charter line, Trouble at half what it was, one concession more allowed, and the Boldness hover a Charters row of
+     +10. Lose the last concession (and no country of its own): the charter ends at the month (555).
+953. **The exemption's money.** Grant a Tax Exemption: the Budget's privileges line rises by about half the firm's
+     weekly Funds growth; at the quarter the firm's State Payments line takes what the treasury paid since the grant,
+     and its Funds cap room grows by as much. Revoke mid-quarter: the payments so far are credited at once.
+954. **Cheaper Inputs without tariffs.** A firm whose Cheaper Inputs comes from an import tariff on an input: with the
+     exemption, that pressure is gone from its goals hover.
+955. **Limited Liability.** Boldness +20 on the Charters row (with an Overseas Charter, +30); a firm looking for
+     concessions looks again after half its usual wait; a failing firm under it cuts one thing every two quarters.
+956. **The laws.** Under Command Economy or Cooperative Ownership the exemption's and limited liability's buttons say
+     why they are closed, and enacting either law ends both at the month (559, 562); the exemption settles first.

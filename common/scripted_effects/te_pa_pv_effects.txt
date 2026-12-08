@@ -11,13 +11,21 @@
 #   te_pa_pv_proc         the month it was given guaranteed state procurement (§ 7.2, grant 3)
 #   te_pa_pv_proc_paid    the month the contract's payments were last credited to its Funds (te_pa_pv_proc_settle)
 #   te_pa_pv_ai_again     an AI government's ten years: no new grant to it before this month (§ 10)
+#   te_pa_pv_rsg          the month it was given Regulatory Self-Governance (the firm privileges of 2026-12-08)
+#   te_pa_pv_ext          the month it was given an Extraterritorial Administrative Charter (the same)
+#   te_pa_pv_tax          the month it was given a Tax Exemption (the same)
+#   te_pa_pv_tax_paid     the month the exemption's payments were last credited to its Funds (te_pa_pv_pay_settle)
+#   te_pa_pv_llc          the month it was given a Limited Liability Charter (the same)
 # On an organization (its record, mirrored: private_actors_config.ORG_RECORD_PV):
 #   te_pa_pv_pat          the month it was given patronage appointments (§ 7.2, grant 1, call 6)
 #   te_pa_pv_ai_again     as a firm's
 # On the country:
 #   te_pa_pv_s_<axis>     the summed upkeep on each axis, the four modifiers' multipliers (kept: a multiplier is read
 #                         again after it is applied)
+#   te_pa_pv_s_bur_back   the bureaucracy given back, the net below 0 as a positive figure: te_pa_pv_bur_back's
+#                         multiplier
 #   te_pa_pv_v1           the save's migration has run (§ 7.2, call 22)
+#   te_pa_pv_v2           the firm privileges' migration has run: a firm that owns a country holds its charter abroad
 #   te_pa_pv_res_ig       on an interest group, staged while te_pa_gen_pv_resent_refresh sums the grants it resents
 #
 # Ledger verbs (480-499, the next free blocks of ten when they were built), each a predicate after the actor's name:
@@ -36,7 +44,20 @@
 #   492 loses its patronage appointments: the government revoked them
 #   493 loses its patronage appointments: the law no longer allows them, or it was banned (no cost)
 # Packages 3 to 5 list theirs at their sections: 500-517 and 520-532, the grants; 540 and 541, counter-polarization
-# (te_pa_pv_counter_note).
+# (te_pa_pv_counter_note). The firm privileges of 2026-12-08 (550-562):
+#   550 is given Regulatory Self-Governance by its government
+#   551 loses its self-governance: its government revoked it
+#   552 loses its self-governance: the antitrust law in force has no regulator (no cost)
+#   553 is given an Extraterritorial Administrative Charter by its government
+#   554 loses its charter abroad: its government revoked it
+#   555 loses its charter abroad: it holds no concession and no country (no cost)
+#   556 governs abroad by its old charter (a firm that owns a country, from its record's start or a save's migration)
+#   557 is given a Tax Exemption by its government
+#   558 loses its tax exemption: its government revoked it
+#   559 loses its tax exemption: no law in force allows one (no cost)
+#   560 is given a Limited Liability Charter by its government
+#   561 loses its limited liability: its government revoked it
+#   562 loses its limited liability: no law in force allows one (no cost)
 
 # ---------------------------------------------------------------------------
 # The upkeep: four country modifiers and the resentful groups' (§ 5.1)
@@ -72,10 +93,12 @@ te_pa_pv_refresh_now = {
 			set_variable = { name = te_pa_pv_bur_unit value = te_pa_pv_bur_unit_now }
 			set_variable = { name = te_pa_pv_s_auth value = te_pa_pv_sum_auth }
 			set_variable = { name = te_pa_pv_s_bur value = te_pa_pv_sum_bur }
+			te_pa_drop = { VAR = te_pa_pv_s_bur_back }
 			set_variable = { name = te_pa_pv_s_exp value = te_pa_pv_sum_exp }
 			set_variable = { name = te_pa_pv_s_legit value = te_pa_pv_sum_legit }
 			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_auth }
 			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur }
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur_back }
 			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_exp }
 			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_legit }
 			if = {
@@ -87,6 +110,13 @@ te_pa_pv_refresh_now = {
 				if = {
 					limit = { var:te_pa_pv_s_bur > 0 }
 					add_modifier = { name = te_pa_pv_bur multiplier = var:te_pa_pv_s_bur }
+				}
+				# the grants give back more bureaucracy than they take (Regulatory Self-Governance): the net, as a
+				# positive multiplier of a negative cost (te_pa_pv_s_bur_back)
+				else_if = {
+					limit = { var:te_pa_pv_s_bur < 0 }
+					set_variable = { name = te_pa_pv_s_bur_back value = te_pa_pv_s_bur_back_value }
+					add_modifier = { name = te_pa_pv_bur_back multiplier = var:te_pa_pv_s_bur_back }
 				}
 				if = {
 					limit = { var:te_pa_pv_s_exp > 0 }
@@ -224,6 +254,34 @@ te_pa_pv_month = {
 		}
 		te_pa_pv_grant_end = { VAR = te_pa_pv_pat VERB = 493 }
 	}
+	# The firm privileges of 2026-12-08: self-governance where the antitrust law has no regulator to hand over, the
+	# charter abroad where the firm has nothing abroad to govern, the exemption and limited liability where private
+	# ownership has ended.
+	if = {
+		limit = { te_pa_law_has_regulator = no }
+		every_company = {
+			limit = { has_variable = te_pa_pv_rsg }
+			te_pa_pv_grant_end = { VAR = te_pa_pv_rsg VERB = 552 }
+		}
+	}
+	every_company = {
+		limit = {
+			has_variable = te_pa_pv_ext
+			te_pa_pv_ext_fits = no
+		}
+		te_pa_pv_grant_end = { VAR = te_pa_pv_ext VERB = 555 }
+	}
+	if = {
+		limit = { te_pa_pv_proc_law = no }
+		every_company = {
+			limit = { has_variable = te_pa_pv_tax }
+			te_pa_pv_tax_end = { VERB = 559 }
+		}
+		every_company = {
+			limit = { has_variable = te_pa_pv_llc }
+			te_pa_pv_grant_end = { VAR = te_pa_pv_llc VERB = 562 }
+		}
+	}
 	# Package 3: a Golden Share ends where private ownership has ended (§ 7.2, grant 5's gate), and Special Oversight
 	# on a banned organization (te_pa_osa_ban ends it at once; this is the net).
 	if = {
@@ -312,6 +370,20 @@ te_pa_pv_migrate_if = {
 				}
 				te_pa_pv_champ_set = { VERB = 484 PAY = no }
 			}
+		}
+	}
+	# The firm privileges of 2026-12-08: once a save, a firm that owns a country holds its charter abroad, as a new
+	# game's record gives it (te_pa_pv_ext_start in te_pa_make_record), with a line.
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_v2 } }
+		set_variable = { name = te_pa_pv_v2 value = 1 }
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				NOT = { has_variable = te_pa_pv_ext }
+				any_owned_country = { exists = this }
+			}
+			te_pa_pv_ext_start = yes
 		}
 	}
 }
@@ -596,30 +668,132 @@ te_pa_pv_proc_quarter = {
 	}
 }
 
-# Company scope. What the treasury paid the contract since its last credit (te_pa_pv_proc_due_value) reaches its Funds
-# as new money from the state, a relief line's way (te_pa_relief_credit): the year's state payments tally (SRC
-# relief), and the Funds cap's room at the next accrual (te_pa_rl_cap_due), so a payment does not take the room the
-# quarter's retained earnings would fill. The month moves on.
+# Company scope. What the treasury paid the contract since its last credit reaches its Funds (te_pa_pv_pay_settle).
 te_pa_pv_proc_settle = {
+	te_pa_pv_pay_settle = { ID = proc }
+}
+
+# Company scope. What the treasury paid a grant it pays weekly (ID proc, the contract; tax, the exemption) since its
+# last credit (te_pa_pv_<ID>_due_value) reaches its Funds as new money from the state, a relief line's way
+# (te_pa_relief_credit): the year's state payments tally (SRC relief), and the Funds cap's room at the next accrual
+# (te_pa_rl_cap_due), so a payment does not take the room the quarter's retained earnings would fill. The month
+# (te_pa_pv_<ID>_paid) moves on.
+te_pa_pv_pay_settle = {
 	if = {
-		limit = { has_variable = te_pa_pv_proc_paid }
-		set_variable = { name = te_pa_pv_proc_credit value = te_pa_pv_proc_due_value }
-		set_variable = { name = te_pa_pv_proc_paid value = te_history_month_index }
+		limit = { has_variable = te_pa_pv_$ID$_paid }
+		set_variable = { name = te_pa_pv_$ID$_credit value = te_pa_pv_$ID$_due_value }
+		set_variable = { name = te_pa_pv_$ID$_paid value = te_history_month_index }
 	}
 	# Behind the staged figure, which a tooltip's walk never sets, so the walk reads none of it.
 	if = {
-		limit = { has_variable = te_pa_pv_proc_credit }
+		limit = { has_variable = te_pa_pv_$ID$_credit }
 		if = {
-			limit = { var:te_pa_pv_proc_credit > 0 }
-			te_pa_income = { AMOUNT = var:te_pa_pv_proc_credit SRC = relief }
+			limit = { var:te_pa_pv_$ID$_credit > 0 }
+			te_pa_income = { AMOUNT = var:te_pa_pv_$ID$_credit SRC = relief }
 			if = {
 				limit = { NOT = { has_variable = te_pa_rl_cap_due } }
 				set_variable = { name = te_pa_rl_cap_due value = 0 }
 			}
-			change_variable = { name = te_pa_rl_cap_due add = var:te_pa_pv_proc_credit }
+			change_variable = { name = te_pa_rl_cap_due add = var:te_pa_pv_$ID$_credit }
 		}
-		remove_variable = te_pa_pv_proc_credit
+		remove_variable = te_pa_pv_$ID$_credit
 	}
+}
+
+# ---------------------------------------------------------------------------
+# The firm privileges of 2026-12-08 (the owner's eight-a-side plan, PR 2). Each grant is te_pa_pv_grant_set's and each
+# revocation te_pa_pv_revoke's (the sguis), but the exemption's, whose payments settle first (the contract's way).
+# ---------------------------------------------------------------------------
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant Regulatory Self-Governance (te_pa_pv_rsg_grant_sgui).
+te_pa_pv_rsg_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_rsg_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_rsg VERB = 550 ID = rsg }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant an Extraterritorial Administrative Charter.
+te_pa_pv_ext_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_ext_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_ext VERB = 553 ID = ext }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Company scope (scope:te_pa_home its country), its record's start (te_pa_make_record) or the save's migration
+# (te_pa_pv_migrate_if): a firm that owns a country governs abroad by its old charter (the owner, 2026-12-08: the East
+# India Company and the Hudson's Bay Company "at the start"). No Favor is paid and no AI wait begins, since no
+# government made the grant; a line, except at a new game's start (te_pa_q_in unset), where no firm's founding has one.
+te_pa_pv_ext_start = {
+	set_variable = { name = te_pa_pv_ext value = te_history_month_index }
+	if = {
+		limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+		te_pa_ledger_firm = { VERB = 556 }
+	}
+	te_pa_row_sync = yes
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant a Tax Exemption. Its payments are credited from this
+# month (te_pa_pv_tax_paid), its size read from the firm's levels now (te_pa_pv_proc_set's reason).
+te_pa_pv_tax_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_tax_set_tt
+			te_pa_read_levels = yes
+			te_pa_pv_grant_set = { VAR = te_pa_pv_tax VERB = 557 ID = tax }
+			set_variable = { name = te_pa_pv_tax_paid value = te_history_month_index }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Company scope (scope:te_pa_home). The exemption ends: what the treasury paid since its last credit reaches the firm
+# first, then its stamp and its payments' month go. VERB 558 revoked, 559 a law.
+te_pa_pv_tax_end = {
+	te_pa_pv_pay_settle = { ID = tax }
+	te_pa_drop = { VAR = te_pa_pv_tax_paid }
+	te_pa_pv_grant_end = { VAR = te_pa_pv_tax VERB = $VERB$ }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm: Revoke the exemption, at a privilege's revocation cost.
+te_pa_pv_tax_revoke = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_pv_revoke_cost = { ID = tax }
+		hidden_effect = { te_pa_pv_tax_end = { VERB = 558 } }
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Company scope (scope:te_pa_home), the firm's quarter, beside the contract's (te_pa_quarter's walk): the exemption's
+# payments since the last credit.
+te_pa_pv_tax_quarter = {
+	if = {
+		limit = { has_variable = te_pa_pv_tax }
+		te_pa_pv_pay_settle = { ID = tax }
+	}
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant a Limited Liability Charter.
+te_pa_pv_llc_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_llc_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_llc VERB = 560 ID = llc }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
 # ---------------------------------------------------------------------------
@@ -825,6 +999,7 @@ te_pa_pv_ai_quarter = {
 te_pa_pv_teardown = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_auth }
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur_back }
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_exp }
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_legit }
 	every_interest_group = {
@@ -866,6 +1041,16 @@ te_pa_pv_resume = {
 		te_pa_month_shift = { VAR = te_pa_pv_seat_fv_month }
 		te_pa_month_shift = { VAR = te_pa_pv_proc_fv_month }
 		te_pa_month_shift = { VAR = te_pa_pv_proc_paid }
+		# The firm privileges of 2026-12-08: their stamps, their Favor's ten years and the exemption's payments.
+		te_pa_month_shift = { VAR = te_pa_pv_rsg }
+		te_pa_month_shift = { VAR = te_pa_pv_ext }
+		te_pa_month_shift = { VAR = te_pa_pv_tax }
+		te_pa_month_shift = { VAR = te_pa_pv_llc }
+		te_pa_month_shift = { VAR = te_pa_pv_rsg_fv_month }
+		te_pa_month_shift = { VAR = te_pa_pv_ext_fv_month }
+		te_pa_month_shift = { VAR = te_pa_pv_tax_fv_month }
+		te_pa_month_shift = { VAR = te_pa_pv_llc_fv_month }
+		te_pa_month_shift = { VAR = te_pa_pv_tax_paid }
 		te_pa_month_shift = { VAR = te_pa_pv_ovs }
 		te_pa_month_shift = { VAR = te_pa_pv_gold }
 		te_pa_month_shift = { VAR = te_pa_pv_ip }
@@ -883,6 +1068,15 @@ te_pa_pv_clear = {
 	te_pa_drop = { VAR = te_pa_pv_champ_fv_month }
 	te_pa_drop = { VAR = te_pa_pv_seat_fv_month }
 	te_pa_drop = { VAR = te_pa_pv_proc_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_rsg }
+	te_pa_drop = { VAR = te_pa_pv_ext }
+	te_pa_drop = { VAR = te_pa_pv_tax }
+	te_pa_drop = { VAR = te_pa_pv_tax_paid }
+	te_pa_drop = { VAR = te_pa_pv_llc }
+	te_pa_drop = { VAR = te_pa_pv_rsg_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_ext_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_tax_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_llc_fv_month }
 	te_pa_drop = { VAR = te_pa_pv_ovs }
 	te_pa_drop = { VAR = te_pa_pv_ovs_neg }
 	te_pa_drop = { VAR = te_pa_pv_ovs_ask }

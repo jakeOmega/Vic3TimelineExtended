@@ -511,8 +511,9 @@ WALKS = {
     "te_pa_ord_exempt_n": {"every_company": ["firm"]},
     # the privileges spec: a National Champion, the Charter and the Levy are a firm's grants (an organization's are
     # its movement's variables, shifted and stamped by its own module), and the AI names champions among its firms
-    "te_pa_pv_month": {"any_company": ["firm"], "every_company": ["firm", "firm", "firm", "firm", "firm"]},
-    "te_pa_pv_migrate_if": {"every_company": ["firm", "firm"]},
+    # (and the firm privileges of 2026-12-08: four lapses a month, and a save's charter abroad once)
+    "te_pa_pv_month": {"any_company": ["firm"], "every_company": ["firm"] * 9},
+    "te_pa_pv_migrate_if": {"every_company": ["firm", "firm", "firm"]},
     "te_pa_pv_ai_quarter": {"any_company": ["firm", "firm", "firm", "firm"],
                             "ordered_company": ["firm", "firm", "firm", "firm"]},
     # package 3: the month's one negotiated liability whose charge went unpaid, put to the government (its movement

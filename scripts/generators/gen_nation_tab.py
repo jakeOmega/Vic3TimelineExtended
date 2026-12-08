@@ -254,6 +254,8 @@ KEEP_IN_LIST = {
                      "all of them that the system's own monthly refresh adds and removes; each actor's Privileges and "
                      "Liabilities card shows its grants' upkeep, and All Modifiers the modifier",
     "te_pa_pv_bur": "Private Actors' privileges: the bureaucracy the grants to private actors take, as te_pa_pv_auth",
+    "te_pa_pv_bur_back": "Private Actors' privileges: the bureaucracy the grants to private actors give back where "
+                         "they give back more than they take (Regulatory Self-Governance), as te_pa_pv_auth",
     "te_pa_pv_legit": "Private Actors' privileges: the legitimacy the grants cost under the laws in force, as "
                       "te_pa_pv_auth",
     "te_pa_pv_scandal": "Private Actors' privileges: the legitimacy a government loses for five years when a covert "

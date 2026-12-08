@@ -724,6 +724,33 @@ before it is built.
   Privileges, Amnesty and Safe-Conduct Charter, Public-Office Bar, Leadership Vetting, Assembly and Uniform
   Restrictions, Geographic Containment.
 
+**Amended 2026-12-08** (the owner: eight privileges and eight liabilities for each kind of actor, built in four waves
+after the fixes of #2473). The first wave added four firm privileges, each a table row of `PV_GRANTS` and a pick of
+`PV_PICKER`; `private_actors.md` § Privileges and Liabilities holds their figures and hooks.
+
+- **Regulatory Self-Governance** (`rsg`, weight 1; Trade Self-Regulation → Self-Regulatory Body → Industry Code
+  Authority). Open where the antitrust law has a regulator, never beside Special Oversight. The captured regulator's
+  ceiling +20, and Audit the Regulator can't be used on it. Its upkeep gives bureaucracy back, 10% of a level × size
+  (the owner: "great!"), the one negative upkeep: the country nets the sum and lays the remainder below 0 as its own
+  modifier. The groups hostile to business resent it.
+- **Extraterritorial Administrative Charter** (`ext`, weight 2; Overseas Company Charter → Extraterritorial
+  Concession → Special Economic Zone Charter). Open to a firm with a concession abroad or a country it owns. Its
+  concessions' ceilings +20, their Trouble halved, one concession more than its size allows, Boldness +10; 75
+  authority. A firm that owns a country holds it from the start (the owner: "We may want to grant this to East India
+  and Hudson Bay at the start?"), with no Favor paid, and a save's such firms once by a migration. Vanilla's history
+  gives three companies a country: those two and the Russian-American Company (Alaska).
+- **Tax Exemption** (`tax`, weight 1; Exemption from Duties → Tax Abatement Agreement → Preferential Tax Ruling). Not
+  under Command Economy or Cooperative Ownership. Its Funds grow half as fast again, the treasury paying the extra a
+  week on the expenses axis and the firm credited at the quarter, as a contract is; Cheaper Inputs reads no tariff on
+  its inputs. The Petty Bourgeoisie resent it (the owner: "money is the central motivator of firms").
+- **Limited Liability Charter** (`llc`, weight 1; Limited Liability Charter → Statutory Indemnity → Liability Safe
+  Harbor). Not under Command Economy or Cooperative Ownership. Boldness +20, half the wait between concession looks,
+  retrenchment half as often; 25 authority. The proposal's court shield for its cartel is dropped (the owner: "Maybe
+  remove that and increase boldness even more, or maybe reduce the cooldown for some actions?"), and nobody resents it.
+
+With them came the AI's rule of § 10 (an actor's privileges weigh at most 3 with the new one's). An AI government
+grants none of the four yet.
+
 ## 8. The overmighty actor
 
 The owner's cost "the actor growing stronger and harder to restrain" is the frame's real cap. One grant makes a

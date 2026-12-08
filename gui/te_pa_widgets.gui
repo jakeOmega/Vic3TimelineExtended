@@ -4216,6 +4216,22 @@ types te_pa_widget_types
 					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_gold')|+=0]"
 				}
 			}
+			te_pa_page_signed_row = {
+				visible = "[NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_pv'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_aw_bd_pv_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_pv"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_pv'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_pv'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_pv')|+=0]"
+				}
+			}
 		}
 		te_pa_page_bar_row = {
 			tooltip = "te_pa_det_bold_tt"

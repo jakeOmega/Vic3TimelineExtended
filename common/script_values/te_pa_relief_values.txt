@@ -12,6 +12,13 @@ te_pa_retrench_found = 2
 te_pa_retrench_lab = 3
 te_pa_retrench_concession = 4
 
+# Company scope. The months between two cuts: a quarter, two under a Limited Liability Charter, whose owners risk only
+# what they put in (te_pa_pv_values.txt).
+te_pa_retrench_gap_value = {
+	value = te_pa_quarter_months
+	if = { limit = { has_variable = te_pa_pv_llc } multiply = te_pa_pv_llc_retrench_mult }
+}
+
 # Company scope. Months since its last cut, a long time while it has made none.
 te_pa_retrench_since = {
 	value = 999

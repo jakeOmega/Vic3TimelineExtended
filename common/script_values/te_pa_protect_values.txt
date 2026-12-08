@@ -246,6 +246,7 @@ te_pa_ladder_bold_value = {
 	add = te_pa_bd_entr_value
 	add = te_pa_bd_favor_value
 	add = te_pa_bd_gold_value
+	add = te_pa_bd_pv_value
 	min = 0
 	max = 100
 }
@@ -267,6 +268,7 @@ te_pa_ladder_bold_shown_value = {
 	if = { limit = { has_variable = te_pa_bd_entr } add = var:te_pa_bd_entr }
 	if = { limit = { has_variable = te_pa_bd_favor } add = var:te_pa_bd_favor }
 	if = { limit = { has_variable = te_pa_bd_gold } add = var:te_pa_bd_gold }
+	if = { limit = { has_variable = te_pa_bd_pv } add = var:te_pa_bd_pv }
 	min = 0
 	max = 100
 }

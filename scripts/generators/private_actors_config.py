@@ -2336,6 +2336,34 @@ PV_GRANTS: tuple = (
             why="Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the "
                 "firm's share of the country's building levels and is paid into its Funds; a law prices its authority, "
                 "not the contract. Weight 1 (the owner, 2026-12-08), 2 until then; its revocation a weight-1 grant's since"),
+    # The firm privileges of 2026-12-08 (PR 2 of the owner's eight-a-side plan): the owner's choices of that day.
+    PvGrant("rsg", "firm", "privilege", "te_pa_pv_rsg", 1, upkeep=(("bur", -0.1),), revoke=(2, -20, -2),
+            pays_favor=True, resented_by="te_pa_gen_ig_business_hostile",
+            names=("te_pa_pv_name_rsg_1", "te_pa_pv_name_rsg_2", "te_pa_pv_name_rsg_3"),
+            why="Regulatory Self-Governance: the industry writes and polices its own rules. Its captured regulator's "
+                "ceiling +20 and no audit of it; it gives the state's bureaucracy back, a tenth of an institution level "
+                "for a firm of middling size (the owner: \"great!\"), a negative upkeep; never beside Special Oversight; "
+                "the groups hostile to business resent it"),
+    PvGrant("ext", "firm", "privilege", "te_pa_pv_ext", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
+            pays_favor=True,
+            names=("te_pa_pv_name_ext_1", "te_pa_pv_name_ext_2", "te_pa_pv_name_ext_3"),
+            why="Extraterritorial Administrative Charter: the firm governs where it trades. Its concessions' ceilings "
+                "+20, their Trouble halved, one concession more than its size allows, Boldness +10; only for a firm "
+                "with a concession abroad or a country of its own, which holds it from the start (the East India "
+                "Company, the Hudson's Bay Company: the owner, 2026-12-08)"),
+    PvGrant("tax", "firm", "privilege", "te_pa_pv_tax", 1, upkeep=(("exp", "te_pa_pv_tax_week_value"),),
+            revoke=(2, -20, -2), pays_favor=True, resented_by="ig_petty_bourgeoisie",
+            names=("te_pa_pv_name_tax_1", "te_pa_pv_name_tax_2", "te_pa_pv_name_tax_3"),
+            why="Tax Exemption: its Funds grow half again as fast, the treasury paying the extra each week, and Cheaper "
+                "Inputs ignores the import tariffs on its inputs (the owner: \"money is the central motivator of "
+                "firms\"); not under Command Economy or Cooperative Ownership; the Petty Bourgeoisie resent it"),
+    PvGrant("llc", "firm", "privilege", "te_pa_pv_llc", 1, upkeep=(("auth", 25),), revoke=(2, -20, -2),
+            pays_favor=True,
+            names=("te_pa_pv_name_llc_1", "te_pa_pv_name_llc_2", "te_pa_pv_name_llc_3"),
+            why="Limited Liability Charter: its owners risk only what they put in. Boldness +20, half the wait between "
+                "its looks for a new concession, half as fast a retreat when it fails (the owner asked for more "
+                "Boldness or shorter waits in place of a shield from the courts); not under Command Economy or "
+                "Cooperative Ownership"),
     PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 0.2), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             names=("te_pa_pv_name_ovs_1", "te_pa_pv_name_ovs_2", "te_pa_pv_name_ovs_3"),
@@ -2436,6 +2464,22 @@ PV_PICKER: tuple = (
            (("grant", "te_pa_pv_proc_grant_sgui", "te_pa_pv_proc_grant_btn", "te_pa_pv_proc_grant_btn_tt"),
             ("revoke", "te_pa_pv_proc_revoke_sgui", "te_pa_pv_proc_revoke_btn", "te_pa_pv_proc_revoke_btn_tt")),
            year_rows=(("goals", True),)),
+    PvPick("rsg", _ICONS + "private_actors_icons/pv_rsg.dds",
+           (("grant", "te_pa_pv_rsg_grant_sgui", "te_pa_pv_rsg_grant_btn", "te_pa_pv_rsg_grant_btn_tt"),
+            ("revoke", "te_pa_pv_rsg_revoke_sgui", "te_pa_pv_rsg_revoke_btn", "te_pa_pv_rsg_revoke_btn_tt")),
+           year_rows=(("reg", True), ("audit", False))),
+    PvPick("ext", _ICONS + "private_actors_icons/pv_ext.dds",
+           (("grant", "te_pa_pv_ext_grant_sgui", "te_pa_pv_ext_grant_btn", "te_pa_pv_ext_grant_btn_tt"),
+            ("revoke", "te_pa_pv_ext_revoke_sgui", "te_pa_pv_ext_revoke_btn", "te_pa_pv_ext_revoke_btn_tt")),
+           year_rows=(("ceil", True), ("trouble", False), ("cap", False), ("bold", False))),
+    PvPick("tax", _ICONS + "private_actors_icons/pv_tax.dds",
+           (("grant", "te_pa_pv_tax_grant_sgui", "te_pa_pv_tax_grant_btn", "te_pa_pv_tax_grant_btn_tt"),
+            ("revoke", "te_pa_pv_tax_revoke_sgui", "te_pa_pv_tax_revoke_btn", "te_pa_pv_tax_revoke_btn_tt")),
+           year_rows=(("funds", True), ("inputs", True))),
+    PvPick("llc", _ICONS + "private_actors_icons/pv_llc.dds",
+           (("grant", "te_pa_pv_llc_grant_sgui", "te_pa_pv_llc_grant_btn", "te_pa_pv_llc_grant_btn_tt"),
+            ("revoke", "te_pa_pv_llc_revoke_sgui", "te_pa_pv_llc_revoke_btn", "te_pa_pv_llc_revoke_btn_tt")),
+           year_rows=(("bold", False), ("again", True), ("retrench", True))),
     PvPick("ovs", _ICONS + "private_actors_icons/pv_ovs.dds",
            (("neg", "te_pa_pv_ovs_neg_sgui", "te_pa_pv_ovs_neg_btn", "te_pa_pv_ovs_neg_btn_tt"),
             ("imp", "te_pa_pv_ovs_imp_sgui", "te_pa_pv_ovs_imp_btn", "te_pa_pv_ovs_imp_btn_tt"),

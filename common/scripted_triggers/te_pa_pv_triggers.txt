@@ -163,6 +163,78 @@ te_pa_pv_can_unproc_row = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# The firm privileges of 2026-12-08 (the owner's eight-a-side plan, PR 2): Regulatory Self-Governance (rsg), the
+# Extraterritorial Administrative Charter (ext), Tax Exemption (tax), the Limited Liability Charter (llc). Their
+# numbers are te_pa_pv_values.txt's, their effects te_pa_pv_effects.txt's.
+# ---------------------------------------------------------------------------
+
+# Company scope. An Extraterritorial Administrative Charter has somewhere to govern: the firm holds a concession abroad,
+# or owns a country (the East India Company's Company Raj, the Hudson's Bay Company's Rupert's Land). Its month ends
+# the charter where neither holds (te_pa_pv_month).
+te_pa_pv_ext_fits = {
+	OR = {
+		te_pa_v_cn_n > 0
+		any_owned_country = { exists = this }
+	}
+}
+
+# Self-Governance: the antitrust law has a regulator to hand the industry (te_pa_law_has_regulator, the audit's), the
+# firm is under no Special Oversight, and it holds none already.
+te_pa_pv_can_rsg_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_sa_law_regulator_tt
+		te_pa_law_has_regulator = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovs TT = te_pa_pv_rsg_no_ovs_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsg TT = te_pa_pv_no_rsg_tt }
+}
+te_pa_pv_can_unrsg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rsg TT = te_pa_pv_has_rsg_tt }
+}
+
+# The charter abroad: a concession or a country to govern, and none already.
+te_pa_pv_can_ext_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_ext_fits_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_pv_ext_fits = yes } }
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ext TT = te_pa_pv_no_ext_tt }
+}
+te_pa_pv_can_unext_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ext TT = te_pa_pv_has_ext_tt }
+}
+
+# Tax Exemption and the Limited Liability Charter: private ownership in force (te_pa_pv_proc_law, the contract's gate).
+te_pa_pv_can_tax_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_tax TT = te_pa_pv_no_tax_tt }
+}
+te_pa_pv_can_untax_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_tax TT = te_pa_pv_has_tax_tt }
+}
+te_pa_pv_can_llc_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_llc TT = te_pa_pv_no_llc_tt }
+}
+te_pa_pv_can_unllc_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_llc TT = te_pa_pv_has_llc_tt }
+}
+
 # Give Patronage Appointments (an organization's row, te_pa_osa_triggers.txt's helpers).
 te_pa_pv_can_pat_row = {
 	te_pa_osa_row_ours = yes
@@ -207,6 +279,7 @@ te_pa_pv_ai_ovs_fit = {
 	var:te_pa_posture ?= -1
 	te_pa_v_power >= te_pa_gen_big_share
 	NOT = { has_variable = te_pa_pv_ovs }
+	NOT = { has_variable = te_pa_pv_rsg }
 	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
 }
 
@@ -215,11 +288,13 @@ te_pa_pv_ai_ovs_fit = {
 te_pa_pv_can_ovs_neg_row = {
 	te_pa_sa_row_ours = yes
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovs TT = te_pa_pv_no_ovs_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsg TT = te_pa_pv_ovs_no_rsg_tt }
 	te_pa_pv_row_favor_covers = { ID = ovs }
 }
 te_pa_pv_can_ovs_imp_row = {
 	te_pa_sa_row_ours = yes
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovs TT = te_pa_pv_no_ovs_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsg TT = te_pa_pv_ovs_no_rsg_tt }
 }
 te_pa_pv_can_ovs_lift_row = {
 	te_pa_sa_row_ours = yes

@@ -6253,7 +6253,15 @@ def _pv_upk(g, axis) -> str:
         parts.append("value = 0")
     if axis == "legit" and g.law_legit:
         parts.append(f"owner ?= {{ add = modifier:country_pv_{g.id}_legit_add }}")
-    return " ".join(parts) + " min = 0"
+    # a give-back (_pv_refund: Regulatory Self-Governance's bureaucracy) is held at or below 0, every other at or above
+    return " ".join(parts) + (" max = 0" if _pv_refund(g, axis) else " min = 0")
+
+
+def _pv_refund(g, axis) -> bool:
+    """An upkeep the grant gives back rather than charges: a negative base (Regulatory Self-Governance's bureaucracy,
+    the owner, 2026-12-08). The country's sum nets it against the other grants' (te_pa_pv_refresh_now)."""
+    base = dict(g.upkeep).get(axis)
+    return isinstance(base, (int, float)) and base < 0
 
 
 def _pv_coerced_test(g) -> str:
@@ -6573,8 +6581,11 @@ def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row"
     out = []
     for axis in axes:
         key = f"te_pa_pvgen_{g.id}_upk_{axis}"
+        held = _rv(f"te_pa_r_pv_{g.id}_up_{axis}")
+        # a give-back's held figure is at or below 0, so it shows while below
+        shown = f"LessThan_CFixedPoint( {held}, '(CFixedPoint)0' )" if _pv_refund(g, axis) else _gt0(held)
         out += _pv_row(f"te_pa_pvg_l_upk_{axis}", f"{key}_{'v' if live else 'held_v'}", f"{key}_tt", kind=kind,
-                       visible=None if live else _gt0(_rv(f"te_pa_r_pv_{g.id}_up_{axis}")), indent=indent)
+                       visible=None if live else shown, indent=indent)
     return out
 
 
@@ -6776,6 +6787,11 @@ def _pv_tile(g, pick) -> list:
     ]
 
 
+# Tiles a row of the grant picker: the card is 480 wide, four tiles of 114 with 8 between (te_pa_pv_tile). Eight
+# privileges a side (the owner, 2026-12-08) take two rows.
+PV_TILES_A_ROW = 4
+
+
 def render_pv_picker_gui() -> str:
     out = [HEADER.replace("# ", "### ", 1).replace("\n# ", "\n### "),
            "### The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md):",
@@ -6786,16 +6802,18 @@ def render_pv_picker_gui() -> str:
     picks = {p.id: p for p in cfg.PV_PICKER}
     for kind in ("firm", "org"):
         grants = [g for g in cfg.PV_GRANTS if g.kind == kind]
-        out += [f"\t### The {kind}'s grid: its privileges, then its liabilities, a row each.",
+        out += [f"\t### The {kind}'s grid: its privileges, then its liabilities, each under its label in rows of "
+                f"{PV_TILES_A_ROW}.",
                 f"\ttype te_pa_pv_grid_{kind} = flowcontainer {{", "\t\tdirection = vertical", "\t\tignoreinvisible = yes",
                 "\t\tspacing = 4", ""]
         for side, word in (("privilege", "priv"), ("liability", "liab")):
-            out += [f'\t\tte_pa_pv_grid_label = {{ blockoverride "label_text" {{ text = "te_pa_pvg_row_{word}" }} }}',
-                    "\t\tflowcontainer = {", "\t\t\tdirection = horizontal", "\t\t\tspacing = 8", ""]
-            for g in grants:
-                if g.side == side:
+            out.append(f'\t\tte_pa_pv_grid_label = {{ blockoverride "label_text" {{ text = "te_pa_pvg_row_{word}" }} }}')
+            mine = [g for g in grants if g.side == side]
+            for at in range(0, len(mine), PV_TILES_A_ROW):
+                out += ["\t\tflowcontainer = {", "\t\t\tdirection = horizontal", "\t\t\tspacing = 8", ""]
+                for g in mine[at:at + PV_TILES_A_ROW]:
                     out += _pv_tile(g, picks[g.id])
-            out.append("\t\t}")
+                out.append("\t\t}")
         out += ["\t}", ""]
         out += [f"\t### The popup's sections for a {kind}'s grants: the one the key names shows.",
                 f"\ttype te_pa_pv_popup_{kind} = flowcontainer {{", "\t\tdirection = vertical", "\t\tignoreinvisible = yes",
@@ -6898,8 +6916,11 @@ def pv_picker_loc_entries() -> dict:
                 else:
                     tip.append(f"$te_pa_pvg_upk_base$ {base}. $te_pa_pvg_upk_no_law$")
                 if axis == "bur":
-                    # the base's working: a share of one institution level here, times the actor's size
+                    # the base's working: a share of one institution level here, times the actor's size; a
+                    # give-back says so (the figure's sign is the base's)
                     share = dict(g.upkeep)["bur"]
+                    if share < 0:
+                        tip.append("$te_pa_pvg_upk_back$")
                     tip.append(f"$te_pa_pvg_upk_bur_a$ #v {share * 100:g}%#! $te_pa_pvg_upk_bur_b$ "
                                f"#v [{_sv('te_pa_gen_pvr_bur_unit')}|0]#! $te_pa_pvg_upk_bur_c$ "
                                f"#v [{_sv('te_pa_gen_pvr_bur_size')}|2]#! $te_pa_pvg_upk_bur_d_{g.kind}$")
