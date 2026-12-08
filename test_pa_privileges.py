@@ -501,6 +501,20 @@ class SurfacesTest(unittest.TestCase):
         "thr": ("te_pa_pv_thr_imp_set_tt",), "ban": ("te_pa_osa_ban_does_tt",),
     }
 
+    def test_every_grant_button_says_what_it_grants(self):
+        """The owner, 2026-12-08, on "We give the firm a standing procurement contract": "A standing procurement
+        contract is purely a mod concept. So without explaining it, it is about as helpful as saying 'we give the firm
+        a sproink'". Every privilege button's does line links its grant's concept in its first sentence."""
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        sguis = re.findall(r"(?m)^(te_pa_pv_\w+)_sgui = \{", text(SGUIS))
+        self.assertGreater(len(sguis), 20)
+        for sgui in sguis:
+            grant = sgui.split("_")[3]
+            concept = f"concept_te_pa_pv_{self.CONCEPT.get(grant, grant)}"
+            with self.subTest(sgui=sgui):
+                line = re.search(rf"(?m)^ {sgui}_does_tt:0 \"(.*)\"", loc).group(1)
+                self.assertIn(f"[{concept}]", line.split(". ")[0])
+
     def test_every_grant_has_its_concept(self):
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
         concepts = no_comments(text("common/game_concepts/extra_concepts.txt"))
@@ -653,13 +667,14 @@ class PackageTwoTest(unittest.TestCase):
         # and the text names those two, Survival (goal 8) and A Protected Market (goal 2): it named Cheaper Inputs
         # (goal 1) until 2026-12-08
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
-        for key in ("te_pa_pv_proc_grant_does_tt", "te_pa_pv_line_proc_tt"):
+        line = re.search(r"(?m)^ te_pa_pv_line_proc_tt:0 \"(.*)\"", loc).group(1)
+        self.assertIn("$te_pa_goal_8$ and $te_pa_goal_2$", line)
+        self.assertNotIn("$te_pa_goal_1$", line)
+        for key in ("te_pa_pv_proc_grant_does_tt", "concept_te_pa_pv_proc_desc"):
             line = re.search(rf"(?m)^ {key}:0 \"(.*)\"", loc).group(1)
-            self.assertIn("$te_pa_goal_8$ and $te_pa_goal_2$", line, key)
+            self.assertIn("[concept_te_pa_goal_survival] and [concept_te_pa_goal_market]", line, key)
+            self.assertNotIn("goal_inputs", line, key)
             self.assertNotIn("$te_pa_goal_1$", line, key)
-        concept = re.search(r"(?m)^ concept_te_pa_pv_proc_desc:0 \"(.*)\"", loc).group(1)
-        self.assertIn("[concept_te_pa_goal_survival] and [concept_te_pa_goal_market]", concept)
-        self.assertNotIn("goal_inputs", concept)
         # the treasury's weekly sum is the contract's upkeep; the law moves its authority, not the sum
         g = {g.id: g for g in cfg.PV_GRANTS}["proc"]
         self.assertEqual(dict(g.upkeep)["exp"], "te_pa_pv_proc_week_value")

@@ -5154,11 +5154,12 @@ and Liabilities, "Each grant a concept".)
 887. **K and M.** With progress of 1,000 or more, the figure reads "1.2K" or the like, with no stray digits; under
      1,000, a whole number. The ledger's research lines read the same way.
 888. **No innovation.** A country with no innovation shows a large share, not an error or a blank.
-889. **The grant buttons.** Hover each grant and impose button (Name a Champion, Grant a Seat, Grant a Contract,
-     Patronage, State Media, the three agreed and imposed liabilities, Throttle, Charter, Levy, Recognize, Ban). Say
-     whether the tooltip shows the "We give the firm…" line that says what the grant does, above "The firm gains
-     a …". The owner saw nothing of what a grant does before enacting it; the lines are in script, so if one is
-     missing, say which.
+889. **The grant buttons.** Hover each grant, impose, revoke and lift button (Name a Champion, Grant a Seat, Grant a
+     Contract, Patronage, State Media, the three agreed and imposed liabilities, Throttle, Charter, Levy, Recognize,
+     Ban). The first line opens on the grant's name as a link and says what it is in plain words ("We give the firm a
+     Procurement Contract, so the state becomes a standing buyer of its goods"), then its effects with figures, the
+     terms the system defines (Connections, Funds, Favor, Standing, Ceiling, Boldness, the goals) linked. Below it,
+     "The firm gains a …" links the same name. Say if a button shows no first line at all, and which.
 890. **The concepts.** In each of those tooltips the grant's name (Procurement Contract, Council Seat, Special
      Oversight, …) is a link, and its hover gives what the grant does, its upkeep and its weight, with today's
      figures. No raw key, no "[GetPlayer…]".
