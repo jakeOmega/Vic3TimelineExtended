@@ -648,7 +648,10 @@ class ConcessionLineTest(unittest.TestCase):
         # the cost cell says Unpaid or No Basis where the cost is 0 for that reason, and None otherwise at 0
         for key in ("'te_pa_k_cost_unpaid'", "'te_pa_k_cost_no_basis'", "'te_pa_k_cost_value'", "'te_pa_aw_cn_pay_none'"):
             self.assertIn(key, row)
-        self.assertIn("ScriptContainer.GetVariableValue('te_pa_k_cost')|1", self.loc["te_pa_k_cost_value"])
+        # K/M through the small-figure switch, whose small branch keeps the one decimal (test_pa_money_figures.py)
+        self.assertIn("$te_pa_fig_k_cost$", self.loc["te_pa_k_cost_value"])
+        self.assertIn("ScriptContainer.GetVariableValue('te_pa_k_cost')|1", self.loc["te_pa_fig_k_cost_n"])
+        self.assertIn("ScriptContainer.GetVariableValue('te_pa_k_cost')|K", self.loc["te_pa_fig_k_cost_k"])
         self.assertIn('tooltip = "te_pa_k_cost_tt"', row)
         self.assertIn("GetCustom('te_pa_cn_pay_hover')", self.loc["te_pa_k_cost_tt"])
 
