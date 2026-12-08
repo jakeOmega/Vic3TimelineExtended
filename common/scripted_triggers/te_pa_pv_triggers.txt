@@ -373,7 +373,7 @@ te_pa_pv_row_ip_fits = {
 # The overmighty line (§ 8; package 5)
 # ---------------------------------------------------------------------------
 
-# Actor scope, a firm or an organization: past the overmighty line, its Entrenchment at te_pa_pv_line (3) or more.
+# Actor scope, a firm or an organization: past the overmighty line, its Entrenchment at te_pa_pv_line or more.
 te_pa_pv_overmighty = {
 	te_pa_gen_pv_entr_value >= te_pa_pv_line
 }

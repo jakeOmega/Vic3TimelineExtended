@@ -387,8 +387,9 @@ Each actor has one figure, **Entrenchment** (E), the sum over its privileges of 
 - liabilities add nothing to E.
 
 **No one grant crosses the line alone, however old** (call 5). The largest weighs 2, so it tops out at E = 2.5, and two
-grants of weight 1 do the same. A large grant with another, or any three, reach the line (E ≥ 3) on the day they are
-held, which is what § 8 means by many. At 1.5, the first draft's figure, a single charter crossed the line at 15 years,
+grants of weight 1 do the same. Two large grants reach the line (`te_pa_pv_line`, the one place its figure lives; 4 since
+2026-12-08, 3 before) on the day they are held, which is what § 8 means by many. A large grant with a small one, or any
+three small ones, no longer do, and an organization, whose three privileges all weigh 1, tops out at 3.75 and never does. At 1.5, the first draft's figure, a single charter crossed the line at 15 years,
 and so did an organization's Recognition with Patronage. A test holds the figures to the rule: the largest weight ×
 the factor's top, and twice the smallest × the top, both below the line. Revocation's tenure factor is separate, up to
 2 (§ 5.5): time makes an arrangement dear to undo more than it makes the actor bold.
@@ -402,7 +403,7 @@ and the grants card prints it with its breakdown. What reads it:
 | Favor's resting level, concave | § 5.4 | § 5.4 |
 | Favor's request prices | + E × 0.1 to `against` (illustrative) | the same, on its requests |
 | Revocation fallout | × (1 + E ÷ 4) (illustrative) | the same |
-| Past the line (E ≥ 3, illustrative) | § 8.1 | § 8.2, counter-polarization |
+| Past the line (`te_pa_pv_line`, illustrative) | § 8.1 | § 8.2, counter-polarization |
 
 The convex Boldness term, by E (illustrative, the proposal's figures, linear between):
 
@@ -719,7 +720,7 @@ useful partner, however old (§ 5.2). Many make an actor that uses the state as 
 ### 8.1 Firms
 
 Below the line, E acts through what already exists: Boldness (§ 5.2), request prices, revocation fallout. Past the
-line (E ≥ 3):
+line (E ≥ `te_pa_pv_line`):
 
 - **Its petitions stop deferring.** A firm's petition for a law is ripe only where no movement against the law would
   rise against it (`te_pa_want_ripe` reads `te_pa_mv_backfires`). An overmighty firm drops that guard, and its pressure
@@ -872,7 +873,7 @@ My calls, each with what I'd do.
 | 15 | A law that bars a grant ends it at once with no revocation cost, the Charter keeping #2202's event? | Yes |
 | 16 | Posture and grants independent for players; AI governments grant privileges only to Favored actors and liabilities only to Restrained ones? | Yes |
 | 17 | AI governments: at most one privilege per actor, its answer to a charter petition included, nothing revoked by choice, ten years before reconsidering, no negotiated liabilities? | Yes |
-| 18 | The overmighty line at E ≥ 3, with counter-polarization in its own package, measured with F7? | Yes |
+| 18 | The overmighty line at `te_pa_pv_line` (3, then 4 from 2026-12-08), with counter-polarization in its own package, measured with F7? | Yes |
 | 19 | Three era names per grant per kind, chosen by technology? | Yes |
 | 20 | Covert grants hidden from other countries' pages, and exposure costing a five-year scandal on Favor's pattern? | Yes |
 | 21 | National Champion takes over Favored's lawful cartel under Dirigiste Policy and its immunity under National Champion Exemption, with a hard gate on those two laws (§ 4.5, grant 7)? | Yes |

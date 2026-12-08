@@ -54,6 +54,7 @@ MODIFIERS = "common/static_modifiers/te_pa_modifiers.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 GUI = "gui/te_pa_widgets.gui"
+GUIDE = "docs/player_guide/03-economy.md"
 AXES = {"auth": "country_authority_cost_add", "bur": "country_bureaucracy_cost_add", "exp": "country_expenses_add",
         "legit": "country_legitimacy_base_add"}
 
@@ -1232,13 +1233,12 @@ class PackageFiveTest(unittest.TestCase):
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
     def test_the_line(self):
-        nums = numbers(PV_VALUES)
-        self.assertEqual(nums["te_pa_pv_line"], 3)
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_overmighty")), "te_pa_gen_pv_entr_value >= te_pa_pv_line")
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_om_firm")), "te_pa_is_ma = no te_pa_pv_overmighty = yes")
         # both cards show it at the line, each with its kind's effects
         gui = text(GUI)
-        shown = "GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), '(CFixedPoint)3' )"
+        shown = ("GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), "
+                 "GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )")
         self.assertEqual(gui.count(shown), 2)
         for tt in ("te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt"):
             self.assertEqual(gui.count(f'tooltip = "{tt}"'), 1)
@@ -1246,6 +1246,39 @@ class PackageFiveTest(unittest.TestCase):
         for key in ("te_pa_pv_card_om", "te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt", "te_pa_pv_om_griev_tt",
                     "te_pa_pv_om_talks_tt", "te_pa_pv_counter", "te_pa_pv_counter_desc"):
             self.assertIn(f" {key}:0 ", loc)
+
+    def test_the_line_lives_in_one_place(self):
+        """te_pa_pv_line is the only statement of the figure: the trigger, the cards and the text read it, and the one
+        prose place that has to give a number, the player guide, is held to it here."""
+        line = numbers(PV_VALUES)["te_pa_pv_line"]
+        self.assertEqual(line, int(line), "the guide and the cards print it as a whole number")
+        # no card compares Entrenchment with a number of its own
+        self.assertNotRegex(text(GUI), r"GetVariableValue\('te_pa_r_pv_e'\)\s*,\s*'\(CFixedPoint\)")
+        # the text prints the script value, never a figure
+        concepts = text("localization/english/te_concepts_l_english.yml")
+        misc = text(self.MISC_LOC)
+        reads = "[GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]"
+        for src, key in ((concepts, "concept_te_pa_pv_entitled_desc"), (misc, "te_pa_pv_card_om_tt"),
+                         (misc, "te_pa_pv_card_om_org_tt"), (misc, "te_pa_pvg_over_v")):
+            with self.subTest(key=key):
+                body = re.search(rf"(?m)^ {key}:0 \"(.*)\"$", src).group(1)
+                self.assertIn(reads, body)
+        # the guide has to name the figure: it follows the script value
+        guide = " ".join(text(GUIDE).split())
+        self.assertIn(f"At Entrenchment {int(line)} an actor is **Entitled**", guide)
+
+    def test_the_guide_says_whether_organizations_can_reach_the_line(self):
+        """An organization holds at most its three privileges, so a line above their top leaves none Entitled. The
+        guide says so exactly while that is true, and stops saying it when the line or the grants move."""
+        line = numbers(PV_VALUES)["te_pa_pv_line"]
+        top = 1 + numbers(PV_VALUES)["te_pa_pv_tf_entr_rise"]
+        reach = sum(g.weight for g in cfg.PV_GRANTS if g.kind == "org" and g.side == "privilege") * top
+        guide = " ".join(text(GUIDE).split())
+        self.assertEqual("it stays under that line and none is Entitled" in guide, reach < line,
+                         f"organizations reach Entrenchment {reach} at most, the line is {line}")
+        # a firm can always reach it (test_no_one_privilege_and_no_two_of_the_lightest_reach_the_line)
+        firm = sum(g.weight for g in cfg.PV_GRANTS if g.kind == "firm" and g.side == "privilege") * top
+        self.assertGreaterEqual(firm, line)
 
     def test_the_text_figures_are_the_script_figures(self):
         """The Entrenchment and Entitled concepts print these as shares, so each follows the factor it restates."""
