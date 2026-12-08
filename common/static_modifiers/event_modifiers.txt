@@ -909,14 +909,17 @@ we_sc_first_light_focus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	country_tech_research_speed_mult = 0.05
 }
+# Off Target (wonder_events.11): the compensation costs prestige and, in the
+# option, a one-off treasury payment. Neither answer to an accident adds
+# legitimacy; the downplayed one loses it, as its description says.
 we_sc_beam_compensate = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_prestige_mult = -0.05
-	country_legitimacy_base_add = 10
 }
 we_sc_beam_minimize = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.05
+	country_legitimacy_base_add = -5
 	country_tech_research_speed_mult = 0.03
 }
 we_sc_surplus_invest = {
@@ -993,15 +996,23 @@ we_ob_deterrence_negotiate = {
 	country_influence_add = 100
 	country_prestige_mult = 0.05
 }
+# Misfire from Orbit (wonder_events.23). Each answer to the accident pays one
+# loss: the relief takes prestige (and a one-off treasury payment in the
+# option), the cover-up takes legitimacy, the purge takes military strength.
+# None adds legitimacy: an accident is not an occasion to gain it.
 we_ob_weapons_test_relief = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_prestige_mult = -0.05
-	country_legitimacy_base_add = 15
 }
 we_ob_weapons_test_classify = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_authority_add = 100
-	country_prestige_mult = -0.05
+	country_legitimacy_base_add = -10
+}
+we_ob_weapons_test_blame = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -0.05
+	unit_defense_mult = -0.05
 }
 we_ob_arms_race_maintain = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
@@ -1042,7 +1053,6 @@ we_am_breakthrough_military = {
 we_am_breach_rebuild = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
 	country_max_weekly_construction_progress_add = -20
-	country_legitimacy_base_add = 10
 }
 we_am_breach_press_ahead = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
@@ -1070,10 +1080,12 @@ we_am_diplomacy_olive = {
 	country_influence_add = 100
 	country_prestige_mult = 0.05
 }
+# The Annihilation Incident (wonder_events.34): openness costs prestige and
+# research time while inspectors go through the facility. It buys no legitimacy.
 we_am_incident_transparent = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_legitimacy_base_add = 15
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_prestige_mult = -0.05
+	country_tech_research_speed_mult = -0.03
 }
 we_am_incident_suppress = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
