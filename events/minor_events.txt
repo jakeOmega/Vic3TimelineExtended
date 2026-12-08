@@ -1066,7 +1066,7 @@ minor_events_timelineextended.9 = {
 }
 
 # Retired 2026-12-08: the weekly PM retooling cleanup. The engine no longer puts
-# retooling on a building (te_pm_retooling_self_check, extra_effects.txt), so
+# retooling on a building (te_pm_retooling_check_engine, extra_effects.txt), so
 # nothing schedules this any more. It stays, empty, for the copies a save made
 # earlier still has queued: an event the game cannot find is an error in the
 # log for each.

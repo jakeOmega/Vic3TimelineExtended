@@ -3029,7 +3029,8 @@
  "retooling_waived": [
   "free_market_construction_no_ai_retooling",
   "free_market_construction_no_retooling",
-  "free_market_construction_no_maintenance"
+  "free_market_construction_no_maintenance",
+  "free_market_construction_disabled"
  ],
  "retired_tail": {
   "P2": [

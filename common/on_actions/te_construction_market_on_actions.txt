@@ -379,9 +379,12 @@ on_start_expanding_building = {
 # method and decides; te_building_retooling_waived reads its marker). It runs
 # first, so the marker is in place before the charge is decided.
 #
-# A day later the self-check reads what the engine and this hook did
-# (te_construction_market_building_events.3); it is scheduled only until each
-# fact has been read once in a game.
+# A day later the self-checks read what the engine and this hook did, until each
+# has given its verdict: whether the engine put pm_retooling on a change somebody
+# chose (te_construction_market_building_events.3) and whether a charged
+# building carries te_pm_retooling (.4). The day's wait is on the owner country,
+# with the building saved: a building event queued with a delay never runs (read
+# live, 2026-12-08).
 te_on_production_method_changed_retooling = {
 	effect = {
 		# An empty pm_retooling an earlier version left (an engine copy from a
@@ -401,18 +404,28 @@ te_on_production_method_changed_retooling = {
 		}
 		if = {
 			limit = {
-				level > 0
-				OR = {
-					NOT = { has_global_variable = te_pm_retool_check_engine }
-					AND = {
-						NOT = { has_global_variable = te_pm_retool_check_cost }
-						te_building_retooling_charged = yes
-					}
+				NOT = { has_global_variable = te_pm_retool_check_engine }
+				te_building_pm_switch_chosen = yes
+			}
+			save_scope_as = te_pm_retool_building
+			owner = {
+				trigger_event = {
+					id = te_construction_market_building_events.3
+					days = 1
 				}
 			}
-			trigger_event = {
-				id = te_construction_market_building_events.3
-				days = 1
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pm_retool_check_cost }
+				te_building_retooling_charged = yes
+			}
+			save_scope_as = te_pm_retool_building
+			owner = {
+				trigger_event = {
+					id = te_construction_market_building_events.4
+					days = 1
+				}
 			}
 		}
 	}
