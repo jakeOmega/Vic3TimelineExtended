@@ -373,7 +373,7 @@ TEXT_ALLOW: dict = {
     # alike, and their concepts give what each does to either kind.
     **{("text", "text set", f"concept_te_pa_pv_{c}_desc"):
        "the privileges' concepts, shared by firms and organizations, say what each does to either kind"
-       for c in ("privilege", "liability", "entr", "burden")},
+       for c in ("privilege", "liability", "entr", "burden", "entitled")},
     # Each grant's own concept (the owner, 2026-12-08), which Privilege's and Liability's link as examples: a firm's
     # grants name the firm they bind, and Special Oversight, a firm's and an organization's, names both.
     **{("text", "text set", f"concept_te_pa_pv_{c}_desc"):

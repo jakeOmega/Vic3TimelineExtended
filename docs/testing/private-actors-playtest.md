@@ -5107,36 +5107,36 @@ Liabilities, "The overmighty line"): what an actor does at Entrenchment 3 or mor
 and counter-polarization. Every figure is a first guess, to be tuned only after item 885.
 
 876. **The line.** Name a firm a National Champion and give it a council seat: its card reads Entrenchment 3 and,
-     below it, Overmighty in red, whose hover lists a firm's effects. Revoke the seat: the line goes. An organization
+     below it, Entitled in red, whose hover lists a firm's effects. Revoke the seat: the line goes. An organization
      with Legal Recognition, Patronage Appointments and State Media Access reads the same, its hover an organization's.
-877. **A firm's petitions.** An overmighty firm petitions for a law that a movement would rise against, which below the
+877. **A firm's petitions.** An Entitled firm petitions for a law that a movement would rise against, which below the
      line it waits on. A Friendly Law's pressure on its goal hover reads half again what it read below the line.
-878. **Refusing it.** Refuse an overmighty firm's petition: the hover has a second Grievance line, and its Grievance
+878. **Refusing it.** Refuse an Entitled firm's petition: the hover has a second Grievance line, and its Grievance
      rises by half its Entrenchment, rounded (2 at Entrenchment 3), on top of the 1. Revoking one of its privileges
      adds the same on top of the revocation's cost; revoking an organization's adds nothing.
 879. **An organization's clout.** Grant an organization Legal Recognition: its open body's ceiling hover shows the
      privileges term 3 higher, each local's ceiling follows it, and its Connections grow 2 a year faster. With
      patronage as well, 6 and 4, beside patronage's own 10 and 5.
-880. **The Demand's far end.** Make a minority's organization overmighty while its Demand is in citizenship or minority
+880. **The Demand's far end.** Make a minority's organization Entitled while its Demand is in citizenship or minority
      rights: at its next turn it asks for the widest law of that ladder its ideology does not oppose and the country
      can enact, not the next step; a paramilitary that ranks peoples asks for the narrowest. Its page and any petition
      show the new Demand. Bring it below the line: its next turn's Demand is the next step again.
-881. **The talks.** In talks with an overmighty organization, the counter that drops its Demand says it will refuse.
+881. **The talks.** In talks with an Entitled organization, the counter that drops its Demand says it will refuse.
      Take it: the organization does not accept that round, as for any counter it would not take.
-882. **Counter-polarization.** With an overmighty organization whose Demand another movement of the country opposes,
-     at the next quarter that movement shows An Overmighty Rival among its modifiers: radicalism +0.05 times the
-     organization's Entrenchment less 2, in quarter steps. Two overmighty organizations it opposes add their parts, up
+882. **Counter-polarization.** With an Entitled organization whose Demand another movement of the country opposes,
+     at the next quarter that movement shows An Entitled Rival among its modifiers: radicalism +0.05 times the
+     organization's Entrenchment less 2, in quarter steps. Two Entitled organizations it opposes add their parts, up
      to 3 times. A movement indifferent to the law, or for it, shows nothing.
 883. **The ledger and the notice.** The quarter a movement first shows it, the ledger has a line: on the rival's own
-     line naming the overmighty organization's movement when the rival has an organization, else on the overmighty
+     line naming the Entitled organization's movement when the rival has an organization, else on the Entitled
      organization's line naming the rival. The first time in the game, a feed notice names both. Bring the
      organization below the line and back over: another ledger line, no second notice.
-884. **Off and on.** Switch the rule off: An Overmighty Rival leaves every movement; on again, the next quarter puts it
+884. **Off and on.** Switch the rule off: An Entitled Rival leaves every movement; on again, the next quarter puts it
      back.
 885. **Beside Cultural Friction.** An AI government gives an actor one privilege at most, so in an observer run no actor
-     crosses the line: confirm that no movement shows An Overmighty Rival by 1900. Then, playing a country with high
-     friction (the United States in the 1880s, say), make a cultural majority or fascist organization overmighty and
-     watch the movements that oppose its Demand for a decade: their radicalism under An Overmighty Rival while Cultural
+     crosses the line: confirm that no movement shows An Entitled Rival by 1900. Then, playing a country with high
+     friction (the United States in the 1880s, say), make a cultural majority or fascist organization Entitled and
+     watch the movements that oppose its Demand for a decade: their radicalism under An Entitled Rival while Cultural
      Friction strengthens the organization's own movement. Say whether the two together drive the country toward
      revolt too fast; the figures are tuned from this.
 

@@ -94,8 +94,10 @@ SECTIONS = {
     "te_pa_trust_resume": {"te_pa_stall_month", "te_pa_stall_law_month"},
     "te_pa_trust_state_resume": {"te_pa_st_found_q"},
     # the privileges spec (§ 4.3): a firm's grants, each its month, and the AI's wait before it names a firm again;
-    # its package 3: the oversight and the golden share, each its month, and the end of a covert warrant's scandal
+    # its package 3: the oversight and the golden share, each its month, and the end of a covert warrant's scandal;
+    # and, since #2455, the month each of the three grants that pay Favor last paid it
     "te_pa_pv_resume": {"te_pa_charter", "te_pa_levy", "te_pa_pv_champ", "te_pa_pv_seat", "te_pa_pv_proc",
+                        "te_pa_pv_champ_fv_month", "te_pa_pv_seat_fv_month", "te_pa_pv_proc_fv_month",
                         "te_pa_pv_proc_paid", "te_pa_pv_ai_again", "te_pa_pv_ovs", "te_pa_pv_gold", "te_pa_pv_ip",
                         "te_pa_pv_scandal_until"},
     "te_pa_workforce_resume": {"te_pa_arb_until", "te_pa_sb_barred_until", "te_pa_sb_secret_until"},

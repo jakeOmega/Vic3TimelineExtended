@@ -21,6 +21,12 @@ te_pa_pv_tf_revoke_rise = 1
 # Revocation's fallout: x (1 + E / 4), E counting the actor's other privileges (te_pa_gen_pv_rv_mult_<id>), so a grant
 # revoked at tenure 0 from an actor holding nothing else costs its row's base, today's cost (call 3).
 te_pa_pv_fallout_div = 4
+# The same figure as a share, for the text: a point of the others' Entrenchment adds this much to a revocation's cost
+# (the Entrenchment concept reads it; test_pa_privileges.py holds it to 1 / te_pa_pv_fallout_div).
+te_pa_pv_fallout_per_point = {
+	value = 1
+	divide = te_pa_pv_fallout_div
+}
 # A law's price on a grant's upkeep (country_pv_<id>_cost_mult, § 6.1) never takes it below this share.
 te_pa_pv_law_floor = 0.25
 # The line of the overmighty actor (§ 8): Entrenchment at or past it.
@@ -568,6 +574,11 @@ te_pa_ct_cartel_pv_value = {
 # § 8.1, a firm past the line: A Friendly Law's pressure x1.5 (te_pa_pv_law_press_mult), and a refusal of its petition
 # or the revocation of a grant adds half its Entrenchment in Grievance, rounded (te_pa_pv_om_refused).
 te_pa_pv_om_law_mult = 1.5
+# The same factor as the share it adds, for the text (the Entitled concept reads it).
+te_pa_pv_om_law_extra = {
+	value = te_pa_pv_om_law_mult
+	subtract = 1
+}
 te_pa_pv_om_griev_value = {
 	value = te_pa_gen_pv_entr_value
 	divide = 2

@@ -868,7 +868,7 @@ Granting a privilege earns you the actor's Favor at once, 10 a point of weight
 (so 20 for a National Champion or a Procurement Contract, 10 for the rest), once
 in ten years for the same grant. A charter and recognition pay by their own
 rules. An actor's privileges add up to its **Entrenchment**, their weights
-growing a quarter heavier over fifteen years. Entrenchment makes a firm bolder,
+growing a quarter heavier over fifteen years of **Tenure**. Entrenchment makes a firm bolder,
 raises the level its Favor settles at from 20 toward 44, shown on its page as
 *Rests At*, and makes each request of it cost 10% more a point. Below that
 level, an actor holding a privilege gains 5% of the gap in Favor each year, so
@@ -879,12 +879,12 @@ hold.
 
 An organization's Entrenchment is also its **clout**: each point raises its
 open body's ceiling, and its locals', by 3, and its Connections grow 2 a year
-faster. At Entrenchment 3 an actor is **overmighty**, and its card says so. An
-overmighty firm petitions for the law it wants even when a movement would rise
-against it, presses for it half again as hard, and takes a refused petition or
-a revoked privilege harder: its Grievance rises by half its Entrenchment more.
-An overmighty organization stops moderating its Demand and pushes the
-movements that oppose it toward revolt (see [Petitions from an
+faster. At Entrenchment 3 an actor is **Entitled**, and its card says so. An
+Entitled firm petitions for the law it wants even when a movement would rise
+against it, its pressure for the law counts 50% more, and it takes a refused
+petition or a revoked privilege harder: its Grievance rises by half its
+Entrenchment more. An Entitled organization stops moderating its Demand and
+pushes the movements that oppose it toward revolt (see [Petitions from an
 organization](07-social-movements.md#petitions-from-an-organization)).
 
 Liabilities you impose against an actor's will add up to its **Burden**. Each
