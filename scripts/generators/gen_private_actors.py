@@ -3188,7 +3188,7 @@ ORG_NAME_PREFIX = "te_pa_oname_"
 ORG_SHORT_PREFIX = "te_pa_oshort_"
 # Slice C: the archetype whose parts name its people or cause ([Who] <part>, the template "who") and take no country's
 # adjective; the widgets that put the adjective before the other archetypes' names leave it out for the row's
-# archetype number (te_pa_r_oarch) of this one (te_pa_org_page_name, te_pa_org_row_name_tt; test_pa_org_names.py).
+# archetype number (te_pa_r_oarch) of this one (te_pa_org_page_name; test_pa_org_names.py).
 ORG_NO_ADJ_ARCH = "national"
 # The [Who] keys (all under ORG_NAME_PREFIX, so organize_loc files them with the parts): a cause's word by type
 # (te_pa_oname_who_<type>); the people read off a row's or a ledger line's display copy, a culture's name or a
@@ -3285,7 +3285,7 @@ def org_check(plan: Plan) -> None:
             raise ValueError(f"ORG_BUILT names {m}, which has no organization")
         if m not in ma_debug_hosted(plan):
             raise ValueError(f"ORG_BUILT names {m}, which the movement host cannot hold")
-        # The widgets put the country's adjective before the part's key (te_pa_org_page_name, te_pa_org_row_name_tt):
+        # The widgets put the country's adjective before the part's key (te_pa_org_page_name):
         # custom loc cannot read it (org_part_text). They leave it out for the National organization alone, whose
         # parts name their people or cause instead ("who", slice C: the widgets test the row's archetype,
         # te_pa_r_oarch, against ORG_NO_ADJ_ARCH's number), so a built kind's parts all take the adjective, or all

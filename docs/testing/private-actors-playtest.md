@@ -5308,5 +5308,5 @@ are vanilla placeholders (`docs/systems/private_actors_gui_icons.md` § The gran
      years earns, and that the ban's legitimacy cost ends.
 931. **An organization's name.** Open an organization's page and leave it open a minute: its Name line reads the
      country's adjective and the name (a National organization's, no adjective), and `error.log` gains no
-     `te_pa_org_page_name` line. Hover the organization's name in the roster row: the hover names it, and `error.log`
-     gains no `te_pa_org_row_name_tt` line.
+     `te_pa_org_page_name` line. Hover the organization's name in the roster row: the hover names it with the article
+     alone ("The Labor Assembly", one space), and `error.log` gains no `does not contain a 'Country'` line.

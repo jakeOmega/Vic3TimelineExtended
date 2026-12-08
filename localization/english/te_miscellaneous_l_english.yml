@@ -12982,7 +12982,6 @@
  te_pa_org_revulsion_desc:0 "The movement's organization killed the head of state, and many who listened to it now turn away."
  te_pa_org_row_mil:0 "[concept_te_pa_militancy] #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!"
  te_pa_org_row_name:0 "[ScriptContainer.GetCustom('te_pa_org_name_c')]"
- te_pa_org_row_name_tt:0 "#b The [Country.GetAdjectiveNoFormatting] [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\nThe organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: its members, offices and leaders, who decide how far outside the law the movement goes."
  te_pa_org_sabotaged:0 "Sabotage"
  te_pa_org_sabotaged_desc:0 "Saboteurs have damaged the works of a company seated in this state."
  te_pa_org_sabotaged_infra:0 "Sabotaged Infrastructure"

@@ -221,10 +221,14 @@ class WidgetTest(unittest.TestCase):
     ARCH = f"EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), " \
            f"'(CFixedPoint){cfg.ORG_ARCHETYPE_N[gen.ORG_NO_ADJ_ARCH]}' )"
 
-    def test_the_row_hover_and_the_page_name_leave_the_adjective_out(self):
+    def test_the_row_hover_reads_no_country(self):
+        # a hover on an item of the country's list sees the item's own context alone (GUI guide gotcha #24): the
+        # row's te_pa_org_row_name_tt read the adjective and drew "The  Labor Assembly", logging 616 lines in a few
+        # seconds of hover (2026-12-08, in game). The row takes the page's hover, the name with the article alone.
         gui = text(WIDGETS)
-        self.assertIn(f"tooltip = \"[SelectLocalization( {self.ARCH}, 'te_pa_org_page_name_tt', "
-                      "'te_pa_org_row_name_tt' )]\"", gui)
+        self.assertNotIn("te_pa_org_row_name_tt", gui)
+        self.assertNotRegex(text(MISC_LOC), r"(?m)^ te_pa_org_row_name_tt:")
+        self.assertRegex(gui, r'tooltip = "te_pa_org_page_name_tt"\s*text = "te_pa_org_row_name"')
 
     def test_the_page_name_names_its_key_directly(self):
         # the page is an item of the country's list: a key SelectLocalization picks there loses the widget's Country
