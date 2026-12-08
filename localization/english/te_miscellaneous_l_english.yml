@@ -13556,7 +13556,7 @@
  te_pa_pvg_axis_legit:0 "legitimacy"
  te_pa_pvg_ban_dues:0 "Its dues"
  te_pa_pvg_ban_dues_v:0 "Cut by half"
- te_pa_pvg_ban_lift_v:0 "$te_pa_pvg_ban_lift_v$"
+ te_pa_pvg_ban_lift_v:0 "Nothing. The first lifting in ten years earns #G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#! Favor, and the legitimacy the ban cost ends."
  te_pa_pvg_ban_mil:0 "[Concept('concept_te_pa_militancy','Militancy')]"
  te_pa_pvg_ban_mil_v:0 "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_repress_banned')|0]#! higher"
  te_pa_pvg_ban_now:0 "At once"
