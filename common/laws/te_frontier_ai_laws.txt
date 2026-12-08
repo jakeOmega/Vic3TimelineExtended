@@ -116,6 +116,7 @@ law_national_ai_licensing = {
 		# Licensed labs meet the regulator's security standard.
 		country_covert_defense_economic_add = 5
 		country_intelligence_capacity_add = 1
+		country_pv_ip_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {

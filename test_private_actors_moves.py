@@ -160,6 +160,9 @@ class FrameTest(unittest.TestCase):
             # name staged before it
             "te_pa_orgv_d_line": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
             "te_pa_org_deed_verdict": "te_pa_org_deed_stage = yes",
+            # The privileges spec (§ 5.6): an asked liability's actor is staged on its country before te_pa.480, which
+            # reads it (its trigger asks that it still asks), and answers no move
+            "te_pa_pv_ask_stage": "set_variable = { name = te_pa_pv_ask_actor value = scope:te_pa_pv_ask_on }",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):

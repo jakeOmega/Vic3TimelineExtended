@@ -171,6 +171,11 @@ raise, and the passive bonus as a Boldness term from Favor.
   at its Funds cap still pays. An AI government may now act against a firm it Favors, at a higher line.
 - Its § 15 holds twenty-nine decisions for the owner.
 
+**Built** (2026-12-07, its § 15's calls taken as the owner's answers): package 0, the rename, and package 1, the
+frame with the four existing grants and National Champion, F3's resting level and drift and the Boldness term from
+Favor (`private_actors.md` § Privileges and Liabilities; play-test items 810 to 829). Packages 2 to 5, the six other
+new grants and the overmighty line, are still to come.
+
 ## F3. Favor's fade
 
 > "Favors decaying over time makes sense, but feels bad. I'm wondering if there is some way we can make the decay

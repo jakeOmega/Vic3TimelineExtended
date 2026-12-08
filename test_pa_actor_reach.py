@@ -233,6 +233,14 @@ REF_KINDS = {
     ("scope", "te_pa_act_firm"): "either",
     ("scope", "te_pa_org_ev_mv"): "movement",
     ("scope", "te_pa_sc_supp_mv"): "movement",
+    # the privileges spec's U2: the pv_movement_sum self-check's movement (te_pa_debug_pv_movement_sum)
+    ("scope", "te_pa_sc_pvms_mv"): "movement",
+    # the privileges spec's package 5: counter-polarization's overmighty organization and rival movement
+    # (te_pa_pv_counter_quarter, te_pa_pv_counter_note), the notice's organization, and a ledger line's other movement
+    ("scope", "te_pa_pv_cr_org"): "movement",
+    ("scope", "te_pa_pv_cr_mv"): "movement",
+    ("scope", "te_pa_note_by"): "movement",
+    ("var", "te_pa_l_rival"): "movement",
     # organizations A2a: the Union at its turn and its verbs, Defend Its Own's foe; a holding's author on a firm, which
     # the Union's Drive and Strike fill with a movement (te_pa_rv_by_firm / _by_org test its kind before a comparison),
     # and the Union's authorship as the state knows it, on the firm and on its row; its campaign money's spender
@@ -361,6 +369,11 @@ TEXT_ALLOW: dict = {
        for c in ("ceiling", "boldness", "connections", "funds", "goal_dominance", "grievance", "hold", "market_power",
                  "petition", "posture", "reason_market_power", "reason_rival_abroad", "standing", "strength",
                  "investment_reduction")},
+    # The privileges spec (§ 2): a privilege, a liability, Entrenchment and Burden are a firm's and an organization's
+    # alike, and their concepts give what each does to either kind.
+    **{("text", "text set", f"concept_te_pa_pv_{c}_desc"):
+       "the privileges' concepts, shared by firms and organizations, say what each does to either kind"
+       for c in ("privilege", "liability", "entr", "burden")},
     # The pa7 follow-up: the Investment Reduction concept, which the Funds concept above links, ends on the player's
     # firms together (te_pa_kb_concept_line).
     **{("text", "text set", f"te_pa_kb_concept_{k}"):
@@ -401,6 +414,16 @@ WALKS = {
     # S5: a shared module's walk, given a movement sibling when a movement actor joins the module (46 sites in 30
     # definitions on 2026-12-04, and the press list's walk)
     "te_pa_actions_resume": {"every_company": ["S5"]},
+    # the privileges spec: the country's upkeep sums walk firms and movement actors alike (every_political_movement
+    # beside each), and a group's resentment counts the grants it resents, a movement walk where one is an
+    # organization's (generated from PV_GRANTS)
+    "te_pa_pv_sum_auth": {"every_company": ["S5"]},
+    "te_pa_pv_sum_bur": {"every_company": ["S5"]},
+    "te_pa_pv_sum_exp": {"every_company": ["S5"]},
+    "te_pa_pv_sum_legit": {"every_company": ["S5"]},
+    # a group's resentment counts the firm grants it resents, one company walk each (an organization's grant walks
+    # movements beside them), generated from PV_GRANTS
+    "te_pa_gen_pv_resent_refresh": {"every_company": ("firm", "*")},
     "te_pa_answer_law_refuse": {"every_company": ["S5"]},
     "te_pa_camp_resume": {"every_company": ["S5"]},
     "te_pa_cards_refresh": {"every_company": ["S5"]},
@@ -475,6 +498,17 @@ WALKS = {
     # playtest notes P6, the second step: the tab's count of firms and organizations exempt from the standing orders
     # (its organizations' walk beside it)
     "te_pa_ord_exempt_n": {"every_company": ["firm"]},
+    # the privileges spec: a National Champion, the Charter and the Levy are a firm's grants (an organization's are
+    # its movement's variables, shifted and stamped by its own module), and the AI names champions among its firms
+    "te_pa_pv_month": {"any_company": ["firm"], "every_company": ["firm", "firm", "firm", "firm", "firm"]},
+    "te_pa_pv_migrate_if": {"every_company": ["firm", "firm"]},
+    "te_pa_pv_ai_quarter": {"any_company": ["firm", "firm", "firm", "firm"],
+                            "ordered_company": ["firm", "firm", "firm", "firm"]},
+    # package 3: the month's one negotiated liability whose charge went unpaid, put to the government (its movement
+    # walk beside it)
+    "te_pa_pv_ask_month": {"any_company": ["firm"], "random_company": ["firm"]},
+    "te_pa_pv_resume": {"every_company": ["firm"]},
+    "te_pa_pv_champ_n": {"every_company": ["firm"]},
     "te_pa_press_month": {"every_company": ["firm"]},
     "te_pa_press_total_value": {"every_company": ["firm"]},
     "te_pa_protect_resume": {"every_company": ["firm"]},

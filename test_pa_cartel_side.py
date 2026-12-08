@@ -174,14 +174,15 @@ FACTS = {
     "NOT = { has_variable = te_pa_charter }": lambda f: not f["charter"],
     "has_variable = te_pa_charter": lambda f: f["charter"],
     "te_pa_cartel_utility = yes": lambda f: f["utility"],
-    "NOT = { var:te_pa_posture ?= 1 }": lambda f: not f["favored"],
+    # the privileges spec (§ 4.5): Dirigiste Policy keeps a National Champion's cartel lawful, not a Favored firm's
+    "NOT = { has_variable = te_pa_pv_champ }": lambda f: not f["champ"],
 }
 
 
-def threatened(key: str, charter: bool, lawful: bool, utility: bool = False, favored: bool = False) -> bool:
+def threatened(key: str, charter: bool, lawful: bool, utility: bool = False, champ: bool = False) -> bool:
     """Whether the law, enacted, would outlaw the cartel or take the charter of a firm with these facts (one holding a
     cartel), by the config's kinds and tests."""
-    facts = {"charter": charter, "lawful": lawful or charter, "utility": utility, "favored": favored}
+    facts = {"charter": charter, "lawful": lawful or charter, "utility": utility, "champ": champ}
     return any(all(FACTS[test](facts) for test in cfg.CARTEL_OUTLAWING_TESTS[kind])
                for kind in cfg.cartel_threat_kinds(key))
 
@@ -206,7 +207,7 @@ class ChartedCartelTest(unittest.TestCase):
                               ("law_command_economy", True), ("law_cooperative_ownership", True),
                               ("law_command_cooperative_economy", True)):
             with self.subTest(law=key):
-                # a chartered utility firm not Favored: the most any of the cartel kinds could ask of it
+                # a chartered utility firm not a champion: the most any of the cartel kinds could ask of it
                 self.assertEqual(threatened(key, charter=True, lawful=True, utility=True), expected)
 
     def test_what_threatens_an_unchartered_lawful_cartel(self):
@@ -214,7 +215,7 @@ class ChartedCartelTest(unittest.TestCase):
         self.assertTrue(threatened("law_regulated_utilities", charter=False, lawful=True, utility=True))
         self.assertFalse(threatened("law_regulated_utilities", charter=False, lawful=True, utility=False))
         self.assertTrue(threatened("law_dirigisme", charter=False, lawful=True))
-        self.assertFalse(threatened("law_dirigisme", charter=False, lawful=True, favored=True))
+        self.assertFalse(threatened("law_dirigisme", charter=False, lawful=True, champ=True))
         self.assertFalse(threatened("law_laissez_faire", charter=False, lawful=True))
         # an unlawful cartel (proven or not) is no lawful kind's: the law in force has outlawed it already
         self.assertFalse(threatened("law_trust_busting", charter=False, lawful=False))

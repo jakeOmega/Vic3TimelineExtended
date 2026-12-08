@@ -146,8 +146,17 @@ te_pa_ai_lean_posture = {
 
 # A kind's withholding (te_pa_ai_withhold_<kind>, company scope): 0, or the reason's code (te_pa_move_why) while an
 # AI government won't grant what the weights say it would, so the Grant is Stand aside (te_pa_move_ai_answer). The
-# law's is te_pa_politics_values.txt's and rights' te_pa_rights_values.txt's; these four withhold nothing.
-te_pa_ai_withhold_charter = 0
+# law's is te_pa_politics_values.txt's and rights' te_pa_rights_values.txt's; the charter's is below; these three
+# withhold nothing.
+# The charter (the privileges spec § 10, call 17): an AI government gives one actor at most one privilege, its answer
+# to a charter petition included, so it won't charter a firm that holds another (a National Champion, say), reason 23.
+te_pa_ai_withhold_charter = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_pv_priv_n > 0 }
+		value = 23
+	}
+}
 te_pa_ai_withhold_suit = 0
 te_pa_ai_withhold_relief = 0
 te_pa_ai_withhold_protection = 0
@@ -187,4 +196,6 @@ te_pa_ai_withhold_protection = 0
 #   246 the largest employer in a state in turmoil, asked to keep the peace before any other labor action (pa4)
 #   463 the state in the deepest turmoil, a firm asked to found a mild company town there (P3, te_pa_hreq_effects.txt)
 #   464 the least literate state, a firm asked to endow a foundation there (P3)
-# Later tasks add theirs from 23. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).
+#   23 it holds another privilege, and an AI government gives one actor at most one (the privileges spec § 10):
+#      an AI government's Grant of a charter withheld (te_pa_ai_withhold_charter)
+# Later tasks add theirs from 24. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

@@ -13,7 +13,8 @@
 #   te_pa_inquiry_until   the month an open inquiry ends          te_pa_audit_again   the month it may be audited again
 #   te_pa_case_end        the month its case ends, while one runs  te_pa_case_last     the last verdict, 1 won by the state
 #   te_pa_suit_immune_until  no suit before this month (it won)   te_pa_cartel_barred_until  no cartel before it (it lost)
-#   te_pa_levy            1 while the state levies its rents        te_pa_audit_found   an audit's finding, staged
+#   te_pa_levy            the month the state began levying its rents (the privileges spec's stamp, § 4.3)
+#   te_pa_audit_found     an audit's finding, staged
 #   te_pa_case_press      a cartel suit's pressure, 1 or 2 (unset: none)  te_pa_case_press_sum, _n  its tally: the
 #                         authority pressed each month, summed, and the months counted
 #   te_pa_case_press_floor  the lowest level held since the last tally, 0-2, which the next one credits
@@ -171,7 +172,7 @@ te_pa_sa_audit = {
 te_pa_sa_levy = {
 	save_scope_as = te_pa_home
 	scope:te_pa_act_firm ?= {
-		set_variable = { name = te_pa_levy value = 1 }
+		set_variable = { name = te_pa_levy value = te_history_month_index }
 		custom_tooltip = {
 			text = te_pa_move_griev_tt
 			change_variable = { name = te_pa_griev add = 1 }
@@ -562,8 +563,15 @@ te_pa_sa_ai_quarter = {
 						te_pa_sa_suit = yes
 						te_pa_sa_cost = { SIZE = full }
 					}
+					# Never the Levy on a Favored firm (the privileges spec § 4.5, call 27): a liability goes only to a
+					# Restrained or Tolerated one (§ 10).
 					else_if = {
-						limit = { scope:te_pa_act_firm = { te_pa_sa_can_levy = yes } }
+						limit = {
+							scope:te_pa_act_firm = {
+								te_pa_sa_can_levy = yes
+								NOT = { var:te_pa_posture ?= 1 }
+							}
+						}
 						te_pa_sa_levy = yes
 						te_pa_sa_cost = { SIZE = full }
 					}
@@ -790,6 +798,8 @@ te_pa_actions_resume = {
 # is dropped. The one clear path for a move (Review A's 7 and E's 9): every country's mark of a move abroad that names
 # it (te_pa_fm_*, the alert te_pa_move_abroad reads) goes too, so no alert speaks of a firm that is gone.
 te_pa_actions_clear = {
+	# The privileges spec § 12: its grants end with its record, at no cost and with no line (te_pa_pv_effects.txt).
+	te_pa_pv_clear = yes
 	te_pa_drop = { VAR = te_pa_inquiry_until }
 	te_pa_drop = { VAR = te_pa_case_end }
 	te_pa_case_press_end = yes

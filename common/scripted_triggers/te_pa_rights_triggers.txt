@@ -104,7 +104,7 @@ te_pa_rp_treaty_ok = {
 
 # ---------------------------------------------------------------------------
 # The grantor and the reach (the third pass's rights track, R2 and R3; docs/systems/mod_systems/private_actors.md
-# § Legal Bases and Privilege). The numbers are te_pa_rights_values.txt's.
+# § Legal Bases and Subsidies). The numbers are te_pa_rights_values.txt's.
 # ---------------------------------------------------------------------------
 #
 # The grantor of a foreign state is the country that can grant the firm's home investment rights there: its owner,

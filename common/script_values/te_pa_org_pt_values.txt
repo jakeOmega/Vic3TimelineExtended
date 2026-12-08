@@ -194,6 +194,17 @@ te_pa_org_talks_answer_value = {
 	if = { limit = { has_variable = te_pa_org_talks_d1 } subtract = te_pa_org_talks_drop_cost }
 	if = { limit = { has_variable = te_pa_org_talks_d2 } subtract = te_pa_org_talks_drop_cost }
 	if = { limit = { has_variable = te_pa_org_talks_pen } subtract = var:te_pa_org_talks_pen }
+	# The privileges spec § 8.2: past the overmighty line it refuses any counter that drops its Demand (ask 1).
+	if = {
+		limit = {
+			te_pa_pv_overmighty = yes
+			OR = {
+				var:te_pa_org_talks_d1 ?= 1
+				var:te_pa_org_talks_d2 ?= 1
+			}
+		}
+		value = 0
+	}
 }
 # The government breaks off (§ 10.8): Grievance +1, outrage +5; no talks for two years (Offer Terms' own wait, te_pa_org_terms_month).
 te_pa_org_talks_break_griev = 1

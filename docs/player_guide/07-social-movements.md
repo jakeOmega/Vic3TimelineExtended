@@ -344,9 +344,11 @@ on.
 An organization stands at one of four stages: Moderate, Militant, Underground
 and Armed. Its **militancy**, 0 to 100, is read each quarter, and the hover on
 its row lists every part. Grievance, being shut out of power, a law it opposes
-being enacted, repression, outrage at bloodshed and hardship raise it. Its group
-in government, recognition, a deal with you, Favor and a Favored posture lower
-it. Your country's mood counts for every organization: loyalists among your
+being enacted, repression, outrage at bloodshed, hardship and the Burden of a
+ban, imposed oversight or throttling raise it (see [Privileges and
+liabilities](03-economy.md#privileges-and-liabilities)). Its group
+in government, recognition, patronage appointments, a deal with you, Favor and
+a Favored posture lower it. Your country's mood counts for every organization: loyalists among your
 people hold it back and radicals drive it on, up to 35 points either way, and
 [cultural friction](#cultural-friction) drives a cultural majority or fascist
 organization, up to 21 points. From Militant up, its page names the two things
@@ -591,6 +593,14 @@ Grant, Stand Aside and Refuse, and its event comes six months later. Refusing
 costs Grievance, Connections and Favor, and a Union you stood aside on or
 refused waits five years to ask again.
 
+An organization your privileges have made overmighty (see [Privileges and
+liabilities](03-economy.md#privileges-and-liabilities)) stops moderating. In
+citizenship or minority rights its Demand is the far end of its cause, not the
+next step, and in talks it refuses any counter that drops that Demand. Every
+movement that opposes the Demand grows more radical each quarter, the more so
+the further past the line the organization is. You are told the first time a
+movement is pushed this way, and its ledger records it.
+
 ### Answering an organization
 
 Its page holds your posture toward it (Favored, Tolerated or Restrained, as for
@@ -607,9 +617,11 @@ button is grayed with its reason and priced in its hover; the figures are in
   side instead. Past Moderate, what your Electoral Finance law will not let it
   give openly goes in secret, and if that money is ever exposed the scandal is
   yours.
-- Actions work against it: an inquiry, recognition or a ban, prosecution,
-  Sweeps once you have researched Identification Documents, Emergency Measures
-  while one is armed, and an offer of terms. After
+- Actions work against it: an inquiry, prosecution, Sweeps once you have
+  researched Identification Documents, Emergency Measures while one is armed,
+  and an offer of terms. Recognition, patronage appointments, special oversight
+  and a ban are on its Privileges and Liabilities card; revoking a privilege costs more the
+  longer it has stood. After
   an attack on civilians, Protect the State guards the state it struck.
 
 An offer of terms opens talks. The Union states up to three asks; each round

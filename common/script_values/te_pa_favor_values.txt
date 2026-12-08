@@ -15,7 +15,8 @@ te_pa_favor_fade = 0.05
 # The fade's resting level and grace period (F3 of the 2026-12-07 play-test feedback; the owner's figures,
 # docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md § F3): Favor at or below the level never fades, and
 # none fades for this many years after the government last earned or spent Favor with the actor (te_pa_fv_touch). The
-# level is the one the Favored posture builds to (te_pa_favor_posture_cap).
+# level is the one the Favored posture builds to. An actor's own level is this one raised by its privileges'
+# Entrenchment (te_pa_fv_rest_value, the privileges spec § 5.4).
 te_pa_favor_rest = 20
 te_pa_favor_grace_years = 10
 te_pa_v_fv = { value = 0 if = { limit = { has_variable = te_pa_fv } value = var:te_pa_fv } }
@@ -60,12 +61,13 @@ te_pa_fv_d_lost = { value = te_pa_fv_d_signed multiply = -1 min = 0 }
 te_pa_fv_d_fade = { value = te_pa_fv_d_signed multiply = -1 min = 0 }
 
 # The year's fade, signed for te_pa_favor_set: the share of what it holds above the resting level, none within the grace.
+# The level is the actor's own, raised by its privileges' Entrenchment (te_pa_fv_rest_value, the privileges spec § 5.4).
 te_pa_fv_by_fade = {
 	value = 0
 	if = {
 		limit = { te_pa_fv_in_grace = no }
 		value = te_pa_v_fv
-		subtract = te_pa_favor_rest
+		subtract = te_pa_fv_rest_value
 		min = 0
 		multiply = te_pa_favor_fade
 		multiply = -1
@@ -94,9 +96,9 @@ te_pa_favor_rescue = 20
 te_pa_favor_back = 20
 # A suit brought against the cartel that sells its input, to each buyer seeking Cheaper Inputs.
 te_pa_favor_suit = 5
-# Favored: a point a year while it holds less than the cap.
+# Favored: a point a year while it holds less than its resting level (te_pa_fv_rest_value: F3's 20 raised by its
+# privileges' Entrenchment, the privileges spec § 5.4, call 8). Until the spec it built to a fixed 20.
 te_pa_favor_posture = 1
-te_pa_favor_posture_cap = 20
 # Against farming: a law once per law group, a tariff once per good, a charter and a suit once, in this many years.
 te_pa_favor_again_years = 10
 # Any scope: the month the span began (a stamp after it is within the span).
@@ -243,9 +245,8 @@ te_pa_fv_ease_goal = 0.5
 # F8, the antitrust law: lawful under it (the cartel is its right), more with a charter (a right granted), less where
 # the cartel is unlawful (the law is already the government's: it could sue instead, once the cartel is proven, pa7;
 # an unproven one is priced the same, since its firm knows the proof may be found any year). Under Dirigiste
-# Policy it is priced as lawful whatever the posture (te_pa_fv_ease_priced_lawful: the posture buttons are free and
-# instant, so a cartel lawful only while Favored would be eased at the unlawful price and Favored again; review,
-# finding 4).
+# Policy the cartel is lawful for a National Champion (te_pa_cartel_lawful; the privileges spec § 4.5), a grant paid
+# for and dear to undo, so the workaround the free Favored posture needed (review, finding 4) is gone.
 te_pa_fv_ease_lawful = 0.5
 te_pa_fv_ease_charter = 1
 te_pa_fv_ease_unlawful = -0.25
@@ -266,7 +267,7 @@ te_pa_fv_ease_against = {
 		add = te_pa_fv_ease_goal
 	}
 	if = {
-		limit = { te_pa_fv_ease_priced_lawful = yes }
+		limit = { te_pa_cartel_lawful = yes }
 		add = te_pa_fv_ease_lawful
 	}
 	else = {
@@ -277,6 +278,7 @@ te_pa_fv_ease_against = {
 		add = te_pa_fv_ease_charter
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_ease_full = {
 	value = te_pa_fv_ease_against
@@ -333,6 +335,7 @@ te_pa_fv_down_against = {
 	subtract = 1
 	min = 0
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_down_full = {
 	value = te_pa_fv_down_against
@@ -365,6 +368,7 @@ te_pa_fv_back_against = {
 		add = te_pa_fv_cm_secret_share
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_back_full = {
 	value = te_pa_fv_back_against
@@ -407,6 +411,7 @@ te_pa_fv_gov_against = {
 	}
 	add = te_pa_fv_cm_secret_share
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_gov_full = {
 	value = te_pa_fv_gov_against
@@ -703,6 +708,7 @@ te_pa_fv_inv_against = {
 		add = te_pa_fv_inv_directed
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_inv_full = {
 	value = te_pa_fv_inv_against
@@ -783,6 +789,7 @@ te_pa_fv_peace_against = {
 		add = te_pa_fv_peace_forbidden
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_peace_full = {
 	value = te_pa_fv_peace_against
@@ -878,6 +885,7 @@ te_pa_fv_leave_against = {
 		add = te_pa_fv_leave_goal
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_leave_full = {
 	value = te_pa_fv_leave_against

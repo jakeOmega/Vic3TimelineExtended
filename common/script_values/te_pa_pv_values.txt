@@ -1,0 +1,582 @@
+﻿# Private Actors, privileges and liabilities (docs/systems/mod_systems/private_actors.md § Privileges and Liabilities;
+# design docs/superpowers/specs/2026-12-07-pa-privileges-design.md). A grant is one standing arrangement between the
+# government and one actor: a privilege that favors it or a liability that restrains it. Each is a row of
+# private_actors_config.PV_GRANTS; the generator writes the per-grant figures (te_pa_gen_pv_*, te_pa_gen_values.txt)
+# from it, and these are the hand-written figures they and the rest of the system read. Every number is a first guess
+# for the owner to tune (the spec's "illustrative"). Actor scope (a firm or an organization) unless noted.
+
+# ---------------------------------------------------------------------------
+# Tenure (§ 5.2, § 5.5): a grant's age, from its stamp (the month it began)
+# ---------------------------------------------------------------------------
+
+# The tenure factors rise in a straight line over this many years and then hold (the concepts read the years).
+te_pa_pv_tenure_years = 15
+te_pa_pv_tenure_months = { value = te_pa_pv_tenure_years multiply = 12 }
+# Entrenchment's factor: 1 at grant to 1.25 at fifteen years. No one grant crosses the line alone, however old: the
+# largest weighs 2, so it tops out at 2.5 (test_pa_privileges.py holds weight x top below te_pa_pv_line).
+te_pa_pv_tf_entr_rise = 0.25
+# Revocation's factor: 1 at grant to 2 at fifteen years. Time makes an arrangement dear to undo more than it makes the
+# actor bold.
+te_pa_pv_tf_revoke_rise = 1
+# Revocation's fallout: x (1 + E / 4), E counting the actor's other privileges (te_pa_gen_pv_rv_mult_<id>), so a grant
+# revoked at tenure 0 from an actor holding nothing else costs its row's base, today's cost (call 3).
+te_pa_pv_fallout_div = 4
+# A law's price on a grant's upkeep (country_pv_<id>_cost_mult, § 6.1) never takes it below this share.
+te_pa_pv_law_floor = 0.25
+# The line of the overmighty actor (§ 8): Entrenchment at or past it.
+te_pa_pv_line = 3
+
+# ---------------------------------------------------------------------------
+# Entrenchment's readers (§ 5.2)
+# ---------------------------------------------------------------------------
+
+# Company scope. Boldness's Entrenchment term (te_pa_bd_entr), convex: E 0, 1, 2, 3, 4 or more give 0, 5, 15, 35, 65,
+# linear between. One privilege makes a useful partner; three or four make the actor bold past the ladder's rungs.
+te_pa_bd_entr_value = {
+	value = te_pa_gen_pv_entr_value
+	if = {
+		limit = { te_pa_gen_pv_entr_value <= 1 }
+		multiply = 5
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_entr_value <= 2 }
+		subtract = 1
+		multiply = 10
+		add = 5
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_entr_value <= 3 }
+		subtract = 2
+		multiply = 20
+		add = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_entr_value <= 4 }
+		subtract = 3
+		multiply = 30
+		add = 35
+	}
+	else = {
+		value = te_pa_bd_entr_most
+	}
+}
+# The term's most, at E 4 or more (the Entrenchment concept reads it).
+te_pa_bd_entr_most = 65
+
+# F3's passive bonus (§ 9). Company scope. Boldness's Favor term (te_pa_bd_favor): -Favor / 10, at most -10, the
+# organizations' militancy term from Favor (te_pa_ml_favor_value) for firms. Unspent Favor keeps the firm calmer.
+te_pa_bd_favor_div = 10
+te_pa_bd_favor_most = 10
+te_pa_bd_favor_value = {
+	value = 0
+	subtract = {
+		value = te_pa_v_fv
+		divide = te_pa_bd_favor_div
+		max = te_pa_bd_favor_most
+	}
+}
+
+# Favor's resting level (§ 5.4): F3's 20 (te_pa_favor_rest) raised by Entrenchment, concave: E 0, 1, 2, 3, 4 or more
+# give 20, 35, 42, 44, 44, linear between. Favor above it fades outside the grace; an actor holding a privilege, and a
+# Favored one, gains a point a year below it (te_pa_fv_turn).
+te_pa_fv_rest_value = {
+	value = te_pa_gen_pv_entr_value
+	if = {
+		limit = { te_pa_gen_pv_entr_value <= 1 }
+		multiply = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_entr_value <= 2 }
+		subtract = 1
+		multiply = 7
+		add = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_entr_value <= 3 }
+		subtract = 2
+		multiply = 2
+		add = 22
+	}
+	else = {
+		value = te_pa_fv_rest_most
+	}
+	add = te_pa_favor_rest
+}
+# The most Entrenchment adds to the resting level, at E 3 or more (the Entrenchment concept reads it).
+te_pa_fv_rest_most = 24
+# The drift (§ 5.4): an actor holding a privilege gains this much Favor a year while below its resting level, quiet.
+te_pa_pv_fv_drift = 1
+
+# Favor's request prices (§ 5.4): an entrenched actor won't bend cheaply. Joins each request's against count beside
+# Grievance's (te_pa_fv_griev_against, te_pa_ofv_against).
+te_pa_pv_entr_price = 0.1
+te_pa_pv_entr_against = {
+	value = te_pa_gen_pv_entr_value
+	multiply = te_pa_pv_entr_price
+}
+
+# ---------------------------------------------------------------------------
+# Burden's readers (§ 5.3): the coerced liabilities' weights, no tenure factor
+# ---------------------------------------------------------------------------
+
+# Company scope. The Grievance a year a firm's Burden adds at its turn (te_pa_pv_turn): B 1, 2, 3, 4 or more give 0.2,
+# 0.6, 1.4, 2.5. One liability adds about what a Restrained posture does (a point every five years).
+te_pa_pv_burden_griev_value = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_pv_burden_value >= 4 }
+		value = 2.5
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_burden_value >= 3 }
+		value = 1.4
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_burden_value >= 2 }
+		value = 0.6
+	}
+	else_if = {
+		limit = { te_pa_gen_pv_burden_value >= 1 }
+		value = 0.2
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Council Seat and Patronage Appointments (§ 7.2, grant 1): one grant, a firm's seat (te_pa_pv_seat) and an
+# organization's patronage (te_pa_pv_pat)
+# ---------------------------------------------------------------------------
+
+# A Friendly Law's pressure on a firm with a council seat: it has a voice where laws are made.
+te_pa_pv_seat_law_mult = 0.75
+# The ceilings (te_pa_ct_<h>_pv): a firm's press and foundation, and an organization's open body, this much higher; an
+# organization's secret network and armed wing this much lower, its people now in office.
+te_pa_pv_seat_ceiling = 10
+# Connections a year it adds to the inflow (te_pa_conn_inflow_year), after the posture's factor.
+te_pa_pv_seat_conn_year = 5
+# The organizations' militancy term grant (te_pa_ml_grant_value): this much lower under patronage.
+te_pa_pv_pat_mil = 15
+
+# Actor scope. The Connections a year its seat or its patronage adds.
+te_pa_pv_conn_year_value = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_pv_seat
+				has_variable = te_pa_pv_pat
+			}
+		}
+		value = te_pa_pv_seat_conn_year
+	}
+	# § 8.2: an organization's clout
+	if = {
+		limit = { te_pa_is_ma = yes }
+		add = te_pa_pv_clout_conn_value
+	}
+}
+
+# Company scope. A Friendly Law's pressure factor (te_pa_p_law_value): x0.75 with a council seat; x1.5 past the
+# overmighty line (§ 8.1).
+te_pa_pv_law_press_mult = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_pv_seat }
+		value = te_pa_pv_seat_law_mult
+	}
+	if = {
+		limit = { te_pa_pv_overmighty = yes }
+		multiply = te_pa_pv_om_law_mult
+	}
+}
+
+# The ceilings' terms (te_pa_ct_terms_<h>, te_pa_strength_effects.txt; added to each holding's raw sum).
+te_pa_ct_press_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_seat } value = te_pa_pv_seat_ceiling }
+}
+te_pa_ct_found_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_seat } value = te_pa_pv_seat_ceiling }
+}
+te_pa_ct_org_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } value = te_pa_pv_seat_ceiling }
+	# § 8.2: its clout, 3 a point of Entrenchment.
+	add = te_pa_pv_clout_ceiling_value
+	# Targeted Throttling (§ 7.2, grant 6): its outlets choked.
+	if = { limit = { has_variable = te_pa_pv_thr } subtract = te_pa_pv_thr_ceiling }
+}
+te_pa_ct_cell_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } subtract = te_pa_pv_seat_ceiling }
+	# Special Oversight (§ 7.2, grant 2): its cells are watched.
+	if = { limit = { has_variable = te_pa_pv_ovo } subtract = te_pa_pv_ovo_cell_ceiling }
+}
+te_pa_ct_arm_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } subtract = te_pa_pv_seat_ceiling }
+}
+
+# ---------------------------------------------------------------------------
+# Guaranteed State Procurement (§ 7.2, grant 3): te_pa_pv_proc, and te_pa_pv_proc_paid the month its payments were last
+# credited
+# ---------------------------------------------------------------------------
+
+# Survival's and A Protected Market's pressure on a firm with an assured buyer.
+te_pa_pv_proc_press_mult = 0.5
+# The contract's size a year, as a share of GDP: a tenth of the firm's share of the country's building levels, held to
+# a quarter of a percent. A relief line's figures halved (te_pa_relief_gdp_per_share, te_pa_relief_gdp_cap), since a
+# contract has no end.
+te_pa_pv_proc_gdp_per_share = 0.1
+te_pa_pv_proc_gdp_cap = 0.0025
+
+# Company scope. Survival's and A Protected Market's pressure factor: x0.5 under a contract.
+te_pa_pv_proc_press_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_pv_proc }
+		value = te_pa_pv_proc_press_mult
+	}
+}
+# Company scope. The contract's share of GDP a year.
+te_pa_pv_proc_share_value = {
+	value = te_pa_funds_level_share
+	multiply = te_pa_pv_proc_gdp_per_share
+	min = 0
+	max = te_pa_pv_proc_gdp_cap
+}
+# Company scope. The contract a year, pounds (GDP is yearly).
+te_pa_pv_proc_year_value = {
+	value = 0
+	owner ?= { add = gdp }
+	multiply = te_pa_pv_proc_share_value
+	min = 0
+}
+# Company scope. The contract a week, pounds: its upkeep on the treasury axis (te_pa_gen_pv_proc_up_exp; the
+# te_pa_pv_exp modifier's unit is a weekly pound).
+te_pa_pv_proc_week_value = {
+	value = te_pa_pv_proc_year_value
+	divide = te_pa_weeks_a_year
+	min = 0
+}
+# Company scope. What the treasury has paid the contract since its payments were last credited (te_pa_pv_proc_paid): its
+# weekly sum over the weeks since, so the firm's Funds get what the budget paid.
+te_pa_pv_proc_due_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_pv_proc
+			has_variable = te_pa_pv_proc_paid
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_pv_proc_paid
+		min = 0
+		multiply = te_pa_weeks_a_year
+		divide = te_pa_months_a_year
+		multiply = te_pa_gen_pv_upk_proc_exp
+	}
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The country's sums (§ 5.1): one untimed modifier an axis, its multiplier the sum (te_pa_pv_refresh)
+# ---------------------------------------------------------------------------
+
+# Country scope. The upkeep of every grant its actors hold on one axis, each by its laws' factor.
+te_pa_pv_sum_auth = {
+	value = 0
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_gen_pv_holds_any = yes
+		}
+		add = te_pa_gen_pv_up_auth_value
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_gen_pv_holds_any = yes
+		}
+		add = te_pa_gen_pv_up_auth_value
+	}
+}
+te_pa_pv_sum_bur = {
+	value = 0
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_gen_pv_holds_any = yes
+		}
+		add = te_pa_gen_pv_up_bur_value
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_gen_pv_holds_any = yes
+		}
+		add = te_pa_gen_pv_up_bur_value
+	}
+}
+te_pa_pv_sum_exp = {
+	value = 0
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_gen_pv_holds_any = yes
+		}
+		add = te_pa_gen_pv_up_exp_value
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_gen_pv_holds_any = yes
+		}
+		add = te_pa_gen_pv_up_exp_value
+	}
+}
+te_pa_pv_sum_legit = {
+	value = 0
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_gen_pv_holds_any = yes
+		}
+		add = te_pa_gen_pv_up_legit_value
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_gen_pv_holds_any = yes
+		}
+		add = te_pa_gen_pv_up_legit_value
+	}
+}
+# Country scope. The champions it has named (an AI government names at most two, § 10).
+te_pa_pv_champ_n = {
+	value = 0
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			has_variable = te_pa_pv_champ
+		}
+		add = 1
+	}
+}
+te_pa_pv_ai_champ_most = 2
+# An AI government's grant once made is not reconsidered for ten years (§ 10): the month the wait ends.
+te_pa_pv_ai_again_years = 10
+te_pa_pv_ai_again_value = {
+	value = te_pa_pv_ai_again_years
+	multiply = 12
+	add = te_history_month_index
+}
+# te_pa_pv_resented's ladder of whole points stops here (te_pa_pv_resent_ladder).
+te_pa_pv_resent_max = 8
+
+# ---------------------------------------------------------------------------
+# Revoking a privilege (§ 5.5)
+# ---------------------------------------------------------------------------
+
+# The executive's group's approval a revocation costs is whole points from a ladder of literals (te_pa_pv_appr_apply),
+# to this many at most; the card's figure (te_pa_gen_pv_rva_<id>) is held the same way.
+te_pa_pv_appr_most = 12
+te_pa_pv_appr_most_neg = -12
+
+# ---------------------------------------------------------------------------
+# Special Oversight (§ 7.2, grant 2): te_pa_pv_ovs on a firm, te_pa_pv_ovo on an organization
+# ---------------------------------------------------------------------------
+
+# Its exposure term at full, reached over its first year from its stamp (§ 5.5: a ramp, not a lock-in); the larger of
+# it and an inquiry's counts (call 14).
+te_pa_pv_ovs_expose = 20
+te_pa_pv_ovs_ramp_months = 12
+# The captured regulator's ceiling under oversight (a firm's), and the cells' (an organization's).
+te_pa_pv_ovs_reg_ceiling = 15
+te_pa_pv_ovo_cell_ceiling = 10
+# The open campaign money's cap under oversight (te_pa_cm_cap_room): halved.
+te_pa_pv_ovs_cm_mult = 0.5
+# A covert oversight exposed (§ 6.2): the organization's Grievance jumps, and the government's scandal lasts five years.
+te_pa_pv_ovo_out_griev = 2
+te_pa_pv_scandal_months = 60
+
+# Company scope. Its oversight's exposure term now: te_pa_pv_ovs_expose x the months held over the ramp, at most 1.
+te_pa_pv_ovs_expose_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_ovs }
+		value = te_pa_gen_pv_age_ovs
+		divide = te_pa_pv_ovs_ramp_months
+		max = 1
+		multiply = te_pa_pv_ovs_expose
+	}
+}
+# Political movement scope. An organization's, the same.
+te_pa_pv_ovo_expose_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_ovo }
+		value = te_pa_gen_pv_age_ovo
+		divide = te_pa_pv_ovs_ramp_months
+		max = 1
+		multiply = te_pa_pv_ovs_expose
+	}
+}
+# Company scope. The exposure hook's oversight term (te_pa_expose_hook_value): what the oversight adds above an
+# inquiry's term, which the hook adds beside it, so the larger of the two counts and they never stack.
+te_pa_pv_ovs_over_inq_value = {
+	value = te_pa_pv_ovs_expose_value
+	subtract = te_pa_inquiry_term
+	min = 0
+}
+# Political movement scope. An organization's (te_pa_org_expose_value), the same.
+te_pa_pv_ovo_over_inq_value = {
+	value = te_pa_pv_ovo_expose_value
+	subtract = te_pa_osa_expose_inquiry_term
+	min = 0
+}
+# Company scope. The captured regulator's ceiling term (te_pa_ct_terms_reg).
+te_pa_ct_reg_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ovs } subtract = te_pa_pv_ovs_reg_ceiling }
+}
+# Company scope. The open campaign money's cap factor.
+te_pa_pv_ovs_cm_value = {
+	value = 1
+	if = { limit = { has_variable = te_pa_pv_ovs } value = te_pa_pv_ovs_cm_mult }
+}
+# Country scope. A new scandal's end month.
+te_pa_pv_scandal_until_value = {
+	value = te_history_month_index
+	add = te_pa_pv_scandal_months
+}
+
+# ---------------------------------------------------------------------------
+# Golden Share (§ 7.2, grant 5): te_pa_pv_gold
+# ---------------------------------------------------------------------------
+
+# A fifth of a quarter's earnings at the firm's rate, outside its cartel's rents (call 13), and its Boldness term.
+te_pa_pv_gold_share = 0.2
+te_pa_bd_gold_points = 5
+# Company scope. A quarter's take: the quarter's earnings at the rate over the cartel's factor (what the Levy leaves),
+# a fifth of it, held to its Funds.
+te_pa_pv_gold_quarter_value = {
+	value = te_pa_funds_quarter
+	divide = te_pa_cartel_funds_factor
+	multiply = te_pa_pv_gold_share
+	max = te_pa_v_funds
+	min = 0
+}
+# Company scope (a row). A quarter's Golden Share as the row's hover shows it (te_pa_r_gold_take).
+te_pa_pv_gold_shown_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_gold }
+		value = te_pa_pv_gold_quarter_value
+	}
+}
+# Company scope. Boldness's Golden Share term (te_pa_bd_gold): the state can veto at the board.
+te_pa_bd_gold_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_gold } subtract = te_pa_bd_gold_points }
+}
+
+# ---------------------------------------------------------------------------
+# A negotiated liability's yearly Favor charge (§ 5.6), a loss for te_pa_favor_set (te_pa_fv_pv_charge, the Favor file's:
+# a loss is a te_pa_fv_by_ value, signed)
+# ---------------------------------------------------------------------------
+te_pa_fv_by_pv_ovs_neg = { value = te_pa_gen_pv_ovs_neg_favor multiply = -1 }
+te_pa_fv_by_pv_gold_neg = { value = te_pa_gen_pv_gold_neg_favor multiply = -1 }
+te_pa_fv_by_pv_ovo_neg = { value = te_pa_gen_pv_ovo_neg_favor multiply = -1 }
+te_pa_fv_by_pv_ip_neg = { value = te_pa_gen_pv_ip_neg_favor multiply = -1 }
+# ---------------------------------------------------------------------------
+# Package 4: Compulsory IP Licensing (§ 7.2, grant 4; te_pa_pv_ip on the firm) and the media pair (grant 6:
+# te_pa_pv_media and te_pa_pv_thr on the organization)
+# ---------------------------------------------------------------------------
+
+# Compulsory IP Licensing's authority upkeep while coerced (PV_GRANTS' upkeep names te_pa_pv_ip_auth_value): its base,
+# x0.75 at war and x1.25 under Strict IP Protection with Laissez-Faire, then the laws' share (country_pv_ip_cost_mult:
+# Antitrust Enforcement, the Ministry of Science and National Licensing).
+te_pa_pv_ip_auth = 15
+te_pa_pv_ip_war_mult = 0.75
+te_pa_pv_ip_lf_mult = 1.25
+# Its research counts a quarter more (te_pa_rs_steps_value, the turn's grant and the laboratory's quarter's), its
+# laboratory's edge over rivals is halved (te_pa_lab_ip_factor), its laboratory's and cartel's ceilings are 10 lower
+# (te_pa_ct_lab_pv, te_pa_ct_cartel_pv), and A Technical Lead weighs x0.75 (te_pa_w_tech_value).
+te_pa_pv_ip_research_mult = 1.25
+te_pa_pv_ip_edge_mult = 0.5
+te_pa_pv_ip_ceiling = 10
+te_pa_pv_ip_tech_weight = 0.75
+# State Media Access's anchor for its own Standing (te_pa_org_stand_neutral), and Targeted Throttling's cut to the open
+# body's ceiling (te_pa_ct_org_pv). Their movement modifiers are te_pa_pv_media and te_pa_pv_throttle, 0.10 at the
+# first rung (te_pa_pv_media_apply), Rally's figure.
+te_pa_pv_media_stand = 10
+te_pa_pv_thr_ceiling = 10
+te_pa_pv_media_attract = 0.10
+
+# Company scope (a country's for the buttons' text, where owner reads nothing and the base stands). The upkeep's base.
+te_pa_pv_ip_auth_value = {
+	value = te_pa_pv_ip_auth
+	if = {
+		limit = { owner ?= { is_at_war = yes } }
+		multiply = te_pa_pv_ip_war_mult
+	}
+	if = {
+		limit = {
+			owner ?= {
+				has_law = law_type:law_strict_ip_protection
+				has_law = law_type:law_laissez_faire
+			}
+		}
+		multiply = te_pa_pv_ip_lf_mult
+	}
+}
+# The research's more, as a share (its hover).
+te_pa_pv_ip_research_more = {
+	value = te_pa_pv_ip_research_mult
+	subtract = 1
+}
+# Company scope. The ceilings' terms (te_pa_ct_terms_lab, te_pa_ct_terms_cartel).
+te_pa_ct_lab_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }
+}
+te_pa_ct_cartel_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }
+}
+
+# ---------------------------------------------------------------------------
+# The overmighty line (§ 8; package 5)
+# ---------------------------------------------------------------------------
+
+# § 8.1, a firm past the line: A Friendly Law's pressure x1.5 (te_pa_pv_law_press_mult), and a refusal of its petition
+# or the revocation of a grant adds half its Entrenchment in Grievance, rounded (te_pa_pv_om_refused).
+te_pa_pv_om_law_mult = 1.5
+te_pa_pv_om_griev_value = {
+	value = te_pa_gen_pv_entr_value
+	divide = 2
+	round = yes
+}
+# § 8.2, an organization at any Entrenchment, its clout: its open body's ceiling, and so its locals', this much higher
+# a point of it (te_pa_ct_org_pv_value), and its Connections a year this much more (te_pa_pv_conn_year_value).
+te_pa_pv_clout_ceiling = 3
+te_pa_pv_clout_conn = 2
+# Organization scope. Its clout's ceiling term and its Connections a year.
+te_pa_pv_clout_ceiling_value = {
+	value = te_pa_gen_pv_entr_value
+	multiply = te_pa_pv_clout_ceiling
+}
+te_pa_pv_clout_conn_value = {
+	value = te_pa_gen_pv_entr_value
+	multiply = te_pa_pv_clout_conn
+}
+# § 8.2, counter-polarization: an overmighty organization's part of a rival movement's te_pa_pv_counter multiplier, its
+# Entrenchment less this; the multiplier is the parts summed, in quarter steps up to te_pa_pv_counter_most
+# (te_pa_pv_counter_ladder's literal rungs).
+te_pa_pv_counter_less = 2
+te_pa_pv_counter_most = 3
+te_pa_pv_counter_part_value = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_pv_counter_less
+	min = 0
+}

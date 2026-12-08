@@ -349,7 +349,7 @@ class RuleTest(unittest.TestCase):
         branch = list(items(monthly[1][1]))
         self.assertEqual(branch[0][0], "limit")
         self.assertEqual(list(items(branch[0][1])), [("is_country_alive", "yes"), ("exists", "market")])
-        # such a country's Concession Privileges come off there: its quarter, their one refresh site, never comes
+        # such a country's Concession Subsidies come off there: its quarter, their one refresh site, never comes
         # (the Concessions track's C3; the reviewers' item 6, 2026-11-29)
         last = list(items(monthly[2][1]))
         self.assertEqual(last, [("limit", {"has_modifier": ("=", "te_pa_cn_host_privileges")}),
@@ -423,9 +423,13 @@ class RowsTest(unittest.TestCase):
         # (ten: holding requests step 4 added an organization's local's, lc, which no row copies: the page's Locals
         # rows are the state card's kind-9 lines, te_pa_k_lc_mv)
         assert len(terms) == 10, terms
+        # the privileges spec: the sync's two branches call te_pa_gen_pv_row_copy, the grants card's fields
+        gen_text = (ROOT / "common/scripted_effects/te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + gen_text + "}"))[0]["te_pa_gen_pv_row_copy"][1])
         for body in bodies:
             for key, value in walk(body):
-                if key in ("te_pa_copy_from", "te_pa_copy_scope"):
+                if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag"):
                     cls.written.add(dict(items(value))["TO"])
                 elif key == "set_variable":
                     cls.written.add(dict(items(value))["name"])
@@ -472,14 +476,28 @@ class TeardownTest(unittest.TestCase):
 
     def test_every_applied_modifier_is_removed_by_the_teardown(self):
         added = set()
-        for path in (*te_pa_files("common/scripted_effects", "common/on_actions", "common/scripted_guis"),
-                     *te_pa_files("events")):
-            for key, value in walk(parse(str(path.relative_to(ROOT)))):
+        files = [parse(str(path.relative_to(ROOT))) for path in
+                 (*te_pa_files("common/scripted_effects", "common/on_actions", "common/scripted_guis"),
+                  *te_pa_files("events"))]
+        for tree in files:
+            for key, value in walk(tree):
                 if key == "add_modifier":
                     name = dict(items(value)).get("name") if isinstance(value, (dict, list)) else value
                     if name:
                         added.add(name)
         effects = self.effects()
+        # a name given as a parameter (te_pa_pv_media_apply's $MOD$) stands for each value its callers pass
+        for name in sorted(n for n in added if n.startswith("$")):
+            added.discard(name)
+            param = name.strip("$")
+            holders = {e for e, (_op, body) in effects.items()
+                       if any(k == "add_modifier" and isinstance(v, (dict, list)) and dict(items(v)).get("name") == name
+                              for k, v in walk(body))}
+            passed = {dict(items(v)).get(param) for tree in files for k, v in walk(tree)
+                      if k in holders and isinstance(v, (dict, list))}
+            passed.discard(None)
+            self.assertTrue(passed, f"{name}: no caller of {sorted(holders)} passes {param}")
+            added |= passed
         removed, seen = set(), set()
 
         def visit(name):
@@ -540,10 +558,11 @@ class LedgerTest(unittest.TestCase):
                 # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
                 # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
                 # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt);
-                # a movement actor's own lines 301-499 (the chassis design § 7.6: its goals from 301, the chassis's
-                # 340-359; the organizations' 360-499, the organizations design § 21.20: te_pa_org_effects.txt)
-                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 499,
-                                f"codes run 1-257 and 301-499, not {verb}")
+                # a movement actor's own lines 301-479 (the chassis design § 7.6: its goals from 301, the chassis's
+                # 340-359; the organizations' 360-479, the organizations design § 21.20: te_pa_org_effects.txt); the
+                # privileges spec's 480-559 (a firm's grants and an organization's, te_pa_pv_effects.txt)
+                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 559,
+                                f"codes run 1-257 and 301-559, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)
@@ -737,29 +756,31 @@ class VersionTest(unittest.TestCase):
 
 
 class FavoredRivalTest(unittest.TestCase):
-    """Review A's 6, spec § 4.7: while a firm is Favored, the other firms of its country in its sector lose Standing."""
+    """Review A's 6, spec § 4.7: while a firm is Favored, the other firms of its country in its sector lose ground; the
+    privileges spec (§ 4.7) made the loss Connections, the officials' attention, rather than Standing."""
 
-    def test_a_favored_rival_costs_standing_each_quarter(self):
+    def test_a_favored_rival_costs_connections_each_quarter(self):
         values = parse(CORE_VALUES)
-        self.assertEqual(number(values, "te_pa_favored_rival_stand"), 2)
+        self.assertEqual(number(values, "te_pa_favored_rival_conn"), 2)
         accrue = block(CORE, "te_pa_accrue")
         self.assertLess(accrue.index("name = te_pa_stand value = te_pa_stand_after_quarter"),
                         accrue.index("te_pa_favored_rival_quarter = yes"))
         rival = block(CORE, "te_pa_favored_rival_quarter")
         for needed in ("NOT = { this = scope:te_pa_fr_firm }", "var:te_pa_posture ?= 1", "te_pa_v_g_main > 0",
                        "te_pa_v_g_main >= te_pa_fr_g_main", "te_pa_v_g_main <= te_pa_fr_g_main",
-                       "te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }"):
+                       "te_pa_conn_set = { TO = te_pa_conn_after_favored_rival WHY = ev }"):
             self.assertIn(needed, rival)
-        # The loss, held at 0 or more (second pass: through te_pa_stand_set, so the year's tally sees it).
-        after = block(CORE_VALUES, "te_pa_stand_after_favored_rival")
-        for needed in ("subtract = te_pa_favored_rival_stand", "min = 0"):
+        self.assertNotIn("te_pa_stand_set", rival)
+        # The loss, held at 0 or more (through te_pa_conn_set, so the year's tally sees it).
+        after = block(CORE_VALUES, "te_pa_conn_after_favored_rival")
+        for needed in ("subtract = te_pa_favored_rival_conn", "min = 0", "max = 100"):
             self.assertIn(needed, after)
 
     def test_the_posture_says_so(self):
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
         favored = re.search(r"^ te_pa_posture_favored_does_tt:0 \"(.*)\"$", loc, re.M).group(1)
-        self.assertIn("lose 2 Standing a quarter", favored)
-        self.assertIn("te_pa_favored_rival_stand", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
+        self.assertIn("lose 2 Connections a quarter", favored)
+        self.assertIn("te_pa_favored_rival_conn", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
 
     def test_the_posture_buttons_figures_are_the_rules(self):
         """The posture buttons' hovers write their figures (a scripted GUI's custom_tooltip, and a row's custom loc), so

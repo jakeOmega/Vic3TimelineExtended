@@ -134,11 +134,12 @@ te_pa_sn_price_dear_pts = 10
 te_pa_sn_price_cheap = 0.2
 te_pa_sn_price_cheap_pts = 5
 
-# Favored's third effect (§ 4.7: "rival actors' Standing with the state falls"): while another firm of its country in
-# its sector (the same main building type, te_pa_g_main) is Favored, a firm loses this much Standing a quarter, held
-# at 0 or more (te_pa_favored_rival_quarter). Against the drift toward 50, it settles 20 lower, about 30: where the
-# state's actions against it cost no approval (te_pa_sa_cost_line). A first guess.
-te_pa_favored_rival_stand = 2
+# Favored's third effect (§ 4.7): while another firm of its country in its sector (the same main building type,
+# te_pa_g_main) is Favored, a firm loses this much Connections a quarter, held at 0 or more
+# (te_pa_favored_rival_quarter). Standing until the privileges spec (§ 4.5, call 24): Standing is the public's regard,
+# which how the government treats a competitor doesn't move; as an attitude, the loss is in access, officials'
+# attention going to the favored rival. A first guess.
+te_pa_favored_rival_conn = 2
 
 # Company scope, with scope:te_pa_fr_firm the firm whose rivals are looked for: its main building type's number.
 te_pa_fr_g_main = {
@@ -615,7 +616,7 @@ te_pa_funds_year_firm = {
 	if = { limit = { var:te_pa_cond ?= -1 } multiply = te_pa_funds_failing_mult }
 	# A cartel's rents (§ 6.1 stage 4): at strength 100, 1 + its ratio, so up to five times (te_pa_trust_values.txt; the
 	# capacity below is this year's worth times five, so it grows with them). Its concessions abroad
-	# no longer raise it (the Concessions track, C3): their hosts pay their privilege at each concession's quarter.
+	# no longer raise it (the Concessions track, C3): their hosts pay their subsidy at each concession's quarter.
 	multiply = te_pa_cartel_funds_factor
 	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
 	min = 0
@@ -675,7 +676,7 @@ te_pa_v_rent_q = { value = 0 if = { limit = { has_variable = te_pa_rent_q } valu
 
 # The retained sum in two parts that add up to it, for the year's tallies (te_pa_inc_<src>_acc): the cartel's,
 # rent = q (c - 1) / c, and the rest, q / c, the firm's retained earnings as such (ret); the factor is 1 or more. A
-# concession's privilege is no part of it (the Concessions track, C3): its host pays it at the concession's quarter
+# concession's subsidy is no part of it (the Concessions track, C3): its host pays it at the concession's quarter
 # (te_pa_cn_pay, source conc), and a concession kept quietly's share joins te_pa_inc_conc_hid_acc there, so the row
 # shows it as retained earnings (te_pa_inc_ret_shown_value).
 te_pa_ret_rent_value = {
@@ -787,7 +788,8 @@ te_pa_age_years = {
 	divide = te_pa_quarters_a_year
 }
 
-# A year's inflow: age, the executive's interest group in government (te_pa_ig_gov), the posture.
+# A year's inflow: age, the executive's interest group in government (te_pa_ig_gov), the posture; then a council seat's
+# or patronage's (the privileges spec § 7.2, grant 1: te_pa_pv_conn_year_value), which the posture doesn't scale.
 te_pa_conn_inflow_year = {
 	value = te_pa_age_years
 	max = te_pa_conn_age_cap_years
@@ -795,6 +797,7 @@ te_pa_conn_inflow_year = {
 	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_conn_ig_gov_per_year }
 	if = { limit = { var:te_pa_posture ?= 1 } multiply = te_pa_conn_favored_mult }
 	else_if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_conn_restrained_mult }
+	add = te_pa_pv_conn_year_value
 }
 
 te_pa_conn_after_quarter = {
@@ -852,10 +855,10 @@ te_pa_stand_d_ev = {
 		subtract = te_pa_v_stand
 	}
 }
-# Favored's third effect, the Standing it leaves (te_pa_favored_rival_quarter), held at 0 or more.
-te_pa_stand_after_favored_rival = {
-	value = te_pa_v_stand
-	subtract = te_pa_favored_rival_stand
+# Favored's third effect, the Connections it leaves (te_pa_favored_rival_quarter), held at 0 or more.
+te_pa_conn_after_favored_rival = {
+	value = te_pa_v_conn
+	subtract = te_pa_favored_rival_conn
 	min = 0
 	max = 100
 }

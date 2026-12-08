@@ -593,14 +593,15 @@ te_pa_gen_stance_law_regulated_utilities = {
 	max = 2
 }
 
-# 28. law_dirigisme (lawgroup_antitrust): A cartel legal for a Favored firm only, others as under Antitrust
-# Enforcement (§ 6.2); government dividends +10% taken from every company, export advantage +10%.
+# 28. law_dirigisme (lawgroup_antitrust): A cartel legal for a National Champion only, others as under
+# Antitrust Enforcement (§ 6.2; the privileges spec § 4.5); a Favored firm counts on being named one.
+# Government dividends +10% taken from every company, export advantage +10%.
 te_pa_gen_stance_law_dirigisme = {
 	value = 0
-	if = { limit = { te_pa_v_power >= te_pa_gen_big_share var:te_pa_posture ?= 1 } add = 2 }
-	if = { limit = { te_pa_v_power < te_pa_gen_big_share var:te_pa_posture ?= 1 } add = 1 }
-	if = { limit = { te_pa_v_power >= te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } } add = -2 }
-	if = { limit = { te_pa_v_power < te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } } add = -1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ } } add = 2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ } } add = 1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ } } add = -2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ } } add = -1 }
 	min = -2
 	max = 2
 }
@@ -25879,6 +25880,15 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_immune_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_cell_known } add = 1 }
 	if = { limit = { has_variable = te_pa_org_arm_known } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ovo } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_media } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_thr } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ai_again } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ovo_neg } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ovo_ask } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_ovo_out } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_thr_out } add = 1 }
 	if = { limit = { has_variable = te_pa_org_inquiry_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_case_end } add = 1 }
 	if = { limit = { has_variable = te_pa_org_sweep_until } add = 1 }
@@ -34157,6 +34167,241 @@ te_pa_gen_od_best = {
 	modulo = 1000
 }
 
+# Scope: a political movement, an organization. The farthest law down the lawgroup_citizenship ladder that
+# ideology_integralist_movement does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_integralist_movement_citizenship_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_subjecthood } } } } value = 172 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 133 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_minority_rights ladder that
+# ideology_integralist_movement does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_integralist_movement_minority_rights_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility } } } } value = 137 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 139 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 144 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 146 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_violent_hostility } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_violent_hostility } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_violent_hostility } } } } value = 125 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_citizenship ladder that
+# ideology_fascist_movement does not oppose, one its country could move to and with no law as far or farther
+# in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_fascist_movement_citizenship_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate } } } } value = 138 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_subjecthood } } } } value = 140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 141 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_minority_rights ladder that
+# ideology_fascist_movement does not oppose, one its country could move to and with no law as far or farther
+# in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_fascist_movement_minority_rights_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility } } } } value = 137 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 139 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 144 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_citizenship ladder that
+# ideology_ethno_nationalist_movement does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_ethno_nationalist_movement_citizenship_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate } } } } value = 138 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_subjecthood } } } } value = 140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 141 }
+}
+
+# Scope: a political movement, an organization. The farthest law down the lawgroup_minority_rights ladder that
+# ideology_ethno_nationalist_movement does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_ethno_nationalist_movement_minority_rights_narrow = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_violent_hostility } } } } value = 137 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 139 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_violent_hostility } } } } value = 144 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_pluralist_movement_2 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_2_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 146 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_pluralist_movement_2 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_2_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } } value = 133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_racial_segregation } } } } value = 141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_pluralist_movement_3 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_3_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 146 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_pluralist_movement_3 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_3_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } } value = 133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_pluralist_movement_4 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_4_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_pluralist_movement_4 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_4_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_pluralist_movement_1 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_1_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 146 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_pluralist_movement_1 does not oppose, one its country could move to and with no law as far or
+# farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_pluralist_movement_1_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } } value = 133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_racial_segregation } } } } value = 141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_minority_rights ladder that
+# ideology_traditionalist_minoritarian_movement does not oppose, one its country could move to and with no law
+# as far or farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_traditionalist_minoritarian_movement_minority_rights_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_affirmative_action } any_law = { type = law_type:law_minority_rights_affirmative_action law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action } } } } value = 125 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_protection } any_law = { type = law_type:law_minority_rights_protection law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_protection } } } } value = 128 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_indifference } any_law = { type = law_type:law_minority_rights_indifference law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 155 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_cultural_assimilation } any_law = { type = law_type:law_minority_rights_cultural_assimilation law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 146 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_discrimination } any_law = { type = law_type:law_minority_rights_discrimination law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 144 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_ghettoization } any_law = { type = law_type:law_minority_rights_ghettoization law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection } } } } value = 139 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_minority_rights_violent_hostility } any_law = { type = law_type:law_minority_rights_violent_hostility law_is_available = yes } NOT = { OR = { has_law = law_type:law_minority_rights_affirmative_action has_law = law_type:law_minority_rights_cultural_assimilation has_law = law_type:law_minority_rights_discrimination has_law = law_type:law_minority_rights_ghettoization has_law = law_type:law_minority_rights_indifference has_law = law_type:law_minority_rights_protection has_law = law_type:law_minority_rights_violent_hostility } } } } value = 137 }
+}
+
+# Scope: a political movement, an organization. The farthest law up the lawgroup_citizenship ladder that
+# ideology_traditionalist_minoritarian_movement does not oppose, one its country could move to and with no law
+# as far or farther in force, by its number in ORG_DEMAND_LAWS; 0 with none (od_far_candidates).
+te_pa_gen_odf_traditionalist_minoritarian_movement_citizenship_widen = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_multicultural } } } } value = 132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } } } value = 133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_racial_segregation } } } } value = 141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 172 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } } } value = 138 }
+}
+
+# Scope: a political movement, an organization. The privileges spec § 8.2: past the overmighty line, where its
+# Demand (te_pa_org_demand) is a law of a breadth ladder its type has a way on (ORG_DEMAND_LADDERS), the
+# ladder's farthest law its way that its ideology does not oppose and its country could move to, by number in
+# ORG_DEMAND_LAWS; 0 otherwise (te_pa_orgv_turn keeps its Demand then). The ideology is read as
+# te_pa_gen_od_best reads it.
+te_pa_gen_od_far = {
+	value = 0
+	if = {
+		limit = { is_political_movement_type = movement_fascist }
+		if = {
+			limit = { has_ideology = ideology:ideology_integralist_movement }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_integralist_movement_citizenship_narrow }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_integralist_movement_minority_rights_narrow }
+		}
+		else = {
+			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_fascist_movement_citizenship_narrow }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_fascist_movement_minority_rights_narrow }
+		}
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_cultural_majority }
+		if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_ethno_nationalist_movement_citizenship_narrow }
+		else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_ethno_nationalist_movement_minority_rights_narrow }
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_cultural_minority }
+		if = {
+			limit = { has_ideology = ideology:ideology_pluralist_movement_2 }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_2_minority_rights_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_2_citizenship_widen }
+		}
+		else_if = {
+			limit = { has_ideology = ideology:ideology_pluralist_movement_3 }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_3_minority_rights_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_3_citizenship_widen }
+		}
+		else_if = {
+			limit = { has_ideology = ideology:ideology_pluralist_movement_4 }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_4_minority_rights_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_4_citizenship_widen }
+		}
+		else = {
+			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_1_minority_rights_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_1_citizenship_widen }
+		}
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_religious_minority }
+		if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_traditionalist_minoritarian_movement_minority_rights_widen }
+		else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_traditionalist_minoritarian_movement_citizenship_widen }
+	}
+}
+
 # Scope: a political movement, an organization. The governing groups whose stance on its Demand
 # (te_pa_org_demand, a number in ORG_DEMAND_LAWS) is below neutral, counted live; 0 with no Demand.
 # te_pa_org_pt_demand_hostile_n reads it: the count of the groups te_pa_osa_hostile_govt charges, for
@@ -34335,4 +34580,712 @@ te_pa_gen_od_hostile_n = {
 	else_if = { limit = { var:te_pa_org_demand ?= 170 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_wage_subsidies value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 171 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_ministry_of_refugee_affairs value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 172 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_official_nationality value < neutral } } add = 1 } } }
+}
+
+# Privileges and Liabilities (private_actors_config.PV_GRANTS; the privileges spec, docs/superpowers/specs/
+# 2026-12-07-pa-privileges-design.md; private_actors.md § Privileges and Liabilities). One grant a row: a privilege or
+# a liability, held as a variable on the actor whose value is the month it began. Per grant: its age in months
+# (te_pa_gen_pv_age_<id>, 0 while not held), its tenure factor for Entrenchment (te_pa_gen_pv_tf_<id>, 1 to
+# 1 + te_pa_pv_tf_entr_rise at te_pa_pv_tenure_months) and for revocation (te_pa_gen_pv_tfr_<id>, 1 to
+# 1 + te_pa_pv_tf_revoke_rise), a privilege's part of Entrenchment (te_pa_gen_pv_part_<id>) and its revocation multiple
+# (te_pa_gen_pv_rv_mult_<id>: the revocation tenure factor times 1 + the actor's other Entrenchment over
+# te_pa_pv_fallout_div, so a lone fresh grant costs its base, § 5.5). Per actor, dispatched by kind (te_pa_is_ma):
+# Entrenchment, Burden, the privileges held and the upkeep on each axis. The figures the table holds are here as
+# constants (te_pa_gen_pv_<id>_<what>); the curves are te_pa_pv_values.txt's.
+
+# charter: Grant a Charter (§ 4.4): its grandfathering and the Petty Bourgeoisie's resentment stay its own.
+te_pa_gen_pv_charter_weight = 2
+te_pa_gen_pv_charter_rv_griev = 3
+te_pa_gen_pv_charter_rv_favor = -30
+te_pa_gen_pv_charter_rv_appr = -3
+te_pa_gen_pv_age_charter = {
+	value = 0
+	if = { limit = { has_variable = te_pa_charter } value = te_history_month_index subtract = var:te_pa_charter min = 0 }
+}
+te_pa_gen_pv_tf_charter = {
+	value = te_pa_gen_pv_age_charter
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_charter = {
+	value = te_pa_gen_pv_age_charter
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_charter = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_charter = { value = 0 if = { limit = { has_variable = te_pa_charter } value = 1 } }
+te_pa_gen_pv_years_charter = { value = te_pa_gen_pv_age_charter divide = 12 floor = yes }
+te_pa_gen_pv_part_charter = {
+	value = 0
+	if = { limit = { has_variable = te_pa_charter } value = te_pa_gen_pv_tf_charter multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_charter = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_charter
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_charter
+}
+te_pa_gen_pv_rvg_charter = { value = te_pa_gen_pv_charter_rv_griev multiply = te_pa_gen_pv_rv_mult_charter }
+te_pa_gen_pv_rvf_charter = { value = te_pa_gen_pv_charter_rv_favor multiply = te_pa_gen_pv_rv_mult_charter }
+te_pa_gen_pv_rva_charter = { value = te_pa_gen_pv_charter_rv_appr multiply = te_pa_gen_pv_rv_mult_charter round = yes min = te_pa_pv_appr_most_neg }
+
+# champ: National Champion (§ 7.2, grant 7): the lawful cartel under Dirigiste Policy and the immunity under
+# National Champion Exemption, which the Favored posture gave until the spec.
+te_pa_gen_pv_champ_weight = 2
+te_pa_gen_pv_champ_rv_griev = 3
+te_pa_gen_pv_champ_rv_favor = -30
+te_pa_gen_pv_champ_rv_appr = -3
+te_pa_gen_pv_champ_up_auth = 15
+te_pa_gen_pv_age_champ = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_champ } value = te_history_month_index subtract = var:te_pa_pv_champ min = 0 }
+}
+te_pa_gen_pv_tf_champ = {
+	value = te_pa_gen_pv_age_champ
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_champ = {
+	value = te_pa_gen_pv_age_champ
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_champ = {
+	value = 1
+	owner ?= { add = modifier:country_pv_champ_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_champ = { value = 0 if = { limit = { has_variable = te_pa_pv_champ } value = 1 } }
+te_pa_gen_pv_years_champ = { value = te_pa_gen_pv_age_champ divide = 12 floor = yes }
+te_pa_gen_pv_upk_champ_auth = { value = te_pa_gen_pv_champ_up_auth multiply = te_pa_gen_pv_law_champ min = 0 }
+te_pa_gen_pv_part_champ = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_champ } value = te_pa_gen_pv_tf_champ multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_champ = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_champ
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_champ
+}
+te_pa_gen_pv_rvg_champ = { value = te_pa_gen_pv_champ_rv_griev multiply = te_pa_gen_pv_rv_mult_champ }
+te_pa_gen_pv_rvf_champ = { value = te_pa_gen_pv_champ_rv_favor multiply = te_pa_gen_pv_rv_mult_champ }
+te_pa_gen_pv_rva_champ = { value = te_pa_gen_pv_champ_rv_appr multiply = te_pa_gen_pv_rv_mult_champ round = yes min = te_pa_pv_appr_most_neg }
+
+# seat: Council Seat (§ 7.2, grant 1): a voice where laws are made. A Friendly Law's pressure x0.75, the
+# press's and the foundation's ceilings higher, Connections faster; the groups hostile to business resent it.
+te_pa_gen_pv_seat_weight = 1
+te_pa_gen_pv_seat_rv_griev = 2
+te_pa_gen_pv_seat_rv_favor = -20
+te_pa_gen_pv_seat_rv_appr = -2
+te_pa_gen_pv_seat_up_auth = 15
+te_pa_gen_pv_age_seat = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_seat } value = te_history_month_index subtract = var:te_pa_pv_seat min = 0 }
+}
+te_pa_gen_pv_tf_seat = {
+	value = te_pa_gen_pv_age_seat
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_seat = {
+	value = te_pa_gen_pv_age_seat
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_seat = {
+	value = 1
+	owner ?= { add = modifier:country_pv_seat_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_seat = { value = 0 if = { limit = { has_variable = te_pa_pv_seat } value = 1 } }
+te_pa_gen_pv_years_seat = { value = te_pa_gen_pv_age_seat divide = 12 floor = yes }
+te_pa_gen_pv_upk_seat_auth = { value = te_pa_gen_pv_seat_up_auth multiply = te_pa_gen_pv_law_seat min = 0 }
+te_pa_gen_pv_part_seat = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_seat } value = te_pa_gen_pv_tf_seat multiply = 1 }
+}
+te_pa_gen_pv_rv_mult_seat = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_seat
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_seat
+}
+te_pa_gen_pv_rvg_seat = { value = te_pa_gen_pv_seat_rv_griev multiply = te_pa_gen_pv_rv_mult_seat }
+te_pa_gen_pv_rvf_seat = { value = te_pa_gen_pv_seat_rv_favor multiply = te_pa_gen_pv_rv_mult_seat }
+te_pa_gen_pv_rva_seat = { value = te_pa_gen_pv_seat_rv_appr multiply = te_pa_gen_pv_rv_mult_seat round = yes min = te_pa_pv_appr_most_neg }
+
+# proc: Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the
+# firm's share of the country's building levels and is paid into its Funds; a law prices its authority, not
+# the contract.
+te_pa_gen_pv_proc_weight = 2
+te_pa_gen_pv_proc_rv_griev = 3
+te_pa_gen_pv_proc_rv_favor = -30
+te_pa_gen_pv_proc_rv_appr = -3
+te_pa_gen_pv_proc_up_exp = { value = te_pa_pv_proc_week_value }
+te_pa_gen_pv_proc_up_auth = 5
+te_pa_gen_pv_age_proc = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_proc } value = te_history_month_index subtract = var:te_pa_pv_proc min = 0 }
+}
+te_pa_gen_pv_tf_proc = {
+	value = te_pa_gen_pv_age_proc
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_proc = {
+	value = te_pa_gen_pv_age_proc
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_proc = {
+	value = 1
+	owner ?= { add = modifier:country_pv_proc_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_proc = { value = 0 if = { limit = { has_variable = te_pa_pv_proc } value = 1 } }
+te_pa_gen_pv_years_proc = { value = te_pa_gen_pv_age_proc divide = 12 floor = yes }
+te_pa_gen_pv_upk_proc_exp = { value = te_pa_gen_pv_proc_up_exp min = 0 }
+te_pa_gen_pv_upk_proc_auth = { value = te_pa_gen_pv_proc_up_auth multiply = te_pa_gen_pv_law_proc min = 0 }
+te_pa_gen_pv_part_proc = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_proc } value = te_pa_gen_pv_tf_proc multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_proc = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_proc
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_proc
+}
+te_pa_gen_pv_rvg_proc = { value = te_pa_gen_pv_proc_rv_griev multiply = te_pa_gen_pv_rv_mult_proc }
+te_pa_gen_pv_rvf_proc = { value = te_pa_gen_pv_proc_rv_favor multiply = te_pa_gen_pv_rv_mult_proc }
+te_pa_gen_pv_rva_proc = { value = te_pa_gen_pv_proc_rv_appr multiply = te_pa_gen_pv_rv_mult_proc round = yes min = te_pa_pv_appr_most_neg }
+
+# ovs: Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year
+# (the larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap
+# halved.
+te_pa_gen_pv_ovs_weight = 1
+te_pa_gen_pv_ovs_up_bur = 20
+te_pa_gen_pv_ovs_up_auth = 10
+te_pa_gen_pv_age_ovs = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ovs } value = te_history_month_index subtract = var:te_pa_pv_ovs min = 0 }
+}
+te_pa_gen_pv_tf_ovs = {
+	value = te_pa_gen_pv_age_ovs
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_ovs = {
+	value = te_pa_gen_pv_age_ovs
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_ovs = {
+	value = 1
+	owner ?= { add = modifier:country_pv_ovs_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_ovs = { value = 0 if = { limit = { has_variable = te_pa_pv_ovs } value = 1 } }
+te_pa_gen_pv_years_ovs = { value = te_pa_gen_pv_age_ovs divide = 12 floor = yes }
+te_pa_gen_pv_upk_ovs_bur = { value = te_pa_gen_pv_ovs_up_bur multiply = te_pa_gen_pv_law_ovs min = 0 }
+te_pa_gen_pv_upk_ovs_auth = { value = 0 if = { limit = { NOT = { has_variable = te_pa_pv_ovs_neg } } add = { value = te_pa_gen_pv_ovs_up_auth } } min = 0 }
+te_pa_gen_pv_ovs_neg_favor = 8
+te_pa_gen_pv_neg_ovs = { value = 0 if = { limit = { has_variable = te_pa_pv_ovs has_variable = te_pa_pv_ovs_neg } value = 1 } }
+
+# gold: Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the
+# treasury each quarter, by the Levy's route; Boldness -5.
+te_pa_gen_pv_gold_weight = 1
+te_pa_gen_pv_gold_up_bur = 10
+te_pa_gen_pv_age_gold = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_gold } value = te_history_month_index subtract = var:te_pa_pv_gold min = 0 }
+}
+te_pa_gen_pv_tf_gold = {
+	value = te_pa_gen_pv_age_gold
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_gold = {
+	value = te_pa_gen_pv_age_gold
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_gold = {
+	value = 1
+	owner ?= { add = modifier:country_pv_gold_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_gold = { value = 0 if = { limit = { has_variable = te_pa_pv_gold } value = 1 } }
+te_pa_gen_pv_years_gold = { value = te_pa_gen_pv_age_gold divide = 12 floor = yes }
+te_pa_gen_pv_upk_gold_bur = { value = te_pa_gen_pv_gold_up_bur multiply = te_pa_gen_pv_law_gold min = 0 }
+te_pa_gen_pv_gold_neg_favor = 8
+te_pa_gen_pv_neg_gold = { value = 0 if = { limit = { has_variable = te_pa_pv_gold has_variable = te_pa_pv_gold_neg } value = 1 } }
+
+# ip: Compulsory IP Licensing (§ 7.2, grant 4): its laboratory works where the state researches, its research
+# x1.25, its laboratory's edge halved, its laboratory's and cartel's ceilings -10, A Technical Lead x0.75; the
+# Industrialists resent it imposed.
+te_pa_gen_pv_ip_weight = 1
+te_pa_gen_pv_ip_up_auth = { value = te_pa_pv_ip_auth_value }
+te_pa_gen_pv_age_ip = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ip } value = te_history_month_index subtract = var:te_pa_pv_ip min = 0 }
+}
+te_pa_gen_pv_tf_ip = {
+	value = te_pa_gen_pv_age_ip
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_ip = {
+	value = te_pa_gen_pv_age_ip
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_ip = {
+	value = 1
+	owner ?= { add = modifier:country_pv_ip_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_ip = { value = 0 if = { limit = { has_variable = te_pa_pv_ip } value = 1 } }
+te_pa_gen_pv_years_ip = { value = te_pa_gen_pv_age_ip divide = 12 floor = yes }
+te_pa_gen_pv_upk_ip_auth = { value = 0 if = { limit = { NOT = { has_variable = te_pa_pv_ip_neg } } add = { value = te_pa_gen_pv_ip_up_auth multiply = te_pa_gen_pv_law_ip } } min = 0 }
+te_pa_gen_pv_ip_neg_favor = 8
+te_pa_gen_pv_neg_ip = { value = 0 if = { limit = { has_variable = te_pa_pv_ip has_variable = te_pa_pv_ip_neg } value = 1 } }
+
+# levy: Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28).
+te_pa_gen_pv_levy_weight = 1
+te_pa_gen_pv_age_levy = {
+	value = 0
+	if = { limit = { has_variable = te_pa_levy } value = te_history_month_index subtract = var:te_pa_levy min = 0 }
+}
+te_pa_gen_pv_tf_levy = {
+	value = te_pa_gen_pv_age_levy
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_levy = {
+	value = te_pa_gen_pv_age_levy
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_levy = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_levy = { value = 0 if = { limit = { has_variable = te_pa_levy } value = 1 } }
+te_pa_gen_pv_years_levy = { value = te_pa_gen_pv_age_levy divide = 12 floor = yes }
+
+# recog: Recognize (§ 4.4): Revoke's cost today is the base.
+te_pa_gen_pv_recog_weight = 1
+te_pa_gen_pv_recog_rv_griev = 2
+te_pa_gen_pv_recog_rv_favor = -30
+te_pa_gen_pv_recog_rv_appr = 0
+te_pa_gen_pv_age_recog = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_recog } value = te_history_month_index subtract = var:te_pa_org_recog min = 0 }
+}
+te_pa_gen_pv_tf_recog = {
+	value = te_pa_gen_pv_age_recog
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_recog = {
+	value = te_pa_gen_pv_age_recog
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_recog = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_recog = { value = 0 if = { limit = { has_variable = te_pa_org_recog } value = 1 } }
+te_pa_gen_pv_years_recog = { value = te_pa_gen_pv_age_recog divide = 12 floor = yes }
+te_pa_gen_pv_part_recog = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_recog } value = te_pa_gen_pv_tf_recog multiply = 1 }
+}
+te_pa_gen_pv_rv_mult_recog = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_recog
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_recog
+}
+te_pa_gen_pv_rvg_recog = { value = te_pa_gen_pv_recog_rv_griev multiply = te_pa_gen_pv_rv_mult_recog }
+te_pa_gen_pv_rvf_recog = { value = te_pa_gen_pv_recog_rv_favor multiply = te_pa_gen_pv_rv_mult_recog }
+te_pa_gen_pv_rva_recog = { value = te_pa_gen_pv_recog_rv_appr multiply = te_pa_gen_pv_rv_mult_recog round = yes min = te_pa_pv_appr_most_neg }
+
+# pat: Patronage Appointments (§ 7.2, grant 1, the organizations' Council Seat: call 6): its people in office.
+# Militancy -15, Connections faster, the open body's ceiling higher and the cells' and wing's lower, its
+# movement calmer and its group pleased; legitimacy under the laws of a merit bureaucracy.
+te_pa_gen_pv_pat_weight = 1
+te_pa_gen_pv_pat_rv_griev = 2
+te_pa_gen_pv_pat_rv_favor = -20
+te_pa_gen_pv_pat_rv_appr = -2
+te_pa_gen_pv_pat_up_bur = 20
+te_pa_gen_pv_pat_up_auth = 10
+te_pa_gen_pv_age_pat = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } value = te_history_month_index subtract = var:te_pa_pv_pat min = 0 }
+}
+te_pa_gen_pv_tf_pat = {
+	value = te_pa_gen_pv_age_pat
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_pat = {
+	value = te_pa_gen_pv_age_pat
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_pat = {
+	value = 1
+	owner ?= { add = modifier:country_pv_pat_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_pat = { value = 0 if = { limit = { has_variable = te_pa_pv_pat } value = 1 } }
+te_pa_gen_pv_years_pat = { value = te_pa_gen_pv_age_pat divide = 12 floor = yes }
+te_pa_gen_pv_upk_pat_bur = { value = te_pa_gen_pv_pat_up_bur multiply = te_pa_gen_pv_law_pat min = 0 }
+te_pa_gen_pv_upk_pat_auth = { value = te_pa_gen_pv_pat_up_auth multiply = te_pa_gen_pv_law_pat min = 0 }
+te_pa_gen_pv_upk_pat_legit = { value = 0 owner ?= { add = modifier:country_pv_pat_legit_add } min = 0 }
+te_pa_gen_pv_part_pat = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pat } value = te_pa_gen_pv_tf_pat multiply = 1 }
+}
+te_pa_gen_pv_rv_mult_pat = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_pat
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_pat
+}
+te_pa_gen_pv_rvg_pat = { value = te_pa_gen_pv_pat_rv_griev multiply = te_pa_gen_pv_rv_mult_pat }
+te_pa_gen_pv_rvf_pat = { value = te_pa_gen_pv_pat_rv_favor multiply = te_pa_gen_pv_rv_mult_pat }
+te_pa_gen_pv_rva_pat = { value = te_pa_gen_pv_pat_rv_appr multiply = te_pa_gen_pv_rv_mult_pat round = yes min = te_pa_pv_appr_most_neg }
+
+# media: State Media Access (§ 7.2, grant 6): its movement's attraction +0.10, more with Mass Media and Social
+# Media, Standing's anchor +10; dearer, and legitimacy, under the laws that protect speech.
+te_pa_gen_pv_media_weight = 1
+te_pa_gen_pv_media_rv_griev = 2
+te_pa_gen_pv_media_rv_favor = -20
+te_pa_gen_pv_media_rv_appr = -2
+te_pa_gen_pv_media_up_auth = 10
+te_pa_gen_pv_age_media = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_media } value = te_history_month_index subtract = var:te_pa_pv_media min = 0 }
+}
+te_pa_gen_pv_tf_media = {
+	value = te_pa_gen_pv_age_media
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_media = {
+	value = te_pa_gen_pv_age_media
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_media = {
+	value = 1
+	owner ?= { add = modifier:country_pv_media_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_media = { value = 0 if = { limit = { has_variable = te_pa_pv_media } value = 1 } }
+te_pa_gen_pv_years_media = { value = te_pa_gen_pv_age_media divide = 12 floor = yes }
+te_pa_gen_pv_upk_media_auth = { value = te_pa_gen_pv_media_up_auth multiply = te_pa_gen_pv_law_media min = 0 }
+te_pa_gen_pv_upk_media_legit = { value = 0 owner ?= { add = modifier:country_pv_media_legit_add } min = 0 }
+te_pa_gen_pv_part_media = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_media } value = te_pa_gen_pv_tf_media multiply = 1 }
+}
+te_pa_gen_pv_rv_mult_media = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_media
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_media
+}
+te_pa_gen_pv_rvg_media = { value = te_pa_gen_pv_media_rv_griev multiply = te_pa_gen_pv_rv_mult_media }
+te_pa_gen_pv_rvf_media = { value = te_pa_gen_pv_media_rv_favor multiply = te_pa_gen_pv_rv_mult_media }
+te_pa_gen_pv_rva_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_gen_pv_rv_mult_media round = yes min = te_pa_pv_appr_most_neg }
+
+# ovo: Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year
+# (the larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong
+# Privacy Rights.
+te_pa_gen_pv_ovo_weight = 1
+te_pa_gen_pv_ovo_up_bur = 20
+te_pa_gen_pv_ovo_up_auth = 10
+te_pa_gen_pv_age_ovo = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ovo } value = te_history_month_index subtract = var:te_pa_pv_ovo min = 0 }
+}
+te_pa_gen_pv_tf_ovo = {
+	value = te_pa_gen_pv_age_ovo
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_ovo = {
+	value = te_pa_gen_pv_age_ovo
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_ovo = {
+	value = 1
+	owner ?= { add = modifier:country_pv_ovo_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_ovo = { value = 0 if = { limit = { has_variable = te_pa_pv_ovo } value = 1 } }
+te_pa_gen_pv_years_ovo = { value = te_pa_gen_pv_age_ovo divide = 12 floor = yes }
+te_pa_gen_pv_upk_ovo_bur = { value = te_pa_gen_pv_ovo_up_bur multiply = te_pa_gen_pv_law_ovo min = 0 }
+te_pa_gen_pv_upk_ovo_auth = { value = 0 if = { limit = { NOT = { has_variable = te_pa_pv_ovo_neg } } add = { value = te_pa_gen_pv_ovo_up_auth } } min = 0 }
+te_pa_gen_pv_ovo_neg_favor = 8
+te_pa_gen_pv_neg_ovo = { value = 0 if = { limit = { has_variable = te_pa_pv_ovo has_variable = te_pa_pv_ovo_neg } value = 1 } }
+te_pa_gen_pv_cov_ovo = { value = 0 if = { limit = { has_variable = te_pa_pv_ovo NOT = { has_variable = te_pa_pv_ovo_out } owner ?= { te_pa_pv_ovo_covert_law = yes } } value = 1 } }
+
+# thr: Targeted Throttling (§ 7.2, grant 6): its movement's attraction -0.10, more with Mass Media and Social
+# Media, its open body's ceiling -10; covert under Protected Speech, Right of Assembly, Open Government or Net
+# Neutrality.
+te_pa_gen_pv_thr_weight = 1
+te_pa_gen_pv_thr_up_auth = 10
+te_pa_gen_pv_age_thr = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_thr } value = te_history_month_index subtract = var:te_pa_pv_thr min = 0 }
+}
+te_pa_gen_pv_tf_thr = {
+	value = te_pa_gen_pv_age_thr
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_thr = {
+	value = te_pa_gen_pv_age_thr
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_thr = {
+	value = 1
+	owner ?= { add = modifier:country_pv_thr_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_thr = { value = 0 if = { limit = { has_variable = te_pa_pv_thr } value = 1 } }
+te_pa_gen_pv_years_thr = { value = te_pa_gen_pv_age_thr divide = 12 floor = yes }
+te_pa_gen_pv_upk_thr_auth = { value = te_pa_gen_pv_thr_up_auth multiply = te_pa_gen_pv_law_thr min = 0 }
+te_pa_gen_pv_cov_thr = { value = 0 if = { limit = { has_variable = te_pa_pv_thr NOT = { has_variable = te_pa_pv_thr_out } owner ?= { te_pa_pv_thr_covert_law = yes } } value = 1 } }
+
+# ban: Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years.
+te_pa_gen_pv_ban_weight = 2
+te_pa_gen_pv_age_ban = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_banned } value = te_history_month_index subtract = var:te_pa_org_banned min = 0 }
+}
+te_pa_gen_pv_tf_ban = {
+	value = te_pa_gen_pv_age_ban
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_ban = {
+	value = te_pa_gen_pv_age_ban
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_ban = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_ban = { value = 0 if = { limit = { has_variable = te_pa_org_banned } value = 1 } }
+te_pa_gen_pv_years_ban = { value = te_pa_gen_pv_age_ban divide = 12 floor = yes }
+
+# Actor scope. Entrenchment (§ 5.2): the sum over its privileges of weight x tenure factor.
+te_pa_gen_pv_entr_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		add = te_pa_gen_pv_part_charter
+		add = te_pa_gen_pv_part_champ
+		add = te_pa_gen_pv_part_seat
+		add = te_pa_gen_pv_part_proc
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		add = te_pa_gen_pv_part_recog
+		add = te_pa_gen_pv_part_pat
+		add = te_pa_gen_pv_part_media
+	}
+}
+# Actor scope. Burden (§ 5.3): the sum of the weights of its coerced liabilities (a negotiated one,
+# te_pa_pv_<id>_neg, adds nothing).
+te_pa_gen_pv_burden_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_pv_ovs NOT = { has_variable = te_pa_pv_ovs_neg } } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_gold NOT = { has_variable = te_pa_pv_gold_neg } } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_ip NOT = { has_variable = te_pa_pv_ip_neg } } add = 1 }
+		if = { limit = { has_variable = te_pa_levy } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_ovo NOT = { has_variable = te_pa_pv_ovo_neg } } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_thr } add = 1 }
+		if = { limit = { has_variable = te_pa_org_banned } add = 2 }
+	}
+}
+# Actor scope. The privileges it holds, and the grants of either side (§ 10: an AI government gives one actor
+# at most one privilege).
+te_pa_gen_pv_priv_n = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_charter } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_proc } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_media } add = 1 }
+	}
+}
+te_pa_gen_pv_held_n = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_charter } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_proc } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_ovs } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_gold } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_ip } add = 1 }
+		if = { limit = { has_variable = te_pa_levy } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_media } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_ovo } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_thr } add = 1 }
+		if = { limit = { has_variable = te_pa_org_banned } add = 1 }
+	}
+}
+# Actor scope. Its grants' upkeep on the auth axis (§ 5.1), each by its laws' factor.
+te_pa_gen_pv_up_auth_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_pv_champ } add = te_pa_gen_pv_upk_champ_auth }
+		if = { limit = { has_variable = te_pa_pv_seat } add = te_pa_gen_pv_upk_seat_auth }
+		if = { limit = { has_variable = te_pa_pv_proc } add = te_pa_gen_pv_upk_proc_auth }
+		if = { limit = { has_variable = te_pa_pv_ovs } add = te_pa_gen_pv_upk_ovs_auth }
+		if = { limit = { has_variable = te_pa_pv_ip } add = te_pa_gen_pv_upk_ip_auth }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_auth }
+		if = { limit = { has_variable = te_pa_pv_media } add = te_pa_gen_pv_upk_media_auth }
+		if = { limit = { has_variable = te_pa_pv_ovo } add = te_pa_gen_pv_upk_ovo_auth }
+		if = { limit = { has_variable = te_pa_pv_thr } add = te_pa_gen_pv_upk_thr_auth }
+	}
+}
+# Actor scope. Its grants' upkeep on the bur axis (§ 5.1), each by its laws' factor.
+te_pa_gen_pv_up_bur_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_pv_ovs } add = te_pa_gen_pv_upk_ovs_bur }
+		if = { limit = { has_variable = te_pa_pv_gold } add = te_pa_gen_pv_upk_gold_bur }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_bur }
+		if = { limit = { has_variable = te_pa_pv_ovo } add = te_pa_gen_pv_upk_ovo_bur }
+	}
+}
+# Actor scope. Its grants' upkeep on the exp axis (§ 5.1), each by its laws' factor.
+te_pa_gen_pv_up_exp_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_pv_proc } add = te_pa_gen_pv_upk_proc_exp }
+	}
+}
+# Actor scope. Its grants' upkeep on the legit axis (§ 5.1), each by its laws' factor.
+te_pa_gen_pv_up_legit_value = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_legit }
+		if = { limit = { has_variable = te_pa_pv_media } add = te_pa_gen_pv_upk_media_legit }
+	}
 }

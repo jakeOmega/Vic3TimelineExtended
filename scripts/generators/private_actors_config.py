@@ -276,6 +276,15 @@ ORG_RECORD_READ: tuple = (
     "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_deal_until", "te_pa_org_convict_month",
     "te_pa_org_repress_pts", "te_pa_org_immune_until", "te_pa_org_cell_known", "te_pa_org_arm_known",
 )
+# The privileges spec (§ 4.3, § 16): an organization's own grants, each the month it began, mirrored so they survive a
+# disbanding the record outlives and a civil war, and moved at the rule's return (MA_MONTH_STAMPS), with an AI
+# government's ten years before it grants the organization anything again. Recognition and the ban are
+# ORG_RECORD_READ's. The test holds every organization grant of PV_GRANTS to the mirror.
+ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_media", "te_pa_pv_thr", "te_pa_pv_ai_again")
+# Its grants' flags, mirrored but no month (package 3): a negotiated Special Oversight (te_pa_pv_ovo_neg), one whose
+# Favor ran out and waits on the government's answer (te_pa_pv_ovo_ask), and a covert one exposed (te_pa_pv_ovo_out);
+# package 4's covert throttling exposed (te_pa_pv_thr_out).
+ORG_RECORD_PV_FLAGS: tuple = ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out", "te_pa_pv_thr_out")
 # Organizations A1b (the organizations design § 10.2, § 10.3, § 10.5, § 21.2): the state's actions' and the requests'
 # own marks on the record. Month stamps all but the free ban's flag: an inquiry's end, a case's end (§ 21.6: a month
 # stamp, never a `days =` variable, which a movement keeps for ever), a Sweep's end, Hold Back's end, the last time
@@ -360,7 +369,8 @@ ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # row as te_pa_r_ml_<term>, so the hover adds up to te_pa_mil before its 0-100 clamp.
 ORG_MIL_TERMS: tuple = (
     "base", "temper", "voice_ideo", "griev", "lockout", "activism", "loyalty", "friction", "enacting", "repress",
-    "outrage", "hardship", "share", "demand", "recog", "deal", "favor", "posture", "defeat", "convict",
+    "outrage", "hardship", "share", "demand", "recog", "burden", "grant", "deal", "favor", "posture", "defeat",
+    "convict",
 )
 # An organization's holdings' ceiling terms (the play-test notes' U3), in the order of their lists te_pa_ct_terms_<h>
 # in common/scripted_effects/te_pa_strength_effects.txt § Ceiling terms: the strength step writes each on the record
@@ -368,9 +378,9 @@ ORG_MIL_TERMS: tuple = (
 # (test_private_actors_ceiling_terms.py holds the two to each other).
 ORG_CEILING_TERMS: dict = {
     "org": ("base", "posture", "protected", "assembly", "censorship", "outlawed", "assoc_free", "assoc_corp",
-            "assoc_strike", "assoc_banned", "recog", "stage", "held", "rivals"),
-    "cell": ("base", "posture", "mil", "police", "home", "stage", "held", "rivals"),
-    "arm": ("base", "posture", "mil", "police", "stage", "held"),
+            "assoc_strike", "assoc_banned", "recog", "pv", "stage", "held", "rivals"),
+    "cell": ("base", "posture", "mil", "police", "home", "pv", "stage", "held", "rivals"),
+    "arm": ("base", "posture", "mil", "police", "pv", "stage", "held"),
 }
 # A local's ceiling terms (te_pa_ct_terms_lc): the open body's ceiling before pressure, which a local shares (the same
 # laws, 0 outside the open stages), and the rivals' pressure on that local alone.
@@ -400,6 +410,8 @@ MA_MIRROR_FIELDS: tuple = (
     "te_pa_ma_sc_month", "te_pa_ma_sc_funds", "te_pa_ma_sc_turns", "te_pa_ma_sc_n",
     # organizations (A1a): ORG_RECORD_LASTING below, and the stamps A1a's terms read that A1b's actions write
     *ORG_RECORD_LASTING, *ORG_RECORD_READ,
+    # the privileges spec: an organization's own grants, and their flags
+    *ORG_RECORD_PV, *ORG_RECORD_PV_FLAGS,
     # organizations (A1b): the state's actions' and the requests' marks, and the two stamps of slice B's it reads
     *ORG_RECORD_STATE, *ORG_RECORD_READ_B,
     # organizations (A2a): the Union's turn's and the firms' hooks' marks
@@ -442,6 +454,8 @@ MA_MONTH_STAMPS: tuple = (
     *ORG_RECORD_B1,
     # organizations (slice C): the last Disobedience's month and the Parallel Administration's end
     *ORG_RECORD_C_STAMPS,
+    # the privileges spec: each of its grants' months, so tenure pauses while it waits
+    *ORG_RECORD_PV,
 )
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -499,6 +513,10 @@ MA_DERIVED_FIELDS: tuple = (
     # by both margins (te_pa_org_slot_challenge), on a movement with no record, dropped at a reading it fails and when it
     # takes a slot
     "te_pa_org_slot", "te_pa_mv_slot_chal_n",
+    # the privileges spec (package 4): the media pair's rung and Rally's, each written where its modifier is applied
+    # (te_pa_pv_media_apply, te_pa_orgv_rally_apply) and dropped where it goes; a movement restored without the
+    # modifier has it applied again at its quarter before anything reads the rung (the pv_movement_sum self-check)
+    "te_pa_pv_media_m", "te_pa_org_rally_m",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
@@ -1129,6 +1147,12 @@ FEATURES = {
         why="bg_manufacturing and below (light, heavy, military and high-tech industry, shipyards, construction).",
         groups=("bg_manufacturing",),
     ),
+    "military": Feature(
+        why="bg_military_industry and bg_ship_construction and below (arms, munitions, ordnance, shipyards): the war "
+            "industry an AI government gives Guaranteed Procurement at war or under a Ministry of War (the privileges "
+            "spec § 10).",
+        groups=("bg_military_industry", "bg_ship_construction"),
+    ),
     "extraction": Feature(
         why="bg_extraction and below (mines, logging, rubber, whaling, fishing, oil): what Extraction Economy names.",
         groups=("bg_extraction",),
@@ -1194,6 +1218,10 @@ CONDITIONS = {
     "utility": "OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 }",
     "favored": "var:te_pa_posture ?= 1",
     "not_favored": "NOT = { var:te_pa_posture ?= 1 }",
+    # the privileges spec § 4.5: the Dirigiste stance row counts a National Champion as Favored, so a Restrained
+    # champion still supports the law that makes its cartel lawful
+    "favored_or_champ": "OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ }",
+    "neither_favored_nor_champ": "NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ }",
     "lab": "has_variable = te_pa_lab var:te_pa_lab > 0",
     "patent_pool": "has_variable = te_pa_lab var:te_pa_lab >= te_pa_gen_patent_pool_lab",
     "behind_no_lab": (
@@ -1592,11 +1620,12 @@ LAW_TABLE = {
             ),
         ),
         "law_dirigisme": row(
-            when(("big", "favored"), 2), when(("small", "favored"), 1),
-            when(("big", "not_favored"), -2), when(("small", "not_favored"), -1),
+            when(("big", "favored_or_champ"), 2), when(("small", "favored_or_champ"), 1),
+            when(("big", "neither_favored_nor_champ"), -2), when(("small", "neither_favored_nor_champ"), -1),
             why=(
-                "A cartel legal for a Favored firm only, others as under Antitrust Enforcement (§ 6.2); government "
-                "dividends +10% taken from every company, export advantage +10%."
+                "A cartel legal for a National Champion only, others as under Antitrust Enforcement (§ 6.2; the "
+                "privileges spec § 4.5); a Favored firm counts on being named one. Government dividends +10% taken "
+                "from every company, export advantage +10%."
             ),
         ),
         "law_command_cooperative_economy": row(
@@ -1748,7 +1777,8 @@ LAW_TABLE = {
 #              ends a chartered cartel), so a chartered cartel is never this kind's: its threat is the charter's own,
 #              the monopoly kind below;
 #   utility    the same, only in infrastructure and utilities (te_pa_cartel_utility);
-#   unfavored  the same, only for a firm not Favored (te_pa_posture 1);
+#   unchampioned  the same, only for a firm that is not a National Champion (te_pa_pv_champ: the privileges spec
+#              § 4.5, which moved the lawful cartel under Dirigiste Policy from the Favored posture to the grant);
 #   monopoly   a law that forbids monopolies (country_forbid_monopoly_bool, MONOPOLY_FORBIDDING) takes a chartered
 #              firm's charter, which is the engine's own monopoly on its building type (add_company_monopoly,
 #              te_pa_gen_charter_grant). A law can be of two kinds (Antitrust Enforcement: lawful and monopoly).
@@ -1762,7 +1792,7 @@ CARTEL_OUTLAWING = {
     "law_cooperative_ownership": "any",
     "law_trust_busting": "lawful",
     "law_regulated_utilities": "utility",
-    "law_dirigisme": "unfavored",
+    "law_dirigisme": "unchampioned",
 }
 # The laws whose modifier carries country_forbid_monopoly_bool: the mod's Antitrust Enforcement (common/laws/
 # extra_laws.txt) and vanilla's Laissez-Faire. test_pa_cartel_side.py holds this to the laws that carry it, read from
@@ -1772,8 +1802,8 @@ CARTEL_OUTLAWING_TESTS = {
     "any": (),
     "lawful": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }"),
     "utility": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }", "te_pa_cartel_utility = yes"),
-    "unfavored": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
-                  "NOT = { var:te_pa_posture ?= 1 }"),
+    "unchampioned": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
+                     "NOT = { has_variable = te_pa_pv_champ }"),
     "monopoly": ("has_variable = te_pa_charter",),
 }
 
@@ -2229,3 +2259,125 @@ LAW_PICK_BY_CHANCE = True
 # logging, rubber, whaling, fishing, oil) or land_usage = rural (agriculture, ranching, plantations: arable land);
 # test_private_actors_favor_requests.py holds the list to vanilla's building groups.
 RESOURCE_GROUPS = ("bg_agriculture", "bg_extraction", "bg_plantations", "bg_ranching")
+
+
+# ---------------------------------------------------------------------------
+# Privileges and Liabilities (docs/superpowers/specs/2026-12-07-pa-privileges-design.md; private_actors.md
+# § Privileges and Liabilities): one row a grant, from which gen_private_actors.py writes the grants' dispatch
+# (te_pa_gen_pv_*: tenure, Entrenchment, Burden, upkeep, the revocation multiple, the era names). A grant held is a
+# variable on the actor whose value is the month it began (§ 4.3). A folded grant keeps its own variable, and the frame
+# keeps no second record of it (§ 4.4). test_pa_privileges.py holds the table to the script.
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class PvGrant:
+    id: str             # the short token: te_pa_pv_<id> for a new grant's variable, its loc and its values
+    kind: str           # "firm" (a company's variable) or "org" (an organization's, on its movement)
+    side: str           # "privilege" or "liability"
+    var: str            # the variable that holds it, the month it began
+    weight: int         # its size, read by Entrenchment (a privilege) or Burden (a coerced liability): 1 or 2
+    # (axis, base) pairs: auth, bur (bureaucracy), exp (pounds a week), legit; summed by country. A base is a number, or
+    # the name of a script value in the actor's scope (a sum that follows the actor, as Guaranteed Procurement's)
+    upkeep: tuple = ()
+    modes: tuple = ()   # a liability's: ("coerced",), ("negotiated", "coerced"); a privilege's is ()
+    revoke: tuple = (0, 0, 0)  # (Grievance, Favor, approval) at tenure 0: a privilege's revocation cost (§ 5.5)
+    # Who resents it (te_pa_pv_resented): an interest group type (ig_*), an interest group trigger's name (true for
+    # each group that resents it), or "demand_hostile" (the governing groups whose stance on the organization's Demand
+    # is below neutral, Recognize's rule: te_pa_gen_od_ig_hostile); "" for none
+    resented_by: str = ""
+    # A two-mode liability whose resentment comes only while it is coerced (te_pa_pv_<id>_neg absent): Compulsory IP
+    # Licensing's Industrialists, who resent an order but not a firm's own agreement
+    resent_coerced: bool = False
+    law_priced: bool = False   # a script-only type country_pv_<id>_cost_mult moves its upkeep (§ 6.1)
+    law_axes: tuple = ()       # the upkeep axes that law price moves; () every axis
+    law_legit: bool = False    # a script-only type country_pv_<id>_legit_add charges legitimacy under some laws (§ 6.1)
+    # A liability with both modes (§ 5.6): the upkeep axes charged only while it is coerced (te_pa_pv_<id>_neg absent),
+    # and the Favor a negotiated one costs the government each year at the actor's turn
+    coerced_axes: tuple = ()
+    neg_favor: int = 0
+    # A country-scope trigger under which the grant is covert (§ 6.2): it rolls for exposure each year and hides from
+    # other countries' pages; "" for none
+    covert_law: str = ""
+    names: tuple = ()   # three loc keys, by era (PV_ERA_TECHS): te_pa_gen_pv_name_<id> picks one
+    why: str = ""
+
+
+# The technologies that move a grant's name to its next era (§ 6.3, E7: the engine has no era trigger): the second
+# name from the first, the third from the second.
+PV_ERA_TECHS: tuple = ("corporate_management", "computer_networks")
+PV_GRANTS: tuple = (
+    PvGrant("charter", "firm", "privilege", "te_pa_charter", 2, revoke=(3, -30, -3),
+            names=("te_pa_pv_name_charter",) * 3,
+            why="Grant a Charter (§ 4.4): its grandfathering and the Petty Bourgeoisie's resentment stay its own"),
+    PvGrant("champ", "firm", "privilege", "te_pa_pv_champ", 2, upkeep=(("auth", 15),), revoke=(3, -30, -3),
+            resented_by="ig_petty_bourgeoisie", law_priced=True,
+            names=("te_pa_pv_name_champ_1", "te_pa_pv_name_champ_2", "te_pa_pv_name_champ_3"),
+            why="National Champion (§ 7.2, grant 7): the lawful cartel under Dirigiste Policy and the immunity under "
+                "National Champion Exemption, which the Favored posture gave until the spec"),
+    PvGrant("seat", "firm", "privilege", "te_pa_pv_seat", 1, upkeep=(("auth", 15),), revoke=(2, -20, -2),
+            resented_by="te_pa_gen_ig_business_hostile", law_priced=True,
+            names=("te_pa_pv_name_seat_1", "te_pa_pv_name_seat_2", "te_pa_pv_name_seat_3"),
+            why="Council Seat (§ 7.2, grant 1): a voice where laws are made. A Friendly Law's pressure x0.75, the press's "
+                "and the foundation's ceilings higher, Connections faster; the groups hostile to business resent it"),
+    PvGrant("proc", "firm", "privilege", "te_pa_pv_proc", 2,
+            upkeep=(("exp", "te_pa_pv_proc_week_value"), ("auth", 5)), revoke=(3, -30, -3),
+            law_priced=True, law_axes=("auth",),
+            names=("te_pa_pv_name_proc_1", "te_pa_pv_name_proc_2", "te_pa_pv_name_proc_3"),
+            why="Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the "
+                "firm's share of the country's building levels and is paid into its Funds; a law prices its authority, "
+                "not the contract"),
+    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 20), ("auth", 10)),
+            modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_ovs_1", "te_pa_pv_name_ovs_2", "te_pa_pv_name_ovs_3"),
+            why="Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year (the "
+                "larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap "
+                "halved"),
+    PvGrant("gold", "firm", "liability", "te_pa_pv_gold", 1, upkeep=(("bur", 10),), modes=("negotiated", "coerced"),
+            law_priced=True, neg_favor=8,
+            names=("te_pa_pv_name_gold_1", "te_pa_pv_name_gold_2", "te_pa_pv_name_gold_3"),
+            why="Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the "
+                "treasury each quarter, by the Levy's route; Boldness -5"),
+    PvGrant("ip", "firm", "liability", "te_pa_pv_ip", 1, upkeep=(("auth", "te_pa_pv_ip_auth_value"),),
+            modes=("negotiated", "coerced"), law_priced=True, coerced_axes=("auth",), neg_favor=8,
+            resented_by="ig_industrialists", resent_coerced=True,
+            names=("te_pa_pv_name_ip_1", "te_pa_pv_name_ip_2", "te_pa_pv_name_ip_3"),
+            why="Compulsory IP Licensing (§ 7.2, grant 4): its laboratory works where the state researches, its research "
+                "x1.25, its laboratory's edge halved, its laboratory's and cartel's ceilings -10, A Technical Lead "
+                "x0.75; the Industrialists resent it imposed"),
+    PvGrant("levy", "firm", "liability", "te_pa_levy", 1, modes=("coerced",),
+            names=("te_pa_pv_name_levy",) * 3,
+            why="Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28)"),
+    PvGrant("recog", "org", "privilege", "te_pa_org_recog", 1, revoke=(2, -30, 0),
+            names=("te_pa_pv_name_recog",) * 3,
+            why="Recognize (§ 4.4): Revoke's cost today is the base"),
+    PvGrant("pat", "org", "privilege", "te_pa_pv_pat", 1, upkeep=(("bur", 20), ("auth", 10)), revoke=(2, -20, -2),
+            resented_by="demand_hostile", law_priced=True, law_legit=True,
+            names=("te_pa_pv_name_pat_1", "te_pa_pv_name_pat_2", "te_pa_pv_name_pat_3"),
+            why="Patronage Appointments (§ 7.2, grant 1, the organizations' Council Seat: call 6): its people in office. "
+                "Militancy -15, Connections faster, the open body's ceiling higher and the cells' and wing's lower, its "
+                "movement calmer and its group pleased; legitimacy under the laws of a merit bureaucracy"),
+    PvGrant("media", "org", "privilege", "te_pa_pv_media", 1, upkeep=(("auth", 10),), revoke=(2, -20, -2),
+            law_priced=True, law_legit=True,
+            names=("te_pa_pv_name_media_1", "te_pa_pv_name_media_2", "te_pa_pv_name_media_3"),
+            why="State Media Access (§ 7.2, grant 6): its movement's attraction +0.10, more with Mass Media and Social "
+                "Media, Standing's anchor +10; dearer, and legitimacy, under the laws that protect speech"),
+    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 20), ("auth", 10)),
+            modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
+            covert_law="te_pa_pv_ovo_covert_law",
+            names=("te_pa_pv_name_ovo_1", "te_pa_pv_name_ovo_2", "te_pa_pv_name_ovo_3"),
+            why="Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year (the "
+                "larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong "
+                "Privacy Rights"),
+    PvGrant("thr", "org", "liability", "te_pa_pv_thr", 1, upkeep=(("auth", 10),), modes=("coerced",),
+            law_priced=True, covert_law="te_pa_pv_thr_covert_law",
+            names=("te_pa_pv_name_thr_1", "te_pa_pv_name_thr_2", "te_pa_pv_name_thr_3"),
+            why="Targeted Throttling (§ 7.2, grant 6): its movement's attraction -0.10, more with Mass Media and Social "
+                "Media, its open body's ceiling -10; covert under Protected Speech, Right of Assembly, Open Government "
+                "or Net Neutrality"),
+    PvGrant("ban", "org", "liability", "te_pa_org_banned", 2, modes=("coerced",),
+            names=("te_pa_pv_name_ban",) * 3,
+            why="Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years"),
+)
+# The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.
+PV_AXES: tuple = ("auth", "bur", "exp", "legit")

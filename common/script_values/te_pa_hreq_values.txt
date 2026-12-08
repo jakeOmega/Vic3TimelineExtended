@@ -256,6 +256,7 @@ te_pa_fv_htown_against = {
 		multiply = te_pa_hr_rec_over
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_htown_full = {
 	value = te_pa_fv_htown_against
@@ -294,6 +295,7 @@ te_pa_fv_hfound_against = {
 		multiply = te_pa_hr_rec_over
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_hfound_full = {
 	value = te_pa_fv_hfound_against
@@ -331,6 +333,7 @@ te_pa_fv_hlab_against = {
 		multiply = te_pa_hr_rec_over
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_hlab_full = {
 	value = te_pa_fv_hlab_against
@@ -420,6 +423,7 @@ te_pa_fv_hcn_against = {
 		multiply = te_pa_hr_cn_over
 	}
 	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
 }
 te_pa_fv_price_hcn_full = {
 	value = te_pa_fv_hcn_against

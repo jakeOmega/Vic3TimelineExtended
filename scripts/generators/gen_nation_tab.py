@@ -250,6 +250,15 @@ KEEP_IN_LIST = {
                            "cartel suits, one modifier for all of them that the system's own refresh adds and removes "
                            "as levels change and cases end; the cartel's card on each firm's page shows the case's "
                            "level and chance, and All Modifiers the modifier",
+    "te_pa_pv_auth": "Private Actors' privileges: the authority the grants to private actors take, one modifier for "
+                     "all of them that the system's own monthly refresh adds and removes; each actor's Privileges and "
+                     "Liabilities card shows its grants' upkeep, and All Modifiers the modifier",
+    "te_pa_pv_bur": "Private Actors' privileges: the bureaucracy the grants to private actors take, as te_pa_pv_auth",
+    "te_pa_pv_legit": "Private Actors' privileges: the legitimacy the grants cost under the laws in force, as "
+                      "te_pa_pv_auth",
+    "te_pa_pv_scandal": "Private Actors' privileges: the legitimacy a government loses for five years when a covert "
+                        "grant against an organization comes out, which the system's own monthly refresh adds and "
+                        "removes; the Private Actors ledger names the organization, and All Modifiers the modifier",
     "te_pa_ch_grandfathered": "Private Actors (issue #2202): the legitimacy the government loses for five years for "
                               "letting its firms' monopoly charters stand under a law that forbids monopolies, which "
                               "the system's own monthly refresh adds and removes; the Private Actors ledger names the "
@@ -365,6 +374,14 @@ NOT_ON_COUNTRY = {
     # Emergency Measures' approval on each group hostile to them
     "te_pa_org_rally": "political movements", "te_pa_org_backlash": "political movements",
     "te_pa_osa_em_ig": "interest groups",
+    # Private Actors' privileges: a group's resentment of the grants (te_pa_pv_resent_ladder)
+    "te_pa_pv_resented": "interest groups",
+    "te_pa_pv_patron": "interest groups",
+    "te_pa_pv_seat_calm": "political movements",
+    # Private Actors' privileges (packages 4 and 5): State Media Access's and Targeted Throttling's attraction, and
+    # counter-polarization's radicalism, on the movement
+    "te_pa_pv_media": "political movements", "te_pa_pv_throttle": "political movements",
+    "te_pa_pv_counter": "political movements",
     # Private Actors' organizations (slice A2a): a Union's strike on the struck firm's seat, from the state pulse
     "te_pa_org_strike": "states",
     "te_pa_org_strike_secret": "states",

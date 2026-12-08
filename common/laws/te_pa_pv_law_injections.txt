@@ -1,0 +1,161 @@
+﻿# Private Actors: what the vanilla laws do to a grant's upkeep (the privileges spec, docs/superpowers/specs/
+# 2026-12-07-pa-privileges-design.md § 6.1; te_pa_pv_modifier_types.txt). The law carries the number, so its tooltip
+# says what it does to the grant, where the player decides; script reads the country's sum (te_pa_gen_pv_law_<id>,
+# te_pa_gen_pv_upk_<id>_legit) and the engine applies none of it. The mod's own laws carry theirs in their own blocks
+# (extra_laws.txt, te_judiciary_laws.txt), and Supply Chain Management its own. Every figure a first guess. An
+# INJECT's modifier block sums with vanilla's and with the mod's other INJECTs on the law (scripting_best_practices.md,
+# "an INJECT block sums").
+#   country_pv_seat_cost_mult   a Council Seat's authority (grant 1)
+#   country_pv_pat_cost_mult    Patronage Appointments' bureaucracy and authority (grant 1)
+#   country_pv_pat_legit_add    the legitimacy each Patronage Appointments costs (grant 1)
+#   country_pv_proc_cost_mult   a procurement contract's authority (grant 3)
+#   country_pv_media_cost_mult  State Media Access's authority (grant 6)
+#   country_pv_media_legit_add  the legitimacy each grant of State Media Access costs (grant 6)
+#   country_pv_thr_cost_mult    Targeted Throttling's authority (grant 6)
+
+# The governing principles: a council of the realm's firms sits easily in a corporate, technocratic or one-party state,
+# and patronage is how an autocracy, an oligarchy, a one-party or a corporate state runs its offices.
+INJECT:law_corporate_state = {
+	modifier = {
+		country_pv_seat_cost_mult = -0.25
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_technocracy = {
+	modifier = {
+		country_pv_seat_cost_mult = -0.25
+	}
+}
+INJECT:law_single_party_state = {
+	modifier = {
+		country_pv_seat_cost_mult = -0.25
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_oligarchy = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_autocracy = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+# Autocracy's and oligarchy's variants (law_variant_parity).
+INJECT:law_bakufu = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_neo_absolutism = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_organic_regulation = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+
+# The bureaucracy: an office bought or appointed is patronage's own ground; an elected one answers for it.
+INJECT:law_hereditary_bureaucrats = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_crownland_diets = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_appointed_bureaucrats = {
+	modifier = {
+		country_pv_pat_cost_mult = -0.25
+	}
+}
+INJECT:law_elected_bureaucrats = {
+	modifier = {
+		country_pv_pat_legit_add = 3
+	}
+}
+
+# The economic system: a state that steers industry seats it, buys from it and holds its shares; one that leaves the
+# market alone does none of it cheaply (a Golden Share's veto dearest of all).
+INJECT:law_interventionism = {
+	modifier = {
+		country_pv_proc_cost_mult = -0.25
+		country_pv_gold_cost_mult = -0.25
+	}
+}
+INJECT:law_laissez_faire = {
+	modifier = {
+		country_pv_seat_cost_mult = 0.25
+		country_pv_proc_cost_mult = 0.25
+		country_pv_gold_cost_mult = 0.5
+	}
+}
+
+# Special Oversight (§ 7.2, grant 2): a secret police or a commission watches whom it is told to, cheaply. The mod's own
+# laws (the Ministry of Intelligence and Security, Intrusive Surveillance, Trust Busting, the Ministry of Consumer
+# Protection) carry their lines in place (extra_laws.txt).
+INJECT:law_secret_police = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+# Secret Police's variants (law_variant_parity).
+INJECT:law_shinsengumi = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+INJECT:law_third_section = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+INJECT:law_okhrana = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+INJECT:law_extraordinary_commission = {
+	modifier = {
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
+	}
+}
+
+# State Media Access and Targeted Throttling (package 4, grant 6): the laws that control speech make both cheaper and
+# throttling overt; the laws that protect it make Media Access dearer, at legitimacy, and throttling covert
+# (te_pa_pv_thr_covert_law).
+INJECT:law_censorship = {
+	modifier = {
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
+	}
+}
+INJECT:law_outlawed_dissent = {
+	modifier = {
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
+	}
+}
+INJECT:law_protected_speech = {
+	modifier = {
+		country_pv_media_cost_mult = 0.25
+		country_pv_media_legit_add = 2
+	}
+}
+INJECT:law_right_of_assembly = {
+	modifier = {
+		country_pv_media_cost_mult = 0.25
+		country_pv_media_legit_add = 2
+	}
+}

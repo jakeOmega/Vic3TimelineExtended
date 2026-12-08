@@ -114,6 +114,7 @@ te_pa_ct_cartel_raw = {
 	value = te_pa_ct_cartel_power_value
 	add = te_pa_ct_cartel_ru_value
 	add = te_pa_ct_cartel_ip_value
+	add = te_pa_ct_cartel_pv_value
 }
 te_pa_cartel_ceiling_bare = {
 	value = te_pa_ct_cartel_raw
@@ -349,6 +350,8 @@ te_pa_ct_reg_raw = {
 	add = te_pa_ct_reg_posture_value
 	add = te_pa_ct_reg_admin_value
 	add = te_pa_ct_reg_conn_value
+	# Special Oversight (the privileges spec § 7.2, grant 2; te_pa_pv_values.txt)
+	add = te_pa_ct_reg_pv_value
 }
 te_pa_reg_ceiling_value = {
 	value = te_pa_ct_reg_raw
@@ -445,7 +448,10 @@ te_pa_expose_state_value = {
 # this one value, so te_pa_expose_chance_value reads them all.
 te_pa_expose_hook_value = {
 	value = 0
+	# the Inquiry's term, and Special Oversight's excess over it (the privileges spec § 7.2, grant 2: the larger of
+	# the two counts; te_pa_pv_values.txt)
 	add = te_pa_inquiry_term
+	add = te_pa_pv_ovs_over_inq_value
 	add = te_pa_press_own_term
 	add = te_pa_press_rival_term
 }
@@ -617,6 +623,7 @@ te_pa_ct_found_raw = {
 	add = te_pa_ct_found_posture_value
 	add = te_pa_ct_found_patern_value
 	add = te_pa_ct_found_literacy_value
+	add = te_pa_ct_found_pv_value
 }
 te_pa_found_ceiling_value = {
 	value = te_pa_ct_found_raw

@@ -53,7 +53,9 @@ ORG_TRIGGERS = "common/scripted_triggers/te_pa_org_triggers.txt"
 VALUE_FILES = (OSA_VALUES, ORG_VALUES, "common/script_values/te_pa_actions_values.txt",
                "common/script_values/te_pa_favor_values.txt", "common/script_values/te_pa_trust_values.txt",
                # slice B1: the year of public anger's end (te_pa_orgv_v_anger), which a case and a Sweep read
-               "common/script_values/te_pa_orgv_b_values.txt")
+               "common/script_values/te_pa_orgv_b_values.txt",
+               # the privileges spec (§ 5.2): Entrenchment's price term (te_pa_pv_entr_against)
+               "common/script_values/te_pa_pv_values.txt")
 
 _CACHE: dict = {}
 
@@ -93,7 +95,8 @@ class OsaEval(Eval):
     trigger not given as a reading evaluated from its body."""
 
     def __init__(self, env: dict, laws=()):
-        super().__init__(values(), env)
+        # the privileges spec: an organization with no privilege has Entrenchment 0 unless the reading says otherwise
+        super().__init__(values(), {"te_pa_gen_pv_entr_value": 0, **env})
         self.laws = set(laws)
 
     def holds(self, limit) -> bool:
@@ -248,8 +251,9 @@ class ExposureTest(unittest.TestCase):
 REQUEST_BASE = {"hold": 20, "open": 20, "arms": 30}
 
 
-def price_model(base, mil, griev) -> float:
-    mult = max(0.5, 1 + mil / 50 + griev / 10)
+def price_model(base, mil, griev, entr=0.0) -> float:
+    # the privileges spec (§ 5.2): Entrenchment adds a tenth of itself, as Grievance does
+    mult = max(0.5, 1 + mil / 50 + griev / 10 + entr / 10)
     return min(100, max(1, paradox_round(base * mult)))
 
 
@@ -263,6 +267,13 @@ class PriceTest(unittest.TestCase):
                     self.assertEqual(got, price_model(base, mil, griev), (req, mil, griev))
                     self.assertGreaterEqual(got, base / 2)
                     self.assertTrue(1 <= got <= 100)
+
+    def test_entrenchment_dears_each_price(self):
+        for req, base in REQUEST_BASE.items():
+            for entr in (0, 1, 1.25, 3):  # none rounds from a half, where floats and the engine part
+                env = {"te_pa_v_mil": 20, "te_pa_v_griev": 2, "te_pa_gen_pv_entr_value": entr}
+                self.assertEqual(OsaEval(env).value(f"te_pa_ofv_price_{req}"), price_model(base, 20, 2, entr),
+                                 (req, entr))
 
     def test_never_below_half_the_base(self):
         # Should a term ever read below 0, the multiplier's floor holds the price at half its base.

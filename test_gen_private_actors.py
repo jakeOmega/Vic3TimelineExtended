@@ -1026,11 +1026,13 @@ class TradePolicyTest(unittest.TestCase):
 
     def test_a_friendly_laws_pressure_reads_each_trade_policy_once(self):
         goals = read(Path("common/script_values/te_pa_goals_values.txt"))
-        ops = [line.strip() for line in block(goals, "te_pa_p_law_value").strip().splitlines()]
+        ops = [line.strip() for line in block(goals, "te_pa_p_law_value").strip().splitlines()
+               if not line.strip().startswith("#")]
+        # The privileges spec § 7.2: a council seat scales what it presses for (te_pa_pv_law_press_mult).
         self.assertEqual(ops, ["value = te_pa_p_law_in_force", "min = te_pa_p_law_trade",
                                "min = te_pa_p_law_enacting_against", "min = te_pa_p_law_enacting_for",
-                               "min = te_pa_p_law_open", "add = te_pa_p_law_tariff_want", "min = 0",
-                               "max = te_pa_pressure_max"])
+                               "min = te_pa_p_law_open", "add = te_pa_p_law_tariff_want",
+                               "multiply = te_pa_pv_law_press_mult", "min = 0", "max = te_pa_pressure_max"])
         enacting = block(goals, "te_pa_trade_enacting_burden_value")
         self.assertIn("te_pa_gen_trade_enacting_closed = yes", enacting)
         for key in self.candidates:
@@ -1664,7 +1666,12 @@ class AuditsTest(unittest.TestCase):
               # Step 3 of the holding requests: the next town's or laboratory's state test (te_pa_gen_next_pick)
               "common/scripted_triggers/te_pa_rec_triggers.txt",
               # Step 4: a local's test the generated refresh reads (te_pa_gen_lc_refresh's te_pa_lc_on)
-              "common/scripted_triggers/te_pa_lc_triggers.txt")
+              "common/scripted_triggers/te_pa_lc_triggers.txt",
+              # The privileges frame: the resentment ladder the generated refresh calls, and the tenure and law-price
+              # values the generated te_pa_gen_pv_* read
+              "common/scripted_effects/te_pa_pv_effects.txt",
+              "common/scripted_triggers/te_pa_pv_triggers.txt",
+              "common/script_values/te_pa_pv_values.txt")
 
     @classmethod
     def setUpClass(cls):

@@ -81,12 +81,15 @@ te_pa_pt_would_ask_law = {
 # Ripe (L2), read live: the law it would petition for (te_pa_want_law) would probably pass, its chance to advance at a
 # checkpoint at te_pa_pt_chance_min or more and above its chance to stall by te_pa_pt_margin_min or more (vanilla's
 # estimate of a law's chance is the one less the other), and no movement stands against it that it would rouse
-# (te_pa_mv_backfires).
+# (te_pa_mv_backfires). The privileges spec § 8.1: an overmighty firm drops that guard (te_pa_pv_overmighty).
 te_pa_want_ripe = {
 	has_variable = te_pa_want_law
 	te_pa_gen_want_chance >= te_pa_pt_chance_min
 	te_pa_want_margin_value >= te_pa_pt_margin_min
-	NOT = { te_pa_gen_want_against = { TEST = te_pa_mv_backfires } }
+	trigger_if = {
+		limit = { te_pa_pv_overmighty = no }
+		NOT = { te_pa_gen_want_against = { TEST = te_pa_mv_backfires } }
+	}
 }
 
 # Country scope. No petition for a law has been answered here within te_pa_pt_law_gap_years (L4).

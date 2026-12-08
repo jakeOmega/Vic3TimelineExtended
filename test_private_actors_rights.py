@@ -572,7 +572,7 @@ class WithholdTest(unittest.TestCase):
         self.assertNotRegex(text(MOVES_VALUES), r"(?m)^te_pa_ai_withhold_rights = ")
         listing = text(MOVES_VALUES)
         self.assertRegex(listing, r"#\s+22 no investment rights treaty it could sign with the host now")
-        self.assertIn("Later tasks add theirs from 23.", listing)
+        self.assertIn("Later tasks add theirs from 24.", listing)
 
     def test_the_answer_saves_what_the_withholding_reads_first(self):
         answer = block(self.moves, "te_pa_move_ai_answer")

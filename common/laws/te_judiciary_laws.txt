@@ -180,6 +180,8 @@ law_judicial_supremacy = {
 		country_rights_law_enactment_success_add = -0.15
 		# A law forced through goes to the courts (phase 2, spec § 14.1).
 		country_court_reviews_forced_laws_bool = yes
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): each Patronage Appointments costs legitimacy here.
+		country_pv_pat_legit_add = 3
 	}
 
 	ai_enact_weight_modifier = {

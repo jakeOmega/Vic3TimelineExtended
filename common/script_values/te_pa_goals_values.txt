@@ -215,6 +215,8 @@ te_pa_p_market_value = {
 		multiply = te_pa_p_market_scale
 	}
 	add = te_pa_p_market_tariff
+	# The privileges spec § 7.2, grant 3: an assured buyer, x0.5 under Guaranteed Procurement.
+	multiply = te_pa_pv_proc_press_value
 	min = 0
 	max = te_pa_pressure_max
 }
@@ -316,6 +318,8 @@ te_pa_p_law_value = {
 	min = te_pa_p_law_enacting_for
 	min = te_pa_p_law_open
 	add = te_pa_p_law_tariff_want
+	# The privileges spec § 7.2, grant 1: a voice where laws are made, x0.75 with a council seat.
+	multiply = te_pa_pv_law_press_mult
 	min = 0
 	max = te_pa_pressure_max
 }
@@ -522,6 +526,8 @@ te_pa_p_survival_value = {
 		if = { limit = { owner = { te_pa_banking_slump = yes } } add = te_pa_p_surv_slump }
 		if = { limit = { te_pa_existential_law = yes } add = te_pa_p_surv_law }
 	}
+	# The privileges spec § 7.2, grant 3: an assured buyer, x0.5 under Guaranteed Procurement.
+	multiply = te_pa_pv_proc_press_value
 	min = 0
 	max = te_pa_pressure_max
 }
@@ -663,6 +669,8 @@ te_pa_w_tech_value = {
 	add = { value = te_pa_v_bold multiply = te_pa_w_tech_bold }
 	if = { limit = { var:te_pa_cycle ?= 1 } add = te_pa_w_tech_boom }
 	if = { limit = { owner = { te_pa_ip_tech_half = yes } } multiply = te_pa_w_tech_ip_half }
+	# the privileges spec (§ 7.2, grant 4): its patents licensed to all comers, a lead is worth less to it
+	if = { limit = { has_variable = te_pa_pv_ip } multiply = te_pa_pv_ip_tech_weight }
 	min = te_pa_weight_min
 	max = te_pa_weight_max
 }

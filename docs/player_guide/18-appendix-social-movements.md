@@ -168,10 +168,13 @@ Militancy rises with:
   between their shares.
 - Cultural friction, for a cultural majority or fascist organization: 7 points
   for each point of your country's friction, at most 21.
+- Burden, the weight of the liabilities you impose on it: a ban weighs 2,
+  which adds 8 (3, 8, 18 and 30 at a Burden of 1 to 4).
 
 It falls with more loyalists than radicals among your people, by the same
 measure (95% loyalists and no radicals take 33 points off), its group in
-government, its movement wanting no further law (−15), recognition (−15), a
+government, its movement wanting no further law (−15), recognition (−15),
+patronage appointments (−15), a
 deal with you, Favor, a Favored posture, and a recent defeat or conviction. An organization that wins its movement's
 revolution comes back Moderate, its Grievance cleared; one that loses is driven
 underground.
@@ -312,8 +315,10 @@ years, or 10 under Publicly Funded Elections.
 | Action | Needs | Does |
 |---|---|---|
 | Open an Inquiry | | A year of +30 on its exposure chance |
-| Recognize | Moderate or Militant, not banned | Militancy −15, 10 Connections and 15 Favor (once in ten years); governing groups against its Demand lose 2 approval for five years. Revoke costs 2 Grievance and 30 Favor |
+| Recognize | Moderate or Militant, not banned | Militancy −15, 10 Connections and 15 Favor (once in ten years); governing groups against its Demand lose 2 approval for five years. Revoke costs 2 Grievance and 30 Favor, up to twice that after fifteen years, and more beside other privileges it holds |
 | Ban It | | Underground at once, half its Favor gone, its group loses 3 approval for five years, and you lose Legitimacy for two years by your speech law (none under Outlawed Dissent). Lift the Ban earns 10 Favor, once in ten years |
+| Special Oversight | Not banned | Its exposure chance up to +20 over a year (an inquiry's 30 counts instead) and its cells' ceiling −10, for 20 bureaucracy. By agreement it costs 8 Favor a year; imposed, 1 Grievance, Favor, its group's approval, 10 Authority and Burden. Secret under Guaranteed Liberties or Strong Privacy Rights: exposed, its Grievance rises 2 and you lose 5 Legitimacy for five years. A ban ends it |
+| Targeted Throttling | Not banned; Mass Communication | Its movement draws people 10% less (15% after Mass Media, 20% after Social Media) and its open body's ceiling −10, for 10 Authority, 1 Grievance, its group's approval and Burden. Secret under Protected Speech, Right of Assembly, Open Government or Net Neutrality, exposed as Special Oversight is. Not beside State Media Access; a ban ends it |
 | Prosecute | Its leaders known: always while open, once a hidden holding is exposed | A twelve-month case. Won, its locals and cells are halved and its militia is broken for five years; lost, it is immune for five years |
 | Sweep | Identification Documents researched; a hidden holding exposed in the last three years, or Emergency Measures | Six months that cut its cells and militia and expose them more easily; holds 100 Authority |
 | Emergency Measures | An organization Armed | A standing order: exposure +20, Sweeps cut harder, a ban costs no Legitimacy; holds 150 Authority, costs Legitimacy under Right of Assembly or Protected Speech, and liberal and radical-led groups lose approval |

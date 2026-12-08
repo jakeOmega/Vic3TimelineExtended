@@ -108,7 +108,9 @@ te_pa_osa_expose_support_term = {
 te_pa_org_expose_value = {
 	value = te_pa_org_expose_base
 	owner ?= { add = te_pa_osa_expose_laws }
+	# an inquiry's term, and Special Oversight's excess over it (the privileges spec § 7.2, grant 2: the larger counts)
 	add = te_pa_osa_expose_inquiry_term
+	add = te_pa_pv_ovo_over_inq_value
 	add = te_pa_osa_expose_emergency_term
 	add = te_pa_osa_expose_restrained_term
 	add = te_pa_osa_expose_decree_term
@@ -161,6 +163,8 @@ te_pa_org_stand_neutral = {
 	value = te_pa_stand_neutral
 	add = te_pa_osa_stand_support_term
 	if = { limit = { has_variable = te_pa_org_recog } add = te_pa_org_stand_recog }
+	# the privileges spec (§ 7.2, grant 6): State Media Access
+	if = { limit = { has_variable = te_pa_pv_media } add = te_pa_pv_media_stand }
 	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_org_stand_gov }
 	if = { limit = { has_variable = te_pa_org_banned } subtract = te_pa_org_stand_banned }
 	add = te_pa_osa_stand_convict_term
@@ -210,7 +214,11 @@ te_pa_osa_ban_fv = {
 }
 # Each loss of Favor as te_pa_favor_set takes it, signed (the Favor tallies' rule: a loss is a named value times -1):
 # Revoke, Ban, a broken pledge, and the three requests' prices.
-te_pa_fv_by_orevoke = { value = te_pa_osa_revoke_fv multiply = -1 }
+# The privileges spec § 5.5: Revoke Recognition's base x its revocation factor (te_pa_gen_pv_rv_mult_recog: up to 2 at
+# fifteen years, x (1 + E / 4) of its other privileges), read while the recognition stands, so a fresh revocation costs
+# what it did.
+te_pa_fv_by_orevoke = { value = te_pa_osa_revoke_fv multiply = -1 multiply = te_pa_gen_pv_rv_mult_recog }
+te_pa_osa_revoke_griev_now = { value = te_pa_osa_revoke_griev multiply = te_pa_gen_pv_rv_mult_recog }
 te_pa_fv_by_oban = { value = te_pa_osa_ban_fv multiply = -1 }
 
 # Ban's legitimacy (§ 10.5), country scope: each ban in force for two years costs by the speech law in force, Outlawed
@@ -488,6 +496,8 @@ te_pa_ofv_against = {
 		value = te_pa_v_griev
 		divide = te_pa_ofv_griev_div
 	}
+	# The privileges spec § 5.4: an entrenched organization won't bend cheaply (E x 0.1).
+	add = te_pa_pv_entr_against
 }
 te_pa_ofv_mult = {
 	value = te_pa_ofv_against

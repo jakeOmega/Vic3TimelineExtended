@@ -768,6 +768,61 @@ PA_LEDGER = {
     # the owner's note of 2026-12-05 (te_pa_lc_fall_one): a local closed at its organization's fall, routine as 471 is
     473: ("routine", "closes a local as it goes underground"),
     474: ("routine", "folds a local into its secret cells as it goes underground"),
+    # The privileges spec (te_pa_pv_effects.txt, 480-489): National Champion and the charter's revocation
+    480: ("state", "is named a National Champion by its government"),
+    481: ("state", "is no longer a National Champion: its government revoked the grant"),
+    482: ("state", "has its monopoly charter revoked by its government"),
+    483: ("outcome", "is no longer a National Champion: no law in force names champions"),
+    484: ("outcome", "is named a National Champion under the old rules (a save's migration)"),
+    # The privileges spec's package 2 (te_pa_pv_effects.txt, 485-493): Council Seat, Guaranteed Procurement, Patronage
+    485: ("state", "is given a council seat by its government"),
+    486: ("state", "loses its council seat: its government revoked it"),
+    487: ("state", "is given a guaranteed procurement contract by its government"),
+    488: ("state", "loses its procurement contract: its government revoked it"),
+    489: ("outcome", "loses its council seat: no law in force allows one"),
+    490: ("outcome", "loses its procurement contract: no law in force allows one"),
+    491: ("state", "is given patronage appointments by its government"),
+    492: ("state", "loses its patronage appointments: its government revoked them"),
+    493: ("outcome", "loses its patronage appointments: the law no longer allows them, or it was banned"),
+    # The privileges spec's package 3 (te_pa_pv_effects.txt, 500-517): Special Oversight (a firm's 500-504, an
+    # organization's 510-514), Golden Share (505-509), a covert oversight exposed, the law and the ban's ends
+    500: ("state", "accepts special oversight by agreement with its government"),
+    501: ("state", "is put under special oversight by its government against its will"),
+    502: ("state", "is released from special oversight by its government"),
+    503: ("state", "stays under special oversight, now enforced against its will"),
+    504: ("state", "is released from special oversight: its government let the agreement lapse"),
+    505: ("state", "accepts a golden share for the state by agreement with its government"),
+    506: ("state", "has a golden share imposed by its government against its will"),
+    507: ("state", "is freed of the state's golden share by its government"),
+    508: ("state", "keeps the state's golden share, now enforced against its will"),
+    509: ("state", "is freed of the state's golden share: its government let the agreement lapse"),
+    510: ("state", "accepts special oversight by agreement with its government"),
+    511: ("state", "is put under special oversight by its government against its will"),
+    512: ("state", "is released from special oversight by its government"),
+    513: ("state", "stays under special oversight, now enforced against its will"),
+    514: ("state", "is released from special oversight: its government let the agreement lapse"),
+    515: ("outcome", "learns of the state's covert oversight of it, and the scandal breaks"),
+    516: ("outcome", "is freed of the state's golden share: no law in force allows one"),
+    517: ("outcome", "is released from special oversight as it is banned"),
+    # The privileges spec's package 4 (te_pa_pv_effects.txt, 520-532): Compulsory IP Licensing (520-525), State Media
+    # Access (526-528) and Throttling (529-532), a covert throttling exposed (531)
+    520: ("state", "agrees to license its patents to all comers, by agreement with its government"),
+    521: ("state", "has its patents licensed to all comers by its government against its will"),
+    522: ("state", "is freed of compulsory licensing by its government"),
+    523: ("state", "stays under compulsory licensing, now enforced against its will"),
+    524: ("state", "is freed of compulsory licensing: its government let the agreement lapse"),
+    525: ("outcome", "is freed of compulsory licensing: it holds no laboratory, or the law in force protects no patents"),
+    526: ("state", "is given access to the state's media by its government"),
+    527: ("state", "loses its access to the state's media: its government revoked it"),
+    528: ("outcome", "loses its access to the state's media as it is banned"),
+    529: ("state", "has its outlets throttled by its government"),
+    530: ("state", "is freed of its government's throttling"),
+    531: ("outcome", "learns of the state's covert throttling of it, and the scandal breaks"),
+    532: ("outcome", "is freed of throttling as it is banned"),
+    # The privileges spec's package 5 (te_pa_pv_effects.txt, 540-541): counter-polarization against an overmighty
+    # organization, on the rival organization's line (540) or the overmighty one's (541)
+    540: ("state", "turns toward revolt against the privileges its government gives a rival organization"),
+    541: ("state", "is so privileged by its government that a rival movement turns toward revolt against it"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

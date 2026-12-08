@@ -117,7 +117,7 @@ class InvestPriceTest(unittest.TestCase):
         self.assertEqual(laws_in_favor("te_pa_fv_inv_law_directs"), {"law_interventionism", "law_dirigisme"})
         self.assertIn("law_interventionism", vanilla_laws("lawgroup_economic_system"))
         self.assertIn("law_laissez_faire", vanilla_laws("lawgroup_economic_system"))
-        self.assertTrue(against.endswith("add = te_pa_fv_griev_against"))
+        self.assertTrue(against.endswith("add = te_pa_fv_griev_against add = te_pa_pv_entr_against"))
         full = flat(block(VA, "te_pa_fv_price_inv_full"))
         self.assertEqual(full, "value = te_pa_fv_inv_against add = 1 min = te_pa_fv_mult_floor "
                                "multiply = te_pa_fv_inv_base multiply = te_pa_fv_law_factor round = yes")
@@ -162,7 +162,7 @@ class PeacePriceTest(unittest.TestCase):
         court = against.index("te_pa_fv_peace_court_barred = yes")
         self.assertLess(court, against.index("else_if = { limit = { owner = { te_pa_sb_open_law = yes } }"))
         self.assertLess(against.index("te_pa_sb_open_law"), against.index("te_pa_sb_secret_law"))
-        self.assertTrue(against.endswith("add = te_pa_fv_griev_against"))
+        self.assertTrue(against.endswith("add = te_pa_fv_griev_against add = te_pa_pv_entr_against"))
 
         def price(a):
             return engine_round(max(1 + a, n["te_pa_fv_mult_floor"]) * n["te_pa_fv_peace_base"])

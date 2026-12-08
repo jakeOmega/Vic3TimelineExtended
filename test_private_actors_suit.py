@@ -1326,7 +1326,11 @@ class ResumeTest(unittest.TestCase):
         stamped |= {n for n, v in re.findall(r"set_variable = \{ name = (te_pa_ch_\w+) value = (\w+)",
                                              no_comments(text("common/scripted_effects/te_pa_trust_effects.txt")))
                     if v in months}
-        self.assertEqual(stamped - {"te_pa_suit_view"}, self.ON_FIRM | self.ON_COUNTRY)
+        # the privileges spec: the Levy's month, its tenure, is shifted with the grants' (te_pa_pv_resume)
+        pv_resume = re.sub(r"\s+", " ", no_comments(block("common/scripted_effects/te_pa_pv_effects.txt",
+                                                            "te_pa_pv_resume")))
+        self.assertIn("te_pa_month_shift = { VAR = te_pa_levy }", pv_resume)
+        self.assertEqual(stamped - {"te_pa_suit_view", "te_pa_levy"}, self.ON_FIRM | self.ON_COUNTRY)
         body = no_comments(block(ACTIONS_EFFECTS, "te_pa_actions_resume"))
         firms = body[body.index("every_company"):]
         self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", firms)), self.ON_FIRM)

@@ -278,7 +278,7 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    Line" is on any country, so the Budget breakdown's Energy and Industry Programs row loses it, and no "<company>
    Relief Works" is on any state; no firm holds `te_pa_retrench` or a standing nomination for relief
    (`te_pa_rl_stand`), and a relief line's `te_pa_rl_weekly` reads 0. No
-   "<company> Concession" and no "<company> Trading Post" is on any state, no "Concession Privileges" is on any country
+   "<company> Concession" and no "<company> Trading Post" is on any state, no "Concession Subsidies" is on any country
    (so the Budget breakdown's Energy and Industry Programs row loses it too), the global lists `te_pa_concession_states`
    and `te_pa_post_states` are gone, the host's expulsion (`te_pa_ex_months` and the rest of `te_pa_ex_*`) is gone, and
    the Abroad section's rows (`te_pa_ab_here`, `te_pa_ab_out`) are gone. The Map Room's Concessions pick leaves the
@@ -313,7 +313,7 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
    off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still
    seeking Survival begins retrenching again at its next turn. The concessions' and trading posts' modifiers are back at
-   the next state pulse, and a host's Concession Privileges at its first quarter after each concession's firm has had
+   the next state pulse, and a host's Concession Subsidies at its first quarter after each concession's firm has had
    its own; `te_pa_concession_states` is rebuilt at the first quarter of a firm that holds one, and the
    expulsion that was under way counts as ended (the host may declare again after a year). A defiance that still
    stands puts "Defiant Firm Abroad" back at the next quarter, and a pledge or a protector's flag holds as it was; a

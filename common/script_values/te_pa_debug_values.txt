@@ -369,3 +369,40 @@ te_pa_sc_size_share_now = {
 	multiply = 1000
 	divide = gm_world_gdp_1836
 }
+
+# pv_movement_sum (te_pa_debug_pv_movement_sum; movement scope, scope:te_pa_sc_pvms_b a bare sibling's reading): the
+# movement's pop attraction less the sibling's, the tenths of its two rungs' sum and of the larger, and how far the
+# reading lies from each.
+te_pa_sc_pvms_own = {
+	value = modifier:political_movement_pop_attraction_mult
+	subtract = scope:te_pa_sc_pvms_b
+}
+te_pa_sc_pvms_sum = {
+	value = var:te_pa_pv_media_m
+	add = var:te_pa_org_rally_m
+	multiply = 0.1
+}
+te_pa_sc_pvms_max = {
+	value = var:te_pa_pv_media_m
+	if = {
+		limit = { var:te_pa_org_rally_m > var:te_pa_pv_media_m }
+		value = var:te_pa_org_rally_m
+	}
+	multiply = 0.1
+}
+te_pa_sc_pvms_off_sum = {
+	value = te_pa_sc_pvms_own
+	subtract = te_pa_sc_pvms_sum
+	if = {
+		limit = { te_pa_sc_pvms_own < te_pa_sc_pvms_sum }
+		multiply = -1
+	}
+}
+te_pa_sc_pvms_off_max = {
+	value = te_pa_sc_pvms_own
+	subtract = te_pa_sc_pvms_max
+	if = {
+		limit = { te_pa_sc_pvms_own < te_pa_sc_pvms_max }
+		multiply = -1
+	}
+}

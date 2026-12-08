@@ -4,8 +4,35 @@ The design for F2 of the owner's Byzantium play-test feedback
 (`docs/superpowers/specs/2026-12-07-byzantium-playtest-feedback.md` § F2), with the two parts of F3 that waited for it:
 a resting level set by the actor's standing with the government, and a passive bonus from Favor (§ F3, "Decided").
 
-- **Status:** design, for the owner's review. Nothing here is built. Every figure is a first guess, marked
-  "illustrative" where it is only there to show a shape.
+- **Status:** packages 0 to 5 built (2026-12-07 and 08), § 15's calls taken as the owner's answers. Built: the rename (§ 13); the frame, the folded four and National Champion (§ 14's package 1;
+  `docs/systems/mod_systems/private_actors.md` § Privileges and Liabilities, play-test items 810 to 829); Council Seat,
+  Patronage Appointments and Guaranteed Procurement (package 2, items 830 to 845); the negotiated mode, its charge and
+  the conversion event, Special Oversight and Golden Share (package 3, items 846 to 861); Compulsory IP Licensing and
+  the media pair (package 4, items 862 to 875, the self-check `pv_movement_sum`); the overmighty line (package 5,
+  items 876 to 885, the run beside F7 item 885). The grant picker is not built:
+  each grant has its own buttons. Package 2's choices where this spec left them open: the shared grant is two
+  rows of the table (`seat`, `pat`); the contract's payments reach the firm's Funds as relief income and the relief
+  line's cap room; the law prices the contract's authority, not its sum; a contract is half a relief line's size, since
+  it has no end; revoking patronage costs the organization's own group; patronage lapses at a ban; the AI's
+  procurement goes to the war industry (a new sector feature, `military`) while at war or under the Ministry of War.
+  Package 3's: Special Oversight is two rows (`ovs` a firm's, `ovo` an organization's), the mode a flag on the actor
+  (`te_pa_pv_<id>_neg`); oversight's authority upkeep is charged only while imposed; the yearly charge is 8 Favor; the
+  government is asked through one event a month, te_pa.480, whose default and the AI's answer is to let the agreement
+  lapse; the exposure term ramps over a year and counts as the larger of it and an inquiry's; Golden Share takes a
+  fifth of the quarter's earnings outside the cartel's rents by the Levy's route, and ends under the laws that end a
+  contract; a covert oversight's roll is the organization's exposure chance; the AI imposes oversight last in its
+  chain and agrees none. Package 4's: the media pair is two rows (`media`, `thr`), exclusive through their gates, the
+  modifiers laid by one ladder from the organization's quarter and at once by each button; the technology steps scale
+  the attraction alone; licensing's authority is charged only while coerced, priced by the laws, and the Industrialists
+  resent it only then; licensing's research factor gives way to an open IP law's; a covert throttling rolls as covert
+  oversight does, into the same scandal, renamed Covert Measures Exposed; the AI grants none of the three. Package
+  5's: a firm's extra Grievance is half its Entrenchment rounded, on a refused petition and on any revocation; the
+  clout is a term of the open body's ceiling, which the locals inherit, and of the yearly Connections; the far end of
+  a Demand's ladder is the farthest rung its ideology does not oppose and its country can move to, re-read each turn;
+  counter-polarization's multiplier sums E less 2 over every overmighty organization a movement opposes, capped at 3
+  in quarter steps; its ledger line goes on the rival's own line when the rival is an organization and else on the
+  overmighty organization's; the notice fires once a game for each movement. Every
+  figure is a first guess, marked "illustrative" where it is only there to show a shape.
 - **Written against:** `main` at `8819155`.
 - **Input:** a proposal drafted in another session on 2026-12-07 (standing grants on the MEIOU and EU4 estates'
   model, a shared chassis, examples and a later roster), and the owner's review of it the same day. That review set

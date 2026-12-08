@@ -37,7 +37,7 @@ Standing breakdown (item 214), the roster's two views (item 215), the goal's cha
 readings (items 216 to 220), Grievance's fade (item 221), trade policies as laws a firm asks for and the draw among
 equally favored laws (items 222 and 223), the cartel suit's odds and the pressure on the court (items 224 to 231), the system's terms as
 concepts (item 232), and what the two reviews of the branch changed (items 233 to 240). The concessions track adds the
-legal bases, privilege and the host's Concession Privileges, frontier trade, the draw of investment, the petition for
+legal bases, subsidies and the host's Concession Subsidies, frontier trade, the draw of investment, the petition for
 investment rights and Corporate Concessions (items 250 to 264, and the `rights_treaty`, `cn_privilege_cost`,
 `concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271, and its two
 terms as concepts item 272. The firms in the law tooltip add items 273 to 276, and the `law_tooltip` self-check.
@@ -114,7 +114,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `state_card_list` (spec § 7 fact 4; the second pass, Task W3) | armed at the end of a country's quarterly `te_pa_cards_refresh` on the first state it gave the state card's lines, with their count and the month they were made (`te_pa_st_cards_q`); read at that country's first monthly pulse a month or more later | `lines` = `read`, one or more: the state's own variable list `te_pa_st_cards` still holds every line (a script container parented to the state, tag `te_pa_card`) a month on. Whether the state view draws them (`State.MakeScope.GetList`, as `gm_trophies_here` does) is the in-game item's, which no script can read | `read` below `lines`: the containers did not last on the state's list. A list rebuilt since (a click's refresh, the quarter), cleared (the rule off) or rebuilt by another owner disarms the check, which then arms at the next refresh | the card filters the owner's firm rows (`te_pa_rows`) by state, and a host's concessions by its Abroad rows (`te_pa_ab_here`), with no list on the state |
 | `rights_treaty` (spec § 7 fact 2; the Concessions track, Task C5) | armed at the first investment rights treaty an AI government signs for a firm's pledge (`te_pa_rights_ai_treaty`, once its guard passed: the host, the home and the month) and read at once; if the article is not there yet, read again at the home's monthly pulse a month later. No line while the case says nothing: the home gone, or at the later read the host gone, the two at war or one the other's subject; the check then arms at the next such treaty | `article=1` (`months=0` when read at once): the host holds a `foreign_investment_rights` article with source the host and target the home, so `create_treaty` from a pulse makes an in-force investment rights treaty between two AI countries without the host's acceptance, and the pledge is kept at that month's read (line 162) | `article=0`: no such article at once nor a month on, the two at peace and neither the other's subject: the treaty was not made, was made as a draft, or waits on the host's acceptance; the AI's pledge then stands as a player's would, kept only by a basis made otherwise. A host that broke the treaty within its first month can still read here: check the host's treaties in the save before calling it | the spec's (§ 7 fact 2): an AI government's Grant weighed only where it already holds leverage or rank over the host, making the article directly; or no AI government grants this kind |
 | `rights_overlord_basis` (the third pass's rights track, R1) | after the legal basis is written for a candidate site (`te_pa_cn_site_weigh`) or a concession's quarter (`te_pa_cn_basis_read`): the first host that is a subject, not of the firm's home, not decentralized, whose top overlord holds a `foreign_investment_rights` article whose target is the home, found by a walk of the overlord's treaties apart from the trigger it checks. No line while no such host and article turn up | `via=1 code=2`: `te_pa_cn_rights_via_overlord` reads the overlord's grant (its `top_overlord ?=` scope and its `source_country = <host>.top_overlord` chain work), and the state's basis is 2, Investment Rights through its overlord; `own=` says whether the host had granted its own as well | `via=0`: the trigger missed the article the walk found (the scope or the chain failed); or `via=1` with another code (a basis read before it, or none) | basis 2 reads the host's own article only, the behavior before the third pass, so a subject's firms ask in vain (the owner's report of 2026-11-30); the overlord's grant then needs another reading, such as a walk of its treaties as the self-check's |
-| `cn_privilege_cost` **OK 2026-11-29** (a harness run on a copy of a 1936 save: wanted 30.7, the budget line moved 0.0 to 30.7, 20 of 27 levels owned) (plan fact 7, with fact 5's reading; the Concessions track, Task C3) | armed at the first host refresh (`te_pa_cn_host_refresh`, the host's quarter) whose weekly sum of its foreign concessions' privilege is a pound or more and that does not hold Concession Privileges yet, before the modifier is applied (the host's Energy and Industry Programs mirror read before); read at that host's next monthly pulse (`te_pa_ex_monthly`) | `after` is at least `before` plus 99% of `want`: `te_pa_cn_host_privileges`' `country_expenses_add = 1` at the multiplier held in `var:te_pa_cn_priv_wk` reaches the host's budget, and its mirror the Breakdown. `levels_read=yes`, `owned` of `of` (the slots under a basis for real investment priced so far, and the `levels` summed) above 0: `"levels_owned_by_country(scope:te_pa_home)"` reads as a value (fact 5). `levels_read=untested` (`owned=0`) tests nothing of fact 5, though OK still holds for the budget: look for the `TE_PA_INFO cn_privilege_cost_levels` line that follows when a slot first reads owned levels; none in a long game with many slots priced is a lead to check in a save, not proof, since the home's investors may own nothing there | `after` short: the multiplier didn't resolve against the host, or `modifier:` doesn't read the mirror (read the budget panel: a "Concession Privileges" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too. A host whose concessions closed before the read disarms it for the next | the cost as a monthly `add_treasury` from the host's refresh, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py`; for fact 5, privilege at the base multiple everywhere (the owned-levels term 0) |
+| `cn_privilege_cost` **OK 2026-11-29** (a harness run on a copy of a 1936 save: wanted 30.7, the budget line moved 0.0 to 30.7, 20 of 27 levels owned) (plan fact 7, with fact 5's reading; the Concessions track, Task C3) | armed at the first host refresh (`te_pa_cn_host_refresh`, the host's quarter) whose weekly sum of its foreign concessions' privilege is a pound or more and that does not hold Concession Subsidies yet, before the modifier is applied (the host's Energy and Industry Programs mirror read before); read at that host's next monthly pulse (`te_pa_ex_monthly`) | `after` is at least `before` plus 99% of `want`: `te_pa_cn_host_privileges`' `country_expenses_add = 1` at the multiplier held in `var:te_pa_cn_priv_wk` reaches the host's budget, and its mirror the Breakdown. `levels_read=yes`, `owned` of `of` (the slots under a basis for real investment priced so far, and the `levels` summed) above 0: `"levels_owned_by_country(scope:te_pa_home)"` reads as a value (fact 5). `levels_read=untested` (`owned=0`) tests nothing of fact 5, though OK still holds for the budget: look for the `TE_PA_INFO cn_privilege_cost_levels` line that follows when a slot first reads owned levels; none in a long game with many slots priced is a lead to check in a save, not proof, since the home's investors may own nothing there | `after` short: the multiplier didn't resolve against the host, or `modifier:` doesn't read the mirror (read the budget panel: a "Concession Subsidies" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too. A host whose concessions closed before the read disarms it for the next | the cost as a monthly `add_treasury` from the host's refresh, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py`; for fact 5, privilege at the base multiple everywhere (the owned-levels term 0) |
 | `concession_draw` **OK 2026-11-29** (the same run: wanted 0.062, the state's sum moved 0.100 to 0.162) (plan facts 2 and 8; the Concessions track, Task C4) | armed in the state pulse at the first concession that draws (a legal basis, not kept quietly, strength 10 or more, of a firm type with a draw group) whose modifier was not on the month before (a new concession, a basis regained, a quiet one exposed), in a state with no other concession, before its modifier is applied: the state's construction efficiency of the type's first draw group (`before`, `te_pa_gen_cn_draw_read`) and the state's levels in that group (`levels`); read at that state's next monthly pulse, before the re-apply. A `TE_PA_INFO concession_draw_levels` line follows twelve months after arming | `after` is at least `before` plus 99% of `want` (the multiplier last applied times `concession_draw`): `te_pa_concession_<type>`'s `building_group_<group>_construction_efficiency_add`, at the multiplier held in `var:te_pa_st_cn_mult<N>`, reaches the state's sum and `modifier:` reads it in state scope; `after` minus `before` equal to `want` says nothing else moved it. The info line's `levels` then and a year on (whoever built them) are data for the owner on whether the draw brings investment, not a verdict | `after` short: the multiplier didn't resolve against the state, a state modifier's building group field doesn't reach the state's sum, or `modifier:` doesn't read it in state scope (the state's modifiers tooltip, "<company> Concession", says which); another source of that group's construction efficiency falling in the same month moves the sum too. A slot that stops drawing before the read disarms the check for the next | no draw: `concession_draw` 0 in `private_actors_config.py` and a rerun of `gen_private_actors.py`, which writes the concession modifiers with no line; the state card hides the figure at 0 |
 | `cc_names_firm` (plan facts 3 and 4, spec § 7 fact 3; the Concessions track, Task C6) | the first monthly pulse (`te_pa_rights_monthly`, its end) of a country that is the target of an in-force Corporate Concessions article, found by the article's type and that party alone; it waits, with no line, while the named company is not a firm of that country with a record, or while no third country has a company to compare | `input=1 named=1 other=0`: the article's `input_company` resolves to a firm of the target, and the basis trigger itself (`te_pa_cn_b_cc`, the article's source as the host) holds for that firm and not for another country's company, so basis 4 licenses the named firm alone; and a firm was named at all, so the treaty window (or the AI) offered the target's companies (fact 3). Item 262 looks at the window itself | `input=0`: the company input read as nothing, or the company it named is gone (the diplomacy panel shows which); `named=0`: `input_company ?= <a company>` failed for the named firm; `other=1`: it held for a company the article does not name | the plan's: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4 |
 | `law_tooltip` (the firms in the law tooltip, 2026-11-29). **OK 2026-11-29** (a harness run on a copy of a 1936 save: `number=11 want=11 for=0/0 against=5/5 shown=1`, a country enacting a covered law) | the first monthly pulse, with the rule on, of a country enacting a covered law on which some firm stands (`te_pa_debug_lawtip_read`, from `te_pa_debug_politics_monthly`) | `number` = `want`, above 0: the enacting law, a law scope (`currently_enacting_law`), saved as `scope:te_pa_tip_law` as the tooltip saves the hovered law, matches the law table through `scope:te_pa_tip_law.type = law_type:<law>`; `for` and `against` each equal the Politics section's live count (`te_pa_side_count_<side>`); `shown=1`. Whether the tooltip's `Law.MakeScope` arrives as a law at all, script cannot see: item 273 | `number=0`: a saved law's type does not compare to a law type that way; counts that differ: the generated ladder misses a law (a generator bug) | `number=0`: the block's first level alone, the law being enacted from the Politics section's stored figures, a side with no spender yet shown by its count alone: `FIRMS_ANY_LAW = False` in `gen_law_effects_gui.py`, then rerun it and `organize_loc.py` |
@@ -151,6 +151,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_local_modifier` **OK 2026-12-04** (a harness session on a copy of the owner's November 2029 save: a local asked for in Byzantium's capital through the button's own script; at the next state pulse `mult=0.10 radicals=-0.889>-0.895 support=0.395>0.419`) (holding requests step 4, an organization's locals) | armed in the state pulse at the first local in a game about to take its modifier (`te_pa_local_<type>`) where the state has none, its multiplier above 0 (`te_pa_lc_sc_one`), with the state's sums of `state_radicals_from_political_movements_mult` and `state_pop_support_<type>_mult` read before; read at that state's next pulse, before its refresh, while that copy still stands (a copy gone in between, or the local ended outside the pulse, `te_pa_lc_end`, lets the arm go, and the next local arms it again). The sums are a month apart: a law or technology that moves either sum that month, or the state changing owner, opens a gap, so a first miss logs `TE_SELF_CHECK RETRY` and the next local is read again; BROKEN needs two misses in a row (item 763) | each sum moved by its line times the multiplier, −0.1 and +0.2 (within 0.005; the line prints `mult`, and each sum before and after) | the sums did not move, or moved by other amounts: the engine does not read a script-applied state modifier's movement support or radicals lines | the movement's support through its country-wide money modifier (`te_pa_mvmoney_<type>`, scaled by the locals' strength), and no radicals line |
 | `friction_flow_bounded` (Cultural Friction's U1, its own rule, on by default: `cultural_friction.md`) | the first incorporated state whose people grew by net arrivals of more than 1% in a year and whose newcomers weigh 5% of its people or more, at its yearly walk a year after its first reading (from the first full year after loading) | the weighted flow is at most the state's own net arrivals (5% over, plus a thousandth of the people): the newcomers weigh at most 1 a head and are among the people. The line gives `flow`, `residual` and `weighted_share`; a negative flow in a growing state (its natives arriving while its newcomers settle in) is no failure | the walk's natural rate or the readings are off: the flow counts more newcomers than the state gained | the census's own net migration × the state's weighted share of non-primary people |
 | `friction_support_read` (Cultural Friction's U2) | the first state refresh with a country's friction (`te_fr_xe`) at 0.2 or more whose four modifiers' cultural-majority part moved by 0.05 or more since the last (a `START` line gives the figure wanted); the verdict a week later, through the owner (`te_fric.1`) | the state's `state_pop_support_movement_cultural_majority_mult` is the one before, less the last refresh's part, plus this one's, to 0.01: the engine sums the four modifiers' lines at their multipliers | the sum is off, or another line moved in the week (the line names both figures: read the state's modifiers) | a ladder of static modifiers at tenths, the census's pattern |
+| `pv_movement_sum` (the privileges spec's U2) | the first organization's quarter at which its movement holds State Media Access's modifier and Rally's and none of the system's others that move its attraction, with a sibling movement of its country holding none (`te_pa_debug_pv_movement_sum`, from `te_pa_osa_quarter`, before the quarter refreshes either) | the movement's `political_movement_pop_attraction_mult` less the sibling's (`own`) is the sum of the two, 0.1 × (`media` + `rally`), within 0.005: two of the frame's modifiers on one movement add up | `own` is 0.1 × the larger rung alone: the engine keeps one copy of the key; `BROKEN ... unread` after five quarters that matched neither: the reading does not see a movement's own modifiers, so read a movement's growth in game instead (item 874) | hold each movement to one of the frame's modifiers at a time, the larger counting |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -671,7 +672,7 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 120. **Growth and the yield.** A paid concession grows 5 a year (7.5 under investment rights in the host); its firm's
     Funds accrue a quarter faster at strength 100; in a weaker country the state shows "<company> Concession" in its
     modifiers and the firm's building types there run at up to +10% throughput, in that state alone (probe 12, the
-    `state_throughput_reach` check, is the same question). Since the concessions track a concession pays privilege
+    `state_throughput_reach` check, is the same question). Since the concessions track a concession pays a subsidy
     and draws investment in place of the Funds and the throughput: items 250 to 264.
 121. **The frontier.** A concession among a decentralized nation's people shows no throughput; where its home grows a
     colony in the same state region, the colony's state shows "<company> Trading Post" and grows faster. Judge whether
@@ -1268,7 +1269,7 @@ good (−10 to +5).
 ### Second pass: concessions (the Concessions track, Tasks C1 to C7)
 
 A concession now stands on a legal basis its home holds in the host, read each quarter. For each quarter its upkeep
-is paid, its host pays it privilege through a budget line (a trading post earns frontier trade instead); it draws
+is paid, its host pays it a subsidy through a budget line (a trading post earns frontier trade instead); it draws
 investment to its state by construction efficiency, and it decays once its basis goes. A firm can petition for
 investment rights, and Corporate Concessions licenses one firm. These items replace item 120's yields: a concession
 no longer speeds its firm's Funds or raises throughput. Every figure is a first guess; § Self-checks has the track's
@@ -1281,7 +1282,7 @@ four lines.
     home holds no basis (three of the owner's four: Middle Egypt, Blue Nile, Virginia). At its first quarter both
     ledgers read "loses the legal basis for its concession in <state>" once, and not again at the next quarter,
     and its home's player gets "<firm> Loses Its Legal Basis". The card's head reads No Basis, the home's row
-    "Basis: None. It is owed no privilege.", and the hover on that line lists what would give one (Investment
+    "Basis: None. It is owed no subsidy.", and the hover on that line lists what would give one (Investment
     Rights, Corporate Concessions, the host as a subject, a power bloc, Globalization). Each quarter it buys no
     points, is billed no upkeep and loses 1.25 strength, and at the first quarter its Trouble rises by 30, other
     things equal. Once its Trouble reaches 60 its firm can still petition for protection (item 135).
@@ -1290,9 +1291,9 @@ four lines.
     `te_pa_funds`): its next concession opens in that state, even where a state elsewhere would cost less, and no
     state keeps a `te_pa_cn_rhq_of` after its search. No self-check reads `every_scope_regional_hqs`' `state` link
     (plan P10), so this is the only check of it.
-253. **Concession Privileges on the host's budget.** A host with a paid foreign concession on a basis: from its next
-    quarter its budget's expenses carry a "Concession Privileges" line, and the Budget Breakdown's Energy and
-    Industry Programs row includes it. The line's weekly figure is the sum of "Its privilege costs this country £… a
+253. **Concession Subsidies on the host's budget.** A host with a paid foreign concession on a basis: from its next
+    quarter its budget's expenses carry a "Concession Subsidies" line, and the Budget Breakdown's Energy and
+    Industry Programs row includes it. The line's weekly figure is the sum of "Its subsidy costs this country £… a
     week" over the foreign rows of its Abroad section. The host's line is set at its own quarter and its firms'
     figures at theirs, so after a change the two can differ for up to a quarter. Read the `cn_privilege_cost` line
     first.
@@ -1304,17 +1305,17 @@ four lines.
     Concessions income line is about four quarters of it.
 255. **A basis that ends.** Cancel the Investment Rights treaty under item 254's concession: at its next quarter both
     ledgers read "loses the legal basis…", the card's head reads No Basis and its Privilege row hides, and at the
-    host's next quarter its Concession Privileges fall by that concession's share, or go if it was the only one.
-    Sign the treaty again: "regains a legal basis…" at the next quarter, which pays the privilege again.
+    host's next quarter its Concession Subsidies fall by that concession's share, or go if it was the only one.
+    Sign the treaty again: "regains a legal basis…" at the next quarter, which pays the subsidy again.
 256. **An unpaid quarter.** A firm short of Funds before its quarter (the console can set its `te_pa_funds` to 0)
-    with a concession that does not pay for itself: after the quarter its card shows Unpaid for the privilege, the
-    Abroad rows read "Unpaid: it is owed no privilege this quarter.", the host's state card shows Unpaid in its Cost
-    a Week cell, the concession loses 1.25 strength, and at the host's next quarter its Concession Privileges fall
+    with a concession that does not pay for itself: after the quarter its card shows Unpaid for the subsidy, the
+    Abroad rows read "Unpaid: it is owed no subsidy this quarter.", the host's state card shows Unpaid in its Cost
+    a Week cell, the concession loses 1.25 strength, and at the host's next quarter its Concession Subsidies fall
     by that concession's share. A concession that pays for itself is paid in the same quarter, Funds at 0 or not.
 257. **A quiet concession seen by its host.** A concession its firm keeps quietly (item 142): on the host's Abroad
-    section and state card it reads "A Foreign Firm", "Basis: Undisclosed" and its privilege's cost a week, with no
-    Construction figure and neither the firm nor its home named, and the host's Concession Privileges include it.
-    On its firm's own page no concession row shows it, and a year on its privilege is in the Funds section's
+    section and state card it reads "A Foreign Firm", "Basis: Undisclosed" and its subsidy's cost a week, with no
+    Construction figure and neither the firm nor its home named, and the host's Concession Subsidies include it.
+    On its firm's own page no concession row shows it, and a year on its subsidy is in the Funds section's
     Earnings line, not Concessions.
 258. **A trading post.** A concession among a decentralized nation's people: its card reads "Basis: Frontier" and
     Frontier Trade a quarter (half its upkeep), its home's Abroad row "Frontier Trade £… a week, new money.", and a
@@ -1351,7 +1352,7 @@ four lines.
     freezes within a month; say whether the concession still reads Corporate Concessions while it is frozen.
     The logs hold no line on the AI block's `company_input_filter`; read the `cc_names_firm` line, and say whether
     an AI proposes the article naming a firm.
-263. **The rule off with privileges on a budget.** Switch the rule off while a host pays Concession Privileges:
+263. **The rule off with subsidies on a budget.** Switch the rule off while a host pays Concession Subsidies:
     within a month the line is gone from its budget and from the Budget Breakdown's Energy and Industry Programs
     row. Switch it on again: the line returns at the host's first quarter after each concession's firm has had its
     own. A firm holding a pledge of investment rights at the switch keeps it, its `te_pa_rp_until` later by the
@@ -1384,13 +1385,13 @@ four lines.
     for the second.
 270. **An old ledger line keeps its host.** After a petition for investment rights and a signed treaty (item 261),
     let the state pass to another country: the old lines still name the host they were about.
-271. **An AI host names the cost.** In a long game with privilege paid in AI hosts, look for an expulsion declared
-    "over what its privileges cost the country"; say whether any comes, and how often.
-272. **Legal Basis and Privilege as concepts.** Hover the concession card's "Basis:" line and each Abroad row's
+271. **An AI host names the cost.** In a long game with subsidies paid in AI hosts, look for an expulsion declared
+    "over what its subsidies cost the country"; say whether any comes, and how often.
+272. **Legal Basis and Subsidy as concepts.** Hover the concession card's "Basis:" line and each Abroad row's
     second line: "Basis" opens Legal Basis, with the ceiling's +20 and +10 and the no-basis +30 Trouble read live;
     each basis hover's heading carries the same link, and its body says only which basis stands. Hover the card's
-    Privilege (or a trading post's Frontier Trade) cell, Pays for Itself, the state card's Cost a Week, the Funds
-    section's Concessions and Frontier Trade lines and the Abroad rows' privilege figure: each opens Privilege, with
+    Subsidy (or a trading post's Frontier Trade) cell, Pays for Itself, the state card's Cost a Week, the Funds
+    section's Concessions and Frontier Trade lines and the Abroad rows' subsidy figure: each opens Subsidy, with
     75% rising to 150% at 4 levels and the trading post's 50% read live. The hovers beside them now give only this
     concession's figures (its pay a week and a quarter; Pays for Itself, its pay against its upkeep). As in item 232,
     note what the game shows where the link sits in a textbox with a hover of its own (the Basis line, the cells),
@@ -1506,7 +1507,7 @@ United States under Antitrust Enforcement), the rule on, for a year or two.
 ### The third pass: investment rights through an overlord, asks within reach (2026-11-30)
 
 A firm's petition for investment rights reads the overlord's grant, asks the country that can grant, prefers asks
-within reach, and says what would meet it (private_actors.md § Legal Bases and Privilege, "The third pass's rights
+within reach, and says what would meet it (private_actors.md § Legal Bases and Subsidies, "The third pass's rights
 track"). Play a great power of the mid twentieth century with private ownership, several firms and investment rights
 in another great power that has puppets (the owner's case: rights in Russia, a firm that wanted Iraq, Russia's
 puppet), the Private Actors rule on, for two or three years.
@@ -4903,3 +4904,238 @@ Holdings for that firm (`journal_map_modes.md`, row 93). The map play-test's che
      shows the last firm chosen, and is greyed until one is.
 809. **A firm gone.** A firm that disbands while its map is the pick: within a month the map is pale and its hover
      says no firm is chosen; the pick greys.
+
+### Privileges and liabilities, package 1: the frame, the folded four and National Champion (items 810 to 829; 2026-12-07)
+
+F2 of the Byzantium play-test feedback, built from `docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's
+first package (`private_actors.md` § Privileges and Liabilities). A grant is a privilege or a liability on one actor,
+stamped with its month; the frame reads the Charter, the Levy, Recognize and the ban, and adds National Champion, which
+takes over the Favored posture's legal cartel under Dirigiste Policy and its immunity under National Champion
+Exemption. Every figure is a first guess.
+
+810. **The upkeep.** Under Dirigiste Policy, name a firm with a cartel a Champion from its Privileges and Liabilities
+     card. From the next month the country holds Privilege Authority, 11.25 authority used (15, a quarter off), one
+     copy in All Modifiers. A second champion the same month makes it 22.5, still one copy.
+811. **The resentment.** Each champion takes 2 approval from the Petty Bourgeoisie, untimed (the group's approval hover
+     names the modifier), up to 8; it goes when the last champion does.
+812. **The legal cartel.** Under Dirigiste Policy a champion's cartel reads legal and proven at once; a Favored firm
+     that is no champion has an illegal, unproven cartel, and Favoring or Restraining a firm changes neither.
+813. **The immunity.** Under National Champion Exemption, Bring Suit is grayed for a champion's cartel and Bring Suits
+     passes it by; a Favored firm that is no champion can be sued.
+814. **The law gone.** Leave Dirigiste Policy with no National Champion Exemption: at the next month every champion
+     ends (ledger line 483), at no cost, and the authority modifier and the resentment go.
+815. **Revoking.** Revoke the Champion the month it was named: 3 Grievance, 30 Favor and 3 approval with the
+     executive's group, as the button's hover says. A firm holding a charter too pays half as much again (the
+     charter's Entrenchment, 2, over 4); the hover's figures match what is taken.
+816. **Tenure.** On a save fifteen years after a grant (or with the month stamp set back by console), the card shows the
+     years, the firm's Entrenchment for one champion is 2.5, and revoking costs twice the base.
+817. **Boldness.** A firm's Boldness hover shows two new rows: Entrenchment (+5 at 1, +15 at 2) and Favor (a tenth of
+     its Favor off, at most 10). A charter and a champion together make a firm visibly bolder.
+818. **The resting level.** A firm with a charter (Entrenchment 2) settles at Favor 42: below it, its Favor rises 1 a
+     year (2 if Favored too), with no "won't fade before" line; above it, the fade takes 5% of the excess over 42. The
+     row's Favor hover names the level.
+819. **The price term.** Ease the Cartel for a firm with Entrenchment 2 costs a fifth of its base more than for the same
+     firm with none; an organization's requests read the same term.
+820. **Burden.** Levy on Rents on a firm: its card shows Burden 1 and its Grievance rises 0.2 at its next turn beside the
+     levy's own +1. Ban an organization: its militancy hover shows Burden +8 beside the ban's own +20.
+821. **The levy at the cap.** A cartel firm at its Funds cap still pays the levy each quarter, the treasury receiving
+     what its Funds lost (the ledger and the budget's income agree).
+822. **A save from before.** Load a save made before this change in which a Favored firm holds a cartel under Dirigiste
+     Policy: within a month it is a champion (ledger line 484) at no cost, its cartel still legal; its charter's and
+     levy's years count from the load. Under any other law nothing changes.
+823. **The AI.** In an unattended run, AI countries under Dirigiste Policy each name at most two champions, their
+     largest Favored firms with a cartel and no charter, and none another within ten years of the first. Count the
+     lawful cartels under Dirigiste Policy and the AI's actions against Favored firms before and after this change
+     (the spec's observer run): the first should fall to the champions, the second rise from none.
+824. **One privilege an actor.** An AI country's champion that petitions for a charter is stood aside from, reason 23
+     in the ledger.
+825. **A Favored rival.** While a firm is Favored, its country's other firms in its sector lose 2 Connections a quarter
+     and keep their Standing; an organization of the other side loses Connections the same way.
+826. **The rule off and on.** Switch the Private Actors rule off: at the next month the four country modifiers and the
+     groups' resentment go. Back on two years later, the champions are still named, their years moved on by the two
+     years off, and the modifiers come back at the month.
+827. **A revolution.** A revolution's winner keeps the champions its companies carried over, and the modifiers come
+     back at its first month.
+828. **The names.** Before Corporate Management the champion reads Crown Favorite, then National Champion, and after
+     Computer Networks Sovereign Strategic Enterprise, on the card and the ledger.
+829. **An organization's card.** A Moderate Union's page shows its Privileges and Liabilities card with Recognize and Ban
+     It; Revoke's hover gives the scaled cost (2 Grievance and 30 Favor at first), and the ban shows as Proscription.
+
+### Privileges and liabilities, package 2: Council Seat, Patronage Appointments and Guaranteed Procurement (items 830 to 845; 2026-12-07)
+
+`docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's second package (`private_actors.md` § Privileges and
+Liabilities): a council seat for a firm, its organizations' twin, patronage appointments, and a firm's guaranteed
+procurement contract, which the treasury pays each week and the firm's Funds receive each quarter. Every figure is a
+first guess.
+
+830. **A seat's upkeep.** Grant a Council Seat to a firm under Laissez-Faire: from the next month Privilege Authority
+     carries 18.75 (15, a quarter more); its card's line shows the same.
+831. **A seat's effects.** With a seat, a firm whose goal is A Friendly Law presses its law three quarters as hard (the
+     goals hover); its press and foundation ceilings' hovers show the seat's +10; its Connections grow 5 a year faster.
+832. **A seat's resentment.** The groups hostile to business lose a point of approval for each seat (Resented
+     Privileges), with the champions' points counted in for the Petty Bourgeoisie; it goes with the last seat.
+833. **Anarchy.** Under Anarchy every seat and every patronage grant ends at the month (ledger lines 489 and 493), at no
+     cost, and the grant buttons are grayed with the law named.
+834. **The contract's payments.** Grant a Contract to a firm with 2% of the country's building levels: the budget's
+     Privileges line rises by about GDP × 0.002 ÷ 52 a week (a tenth of its share; the 0.25% cap binds from 2.5%); at the next
+     quarter the firm's Funds hover shows a State Payments line of what the treasury paid since the grant, and its
+     Funds cap rises by as much.
+835. **The contract's pressure.** A contracted firm's Survival and A Protected Market read half their pressure in the
+     goals hover.
+836. **Cancelling.** Cancel the Contract mid-quarter: the firm receives what the treasury paid since the last quarter at
+     once, then pays 3 Grievance, 30 Favor and 3 approval with its executive's group (the button's hover); the weekly
+     expense stops at the next month.
+837. **Command Economy.** Enact Command Economy or Cooperative Ownership with a contract standing: it ends at the month
+     (ledger 490), settled first, at no cost; the button is grayed with the law named.
+838. **Procurement's law price.** Under the Ministry of War a contract's 5 authority reads 3.75; with Supply Chain
+     Management researched too, 3.25. The weekly sum doesn't change.
+839. **Patronage's figures.** Grant Patronage to a Militant organization: its militancy hover shows the grant's −15 at
+     its next quarter, its ceilings' hovers +10 on the open body and −10 on the cells and armed wing, and its Connections
+     grow 5 a year faster.
+840. **The movement and the group.** With patronage, its movement shows Posts in the State (radicalism −10%) from the
+     grant, kept at each quarter; its interest group shows Patronage (+1 approval, up to 3 for three organizations).
+     Revoke it: both go.
+841. **Patronage's price.** Under Elected Bureaucrats and Open Government a grant costs 6 legitimacy (Privilege
+     Legitimacy); under Appointed Bureaucrats its 20 bureaucracy and 10 authority read 15 and 7.5.
+842. **Patronage's resentment.** The governing groups that oppose the organization's Demand each lose a point of
+     approval; a group that backs it or stands neutral does not.
+843. **Banning.** Ban an organization holding patronage: the grant ends at once (ledger 493), and its movement's calm and
+     its group's Patronage go at the next refresh. Revoke Patronage: its own group, not an executive's, loses approval.
+844. **The AI.** In an unattended run, an AI government with no champion to name gives a Favored firm whose group governs
+     a seat; at war, a Favored arms or shipbuilding firm a contract; and a Favored, Militant organization whose group
+     governs patronage. One grant a quarter, none to an actor that already holds a privilege, none again to the same one
+     within ten years.
+845. **The names.** Before Corporate Management the three read Royal Trade Council, Royal Purveyor and Royal Sinecures
+     and Prefects; after it Sectoral Advisory Board, Defense and Infrastructure Prime Contractor and Coalition Ministry
+     and Civil-Service Quotas; after Computer Networks Strategic Resource Directorate, Megaproject Anchor Tenant and
+     Technocratic Directorate Appointments, on the cards and in the ceilings' and militancy's hovers.
+
+### Privileges and liabilities, package 3: Special Oversight and Golden Share (items 846 to 861; 2026-12-07)
+
+`docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's third package (`private_actors.md` § Privileges and
+Liabilities): the negotiated mode and its conversion event (te_pa.480), Special Oversight on a firm and on an
+organization (covert under the liberal rights laws), and Golden Share. Every figure is a first guess.
+
+846. **Oversight by agreement.** With 8 Favor or more held with a firm, Oversight by Agreement is open; under it the
+     card's line reads "by agreement" with 8 Favor a year, its Burden is unchanged and it pays no Grievance. At its next
+     turn its Favor falls by 8 with no Favor notice and no reset of the fade's grace.
+847. **Imposing oversight.** Impose Oversight on a firm: Grievance +1, Favor's hostile action and approval lost with its
+     executive's group (the button's hover lists them); its Burden rises by 1 and Privilege Authority gains 10.
+848. **Oversight's effects.** A firm under oversight: its secret holdings' exposure chance rises with months held, up
+     to +20 at a year (+30 while an inquiry is open, not 50); its captured regulator's ceiling hover shows −15; its open
+     campaign money's cap is half what it was.
+849. **The charge falls short.** Let a negotiated firm's Favor fall below 8: a player gets the notice that next year's
+     charge is short; at its turn short of it, the next month brings te_pa.480 (one a month at most, the firm named).
+     Let It Lapse ends the oversight free (ledger 504); Enforce It keeps it, now imposed, at the imposition's cost (503).
+850. **The AI and te_pa.480.** In an unattended run an AI government never agrees a liability; given one by console, it
+     lets the agreement lapse.
+851. **Oversight's price.** Under the Ministry of Intelligence and Security a firm's 20 bureaucracy reads 15; with
+     Central Archives researched too, 13.
+852. **An organization's oversight.** Impose Oversight on a Militant organization: Grievance +1, its own group's approval
+     falls (no executive's), the hover names no firm; its militancy hover gains Burden's 3; its cells' ceiling hover
+     shows −10; its exposure chance hover rises as a firm's does.
+853. **Covert.** Under Guaranteed Liberties, its line shows on our own page with the covert note and not on another
+     player's view of the organization. Over years with its exposure chance high, it comes out: Grievance +2, ledger
+     515, and the Covert Measures Exposed scandal (−5 legitimacy; named Covert Surveillance Exposed before package 4) for five years; a second exposure extends it, not stacks.
+854. **A ban.** Ban an organization under oversight: the oversight ends at once (ledger 517); its three oversight
+     buttons are grayed while the ban stands, the two that impose it naming the ban.
+855. **Golden Share.** Impose a Golden Share on a firm with Funds: at the next quarter, after the Levy, its Funds fall by
+     a fifth of its earnings outside its cartel's rents, and the card's line shows the take; its Boldness hover shows
+     −5.
+856. **Golden Share's laws.** Under Laissez-Faire its 10 bureaucracy reads 15; under Interventionism 7.5. Enact Command
+     Economy: it ends at the month (ledger 516), and the buttons are grayed with the law named.
+857. **Lifting.** Lift the Oversight and Give Up the Share cost nothing, in either mode (ledger 502, 507, 512); a
+     negotiated one's yearly charge stops.
+858. **The AI's oversight.** In an unattended run an AI government that has nothing else to grant puts its most powerful
+     Restrained firm at the Market Power line under imposed oversight (ledger 501), none again to the same firm within
+     ten years.
+859. **The names.** Before Corporate Management the three read Crown Auditor, Police Surveillance Warrant and Crown
+     Shareholding; after it Antitrust Consent Decree and Monitor, Foreign-Agent Designation and State Golden Share; after
+     Computer Networks Algorithmic Compliance Telemetry, Civic-Mesh Risk Flagging and Sovereign Equity Stake.
+860. **Off and on.** Switch the rule off with oversight, a golden share and a scandal standing, and on again a year
+     later: the years held read as before the switch, and the scandal's months left are what they were.
+861. **Teardown.** Switch the rule off with a scandal standing: the modifier goes, and any pending ask is dropped.
+
+### Privileges and liabilities, package 4: Compulsory IP Licensing and the media pair (items 862 to 875; 2026-12-08)
+
+`docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's fourth package (`private_actors.md` § Privileges and
+Liabilities): Compulsory IP Licensing on a firm with a laboratory, State Media Access and Targeted Throttling on an
+organization (Throttling covert under the speech and assembly laws). Every figure is a first guess.
+
+862. **Licensing by agreement.** Under Traditional or Strict IP Protection, with 8 Favor or more held with a firm that
+     owns a laboratory, Licensing by Agreement is open; the card's line reads "by agreement" with 8 Favor a year, and
+     the Industrialists' approval is unchanged. A firm without a laboratory, or under No IP Protection, has the
+     three buttons grayed with the reason named.
+863. **Compelled licensing.** Compel Licensing on a firm: Grievance +1, Favor's hostile action and its executive's group's
+     approval lost; the button's hover shows 15 authority (11 at war, 19 under Strict IP Protection with Laissez-Faire,
+     11 under Antitrust Enforcement); the Industrialists' approval falls by 1 while it holds and not while it holds by
+     agreement.
+864. **Its research.** A licensed firm's laboratory works on the technology we are researching, whatever its posture,
+     and its quarter's grant reads a quarter more than before; its laboratory's edge over rivals is half what it was.
+865. **Its ceilings.** The laboratory's and the cartel's ceiling hovers each show the licensing's −10 on a line of their
+     own; a Technical Lead goal weighs three-quarters of what it did.
+866. **What ends it.** Enact No IP Protection, or let the firm lose its last laboratory: the licensing ends at the month
+     (ledger 525). A negotiated one short of its charge brings te_pa.480 naming Compulsory IP Licensing; Let It Lapse
+     (524) and Enforce It (523) as for oversight.
+867. **Media Access.** With Mass Communication researched, Grant Media Access to an organization: its movement shows the
+     State Media Access modifier at once (+10% attraction before Mass Media, +15% after it, +20% after Social Media), its
+     Standing's hover gains +10, and the authority hover 10.
+868. **Media Access's laws.** Under Protected Speech the grant's authority reads 12.5 and it charges 2 legitimacy; under
+     the Ministry of Propaganda, 7.5 and none.
+869. **Revoking.** Revoke Media Access: the modifier goes at once; Grievance, Favor and approval as the button's hover
+     says (ledger 527).
+870. **Throttling.** Throttle an organization's outlets (Grievance +1, its own group's approval down): its movement shows
+     Outlets Throttled at once, its open body's ceiling hover shows −10, and its militancy hover gains Burden's 3. The
+     media buttons are grayed while it holds, and Throttling's while media access holds.
+871. **Covert throttling.** Under Protected Speech or Net Neutrality, the throttling's line shows on our own page only;
+     over years it may come out: Grievance +2, ledger 531, and the Covert Measures Exposed scandal (−5 legitimacy).
+872. **A ban.** Ban an organization with media access or throttled: either ends at once (ledger 528 or 532) and both
+     modifiers leave its movement.
+873. **Off and on.** Switch the rule off with media access standing: the modifier leaves the movement; on again, the
+     next quarter puts it back at the rung the country's technology gives.
+874. **U1: Throttling slows a movement.** A throttled movement's support, over the years after the throttling, against
+     its trend before it: it should grow more slowly, as a Rally's speeds it. If it does not, Throttling works through
+     the organization alone (its ceiling and its dues).
+875. **The names.** Before Corporate Management: Crown Patent Override, Official Gazette License and Stamp-Duty
+     Harassment; after it Compulsory Pharmaceutical and Semiconductor Licensing, Public Broadcast Access and Fairness
+     Exclusion; after Computer Networks Open-Weights Mandate, Civic-Mesh Priority and Algorithmic Shadow-Banning.
+
+### Privileges and liabilities, package 5: the overmighty line (items 876 to 885; 2026-12-08)
+
+`docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's fifth package (`private_actors.md` § Privileges and
+Liabilities, "The overmighty line"): what an actor does at Entrenchment 3 or more, an organization's clout below it,
+and counter-polarization. Every figure is a first guess, to be tuned only after item 885.
+
+876. **The line.** Name a firm a National Champion and give it a council seat: its card reads Entrenchment 3 and,
+     below it, Overmighty in red, whose hover lists a firm's effects. Revoke the seat: the line goes. An organization
+     with Legal Recognition, Patronage Appointments and State Media Access reads the same, its hover an organization's.
+877. **A firm's petitions.** An overmighty firm petitions for a law that a movement would rise against, which below the
+     line it waits on. A Friendly Law's pressure on its goal hover reads half again what it read below the line.
+878. **Refusing it.** Refuse an overmighty firm's petition: the hover has a second Grievance line, and its Grievance
+     rises by half its Entrenchment, rounded (2 at Entrenchment 3), on top of the 1. Revoking one of its privileges
+     adds the same on top of the revocation's cost; revoking an organization's adds nothing.
+879. **An organization's clout.** Grant an organization Legal Recognition: its open body's ceiling hover shows the
+     privileges term 3 higher, each local's ceiling follows it, and its Connections grow 2 a year faster. With
+     patronage as well, 6 and 4, beside patronage's own 10 and 5.
+880. **The Demand's far end.** Make a minority's organization overmighty while its Demand is in citizenship or minority
+     rights: at its next turn it asks for the widest law of that ladder its ideology does not oppose and the country
+     can enact, not the next step; a paramilitary that ranks peoples asks for the narrowest. Its page and any petition
+     show the new Demand. Bring it below the line: its next turn's Demand is the next step again.
+881. **The talks.** In talks with an overmighty organization, the counter that drops its Demand says it will refuse.
+     Take it: the organization does not accept that round, as for any counter it would not take.
+882. **Counter-polarization.** With an overmighty organization whose Demand another movement of the country opposes,
+     at the next quarter that movement shows An Overmighty Rival among its modifiers: radicalism +0.05 times the
+     organization's Entrenchment less 2, in quarter steps. Two overmighty organizations it opposes add their parts, up
+     to 3 times. A movement indifferent to the law, or for it, shows nothing.
+883. **The ledger and the notice.** The quarter a movement first shows it, the ledger has a line: on the rival's own
+     line naming the overmighty organization's movement when the rival has an organization, else on the overmighty
+     organization's line naming the rival. The first time in the game, a feed notice names both. Bring the
+     organization below the line and back over: another ledger line, no second notice.
+884. **Off and on.** Switch the rule off: An Overmighty Rival leaves every movement; on again, the next quarter puts it
+     back.
+885. **Beside Cultural Friction.** An AI government gives an actor one privilege at most, so in an observer run no actor
+     crosses the line: confirm that no movement shows An Overmighty Rival by 1900. Then, playing a country with high
+     friction (the United States in the 1880s, say), make a cultural majority or fascist organization overmighty and
+     watch the movements that oppose its Demand for a decade: their radicalism under An Overmighty Rival while Cultural
+     Friction strengthens the organization's own movement. Say whether the two together drive the country toward
+     revolt too fast; the figures are tuned from this.

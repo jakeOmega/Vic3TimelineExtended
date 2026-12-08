@@ -394,6 +394,7 @@ te_pa_ct_terms_cartel = {
 	te_pa_ct_do_$DO$ = { H = cartel T = power }
 	te_pa_ct_do_$DO$ = { H = cartel T = ru }
 	te_pa_ct_do_$DO$ = { H = cartel T = ip }
+	te_pa_ct_do_$DO$ = { H = cartel T = pv }
 	te_pa_ct_do_$DO$ = { H = cartel T = held }
 	te_pa_ct_do_$DO$ = { H = cartel T = rivals }
 }
@@ -402,6 +403,7 @@ te_pa_ct_terms_reg = {
 	te_pa_ct_do_$DO$ = { H = reg T = posture }
 	te_pa_ct_do_$DO$ = { H = reg T = admin }
 	te_pa_ct_do_$DO$ = { H = reg T = conn }
+	te_pa_ct_do_$DO$ = { H = reg T = pv }
 	te_pa_ct_do_$DO$ = { H = reg T = held }
 }
 te_pa_ct_terms_press = {
@@ -411,6 +413,7 @@ te_pa_ct_terms_press = {
 	te_pa_ct_do_$DO$ = { H = press T = assembly }
 	te_pa_ct_do_$DO$ = { H = press T = censorship }
 	te_pa_ct_do_$DO$ = { H = press T = stake }
+	te_pa_ct_do_$DO$ = { H = press T = pv }
 	te_pa_ct_do_$DO$ = { H = press T = held }
 	te_pa_ct_do_$DO$ = { H = press T = rivals }
 }
@@ -419,6 +422,7 @@ te_pa_ct_terms_found = {
 	te_pa_ct_do_$DO$ = { H = found T = posture }
 	te_pa_ct_do_$DO$ = { H = found T = patern }
 	te_pa_ct_do_$DO$ = { H = found T = literacy }
+	te_pa_ct_do_$DO$ = { H = found T = pv }
 	te_pa_ct_do_$DO$ = { H = found T = held }
 }
 te_pa_ct_terms_town = {
@@ -435,6 +439,7 @@ te_pa_ct_terms_lab = {
 	te_pa_ct_do_$DO$ = { H = lab T = mos }
 	te_pa_ct_do_$DO$ = { H = lab T = strict }
 	te_pa_ct_do_$DO$ = { H = lab T = noedge }
+	te_pa_ct_do_$DO$ = { H = lab T = pv }
 	te_pa_ct_do_$DO$ = { H = lab T = held }
 	te_pa_ct_do_$DO$ = { H = lab T = rivals }
 }
@@ -451,6 +456,7 @@ te_pa_ct_terms_org = {
 	te_pa_ct_do_$DO$ = { H = org T = assoc_strike }
 	te_pa_ct_do_$DO$ = { H = org T = assoc_banned }
 	te_pa_ct_do_$DO$ = { H = org T = recog }
+	te_pa_ct_do_$DO$ = { H = org T = pv }
 	te_pa_ct_do_$DO$ = { H = org T = stage }
 	te_pa_ct_do_$DO$ = { H = org T = held }
 	te_pa_ct_do_$DO$ = { H = org T = rivals }
@@ -461,6 +467,7 @@ te_pa_ct_terms_cell = {
 	te_pa_ct_do_$DO$ = { H = cell T = mil }
 	te_pa_ct_do_$DO$ = { H = cell T = police }
 	te_pa_ct_do_$DO$ = { H = cell T = home }
+	te_pa_ct_do_$DO$ = { H = cell T = pv }
 	te_pa_ct_do_$DO$ = { H = cell T = stage }
 	te_pa_ct_do_$DO$ = { H = cell T = held }
 	te_pa_ct_do_$DO$ = { H = cell T = rivals }
@@ -470,6 +477,7 @@ te_pa_ct_terms_arm = {
 	te_pa_ct_do_$DO$ = { H = arm T = posture }
 	te_pa_ct_do_$DO$ = { H = arm T = mil }
 	te_pa_ct_do_$DO$ = { H = arm T = police }
+	te_pa_ct_do_$DO$ = { H = arm T = pv }
 	te_pa_ct_do_$DO$ = { H = arm T = stage }
 	te_pa_ct_do_$DO$ = { H = arm T = held }
 }

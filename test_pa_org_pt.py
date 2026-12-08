@@ -792,16 +792,23 @@ class TalksTest(unittest.TestCase):
     def test_the_counter_and_the_answer(self):
         self.assertEqual((fig("te_pa_org_talks_counter_fv"), fig("te_pa_org_talks_drop_cost"),
                           fig("te_pa_org_talks_pen_step")), (10, 10, 15))
-        for d1, d2, pen, tv in itertools.product((False, True), (False, True), (None, 15, 30), (40, 60, 80)):
-            env = {"te_pa_org_terms_value": tv}
+        # d1 and d2 hold the asks dropped (1 the Demand); past the privileges spec's overmighty line (§ 8.2) an
+        # organization answers 0 to any counter that dropped its Demand
+        for d1, d2, pen, tv, om in itertools.product((None, 1, 3), (None, 1, 2), (None, 15, 30), (40, 60, 80),
+                                                     (False, True)):
+            if d1 is not None and d1 == d2:
+                continue
+            env = {"te_pa_org_terms_value": tv, "te_pa_pv_overmighty": om}
             if d1:
-                env["var:te_pa_org_talks_d1"] = 1
+                env["var:te_pa_org_talks_d1"] = d1
             if d2:
-                env["var:te_pa_org_talks_d2"] = 2
+                env["var:te_pa_org_talks_d2"] = d2
             if pen:
                 env["var:te_pa_org_talks_pen"] = pen
-            want = tv - 10 * d1 - 10 * d2 - (pen or 0)
-            self.assertEqual(val("te_pa_org_talks_answer_value", env), want)
+            want = tv - 10 * (d1 is not None) - 10 * (d2 is not None) - (pen or 0)
+            if om and 1 in (d1, d2):
+                want = 0
+            self.assertEqual(val("te_pa_org_talks_answer_value", env), want, (d1, d2, pen, tv, om))
 
     def test_the_rounds(self):
         tick = one_line(PT_EFFECTS, "te_pa_org_talks_tick")

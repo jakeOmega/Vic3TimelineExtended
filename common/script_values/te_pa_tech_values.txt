@@ -124,6 +124,12 @@ te_pa_rs_steps_value = {
 		limit = { owner = { te_pa_ip_open = yes } }
 		multiply = te_pa_rs_open_factor
 	}
+	# the privileges spec (§ 7.2, grant 4): Compulsory IP Licensing's quarter more. Its gate (Traditional or Strict IP
+	# Protection) and the open laws' never hold together, so the ladder's top stays 20.
+	else_if = {
+		limit = { has_variable = te_pa_pv_ip }
+		multiply = te_pa_pv_ip_research_mult
+	}
 	floor = yes
 	min = 0
 }
@@ -208,6 +214,7 @@ te_pa_ct_lab_raw = {
 	add = te_pa_ct_lab_mos_value
 	add = te_pa_ct_lab_strict_value
 	add = te_pa_ct_lab_noedge_value
+	add = te_pa_ct_lab_pv_value
 }
 te_pa_lab_ceiling_bare = {
 	value = te_pa_ct_lab_raw
@@ -266,6 +273,11 @@ te_pa_lab_ip_factor = {
 	else_if = {
 		limit = { owner = { has_law = law_type:law_strict_ip_protection } }
 		value = te_pa_lab_strict_factor
+	}
+	# the privileges spec (§ 7.2, grant 4): Compulsory IP Licensing halves its edge.
+	if = {
+		limit = { has_variable = te_pa_pv_ip }
+		multiply = te_pa_pv_ip_edge_mult
 	}
 }
 

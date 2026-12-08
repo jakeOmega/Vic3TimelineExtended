@@ -1074,7 +1074,9 @@ class ProofTest(unittest.TestCase):
 
     def test_who_finds_proof(self):
         self.assertEqual(self.tops_with(r"name te_pa_cartel_proven value 1"),
-                         {"te_pa_do_form_cartel", "te_pa_cartel_quarter", "te_pa_expose_cartel", "te_pa_charter_grant"})
+                         {"te_pa_do_form_cartel", "te_pa_cartel_quarter", "te_pa_expose_cartel", "te_pa_charter_grant",
+                          # the privileges spec (§ 4.5): naming a champion under Dirigiste Policy proves its cartel
+                          "te_pa_pv_champ_set"})
         self.assertEqual(self.tops_with(r"name te_pa_cartel_proven value 0"), {"te_pa_do_form_cartel"})
         # the exposure roll is the way in for an unproven one: an inquiry raises its chance (te_pa_inquiry_term) and a
         # buyer's money pushes it (te_pa_expose_push)

@@ -100,6 +100,8 @@
 #                    restored is the nation's (the loser's te_pa_ma_born), not the winner's war-time one
 #   firm_size        (P4 of the play-test notes of 2026-12-04: te_pa_debug_size, from te_pa_size_read at the turn) a
 #                    firm's size, its headquarters' profit over the world's GDP, reads above 0 and below a quarter
+#   pv_movement_sum  (the privileges spec's U2: te_pa_debug_pv_movement_sum, from te_pa_osa_quarter) State Media
+#                    Access's attraction and Rally's on one movement add up, rather than the larger counting alone
 
 # ma_hooks_read (the chassis S4, § 7.7), from te_pa_ma_turn after its voice's temperament is read (scope:te_pa_exec_now
 # the voice, where one was found): the first te_pa_sc_sample movement actors' turns with a voice and support above
@@ -2625,5 +2627,75 @@ te_pa_debug_size = {
 			remove_global_variable = te_pa_sc_size_until
 			remove_global_variable = te_pa_sc_size_early
 		}
+	}
+}
+
+# pv_movement_sum (the privileges spec's U2, package 4): once a game, at an organization's quarter (te_pa_osa_quarter,
+# before it refreshes Rally and the media pair, so both were applied in an earlier pulse), the first movement holding
+# State Media Access's modifier and Rally's, each with its rung kept (te_pa_pv_media_m, te_pa_org_rally_m), and none of
+# the system's other modifiers that move its attraction. Its reading of modifier:political_movement_pop_attraction_mult
+# is taken less that of another movement of its country holding none of them, so whatever the country or the engine
+# adds to every movement cancels. OK: the difference is the sum, 0.1 x (media + rally), within 0.005. BROKEN: it is the
+# larger alone, 0.1 x the larger rung (the engine keeps one copy of a key, not the sum). The two never lie within 0.01
+# of each other (Rally's lowest rung is 0.2). Any other difference (an event's modifier on either movement) gives no
+# verdict, and the next quarter tries again; after five such, BROKEN unread with the last numbers. A country with one
+# movement gives no reading. Fallback: hold each movement to one of the frame's modifiers at a time, the larger
+# counting.
+te_pa_debug_pv_movement_sum = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_pvms_done }
+			has_modifier = te_pa_pv_media
+			has_modifier = te_pa_org_rally
+			has_variable = te_pa_pv_media_m
+			has_variable = te_pa_org_rally_m
+			NOT = { has_modifier = te_pa_org_march }
+			NOT = { has_modifier = te_pa_org_revulsion }
+			NOT = { has_modifier = te_pa_pv_throttle }
+		}
+		save_scope_as = te_pa_sc_pvms_mv
+		owner ?= {
+			random_political_movement = {
+				limit = {
+					NOT = { this = scope:te_pa_sc_pvms_mv }
+					NOT = { has_modifier = te_pa_pv_media }
+					NOT = { has_modifier = te_pa_pv_throttle }
+					NOT = { has_modifier = te_pa_org_rally }
+					NOT = { has_modifier = te_pa_org_march }
+					NOT = { has_modifier = te_pa_org_revulsion }
+				}
+				save_scope_value_as = { name = te_pa_sc_pvms_b value = modifier:political_movement_pop_attraction_mult }
+			}
+		}
+		if = {
+			limit = { exists = scope:te_pa_sc_pvms_b }
+			set_global_variable = { name = te_pa_sc_pvms_own value = te_pa_sc_pvms_own }
+			set_global_variable = { name = te_pa_sc_pvms_media value = var:te_pa_pv_media_m }
+			set_global_variable = { name = te_pa_sc_pvms_rally value = var:te_pa_org_rally_m }
+			set_global_variable = { name = te_pa_sc_pvms_sum value = te_pa_sc_pvms_sum }
+			if = {
+				limit = { te_pa_sc_pvms_off_sum <= 0.005 }
+				set_global_variable = { name = te_pa_sc_pvms_done value = 1 }
+				debug_log = "TE_SELF_CHECK OK pv_movement_sum own=[GetGlobalVariable('te_pa_sc_pvms_own').GetValue|3] media=[GetGlobalVariable('te_pa_sc_pvms_media').GetValue|2] rally=[GetGlobalVariable('te_pa_sc_pvms_rally').GetValue|2] sum=[GetGlobalVariable('te_pa_sc_pvms_sum').GetValue|3] (two of the frame's modifiers on one movement add up) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = { te_pa_sc_pvms_off_max <= 0.005 }
+				set_global_variable = { name = te_pa_sc_pvms_done value = 1 }
+				debug_log = "TE_SELF_CHECK BROKEN pv_movement_sum own=[GetGlobalVariable('te_pa_sc_pvms_own').GetValue|3] media=[GetGlobalVariable('te_pa_sc_pvms_media').GetValue|2] rally=[GetGlobalVariable('te_pa_sc_pvms_rally').GetValue|2] sum=[GetGlobalVariable('te_pa_sc_pvms_sum').GetValue|3] (the movement reads the larger of its two modifiers, not their sum; fallback: hold each movement to one of the frame's modifiers at a time, the larger counting) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_global_variable = te_pa_sc_pvms_miss } }
+					set_global_variable = { name = te_pa_sc_pvms_miss value = 0 }
+				}
+				change_global_variable = { name = te_pa_sc_pvms_miss add = 1 }
+				if = {
+					limit = { global_var:te_pa_sc_pvms_miss >= 5 }
+					set_global_variable = { name = te_pa_sc_pvms_done value = 1 }
+					debug_log = "TE_SELF_CHECK BROKEN pv_movement_sum own=[GetGlobalVariable('te_pa_sc_pvms_own').GetValue|3] media=[GetGlobalVariable('te_pa_sc_pvms_media').GetValue|2] rally=[GetGlobalVariable('te_pa_sc_pvms_rally').GetValue|2] sum=[GetGlobalVariable('te_pa_sc_pvms_sum').GetValue|3] (unread: five readings matched neither the sum nor the larger alone; modifier:political_movement_pop_attraction_mult may not read a movement's own modifiers, so read a movement's growth in game instead) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+		}
+		clear_saved_scope = te_pa_sc_pvms_mv
 	}
 }

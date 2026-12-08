@@ -243,8 +243,12 @@ class OutsideMoneyTest(unittest.TestCase):
         values = read(ACTIONS_VALUES)
         self.assertNotIn("te_pa_levy_take_value", values)
         quarter = code(block(ACTIONS_VALUES, "te_pa_levy_quarter_value"))
-        self.assertIn("value = te_pa_v_rent_q", quarter)
+        # the privileges spec (§ 4.4, call 28): the share of a quarter's rents at the firm's rate, held to its Funds,
+        # so a firm at its Funds capacity, which keeps nothing back, still pays
+        self.assertIn("value = te_pa_funds_quarter multiply = { value = te_pa_cartel_funds_factor subtract = 1 "
+                      "divide = te_pa_cartel_funds_factor }", re.sub(r"\s+", " ", quarter))
         self.assertIn("multiply = te_pa_levy_share", quarter)
+        self.assertIn("max = te_pa_v_funds", quarter)
         self.assertIn("set_variable = { name = te_pa_rent_q value = te_pa_ret_rent_value }",
                       code(block(CORE_EFFECTS, "te_pa_retain_quarter")))
 

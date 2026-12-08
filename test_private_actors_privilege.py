@@ -315,7 +315,7 @@ class PayTest(unittest.TestCase):
         label, names = gen_budget_breakdown.SOURCES["expense"]["energy_industry"]
         self.assertIn(MODIFIER, names)
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization" / "english").glob("*.yml"))
-        self.assertRegex(loc, rf'\n {MODIFIER}:0 "Concession Privileges"')
+        self.assertRegex(loc, rf'\n {MODIFIER}:0 "Concession Subsidies"')
         self.assertRegex(loc, rf'\n {MODIFIER}_desc:0 "')
 
     def test_the_host_modifier_follows_the_pattern(self):
@@ -379,7 +379,7 @@ class PayTest(unittest.TestCase):
                                r"\s*te_pa_drop = \{ VAR = te_pa_cn_priv_wk \}")
 
     def test_the_teardown_takes_the_privileges(self):
-        # Review Focus 5: the rule switched off with Concession Privileges on a budget
+        # Review Focus 5: the rule switched off with Concession Subsidies on a budget
         body = block(self.effects, "te_pa_abroad_teardown")
         self.assertIn(f"remove_modifier = {MODIFIER}", body)
         self.assertIn("te_pa_drop = { VAR = te_pa_cn_priv_wk }", body)

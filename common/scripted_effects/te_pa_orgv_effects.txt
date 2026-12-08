@@ -103,6 +103,16 @@ te_pa_orgv_turn = {
 				te_pa_drop = { VAR = te_pa_org_demand }
 			}
 		}
+		# The privileges spec § 8.2: past the overmighty line, a Demand on a breadth ladder its type has a way on goes to
+		# the ladder's far end (te_pa_gen_od_far), not the next rung.
+		if = {
+			limit = {
+				has_variable = te_pa_org_demand
+				te_pa_pv_overmighty = yes
+				te_pa_gen_od_far > 0
+			}
+			set_variable = { name = te_pa_org_demand value = te_pa_gen_od_far }
+		}
 		te_pa_orgv_od_selfcheck = yes
 		# Slice C: the National organization's Autonomy reading and its Parallel Administration's income
 		# (te_pa_orgv_c_effects.txt).

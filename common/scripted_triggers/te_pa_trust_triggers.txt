@@ -20,9 +20,10 @@ te_pa_cartel_utility = {
 }
 
 # The antitrust law in force lets the firm hold a cartel lawfully: Guilds and Chartered Monopolies, Freedom of
-# Contract, Regulated Utilities outside infrastructure and utilities, or Dirigiste Policy for a Favored firm; or it
-# holds a monopoly charter (Task 4b, § 6.5). Under
-# any other (Antitrust Enforcement, Regulated Utilities in its own sectors, Dirigiste Policy for a firm not Favored)
+# Contract, Regulated Utilities outside infrastructure and utilities, or Dirigiste Policy for a National Champion (the
+# privileges spec § 4.5: the grant, te_pa_pv_champ, which the Favored posture was until then); or it holds a monopoly
+# charter (Task 4b, § 6.5). Under
+# any other (Antitrust Enforcement, Regulated Utilities in its own sectors, Dirigiste Policy for a firm not a champion)
 # a cartel is illegal and forms unproven: the state sees it, and lacks the evidence a suit needs (te_pa_cartel_proven).
 # Holding H (cartel, reg, press, found, town, lab) is one the state doesn't know (second pass; § 4.6): a captured
 # regulator not known (te_pa_reg_known unset or 0). Only it can be secret, and only its trigger reads the mark: one
@@ -54,22 +55,18 @@ te_pa_cartel_lawful = {
 		}
 		AND = {
 			owner = { has_law = law_type:law_dirigisme }
-			var:te_pa_posture ?= 1
+			has_variable = te_pa_pv_champ
 		}
 	}
 }
 
 # Company scope. Its cartel is proven by its grant (pa7: a lawful cartel has nothing to hide, so it is proven at its
-# forming and at its quarter): lawful by the law in force or by a charter, not by a Favored posture alone under
-# Dirigiste Policy. The posture buttons are free and instant, so Favoring a firm across its turn or its quarter and
-# Restraining it after would prove any cartel without the roll (review, 2026-12-02). A Favored cartel there still reads
-# lawful everywhere (te_pa_cartel_lawful); it is only not proven by it.
+# forming and at its quarter): lawful by the law in force, by a charter, or by a National Champion grant under
+# Dirigiste Policy (the privileges spec § 4.5). Every way to be lawful is now a grant or a law, so lawful is proven:
+# the workaround for the Favored posture, which a free and instant button could toggle across a quarter (review,
+# 2026-12-02), went with the posture's legal effects.
 te_pa_cartel_proven_by_grant = {
 	te_pa_cartel_lawful = yes
-	OR = {
-		has_variable = te_pa_charter
-		NOT = { owner = { has_law = law_type:law_dirigisme } }
-	}
 }
 
 # Regulated Utilities caps the cartel at te_pa_cartel_ru_cap outside infrastructure and utilities.
@@ -115,10 +112,11 @@ te_pa_law_threatens_cartel = {
 	te_pa_gen_enacting_outlaws_cartel = yes
 }
 
-# A Favored firm's cartel is immune from suit while the antitrust law carries National Champion Exemption (§ 6.7).
-# Task 4b's suit reads it.
+# A National Champion's cartel is immune from suit while the antitrust law carries National Champion Exemption (§ 6.7;
+# the privileges spec § 4.5: the grant, te_pa_pv_champ, which the Favored posture was until then). Task 4b's suit
+# reads it.
 te_pa_cartel_immune = {
-	var:te_pa_posture ?= 1
+	has_variable = te_pa_pv_champ
 	owner = {
 		active_law:lawgroup_antitrust ?= { has_amendment = amendment_type:amendment_national_champion_exemption }
 	}

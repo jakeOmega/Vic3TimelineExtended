@@ -78,6 +78,9 @@ te_pa_monthly = {
 			remove_variable = te_pa_off_month
 			remove_variable = te_pa_off_gap
 		}
+		# The privileges spec § 12 (call 22): once a save, Charter and Levy stamped with the month, and a player's
+		# Favored firm whose cartel the posture made lawful or immune named a champion, before any quarter reads one.
+		te_pa_pv_migrate_if = yes
 		# The rule is on again: the next teardown walks the foundations' states afresh (te_pa_trust_teardown).
 		if = {
 			limit = { has_global_variable = te_pa_found_torn }
@@ -264,6 +267,10 @@ te_pa_monthly = {
 		# month it opens, and the pulse's one refresh.
 		te_pa_press_month = yes
 		remove_variable = te_pa_press_in_pulse
+		# The privileges spec § 5.1: a champion whose law has gone ends, then the grants' four country modifiers and
+		# the resentful groups', their one refresh in the pulse (te_pa_pv_effects.txt), after every step of the month
+		# that can grant or end one. A grant made inside the pulse deferred its refresh to here (te_pa_pv_refresh).
+		te_pa_pv_month = yes
 		# Organizations A1b (§ 9.1, § 10.5, § 21.11): the state's actions' country costs, political violence and the
 		# alerts' counts at the month's end, their one refresh site (te_pa_osa_effects.txt); nothing where no
 		# organization can be hosted and none of their costs stands.
@@ -359,6 +366,8 @@ te_pa_turn = {
 	save_scope_as = te_pa_firm
 	# The year's fade of Grievance, first, so everything this turn reads (Boldness, a rescue's terms) reads it faded.
 	te_pa_griev_fade_year = yes
+	# The privileges spec § 5.3: Burden's Grievance, after the fade, so the year's figure reads it.
+	te_pa_pv_turn = yes
 	te_pa_gen_assess = yes
 	te_pa_read_position = yes
 	# Second pass: the headquarters and Market Power (before the seat, which records the headquarters' state beside it,
@@ -962,6 +971,9 @@ te_pa_quarter = {
 		# a concession's privilege is paid at its own step in te_pa_abroad_firm_quarter, after the buying at home.
 		te_pa_accrue = yes
 		te_pa_strength_quarter_start = yes
+		# The privileges spec § 7.2, grant 3: a procurement contract's payments since the last credit, before the
+		# relief line's quarter moves the sums credited into the Funds cap's room (te_pa_pv_effects.txt).
+		te_pa_pv_proc_quarter = yes
 		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
 		# (te_pa_relief_effects.txt).
 		te_pa_relief_firm_quarter = yes
@@ -991,6 +1003,9 @@ te_pa_quarter = {
 		}
 		te_pa_ma_quarter_one = yes
 	}
+	# The privileges spec § 8.2: counter-polarization, once every movement actor's quarter has run, so each reads its
+	# Demand as its turn left it (te_pa_pv_effects.txt).
+	te_pa_pv_counter_quarter = yes
 	# Organizations C (§ 14): the identity slots ranked, once every movement actor's quarter has run, before the rows'
 	# sweep (te_pa_org_slots_rank, te_pa_org_slot_effects.txt). Never on an uprising while its war runs, so it holds no
 	# slot the merge could give a government that won.
@@ -1004,6 +1019,8 @@ te_pa_quarter = {
 	te_pa_rows_sweep = yes
 	# An AI government's action against a cartel whose price passes its line (§ 12.1).
 	te_pa_sa_ai_quarter = yes
+	# The privileges spec § 10: an AI government's grant, at most one a quarter (te_pa_pv_effects.txt).
+	te_pa_pv_ai_quarter = yes
 	# Organizations A1b (§ 15): the org_ai_suppress self-check's read at the armed country's quarter, before its pairing
 	# and whether or not the AI governs it (#2302); then an AI government's action against its organizations, one a
 	# quarter, and vanilla's suppression paired with each one's posture (te_pa_osa_effects.txt).
@@ -1019,7 +1036,7 @@ te_pa_quarter = {
 	# (te_pa_abroad_effects.txt).
 	te_pa_ex_ai_quarter = yes
 	te_pa_ab_refresh = yes
-	# The Concessions track's C3: Concession Privileges, this country's cost of the foreign concessions in its states,
+	# The Concessions track's C3: Concession Subsidies, this country's cost of the foreign concessions in its states,
 	# from what each paid its firm a week at its last quarter (plan P11; te_pa_abroad_effects.txt).
 	te_pa_cn_host_refresh = yes
 	# Task 10: the country modifiers of defiance, a broken pledge, a reversal and a play pressed; an AI government's
@@ -1240,9 +1257,10 @@ te_pa_stand_set = {
 }
 
 # Company scope, the quarter (te_pa_accrue). Favored's third effect (§ 4.7): while another firm of its country in its
-# sector (the same main building type, te_pa_g_main, which each firm's turn writes) is Favored, its Standing with the
-# state falls by te_pa_favored_rival_stand, held at 0 or more. Once a quarter whatever the number of Favored rivals.
-# A firm whose turn has not yet read its sector (te_pa_g_main 0) has no rivals.
+# sector (the same main building type, te_pa_g_main, which each firm's turn writes) is Favored, its Connections fall by
+# te_pa_favored_rival_conn, held at 0 or more (the privileges spec § 4.5, call 24: Standing until then; through
+# te_pa_conn_set as won or lost by events, ev). Once a quarter whatever the number of Favored rivals. A firm whose turn
+# has not yet read its sector (te_pa_g_main 0) has no rivals.
 te_pa_favored_rival_quarter = {
 	save_scope_as = te_pa_fr_firm
 	if = {
@@ -1258,7 +1276,7 @@ te_pa_favored_rival_quarter = {
 				}
 			}
 		}
-		te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }
+		te_pa_conn_set = { TO = te_pa_conn_after_favored_rival WHY = ev }
 	}
 }
 
@@ -1350,6 +1368,8 @@ te_pa_row_sync = {
 			set_variable = { name = te_pa_inquiry_shown value = 1 }
 		}
 		set_variable = { name = te_pa_levy_shown value = te_pa_levy_shown_value }
+		# The privileges spec § 7.2, grant 5: a quarter's Golden Share as the row's hover shows it.
+		set_variable = { name = te_pa_pv_gold_shown value = te_pa_pv_gold_shown_value }
 		# Task 5a: what it has put behind its side of the law being enacted openly (0 for a firm that has spent on none;
 		# its secret part joins at its exposure).
 		set_variable = { name = te_pa_side_shown value = 0 }
@@ -1395,6 +1415,8 @@ te_pa_row_sync = {
 		te_pa_rec_sync = { H = lab }
 		var:te_pa_row ?= {
 			set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
+			# The privileges spec § 11: the grants card's fields (te_pa_gen_pv_row_copy, generated from PV_GRANTS).
+			te_pa_gen_pv_row_copy = yes
 			# Task 8: the relief line and retrenchment, for the detail's lines and the End the Relief Line button.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_left TO = te_pa_r_rl_left }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_weekly_shown TO = te_pa_r_rl_weekly }
@@ -1607,12 +1629,14 @@ te_pa_row_sync = {
 			# No GUI reads the move's fields since W1 (te_pa_r_move_*, below too): the petition box reads the move live.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_kind TO = te_pa_r_move_kind }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_months TO = te_pa_r_move_months }
-			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_charter TO = te_pa_r_charter }
+			# The privileges spec § 4.4: Charter and Levy hold the month they began, and the row a flag.
+			te_pa_copy_flag = { FIRM = te_pa_sync_firm FROM = te_pa_charter TO = te_pa_r_charter }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ch_left TO = te_pa_r_ch_left }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_case_left TO = te_pa_r_case }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inquiry_shown TO = te_pa_r_inquiry }
-			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_levy TO = te_pa_r_levy }
+			te_pa_copy_flag = { FIRM = te_pa_sync_firm FROM = te_pa_levy TO = te_pa_r_levy }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_levy_shown TO = te_pa_r_levy_take }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pv_gold_shown TO = te_pa_r_gold_take }
 			# Task 5a: what it has put behind its side of the law being enacted (and which side), its campaign money in
 			# all: the open part, and the secret part once exposed (§ 4.6: the row is public, so its secret money names
 			# no author until then).
@@ -1681,6 +1705,9 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_attach TO = te_pa_r_bd_attach }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_cn_shown TO = te_pa_r_bd_cn }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_reach TO = te_pa_r_bd_reach }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_entr TO = te_pa_r_bd_entr }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_favor TO = te_pa_r_bd_favor }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_gold TO = te_pa_r_bd_gold }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy_shown TO = te_pa_r_defy }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pp_shown TO = te_pa_r_pp_months }
@@ -1762,6 +1789,8 @@ te_pa_row_sync = {
 		# seat; Favor and its year. Its goals, holdings and moves join with the modules that bring them (S5); S3 draws it.
 		var:te_pa_row ?= {
 			set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
+			# The privileges spec § 11: the grants card's fields (te_pa_gen_pv_row_copy, generated from PV_GRANTS).
+			te_pa_gen_pv_row_copy = yes
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cond TO = te_pa_r_cond }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
@@ -1829,6 +1858,11 @@ te_pa_bd_write = {
 	set_variable = { name = te_pa_bd_attach value = te_pa_bd_attach_value }
 	set_variable = { name = te_pa_bd_cn value = te_pa_bd_cn_value }
 	set_variable = { name = te_pa_bd_reach value = te_pa_bd_reach_value }
+	# The privileges spec § 5.2 and § 9: Entrenchment's term and Favor's, the trade the frame is about.
+	set_variable = { name = te_pa_bd_entr value = te_pa_bd_entr_value }
+	set_variable = { name = te_pa_bd_favor value = te_pa_bd_favor_value }
+	# The privileges spec § 7.2, grant 5: a Golden Share's veto at the board.
+	set_variable = { name = te_pa_bd_gold value = te_pa_bd_gold_value }
 	set_variable = { name = te_pa_ladder_bold value = te_pa_ladder_bold_value }
 	set_variable = { name = te_pa_bd_cn_shown value = te_pa_bd_cn_shown_value }
 	set_variable = { name = te_pa_ladder_bold_shown value = te_pa_ladder_bold_shown_value }
@@ -2308,6 +2342,8 @@ te_pa_teardown = {
 	te_pa_trust_teardown = yes
 	# Task 4b: the declared move and its candidates (the alerts' conditions), and the actions' approval modifiers.
 	te_pa_actions_teardown = yes
+	# The privileges spec § 12: the grants' four country modifiers and the groups' resentment; the stamps stay.
+	te_pa_pv_teardown = yes
 	# Task 5a: the patronage modifiers (country), the Politics section's rows and the presses' list.
 	te_pa_politics_teardown = yes
 	# Task 7: the laboratories' modifiers (country, te_pa_tech_effects.txt).
@@ -2416,6 +2452,8 @@ te_pa_resume = {
 	# (the press, a speed, a patronage wager) are te_pa_politics_resume's, above.
 	# Task 4a: a stall's wait (te_pa_trust_effects.txt).
 	te_pa_trust_resume = yes
+	# The privileges spec § 4.3: a firm's grants' stamps, so tenure pauses while the rule is off (te_pa_pv_effects.txt).
+	te_pa_pv_resume = yes
 	# Task 6: arbitration, strikebreaking's bar and its secret's exposure (te_pa_workforce_effects.txt).
 	te_pa_workforce_resume = yes
 	# Task 7: the wait before another laboratory (te_pa_tech_effects.txt).

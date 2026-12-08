@@ -487,6 +487,8 @@ law_intrusive_surveillance = {
 		# these should be shown"): the yearly chance that an organization's secret holdings are exposed
 		# (te_pa_osa_expose_laws). A firm's chance takes nothing here, as under Minimal Privacy Protection.
 		country_org_exposure_add = 10
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -1779,6 +1781,11 @@ law_open_government = {
 		# Private Actors (the owner, 2026-12-04: "Open government or freedom of information should increase it for
 		# regulators"), a first guess: the yearly chance that a captured regulator is exposed (te_pa_expose_reg_value)
 		country_captured_regulator_exposure_add = 10
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a procurement contract's authority is dearer, and each Patronage Appointments costs legitimacy.
+		country_pv_proc_cost_mult = 0.25
+		country_pv_pat_legit_add = 3
+		country_pv_media_cost_mult = 0.25
+		country_pv_media_legit_add = 2
 	}
 
 	ai_enact_weight_modifier = {
@@ -3544,6 +3551,7 @@ law_directed_credit_development_banks = {
 		# Development banks co-finance priority sectors: two directed-credit
 		# sectors at once instead of one (banking_directed_credit_slots_free).
 		country_directed_credit_sectors_add = 1
+		country_pv_gold_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -3730,6 +3738,8 @@ law_state_controlled_internet = {
 		# 1.14 battle war support: mirrors vanilla law_censorship
 		country_war_support_battles_increase_mult = -0.1
 		country_war_support_battles_decrease_mult = -0.2
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -3755,6 +3765,8 @@ law_net_neutrality = {
 		country_intelligence_capacity_add = 1
 		country_war_support_battles_increase_mult = 0.15
 		country_war_support_battles_decrease_mult = 0.15
+		country_pv_media_cost_mult = 0.25
+		country_pv_media_legit_add = 2
 	}
 
 	ai_enact_weight_modifier = {
@@ -4139,6 +4151,8 @@ law_guilds_chartered_monopolies = {
 	modifier = {
 		country_company_throughput_bonus_add = -0.1 # premodern monopolies are inefficient
 		country_wealth_concentration_economy_add = 5	# Wealth Concentration's economic laws term (spec §4.2)
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a procurement contract's authority is cheaper here.
+		country_pv_proc_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4175,6 +4189,9 @@ law_freedom_of_contract = {
 		building_minimum_wage_mult = -0.05                              # employers can negotiate wage floors down
 		state_bureaucracy_population_base_cost_factor_mult = -0.05      # less labor-regulation paperwork
 		country_wealth_concentration_economy_add = 5                    # Wealth Concentration's economic laws term (spec §4.2)
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a procurement contract's authority is dearer here.
+		country_pv_proc_cost_mult = 0.25
+		country_pv_gold_cost_mult = 0.5
 	}
 
 	ai_enact_weight_modifier = {
@@ -4209,6 +4226,8 @@ law_trust_busting = {
 		# Small business against the trusts (ig attraction design § 6.4,
 		# docs/superpowers/specs/2026-11-28-ig-attraction-expectations-design.md)
 		interest_group_ig_petty_bourgeoisie_pop_attraction_mult = 0.15
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ip_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4264,6 +4283,12 @@ law_dirigisme = {
 		country_government_dividends_efficiency_add = 0.05
 		state_export_advantage_mult = 0.1
 		state_trade_advantage_mult = 0.1
+		# Private Actors, the privileges spec § 7.2 (grant 7) and § 6.1: a National Champion's, a Council Seat's and a
+		# procurement contract's upkeep are cheaper here (te_pa_pv_modifier_types.txt; read by te_pa_gen_pv_law_<id>).
+		country_pv_champ_cost_mult = -0.25
+		country_pv_seat_cost_mult = -0.25
+		country_pv_proc_cost_mult = -0.25
+		country_pv_gold_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4387,6 +4412,8 @@ law_ministry_of_war = {
 
 	modifier = {
 		country_institution_ministry_of_war_max_investment_add = 3
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a procurement contract's authority is cheaper here.
+		country_pv_proc_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4455,6 +4482,8 @@ law_ministry_of_commerce = {
 
 	modifier = {
 		country_institution_ministry_of_commerce_max_investment_add = 1
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a procurement contract's authority is cheaper here.
+		country_pv_proc_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4872,6 +4901,8 @@ law_ministry_of_intelligence_and_security = {
 	modifier = {
 		country_institution_ministry_of_intelligence_and_security_max_investment_add = 2
 		country_legislative_override_capacity_add = 1
+		country_pv_ovs_cost_mult = -0.25
+		country_pv_ovo_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -4992,6 +5023,8 @@ law_ministry_of_propaganda = {
 		# 1.14 battle war support: spin machine, wins amplified and losses spun; always stacks on law_outlawed_dissent (unlocking law)
 		country_war_support_battles_increase_mult = 0.15
 		country_war_support_battles_decrease_mult = -0.15
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -5068,6 +5101,7 @@ law_ministry_of_science = {
 
 	modifier = {
 		country_institution_ministry_of_science_max_investment_add = 3
+		country_pv_ip_cost_mult = -0.25
 	}
 
 	can_impose = {
@@ -5155,6 +5189,8 @@ law_ministry_of_thought_control = {
 	modifier = {
 		country_institution_ministry_of_thought_control_max_investment_add = 3
 		country_legislative_override_capacity_add = 2
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -5209,6 +5245,7 @@ law_ministry_of_consumer_protection = {
 
 	modifier = {
 		country_institution_ministry_of_consumer_protection_max_investment_add = 2
+		country_pv_ovs_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -5499,6 +5536,8 @@ law_neocameralism = {
 		# Private Actors (pa5): every request to a firm costs less Favor (te_pa_fv_law_factor): the state is a
 		# joint-stock corporation whose shareholders control government, so the firms are asked from inside the house
 		country_firm_favor_price_mult = -0.5
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a Council Seat's upkeep is cheaper here.
+		country_pv_seat_cost_mult = -0.25
 	}
 
 	ai_will_do = {
@@ -5882,6 +5921,8 @@ law_automated_bureaucracy = {
 		# An apparatus without discretion carries out what it is told, as the
 		# ruler's own appointees do (Appointed Bureaucrats +1).
 		country_legislative_override_capacity_add = 1
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): each Patronage Appointments costs legitimacy here.
+		country_pv_pat_legit_add = 3
 	}
 
 	ai_enact_weight_modifier = {
@@ -6129,6 +6170,9 @@ law_liquid_democracy = {
 		political_movement_radicalism_from_enactment_disapproval_mult = -0.25
 		# Putting each question to a nation takes time.
 		country_law_enactment_speed_mult = -0.1
+		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a Council Seat's upkeep is dearer, and each Patronage Appointments costs legitimacy.
+		country_pv_seat_cost_mult = 0.25
+		country_pv_pat_legit_add = 3
 	}
 
 	ai_enact_weight_modifier = {

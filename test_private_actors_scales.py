@@ -34,7 +34,8 @@ LEDGER_EFFECTS = "common/scripted_effects/te_pa_ledger_effects.txt"
 POLITICS_EFFECTS = "common/scripted_effects/te_pa_politics_effects.txt"
 ABROAD_EFFECTS = "common/scripted_effects/te_pa_abroad_effects.txt"
 
-TERMS = ("base", "temper", "swing", "griev", "power", "funds", "attach", "cn", "reach")
+# the privileges spec (§ 5.2) adds Entrenchment, which raises it, and Favor, which lowers it
+TERMS = ("base", "temper", "swing", "griev", "power", "funds", "attach", "cn", "reach", "entr", "favor", "gold")
 
 
 def read(rel) -> str:
@@ -85,7 +86,7 @@ class BoldnessTermsTest(unittest.TestCase):
         self.assertEqual(re.findall(r"(?:value|add) = (te_pa_bd_\w+_value)", bold),
                          [f"te_pa_bd_{t}_value" for t in TERMS])
         self.assertNotIn("subtract", bold, "every term carries its own sign")
-        self.assertLess(bold.index("te_pa_bd_reach_value"), bold.index("min = 0"))
+        self.assertLess(bold.index("te_pa_bd_favor_value"), bold.index("min = 0"))
         self.assertIn("max = 100", bold)
         values = all_values()
         for t in TERMS:
@@ -94,6 +95,7 @@ class BoldnessTermsTest(unittest.TestCase):
         for t in ("attach", "cn", "reach"):
             with self.subTest(term=t):
                 self.assertIn("multiply = -1", values[f"te_pa_bd_{t}_value"])
+        self.assertRegex(values["te_pa_bd_favor_value"], r"value = 0\s+subtract = \{")
         # One writer puts each term and the total on the firm, and the row copies each.
         write = block(CORE_EFFECTS, "te_pa_bd_write")
         for t in TERMS:

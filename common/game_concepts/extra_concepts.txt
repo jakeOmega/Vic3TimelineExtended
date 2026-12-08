@@ -466,11 +466,18 @@ concept_te_pa_firm_research = {}
 concept_te_pa_posture = {}
 concept_te_pa_petition = {}
 # The Concessions track's two, the same way: Legal Basis (no plain label names it alone, so its name is its own) and
-# Privilege (named from te_pa_aw_l_priv, which the labels that name it print as te_pa_link_privilege).
+# Subsidy, the concession payment (named from te_pa_aw_l_priv, which the labels that name it print as
+# te_pa_link_privilege; the key keeps its old name, the privileges spec § 13).
 concept_te_pa_basis = {}
 concept_te_pa_privilege = {}
 # The third pass's Favor: what the government has in hand with a firm (te_pa_favor_effects.txt).
 concept_te_pa_favor = {}
+# The privileges spec (te_pa_pv_effects.txt, 2026-12-07): a grant that favors an actor or restrains it, and what each
+# builds (the grants card on the actor's page).
+concept_te_pa_pv_privilege = {}
+concept_te_pa_pv_liability = {}
+concept_te_pa_pv_entr = {}
+concept_te_pa_pv_burden = {}
 # The rights track's third pass (2026-11-30): the reach of a petition for investment rights, how attainable the rights
 # are against the country that grants them, and its words as keywords, as the reasons are (te_pa_rp_box_word,
 # te_pa_rp_row_word, te_pa.160's reach sentence; te_pa_rights_triggers.txt § The grantor and the reach).

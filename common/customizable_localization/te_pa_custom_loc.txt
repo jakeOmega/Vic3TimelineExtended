@@ -1184,6 +1184,208 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 474 }
 		localization_key = te_pa_ledger_verb_474
 	}
+	# The privileges spec (te_pa_pv_effects.txt, 480-489): a champion named, revoked, ended by law or by the save's
+	# migration, and a charter revoked.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 480 }
+		localization_key = te_pa_ledger_verb_480
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 481 }
+		localization_key = te_pa_ledger_verb_481
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 482 }
+		localization_key = te_pa_ledger_verb_482
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 483 }
+		localization_key = te_pa_ledger_verb_483
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 484 }
+		localization_key = te_pa_ledger_verb_484
+	}
+	# The privileges spec's package 2 (485-493): a council seat, a procurement contract and patronage given, revoked
+	# and ended by a law (patronage also by a ban).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 485 }
+		localization_key = te_pa_ledger_verb_485
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 486 }
+		localization_key = te_pa_ledger_verb_486
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 487 }
+		localization_key = te_pa_ledger_verb_487
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 488 }
+		localization_key = te_pa_ledger_verb_488
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 489 }
+		localization_key = te_pa_ledger_verb_489
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 490 }
+		localization_key = te_pa_ledger_verb_490
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 491 }
+		localization_key = te_pa_ledger_verb_491
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 492 }
+		localization_key = te_pa_ledger_verb_492
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 493 }
+		localization_key = te_pa_ledger_verb_493
+	}
+	# The privileges spec's package 3 (500-517): Special Oversight imposed by agreement or against its will, lifted,
+	# enforced and lapsed (a firm's 500-504, an organization's 510-514), a Golden Share the same (505-509), a covert
+	# oversight exposed (515), a Golden Share ended by the economic law (516) and an organization's oversight by its
+	# ban (517).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 500 }
+		localization_key = te_pa_ledger_verb_500
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 501 }
+		localization_key = te_pa_ledger_verb_501
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 502 }
+		localization_key = te_pa_ledger_verb_502
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 503 }
+		localization_key = te_pa_ledger_verb_503
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 504 }
+		localization_key = te_pa_ledger_verb_504
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 505 }
+		localization_key = te_pa_ledger_verb_505
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 506 }
+		localization_key = te_pa_ledger_verb_506
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 507 }
+		localization_key = te_pa_ledger_verb_507
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 508 }
+		localization_key = te_pa_ledger_verb_508
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 509 }
+		localization_key = te_pa_ledger_verb_509
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 510 }
+		localization_key = te_pa_ledger_verb_510
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 511 }
+		localization_key = te_pa_ledger_verb_511
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 512 }
+		localization_key = te_pa_ledger_verb_512
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 513 }
+		localization_key = te_pa_ledger_verb_513
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 514 }
+		localization_key = te_pa_ledger_verb_514
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 515 }
+		localization_key = te_pa_ledger_verb_515
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 516 }
+		localization_key = te_pa_ledger_verb_516
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 517 }
+		localization_key = te_pa_ledger_verb_517
+	}
+	# The privileges spec's package 4 (520-532): Compulsory IP Licensing imposed by agreement or against its will,
+	# lifted, enforced and lapsed (520-524) and ended by the law or the laboratory's loss (525); State Media Access given
+	# and revoked (526, 527) and Throttling imposed and lifted (529, 530), each ended by the ban (528, 532); a covert
+	# throttling exposed (531).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 520 }
+		localization_key = te_pa_ledger_verb_520
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 521 }
+		localization_key = te_pa_ledger_verb_521
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 522 }
+		localization_key = te_pa_ledger_verb_522
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 523 }
+		localization_key = te_pa_ledger_verb_523
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 524 }
+		localization_key = te_pa_ledger_verb_524
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 525 }
+		localization_key = te_pa_ledger_verb_525
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 526 }
+		localization_key = te_pa_ledger_verb_526
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 527 }
+		localization_key = te_pa_ledger_verb_527
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 528 }
+		localization_key = te_pa_ledger_verb_528
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 529 }
+		localization_key = te_pa_ledger_verb_529
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 530 }
+		localization_key = te_pa_ledger_verb_530
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 531 }
+		localization_key = te_pa_ledger_verb_531
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 532 }
+		localization_key = te_pa_ledger_verb_532
+	}
+	# The privileges spec's package 5 (540, 541): counter-polarization, on the rival's line when the rival is an
+	# organization (540) and else on the overmighty organization's (541), the other named by te_pa_l_rival.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 540 }
+		localization_key = te_pa_ledger_verb_540
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 541 }
+		localization_key = te_pa_ledger_verb_541
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -2450,6 +2652,11 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 22 }
 		localization_key = te_pa_why_22
+	}
+	# The privileges spec § 10: an AI government's Grant of a charter withheld from a firm holding another privilege
+	text = {
+		trigger = { var:te_pa_l_why ?= 23 }
+		localization_key = te_pa_why_23
 	}
 	# The third pass's Favor: an AI government's request (te_pa_fv_ai_quarter, te_pa_fv_why 200 to 203)
 	text = {
