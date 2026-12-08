@@ -5003,8 +5003,8 @@ first guess.
      its group's Patronage go at the next refresh. Revoke Patronage: its own group, not an executive's, loses approval.
 844. **The AI.** In an unattended run, an AI government with no champion to name gives a Favored firm whose group governs
      a seat; at war, a Favored arms or shipbuilding firm a contract; and a Favored, Militant organization whose group
-     governs patronage. One grant a quarter, none to an actor that already holds a privilege, none again to the same one
-     within ten years.
+     governs patronage. One grant a quarter, none taking one actor's privileges past 3 in weight (until 2026-12-08:
+     none to an actor that already held a privilege), none again to the same one within ten years.
 845. **The names.** Before Corporate Management the three read Board of Trade Seat, Purveyance Charter and Sinecures
      and Prefectures; after it Sectoral Advisory Board, Standing State Contract and Civil-Service Quotas; after Computer
      Networks Policy Council Seat, Standing Procurement and Directorate Appointments, on the cards and in the ceilings'
@@ -5140,8 +5140,8 @@ session (the GUI cards and every text follow it) or wait for the owner's call on
      organization below the line and back over: another ledger line, no second notice.
 884. **Off and on.** Switch the rule off: An Entitled Rival leaves every movement; on again, the next quarter puts it
      back.
-885. **Beside Cultural Friction.** An AI government gives an actor one privilege at most, so in an observer run no actor
-     crosses the line: confirm that no movement shows An Entitled Rival by 1900. Then, playing a country with high
+885. **Beside Cultural Friction.** An AI government lets an actor's privileges weigh at most 3, so in an observer run
+     no actor crosses the line: confirm that no movement shows An Entitled Rival by 1900. Then, playing a country with high
      friction (the United States in the 1880s, say), make a cultural majority or fascist organization Entitled and
      watch the movements that oppose its Demand for a decade: their radicalism under An Entitled Rival while Cultural
      Friction strengthens the organization's own movement. Say whether the two together drive the country toward
@@ -5386,3 +5386,14 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
 944. **The contract at weight 1.** Granting a contract pays 10 Favor (not 20); a firm with a charter and a contract is
      not Entitled at once (3), and reaches 3.75 at fifteen years; revoking costs 2 Grievance, 20 Favor and 2 approval at
      tenure 0.
+
+### The AI's weight rule (items 945 to 947; 2026-12-08)
+
+945. **More than one privilege, never Entitled.** An observer run to 1900: some AI-run firms hold two privileges (a
+     seat and a contract, say), none of them a charter with a champion, and no actor's card ever reads Entitled. A
+     firm's privileges never weigh more than 3 on its grants card.
+946. **The charter petition.** An AI government answers a charter petition from a firm with a seat (weight 1) as its
+     weights say; from a National Champion it stands aside with "its privileges already weigh as much as the
+     government lets one firm hold" on the ledger line (reason 23).
+947. **Recognition.** An AI government recognizes an organization only with room for it, which every organization has
+     until organizations' weight-2 privileges exist.

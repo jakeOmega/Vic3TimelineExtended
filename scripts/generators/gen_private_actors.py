@@ -6358,10 +6358,17 @@ def render_pv_values(plan: Plan) -> str:
     lines += ["te_pa_gen_pv_burden_value = {",
               *_pv_by_kind(lambda k: [f"if = {{ limit = {{ {_pv_coerced_test(g)} }} add = {g.weight} }}" for g in liab(k)]),
               "}"]
-    lines += _comment("Actor scope. The privileges it holds, and the grants of either side (§ 10: an AI government "
-                      "gives one actor at most one privilege).")
+    lines += _comment("Actor scope. The privileges it holds (Favor's drift and the row read it), and the grants of "
+                      "either side.")
     lines += ["te_pa_gen_pv_priv_n = {",
               *_pv_by_kind(lambda k: [f"if = {{ limit = {{ has_variable = {g.var} }} add = 1 }}" for g in priv(k)]),
+              "}"]
+    lines += _comment("Actor scope. Its privileges' weights, without tenure: an AI government grants one only while "
+                      "this, with the new one's weight, stays at or under te_pa_pv_ai_most_w (te_pa_pv_ai_room; the "
+                      "owner, 2026-12-08).")
+    lines += ["te_pa_gen_pv_priv_w = {",
+              *_pv_by_kind(lambda k: [f"if = {{ limit = {{ has_variable = {g.var} }} add = {g.weight} }}"
+                                      for g in priv(k)]),
               "}"]
     lines += ["te_pa_gen_pv_held_n = {",
               *_pv_by_kind(lambda k: [f"if = {{ limit = {{ has_variable = {g.var} }} add = 1 }}"

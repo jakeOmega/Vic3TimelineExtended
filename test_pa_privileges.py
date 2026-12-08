@@ -13,7 +13,8 @@ What is pinned here:
   (a firm's by te_pa_pv_resume, an organization's by the chassis' MA_MONTH_STAMPS); the save's migration stamps the old
   1s and names the champions the Favored posture made;
 - the readers: Dirigiste Policy's lawful cartel and the exemption's immunity read the champion, not the posture; Ease
-  the Cartel prices the cartel by the same test; an AI government gives one actor one privilege at most (reason 23);
+  the Cartel prices the cartel by the same test; an AI government lets one actor's privileges weigh at most 3, under
+  the Entitled line (reason 23);
 - the upkeep: four country modifiers with one refresh site (ROOT-guarded, removed before added, deferred inside the
   pulse to its end), a resentful group's ladder of literals, the teardown and the law's price on a champion;
 - Entrenchment's and Favor's readers: the resting level, Boldness's two terms and the price term, by a model;
@@ -324,12 +325,39 @@ class ReadersTest(unittest.TestCase):
         laws = flat(text("common/laws/extra_laws.txt"))
         self.assertIn("country_pv_champ_cost_mult = -0.25", laws)
 
-    def test_an_ai_government_gives_one_actor_one_privilege(self):
+    def test_an_ai_government_never_makes_an_actor_entitled(self):
+        # the owner, 2026-12-08: an AI government grants a privilege only while the actor's privileges' weights, with
+        # the new one's, stay at or under te_pa_pv_ai_most_w; at tenure's most that stays under the Entitled line
+        nums = numbers(PV_VALUES)
+        most = nums["te_pa_pv_ai_most_w"]
+        self.assertEqual(most, 3)
+        tf_most = 1 + float(re.search(r"te_pa_pv_tf_entr_rise = ([\d.]+)", no_comments(text(PV_VALUES))).group(1))
+        self.assertEqual(tf_most, 1.25)
+        self.assertLess(most * tf_most, nums["te_pa_pv_line"])
+        for w in (1, 2):
+            self.assertEqual(flat(block(PV_VALUES, f"te_pa_pv_ai_room_{w}")),
+                             f"value = te_pa_pv_ai_most_w subtract = {w}")
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_ai_room")), "te_pa_gen_pv_priv_w <= te_pa_pv_ai_room_$W$")
+        # the summed weight is each held privilege's table weight, by kind
+        gen = text(GEN_VALUES)
+        priv_w = gen[gen.index("te_pa_gen_pv_priv_w = {"):gen.index("te_pa_gen_pv_held_n = {")]
+        for g in cfg.PV_GRANTS:
+            if g.side == "privilege":
+                self.assertIn(f"if = {{ limit = {{ has_variable = {g.var} }} add = {g.weight} }}", priv_w, g.id)
         withhold = flat(block(MOVES_VALUES, "te_pa_ai_withhold_charter"))
-        self.assertEqual(withhold, "value = 0 if = { limit = { te_pa_gen_pv_priv_n > 0 } value = 23 }")
+        self.assertEqual(withhold, "value = 0 if = { limit = { te_pa_gen_pv_priv_w > te_pa_pv_ai_room_2 } value = 23 }")
         fit = flat(block(PV_TRIGGERS, "te_pa_pv_ai_champ_fit"))
-        for needed in ("var:te_pa_posture ?= 1", "te_pa_gen_pv_priv_n <= 0", "te_pa_wait_over = { VAR = te_pa_pv_ai_again }"):
+        for needed in ("var:te_pa_posture ?= 1", "NOT = { has_variable = te_pa_pv_champ }", "te_pa_pv_ai_room = { W = 2 }",
+                       "te_pa_wait_over = { VAR = te_pa_pv_ai_again }"):
             self.assertIn(needed, fit)
+        self.assertNotIn("te_pa_gen_pv_priv_n", fit)
+        # every AI grant of a privilege reads the room at the grant's own weight, recognition among them
+        weight = {g.id: g.weight for g in cfg.PV_GRANTS}
+        for g in ("champ", "seat", "proc", "pat"):
+            self.assertIn(f"te_pa_pv_ai_room = {{ W = {weight[g]} }}", flat(block(PV_TRIGGERS, f"te_pa_pv_ai_{g}_fit")), g)
+        ai_open = flat(block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_ai_open"))
+        self.assertIn(f"te_pa_osa_can_recognize = yes var:te_pa_ig_gov ?= 1 te_pa_pv_ai_room = {{ W = {weight['recog']} }}",
+                      ai_open)
         quarter = flat(block(PV_EFFECTS, "te_pa_pv_ai_quarter"))
         self.assertIn("is_ai = yes", quarter)
         self.assertIn("te_pa_pv_champ_n < te_pa_pv_ai_champ_most", quarter)
@@ -876,7 +904,7 @@ class PackageTwoTest(unittest.TestCase):
         for g in ("seat", "proc", "pat"):
             fit = flat(block(PV_TRIGGERS, f"te_pa_pv_ai_{g}_fit"))
             with self.subTest(grant=g):
-                for needed in ("var:te_pa_posture ?= 1", "te_pa_gen_pv_priv_n <= 0",
+                for needed in ("var:te_pa_posture ?= 1", f"NOT = {{ has_variable = te_pa_pv_{g} }}",
                                "te_pa_wait_over = { VAR = te_pa_pv_ai_again }"):
                     self.assertIn(needed, fit)
         self.assertIn("te_pa_gen_is_military = yes", flat(block(PV_TRIGGERS, "te_pa_pv_ai_proc_fit")))

@@ -35209,14 +35209,31 @@ te_pa_gen_pv_burden_value = {
 		if = { limit = { has_variable = te_pa_org_banned } add = 2 }
 	}
 }
-# Actor scope. The privileges it holds, and the grants of either side (§ 10: an AI government gives one actor
-# at most one privilege).
+# Actor scope. The privileges it holds (Favor's drift and the row read it), and the grants of either side.
 te_pa_gen_pv_priv_n = {
 	value = 0
 	if = {
 		limit = { te_pa_is_ma = no }
 		if = { limit = { has_variable = te_pa_charter } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_proc } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_media } add = 1 }
+	}
+}
+# Actor scope. Its privileges' weights, without tenure: an AI government grants one only while this, with the
+# new one's weight, stays at or under te_pa_pv_ai_most_w (te_pa_pv_ai_room; the owner, 2026-12-08).
+te_pa_gen_pv_priv_w = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no }
+		if = { limit = { has_variable = te_pa_charter } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_champ } add = 2 }
 		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_proc } add = 1 }
 	}

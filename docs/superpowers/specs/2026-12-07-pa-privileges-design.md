@@ -777,7 +777,9 @@ So one breakdown holds the trade the design is about: goodwill (Favor, pulling B
 An AI government decides grants by score rules with hysteresis, and more cautiously than a player (call 17), since it
 can't weigh the trap of stacking grants:
 
-- **At most one privilege per actor,** so its actors never pass the line (§ 5.2). Every way an AI government grants
+- **At most one privilege per actor,** so its actors never pass the line (§ 5.2). **Amended 2026-12-08** (the owner):
+  an actor's privileges may weigh at most 3 with the new one's, which at tenure's most is 3.75, still under the line
+  of 4; a chartered firm still gets no champion (2 + 2). Every way an AI government grants
   a privilege counts, its answer to a firm's charter petition included: it refuses a charter to a firm holding another
   privilege, and names no champion among its chartered firms (a charter already makes the cartel lawful; a champion
   would add only the immunity).

@@ -148,12 +148,13 @@ te_pa_ai_lean_posture = {
 # AI government won't grant what the weights say it would, so the Grant is Stand aside (te_pa_move_ai_answer). The
 # law's is te_pa_politics_values.txt's and rights' te_pa_rights_values.txt's; the charter's is below; these three
 # withhold nothing.
-# The charter (the privileges spec § 10, call 17): an AI government gives one actor at most one privilege, its answer
-# to a charter petition included, so it won't charter a firm that holds another (a National Champion, say), reason 23.
+# The charter (the privileges spec § 10, call 17, as the owner's rule of 2026-12-08 has it): an AI government lets an
+# actor's privileges weigh at most te_pa_pv_ai_most_w, its answer to a charter petition included, so it won't charter
+# (weight 2) a firm whose privileges already weigh more than 1 (a National Champion, say), reason 23.
 te_pa_ai_withhold_charter = {
 	value = 0
 	if = {
-		limit = { te_pa_gen_pv_priv_n > 0 }
+		limit = { te_pa_gen_pv_priv_w > te_pa_pv_ai_room_2 }
 		value = 23
 	}
 }

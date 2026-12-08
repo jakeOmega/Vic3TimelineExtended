@@ -917,12 +917,13 @@ only agree while you hold a year's worth. When you can't pay, the actor asks
 what you mean to do: let the agreement lapse, at no cost, or enforce it, at the
 price of imposing it.
 
-An AI government gives an actor one privilege at most, never revokes one by
+An AI government never lets an actor's privileges weigh more than 3 in all,
+so none of its actors becomes Entitled. It never revokes a privilege by
 choice, and makes one grant a quarter: up to two National Champions, its
-largest Favored firms with a cartel and no other privilege; failing that, a
-council seat for a Favored firm whose group governs, a contract for a Favored
-arms or shipbuilding firm while at war or under Ministry of War, or patronage
-for a Favored, Militant organization whose group governs; failing all of these,
+largest Favored firms with a cartel and no charter; failing that, a council
+seat for a Favored firm whose group governs, a contract for a Favored arms or
+shipbuilding firm while at war or under Ministry of War, or patronage for a
+Favored, Militant organization whose group governs; failing all of these,
 it puts its most powerful Restrained firm under Special Oversight. It agrees no
 liability and lets an agreement lapse when it can't pay. In a game saved before the grants existed, a
 Favored firm whose cartel your law made legal or immune that way becomes a

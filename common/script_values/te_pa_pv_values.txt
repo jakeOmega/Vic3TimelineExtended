@@ -461,6 +461,21 @@ te_pa_pv_champ_n = {
 	}
 }
 te_pa_pv_ai_champ_most = 2
+# The weight of privileges an AI government lets one actor hold (the owner, 2026-12-08: "Maybe they never make their
+# actors Entitled?", then "good!" to this rule). It grants a privilege only while the actor's privileges' weights, with
+# the new one's, stay at or under it (te_pa_pv_ai_room). With tenure's 1.25 at most, 3 reads 3.75 Entrenchment, under
+# te_pa_pv_line (4), so no AI-run actor is Entitled. It replaced "one privilege an actor", which held a firm to a
+# single grant however light. test_pa_privileges.py holds it under the line.
+te_pa_pv_ai_most_w = 3
+# Actor scope's room for a privilege of each weight: the most its privileges may weigh before the grant.
+te_pa_pv_ai_room_1 = {
+	value = te_pa_pv_ai_most_w
+	subtract = 1
+}
+te_pa_pv_ai_room_2 = {
+	value = te_pa_pv_ai_most_w
+	subtract = 2
+}
 # An AI government's grant once made is not reconsidered for ten years (§ 10): the month the wait ends.
 te_pa_pv_ai_again_years = 10
 te_pa_pv_ai_again_value = {
