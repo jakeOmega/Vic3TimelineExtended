@@ -2387,5 +2387,95 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_ban",) * 3,
             why="Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years"),
 )
+# The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): how each grant shows on the actor's
+# page, one row a grant in PV_GRANTS' order (test_pa_privileges.py's PickerTableTest). gen_private_actors.py writes from
+# both tables the tiles and the popup's sections (gui/te_pa_grants_generated.gui), their figure strings and the "with
+# it" values. A row of the popup is a loc key te_pa_pvg_<id>_<row> (its label), <key>_v (its figure) and, where the
+# row's flag is True, <key>_tt (its hover), hand-written in te_miscellaneous_l_english.yml.
+
+
+@dataclass(frozen=True)
+class PvPick:
+    id: str             # the grant's id in PV_GRANTS
+    icon: str           # the tile's and the popup's texture (a vanilla placeholder until painted: private_actors_gui_icons.md)
+    # The buttons, in order: (role, scripted GUI, button text key, button hover key). A privilege's roles are grant and
+    # revoke; a two-mode liability's neg, imp and lift; a one-mode liability's imp and lift. Each is the scripted GUI the
+    # card's button was, with its hover.
+    actions: tuple
+    now_rows: tuple = ()    # (row, has hover): the grant's own rows under On Granting (On Imposing)
+    year_rows: tuple = ()   # under Each Year While It Holds, after the upkeep
+    age_rows: tuple = ()    # under As It Ages
+    # The Favor a grant pays when made, where it pays by a rule of its own (the charter's and Recognize's, PvGrant's
+    # pays_favor False): (its amount, the actor-scope trigger under which it pays now). None: none, or the frame's.
+    favor: tuple = None
+
+
+_ICONS = "gfx/interface/icons/"
+PV_PICKER: tuple = (
+    PvPick("charter", _ICONS + "company_charter_icons/monopoly_charter.dds",
+           (("grant", "te_pa_sa_charter_sgui", "te_pa_sa_charter_btn", "te_pa_sa_charter_btn_tt"),
+            ("revoke", "te_pa_pv_charter_revoke_sgui", "te_pa_pv_charter_revoke_btn", "te_pa_pv_charter_revoke_btn_tt")),
+           now_rows=(("conn", False),), year_rows=(("mono", True), ("cartel", True)),
+           favor=("te_pa_favor_charter", "OR = { NOT = { has_variable = te_pa_fv_charter_month } "
+                                         "var:te_pa_fv_charter_month <= te_pa_fv_again_cut }")),
+    PvPick("champ", _ICONS + "law_icons/state_capitalism.dds",
+           (("grant", "te_pa_pv_champ_grant_sgui", "te_pa_pv_champ_grant_btn", "te_pa_pv_champ_grant_btn_tt"),
+            ("revoke", "te_pa_pv_champ_revoke_sgui", "te_pa_pv_champ_revoke_btn", "te_pa_pv_champ_revoke_btn_tt")),
+           year_rows=(("lawful", True), ("immune", True))),
+    PvPick("seat", _ICONS + "law_icons/corporate_state.dds",
+           (("grant", "te_pa_pv_seat_grant_sgui", "te_pa_pv_seat_grant_btn", "te_pa_pv_seat_grant_btn_tt"),
+            ("revoke", "te_pa_pv_seat_revoke_sgui", "te_pa_pv_seat_revoke_btn", "te_pa_pv_seat_revoke_btn_tt")),
+           year_rows=(("law", True), ("ceil", True), ("conn", False))),
+    PvPick("proc", _ICONS + "law_icons/interventionism.dds",
+           (("grant", "te_pa_pv_proc_grant_sgui", "te_pa_pv_proc_grant_btn", "te_pa_pv_proc_grant_btn_tt"),
+            ("revoke", "te_pa_pv_proc_revoke_sgui", "te_pa_pv_proc_revoke_btn", "te_pa_pv_proc_revoke_btn_tt")),
+           year_rows=(("goals", True),)),
+    PvPick("ovs", _ICONS + "law_icons/regulatory_bodies.dds",
+           (("neg", "te_pa_pv_ovs_neg_sgui", "te_pa_pv_ovs_neg_btn", "te_pa_pv_ovs_neg_btn_tt"),
+            ("imp", "te_pa_pv_ovs_imp_sgui", "te_pa_pv_ovs_imp_btn", "te_pa_pv_ovs_imp_btn_tt"),
+            ("lift", "te_pa_pv_ovs_lift_sgui", "te_pa_pv_ovs_lift_btn", "te_pa_pv_ovs_lift_btn_tt")),
+           year_rows=(("expose", True), ("reg", False), ("money", False)), age_rows=(("ramp", False),)),
+    PvPick("gold", _ICONS + "company_charter_icons/investment_charter.dds",
+           (("neg", "te_pa_pv_gold_neg_sgui", "te_pa_pv_gold_neg_btn", "te_pa_pv_gold_neg_btn_tt"),
+            ("imp", "te_pa_pv_gold_imp_sgui", "te_pa_pv_gold_imp_btn", "te_pa_pv_gold_imp_btn_tt"),
+            ("lift", "te_pa_pv_gold_lift_sgui", "te_pa_pv_gold_lift_btn", "te_pa_pv_gold_lift_btn_tt")),
+           year_rows=(("take", True), ("bold", False))),
+    PvPick("ip", _ICONS + "company_charter_icons/industry_charter.dds",
+           (("neg", "te_pa_pv_ip_neg_sgui", "te_pa_pv_ip_neg_btn", "te_pa_pv_ip_neg_btn_tt"),
+            ("imp", "te_pa_pv_ip_imp_sgui", "te_pa_pv_ip_imp_btn", "te_pa_pv_ip_imp_btn_tt"),
+            ("lift", "te_pa_pv_ip_lift_sgui", "te_pa_pv_ip_lift_btn", "te_pa_pv_ip_lift_btn_tt")),
+           year_rows=(("lab", True), ("research", False), ("ceil", False))),
+    PvPick("levy", _ICONS + "law_icons/graduated_taxation.dds",
+           (("imp", "te_pa_sa_levy_sgui", "te_pa_sa_levy_btn", "te_pa_sa_levy_btn_tt"),
+            ("lift", "te_pa_sa_lift_sgui", "te_pa_sa_lift_btn", "te_pa_sa_lift_btn_tt")),
+           year_rows=(("take", True),)),
+    PvPick("recog", _ICONS + "law_icons/right_to_associate.dds",
+           (("grant", "te_pa_osa_recognize_sgui", "te_pa_osa_recognize_btn", "te_pa_osa_recognize_btn_tt"),
+            ("revoke", "te_pa_osa_revoke_sgui", "te_pa_osa_revoke_btn", "te_pa_osa_revoke_btn_tt")),
+           now_rows=(("conn", False),), year_rows=(("mil", False), ("ceil", False), ("stand", False)),
+           favor=("te_pa_osa_recog_fv", "te_pa_osa_v_recog_fv <= te_pa_osa_since_120")),
+    PvPick("pat", _ICONS + "law_icons/appointed_bureaucrats.dds",
+           (("grant", "te_pa_pv_pat_grant_sgui", "te_pa_pv_pat_grant_btn", "te_pa_pv_pat_grant_btn_tt"),
+            ("revoke", "te_pa_pv_pat_revoke_sgui", "te_pa_pv_pat_revoke_btn", "te_pa_pv_pat_revoke_btn_tt")),
+           year_rows=(("mil", True), ("ceil", True), ("conn", False))),
+    PvPick("media", _ICONS + "law_icons/protected_speech.dds",
+           (("grant", "te_pa_pv_media_grant_sgui", "te_pa_pv_media_grant_btn", "te_pa_pv_media_grant_btn_tt"),
+            ("revoke", "te_pa_pv_media_revoke_sgui", "te_pa_pv_media_revoke_btn", "te_pa_pv_media_revoke_btn_tt")),
+           year_rows=(("attract", True), ("stand", False))),
+    PvPick("ovo", _ICONS + "law_icons/secret_police.dds",
+           (("neg", "te_pa_pv_ovo_neg_sgui", "te_pa_pv_ovo_neg_btn", "te_pa_pv_ovo_neg_btn_tt"),
+            ("imp", "te_pa_pv_ovo_imp_sgui", "te_pa_pv_ovo_imp_btn", "te_pa_pv_ovo_imp_btn_tt"),
+            ("lift", "te_pa_pv_ovo_lift_sgui", "te_pa_pv_ovo_lift_btn", "te_pa_pv_ovo_lift_btn_tt")),
+           year_rows=(("expose", True), ("cells", False), ("covert", True)), age_rows=(("ramp", False),)),
+    PvPick("thr", _ICONS + "law_icons/censorship.dds",
+           (("imp", "te_pa_pv_thr_imp_sgui", "te_pa_pv_thr_imp_btn", "te_pa_pv_thr_imp_btn_tt"),
+            ("lift", "te_pa_pv_thr_lift_sgui", "te_pa_pv_thr_lift_btn", "te_pa_pv_thr_lift_btn_tt")),
+           year_rows=(("attract", True), ("ceil", False), ("covert", True))),
+    PvPick("ban", _ICONS + "law_icons/outlawed_dissent.dds",
+           (("imp", "te_pa_osa_ban_sgui", "te_pa_osa_ban_btn", "te_pa_osa_ban_btn_tt"),
+            ("lift", "te_pa_osa_lift_sgui", "te_pa_osa_lift_btn", "te_pa_osa_lift_btn_tt")),
+           now_rows=(("now", True),), year_rows=(("under", True), ("mil", False), ("dues", False))),
+)
+
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.
 PV_AXES: tuple = ("auth", "bur", "exp", "legit")

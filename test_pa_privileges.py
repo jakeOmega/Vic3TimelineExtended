@@ -1468,5 +1468,94 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
             self.assertIn(part, tip)
 
 
+# ---------------------------------------------------------------------------
+# The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): the display table beside PV_GRANTS,
+# the "with it" figures and their curve copies, the generated tiles and popup sections.
+# ---------------------------------------------------------------------------
+PICKER_GUI = "gui/te_pa_grants_generated.gui"
+ORG_VALUES = "common/script_values/te_pa_org_values.txt"
+# Each "with it" curve copy: (source file, source value, its input) -> the copies' names and inputs (§ 6).
+CURVES = {
+    "bd_entr": (PV_VALUES, "te_pa_bd_entr_value", "te_pa_gen_pv_entr_value", "te_pa_gen_pvp_e"),
+    "rest": (PV_VALUES, "te_pa_fv_rest_value", "te_pa_gen_pv_entr_value", "te_pa_gen_pvp_e"),
+    "bgriev": (PV_VALUES, "te_pa_pv_burden_griev_value", "te_pa_gen_pv_burden_value", "te_pa_gen_pvp_b"),
+    "bmil": (ORG_VALUES, "te_pa_ml_burden_value", "te_pa_gen_pv_burden_value", "te_pa_gen_pvp_b"),
+}
+
+
+class PickerTableTest(unittest.TestCase):
+    def test_every_grant_has_one_pick(self):
+        self.assertEqual([p.id for p in cfg.PV_PICKER], [g.id for g in cfg.PV_GRANTS])
+
+    def test_each_pick_acts_by_its_grants_modes(self):
+        grants = {g.id: g for g in cfg.PV_GRANTS}
+        for pick in cfg.PV_PICKER:
+            g = grants[pick.id]
+            roles = [a[0] for a in pick.actions]
+            with self.subTest(grant=g.id):
+                if g.side == "privilege":
+                    self.assertEqual(roles, ["grant", "revoke"])
+                elif "negotiated" in g.modes:
+                    self.assertEqual(roles, ["neg", "imp", "lift"])
+                else:
+                    self.assertEqual(roles, ["imp", "lift"])
+
+    def test_each_pick_names_existing_sguis_and_keys(self):
+        sguis = set(re.findall(r"(?m)^(te_pa_\w+_sgui) = \{", text(SGUIS) + text("common/scripted_guis/te_pa_osa_sguis.txt")))
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        for pick in cfg.PV_PICKER:
+            for role, sgui, label, tip in pick.actions:
+                with self.subTest(grant=pick.id, role=role):
+                    self.assertIn(sgui, sguis)
+                    self.assertRegex(loc, rf"(?m)^ {label}:0 ")
+                    self.assertRegex(loc, rf"(?m)^ {tip}:0 ")
+
+    def test_effect_rows_unique(self):
+        for pick in cfg.PV_PICKER:
+            rows = [r for part in (pick.now_rows, pick.year_rows, pick.age_rows) for r, _ in part]
+            self.assertEqual(len(rows), len(set(rows)), pick.id)
+
+
+class CurveCopyTest(unittest.TestCase):
+    """A grant's "with it" figures read copies of the hand-written curves at E + 1, E + 2, B + 1 and B + 2, written by
+    the generator from each source's own body with its input renamed, so a retuned curve can't leave its copy behind."""
+
+    def test_copies_follow_sources(self):
+        for name, (src, value, given, shifted) in CURVES.items():
+            body = flat(block(src, value))
+            for n in (1, 2):
+                with self.subTest(curve=name, plus=n):
+                    copy = flat(block(GEN_VALUES, f"te_pa_gen_pvp_{name}_p{n}"))
+                    self.assertEqual(copy, body.replace(given, f"{shifted}_p{n}"))
+
+    def test_the_shifted_inputs(self):
+        for n in (1, 2):
+            self.assertEqual(flat(block(GEN_VALUES, f"te_pa_gen_pvp_e_p{n}")), f"value = te_pa_gen_pv_entr_value add = {n}")
+            self.assertEqual(flat(block(GEN_VALUES, f"te_pa_gen_pvp_b_p{n}")), f"value = te_pa_gen_pv_burden_value add = {n}")
+
+    def test_row_wrappers_read_the_rows_actor(self):
+        gen = text(GEN_VALUES)
+        names = ["e", "b", "bd_entr", "rest", "bgriev", "bmil"]
+        names += [f"{c}_p{n}" for c in ("e", "b", "bd_entr", "rest", "bgriev", "bmil") for n in (1, 2)]
+        for g in cfg.PV_GRANTS:
+            names += [f"upk_{g.id}_{axis}" for axis in [a for a, _ in g.upkeep] + (["legit"] if g.law_legit else [])]
+            if g.side == "privilege":
+                names += [f"{k}_{g.id}" for k in ("rvg", "rvf", "rva", "rvg15", "rvf15", "rva15", "part")]
+            if g.pays_favor:
+                names.append(f"gfv_{g.id}")
+        for name in dict.fromkeys(names):
+            with self.subTest(value=name):
+                self.assertRegex(gen, rf"(?m)^te_pa_gen_pvr_{name} = \{{ value = 0 var:te_pa_r_firm \?= \{{ add = \w+ \}} \}}$")
+
+    def test_the_favor_a_grant_pays_now_reads_its_stamp(self):
+        for g in cfg.PV_GRANTS:
+            if not g.pays_favor:
+                continue
+            body = flat(block(GEN_VALUES, f"te_pa_gen_pvp_gfv_{g.id}"))
+            self.assertIn(f"has_variable = {g.var}_fv_month", body)
+            self.assertIn(f"var:{g.var}_fv_month <= te_pa_fv_again_cut", body)
+            self.assertIn(f"value = te_pa_gen_pv_gfv_{g.id}", body)
+
+
 if __name__ == "__main__":
     unittest.main()

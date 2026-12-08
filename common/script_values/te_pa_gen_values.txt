@@ -35296,3 +35296,367 @@ te_pa_gen_pv_up_legit_value = {
 		if = { limit = { has_variable = te_pa_pv_media } add = te_pa_gen_pv_upk_media_legit }
 	}
 }
+
+# The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md § 6):
+# what the popup on a grant reads. Actor scope, te_pa_gen_pvp_*: Entrenchment and Burden with one or two more
+# (te_pa_gen_pvp_e_p<n>, te_pa_gen_pvp_b_p<n>) and the curves at them, copied from their hand-written sources; per
+# grant, the Favor its making pays now (0 within its ten years), its part of Entrenchment at fifteen years and what
+# revoking it will cost then. Container scope, a row (te_pa_rows, te_pa_ma_rows), te_pa_gen_pvr_*: each of those, and
+# each grant's upkeep under the laws, law price and revocation cost now, read live on the row's actor, as the page
+# reads a figure the player acts on (gui_style_guide.md rule 5).
+
+te_pa_gen_pvp_e_p1 = { value = te_pa_gen_pv_entr_value add = 1 }
+te_pa_gen_pvp_b_p1 = { value = te_pa_gen_pv_burden_value add = 1 }
+te_pa_gen_pvp_e_p2 = { value = te_pa_gen_pv_entr_value add = 2 }
+te_pa_gen_pvp_b_p2 = { value = te_pa_gen_pv_burden_value add = 2 }
+# te_pa_bd_entr_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_e_p1.
+te_pa_gen_pvp_bd_entr_p1 = {
+	value = te_pa_gen_pvp_e_p1
+	if = {
+		limit = { te_pa_gen_pvp_e_p1 <= 1 }
+		multiply = 5
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p1 <= 2 }
+		subtract = 1
+		multiply = 10
+		add = 5
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p1 <= 3 }
+		subtract = 2
+		multiply = 20
+		add = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p1 <= 4 }
+		subtract = 3
+		multiply = 30
+		add = 35
+	}
+	else = {
+		value = te_pa_bd_entr_most
+	}
+}
+# te_pa_bd_entr_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_e_p2.
+te_pa_gen_pvp_bd_entr_p2 = {
+	value = te_pa_gen_pvp_e_p2
+	if = {
+		limit = { te_pa_gen_pvp_e_p2 <= 1 }
+		multiply = 5
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p2 <= 2 }
+		subtract = 1
+		multiply = 10
+		add = 5
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p2 <= 3 }
+		subtract = 2
+		multiply = 20
+		add = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p2 <= 4 }
+		subtract = 3
+		multiply = 30
+		add = 35
+	}
+	else = {
+		value = te_pa_bd_entr_most
+	}
+}
+# te_pa_fv_rest_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_e_p1.
+te_pa_gen_pvp_rest_p1 = {
+	value = te_pa_gen_pvp_e_p1
+	if = {
+		limit = { te_pa_gen_pvp_e_p1 <= 1 }
+		multiply = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p1 <= 2 }
+		subtract = 1
+		multiply = 7
+		add = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p1 <= 3 }
+		subtract = 2
+		multiply = 2
+		add = 22
+	}
+	else = {
+		value = te_pa_fv_rest_most
+	}
+	add = te_pa_favor_rest
+}
+# te_pa_fv_rest_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_e_p2.
+te_pa_gen_pvp_rest_p2 = {
+	value = te_pa_gen_pvp_e_p2
+	if = {
+		limit = { te_pa_gen_pvp_e_p2 <= 1 }
+		multiply = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p2 <= 2 }
+		subtract = 1
+		multiply = 7
+		add = 15
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_e_p2 <= 3 }
+		subtract = 2
+		multiply = 2
+		add = 22
+	}
+	else = {
+		value = te_pa_fv_rest_most
+	}
+	add = te_pa_favor_rest
+}
+# te_pa_pv_burden_griev_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_b_p1.
+te_pa_gen_pvp_bgriev_p1 = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_pvp_b_p1 >= 4 }
+		value = 2.5
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p1 >= 3 }
+		value = 1.4
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p1 >= 2 }
+		value = 0.6
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p1 >= 1 }
+		value = 0.2
+	}
+}
+# te_pa_pv_burden_griev_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_b_p2.
+te_pa_gen_pvp_bgriev_p2 = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_pvp_b_p2 >= 4 }
+		value = 2.5
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p2 >= 3 }
+		value = 1.4
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p2 >= 2 }
+		value = 0.6
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p2 >= 1 }
+		value = 0.2
+	}
+}
+# te_pa_ml_burden_value (common/script_values/te_pa_org_values.txt) at te_pa_gen_pvp_b_p1.
+te_pa_gen_pvp_bmil_p1 = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_pvp_b_p1 >= 4 }
+		value = te_pa_ml_burden_most
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p1 >= 3 }
+		value = 18
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p1 >= 2 }
+		value = 8
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p1 >= 1 }
+		value = te_pa_ml_burden_least
+	}
+}
+# te_pa_ml_burden_value (common/script_values/te_pa_org_values.txt) at te_pa_gen_pvp_b_p2.
+te_pa_gen_pvp_bmil_p2 = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_pvp_b_p2 >= 4 }
+		value = te_pa_ml_burden_most
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p2 >= 3 }
+		value = 18
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p2 >= 2 }
+		value = 8
+	}
+	else_if = {
+		limit = { te_pa_gen_pvp_b_p2 >= 1 }
+		value = te_pa_ml_burden_least
+	}
+}
+te_pa_gen_pvp_gfv_charter = { value = 0 if = { limit = { OR = { NOT = { has_variable = te_pa_fv_charter_month } var:te_pa_fv_charter_month <= te_pa_fv_again_cut } } value = te_pa_favor_charter } }
+te_pa_gen_pvp_part15_charter = { value = te_pa_gen_pv_charter_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_charter = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_charter min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_charter = { value = te_pa_gen_pv_charter_rv_griev multiply = te_pa_gen_pvp_rv15_mult_charter }
+te_pa_gen_pvp_rvf15_charter = { value = te_pa_gen_pv_charter_rv_favor multiply = te_pa_gen_pvp_rv15_mult_charter }
+te_pa_gen_pvp_rva15_charter = { value = te_pa_gen_pv_charter_rv_appr multiply = te_pa_gen_pvp_rv15_mult_charter round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_champ = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_champ_fv_month } var:te_pa_pv_champ_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_champ } }
+te_pa_gen_pvp_part15_champ = { value = te_pa_gen_pv_champ_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_champ = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_champ min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_champ = { value = te_pa_gen_pv_champ_rv_griev multiply = te_pa_gen_pvp_rv15_mult_champ }
+te_pa_gen_pvp_rvf15_champ = { value = te_pa_gen_pv_champ_rv_favor multiply = te_pa_gen_pvp_rv15_mult_champ }
+te_pa_gen_pvp_rva15_champ = { value = te_pa_gen_pv_champ_rv_appr multiply = te_pa_gen_pvp_rv15_mult_champ round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_seat = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_seat_fv_month } var:te_pa_pv_seat_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_seat } }
+te_pa_gen_pvp_part15_seat = { value = te_pa_gen_pv_seat_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_seat = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_seat min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_seat = { value = te_pa_gen_pv_seat_rv_griev multiply = te_pa_gen_pvp_rv15_mult_seat }
+te_pa_gen_pvp_rvf15_seat = { value = te_pa_gen_pv_seat_rv_favor multiply = te_pa_gen_pvp_rv15_mult_seat }
+te_pa_gen_pvp_rva15_seat = { value = te_pa_gen_pv_seat_rv_appr multiply = te_pa_gen_pvp_rv15_mult_seat round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_proc = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_proc_fv_month } var:te_pa_pv_proc_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_proc } }
+te_pa_gen_pvp_part15_proc = { value = te_pa_gen_pv_proc_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_proc = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_proc min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_proc = { value = te_pa_gen_pv_proc_rv_griev multiply = te_pa_gen_pvp_rv15_mult_proc }
+te_pa_gen_pvp_rvf15_proc = { value = te_pa_gen_pv_proc_rv_favor multiply = te_pa_gen_pvp_rv15_mult_proc }
+te_pa_gen_pvp_rva15_proc = { value = te_pa_gen_pv_proc_rv_appr multiply = te_pa_gen_pvp_rv15_mult_proc round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_recog = { value = 0 if = { limit = { te_pa_osa_v_recog_fv <= te_pa_osa_since_120 } value = te_pa_osa_recog_fv } }
+te_pa_gen_pvp_part15_recog = { value = te_pa_gen_pv_recog_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_recog = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_recog min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_recog = { value = te_pa_gen_pv_recog_rv_griev multiply = te_pa_gen_pvp_rv15_mult_recog }
+te_pa_gen_pvp_rvf15_recog = { value = te_pa_gen_pv_recog_rv_favor multiply = te_pa_gen_pvp_rv15_mult_recog }
+te_pa_gen_pvp_rva15_recog = { value = te_pa_gen_pv_recog_rv_appr multiply = te_pa_gen_pvp_rv15_mult_recog round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_pat = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_pat_fv_month } var:te_pa_pv_pat_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_pat } }
+te_pa_gen_pvp_part15_pat = { value = te_pa_gen_pv_pat_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_pat = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_pat min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_pat = { value = te_pa_gen_pv_pat_rv_griev multiply = te_pa_gen_pvp_rv15_mult_pat }
+te_pa_gen_pvp_rvf15_pat = { value = te_pa_gen_pv_pat_rv_favor multiply = te_pa_gen_pvp_rv15_mult_pat }
+te_pa_gen_pvp_rva15_pat = { value = te_pa_gen_pv_pat_rv_appr multiply = te_pa_gen_pvp_rv15_mult_pat round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_media = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_media_fv_month } var:te_pa_pv_media_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_media } }
+te_pa_gen_pvp_part15_media = { value = te_pa_gen_pv_media_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_media = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_media min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_media = { value = te_pa_gen_pv_media_rv_griev multiply = te_pa_gen_pvp_rv15_mult_media }
+te_pa_gen_pvp_rvf15_media = { value = te_pa_gen_pv_media_rv_favor multiply = te_pa_gen_pvp_rv15_mult_media }
+te_pa_gen_pvp_rva15_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_gen_pvp_rv15_mult_media round = yes min = te_pa_pv_appr_most_neg }
+# Container scope, a row: the same, read on the row's actor (te_pa_r_firm: a company, or an organization's
+# movement).
+te_pa_gen_pvr_e = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_entr_value } }
+te_pa_gen_pvr_b = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_burden_value } }
+te_pa_gen_pvr_bd_entr = { value = 0 var:te_pa_r_firm ?= { add = te_pa_bd_entr_value } }
+te_pa_gen_pvr_rest = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_rest_value } }
+te_pa_gen_pvr_bgriev = { value = 0 var:te_pa_r_firm ?= { add = te_pa_pv_burden_griev_value } }
+te_pa_gen_pvr_bmil = { value = 0 var:te_pa_r_firm ?= { add = te_pa_ml_burden_value } }
+te_pa_gen_pvr_e_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_e_p1 } }
+te_pa_gen_pvr_e_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_e_p2 } }
+te_pa_gen_pvr_b_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_b_p1 } }
+te_pa_gen_pvr_b_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_b_p2 } }
+te_pa_gen_pvr_bd_entr_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bd_entr_p1 } }
+te_pa_gen_pvr_bd_entr_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bd_entr_p2 } }
+te_pa_gen_pvr_rest_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rest_p1 } }
+te_pa_gen_pvr_rest_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rest_p2 } }
+te_pa_gen_pvr_bgriev_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bgriev_p1 } }
+te_pa_gen_pvr_bgriev_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bgriev_p2 } }
+te_pa_gen_pvr_bmil_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bmil_p1 } }
+te_pa_gen_pvr_bmil_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bmil_p2 } }
+te_pa_gen_pvr_rvg_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_charter } }
+te_pa_gen_pvr_rvf_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_charter } }
+te_pa_gen_pvr_rva_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_charter } }
+te_pa_gen_pvr_part_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_charter } }
+te_pa_gen_pvr_rvg15_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_charter } }
+te_pa_gen_pvr_rvf15_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_charter } }
+te_pa_gen_pvr_rva15_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_charter } }
+te_pa_gen_pvr_part15_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_charter } }
+te_pa_gen_pvr_gfv_charter = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_charter } }
+te_pa_gen_pvr_upk_champ_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_champ_auth } }
+te_pa_gen_pvr_base_champ_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_champ_up_auth } }
+te_pa_gen_pvr_law_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_champ } }
+te_pa_gen_pvr_rvg_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_champ } }
+te_pa_gen_pvr_rvf_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_champ } }
+te_pa_gen_pvr_rva_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_champ } }
+te_pa_gen_pvr_part_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_champ } }
+te_pa_gen_pvr_rvg15_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_champ } }
+te_pa_gen_pvr_rvf15_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_champ } }
+te_pa_gen_pvr_rva15_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_champ } }
+te_pa_gen_pvr_part15_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_champ } }
+te_pa_gen_pvr_gfv_champ = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_champ } }
+te_pa_gen_pvr_upk_seat_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_seat_auth } }
+te_pa_gen_pvr_base_seat_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_seat_up_auth } }
+te_pa_gen_pvr_law_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_seat } }
+te_pa_gen_pvr_rvg_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_seat } }
+te_pa_gen_pvr_rvf_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_seat } }
+te_pa_gen_pvr_rva_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_seat } }
+te_pa_gen_pvr_part_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_seat } }
+te_pa_gen_pvr_rvg15_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_seat } }
+te_pa_gen_pvr_rvf15_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_seat } }
+te_pa_gen_pvr_rva15_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_seat } }
+te_pa_gen_pvr_part15_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_seat } }
+te_pa_gen_pvr_gfv_seat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_seat } }
+te_pa_gen_pvr_upk_proc_exp = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_proc_exp } }
+te_pa_gen_pvr_upk_proc_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_proc_auth } }
+te_pa_gen_pvr_base_proc_exp = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_proc_up_exp } }
+te_pa_gen_pvr_base_proc_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_proc_up_auth } }
+te_pa_gen_pvr_law_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_proc } }
+te_pa_gen_pvr_rvg_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_proc } }
+te_pa_gen_pvr_rvf_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_proc } }
+te_pa_gen_pvr_rva_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_proc } }
+te_pa_gen_pvr_part_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_proc } }
+te_pa_gen_pvr_rvg15_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_proc } }
+te_pa_gen_pvr_rvf15_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_proc } }
+te_pa_gen_pvr_rva15_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_proc } }
+te_pa_gen_pvr_part15_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_proc } }
+te_pa_gen_pvr_gfv_proc = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_proc } }
+te_pa_gen_pvr_upk_ovs_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_ovs_bur } }
+te_pa_gen_pvr_upk_ovs_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_ovs_auth } }
+te_pa_gen_pvr_base_ovs_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_ovs_up_bur } }
+te_pa_gen_pvr_base_ovs_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_ovs_up_auth } }
+te_pa_gen_pvr_law_ovs = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_ovs } }
+te_pa_gen_pvr_upk_gold_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_gold_bur } }
+te_pa_gen_pvr_base_gold_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_gold_up_bur } }
+te_pa_gen_pvr_law_gold = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_gold } }
+te_pa_gen_pvr_upk_ip_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_ip_auth } }
+te_pa_gen_pvr_base_ip_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_ip_up_auth } }
+te_pa_gen_pvr_law_ip = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_ip } }
+te_pa_gen_pvr_rvg_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_recog } }
+te_pa_gen_pvr_rvf_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_recog } }
+te_pa_gen_pvr_rva_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_recog } }
+te_pa_gen_pvr_part_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_recog } }
+te_pa_gen_pvr_rvg15_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_recog } }
+te_pa_gen_pvr_rvf15_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_recog } }
+te_pa_gen_pvr_rva15_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_recog } }
+te_pa_gen_pvr_part15_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_recog } }
+te_pa_gen_pvr_gfv_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_recog } }
+te_pa_gen_pvr_upk_pat_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_pat_bur } }
+te_pa_gen_pvr_upk_pat_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_pat_auth } }
+te_pa_gen_pvr_upk_pat_legit = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_pat_legit } }
+te_pa_gen_pvr_base_pat_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_pat_up_bur } }
+te_pa_gen_pvr_base_pat_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_pat_up_auth } }
+te_pa_gen_pvr_law_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_pat } }
+te_pa_gen_pvr_rvg_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_pat } }
+te_pa_gen_pvr_rvf_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_pat } }
+te_pa_gen_pvr_rva_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_pat } }
+te_pa_gen_pvr_part_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_pat } }
+te_pa_gen_pvr_rvg15_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_pat } }
+te_pa_gen_pvr_rvf15_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_pat } }
+te_pa_gen_pvr_rva15_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_pat } }
+te_pa_gen_pvr_part15_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_pat } }
+te_pa_gen_pvr_gfv_pat = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_pat } }
+te_pa_gen_pvr_upk_media_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_media_auth } }
+te_pa_gen_pvr_upk_media_legit = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_media_legit } }
+te_pa_gen_pvr_base_media_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_media_up_auth } }
+te_pa_gen_pvr_law_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_media } }
+te_pa_gen_pvr_rvg_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_media } }
+te_pa_gen_pvr_rvf_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_media } }
+te_pa_gen_pvr_rva_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_media } }
+te_pa_gen_pvr_part_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_media } }
+te_pa_gen_pvr_rvg15_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_media } }
+te_pa_gen_pvr_rvf15_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_media } }
+te_pa_gen_pvr_rva15_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_media } }
+te_pa_gen_pvr_part15_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_media } }
+te_pa_gen_pvr_gfv_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_media } }
+te_pa_gen_pvr_upk_ovo_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_ovo_bur } }
+te_pa_gen_pvr_upk_ovo_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_ovo_auth } }
+te_pa_gen_pvr_base_ovo_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_ovo_up_bur } }
+te_pa_gen_pvr_base_ovo_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_ovo_up_auth } }
+te_pa_gen_pvr_law_ovo = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_ovo } }
+te_pa_gen_pvr_upk_thr_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_thr_auth } }
+te_pa_gen_pvr_base_thr_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_thr_up_auth } }
+te_pa_gen_pvr_law_thr = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_thr } }

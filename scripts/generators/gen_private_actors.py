@@ -5951,6 +5951,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_org_demand(plan)[0])
     parts.append(render_org_demand_best(plan)[0])
     parts.append(render_pv_values(plan))
+    parts.append(render_pv_picker_values())
     return "\n".join(parts)
 
 
@@ -6364,6 +6365,108 @@ def render_pv_values(plan: Plan) -> str:
                   "}"]
     return _block(lines)
 
+
+
+# ---------------------------------------------------------------------------
+# The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md)
+# ---------------------------------------------------------------------------
+
+# The curves the popup reads "with it" (§ 6): (the copy's stem, the hand file, its value, its input, the shifted
+# input's stem). A new privilege's tenure factor is 1, so Entrenchment with it is E plus its weight (1 or 2); a coerced
+# liability adds its weight to Burden. Each copy is its source's body with the input renamed, read from the hand file
+# when the generator runs, so a retuned curve regenerates its copies (test_pa_privileges.py's CurveCopyTest).
+PV_PICKER_CURVES = (
+    ("bd_entr", "common/script_values/te_pa_pv_values.txt", "te_pa_bd_entr_value", "te_pa_gen_pv_entr_value",
+     "te_pa_gen_pvp_e"),
+    ("rest", "common/script_values/te_pa_pv_values.txt", "te_pa_fv_rest_value", "te_pa_gen_pv_entr_value",
+     "te_pa_gen_pvp_e"),
+    ("bgriev", "common/script_values/te_pa_pv_values.txt", "te_pa_pv_burden_griev_value", "te_pa_gen_pv_burden_value",
+     "te_pa_gen_pvp_b"),
+    ("bmil", "common/script_values/te_pa_org_values.txt", "te_pa_ml_burden_value", "te_pa_gen_pv_burden_value",
+     "te_pa_gen_pvp_b"),
+)
+PV_PICKER_PREAMBLE = """\
+# The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md § 6):
+# what the popup on a grant reads. Actor scope, te_pa_gen_pvp_*: Entrenchment and Burden with one or two more
+# (te_pa_gen_pvp_e_p<n>, te_pa_gen_pvp_b_p<n>) and the curves at them, copied from their hand-written sources; per
+# grant, the Favor its making pays now (0 within its ten years), its part of Entrenchment at fifteen years and what
+# revoking it will cost then. Container scope, a row (te_pa_rows, te_pa_ma_rows), te_pa_gen_pvr_*: each of those, and
+# each grant's upkeep under the laws, law price and revocation cost now, read live on the row's actor, as the page
+# reads a figure the player acts on (gui_style_guide.md rule 5).
+"""
+
+
+def _source_block(root: Path, rel: str, name: str) -> list:
+    """The body lines of a top-level `name = { ... }` in a hand-written file, as written (tabs kept, comments
+    dropped)."""
+    lines = (root / rel).read_text(encoding="utf-8-sig").splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith(f"{name} = {{"))
+    body, depth = [], 0
+    for line in lines[start:]:
+        code = line.split("#", 1)[0]
+        depth += code.count("{") - code.count("}")
+        body.append(code.rstrip())
+        if depth == 0:
+            break
+    return [b for b in body[1:-1] if b.strip()]
+
+
+def _pvr(name: str, actor_value: str) -> str:
+    return f"te_pa_gen_pvr_{name} = {{ value = 0 var:te_pa_r_firm ?= {{ add = {actor_value} }} }}"
+
+
+def render_pv_picker_values(root: Path = ROOT) -> str:
+    lines = [PV_PICKER_PREAMBLE]
+    for n in (1, 2):
+        lines += [f"te_pa_gen_pvp_e_p{n} = {{ value = te_pa_gen_pv_entr_value add = {n} }}",
+                  f"te_pa_gen_pvp_b_p{n} = {{ value = te_pa_gen_pv_burden_value add = {n} }}"]
+    for stem, rel, value, given, shifted in PV_PICKER_CURVES:
+        body = _source_block(root, rel, value)
+        for n in (1, 2):
+            lines += _comment(f"{value} ({rel}) at {shifted}_p{n}.")
+            lines += [f"te_pa_gen_pvp_{stem}_p{n} = {{", *(b.replace(given, f"{shifted}_p{n}") for b in body), "}"]
+    picks = {p.id: p for p in cfg.PV_PICKER}
+    for g in cfg.PV_GRANTS:
+        if g.side != "privilege":
+            continue
+        p = picks[g.id]
+        if g.pays_favor:
+            lines.append(f"te_pa_gen_pvp_gfv_{g.id} = {{ value = 0 if = {{ limit = {{ trigger_if = {{ limit = {{ "
+                         f"has_variable = {g.var}_fv_month }} var:{g.var}_fv_month <= te_pa_fv_again_cut }} }} "
+                         f"value = te_pa_gen_pv_gfv_{g.id} }} }}")
+        elif p.favor:
+            amount, test = p.favor
+            lines.append(f"te_pa_gen_pvp_gfv_{g.id} = {{ value = 0 if = {{ limit = {{ {test} }} value = {amount} }} }}")
+        lines.append(f"te_pa_gen_pvp_part15_{g.id} = {{ value = te_pa_gen_pv_{g.id}_weight "
+                     "multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }")
+        # its revocation at fifteen years: the base x the revocation factor's top x the others' fallout
+        lines.append(f"te_pa_gen_pvp_rv15_mult_{g.id} = {{ value = te_pa_gen_pv_entr_value "
+                     f"subtract = te_pa_gen_pv_part_{g.id} min = 0 divide = te_pa_pv_fallout_div add = 1 "
+                     "multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }")
+        lines.append(f"te_pa_gen_pvp_rvg15_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_griev "
+                     f"multiply = te_pa_gen_pvp_rv15_mult_{g.id} }}")
+        lines.append(f"te_pa_gen_pvp_rvf15_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_favor "
+                     f"multiply = te_pa_gen_pvp_rv15_mult_{g.id} }}")
+        lines.append(f"te_pa_gen_pvp_rva15_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_appr "
+                     f"multiply = te_pa_gen_pvp_rv15_mult_{g.id} round = yes min = te_pa_pv_appr_most_neg }}")
+    lines += _comment("Container scope, a row: the same, read on the row's actor (te_pa_r_firm: a company, or an "
+                      "organization's movement).")
+    lines += [_pvr("e", "te_pa_gen_pv_entr_value"), _pvr("b", "te_pa_gen_pv_burden_value"),
+              _pvr("bd_entr", "te_pa_bd_entr_value"), _pvr("rest", "te_pa_fv_rest_value"),
+              _pvr("bgriev", "te_pa_pv_burden_griev_value"), _pvr("bmil", "te_pa_ml_burden_value")]
+    for stem in ("e", "b", "bd_entr", "rest", "bgriev", "bmil"):
+        lines += [_pvr(f"{stem}_p{n}", f"te_pa_gen_pvp_{stem}_p{n}") for n in (1, 2)]
+    for g in cfg.PV_GRANTS:
+        lines += [_pvr(f"upk_{g.id}_{axis}", f"te_pa_gen_pv_upk_{g.id}_{axis}") for axis in _pv_axes(g)]
+        lines += [_pvr(f"base_{g.id}_{axis}", f"te_pa_gen_pv_{g.id}_up_{axis}") for axis, _ in g.upkeep]
+        if g.law_priced:
+            lines.append(_pvr(f"law_{g.id}", f"te_pa_gen_pv_law_{g.id}"))
+        if g.side == "privilege":
+            lines += [_pvr(f"{k}_{g.id}", f"te_pa_gen_pv_{k}_{g.id}") for k in ("rvg", "rvf", "rva", "part")]
+            lines += [_pvr(f"{k}15_{g.id}", f"te_pa_gen_pvp_{k}15_{g.id}") for k in ("rvg", "rvf", "rva", "part")]
+            if g.pays_favor or picks[g.id].favor:
+                lines.append(_pvr(f"gfv_{g.id}", f"te_pa_gen_pvp_gfv_{g.id}"))
+    return _block(lines)
 
 def render_pv_triggers(plan: Plan) -> str:
     lines = _comment("Privileges and Liabilities (private_actors_config.PV_GRANTS). Actor scope: it holds any grant.")
