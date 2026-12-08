@@ -33,16 +33,35 @@ te_construction_market_building_events.2 = {
 	}
 }
 
-# Fires a day after on_production_method_changed
-# (te_on_production_method_changed_retooling), until the game has read each
-# fact once: the self-check of what the engine and the hook did to a building
-# that changed production method (te_pm_retooling_self_check). Until
-# 2026-12-08 it took pm_retooling off again where a setting waived it.
+# The retooling self-checks, queued a day after on_production_method_changed
+# (te_on_production_method_changed_retooling) until each has its verdict. They
+# are the owner country's events, with the building saved as
+# scope:te_pm_retool_building: a building event queued with a delay never runs.
+# A building gone by then uses up nothing. Until 2026-12-08 .3 was a building
+# event that took pm_retooling off again where a setting waived it.
+
+# Did the engine put pm_retooling on a building whose method somebody changed?
 te_construction_market_building_events.3 = {
-	type = building_event
+	type = country_event
 	hidden = yes
 
 	immediate = {
-		te_pm_retooling_self_check = yes
+		if = {
+			limit = { exists = scope:te_pm_retool_building }
+			scope:te_pm_retool_building = { te_pm_retooling_check_engine = yes }
+		}
+	}
+}
+
+# Does the building the hook charged carry te_pm_retooling?
+te_construction_market_building_events.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { exists = scope:te_pm_retool_building }
+			scope:te_pm_retool_building = { te_pm_retooling_check_cost = yes }
+		}
 	}
 }

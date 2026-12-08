@@ -71,6 +71,9 @@ te_pm_retooling_waived = {
 	OR = {
 		has_game_rule = free_market_construction_no_retooling
 		has_game_rule = free_market_construction_no_maintenance
+		# No construction good there, so retooling would multiply nothing and
+		# only show on the building.
+		has_game_rule = free_market_construction_disabled
 	}
 }
 
@@ -138,11 +141,18 @@ te_state_railway_tier3_swap = {
 	}
 }
 
+# This change is the Transport principle swap (building scope): a railway whose
+# state carries the two-day te_rail_retool_waive marker set by
+# te_state_note_railway_train_method.
+te_building_railway_principle_swap = {
+	is_building_type = building_railway
+	state = { has_variable = te_rail_retool_waive }
+}
+
 # Retooling is waived for this building (building scope): every building in a
 # game whose free_market_construction_rule setting waives it globally, an
-# AI-owned building under no_ai_retooling, or a railway whose state carries
-# the two-day te_rail_retool_waive marker set by
-# te_state_note_railway_train_method for the Transport principle swap.
+# AI-owned building under no_ai_retooling, or the Transport principle swap on a
+# railway.
 te_building_retooling_waived = {
 	OR = {
 		te_pm_retooling_waived = yes
@@ -150,40 +160,44 @@ te_building_retooling_waived = {
 			has_game_rule = free_market_construction_no_ai_retooling
 			owner = { is_ai = yes }
 		}
-		AND = {
-			is_building_type = building_railway
-			state = { has_variable = te_rail_retool_waive }
-		}
+		te_building_railway_principle_swap = yes
 	}
 }
 
-# Retooling is charged for the production-method change this building's hook
-# has just seen (building scope, from on_production_method_changed; the engine
-# applies none of its own since 2026-12-08, NEconomy.RETOOLING_WEEKS = 0). The
-# hook fires for every change, but the engine charged only some: the rule's
-# weekly-tick move of 935 buildings and the tier script set on 375 sectors drew
-# no pm_retooling (read live, 2026-11-13). So a change is charged only if none
-# of these holds:
-# - the setting waives it (te_building_retooling_waived);
+# Someone chose the production-method change this building's hook has just seen
+# (building scope, from on_production_method_changed): a player or the AI, which
+# is what the engine charged retooling for. The hook fires for every change, and
+# the engine charged only some: the rule's weekly-tick move of 935 buildings and
+# the tier script set on 375 sectors drew no pm_retooling (read live,
+# 2026-11-13). So a change counts only if none of these holds:
 # - the building has no level yet: a first level being built buys nothing;
-# - script made the switch: te_activate_production_method and
-#   te_activate_production_method_country mark the state, or the country, for
-#   two days (te_script_pm_switch); every switch the mod makes goes through one
-#   (test_pm_switch_wrappers.py);
+# - script made the switch: te_activate_production_method marks the state, or
+#   the country, it runs in for two days (te_script_pm_switch); every switch the
+#   mod makes goes through it (test_pm_switch_wrappers.py);
 # - the engine made it: when free_market_construction_rule changes, its weekly
 #   tick moves every building onto the new setting's methods, and the daily
 #   te_pm_retooling_follow_rule opens a ten-day window, globally, when the
 #   rule's method family changes or a game starts. Until it has recorded the
 #   family (te_pm_retool_family) the game has not started, and the history's
-#   own switches are not charged.
+#   own switches do not count;
+# - it is the Transport principle swap on a railway.
 # What the engine did not charge and the hook cannot see is only a switch made
 # by the engine for another reason (a method leaving a group, say); the play-test
 # list asks (docs/systems/mod_systems/construction.md).
-te_building_retooling_charged = {
+# The engine-off self-check reads only these (te_pm_retooling_check_engine).
+te_building_pm_switch_chosen = {
 	has_global_variable = te_pm_retool_family
 	level > 0
-	NOT = { te_building_retooling_waived = yes }
 	NOT = { has_global_variable = te_pm_retooling_rule_window }
 	NOT = { state = { has_variable = te_script_pm_switch } }
 	NOT = { owner = { has_variable = te_script_pm_switch } }
+	NOT = { te_building_railway_principle_swap = yes }
+}
+
+# Retooling is charged for this change (building scope): one somebody chose, on a
+# building the rule's setting does not waive (the engine applies none of its own
+# since 2026-12-08, NEconomy.RETOOLING_WEEKS = 0).
+te_building_retooling_charged = {
+	te_building_pm_switch_chosen = yes
+	NOT = { te_building_retooling_waived = yes }
 }

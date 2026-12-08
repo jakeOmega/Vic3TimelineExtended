@@ -2418,3 +2418,23 @@ it in the twin against the refresh's own (`sr_ebase_next_profit` past the room).
 3. **Past the room.** Queue levels past all of the room: the overview's Mine Room cell reads "next at −75%", and its
    hover's profit a level matches this line.
 4. **The hover.** The text names Mixed ground and the −75% grade, with the Mine Grade concept link working.
+
+## The People view colors a colony's people by its room (2026-12-08)
+
+The owner: "make the population numbers green when well under capacity (<75% full), white when under ~95%, and
+yellow when over 95%", so the colony that wants a Habitat next stands out. The People view's figure (and the People
+tile on a colony's page) is one of three cells shown by `sr_disp_site_pop_fill_<key>`: green under 75% of the room
+(`sr_site_fill_<key>`), white from 75% to under 95%, yellow from 95% (`#bold;yellow`, as the crews' yellow). No
+self-check: `PeopleViewTest.test_each_colony_colors_its_people_by_how_full_its_room_is` holds the thresholds and the
+cells. What only the game shows:
+
+1. **The colors.** With colonies at different fills, the list shows green, white and yellow figures matching their
+   fill (a new colony green, one near its room yellow). Hover a colony's fill figure against the room it reads in
+   the Modules view, or the page's People tile: the color is the one for that share.
+2. **The edges.** A colony at 74% reads green and at 75% white; at 94% white and at 95% yellow. A colony held past
+   its room (a Habitat coming down) reads yellow.
+3. **A Habitat clears it.** Queue a Habitat at a yellow colony and let it land: the room grows, and the figure
+   turns white or green within the day it takes the figure to refresh.
+4. **No gaps.** Exactly one figure shows in each row and on each page, and nothing jumps in width when the color
+   changes (a yellow `bold` figure doesn't elide at the widest "999.9K / 999.9K").
+5. **The hover.** The People hover names the three colors and their shares, with Green and Yellow in their colors.

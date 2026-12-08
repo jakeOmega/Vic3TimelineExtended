@@ -76,7 +76,8 @@ class SwitchWrapperTests(unittest.TestCase):
     def test_the_charge_reads_the_marker_in_the_state_and_the_owner(self):
         triggers = code((ROOT / "common/scripted_triggers/te_construction_market_triggers.txt")
                         .read_text(encoding="utf-8-sig"))
-        body = block(triggers, "te_building_retooling_charged")
+        self.assertIn("te_building_pm_switch_chosen = yes", block(triggers, "te_building_retooling_charged"))
+        body = block(triggers, "te_building_pm_switch_chosen")
         self.assertIn("NOT = { state = { has_variable = te_script_pm_switch } }", body)
         self.assertIn("NOT = { owner = { has_variable = te_script_pm_switch } }", body)
 

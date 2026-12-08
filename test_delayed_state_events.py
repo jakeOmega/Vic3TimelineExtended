@@ -1,4 +1,6 @@
-"""A state event triggered with a delay never ran for the Demographics self-checks (log triage 2026-11-06).
+"""A state or building event triggered with a delay never runs.
+
+A state event triggered with a delay never ran for the Demographics self-checks (log triage 2026-11-06).
 
 Every self-check whose verdict was a state event behind `trigger_event = { id = <state event> days = 7 }` printed its
 START line and no verdict, in the 2026-11-06 observer game (1.15) and in the October 1.14.5 games: the variables each
@@ -6,7 +8,11 @@ verdict removes were still on their states years later. The country events delay
 each verdict's week now waits on a country event that runs the state's verdict undelayed
 (events/te_debug_demog_events.txt, "The verdicts' week waits on the owner").
 
-This test lists every delayed trigger_event whose target is a state event. Each one left is named in KNOWN with why;
+A building event is the same (harness, 2026-12-08, 1.15.3): an undelayed one ran, the same one with days = 1 did not
+in eleven game days, while a country event queued beside it ran with the saved building still in scope. Both retooling
+self-checks had waited on one and could never report.
+
+This test lists every delayed trigger_event whose target is a state or a building event. Each one left is named in KNOWN with why;
 anything new fails, so the next self-check or system doesn't build on the path that never ran. te_debug_demog.199 is
 the probe that tests the fact once a game (delayed_state_event, docs/testing/demographics-playtest.md). It read BROKEN
 in the first new game after it landed (2026-11-08, January 1836), so the three gameplay calls that were left waiting on
@@ -24,6 +30,9 @@ ROOT = Path(__file__).resolve().parent
 EVENT_OPEN = re.compile(r"^([A-Za-z_][\w]*\.\d+)\s*=\s*\{", re.M)
 EVENT_TYPE = re.compile(r"^\ttype\s*=\s*(\w+)", re.M)
 DELAY = re.compile(r"\b(days|weeks|months|years)\s*=")
+
+# the event types whose delayed call never fires
+NEVER_RUNS = ("state_event", "building_event")
 
 # target event -> why its delayed call stays
 KNOWN = {
@@ -145,11 +154,11 @@ class TestDelayedStateEvents(unittest.TestCase):
         self.assertTrue(calls, "found no delayed trigger_event at all: the scan is broken")
         found = {}
         for path, ident in calls:
-            if types.get(ident) == "state_event":
+            if types.get(ident) in NEVER_RUNS:
                 found.setdefault(ident, []).append(path)
         new = {k: v for k, v in found.items() if k not in KNOWN}
-        self.assertEqual(new, {}, "a state event triggered with a delay never ran for the self-checks; "
-                                  "wait on a country event and trigger the state event from it undelayed")
+        self.assertEqual(new, {}, "a state or building event triggered with a delay never runs; wait on a country "
+                                  "event (save the building's scope first) and act from there")
         self.assertEqual(sorted(set(KNOWN) - set(found)), [],
                          "a KNOWN entry no longer has a delayed call: drop it")
 

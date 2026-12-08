@@ -421,6 +421,7 @@ sr_disp_colonies_held = {
 #   sr_disp_site_inbound_months_<key> months until the first lands
 #   sr_disp_site_inbound_ours_<key>   1 when the first is ours
 #   sr_disp_site_pop_<key>            its people, whole
+#   sr_disp_site_pop_fill_<key>       how full the room is: 0 roomy, 1 plain, 2 nearly full
 #   sr_disp_site_prio_<key>           our priority for it: 0 Closed, 1 Low, 2 Normal, 3 High
 sr_disp_site_target_valles_marineris = {
 	value = 0
@@ -443,6 +444,11 @@ sr_disp_site_inbound_ours_valles_marineris = {
 sr_disp_site_pop_valles_marineris = {
 	value = sr_site_pop_value_valles_marineris
 	floor = yes
+}
+sr_disp_site_pop_fill_valles_marineris = {
+	value = 0
+	if = { limit = { sr_site_fill_valles_marineris >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_valles_marineris >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_valles_marineris = {
 	value = 2
@@ -470,6 +476,11 @@ sr_disp_site_pop_olympus_mons = {
 	value = sr_site_pop_value_olympus_mons
 	floor = yes
 }
+sr_disp_site_pop_fill_olympus_mons = {
+	value = 0
+	if = { limit = { sr_site_fill_olympus_mons >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_olympus_mons >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_olympus_mons = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_olympus_mons } value = var:sr_emig_prio_olympus_mons }
@@ -495,6 +506,11 @@ sr_disp_site_inbound_ours_hellas_planitia = {
 sr_disp_site_pop_hellas_planitia = {
 	value = sr_site_pop_value_hellas_planitia
 	floor = yes
+}
+sr_disp_site_pop_fill_hellas_planitia = {
+	value = 0
+	if = { limit = { sr_site_fill_hellas_planitia >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_hellas_planitia >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_hellas_planitia = {
 	value = 2
@@ -522,6 +538,11 @@ sr_disp_site_pop_utopia_planitia = {
 	value = sr_site_pop_value_utopia_planitia
 	floor = yes
 }
+sr_disp_site_pop_fill_utopia_planitia = {
+	value = 0
+	if = { limit = { sr_site_fill_utopia_planitia >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_utopia_planitia >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_utopia_planitia = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_utopia_planitia } value = var:sr_emig_prio_utopia_planitia }
@@ -547,6 +568,11 @@ sr_disp_site_inbound_ours_arcadia_planitia = {
 sr_disp_site_pop_arcadia_planitia = {
 	value = sr_site_pop_value_arcadia_planitia
 	floor = yes
+}
+sr_disp_site_pop_fill_arcadia_planitia = {
+	value = 0
+	if = { limit = { sr_site_fill_arcadia_planitia >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_arcadia_planitia >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_arcadia_planitia = {
 	value = 2
@@ -574,6 +600,11 @@ sr_disp_site_pop_ceres = {
 	value = sr_site_pop_value_ceres
 	floor = yes
 }
+sr_disp_site_pop_fill_ceres = {
+	value = 0
+	if = { limit = { sr_site_fill_ceres >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_ceres >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_ceres = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_ceres } value = var:sr_emig_prio_ceres }
@@ -599,6 +630,11 @@ sr_disp_site_inbound_ours_vesta = {
 sr_disp_site_pop_vesta = {
 	value = sr_site_pop_value_vesta
 	floor = yes
+}
+sr_disp_site_pop_fill_vesta = {
+	value = 0
+	if = { limit = { sr_site_fill_vesta >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_vesta >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_vesta = {
 	value = 2
@@ -626,6 +662,11 @@ sr_disp_site_pop_psyche = {
 	value = sr_site_pop_value_psyche
 	floor = yes
 }
+sr_disp_site_pop_fill_psyche = {
+	value = 0
+	if = { limit = { sr_site_fill_psyche >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_psyche >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_psyche = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_psyche } value = var:sr_emig_prio_psyche }
@@ -651,6 +692,11 @@ sr_disp_site_inbound_ours_pallas = {
 sr_disp_site_pop_pallas = {
 	value = sr_site_pop_value_pallas
 	floor = yes
+}
+sr_disp_site_pop_fill_pallas = {
+	value = 0
+	if = { limit = { sr_site_fill_pallas >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_pallas >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_pallas = {
 	value = 2
@@ -678,6 +724,11 @@ sr_disp_site_pop_hygiea = {
 	value = sr_site_pop_value_hygiea
 	floor = yes
 }
+sr_disp_site_pop_fill_hygiea = {
+	value = 0
+	if = { limit = { sr_site_fill_hygiea >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_hygiea >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_hygiea = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_hygiea } value = var:sr_emig_prio_hygiea }
@@ -703,6 +754,11 @@ sr_disp_site_inbound_ours_io = {
 sr_disp_site_pop_io = {
 	value = sr_site_pop_value_io
 	floor = yes
+}
+sr_disp_site_pop_fill_io = {
+	value = 0
+	if = { limit = { sr_site_fill_io >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_io >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_io = {
 	value = 2
@@ -730,6 +786,11 @@ sr_disp_site_pop_europa = {
 	value = sr_site_pop_value_europa
 	floor = yes
 }
+sr_disp_site_pop_fill_europa = {
+	value = 0
+	if = { limit = { sr_site_fill_europa >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_europa >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_europa = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_europa } value = var:sr_emig_prio_europa }
@@ -755,6 +816,11 @@ sr_disp_site_inbound_ours_ganymede = {
 sr_disp_site_pop_ganymede = {
 	value = sr_site_pop_value_ganymede
 	floor = yes
+}
+sr_disp_site_pop_fill_ganymede = {
+	value = 0
+	if = { limit = { sr_site_fill_ganymede >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_ganymede >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_ganymede = {
 	value = 2
@@ -782,6 +848,11 @@ sr_disp_site_pop_callisto = {
 	value = sr_site_pop_value_callisto
 	floor = yes
 }
+sr_disp_site_pop_fill_callisto = {
+	value = 0
+	if = { limit = { sr_site_fill_callisto >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_callisto >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_callisto = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_callisto } value = var:sr_emig_prio_callisto }
@@ -807,6 +878,11 @@ sr_disp_site_inbound_ours_himalia = {
 sr_disp_site_pop_himalia = {
 	value = sr_site_pop_value_himalia
 	floor = yes
+}
+sr_disp_site_pop_fill_himalia = {
+	value = 0
+	if = { limit = { sr_site_fill_himalia >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_himalia >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_himalia = {
 	value = 2
@@ -834,6 +910,11 @@ sr_disp_site_pop_amalthea = {
 	value = sr_site_pop_value_amalthea
 	floor = yes
 }
+sr_disp_site_pop_fill_amalthea = {
+	value = 0
+	if = { limit = { sr_site_fill_amalthea >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_amalthea >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_amalthea = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_amalthea } value = var:sr_emig_prio_amalthea }
@@ -859,6 +940,11 @@ sr_disp_site_inbound_ours_venus = {
 sr_disp_site_pop_venus = {
 	value = sr_site_pop_value_venus
 	floor = yes
+}
+sr_disp_site_pop_fill_venus = {
+	value = 0
+	if = { limit = { sr_site_fill_venus >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_venus >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_venus = {
 	value = 2
@@ -886,6 +972,11 @@ sr_disp_site_pop_mercury = {
 	value = sr_site_pop_value_mercury
 	floor = yes
 }
+sr_disp_site_pop_fill_mercury = {
+	value = 0
+	if = { limit = { sr_site_fill_mercury >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_mercury >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_mercury = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_mercury } value = var:sr_emig_prio_mercury }
@@ -911,6 +1002,11 @@ sr_disp_site_inbound_ours_titan = {
 sr_disp_site_pop_titan = {
 	value = sr_site_pop_value_titan
 	floor = yes
+}
+sr_disp_site_pop_fill_titan = {
+	value = 0
+	if = { limit = { sr_site_fill_titan >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_titan >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_titan = {
 	value = 2
@@ -938,6 +1034,11 @@ sr_disp_site_pop_enceladus = {
 	value = sr_site_pop_value_enceladus
 	floor = yes
 }
+sr_disp_site_pop_fill_enceladus = {
+	value = 0
+	if = { limit = { sr_site_fill_enceladus >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_enceladus >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_enceladus = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_enceladus } value = var:sr_emig_prio_enceladus }
@@ -963,6 +1064,11 @@ sr_disp_site_inbound_ours_rhea = {
 sr_disp_site_pop_rhea = {
 	value = sr_site_pop_value_rhea
 	floor = yes
+}
+sr_disp_site_pop_fill_rhea = {
+	value = 0
+	if = { limit = { sr_site_fill_rhea >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_rhea >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_rhea = {
 	value = 2
@@ -990,6 +1096,11 @@ sr_disp_site_pop_mimas = {
 	value = sr_site_pop_value_mimas
 	floor = yes
 }
+sr_disp_site_pop_fill_mimas = {
+	value = 0
+	if = { limit = { sr_site_fill_mimas >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_mimas >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_mimas = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_mimas } value = var:sr_emig_prio_mimas }
@@ -1015,6 +1126,11 @@ sr_disp_site_inbound_ours_iapetus = {
 sr_disp_site_pop_iapetus = {
 	value = sr_site_pop_value_iapetus
 	floor = yes
+}
+sr_disp_site_pop_fill_iapetus = {
+	value = 0
+	if = { limit = { sr_site_fill_iapetus >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_iapetus >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_iapetus = {
 	value = 2
@@ -1042,6 +1158,11 @@ sr_disp_site_pop_titania = {
 	value = sr_site_pop_value_titania
 	floor = yes
 }
+sr_disp_site_pop_fill_titania = {
+	value = 0
+	if = { limit = { sr_site_fill_titania >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_titania >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_titania = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_titania } value = var:sr_emig_prio_titania }
@@ -1067,6 +1188,11 @@ sr_disp_site_inbound_ours_oberon = {
 sr_disp_site_pop_oberon = {
 	value = sr_site_pop_value_oberon
 	floor = yes
+}
+sr_disp_site_pop_fill_oberon = {
+	value = 0
+	if = { limit = { sr_site_fill_oberon >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_oberon >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_oberon = {
 	value = 2
@@ -1094,6 +1220,11 @@ sr_disp_site_pop_miranda = {
 	value = sr_site_pop_value_miranda
 	floor = yes
 }
+sr_disp_site_pop_fill_miranda = {
+	value = 0
+	if = { limit = { sr_site_fill_miranda >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_miranda >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_miranda = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_miranda } value = var:sr_emig_prio_miranda }
@@ -1119,6 +1250,11 @@ sr_disp_site_inbound_ours_ariel = {
 sr_disp_site_pop_ariel = {
 	value = sr_site_pop_value_ariel
 	floor = yes
+}
+sr_disp_site_pop_fill_ariel = {
+	value = 0
+	if = { limit = { sr_site_fill_ariel >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_ariel >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_ariel = {
 	value = 2
@@ -1146,6 +1282,11 @@ sr_disp_site_pop_triton = {
 	value = sr_site_pop_value_triton
 	floor = yes
 }
+sr_disp_site_pop_fill_triton = {
+	value = 0
+	if = { limit = { sr_site_fill_triton >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_triton >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_triton = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_triton } value = var:sr_emig_prio_triton }
@@ -1171,6 +1312,11 @@ sr_disp_site_inbound_ours_proteus = {
 sr_disp_site_pop_proteus = {
 	value = sr_site_pop_value_proteus
 	floor = yes
+}
+sr_disp_site_pop_fill_proteus = {
+	value = 0
+	if = { limit = { sr_site_fill_proteus >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_proteus >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_proteus = {
 	value = 2
@@ -1198,6 +1344,11 @@ sr_disp_site_pop_pluto = {
 	value = sr_site_pop_value_pluto
 	floor = yes
 }
+sr_disp_site_pop_fill_pluto = {
+	value = 0
+	if = { limit = { sr_site_fill_pluto >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_pluto >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_pluto = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_pluto } value = var:sr_emig_prio_pluto }
@@ -1223,6 +1374,11 @@ sr_disp_site_inbound_ours_eris = {
 sr_disp_site_pop_eris = {
 	value = sr_site_pop_value_eris
 	floor = yes
+}
+sr_disp_site_pop_fill_eris = {
+	value = 0
+	if = { limit = { sr_site_fill_eris >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_eris >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_eris = {
 	value = 2
@@ -1250,6 +1406,11 @@ sr_disp_site_pop_makemake = {
 	value = sr_site_pop_value_makemake
 	floor = yes
 }
+sr_disp_site_pop_fill_makemake = {
+	value = 0
+	if = { limit = { sr_site_fill_makemake >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_makemake >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_makemake = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_makemake } value = var:sr_emig_prio_makemake }
@@ -1275,6 +1436,11 @@ sr_disp_site_inbound_ours_haumea = {
 sr_disp_site_pop_haumea = {
 	value = sr_site_pop_value_haumea
 	floor = yes
+}
+sr_disp_site_pop_fill_haumea = {
+	value = 0
+	if = { limit = { sr_site_fill_haumea >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_haumea >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_haumea = {
 	value = 2
@@ -1302,6 +1468,11 @@ sr_disp_site_pop_sedna = {
 	value = sr_site_pop_value_sedna
 	floor = yes
 }
+sr_disp_site_pop_fill_sedna = {
+	value = 0
+	if = { limit = { sr_site_fill_sedna >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_sedna >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_sedna = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_sedna } value = var:sr_emig_prio_sedna }
@@ -1327,6 +1498,11 @@ sr_disp_site_inbound_ours_shackleton = {
 sr_disp_site_pop_shackleton = {
 	value = sr_site_pop_value_shackleton
 	floor = yes
+}
+sr_disp_site_pop_fill_shackleton = {
+	value = 0
+	if = { limit = { sr_site_fill_shackleton >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_shackleton >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_shackleton = {
 	value = 2
@@ -1354,6 +1530,11 @@ sr_disp_site_pop_peary = {
 	value = sr_site_pop_value_peary
 	floor = yes
 }
+sr_disp_site_pop_fill_peary = {
+	value = 0
+	if = { limit = { sr_site_fill_peary >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_peary >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_peary = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_peary } value = var:sr_emig_prio_peary }
@@ -1379,6 +1560,11 @@ sr_disp_site_inbound_ours_tranquility = {
 sr_disp_site_pop_tranquility = {
 	value = sr_site_pop_value_tranquility
 	floor = yes
+}
+sr_disp_site_pop_fill_tranquility = {
+	value = 0
+	if = { limit = { sr_site_fill_tranquility >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_tranquility >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_tranquility = {
 	value = 2
@@ -1406,6 +1592,11 @@ sr_disp_site_pop_marius_hills = {
 	value = sr_site_pop_value_marius_hills
 	floor = yes
 }
+sr_disp_site_pop_fill_marius_hills = {
+	value = 0
+	if = { limit = { sr_site_fill_marius_hills >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_marius_hills >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_marius_hills = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_marius_hills } value = var:sr_emig_prio_marius_hills }
@@ -1432,6 +1623,11 @@ sr_disp_site_pop_daedalus = {
 	value = sr_site_pop_value_daedalus
 	floor = yes
 }
+sr_disp_site_pop_fill_daedalus = {
+	value = 0
+	if = { limit = { sr_site_fill_daedalus >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_daedalus >= 0.75 } value = 1 }
+}
 sr_disp_site_prio_daedalus = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_daedalus } value = var:sr_emig_prio_daedalus }
@@ -1457,6 +1653,11 @@ sr_disp_site_inbound_ours_imbrium = {
 sr_disp_site_pop_imbrium = {
 	value = sr_site_pop_value_imbrium
 	floor = yes
+}
+sr_disp_site_pop_fill_imbrium = {
+	value = 0
+	if = { limit = { sr_site_fill_imbrium >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_imbrium >= 0.75 } value = 1 }
 }
 sr_disp_site_prio_imbrium = {
 	value = 2

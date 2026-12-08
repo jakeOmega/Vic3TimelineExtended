@@ -413,6 +413,12 @@ ROOM_MODIFIER = "country_sr_colony_room_add"
 # A free colony has no holder and counts at the full crew.
 CREW_PER_LEVEL = 10000
 AI_CREW_PER_LEVEL = 5000
+# The People view's figure is colored by how full the colony is (the owner,
+# 2026-12-08), to show where a Habitat is wanted next: green while its people fill
+# under ROOMY_BELOW of its room (the share at which the AI queues a Habitat, so
+# green is "no Habitat needed yet"), plain from there, yellow from FULL_FROM.
+PEOPLE_ROOMY_BELOW = 0.75
+PEOPLE_FULL_FROM = 0.95
 AI_CREW_TECH = "artificial_intelligence"
 PRIORITY_WEIGHTS = (0, 1, 2, 4)
 
@@ -5469,6 +5475,7 @@ def render_display() -> str:
             "#   sr_disp_site_inbound_months_<key> months until the first lands",
             "#   sr_disp_site_inbound_ours_<key>   1 when the first is ours",
             "#   sr_disp_site_pop_<key>            its people, whole",
+            "#   sr_disp_site_pop_fill_<key>       how full the room is: 0 roomy, 1 plain, 2 nearly full",
             "#   sr_disp_site_prio_<key>           our priority for it: 0 Closed, 1 Low, 2 Normal, 3 High"]
     for site in SITES:
         k = site.key
@@ -5494,6 +5501,13 @@ def render_display() -> str:
                 f"sr_disp_site_pop_{k} = {{",
                 f"\tvalue = sr_site_pop_value_{k}",
                 "\tfloor = yes",
+                "}",
+                # The People view's color for it: how full the colony is, 0 roomy
+                # (green), 1 plain, 2 nearly full or past it (yellow).
+                f"sr_disp_site_pop_fill_{k} = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ sr_site_fill_{k} >= {PEOPLE_FULL_FROM} }} value = 2 }}",
+                f"\telse_if = {{ limit = {{ sr_site_fill_{k} >= {PEOPLE_ROOMY_BELOW} }} value = 1 }}",
                 "}",
                 f"sr_disp_site_prio_{k} = {{",
                 "\tvalue = 2",
@@ -6155,8 +6169,16 @@ def _colony_blocks(site: Site) -> list[str]:
     for level in range(4):
         out += _override(f"prio_{level}_visible", f'visible = "[{_eq(prio, level)}]"')
     # The figures under a hover of their own are underlined by the type; #v
-    # here keeps the value color the type's format used to give them.
-    out += _override("settler_people", f'raw_text = "#v [{_sv(f"sr_disp_site_pop_{k}")}|K] / [{_sv(f"sr_site_room_{k}")}|K]#!"')
+    # here keeps the value color the type's format used to give them. People
+    # over room is green while the colony's people fill under PEOPLE_ROOMY_BELOW of
+    # its room, white from there and yellow from PEOPLE_FULL_FROM (the owner,
+    # 2026-12-08), one cell shown by sr_disp_site_pop_fill_<key>. Yellow is
+    # `bold;yellow`, as the crews' is.
+    people = f"[{_sv(f'sr_disp_site_pop_{k}')}|K] / [{_sv(f'sr_site_room_{k}')}|K]"
+    fill = f"sr_disp_site_pop_fill_{k}"
+    for block, value, color in (("settler_people_roomy", 0, "G"), ("settler_people", 1, "v"),
+                                ("settler_people_full", 2, "bold;yellow")):
+        out += _override(block, f'visible = "[{_eq(fill, value)}]"', f'raw_text = "#{color} {people}#!"')
     # Crews used / available (the owner, 2026-11-23): green with crews to spare
     # once the queue and every shipment land, yellow with exactly enough, red short.
     # Yellow is `bold;yellow`: `Y` is vanilla's zero-value format and draws white,

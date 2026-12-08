@@ -225,13 +225,32 @@ following the edit proves the file is the source. It is a write to the owner's o
 never makes; the risk is a mistake in the edit (what the game does with an entry it cannot read is not known), which
 putting the copy back undoes.
 
+## Retooling, read live (2026-12-08)
+
+The script-owned charge of #2467, on a fresh 1836 save switched to each setting, as France. A probe mod counted the
+hook's calls.
+
+| Test | Setting | Read |
+|---|---|---|
+| A player's click, Textile Mills from Dye Workshops to Handsewn Clothes | Enabled | `te_pm_retooling` on the mill (+1,000% construction input, decaying), its weekly construction cost £211 to £2.3K; no `pm_retooling` |
+| The same click | No Retooling | No `te_pm_retooling` |
+| The same click with `RETOOLING_WEEKS = 260` in the probe mod (a control) | No Retooling | `pm_retooling` on the mill, so the define is what stops the engine, and `has_modifier` sees the empty modifier. The rule's own move of that mill a fortnight before had drawn none |
+| AI switches, after the rule window | Enabled / No AI Retooling | 16 buildings charged / none |
+| A script switch through the wrapper, and a raw one | Enabled | Free / charged |
+| The rule changed from Disabled | No AI Retooling | The hook ran 6,190 times for the engine's own moves, none charged; `construction_rule_switch` OK, 377 of 377 sectors |
+
+Neither retooling self-check reported: each waited on a `building_event` queued with `days = 1`, which never runs. A
+delayed `country_event` on the owner ran, with the saved building still readable, and both checks wait that way now.
+**The two lines have not yet been seen in a game since that change.** Under Disabled the charge was still applied
+that day (it multiplied nothing); the setting waives it now, from the script alone, not read in game.
+
 ## Self-checks
 
 | Line in `debug.log` | When | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
 | `TE_SELF_CHECK … direct_base_construction` | A direct game, once each time the game becomes one: a week after its first weekly pass | Every country that holds Base Construction has 10 construction a week or more (5 before #1768), and at most a tenth as many countries are still without it (new ones that have not had a weekly pulse) | `under_base` above 0: the engine does not sum the modifier's `country_construction_add` for a holder. `missing` large: a week of pulses left countries without it | `under_base`: read `modifier:country_construction_add` for one holder in the harness; if a script-added country modifier's construction is not summed, give the points through the Construction Site instead (a free level in the capital). `missing`: `te_direct_construction_on_weekly_pulse` is not reaching those countries; read `te_construction_market_pulse_events.3` for one |
 | `TE_SELF_CHECK … construction_rule_switch` | Once for each time the rule is changed in a running game, the day the buildings follow it | `to=direct`: as many sites stand as the switch should have made (`expected`), no Construction Sector is left, standing or under construction, and no site carries the market's capacity modifier. `to=market`: as many sectors stand as `expected`, and at least one. `capped` is the number of states whose levels the switch cut to what the builder can make (200 either way); it does not change the verdict | `to=direct` with `sites` under `expected`: `create_building` refused a site, and that state's sector levels are lost; with `sectors_left` or `market_modifiers_left` above 0: `te_direct_construction_convert_state` did not replace the buildings. `to=market` with `sectors` under `expected`: `te_direct_construction_revert_state_site` removed a site and its sector was refused | `to=direct`: check that `remove_building` still removes a site and a sector in one effect (it did on 2026-11-13); otherwise remove in one daily pass and build in the next. `to=market`: `extended_timeline_build_specified_building_level` refused the sector (`create_building` checks its technology and may check `can_build_government`); build it under the `te_cm_placing_site` pattern, with a global the sector's permission accepts |
-| `TE_SELF_CHECK … te_pm_retooling_engine_off` | Once a game, a day after the first production-method change of a building with a level | The building carries no `pm_retooling`: `RETOOLING_WEEKS = 0` and the emptied modifier keep the engine from putting one on (the hook has already taken off a copy an older save held) | The engine still puts `pm_retooling` on the building. It is empty, so it costs nothing, but it reads as Retooling in the building's modifier list under a setting that charges nothing | Take it off from the hook a day later, as the removal this replaced did: `te_construction_market_building_events.3` with `remove_modifier = pm_retooling` |
+| `TE_SELF_CHECK … te_pm_retooling_engine_off` | Once a game. Each production-method change somebody chose (not script's, not the rule's moves, not a building with no level) is read a day later; the verdict comes at the tenth clean read, or at the first `pm_retooling` | Ten such buildings carry no `pm_retooling`: `RETOOLING_WEEKS = 0` and the emptied modifier keep the engine from putting one on (the hook has already taken off a copy an older save held) | The engine still puts `pm_retooling` on a building. It is empty, so it costs nothing, but it reads as Retooling in the building's modifier list under a setting that charges nothing | Take it off from a country event a day later, queued by the hook as `te_construction_market_building_events.3` is, with `remove_modifier = pm_retooling` on the saved building |
 | `TE_SELF_CHECK … te_pm_retooling_cost` | Once a game, a day after the first change the hook charged (a setting that charges: Enabled, or No AI Retooling on a player's building) | The building carries `te_pm_retooling`: `add_modifier` with a literal `days` and no multiplier works from a building-scope hook | The building does not: no retooling is charged anywhere | Put `te_pm_retooling` on from a state pulse instead (`on_actions.md`, "Scope Chain Limitation"), reading which buildings changed method from a state variable the hook sets |
 
 ## Still to look at in a game

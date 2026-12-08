@@ -5451,9 +5451,11 @@ The nested run also reads whatever the caller has half written. An effect that i
 
 An option counts as an edge there. A player's click runs on a fresh stack, but the AI picks "as soon as the event fires", and whether that is inside the `trigger_event` has not been measured, so a chain of AI answers (a strike answered by a strike, `nuclear_weapon_events.1` and `.11`) may nest as deep as it is long.
 
-## A State Event Triggered With a Delay Never Runs
+## A State or Building Event Triggered With a Delay Never Runs
 
 `trigger_event = { id = <state event> days = N }` in a state's scope queues nothing that ever fires. Every Demographics self-check whose verdict was a state event behind `days = 7` printed its START and no verdict, in the 1.14.5 and 1.15 saves alike (#1498); the probe that tests the fact on its own (`delayed_state_event`: the capital's state event with `days = 7` sets a global, a country event with `days = 14` reads it) read BROKEN in its first new game (2026-11-08, January 1836). Delayed **country** events run, and an undelayed `trigger_event` of a state event runs it at once with ROOT the state, so wait on a country event and have it trigger the state event undelayed: `te_debug_demog.2nn` (a self-check's verdict), `te_demog_events.5` (each of the country's states) and `monument_events.34`/`.35` (each state a `gm_state_tomorrow` mark names, the mark taken off before the event runs). `test_delayed_state_events.py` fails on a new delayed state-event call, an id passed through a helper's `$EVENT$` included. Vanilla has one such call, `plague.100` with `days = 179` (`00_spanish_flu_effects.txt`); whether it runs is unchecked.
+
+**A `building_event` is the same** (harness, 2026-12-08, 1.15.3). Queued undelayed from `on_production_method_changed` it ran; the same event with `days = 1` had not in eleven game days, and both retooling self-checks, which waited on one, could never report (so had the day-later removal of `pm_retooling` before them). Wait on the owner country and keep the building by scope: `save_scope_as = X` in the building, then `owner = { trigger_event = { id = <country event> days = 1 } }`, and in the event `if = { limit = { exists = scope:X } scope:X = { ... } }`. The saved building was readable a day later. The same test fails on a delayed building-event call. Vanilla defines no `building_event` at all.
 
 ## A Delayed `trigger_event` Re-Checks Its Trigger When It Fires, and Seems to Be Dropped If the Trigger Is False When It Is Queued
 
@@ -5975,8 +5977,8 @@ script can also see, where the cost should follow a game rule the engine cannot 
 - **Empty the engine's modifier and zero its define, then apply a modifier of your own.** `REPLACE:pm_retooling` with
   only an icon (vanilla's is empty) and `NEconomy.RETOOLING_WEEKS = 0` (vanilla's value) leave the engine nothing to
   charge; `te_pm_retooling` carries the cost, under the same name and description (a loc copy of the vanilla
-  text). Whether 0 weeks stops the engine applying the empty one at all is not read; it costs nothing either way, and
-  the self-check `te_pm_retooling_engine_off` reads it.
+  text). 0 weeks does stop the engine applying it: read live 2026-12-08, with 260 weeks a player's click put the empty
+  modifier on a building and with 0 it did not. The self-check `te_pm_retooling_engine_off` keeps watch.
 - **A hook that sees every event must leave out the ones the engine did not charge.** `on_production_method_changed`
   fires for a switch script makes (`activate_production_method`, and perhaps `create_building`'s
   `activate_production_methods`) and for the engine's own weekly move after a rule changes; the engine charged
@@ -5985,6 +5987,9 @@ script can also see, where the cost should follow a game rule the engine cannot 
   a test fails on a raw call. Mark by a variable with `days`, never set-then-clear around the call: whether the hook
   runs inside the effect or after it is not established. A building scope holds no variable reliably, so the marker
   is on the state, or on the country for a country-scope call, and the trigger reads both from the building.
+- **A self-check of what the engine did must read only what the engine would have charged.** Queued by the first
+  change of any kind, `te_pm_retooling_engine_off` would have read a script switch or a rule's move, which the engine
+  never charged, and said OK whatever the engine did. It now reads changes somebody chose, ten of them before OK.
 - **The engine's own moves after a rule changes need a window, not a marker.** Record the rule's family of
   methods in a global, and on a change open a global window longer than the engine's weekly tick
   (`te_pm_retooling_follow_rule`, ten days). Until the record exists the game has not started: charge nothing.
