@@ -5092,7 +5092,7 @@ types te_pa_widget_types
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_reg_tt"
-			text = "te_pa_holding_reg"
+			text = "te_pa_link_reg"
 		}
 		blockoverride "card_status" {
 			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_reg'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
@@ -5191,7 +5191,7 @@ types te_pa_widget_types
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_press_tt"
-			text = "te_pa_holding_press"
+			text = "te_pa_link_press"
 		}
 		blockoverride "card_status" {
 			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_press'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
@@ -5677,7 +5677,7 @@ types te_pa_widget_types
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_lab_tt"
-			text = "te_pa_holding_lab"
+			text = "te_pa_link_lab"
 		}
 		blockoverride "card_status" {
 			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_lab'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_lab_st_worst'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_lab_st_worst'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
@@ -5917,7 +5917,7 @@ types te_pa_widget_types
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_found_tt"
-			text = "te_pa_holding_found"
+			text = "te_pa_link_found"
 		}
 		blockoverride "card_status" {
 			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_found'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_found_st_worst'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_found_st_worst'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"

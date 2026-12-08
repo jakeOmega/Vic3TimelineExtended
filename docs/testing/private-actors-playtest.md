@@ -5170,30 +5170,54 @@ and Liabilities, "Each grant a concept".)
 893. **The contract's goals.** A firm with a contract: its Survival and A Protected Market pressures halve; its Cheaper
      Inputs pressure does not. The tooltips now name the first two (they named Cheaper Inputs before).
 
-### The owner's notes of 2026-12-08: the window at 1840, three columns, and dragging (items 894 to 899; 2026-12-08)
+### Issue #2453: concepts for an organization's terms and a firm's holdings (items 894 to 899; 2026-12-08)
+
+The owner's play-test note of 2026-12-08: a mod term that's only named, never explained, is as helpful as "we give the
+firm a sproink". Eight terms the grant lines and concepts named now have concepts of their own: Militancy, Open Body,
+Secret Network, Armed Wing, Captured Regulator, Press, Foundation and Laboratory (`private_actors.md` § Privileges and
+Liabilities, "The terms they name").
+
+894. **The concepts.** Hover each: what it is, what it does at full strength or how it scales, and its ceiling, with
+     today's figures. No raw key, no "[GetPlayer…]", and the four holdings' names read as the cards print them.
+895. **The grant lines.** In the Special Oversight, Patronage Appointments, Targeted Throttling, Council Seat and
+     Compulsory IP Licensing buttons, their lines on the grants card and their concepts, and in the Recognize, Ban and
+     Lift buttons, each of the eight a text names is a link where it is first named ("its cells' ceiling", "its press
+     and foundation"), and its hover opens.
+896. **The organization's page.** "Militancy: N" on the page and "Militancy N" on its row: the word is a link to
+     Militancy, and hovering the rest of the cell still shows the breakdown of its terms. Say which hover shows when
+     you hover the word itself.
+897. **The holdings' hovers.** On an organization's page, hover each holding line: the hover names the holding as a
+     link (open body, network, armed wing) and the secret network's and armed wing's link Militancy.
+898. **The firm's cards.** On a firm's page, the Captured Regulator, Press, Laboratory and Foundation cards' names are
+     links to their concepts. Hover the name: say whether the concept's hover or the card's own (strength and what it
+     does) shows, as the Strength label beside it does today.
+899. **An organization reaches no firm's goals.** From an organization's page, through Liability and Compulsory IP
+     Licensing to Laboratory: Laboratory's hover links nothing further, so the firm goals' concepts don't open there.
+
+### The owner's notes of 2026-12-08: the window at 1840, three columns, and dragging (items 900 to 905; 2026-12-08)
 
 The owner, 2026-12-08: "I think we can fairly size for at least 1920x1080, so I'd suggest making the window have three
 columns instead of 2, so 1900 ... if it is draggable, you can drag it out of the way of something else you are looking
 at." (`private_actors.md` § The Window, "Widths" and "Draggable"; `te_ui_popup`'s body is now a `window`, the shell's own
 checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Nothing here has been seen in game.
 
-894. **Size.** Open the window on a 1920 × 1080 screen at UI scale 1.0 (or note your scale and resolution). It is about
+900. **Size.** Open the window on a 1920 × 1080 screen at UI scale 1.0 (or note your scale and resolution). It is about
      1840 wide, 90% of the screen high, inside the screen with a margin on each side, the list at the left and the page
      filling the rest. Say if it is cut off at either edge, or leaves a gap at the foot of the page's scroll box.
-895. **Three columns.** A firm's page draws three columns of equal width with a gap between: the head, petition and
+901. **Three columns.** A firm's page draws three columns of equal width with a gap between: the head, petition and
      currencies; Market Power, Boldness, goals and the interest-group ties; the holdings, property and recent lines.
      Nothing overlaps or is cut at the right of the third, and no horizontal scrollbar. Say which column runs longest
      on a firm with three holdings and on one with all seven (Show All), and whether any section looks in the wrong
      column; moving a section is one line in `te_pa_actor_page`.
-896. **A movement's page.** Open a movement actor (a Union or other organization): three columns as well, who it is and
+902. **A movement's page.** Open a movement actor (a Union or other organization): three columns as well, who it is and
      what it holds, then its petition, requests, actions and grants, then its currencies and recent lines.
-897. **Drag.** Press on the window's header and drag. It moves with the mouse and the dim behind it stays put. Try a
+903. **Drag.** Press on the window's header and drag. It moves with the mouse and the dim behind it stays put. Try a
      bare part of the body too, and a button, a scroll bar and the list (they should keep their own click). Drag it so
      it is partly off the screen, then let go: it stays there. Say if nothing moves, if the dim moves with it, or if the
      body jumps on the first drag.
-898. **Close and reopen.** Escape closes it after a move; the click outside closes it; opening it again, by the arrow on
+904. **Close and reopen.** Escape closes it after a move; the click outside closes it; opening it again, by the arrow on
      a roster row, shows it where it was left or centered (say which). If it reopens off the screen with no way to grab
      it, say so (the fix is `allow_outside` off in the shell's `popup_movable`).
-899. **The rest of the shell.** Open a Help page (the "?" on a tab) and a chart viewer: they drag too and still close
+905. **The rest of the shell.** Open a Help page (the "?" on a tab) and a chart viewer: they drag too and still close
      with Escape and the click outside. The Fleets window and a picker over it (Destination): the picker draws over the
      window, and closing the picker leaves the Fleets window open, still where it was.

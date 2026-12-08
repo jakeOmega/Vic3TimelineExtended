@@ -433,7 +433,7 @@ the foot of the Politics tab stays: it is in `country_politics_panel.gui`, which
 `te_ui_popup`'s body is a `window` now (`movable = yes`, `allow_outside = yes`, `layer = popups`, as vanilla's
 `default_popup`), so every popup in `te_popups` should drag by its header or a bare part of its body, with the dim and
 the click-outside button staying where they are. Nothing about a `window` nested in a widget has been seen in game. The
-Private Actors window's own items are 894 to 899 in `private-actors-playtest.md`.
+Private Actors window's own items are 900 to 905 in `private-actors-playtest.md`.
 
 | Check | Expect | If it fails |
 |---|---|---|

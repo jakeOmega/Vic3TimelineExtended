@@ -2035,7 +2035,8 @@ of its month's fire each week, and takes no losses:
 | Kinetic Interceptors | Space Militarization | 1 fire on enemy fleets at Earth; each point fired adds 0.02 to low-orbit debris |
 | Ground Lasers | Directed Energy Weapons, and electricity | 2 fire, no debris; in peace, 0.01 low-orbit debris swept away |
 
-The method's tooltip and the state's modifiers show both figures, scaled by
+Either method also adds 5% to its state's defense against a nuclear strike.
+The method's tooltip and the state's modifiers show these figures, scaled by
 staffing. A month of fire costs the enemy about a tenth of it in strength:
 twenty batteries take 2 strength a month on Kinetic Interceptors, 4 on Ground
 Lasers. The technologies that raise your fleets' fire don't raise the
