@@ -7688,6 +7688,7 @@
  wonder_events.22.t:0 "Peace Through Superior Firepower"
  wonder_events.23.a:0 "Send the city everything it needs, at once."
  wonder_events.23.b:0 "Classify the incident. National security demands it."
+ wonder_events.23.c:0 "Relieve the station's command and open an inquiry."
  wonder_events.23.d:0 "A targeting fault on the orbital battlestation released a kinetic impactor on a path nobody had ordered. It came down in the sea off a coastal city, and the shock broke windows along the waterfront, overturned small boats in the harbor and injured dozens of people on shore."
  wonder_events.23.f:0 "By the afternoon the harbor master had a list of the boats that had gone over, and someone had chalked it on the board outside his office: the owner, the boat, and whether anyone had been aboard. Along the waterfront the shopkeepers were sweeping glass into piles at the curb. A lifeboat crew was towing the last of the overturned boats in, hull up, and a diver went down beside each one to look underneath before it was righted. The hospital had sent its walking wounded home with dressings on their arms and faces, and some of them came back down to the harbor to help with the boats."
  wonder_events.23.t:0 "Misfire from Orbit"

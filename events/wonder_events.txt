@@ -519,6 +519,7 @@ wonder_events.11 = {
 			days = normal_modifier_time
 			is_decaying = yes
 		}
+		add_treasury = { value = sv_treasury_event_small multiply = -1 }
 		add_loyalists = { value = small_radicals strata = lower }
 	}
 
@@ -909,7 +910,7 @@ wonder_events.22 = {
 	}
 }
 
-# Event 23: Debris Rain (completed, negative)
+# Event 23: Misfire from Orbit (completed, negative)
 wonder_events.23 = {
 	type = country_event
 	placement = root
@@ -932,19 +933,24 @@ wonder_events.23 = {
 		}
 		NOT = { has_modifier = we_ob_weapons_test_relief }
 		NOT = { has_modifier = we_ob_weapons_test_classify }
+		NOT = { has_modifier = we_ob_weapons_test_blame }
 	}
 
 	immediate = { }
 
+	# Each option pays a different loss, and none pays back legitimacy: the
+	# relief costs prestige and treasury, the cover-up costs legitimacy, and
+	# naming the station's command costs military strength and officers' trust.
 	option = {
 		name = wonder_events.23.a
 		default_option = yes
 		ai_chance = { base = 5 }
 		add_modifier = {
 			name = we_ob_weapons_test_relief
-			days = long_modifier_time
+			days = normal_modifier_time
 			is_decaying = yes
 		}
+		add_treasury = { value = sv_treasury_event_small multiply = -1 }
 		add_loyalists = { value = small_radicals strata = lower }
 	}
 
@@ -959,10 +965,28 @@ wonder_events.23 = {
 		}
 		add_modifier = {
 			name = we_ob_weapons_test_classify
-			days = long_modifier_time
+			days = normal_modifier_time
 			is_decaying = yes
 		}
 		add_radicals = { value = medium_radicals strata = lower }
+	}
+
+	option = {
+		name = wonder_events.23.c
+		ai_chance = {
+			base = 3
+			# The purge weakens units, so the AI avoids it while fighting.
+			modifier = {
+				trigger = { is_at_war = yes }
+				factor = 0.2
+			}
+		}
+		add_modifier = {
+			name = we_ob_weapons_test_blame
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		add_radicals = { value = medium_radicals pop_type = officers }
 	}
 }
 
@@ -1366,9 +1390,10 @@ wonder_events.34 = {
 		ai_chance = { base = 5 }
 		add_modifier = {
 			name = we_am_incident_transparent
-			days = long_modifier_time
+			days = normal_modifier_time
 			is_decaying = yes
 		}
+		add_loyalists = { value = small_radicals pop_type = academics }
 	}
 
 	option = {
@@ -1382,7 +1407,7 @@ wonder_events.34 = {
 		}
 		add_modifier = {
 			name = we_am_incident_suppress
-			days = long_modifier_time
+			days = normal_modifier_time
 			is_decaying = yes
 		}
 		add_radicals = { value = medium_radicals pop_type = academics }
