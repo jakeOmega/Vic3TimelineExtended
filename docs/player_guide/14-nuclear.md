@@ -301,8 +301,10 @@ as one that annexed a nuclear power, delivers them with the same +100%.
 
 Technology defends every state. A Military Base defends its own state only, by
 +2% per level with a Missile Defense Battery or +3% with Directed Energy Point
-Defense, and AI planners aim fewer strikes at defended states. Military bases in
-general are in [Military and war](13-military.md).
+Defense. A Ground-to-Orbit Battery defends its own state by +5%, whichever
+method it runs, and a state holds one at most. AI planners aim fewer strikes at
+defended states. Military bases in general are in [Military and
+war](13-military.md), and the batteries in [The space race](16-space.md#holding-earth-orbit).
 
 The section's Counterforce ratio row gives how many of an enemy's warheads each
 of yours destroys when it lands on their forces (see [Salvos and the Strike
