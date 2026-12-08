@@ -70,6 +70,10 @@ def _c(picture: str, left: int, top: int, width: int = 1700, mirror: bool = Fals
 
 
 # A world's key (gen_solar_sites.SITES) -> its strip. In SITES's order.
+# The worlds that share a picture, and Peary and Daedalus, whose founding picture
+# is the site-selection meeting, each have a founding picture of their own pending
+# in event_image_prompts.py (colony_<key>; the owner, 2026-12-08: good for now).
+# When one is wired, test_colony_banners.py fails: choose that world's strip from it.
 CUTOUTS: dict[str, Cutout] = {
     "valles_marineris": _c("colony_valles_marineris", 0, 580, mirror=True),
     "olympus_mons": _c("colony_olympus_mons", 0, 220),
