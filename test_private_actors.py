@@ -385,6 +385,13 @@ class RowsTest(unittest.TestCase):
         # F7.2 of the Byzantium play-test feedback: te_pa_org_row_copy calls te_pa_org_row_top_terms, the two terms the
         # page's sentence names (te_pa_r_ml_top1, te_pa_r_ml_top2)
         bodies.append(org_parsed["te_pa_org_row_top_terms"][1])
+        # the owner, 2026-12-08 (the movement page's Aims): te_pa_org_row_copy calls te_pa_org_aim_copy = { G = <aim> }
+        # once an aim, which copies its points, weight, score and need to te_pa_r_<p|w|s|n>_<aim>
+        aims = [dict(items(v))["G"] for k, v in walk(org_parsed["te_pa_org_row_copy"][1]) if k == "te_pa_org_aim_copy"]
+        assert len(aims) == 8, aims
+        for g in aims:
+            p = ParadoxFileParser()
+            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$G$", g) + "}"))[0]["te_pa_org_aim_copy"][1])
         # Organizations A2a: te_pa_org_row_copy ends with te_pa_orgv_row_copy (its aim and its years shut out)
         orgv_text = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()

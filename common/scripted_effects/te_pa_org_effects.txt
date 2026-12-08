@@ -754,6 +754,15 @@ te_pa_org_ledger_fields = {
 	}
 }
 
+# Row (container) scope, te_pa_org_row_copy's: one aim's four figures (te_pa_score_one's te_pa_p_, _w_, _s_ and _n_ of
+# goal G) onto the row as te_pa_r_p_<G> and the rest, 0 for an organization that has not scored it yet.
+te_pa_org_aim_copy = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_$G$ TO = te_pa_r_p_$G$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_$G$ TO = te_pa_r_w_$G$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_$G$ TO = te_pa_r_s_$G$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_$G$ TO = te_pa_r_n_$G$ }
+}
+
 # Row (container) scope, te_pa_row_sync's movement branch for an organization (scope:te_pa_sync_firm the movement):
 # what the row and the page show (§ 16). Its name's pieces, its archetype, its stage, its militancy and every term
 # (the hover adds them up), whether it is in its movement's uprising, the lines to its next stage and back, and its
@@ -814,6 +823,17 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_convict TO = te_pa_r_ml_convict }
 	# The Byzantium feedback's F7.2: the two terms that raise it most, for the page's sentence.
 	te_pa_org_row_top_terms = yes
+	# Its aims' breakdown (the owner, 2026-12-08: "Movements should probably get a aim breakdown similar to the goal
+	# breakdown of firms"): each aim's pressure, weight, score and this turn's chance as its last turn scored them
+	# (te_pa_orgv_choose_goal's te_pa_score_one), for the page's bars and their hovers.
+	te_pa_org_aim_copy = { G = o_demand }
+	te_pa_org_aim_copy = { G = o_recog }
+	te_pa_org_aim_copy = { G = o_growth }
+	te_pa_org_aim_copy = { G = o_resist }
+	te_pa_org_aim_copy = { G = o_power }
+	te_pa_org_aim_copy = { G = o_share }
+	te_pa_org_aim_copy = { G = o_auton }
+	te_pa_org_aim_copy = { G = o_defend }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org TO = te_pa_r_org }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_ceil TO = te_pa_r_org_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_upk TO = te_pa_r_org_upk }
