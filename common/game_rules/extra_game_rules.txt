@@ -234,7 +234,13 @@ universal_aptitude_traits_rule = {
 }
 
 # Free Market Construction (docs/systems/mod_systems/construction.md, "Construction as a
-# Market Good"). Five settings, four of them market games:
+# Market Good"). Five settings, four of them market games; the default is
+# no_retooling (owner, 2026-12-08; it was enabled before). A game keeps the setting
+# it was begun under, so one begun under enabled keeps paying for retooling. A save
+# from before the rule existed: the triggers below treat "no flag" as paying, but
+# the engine read the rule's default for a save begun before another mod rule
+# existed (construction.md, te_batch_investment_rule), which would be no_retooling
+# here; not read for this rule.
 #   enabled         construction is a market good; Construction Sectors sell
 #                   it, the government and investors buy it, Construction
 #                   Sites turn it into points, buildings pay construction as
@@ -244,9 +250,9 @@ universal_aptitude_traits_rule = {
 #                   two purchases.
 #   no_ai_retooling the market with maintenance and player retooling costs;
 #                   script removes pm_retooling only from AI-owned buildings.
-#   no_retooling    the market with maintenance, without the retooling
-#                   surcharge: script removes pm_retooling as the engine
-#                   applies it (te_pm_retooling_waived).
+#   no_retooling    (default) the market with maintenance, without the
+#                   retooling surcharge: script removes pm_retooling as the
+#                   engine applies it (te_pm_retooling_waived).
 #   no_maintenance  the market without construction maintenance: every
 #                   maintenance group (pmg_maintenance, _light, _heavy, _intensive,
 #                   _mine)
@@ -284,7 +290,7 @@ universal_aptitude_traits_rule = {
 # the setting name; the flag named after each setting follows this file's
 # convention).
 free_market_construction_rule = {
-	default = free_market_construction_enabled
+	default = free_market_construction_no_retooling
 
 	free_market_construction_enabled = {
 		flag = free_market_construction_enabled

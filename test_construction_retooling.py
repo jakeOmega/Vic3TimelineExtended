@@ -127,8 +127,14 @@ class ConstructionRetoolingTests(unittest.TestCase):
         rule = load("common/game_rules/extra_game_rules.txt")["free_market_construction_rule"][1]
         def flags(setting):
             return {v for k, _, v in entries(rule[setting][1]) if k == "flag"}
-        self.assertEqual(rule["default"][1], "free_market_construction_enabled")
+        # The default is the market without retooling costs (owner, 2026-12-08). Only the
+        # default's name is pinned here; what the script does with each setting, and with
+        # no flag at all (a save from before the rule), is the rules list above.
+        self.assertEqual(rule["default"][1], "free_market_construction_no_retooling")
         self.assertEqual(flags(AI_ONLY) - {AI_ONLY},
+                         flags("free_market_construction_enabled") - {"free_market_construction_enabled"})
+        self.assertEqual(flags("free_market_construction_no_retooling")
+                         - {"free_market_construction_no_retooling"},
                          flags("free_market_construction_enabled") - {"free_market_construction_enabled"})
         loc = (ROOT / "localization/english/te_game_rules_l_english.yml").read_text(encoding="utf-8-sig")
         for suffix in ("", "_desc"):
