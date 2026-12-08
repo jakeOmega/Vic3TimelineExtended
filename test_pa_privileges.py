@@ -1702,6 +1702,16 @@ class PickerGuiTest(unittest.TestCase):
         misc = text("localization/english/te_miscellaneous_l_english.yml")
         self.assertIn(f"#R {mod}#!", self._loc(misc, "te_pa_pvg_charter_resent_v"))
 
+    def test_no_space_before_a_full_stop(self):
+        # the upkeep hover read "our laws multiply it by 1.00 ." in game (2026-12-08): te_pa_pvg_upk_laws is the
+        # sentence's full stop alone, spliced after a space
+        misc = text("localization/english/te_miscellaneous_l_english.yml")
+        stop = self._loc(misc, "te_pa_pvg_upk_laws")
+        loc = text(LOC_GENERATED)
+        for m in re.finditer(r'(?m)^ (te_pa_pvgen_\w+):0 "(.*)"$', loc):
+            with self.subTest(key=m.group(1)):
+                self.assertNotRegex(m.group(2).replace("$te_pa_pvg_upk_laws$", stop), r"(#!|\]) \.")
+
     def test_the_picker_text_reads_no_country(self):
         # a tooltip on a datamodel item's widget sees ScriptContainer and the globals, never Country (GUI guide
         # gotcha #24): the tile hovers' "Country.IsLocalPlayer" failed every frame in game on 2026-12-08 (481

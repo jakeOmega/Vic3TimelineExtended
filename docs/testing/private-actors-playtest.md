@@ -5301,7 +5301,7 @@ are vanilla placeholders (`docs/systems/private_actors_gui_icons.md` § The gran
      own firm's page and on an organization's: no `does not contain a 'Country' data context` line.
 928. **Who resents it.** Compulsory IP Licensing, not held: the Imposed column has Resented by, the Industrialists, and
      the Negotiated column doesn't. Held negotiated, the held popup has no Resented by; held imposed, it does. Monopoly
-     Charter, not held: On Granting names the Petty Bourgeoisie's -2 approval, fading over five years.
+     Charter, not held: On Granting names the Petite Bourgeoisie's -2 approval, fading over five years.
 929. **Upkeep at nothing.** A negotiated Special Oversight held: the held popup's Each Year shows no authority row (its
      authority upkeep is charged only imposed), not "Upkeep 0 authority".
 930. **The Ban lifted.** A held Proscription's popup: On Lifting says it costs nothing, the Favor the first lifting in ten

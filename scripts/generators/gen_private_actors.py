@@ -6842,7 +6842,7 @@ def pv_picker_loc_entries() -> dict:
                 base = f"#v [{_sv(f'te_pa_gen_pvr_base_{i}_{axis}')}|0]#!"
                 priced = g.law_priced and (not g.law_axes or axis in g.law_axes)
                 if priced:
-                    tip.append(f"$te_pa_pvg_upk_base$ {base}, $te_pa_pvg_upk_times$ #v [{_sv(f'te_pa_gen_pvr_law_{i}')}|2]#! "
+                    tip.append(f"$te_pa_pvg_upk_base$ {base}, $te_pa_pvg_upk_times$ #v [{_sv(f'te_pa_gen_pvr_law_{i}')}|2]#!"
                                f"$te_pa_pvg_upk_laws$")
                     tip.append(f"$te_pa_pvg_upk_breakdown$ [GetPlayer.GetModifier.GetValueWithBreakdownFor('country_pv_{i}_cost_mult')]")
                 else:
