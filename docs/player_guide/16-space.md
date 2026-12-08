@@ -2026,19 +2026,20 @@ overview's Hostile Fleet cell shows the first landing; hover it for each
 country's fleets on their way.
 
 Ground-to-orbit batteries are a government building, unlocked by Space
-Militarization and built in any state. Each level fires on every enemy fleet at
-Earth, a quarter of its month's fire each week, and takes no losses:
+Militarization: one in each state, of one level, so your fire grows with the
+states you build them in. Each fires on every enemy fleet at Earth, a quarter
+of its month's fire each week, and takes no losses:
 
-| Method | Technology | Each level a month |
+| Method | Technology | Each battery a month |
 |---|---|---|
 | Kinetic Interceptors | Space Militarization | 1 fire on enemy fleets at Earth; each point fired adds 0.02 to low-orbit debris |
 | Ground Lasers | Directed Energy Weapons, and electricity | 2 fire, no debris; in peace, 0.01 low-orbit debris swept away |
 
 The method's tooltip and the state's modifiers show both figures, scaled by
 staffing. A month of fire costs the enemy about a tenth of it in strength:
-twenty levels take 2 strength a month on Kinetic Interceptors, 4 on Ground
+twenty batteries take 2 strength a month on Kinetic Interceptors, 4 on Ground
 Lasers. The technologies that raise your fleets' fire don't raise the
-batteries'. Ten levels of lasers clear 0.1 low-orbit debris a month: a help
+batteries'. Ten batteries on lasers clear 0.1 low-orbit debris a month: a help
 against everyday clutter, no cure for a Kessler Cascade, which lives in the high
 orbits they can't reach.
 
@@ -2087,7 +2088,7 @@ builds Space Forces Bases while its fleets, its reserve, its carriers'
 empty room and its colony modules need more personnel than its built and queued base levels give,
 with a fifth to spare, and
 puts marines first at war and hulls first in peace. It builds batteries
-only while at war with a country that has fleets, up to five levels, and runs
+only while at war with a country that has fleets, up to five, and runs
 Ground Lasers at war, and in peace once debris is Cluttered. An AI in default,
 or in deficit while at peace, pauses Space Command's construction, and resumes
 once out of default with a surplus, or at war, after six months at least. It

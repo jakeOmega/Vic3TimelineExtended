@@ -185,3 +185,18 @@ as "0 / 0") is the case to load first.
    "0.6 / 1"): the card's gauge, brief and role cells, the Fleets window's tiles, gauge and list, Fleet Destination,
    Transfer's rows and the Ships hover. A role of one damaged hull keeps its icon lit. Nothing is cut off at the
    panel's widths, the Fleets window's list (44 pixels) above all.
+
+## Ground-to-Orbit Batteries, one level a state (2026-12-08)
+
+The owner, 2026-12-08: "Cap surface to orbit guns (one per state?)". The battery has `has_max_level`, and
+`base_values` gives every state `state_building_orbital_defense_battery_max_level_add = 1`.
+
+### Checklist
+
+1. **The cap.** With Space Militarization, queue a Ground-to-Orbit Battery in a state: one level builds, and the
+   build button then greys in that state with the engine's max-level reason. Another state takes its own.
+2. **The modifier's line.** The state's modifier list, or the building's max-level hover, reads "Ground-to-Orbit
+   Battery Max Level +1", not a raw key.
+3. **Old saves.** A save with a state holding two or more levels keeps them (the engine doesn't remove levels over a
+   cap); its build button stays greyed. Say if the engine does something else.
+4. **The AI.** An AI country at war in space builds at most one a state, spread over its states.

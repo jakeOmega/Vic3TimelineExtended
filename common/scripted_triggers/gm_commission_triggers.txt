@@ -159,7 +159,8 @@ gm_state_can_host_commission = {
 # reads as undedicated throughout (gm_state_is_dedicated), so it counts toward
 # no baseline before the switch or after.
 gm_com_can_offer = {
-	gm_system_enabled = yes
+	# Historical Only offers none: each asks for a new monument.
+	gm_new_monuments_allowed = yes
 	NOT = { has_variable = gm_com_offered }
 	NOT = { has_variable = gm_com_open }
 	NOT = { has_variable = te_cw_role }

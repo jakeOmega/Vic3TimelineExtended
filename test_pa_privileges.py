@@ -485,6 +485,39 @@ class SurfacesTest(unittest.TestCase):
             for key in set(g.names):
                 self.assertRegex(loc, rf"(?m)^ {key}:0 ", g.id)
 
+    # The owner, 2026-12-08: "In 'Firm gains a procurement contract' - procurement contract should be a concept. Same
+    # for others. Nothing shows what many privileges do before you enact them now." Each grant has a concept (a firm's
+    # and an organization's Special Oversight share one), whose description states the grant's side and weight from the
+    # table, and every line that grants one links it.
+    CONCEPT = {"ovs": "oversight", "ovo": "oversight"}
+    GRANT_LINES = {
+        "charter": ("te_pa_charter_grant_tt", "te_pa_sa_charter_does_tt"),
+        "champ": ("te_pa_pv_champ_set_tt",), "seat": ("te_pa_pv_seat_set_tt",), "proc": ("te_pa_pv_proc_set_tt",),
+        "ovs": ("te_pa_pv_ovs_neg_set_tt", "te_pa_pv_ovs_imp_set_tt"),
+        "gold": ("te_pa_pv_gold_neg_set_tt", "te_pa_pv_gold_imp_set_tt"),
+        "ip": ("te_pa_pv_ip_neg_set_tt", "te_pa_pv_ip_imp_set_tt"), "levy": ("te_pa_sa_levy_does_tt",),
+        "recog": ("te_pa_osa_recognize_does_tt",), "pat": ("te_pa_pv_pat_set_tt",),
+        "media": ("te_pa_pv_media_set_tt",), "ovo": ("te_pa_pv_ovo_neg_set_tt", "te_pa_pv_ovo_imp_set_tt"),
+        "thr": ("te_pa_pv_thr_imp_set_tt",), "ban": ("te_pa_osa_ban_does_tt",),
+    }
+
+    def test_every_grant_has_its_concept(self):
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        concepts = no_comments(text("common/game_concepts/extra_concepts.txt"))
+        self.assertEqual(set(self.GRANT_LINES), {g.id for g in cfg.PV_GRANTS})
+        for g in cfg.PV_GRANTS:
+            concept = f"concept_te_pa_pv_{self.CONCEPT.get(g.id, g.id)}"
+            with self.subTest(grant=g.id):
+                self.assertRegex(concepts, rf"(?m)^{concept} = \{{\}}")
+                self.assertRegex(loc, rf"(?m)^ {concept}:0 \"[A-Z]")
+                desc = re.search(rf"(?m)^ {concept}_desc:0 \"(.*)\"", loc)
+                self.assertIsNotNone(desc)
+                self.assertIn(f"[concept_te_pa_pv_{g.side}] of weight {g.weight}", desc.group(1))
+                for key in self.GRANT_LINES[g.id]:
+                    line = re.search(rf"(?m)^ {key}:0 \"(.*)\"", loc)
+                    self.assertIsNotNone(line, key)
+                    self.assertIn(f"[{concept}]", line.group(1), key)
+
 
 def law_bodies(law: str) -> str:
     """Every block that names a law (its definition or an INJECT: of it) in common/laws/, flattened together."""
@@ -617,6 +650,13 @@ class PackageTwoTest(unittest.TestCase):
         goals = "common/script_values/te_pa_goals_values.txt"
         for goal in ("te_pa_p_market_value", "te_pa_p_survival_value"):
             self.assertIn("multiply = te_pa_pv_proc_press_value", flat(block(goals, goal)), goal)
+        # and the text names those two, Survival (goal 8) and A Protected Market (goal 2): it named Cheaper Inputs
+        # (goal 1) until 2026-12-08
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        for key in ("te_pa_pv_proc_grant_does_tt", "te_pa_pv_line_proc_tt", "concept_te_pa_pv_proc_desc"):
+            line = re.search(rf"(?m)^ {key}:0 \"(.*)\"", loc).group(1)
+            self.assertIn("$te_pa_goal_8$ and $te_pa_goal_2$", line, key)
+            self.assertNotIn("$te_pa_goal_1$", line, key)
         # the treasury's weekly sum is the contract's upkeep; the law moves its authority, not the sum
         g = {g.id: g for g in cfg.PV_GRANTS}["proc"]
         self.assertEqual(dict(g.upkeep)["exp"], "te_pa_pv_proc_week_value")

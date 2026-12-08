@@ -92,6 +92,8 @@
  setting_grand_monuments_disabled_desc:0 "The Grand Monument cannot be built, and no monument ceremony, contest, trophy or journal entry runs."
  setting_grand_monuments_enabled:0 "Grand Monuments Enabled"
  setting_grand_monuments_enabled_desc:0 "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy."
+ setting_grand_monuments_historical:0 "Grand Monuments: Historical Only"
+ setting_grand_monuments_historical_desc:0 "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies."
  setting_heir_education_disabled:0 "Heir Education Disabled"
  setting_heir_education_disabled_desc:0 "The [concept_heir] education [concept_journal_entry] is disabled. Heirs do not receive education investments and their future capabilities are unaffected by this system. Characters only have administrative, diplomatic, and military aptitude traits if Universal Aptitude Traits is enabled."
  setting_heir_education_enabled:0 "Heir Education Enabled"

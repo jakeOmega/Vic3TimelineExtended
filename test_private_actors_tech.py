@@ -500,11 +500,40 @@ class LabResearchTest(unittest.TestCase):
         self.assertIn('text = "te_pa_ov_rs"', self.gui)
         self.assertRegex(self.loc, r"(?m)^ te_pa_aw_out_tech_tt:0 .*\$te_pa_aw_rs_last\$")
         self.assertRegex(self.loc, r"(?m)^ te_pa_aw_rs_last_some:0 .*GetCustom\('te_pa_rs_last_tech_name'\)")
-        self.assertRegex(self.loc, r"(?m)^ te_pa_ov_rs_some:0 .*te_pa_rs_country_year_value")
+        self.assertRegex(self.loc, r"(?m)^ te_pa_ov_rs_some:0 .*\$te_pa_ov_rs_amt\$")
+        self.assertRegex(self.loc, r"(?m)^ te_pa_ov_rs_amt_k:0 .*te_pa_rs_country_year_value'\)\|K\]")
         for key in ("te_pa_aw_lab_research_tt", "te_pa_chip_lab_tt", "te_pa_aw_out_tech_tt", "te_pa_ov_rs_some",
                     "concept_te_pa_goal_tech_desc"):
             with self.subTest(key=key):
                 self.assertRegex(self.loc, rf"(?m)^ {key}:0 .*\[concept_te_pa_firm_research\]")
+
+
+    def test_research_reads_against_a_year_of_innovation(self):
+        """The play-test notes of 2026-12-08 (the owner: "Firm research - display relative to a year at current
+        innovation, display with K/M when large enough"): the overview and the firm's page give the progress as a
+        share of a year of the country's innovation now, and every progress figure past 999 prints with |K."""
+        year = " ".join(self.value_body("te_pa_rs_year_innovation_value").split())
+        self.assertIn("value = country_innovation multiply = te_pa_weeks_a_year min = 1", year)
+        self.assertIn("divide = te_pa_rs_year_innovation_value", self.value_body("te_pa_rs_country_year_share"))
+        self.assertIn("divide = owner.te_pa_rs_year_innovation_value",
+                      self.value_body("te_pa_rs_last_share_value"))
+        core = (ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("set_variable = { name = te_pa_r_rs_last_share value = "
+                      "scope:te_pa_sync_firm.te_pa_rs_last_share_value }", core)
+        self.assertRegex(self.loc, r"(?m)^ te_pa_ov_rs_some:0 .*te_pa_rs_country_year_share'\)\|%1\]")
+        self.assertRegex(self.loc, r"(?m)^ te_pa_aw_rs_last_some:0 .*te_pa_r_rs_last_share'\)\|%1\]")
+        # the switch: below 1,000 whole, from 1,000 with |K (gui_modding_guide.md § Format Specifiers)
+        for fig, read in (("te_pa_ov_rs_amt", "te_pa_rs_country_year_value"),
+                          ("te_pa_aw_rs_last_amt", "te_pa_r_rs_last_amt"),
+                          ("te_pa_ledger_progress", "te_pa_l_size"),
+                          ("te_pa_ov_rs_year", "te_pa_rs_year_innovation_value")):
+            with self.subTest(fig=fig):
+                self.assertRegex(self.loc, rf"(?m)^ {fig}:0 .*'\(CFixedPoint\)1000' \), '{fig}_n', '{fig}_k'")
+                self.assertRegex(self.loc, rf"(?m)^ {fig}_k:0 .*{read}'\)\|K\]")
+                self.assertRegex(self.loc, rf"(?m)^ {fig}_n:0 .*{read}'\)\|0\]")
+        for verb in (80, 84, 85):
+            with self.subTest(verb=verb):
+                self.assertRegex(self.loc, rf"(?m)^ te_pa_ledger_verb_{verb}:0 .*\$te_pa_ledger_progress\$#! progress")
 
 
 class SecrecyAndLedgerTest(unittest.TestCase):

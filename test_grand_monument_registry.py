@@ -288,21 +288,32 @@ class HeritageTests(unittest.TestCase):
 
 
 class RuleTests(unittest.TestCase):
-    def test_rule_two_settings_default_enabled(self):
+    def test_rule_three_settings_default_enabled(self):
         body = block(read(RULES), "grand_monuments_rule")
         self.assertIsNotNone(body)
         self.assertIn("default = grand_monuments_enabled", squash(body))
-        for setting in ("grand_monuments_enabled", "grand_monuments_disabled"):
+        for setting in ("grand_monuments_enabled", "grand_monuments_historical", "grand_monuments_disabled"):
             self.assertIn(f"flag = {setting}", squash(block(body, setting)))
 
     def test_rule_trigger_tests_the_disabled_setting(self):
         self.assertEqual(squash(block(read(TRIGGERS), "gm_system_enabled")),
                          "NOT = { has_game_rule = grand_monuments_disabled }")
 
+    def test_historical_only_builds_nothing_new(self):
+        """Historical Only (the owner, 2026-12-08): the system runs, so gm_system_enabled stays true under it, but
+        the construction site can't be built and no opportunity is offered."""
+        triggers = read(TRIGGERS)
+        self.assertEqual(squash(block(triggers, "gm_new_monuments_allowed")),
+                         "gm_system_enabled = yes NOT = { has_game_rule = grand_monuments_historical }")
+        site = squash(block(read("common/buildings/08_zz_te_grand_monument_site.txt"), "building_grand_monument_site"))
+        self.assertIn("NOT = { has_game_rule = grand_monuments_historical }", site)
+        offer = squash(block(read("common/scripted_triggers/gm_commission_triggers.txt"), "gm_com_can_offer"))
+        self.assertTrue(offer.startswith("gm_new_monuments_allowed = yes"), offer)
+
     def test_rule_is_localized(self):
         L = loc()
         self.assertIn("rule_grand_monuments_rule", L)
-        for setting in ("grand_monuments_enabled", "grand_monuments_disabled"):
+        for setting in ("grand_monuments_enabled", "grand_monuments_historical", "grand_monuments_disabled"):
             self.assertIn(f"setting_{setting}", L)
             self.assertIn(f"setting_{setting}_desc", L)
 
