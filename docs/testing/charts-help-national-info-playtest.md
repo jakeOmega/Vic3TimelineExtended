@@ -427,3 +427,19 @@ the foot of the Politics tab stays: it is in `country_politics_panel.gui`, which
 | **1. On every tab.** Open another country's panel and go through Information, Politics, Diplomacy and Interactions, at the top and scrolled to the bottom. | "French National Info" (the country's adjective) above Draft a Treaty in the footer on each, a plain button under the treaty's gold one; a click opens that country's National Info on the tab last chosen. | No button and `gui.log` says `Type 'country_panel' already registered at 'gui/country_panel.gui…'`: vanilla's definition won; the fallback is a full-file `gui/country_panel.gui`. No button and no such line: `Not(GetMetaPlayer.IsPlayedOrObservedCountry(Country.Self))` reads false here; take the Politics tab's test, `Country.IsAIOrOtherPlayer`. |
 | **2. Your own country.** Open your own panel. | No National Info button; National Cast as before. The Population panel's button opens your own. | A button: the test above. |
 | **3. The rest of the panel.** On another country, the header, pin, map-mode button, zoom-to-capital, the five tabs and Draft a Treaty's tooltip and greying. | As in the base game. | A part missing or changed: the fixture is out of date with the game; replace it from the game's `gui/country_panel.gui` and rerun `gen_nation_tab.py`. |
+
+## Draggable popups (the Private Actors window's PR, 2026-12-08)
+
+`te_ui_popup`'s body is a `window` now (`movable = yes`, `allow_outside = yes`, `layer = popups`, as vanilla's
+`default_popup`), so every popup in `te_popups` should drag by its header or a bare part of its body, with the dim and
+the click-outside button staying where they are. Nothing about a `window` nested in a widget has been seen in game. The
+Private Actors window's own items are 894 to 899 in `private-actors-playtest.md`.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **1. A Help page drags.** Open a "?" page and drag its header. | The page moves with the mouse; the dim behind it does not; it keeps its size and its scrolling. | Nothing moves: the engine does not drag a nested `window`. Put the body back to `widget` and drop the `layer` line and the `popup_movable` block in `te_ui_popup` (the comment there), and say so; the Private Actors window then stays fixed at 1840. |
+| **2. Where it sits.** With a page open, look at the screen. | The body is centered and over the dim, as before the change, not under it and not at a corner. | Under the dim or at a corner: a nested `window` takes its own layer or ignores `parentanchor`. Try dropping `layer = popups`, then the `parentanchor`, in that order. |
+| **3. Escape and the click outside.** Drag a page aside, then press Escape; open it and drag again, then click the dimmed area. | Both close the page and leave what was under it open. | A drag that ends over the click-outside button closes the page: the button takes the release; say so. |
+| **4. The wheel and right-click.** Scroll the page's text and right-click on it. | The text scrolls; nothing on the map or panel behind reacts. | The shell's `filter_mouse` sits on the widget around the window: say which input reaches the screen behind. |
+| **5. A chart viewer and the Fleets window.** Drag a full-screen chart's viewer; drag the Fleets window, open a picker from it, close the picker. | Both move; the picker draws over the Fleets window and closes alone, and the Fleets window is where it was left. | A moved window is raised or lowered under its sibling picker: note the order of the instances in `te_popups.gui`. |
+| **6. Off the screen.** Drag a popup mostly off an edge, release, close it and open it again. | It stays where it is let go; on reopening it is either there or centered. Say which. | Lost off the screen with its header out of reach: take `allow_outside = yes` out of `popup_movable`, so it stays inside the screen. |

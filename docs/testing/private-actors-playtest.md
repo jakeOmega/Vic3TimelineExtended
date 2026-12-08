@@ -5169,3 +5169,31 @@ and Liabilities, "Each grant a concept".)
      of an agreed one.
 893. **The contract's goals.** A firm with a contract: its Survival and A Protected Market pressures halve; its Cheaper
      Inputs pressure does not. The tooltips now name the first two (they named Cheaper Inputs before).
+
+### The owner's notes of 2026-12-08: the window at 1840, three columns, and dragging (items 894 to 899; 2026-12-08)
+
+The owner, 2026-12-08: "I think we can fairly size for at least 1920x1080, so I'd suggest making the window have three
+columns instead of 2, so 1900 ... if it is draggable, you can drag it out of the way of something else you are looking
+at." (`private_actors.md` § The Window, "Widths" and "Draggable"; `te_ui_popup`'s body is now a `window`, the shell's own
+checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Nothing here has been seen in game.
+
+894. **Size.** Open the window on a 1920 × 1080 screen at UI scale 1.0 (or note your scale and resolution). It is about
+     1840 wide, 90% of the screen high, inside the screen with a margin on each side, the list at the left and the page
+     filling the rest. Say if it is cut off at either edge, or leaves a gap at the foot of the page's scroll box.
+895. **Three columns.** A firm's page draws three columns of equal width with a gap between: the head, petition and
+     currencies; Market Power, Boldness, goals and the interest-group ties; the holdings, property and recent lines.
+     Nothing overlaps or is cut at the right of the third, and no horizontal scrollbar. Say which column runs longest
+     on a firm with three holdings and on one with all seven (Show All), and whether any section looks in the wrong
+     column; moving a section is one line in `te_pa_actor_page`.
+896. **A movement's page.** Open a movement actor (a Union or other organization): three columns as well, who it is and
+     what it holds, then its petition, requests, actions and grants, then its currencies and recent lines.
+897. **Drag.** Press on the window's header and drag. It moves with the mouse and the dim behind it stays put. Try a
+     bare part of the body too, and a button, a scroll bar and the list (they should keep their own click). Drag it so
+     it is partly off the screen, then let go: it stays there. Say if nothing moves, if the dim moves with it, or if the
+     body jumps on the first drag.
+898. **Close and reopen.** Escape closes it after a move; the click outside closes it; opening it again, by the arrow on
+     a roster row, shows it where it was left or centered (say which). If it reopens off the screen with no way to grab
+     it, say so (the fix is `allow_outside` off in the shell's `popup_movable`).
+899. **The rest of the shell.** Open a Help page (the "?" on a tab) and a chart viewer: they drag too and still close
+     with Escape and the click outside. The Fleets window and a picker over it (Destination): the picker draws over the
+     window, and closing the picker leaves the Fleets window open, still where it was.
