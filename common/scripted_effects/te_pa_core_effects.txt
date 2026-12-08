@@ -435,10 +435,18 @@ te_pa_griev_tidy = {
 	}
 }
 
-# Its size, share and condition (§ 5.1, § 5.4), and the home country's Banking Cycle phase.
-te_pa_read_position = {
+# Company scope. Its owned levels and its share of its sector, the two a firm's size is read from. Read at its turn
+# (te_pa_read_position) and again where a player's click acts on a firm between turns and the figure it sets reads them
+# (te_pa_pv_proc_set: a firm founded since its last turn holds none until then, so its contract read 0 a week, issue
+# #2455). The levels first: the share reads them.
+te_pa_read_levels = {
 	set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder }
 	set_variable = { name = te_pa_share value = te_pa_share_value }
+}
+
+# Its size, share and condition (§ 5.1, § 5.4), and the home country's Banking Cycle phase.
+te_pa_read_position = {
+	te_pa_read_levels = yes
 	set_variable = { name = te_pa_cond value = te_pa_cond_value }
 	set_variable = { name = te_pa_cycle value = { value = 0 owner = { add = te_pa_cycle_value } } }
 }

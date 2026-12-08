@@ -290,7 +290,7 @@ class StorageTest(unittest.TestCase):
             self.assertIn(f"set_variable = {{ name = {var} value = te_history_month_index }}", mig)
         # a player's Favored firm whose cartel the posture made lawful becomes a champion, ledger line 484
         self.assertIn("var:te_pa_posture ?= 1", mig)
-        self.assertIn("te_pa_pv_champ_set = { VERB = 484 }", mig)
+        self.assertIn("te_pa_pv_champ_set = { VERB = 484 PAY = no }", mig)
         self.assertIn("te_pa_pv_migrate_if = yes", flat(block(CORE_EFFECTS, "te_pa_monthly")))
 
 
@@ -435,9 +435,25 @@ class ReadingsTest(unittest.TestCase):
     def test_the_drift_and_the_fade_read_the_actors_own_level(self):
         turn = flat(block(FAVOR_EFFECTS, "te_pa_fv_turn"))
         self.assertIn("te_pa_gen_pv_priv_n > 0 te_pa_v_fv < te_pa_fv_rest_value } set_variable = { name = "
-                      "te_pa_fv_quiet value = 1 } te_pa_favor_set = { BY = te_pa_pv_fv_drift WHY = earned }", turn)
+                      "te_pa_fv_quiet value = 1 } te_pa_favor_set = { BY = te_pa_pv_fv_drift_value WHY = earned }", turn)
         self.assertIn("te_pa_v_fv > te_pa_fv_rest_value", turn)
         self.assertIn("subtract = te_pa_fv_rest_value", flat(block(FAVOR_VALUES, "te_pa_fv_by_fade")))
+
+    def test_the_drift_is_a_share_of_the_gap(self):
+        """Issue #2455 (the owner, 2026-12-08: about 5%): a higher level, which more Entrenchment gives, is a bigger gap
+        and a faster climb, with no rule of its own; a share of a gap never carries Favor past the level."""
+        self.assertEqual(numbers(PV_VALUES)["te_pa_pv_fv_drift"], 0.05)
+        for entr, favor, gain in ((0, 0, 1.0), (1, 0, 1.75), (2, 0, 2.1), (3, 0, 2.2), (1, 20, 0.75), (1, 34, 0.05),
+                                  (1, 35, 0), (1, 60, 0)):
+            with self.subTest(entrenchment=entr, favor=favor):
+                self.assertAlmostEqual(self.num("te_pa_pv_fv_drift_value", te_pa_gen_pv_entr_value=entr,
+                                                te_pa_v_fv=favor), gain, places=6)
+        # the Favored posture's point stays a point, and still reads the same level
+        turn = flat(block(FAVOR_EFFECTS, "te_pa_fv_turn"))
+        self.assertIn("te_pa_favor_set = { BY = te_pa_favor_posture WHY = earned }", turn)
+        self.assertEqual(numbers(FAVOR_VALUES)["te_pa_favor_posture"], 1)
+        # the drift stays quiet: it never restarts the fade's grace
+        self.assertIn("te_pa_fv_quiet value = 1 } te_pa_favor_set = { BY = te_pa_pv_fv_drift_value", turn)
 
 
 class SurfacesTest(unittest.TestCase):
@@ -990,7 +1006,7 @@ class PackageFourTest(unittest.TestCase):
         self.assertEqual(ip.upkeep, (("auth", "te_pa_pv_ip_auth_value"),))
         self.assertEqual((ip.resented_by, ip.resent_coerced), ("ig_industrialists", True))
         self.assertEqual((media.kind, media.side, media.upkeep, media.law_legit), ("org", "privilege",
-                                                                                    (("auth", 10),), True))
+                                                                                    (("auth", 50),), True))
         self.assertEqual((thr.kind, thr.side, thr.modes, thr.covert_law), ("org", "liability", ("coerced",),
                                                                             "te_pa_pv_thr_covert_law"))
         for g in ("te_pa_pv_media", "te_pa_pv_thr"):
@@ -1038,7 +1054,7 @@ class PackageFourTest(unittest.TestCase):
 
     def test_what_licensing_does(self):
         n = numbers(PV_VALUES)
-        self.assertEqual((n["te_pa_pv_ip_auth"], n["te_pa_pv_ip_war_mult"], n["te_pa_pv_ip_lf_mult"]), (15, 0.75, 1.25))
+        self.assertEqual((n["te_pa_pv_ip_auth"], n["te_pa_pv_ip_war_mult"], n["te_pa_pv_ip_lf_mult"]), (75, 0.75, 1.25))
         self.assertEqual((n["te_pa_pv_ip_research_mult"], n["te_pa_pv_ip_edge_mult"], n["te_pa_pv_ip_ceiling"],
                           n["te_pa_pv_ip_tech_weight"]), (1.25, 0.5, 10, 0.75))
         auth = flat(block(PV_VALUES, "te_pa_pv_ip_auth_value"))
@@ -1317,6 +1333,131 @@ class PackageFiveTest(unittest.TestCase):
             self.assertIn(f"\n{n}. **", playtest)
         self.assertIn("Cultural Friction", playtest[playtest.index("\n885. **"):])
         self.assertIn("**The overmighty line**", text("docs/systems/mod_systems/private_actors.md"))
+
+
+class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
+    """Issue #2455, the owner's play-test note of 2026-12-08: a grant pays Favor, the authority upkeep is five times the
+    first draft's, a contract reads its firm's levels as it is awarded, and the page shows the resting level."""
+
+    PAYS = {"champ": 20, "seat": 10, "proc": 20, "pat": 10, "media": 10}
+    MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
+
+    def test_five_privileges_pay_weight_times_ten(self):
+        n = numbers(PV_VALUES)
+        self.assertEqual(n["te_pa_pv_grant_favor"], 10)
+        paying = {g.id: g.weight * n["te_pa_pv_grant_favor"] for g in cfg.PV_GRANTS if g.pays_favor}
+        self.assertEqual(paying, self.PAYS)
+        gen = flat(text(GEN_VALUES))
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                line = f"te_pa_gen_pv_gfv_{g.id} = {{ value = te_pa_gen_pv_{g.id}_weight multiply = te_pa_pv_grant_favor }}"
+                if g.pays_favor:
+                    self.assertEqual(g.side, "privilege")
+                    self.assertIn(line, gen)
+                else:
+                    self.assertNotIn(f"te_pa_gen_pv_gfv_{g.id}", gen)
+        # the charter and Recognize keep their own rules, once in ten years, 15 each
+        favor = numbers(FAVOR_VALUES)
+        self.assertEqual((favor["te_pa_favor_charter"], favor["te_pa_favor_again_years"]), (15, 10))
+        self.assertEqual(numbers("common/script_values/te_pa_osa_values.txt")["te_pa_osa_recog_fv"], 15)
+
+    def test_a_grant_pays_once_in_ten_years_and_earns_the_grace(self):
+        pay = flat(block(PV_EFFECTS, "te_pa_pv_grant_pay"))
+        self.assertIn("trigger_if = { limit = { has_variable = $VAR$_fv_month } var:$VAR$_fv_month <= "
+                      "te_pa_fv_again_cut }", pay)
+        self.assertIn("set_variable = { name = $VAR$_fv_month value = te_history_month_index }", pay)
+        self.assertIn("te_pa_favor_set = { BY = te_pa_gen_pv_gfv_$ID$ WHY = earned }", pay)
+        self.assertNotIn("te_pa_fv_quiet", pay)   # earned Favor restarts the fade's grace, as any earn does
+
+    def test_every_grant_made_calls_it_and_the_migration_does_not(self):
+        grant_set = flat(block(PV_EFFECTS, "te_pa_pv_grant_set"))
+        self.assertIn("te_pa_pv_grant_pay = { VAR = $VAR$ ID = $ID$ }", grant_set)
+        # before the row's copy, so the page reads the new Favor at once
+        self.assertLess(grant_set.index("te_pa_pv_grant_pay"), grant_set.index("te_pa_row_sync"))
+        champ = flat(block(PV_EFFECTS, "te_pa_pv_champ_set"))
+        self.assertIn("limit = { always = $PAY$ } te_pa_pv_grant_pay = { VAR = te_pa_pv_champ ID = champ }", champ)
+        self.assertLess(champ.index("te_pa_pv_grant_pay"), champ.index("te_pa_row_sync"))
+        effects = flat(text(PV_EFFECTS))
+        self.assertEqual(effects.count("te_pa_pv_champ_set = { VERB = 484 PAY = no }"), 1)
+        self.assertEqual(effects.count("te_pa_pv_champ_set = { VERB = 480 PAY = yes }"), 2)   # the button's, the AI's
+        for gid, var, verb in (("seat", "te_pa_pv_seat", 485), ("pat", "te_pa_pv_pat", 491),
+                               ("media", "te_pa_pv_media", 526), ("proc", "te_pa_pv_proc", 487)):
+            with self.subTest(grant=gid):
+                self.assertIn(f"te_pa_pv_grant_set = {{ VAR = {var} VERB = {verb} ID = {gid} }}", effects)
+        # no other call reaches grant_set, so a liability's imposition pays nothing
+        self.assertEqual(len(re.findall(r"te_pa_pv_grant_set = \{ VAR", effects)), 6)
+
+    def test_the_stamps_wait_with_their_actor(self):
+        resume = flat(block(PV_EFFECTS, "te_pa_pv_resume"))
+        clear = flat(block(PV_EFFECTS, "te_pa_pv_clear"))
+        for var in ("te_pa_pv_champ_fv_month", "te_pa_pv_seat_fv_month", "te_pa_pv_proc_fv_month"):
+            with self.subTest(var=var):
+                self.assertIn(f"te_pa_month_shift = {{ VAR = {var} }}", resume)
+                self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", clear)
+        for var in ("te_pa_pv_pat_fv_month", "te_pa_pv_media_fv_month"):
+            with self.subTest(var=var):   # an organization's wait in its record and shift as its other stamps do
+                self.assertIn(var, cfg.ORG_RECORD_PV)
+                self.assertIn(var, cfg.MA_MONTH_STAMPS)
+                self.assertIn(f"has_variable = {var}", flat(text(GEN_EFFECTS)))
+
+    def test_each_button_says_what_its_grant_pays(self):
+        loc = text(self.MISC_LOC)
+        for gid in self.PAYS:
+            with self.subTest(grant=gid):
+                line = re.search(rf"(?m)^ te_pa_pv_{gid}_grant_does_tt:0 \"(.*)\"$", loc).group(1)
+                self.assertIn(f"ScriptValue('te_pa_gen_pv_gfv_{gid}')", line)
+                self.assertIn("ScriptValue('te_pa_favor_again_years')", line)
+                if gid in ("pat", "media"):
+                    # a movement's page reaches this line, and the Favor concept says firm (test_pa_actor_reach)
+                    self.assertNotIn("concept_te_pa_favor", line)
+        concepts = text("localization/english/te_concepts_l_english.yml")
+        self.assertNotIn("Granting one costs nothing at once", concepts)
+        self.assertIn("ScriptValue('te_pa_pv_grant_favor')", concepts)
+
+    def test_the_hovers_and_concepts_name_the_drift(self):
+        loc = text(self.MISC_LOC)
+        concepts = text("localization/english/te_concepts_l_english.yml")
+        for key in ("te_pa_row_fv_tt", "te_pa_ma_row_fv_tt"):
+            line = re.search(rf"(?m)^ {key}:0 \"(.*)\"$", loc).group(1)
+            self.assertIn("ScriptValue('te_pa_pv_fv_drift')", line)
+        self.assertIn("ScriptValue('te_pa_pv_fv_drift')",
+                      re.search(r"(?m)^ concept_te_pa_favor_desc:0 \"(.*)\"$", concepts).group(1))
+
+    def test_every_authority_upkeep_is_five_times_the_first_draft(self):
+        # Contract 5, Champion and Seat 15, Patronage, Media Access, Oversight (a firm's coerced, an organization's) and
+        # Throttling 10; Compulsory IP Licensing's 15 is a script value
+        want = {"champ": 75, "seat": 75, "proc": 25, "ovs": 50, "pat": 50, "media": 50, "ovo": 50, "thr": 50}
+        got = {g.id: dict(g.upkeep).get("auth") for g in cfg.PV_GRANTS if g.id in want}
+        self.assertEqual(got, want)
+        self.assertEqual(numbers(PV_VALUES)["te_pa_pv_ip_auth"], 75)
+        gen = numbers(GEN_VALUES)
+        for gid, auth in want.items():
+            self.assertEqual(gen[f"te_pa_gen_pv_{gid}_up_auth"], auth)
+
+    def test_a_contract_reads_its_levels_as_it_is_awarded(self):
+        self.assertEqual(flat(block(CORE_EFFECTS, "te_pa_read_levels")),
+                         "set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder } "
+                         "set_variable = { name = te_pa_share value = te_pa_share_value }")
+        # the turn reads them first, as it did, and the contract before it is stamped and its row copied
+        self.assertTrue(flat(block(CORE_EFFECTS, "te_pa_read_position")).startswith("te_pa_read_levels = yes"))
+        proc = flat(block(PV_EFFECTS, "te_pa_pv_proc_set"))
+        self.assertTrue(proc.startswith("te_pa_read_levels = yes te_pa_pv_grant_set"))
+
+    def test_the_pages_show_the_resting_level(self):
+        gui = text(GUI)
+        firm = gui[gui.index("type te_pa_page_currencies = "):]
+        firm = firm[:firm.index("\n\ttype ")]
+        org = gui[gui.index("type te_pa_ma_page_currencies = "):]
+        org = org[:org.index("\n\ttype ")]
+        for page in (firm, org):
+            self.assertIn("te_pa_aw_l_fv_rest", page)
+            self.assertIn("tooltip = \"te_pa_aw_fv_rest_tt\"", page)
+            self.assertIn("GetVariableValue('te_pa_r_fv_rest')", page)
+        loc = text(self.MISC_LOC)
+        self.assertRegex(loc, r"(?m)^ te_pa_aw_l_fv_rest:0 \"Rests At\"$")
+        tip = re.search(r"(?m)^ te_pa_aw_fv_rest_tt:0 \"(.*)\"$", loc).group(1)
+        for part in ("concept_te_pa_pv_entr", "te_pa_pv_fv_drift", "te_pa_favor_fade", "te_pa_r_fv_rest"):
+            self.assertIn(part, tip)
 
 
 if __name__ == "__main__":
