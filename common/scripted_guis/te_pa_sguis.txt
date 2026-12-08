@@ -535,6 +535,109 @@ te_pa_pv_ovo_lift_sgui = {
 	}
 }
 
+# Impose by agreement: Compulsory IP Licensing (§ 7.2, grant 4; § 5.6).
+te_pa_pv_ip_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ip_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ip_neg_does_tt
+		te_pa_pv_impose_neg = { ID = ip VAR = te_pa_pv_ip VERB = 520 }
+	}
+}
+
+# Impose against its will: Compulsory IP Licensing (§ 7.2, grant 4; § 5.6).
+te_pa_pv_ip_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ip_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ip_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = ip VAR = te_pa_pv_ip VERB = 521 KIND = firm }
+	}
+}
+
+# Lift: Compulsory IP Licensing.
+te_pa_pv_ip_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ip_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ip_lift_does_tt
+		te_pa_pv_lift = { ID = ip VAR = te_pa_pv_ip VERB = 522 }
+	}
+}
+
+# Grant State Media Access to an organization (§ 7.2, grant 6).
+te_pa_pv_media_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_media_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_media_grant_does_tt
+		te_pa_pv_media_grant = yes
+	}
+}
+
+# Revoke State Media Access, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_media_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unmedia_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_media_revoke_does_tt
+		te_pa_pv_media_revoke = yes
+	}
+}
+
+# Throttle an organization's outlets (§ 7.2, grant 6), against its will.
+te_pa_pv_thr_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_thr_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_thr_imp_does_tt
+		# § 6.2: covert under the laws that protect speech, and the roll's chance shown before it is imposed
+		if = {
+			limit = { te_pa_pv_thr_covert_law = yes }
+			custom_tooltip = te_pa_pv_thr_covert_tt
+		}
+		te_pa_pv_thr_impose = yes
+	}
+}
+
+# Stop the throttling, at no cost.
+te_pa_pv_thr_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unthr_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_thr_lift_does_tt
+		te_pa_pv_thr_lift = yes
+	}
+}
+
 # Close the Press (Task 5a, § 8.7; te_pa_politics_effects.txt): under Censorship, or once a suit against the firm has
 # been won. Its cost is te_pa_sa_cost's by Standing, except a Restrained firm's under Censorship, which costs nothing
 # (te_pa_sa_close_press_cost, § 8.5).

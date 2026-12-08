@@ -476,14 +476,28 @@ class TeardownTest(unittest.TestCase):
 
     def test_every_applied_modifier_is_removed_by_the_teardown(self):
         added = set()
-        for path in (*te_pa_files("common/scripted_effects", "common/on_actions", "common/scripted_guis"),
-                     *te_pa_files("events")):
-            for key, value in walk(parse(str(path.relative_to(ROOT)))):
+        files = [parse(str(path.relative_to(ROOT))) for path in
+                 (*te_pa_files("common/scripted_effects", "common/on_actions", "common/scripted_guis"),
+                  *te_pa_files("events"))]
+        for tree in files:
+            for key, value in walk(tree):
                 if key == "add_modifier":
                     name = dict(items(value)).get("name") if isinstance(value, (dict, list)) else value
                     if name:
                         added.add(name)
         effects = self.effects()
+        # a name given as a parameter (te_pa_pv_media_apply's $MOD$) stands for each value its callers pass
+        for name in sorted(n for n in added if n.startswith("$")):
+            added.discard(name)
+            param = name.strip("$")
+            holders = {e for e, (_op, body) in effects.items()
+                       if any(k == "add_modifier" and isinstance(v, (dict, list)) and dict(items(v)).get("name") == name
+                              for k, v in walk(body))}
+            passed = {dict(items(v)).get(param) for tree in files for k, v in walk(tree)
+                      if k in holders and isinstance(v, (dict, list))}
+            passed.discard(None)
+            self.assertTrue(passed, f"{name}: no caller of {sorted(holders)} passes {param}")
+            added |= passed
         removed, seen = set(), set()
 
         def visit(name):

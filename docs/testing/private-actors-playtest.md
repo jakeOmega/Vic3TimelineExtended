@@ -151,6 +151,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_local_modifier` **OK 2026-12-04** (a harness session on a copy of the owner's November 2029 save: a local asked for in Byzantium's capital through the button's own script; at the next state pulse `mult=0.10 radicals=-0.889>-0.895 support=0.395>0.419`) (holding requests step 4, an organization's locals) | armed in the state pulse at the first local in a game about to take its modifier (`te_pa_local_<type>`) where the state has none, its multiplier above 0 (`te_pa_lc_sc_one`), with the state's sums of `state_radicals_from_political_movements_mult` and `state_pop_support_<type>_mult` read before; read at that state's next pulse, before its refresh, while that copy still stands (a copy gone in between, or the local ended outside the pulse, `te_pa_lc_end`, lets the arm go, and the next local arms it again). The sums are a month apart: a law or technology that moves either sum that month, or the state changing owner, opens a gap, so a first miss logs `TE_SELF_CHECK RETRY` and the next local is read again; BROKEN needs two misses in a row (item 763) | each sum moved by its line times the multiplier, −0.1 and +0.2 (within 0.005; the line prints `mult`, and each sum before and after) | the sums did not move, or moved by other amounts: the engine does not read a script-applied state modifier's movement support or radicals lines | the movement's support through its country-wide money modifier (`te_pa_mvmoney_<type>`, scaled by the locals' strength), and no radicals line |
 | `friction_flow_bounded` (Cultural Friction's U1, its own rule, on by default: `cultural_friction.md`) | the first incorporated state whose people grew by net arrivals of more than 1% in a year and whose newcomers weigh 5% of its people or more, at its yearly walk a year after its first reading (from the first full year after loading) | the weighted flow is at most the state's own net arrivals (5% over, plus a thousandth of the people): the newcomers weigh at most 1 a head and are among the people. The line gives `flow`, `residual` and `weighted_share`; a negative flow in a growing state (its natives arriving while its newcomers settle in) is no failure | the walk's natural rate or the readings are off: the flow counts more newcomers than the state gained | the census's own net migration × the state's weighted share of non-primary people |
 | `friction_support_read` (Cultural Friction's U2) | the first state refresh with a country's friction (`te_fr_xe`) at 0.2 or more whose four modifiers' cultural-majority part moved by 0.05 or more since the last (a `START` line gives the figure wanted); the verdict a week later, through the owner (`te_fric.1`) | the state's `state_pop_support_movement_cultural_majority_mult` is the one before, less the last refresh's part, plus this one's, to 0.01: the engine sums the four modifiers' lines at their multipliers | the sum is off, or another line moved in the week (the line names both figures: read the state's modifiers) | a ladder of static modifiers at tenths, the census's pattern |
+| `pv_movement_sum` (the privileges spec's U2) | the first organization's quarter at which its movement holds State Media Access's modifier and Rally's and none of the system's others that move its attraction, with a sibling movement of its country holding none (`te_pa_debug_pv_movement_sum`, from `te_pa_osa_quarter`, before the quarter refreshes either) | the movement's `political_movement_pop_attraction_mult` less the sibling's (`own`) is the sum of the two, 0.1 × (`media` + `rally`), within 0.005: two of the frame's modifiers on one movement add up | `own` is 0.1 × the larger rung alone: the engine keeps one copy of the key; `BROKEN ... unread` after five quarters that matched neither: the reading does not see a movement's own modifiers, so read a movement's growth in game instead (item 870) | hold each movement to one of the frame's modifiers at a time, the larger counting |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -5014,7 +5015,7 @@ organization (covert under the liberal rights laws), and Golden Share. Every fig
      shows −10; its exposure chance hover rises as a firm's does.
 849. **Covert.** Under Guaranteed Liberties, its line shows on our own page with the covert note and not on another
      player's view of the organization. Over years with its exposure chance high, it comes out: Grievance +2, ledger
-     515, and the Covert Surveillance Exposed scandal (−5 legitimacy) for five years; a second exposure extends it, not stacks.
+     515, and the Covert Measures Exposed scandal (−5 legitimacy; named Covert Surveillance Exposed before package 4) for five years; a second exposure extends it, not stacks.
 850. **A ban.** Ban an organization under oversight: the oversight ends at once (ledger 517); its three oversight
      buttons are grayed while the ban stands, the two that impose it naming the ban.
 851. **Golden Share.** Impose a Golden Share on a firm with Funds: at the next quarter, after the Levy, its Funds fall by
@@ -5033,3 +5034,47 @@ organization (covert under the liberal rights laws), and Golden Share. Every fig
 856. **Off and on.** Switch the rule off with oversight, a golden share and a scandal standing, and on again a year
      later: the years held read as before the switch, and the scandal's months left are what they were.
 857. **Teardown.** Switch the rule off with a scandal standing: the modifier goes, and any pending ask is dropped.
+
+### Privileges and liabilities, package 4: Compulsory IP Licensing and the media pair (items 858 to 871; 2026-12-08)
+
+`docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's fourth package (`private_actors.md` § Privileges and
+Liabilities): Compulsory IP Licensing on a firm with a laboratory, State Media Access and Targeted Throttling on an
+organization (Throttling covert under the speech and assembly laws). Every figure is a first guess.
+
+858. **Licensing by agreement.** Under Traditional or Strict IP Protection, with 8 Favor or more held with a firm that
+     owns a laboratory, Licensing by Agreement is open; the card's line reads "by agreement" with 8 Favor a year, and
+     the Industrialists' approval is unchanged. A firm without a laboratory, or under No IP Protection, has the
+     three buttons grayed with the reason named.
+859. **Compelled licensing.** Compel Licensing on a firm: Grievance +1, Favor's hostile action and its executive's group's
+     approval lost; the button's hover shows 15 authority (11 at war, 19 under Strict IP Protection with Laissez-Faire,
+     11 under Antitrust Enforcement); the Industrialists' approval falls by 1 while it holds and not while it holds by
+     agreement.
+860. **Its research.** A licensed firm's laboratory works on the technology we are researching, whatever its posture,
+     and its quarter's grant reads a quarter more than before; its laboratory's edge over rivals is half what it was.
+861. **Its ceilings.** The laboratory's and the cartel's ceiling hovers each show the licensing's −10 on a line of their
+     own; a Technical Lead goal weighs three-quarters of what it did.
+862. **What ends it.** Enact No IP Protection, or let the firm lose its last laboratory: the licensing ends at the month
+     (ledger 525). A negotiated one short of its charge brings te_pa.480 naming Compulsory IP Licensing; Let It Lapse
+     (524) and Enforce It (523) as for oversight.
+863. **Media Access.** With Mass Communication researched, Grant Media Access to an organization: its movement shows the
+     State Media Access modifier at once (+10% attraction before Mass Media, +15% after it, +20% after Social Media), its
+     Standing's hover gains +10, and the authority hover 10.
+864. **Media Access's laws.** Under Protected Speech the grant's authority reads 12.5 and it charges 2 legitimacy; under
+     the Ministry of Propaganda, 7.5 and none.
+865. **Revoking.** Revoke Media Access: the modifier goes at once; Grievance, Favor and approval as the button's hover
+     says (ledger 527).
+866. **Throttling.** Throttle an organization's outlets (Grievance +1, its own group's approval down): its movement shows
+     Outlets Throttled at once, its open body's ceiling hover shows −10, and its militancy hover gains Burden's 3. The
+     media buttons are grayed while it holds, and Throttling's while media access holds.
+867. **Covert throttling.** Under Protected Speech or Net Neutrality, the throttling's line shows on our own page only;
+     over years it may come out: Grievance +2, ledger 531, and the Covert Measures Exposed scandal (−5 legitimacy).
+868. **A ban.** Ban an organization with media access or throttled: either ends at once (ledger 528 or 532) and both
+     modifiers leave its movement.
+869. **Off and on.** Switch the rule off with media access standing: the modifier leaves the movement; on again, the
+     next quarter puts it back at the rung the country's technology gives.
+870. **U1: Throttling slows a movement.** A throttled movement's support, over the years after the throttling, against
+     its trend before it: it should grow more slowly, as a Rally's speeds it. If it does not, Throttling works through
+     the organization alone (its ceiling and its dues).
+871. **The names.** Before Corporate Management: Crown Patent Override, Official Gazette License and Stamp-Duty
+     Harassment; after it Compulsory Pharmaceutical and Semiconductor Licensing, Public Broadcast Access and Fairness
+     Exclusion; after Computer Networks Open-Weights Mandate, Civic-Mesh Priority and Algorithmic Shadow-Banning.

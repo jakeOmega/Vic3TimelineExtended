@@ -15846,6 +15846,24 @@ te_pa_gen_pv_name_gold = {
 	}
 }
 
+# Country scope. The ip grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_ip = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_ip_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_ip_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_ip_1
+	}
+}
+
 # Country scope. The levy grant's name in the country's era (§ 6.3: the second name from corporate_management,
 # the third from computer_networks).
 te_pa_gen_pv_name_levy = {
@@ -15884,6 +15902,24 @@ te_pa_gen_pv_name_pat = {
 	}
 }
 
+# Country scope. The media grant's name in the country's era (§ 6.3: the second name from
+# corporate_management, the third from computer_networks).
+te_pa_gen_pv_name_media = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_media_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_media_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_media_1
+	}
+}
+
 # Country scope. The ovo grant's name in the country's era (§ 6.3: the second name from corporate_management,
 # the third from computer_networks).
 te_pa_gen_pv_name_ovo = {
@@ -15899,6 +15935,24 @@ te_pa_gen_pv_name_ovo = {
 	}
 	text = {
 		localization_key = te_pa_pv_name_ovo_1
+	}
+}
+
+# Country scope. The thr grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_thr = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_thr_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_thr_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_thr_1
 	}
 }
 

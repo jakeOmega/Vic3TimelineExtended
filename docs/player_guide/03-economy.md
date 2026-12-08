@@ -853,10 +853,13 @@ new name in a later era.
 | Guaranteed Procurement | A firm, except under Command Economy or Cooperative Ownership | Privilege | The treasury pays it a weekly sum set by its share of your buildings, up to 0.25% of GDP a year, credited to its Funds each quarter, and Survival and A Protected Market press it half as hard. It also takes 5 authority, more or less under some laws |
 | Special Oversight | A firm | Liability | A state monitor on its books: the chance its secret holdings are exposed rises by up to 20 points over its first year (an Inquiry's 30 counts instead while one is open), its captured regulator's ceiling falls by 15 and the cap on its open campaign money is halved. It takes 20 bureaucracy, less under the secret police and consumer protection laws, and 10 authority if imposed |
 | Golden Share | A firm, except under Command Economy or Cooperative Ownership | Liability | Each quarter the treasury takes a fifth of what the firm earned outside its cartel's rents, and its Boldness falls by 5. It takes 10 bureaucracy, less under the interventionist laws and more under the free-market ones |
+| Compulsory IP Licensing | A firm with a laboratory, under Traditional or Strict IP Protection | Liability | Its patents are open to all comers: its laboratory works on the technology you are researching and its research counts a quarter more, but its edge over rivals is halved and its laboratory's and cartel's ceilings fall by 10. It takes 15 authority if imposed, less at war and under some laws, and the Industrialists resent it then. It ends at no cost if the firm loses its last laboratory or you leave both laws |
 | Cartel Rent Levy | A firm with a legal, proven cartel | Liability | Each quarter the treasury takes half of a quarter's cartel rents from the firm's Funds; Grievance +1 when imposed |
 | Legal Recognition | An organization | Privilege | Lowers its militancy (see [Organizations and militancy](07-social-movements.md#organizations-and-militancy)) |
 | Patronage Appointments | An organization that isn't banned, except under Anarchy | Privilege | Its militancy falls by 15, its Connections grow 5 a year faster, its open body's ceiling rises by 10 and its cells' and armed wing's fall by 10. Its movement is calmer and its group approves of you a little more. It takes 20 bureaucracy and 10 authority, less under some laws, and 3 legitimacy under each of five laws that open the state to scrutiny, and the governing groups that oppose its Demand resent it |
+| State Media Access | An organization that isn't banned, once Mass Communication is researched | Privilege | Its movement draws people 10% more, 15% after Mass Media and 20% after Social Media, and its Standing rises by 10. It takes 10 authority, less under the censorship laws, and under Protected Speech, Right of Assembly, Open Government or Net Neutrality more, with 2 legitimacy. It can't stand beside Targeted Throttling |
 | Special Oversight | An organization that isn't banned | Liability | Police watch it: the chance its secrets are exposed rises as a firm's does, and its cells' ceiling falls by 10. Under Guaranteed Liberties or Strong Privacy Rights the watch is secret, and each year it may come out: the organization's Grievance jumps by 2 and you lose 5 legitimacy for five years. Its upkeep is a firm's. A ban ends it |
+| Targeted Throttling | An organization that isn't banned, once Mass Communication is researched | Liability | Its movement draws people 10% less, by the same steps as State Media Access, and its open body's ceiling falls by 10. Imposed only, for 10 authority, less under the censorship laws. Under the four laws that make State Media Access cost more it is secret, and may come out as Special Oversight does. A ban ends either |
 | Proscription | An organization | Liability | The ban |
 
 Granting a privilege costs nothing at once beyond its upkeep. An actor's
@@ -873,7 +876,7 @@ year a firm's Grievance rises with it, faster the heavier it is, and an
 organization's militancy rises by 3 to 30 while it lasts. Lifting a liability
 costs nothing.
 
-Special Oversight and Golden Share can be imposed in two ways. **Imposed**
+Special Oversight, Golden Share and Compulsory IP Licensing can be imposed in two ways. **Imposed**
 against the actor's will, they cost Grievance, Favor and approval at once, as
 the state's actions do, and count toward Burden. **By agreement**, they cost
 none of that and no Burden, but you pay the actor 8 Favor a year, and you can

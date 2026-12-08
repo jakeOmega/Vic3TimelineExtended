@@ -9,6 +9,9 @@
 #   country_pv_pat_cost_mult    Patronage Appointments' bureaucracy and authority (grant 1)
 #   country_pv_pat_legit_add    the legitimacy each Patronage Appointments costs (grant 1)
 #   country_pv_proc_cost_mult   a procurement contract's authority (grant 3)
+#   country_pv_media_cost_mult  State Media Access's authority (grant 6)
+#   country_pv_media_legit_add  the legitimacy each grant of State Media Access costs (grant 6)
+#   country_pv_thr_cost_mult    Targeted Throttling's authority (grant 6)
 
 # The governing principles: a council of the realm's firms sits easily in a corporate, technocratic or one-party state,
 # and patronage is how an autocracy, an oligarchy, a one-party or a corporate state runs its offices.
@@ -126,5 +129,33 @@ INJECT:law_extraordinary_commission = {
 	modifier = {
 		country_pv_ovs_cost_mult = -0.25
 		country_pv_ovo_cost_mult = -0.25
+	}
+}
+
+# State Media Access and Targeted Throttling (package 4, grant 6): the laws that control speech make both cheaper and
+# throttling overt; the laws that protect it make Media Access dearer, at legitimacy, and throttling covert
+# (te_pa_pv_thr_covert_law).
+INJECT:law_censorship = {
+	modifier = {
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
+	}
+}
+INJECT:law_outlawed_dissent = {
+	modifier = {
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
+	}
+}
+INJECT:law_protected_speech = {
+	modifier = {
+		country_pv_media_cost_mult = 0.25
+		country_pv_media_legit_add = 2
+	}
+}
+INJECT:law_right_of_assembly = {
+	modifier = {
+		country_pv_media_cost_mult = 0.25
+		country_pv_media_legit_add = 2
 	}
 }

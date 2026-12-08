@@ -50,11 +50,13 @@ te_pa_ip_tech_half = {
 # ---------------------------------------------------------------------------
 
 # Company scope. Its research goes to the technology the home country is researching before its own choice: a Favored
-# firm's (§ 4.7, its laboratory works where the state is), and every firm's under State Intellectual Property (§ 10.3).
+# firm's (§ 4.7, its laboratory works where the state is), every firm's under State Intellectual Property (§ 10.3), and
+# a firm's under Compulsory IP Licensing (the privileges spec § 7.2, grant 4).
 te_pa_rs_state_first = {
 	OR = {
 		var:te_pa_posture ?= 1
 		owner = { has_law = law_type:law_state_intellectual_property }
+		has_variable = te_pa_pv_ip
 	}
 }
 

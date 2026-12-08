@@ -233,6 +233,8 @@ REF_KINDS = {
     ("scope", "te_pa_act_firm"): "either",
     ("scope", "te_pa_org_ev_mv"): "movement",
     ("scope", "te_pa_sc_supp_mv"): "movement",
+    # the privileges spec's U2: the pv_movement_sum self-check's movement (te_pa_debug_pv_movement_sum)
+    ("scope", "te_pa_sc_pvms_mv"): "movement",
     # organizations A2a: the Union at its turn and its verbs, Defend Its Own's foe; a holding's author on a firm, which
     # the Union's Drive and Strike fill with a movement (te_pa_rv_by_firm / _by_org test its kind before a comparison),
     # and the Union's authorship as the state knows it, on the firm and on its row; its campaign money's spender
@@ -492,7 +494,7 @@ WALKS = {
     "te_pa_ord_exempt_n": {"every_company": ["firm"]},
     # the privileges spec: a National Champion, the Charter and the Levy are a firm's grants (an organization's are
     # its movement's variables, shifted and stamped by its own module), and the AI names champions among its firms
-    "te_pa_pv_month": {"any_company": ["firm"], "every_company": ["firm", "firm", "firm", "firm"]},
+    "te_pa_pv_month": {"any_company": ["firm"], "every_company": ["firm", "firm", "firm", "firm", "firm"]},
     "te_pa_pv_migrate_if": {"every_company": ["firm", "firm"]},
     "te_pa_pv_ai_quarter": {"any_company": ["firm", "firm", "firm", "firm"],
                             "ordered_company": ["firm", "firm", "firm", "firm"]},

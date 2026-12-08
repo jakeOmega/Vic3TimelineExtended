@@ -114,6 +114,7 @@ te_pa_ct_cartel_raw = {
 	value = te_pa_ct_cartel_power_value
 	add = te_pa_ct_cartel_ru_value
 	add = te_pa_ct_cartel_ip_value
+	add = te_pa_ct_cartel_pv_value
 }
 te_pa_cartel_ceiling_bare = {
 	value = te_pa_ct_cartel_raw

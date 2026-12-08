@@ -6295,7 +6295,9 @@ def render_pv_effects(plan: Plan) -> str:
         if not g.resented_by:
             continue
         walk = "every_company" if g.kind == "firm" else "every_political_movement"
-        lines += [f"\t{walk} = {{", f"\t\tlimit = {{ has_variable = te_pa_init has_variable = {g.var} }}"]
+        # a two-mode liability resented only while coerced (resent_coerced): not while it holds by agreement
+        neg = f" NOT = {{ has_variable = te_pa_pv_{g.id}_neg }}" if g.resent_coerced else ""
+        lines += [f"\t{walk} = {{", f"\t\tlimit = {{ has_variable = te_pa_init has_variable = {g.var}{neg} }}"]
         if g.resented_by == "demand_hostile":
             lines.append("\t\tsave_scope_as = te_pa_osa_dmv")
         lines += ["\t\troot = {", "\t\t\tevery_interest_group = {", f"\t\t\t\tlimit = {{ {_pv_resent_test(g)} }}",

@@ -1784,6 +1784,8 @@ law_open_government = {
 		# Private Actors, the privileges spec § 6.1 (te_pa_pv_modifier_types.txt): a procurement contract's authority is dearer, and each Patronage Appointments costs legitimacy.
 		country_pv_proc_cost_mult = 0.25
 		country_pv_pat_legit_add = 3
+		country_pv_media_cost_mult = 0.25
+		country_pv_media_legit_add = 2
 	}
 
 	ai_enact_weight_modifier = {
@@ -3736,6 +3738,8 @@ law_state_controlled_internet = {
 		# 1.14 battle war support: mirrors vanilla law_censorship
 		country_war_support_battles_increase_mult = -0.1
 		country_war_support_battles_decrease_mult = -0.2
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -3761,6 +3765,8 @@ law_net_neutrality = {
 		country_intelligence_capacity_add = 1
 		country_war_support_battles_increase_mult = 0.15
 		country_war_support_battles_decrease_mult = 0.15
+		country_pv_media_cost_mult = 0.25
+		country_pv_media_legit_add = 2
 	}
 
 	ai_enact_weight_modifier = {
@@ -4221,6 +4227,7 @@ law_trust_busting = {
 		# docs/superpowers/specs/2026-11-28-ig-attraction-expectations-design.md)
 		interest_group_ig_petty_bourgeoisie_pop_attraction_mult = 0.15
 		country_pv_ovs_cost_mult = -0.25
+		country_pv_ip_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -5016,6 +5023,8 @@ law_ministry_of_propaganda = {
 		# 1.14 battle war support: spin machine, wins amplified and losses spun; always stacks on law_outlawed_dissent (unlocking law)
 		country_war_support_battles_increase_mult = 0.15
 		country_war_support_battles_decrease_mult = -0.15
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -5092,6 +5101,7 @@ law_ministry_of_science = {
 
 	modifier = {
 		country_institution_ministry_of_science_max_investment_add = 3
+		country_pv_ip_cost_mult = -0.25
 	}
 
 	can_impose = {
@@ -5179,6 +5189,8 @@ law_ministry_of_thought_control = {
 	modifier = {
 		country_institution_ministry_of_thought_control_max_investment_add = 3
 		country_legislative_override_capacity_add = 2
+		country_pv_media_cost_mult = -0.25
+		country_pv_thr_cost_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {

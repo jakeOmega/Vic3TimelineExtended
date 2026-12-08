@@ -280,10 +280,11 @@ ORG_RECORD_READ: tuple = (
 # disbanding the record outlives and a civil war, and moved at the rule's return (MA_MONTH_STAMPS), with an AI
 # government's ten years before it grants the organization anything again. Recognition and the ban are
 # ORG_RECORD_READ's. The test holds every organization grant of PV_GRANTS to the mirror.
-ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_ai_again")
+ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_media", "te_pa_pv_thr", "te_pa_pv_ai_again")
 # Its grants' flags, mirrored but no month (package 3): a negotiated Special Oversight (te_pa_pv_ovo_neg), one whose
-# Favor ran out and waits on the government's answer (te_pa_pv_ovo_ask), and a covert one exposed (te_pa_pv_ovo_out).
-ORG_RECORD_PV_FLAGS: tuple = ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out")
+# Favor ran out and waits on the government's answer (te_pa_pv_ovo_ask), and a covert one exposed (te_pa_pv_ovo_out);
+# package 4's covert throttling exposed (te_pa_pv_thr_out).
+ORG_RECORD_PV_FLAGS: tuple = ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out", "te_pa_pv_thr_out")
 # Organizations A1b (the organizations design § 10.2, § 10.3, § 10.5, § 21.2): the state's actions' and the requests'
 # own marks on the record. Month stamps all but the free ban's flag: an inquiry's end, a case's end (§ 21.6: a month
 # stamp, never a `days =` variable, which a movement keeps for ever), a Sweep's end, Hold Back's end, the last time
@@ -512,6 +513,10 @@ MA_DERIVED_FIELDS: tuple = (
     # by both margins (te_pa_org_slot_challenge), on a movement with no record, dropped at a reading it fails and when it
     # takes a slot
     "te_pa_org_slot", "te_pa_mv_slot_chal_n",
+    # the privileges spec (package 4): the media pair's rung and Rally's, each written where its modifier is applied
+    # (te_pa_pv_media_apply, te_pa_orgv_rally_apply) and dropped where it goes; a movement restored without the
+    # modifier has it applied again at its quarter before anything reads the rung (the pv_movement_sum self-check)
+    "te_pa_pv_media_m", "te_pa_org_rally_m",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
@@ -2281,6 +2286,9 @@ class PvGrant:
     # each group that resents it), or "demand_hostile" (the governing groups whose stance on the organization's Demand
     # is below neutral, Recognize's rule: te_pa_gen_od_ig_hostile); "" for none
     resented_by: str = ""
+    # A two-mode liability whose resentment comes only while it is coerced (te_pa_pv_<id>_neg absent): Compulsory IP
+    # Licensing's Industrialists, who resent an order but not a firm's own agreement
+    resent_coerced: bool = False
     law_priced: bool = False   # a script-only type country_pv_<id>_cost_mult moves its upkeep (§ 6.1)
     law_axes: tuple = ()       # the upkeep axes that law price moves; () every axis
     law_legit: bool = False    # a script-only type country_pv_<id>_legit_add charges legitimacy under some laws (§ 6.1)
@@ -2330,6 +2338,13 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_gold_1", "te_pa_pv_name_gold_2", "te_pa_pv_name_gold_3"),
             why="Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the "
                 "treasury each quarter, by the Levy's route; Boldness -5"),
+    PvGrant("ip", "firm", "liability", "te_pa_pv_ip", 1, upkeep=(("auth", "te_pa_pv_ip_auth_value"),),
+            modes=("negotiated", "coerced"), law_priced=True, coerced_axes=("auth",), neg_favor=8,
+            resented_by="ig_industrialists", resent_coerced=True,
+            names=("te_pa_pv_name_ip_1", "te_pa_pv_name_ip_2", "te_pa_pv_name_ip_3"),
+            why="Compulsory IP Licensing (§ 7.2, grant 4): its laboratory works where the state researches, its research "
+                "x1.25, its laboratory's edge halved, its laboratory's and cartel's ceilings -10, A Technical Lead "
+                "x0.75; the Industrialists resent it imposed"),
     PvGrant("levy", "firm", "liability", "te_pa_levy", 1, modes=("coerced",),
             names=("te_pa_pv_name_levy",) * 3,
             why="Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28)"),
@@ -2342,6 +2357,11 @@ PV_GRANTS: tuple = (
             why="Patronage Appointments (§ 7.2, grant 1, the organizations' Council Seat: call 6): its people in office. "
                 "Militancy -15, Connections faster, the open body's ceiling higher and the cells' and wing's lower, its "
                 "movement calmer and its group pleased; legitimacy under the laws of a merit bureaucracy"),
+    PvGrant("media", "org", "privilege", "te_pa_pv_media", 1, upkeep=(("auth", 10),), revoke=(2, -20, -2),
+            law_priced=True, law_legit=True,
+            names=("te_pa_pv_name_media_1", "te_pa_pv_name_media_2", "te_pa_pv_name_media_3"),
+            why="State Media Access (§ 7.2, grant 6): its movement's attraction +0.10, more with Mass Media and Social "
+                "Media, Standing's anchor +10; dearer, and legitimacy, under the laws that protect speech"),
     PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 20), ("auth", 10)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             covert_law="te_pa_pv_ovo_covert_law",
@@ -2349,6 +2369,12 @@ PV_GRANTS: tuple = (
             why="Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year (the "
                 "larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong "
                 "Privacy Rights"),
+    PvGrant("thr", "org", "liability", "te_pa_pv_thr", 1, upkeep=(("auth", 10),), modes=("coerced",),
+            law_priced=True, covert_law="te_pa_pv_thr_covert_law",
+            names=("te_pa_pv_name_thr_1", "te_pa_pv_name_thr_2", "te_pa_pv_name_thr_3"),
+            why="Targeted Throttling (§ 7.2, grant 6): its movement's attraction -0.10, more with Mass Media and Social "
+                "Media, its open body's ceiling -10; covert under Protected Speech, Right of Assembly, Open Government "
+                "or Net Neutrality"),
     PvGrant("ban", "org", "liability", "te_pa_org_banned", 2, modes=("coerced",),
             names=("te_pa_pv_name_ban",) * 3,
             why="Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years"),

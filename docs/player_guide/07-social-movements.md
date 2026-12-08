@@ -345,7 +345,7 @@ An organization stands at one of four stages: Moderate, Militant, Underground
 and Armed. Its **militancy**, 0 to 100, is read each quarter, and the hover on
 its row lists every part. Grievance, being shut out of power, a law it opposes
 being enacted, repression, outrage at bloodshed, hardship and the Burden of a
-ban or imposed oversight raise it (see [Privileges and
+ban, imposed oversight or throttling raise it (see [Privileges and
 liabilities](03-economy.md#privileges-and-liabilities)). Its group
 in government, recognition, patronage appointments, a deal with you, Favor and
 a Favored posture lower it. Your country's mood counts for every organization: loyalists among your

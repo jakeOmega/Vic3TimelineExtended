@@ -6,11 +6,11 @@
 #
 # te_pa.480  A negotiated liability whose actor's Favor no longer covers its yearly charge (call 10), staged by
 #            te_pa_pv_ask_month: the actor is the country's te_pa_pv_ask_actor and the liability its te_pa_pv_ask_id
-#            (1 a firm's Special Oversight, 2 a Golden Share, 3 an organization's Special Oversight). Enforce It makes
-#            it coerced at § 5.5's imposition; Let It Lapse, the default, ends it at no cost, so an event left
-#            unanswered costs nothing the player didn't choose. Each answer gets a ledger line.
+#            (1 a firm's Special Oversight, 2 a Golden Share, 3 an organization's Special Oversight, 4 Compulsory IP
+#            Licensing). Enforce It makes it coerced at § 5.5's imposition; Let It Lapse, the default, ends it at no
+#            cost, so an event left unanswered costs nothing the player didn't choose. Each answer gets a ledger line.
 #
-# Ids from 480, beside the ledger's block (480-519).
+# Ids from 480, beside the ledger's block (480-559).
 
 te_pa.480 = {
 	type = country_event
@@ -26,6 +26,10 @@ te_pa.480 = {
 			triggered_desc = {
 				desc = te_pa.480.d_org
 				trigger = { var:te_pa_pv_ask_id ?= 3 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_ip
+				trigger = { var:te_pa_pv_ask_id ?= 4 }
 			}
 			triggered_desc = {
 				trigger = { always = yes }

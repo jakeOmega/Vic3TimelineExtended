@@ -394,6 +394,7 @@ te_pa_ct_terms_cartel = {
 	te_pa_ct_do_$DO$ = { H = cartel T = power }
 	te_pa_ct_do_$DO$ = { H = cartel T = ru }
 	te_pa_ct_do_$DO$ = { H = cartel T = ip }
+	te_pa_ct_do_$DO$ = { H = cartel T = pv }
 	te_pa_ct_do_$DO$ = { H = cartel T = held }
 	te_pa_ct_do_$DO$ = { H = cartel T = rivals }
 }
@@ -438,6 +439,7 @@ te_pa_ct_terms_lab = {
 	te_pa_ct_do_$DO$ = { H = lab T = mos }
 	te_pa_ct_do_$DO$ = { H = lab T = strict }
 	te_pa_ct_do_$DO$ = { H = lab T = noedge }
+	te_pa_ct_do_$DO$ = { H = lab T = pv }
 	te_pa_ct_do_$DO$ = { H = lab T = held }
 	te_pa_ct_do_$DO$ = { H = lab T = rivals }
 }

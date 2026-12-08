@@ -804,6 +804,21 @@ PA_LEDGER = {
     515: ("outcome", "learns of the state's covert oversight of it, and the scandal breaks"),
     516: ("outcome", "is freed of the state's golden share: no law in force allows one"),
     517: ("outcome", "is released from special oversight as it is banned"),
+    # The privileges spec's package 4 (te_pa_pv_effects.txt, 520-532): Compulsory IP Licensing (520-525), State Media
+    # Access (526-528) and Throttling (529-532), a covert throttling exposed (531)
+    520: ("state", "agrees to license its patents to all comers, by agreement with its government"),
+    521: ("state", "has its patents licensed to all comers by its government against its will"),
+    522: ("state", "is freed of compulsory licensing by its government"),
+    523: ("state", "stays under compulsory licensing, now enforced against its will"),
+    524: ("state", "is freed of compulsory licensing: its government let the agreement lapse"),
+    525: ("outcome", "is freed of compulsory licensing: it holds no laboratory, or the law in force protects no patents"),
+    526: ("state", "is given access to the state's media by its government"),
+    527: ("state", "loses its access to the state's media: its government revoked it"),
+    528: ("outcome", "loses its access to the state's media as it is banned"),
+    529: ("state", "has its outlets throttled by its government"),
+    530: ("state", "is freed of its government's throttling"),
+    531: ("outcome", "learns of the state's covert throttling of it, and the scandal breaks"),
+    532: ("outcome", "is freed of throttling as it is banned"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

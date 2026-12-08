@@ -275,6 +275,96 @@ te_pa_pv_asks = {
 	OR = {
 		has_variable = te_pa_pv_ovs_ask
 		has_variable = te_pa_pv_gold_ask
+		has_variable = te_pa_pv_ip_ask
 		has_variable = te_pa_pv_ovo_ask
+	}
+}
+# ---------------------------------------------------------------------------
+# Package 4: Compulsory IP Licensing (ip, a firm's) and the media pair (media and thr, an organization's), § 7.2 grants
+# 4 and 6
+# ---------------------------------------------------------------------------
+
+# Country scope. Compulsory IP Licensing has patents to license (§ 7.2, grant 4's gate): Traditional or Strict IP
+# Protection. Under the other IP laws it would change nothing.
+te_pa_pv_ip_law = {
+	OR = {
+		has_law = law_type:law_traditional_ip_protection
+		has_law = law_type:law_strict_ip_protection
+	}
+}
+# Company scope. A firm compulsory licensing works on: it holds a laboratory, under a law that protects patents. It
+# ends at the month where it no longer fits (te_pa_pv_month, 525).
+te_pa_pv_ip_fits = {
+	te_pa_v_lab > 0
+	owner ?= { te_pa_pv_ip_law = yes }
+}
+# Country scope. The media pair needs Mass Communication (§ 6.3: a grant of an era, its one gate by technology).
+te_pa_pv_media_law = {
+	has_technology_researched = mass_communication
+}
+# Country scope. Targeted Throttling is covert (§ 6.2) under Protected Speech, Right of Assembly, Open Government or Net
+# Neutrality; the same laws make Media Access dearer (country_pv_media_cost_mult, country_pv_media_legit_add).
+te_pa_pv_thr_covert_law = {
+	OR = {
+		has_law = law_type:law_protected_speech
+		has_law = law_type:law_right_of_assembly
+		has_law = law_type:law_open_government
+		has_law = law_type:law_net_neutrality
+	}
+}
+
+# The buttons (a firm's row, te_pa_sa_row_ours; an organization's, te_pa_osa_row_ours).
+te_pa_pv_can_ip_neg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_ip_fits = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ip TT = te_pa_pv_no_ip_tt }
+	te_pa_pv_row_favor_covers = { ID = ip }
+}
+te_pa_pv_can_ip_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_ip_fits = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ip TT = te_pa_pv_no_ip_tt }
+}
+te_pa_pv_can_ip_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ip TT = te_pa_pv_has_ip_tt }
+}
+te_pa_pv_can_media_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_media_law_tt
+		te_pa_pv_media_law = yes
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_media TT = te_pa_pv_no_media_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_thr TT = te_pa_pv_no_thr_tt }
+}
+te_pa_pv_can_unmedia_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_media TT = te_pa_pv_has_media_tt }
+}
+te_pa_pv_can_thr_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_media_law_tt
+		te_pa_pv_media_law = yes
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_thr TT = te_pa_pv_no_thr_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_media TT = te_pa_pv_no_media_tt }
+}
+te_pa_pv_can_unthr_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_thr TT = te_pa_pv_has_thr_tt }
+}
+# Country scope, scope:te_pa_row a firm's row: compulsory licensing's two gates, each a line of its own.
+te_pa_pv_row_ip_fits = {
+	custom_tooltip = {
+		text = te_pa_pv_ip_law_tt
+		te_pa_pv_ip_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_ip_lab_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_v_lab > 0 } }
 	}
 }

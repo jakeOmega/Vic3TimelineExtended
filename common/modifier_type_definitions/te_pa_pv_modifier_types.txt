@@ -87,3 +87,42 @@ country_pv_proc_cost_mult = {
 	script_only = yes
 	game_data = { ai_value = 0 }
 }
+
+# Compulsory IP Licensing (§ 7.2, grant 4): its authority upkeep, coerced, moves by this share. Antitrust Enforcement,
+# the Ministry of Science and National Licensing lower it.
+country_pv_ip_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# State Media Access (§ 7.2, grant 6): its authority upkeep moves by this share. Censorship, Outlawed Dissent, the
+# Ministries of Propaganda and Thought Control and State-Controlled Internet lower it; Protected Speech, Right of
+# Assembly, Open Government and Net Neutrality raise it.
+country_pv_media_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# State Media Access: the legitimacy each costs while it stands, under the laws that protect speech (Protected Speech,
+# Right of Assembly, Open Government, Net Neutrality).
+country_pv_media_legit_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# Targeted Throttling (§ 7.2, grant 6): its authority upkeep moves by this share. The laws that control speech lower it.
+country_pv_thr_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}

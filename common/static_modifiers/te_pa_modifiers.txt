@@ -62,6 +62,20 @@ te_pa_pv_seat_calm = {
 	political_movement_radicalism_add = -0.1
 }
 
+# On a movement, untimed while its organization holds State Media Access, or Targeted Throttling
+# (te_pa_pv_org_quarter, the one refresh site, through te_pa_pv_media_apply: a literal rung, x1, x1.5 with Mass Media,
+# x2 with Social Media; the privileges spec § 7.2, grant 6). Rally's figure either way, the throttle's a negative unit
+# (the spec's U1). Dropped when the movement dissolves (te_pa_org_suspend), when the organization is banned
+# (te_pa_pv_media_lapse) and when the rule is switched off (te_pa_pv_teardown).
+te_pa_pv_media = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.10
+}
+te_pa_pv_throttle = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_pop_attraction_mult = -0.10
+}
+
 # On a country, from te_pa_press_refresh only (te_pa_actions_effects.txt): the government presses the courts in its
 # cartel suits, at a multiplier of all the authority its running suits are pressed with (Pressure 100, Heavy Pressure
 # 200 a suit; te_pa_actions_values.txt). A positive cost (CLAUDE.md's rule), paid for as long as it presses. One

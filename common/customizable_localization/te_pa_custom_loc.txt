@@ -1320,6 +1320,62 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 517 }
 		localization_key = te_pa_ledger_verb_517
 	}
+	# The privileges spec's package 4 (520-532): Compulsory IP Licensing imposed by agreement or against its will,
+	# lifted, enforced and lapsed (520-524) and ended by the law or the laboratory's loss (525); State Media Access given
+	# and revoked (526, 527) and Throttling imposed and lifted (529, 530), each ended by the ban (528, 532); a covert
+	# throttling exposed (531).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 520 }
+		localization_key = te_pa_ledger_verb_520
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 521 }
+		localization_key = te_pa_ledger_verb_521
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 522 }
+		localization_key = te_pa_ledger_verb_522
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 523 }
+		localization_key = te_pa_ledger_verb_523
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 524 }
+		localization_key = te_pa_ledger_verb_524
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 525 }
+		localization_key = te_pa_ledger_verb_525
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 526 }
+		localization_key = te_pa_ledger_verb_526
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 527 }
+		localization_key = te_pa_ledger_verb_527
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 528 }
+		localization_key = te_pa_ledger_verb_528
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 529 }
+		localization_key = te_pa_ledger_verb_529
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 530 }
+		localization_key = te_pa_ledger_verb_530
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 531 }
+		localization_key = te_pa_ledger_verb_531
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 532 }
+		localization_key = te_pa_ledger_verb_532
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

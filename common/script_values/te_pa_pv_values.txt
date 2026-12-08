@@ -191,6 +191,8 @@ te_pa_ct_found_pv_value = {
 te_pa_ct_org_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_pat } value = te_pa_pv_seat_ceiling }
+	# Targeted Throttling (§ 7.2, grant 6): its outlets choked.
+	if = { limit = { has_variable = te_pa_pv_thr } subtract = te_pa_pv_thr_ceiling }
 }
 te_pa_ct_cell_pv_value = {
 	value = 0
@@ -473,3 +475,60 @@ te_pa_bd_gold_value = {
 te_pa_fv_by_pv_ovs_neg = { value = te_pa_gen_pv_ovs_neg_favor multiply = -1 }
 te_pa_fv_by_pv_gold_neg = { value = te_pa_gen_pv_gold_neg_favor multiply = -1 }
 te_pa_fv_by_pv_ovo_neg = { value = te_pa_gen_pv_ovo_neg_favor multiply = -1 }
+te_pa_fv_by_pv_ip_neg = { value = te_pa_gen_pv_ip_neg_favor multiply = -1 }
+# ---------------------------------------------------------------------------
+# Package 4: Compulsory IP Licensing (§ 7.2, grant 4; te_pa_pv_ip on the firm) and the media pair (grant 6:
+# te_pa_pv_media and te_pa_pv_thr on the organization)
+# ---------------------------------------------------------------------------
+
+# Compulsory IP Licensing's authority upkeep while coerced (PV_GRANTS' upkeep names te_pa_pv_ip_auth_value): its base,
+# x0.75 at war and x1.25 under Strict IP Protection with Laissez-Faire, then the laws' share (country_pv_ip_cost_mult:
+# Antitrust Enforcement, the Ministry of Science and National Licensing).
+te_pa_pv_ip_auth = 15
+te_pa_pv_ip_war_mult = 0.75
+te_pa_pv_ip_lf_mult = 1.25
+# Its research counts a quarter more (te_pa_rs_steps_value, the turn's grant and the laboratory's quarter's), its
+# laboratory's edge over rivals is halved (te_pa_lab_ip_factor), its laboratory's and cartel's ceilings are 10 lower
+# (te_pa_ct_lab_pv, te_pa_ct_cartel_pv), and A Technical Lead weighs x0.75 (te_pa_w_tech_value).
+te_pa_pv_ip_research_mult = 1.25
+te_pa_pv_ip_edge_mult = 0.5
+te_pa_pv_ip_ceiling = 10
+te_pa_pv_ip_tech_weight = 0.75
+# State Media Access's anchor for its own Standing (te_pa_org_stand_neutral), and Targeted Throttling's cut to the open
+# body's ceiling (te_pa_ct_org_pv). Their movement modifiers are te_pa_pv_media and te_pa_pv_throttle, 0.10 at the
+# first rung (te_pa_pv_media_apply), Rally's figure.
+te_pa_pv_media_stand = 10
+te_pa_pv_thr_ceiling = 10
+te_pa_pv_media_attract = 0.10
+
+# Company scope (a country's for the buttons' text, where owner reads nothing and the base stands). The upkeep's base.
+te_pa_pv_ip_auth_value = {
+	value = te_pa_pv_ip_auth
+	if = {
+		limit = { owner ?= { is_at_war = yes } }
+		multiply = te_pa_pv_ip_war_mult
+	}
+	if = {
+		limit = {
+			owner ?= {
+				has_law = law_type:law_strict_ip_protection
+				has_law = law_type:law_laissez_faire
+			}
+		}
+		multiply = te_pa_pv_ip_lf_mult
+	}
+}
+# The research's more, as a share (its hover).
+te_pa_pv_ip_research_more = {
+	value = te_pa_pv_ip_research_mult
+	subtract = 1
+}
+# Company scope. The ceilings' terms (te_pa_ct_terms_lab, te_pa_ct_terms_cartel).
+te_pa_ct_lab_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }
+}
+te_pa_ct_cartel_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }
+}

@@ -101,8 +101,8 @@ def values(*rels: str) -> dict:
 class TableTest(unittest.TestCase):
     def test_the_four_folded_and_the_champion(self):
         grants = {g.id: g for g in cfg.PV_GRANTS}
-        self.assertEqual(list(grants), ["charter", "champ", "seat", "proc", "ovs", "gold", "levy", "recog", "pat", "ovo",
-                                        "ban"])
+        self.assertEqual(list(grants), ["charter", "champ", "seat", "proc", "ovs", "gold", "ip", "levy", "recog", "pat",
+                                        "media", "ovo", "thr", "ban"])
         self.assertEqual({g.id: (g.kind, g.side, g.var) for g in cfg.PV_GRANTS}, {
             "charter": ("firm", "privilege", "te_pa_charter"),
             "champ": ("firm", "privilege", "te_pa_pv_champ"),
@@ -110,10 +110,13 @@ class TableTest(unittest.TestCase):
             "proc": ("firm", "privilege", "te_pa_pv_proc"),
             "ovs": ("firm", "liability", "te_pa_pv_ovs"),
             "gold": ("firm", "liability", "te_pa_pv_gold"),
+            "ip": ("firm", "liability", "te_pa_pv_ip"),
             "levy": ("firm", "liability", "te_pa_levy"),
             "recog": ("org", "privilege", "te_pa_org_recog"),
             "pat": ("org", "privilege", "te_pa_pv_pat"),
+            "media": ("org", "privilege", "te_pa_pv_media"),
             "ovo": ("org", "liability", "te_pa_pv_ovo"),
+            "thr": ("org", "liability", "te_pa_pv_thr"),
             "ban": ("org", "liability", "te_pa_org_banned"),
         })
         pv_values = values(PV_VALUES)
@@ -184,11 +187,13 @@ class GeneratedTest(unittest.TestCase):
                     want = f"{{ value = {base} }}" if isinstance(base, str) else str(base)
                     self.assertIn(f"te_pa_gen_pv_{g.id}_up_{axis} = {want}", gen)
                     upk = flat(block(GEN_VALUES, f"te_pa_gen_pv_upk_{g.id}_{axis}"))
+                    priced = g.law_priced and (not g.law_axes or axis in g.law_axes)
                     if axis in g.coerced_axes:
                         # charged only while coerced (§ 5.6): a negotiated one costs Favor instead
+                        law = f" multiply = te_pa_gen_pv_law_{g.id}" if priced else ""
                         self.assertEqual(upk, f"value = 0 if = {{ limit = {{ NOT = {{ has_variable = te_pa_pv_{g.id}_neg }} "
-                                              f"}} add = {{ value = te_pa_gen_pv_{g.id}_up_{axis} }} }} min = 0")
-                    elif g.law_priced and (not g.law_axes or axis in g.law_axes):
+                                              f"}} add = {{ value = te_pa_gen_pv_{g.id}_up_{axis}{law} }} }} min = 0")
+                    elif priced:
                         self.assertEqual(upk, f"value = te_pa_gen_pv_{g.id}_up_{axis} multiply = "
                                               f"te_pa_gen_pv_law_{g.id} min = 0")
                     else:
@@ -382,7 +387,9 @@ class UpkeepTest(unittest.TestCase):
                 by = g.resented_by
                 test = tests.get(by) or (f"is_interest_group_type = {by}" if by.startswith("ig_") else f"{by} = yes")
                 walk = "every_company" if g.kind == "firm" else "every_political_movement"
-                self.assertRegex(refresh, rf"{walk} = \{{ limit = \{{ has_variable = te_pa_init has_variable = {g.var} \}} "
+                # resent_coerced: not while it holds by agreement (Compulsory IP Licensing)
+                neg = f" NOT = \\{{ has_variable = te_pa_pv_{g.id}_neg \\}}" if g.resent_coerced else ""
+                self.assertRegex(refresh, rf"{walk} = \{{ limit = \{{ has_variable = te_pa_init has_variable = {g.var}{neg} \}} "
                                           rf"(save_scope_as = te_pa_osa_dmv )?root = \{{ every_interest_group = \{{ "
                                           rf"limit = \{{ {re.escape(test)} \}} change_variable = \{{ name = te_pa_pv_res_ig "
                                           rf"add = {g.weight} \}}")
@@ -444,12 +451,14 @@ class SurfacesTest(unittest.TestCase):
                                       "te_pa_pv_charter_revoke_sgui", "te_pa_pv_seat_grant_sgui",
                                       "te_pa_pv_seat_revoke_sgui", "te_pa_pv_proc_grant_sgui",
                                       "te_pa_pv_proc_revoke_sgui", "te_pa_pv_pat_grant_sgui",
-                                      "te_pa_pv_pat_revoke_sgui",
-                                      *(f"te_pa_pv_{g}_{a}_sgui" for g in ("ovs", "gold", "ovo")
+                                      "te_pa_pv_pat_revoke_sgui", "te_pa_pv_media_grant_sgui",
+                                      "te_pa_pv_media_revoke_sgui", "te_pa_pv_thr_imp_sgui", "te_pa_pv_thr_lift_sgui",
+                                      *(f"te_pa_pv_{g}_{a}_sgui" for g in ("ovs", "gold", "ovo", "ip")
                                         for a in ("neg", "imp", "lift"))})
         for sgui in sguis:
             with self.subTest(sgui=sgui):
-                home = org_card if sgui.startswith(("te_pa_pv_pat_", "te_pa_pv_ovo_")) else card
+                home = org_card if sgui.startswith(("te_pa_pv_pat_", "te_pa_pv_ovo_", "te_pa_pv_media_",
+                                                    "te_pa_pv_thr_")) else card
                 at = home.index(f"GetScriptedGui('{sgui}')")
                 self.assertIn("using = te_own_country_only", home[:at])
                 body = flat(block(SGUIS, sgui))
@@ -458,12 +467,12 @@ class SurfacesTest(unittest.TestCase):
     def test_every_verb_has_its_line(self):
         custom = text(CUSTOM_LOC)
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
-        verbs = [*range(480, 494), *range(500, 518)]
+        verbs = [*range(480, 494), *range(500, 518), *range(520, 533)]
         for verb in verbs:
             with self.subTest(verb=verb):
                 self.assertRegex(custom, rf"var:te_pa_lg_verb_\$N\$ ?\?= {verb}\b|te_pa_ledger_verb_{verb}\b")
                 self.assertRegex(loc, rf"(?m)^ te_pa_ledger_verb_{verb}:0 ")
-        effects = flat(text(PV_EFFECTS) + text(SGUIS))
+        effects = flat(text(PV_EFFECTS) + text(SGUIS) + text("common/scripted_effects/te_pa_osa_effects.txt"))
         for verb in verbs:
             self.assertIn(f"VERB = {verb}", effects)
 
@@ -692,7 +701,7 @@ class PackageThreeTest(unittest.TestCase):
         self.assertIn("te_pa_pv_neg_turn = yes", flat(block(PV_EFFECTS, "te_pa_pv_turn")))
         org_turn = flat(block(self.OSA_EFFECTS, "te_pa_org_turn"))
         self.assertIn("te_pa_pv_neg_charge = { ID = ovo VAR = te_pa_pv_ovo }", org_turn)
-        self.assertIn("te_pa_pv_ovo_roll = yes", org_turn)
+        self.assertIn("te_pa_pv_cov_roll = { ID = ovo VERB = 515 }", org_turn)
         grants = {g.id: g for g in cfg.PV_GRANTS}
         for g in ("ovs", "ovo"):
             self.assertEqual(grants[g].coerced_axes, ("auth",))
@@ -701,7 +710,7 @@ class PackageThreeTest(unittest.TestCase):
         for g in ("ovs", "gold", "ovo"):
             self.assertEqual(grants[g].modes, ("negotiated", "coerced"))
             self.assertEqual(grants[g].neg_favor, 8)
-        self.assertEqual(cfg.ORG_RECORD_PV_FLAGS, ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out"))
+        self.assertEqual(cfg.ORG_RECORD_PV_FLAGS[:3], ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out"))
         for flag in cfg.ORG_RECORD_PV_FLAGS:
             self.assertIn(flag, cfg.MA_MIRROR_FIELDS)
             self.assertNotIn(flag, cfg.MA_MONTH_STAMPS)
@@ -815,10 +824,11 @@ class PackageThreeTest(unittest.TestCase):
                       flat(block("common/script_values/te_pa_politics_values.txt", "te_pa_cm_cap_room")))
 
     def test_covert_oversight_and_its_scandal(self):
-        roll = flat(block(PV_EFFECTS, "te_pa_pv_ovo_roll"))
-        self.assertTrue(roll.startswith("if = { limit = { te_pa_gen_pv_cov_ovo > 0 } random = { "
+        roll = flat(block(PV_EFFECTS, "te_pa_pv_cov_roll"))
+        self.assertTrue(roll.startswith("if = { limit = { te_pa_gen_pv_cov_$ID$ > 0 } random = { "
                                         "chance = te_pa_org_expose_value"))
-        self.assertIn("set_variable = { name = te_pa_pv_ovo_out value = 1 }", roll)
+        self.assertIn("set_variable = { name = te_pa_pv_$ID$_out value = 1 }", roll)
+        self.assertIn("te_pa_ledger_firm = { VERB = $VERB$ }", roll)
         self.assertIn("set_variable = { name = te_pa_pv_scandal_until value = te_pa_pv_scandal_until_value }", roll)
         gen = flat(text(GEN_VALUES))
         self.assertIn("te_pa_gen_pv_cov_ovo = { value = 0 if = { limit = { has_variable = te_pa_pv_ovo NOT = { "
@@ -866,6 +876,192 @@ class PackageThreeTest(unittest.TestCase):
         for needed in ("var:te_pa_posture ?= -1", "te_pa_v_power >= te_pa_gen_big_share",
                        "te_pa_wait_over = { VAR = te_pa_pv_ai_again }"):
             self.assertIn(needed, fit)
+
+
+
+class PackageFourTest(unittest.TestCase):
+    """Compulsory IP Licensing (spec § 7.2, grant 4) and the media pair, State Media Access and Targeted Throttling
+    (grant 6): the laboratory's research hooks, the movement modifiers, U1's play-test item and U2's self-check."""
+
+    OSA_EFFECTS = "common/scripted_effects/te_pa_osa_effects.txt"
+    TECH_VALUES = "common/script_values/te_pa_tech_values.txt"
+
+    def test_the_rows(self):
+        grants = {g.id: g for g in cfg.PV_GRANTS}
+        ip, media, thr = grants["ip"], grants["media"], grants["thr"]
+        self.assertEqual((ip.kind, ip.side, ip.weight, ip.modes, ip.neg_favor), ("firm", "liability", 1,
+                                                                                   ("negotiated", "coerced"), 8))
+        self.assertEqual(ip.upkeep, (("auth", "te_pa_pv_ip_auth_value"),))
+        self.assertEqual((ip.resented_by, ip.resent_coerced), ("ig_industrialists", True))
+        self.assertEqual((media.kind, media.side, media.upkeep, media.law_legit), ("org", "privilege",
+                                                                                    (("auth", 10),), True))
+        self.assertEqual((thr.kind, thr.side, thr.modes, thr.covert_law), ("org", "liability", ("coerced",),
+                                                                            "te_pa_pv_thr_covert_law"))
+        for g in ("te_pa_pv_media", "te_pa_pv_thr"):
+            self.assertIn(g, cfg.ORG_RECORD_PV)
+        self.assertIn("te_pa_pv_thr_out", cfg.ORG_RECORD_PV_FLAGS)
+        # the Industrialists resent licensing forced on a firm, not one agreed
+        self.assertIn("NOT = { has_variable = te_pa_pv_ip_neg }", flat(text(GEN_EFFECTS)))
+        # the rungs the card and the self-check read are derived, not mirrored
+        for field in ("te_pa_pv_media_m", "te_pa_org_rally_m"):
+            self.assertIn(field, cfg.MA_DERIVED_FIELDS)
+
+    def test_the_gates_and_what_ends_licensing(self):
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_ip_law")),
+                         "OR = { has_law = law_type:law_traditional_ip_protection "
+                         "has_law = law_type:law_strict_ip_protection }")
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_ip_fits")),
+                         "te_pa_v_lab > 0 owner ?= { te_pa_pv_ip_law = yes }")
+        for act in ("neg", "imp"):
+            row = flat(block(PV_TRIGGERS, f"te_pa_pv_can_ip_{act}_row"))
+            self.assertIn("te_pa_sa_row_ours = yes", row)
+            self.assertIn("te_pa_pv_row_ip_fits = yes", row)
+        self.assertIn("te_pa_pv_row_favor_covers = { ID = ip }", flat(block(PV_TRIGGERS, "te_pa_pv_can_ip_neg_row")))
+        month = flat(block(PV_EFFECTS, "te_pa_pv_month"))
+        self.assertIn("every_company = { limit = { has_variable = te_pa_pv_ip te_pa_pv_ip_fits = no } "
+                      "te_pa_pv_liab_end = { ID = ip VAR = te_pa_pv_ip VERB = 525 } }", month)
+        for verb, sgui in ((520, "te_pa_pv_impose_neg = { ID = ip VAR = te_pa_pv_ip VERB = 520 }"),
+                           (521, "te_pa_pv_impose_coerced = { ID = ip VAR = te_pa_pv_ip VERB = 521 KIND = firm }")):
+            with self.subTest(verb=verb):
+                self.assertIn(sgui, flat(block(SGUIS, "te_pa_pv_ip_neg_sgui" if verb == 520 else
+                                               "te_pa_pv_ip_imp_sgui")))
+        self.assertIn("te_pa_pv_neg_charge = { ID = ip VAR = te_pa_pv_ip }", flat(block(PV_EFFECTS, "te_pa_pv_neg_turn")))
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_fv_by_pv_ip_neg")),
+                         "value = te_pa_gen_pv_ip_neg_favor multiply = -1")
+        # the event asks about an agreement no longer paid for, as for the other three
+        self.assertIn("has_variable = te_pa_pv_ip_ask } } set_variable = { name = te_pa_pv_ask_id value = 4 }",
+                      flat(block(PV_EFFECTS, "te_pa_pv_ask_stage")))
+        self.assertIn("var:te_pa_pv_ask_id ?= 4 } } te_pa_drop = { VAR = te_pa_pv_ip_neg } te_pa_drop = { VAR = "
+                      "te_pa_pv_ip_ask } te_pa_ledger_firm = { VERB = 523 }", flat(block(PV_EFFECTS, "te_pa_pv_enforce")))
+        self.assertIn("var:te_pa_pv_ask_id ?= 4 } } te_pa_pv_liab_end = { ID = ip VAR = te_pa_pv_ip VERB = 524 }",
+                      flat(block(PV_EFFECTS, "te_pa_pv_lapse")))
+        self.assertIn("te_pa_month_shift = { VAR = te_pa_pv_ip }", flat(block(PV_EFFECTS, "te_pa_pv_resume")))
+        clear = flat(block(PV_EFFECTS, "te_pa_pv_clear"))
+        for var in ("te_pa_pv_ip", "te_pa_pv_ip_neg", "te_pa_pv_ip_ask"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", clear)
+
+    def test_what_licensing_does(self):
+        n = numbers(PV_VALUES)
+        self.assertEqual((n["te_pa_pv_ip_auth"], n["te_pa_pv_ip_war_mult"], n["te_pa_pv_ip_lf_mult"]), (15, 0.75, 1.25))
+        self.assertEqual((n["te_pa_pv_ip_research_mult"], n["te_pa_pv_ip_edge_mult"], n["te_pa_pv_ip_ceiling"],
+                          n["te_pa_pv_ip_tech_weight"]), (1.25, 0.5, 10, 0.75))
+        auth = flat(block(PV_VALUES, "te_pa_pv_ip_auth_value"))
+        self.assertIn("is_at_war = yes } } multiply = te_pa_pv_ip_war_mult", auth)
+        self.assertIn("has_law = law_type:law_strict_ip_protection has_law = law_type:law_laissez_faire } } multiply = "
+                      "te_pa_pv_ip_lf_mult", auth)
+        # research first on the country's technology, at x1.25, unless an open law already sets the factor
+        self.assertIn("has_variable = te_pa_pv_ip", flat(block("common/scripted_triggers/te_pa_tech_triggers.txt",
+                                                                "te_pa_rs_state_first")))
+        self.assertIn("multiply = te_pa_rs_open_factor } else_if = { limit = { has_variable = te_pa_pv_ip } "
+                      "multiply = te_pa_pv_ip_research_mult }", flat(block(self.TECH_VALUES, "te_pa_rs_steps_value")))
+        self.assertTrue(flat(block(self.TECH_VALUES, "te_pa_lab_ip_factor")).endswith(
+            "if = { limit = { has_variable = te_pa_pv_ip } multiply = te_pa_pv_ip_edge_mult }"))
+        # the two ceilings, each a term of its own on the hover
+        for h, raw in (("lab", self.TECH_VALUES), ("cartel", "common/script_values/te_pa_trust_values.txt")):
+            with self.subTest(ceiling=h):
+                self.assertEqual(flat(block(PV_VALUES, f"te_pa_ct_{h}_pv_value")),
+                                 "value = 0 if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }")
+                self.assertIn(f"add = te_pa_ct_{h}_pv_value", flat(block(raw, f"te_pa_ct_{h}_raw")))
+                self.assertIn(f"te_pa_ct_do_$DO$ = {{ H = {h} T = pv }}",
+                              flat(block("common/scripted_effects/te_pa_strength_effects.txt", f"te_pa_ct_terms_{h}")))
+        self.assertIn("multiply = te_pa_pv_ip_tech_weight } min = te_pa_weight_min",
+                      flat(block("common/script_values/te_pa_goals_values.txt", "te_pa_w_tech_value")))
+
+    def test_the_media_pair_on_the_movement(self):
+        mods = values(MODIFIERS)
+        self.assertEqual(mods["te_pa_pv_media"][1]["political_movement_pop_attraction_mult"][1], "0.10")
+        self.assertEqual(mods["te_pa_pv_throttle"][1]["political_movement_pop_attraction_mult"][1], "-0.10")
+        quarter = flat(block(PV_EFFECTS, "te_pa_pv_org_quarter"))
+        self.assertIn("limit = { has_variable = te_pa_pv_media } remove_modifier_if_exists_effect = { MODIFIER = "
+                      "te_pa_pv_throttle } te_pa_pv_media_apply = { MOD = te_pa_pv_media } } else_if = { limit = { "
+                      "has_variable = te_pa_pv_thr } remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_media } "
+                      "te_pa_pv_media_apply = { MOD = te_pa_pv_throttle } } else = { te_pa_pv_media_clear = yes }",
+                      quarter)
+        apply = flat(block(PV_EFFECTS, "te_pa_pv_media_apply"))
+        self.assertTrue(apply.startswith("remove_modifier_if_exists_effect = { MODIFIER = $MOD$ }"))
+        rungs = re.findall(r"add_modifier = \{ name = \$MOD\$ multiplier = ([\d.]+) \} set_variable = \{ name = "
+                           r"te_pa_pv_media_m value = ([\d.]+) \}", apply)
+        self.assertEqual(rungs, [("2", "2"), ("1.5", "1.5"), ("1", "1")])
+        self.assertLess(apply.index("social_media"), apply.index("mass_media"))
+        # the one refresh site of each: the quarter, through te_pa_pv_media_apply
+        for mod in ("te_pa_pv_media", "te_pa_pv_throttle"):
+            sites = [p.name for p in (ROOT / "common").rglob("*.txt")
+                     if f"add_modifier = {{ name = {mod}" in flat(p.read_text(encoding="utf-8-sig"))]
+            self.assertEqual(sites, [], mod)
+        self.assertEqual([p.name for p in (ROOT / "common").rglob("*.txt")
+                          if "te_pa_pv_media_apply = {" in flat(p.read_text(encoding="utf-8-sig"))],
+                         ["te_pa_pv_effects.txt"])
+        # a click shows at once; a ban, a suspension or the teardown take both off
+        for eff in ("te_pa_pv_media_grant", "te_pa_pv_media_revoke", "te_pa_pv_thr_impose", "te_pa_pv_thr_lift"):
+            self.assertIn("hidden_effect = { te_pa_pv_org_quarter = yes }", flat(block(PV_EFFECTS, eff)), eff)
+        self.assertIn("te_pa_pv_media_lapse = yes", flat(block(self.OSA_EFFECTS, "te_pa_osa_ban")))
+        self.assertIn("te_pa_pv_media_clear = yes", flat(block(self.OSA_EFFECTS, "te_pa_org_suspend")))
+        self.assertIn("te_pa_pv_media_clear = yes", flat(block(PV_EFFECTS, "te_pa_pv_teardown")))
+        lapse = flat(block(PV_EFFECTS, "te_pa_pv_media_lapse"))
+        for verb in (528, 532):
+            self.assertIn(f"VERB = {verb}", lapse)
+        # Standing's anchor and the open body's ceiling
+        n = numbers(PV_VALUES)
+        self.assertEqual((n["te_pa_pv_media_stand"], n["te_pa_pv_thr_ceiling"]), (10, 10))
+        self.assertIn("if = { limit = { has_variable = te_pa_pv_media } add = te_pa_pv_media_stand }",
+                      flat(block("common/script_values/te_pa_osa_values.txt", "te_pa_org_stand_neutral")))
+        self.assertIn("if = { limit = { has_variable = te_pa_pv_thr } subtract = te_pa_pv_thr_ceiling }",
+                      flat(block(PV_VALUES, "te_pa_ct_org_pv_value")))
+
+    def test_the_gates_of_the_pair(self):
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_media_law")), "has_technology_researched = mass_communication")
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_thr_covert_law")),
+                         "OR = { has_law = law_type:law_protected_speech has_law = law_type:law_right_of_assembly "
+                         "has_law = law_type:law_open_government has_law = law_type:law_net_neutrality }")
+        for row, other in (("te_pa_pv_can_media_row", "te_pa_pv_thr"), ("te_pa_pv_can_thr_row", "te_pa_pv_media")):
+            body = flat(block(PV_TRIGGERS, row))
+            self.assertIn("te_pa_pv_media_law = yes", body)
+            self.assertIn("IS = te_pa_osa_banned_now", body)
+            self.assertIn(f"te_pa_pv_row_lacks = {{ VAR = {other} ", body, "the pair is exclusive")
+        self.assertIn("te_pa_pv_cov_roll = { ID = thr VERB = 531 }", flat(block(self.OSA_EFFECTS, "te_pa_org_turn")))
+        gui = text(GUI)
+        at = gui.index('text = "te_pa_pv_line_thr"')
+        line = gui[gui.rindex("te_pa_line = {", 0, at):at]
+        self.assertIn("Country.IsLocalPlayer", line)
+        self.assertIn("te_pa_r_pv_thr_cov", line)
+
+    def test_the_laws_price_the_three(self):
+        want = {
+            "country_pv_ip_cost_mult = -0.25": ("law_trust_busting", "law_ministry_of_science",
+                                                "law_national_ai_licensing"),
+            "country_pv_media_cost_mult = -0.25": ("law_censorship", "law_outlawed_dissent",
+                                                   "law_ministry_of_propaganda", "law_ministry_of_thought_control",
+                                                   "law_state_controlled_internet"),
+            "country_pv_thr_cost_mult = -0.25": ("law_censorship", "law_outlawed_dissent", "law_ministry_of_propaganda",
+                                                 "law_ministry_of_thought_control", "law_state_controlled_internet"),
+            "country_pv_media_cost_mult = 0.25": ("law_protected_speech", "law_right_of_assembly",
+                                                  "law_open_government", "law_net_neutrality"),
+            "country_pv_media_legit_add = 2": ("law_protected_speech", "law_right_of_assembly",
+                                               "law_open_government", "law_net_neutrality"),
+        }
+        for line, laws in want.items():
+            for law in laws:
+                with self.subTest(line=line, law=law):
+                    self.assertIn(line, law_bodies(law))
+        types = flat(text("common/modifier_type_definitions/te_pa_pv_modifier_types.txt"))
+        for mod in ("country_pv_ip_cost_mult", "country_pv_media_cost_mult", "country_pv_media_legit_add",
+                    "country_pv_thr_cost_mult"):
+            self.assertIn(f"{mod} = {{", types)
+
+    def test_the_movement_sum_self_check(self):
+        debug = flat(block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_pv_movement_sum"))
+        for needed in ("NOT = { has_global_variable = te_pa_sc_pvms_done }", "has_modifier = te_pa_pv_media",
+                       "has_modifier = te_pa_org_rally", "TE_SELF_CHECK OK pv_movement_sum",
+                       "TE_SELF_CHECK BROKEN pv_movement_sum", "global_var:te_pa_sc_pvms_miss >= 5"):
+            self.assertIn(needed, debug)
+        quarter = flat(block(self.OSA_EFFECTS, "te_pa_osa_quarter"))
+        self.assertLess(quarter.index("te_pa_debug_pv_movement_sum = yes"), quarter.index("te_pa_orgv_rally_apply"))
+        self.assertLess(quarter.index("te_pa_debug_pv_movement_sum = yes"), quarter.index("te_pa_pv_org_quarter = yes"))
+        # every rung of Rally keeps its multiplier for the reading
+        rally = flat(block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_orgv_rally_apply"))
+        self.assertEqual(rally.count("add_modifier = { name = te_pa_org_rally"),
+                         rally.count("name = te_pa_org_rally_m value ="))
+        self.assertIn("pv_movement_sum", text("docs/testing/private-actors-playtest.md"))
 
 
 if __name__ == "__main__":

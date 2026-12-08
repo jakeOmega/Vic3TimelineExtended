@@ -236,6 +236,26 @@ te_pa_pv_month = {
 		}
 		te_pa_pv_ovo_lapse = yes
 	}
+	# Package 4: compulsory licensing ends where it has nothing to work on (§ 7.2, grant 4's gates: the firm holds no
+	# laboratory, or no law in force protects patents), and the media pair on a banned organization (te_pa_osa_ban ends
+	# them at once; this is the net).
+	every_company = {
+		limit = {
+			has_variable = te_pa_pv_ip
+			te_pa_pv_ip_fits = no
+		}
+		te_pa_pv_liab_end = { ID = ip VAR = te_pa_pv_ip VERB = 525 }
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_org_banned
+			OR = {
+				has_variable = te_pa_pv_media
+				has_variable = te_pa_pv_thr
+			}
+		}
+		te_pa_pv_media_lapse = yes
+	}
 	# A negotiated liability whose Favor ran out goes to the player (te_pa.480), and a covert oversight's scandal runs
 	# its five years (§ 6.2).
 	te_pa_pv_ask_month = yes
@@ -460,7 +480,8 @@ te_pa_pv_ovo_lapse = {
 
 # Political movement scope, an organization at its quarter (te_pa_osa_quarter, the modifiers' one refresh site beside
 # Rally's and the backlash's), and at a grant: its patronage's calm on its movement (te_pa_pv_seat_calm, untimed) while
-# it holds patronage, removed when it no longer does. A movement that dissolves loses it (te_pa_org_suspend), and the
+# it holds patronage, removed when it no longer does; and the media pair's modifier (package 4), also at each of their
+# grants, impositions and ends. A movement that dissolves loses it (te_pa_org_suspend), and the
 # record's restore gives it back at its next quarter.
 te_pa_pv_org_quarter = {
 	if = {
@@ -472,6 +493,21 @@ te_pa_pv_org_quarter = {
 	}
 	else = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm }
+	}
+	# Package 4: State Media Access's attraction or Targeted Throttling's (§ 7.2, grant 6) at the era's rung while it
+	# holds one of them (never both: each button asks that the other is absent), neither while it holds neither.
+	if = {
+		limit = { has_variable = te_pa_pv_media }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_throttle }
+		te_pa_pv_media_apply = { MOD = te_pa_pv_media }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_pv_thr }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_media }
+		te_pa_pv_media_apply = { MOD = te_pa_pv_throttle }
+	}
+	else = {
+		te_pa_pv_media_clear = yes
 	}
 }
 
@@ -746,7 +782,7 @@ te_pa_pv_ai_quarter = {
 # ---------------------------------------------------------------------------
 
 # Country scope, te_pa_teardown: the four country modifiers, each group's resentment and pleasure and each movement's
-# patronage calm go; the stamps stay with the records, and the first pulse back refreshes everything (te_pa_pv_month,
+# patronage calm and media modifier go; the stamps stay with the records, and the first pulse back refreshes everything (te_pa_pv_month,
 # and each organization's quarter for its calm). No upkeep is charged and no Favor drifts
 # while the rule is off.
 te_pa_pv_teardown = {
@@ -760,6 +796,8 @@ te_pa_pv_teardown = {
 	}
 	every_political_movement = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm }
+		# package 4: the media pair's (their stamps stay; each organization's quarter applies them again)
+		te_pa_pv_media_clear = yes
 	}
 	# Package 3: a covert oversight's scandal (its end month stays, so the rule's return applies what is left of it),
 	# and an ask staged for te_pa.480.
@@ -786,6 +824,7 @@ te_pa_pv_resume = {
 		te_pa_month_shift = { VAR = te_pa_pv_proc_paid }
 		te_pa_month_shift = { VAR = te_pa_pv_ovs }
 		te_pa_month_shift = { VAR = te_pa_pv_gold }
+		te_pa_month_shift = { VAR = te_pa_pv_ip }
 		te_pa_month_shift = { VAR = te_pa_pv_ai_again }
 	}
 }
@@ -803,6 +842,9 @@ te_pa_pv_clear = {
 	te_pa_drop = { VAR = te_pa_pv_gold }
 	te_pa_drop = { VAR = te_pa_pv_gold_neg }
 	te_pa_drop = { VAR = te_pa_pv_gold_ask }
+	te_pa_drop = { VAR = te_pa_pv_ip }
+	te_pa_drop = { VAR = te_pa_pv_ip_neg }
+	te_pa_drop = { VAR = te_pa_pv_ip_ask }
 	te_pa_drop = { VAR = te_pa_pv_ai_again }
 }
 
@@ -917,6 +959,7 @@ te_pa_pv_liab_end = {
 te_pa_pv_neg_turn = {
 	te_pa_pv_neg_charge = { ID = ovs VAR = te_pa_pv_ovs }
 	te_pa_pv_neg_charge = { ID = gold VAR = te_pa_pv_gold }
+	te_pa_pv_neg_charge = { ID = ip VAR = te_pa_pv_ip }
 }
 # Actor scope, its yearly turn: a negotiated liability's Favor charge (§ 5.6), spent quietly so the fade's grace doesn't
 # restart (call 29). Where its Favor can't cover the charge, nothing is paid and the liability waits on the
@@ -995,7 +1038,7 @@ te_pa_pv_ask_month = {
 	}
 }
 # Actor scope: the first of its asked liabilities is staged on its country (te_pa_pv_ask_actor, te_pa_pv_ask_id: 1
-# ovs, 2 gold, 3 ovo) and the event fires.
+# ovs, 2 gold, 3 ovo, 4 ip) and the event fires.
 te_pa_pv_ask_stage = {
 	save_scope_as = te_pa_pv_ask_on
 	owner = {
@@ -1008,6 +1051,10 @@ te_pa_pv_ask_stage = {
 			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_gold_ask } }
 			set_variable = { name = te_pa_pv_ask_id value = 2 }
 		}
+		else_if = {
+			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_ip_ask } }
+			set_variable = { name = te_pa_pv_ask_id value = 4 }
+		}
 		else = {
 			set_variable = { name = te_pa_pv_ask_id value = 3 }
 		}
@@ -1016,7 +1063,7 @@ te_pa_pv_ask_stage = {
 }
 
 # Country scope (ROOT), scope:te_pa_act_firm the actor, te_pa.480's Enforce It: the asked liability (te_pa_pv_ask_id)
-# becomes coerced, at § 5.5's imposition (te_pa_pv_coerce_cost_firm or _org). Ledger 503, 508 or 513.
+# becomes coerced, at § 5.5's imposition (te_pa_pv_coerce_cost_firm or _org). Ledger 503, 508, 513 or 523.
 te_pa_pv_enforce = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
@@ -1032,6 +1079,12 @@ te_pa_pv_enforce = {
 				te_pa_drop = { VAR = te_pa_pv_gold_neg }
 				te_pa_drop = { VAR = te_pa_pv_gold_ask }
 				te_pa_ledger_firm = { VERB = 508 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 4 } }
+				te_pa_drop = { VAR = te_pa_pv_ip_neg }
+				te_pa_drop = { VAR = te_pa_pv_ip_ask }
+				te_pa_ledger_firm = { VERB = 523 }
 			}
 			else = {
 				te_pa_drop = { VAR = te_pa_pv_ovo_neg }
@@ -1052,7 +1105,7 @@ te_pa_pv_enforce = {
 }
 
 # Country scope (ROOT), scope:te_pa_act_firm the actor, te_pa.480's Let It Lapse: the asked liability ends at no cost.
-# Ledger 504, 509 or 514.
+# Ledger 504, 509, 514 or 524.
 te_pa_pv_lapse = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
@@ -1065,6 +1118,10 @@ te_pa_pv_lapse = {
 				limit = { root = { var:te_pa_pv_ask_id ?= 2 } }
 				te_pa_pv_liab_end = { ID = gold VAR = te_pa_pv_gold VERB = 509 }
 			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 4 } }
+				te_pa_pv_liab_end = { ID = ip VAR = te_pa_pv_ip VERB = 524 }
+			}
 			else = {
 				te_pa_pv_liab_end = { ID = ovo VAR = te_pa_pv_ovo VERB = 514 }
 			}
@@ -1074,22 +1131,23 @@ te_pa_pv_lapse = {
 }
 
 # ---------------------------------------------------------------------------
-# Special Oversight's covert tier (§ 6.2), an organization's under Guaranteed Liberties or Strong Privacy Rights
+# The covert tier (§ 6.2): an organization's Special Oversight under Guaranteed Liberties or Strong Privacy Rights,
+# and Targeted Throttling under Protected Speech, Right of Assembly, Open Government or Net Neutrality
 # ---------------------------------------------------------------------------
 
-# Political movement scope, its turn (te_pa_org_turn): while its oversight is covert, a yearly roll at its exposure
-# chance (te_pa_org_expose_value). Exposed: the country takes a five-year scandal (te_pa_pv_scandal, Favor's pattern,
-# applied at the month by te_pa_pv_scandal_refresh),
-# the organization's Grievance jumps by te_pa_pv_ovo_out_griev, and the oversight stays, known (te_pa_pv_ovo_out: no
-# more rolls). Ledger 515.
-te_pa_pv_ovo_roll = {
+# Political movement scope, its turn (te_pa_org_turn): while a grant ID against it is covert (ovo, Special Oversight;
+# thr, Targeted Throttling), a yearly roll at its exposure chance (te_pa_org_expose_value). Exposed: the country takes a
+# five-year scandal (te_pa_pv_scandal, Favor's pattern, applied at the month by te_pa_pv_scandal_refresh), the
+# organization's Grievance jumps by te_pa_pv_ovo_out_griev, and the grant stays, known (te_pa_pv_<id>_out: no more
+# rolls). Ledger VERB: 515 oversight, 531 throttling.
+te_pa_pv_cov_roll = {
 	if = {
-		limit = { te_pa_gen_pv_cov_ovo > 0 }
+		limit = { te_pa_gen_pv_cov_$ID$ > 0 }
 		random = {
 			chance = te_pa_org_expose_value
-			set_variable = { name = te_pa_pv_ovo_out value = 1 }
+			set_variable = { name = te_pa_pv_$ID$_out value = 1 }
 			te_pa_pv_griev_add = { BY = te_pa_pv_ovo_out_griev }
-			te_pa_ledger_firm = { VERB = 515 }
+			te_pa_ledger_firm = { VERB = $VERB$ }
 			owner = {
 				set_variable = { name = te_pa_pv_scandal_until value = te_pa_pv_scandal_until_value }
 			}
@@ -1136,3 +1194,82 @@ te_pa_pv_gold_quarter = {
 		}
 	}
 }
+# ---------------------------------------------------------------------------
+# Package 4: Compulsory IP Licensing (ip, a firm's two-mode liability: § 7.2, grant 4) and the media pair (§ 7.2, grant
+# 6): State Media Access (media, an organization's privilege) and Targeted Throttling (thr, an organization's coerced
+# liability), mutually exclusive
+# ---------------------------------------------------------------------------
+
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Media Access (te_pa_pv_media_grant_sgui). Its
+# movement's attraction comes at once and is kept at its quarter (te_pa_pv_org_quarter).
+te_pa_pv_media_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_media_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_media VERB = 526 }
+		}
+		hidden_effect = { te_pa_pv_org_quarter = yes }
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Revoke Media Access (te_pa_pv_media_revoke_sgui), at a
+# privilege's revocation cost; its movement's attraction goes at once.
+te_pa_pv_media_revoke = {
+	te_pa_pv_revoke = { ID = media VAR = te_pa_pv_media VERB = 527 }
+	scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
+}
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Throttle Its Outlets (te_pa_pv_thr_imp_sgui), at § 5.5's
+# imposition; its movement's attraction falls at once.
+te_pa_pv_thr_impose = {
+	te_pa_pv_impose_coerced = { ID = thr VAR = te_pa_pv_thr VERB = 529 KIND = org }
+	scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
+}
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Stop the Throttling (te_pa_pv_thr_lift_sgui), at no cost.
+te_pa_pv_thr_lift = {
+	te_pa_pv_lift = { ID = thr VAR = te_pa_pv_thr VERB = 530 }
+	scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
+}
+
+# Political movement scope. A Proscribed organization holds neither media grant (§ 7.2, grant 6's gate): a ban ends
+# each at no cost (te_pa_osa_ban; te_pa_pv_month is the net), and its movement's modifier with it. Ledger 528 and 532.
+te_pa_pv_media_lapse = {
+	if = {
+		limit = { has_variable = te_pa_pv_media }
+		te_pa_pv_grant_end = { VAR = te_pa_pv_media VERB = 528 }
+	}
+	if = {
+		limit = { has_variable = te_pa_pv_thr }
+		te_pa_pv_liab_end = { ID = thr VAR = te_pa_pv_thr VERB = 532 }
+	}
+	te_pa_pv_media_clear = yes
+}
+# Political movement scope: the media pair's modifiers and their rung go (te_pa_pv_org_quarter while neither is held, a
+# lapse, a movement that dissolves, the rule's teardown).
+te_pa_pv_media_clear = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_media }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_throttle }
+	te_pa_drop = { VAR = te_pa_pv_media_m }
+}
+# Political movement scope, te_pa_pv_org_quarter (the one refresh site): MOD, te_pa_pv_media or te_pa_pv_throttle, at
+# the era's rung (§ 7.2, grant 6: Mass Media and Social Media scale both), removed first. Each rung a literal, as
+# Rally's: a movement's modifier resolves its multiplier against ROOT, the country. The rung is kept as
+# te_pa_pv_media_m, for the card and the pv_movement_sum self-check.
+te_pa_pv_media_apply = {
+	remove_modifier_if_exists_effect = { MODIFIER = $MOD$ }
+	if = {
+		limit = { owner ?= { has_technology_researched = social_media } }
+		add_modifier = { name = $MOD$ multiplier = 2 }
+		set_variable = { name = te_pa_pv_media_m value = 2 }
+	}
+	else_if = {
+		limit = { owner ?= { has_technology_researched = mass_media } }
+		add_modifier = { name = $MOD$ multiplier = 1.5 }
+		set_variable = { name = te_pa_pv_media_m value = 1.5 }
+	}
+	else = {
+		add_modifier = { name = $MOD$ multiplier = 1 }
+		set_variable = { name = te_pa_pv_media_m value = 1 }
+	}
+}
+
