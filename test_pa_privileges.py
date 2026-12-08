@@ -458,11 +458,18 @@ class ReadingsTest(unittest.TestCase):
 
 class SurfacesTest(unittest.TestCase):
     def test_the_buttons_are_the_players_own(self):
+        # The grant picker: each button sits in the popup's generated sections, in a block of a shape that guards it
+        # (te_pa_pv_buttons' "buttons", te_pa_pv_column's "column_button"), and each kind's in its own popup.
         gui = text(GUI)
-        card = gui[gui.index("type te_pa_page_grants = "):gui.index("type te_pa_ma_page_grants = ")]
+        picker = text(PICKER_GUI)
+        card = picker[picker.index("type te_pa_pv_popup_firm = "):picker.index("type te_pa_pv_grid_org = ")]
         sguis = re.findall(r"(?m)^(te_pa_pv_\w+_sgui) = \{", text(SGUIS))
-        org_card = gui[gui.index("type te_pa_ma_page_grants = "):]
-        org_card = org_card[:org_card.index("\n\ttype ")]
+        org_card = picker[picker.index("type te_pa_pv_popup_org = "):]
+        for shape, slot in (("te_pa_pv_buttons", "buttons"), ("te_pa_pv_column", "column_button")):
+            body = gui[gui.index(f"type {shape} = "):]
+            body = body[:body.index("\n\ttype ")]
+            guard = body.rindex("using = te_own_country_only", 0, body.index(f'block "{slot}"'))
+            self.assertNotIn("}", body[guard:body.index(f'block "{slot}"')], f"{shape}: the guard holds its block")
         self.assertEqual(set(sguis), {"te_pa_pv_champ_grant_sgui", "te_pa_pv_champ_revoke_sgui",
                                       "te_pa_pv_charter_revoke_sgui", "te_pa_pv_seat_grant_sgui",
                                       "te_pa_pv_seat_revoke_sgui", "te_pa_pv_proc_grant_sgui",
@@ -476,7 +483,8 @@ class SurfacesTest(unittest.TestCase):
                 home = org_card if sgui.startswith(("te_pa_pv_pat_", "te_pa_pv_ovo_", "te_pa_pv_media_",
                                                     "te_pa_pv_thr_")) else card
                 at = home.index(f"GetScriptedGui('{sgui}')")
-                self.assertIn("using = te_own_country_only", home[:at])
+                slot = home[:at][home[:at].rindex("blockoverride "):]
+                self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "column_button"')), sgui)
                 body = flat(block(SGUIS, sgui))
                 self.assertIn(f"custom_tooltip = {sgui.replace('_sgui', '_does_tt')}", body)
 
@@ -955,11 +963,9 @@ class PackageThreeTest(unittest.TestCase):
         self.assertIn("te_pa_month_shift = { VAR = te_pa_pv_scandal_until }", flat(block(PV_EFFECTS, "te_pa_pv_resume")))
         self.assertIn("MODIFIER = te_pa_pv_scandal", flat(block(PV_EFFECTS, "te_pa_pv_teardown")))
         # a covert one shows on its own government's page only
-        gui = text(GUI)
-        at = gui.index("'te_pa_pv_line_ovo_neg', 'te_pa_pv_line_ovo'")
-        line = gui[gui.rindex("te_pa_line = {", 0, at):at]
-        self.assertIn("Country.IsLocalPlayer", line)
-        self.assertIn("te_pa_r_pv_ovo_cov", line)
+        tile = picker_tile("ovo")
+        self.assertIn("Country.IsLocalPlayer", tile)
+        self.assertIn("te_pa_r_pv_ovo_cov", tile)
 
     def test_the_golden_share(self):
         n = numbers(PV_VALUES)
@@ -1131,11 +1137,9 @@ class PackageFourTest(unittest.TestCase):
             self.assertIn("IS = te_pa_osa_banned_now", body)
             self.assertIn(f"te_pa_pv_row_lacks = {{ VAR = {other} ", body, "the pair is exclusive")
         self.assertIn("te_pa_pv_cov_roll = { ID = thr VERB = 531 }", flat(block(self.OSA_EFFECTS, "te_pa_org_turn")))
-        gui = text(GUI)
-        at = gui.index('text = "te_pa_pv_line_thr"')
-        line = gui[gui.rindex("te_pa_line = {", 0, at):at]
-        self.assertIn("Country.IsLocalPlayer", line)
-        self.assertIn("te_pa_r_pv_thr_cov", line)
+        tile = picker_tile("thr")
+        self.assertIn("Country.IsLocalPlayer", tile)
+        self.assertIn("te_pa_r_pv_thr_cov", tile)
 
     def test_the_laws_price_the_three(self):
         want = {
@@ -1473,6 +1477,7 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
 # the "with it" figures and their curve copies, the generated tiles and popup sections.
 # ---------------------------------------------------------------------------
 PICKER_GUI = "gui/te_pa_grants_generated.gui"
+LOC_GENERATED = "localization/english/te_pa_generated_l_english.yml"
 ORG_VALUES = "common/script_values/te_pa_org_values.txt"
 # Each "with it" curve copy: (source file, source value, its input) -> the copies' names and inputs (§ 6).
 CURVES = {
@@ -1555,6 +1560,86 @@ class CurveCopyTest(unittest.TestCase):
             self.assertIn(f"has_variable = {g.var}_fv_month", body)
             self.assertIn(f"var:{g.var}_fv_month <= te_pa_fv_again_cut", body)
             self.assertIn(f"value = te_pa_gen_pv_gfv_{g.id}", body)
+
+
+def picker_tile(grant: str) -> str:
+    """A grant's tile in the generated grid."""
+    gui = text(PICKER_GUI)
+    at = gui.index(f"Set( 'te_pa_pv_pick', '{grant}' )")
+    end = gui.index("\n\t\t\t}", at)
+    return gui[gui.rindex("te_pa_pv_tile = {", 0, at):end]
+
+
+class PickerGuiTest(unittest.TestCase):
+    """The grant picker's GUI (the picker spec §§ 4, 5): a tile a grant in its kind's grid, a section a grant in its
+    kind's popup, each button acting and closing the pick, the window's close hidden under it, the key cleared by
+    whatever opens the window."""
+
+    def test_each_kind_has_a_tile_a_grant(self):
+        gui = text(PICKER_GUI)
+        for kind in ("firm", "org"):
+            grid = gui[gui.index(f"type te_pa_pv_grid_{kind} = "):]
+            grid = grid[:grid.index("\n\t}\n")]
+            want = [g.id for g in cfg.PV_GRANTS if g.kind == kind]
+            got = re.findall(r"Set\( 'te_pa_pv_pick', '(\w+)' \)", grid)
+            self.assertEqual(sorted(got), sorted(want), kind)
+            # privileges first, then liabilities
+            self.assertEqual(got, [g.id for g in cfg.PV_GRANTS if g.kind == kind and g.side == "privilege"]
+                             + [g.id for g in cfg.PV_GRANTS if g.kind == kind and g.side == "liability"])
+
+    def test_each_section_shows_on_its_pick(self):
+        gui = text(PICKER_GUI)
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                popup = gui[gui.index(f"type te_pa_pv_popup_{g.kind} = "):]
+                self.assertEqual(popup.count(f"HasValue( 'te_pa_pv_pick', '{g.id}' )"), 1)
+
+    def test_each_button_acts_and_closes_the_pick(self):
+        gui = text(PICKER_GUI)
+        for p in cfg.PV_PICKER:
+            for role, sgui, label, tip in p.actions:
+                with self.subTest(grant=p.id, role=role):
+                    at = gui.index(f"datacontext = \"[GetScriptedGui('{sgui}')]\"")
+                    button = gui[at:gui.index("\n\t", gui.index('blockoverride "action_text"', at))]
+                    self.assertIn("ScriptedGui.Execute(", button)
+                    self.assertIn("GetVariableSystem.Clear('te_pa_pv_pick')", button)
+                    self.assertIn(f'tooltip = "{tip}"', button)
+                    self.assertIn(f'text = "{label}"', button)
+
+    def test_the_tiles_are_ours_to_click(self):
+        gui = text(PICKER_GUI)
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                self.assertIn('enabled = "[And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )]"',
+                              picker_tile(g.id))
+
+    def test_the_window_yields_to_the_pick(self):
+        gui = text(GUI)
+        window = gui[gui.index("type te_pa_actor_popup = "):]
+        close = window[window.index('blockoverride "popup_close"'):]
+        close = close[:close.index("}")]
+        self.assertIn("Not( GetVariableSystem.Exists('te_pa_pv_pick') )", close)
+        popups = text("gui/te_popups.gui")
+        self.assertLess(popups.index("te_pa_actor_popup = {}"), popups.index("te_pa_pv_popup = {}"))
+        popup = gui[gui.index("type te_pa_pv_popup = "):]
+        popup = popup[:popup.index("\n\ttype ")]
+        self.assertIn("GetVariableSystem.Clear('te_pa_pv_pick')", popup[popup.index('blockoverride "popup_close"'):])
+        self.assertIn("GetVariableSystem.HasValue('te_popup', 'pa_actor')", popup)
+
+    def test_whatever_opens_the_window_clears_the_pick(self):
+        for path in ("gui/te_pa_widgets.gui", "gui/00_te_alert_clicks.gui"):
+            lines = text(path).splitlines()
+            for n, line in enumerate(lines):
+                if "GetVariableSystem.Set( 'te_pa_actor_focus'" in line:
+                    with self.subTest(path=path, line=n + 1):
+                        self.assertIn("GetVariableSystem.Clear( 'te_pa_pv_pick' )", lines[n + 1])
+
+    def test_the_figures_are_generated(self):
+        loc = text(LOC_GENERATED)
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                for key in ("name", "side", "status", "word", "tile_tt"):
+                    self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_{key}:0 ")
 
 
 if __name__ == "__main__":

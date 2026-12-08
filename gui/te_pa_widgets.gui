@@ -978,6 +978,7 @@ types te_pa_widget_types
 		tooltip = "te_pa_firm_open_tt"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Company.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
 
@@ -1015,6 +1016,7 @@ types te_pa_widget_types
 		block "view_click" {}
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_foreign', 'yes' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Company.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
 
@@ -2037,6 +2039,13 @@ types te_pa_widget_types
 		blockoverride "popup_size" {
 			size = { 1840 90% }
 		}
+		### Hidden while the grant picker is up over the window (its key,
+		### te_pa_pv_pick), so Escape and a click outside close the picker
+		### alone, as the Fleets window's close buttons hide under its pickers.
+		blockoverride "popup_close" {
+			visible = "[Not( GetVariableSystem.Exists('te_pa_pv_pick') )]"
+			onclick = "[GetVariableSystem.Clear('te_popup')]"
+		}
 		### Two scroll boxes in place of the shell's one (the owner, 2026-12-02:
 		### "it'd be nice to have the firms list on the left on a different
 		### scrollbox than the main section"): the body's list and page each
@@ -2298,6 +2307,7 @@ types te_pa_widget_types
 		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_aw_switch_tt"
 
 		container = {
@@ -6650,7 +6660,386 @@ types te_pa_widget_types
 	### Under te_own_country_only and the observer test, rooted on the player
 	### with the row as te_pa_row; each grayed with its reasons and its effect
 	### on its hover.
-	### Privileges and Liabilities (the privileges spec § 11; te_pa_pv_effects.txt): the firm's grants, Entrenchment and Burden, and the buttons that grant, impose, revoke and lift them, the folded four's among them (Grant a Charter and the Levy, moved here from the cartel's card).
+	### --- The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md) ---
+	### The card's grid and the popup a tile opens are generated
+	### (gen_private_actors.py, gui/te_pa_grants_generated.gui: te_pa_pv_grid_firm,
+	### te_pa_pv_grid_org, te_pa_pv_popup_firm, te_pa_pv_popup_org), one instance
+	### a grant from private_actors_config.PV_PICKER; these are their shapes.
+
+	### A grant's tile, 114 x 124, four to the card's 480 (spacing 8): its icon
+	### in a 52 inset box, its concept name at 16 (two lines at most; the
+	### longest, "Patronage Appointments", takes two) and a status word. Lit
+	### with the selection frame while the actor holds it ("tile_held"),
+	### dimmed to 0.45 while not ("tile_alpha", on each of its parts so the
+	### button's own hover stays whole). A click opens the popup on it; the
+	### instance gives the click, the guard (our own country, not an
+	### observer) and the hover. The words: "tile_word_held" (its years or
+	### its mode), "tile_word_open" (we may make it now), "tile_word_shut"
+	### (we may not: its hover says why) and "tile_word_other" (another
+	### country's firm, read-only).
+	type te_pa_pv_tile = button {
+		using = clean_button
+		size = { 114 124 }
+
+		icon = {
+			size = { 100% 100% }
+			using = highlighted_square_selection
+			block "tile_held" {}
+		}
+		widget = {
+			size = { 52 52 }
+			position = { 0 8 }
+			parentanchor = hcenter
+			alwaystransparent = yes
+
+			background = {
+				using = dark_area
+				alpha = 0.3
+			}
+			icon = {
+				size = { 44 44 }
+				parentanchor = center
+				block "tile_icon" {}
+				block "tile_alpha" {}
+			}
+		}
+		textbox = {
+			position = { 0 64 }
+			parentanchor = hcenter
+			size = { 108 40 }
+			multiline = yes
+			align = hcenter|top
+			using = te_pa_fontsize_overview
+			block "tile_name" {}
+			block "tile_alpha" {}
+		}
+		textbox = {
+			position = { 0 104 }
+			parentanchor = hcenter
+			size = { 108 18 }
+			align = hcenter|nobaseline
+			using = te_pa_fontsize_overview
+			default_format = "#variable"
+			block "tile_word_held" {}
+		}
+		textbox = {
+			position = { 0 104 }
+			parentanchor = hcenter
+			size = { 108 18 }
+			align = hcenter|nobaseline
+			using = te_pa_fontsize_overview
+			text = "te_pa_pvg_word_open"
+			block "tile_word_open" {}
+		}
+		textbox = {
+			position = { 0 104 }
+			parentanchor = hcenter
+			size = { 108 18 }
+			align = hcenter|nobaseline
+			using = te_pa_fontsize_overview
+			default_format = "#weak"
+			text = "te_pa_pvg_word_shut"
+			block "tile_word_shut" {}
+		}
+		textbox = {
+			position = { 0 104 }
+			parentanchor = hcenter
+			size = { 108 18 }
+			align = hcenter|nobaseline
+			using = te_pa_fontsize_overview
+			default_format = "#weak"
+			text = "te_pa_pvg_word_none"
+			block "tile_word_other" {}
+		}
+	}
+
+	### The label over each of the grid's two rows ("Privileges",
+	### "Liabilities").
+	type te_pa_pv_grid_label = textbox {
+		autoresize = yes
+		align = left|nobaseline
+		using = te_pa_fontsize_row
+		default_format = "#lore"
+		block "label_text" {}
+	}
+
+	### The popup's head: the grant's icon at 64 in a 72 inset box, its name
+	### for this era at 20 (its hover the concept), whether it is a privilege
+	### or a liability and the actor's name, and its status here.
+	type te_pa_pv_head = widget {
+		size = { 660 84 }
+
+		widget = {
+			size = { 72 72 }
+			position = { 0 0 }
+			parentanchor = left|vcenter
+
+			background = {
+				using = dark_area
+				alpha = 0.3
+			}
+			icon = {
+				size = { 64 64 }
+				parentanchor = center
+				block "head_icon" {}
+			}
+		}
+		flowcontainer = {
+			position = { 88 0 }
+			parentanchor = left|vcenter
+			direction = vertical
+			spacing = 2
+
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 572 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				block "head_name" {}
+				block "head_name_tip" {}
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 572 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				block "head_side" {}
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 572 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#lore"
+				block "head_status" {}
+			}
+		}
+	}
+
+	### A part's heading in the popup ("On Granting", "Each Year While It
+	### Holds", "As It Ages"), at 20 over a 660 rule.
+	type te_pa_pv_part_head = flowcontainer {
+		direction = vertical
+		spacing = 1
+		margin_top = 8
+
+		textbox = {
+			autoresize = yes
+			align = left|nobaseline
+			using = te_pa_fontsize_heading
+			default_format = "#title"
+			block "part_text" {}
+		}
+		divider_clean = {
+			blockoverride "size" {
+				size = { 660 2 }
+			}
+		}
+	}
+
+	### A row of the popup, 660: its label (260) and its figure (392), each
+	### wrapping; the hover ("row_tip") on both, so it holds wherever the
+	### pointer is on the row.
+	type te_pa_pv_row = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 260 -1 }
+			maximumsize = { 260 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			block "row_label" {}
+			block "row_tip" {}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 392 -1 }
+			maximumsize = { 392 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "row_value" {}
+			block "row_tip" {}
+		}
+	}
+
+	### A row of one of a liability's two columns, 304: label 140, figure 156.
+	type te_pa_pv_mrow = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 140 -1 }
+			maximumsize = { 140 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			block "row_label" {}
+			block "row_tip" {}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 156 -1 }
+			maximumsize = { 156 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "row_value" {}
+			block "row_tip" {}
+		}
+	}
+
+	### A liability's two modes side by side (the owner, 2026-12-08:
+	### "Side by side, with negotiate and imposed as concepts, so players
+	### know that they apply when you do/don't have favors"): a column each,
+	### 320 with 20 between, under the parts the two share.
+	type te_pa_pv_columns = flowcontainer {
+		direction = horizontal
+		spacing = 20
+		margin_top = 8
+		block "columns" {}
+	}
+
+	### One mode's column: its concept at 20, its rows and its button, the
+	### button centred in a 320 slot (gui_modding_guide.md gotcha #52).
+	type te_pa_pv_column = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		minimumsize = { 320 -1 }
+		maximumsize = { 320 -1 }
+		margin = { 8 6 }
+
+		background = {
+			using = entry_bg_simple
+		}
+		textbox = {
+			autoresize = yes
+			align = left|nobaseline
+			using = te_pa_fontsize_heading
+			default_format = "#title"
+			block "column_head" {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			block "column_rows" {}
+		}
+		widget = {
+			size = { 304 36 }
+
+			flowcontainer = {
+				parentanchor = center
+				using = te_own_country_only
+				block "column_button" {}
+			}
+		}
+	}
+
+	### A privilege's button (Grant or Revoke) or a liability's Lift, centred
+	### in a 660 slot.
+	type te_pa_pv_buttons = widget {
+		size = { 660 40 }
+
+		flowcontainer = {
+			parentanchor = center
+			direction = horizontal
+			spacing = 12
+			using = te_own_country_only
+			block "buttons" {}
+		}
+	}
+
+	### The popup (te_popups.gui, after the window it draws over): the grant
+	### the client-side key te_pa_pv_pick names, for the actor the window
+	### shows, read from that actor's row as the window's page reads it. Up
+	### while the window is and the key exists; its close buttons, Escape and
+	### a click outside clear the key alone, and the window's own close
+	### buttons hide meanwhile (as the Fleets window's under a picker). Cancel
+	### clears it too, and so does each of its buttons once it has acted.
+	type te_pa_pv_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[And( GetVariableSystem.HasValue('te_popup', 'pa_actor'), GetVariableSystem.Exists('te_pa_pv_pick') )]"
+		}
+		blockoverride "popup_title" {
+			text = "te_pa_pvg_title"
+		}
+		blockoverride "popup_size" {
+			size = { 760 820 }
+		}
+		blockoverride "popup_close" {
+			onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				datacontext = "[GetPlayer]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_pv_popup_firm = {}
+						}
+					}
+				}
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_pv_popup_org = {}
+						}
+					}
+				}
+			}
+		}
+		blockoverride "popup_footer" {
+			widget = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 44 }
+
+				te_pa_action_button = {
+					parentanchor = center
+					onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+					blockoverride "action_text" {
+						text = "te_pa_pvg_cancel"
+					}
+				}
+			}
+		}
+	}
+	### --- end grant picker ---
+
+	### Privileges and Liabilities (the privileges spec § 11; te_pa_pv_effects.txt): the firm's Entrenchment and Burden, then its grants as a grid of tiles (the grant picker, te_pa_pv_grid_firm, generated), each opening the popup (te_pa_pv_popup) that shows what the grant does here and holds its buttons: grant, impose, revoke and lift, the folded four's among them (Grant a Charter and the Levy).
 	type te_pa_page_grants = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -6670,293 +7059,14 @@ types te_pa_widget_types
 			tooltip = "te_pa_pv_card_om_tt"
 			text = "te_pa_pv_card_om"
 		}
-		te_pa_line = {
-			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_n'), '(CFixedPoint)0' ) )]"
-			text = "te_pa_pv_card_none"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_charter_tt"
-			text = "te_pa_pv_line_charter"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_champ_tt"
-			text = "te_pa_pv_line_champ"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_seat_tt"
-			text = "te_pa_pv_line_seat"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_proc_tt"
-			text = "te_pa_pv_line_proc"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_ovs_tt"
-			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs_neg'), '(CFixedPoint)0' ), 'te_pa_pv_line_ovs_neg', 'te_pa_pv_line_ovs' )]"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_gold_tt"
-			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold_neg'), '(CFixedPoint)0' ), 'te_pa_pv_line_gold_neg', 'te_pa_pv_line_gold' )]"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_ip_tt"
-			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip_neg'), '(CFixedPoint)0' ), 'te_pa_pv_line_ip_neg', 'te_pa_pv_line_ip' )]"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_levy'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_levy_tt"
-			text = "te_pa_pv_line_levy"
-		}
-		flowcontainer = {
+		te_pa_pv_grid_firm = {}
+		te_pa_note = {
 			using = te_own_country_only
-			direction = vertical
-			ignoreinvisible = yes
-
-			flowcontainer = {
-				visible = "[Not( GetMetaPlayer.IsObserver )]"
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 6
-				margin_top = 2
-
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_sa_charter_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_sa_charter_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_sa_charter_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_charter_revoke_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_charter_revoke_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_charter_revoke_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_champ_grant_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_champ_grant_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_champ_grant_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_champ_revoke_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_champ_revoke_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_champ_revoke_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_seat_grant_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_seat_grant_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_seat_grant_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_seat_revoke_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_seat_revoke_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_seat_revoke_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_proc_grant_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_proc_grant_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_proc_grant_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_proc_revoke_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_proc_revoke_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_proc_revoke_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_levy'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_sa_levy_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_sa_levy_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_sa_levy_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_levy'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_sa_lift_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_sa_lift_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_sa_lift_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ovs_neg_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ovs_neg_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ovs_neg_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ovs_imp_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ovs_imp_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ovs_imp_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ovs_lift_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ovs_lift_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ovs_lift_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_gold_neg_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_gold_neg_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_gold_neg_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_gold_imp_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_gold_imp_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_gold_imp_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_gold_lift_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_gold_lift_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_gold_lift_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ip_neg_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ip_neg_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ip_neg_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ip_imp_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ip_imp_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ip_imp_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ip_lift_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ip_lift_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ip_lift_btn"
-						}
-					}
-				}
-			}
+			text = "te_pa_pvg_card_hint"
 		}
 	}
 
-	### Privileges and Liabilities on an organization's page (the privileges spec § 11): its grants, Entrenchment and Burden, and Recognize and Ban with their undoing, moved here from the state's actions, and Patronage Appointments.
+	### Privileges and Liabilities on an organization's page (the privileges spec § 11): its Entrenchment and Burden, then its grants as a grid (te_pa_pv_grid_org, generated): Recognize and Ban with their undoing, Patronage Appointments, State Media Access, Special Oversight and Targeted Throttling, each opening the popup on it.
 	type te_pa_ma_page_grants = flowcontainer {
 		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 		direction = vertical
@@ -6977,215 +7087,10 @@ types te_pa_widget_types
 			tooltip = "te_pa_pv_card_om_org_tt"
 			text = "te_pa_pv_card_om"
 		}
-		te_pa_line = {
-			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_n'), '(CFixedPoint)0' ) )]"
-			text = "te_pa_pv_card_none"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_recog'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_recog_tt"
-			text = "te_pa_pv_line_recog"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_pat_tt"
-			text = "te_pa_pv_line_pat"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_media_tt"
-			text = "te_pa_pv_line_media"
-		}
-		# A covert oversight (§ 6.2) shows on its own government's page only.
-		te_pa_line = {
-			visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) )]"
-			tooltip = "te_pa_pv_line_ovo_tt"
-			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_neg'), '(CFixedPoint)0' ), 'te_pa_pv_line_ovo_neg', 'te_pa_pv_line_ovo' )]"
-		}
-		# A covert throttling (§ 7.2, grant 6) likewise.
-		te_pa_line = {
-			visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) )]"
-			tooltip = "te_pa_pv_line_thr_tt"
-			text = "te_pa_pv_line_thr"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ban'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_pv_line_ban_tt"
-			text = "te_pa_pv_line_ban"
-		}
-		flowcontainer = {
+		te_pa_pv_grid_org = {}
+		te_pa_note = {
 			using = te_own_country_only
-			direction = vertical
-			ignoreinvisible = yes
-
-			flowcontainer = {
-				visible = "[Not( GetMetaPlayer.IsObserver )]"
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 6
-				margin_top = 2
-
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_orecog'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_osa_recognize_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_osa_recognize_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_osa_recognize_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_orecog'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_osa_revoke_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_osa_revoke_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_osa_revoke_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_obanned'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_osa_ban_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_osa_ban_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_osa_ban_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_obanned'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_osa_lift_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_osa_lift_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_osa_lift_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_pat_grant_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_pat_grant_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_pat_grant_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_pat_revoke_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_pat_revoke_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_pat_revoke_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ovo_neg_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ovo_neg_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ovo_neg_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ovo_imp_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ovo_imp_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ovo_imp_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_ovo_lift_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_ovo_lift_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_ovo_lift_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media'), '(CFixedPoint)0' ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_media_grant_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_media_grant_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_media_grant_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media'), '(CFixedPoint)0' )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_media_revoke_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_media_revoke_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_media_revoke_btn"
-						}
-					}
-				}
-				flowcontainer = {
-					direction = horizontal
-					ignoreinvisible = yes
-					spacing = 8
-
-					te_pa_action_button = {
-						visible = "[Not( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_thr_imp_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_thr_imp_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_thr_imp_btn"
-						}
-					}
-					te_pa_action_button = {
-						visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) )]"
-						datacontext = "[GetScriptedGui('te_pa_pv_thr_lift_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_pv_thr_lift_btn_tt"
-						blockoverride "action_text" {
-							text = "te_pa_pv_thr_lift_btn"
-						}
-					}
-				}
-			}
+			text = "te_pa_pvg_card_hint"
 		}
 	}
 
@@ -8881,6 +8786,7 @@ blockoverride "link_own" {
 		tooltip = "te_pa_ma_open_tt"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', PoliticalMovement.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
 
@@ -9197,6 +9103,7 @@ blockoverride "link_own" {
 		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_ma_switch_tt"
 
 		container = {

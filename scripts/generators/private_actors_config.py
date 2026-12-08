@@ -2448,7 +2448,7 @@ PV_PICKER: tuple = (
     PvPick("levy", _ICONS + "law_icons/graduated_taxation.dds",
            (("imp", "te_pa_sa_levy_sgui", "te_pa_sa_levy_btn", "te_pa_sa_levy_btn_tt"),
             ("lift", "te_pa_sa_lift_sgui", "te_pa_sa_lift_btn", "te_pa_sa_lift_btn_tt")),
-           year_rows=(("take", True),)),
+           now_rows=(("now", True),), year_rows=(("take", True),)),
     PvPick("recog", _ICONS + "law_icons/right_to_associate.dds",
            (("grant", "te_pa_osa_recognize_sgui", "te_pa_osa_recognize_btn", "te_pa_osa_recognize_btn_tt"),
             ("revoke", "te_pa_osa_revoke_sgui", "te_pa_osa_revoke_btn", "te_pa_osa_revoke_btn_tt")),

@@ -167,6 +167,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/customizable_localization/te_pa_gen_custom_loc.txt",
     "common/static_modifiers/te_pa_gen_modifiers.txt",
     "common/modifier_type_definitions/te_pa_gen_modifier_types.txt",
+    "gui/te_pa_grants_generated.gui",
     "common/buildings/zz_te_pa_ai_value_injects.txt",
     "common/script_values/te_pa_gen_pull_values.txt",
     "common/scripted_effects/te_pa_gen_pull_effects.txt",

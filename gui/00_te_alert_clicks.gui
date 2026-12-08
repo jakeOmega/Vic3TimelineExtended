@@ -108,6 +108,7 @@ types te_alert_clicks {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_pending_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_due_name' ) ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
 

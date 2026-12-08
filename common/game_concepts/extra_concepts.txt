@@ -483,6 +483,10 @@ concept_te_pa_pv_burden = {}
 # the line (named Overmighty until then; the script's ids keep that word).
 concept_te_pa_pv_tenure = {}
 concept_te_pa_pv_entitled = {}
+# A liability's two modes (the owner, 2026-12-08, for the grant picker: "Side by side, with negotiate and imposed as
+# concepts, so players know that they apply when you do/don't have favors"): the column heads of its popup.
+concept_te_pa_pv_negotiated = {}
+concept_te_pa_pv_imposed = {}
 # Each grant's own (owner, 2026-12-08: "'Firm gains a procurement contract' - procurement contract should be a
 # concept. Same for others"): what it does, its upkeep, its gate and who resents it, linked from the line its grant
 # prints (te_pa_pv_*_set_tt) and from the buttons' does lines. Special Oversight is one for a firm's and an
