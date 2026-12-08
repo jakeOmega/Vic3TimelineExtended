@@ -379,6 +379,12 @@ TEXT_ALLOW: dict = {
     **{("text", "text set", f"concept_te_pa_pv_{c}_desc"):
        "a grant's concept, linked from Privilege's or Liability's as an example: a firm's grant names the firm"
        for c in ("charter", "champ", "oversight", "gold", "ip", "levy")},
+    # Issue #2453: the grant concepts link the holdings they name, a firm's among them: Compulsory IP Licensing a firm's
+    # laboratory, and Special Oversight, a firm's and an organization's, a firm's captured regulator.
+    ("text", "text set", "concept_te_pa_laboratory_desc"):
+        "a firm's holding, linked from Compulsory IP Licensing's concept, which Liability's links as an example",
+    ("text", "text set", "concept_te_pa_regulator_desc"):
+        "a firm's holding, linked from Special Oversight's concept, a firm's and an organization's alike",
     # The pa7 follow-up: the Investment Reduction concept, which the Funds concept above links, ends on the player's
     # firms together (te_pa_kb_concept_line).
     **{("text", "text set", f"te_pa_kb_concept_{k}"):

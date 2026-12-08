@@ -5169,3 +5169,27 @@ and Liabilities, "Each grant a concept".)
      of an agreed one.
 893. **The contract's goals.** A firm with a contract: its Survival and A Protected Market pressures halve; its Cheaper
      Inputs pressure does not. The tooltips now name the first two (they named Cheaper Inputs before).
+
+### Issue #2453: concepts for an organization's terms and a firm's holdings (items 894 to 899; 2026-12-08)
+
+The owner's play-test note of 2026-12-08: a mod term that's only named, never explained, is as helpful as "we give the
+firm a sproink". Eight terms the grant lines and concepts named now have concepts of their own: Militancy, Open Body,
+Secret Network, Armed Wing, Captured Regulator, Press, Foundation and Laboratory (`private_actors.md` § Privileges and
+Liabilities, "The terms they name").
+
+894. **The concepts.** Hover each: what it is, what it does at full strength or how it scales, and its ceiling, with
+     today's figures. No raw key, no "[GetPlayer…]", and the four holdings' names read as the cards print them.
+895. **The grant lines.** In the Special Oversight, Patronage Appointments, Targeted Throttling, Council Seat and
+     Compulsory IP Licensing buttons, their lines on the grants card and their concepts, and in the Recognize, Ban and
+     Lift buttons, each of the eight a text names is a link where it is first named ("its cells' ceiling", "its press
+     and foundation"), and its hover opens.
+896. **The organization's page.** "Militancy: N" on the page and "Militancy N" on its row: the word is a link to
+     Militancy, and hovering the rest of the cell still shows the breakdown of its terms. Say which hover shows when
+     you hover the word itself.
+897. **The holdings' hovers.** On an organization's page, hover each holding line: the hover names the holding as a
+     link (open body, network, armed wing) and the secret network's and armed wing's link Militancy.
+898. **The firm's cards.** On a firm's page, the Captured Regulator, Press, Laboratory and Foundation cards' names are
+     links to their concepts. Hover the name: say whether the concept's hover or the card's own (strength and what it
+     does) shows, as the Strength label beside it does today.
+899. **An organization reaches no firm's goals.** From an organization's page, through Liability and Compulsory IP
+     Licensing to Laboratory: Laboratory's hover links nothing further, so the firm goals' concepts don't open there.
