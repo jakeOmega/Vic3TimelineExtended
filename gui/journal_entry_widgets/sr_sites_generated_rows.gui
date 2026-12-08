@@ -7589,8 +7589,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_shackleton'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_shackleton'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_shackleton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_shackleton')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_shackleton'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_shackleton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_shackleton')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_shackleton'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_shackleton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_shackleton')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_shackleton'), '(CFixedPoint)0' )]"
@@ -8039,8 +8048,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_peary'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_peary'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_peary')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_peary')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_peary'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_peary')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_peary')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_peary'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_peary')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_peary')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_peary'), '(CFixedPoint)0' )]"
@@ -8489,8 +8507,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_tranquility'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_tranquility'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_tranquility')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_tranquility')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_tranquility'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_tranquility')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_tranquility')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_tranquility'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_tranquility')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_tranquility')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_tranquility'), '(CFixedPoint)0' )]"
@@ -8939,8 +8966,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_marius_hills'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_marius_hills'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_marius_hills')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_marius_hills')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_marius_hills'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_marius_hills')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_marius_hills')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_marius_hills'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_marius_hills')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_marius_hills')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_marius_hills'), '(CFixedPoint)0' )]"
@@ -9389,8 +9425,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_daedalus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_daedalus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_daedalus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_daedalus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_daedalus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_daedalus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_daedalus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_daedalus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_daedalus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_daedalus')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_daedalus'), '(CFixedPoint)0' )]"
@@ -9839,8 +9884,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_imbrium'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_imbrium'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_imbrium')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_imbrium')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_imbrium'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_imbrium')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_imbrium')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_imbrium'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_imbrium')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_imbrium')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_imbrium'), '(CFixedPoint)0' )]"
@@ -10289,8 +10343,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_venus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_venus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_venus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_venus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_venus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_venus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_venus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_venus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_venus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_venus')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_venus'), '(CFixedPoint)0' )]"
@@ -10739,8 +10802,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_mercury'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mercury'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mercury')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mercury')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mercury'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mercury')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mercury')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mercury'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mercury')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mercury')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_mercury'), '(CFixedPoint)0' )]"
@@ -11189,8 +11261,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_valles_marineris'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_valles_marineris'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_valles_marineris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_valles_marineris')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_valles_marineris'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_valles_marineris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_valles_marineris')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_valles_marineris'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_valles_marineris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_valles_marineris')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_valles_marineris'), '(CFixedPoint)0' )]"
@@ -11642,8 +11723,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_olympus_mons'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_olympus_mons'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_olympus_mons')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_olympus_mons')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_olympus_mons'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_olympus_mons')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_olympus_mons')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_olympus_mons'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_olympus_mons')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_olympus_mons')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_olympus_mons'), '(CFixedPoint)0' )]"
@@ -12095,8 +12185,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_hellas_planitia'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hellas_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hellas_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hellas_planitia')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hellas_planitia'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hellas_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hellas_planitia')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hellas_planitia'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hellas_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hellas_planitia')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_hellas_planitia'), '(CFixedPoint)0' )]"
@@ -12548,8 +12647,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_utopia_planitia'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_utopia_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_utopia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_utopia_planitia')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_utopia_planitia'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_utopia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_utopia_planitia')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_utopia_planitia'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_utopia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_utopia_planitia')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_utopia_planitia'), '(CFixedPoint)0' )]"
@@ -13001,8 +13109,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_arcadia_planitia'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_arcadia_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_arcadia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_arcadia_planitia')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_arcadia_planitia'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_arcadia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_arcadia_planitia')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_arcadia_planitia'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_arcadia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_arcadia_planitia')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_arcadia_planitia'), '(CFixedPoint)0' )]"
@@ -13454,8 +13571,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_ceres'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ceres'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ceres')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ceres')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ceres'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ceres')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ceres')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ceres'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ceres')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ceres')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_ceres'), '(CFixedPoint)0' )]"
@@ -13873,8 +13999,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_vesta'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_vesta'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_vesta')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_vesta')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_vesta'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_vesta')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_vesta')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_vesta'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_vesta')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_vesta')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_vesta'), '(CFixedPoint)0' )]"
@@ -14292,8 +14427,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_psyche'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_psyche'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_psyche')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_psyche')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_psyche'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_psyche')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_psyche')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_psyche'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_psyche')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_psyche')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_psyche'), '(CFixedPoint)0' )]"
@@ -14711,8 +14855,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_pallas'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pallas'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pallas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pallas')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pallas'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pallas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pallas')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pallas'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pallas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pallas')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_pallas'), '(CFixedPoint)0' )]"
@@ -15130,8 +15283,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_hygiea'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hygiea'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hygiea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hygiea')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hygiea'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hygiea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hygiea')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hygiea'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hygiea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hygiea')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_hygiea'), '(CFixedPoint)0' )]"
@@ -15549,8 +15711,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_io'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_io'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_io')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_io')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_io'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_io')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_io')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_io'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_io')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_io')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_io'), '(CFixedPoint)0' )]"
@@ -15968,8 +16139,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_europa'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_europa'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_europa')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_europa')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_europa'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_europa')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_europa')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_europa'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_europa')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_europa')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_europa'), '(CFixedPoint)0' )]"
@@ -16418,8 +16598,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_ganymede'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ganymede'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ganymede')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ganymede')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ganymede'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ganymede')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ganymede')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ganymede'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ganymede')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ganymede')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_ganymede'), '(CFixedPoint)0' )]"
@@ -16868,8 +17057,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_callisto'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_callisto'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_callisto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_callisto')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_callisto'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_callisto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_callisto')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_callisto'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_callisto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_callisto')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_callisto'), '(CFixedPoint)0' )]"
@@ -17318,8 +17516,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_himalia'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_himalia'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_himalia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_himalia')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_himalia'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_himalia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_himalia')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_himalia'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_himalia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_himalia')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_himalia'), '(CFixedPoint)0' )]"
@@ -17737,8 +17944,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_amalthea'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_amalthea'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_amalthea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_amalthea')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_amalthea'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_amalthea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_amalthea')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_amalthea'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_amalthea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_amalthea')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_amalthea'), '(CFixedPoint)0' )]"
@@ -18156,8 +18372,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_titan'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titan'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titan')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titan')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titan'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titan')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titan')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titan'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titan')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titan')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_titan'), '(CFixedPoint)0' )]"
@@ -18606,8 +18831,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_enceladus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_enceladus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_enceladus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_enceladus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_enceladus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_enceladus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_enceladus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_enceladus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_enceladus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_enceladus')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_enceladus'), '(CFixedPoint)0' )]"
@@ -19025,8 +19259,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_rhea'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_rhea'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_rhea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_rhea')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_rhea'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_rhea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_rhea')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_rhea'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_rhea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_rhea')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_rhea'), '(CFixedPoint)0' )]"
@@ -19444,8 +19687,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_mimas'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mimas'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mimas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mimas')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mimas'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mimas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mimas')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mimas'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mimas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mimas')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_mimas'), '(CFixedPoint)0' )]"
@@ -19863,8 +20115,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_iapetus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_iapetus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_iapetus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_iapetus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_iapetus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_iapetus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_iapetus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_iapetus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_iapetus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_iapetus')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_iapetus'), '(CFixedPoint)0' )]"
@@ -20282,8 +20543,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_titania'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titania'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titania')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titania')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titania'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titania')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titania')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titania'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titania')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titania')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_titania'), '(CFixedPoint)0' )]"
@@ -20701,8 +20971,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_oberon'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_oberon'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_oberon')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_oberon')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_oberon'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_oberon')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_oberon')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_oberon'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_oberon')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_oberon')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_oberon'), '(CFixedPoint)0' )]"
@@ -21120,8 +21399,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_miranda'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_miranda'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_miranda')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_miranda')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_miranda'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_miranda')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_miranda')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_miranda'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_miranda')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_miranda')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_miranda'), '(CFixedPoint)0' )]"
@@ -21539,8 +21827,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_ariel'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ariel'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ariel')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ariel')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ariel'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ariel')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ariel')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ariel'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ariel')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ariel')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_ariel'), '(CFixedPoint)0' )]"
@@ -21958,8 +22255,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_triton'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_triton'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_triton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_triton')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_triton'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_triton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_triton')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_triton'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_triton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_triton')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_triton'), '(CFixedPoint)0' )]"
@@ -22377,8 +22683,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_proteus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_proteus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_proteus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_proteus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_proteus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_proteus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_proteus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_proteus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_proteus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_proteus')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_proteus'), '(CFixedPoint)0' )]"
@@ -22796,8 +23111,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_pluto'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pluto'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pluto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pluto')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pluto'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pluto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pluto')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pluto'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pluto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pluto')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_pluto'), '(CFixedPoint)0' )]"
@@ -23215,8 +23539,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_eris'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_eris'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_eris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_eris')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_eris'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_eris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_eris')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_eris'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_eris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_eris')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_eris'), '(CFixedPoint)0' )]"
@@ -23634,8 +23967,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_makemake'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_makemake'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_makemake')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_makemake')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_makemake'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_makemake')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_makemake')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_makemake'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_makemake')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_makemake')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_makemake'), '(CFixedPoint)0' )]"
@@ -24053,8 +24395,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_haumea'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_haumea'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_haumea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_haumea')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_haumea'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_haumea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_haumea')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_haumea'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_haumea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_haumea')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_haumea'), '(CFixedPoint)0' )]"
@@ -24472,8 +24823,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_sedna'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_sedna'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_sedna')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_sedna')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_sedna'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_sedna')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_sedna')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_sedna'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_sedna')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_sedna')|K]#!"
 			}
 			blockoverride "settler_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_sedna'), '(CFixedPoint)0' )]"
@@ -25501,8 +25861,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_shackleton'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_shackleton'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_shackleton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_shackleton')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_shackleton'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_shackleton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_shackleton')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_shackleton'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_shackleton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_shackleton')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_shackleton'), '(CFixedPoint)0' )]"
@@ -26255,8 +26624,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_peary'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_peary'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_peary')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_peary')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_peary'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_peary')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_peary')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_peary'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_peary')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_peary')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_peary'), '(CFixedPoint)0' )]"
@@ -27009,8 +27387,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_tranquility'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_tranquility'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_tranquility')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_tranquility')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_tranquility'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_tranquility')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_tranquility')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_tranquility'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_tranquility')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_tranquility')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_tranquility'), '(CFixedPoint)0' )]"
@@ -27763,8 +28150,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_marius_hills'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_marius_hills'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_marius_hills')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_marius_hills')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_marius_hills'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_marius_hills')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_marius_hills')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_marius_hills'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_marius_hills')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_marius_hills')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_marius_hills'), '(CFixedPoint)0' )]"
@@ -28517,8 +28913,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_daedalus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_daedalus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_daedalus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_daedalus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_daedalus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_daedalus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_daedalus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_daedalus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_daedalus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_daedalus')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_daedalus'), '(CFixedPoint)0' )]"
@@ -29271,8 +29676,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_imbrium'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_imbrium'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_imbrium')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_imbrium')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_imbrium'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_imbrium')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_imbrium')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_imbrium'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_imbrium')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_imbrium')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_imbrium'), '(CFixedPoint)0' )]"
@@ -30025,8 +30439,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_venus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_venus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_venus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_venus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_venus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_venus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_venus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_venus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_venus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_venus')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_venus'), '(CFixedPoint)0' )]"
@@ -30795,8 +31218,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_mercury'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mercury'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mercury')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mercury')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mercury'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mercury')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mercury')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mercury'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mercury')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mercury')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_mercury'), '(CFixedPoint)0' )]"
@@ -31565,8 +31997,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_valles_marineris'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_valles_marineris'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_valles_marineris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_valles_marineris')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_valles_marineris'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_valles_marineris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_valles_marineris')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_valles_marineris'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_valles_marineris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_valles_marineris')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_valles_marineris'), '(CFixedPoint)0' )]"
@@ -32334,8 +32775,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_olympus_mons'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_olympus_mons'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_olympus_mons')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_olympus_mons')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_olympus_mons'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_olympus_mons')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_olympus_mons')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_olympus_mons'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_olympus_mons')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_olympus_mons')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_olympus_mons'), '(CFixedPoint)0' )]"
@@ -33119,8 +33569,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_hellas_planitia'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hellas_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hellas_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hellas_planitia')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hellas_planitia'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hellas_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hellas_planitia')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hellas_planitia'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hellas_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hellas_planitia')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_hellas_planitia'), '(CFixedPoint)0' )]"
@@ -33904,8 +34363,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_utopia_planitia'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_utopia_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_utopia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_utopia_planitia')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_utopia_planitia'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_utopia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_utopia_planitia')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_utopia_planitia'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_utopia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_utopia_planitia')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_utopia_planitia'), '(CFixedPoint)0' )]"
@@ -34689,8 +35157,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_arcadia_planitia'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_arcadia_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_arcadia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_arcadia_planitia')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_arcadia_planitia'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_arcadia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_arcadia_planitia')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_arcadia_planitia'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_arcadia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_arcadia_planitia')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_arcadia_planitia'), '(CFixedPoint)0' )]"
@@ -35474,8 +35951,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_ceres'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ceres'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ceres')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ceres')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ceres'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ceres')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ceres')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ceres'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ceres')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ceres')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_ceres'), '(CFixedPoint)0' )]"
@@ -36195,8 +36681,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_vesta'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_vesta'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_vesta')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_vesta')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_vesta'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_vesta')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_vesta')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_vesta'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_vesta')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_vesta')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_vesta'), '(CFixedPoint)0' )]"
@@ -36916,8 +37411,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_psyche'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_psyche'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_psyche')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_psyche')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_psyche'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_psyche')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_psyche')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_psyche'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_psyche')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_psyche')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_psyche'), '(CFixedPoint)0' )]"
@@ -37637,8 +38141,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_pallas'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pallas'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pallas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pallas')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pallas'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pallas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pallas')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pallas'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pallas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pallas')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_pallas'), '(CFixedPoint)0' )]"
@@ -38358,8 +38871,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_hygiea'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hygiea'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hygiea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hygiea')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hygiea'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hygiea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hygiea')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hygiea'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hygiea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hygiea')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_hygiea'), '(CFixedPoint)0' )]"
@@ -39063,8 +39585,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_io'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_io'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_io')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_io')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_io'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_io')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_io')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_io'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_io')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_io')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_io'), '(CFixedPoint)0' )]"
@@ -39784,8 +40315,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_europa'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_europa'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_europa')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_europa')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_europa'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_europa')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_europa')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_europa'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_europa')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_europa')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_europa'), '(CFixedPoint)0' )]"
@@ -40567,8 +41107,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_ganymede'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ganymede'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ganymede')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ganymede')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ganymede'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ganymede')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ganymede')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ganymede'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ganymede')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ganymede')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_ganymede'), '(CFixedPoint)0' )]"
@@ -41337,8 +41886,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_callisto'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_callisto'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_callisto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_callisto')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_callisto'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_callisto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_callisto')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_callisto'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_callisto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_callisto')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_callisto'), '(CFixedPoint)0' )]"
@@ -42107,8 +42665,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_himalia'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_himalia'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_himalia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_himalia')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_himalia'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_himalia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_himalia')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_himalia'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_himalia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_himalia')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_himalia'), '(CFixedPoint)0' )]"
@@ -42812,8 +43379,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_amalthea'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_amalthea'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_amalthea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_amalthea')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_amalthea'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_amalthea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_amalthea')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_amalthea'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_amalthea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_amalthea')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_amalthea'), '(CFixedPoint)0' )]"
@@ -43517,8 +44093,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_titan'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titan'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titan')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titan')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titan'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titan')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titan')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titan'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titan')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titan')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_titan'), '(CFixedPoint)0' )]"
@@ -44287,8 +44872,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_enceladus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_enceladus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_enceladus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_enceladus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_enceladus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_enceladus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_enceladus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_enceladus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_enceladus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_enceladus')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_enceladus'), '(CFixedPoint)0' )]"
@@ -45008,8 +45602,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_rhea'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_rhea'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_rhea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_rhea')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_rhea'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_rhea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_rhea')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_rhea'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_rhea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_rhea')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_rhea'), '(CFixedPoint)0' )]"
@@ -45713,8 +46316,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_mimas'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mimas'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mimas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mimas')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mimas'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mimas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mimas')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mimas'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mimas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mimas')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_mimas'), '(CFixedPoint)0' )]"
@@ -46418,8 +47030,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_iapetus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_iapetus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_iapetus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_iapetus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_iapetus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_iapetus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_iapetus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_iapetus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_iapetus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_iapetus')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_iapetus'), '(CFixedPoint)0' )]"
@@ -47123,8 +47744,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_titania'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titania'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titania')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titania')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titania'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titania')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titania')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titania'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titania')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titania')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_titania'), '(CFixedPoint)0' )]"
@@ -47844,8 +48474,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_oberon'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_oberon'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_oberon')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_oberon')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_oberon'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_oberon')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_oberon')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_oberon'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_oberon')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_oberon')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_oberon'), '(CFixedPoint)0' )]"
@@ -48549,8 +49188,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_miranda'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_miranda'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_miranda')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_miranda')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_miranda'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_miranda')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_miranda')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_miranda'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_miranda')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_miranda')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_miranda'), '(CFixedPoint)0' )]"
@@ -49254,8 +49902,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_ariel'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ariel'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ariel')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ariel')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ariel'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ariel')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ariel')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ariel'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ariel')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ariel')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_ariel'), '(CFixedPoint)0' )]"
@@ -49959,8 +50616,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_triton'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_triton'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_triton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_triton')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_triton'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_triton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_triton')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_triton'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_triton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_triton')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_triton'), '(CFixedPoint)0' )]"
@@ -50680,8 +51346,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_proteus'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_proteus'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_proteus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_proteus')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_proteus'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_proteus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_proteus')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_proteus'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_proteus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_proteus')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_proteus'), '(CFixedPoint)0' )]"
@@ -51385,8 +52060,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_pluto'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pluto'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pluto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pluto')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pluto'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pluto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pluto')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pluto'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pluto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pluto')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_pluto'), '(CFixedPoint)0' )]"
@@ -52106,8 +52790,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_eris'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_eris'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_eris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_eris')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_eris'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_eris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_eris')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_eris'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_eris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_eris')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_eris'), '(CFixedPoint)0' )]"
@@ -52811,8 +53504,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_makemake'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_makemake'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_makemake')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_makemake')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_makemake'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_makemake')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_makemake')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_makemake'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_makemake')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_makemake')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_makemake'), '(CFixedPoint)0' )]"
@@ -53516,8 +54218,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_haumea'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_haumea'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_haumea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_haumea')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_haumea'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_haumea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_haumea')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_haumea'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_haumea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_haumea')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_haumea'), '(CFixedPoint)0' )]"
@@ -54221,8 +54932,17 @@ types sr_sites_generated_rows_types
 			blockoverride "prio_3_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_prio_sedna'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "settler_people_roomy" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_sedna'), '(CFixedPoint)0' )]"
+				raw_text = "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_sedna')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_sedna')|K]#!"
+			}
 			blockoverride "settler_people" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_sedna'), '(CFixedPoint)1' )]"
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_sedna')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_sedna')|K]#!"
+			}
+			blockoverride "settler_people_full" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_sedna'), '(CFixedPoint)2' )]"
+				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_sedna')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_sedna')|K]#!"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_sedna'), '(CFixedPoint)0' )]"

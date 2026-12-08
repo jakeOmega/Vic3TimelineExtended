@@ -1879,19 +1879,47 @@ types space_race_widget_types
 			spacing = 4
 			margin_left = 28
 
+			### Its people and room, one cell shown by sr_disp_site_pop_fill_<key>
+			### (the owner, 2026-12-08): green while the people fill under three
+			### quarters of the room, white to 95%, yellow from there, so the
+			### colonies that want a Habitat next stand out.
 			widget = {
 				size = { 144 24 }
 				parentanchor = vcenter
 				tooltip = "je_space_race_widget_settlers_people_tt"
 
-				textbox = {
+				flowcontainer = {
+					direction = horizontal
 					parentanchor = left|vcenter
-					autoresize = yes
-					max_width = 144
-					align = left|nobaseline
-					using = te_sr_fontsize_row
-					elide = right
-					block "settler_people" {}
+					ignoreinvisible = yes
+
+					textbox = {
+						parentanchor = left|vcenter
+						autoresize = yes
+						max_width = 144
+						align = left|nobaseline
+						using = te_sr_fontsize_row
+						elide = right
+						block "settler_people_roomy" {}
+					}
+					textbox = {
+						parentanchor = left|vcenter
+						autoresize = yes
+						max_width = 144
+						align = left|nobaseline
+						using = te_sr_fontsize_row
+						elide = right
+						block "settler_people" {}
+					}
+					textbox = {
+						parentanchor = left|vcenter
+						autoresize = yes
+						max_width = 144
+						align = left|nobaseline
+						using = te_sr_fontsize_row
+						elide = right
+						block "settler_people_full" {}
+					}
 				}
 			}
 			### Its crews used / available (the owner, 2026-11-23), one cell shown
@@ -2763,7 +2791,13 @@ types space_race_widget_types
 						}
 						blockoverride "tile_value" {
 							te_sr_page_value = {
+								block "settler_people_roomy" {}
+							}
+							te_sr_page_value = {
 								block "settler_people" {}
+							}
+							te_sr_page_value = {
+								block "settler_people_full" {}
 							}
 						}
 					}
