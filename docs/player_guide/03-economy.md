@@ -843,14 +843,16 @@ A **privilege** is a standing arrangement that favors one firm or
 organization, and a **liability** one that restrains it. Each actor's page has
 a Privileges and Liabilities card: what it holds, for how long and at what
 upkeep, with the buttons that grant, impose, revoke and lift them. Some take a
-new name in a later era.
+new name in a later era. In game each grant is also a concept under the name
+below, linked from the line a button prints for it and from the actor's
+history, so its hover says what it does before you grant it.
 
 | Grant | For | Kind | What it does |
 |---|---|---|---|
 | Monopoly Charter | A firm with a cartel | Privilege | The charter (see [Petitions and the state's actions](#petitions-and-the-states-actions)) |
 | National Champion | A firm with a cartel, under Dirigiste Policy or National Champion Exemption | Privilege | Under Dirigiste Policy its cartel is legal and proven; under National Champion Exemption it can't be sued. It takes 15 authority, a quarter less under Dirigiste Policy, and the Petty Bourgeoisie resent it. It ends at no cost if you leave both laws |
 | Council Seat | A firm, except under Anarchy | Privilege | A Friendly Law presses it a quarter less, its press and foundation ceilings rise by 10 and its Connections grow 5 a year faster. It takes 15 authority, more or less under some laws, and the groups hostile to business resent it |
-| Guaranteed Procurement | A firm, except under Command Economy or Cooperative Ownership | Privilege | The treasury pays it a weekly sum set by its share of your buildings, up to 0.25% of GDP a year, credited to its Funds each quarter, and Survival and A Protected Market press it half as hard. It also takes 5 authority, more or less under some laws |
+| Procurement Contract | A firm, except under Command Economy or Cooperative Ownership | Privilege | The treasury pays it a weekly sum set by its share of your buildings, up to 0.25% of GDP a year, credited to its Funds each quarter, and Survival and A Protected Market press it half as hard. It also takes 5 authority, more or less under some laws |
 | Special Oversight | A firm | Liability | A state monitor on its books: the chance its secret holdings are exposed rises by up to 20 points over its first year (an Inquiry's 30 counts instead while one is open), its captured regulator's ceiling falls by 15 and the cap on its open campaign money is halved. It takes 20 bureaucracy, less under the secret police and consumer protection laws, and 10 authority if imposed |
 | Golden Share | A firm, except under Command Economy or Cooperative Ownership | Liability | Each quarter the treasury takes a fifth of what the firm earned outside its cartel's rents, and its Boldness falls by 5. It takes 10 bureaucracy, less under the interventionist laws and more under the free-market ones |
 | Compulsory IP Licensing | A firm with a laboratory, under Traditional or Strict IP Protection | Liability | Its patents are open to all comers: its laboratory works on the technology you are researching and its research counts a quarter more, but its edge over rivals is halved and its laboratory's and cartel's ceilings fall by 10. It takes 15 authority if imposed, less at war and under some laws, and the Industrialists resent it then. It ends at no cost if the firm loses its last laboratory or you leave both laws |
@@ -1443,7 +1445,8 @@ pays for, with the firm's Funds making up any shortfall. A laboratory whose
 firm has none of its own technologies left to research works on your current
 research. The laboratory's card
 says what the firm last funded, and the tab's overview totals what your firms
-funded over the last year. Your Intellectual Property law shapes the edge:
+funded over the last year. Both also give it as a share of a year of your
+innovation at today's rate. Your Intellectual Property law shapes the edge:
 
 | Intellectual Property law | For firms |
 |---|---|

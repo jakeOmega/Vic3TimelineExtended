@@ -450,12 +450,20 @@ internal_resettlement_rule = {
 # §7). Disabled makes the building unbuildable and stops the pulses, the
 # dedication ceremony and the Monuments journal entry. Every check is written
 # NOT = { has_game_rule = grand_monuments_disabled } (gm_system_enabled), so a
-# save started before the rule existed stays enabled.
+# save started before the rule existed stays enabled. Historical Only (the
+# owner, 2026-12-08: "can't build more, archeology still happens") runs the
+# system as Enabled but builds no new monument: no construction site, no
+# opportunity (gm_new_monuments_allowed). The 1836 landmarks, archaeology,
+# trophies, rededication and the journal entry run as under Enabled.
 grand_monuments_rule = {
 	default = grand_monuments_enabled
 
 	grand_monuments_enabled = {
 		flag = grand_monuments_enabled
+	}
+
+	grand_monuments_historical = {
+		flag = grand_monuments_historical
 	}
 
 	grand_monuments_disabled = {

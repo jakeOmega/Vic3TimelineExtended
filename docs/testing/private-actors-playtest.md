@@ -5139,3 +5139,33 @@ and counter-polarization. Every figure is a first guess, to be tuned only after 
      watch the movements that oppose its Demand for a decade: their radicalism under An Overmighty Rival while Cultural
      Friction strengthens the organization's own movement. Say whether the two together drive the country toward
      revolt too fast; the figures are tuned from this.
+
+### The owner's notes of 2026-12-08: research against a year, and each grant a concept (items 886 to 893; 2026-12-08)
+
+The owner, 2026-12-08: "Firm research - display relative to a year at current innovation, display with K/M when large
+enough", and "In 'Firm gains a procurement contract' - procurement contract should be a concept. Same for others.
+Nothing shows what many privileges do before you enact them now." (`private_actors.md` § Technology and § Privileges
+and Liabilities, "Each grant a concept".)
+
+886. **Research as a share.** A firm with a laboratory: its page's research line reads "Last funded: …, +N progress
+     (X% of a year's innovation), in …", where X% is the progress over a year of the country's weekly innovation
+     today. The overview's line reads "Firm Research: X% of a year's innovation (+N progress) over the last year".
+     Check one figure by hand against the country's innovation hover.
+887. **K and M.** With progress of 1,000 or more, the figure reads "1.2K" or the like, with no stray digits; under
+     1,000, a whole number. The ledger's research lines read the same way.
+888. **No innovation.** A country with no innovation shows a large share, not an error or a blank.
+889. **The grant buttons.** Hover each grant, impose, revoke and lift button (Name a Champion, Grant a Seat, Grant a
+     Contract, Patronage, State Media, the three agreed and imposed liabilities, Throttle, Charter, Levy, Recognize,
+     Ban). The first line opens on the grant's name as a link and says what it is in plain words ("We give the firm a
+     Procurement Contract, so the state becomes a standing buyer of its goods"), then its effects with figures, the
+     terms the system defines (Connections, Funds, Favor, Standing, Ceiling, Boldness, the goals) linked. Below it,
+     "The firm gains a …" links the same name. Say if a button shows no first line at all, and which.
+890. **The concepts.** In each of those tooltips the grant's name (Procurement Contract, Council Seat, Special
+     Oversight, …) is a link, and its hover gives what the grant does, its upkeep and its weight, with today's
+     figures. No raw key, no "[GetPlayer…]".
+891. **The ledger.** A firm's history after a grant reads "is given a Procurement Contract by the government" with the
+     name linked.
+892. **Privilege and Liability.** Their concepts link a few grants by name, and Liability's gives the 8 Favor a year
+     of an agreed one.
+893. **The contract's goals.** A firm with a contract: its Survival and A Protected Market pressures halve; its Cheaper
+     Inputs pressure does not. The tooltips now name the first two (they named Cheaper Inputs before).

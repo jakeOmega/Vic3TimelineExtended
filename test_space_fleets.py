@@ -1766,6 +1766,12 @@ class BatteryTest(unittest.TestCase):
         self.assertIn("space_militarization", _block("x = {" + building.split("unlocking_technologies = {", 1)[1], "x"))
         self.assertIn("owner ?= { sr_battery_may_build_government = yes }", building)
         self.assertIn("pmg_orbital_defense_battery", building)
+        # One level a state (the owner, 2026-12-08): the engine's cap, set to 1 in base_values.
+        self.assertIn("has_max_level = yes", building)
+        base = _block(_strip(_raw(ROOT / "common/static_modifiers/extra_modifiers.txt")), "INJECT:base_values")
+        self.assertRegex(base, r"\bstate_building_orbital_defense_battery_max_level_add = 1\b")
+        self.assertIn("state_building_orbital_defense_battery_max_level_add = {",
+                      _raw(ROOT / "common/modifier_type_definitions/mod_entity_modifier_types.txt"))
 
     def test_each_method_carries_its_figures_as_state_modifiers_only(self):
         expected = {"pm_orbital_battery_kinetic": {"state_orbital_battery_fire_add": 1.0},

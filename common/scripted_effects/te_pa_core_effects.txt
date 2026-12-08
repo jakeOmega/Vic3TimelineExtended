@@ -1677,6 +1677,8 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rs_last_tech TO = te_pa_r_rs_last_tech }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rs_last_amt TO = te_pa_r_rs_last_amt }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rs_last_month TO = te_pa_r_rs_last_month }
+			# The play-test notes of 2026-12-08: that progress as a share of a year of its home's innovation now.
+			set_variable = { name = te_pa_r_rs_last_share value = scope:te_pa_sync_firm.te_pa_rs_last_share_value }
 			# Task 6: its company town's kind and state, an arbitration's end, and whether its case is a labor case.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_harsh TO = te_pa_r_town_harsh }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_town_state TO = te_pa_r_town_state }

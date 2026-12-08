@@ -10,6 +10,8 @@
 	# Electricity. Six technologies raise it to 1 (power_grid_values.txt).
 	country_grid_transmission_efficiency_add = 0.75
 	state_building_un_headquarters_max_level_add = 1
+	# Ground-to-Orbit Batteries: one level a state (05_zz_te_sr_orbital_defense_battery.txt).
+	state_building_orbital_defense_battery_max_level_add = 1
 
 	# Homeland creation/removal base thresholds (state-level; modified by laws, techs, decrees, buildings)
 	# Creation base 0.60 = "normal" 60% of state pop; citizenship + minority-rights laws push it

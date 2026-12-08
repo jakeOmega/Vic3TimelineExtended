@@ -478,6 +478,23 @@ concept_te_pa_pv_privilege = {}
 concept_te_pa_pv_liability = {}
 concept_te_pa_pv_entr = {}
 concept_te_pa_pv_burden = {}
+# Each grant's own (owner, 2026-12-08: "'Firm gains a procurement contract' - procurement contract should be a
+# concept. Same for others"): what it does, its upkeep, its gate and who resents it, linked from the line its grant
+# prints (te_pa_pv_*_set_tt) and from the buttons' does lines. Special Oversight is one for a firm's and an
+# organization's (ovs, ovo).
+concept_te_pa_pv_charter = {}
+concept_te_pa_pv_champ = {}
+concept_te_pa_pv_seat = {}
+concept_te_pa_pv_proc = {}
+concept_te_pa_pv_oversight = {}
+concept_te_pa_pv_gold = {}
+concept_te_pa_pv_ip = {}
+concept_te_pa_pv_levy = {}
+concept_te_pa_pv_recog = {}
+concept_te_pa_pv_pat = {}
+concept_te_pa_pv_media = {}
+concept_te_pa_pv_thr = {}
+concept_te_pa_pv_ban = {}
 # The rights track's third pass (2026-11-30): the reach of a petition for investment rights, how attainable the rights
 # are against the country that grants them, and its words as keywords, as the reasons are (te_pa_rp_box_word,
 # te_pa_rp_row_word, te_pa.160's reach sentence; te_pa_rights_triggers.txt § The grantor and the reach).

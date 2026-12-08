@@ -744,7 +744,9 @@ with. It costs nothing to maintain and needs only a small caretaker staff.
 A monument's **grandeur** starts at what its levels were worth when they were
 built and grows as the monument ages (see [A finished monument and its
 age](#a-finished-monument-and-its-age)). The Grand Monuments game rule can
-switch the system off.
+switch the system off. Its Historical Only setting keeps the system but builds
+nothing new: the monuments standing in 1836 and those dug up are all there
+will be, and no country can raise one or is offered an opportunity.
 
 A monument is impressive for what it cost its time. In 1836 a level adds 5
 grandeur, and in a world ten times as rich it adds a tenth as much: 5 times the
