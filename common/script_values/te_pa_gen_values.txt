@@ -34742,11 +34742,11 @@ te_pa_gen_pv_rva_seat = { value = te_pa_gen_pv_seat_rv_appr multiply = te_pa_gen
 
 # proc: Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the
 # firm's share of the country's building levels and is paid into its Funds; a law prices its authority, not
-# the contract.
-te_pa_gen_pv_proc_weight = 2
-te_pa_gen_pv_proc_rv_griev = 3
-te_pa_gen_pv_proc_rv_favor = -30
-te_pa_gen_pv_proc_rv_appr = -3
+# the contract. Weight 1 (the owner, 2026-12-08), 2 until then; its revocation a weight-1 grant's since.
+te_pa_gen_pv_proc_weight = 1
+te_pa_gen_pv_proc_rv_griev = 2
+te_pa_gen_pv_proc_rv_favor = -20
+te_pa_gen_pv_proc_rv_appr = -2
 te_pa_gen_pv_gfv_proc = { value = te_pa_gen_pv_proc_weight multiply = te_pa_pv_grant_favor }
 te_pa_gen_pv_proc_up_exp = { value = te_pa_pv_proc_week_value }
 te_pa_gen_pv_proc_up_auth = 25
@@ -34779,7 +34779,7 @@ te_pa_gen_pv_upk_proc_exp = { value = te_pa_gen_pv_proc_up_exp min = 0 }
 te_pa_gen_pv_upk_proc_auth = { value = te_pa_gen_pv_proc_up_auth multiply = te_pa_gen_pv_law_proc min = 0 }
 te_pa_gen_pv_part_proc = {
 	value = 0
-	if = { limit = { has_variable = te_pa_pv_proc } value = te_pa_gen_pv_tf_proc multiply = 2 }
+	if = { limit = { has_variable = te_pa_pv_proc } value = te_pa_gen_pv_tf_proc multiply = 1 }
 }
 te_pa_gen_pv_rv_mult_proc = {
 	value = te_pa_gen_pv_entr_value
@@ -34797,7 +34797,8 @@ te_pa_gen_pv_rva_proc = { value = te_pa_gen_pv_proc_rv_appr multiply = te_pa_gen
 # (the larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap
 # halved.
 te_pa_gen_pv_ovs_weight = 1
-te_pa_gen_pv_ovs_up_bur = 20
+te_pa_gen_pv_ovs_bur_share = 0.2
+te_pa_gen_pv_ovs_up_bur = { value = te_pa_gen_pv_ovs_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_ovs_up_auth = 50
 te_pa_gen_pv_age_ovs = {
 	value = 0
@@ -34832,7 +34833,8 @@ te_pa_gen_pv_neg_ovs = { value = 0 if = { limit = { has_variable = te_pa_pv_ovs 
 # gold: Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the
 # treasury each quarter, by the Levy's route; Boldness -5.
 te_pa_gen_pv_gold_weight = 1
-te_pa_gen_pv_gold_up_bur = 10
+te_pa_gen_pv_gold_bur_share = 0.1
+te_pa_gen_pv_gold_up_bur = { value = te_pa_gen_pv_gold_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_age_gold = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_gold } value = te_history_month_index subtract = var:te_pa_pv_gold min = 0 }
@@ -34976,7 +34978,8 @@ te_pa_gen_pv_pat_rv_griev = 2
 te_pa_gen_pv_pat_rv_favor = -20
 te_pa_gen_pv_pat_rv_appr = -2
 te_pa_gen_pv_gfv_pat = { value = te_pa_gen_pv_pat_weight multiply = te_pa_pv_grant_favor }
-te_pa_gen_pv_pat_up_bur = 20
+te_pa_gen_pv_pat_bur_share = 0.2
+te_pa_gen_pv_pat_up_bur = { value = te_pa_gen_pv_pat_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_pat_up_auth = 50
 te_pa_gen_pv_age_pat = {
 	value = 0
@@ -35077,7 +35080,8 @@ te_pa_gen_pv_rva_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_g
 # (the larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong
 # Privacy Rights.
 te_pa_gen_pv_ovo_weight = 1
-te_pa_gen_pv_ovo_up_bur = 20
+te_pa_gen_pv_ovo_bur_share = 0.2
+te_pa_gen_pv_ovo_up_bur = { value = te_pa_gen_pv_ovo_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_ovo_up_auth = 50
 te_pa_gen_pv_age_ovo = {
 	value = 0
@@ -35539,6 +35543,9 @@ te_pa_gen_pvp_rvf15_media = { value = te_pa_gen_pv_media_rv_favor multiply = te_
 te_pa_gen_pvp_rva15_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_gen_pvp_rv15_mult_media round = yes min = te_pa_pv_appr_most_neg }
 # Container scope, a row: the same, read on the row's actor (te_pa_r_firm: a company, or an organization's
 # movement).
+te_pa_gen_pvr_bur_unit = { value = 0 var:te_pa_r_firm ?= { add = te_pa_pv_bur_unit_value } }
+te_pa_gen_pvr_bur_size = { value = 0 var:te_pa_r_firm ?= { add = te_pa_pv_size_factor_value } }
+te_pa_gen_pvr_imp_appr = { value = 0 var:te_pa_r_firm ?= { add = te_pa_sa_backers_pts } }
 te_pa_gen_pvr_e = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_entr_value } }
 te_pa_gen_pvr_b = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_burden_value } }
 te_pa_gen_pvr_bd_entr = { value = 0 var:te_pa_r_firm ?= { add = te_pa_bd_entr_value } }

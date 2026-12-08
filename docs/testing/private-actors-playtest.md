@@ -4956,8 +4956,8 @@ Exemption. Every figure is a first guess.
      years off, and the modifiers come back at the month.
 827. **A revolution.** A revolution's winner keeps the champions its companies carried over, and the modifiers come
      back at its first month.
-828. **The names.** Before Corporate Management the champion reads Crown Favorite, then National Champion, and after
-     Computer Networks Sovereign Strategic Enterprise, on the card and the ledger.
+828. **The names.** Before Corporate Management the champion reads Protected Enterprise, then National Champion, and
+     after Computer Networks Strategic Enterprise, on the card and the ledger (the names of 2026-12-08).
 829. **An organization's card.** A Moderate Union's page shows its Privileges and Liabilities card with Recognize and Ban
      It; Revoke's hover gives the scaled cost (2 Grievance and 30 Favor at first), and the ban shows as Proscription.
 
@@ -4996,7 +4996,7 @@ first guess.
      grant, kept at each quarter; its interest group shows Patronage (+1 approval, up to 3 for three organizations).
      Revoke it: both go.
 841. **Patronage's price.** Under Elected Bureaucrats and Open Government a grant costs 6 legitimacy (Privilege
-     Legitimacy); under Appointed Bureaucrats its 20 bureaucracy and 50 authority read 15 and 37.5.
+     Legitimacy); under Appointed Bureaucrats its bureaucracy and its 50 authority read three quarters of their base (37.5 authority).
 842. **Patronage's resentment.** The governing groups that oppose the organization's Demand each lose a point of
      approval; a group that backs it or stands neutral does not.
 843. **Banning.** Ban an organization holding patronage: the grant ends at once (ledger 493), and its movement's calm and
@@ -5005,10 +5005,10 @@ first guess.
      a seat; at war, a Favored arms or shipbuilding firm a contract; and a Favored, Militant organization whose group
      governs patronage. One grant a quarter, none to an actor that already holds a privilege, none again to the same one
      within ten years.
-845. **The names.** Before Corporate Management the three read Royal Trade Council, Royal Purveyor and Royal Sinecures
-     and Prefects; after it Sectoral Advisory Board, Defense and Infrastructure Prime Contractor and Coalition Ministry
-     and Civil-Service Quotas; after Computer Networks Strategic Resource Directorate, Megaproject Anchor Tenant and
-     Technocratic Directorate Appointments, on the cards and in the ceilings' and militancy's hovers.
+845. **The names.** Before Corporate Management the three read Board of Trade Seat, Purveyance Charter and Sinecures
+     and Prefectures; after it Sectoral Advisory Board, Standing State Contract and Civil-Service Quotas; after Computer
+     Networks Policy Council Seat, Standing Procurement and Directorate Appointments, on the cards and in the ceilings'
+     and militancy's hovers.
 
 ### Privileges and liabilities, package 3: Special Oversight and Golden Share (items 846 to 861; 2026-12-07)
 
@@ -5029,8 +5029,8 @@ organization (covert under the liberal rights laws), and Golden Share. Every fig
      Let It Lapse ends the oversight free (ledger 504); Enforce It keeps it, now imposed, at the imposition's cost (503).
 850. **The AI and te_pa.480.** In an unattended run an AI government never agrees a liability; given one by console, it
      lets the agreement lapse.
-851. **Oversight's price.** Under the Ministry of Intelligence and Security a firm's 20 bureaucracy reads 15; with
-     Central Archives researched too, 13.
+851. **Oversight's price.** Under the Ministry of Intelligence and Security a firm's bureaucracy reads three quarters
+     of its base; with Central Archives researched too, about two thirds (0.65).
 852. **An organization's oversight.** Impose Oversight on a Militant organization: Grievance +1, its own group's approval
      falls (no executive's), the hover names no firm; its militancy hover gains Burden's 3; its cells' ceiling hover
      shows −10; its exposure chance hover rises as a firm's does.
@@ -5042,16 +5042,16 @@ organization (covert under the liberal rights laws), and Golden Share. Every fig
 855. **Golden Share.** Impose a Golden Share on a firm with Funds: at the next quarter, after the Levy, its Funds fall by
      a fifth of its earnings outside its cartel's rents, and the card's line shows the take; its Boldness hover shows
      −5.
-856. **Golden Share's laws.** Under Laissez-Faire its 10 bureaucracy reads 15; under Interventionism 7.5. Enact Command
+856. **Golden Share's laws.** Under Laissez-Faire its bureaucracy reads 1.5 times its base; under Interventionism 0.75. Enact Command
      Economy: it ends at the month (ledger 516), and the buttons are grayed with the law named.
 857. **Lifting.** Lift the Oversight and Give Up the Share cost nothing, in either mode (ledger 502, 507, 512); a
      negotiated one's yearly charge stops.
 858. **The AI's oversight.** In an unattended run an AI government that has nothing else to grant puts its most powerful
      Restrained firm at the Market Power line under imposed oversight (ledger 501), none again to the same firm within
      ten years.
-859. **The names.** Before Corporate Management the three read Crown Auditor, Police Surveillance Warrant and Crown
-     Shareholding; after it Antitrust Consent Decree and Monitor, Foreign-Agent Designation and State Golden Share; after
-     Computer Networks Algorithmic Compliance Telemetry, Civic-Mesh Risk Flagging and Sovereign Equity Stake.
+859. **The names.** Before Corporate Management the three read Resident Auditor, Police Surveillance and State
+     Shareholding; after it Court-Appointed Monitor, Watch-List Designation and Golden Share; after Computer Networks
+     Compliance Telemetry, Algorithmic Risk Flagging and Sovereign Equity Stake.
 860. **Off and on.** Switch the rule off with oversight, a golden share and a scandal standing, and on again a year
      later: the years held read as before the switch, and the scandal's months left are what they were.
 861. **Teardown.** Switch the rule off with a scandal standing: the modifier goes, and any pending ask is dropped.
@@ -5096,9 +5096,9 @@ organization (Throttling covert under the speech and assembly laws). Every figur
 874. **U1: Throttling slows a movement.** A throttled movement's support, over the years after the throttling, against
      its trend before it: it should grow more slowly, as a Rally's speeds it. If it does not, Throttling works through
      the organization alone (its ceiling and its dues).
-875. **The names.** Before Corporate Management: Crown Patent Override, Official Gazette License and Stamp-Duty
-     Harassment; after it Compulsory Pharmaceutical and Semiconductor Licensing, Public Broadcast Access and Fairness
-     Exclusion; after Computer Networks Open-Weights Mandate, Civic-Mesh Priority and Algorithmic Shadow-Banning.
+875. **The names.** Before Corporate Management: Patent Override, Official Gazette Access and Stamp-Duty Harassment;
+     after it Compulsory License, Public Broadcast Access and Broadcast Exclusion; after Computer Networks Open Licensing
+     Mandate, Platform Priority and Shadow-Banning.
 
 ### Privileges and liabilities, package 5: the overmighty line (items 876 to 885; 2026-12-08)
 
@@ -5357,3 +5357,32 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
      not `42000000`, and under 1,000 whole (`850`, not `0.85K`). A raw `te_pa_fig_` key in any of them means the
      switch's branches lost their data context there (the two script-printed event tooltips take plain `|K` for that
      reason).
+
+### The grants' fixes: the popup's layout, era names, approval, bureaucracy's scale (items 938 to 944; 2026-12-08)
+
+938. **The popup's layout.** Open a liability's popup, not held: the upkeep, yearly and ages rows sit in one
+     full-width box headed Either Way; Negotiated and Imposed below it; and the two buttons in a row under both
+     columns, their left edges 340 apart and level with each other however tall either column is. A privilege's popup
+     and a held grant's keep their three parts, with the new button under them.
+939. **Era-named buttons.** Each button reads a verb and the grant's era name (Grant Board of Trade Seat, Negotiate
+     Resident Auditor, Impose Golden Share, Cancel Standing State Contract, Give Up Sovereign Equity Stake). The longest,
+     at each era (Algorithmic Risk Flagging, Sinecures and Prefectures, Open Licensing Mandate), fits or shrinks and
+     elides on the right, never past the button's edge.
+940. **The approval row.** In an Imposed column: "Approval −N from the <group> for five years", the group a firm's
+     executive's or an organization's own, N 1 to 4. Impose it: the group's approval breakdown shows the same N under
+     the actions' modifier. A firm at Standing 30 or above reads "None, at its Standing", and imposing costs no approval.
+     No cost line reads "some approval" (the Levy's included); Proscription's column has no Approval row.
+941. **Bureaucracy scales.** Golden Share on a firm with about 2% of the buildings in a country of 10 million people
+     in incorporated states: Privilege Bureaucracy rises by about 10 (a level's 100 × 10%); in one of 50 million, about
+     50; in one of 500,000, 1 (the floor of 10 × 10%). A firm with 8% of the buildings takes double, one with 0.5% half.
+     The upkeep row's hover gives the share, the level and the size. An organization's oversight follows its
+     movement's support against 10%.
+942. **The level for the player.** As the player, the level follows a month after incorporating a large state (a
+     cached figure, `te_pa_pv_bur_unit`, filled monthly and at a grant), and doesn't lag a year behind as the AI's own
+     vanilla cache would.
+943. **The concepts.** The Golden Share's, Special Oversight's and Patronage's concepts and the oversight, share and
+     patronage buttons' lines read the bureaucracy "for a firm (an organization, an actor) of middling size": the
+     country's level times the share, never 0 and never half of it.
+944. **The contract at weight 1.** Granting a contract pays 10 Favor (not 20); a firm with a charter and a contract is
+     not Entitled at once (3), and reaches 3.75 at fifteen years; revoking costs 2 Grievance, 20 Favor and 2 approval at
+     tenure 0.

@@ -1675,7 +1675,9 @@ class AuditsTest(unittest.TestCase):
               # The grant picker: the curves' ends its "with it" copies read (te_pa_ml_burden_most) and Recognize's
               # Favor rule (te_pa_osa_recog_fv, te_pa_osa_v_recog_fv)
               "common/script_values/te_pa_org_values.txt",
-              "common/script_values/te_pa_osa_values.txt")
+              "common/script_values/te_pa_osa_values.txt",
+              # and the approval an imposition costs, in whole points (te_pa_sa_backers_pts, 2026-12-08)
+              "common/script_values/te_pa_actions_values.txt")
 
     @classmethod
     def setUpClass(cls):

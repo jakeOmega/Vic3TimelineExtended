@@ -859,19 +859,26 @@ history, so its hover says what it does before you grant it.
 | National Champion | A firm with a cartel, under Dirigiste Policy or National Champion Exemption | Privilege | Under Dirigiste Policy its cartel is legal and proven; under National Champion Exemption it can't be sued. It takes 75 authority, a quarter less under Dirigiste Policy, and the Petty Bourgeoisie resent it. It ends at no cost if you leave both laws |
 | Council Seat | A firm, except under Anarchy | Privilege | A Friendly Law presses it a quarter less, its press and foundation ceilings rise by 10 and its Connections grow 5 a year faster. It takes 75 authority, more or less under some laws, and the groups hostile to business resent it |
 | Procurement Contract | A firm, except under Command Economy or Cooperative Ownership | Privilege | The treasury pays it a weekly sum set by its share of your buildings, up to 0.25% of GDP a year, credited to its Funds each quarter, and Survival and A Protected Market press it half as hard. It also takes 25 authority, more or less under some laws |
-| Special Oversight | A firm | Liability | A state monitor on its books: the chance its secret holdings are exposed rises by up to 20 points over its first year (an Inquiry's 30 counts instead while one is open), its captured regulator's ceiling falls by 15 and the cap on its open campaign money is halved. It takes 20 bureaucracy, less under the secret police and consumer protection laws, and 50 authority if imposed |
-| Golden Share | A firm, except under Command Economy or Cooperative Ownership | Liability | Each quarter the treasury takes a fifth of what the firm earned outside its cartel's rents, and its Boldness falls by 5. It takes 10 bureaucracy, less under the interventionist laws and more under the free-market ones |
+| Special Oversight | A firm | Liability | A state monitor on its books: the chance its secret holdings are exposed rises by up to 20 points over its first year (an Inquiry's 30 counts instead while one is open), its captured regulator's ceiling falls by 15 and the cap on its open campaign money is halved. It takes 20% of an institution level's bureaucracy, less under the secret police and consumer protection laws, and 50 authority if imposed |
+| Golden Share | A firm, except under Command Economy or Cooperative Ownership | Liability | Each quarter the treasury takes a fifth of what the firm earned outside its cartel's rents, and its Boldness falls by 5. It takes 10% of an institution level's bureaucracy, less under the interventionist laws and more under the free-market ones |
 | Compulsory IP Licensing | A firm with a laboratory, under Traditional or Strict IP Protection | Liability | Its patents are open to all comers: its laboratory works on the technology you are researching and its research counts a quarter more, but its edge over rivals is halved and its laboratory's and cartel's ceilings fall by 10. It takes 75 authority if imposed, less at war and under some laws, and the Industrialists resent it then. It ends at no cost if the firm loses its last laboratory or you leave both laws |
 | Cartel Rent Levy | A firm with a legal, proven cartel | Liability | Each quarter the treasury takes half of a quarter's cartel rents from the firm's Funds; Grievance +1 when imposed |
 | Legal Recognition | An organization | Privilege | Lowers its militancy (see [Organizations and militancy](07-social-movements.md#organizations-and-militancy)) |
-| Patronage Appointments | An organization that isn't banned, except under Anarchy | Privilege | Its militancy falls by 15, its Connections grow 5 a year faster, its open body's ceiling rises by 10 and its cells' and armed wing's fall by 10. Its movement is calmer and its group approves of you a little more. It takes 20 bureaucracy and 50 authority, less under some laws, and 3 legitimacy under each of five laws that open the state to scrutiny, and the governing groups that oppose its Demand resent it |
+| Patronage Appointments | An organization that isn't banned, except under Anarchy | Privilege | Its militancy falls by 15, its Connections grow 5 a year faster, its open body's ceiling rises by 10 and its cells' and armed wing's fall by 10. Its movement is calmer and its group approves of you a little more. It takes 20% of an institution level's bureaucracy and 50 authority, less under some laws, and 3 legitimacy under each of five laws that open the state to scrutiny, and the governing groups that oppose its Demand resent it |
 | State Media Access | An organization that isn't banned, once Mass Communication is researched | Privilege | Its movement draws people 10% more, 15% after Mass Media and 20% after Social Media, and its Standing rises by 10. It takes 50 authority, less under the censorship laws, and under Protected Speech, Right of Assembly, Open Government or Net Neutrality more, with 2 legitimacy. It can't stand beside Targeted Throttling |
 | Special Oversight | An organization that isn't banned | Liability | Police watch it: the chance its secrets are exposed rises as a firm's does, and its cells' ceiling falls by 10. Under Guaranteed Liberties or Strong Privacy Rights the watch is secret, and each year it may come out: the organization's Grievance jumps by 2 and you lose 5 legitimacy for five years. Its upkeep is a firm's. A ban ends it |
 | Targeted Throttling | An organization that isn't banned, once Mass Communication is researched | Liability | Its movement draws people 10% less, by the same steps as State Media Access, and its open body's ceiling falls by 10. Imposed only, for 50 authority, less under the censorship laws. Under the four laws that make State Media Access cost more it is secret, and may come out as Special Oversight does. A ban ends either |
 | Proscription | An organization | Liability | The ban |
 
+The bureaucracy a grant takes grows with your country, as an institution's
+does. An institution level costs 1 bureaucracy for each 100,000 people in your
+incorporated states, at least 10, and a grant takes its share of that. A
+larger actor takes more, up to double, and a smaller one as little as half: a
+firm by its share of your buildings, an organization by its movement's
+support. The popup gives the figure for the actor you are looking at.
+
 Granting a privilege earns you the actor's Favor at once, 10 a point of weight
-(so 20 for a National Champion or a Procurement Contract, 10 for the rest), once
+(so 20 for a National Champion, 10 for the rest), once
 in ten years for the same grant. A charter and recognition pay by their own
 rules. An actor's privileges add up to its **Entrenchment**, their weights
 growing a quarter heavier over fifteen years of **Tenure**. Entrenchment makes a firm bolder,
@@ -903,7 +910,8 @@ costs nothing.
 Special Oversight, Golden Share and Compulsory IP Licensing can be imposed in two ways, which the grant's
 popup sets side by side. **Imposed**
 against the actor's will, they cost Grievance, Favor and approval at once, as
-the state's actions do, and count toward Burden. **Negotiated**, by agreement, they cost
+the state's actions do, and count toward Burden. The popup names the interest
+group that loses approval and by how much. **Negotiated**, by agreement, they cost
 none of that and no Burden, but you pay the actor 8 Favor a year, and you can
 only agree while you hold a year's worth. When you can't pay, the actor asks
 what you mean to do: let the agreement lapse, at no cost, or enforce it, at the

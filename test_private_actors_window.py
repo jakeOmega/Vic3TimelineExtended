@@ -374,9 +374,9 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
-TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "proc", "ban")},
-                **{f"pv_{g}": {"1"} for g in ("seat", "oversight", "gold", "ip", "levy", "recog", "pat", "media",
-                                              "thr")}}
+TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ban")},
+                **{f"pv_{g}": {"1"} for g in ("seat", "proc", "oversight", "gold", "ip", "levy", "recog", "pat",
+                                              "media", "thr")}}
 # A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
 # actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to
 # fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave. Favor and Privilege
@@ -1136,7 +1136,7 @@ class WindowTest(unittest.TestCase):
                         at = body.index(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\"")
                         self.assertEqual(body.count(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\""), 1)
                         slot = body[:at][body[:at].rindex("blockoverride "):]
-                        self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "column_button"')))
+                        self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "slot_button"')))
                 continue
             body = _type_body(self.gui, home)
             for action in actions:

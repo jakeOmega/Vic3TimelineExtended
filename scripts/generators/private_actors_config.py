@@ -2280,7 +2280,10 @@ class PvGrant:
     var: str            # the variable that holds it, the month it began
     weight: int         # its size, read by Entrenchment (a privilege) or Burden (a coerced liability): 1 or 2
     # (axis, base) pairs: auth, bur (bureaucracy), exp (pounds a week), legit; summed by country. A base is a number, or
-    # the name of a script value in the actor's scope (a sum that follows the actor, as Guaranteed Procurement's)
+    # the name of a script value in the actor's scope (a sum that follows the actor, as Guaranteed Procurement's). A
+    # bureaucracy base is a share of one institution level in the actor's country, which the generator multiplies by
+    # te_pa_pv_bur_scale_value: the level there (1 a 100,000 incorporated people, at least 10) times the actor's size,
+    # 0.5 to 2 (the owner, 2026-12-08: bureaucracy "is a capacity that scales with population")
     upkeep: tuple = ()
     modes: tuple = ()   # a liability's: ("coerced",), ("negotiated", "coerced"); a privilege's is ()
     revoke: tuple = (0, 0, 0)  # (Grievance, Favor, approval) at tenure 0: a privilege's revocation cost (§ 5.5)
@@ -2326,20 +2329,20 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_seat_1", "te_pa_pv_name_seat_2", "te_pa_pv_name_seat_3"),
             why="Council Seat (§ 7.2, grant 1): a voice where laws are made. A Friendly Law's pressure x0.75, the press's "
                 "and the foundation's ceilings higher, Connections faster; the groups hostile to business resent it"),
-    PvGrant("proc", "firm", "privilege", "te_pa_pv_proc", 2,
-            upkeep=(("exp", "te_pa_pv_proc_week_value"), ("auth", 25)), revoke=(3, -30, -3), pays_favor=True,
+    PvGrant("proc", "firm", "privilege", "te_pa_pv_proc", 1,
+            upkeep=(("exp", "te_pa_pv_proc_week_value"), ("auth", 25)), revoke=(2, -20, -2), pays_favor=True,
             law_priced=True, law_axes=("auth",),
             names=("te_pa_pv_name_proc_1", "te_pa_pv_name_proc_2", "te_pa_pv_name_proc_3"),
             why="Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the "
                 "firm's share of the country's building levels and is paid into its Funds; a law prices its authority, "
-                "not the contract"),
-    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 20), ("auth", 50)),
+                "not the contract. Weight 1 (the owner, 2026-12-08), 2 until then; its revocation a weight-1 grant's since"),
+    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 0.2), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             names=("te_pa_pv_name_ovs_1", "te_pa_pv_name_ovs_2", "te_pa_pv_name_ovs_3"),
             why="Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year (the "
                 "larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap "
                 "halved"),
-    PvGrant("gold", "firm", "liability", "te_pa_pv_gold", 1, upkeep=(("bur", 10),), modes=("negotiated", "coerced"),
+    PvGrant("gold", "firm", "liability", "te_pa_pv_gold", 1, upkeep=(("bur", 0.1),), modes=("negotiated", "coerced"),
             law_priced=True, neg_favor=8,
             names=("te_pa_pv_name_gold_1", "te_pa_pv_name_gold_2", "te_pa_pv_name_gold_3"),
             why="Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the "
@@ -2357,7 +2360,7 @@ PV_GRANTS: tuple = (
     PvGrant("recog", "org", "privilege", "te_pa_org_recog", 1, revoke=(2, -30, 0),
             names=("te_pa_pv_name_recog",) * 3,
             why="Recognize (§ 4.4): Revoke's cost today is the base"),
-    PvGrant("pat", "org", "privilege", "te_pa_pv_pat", 1, upkeep=(("bur", 20), ("auth", 50)), revoke=(2, -20, -2),
+    PvGrant("pat", "org", "privilege", "te_pa_pv_pat", 1, upkeep=(("bur", 0.2), ("auth", 50)), revoke=(2, -20, -2),
             pays_favor=True,
             resented_by="demand_hostile", law_priced=True, law_legit=True,
             names=("te_pa_pv_name_pat_1", "te_pa_pv_name_pat_2", "te_pa_pv_name_pat_3"),
@@ -2370,7 +2373,7 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_media_1", "te_pa_pv_name_media_2", "te_pa_pv_name_media_3"),
             why="State Media Access (§ 7.2, grant 6): its movement's attraction +0.10, more with Mass Media and Social "
                 "Media, Standing's anchor +10; dearer, and legitimacy, under the laws that protect speech"),
-    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 20), ("auth", 50)),
+    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 0.2), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             covert_law="te_pa_pv_ovo_covert_law",
             names=("te_pa_pv_name_ovo_1", "te_pa_pv_name_ovo_2", "te_pa_pv_name_ovo_3"),
@@ -2408,6 +2411,9 @@ class PvPick:
     # The Favor a grant pays when made, where it pays by a rule of its own (the charter's and Recognize's, PvGrant's
     # pays_favor False): (its amount, the actor-scope trigger under which it pays now). None: none, or the frame's.
     favor: tuple = None
+    # A liability's Imposed column names the group whose approval imposing it costs, and the points (te_pa_sa_cost's
+    # full size: te_pa_sa_backers_pts). False where imposing it costs approval by a rule of its own (the ban's).
+    imp_appr: bool = True
 
 
 _ICONS = "gfx/interface/icons/"
@@ -2474,7 +2480,7 @@ PV_PICKER: tuple = (
     PvPick("ban", _ICONS + "private_actors_icons/pv_ban.dds",
            (("imp", "te_pa_osa_ban_sgui", "te_pa_osa_ban_btn", "te_pa_osa_ban_btn_tt"),
             ("lift", "te_pa_osa_lift_sgui", "te_pa_osa_lift_btn", "te_pa_osa_lift_btn_tt")),
-           now_rows=(("now", True),), year_rows=(("under", True), ("mil", False), ("dues", False))),
+           now_rows=(("now", True),), year_rows=(("under", True), ("mil", False), ("dues", False)), imp_appr=False),
 )
 
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.

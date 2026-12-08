@@ -54,6 +54,18 @@ te_pa_sa_backers_half = {
 	value = te_pa_sa_backers_full
 	multiply = te_pa_sa_half
 }
+# Actor scope (a firm or an organization). The whole points of approval a full action costs its group now, as
+# te_pa_sa_backers_apply's ladder sets them: under half a point none, then the nearest whole point, at most
+# te_pa_sa_backers_max. The grant picker prints it beside the group's name (te_pa_gen_pvr_imp_appr), so the line says
+# what an imposition costs instead of "some approval" (the owner, 2026-12-08). test_pa_privileges.py holds it to the
+# ladder.
+te_pa_sa_backers_pts = {
+	value = te_pa_sa_cost_share
+	multiply = te_pa_sa_backers_max
+	add = 0.5
+	floor = yes
+	max = te_pa_sa_backers_max
+}
 te_pa_sa_radicals_full = {
 	value = 0
 	if = {

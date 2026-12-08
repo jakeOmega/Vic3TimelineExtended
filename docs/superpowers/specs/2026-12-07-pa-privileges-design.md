@@ -546,6 +546,19 @@ Each grant has three names for each kind, chosen by technology (E7) through cust
 and the tooltips all read the name. The proposal's names are kept below. Technology is a name change and a scale of
 effect strength, not a gate, except for grants that belong to an era (Media Access needs Mass Communication).
 
+**Amended 2026-12-08** (the owner: "make era names generic and regime-neutral", Purveyance Charter → Standing State
+Contract → Standing Procurement the example; no crown in a republic, no megaprojects). § 7.2's names below are the
+proposal's; the names in force are `te_pa_pv_name_<id>_<1-3>` and `private_actors.md`'s table: Protected Enterprise →
+National Champion → Strategic Enterprise; Board of Trade Seat → Sectoral Advisory Board → Policy Council Seat;
+Purveyance Charter → Standing State Contract → Standing Procurement; Resident Auditor → Court-Appointed Monitor →
+Compliance Telemetry; State Shareholding → Golden Share → Sovereign Equity Stake; Patent Override → Compulsory
+License → Open Licensing Mandate; Sinecures and Prefectures → Civil-Service Quotas → Directorate Appointments; Official
+Gazette Access → Public Broadcast Access → Platform Priority; Police Surveillance → Watch-List Designation →
+Algorithmic Risk Flagging; Stamp-Duty Harassment → Broadcast Exclusion → Shadow-Banning. The same day: Guaranteed
+Procurement weighs 1, its revocation a weight-1 grant's; a grant's bureaucracy is a share of one institution level in
+its country times the actor's size (`private_actors.md` § Privileges and Liabilities, Upkeep); and the popup names the group and points
+an imposition costs.
+
 ## 7. The grants
 
 ### 7.1 The four folded grants
@@ -597,7 +610,7 @@ name. It is distinct from the era-6 Political Patronage decree.
 - **Organizations:** exposure +20 at full, ramped. The cells' ceiling −10.
 - **Distinct from** Open Government and Donation Limits, which apply to everyone. This one singles out one actor.
 
-**3. Guaranteed State Procurement.** A firm privilege, weight 2.
+**3. Guaranteed State Procurement.** A firm privilege, weight 2 (1 since 2026-12-08, § 6.3).
 
 - **Names:** Royal Purveyor / Admiralty Coal Contract → Defense and Infrastructure Prime Contractor → Megaproject
   Anchor Tenant.
