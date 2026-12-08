@@ -769,6 +769,38 @@ class PeopleViewTest(unittest.TestCase):
                                   f"JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_{k}'), "
                                   f"'(CFixedPoint){value}' )]\"\n\t\t\t\traw_text = \"#{color} {used}#!\"", rows)
 
+    def test_each_colony_colors_its_people_by_how_full_its_room_is(self):
+        """The owner, 2026-12-08: people over room is green while the people fill
+        under 75% of the room (where the AI queues its Habitat), white to 95% and
+        yellow from there, so the colony that wants a Habitat next shows."""
+        self.assertEqual((gss.PEOPLE_ROOMY_BELOW, gss.PEOPLE_FULL_FROM), (0.75, 0.95))
+        for block in ("settler_people_roomy", "settler_people", "settler_people_full"):
+            # the list's cell and the colony page's People tile
+            self.assertEqual(self.gui.count(f'block "{block}" {{}}'), 2, f"{block} isn't in both cells")
+        rows = _raw(str(gss.GUI_OUT))  # unstripped: the figure's color code reads as a comment to _strip
+        for site in gss.SITES:
+            k = site.key
+            with self.subTest(site=k):
+                fill = _block(self.display, f"sr_disp_site_pop_fill_{k}")
+                self.assertIn("value = 0", fill)
+                self.assertIn(f"if = {{ limit = {{ sr_site_fill_{k} >= 0.95 }} value = 2 }}", fill)
+                self.assertIn(f"else_if = {{ limit = {{ sr_site_fill_{k} >= 0.75 }} value = 1 }}", fill)
+                people = (f"[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_{k}')|K] / "
+                          f"[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_{k}')|K]")
+                # `v` is the white a plain figure has had; `bold;yellow`, not `Y`, as the crews'.
+                for block, value, color in (("settler_people_roomy", 0, "G"), ("settler_people", 1, "v"),
+                                            ("settler_people_full", 2, "bold;yellow")):
+                    # a colony is in the list and on its page: two instances
+                    self.assertEqual(rows.count(
+                        f'blockoverride "{block}" {{\n\t\t\t\tvisible = "[EqualTo_CFixedPoint( '
+                        f"JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_{k}'), "
+                        f"'(CFixedPoint){value}' )]\"\n\t\t\t\traw_text = \"#{color} {people}#!\""), 2, f"{block} {k}")
+
+    def test_the_people_hover_explains_the_colors(self):
+        tip = re.search(r' je_space_race_widget_settlers_people_tt:0 "(.*)"', self.loc).group(1)
+        for part in ("#G Green#!", "#bold;yellow Yellow#!", "75%", "95%", "Habitat"):
+            self.assertIn(part, tip)
+
     def test_the_overview_counts_the_understaffed(self):
         count = _block(self.display, "sr_disp_understaffed_count")
         for site in gss.SITES:
