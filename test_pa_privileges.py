@@ -185,7 +185,12 @@ class GeneratedTest(unittest.TestCase):
                     self.assertIn("round = yes min = te_pa_pv_appr_most_neg",
                                   flat(block(GEN_VALUES, f"te_pa_gen_pv_rva_{g.id}")))
                 for axis, base in g.upkeep:
-                    want = f"{{ value = {base} }}" if isinstance(base, str) else str(base)
+                    if axis == "bur":
+                        # a share of one institution level, times the level here and the actor's size (2026-12-08)
+                        self.assertIn(f"te_pa_gen_pv_{g.id}_bur_share = {base}", gen)
+                        want = f"{{ value = te_pa_gen_pv_{g.id}_bur_share multiply = te_pa_pv_bur_scale_value }}"
+                    else:
+                        want = f"{{ value = {base} }}" if isinstance(base, str) else str(base)
                     self.assertIn(f"te_pa_gen_pv_{g.id}_up_{axis} = {want}", gen)
                     upk = flat(block(GEN_VALUES, f"te_pa_gen_pv_upk_{g.id}_{axis}"))
                     priced = g.law_priced and (not g.law_axes or axis in g.law_axes)
@@ -395,6 +400,73 @@ class UpkeepTest(unittest.TestCase):
                                           rf"limit = \{{ {re.escape(test)} \}} change_variable = \{{ name = te_pa_pv_res_ig "
                                           rf"add = {g.weight} \}}")
 
+    def test_bureaucracy_is_a_share_of_an_institution_level(self):
+        # the owner, 2026-12-08: bureaucracy "is a capacity that scales with population". A grant's bureaucracy is a
+        # share of what one new institution takes here (vanilla's 1 a STATE_BUREAUCRACY_POP_MULTIPLE incorporated
+        # people, at least the floor te_ai_new_institution_bureaucracy keeps), times the actor's size, half to double
+        import json
+        nums = numbers(PV_VALUES)
+        pop = json.loads((ROOT / "vanilla_parsed/defines.json").read_text(encoding="utf-8"))
+        self.assertEqual(nums["te_pa_pv_bur_pop_per"], float(pop["NPolitics"]["STATE_BUREAUCRACY_POP_MULTIPLE"]))
+        ai = flat(block("common/script_values/te_ai_coverage_values.txt", "te_ai_new_institution_bureaucracy"))
+        self.assertIn(f"min = {nums['te_pa_pv_bur_unit_min']:g}", ai)
+        self.assertEqual((nums["te_pa_pv_size_min"], nums["te_pa_pv_size_max"]), (0.5, 2.0))
+        now = flat(block(PV_VALUES, "te_pa_pv_bur_unit_now"))
+        self.assertEqual(now, "value = 0 every_scope_state = { limit = { is_incorporated = yes } add = state_population } "
+                              "divide = te_pa_pv_bur_pop_per min = te_pa_pv_bur_unit_min")
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_bur_scale_value")),
+                         "value = te_pa_pv_bur_unit_value multiply = te_pa_pv_size_factor_value")
+        size = flat(block(PV_VALUES, "te_pa_pv_size_factor_value"))
+        self.assertTrue(size.endswith("min = te_pa_pv_size_min max = te_pa_pv_size_max }"))
+        # a concept or a does line reads it from the country, where it is 1: they print a middling actor's figure
+        self.assertTrue(size.startswith("value = 1 if = { limit = { has_variable = te_pa_init } value = 0 "))
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        for read in re.findall(r"GetPlayer\.MakeScope\.ScriptValue\('te_pa_gen_pv_\w+_up_bur'\)\|0\]#!([^.,]*)", loc):
+            self.assertRegex(read, r"^ bureaucracy for an? \w+ of middling size")
+        # the state walk runs in the click-only part of the one refresh (monthly, and at each grant), never in a frame
+        refresh = flat(block(PV_EFFECTS, "te_pa_pv_refresh_now"))
+        click = refresh[refresh.index("remove_variable = te_pa_pv_click"):]
+        self.assertIn("set_variable = { name = te_pa_pv_bur_unit value = te_pa_pv_bur_unit_now }", click)
+        self.assertEqual(no_comments(text(PV_EFFECTS)).count("te_pa_pv_bur_unit_now"), 1)
+        for path in (ROOT / "common").rglob("*.txt"):
+            if path.name not in ("te_pa_pv_values.txt", "te_pa_pv_effects.txt"):
+                self.assertNotIn("te_pa_pv_bur_unit_now", no_comments(path.read_text(encoding="utf-8-sig")),
+                                 path.name)
+        # every bureaucracy base is scaled, and no other axis is
+        gen = flat(text(GEN_VALUES))
+        for g in cfg.PV_GRANTS:
+            for axis, base in g.upkeep:
+                if axis == "bur":
+                    with self.subTest(grant=g.id):
+                        self.assertLessEqual(base, 1)
+                        self.assertIn(f"te_pa_gen_pv_{g.id}_up_bur = {{ value = te_pa_gen_pv_{g.id}_bur_share "
+                                      "multiply = te_pa_pv_bur_scale_value }", gen)
+        self.assertEqual(gen.count("multiply = te_pa_pv_bur_scale_value"),
+                         sum(axis == "bur" for g in cfg.PV_GRANTS for axis, _ in g.upkeep))
+
+    def test_the_approval_figure_is_the_ladders(self):
+        # the owner, 2026-12-08: "some approval" names its group and points. The picker prints te_pa_sa_backers_pts,
+        # which must give the rung te_pa_sa_backers_apply's ladder of literals picks at the full size
+        acts = "common/script_values/te_pa_actions_values.txt"
+        most = int(numbers(acts)["te_pa_sa_backers_max"])
+        self.assertEqual(flat(block(acts, "te_pa_sa_backers_pts")),
+                         "value = te_pa_sa_cost_share multiply = te_pa_sa_backers_max add = 0.5 floor = yes "
+                         "max = te_pa_sa_backers_max")
+        full = flat(block(acts, "te_pa_sa_backers_full"))
+        self.assertIn("scope:te_pa_act_firm = { add = te_pa_sa_cost_share }", full)
+        self.assertTrue(full.endswith("multiply = te_pa_sa_backers_max"))
+        ladder = flat(block("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_sa_backers_apply"))
+        rungs = re.findall(r"te_pa_sa_backers_\$SIZE\$ >= ([\d.]+) \} add_modifier = \{ name = te_pa_sa_backers "
+                           r"days = normal_modifier_time multiplier = (\d+)", ladder)
+        self.assertEqual([(float(a), int(b)) for a, b in rungs], [(k - 0.5, k) for k in range(most, 0, -1)])
+        # both impositions charge the full size, which the picker's line names
+        for cost in ("te_pa_pv_coerce_cost_firm", "te_pa_pv_coerce_cost_org"):
+            body = flat(block(PV_EFFECTS, cost))
+            self.assertTrue("te_pa_sa_backers_apply = { SIZE = full }" in body
+                            or "te_pa_sa_cost = { SIZE = full }" in body, cost)
+        self.assertIn("te_pa_gen_pvr_imp_appr = { value = 0 var:te_pa_r_firm ?= { add = te_pa_sa_backers_pts } }",
+                      flat(text(GEN_VALUES)))
+
     def test_the_teardown_takes_everything_off(self):
         down = flat(block(PV_EFFECTS, "te_pa_pv_teardown"))
         for axis in AXES:
@@ -460,13 +532,14 @@ class ReadingsTest(unittest.TestCase):
 class SurfacesTest(unittest.TestCase):
     def test_the_buttons_are_the_players_own(self):
         # The grant picker: each button sits in the popup's generated sections, in a block of a shape that guards it
-        # (te_pa_pv_buttons' "buttons", te_pa_pv_column's "column_button"), and each kind's in its own popup.
+        # (te_pa_pv_buttons' "buttons", te_pa_pv_slot's "slot_button": a liability's modes' buttons stand in a row
+        # of slots under their columns since 2026-12-08), and each kind's in its own popup.
         gui = text(GUI)
         picker = text(PICKER_GUI)
         card = picker[picker.index("type te_pa_pv_popup_firm = "):picker.index("type te_pa_pv_grid_org = ")]
         sguis = re.findall(r"(?m)^(te_pa_pv_\w+_sgui) = \{", text(SGUIS))
         org_card = picker[picker.index("type te_pa_pv_popup_org = "):]
-        for shape, slot in (("te_pa_pv_buttons", "buttons"), ("te_pa_pv_column", "column_button")):
+        for shape, slot in (("te_pa_pv_buttons", "buttons"), ("te_pa_pv_slot", "slot_button")):
             body = gui[gui.index(f"type {shape} = "):]
             body = body[:body.index("\n\ttype ")]
             guard = body.rindex("using = te_own_country_only", 0, body.index(f'block "{slot}"'))
@@ -485,7 +558,7 @@ class SurfacesTest(unittest.TestCase):
                                                     "te_pa_pv_thr_")) else card
                 at = home.index(f"GetScriptedGui('{sgui}')")
                 slot = home[:at][home[:at].rindex("blockoverride "):]
-                self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "column_button"')), sgui)
+                self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "slot_button"')), sgui)
                 body = flat(block(SGUIS, sgui))
                 self.assertIn(f"custom_tooltip = {sgui.replace('_sgui', '_does_tt')}", body)
 
@@ -1426,7 +1499,8 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
     """Issue #2455, the owner's play-test note of 2026-12-08: a grant pays Favor, the authority upkeep is five times the
     first draft's, a contract reads its firm's levels as it is awarded, and the page shows the resting level."""
 
-    PAYS = {"champ": 20, "seat": 10, "proc": 20, "pat": 10, "media": 10}
+    # a contract weighs 1 since the owner's ruling of 2026-12-08 (2 until then), so it pays 10
+    PAYS = {"champ": 20, "seat": 10, "proc": 10, "pat": 10, "media": 10}
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
     def test_five_privileges_pay_weight_times_ten(self):
@@ -1763,7 +1837,7 @@ class PickerGuiTest(unittest.TestCase):
                 self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_resent_v:0 ")
                 if g.resent_coerced:
                     imposed = popup[popup.index('text = "te_pa_pvg_mode_imp"'):]
-                    self.assertIn(f'text = "te_pa_pvgen_{g.id}_resent_v"', imposed[:imposed.index('"column_button"')])
+                    self.assertIn(f'text = "te_pa_pvgen_{g.id}_resent_v"', imposed[:imposed.index('te_pa_pv_slots')])
                     held = popup[popup.rindex(f'te_pa_pvgen_{g.id}_resent_v', 0) - 400:]
                     self.assertIn(f"te_pa_r_pv_{g.id}_neg", held[:400])
 

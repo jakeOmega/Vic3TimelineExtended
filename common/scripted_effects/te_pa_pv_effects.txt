@@ -68,6 +68,8 @@ te_pa_pv_refresh_now = {
 		if = {
 			limit = { has_variable = te_pa_pv_click }
 			remove_variable = te_pa_pv_click
+			# one institution level's bureaucracy here, which every grant's bureaucracy reads (te_pa_pv_bur_unit_value)
+			set_variable = { name = te_pa_pv_bur_unit value = te_pa_pv_bur_unit_now }
 			set_variable = { name = te_pa_pv_s_auth value = te_pa_pv_sum_auth }
 			set_variable = { name = te_pa_pv_s_bur value = te_pa_pv_sum_bur }
 			set_variable = { name = te_pa_pv_s_exp value = te_pa_pv_sum_exp }

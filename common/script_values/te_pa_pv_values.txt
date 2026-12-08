@@ -310,6 +310,73 @@ te_pa_pv_proc_due_value = {
 }
 
 # ---------------------------------------------------------------------------
+# Bureaucracy's scale (the owner, 2026-12-08): a share of one institution level here, times the actor's size
+# ---------------------------------------------------------------------------
+
+# Bureaucracy is a capacity that grows with the people a country administers, so a flat figure was nothing to a great
+# power and ruinous to a small one. A grant's bureaucracy base in PV_GRANTS is a share of one institution level in its
+# country: vanilla's new institution takes 1 bureaucracy for each 100,000 people in incorporated states, at least 10
+# (STATE_BUREAUCRACY_POP_MULTIPLE; te_ai_new_institution_bureaucracy's rule). The generator multiplies each bureaucracy
+# base by te_pa_pv_bur_scale_value (gen_private_actors._pv_upk); a law's price then applies as on any axis.
+te_pa_pv_bur_pop_per = 100000
+te_pa_pv_bur_unit_min = 10
+# Country scope. One level's bureaucracy now, from a walk of the incorporated states. Vanilla's own figure,
+# cached_ai_incorporated_population, is kept for AI countries only. te_pa_pv_refresh_now caches it monthly, and at each
+# grant, as te_pa_pv_bur_unit, which the actors read, so the walk runs once a country a month and never in a frame.
+te_pa_pv_bur_unit_now = {
+	value = 0
+	every_scope_state = {
+		limit = { is_incorporated = yes }
+		add = state_population
+	}
+	divide = te_pa_pv_bur_pop_per
+	min = te_pa_pv_bur_unit_min
+}
+# Actor scope, or country scope (a country is its own owner). The level its owner cached, or the least before the
+# first refresh.
+te_pa_pv_bur_unit_value = {
+	value = 0
+	owner ?= {
+		if = {
+			limit = { has_variable = te_pa_pv_bur_unit }
+			add = var:te_pa_pv_bur_unit
+		}
+	}
+	min = te_pa_pv_bur_unit_min
+}
+# The actor's size against a reference, held to 0.5-2: watching a giant, or seating a mass movement's people, takes more
+# clerks than a small one. A firm's share of its country's building levels (te_pa_funds_level_share, its levels read at
+# its turn) against 2%; an organization's movement's support against 10%. Outside an actor's record (te_pa_init: a
+# concept or a button's does line, read from the country) it is 1, so those print the figure for a middling actor.
+te_pa_pv_size_ref_firm = 0.02
+te_pa_pv_size_ref_org = 0.1
+te_pa_pv_size_min = 0.5
+te_pa_pv_size_max = 2
+te_pa_pv_size_factor_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_init }
+		value = 0
+		if = {
+			limit = { te_pa_is_ma = yes }
+			add = te_pa_ma_support_value
+			divide = te_pa_pv_size_ref_org
+		}
+		else = {
+			add = te_pa_funds_level_share
+			divide = te_pa_pv_size_ref_firm
+		}
+		min = te_pa_pv_size_min
+		max = te_pa_pv_size_max
+	}
+}
+# Actor scope. What a grant's bureaucracy base, a share of a level, is multiplied by: the level here times the size.
+te_pa_pv_bur_scale_value = {
+	value = te_pa_pv_bur_unit_value
+	multiply = te_pa_pv_size_factor_value
+}
+
+# ---------------------------------------------------------------------------
 # The country's sums (§ 5.1): one untimed modifier an axis, its multiplier the sum (te_pa_pv_refresh)
 # ---------------------------------------------------------------------------
 

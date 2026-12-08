@@ -6912,8 +6912,11 @@ types te_pa_widget_types
 		block "columns" {}
 	}
 
-	### One mode's column: its concept at 20, its rows and its button, the
-	### button centred in a 320 slot (gui_modding_guide.md gotcha #52).
+	### One mode's column: its concept at 20 and its rows. Its button is not
+	### in it but in te_pa_pv_slots under both columns, so the two buttons
+	### stand on one line however many rows either column has (the owner,
+	### 2026-12-08: "force the negotiated and imposed enact buttons to line
+	### up").
 	type te_pa_pv_column = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -6938,18 +6941,105 @@ types te_pa_widget_types
 			spacing = 4
 			block "column_rows" {}
 		}
-		widget = {
-			size = { 304 36 }
+	}
+
+	### The parts a liability's two modes share, above their columns, in a
+	### box as wide as the two (660, the owner, 2026-12-08: "the shared
+	### effects are not in a box - we should put them in a full width box"):
+	### its heading at 20 and its rows (te_pa_pv_brow).
+	type te_pa_pv_box = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		minimumsize = { 660 -1 }
+		maximumsize = { 660 -1 }
+		margin = { 8 6 }
+
+		background = {
+			using = entry_bg_simple
+		}
+		textbox = {
+			autoresize = yes
+			align = left|nobaseline
+			using = te_pa_fontsize_heading
+			default_format = "#title"
+			block "box_head" {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			block "box_rows" {}
+		}
+	}
+
+	### A row of the shared box, 644 inside its margins: label 252, figure
+	### 384.
+	type te_pa_pv_brow = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 252 -1 }
+			maximumsize = { 252 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			block "row_label" {}
+			block "row_tip" {}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 384 -1 }
+			maximumsize = { 384 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "row_value" {}
+			block "row_tip" {}
+		}
+	}
+
+	### The modes' buttons, one 320 slot under each column with 20 between,
+	### so both stand on one line (gui_modding_guide.md gotcha #52: each
+	### button centred in a fixed slot).
+	type te_pa_pv_slots = flowcontainer {
+		direction = horizontal
+		spacing = 20
+		block "slots" {}
+	}
+	type te_pa_pv_slot = widget {
+		size = { 320 40 }
+
+		flowcontainer = {
+			parentanchor = center
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
 
 			flowcontainer = {
-				parentanchor = center
-				visible = "[Not( GetMetaPlayer.IsObserver )]"
-
-				flowcontainer = {
-					using = te_own_country_only
-					block "column_button" {}
-				}
+				using = te_own_country_only
+				block "slot_button" {}
 			}
+		}
+	}
+
+	### The popup's button: the action and the grant's name for this era
+	### ("Negotiate Court-Appointed Monitor"), 296 wide so it fits a mode's
+	### slot. A long name shrinks to 12 before it is cut, as vanilla's tab
+	### names do (tab_text_properties).
+	type te_pa_pv_button = button {
+		using = default_button_action
+		size = { 296 30 }
+
+		textbox = {
+			parentanchor = center
+			size = { 284 28 }
+			align = center|nobaseline
+			using = te_pa_fontsize_row
+			fontsize_min = 12
+			elide = right
+			block "action_text" {}
 		}
 	}
 

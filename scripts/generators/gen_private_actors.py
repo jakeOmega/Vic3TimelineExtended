@@ -6277,6 +6277,13 @@ def render_pv_values(plan: Plan) -> str:
                 lines.append(f"te_pa_gen_pv_gfv_{g.id} = {{ value = te_pa_gen_pv_{g.id}_weight "
                              "multiply = te_pa_pv_grant_favor }")
         for axis, base in g.upkeep:
+            if axis == "bur":
+                # a share of one institution level in its country, times the actor's size (te_pa_pv_bur_scale_value)
+                assert not isinstance(base, str), f"{g.id}: a bureaucracy base is a share of a level, a number"
+                lines += [f"te_pa_gen_pv_{g.id}_bur_share = {base}",
+                          f"te_pa_gen_pv_{g.id}_up_bur = {{ value = te_pa_gen_pv_{g.id}_bur_share "
+                          "multiply = te_pa_pv_bur_scale_value }"]
+                continue
             lines.append(f"te_pa_gen_pv_{g.id}_up_{axis} = " + (f"{{ value = {base} }}" if isinstance(base, str) else str(base)))
         lines += [
             f"te_pa_gen_pv_age_{g.id} = {{",
@@ -6455,7 +6462,9 @@ def render_pv_picker_values(root: Path = ROOT) -> str:
                      f"multiply = te_pa_gen_pvp_rv15_mult_{g.id} round = yes min = te_pa_pv_appr_most_neg }}")
     lines += _comment("Container scope, a row: the same, read on the row's actor (te_pa_r_firm: a company, or an "
                       "organization's movement).")
-    lines += [_pvr("e", "te_pa_gen_pv_entr_value"), _pvr("b", "te_pa_gen_pv_burden_value"),
+    lines += [_pvr("bur_unit", "te_pa_pv_bur_unit_value"), _pvr("bur_size", "te_pa_pv_size_factor_value"),
+              _pvr("imp_appr", "te_pa_sa_backers_pts"),
+              _pvr("e", "te_pa_gen_pv_entr_value"), _pvr("b", "te_pa_gen_pv_burden_value"),
               _pvr("bd_entr", "te_pa_bd_entr_value"), _pvr("rest", "te_pa_fv_rest_value"),
               _pvr("bgriev", "te_pa_pv_burden_griev_value"), _pvr("bmil", "te_pa_ml_burden_value")]
     for stem in ("e", "b", "bd_entr", "rest", "bgriev", "bmil"):
@@ -6539,7 +6548,7 @@ def _pv_part(key: str, indent: str) -> list:
 def _pv_button(pick, role: str, indent: str) -> list:
     _, sgui, label, tip = next(a for a in pick.actions if a[0] == role)
     return [
-        f"{indent}te_pa_action_button = {{",
+        f"{indent}te_pa_pv_button = {{",
         f"{indent}\tdatacontext = \"[GetScriptedGui('{sgui}')]\"",
         f'{indent}\tenabled = "[ScriptedGui.IsValid( {_pv_root()} )]"',
         f'{indent}\tonclick = "[ScriptedGui.Execute( {_pv_root()} )]"',
@@ -6611,11 +6620,16 @@ def _pv_section(g, pick) -> list:
     else:
         modes = ["neg", "imp"] if "negotiated" in g.modes else ["imp"]
         shared_axes = [a for a in _pv_axes(g) if a not in g.coerced_axes] if len(modes) == 2 else []
-        off += _pv_part("te_pa_pvg_h_year", j)
-        off += _pv_upkeep_rows(g, shared_axes, True, j)
-        off += _pv_hand_rows(g, pick.year_rows, j)
-        off += _pv_row("te_pa_pvg_l_ages", "te_pa_pvg_liab_ages_v", "te_pa_pvg_liab_ages_tt", indent=j)
-        off += _pv_hand_rows(g, pick.age_rows, j)
+        # what the modes share, in a box as wide as the two columns (the owner, 2026-12-08)
+        b = j + "\t\t"
+        off += [f"{j}te_pa_pv_box = {{", f'{j}\tblockoverride "box_head" {{ text = "te_pa_pvg_h_shared" }}',
+                f'{j}\tblockoverride "box_rows" {{']
+        off += _pv_upkeep_rows(g, shared_axes, True, b, kind="te_pa_pv_brow")
+        off += _pv_hand_rows(g, pick.year_rows, b, kind="te_pa_pv_brow")
+        off += _pv_row("te_pa_pvg_l_ages", "te_pa_pvg_liab_ages_v", "te_pa_pvg_liab_ages_tt", kind="te_pa_pv_brow",
+                       indent=b)
+        off += _pv_hand_rows(g, pick.age_rows, b, kind="te_pa_pv_brow")
+        off += [f"{j}\t}}", f"{j}}}"]
         off += [f"{j}te_pa_pv_columns = {{", f'{j}\tblockoverride "columns" {{']
         k = j + "\t\t"
         for mode in modes:
@@ -6638,6 +6652,10 @@ def _pv_section(g, pick) -> list:
                 else:
                     off += _pv_row("te_pa_pvg_l_once", f"te_pa_pvg_imp_once_{g.kind}_v", f"te_pa_pvg_imp_once_{g.kind}_tt",
                                    kind="te_pa_pv_mrow", indent=m)
+                if pick.imp_appr:
+                    # the approval its group withdraws, named, in whole points (te_pa_sa_backers_pts)
+                    off += _pv_row("te_pa_pvg_l_appr", f"te_pa_pvg_imp_appr_{g.kind}_v", f"te_pa_pvg_imp_appr_{g.kind}_tt",
+                                   kind="te_pa_pv_mrow", indent=m)
                 if g.resented_by:
                     # te_pa_gen_pv_resent_refresh charges it only while imposed (resent_coerced: IP Licensing)
                     off += _pv_row("te_pa_pvg_l_resent", f"te_pa_pvgen_{g.id}_resent_v", f"te_pa_pvgen_{g.id}_resent_tt",
@@ -6652,7 +6670,12 @@ def _pv_section(g, pick) -> list:
                 else:
                     off += _pv_row("te_pa_pvg_l_bmil", f"te_pa_pvgen_w{g.weight}_bmil_v", "te_pa_pvg_bmil_tt",
                                    kind="te_pa_pv_mrow", indent=m)
-            off += [f"{k}\t}}", f'{k}\tblockoverride "column_button" {{']
+            off += [f"{k}\t}}", f"{k}}}"]
+        off += [f"{j}\t}}", f"{j}}}"]
+        # the modes' buttons on one line under the columns, a 320 slot each
+        off += [f"{j}te_pa_pv_slots = {{", f'{j}\tblockoverride "slots" {{']
+        for mode in modes:
+            off += [f"{k}te_pa_pv_slot = {{", f'{k}\tblockoverride "slot_button" {{']
             off += _pv_button(pick, mode, k + "\t\t")
             off += [f"{k}\t}}", f"{k}}}"]
         off += [f"{j}\t}}", f"{j}}}"]
@@ -6867,6 +6890,12 @@ def pv_picker_loc_entries() -> dict:
                     tip.append(f"$te_pa_pvg_upk_breakdown$ [GetPlayer.GetModifier.GetValueWithBreakdownFor('country_pv_{i}_cost_mult')]")
                 else:
                     tip.append(f"$te_pa_pvg_upk_base$ {base}. $te_pa_pvg_upk_no_law$")
+                if axis == "bur":
+                    # the base's working: a share of one institution level here, times the actor's size
+                    share = dict(g.upkeep)["bur"]
+                    tip.append(f"$te_pa_pvg_upk_bur_a$ #v {share * 100:g}%#! $te_pa_pvg_upk_bur_b$ "
+                               f"#v [{_sv('te_pa_gen_pvr_bur_unit')}|0]#! $te_pa_pvg_upk_bur_c$ "
+                               f"#v [{_sv('te_pa_gen_pvr_bur_size')}|2]#! $te_pa_pvg_upk_bur_d_{g.kind}$")
                 if axis in g.coerced_axes:
                     tip.append("$te_pa_pvg_upk_coerced$")
             put(f"te_pa_pvgen_{i}_upk_{axis}_tt", "\\n".join(tip))

@@ -559,7 +559,7 @@ class StateActionsTest(unittest.TestCase):
                     # holds the guard and the observer test
                     at = self.picker.index(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\"")
                     slot = self.picker[:at][self.picker[:at].rindex("blockoverride "):]
-                    self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "column_button"')))
+                    self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "slot_button"')))
                     continue
                 before = self.gui[:self.gui.index(f"GetScriptedGui('te_pa_sa_{action}_sgui')")]
                 guard = before.rindex("using = te_own_country_only")

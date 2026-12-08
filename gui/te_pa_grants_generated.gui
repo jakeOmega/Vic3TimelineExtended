@@ -219,7 +219,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_sa_charter_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -276,7 +276,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_charter_revoke_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -369,7 +369,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_champ_grant_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -432,7 +432,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_champ_revoke_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -529,7 +529,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_seat_grant_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -596,7 +596,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_seat_revoke_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -656,7 +656,7 @@ types te_pa_grants_generated
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvg_rest_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_rest" }
-					blockoverride "row_value" { text = "te_pa_pvgen_w2_rest_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_rest_v" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
@@ -664,15 +664,15 @@ types te_pa_grants_generated
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_proc_entr_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_entr" }
-					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvg_bold_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_bold" }
-					blockoverride "row_value" { text = "te_pa_pvgen_w2_bold_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -684,7 +684,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_proc_grant_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -748,7 +748,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_proc_revoke_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -779,35 +779,37 @@ types te_pa_grants_generated
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_pa_pv_part_head = {
-					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovs_upk_bur_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
-					blockoverride "row_value" { text = "te_pa_pvgen_ovs_upk_bur_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_ovs_expose_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_ovs_expose" }
-					blockoverride "row_value" { text = "te_pa_pvg_ovs_expose_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ovs_reg" }
-					blockoverride "row_value" { text = "te_pa_pvg_ovs_reg_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ovs_money" }
-					blockoverride "row_value" { text = "te_pa_pvg_ovs_money_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
-					blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ovs_ramp" }
-					blockoverride "row_value" { text = "te_pa_pvg_ovs_ramp_v" }
+				te_pa_pv_box = {
+					blockoverride "box_head" { text = "te_pa_pvg_h_shared" }
+					blockoverride "box_rows" {
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovs_upk_bur_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
+							blockoverride "row_value" { text = "te_pa_pvgen_ovs_upk_bur_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_ovs_expose_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_ovs_expose" }
+							blockoverride "row_value" { text = "te_pa_pvg_ovs_expose_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ovs_reg" }
+							blockoverride "row_value" { text = "te_pa_pvg_ovs_reg_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ovs_money" }
+							blockoverride "row_value" { text = "te_pa_pvg_ovs_money_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
+							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ovs_ramp" }
+							blockoverride "row_value" { text = "te_pa_pvg_ovs_ramp_v" }
+						}
+					}
 				}
 				te_pa_pv_columns = {
 					blockoverride "columns" {
@@ -830,16 +832,6 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvg_burden_none_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
-									datacontext = "[GetScriptedGui('te_pa_pv_ovs_neg_sgui')]"
-									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-									onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
-									tooltip = "te_pa_pv_ovs_neg_btn_tt"
-									blockoverride "action_text" { text = "te_pa_pv_ovs_neg_btn" }
-								}
-							}
 						}
 						te_pa_pv_column = {
 							blockoverride "column_head" { text = "te_pa_pvg_mode_imp" }
@@ -848,6 +840,11 @@ types te_pa_grants_generated
 									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_once_firm_tt" }
 									blockoverride "row_label" { text = "te_pa_pvg_l_once" }
 									blockoverride "row_value" { text = "te_pa_pvg_imp_once_firm_v" }
+								}
+								te_pa_pv_mrow = {
+									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_appr_firm_tt" }
+									blockoverride "row_label" { text = "te_pa_pvg_l_appr" }
+									blockoverride "row_value" { text = "te_pa_pvg_imp_appr_firm_v" }
 								}
 								te_pa_pv_mrow = {
 									blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovs_upk_auth_tt" }
@@ -865,8 +862,26 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvgen_w1_bgriev_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
+						}
+					}
+				}
+				te_pa_pv_slots = {
+					blockoverride "slots" {
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
+									datacontext = "[GetScriptedGui('te_pa_pv_ovs_neg_sgui')]"
+									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+									onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+									tooltip = "te_pa_pv_ovs_neg_btn_tt"
+									blockoverride "action_text" { text = "te_pa_pv_ovs_neg_btn" }
+								}
+							}
+						}
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
 									datacontext = "[GetScriptedGui('te_pa_pv_ovs_imp_sgui')]"
 									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -940,7 +955,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_ovs_lift_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -971,27 +986,29 @@ types te_pa_grants_generated
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_pa_pv_part_head = {
-					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvgen_gold_upk_bur_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
-					blockoverride "row_value" { text = "te_pa_pvgen_gold_upk_bur_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_gold_take_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_gold_take" }
-					blockoverride "row_value" { text = "te_pa_pvg_gold_take_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_gold_bold" }
-					blockoverride "row_value" { text = "te_pa_pvg_gold_bold_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
-					blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+				te_pa_pv_box = {
+					blockoverride "box_head" { text = "te_pa_pvg_h_shared" }
+					blockoverride "box_rows" {
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvgen_gold_upk_bur_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
+							blockoverride "row_value" { text = "te_pa_pvgen_gold_upk_bur_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_gold_take_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_gold_take" }
+							blockoverride "row_value" { text = "te_pa_pvg_gold_take_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_gold_bold" }
+							blockoverride "row_value" { text = "te_pa_pvg_gold_bold_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
+							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+					}
 				}
 				te_pa_pv_columns = {
 					blockoverride "columns" {
@@ -1014,16 +1031,6 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvg_burden_none_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
-									datacontext = "[GetScriptedGui('te_pa_pv_gold_neg_sgui')]"
-									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-									onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
-									tooltip = "te_pa_pv_gold_neg_btn_tt"
-									blockoverride "action_text" { text = "te_pa_pv_gold_neg_btn" }
-								}
-							}
 						}
 						te_pa_pv_column = {
 							blockoverride "column_head" { text = "te_pa_pvg_mode_imp" }
@@ -1032,6 +1039,11 @@ types te_pa_grants_generated
 									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_once_firm_tt" }
 									blockoverride "row_label" { text = "te_pa_pvg_l_once" }
 									blockoverride "row_value" { text = "te_pa_pvg_imp_once_firm_v" }
+								}
+								te_pa_pv_mrow = {
+									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_appr_firm_tt" }
+									blockoverride "row_label" { text = "te_pa_pvg_l_appr" }
+									blockoverride "row_value" { text = "te_pa_pvg_imp_appr_firm_v" }
 								}
 								te_pa_pv_mrow = {
 									blockoverride "row_tip" { tooltip = "te_pa_pvg_burden_tt" }
@@ -1044,8 +1056,26 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvgen_w1_bgriev_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
+						}
+					}
+				}
+				te_pa_pv_slots = {
+					blockoverride "slots" {
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
+									datacontext = "[GetScriptedGui('te_pa_pv_gold_neg_sgui')]"
+									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+									onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+									tooltip = "te_pa_pv_gold_neg_btn_tt"
+									blockoverride "action_text" { text = "te_pa_pv_gold_neg_btn" }
+								}
+							}
+						}
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
 									datacontext = "[GetScriptedGui('te_pa_pv_gold_imp_sgui')]"
 									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1109,7 +1139,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_gold_lift_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1140,26 +1170,28 @@ types te_pa_grants_generated
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_pa_pv_part_head = {
-					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_ip_lab_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_ip_lab" }
-					blockoverride "row_value" { text = "te_pa_pvg_ip_lab_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ip_research" }
-					blockoverride "row_value" { text = "te_pa_pvg_ip_research_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ip_ceil" }
-					blockoverride "row_value" { text = "te_pa_pvg_ip_ceil_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
-					blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+				te_pa_pv_box = {
+					blockoverride "box_head" { text = "te_pa_pvg_h_shared" }
+					blockoverride "box_rows" {
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_ip_lab_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_ip_lab" }
+							blockoverride "row_value" { text = "te_pa_pvg_ip_lab_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ip_research" }
+							blockoverride "row_value" { text = "te_pa_pvg_ip_research_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ip_ceil" }
+							blockoverride "row_value" { text = "te_pa_pvg_ip_ceil_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
+							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+					}
 				}
 				te_pa_pv_columns = {
 					blockoverride "columns" {
@@ -1182,16 +1214,6 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvg_burden_none_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
-									datacontext = "[GetScriptedGui('te_pa_pv_ip_neg_sgui')]"
-									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-									onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
-									tooltip = "te_pa_pv_ip_neg_btn_tt"
-									blockoverride "action_text" { text = "te_pa_pv_ip_neg_btn" }
-								}
-							}
 						}
 						te_pa_pv_column = {
 							blockoverride "column_head" { text = "te_pa_pvg_mode_imp" }
@@ -1200,6 +1222,11 @@ types te_pa_grants_generated
 									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_once_firm_tt" }
 									blockoverride "row_label" { text = "te_pa_pvg_l_once" }
 									blockoverride "row_value" { text = "te_pa_pvg_imp_once_firm_v" }
+								}
+								te_pa_pv_mrow = {
+									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_appr_firm_tt" }
+									blockoverride "row_label" { text = "te_pa_pvg_l_appr" }
+									blockoverride "row_value" { text = "te_pa_pvg_imp_appr_firm_v" }
 								}
 								te_pa_pv_mrow = {
 									blockoverride "row_tip" { tooltip = "te_pa_pvgen_ip_resent_tt" }
@@ -1222,8 +1249,26 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvgen_w1_bgriev_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
+						}
+					}
+				}
+				te_pa_pv_slots = {
+					blockoverride "slots" {
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
+									datacontext = "[GetScriptedGui('te_pa_pv_ip_neg_sgui')]"
+									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+									onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+									tooltip = "te_pa_pv_ip_neg_btn_tt"
+									blockoverride "action_text" { text = "te_pa_pv_ip_neg_btn" }
+								}
+							}
+						}
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
 									datacontext = "[GetScriptedGui('te_pa_pv_ip_imp_sgui')]"
 									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1297,7 +1342,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_ip_lift_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1328,18 +1373,20 @@ types te_pa_grants_generated
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_pa_pv_part_head = {
-					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_levy_take_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_levy_take" }
-					blockoverride "row_value" { text = "te_pa_pvg_levy_take_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
-					blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+				te_pa_pv_box = {
+					blockoverride "box_head" { text = "te_pa_pvg_h_shared" }
+					blockoverride "box_rows" {
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_levy_take_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_levy_take" }
+							blockoverride "row_value" { text = "te_pa_pvg_levy_take_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
+							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+					}
 				}
 				te_pa_pv_columns = {
 					blockoverride "columns" {
@@ -1352,6 +1399,11 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvg_levy_now_v" }
 								}
 								te_pa_pv_mrow = {
+									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_appr_firm_tt" }
+									blockoverride "row_label" { text = "te_pa_pvg_l_appr" }
+									blockoverride "row_value" { text = "te_pa_pvg_imp_appr_firm_v" }
+								}
+								te_pa_pv_mrow = {
 									blockoverride "row_tip" { tooltip = "te_pa_pvg_burden_tt" }
 									blockoverride "row_label" { text = "te_pa_pvg_l_burden" }
 									blockoverride "row_value" { text = "te_pa_pvgen_w1_burden_v" }
@@ -1362,8 +1414,14 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvgen_w1_bgriev_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
+						}
+					}
+				}
+				te_pa_pv_slots = {
+					blockoverride "slots" {
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
 									datacontext = "[GetScriptedGui('te_pa_sa_levy_sgui')]"
 									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1411,7 +1469,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_sa_lift_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1600,7 +1658,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_osa_recognize_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1659,7 +1717,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_osa_revoke_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1761,7 +1819,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_pat_grant_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1840,7 +1898,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_pat_revoke_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1927,7 +1985,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_media_grant_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1995,7 +2053,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_media_revoke_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2026,36 +2084,38 @@ types te_pa_grants_generated
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_pa_pv_part_head = {
-					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovo_upk_bur_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
-					blockoverride "row_value" { text = "te_pa_pvgen_ovo_upk_bur_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_ovo_expose_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_ovo_expose" }
-					blockoverride "row_value" { text = "te_pa_pvg_ovo_expose_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ovo_cells" }
-					blockoverride "row_value" { text = "te_pa_pvg_ovo_cells_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_ovo_covert_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_ovo_covert" }
-					blockoverride "row_value" { text = "te_pa_pvg_ovo_covert_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
-					blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ovo_ramp" }
-					blockoverride "row_value" { text = "te_pa_pvg_ovo_ramp_v" }
+				te_pa_pv_box = {
+					blockoverride "box_head" { text = "te_pa_pvg_h_shared" }
+					blockoverride "box_rows" {
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovo_upk_bur_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
+							blockoverride "row_value" { text = "te_pa_pvgen_ovo_upk_bur_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_ovo_expose_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_ovo_expose" }
+							blockoverride "row_value" { text = "te_pa_pvg_ovo_expose_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ovo_cells" }
+							blockoverride "row_value" { text = "te_pa_pvg_ovo_cells_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_ovo_covert_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_ovo_covert" }
+							blockoverride "row_value" { text = "te_pa_pvg_ovo_covert_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
+							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ovo_ramp" }
+							blockoverride "row_value" { text = "te_pa_pvg_ovo_ramp_v" }
+						}
+					}
 				}
 				te_pa_pv_columns = {
 					blockoverride "columns" {
@@ -2078,16 +2138,6 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvg_burden_none_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
-									datacontext = "[GetScriptedGui('te_pa_pv_ovo_neg_sgui')]"
-									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-									onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
-									tooltip = "te_pa_pv_ovo_neg_btn_tt"
-									blockoverride "action_text" { text = "te_pa_pv_ovo_neg_btn" }
-								}
-							}
 						}
 						te_pa_pv_column = {
 							blockoverride "column_head" { text = "te_pa_pvg_mode_imp" }
@@ -2096,6 +2146,11 @@ types te_pa_grants_generated
 									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_once_org_tt" }
 									blockoverride "row_label" { text = "te_pa_pvg_l_once" }
 									blockoverride "row_value" { text = "te_pa_pvg_imp_once_org_v" }
+								}
+								te_pa_pv_mrow = {
+									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_appr_org_tt" }
+									blockoverride "row_label" { text = "te_pa_pvg_l_appr" }
+									blockoverride "row_value" { text = "te_pa_pvg_imp_appr_org_v" }
 								}
 								te_pa_pv_mrow = {
 									blockoverride "row_tip" { tooltip = "te_pa_pvgen_ovo_upk_auth_tt" }
@@ -2113,8 +2168,26 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvgen_w1_bmil_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
+						}
+					}
+				}
+				te_pa_pv_slots = {
+					blockoverride "slots" {
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
+									datacontext = "[GetScriptedGui('te_pa_pv_ovo_neg_sgui')]"
+									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+									onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+									tooltip = "te_pa_pv_ovo_neg_btn_tt"
+									blockoverride "action_text" { text = "te_pa_pv_ovo_neg_btn" }
+								}
+							}
+						}
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
 									datacontext = "[GetScriptedGui('te_pa_pv_ovo_imp_sgui')]"
 									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2189,7 +2262,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_ovo_lift_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2220,27 +2293,29 @@ types te_pa_grants_generated
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_pa_pv_part_head = {
-					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_thr_attract_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_thr_attract" }
-					blockoverride "row_value" { text = "te_pa_pvg_thr_attract_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_thr_ceil" }
-					blockoverride "row_value" { text = "te_pa_pvg_thr_ceil_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_thr_covert_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_thr_covert" }
-					blockoverride "row_value" { text = "te_pa_pvg_thr_covert_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
-					blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+				te_pa_pv_box = {
+					blockoverride "box_head" { text = "te_pa_pvg_h_shared" }
+					blockoverride "box_rows" {
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_thr_attract_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_thr_attract" }
+							blockoverride "row_value" { text = "te_pa_pvg_thr_attract_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_thr_ceil" }
+							blockoverride "row_value" { text = "te_pa_pvg_thr_ceil_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_thr_covert_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_thr_covert" }
+							blockoverride "row_value" { text = "te_pa_pvg_thr_covert_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
+							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+					}
 				}
 				te_pa_pv_columns = {
 					blockoverride "columns" {
@@ -2251,6 +2326,11 @@ types te_pa_grants_generated
 									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_once_org_tt" }
 									blockoverride "row_label" { text = "te_pa_pvg_l_once" }
 									blockoverride "row_value" { text = "te_pa_pvg_imp_once_org_v" }
+								}
+								te_pa_pv_mrow = {
+									blockoverride "row_tip" { tooltip = "te_pa_pvg_imp_appr_org_tt" }
+									blockoverride "row_label" { text = "te_pa_pvg_l_appr" }
+									blockoverride "row_value" { text = "te_pa_pvg_imp_appr_org_v" }
 								}
 								te_pa_pv_mrow = {
 									blockoverride "row_tip" { tooltip = "te_pa_pvgen_thr_upk_auth_tt" }
@@ -2268,8 +2348,14 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvgen_w1_bmil_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
+						}
+					}
+				}
+				te_pa_pv_slots = {
+					blockoverride "slots" {
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
 									datacontext = "[GetScriptedGui('te_pa_pv_thr_imp_sgui')]"
 									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2332,7 +2418,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_pv_thr_lift_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2363,26 +2449,28 @@ types te_pa_grants_generated
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_pa_pv_part_head = {
-					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_ban_under_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_ban_under" }
-					blockoverride "row_value" { text = "te_pa_pvg_ban_under_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ban_mil" }
-					blockoverride "row_value" { text = "te_pa_pvg_ban_mil_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_label" { text = "te_pa_pvg_ban_dues" }
-					blockoverride "row_value" { text = "te_pa_pvg_ban_dues_v" }
-				}
-				te_pa_pv_row = {
-					blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
-					blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+				te_pa_pv_box = {
+					blockoverride "box_head" { text = "te_pa_pvg_h_shared" }
+					blockoverride "box_rows" {
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_ban_under_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_ban_under" }
+							blockoverride "row_value" { text = "te_pa_pvg_ban_under_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ban_mil" }
+							blockoverride "row_value" { text = "te_pa_pvg_ban_mil_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_label" { text = "te_pa_pvg_ban_dues" }
+							blockoverride "row_value" { text = "te_pa_pvg_ban_dues_v" }
+						}
+						te_pa_pv_brow = {
+							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
+							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+					}
 				}
 				te_pa_pv_columns = {
 					blockoverride "columns" {
@@ -2405,8 +2493,14 @@ types te_pa_grants_generated
 									blockoverride "row_value" { text = "te_pa_pvgen_w2_bmil_v" }
 								}
 							}
-							blockoverride "column_button" {
-								te_pa_action_button = {
+						}
+					}
+				}
+				te_pa_pv_slots = {
+					blockoverride "slots" {
+						te_pa_pv_slot = {
+							blockoverride "slot_button" {
+								te_pa_pv_button = {
 									datacontext = "[GetScriptedGui('te_pa_osa_ban_sgui')]"
 									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -2462,7 +2556,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_buttons = {
 					blockoverride "buttons" {
-						te_pa_action_button = {
+						te_pa_pv_button = {
 							datacontext = "[GetScriptedGui('te_pa_osa_lift_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
