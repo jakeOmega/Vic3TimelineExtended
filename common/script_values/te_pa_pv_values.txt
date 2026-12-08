@@ -77,8 +77,8 @@ te_pa_bd_favor_value = {
 }
 
 # Favor's resting level (§ 5.4): F3's 20 (te_pa_favor_rest) raised by Entrenchment, concave: E 0, 1, 2, 3, 4 or more
-# give 20, 35, 42, 44, 44, linear between. Favor above it fades outside the grace; an actor holding a privilege, and a
-# Favored one, gains a point a year below it (te_pa_fv_turn).
+# give 20, 35, 42, 44, 44, linear between. Favor above it fades outside the grace; an actor holding a privilege drifts
+# toward it by te_pa_pv_fv_drift of the gap a year, and a Favored one gains a point a year below it (te_pa_fv_turn).
 te_pa_fv_rest_value = {
 	value = te_pa_gen_pv_entr_value
 	if = {
@@ -104,8 +104,24 @@ te_pa_fv_rest_value = {
 }
 # The most Entrenchment adds to the resting level, at E 3 or more (the Entrenchment concept reads it).
 te_pa_fv_rest_most = 24
-# The drift (§ 5.4): an actor holding a privilege gains this much Favor a year while below its resting level, quiet.
-te_pa_pv_fv_drift = 1
+# The drift (§ 5.4, issue #2455): an actor holding a privilege gains this share of the gap to its resting level a year
+# while below it, quiet. A share, not a point (the owner, 2026-12-08: about 5%), so a higher level, which more
+# Entrenchment gives, drifts faster with no rule of its own: a gap of 40 gains 2 a year, a gap of 10 half a point.
+te_pa_pv_fv_drift = 0.05
+# Company or movement scope. What the drift gains this year: the gap to the resting level, by that share, 0 at or above
+# it (te_pa_favor_set reads it as a signed change; te_pa_fv_turn).
+te_pa_pv_fv_drift_value = {
+	value = te_pa_fv_rest_value
+	subtract = te_pa_v_fv
+	min = 0
+	multiply = te_pa_pv_fv_drift
+}
+# What a privilege's grant pays its government in Favor (the owner, 2026-12-08, issue #2455: "since revoking is
+# expensive, these are semi-permanent. To make them enticing, the immediate benefit should be significant"): a point
+# a weight times this, so 20 for a weight-2 grant and 10 for a weight-1 grant (te_pa_gen_pv_gfv_<id>), once in ten
+# years a grant an actor (te_pa_pv_grant_pay). A revocation costs more (Favor -30 or -20 at its least, § 5.5), so making
+# and revoking one never pays.
+te_pa_pv_grant_favor = 10
 
 # Favor's request prices (§ 5.4): an entrenched actor won't bend cheaply. Joins each request's against count beside
 # Grievance's (te_pa_fv_griev_against, te_pa_ofv_against).
@@ -496,7 +512,7 @@ te_pa_fv_by_pv_ip_neg = { value = te_pa_gen_pv_ip_neg_favor multiply = -1 }
 # Compulsory IP Licensing's authority upkeep while coerced (PV_GRANTS' upkeep names te_pa_pv_ip_auth_value): its base,
 # x0.75 at war and x1.25 under Strict IP Protection with Laissez-Faire, then the laws' share (country_pv_ip_cost_mult:
 # Antitrust Enforcement, the Ministry of Science and National Licensing).
-te_pa_pv_ip_auth = 15
+te_pa_pv_ip_auth = 75
 te_pa_pv_ip_war_mult = 0.75
 te_pa_pv_ip_lf_mult = 1.25
 # Its research counts a quarter more (te_pa_rs_steps_value, the turn's grant and the laboratory's quarter's), its

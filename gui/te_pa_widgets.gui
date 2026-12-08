@@ -3807,6 +3807,17 @@ types te_pa_widget_types
 						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]"
 					}
 				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_rest_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_rest"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]"
+					}
+				}
 			}
 		}
 	}
@@ -10511,6 +10522,23 @@ blockoverride "link_own" {
 				}
 				blockoverride "kv_value" {
 					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]"
+				}
+			}
+		}
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_aw_fv_rest_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_fv_rest"
+				}
+				blockoverride "kv_value" {
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]"
 				}
 			}
 		}
