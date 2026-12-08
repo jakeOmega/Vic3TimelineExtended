@@ -841,9 +841,12 @@ cartel, is a grant, which you pay for and which is costly to undo.
 
 A **privilege** is a standing arrangement that favors one firm or
 organization, and a **liability** one that restrains it. Each actor's page has
-a Privileges and Liabilities card: what it holds, for how long and at what
-upkeep, with the buttons that grant, impose, revoke and lift them. Some take a
-new name in a later era. In game each grant is also a concept under the name
+a Privileges and Liabilities card with a tile for each grant, lit while the
+actor holds it. Click a tile to see what the grant would do under your laws, in
+three parts (on granting, each year while it holds and as it ages), with
+today's figures beside the figures with the grant in force, and the buttons
+that grant, impose, revoke and lift it. Some grants take a new name in a later
+era. In game each grant is also a concept under the name
 below, linked from the line a button prints for it and from the actor's
 history, so its hover says what it does before you grant it.
 
@@ -892,9 +895,10 @@ year a firm's Grievance rises with it, faster the heavier it is, and an
 organization's militancy rises by 3 to 30 while it lasts. Lifting a liability
 costs nothing.
 
-Special Oversight, Golden Share and Compulsory IP Licensing can be imposed in two ways. **Imposed**
+Special Oversight, Golden Share and Compulsory IP Licensing can be imposed in two ways, which the grant's
+popup sets side by side. **Imposed**
 against the actor's will, they cost Grievance, Favor and approval at once, as
-the state's actions do, and count toward Burden. **By agreement**, they cost
+the state's actions do, and count toward Burden. **Negotiated**, by agreement, they cost
 none of that and no Burden, but you pay the actor 8 Favor a year, and you can
 only agree while you hold a year's worth. When you can't pay, the actor asks
 what you mean to do: let the agreement lapse, at no cost, or enforce it, at the

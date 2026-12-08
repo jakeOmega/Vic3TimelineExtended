@@ -6560,7 +6560,7 @@ def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row"
 
 
 def _pv_section(g, pick) -> list:
-    i3, i4 = "\t\t\t", "\t\t\t\t"
+    i3 = "\t\t\t"
     held = _pv_held(g)
     firm = g.kind == "firm"
     lines = [

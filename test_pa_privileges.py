@@ -1607,7 +1607,6 @@ class PickerGuiTest(unittest.TestCase):
                     self.assertIn(f'text = "{label}"', button)
 
     def test_the_tiles_are_ours_to_click(self):
-        gui = text(PICKER_GUI)
         for g in cfg.PV_GRANTS:
             with self.subTest(grant=g.id):
                 self.assertIn('enabled = "[And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )]"',

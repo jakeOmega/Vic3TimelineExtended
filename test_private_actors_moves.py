@@ -519,6 +519,8 @@ class StateActionsTest(unittest.TestCase):
     # Task 8's End the Relief Line (end_relief) sits on its own row in the firm's group on its page (te_pa_page_firm),
     # under the same guards
     ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief")
+    # the grant picker's (the Levy and the Charter are grants, their buttons in its popup)
+    PICKED = ("levy", "lift", "charter")
     # Task 5a's Close the Press costs through te_pa_sa_close_press_cost (te_pa_sa_cost, or nothing for a Restrained
     # firm's press under Censorship)
     COSTS = ("te_pa_sa_cost", "te_pa_charter_cost", "te_pa_sa_close_press_cost")
@@ -527,6 +529,7 @@ class StateActionsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.sguis = parse(SGUIS)
         cls.gui = text(WIDGETS)
+        cls.picker = text("gui/te_pa_grants_generated.gui")
 
     def test_every_action_has_a_scripted_gui_with_is_valid_and_its_cost(self):
         for action in self.ACTIONS:
@@ -541,7 +544,7 @@ class StateActionsTest(unittest.TestCase):
                 else:
                     self.assertEqual(len(costs), 1, "an action's cost")
                 self.assertIn("custom_tooltip", [k for k, _ in items(body["effect"])])
-                self.assertIn(f"GetScriptedGui('{name}')", self.gui)
+                self.assertIn(f"GetScriptedGui('{name}')", self.gui + self.picker)
 
     def test_the_buttons_sit_under_the_own_country_guard(self):
         # the second pass (Task W2): on the firm's page in the Private Actors window, each under the holding it acts
@@ -551,6 +554,13 @@ class StateActionsTest(unittest.TestCase):
         self.assertEqual([str(f) for f in unguarded_controls({"te_pa_actor_popup"}, mod_types())], [])
         for action in self.ACTIONS:
             with self.subTest(action=action):
+                if action in self.PICKED:
+                    # the grant picker's popup (test_pa_privileges.py's PickerGuiTest): a button slot of a shape that
+                    # holds the guard and the observer test
+                    at = self.picker.index(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\"")
+                    slot = self.picker[:at][self.picker[:at].rindex("blockoverride "):]
+                    self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "column_button"')))
+                    continue
                 before = self.gui[:self.gui.index(f"GetScriptedGui('te_pa_sa_{action}_sgui')")]
                 guard = before.rindex("using = te_own_country_only")
                 self.assertGreater(guard, before.rindex("\ttype "))

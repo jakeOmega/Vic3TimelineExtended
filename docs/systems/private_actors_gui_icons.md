@@ -106,6 +106,31 @@ Underground and Armed the two organization alerts' own pictures, `org_undergroun
 `org_armed` (crossed rifles with a red armband), so a stage and its alert say one thing. The row's stage slot (88, the
 word over its militancy) has no room for one.
 
+## The grant picker (placeholders)
+
+The grant picker (`docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md`) draws one icon a grant: on its tile in
+the Privileges and Liabilities card (`te_pa_pv_tile`, 44 px in a 52 px box) and at the head of its popup
+(`te_pa_pv_head`, 64 px in a 72 px box). They are vanilla textures for now, as `gui_style_guide.md` rule 10 allows, set in
+`private_actors_config.PV_PICKER` (`icon`) and written by `gen_private_actors.py` into
+`gui/te_pa_grants_generated.gui`; the painted set will be a `pa` entry each and replace these.
+
+| Grant | Placeholder (`gfx/interface/icons/…`) |
+|---|---|
+| Monopoly Charter | `company_charter_icons/monopoly_charter.dds` |
+| National Champion | `law_icons/state_capitalism.dds` |
+| Council Seat | `law_icons/corporate_state.dds` |
+| Procurement Contract | `law_icons/interventionism.dds` |
+| Special Oversight (a firm's) | `law_icons/regulatory_bodies.dds` |
+| Golden Share | `company_charter_icons/investment_charter.dds` |
+| Compulsory IP Licensing | `company_charter_icons/industry_charter.dds` |
+| Cartel Rent Levy | `law_icons/graduated_taxation.dds` |
+| Legal Recognition | `law_icons/right_to_associate.dds` |
+| Patronage Appointments | `law_icons/appointed_bureaucrats.dds` |
+| State Media Access | `law_icons/protected_speech.dds` |
+| Special Oversight (an organization's) | `law_icons/secret_police.dds` |
+| Targeted Throttling | `law_icons/censorship.dds` |
+| Proscription | `law_icons/outlawed_dissent.dds` |
+
 ## Not placeholders
 
 - **A firm's company icon** (`[Company.GetCompanyType.GetIcon]`) on the roster's row, the petition box, the window's list

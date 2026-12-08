@@ -6941,8 +6941,12 @@ types te_pa_widget_types
 
 			flowcontainer = {
 				parentanchor = center
-				using = te_own_country_only
-				block "column_button" {}
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+				flowcontainer = {
+					using = te_own_country_only
+					block "column_button" {}
+				}
 			}
 		}
 	}
@@ -6954,10 +6958,14 @@ types te_pa_widget_types
 
 		flowcontainer = {
 			parentanchor = center
-			direction = horizontal
-			spacing = 12
-			using = te_own_country_only
-			block "buttons" {}
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+			flowcontainer = {
+				direction = horizontal
+				spacing = 12
+				using = te_own_country_only
+				block "buttons" {}
+			}
 		}
 	}
 
