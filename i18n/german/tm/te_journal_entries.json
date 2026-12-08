@@ -5415,6 +5415,14 @@
   "en": "#header $tech_metals$#!\\nA level's output a week here, before other modifiers, for the method most of our levels run: [JournalEntry.GetCountry.GetCustom('sr_eb_method_name')].",
   "de": "#header $tech_metals$#!\\nDie Leistung einer Stufe pro Woche hier, vor weiteren Modifikatoren, für die Methode, die die meisten unserer Stufen nutzen: [JournalEntry.GetCountry.GetCustom('sr_eb_method_name')]."
  },
+ "je_space_race_widget_eb_over_label": {
+  "en": "Past Capacity (−75%)",
+  "de": "Über der Kapazität (−75%)"
+ },
+ "je_space_race_widget_eb_over_profit": {
+  "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] a level",
+  "de": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] je Stufe"
+ },
  "je_space_race_widget_eb_profit_tt": {
   "en": "What a level working here earns a week at today's prices, before other modifiers: the value of its goods less the cost of its inputs, at the site's [concept_sr_base_grade] and [concept_sr_ground_type], for the methods our levels run. The checkbox compares sites by this figure.",
   "de": "Was eine hier arbeitende Stufe pro Woche bei den heutigen Preisen einbringt, vor weiteren Modifikatoren: der Wert ihrer Güter abzüglich der Kosten ihrer Einsatzstoffe, bei der [concept_sr_base_grade] und der [concept_sr_ground_type] des Standorts, für die Methoden, die unsere Stufen nutzen. Das Häkchen vergleicht Standorte anhand dieser Zahl."
@@ -5452,8 +5460,8 @@
   "de": "Ist das Häkchen aus, wandern unsere Stufen jeden Monat von den Standorten über unseren Zuweisungen zu den Standorten unter ihren, die Platz haben und uns dienen. Sie wandern bis zu unserem Tempo: ein Achtundvierzigstel unserer Stufen, aufgerundet, mindestens eine."
  },
  "je_space_race_widget_eb_unassigned_label": {
-  "en": "Unassigned levels",
-  "de": "Nicht zugewiesene Stufen"
+  "en": "Levels pending reassignment",
+  "de": "Stufen, die auf Neuzuweisung warten"
  },
  "je_space_race_widget_eb_unassigned_tt": {
   "en": "Our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Unassigned levels go to the best grade with room as they are built. Those already working stay where they are.",

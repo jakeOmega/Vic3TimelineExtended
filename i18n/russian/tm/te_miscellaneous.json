@@ -8635,6 +8635,10 @@
   "en": "Queue Cap",
   "ru": "Предел очереди"
  },
+ "concept_te_pa_armed_wing": {
+  "en": "Armed Wing",
+  "ru": "Вооружённое крыло"
+ },
  "concept_te_pa_basis": {
   "en": "Legal Basis",
   "ru": "Правовая основа"
@@ -8647,6 +8651,14 @@
   "en": "Ceiling",
   "ru": "Потолок"
  },
+ "concept_te_pa_cells": {
+  "en": "Secret Network",
+  "ru": "Тайная сеть"
+ },
+ "concept_te_pa_firm_research": {
+  "en": "Firm Research",
+  "ru": "Исследования компании"
+ },
  "concept_te_pa_hold": {
   "en": "Hold",
   "ru": "Доля"
@@ -8655,6 +8667,14 @@
   "en": "Investment Reduction",
   "ru": "Сокращение инвестиций"
  },
+ "concept_te_pa_militancy": {
+  "en": "Militancy",
+  "ru": "Воинственность"
+ },
+ "concept_te_pa_open_body": {
+  "en": "Open Body",
+  "ru": "Открытая часть"
+ },
  "concept_te_pa_org_bombing": {
   "en": "Bombing",
   "ru": "Взрывы"
@@ -8662,6 +8682,90 @@
  "concept_te_pa_petition": {
   "en": "Petition",
   "ru": "Петиция"
+ },
+ "concept_te_pa_pv_ban": {
+  "en": "Proscription",
+  "ru": "Запрет"
+ },
+ "concept_te_pa_pv_burden": {
+  "en": "Burden",
+  "ru": "Бремя"
+ },
+ "concept_te_pa_pv_champ": {
+  "en": "National Champion",
+  "ru": "Национальный чемпион"
+ },
+ "concept_te_pa_pv_charter": {
+  "en": "Monopoly Charter",
+  "ru": "Монопольная хартия"
+ },
+ "concept_te_pa_pv_entitled": {
+  "en": "Entitled",
+  "ru": "Избалованность"
+ },
+ "concept_te_pa_pv_entr": {
+  "en": "Entrenchment",
+  "ru": "Укоренённость"
+ },
+ "concept_te_pa_pv_gold": {
+  "en": "Golden Share",
+  "ru": "Золотая акция"
+ },
+ "concept_te_pa_pv_imposed": {
+  "en": "Imposed",
+  "ru": "Навязанное"
+ },
+ "concept_te_pa_pv_ip": {
+  "en": "Compulsory IP Licensing",
+  "ru": "Принудительное лицензирование интеллектуальной собственности"
+ },
+ "concept_te_pa_pv_levy": {
+  "en": "Cartel Rent Levy",
+  "ru": "Сбор с картельной ренты"
+ },
+ "concept_te_pa_pv_liability": {
+  "en": "Liability",
+  "ru": "Обременение"
+ },
+ "concept_te_pa_pv_media": {
+  "en": "State Media Access",
+  "ru": "Доступ к государственным СМИ"
+ },
+ "concept_te_pa_pv_negotiated": {
+  "en": "Negotiated",
+  "ru": "Согласованное"
+ },
+ "concept_te_pa_pv_oversight": {
+  "en": "Special Oversight",
+  "ru": "Особый надзор"
+ },
+ "concept_te_pa_pv_pat": {
+  "en": "Patronage Appointments",
+  "ru": "Назначения по протекции"
+ },
+ "concept_te_pa_pv_privilege": {
+  "en": "Privilege",
+  "ru": "Привилегия"
+ },
+ "concept_te_pa_pv_proc": {
+  "en": "Procurement Contract",
+  "ru": "Государственный контракт"
+ },
+ "concept_te_pa_pv_recog": {
+  "en": "Legal Recognition",
+  "ru": "Правовое признание"
+ },
+ "concept_te_pa_pv_seat": {
+  "en": "Council Seat",
+  "ru": "Место в совете"
+ },
+ "concept_te_pa_pv_tenure": {
+  "en": "Tenure",
+  "ru": "Срок владения"
+ },
+ "concept_te_pa_pv_thr": {
+  "en": "Targeted Throttling",
+  "ru": "Точечное ограничение"
  },
  "concept_te_pa_reach": {
   "en": "Reach",
@@ -40135,10 +40239,6 @@
   "en": "It holds a monopoly charter, a right we granted: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_charter')|+=%0]#! more",
   "ru": "У неё есть монопольная хартия — право, которое выдали мы: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_charter')|+=%0]#! больше"
  },
- "te_pa_fv_ease_t_dirigiste_tt": {
-  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] its cartel is priced as lawful whatever posture we give it, since ours is the choice of whom to favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!",
-  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] её картель оценивается как законный при любой позиции, которую мы ей дадим, поскольку нам решать, кого поощрять: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!"
- },
  "te_pa_fv_ease_t_goal_tt": {
   "en": "Its goal is $te_pa_goal_5$ or $te_pa_goal_2$, which a free market works against: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_goal')|+=%0]#!",
   "ru": "Её цель — «$te_pa_goal_5$» или «$te_pa_goal_2$», чему свободный рынок мешает: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_goal')|+=%0]#!"
@@ -43942,10 +44042,6 @@
  "te_pa_org_row_mil": {
   "en": "Militancy #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!",
   "ru": "Воинственность #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!"
- },
- "te_pa_org_row_name_tt": {
-  "en": "#b The [Country.GetAdjectiveNoFormatting] [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nThe organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: its members, offices and leaders, who decide how far outside the law the movement goes.",
-  "ru": "#b [Country.GetAdjectiveNoFormatting] [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nОрганизация движения «[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]»: её члены, офисы и лидеры, которые решают, как далеко за рамки закона заходит движение."
  },
  "te_pa_org_sabotaged": {
   "en": "Sabotage",

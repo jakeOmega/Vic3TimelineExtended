@@ -8655,6 +8655,10 @@
   "en": "Queue Cap",
   "es": "Límite de la cola"
  },
+ "concept_te_pa_armed_wing": {
+  "en": "Armed Wing",
+  "es": "Brazo armado"
+ },
  "concept_te_pa_basis": {
   "en": "Legal Basis",
   "es": "Base legal"
@@ -8667,6 +8671,14 @@
   "en": "Ceiling",
   "es": "Techo"
  },
+ "concept_te_pa_cells": {
+  "en": "Secret Network",
+  "es": "Red secreta"
+ },
+ "concept_te_pa_firm_research": {
+  "en": "Firm Research",
+  "es": "Investigación de la empresa"
+ },
  "concept_te_pa_hold": {
   "en": "Hold",
   "es": "Cuota"
@@ -8675,6 +8687,14 @@
   "en": "Investment Reduction",
   "es": "Reducción de la inversión"
  },
+ "concept_te_pa_militancy": {
+  "en": "Militancy",
+  "es": "Combatividad"
+ },
+ "concept_te_pa_open_body": {
+  "en": "Open Body",
+  "es": "Cuerpo abierto"
+ },
  "concept_te_pa_org_bombing": {
   "en": "Bombing",
   "es": "Atentado con bomba"
@@ -8682,6 +8702,90 @@
  "concept_te_pa_petition": {
   "en": "Petition",
   "es": "Petición"
+ },
+ "concept_te_pa_pv_ban": {
+  "en": "Proscription",
+  "es": "Proscripción"
+ },
+ "concept_te_pa_pv_burden": {
+  "en": "Burden",
+  "es": "Carga"
+ },
+ "concept_te_pa_pv_champ": {
+  "en": "National Champion",
+  "es": "Campeón nacional"
+ },
+ "concept_te_pa_pv_charter": {
+  "en": "Monopoly Charter",
+  "es": "Carta de monopolio"
+ },
+ "concept_te_pa_pv_entitled": {
+  "en": "Entitled",
+  "es": "Derechos adquiridos"
+ },
+ "concept_te_pa_pv_entr": {
+  "en": "Entrenchment",
+  "es": "Afianzamiento"
+ },
+ "concept_te_pa_pv_gold": {
+  "en": "Golden Share",
+  "es": "Acción de oro"
+ },
+ "concept_te_pa_pv_imposed": {
+  "en": "Imposed",
+  "es": "Impuesta"
+ },
+ "concept_te_pa_pv_ip": {
+  "en": "Compulsory IP Licensing",
+  "es": "Licencia obligatoria de propiedad intelectual"
+ },
+ "concept_te_pa_pv_levy": {
+  "en": "Cartel Rent Levy",
+  "es": "Gravamen sobre las rentas del cártel"
+ },
+ "concept_te_pa_pv_liability": {
+  "en": "Liability",
+  "es": "Restricción"
+ },
+ "concept_te_pa_pv_media": {
+  "en": "State Media Access",
+  "es": "Acceso a los medios estatales"
+ },
+ "concept_te_pa_pv_negotiated": {
+  "en": "Negotiated",
+  "es": "Pactada"
+ },
+ "concept_te_pa_pv_oversight": {
+  "en": "Special Oversight",
+  "es": "Supervisión especial"
+ },
+ "concept_te_pa_pv_pat": {
+  "en": "Patronage Appointments",
+  "es": "Nombramientos clientelares"
+ },
+ "concept_te_pa_pv_privilege": {
+  "en": "Privilege",
+  "es": "Privilegio"
+ },
+ "concept_te_pa_pv_proc": {
+  "en": "Procurement Contract",
+  "es": "Contrato de compras públicas"
+ },
+ "concept_te_pa_pv_recog": {
+  "en": "Legal Recognition",
+  "es": "Reconocimiento legal"
+ },
+ "concept_te_pa_pv_seat": {
+  "en": "Council Seat",
+  "es": "Escaño en el consejo"
+ },
+ "concept_te_pa_pv_tenure": {
+  "en": "Tenure",
+  "es": "Antigüedad"
+ },
+ "concept_te_pa_pv_thr": {
+  "en": "Targeted Throttling",
+  "es": "Estrangulamiento selectivo"
  },
  "concept_te_pa_reach": {
   "en": "Reach",
@@ -40195,10 +40299,6 @@
   "en": "It holds a monopoly charter, a right we granted: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_charter')|+=%0]#! more",
   "es": "Tiene una carta de monopolio, un derecho que concedimos: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_charter')|+=%0]#! más"
  },
- "te_pa_fv_ease_t_dirigiste_tt": {
-  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] its cartel is priced as lawful whatever posture we give it, since ours is the choice of whom to favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!",
-  "es": "Bajo [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] su cártel se valora como lícito sea cual sea la postura que le demos, ya que a nosotros nos corresponde elegir a quién favorecer: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!"
- },
  "te_pa_fv_ease_t_goal_tt": {
   "en": "Its goal is $te_pa_goal_5$ or $te_pa_goal_2$, which a free market works against: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_goal')|+=%0]#!",
   "es": "Su objetivo es $te_pa_goal_5$ o $te_pa_goal_2$, a lo que un mercado libre se opone: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_goal')|+=%0]#!"
@@ -44002,10 +44102,6 @@
  "te_pa_org_row_mil": {
   "en": "Militancy #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!",
   "es": "Combatividad #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!"
- },
- "te_pa_org_row_name_tt": {
-  "en": "#b The [Country.GetAdjectiveNoFormatting] [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nThe organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: its members, offices and leaders, who decide how far outside the law the movement goes.",
-  "es": "#b [ScriptContainer.GetCustom('te_pa_org_name_c')] [Country.GetAdjectiveNoFormatting]#!\\nLa organización de [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: sus miembros, oficinas y líderes, que deciden hasta dónde llega el movimiento fuera de la ley."
  },
  "te_pa_org_sabotaged": {
   "en": "Sabotage",

@@ -8791,6 +8791,10 @@
   "en": "Queue Cap",
   "de": "Warteschlangenobergrenze"
  },
+ "concept_te_pa_armed_wing": {
+  "en": "Armed Wing",
+  "de": "Bewaffneter Arm"
+ },
  "concept_te_pa_basis": {
   "en": "Legal Basis",
   "de": "Rechtsgrundlage"
@@ -8803,6 +8807,14 @@
   "en": "Ceiling",
   "de": "Obergrenze"
  },
+ "concept_te_pa_cells": {
+  "en": "Secret Network",
+  "de": "Geheimes Netzwerk"
+ },
+ "concept_te_pa_firm_research": {
+  "en": "Firm Research",
+  "de": "Unternehmensforschung"
+ },
  "concept_te_pa_hold": {
   "en": "Hold",
   "de": "Anteil"
@@ -8811,6 +8823,14 @@
   "en": "Investment Reduction",
   "de": "Investitionsminderung"
  },
+ "concept_te_pa_militancy": {
+  "en": "Militancy",
+  "de": "Militanz"
+ },
+ "concept_te_pa_open_body": {
+  "en": "Open Body",
+  "de": "Offener Verband"
+ },
  "concept_te_pa_org_bombing": {
   "en": "Bombing",
   "de": "Bombenanschläge"
@@ -8818,6 +8838,90 @@
  "concept_te_pa_petition": {
   "en": "Petition",
   "de": "Petition"
+ },
+ "concept_te_pa_pv_ban": {
+  "en": "Proscription",
+  "de": "Verbot"
+ },
+ "concept_te_pa_pv_burden": {
+  "en": "Burden",
+  "de": "Last"
+ },
+ "concept_te_pa_pv_champ": {
+  "en": "National Champion",
+  "de": "Nationaler Vorzeigekonzern"
+ },
+ "concept_te_pa_pv_charter": {
+  "en": "Monopoly Charter",
+  "de": "Monopolcharta"
+ },
+ "concept_te_pa_pv_entitled": {
+  "en": "Entitled",
+  "de": "Anspruchshaltung"
+ },
+ "concept_te_pa_pv_entr": {
+  "en": "Entrenchment",
+  "de": "Verfestigung"
+ },
+ "concept_te_pa_pv_gold": {
+  "en": "Golden Share",
+  "de": "Goldene Aktie"
+ },
+ "concept_te_pa_pv_imposed": {
+  "en": "Imposed",
+  "de": "Auferlegt"
+ },
+ "concept_te_pa_pv_ip": {
+  "en": "Compulsory IP Licensing",
+  "de": "Zwangslizenzierung geistigen Eigentums"
+ },
+ "concept_te_pa_pv_levy": {
+  "en": "Cartel Rent Levy",
+  "de": "Kartellrentenabgabe"
+ },
+ "concept_te_pa_pv_liability": {
+  "en": "Liability",
+  "de": "Auflage"
+ },
+ "concept_te_pa_pv_media": {
+  "en": "State Media Access",
+  "de": "Zugang zu Staatsmedien"
+ },
+ "concept_te_pa_pv_negotiated": {
+  "en": "Negotiated",
+  "de": "Ausgehandelt"
+ },
+ "concept_te_pa_pv_oversight": {
+  "en": "Special Oversight",
+  "de": "Sonderaufsicht"
+ },
+ "concept_te_pa_pv_pat": {
+  "en": "Patronage Appointments",
+  "de": "Ämterpatronage"
+ },
+ "concept_te_pa_pv_privilege": {
+  "en": "Privilege",
+  "de": "Privileg"
+ },
+ "concept_te_pa_pv_proc": {
+  "en": "Procurement Contract",
+  "de": "Beschaffungsvertrag"
+ },
+ "concept_te_pa_pv_recog": {
+  "en": "Legal Recognition",
+  "de": "Rechtliche Anerkennung"
+ },
+ "concept_te_pa_pv_seat": {
+  "en": "Council Seat",
+  "de": "Ratssitz"
+ },
+ "concept_te_pa_pv_tenure": {
+  "en": "Tenure",
+  "de": "Besitzdauer"
+ },
+ "concept_te_pa_pv_thr": {
+  "en": "Targeted Throttling",
+  "de": "Gezielte Drosselung"
  },
  "concept_te_pa_reach": {
   "en": "Reach",
@@ -40443,10 +40547,6 @@
   "en": "It holds a monopoly charter, a right we granted: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_charter')|+=%0]#! more",
   "de": "Es besitzt eine Monopolcharta, ein von uns gewährtes Recht: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_charter')|+=%0]#! mehr"
  },
- "te_pa_fv_ease_t_dirigiste_tt": {
-  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] its cartel is priced as lawful whatever posture we give it, since ours is the choice of whom to favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!",
-  "de": "Unter [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] wird sein Kartell als rechtmäßig berechnet, welche Haltung wir ihm auch geben, da uns die Wahl obliegt, wen wir begünstigen: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!"
- },
  "te_pa_fv_ease_t_goal_tt": {
   "en": "Its goal is $te_pa_goal_5$ or $te_pa_goal_2$, which a free market works against: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_goal')|+=%0]#!",
   "de": "Sein Ziel ist $te_pa_goal_5$ oder $te_pa_goal_2$, wogegen ein freier Markt arbeitet: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_goal')|+=%0]#!"
@@ -44250,10 +44350,6 @@
  "te_pa_org_row_mil": {
   "en": "Militancy #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!",
   "de": "Militanz #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!"
- },
- "te_pa_org_row_name_tt": {
-  "en": "#b The [Country.GetAdjectiveNoFormatting] [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nThe organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: its members, offices and leaders, who decide how far outside the law the movement goes.",
-  "de": "#b Die [Country.GetAdjectiveNoFormatting] [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nDie Organisation der Bewegung [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: ihre Mitglieder, Büros und Anführer, die bestimmen, wie weit außerhalb des Gesetzes die Bewegung geht."
  },
  "te_pa_org_sabotaged": {
   "en": "Sabotage",

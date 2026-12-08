@@ -5383,6 +5383,14 @@
   "en": "#header $tech_metals$#!\\nA level's output a week here, before other modifiers, for the method most of our levels run: [JournalEntry.GetCountry.GetCustom('sr_eb_method_name')].",
   "es": "#header $tech_metals$#!\\nLa producción semanal de un nivel aquí, antes de otros modificadores, con el método que usa la mayoría de nuestros niveles: [JournalEntry.GetCountry.GetCustom('sr_eb_method_name')]."
  },
+ "je_space_race_widget_eb_over_label": {
+  "en": "Past Capacity (−75%)",
+  "es": "Por encima de la capacidad (−75%)"
+ },
+ "je_space_race_widget_eb_over_profit": {
+  "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] a level",
+  "es": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] por nivel"
+ },
  "je_space_race_widget_eb_profit_tt": {
   "en": "What a level working here earns a week at today's prices, before other modifiers: the value of its goods less the cost of its inputs, at the site's [concept_sr_base_grade] and [concept_sr_ground_type], for the methods our levels run. The checkbox compares sites by this figure.",
   "es": "Lo que gana a la semana un nivel que trabaja aquí a los precios de hoy, antes de otros modificadores: el valor de sus bienes menos el coste de sus insumos, con la [concept_sr_base_grade|l] y el [concept_sr_ground_type|l] del emplazamiento, para los métodos que usan nuestros niveles. La casilla compara los emplazamientos según esta cifra."
@@ -5420,8 +5428,8 @@
   "es": "Con la casilla desmarcada, nuestros niveles pasan cada mes de los emplazamientos por encima de nuestras asignaciones a los que están por debajo de ellas, que tienen espacio y nos sirven. Se mueven hasta nuestro ritmo: una 48.ª parte de nuestros niveles, redondeada hacia arriba, y al menos uno."
  },
  "je_space_race_widget_eb_unassigned_label": {
-  "en": "Unassigned levels",
-  "es": "Niveles sin asignar"
+  "en": "Levels pending reassignment",
+  "es": "Niveles pendientes de reasignación"
  },
  "je_space_race_widget_eb_unassigned_tt": {
   "en": "Our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Unassigned levels go to the best grade with room as they are built. Those already working stay where they are.",

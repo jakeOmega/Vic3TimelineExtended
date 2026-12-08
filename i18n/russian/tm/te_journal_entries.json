@@ -5295,6 +5295,14 @@
   "en": "#header $tech_metals$#!\\nA level's output a week here, before other modifiers, for the method most of our levels run: [JournalEntry.GetCountry.GetCustom('sr_eb_method_name')].",
   "ru": "#header $tech_metals$#!\\nВыработка уровня в неделю здесь до прочих модификаторов, для метода, по которому работает большинство наших уровней: [JournalEntry.GetCountry.GetCustom('sr_eb_method_name')]."
  },
+ "je_space_race_widget_eb_over_label": {
+  "en": "Past Capacity (−75%)",
+  "ru": "Сверх мощности (−75%)"
+ },
+ "je_space_race_widget_eb_over_profit": {
+  "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] a level",
+  "ru": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_profit_over')|K+=] за уровень"
+ },
  "je_space_race_widget_eb_profit_tt": {
   "en": "What a level working here earns a week at today's prices, before other modifiers: the value of its goods less the cost of its inputs, at the site's [concept_sr_base_grade] and [concept_sr_ground_type], for the methods our levels run. The checkbox compares sites by this figure.",
   "ru": "Сколько приносит в неделю уровень, работающий здесь, по нынешним ценам, до прочих модификаторов: стоимость его товаров за вычетом стоимости ресурсов, при [concept_sr_base_grade|l] и [concept_sr_ground_type|l] объекта, для методов, по которым работают наши уровни. Флажок сравнивает объекты по этому показателю."
@@ -5332,8 +5340,8 @@
   "ru": "При снятом флажке наши уровни каждый месяц переходят с объектов выше наших назначений на объекты ниже них, где есть место и которые нам служат. Они перемещаются в пределах нашего темпа: 1/48 наших уровней, с округлением вверх, но не менее одного."
  },
  "je_space_race_widget_eb_unassigned_label": {
-  "en": "Unassigned levels",
-  "ru": "Нераспределённые уровни"
+  "en": "Levels pending reassignment",
+  "ru": "Уровни, ожидающие перераспределения"
  },
  "je_space_race_widget_eb_unassigned_tt": {
   "en": "Our $building_space_mine$ levels, built and queued, that no site's assignment takes. A site's + needs some of these levels to place, and its − gives levels back. Unassigned levels go to the best grade with room as they are built. Those already working stay where they are.",
