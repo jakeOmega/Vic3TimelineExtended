@@ -5103,16 +5103,23 @@ organization (Throttling covert under the speech and assembly laws). Every figur
 ### Privileges and liabilities, package 5: the overmighty line (items 876 to 885; 2026-12-08)
 
 `docs/superpowers/specs/2026-12-07-pa-privileges-design.md` § 14's fifth package (`private_actors.md` § Privileges and
-Liabilities, "The overmighty line"): what an actor does at Entrenchment 3 or more, an organization's clout below it,
-and counter-polarization. Every figure is a first guess, to be tuned only after item 885.
+Liabilities, "The overmighty line"): what an actor does at the line (`te_pa_pv_line`, the one place the figure lives,
+4 since the owner's change of 2026-12-08), an organization's clout below it, and counter-polarization. Every figure is
+a first guess, to be tuned only after item 885.
 
-876. **The line.** Name a firm a National Champion and give it a council seat: its card reads Entrenchment 3 and,
-     below it, Entitled in red, whose hover lists a firm's effects. Revoke the seat: the line goes. An organization
-     with Legal Recognition, Patronage Appointments and State Media Access reads the same, its hover an organization's.
+An organization's three privileges weigh 1 each and reach 3.75 at the most, so no organization is Entitled at a line of
+4, and items 880 to 885 have nothing to show. To run them, set `te_pa_pv_line` to 3 for the
+session (the GUI cards and every text follow it) or wait for the owner's call on the organizations' line.
+
+876. **The line.** Name a firm a National Champion and give it a Procurement Contract: its card reads Entrenchment 4,
+     the line, and, below it, Entitled in red, whose hover lists a firm's effects and prints the line. Revoke the
+     contract: the line goes. A National Champion with only a council seat reads 3 and no Entitled line. An organization
+     with Legal Recognition, Patronage Appointments and State Media Access reads 3 and no Entitled line either: its three
+     privileges weigh 1 each, 3.75 at the most after 15 years, so no organization reaches the line.
 877. **A firm's petitions.** An Entitled firm petitions for a law that a movement would rise against, which below the
      line it waits on. A Friendly Law's pressure on its goal hover reads half again what it read below the line.
 878. **Refusing it.** Refuse an Entitled firm's petition: the hover has a second Grievance line, and its Grievance
-     rises by half its Entrenchment, rounded (2 at Entrenchment 3), on top of the 1. Revoking one of its privileges
+     rises by half its Entrenchment, rounded (2 at the line, Entrenchment 4), on top of the 1. Revoking one of its privileges
      adds the same on top of the revocation's cost; revoking an organization's adds nothing.
 879. **An organization's clout.** Grant an organization Legal Recognition: its open body's ceiling hover shows the
      privileges term 3 higher, each local's ceiling follows it, and its Connections grow 2 a year faster. With

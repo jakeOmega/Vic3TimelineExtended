@@ -885,13 +885,15 @@ hold.
 
 An organization's Entrenchment is also its **clout**: each point raises its
 open body's ceiling, and its locals', by 3, and its Connections grow 2 a year
-faster. At Entrenchment 3 an actor is **Entitled**, and its card says so. An
+faster. At Entrenchment 4 an actor is **Entitled**, and its card says so. An
 Entitled firm petitions for the law it wants even when a movement would rise
 against it, its pressure for the law counts 50% more, and it takes a refused
 petition or a revoked privilege harder: its Grievance rises by half its
 Entrenchment more. An Entitled organization stops moderating its Demand and
 pushes the movements that oppose it toward revolt (see [Petitions from an
-organization](07-social-movements.md#petitions-from-an-organization)).
+organization](07-social-movements.md#petitions-from-an-organization)), but an
+organization can hold only three privileges, each weighing 1, so it stays under
+that line and none is Entitled.
 
 Liabilities you impose against an actor's will add up to its **Burden**. Each
 year a firm's Grievance rises with it, faster the heavier it is, and an

@@ -29,8 +29,10 @@ te_pa_pv_fallout_per_point = {
 }
 # A law's price on a grant's upkeep (country_pv_<id>_cost_mult, § 6.1) never takes it below this share.
 te_pa_pv_law_floor = 0.25
-# The line of the overmighty actor (§ 8): Entrenchment at or past it.
-te_pa_pv_line = 3
+# The line of the overmighty actor (§ 8), the Entitled state the player reads: Entrenchment at or past it. The one place the
+# figure lives: te_pa_pv_overmighty reads it, both cards' visibility reads it (te_pa_widgets.gui), and the text prints it
+# (the Entitled concept, both cards' hovers, the grant picker). test_pa_privileges.py holds the guide's figure to it.
+te_pa_pv_line = 4
 
 # ---------------------------------------------------------------------------
 # Entrenchment's readers (§ 5.2)

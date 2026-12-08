@@ -182,7 +182,7 @@ A concept has two jobs: tell the player what the thing is in the world the game 
 1. **Open on what it is**, in a sentence with a verb: "Entrenchment measures how firmly embedded an actor's privileges have become." Vanilla opens the same way ("When an Interest Group's Approval is below Angry, it is said to be Radicalized"). Never a fragment and a colon ("What an actor's privileges have built: each one's weight times its tenure ..."); the lint fails it (`colon-opener`).
 2. **Keep the meaning, then give the formula.** The meaning is why the game has the number at all, the reason a company is a firm and not a zone or a color: the mechanics would be the same under any of those names, and the name still carries the player's sense of the thing into every tooltip that uses it. The formula says only how the number is made. A first sentence that is the formula alone drops the meaning (owner, 2026-12-08: "descriptions of what this concept is meant to represent in the real world should *not* be dropped"). The meaning is a clause, not a paragraph, and the verdict-word lint still applies: "firmly embedded", not "deeply rooted".
 3. **List the effects.** Three or more parallel effects go in a list under a lead-in that ends in a colon ("Entrenchment has these effects:"), one sentence and one figure (rule 4) a bullet. An effect that belongs to one kind of thing says so in its bullet ("A firm's Boldness ...", "An organization's Open Body ceiling ..."; rule 2).
-4. **Close on the threshold.** A named state at a line gets a sentence of its own that links its concept ("At 3 or more, the actor is Entitled"), and that concept holds the state's rules (rule 6).
+4. **Close on the threshold.** A named state at a line gets a sentence of its own that links its concept ("At 4 or more, the actor is Entitled"), and that concept holds the state's rules (rule 6).
 
 In loc a paragraph break is `\n\n` and a bullet is `\n• ` (the mod's form, 223 uses in the concepts file; vanilla's are `$EFFECT_LIST_BULLET$` and `#indent_newline:3 •`). Vanilla has a paragraph break in 30% of its concepts and a list in 5%; its median concept runs 31 words and its 90th percentile 67, against the mod's 64 and 146. A concept of one or two sentences needs none of this. One over 60 words with no break is a wall, and the lint fails it (`wall-of-text`). Whatever can stand alone moves to a concept of its own, so that the list can stay on effects: Entrenchment hands Tenure and Entitled a concept each.
 
@@ -197,7 +197,7 @@ In loc a paragraph break is `\n\n` and a bullet is `\n• ` (the mod's form, 223
 > - A firm's Boldness rises by up to 65, faster at higher levels.
 > - An organization's Open Body ceiling rises by 3 for each point, and its Connections by 2 a year.
 >
-> At 3 or more, the actor is Entitled.
+> At 4 or more, the actor is Entitled.
 
 ## What the lint checks
 

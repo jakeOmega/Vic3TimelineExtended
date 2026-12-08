@@ -7065,7 +7065,7 @@ types te_pa_widget_types
 			text = "te_pa_pv_card_eb"
 		}
 		te_pa_line = {
-			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), '(CFixedPoint)3' )]"
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 			tooltip = "te_pa_pv_card_om_tt"
 			text = "te_pa_pv_card_om"
 		}
@@ -7093,7 +7093,7 @@ types te_pa_widget_types
 			text = "te_pa_pv_card_eb"
 		}
 		te_pa_line = {
-			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), '(CFixedPoint)3' )]"
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 			tooltip = "te_pa_pv_card_om_org_tt"
 			text = "te_pa_pv_card_om"
 		}
