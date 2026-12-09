@@ -117,7 +117,8 @@ the Privileges and Liabilities card (`te_pa_pv_tile`, 44 px in a 52 px box) and 
 `pv_<id>` file. Painted on 2026-12-08 and checked on the GUI with vanilla placeholders first, as the owner asked; the
 owner's sheet of that night is `~/flux_runs/for_owner/pa_grant_picker_1208/`. A tile not held draws its icon at 45%
 (`tile_alpha`), where the darkest (the money box, the padlock, the chair) read weakest; seen in game the same morning. A
-firm's privileges are its first rows and its liabilities the next, four tiles a row; an organization's three and three.
+firm's privileges are its first rows and its liabilities the next, four tiles a row; an organization's the same, its
+eight privileges two rows since 2026-12-09 and its three liabilities one.
 
 | Grant | Key | Shows | Replaced (`gfx/interface/icons/…`) |
 |---|---|---|---|
@@ -140,12 +141,17 @@ firm's privileges are its first rows and its liabilities the next, four tiles a 
 | Legal Recognition | `pv_recog` | a green knight's shield with a gold band and a bronze rim | `law_icons/right_to_associate.dds` |
 | Patronage Appointments | `pv_pat` | a gold chain of office with a red enamel medallion | `law_icons/appointed_bureaucrats.dds` |
 | State Media Access | `pv_media` | a chrome broadcast microphone on a short stand | `law_icons/protected_speech.dds` |
+| Exclusive Representation | `pv_excl` | awaiting paint: a brass speaking trumpet upright on a lectern draped with a green sash | draws a copy of `private_actors_icons/ohold_org.dds` |
+| Public Funding | `pv_fund` | awaiting paint: a leather purse tied with green ribbon on a treasury step, coins spilling out | draws a copy of `private_actors_icons/cur_funds.dds` |
+| Auxiliary Deputization | `pv_dep` | awaiting paint: a white armband with a brass badge, a wooden baton across it | draws a copy of `private_actors_icons/ohold_arm.dds` |
+| Delegated Administration | `pv_adm` | awaiting paint: a brass rubber stamp on a stack of forms beside a green ledger | draws a copy of `private_actors_icons/hold_post.dds` |
+| Guaranteed Representation | `pv_rsv` | awaiting paint: a wooden parliamentary bench seat with a green cushion and a brass plate | draws a copy of `private_actors_icons/petition.dds` |
 | Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
 | Proscription | `pv_ban` | wooden double doors, a chain across them and a black padlock | `law_icons/outlawed_dissent.dds` |
 
 **Awaiting paint** (2026-12-08): the image pipeline runs on the owner's machine, so the four firm privileges and the
-four firm liabilities added that day draw byte copies of the Private Actors icons of their themes, each at its own `pv_<id>` path, and their registry
+four firm liabilities added that day, and the five organization privileges of 2026-12-09, draw byte copies of the Private Actors icons of their themes, each at its own `pv_<id>` path, and their registry
 entries carry no seed (`"seed": None`, the copy as `"now"`). `test_private_actors_icons.py`'s `AWAITING_PAINT` names
 them; a grant leaves it when its painted pick is committed.
 

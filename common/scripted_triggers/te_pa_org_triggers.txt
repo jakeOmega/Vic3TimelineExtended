@@ -27,10 +27,15 @@ te_pa_org_open_org = {
 te_pa_org_open_cell = {
 	te_pa_v_stage >= te_pa_gen_org_cell_from
 }
-# arm, its armed wing: from te_pa_gen_org_arm_from (Armed; the Paramilitary's open militia from Militant), and not for
-# five years after its leaders were convicted (te_pa_org_convict_month: A1b's Prosecute).
+# arm, its armed wing: from te_pa_gen_org_arm_from (Armed; the Paramilitary's open militia from Militant), or at any stage
+# while deputized (te_pa_pv_dep), and not for five years after its leaders were convicted (te_pa_org_convict_month:
+# A1b's Prosecute).
 te_pa_org_open_arm = {
-	te_pa_v_stage >= te_pa_gen_org_arm_from
+	OR = {
+		te_pa_v_stage >= te_pa_gen_org_arm_from
+		# Auxiliary Deputization (2026-12-09): a lawful auxiliary at any stage
+		has_variable = te_pa_pv_dep
+	}
 	NOT = {
 		AND = {
 			has_variable = te_pa_org_convict_month
@@ -67,6 +72,8 @@ te_pa_st_hidden_cell = {
 }
 te_pa_st_hidden_arm = {
 	te_pa_gen_org_arm_open = no
+	# Auxiliary Deputization (2026-12-09): the state's own auxiliary is no secret
+	NOT = { has_variable = te_pa_pv_dep }
 	NOT = {
 		AND = {
 			has_variable = te_pa_org_arm_known
@@ -142,15 +149,26 @@ te_pa_org_content = {
 	}
 }
 
-# Not shut out of power this quarter (te_pa_org_shut_quarter; the owner, 2026-12-02): its group is in government (the
-# share term's read), or it asks for nothing (te_pa_org_content: the demand term's). A law its
+# Its group is in government, or it holds Guaranteed Representation (te_pa_pv_rsv; the owner, 2026-12-09: it counts as
+# in government): a share of power, as the militancy's lockout and share terms, Standing's term and the shut-out stamp
+# read it. Anything else that asks whether its group governs (the AI's posture, the Connections term) reads
+# te_pa_ig_gov alone.
+te_pa_org_has_voice = {
+	OR = {
+		var:te_pa_ig_gov ?= 1
+		has_variable = te_pa_pv_rsv
+	}
+}
+
+# Not shut out of power this quarter (te_pa_org_shut_quarter; the owner, 2026-12-02): it has a share of power
+# (te_pa_org_has_voice: the share term's read), or it asks for nothing (te_pa_org_content: the demand term's). A law its
 # movement stands for that passes resets the stamp too, at its passing (te_pa_org_law_passed, from on_law_activated):
 # the owner's words are "fail to get laws passed they want", so a law merely in enactment, which may yet fail, does not.
 # Slice A2b: a pledge on its Demand kept, the law in force, within the last three months resets it too (a law passed;
 # te_pa_org_pl_kept_lately, te_pa_org_pt_triggers.txt).
 te_pa_org_not_shut = {
 	OR = {
-		var:te_pa_ig_gov ?= 1
+		te_pa_org_has_voice = yes
 		te_pa_org_content = yes
 		te_pa_org_pl_kept_lately = yes
 	}

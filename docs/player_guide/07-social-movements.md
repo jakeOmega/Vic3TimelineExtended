@@ -356,8 +356,8 @@ its row lists every part. Grievance, being shut out of power, a law it opposes
 being enacted, repression, outrage at bloodshed, hardship and the Burden of a
 ban, imposed oversight or throttling raise it (see [Privileges and
 liabilities](03-economy.md#privileges-and-liabilities)). Its group
-in government, recognition, patronage appointments, a deal with you, Favor and
-a Favored posture lower it. Your country's mood counts for every organization: loyalists among your
+in government, recognition, patronage appointments and the other privileges
+you grant it, a deal with you, Favor and a Favored posture lower it. Your country's mood counts for every organization: loyalists among your
 people hold it back and radicals drive it on, up to 35 points either way, and
 [cultural friction](#cultural-friction) drives a cultural majority or fascist
 organization, up to 21 points. From Militant up, its page names the two things
@@ -602,11 +602,11 @@ or an organization's, runs at a time. It asks for one of three things:
 A notification and an alert announce the petition, its page shows it with
 Grant, Stand Aside and Refuse, and its event comes six months later. Refusing
 costs Grievance, Connections and Favor, and a Union you stood aside on or
-refused waits five years to ask again.
+refused waits five years to ask again, half that if it holds Guaranteed
+Representation.
 
 An organization your privileges have made Entitled (see [Privileges and
-liabilities](03-economy.md#privileges-and-liabilities), which says why none is
-at present) stops moderating. In
+liabilities](03-economy.md#privileges-and-liabilities)) stops moderating. In
 citizenship or minority rights its Demand is the far end of its cause, not the
 next step, and in talks it refuses any counter that drops that Demand. Every
 movement that opposes the Demand grows more radical each quarter, the more so

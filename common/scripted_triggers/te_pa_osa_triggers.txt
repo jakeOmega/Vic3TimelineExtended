@@ -76,6 +76,8 @@ te_pa_osa_terms_recognizes = {
 	te_pa_osa_recognizable = yes
 	NOT = { has_variable = te_pa_org_banned }
 	NOT = { has_variable = te_pa_org_recog }
+	# another organization of its group holds Exclusive Representation (2026-12-09)
+	te_pa_pv_excl_rival = no
 }
 # The last offer of terms was two years ago or more (or none was made).
 te_pa_osa_terms_waited = {
@@ -118,6 +120,7 @@ te_pa_osa_can_recognize = {
 	te_pa_osa_recognizable = yes
 	NOT = { has_variable = te_pa_org_banned }
 	NOT = { has_variable = te_pa_org_recog }
+	te_pa_pv_excl_rival = no
 }
 te_pa_osa_can_revoke = {
 	te_pa_osa_live = yes
@@ -136,6 +139,8 @@ te_pa_osa_can_prosecute = {
 	te_pa_osa_leaders_known = yes
 	te_pa_osa_case_running = no
 	te_pa_osa_immune = no
+	# Auxiliary Deputization (2026-12-09): its leaders serve the state
+	NOT = { has_variable = te_pa_pv_dep }
 }
 # A Sweep: everything the moment asks of it (te_pa_osa_sweep_ready), and the technology (P5 of the play-test notes of
 # 2026-12-03, the owner's P-e: "As the table"): a sweep needs records of who is who, so the country must have
@@ -277,6 +282,7 @@ te_pa_osa_recognize_row = {
 	te_pa_osa_row_is = { IS = te_pa_osa_recognizable TT = te_pa_osa_recognizable_tt }
 	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
 	te_pa_osa_row_isnt = { IS = te_pa_osa_recognized_now TT = te_pa_osa_not_recognized_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_pv_excl_rival TT = te_pa_pv_excl_rival_tt }
 }
 te_pa_osa_revoke_row = {
 	te_pa_osa_row_ours = yes
@@ -295,6 +301,7 @@ te_pa_osa_prosecute_row = {
 	te_pa_osa_row_is = { IS = te_pa_osa_leaders_known TT = te_pa_osa_leaders_known_tt }
 	te_pa_osa_row_isnt = { IS = te_pa_osa_case_running TT = te_pa_osa_no_case_tt }
 	te_pa_osa_row_isnt = { IS = te_pa_osa_immune TT = te_pa_osa_not_immune_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_dep TT = te_pa_pv_dep_no_case_tt }
 }
 te_pa_osa_sweep_row = {
 	te_pa_osa_row_ours = yes

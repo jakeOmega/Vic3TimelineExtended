@@ -66,7 +66,7 @@ te_pa_ml_griev_value = {
 # years since it was last not shut out (te_pa_org_shut_since, te_pa_org_shut_quarter), none of it for the first ten
 # years, then evenly to the whole of it at twenty-five, so the size factor is 1 - (support / 0.2) x (1 - fade), at
 # least 0, and a movement of any size shut out for twenty-five years reads the lockout a fringe reads (first guesses,
-# the coordinator's).
+# the coordinator's). Guaranteed Representation counts as in government (te_pa_org_has_voice).
 te_pa_ml_lockout_scale = 25
 te_pa_ml_lockout_support = 0.2
 te_pa_ml_lockout_floor = 5
@@ -113,7 +113,7 @@ te_pa_org_shut_shown = {
 te_pa_ml_lockout_value = {
 	value = 0
 	if = {
-		limit = { NOT = { var:te_pa_ig_gov ?= 1 } }
+		limit = { te_pa_org_has_voice = no }
 		value = te_pa_org_activism_value
 		multiply = te_pa_ml_lockout_scale
 		multiply = te_pa_ml_lockout_share
@@ -268,11 +268,12 @@ te_pa_ml_hardship_value = {
 	min = 0
 }
 
-# share: -20 while its group is in government (a share of power).
+# share: -20 while its group is in government (a share of power), or while it holds Guaranteed Representation
+# (te_pa_org_has_voice).
 te_pa_ml_share_pts = 20
 te_pa_ml_share_value = {
 	value = 0
-	if = { limit = { var:te_pa_ig_gov ?= 1 } value = { value = te_pa_ml_share_pts multiply = -1 } }
+	if = { limit = { te_pa_org_has_voice = yes } value = { value = te_pa_ml_share_pts multiply = -1 } }
 }
 
 # demand: -15 while it asks for nothing (te_pa_org_content: no Demand, or its Demand passed; its movement's most
@@ -316,10 +317,14 @@ te_pa_ml_burden_least = 3
 te_pa_ml_burden_most = 30
 
 # grant: its own privileges' hold on it (the privileges spec § 7.2): -15 under Patronage Appointments (te_pa_pv_pat),
-# its people in office.
+# its people in office; and the organization privileges of 2026-12-09: -5 under Exclusive Representation, -5 under
+# Public Funding, -10 under Delegated Administration.
 te_pa_ml_grant_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_pat } subtract = te_pa_pv_pat_mil }
+	if = { limit = { has_variable = te_pa_pv_excl } subtract = te_pa_pv_excl_mil }
+	if = { limit = { has_variable = te_pa_pv_fund } subtract = te_pa_pv_fund_mil }
+	if = { limit = { has_variable = te_pa_pv_adm } subtract = te_pa_pv_adm_mil }
 }
 
 # deal: -25 while an amnesty's pledge runs (te_pa_org_deal_until, its end month: A1b's Lay Down Arms and Offer Terms).

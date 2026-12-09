@@ -25887,6 +25887,17 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_pv_ai_again } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_pat_fv_month } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_media_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_excl } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_fund } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_dep } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_adm } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_rsv } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_excl_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_fund_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_dep_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_adm_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_rsv_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_pv_fund_paid } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ovo_neg } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ovo_ask } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ovo_out } add = 1 }
@@ -35420,6 +35431,256 @@ te_pa_gen_pv_rvg_media = { value = te_pa_gen_pv_media_rv_griev multiply = te_pa_
 te_pa_gen_pv_rvf_media = { value = te_pa_gen_pv_media_rv_favor multiply = te_pa_gen_pv_rv_mult_media }
 te_pa_gen_pv_rva_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_gen_pv_rv_mult_media round = yes min = te_pa_pv_appr_most_neg }
 
+# excl: Exclusive Representation: the one body the state deals with for its group. Its open body's ceiling
+# +20, its dues x1.5, militancy -5; every other organization backing its group has its open body's ceiling -15
+# and can't be recognized. Only for a recognized organization whose group no other recognized organization
+# backs; cheaper under Corporatized Unions.
+te_pa_gen_pv_excl_weight = 2
+te_pa_gen_pv_excl_rv_griev = 3
+te_pa_gen_pv_excl_rv_favor = -30
+te_pa_gen_pv_excl_rv_appr = -3
+te_pa_gen_pv_gfv_excl = { value = te_pa_gen_pv_excl_weight multiply = te_pa_pv_grant_favor }
+te_pa_gen_pv_excl_up_auth = 75
+te_pa_gen_pv_age_excl = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_excl } value = te_history_month_index subtract = var:te_pa_pv_excl min = 0 }
+}
+te_pa_gen_pv_tf_excl = {
+	value = te_pa_gen_pv_age_excl
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_excl = {
+	value = te_pa_gen_pv_age_excl
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_excl = {
+	value = 1
+	owner ?= { add = modifier:country_pv_excl_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_excl = { value = 0 if = { limit = { has_variable = te_pa_pv_excl } value = 1 } }
+te_pa_gen_pv_years_excl = { value = te_pa_gen_pv_age_excl divide = 12 floor = yes }
+te_pa_gen_pv_upk_excl_auth = { value = te_pa_gen_pv_excl_up_auth multiply = te_pa_gen_pv_law_excl min = 0 }
+te_pa_gen_pv_part_excl = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_excl } value = te_pa_gen_pv_tf_excl multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_excl = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_excl
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_excl
+}
+te_pa_gen_pv_rvg_excl = { value = te_pa_gen_pv_excl_rv_griev multiply = te_pa_gen_pv_rv_mult_excl }
+te_pa_gen_pv_rvf_excl = { value = te_pa_gen_pv_excl_rv_favor multiply = te_pa_gen_pv_rv_mult_excl }
+te_pa_gen_pv_rva_excl = { value = te_pa_gen_pv_excl_rv_appr multiply = te_pa_gen_pv_rv_mult_excl round = yes min = te_pa_pv_appr_most_neg }
+
+# fund: Public Funding: the treasury pays it half its dues again each year, credited at its quarter, and
+# militancy -5; only at Moderate or Militant.
+te_pa_gen_pv_fund_weight = 1
+te_pa_gen_pv_fund_rv_griev = 2
+te_pa_gen_pv_fund_rv_favor = -20
+te_pa_gen_pv_fund_rv_appr = -2
+te_pa_gen_pv_gfv_fund = { value = te_pa_gen_pv_fund_weight multiply = te_pa_pv_grant_favor }
+te_pa_gen_pv_fund_up_exp = { value = te_pa_pv_fund_week_value }
+te_pa_gen_pv_age_fund = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_fund } value = te_history_month_index subtract = var:te_pa_pv_fund min = 0 }
+}
+te_pa_gen_pv_tf_fund = {
+	value = te_pa_gen_pv_age_fund
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_fund = {
+	value = te_pa_gen_pv_age_fund
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_fund = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_fund = { value = 0 if = { limit = { has_variable = te_pa_pv_fund } value = 1 } }
+te_pa_gen_pv_years_fund = { value = te_pa_gen_pv_age_fund divide = 12 floor = yes }
+te_pa_gen_pv_upk_fund_exp = { value = te_pa_gen_pv_fund_up_exp min = 0 }
+te_pa_gen_pv_part_fund = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_fund } value = te_pa_gen_pv_tf_fund multiply = 1 }
+}
+te_pa_gen_pv_rv_mult_fund = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_fund
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_fund
+}
+te_pa_gen_pv_rvg_fund = { value = te_pa_gen_pv_fund_rv_griev multiply = te_pa_gen_pv_rv_mult_fund }
+te_pa_gen_pv_rvf_fund = { value = te_pa_gen_pv_fund_rv_favor multiply = te_pa_gen_pv_rv_mult_fund }
+te_pa_gen_pv_rva_fund = { value = te_pa_gen_pv_fund_rv_appr multiply = te_pa_gen_pv_rv_mult_fund round = yes min = te_pa_pv_appr_most_neg }
+
+# dep: Auxiliary Deputization: its armed wing a lawful auxiliary. The wing is open at any stage and never
+# secret, its ceiling +20, and its leaders can't be prosecuted; every other organization's cells and armed
+# wing have their ceilings -10. Only at Moderate or Militant, not under Anarchy.
+te_pa_gen_pv_dep_weight = 2
+te_pa_gen_pv_dep_rv_griev = 3
+te_pa_gen_pv_dep_rv_favor = -30
+te_pa_gen_pv_dep_rv_appr = -3
+te_pa_gen_pv_gfv_dep = { value = te_pa_gen_pv_dep_weight multiply = te_pa_pv_grant_favor }
+te_pa_gen_pv_dep_up_auth = 75
+te_pa_gen_pv_age_dep = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_dep } value = te_history_month_index subtract = var:te_pa_pv_dep min = 0 }
+}
+te_pa_gen_pv_tf_dep = {
+	value = te_pa_gen_pv_age_dep
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_dep = {
+	value = te_pa_gen_pv_age_dep
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_dep = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_dep = { value = 0 if = { limit = { has_variable = te_pa_pv_dep } value = 1 } }
+te_pa_gen_pv_years_dep = { value = te_pa_gen_pv_age_dep divide = 12 floor = yes }
+te_pa_gen_pv_upk_dep_auth = { value = te_pa_gen_pv_dep_up_auth min = 0 }
+te_pa_gen_pv_part_dep = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_dep } value = te_pa_gen_pv_tf_dep multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_dep = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_dep
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_dep
+}
+te_pa_gen_pv_rvg_dep = { value = te_pa_gen_pv_dep_rv_griev multiply = te_pa_gen_pv_rv_mult_dep }
+te_pa_gen_pv_rvf_dep = { value = te_pa_gen_pv_dep_rv_favor multiply = te_pa_gen_pv_rv_mult_dep }
+te_pa_gen_pv_rva_dep = { value = te_pa_gen_pv_dep_rv_appr multiply = te_pa_gen_pv_rv_mult_dep round = yes min = te_pa_pv_appr_most_neg }
+
+# adm: Delegated Administration: it runs services for its members. It gives bureaucracy back, its open body's
+# ceiling +15, Connections faster, Standing +10, militancy -10; only for a recognized organization.
+te_pa_gen_pv_adm_weight = 2
+te_pa_gen_pv_adm_rv_griev = 3
+te_pa_gen_pv_adm_rv_favor = -30
+te_pa_gen_pv_adm_rv_appr = -3
+te_pa_gen_pv_gfv_adm = { value = te_pa_gen_pv_adm_weight multiply = te_pa_pv_grant_favor }
+te_pa_gen_pv_adm_bur_share = -0.15
+te_pa_gen_pv_adm_up_bur = { value = te_pa_gen_pv_adm_bur_share multiply = te_pa_pv_bur_scale_value }
+te_pa_gen_pv_age_adm = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_adm } value = te_history_month_index subtract = var:te_pa_pv_adm min = 0 }
+}
+te_pa_gen_pv_tf_adm = {
+	value = te_pa_gen_pv_age_adm
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_adm = {
+	value = te_pa_gen_pv_age_adm
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_adm = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_adm = { value = 0 if = { limit = { has_variable = te_pa_pv_adm } value = 1 } }
+te_pa_gen_pv_years_adm = { value = te_pa_gen_pv_age_adm divide = 12 floor = yes }
+te_pa_gen_pv_upk_adm_bur = { value = te_pa_gen_pv_adm_up_bur max = 0 }
+te_pa_gen_pv_part_adm = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_adm } value = te_pa_gen_pv_tf_adm multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_adm = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_adm
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_adm
+}
+te_pa_gen_pv_rvg_adm = { value = te_pa_gen_pv_adm_rv_griev multiply = te_pa_gen_pv_rv_mult_adm }
+te_pa_gen_pv_rvf_adm = { value = te_pa_gen_pv_adm_rv_favor multiply = te_pa_gen_pv_rv_mult_adm }
+te_pa_gen_pv_rva_adm = { value = te_pa_gen_pv_adm_rv_appr multiply = te_pa_gen_pv_rv_mult_adm round = yes min = te_pa_pv_appr_most_neg }
+
+# rsv: Guaranteed Representation: seats of its own. It counts as in government for its militancy and its
+# Standing, its group's clout +10%, and half the wait after a refused Demand; not under Anarchy.
+te_pa_gen_pv_rsv_weight = 2
+te_pa_gen_pv_rsv_rv_griev = 3
+te_pa_gen_pv_rsv_rv_favor = -30
+te_pa_gen_pv_rsv_rv_appr = -3
+te_pa_gen_pv_gfv_rsv = { value = te_pa_gen_pv_rsv_weight multiply = te_pa_pv_grant_favor }
+te_pa_gen_pv_rsv_up_auth = 75
+te_pa_gen_pv_age_rsv = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_rsv } value = te_history_month_index subtract = var:te_pa_pv_rsv min = 0 }
+}
+te_pa_gen_pv_tf_rsv = {
+	value = te_pa_gen_pv_age_rsv
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_rsv = {
+	value = te_pa_gen_pv_age_rsv
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_rsv = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_rsv = { value = 0 if = { limit = { has_variable = te_pa_pv_rsv } value = 1 } }
+te_pa_gen_pv_years_rsv = { value = te_pa_gen_pv_age_rsv divide = 12 floor = yes }
+te_pa_gen_pv_upk_rsv_auth = { value = te_pa_gen_pv_rsv_up_auth min = 0 }
+te_pa_gen_pv_part_rsv = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_rsv } value = te_pa_gen_pv_tf_rsv multiply = 2 }
+}
+te_pa_gen_pv_rv_mult_rsv = {
+	value = te_pa_gen_pv_entr_value
+	subtract = te_pa_gen_pv_part_rsv
+	min = 0
+	divide = te_pa_pv_fallout_div
+	add = 1
+	multiply = te_pa_gen_pv_tfr_rsv
+}
+te_pa_gen_pv_rvg_rsv = { value = te_pa_gen_pv_rsv_rv_griev multiply = te_pa_gen_pv_rv_mult_rsv }
+te_pa_gen_pv_rvf_rsv = { value = te_pa_gen_pv_rsv_rv_favor multiply = te_pa_gen_pv_rv_mult_rsv }
+te_pa_gen_pv_rva_rsv = { value = te_pa_gen_pv_rsv_rv_appr multiply = te_pa_gen_pv_rv_mult_rsv round = yes min = te_pa_pv_appr_most_neg }
+
 # ovo: Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year
 # (the larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong
 # Privacy Rights.
@@ -35537,6 +35798,11 @@ te_pa_gen_pv_entr_value = {
 		add = te_pa_gen_pv_part_recog
 		add = te_pa_gen_pv_part_pat
 		add = te_pa_gen_pv_part_media
+		add = te_pa_gen_pv_part_excl
+		add = te_pa_gen_pv_part_fund
+		add = te_pa_gen_pv_part_dep
+		add = te_pa_gen_pv_part_adm
+		add = te_pa_gen_pv_part_rsv
 	}
 }
 # Actor scope. Burden (§ 5.3): the sum of the weights of its coerced liabilities (a negotiated one,
@@ -35580,6 +35846,11 @@ te_pa_gen_pv_priv_n = {
 		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_media } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_excl } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_fund } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_dep } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_adm } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_rsv } add = 1 }
 	}
 }
 # Actor scope. Its privileges' weights, without tenure: an AI government grants one only while this, with the
@@ -35602,6 +35873,11 @@ te_pa_gen_pv_priv_w = {
 		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_media } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_excl } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_fund } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_dep } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_adm } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_rsv } add = 2 }
 	}
 }
 te_pa_gen_pv_held_n = {
@@ -35630,6 +35906,11 @@ te_pa_gen_pv_held_n = {
 		if = { limit = { has_variable = te_pa_org_recog } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_media } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_excl } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_fund } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_dep } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_adm } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_rsv } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_ovo } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_thr } add = 1 }
 		if = { limit = { has_variable = te_pa_org_banned } add = 1 }
@@ -35656,6 +35937,9 @@ te_pa_gen_pv_up_auth_value = {
 		limit = { te_pa_is_ma = yes }
 		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_auth }
 		if = { limit = { has_variable = te_pa_pv_media } add = te_pa_gen_pv_upk_media_auth }
+		if = { limit = { has_variable = te_pa_pv_excl } add = te_pa_gen_pv_upk_excl_auth }
+		if = { limit = { has_variable = te_pa_pv_dep } add = te_pa_gen_pv_upk_dep_auth }
+		if = { limit = { has_variable = te_pa_pv_rsv } add = te_pa_gen_pv_upk_rsv_auth }
 		if = { limit = { has_variable = te_pa_pv_ovo } add = te_pa_gen_pv_upk_ovo_auth }
 		if = { limit = { has_variable = te_pa_pv_thr } add = te_pa_gen_pv_upk_thr_auth }
 	}
@@ -35675,6 +35959,7 @@ te_pa_gen_pv_up_bur_value = {
 	else_if = {
 		limit = { te_pa_is_ma = yes }
 		if = { limit = { has_variable = te_pa_pv_pat } add = te_pa_gen_pv_upk_pat_bur }
+		if = { limit = { has_variable = te_pa_pv_adm } add = te_pa_gen_pv_upk_adm_bur }
 		if = { limit = { has_variable = te_pa_pv_ovo } add = te_pa_gen_pv_upk_ovo_bur }
 	}
 }
@@ -35685,6 +35970,10 @@ te_pa_gen_pv_up_exp_value = {
 		limit = { te_pa_is_ma = no }
 		if = { limit = { has_variable = te_pa_pv_proc } add = te_pa_gen_pv_upk_proc_exp }
 		if = { limit = { has_variable = te_pa_pv_tax } add = te_pa_gen_pv_upk_tax_exp }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_fund } add = te_pa_gen_pv_upk_fund_exp }
 	}
 }
 # Actor scope. Its grants' upkeep on the legit axis (§ 5.1), each by its laws' factor.
@@ -35961,6 +36250,36 @@ te_pa_gen_pvp_rv15_mult_media = { value = te_pa_gen_pv_entr_value subtract = te_
 te_pa_gen_pvp_rvg15_media = { value = te_pa_gen_pv_media_rv_griev multiply = te_pa_gen_pvp_rv15_mult_media }
 te_pa_gen_pvp_rvf15_media = { value = te_pa_gen_pv_media_rv_favor multiply = te_pa_gen_pvp_rv15_mult_media }
 te_pa_gen_pvp_rva15_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_gen_pvp_rv15_mult_media round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_excl = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_excl_fv_month } var:te_pa_pv_excl_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_excl } }
+te_pa_gen_pvp_part15_excl = { value = te_pa_gen_pv_excl_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_excl = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_excl min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_excl = { value = te_pa_gen_pv_excl_rv_griev multiply = te_pa_gen_pvp_rv15_mult_excl }
+te_pa_gen_pvp_rvf15_excl = { value = te_pa_gen_pv_excl_rv_favor multiply = te_pa_gen_pvp_rv15_mult_excl }
+te_pa_gen_pvp_rva15_excl = { value = te_pa_gen_pv_excl_rv_appr multiply = te_pa_gen_pvp_rv15_mult_excl round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_fund = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_fund_fv_month } var:te_pa_pv_fund_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_fund } }
+te_pa_gen_pvp_part15_fund = { value = te_pa_gen_pv_fund_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_fund = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_fund min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_fund = { value = te_pa_gen_pv_fund_rv_griev multiply = te_pa_gen_pvp_rv15_mult_fund }
+te_pa_gen_pvp_rvf15_fund = { value = te_pa_gen_pv_fund_rv_favor multiply = te_pa_gen_pvp_rv15_mult_fund }
+te_pa_gen_pvp_rva15_fund = { value = te_pa_gen_pv_fund_rv_appr multiply = te_pa_gen_pvp_rv15_mult_fund round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_dep = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_dep_fv_month } var:te_pa_pv_dep_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_dep } }
+te_pa_gen_pvp_part15_dep = { value = te_pa_gen_pv_dep_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_dep = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_dep min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_dep = { value = te_pa_gen_pv_dep_rv_griev multiply = te_pa_gen_pvp_rv15_mult_dep }
+te_pa_gen_pvp_rvf15_dep = { value = te_pa_gen_pv_dep_rv_favor multiply = te_pa_gen_pvp_rv15_mult_dep }
+te_pa_gen_pvp_rva15_dep = { value = te_pa_gen_pv_dep_rv_appr multiply = te_pa_gen_pvp_rv15_mult_dep round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_adm = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_adm_fv_month } var:te_pa_pv_adm_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_adm } }
+te_pa_gen_pvp_part15_adm = { value = te_pa_gen_pv_adm_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_adm = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_adm min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_adm = { value = te_pa_gen_pv_adm_rv_griev multiply = te_pa_gen_pvp_rv15_mult_adm }
+te_pa_gen_pvp_rvf15_adm = { value = te_pa_gen_pv_adm_rv_favor multiply = te_pa_gen_pvp_rv15_mult_adm }
+te_pa_gen_pvp_rva15_adm = { value = te_pa_gen_pv_adm_rv_appr multiply = te_pa_gen_pvp_rv15_mult_adm round = yes min = te_pa_pv_appr_most_neg }
+te_pa_gen_pvp_gfv_rsv = { value = 0 if = { limit = { trigger_if = { limit = { has_variable = te_pa_pv_rsv_fv_month } var:te_pa_pv_rsv_fv_month <= te_pa_fv_again_cut } } value = te_pa_gen_pv_gfv_rsv } }
+te_pa_gen_pvp_part15_rsv = { value = te_pa_gen_pv_rsv_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
+te_pa_gen_pvp_rv15_mult_rsv = { value = te_pa_gen_pv_entr_value subtract = te_pa_gen_pv_part_rsv min = 0 divide = te_pa_pv_fallout_div add = 1 multiply = { value = 1 add = te_pa_pv_tf_revoke_rise } }
+te_pa_gen_pvp_rvg15_rsv = { value = te_pa_gen_pv_rsv_rv_griev multiply = te_pa_gen_pvp_rv15_mult_rsv }
+te_pa_gen_pvp_rvf15_rsv = { value = te_pa_gen_pv_rsv_rv_favor multiply = te_pa_gen_pvp_rv15_mult_rsv }
+te_pa_gen_pvp_rva15_rsv = { value = te_pa_gen_pv_rsv_rv_appr multiply = te_pa_gen_pvp_rv15_mult_rsv round = yes min = te_pa_pv_appr_most_neg }
 # Container scope, a row: the same, read on the row's actor (te_pa_r_firm: a company, or an organization's
 # movement).
 te_pa_gen_pvr_bur_unit = { value = 0 var:te_pa_r_firm ?= { add = te_pa_pv_bur_unit_value } }
@@ -36138,6 +36457,62 @@ te_pa_gen_pvr_rvf15_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv
 te_pa_gen_pvr_rva15_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_media } }
 te_pa_gen_pvr_part15_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_media } }
 te_pa_gen_pvr_gfv_media = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_media } }
+te_pa_gen_pvr_upk_excl_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_excl_auth } }
+te_pa_gen_pvr_base_excl_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_excl_up_auth } }
+te_pa_gen_pvr_law_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_excl } }
+te_pa_gen_pvr_rvg_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_excl } }
+te_pa_gen_pvr_rvf_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_excl } }
+te_pa_gen_pvr_rva_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_excl } }
+te_pa_gen_pvr_part_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_excl } }
+te_pa_gen_pvr_rvg15_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_excl } }
+te_pa_gen_pvr_rvf15_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_excl } }
+te_pa_gen_pvr_rva15_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_excl } }
+te_pa_gen_pvr_part15_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_excl } }
+te_pa_gen_pvr_gfv_excl = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_excl } }
+te_pa_gen_pvr_upk_fund_exp = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_fund_exp } }
+te_pa_gen_pvr_base_fund_exp = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_fund_up_exp } }
+te_pa_gen_pvr_rvg_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_fund } }
+te_pa_gen_pvr_rvf_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_fund } }
+te_pa_gen_pvr_rva_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_fund } }
+te_pa_gen_pvr_part_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_fund } }
+te_pa_gen_pvr_rvg15_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_fund } }
+te_pa_gen_pvr_rvf15_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_fund } }
+te_pa_gen_pvr_rva15_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_fund } }
+te_pa_gen_pvr_part15_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_fund } }
+te_pa_gen_pvr_gfv_fund = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_fund } }
+te_pa_gen_pvr_upk_dep_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_dep_auth } }
+te_pa_gen_pvr_base_dep_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_dep_up_auth } }
+te_pa_gen_pvr_rvg_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_dep } }
+te_pa_gen_pvr_rvf_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_dep } }
+te_pa_gen_pvr_rva_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_dep } }
+te_pa_gen_pvr_part_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_dep } }
+te_pa_gen_pvr_rvg15_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_dep } }
+te_pa_gen_pvr_rvf15_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_dep } }
+te_pa_gen_pvr_rva15_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_dep } }
+te_pa_gen_pvr_part15_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_dep } }
+te_pa_gen_pvr_gfv_dep = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_dep } }
+te_pa_gen_pvr_upk_adm_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_adm_bur } }
+te_pa_gen_pvr_base_adm_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_adm_up_bur } }
+te_pa_gen_pvr_rvg_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_adm } }
+te_pa_gen_pvr_rvf_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_adm } }
+te_pa_gen_pvr_rva_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_adm } }
+te_pa_gen_pvr_part_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_adm } }
+te_pa_gen_pvr_rvg15_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_adm } }
+te_pa_gen_pvr_rvf15_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_adm } }
+te_pa_gen_pvr_rva15_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_adm } }
+te_pa_gen_pvr_part15_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_adm } }
+te_pa_gen_pvr_gfv_adm = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_adm } }
+te_pa_gen_pvr_upk_rsv_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_rsv_auth } }
+te_pa_gen_pvr_base_rsv_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rsv_up_auth } }
+te_pa_gen_pvr_rvg_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_rsv } }
+te_pa_gen_pvr_rvf_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_rsv } }
+te_pa_gen_pvr_rva_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_rsv } }
+te_pa_gen_pvr_part_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_part_rsv } }
+te_pa_gen_pvr_rvg15_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvg15_rsv } }
+te_pa_gen_pvr_rvf15_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rvf15_rsv } }
+te_pa_gen_pvr_rva15_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_rsv } }
+te_pa_gen_pvr_part15_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_rsv } }
+te_pa_gen_pvr_gfv_rsv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_rsv } }
 te_pa_gen_pvr_upk_ovo_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_ovo_bur } }
 te_pa_gen_pvr_upk_ovo_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_ovo_auth } }
 te_pa_gen_pvr_base_ovo_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_ovo_up_bur } }

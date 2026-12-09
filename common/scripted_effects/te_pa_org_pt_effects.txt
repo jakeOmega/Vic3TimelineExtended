@@ -355,6 +355,11 @@ te_pa_org_pt_stand = {
 		text = te_pa_org_pt_stand_tt
 		set_variable = { name = te_pa_org_pt_again value = te_pa_org_pt_again_end }
 	}
+	# Guaranteed Representation (2026-12-09) halves the wait (te_pa_org_pt_again_end)
+	if = {
+		limit = { has_variable = te_pa_pv_rsv }
+		custom_tooltip = te_pa_pv_rsv_wait_tt
+	}
 	hidden_effect = { te_pa_org_pt_answered = { VERB = 398 } }
 }
 
@@ -397,6 +402,11 @@ te_pa_org_pt_refuse = {
 	custom_tooltip = {
 		text = te_pa_org_pt_again_tt
 		set_variable = { name = te_pa_org_pt_again value = te_pa_org_pt_again_end }
+	}
+	# Guaranteed Representation (2026-12-09) halves the wait (te_pa_org_pt_again_end)
+	if = {
+		limit = { has_variable = te_pa_pv_rsv }
+		custom_tooltip = te_pa_pv_rsv_wait_tt
 	}
 	hidden_effect = { te_pa_org_pt_answered = { VERB = 399 } }
 }
@@ -834,6 +844,8 @@ te_pa_org_tk_set = {
 				te_pa_org_talks_keeps = { A = 2 }
 				te_pa_osa_recognizable = yes
 				NOT = { has_variable = te_pa_org_recog }
+				# another organization of its group holds Exclusive Representation (2026-12-09)
+				te_pa_pv_excl_rival = no
 				OR = {
 					NOT = { has_variable = te_pa_org_banned }
 					te_pa_org_talks_keeps = { A = 4 }

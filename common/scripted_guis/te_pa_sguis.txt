@@ -873,6 +873,146 @@ te_pa_pv_media_revoke_sgui = {
 	}
 }
 
+# Grant Exclusive Representation to an organization: the one body the state deals with for its group (2026-12-09).
+te_pa_pv_excl_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_excl_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_excl_grant_does_tt
+		te_pa_pv_excl_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_excl_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unexcl_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_excl_revoke_does_tt
+		te_pa_pv_revoke = { ID = excl VAR = te_pa_pv_excl VERB = 584 }
+	}
+}
+
+# Grant Public Funding to an organization (2026-12-09).
+te_pa_pv_fund_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_fund_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_fund_grant_does_tt
+		te_pa_pv_fund_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_fund_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unfund_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_fund_revoke_does_tt
+		te_pa_pv_fund_revoke = yes
+	}
+}
+
+# Deputize an organization's armed wing as an auxiliary (2026-12-09).
+te_pa_pv_dep_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_dep_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_dep_grant_does_tt
+		te_pa_pv_dep_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_dep_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_undep_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_dep_revoke_does_tt
+		te_pa_pv_revoke = { ID = dep VAR = te_pa_pv_dep VERB = 590 }
+	}
+}
+
+# Delegate administration to an organization (2026-12-09).
+te_pa_pv_adm_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_adm_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_adm_grant_does_tt
+		te_pa_pv_adm_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_adm_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unadm_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_adm_revoke_does_tt
+		te_pa_pv_revoke = { ID = adm VAR = te_pa_pv_adm VERB = 593 }
+	}
+}
+
+# Guarantee an organization representation (2026-12-09).
+te_pa_pv_rsv_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_rsv_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_rsv_grant_does_tt
+		te_pa_pv_rsv_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_rsv_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unrsv_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_rsv_revoke_does_tt
+		te_pa_pv_revoke = { ID = rsv VAR = te_pa_pv_rsv VERB = 596 }
+	}
+}
+
 # Throttle an organization's outlets (§ 7.2, grant 6), against its will.
 te_pa_pv_thr_imp_sgui = {
 	scope = country

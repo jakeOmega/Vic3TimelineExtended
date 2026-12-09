@@ -774,6 +774,33 @@ owner's choices of 2026-12-08, American in spelling ("License").
 
 An AI government imposes none of the four yet.
 
+The third wave (2026-12-09) added five organization privileges, so an organization holds eight: Legal Recognition,
+Patronage Appointments, State Media Access and these. Four weigh 2, which puts the line back in an organization's
+reach (§ 8.2): two of them reach it the day the second is held. All five pay Favor at weight × 10 and the groups
+hostile to the organization's Demand resent each. The owner's answers of 2026-12-09 are quoted.
+
+- **Exclusive Representation** (`excl`, weight 2; Sole Recognized Body → Exclusive Representation → Designated Social
+  Partner; the roster's entry). Only for a recognized organization whose group no other recognized organization
+  backs. Its open body's ceiling +20, its dues × 1.5, militancy −5. Its rivals are the other organizations backing its
+  group ("seems right"): their open bodies' ceilings −15, and none of them can be recognized while it stands. 75
+  authority, −25% under Corporatized Unions.
+- **Public Funding** (`fund`, weight 1; Grant-in-Aid → State Subsidy → Core Public Funding; the shared roster's
+  Standing Public Funding). At Moderate or Militant. The treasury pays half its dues again, a week's share on the
+  expenses axis, credited at its quarter as a firm's contract is; militancy −5.
+- **Auxiliary Deputization** (`dep`, weight 2; Special Constabulary → Auxiliary Police → Volunteer Security
+  Auxiliary; the roster's entry). At Moderate or Militant, not under Anarchy. Its armed wing is open at any stage and
+  never secret, its ceiling +20, and its leaders can't be prosecuted. Every other organization's cells and armed wing
+  have their ceilings −10 ("I think all others"). 75 authority.
+- **Delegated Administration** (`adm`, weight 2; Communal Self-Administration → Delegated Administration → Devolved
+  Service Delivery; the shared roster's Delegated Civic Administration). Only for a recognized organization. It gives
+  back 15% of a level's bureaucracy ("I think we may want to phrase it as giving bureaucracy rather than negative
+  maintenance"), its open body's ceiling +15, Connections +5 a year, Standing +10, militancy −10.
+- **Guaranteed Representation** (`rsv`, weight 2; Reserved Seats → Functional Representation → Guaranteed
+  Representation; the roster's Electoral Privileges). Not under Anarchy. It counts as in government for its militancy
+  and Standing ("I think so"), its group's clout +10%, and half the wait to petition again after a refusal. 75 authority.
+
+An AI government grants none of the five yet.
+
 ## 8. The overmighty actor
 
 The owner's cost "the actor growing stronger and harder to restrain" is the frame's real cap. One grant makes a

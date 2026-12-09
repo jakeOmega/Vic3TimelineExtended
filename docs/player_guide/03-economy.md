@@ -883,6 +883,11 @@ history, so its hover says what it does before you grant it.
 | Legal Recognition | An organization | Privilege | Lowers its militancy (see [Organizations and militancy](07-social-movements.md#organizations-and-militancy)) |
 | Patronage Appointments | An organization that isn't banned, except under Anarchy | Privilege | Its militancy falls by 15, its Connections grow 5 a year faster, its open body's ceiling rises by 10 and its cells' and armed wing's fall by 10. Its movement is calmer and its group approves of you a little more. It takes 20% of an institution level's bureaucracy and 50 authority, less under some laws, and 3 legitimacy under each of five laws that open the state to scrutiny, and the governing groups that oppose its Demand resent it |
 | State Media Access | An organization that isn't banned, once Mass Communication is researched | Privilege | Its movement draws people 10% more, 15% after Mass Media and 20% after Social Media, and its Standing rises by 10. It takes 50 authority, less under the censorship laws, and under Protected Speech, Right of Assembly, Open Government or Net Neutrality more, with 2 legitimacy. It can't stand beside Targeted Throttling |
+| Exclusive Representation | A recognized organization, when no other organization backing its interest group is recognized | Privilege | It alone speaks for its group: its open body's ceiling rises by 20, its dues by half and its militancy falls by 5. The group's other organizations have their open bodies' ceilings cut by 15 and can't be recognized while it holds. It takes 75 authority, a quarter less under Corporatized Unions, and the governing groups that oppose its Demand resent it. It ends with its recognition |
+| Public Funding | An organization at Moderate or Militant that isn't banned | Privilege | The treasury pays it half its dues again, each week, credited to its Funds each quarter, and its militancy falls by 5. Its upkeep is those payments, and the governing groups that oppose its Demand resent it. It ends if the organization is banned or goes underground |
+| Auxiliary Deputization | An organization at Moderate or Militant that isn't banned, except under Anarchy | Privilege | Its armed wing becomes a lawful auxiliary: open at any stage and never secret, its ceiling 20 higher, and you can't prosecute its leaders. Every other organization's cells and armed wing have their ceilings cut by 10. It takes 75 authority, and the governing groups that oppose its Demand resent it. It ends if the organization is banned or goes underground |
+| Delegated Administration | A recognized organization | Privilege | It runs public services for its members: its open body's ceiling rises by 15, its Connections grow 5 a year faster, its Standing rises by 10 and its militancy falls by 10. It gives back 15% of an institution level's bureaucracy, and the governing groups that oppose its Demand resent it. It ends with its recognition |
+| Guaranteed Representation | An organization that isn't banned, except under Anarchy | Privilege | Seats of its own: it counts as in government for its militancy and Standing, its interest group's clout rises by 10%, and it waits half as long to press its Demand again after a refusal. It takes 75 authority, and the governing groups that oppose its Demand resent it |
 | Special Oversight | An organization that isn't banned | Liability | Police watch it: the chance its secrets are exposed rises as a firm's does, and its cells' ceiling falls by 10. Under Guaranteed Liberties or Strong Privacy Rights the watch is secret, and each year it may come out: the organization's Grievance jumps by 2 and you lose 5 legitimacy for five years. Its upkeep is a firm's. A ban ends it |
 | Targeted Throttling | An organization that isn't banned, once Mass Communication is researched | Liability | Its movement draws people 10% less, by the same steps as State Media Access, and its open body's ceiling falls by 10. Imposed only, for 50 authority, less under the censorship laws. Under the four laws that make State Media Access cost more it is secret, and may come out as Special Oversight does. A ban ends either |
 | Proscription | An organization | Liability | The ban |
@@ -895,7 +900,7 @@ firm by its share of your buildings, an organization by its movement's
 support. The popup gives the figure for the actor you are looking at.
 
 Granting a privilege earns you the actor's Favor at once, 10 a point of weight
-(so 20 for a National Champion or an Overseas Charter, 10 for the rest), once
+(20 for a grant of weight 2, which its popup gives, 10 for the rest), once
 in ten years for the same grant. A charter and recognition pay by their own
 rules. An actor's privileges add up to its **Entrenchment**, their weights
 growing a quarter heavier over fifteen years of **Tenure**. Entrenchment makes a firm bolder,
@@ -915,9 +920,10 @@ against it, its pressure for the law counts 50% more, and it takes a refused
 petition or a revoked privilege harder: its Grievance rises by half its
 Entrenchment more. An Entitled organization stops moderating its Demand and
 pushes the movements that oppose it toward revolt (see [Petitions from an
-organization](07-social-movements.md#petitions-from-an-organization)), but an
-organization can hold only three privileges, each weighing 1, so it stays under
-that line and none is Entitled.
+organization](07-social-movements.md#petitions-from-an-organization)).
+Exclusive Representation, Auxiliary Deputization, Delegated Administration and
+Guaranteed Representation weigh 2 each, so two of them bring an organization to
+the line.
 
 Liabilities you impose against an actor's will add up to its **Burden**. Each
 year a firm's Grievance rises with it, faster the heavier it is, and an

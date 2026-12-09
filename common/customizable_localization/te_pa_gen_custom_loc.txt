@@ -16064,6 +16064,96 @@ te_pa_gen_pv_name_media = {
 	}
 }
 
+# Country scope. The excl grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_excl = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_excl_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_excl_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_excl_1
+	}
+}
+
+# Country scope. The fund grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_fund = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_fund_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_fund_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_fund_1
+	}
+}
+
+# Country scope. The dep grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_dep = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_dep_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_dep_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_dep_1
+	}
+}
+
+# Country scope. The adm grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_adm = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_adm_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_adm_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_adm_1
+	}
+}
+
+# Country scope. The rsv grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_rsv = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_rsv_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_rsv_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_rsv_1
+	}
+}
+
 # Country scope. The ovo grant's name in the country's era (§ 6.3: the second name from corporate_management,
 # the third from computer_networks).
 te_pa_gen_pv_name_ovo = {

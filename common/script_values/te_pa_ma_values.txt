@@ -60,6 +60,8 @@ te_pa_ma_dues_year = {
 	multiply = te_pa_ma_dues_share
 	if = { limit = { is_being_suppressed = yes } multiply = te_pa_ma_dues_suppressed }
 	else_if = { limit = { te_pa_org_dues_halved = yes } multiply = te_pa_ma_dues_suppressed }
+	# Exclusive Representation (2026-12-09): everyone its group counts pays it.
+	if = { limit = { has_variable = te_pa_pv_excl } multiply = te_pa_pv_excl_dues_mult }
 	min = 0
 }
 

@@ -30,8 +30,10 @@ te_pa_move_code_org = 7
 # Five years before it petitions again after a petition refused or left unanswered (the firms' te_pa_law_again).
 te_pa_org_pt_wait_months = 60
 te_pa_org_pt_again_end = {
-	value = te_history_month_index
-	add = te_pa_org_pt_wait_months
+	value = te_pa_org_pt_wait_months
+	# Guaranteed Representation (2026-12-09): its seats bring its Demand back sooner.
+	if = { limit = { has_variable = te_pa_pv_rsv } multiply = te_pa_pv_rsv_wait_mult }
+	add = te_history_month_index
 }
 # Its nomination's rank against the month's firm candidate (§ 21.5: "ranked by the same goal score"): the score of the
 # aim that declares it, the Demand's (301), Recognition's (302) or Resistance's (304), as te_pa_score_one wrote it.

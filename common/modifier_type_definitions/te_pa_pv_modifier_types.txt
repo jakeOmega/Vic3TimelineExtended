@@ -136,3 +136,13 @@ country_pv_thr_cost_mult = {
 	script_only = yes
 	game_data = { ai_value = 0 }
 }
+
+# Exclusive Representation (the organization privileges of 2026-12-09): its authority upkeep moves by this share.
+# Corporatized Unions lowers it: a state that recognizes one union for each trade deals with one body readily.
+country_pv_excl_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
