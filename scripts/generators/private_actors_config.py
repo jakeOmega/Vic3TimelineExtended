@@ -174,7 +174,7 @@ MOVEMENT_MONEY_EXCLUDED = (
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
 # Private Actors record of its own (S4's attach). movement_labor since the organizations' slice A2b (the owner,
 # 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed; the
-# types of ORG_VANGUARD_B1 since slice B1, ORG_VANGUARD_B2's since B2. The
+# types of ORG_VANGUARD_B1 since slice B1, ORG_VANGUARD_B2's since B2, ORG_NATIONAL_C's since C, ORG_REFORM_D's since D. The
 # generated trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1
 # it takes every type the generator knows as well. Never a type of MA_NEVER_HOSTED (the state church's) or MA_HOST_WAITS
 # (empty since slice B2), in play or in debug: the organizations design § 21.3 made MA_NEVER_HOSTED the
@@ -207,16 +207,33 @@ ORG_NATIONAL_C: tuple = (
     "movement_india_pan_national", "movement_german_national", "movement_italian_national",
     "movement_yugoslav_national", "movement_dominican_national", "movement_cossack",
 )
-MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C)
+# Slice D (the organizations design § 18 D): the Reform league's types (§ 7.3), the design's fifteen and the Technocratic
+# Movement the mod added on 2026-12-04, which the default rule maps to the league. Each is one a country (none picks a
+# culture or a religion for each movement), so each is hosted by its type key.
+ORG_REFORM_D: tuple = (
+    "movement_anti_slavery", "movement_royalist_constitutional", "movement_liberal", "movement_radical",
+    "movement_positivist", "movement_utilitarian", "movement_land_reform", "movement_feminist",
+    "movement_modernizer", "movement_corporatist", "movement_minority_rights", "movement_environmental",
+    "movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_technocratic",
+)
+MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C, *ORG_REFORM_D)
 # Organizations' local branches (the holding requests' step 4 and 5, docs/superpowers/specs/2026-12-04-pa-holding-
 # requests-design.md § 4.6; common/scripted_effects/te_pa_lc_effects.txt): the archetypes whose organizations hold
 # locals, each keyed as its mirror is (the hosted type's key), and may be asked for one by Open a Local Here. The owner,
 # 2026-12-04, on § 9 decision 13 ("as recommended seems fine"): the Union and the Reform league on request, the others
-# by their own verbs only. The league has no organization yet (no "reform" type in ORG_BUILT or MA_HOSTED), so it joins
-# with one line here, "reform", once it is built: the generator then writes its keys, its state modifier and its
-# request (test_pa_locals.py's StandInTest builds a hosted reform type to show it). The Vanguard, Paramilitary and
-# National organizations' locals by their own verbs are later work, as are secret locals and the identity slots' keys.
-LC_ARCHETYPES: tuple = ("union",)
+# by their own verbs only. Slice D builds the league and adds it here, so the generator writes its types' keys, state
+# modifiers and requests, fifteen of its sixteen (LC_NO_LOCALS below; a local's modifier raises its own movement's
+# attraction, a modifier type each type must have registered: slice D registers the environmental and technocratic
+# types', which neither vanilla nor the mod had; test_pa_locals.py's StandInTest). The Vanguard, Paramilitary and National organizations' locals by
+# their own verbs are later work, as are secret locals and the identity slots' keys.
+LC_ARCHETYPES: tuple = ("union", "reform")
+# The types of those archetypes that hold no locals all the same. The minority rights league: a local raises its own
+# movement's attraction, and the minority rights movement's (`state_pop_support_movement_minority_rights_mult`, whose
+# pops are the minorities by their standing) is a modifier type that acts by kind of people (pa_identity_audit.py,
+# pinned in test_pa_identity_audit.py's KIND_TYPES). A state action that closes a local, or the rule's teardown, would
+# remove it, which the identity bar's rule (b) forbids, and a verb that ends one, rule (c). Giving the league locals
+# needs another modifier for them or the owner's ruling on that flag (the audit's OWNER_ALLOWED); later work.
+LC_NO_LOCALS: tuple = ("movement_minority_rights",)
 # Open a Local Here (§ 4.6, § 9 decision 13): the archetypes whose locals the government may ask for, priced in the
 # organization's Favor (te_pa_lc_rq). The Union and the Reform league; the Vanguard, Paramilitary and National
 # organizations open locals only by their own verb. A type gets the request only once its archetype holds locals at all
@@ -393,6 +410,10 @@ ORG_CEILING_TERMS: dict = {
     "cell": ("base", "posture", "mil", "police", "home", "pv", "stage", "held", "rivals"),
     "arm": ("base", "posture", "mil", "police", "pv", "stage", "held"),
 }
+# The Reform league's press (slice D): the firms' press holding and its ceiling's terms (te_pa_ct_terms_press), written
+# on the organization by the same step as a firm's press takes.
+ORG_PRESS_CEILING_TERMS: tuple = ("base", "posture", "protected", "assembly", "censorship", "stake", "pv", "held",
+                                  "rivals")
 # A local's ceiling terms (te_pa_ct_terms_lc): the open body's ceiling before pressure, which a local shares (the same
 # laws, 0 outside the open stages), and the rivals' pressure on that local alone.
 LC_CEILING_TERMS: tuple = ("body", "rivals")
@@ -433,6 +454,8 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_B1,
     # organizations (slice C): the National organization's Disobedience's and Parallel Administration's
     *ORG_RECORD_C,
+    # organizations (slice D): the month a Reform league's closed press may be seeded again (a month stamp)
+    "te_pa_press_again",
     # the standing orders' exemption the government set on its page (playtest notes P6, the second step), so it waits
     # with a disbanded organization and passes to a revolution's winner
     "te_pa_ord_exempt",
@@ -465,6 +488,8 @@ MA_MONTH_STAMPS: tuple = (
     *ORG_RECORD_B1,
     # organizations (slice C): the last Disobedience's month and the Parallel Administration's end
     *ORG_RECORD_C_STAMPS,
+    # organizations (slice D): its closed press's wait
+    "te_pa_press_again",
     # the privileges spec: each of its grants' months, so tenure pauses while it waits
     *ORG_RECORD_PV,
 )
@@ -493,6 +518,10 @@ MA_DERIVED_FIELDS: tuple = (
     # the play-test notes' U3: its holdings' ceiling terms, written with the ceiling by the strength step at each
     # quarter (ORG_CEILING_TERMS)
     *(f"te_pa_ct_{h}_{t}" for h, terms in ORG_CEILING_TERMS.items() for t in terms),
+    # organizations (slice D): the Reform league's press, its ceiling, upkeep, state and starting strength (its price and
+    # trend are above, with the firms' holdings'), and its ceiling's terms
+    *(f"te_pa_press_{part}" for part in ("ceil", "upk", "st", "q0")),
+    *(f"te_pa_ct_press_{t}" for t in ORG_PRESS_CEILING_TERMS),
     # organizations (A2a): its goals' pressure, weight, score and chance this turn (te_pa_score_one's, for its goals,
     # § 10.6; slice C's Autonomy among them), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
     # and momentum; and its open money since its last turn, dropped at each turn, Donation Limits' year)
@@ -766,9 +795,10 @@ ORG_REGICIDE = (
 
 # The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
 # Vanguard or paramilitary's 17 (B1's sixteen, ORG_VANGUARD_B1; B2's the cultural majority's, ORG_VANGUARD_B2); C the National
-# organization's 11 (ORG_NATIONAL_C); D the Reform league's 15; E the pan-religious type. A type hosted outside it
-# (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy, stage, holding or name.
-ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C)
+# organization's 11 (ORG_NATIONAL_C); D the Reform league's 16 (ORG_REFORM_D); E the pan-religious type. A type hosted
+# outside it (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy, stage,
+# holding or name.
+ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C, *ORG_REFORM_D)
 # The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
 # list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
 # movement has no organization (§ 7.3).
@@ -1035,6 +1065,18 @@ ORG_DEMAND_LAWS: tuple = (
     # (common/laws/modified.txt: "Inherits ideological stances from parent"), so a movement that approves Subjecthood
     # may most desire it where it is open.
     "law_official_nationality",
+    # Slice D's (the Reform league's sixteen types), by slice B's rule in ORG_REFORM_D's order, each type's strongly
+    # approved laws before its approved ones, in its cause's groups (ORG_DEMAND_GROUPS), less the laws already listed.
+    "law_constitutional_review", "law_central_bank_independence", "law_trust_busting",
+    "law_prudential_narrow_banking", "law_commercialized_agriculture", "law_no_ministry_of_intelligence_and_security",
+    "law_algorithmic_governance", "law_technocracy", "law_automated_bureaucracy", "law_ministry_of_science",
+    "law_protected_class", "law_womens_suffrage", "law_women_in_the_workplace", "law_full_equality_and_protection",
+    "law_licensed_modification", "law_comprehensive_rights", "law_national_bank", "law_per_capita_based_taxation",
+    "law_ministry_of_the_environment", "law_managed_fossil_phaseout", "law_fossil_expansion_moratorium",
+    "law_ban_on_genetic_modification", "law_judicial_supremacy", "law_limited_war",
+    "law_ministry_of_international_aid", "law_humanitarian_regulations", "law_no_ministry_of_war",
+    "law_no_colonial_affairs", "law_unrestricted_augmentation", "law_regulated_augmentation_market",
+    "law_creative_commons", "law_corporate_genetic_licensing", "law_unrestricted_automation",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
@@ -1070,8 +1112,22 @@ ORG_DEMAND_LADDERS: dict = {
 # te_pa_gen_od_best, which on a ladder takes any law the type's way its ideology does not oppose: the follow-up of
 # 2026-12-04). test_pa_org_pt.py derives
 # each type's direction from its ideologies' stances and holds these two lists to it.
-ORG_DEMAND_WIDENS: tuple = ("movement_cultural_minority", "movement_religious_minority")
+# Slice D: the minority-rights and civil-rights leagues widen too. Their ideologies (pluralist 3, multicultural) lean
+# wider on both ladders, but the minority-rights league's approves Indifference as it approves Protection, so ungated it
+# could ask a country at Protection to step back to Indifference.
+ORG_DEMAND_WIDENS: tuple = ("movement_cultural_minority", "movement_religious_minority", "movement_minority_rights",
+                            "movement_civil_rights")
 ORG_DEMAND_NARROWS: tuple = ORG_CIVILIAN_VIOLENCE
+# Slice D (the organizations design § 10.10's last paragraph, "The Civil Rights entry"): while a journal entry runs that
+# settles some laws itself, through its buttons and outcomes, the organization of the type it speaks for leaves those
+# laws out of its Demand: its movement's most desired law is dropped if it is one of them, te_pa_gen_od_best passes
+# them over for the next of its cause, a Demand moved to a ladder's far end stays where it was (te_pa_orgv_turn, the
+# generated te_pa_gen_od_entry_barred), and its Rally is closed, since the entry's own bar is that movement's pull
+# already (te_pa_gen_od_entry_on). Type: (the entry, the laws it settles).
+ORG_DEMAND_ENTRY_EXCLUDES: dict = {
+    "movement_civil_rights": ("je_civil_rights", ("law_multicultural", "law_minority_rights_protection",
+                                                  "law_minority_rights_affirmative_action")),
+}
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
 # replace it (docs/testing/private-actors-playtest.md). The mod's own buildings keep their pull either way.
@@ -1473,6 +1529,85 @@ ORG_DEMAND_GROUPS: dict = {
                           "lawgroup_land_reform", "lawgroup_army_model"),
                          "a host's self-rule, land and service: its autonomy, the Orthodox faith, the frontier it "
                          "settles and the army it rides for"),
+    # Slice D, the Reform leagues (§ 7.3): each a society for a law, so each asks for the laws of its own cause.
+    # order: abolition is the whole cause
+    "movement_anti_slavery": (("lawgroup_slavery",), "the abolition of slavery, the one law the society exists to win"),
+    # order: the crown under a charter first, then the franchise that checks it
+    "movement_royalist_constitutional": (_OD_THRONE, "a monarchy under a constitution: the form of government and the "
+                                                     "franchise beside the throne"),
+    # order: the vote and representative government first, then the liberties and the courts that guard them, then
+    # officials, free markets and free property
+    "movement_liberal": (("lawgroup_distribution_of_power", "lawgroup_governance_principles", "lawgroup_free_speech",
+                          "lawgroup_internal_security", "lawgroup_judiciary", "lawgroup_criminal_justice",
+                          "lawgroup_bureaucracy", "lawgroup_antitrust", "lawgroup_financial_regulation",
+                          "lawgroup_land_reform", "lawgroup_inheritance"),
+                         "constitutional government: the vote, representation, civil liberties and the courts, and "
+                         "free markets and property"),
+    # order: the vote and the republic first, then the liberties, then elected officials, public schools, equal rights
+    # and the end of privilege
+    "movement_radical": (("lawgroup_distribution_of_power", "lawgroup_governance_principles", "lawgroup_free_speech",
+                          "lawgroup_internal_security", "lawgroup_criminal_justice",
+                          "lawgroup_ministry_of_thought_control", "lawgroup_ministry_of_propaganda",
+                          "lawgroup_ministry_of_intelligence_and_security", "lawgroup_bureaucracy",
+                          "lawgroup_education_system", "lawgroup_minority_rights", "lawgroup_inheritance",
+                          "lawgroup_antitrust"),
+                         "democracy without privilege: the vote, the republic, the liberties against the censor and "
+                         "the police, elected officials, public schools and equal rights"),
+    # order: rule by expertise first, then a state free of the church, then science
+    "movement_positivist": (("lawgroup_distribution_of_power", "lawgroup_bureaucracy", "lawgroup_governance_principles",
+                             "lawgroup_church_and_state", "lawgroup_ministry_of_religion",
+                             "lawgroup_ministry_of_science"),
+                            "order and progress: rule by expertise, a trained civil service, a secular state and "
+                            "science"),
+    # order: the schools first, then fair taxes, then women's and minorities' equal standing
+    "movement_utilitarian": (("lawgroup_childrens_rights", "lawgroup_education_system", "lawgroup_taxation",
+                              "lawgroup_rights_of_women", "lawgroup_minority_rights"),
+                             "the greatest good of the greatest number: schooling, fair taxes and equal standing for "
+                             "women and minorities"),
+    # order: the land to those who work it first, then how it passes to their heirs
+    "movement_land_reform": (("lawgroup_land_reform", "lawgroup_inheritance"),
+                             "land to those who work it, and its passing to all their heirs"),
+    # order: women's rights first, then their say over family and body, then equality for all
+    "movement_feminist": (("lawgroup_rights_of_women", "lawgroup_family_reproductive_policy", "lawgroup_LGBTQ_rights",
+                           "lawgroup_bodily_autonomy"),
+                          "women's rights: the vote, the workplace and the law's protection, their say over family "
+                          "and body, and equality for all"),
+    # order: an army on the modern model first, then schools and science, then the bank and the taxes that pay for it
+    "movement_modernizer": (("lawgroup_army_model", "lawgroup_education_system", "lawgroup_childrens_rights",
+                             "lawgroup_ministry_of_science", "lawgroup_national_bank", "lawgroup_taxation",
+                             "lawgroup_economic_system", "lawgroup_land_reform"),
+                            "a state on the modern model: its army, schools and science, a national bank and the taxes "
+                            "and economy that pay for them"),
+    # order: the unions joined to the state first, then the corporate constitution, then the standards and support of
+    # the corporations
+    "movement_corporatist": (("lawgroup_labour_associations", "lawgroup_governance_principles", "lawgroup_labor_rights",
+                              "lawgroup_welfare"),
+                             "the corporate state: employers and workers bound together in state corporations, with "
+                             "their standards and support"),
+    # order: as the cultural minority's, the minorities' treatment first, then their acceptance, then the refugees'
+    "movement_minority_rights": ((*_OD_BELONGING_MINORITY, "lawgroup_ministry_of_refugee_affairs"),
+                                 "the minorities' rights: their protection and acceptance, and a home for refugees"),
+    # order: the ministry that guards the environment first, then the end of fossil fuels, then limits on genetics
+    "movement_environmental": (("lawgroup_ministry_of_the_environment", "lawgroup_resource_transition",
+                                "lawgroup_genetic_rights"),
+                               "the environment: a ministry to guard it, the end of fossil fuels, and limits on "
+                               "tampering with life"),
+    # order: equal treatment first, then equal citizenship, then the courts that enforce them
+    "movement_civil_rights": (("lawgroup_minority_rights", "lawgroup_citizenship", "lawgroup_judiciary"),
+                              "civil rights: equal treatment, equal citizenship and the courts that enforce them"),
+    # order: the limits on war first, then a defensive army and navy, then the end of the war ministry and the
+    # colonies, then aid abroad
+    "movement_anti_war": (("lawgroup_rules_of_war", "lawgroup_army_model", "lawgroup_navy_model",
+                           "lawgroup_ministry_of_war", "lawgroup_colonization", "lawgroup_ministry_of_international_aid"),
+                          "peace: limits on war, a force for defense alone, no war ministry and no colonies, and aid "
+                          "in their place"),
+    # order: freedom to improve the body first, then the genome, then the machines and the plenty they bring
+    "movement_transhumanist": (("lawgroup_human_augmentation", "lawgroup_bodily_autonomy", "lawgroup_genetic_rights",
+                                "lawgroup_automation_policy", "lawgroup_intellectual_property", "lawgroup_welfare"),
+                               "freedom to remake the body and mind: augmentation, gene work, open knowledge, and the "
+                               "machines' plenty shared"),
+    # order: rule by experts is the whole cause
+    "movement_technocratic": (("lawgroup_distribution_of_power",), "rule by experts and by the systems they design"),
 }
 
 LAW_TABLE = {

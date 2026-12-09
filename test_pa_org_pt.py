@@ -468,7 +468,8 @@ class DemandLawsTest(unittest.TestCase):
         turn = one_line(ORGV_EFFECTS, "te_pa_orgv_turn")
         write = turn.index("set_variable = { name = te_pa_org_demand value = te_pa_gen_od_law_n }")
         gate = turn.index("limit = { has_variable = te_pa_org_demand OR = { NOT = { te_pa_gen_od_open = { VAR = "
-                          "te_pa_org_demand } } te_pa_gen_od_barred = { VAR = te_pa_org_demand } } } "
+                          "te_pa_org_demand } } te_pa_gen_od_barred = { VAR = te_pa_org_demand } "
+                          "te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } } } "
                           "te_pa_drop = { VAR = te_pa_org_demand }")
         self.assertLess(write, gate)
         self.assertLess(gate, turn.index("te_pa_orgv_choose_goal = yes"))

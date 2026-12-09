@@ -430,6 +430,14 @@ te_pa_org_csab_unknown = {
 	color = bad
 }
 
+# Organizations D (te_pa_orgv_c_effects.txt): a Reform league's tax strike in the capital, always in the open.
+te_pa_org_rl_disobey = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
 # The privileges spec § 5.6: a negotiated liability's actor has too little Favor left for next year's charge; at that
 # charge an event asks whether to enforce it or let it lapse (te_pa.480). A firm's, and an organization's.
 te_pa_pv_neg_short = {

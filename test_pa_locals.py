@@ -1092,6 +1092,26 @@ class SelfCheckTest(unittest.TestCase):
         self.assertIs(w.glob.vars["te_pa_sc_lc_st"], b)
 
 
+    def test_another_keys_local_in_the_armed_state_leaves_the_arm_alone(self):
+        # slice D: Reform leagues hold locals too, so the state pulse runs every key's step at a state. The arm names
+        # its key: a league's local in the Union's armed state (its organization not open, so no modifier of its own)
+        # neither reads the Union's arm nor lets it go, and the Union's read a month on is OK.
+        w = World()
+        a = w.local("A", 40, mult=0.4)
+        a.vars["_base_state_radicals_from_political_movements_mult"] = 0.05
+        league = "movement_liberal"
+        a.vars.update({f"te_pa_st_lc_{league}_str": 30.0, f"te_pa_st_lc_{league}_by": w.home,
+                       f"te_pa_st_lc_{league}_mult": 0.3})
+        run = runner(w)
+        self.assertEqual(self.months(w, [a], 1, run=run), [])
+        self.assertIs(w.glob.vars["te_pa_sc_lc_st"], a)
+        self.assertEqual(w.glob.vars.get(f"te_pa_sc_lc_key_{MV}"), 1.0)
+        logs = self.months(w, [a], 1, run=run)
+        self.assertEqual(len(logs), 1)
+        self.assertIn("TE_SELF_CHECK OK org_local_modifier", logs[0])
+        self.assertFalse({k for k in w.glob.vars if k.startswith("te_pa_sc_lc_") and k != "te_pa_sc_lc_done"})
+
+
 class RequestTest(unittest.TestCase):
 
     def world(self, mil=20.0, griev=0.0, stage=1.0, harsh=None):
@@ -1191,7 +1211,7 @@ class WiringTest(unittest.TestCase):
         "te_pa_lc_cw_take": {"te_pa_repair_after_civil_war"},
         "te_pa_lc_turn": {"te_pa_orgv_turn"},
         "te_pa_lc_rv_turn": {"te_pa_orgv_rv_turn"},
-        "te_pa_lc_stage_at": {"te_pa_orgv_pick"},
+        "te_pa_lc_stage_at": {"te_pa_orgv_pick", "te_pa_orgv_do_boycott_rl"},     # the league's own pick (slice D)
         "te_pa_lc_sb_press": {"te_pa_orgv_sb_hit"},
         "te_pa_lc_teardown": {"te_pa_osa_teardown"},
         "te_pa_lc_prune": {"te_pa_lc_quarter_mv"},
@@ -1264,34 +1284,47 @@ class WiringTest(unittest.TestCase):
 
 
 class StandInTest(unittest.TestCase):
-    """The request is keyed by archetype: a stand-in Reform league, hosted, gets locals and the request once its archetype
-    holds locals (the one config line), and a Vanguard type never gets the request."""
+    """The request is keyed by archetype: slice D's Reform league, hosted, holds locals and may be asked for one (its
+    line in LC_ARCHETYPES, the owner's § 9 decision 13), each of its types with its own movement's attraction modifier
+    registered, but for the minority rights league (LC_NO_LOCALS); and a Vanguard type, given locals, never gets the
+    request."""
 
-    def test_a_stand_in_league(self):
+    def test_the_league_holds_locals_and_a_vanguard_type_no_request(self):
         import test_private_actors_trust as trust      # its plan, built once a process (the mod's state, loaded)
         gen = trust.gen
         cfg = gen.cfg
         plan = trust.plan()
-        league = next(m for m, a in cfg.ORG_ARCHETYPE.items() if a[0] == "reform")
+        self.assertIn("reform", cfg.LC_ARCHETYPES)
+        leagues = [m for m in cfg.MA_HOSTED if cfg.ORG_ARCHETYPE.get(m) and cfg.ORG_ARCHETYPE[m][0] == "reform"]
+        self.assertEqual(sorted(leagues), sorted(cfg.ORG_REFORM_D))
+        triggers = gen.render_lc_triggers(plan)
+        modifiers = gen.render_lc_modifiers(plan)
+        # the minority rights league holds none (LC_NO_LOCALS: its movement's attraction acts by kind of people)
+        self.assertEqual(cfg.LC_NO_LOCALS, ("movement_minority_rights",))
+        for league in cfg.LC_NO_LOCALS:
+            self.assertNotIn(league, gen.lc_keys(plan))
+            self.assertNotIn(f"te_pa_local_{league} = {{", modifiers)
+        for league in [m for m in leagues if m not in cfg.LC_NO_LOCALS]:
+            with self.subTest(league=league):
+                self.assertIn(league, gen.lc_keys(plan))
+                self.assertIn(league, gen.lc_request_keys(plan))
+                self.assertIn(f"is_political_movement_type = {league}", triggers)
+                # the request is barred by its own local in the state, not by the Union's
+                self.assertIn(f"scope:te_pa_lc_rq_st = {{ NOT = {{ has_variable = te_pa_st_lc_{league}_str }} }}",
+                              triggers)
+                self.assertIn(f"te_pa_local_{league} = {{", modifiers)
+                # its movement's own attraction, a registered type (slice D registers the environmental and
+                # technocratic movements': the generator refuses a local whose modifier would support nothing)
+                self.assertIn(gen.MOVEMENT_SUPPORT.format(league), plan.registered)
         vanguard = next(m for m in cfg.MA_HOSTED if m in cfg.ORG_ARCHETYPE and cfg.ORG_ARCHETYPE[m][0] == "vanguard")
-        self.assertNotIn(league, gen.lc_keys(plan))
-        saved = (cfg.MA_HOSTED, cfg.LC_ARCHETYPES)
+        self.assertNotIn(vanguard, gen.lc_keys(plan))
+        saved = cfg.LC_ARCHETYPES
         try:
-            cfg.MA_HOSTED = (*cfg.MA_HOSTED, league)
-            self.assertNotIn(league, gen.lc_keys(plan))                               # hosted, not yet holding locals
-            cfg.LC_ARCHETYPES = (*cfg.LC_ARCHETYPES, "reform")                         # the one line
-            self.assertIn(league, gen.lc_keys(plan))
-            self.assertIn(league, gen.lc_request_keys(plan))
-            triggers = gen.render_lc_triggers(plan)
-            self.assertIn(f"is_political_movement_type = {league}", triggers)
-            # the request is barred by its own local in the state, not by the Union's
-            self.assertIn(f"scope:te_pa_lc_rq_st = {{ NOT = {{ has_variable = te_pa_st_lc_{league}_str }} }}", triggers)
-            self.assertIn(f"te_pa_local_{league} = {{", gen.render_lc_modifiers(plan))
             cfg.LC_ARCHETYPES = (*cfg.LC_ARCHETYPES, "vanguard")
             self.assertIn(vanguard, gen.lc_keys(plan))
             self.assertNotIn(vanguard, gen.lc_request_keys(plan))
         finally:
-            cfg.MA_HOSTED, cfg.LC_ARCHETYPES = saved
+            cfg.LC_ARCHETYPES = saved
 
 
 if __name__ == "__main__":

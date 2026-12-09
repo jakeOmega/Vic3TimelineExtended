@@ -278,6 +278,23 @@ organization's and a point more at two quarterly readings in a row, and the
 organization has held its place for a year; a waiting organization, whose
 movement has disbanded, goes at the first such reading.
 
+### What a Reform league's acts do
+
+Each act costs it a quarter's dues and scales with the holding that does it, as
+a National organization's does. Attack and Sabotage need Dynamite.
+
+| Act | Does |
+|---|---|
+| Boycott | Only while you enact the law it demands: the firm spending most against that law loses Standing and Connections, as under the Union's Boycott |
+| Disobedience | Tax Refusal in your capital: tax collection −15% for a year. Once in two years, never while it holds back |
+| Sabotage | As the Union's, at the firm whose harsh company town is the strongest |
+| Attack | As the Vanguard's |
+
+**Its press** starts at 5 and grows on a firm's press ceiling, its Demand the
+law at stake. At full strength its campaign money counts 25% more, and while
+you enact its Demand it adds 30 to each opposing firm's yearly chance of
+exposure; both are less in proportion below full strength.
+
 ### Answers to an organization's petition
 
 | Answer | Effect |

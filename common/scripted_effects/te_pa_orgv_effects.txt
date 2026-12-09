@@ -56,7 +56,7 @@ te_pa_orgv_rv_fade = {
 }
 
 # Not frozen (te_pa_org_turn's gate): its goal, then one verb (§ 10.3, § 21.4), for the Union (A2), the Vanguard or
-# paramilitary (slice B1, its three flavors) and the National organization (slice C). The Reform league's is slice D's.
+# paramilitary (slice B1, its three flavors), the National organization (slice C) and the Reform league (slice D).
 te_pa_orgv_turn = {
 	if = {
 		limit = {
@@ -64,6 +64,7 @@ te_pa_orgv_turn = {
 				te_pa_gen_org_arch = 1
 				te_pa_gen_org_arch = 2
 				te_pa_gen_org_arch = 3
+				te_pa_gen_org_arch = 4
 			}
 		}
 		save_scope_as = te_pa_orgv_mv
@@ -87,6 +88,10 @@ te_pa_orgv_turn = {
 				OR = {
 					NOT = { te_pa_gen_od_open = { VAR = te_pa_org_demand } }
 					te_pa_gen_od_barred = { VAR = te_pa_org_demand }
+					# Slice D (§ 10.10's last paragraph): a law a journal entry running in its country settles for its
+					# type (ORG_DEMAND_ENTRY_EXCLUDES: the Civil Rights entry's three for the civil-rights league), which
+					# te_pa_gen_od_best then passes over too.
+					te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand }
 				}
 			}
 			te_pa_drop = { VAR = te_pa_org_demand }
@@ -111,7 +116,13 @@ te_pa_orgv_turn = {
 				te_pa_pv_overmighty = yes
 				te_pa_gen_od_far > 0
 			}
+			set_local_variable = { name = te_pa_orgv_od_near value = var:te_pa_org_demand }
 			set_variable = { name = te_pa_org_demand value = te_pa_gen_od_far }
+			# Slice D: a far end a running journal entry settles for its type is not its Demand; the rung it had stays.
+			if = {
+				limit = { te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } }
+				set_variable = { name = te_pa_org_demand value = local_var:te_pa_orgv_od_near }
+			}
 		}
 		te_pa_orgv_od_selfcheck = yes
 		# Slice C: the National organization's Autonomy reading and its Parallel Administration's income
@@ -218,8 +229,11 @@ te_pa_orgv_act = {
 	if = {
 		limit = { var:te_pa_goal ?= 301 }
 		# The Demand: its petition (Demand, an ultimatum at Militant; slice A2b's te_pa_org_pt_effects.txt) first; then
-		# Campaign, Rally.
+		# the Reform league's direct action at Militant (slice D, § 10.7: the Boycott of a firm spending against its
+		# Demand, then Disobedience in the capital); then Campaign, Rally.
 		te_pa_orgv_try = { V = demand }
+		te_pa_orgv_try = { V = boycott_rl }
+		te_pa_orgv_try = { V = disobey_rl }
 		te_pa_orgv_try = { V = campaign }
 		te_pa_orgv_try = { V = rally }
 	}
@@ -250,10 +264,11 @@ te_pa_orgv_act = {
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 304 }
-		# Resistance: Disobedience (slice C's National organization; slice D's Reform league), Street Fight (slice B1),
-		# Attack (B1, not the Union's), Sabotage (Armed: a firm's works, then for the Vanguard flavor and the National
-		# organization infrastructure, then the National organization's of a concession), then its petition for Terms
-		# (A2b's).
+		# Resistance: Disobedience (slice C's National organization; slice D's Reform league, in the capital, by its own
+		# verb first, so a league never writes the National organization's lines), Street Fight (slice B1), Attack (B1,
+		# not the Union's), Sabotage (Armed: a firm's works, then for the Vanguard flavor and the National organization
+		# infrastructure, then the National organization's of a concession), then its petition for Terms (A2b's).
+		te_pa_orgv_try = { V = disobey_rl }
 		te_pa_orgv_try = { V = disobey }
 		te_pa_orgv_try = { V = street_fight }
 		te_pa_orgv_try = { V = attack }
@@ -495,6 +510,31 @@ te_pa_orgv_do_strike = {
 # firms' own setters (Connections as an event's, WHY = ev; Standing's setter tallies every change so); a quarter's dues.
 te_pa_orgv_do_boycott = {
 	te_pa_orgv_pick = { WHO = town }
+	te_pa_orgv_boycott_hit = { LINE = 404 }
+	te_pa_orgv_pick_clear = yes
+}
+# The Reform league's Boycott (slice D, § 10.3: "the firm with most money against its Demand"): among the firms spending
+# openly against the law its country is enacting, which is its Demand (te_pa_orgv_can_boycott_rl), the one that has
+# given most (te_pa_side_spent, pounds); the same cuts, its own line (444).
+te_pa_orgv_do_boycott_rl = {
+	te_pa_orgv_pick_clear = yes
+	owner = {
+		ordered_company = {
+			limit = { te_pa_orgv_tgt_against = yes }
+			order_by = te_pa_v_side_spent
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_orgv_target
+		}
+	}
+	# Holding requests step 4: its own local at the target's seat, where the verb lands (te_pa_lc_effects.txt; none for
+	# the minority rights league, LC_NO_LOCALS).
+	te_pa_lc_stage_at = yes
+	te_pa_orgv_boycott_hit = { LINE = 444 }
+	te_pa_orgv_pick_clear = yes
+}
+# A Boycott's cuts at the picked firm (scope:te_pa_orgv_target), where it can pay; its line LINE.
+te_pa_orgv_boycott_hit = {
 	if = {
 		limit = { exists = scope:te_pa_orgv_target }
 		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
@@ -512,12 +552,11 @@ te_pa_orgv_do_boycott = {
 				te_pa_stand_set = { TO = te_pa_orgv_stand_after_boycott }
 				te_pa_conn_set = { TO = te_pa_orgv_conn_after_boycott WHY = ev }
 			}
-			te_pa_orgv_line = { OPEN = 404 SECRET = 404 }
+			te_pa_orgv_line = { OPEN = $LINE$ SECRET = $LINE$ }
 			scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rv_p value = scope:te_pa_orgv_mv.var:te_pa_orgv_step } }
 			remove_variable = te_pa_orgv_step
 		}
 	}
-	te_pa_orgv_pick_clear = yes
 }
 
 # Sabotage (§ 10.3, slice A2b): Armed. At the harshest town's firm, its strongest holding of its works (cartel,

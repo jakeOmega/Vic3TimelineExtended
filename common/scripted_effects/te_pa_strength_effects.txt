@@ -147,6 +147,8 @@ te_pa_strength_buy_quarter = {
 		te_pa_strength_trend = { H = org }
 		te_pa_strength_trend = { H = cell }
 		te_pa_strength_trend = { H = arm }
+		# Slice D: the Reform league's press
+		te_pa_strength_trend = { H = press }
 	}
 	else = {
 		te_pa_strength_trend = { H = cartel }

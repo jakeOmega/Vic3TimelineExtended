@@ -1562,6 +1562,18 @@ te_pa_org_suspend = {
 	te_pa_orgv_suspend = yes
 	# Holding requests step 4: its locals' modifiers come off at their states' next pulse; the locals wait.
 	te_pa_lc_suspend = yes
+	# Slice D: its press leaves its country's list (its strength waits with the record; the list takes it again at the
+	# quarter after it re-forms, te_pa_presses_rebuild).
+	if = {
+		limit = { te_pa_v_press > 0 }
+		save_scope_as = te_pa_press_gone
+		owner = {
+			if = {
+				limit = { has_variable_list = te_pa_presses }
+				remove_list_variable = { name = te_pa_presses target = scope:te_pa_press_gone }
+			}
+		}
+	}
 }
 
 # ---------------------------------------------------------------------------

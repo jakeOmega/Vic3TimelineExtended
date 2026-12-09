@@ -106,12 +106,13 @@ te_pa_orgv_kit_expropriate = {
 	te_pa_gen_org_flavor = 1
 	te_pa_v_stage >= 3
 }
-# Attack: Armed, every flavor of the Vanguard or paramilitary and the National organization (slice C; "all but the
-# Union" among the archetypes built).
+# Attack: Armed, every flavor of the Vanguard or paramilitary, the National organization (slice C) and the Reform league
+# (slice D): "all but the Union".
 te_pa_orgv_kit_attack = {
 	OR = {
 		te_pa_gen_org_arch = 2
 		te_pa_gen_org_arch = 3
+		te_pa_gen_org_arch = 4
 	}
 	te_pa_v_stage = 4
 }

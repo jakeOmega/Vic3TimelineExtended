@@ -10671,6 +10671,22 @@ te_pa_org_name_c = {
 		localization_key = te_pa_oname_33
 	}
 	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 37 var:te_pa_l_oname ?= 37 } }
+		localization_key = te_pa_oname_37
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 38 var:te_pa_l_oname ?= 38 } }
+		localization_key = te_pa_oname_38
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 39 var:te_pa_l_oname ?= 39 } }
+		localization_key = te_pa_oname_39
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 40 var:te_pa_l_oname ?= 40 } }
+		localization_key = te_pa_oname_40
+	}
+	text = {
 		localization_key = te_pa_org_name_none
 	}
 }
@@ -10734,6 +10750,10 @@ te_pa_org_wing_c = {
 	text = {
 		trigger = { OR = { var:te_pa_r_owing ?= 36 var:te_pa_l_owing ?= 36 } }
 		localization_key = te_pa_oname_36
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_owing ?= 41 var:te_pa_l_owing ?= 41 } }
+		localization_key = te_pa_oname_41
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -11161,6 +11181,262 @@ te_pa_org_name_cn = {
 		localization_key = te_pa_oname_fr_33
 	}
 	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 3 }
+		localization_key = te_pa_oname_f_37_3
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 39 }
+		localization_key = te_pa_oname_f_37_39
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 24 }
+		localization_key = te_pa_oname_f_37_24
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 34 }
+		localization_key = te_pa_oname_f_37_34
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 32 }
+		localization_key = te_pa_oname_f_37_32
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 44 }
+		localization_key = te_pa_oname_f_37_44
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 22 }
+		localization_key = te_pa_oname_f_37_22
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 16 }
+		localization_key = te_pa_oname_f_37_16
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 28 }
+		localization_key = te_pa_oname_f_37_28
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 9 }
+		localization_key = te_pa_oname_f_37_9
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 27 }
+		localization_key = te_pa_oname_f_37_27
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 14 }
+		localization_key = te_pa_oname_f_37_14
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 7 }
+		localization_key = te_pa_oname_f_37_7
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 4 }
+		localization_key = te_pa_oname_f_37_4
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 43 }
+		localization_key = te_pa_oname_f_37_43
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 46 }
+		localization_key = te_pa_oname_f_37_46
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 3 }
+		localization_key = te_pa_oname_f_38_3
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 39 }
+		localization_key = te_pa_oname_f_38_39
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 24 }
+		localization_key = te_pa_oname_f_38_24
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 34 }
+		localization_key = te_pa_oname_f_38_34
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 32 }
+		localization_key = te_pa_oname_f_38_32
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 44 }
+		localization_key = te_pa_oname_f_38_44
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 22 }
+		localization_key = te_pa_oname_f_38_22
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 16 }
+		localization_key = te_pa_oname_f_38_16
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 28 }
+		localization_key = te_pa_oname_f_38_28
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 9 }
+		localization_key = te_pa_oname_f_38_9
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 27 }
+		localization_key = te_pa_oname_f_38_27
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 14 }
+		localization_key = te_pa_oname_f_38_14
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 7 }
+		localization_key = te_pa_oname_f_38_7
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 4 }
+		localization_key = te_pa_oname_f_38_4
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 43 }
+		localization_key = te_pa_oname_f_38_43
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 46 }
+		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 3 }
+		localization_key = te_pa_oname_f_39_3
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 39 }
+		localization_key = te_pa_oname_f_39_39
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 24 }
+		localization_key = te_pa_oname_f_39_24
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 34 }
+		localization_key = te_pa_oname_f_39_34
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 32 }
+		localization_key = te_pa_oname_f_39_32
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 44 }
+		localization_key = te_pa_oname_f_39_44
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 22 }
+		localization_key = te_pa_oname_f_39_22
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 16 }
+		localization_key = te_pa_oname_f_39_16
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 28 }
+		localization_key = te_pa_oname_f_39_28
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 9 }
+		localization_key = te_pa_oname_f_39_9
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 27 }
+		localization_key = te_pa_oname_f_39_27
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 14 }
+		localization_key = te_pa_oname_f_39_14
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 7 }
+		localization_key = te_pa_oname_f_39_7
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 4 }
+		localization_key = te_pa_oname_f_39_4
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 43 }
+		localization_key = te_pa_oname_f_39_43
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 46 }
+		localization_key = te_pa_oname_f_39_46
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 3 }
+		localization_key = te_pa_oname_f_40_3
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 39 }
+		localization_key = te_pa_oname_f_40_39
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 24 }
+		localization_key = te_pa_oname_f_40_24
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 34 }
+		localization_key = te_pa_oname_f_40_34
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 32 }
+		localization_key = te_pa_oname_f_40_32
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 44 }
+		localization_key = te_pa_oname_f_40_44
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 22 }
+		localization_key = te_pa_oname_f_40_22
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 16 }
+		localization_key = te_pa_oname_f_40_16
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 28 }
+		localization_key = te_pa_oname_f_40_28
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 9 }
+		localization_key = te_pa_oname_f_40_9
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 27 }
+		localization_key = te_pa_oname_f_40_27
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 14 }
+		localization_key = te_pa_oname_f_40_14
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 7 }
+		localization_key = te_pa_oname_f_40_7
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 4 }
+		localization_key = te_pa_oname_f_40_4
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 43 }
+		localization_key = te_pa_oname_f_40_43
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 46 }
+		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
 		localization_key = te_pa_org_name_none
 	}
 }
@@ -11550,6 +11826,262 @@ te_pa_org_pt_name_cn = {
 		localization_key = te_pa_oname_f_33_10
 	}
 	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_anti_slavery } }
+		localization_key = te_pa_oname_f_37_3
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_royalist_constitutional } }
+		localization_key = te_pa_oname_f_37_39
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_liberal } }
+		localization_key = te_pa_oname_f_37_24
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_radical } }
+		localization_key = te_pa_oname_f_37_34
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_positivist } }
+		localization_key = te_pa_oname_f_37_32
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_utilitarian } }
+		localization_key = te_pa_oname_f_37_44
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_land_reform } }
+		localization_key = te_pa_oname_f_37_22
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_feminist } }
+		localization_key = te_pa_oname_f_37_16
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_modernizer } }
+		localization_key = te_pa_oname_f_37_28
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_corporatist } }
+		localization_key = te_pa_oname_f_37_9
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_minority_rights } }
+		localization_key = te_pa_oname_f_37_27
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_environmental } }
+		localization_key = te_pa_oname_f_37_14
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_civil_rights } }
+		localization_key = te_pa_oname_f_37_7
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_anti_war } }
+		localization_key = te_pa_oname_f_37_4
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_transhumanist } }
+		localization_key = te_pa_oname_f_37_43
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_technocratic } }
+		localization_key = te_pa_oname_f_37_46
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_slavery } }
+		localization_key = te_pa_oname_f_38_3
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_royalist_constitutional } }
+		localization_key = te_pa_oname_f_38_39
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_liberal } }
+		localization_key = te_pa_oname_f_38_24
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_radical } }
+		localization_key = te_pa_oname_f_38_34
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_positivist } }
+		localization_key = te_pa_oname_f_38_32
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_utilitarian } }
+		localization_key = te_pa_oname_f_38_44
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_land_reform } }
+		localization_key = te_pa_oname_f_38_22
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_feminist } }
+		localization_key = te_pa_oname_f_38_16
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_modernizer } }
+		localization_key = te_pa_oname_f_38_28
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_corporatist } }
+		localization_key = te_pa_oname_f_38_9
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_minority_rights } }
+		localization_key = te_pa_oname_f_38_27
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_environmental } }
+		localization_key = te_pa_oname_f_38_14
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_civil_rights } }
+		localization_key = te_pa_oname_f_38_7
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_war } }
+		localization_key = te_pa_oname_f_38_4
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_transhumanist } }
+		localization_key = te_pa_oname_f_38_43
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_technocratic } }
+		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_slavery } }
+		localization_key = te_pa_oname_f_39_3
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_royalist_constitutional } }
+		localization_key = te_pa_oname_f_39_39
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_liberal } }
+		localization_key = te_pa_oname_f_39_24
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_radical } }
+		localization_key = te_pa_oname_f_39_34
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_positivist } }
+		localization_key = te_pa_oname_f_39_32
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_utilitarian } }
+		localization_key = te_pa_oname_f_39_44
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_land_reform } }
+		localization_key = te_pa_oname_f_39_22
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_feminist } }
+		localization_key = te_pa_oname_f_39_16
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_modernizer } }
+		localization_key = te_pa_oname_f_39_28
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_corporatist } }
+		localization_key = te_pa_oname_f_39_9
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_minority_rights } }
+		localization_key = te_pa_oname_f_39_27
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_environmental } }
+		localization_key = te_pa_oname_f_39_14
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_civil_rights } }
+		localization_key = te_pa_oname_f_39_7
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_war } }
+		localization_key = te_pa_oname_f_39_4
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_transhumanist } }
+		localization_key = te_pa_oname_f_39_43
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_technocratic } }
+		localization_key = te_pa_oname_f_39_46
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_slavery } }
+		localization_key = te_pa_oname_f_40_3
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_royalist_constitutional } }
+		localization_key = te_pa_oname_f_40_39
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_liberal } }
+		localization_key = te_pa_oname_f_40_24
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_radical } }
+		localization_key = te_pa_oname_f_40_34
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_positivist } }
+		localization_key = te_pa_oname_f_40_32
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_utilitarian } }
+		localization_key = te_pa_oname_f_40_44
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_land_reform } }
+		localization_key = te_pa_oname_f_40_22
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_feminist } }
+		localization_key = te_pa_oname_f_40_16
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_modernizer } }
+		localization_key = te_pa_oname_f_40_28
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_corporatist } }
+		localization_key = te_pa_oname_f_40_9
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_minority_rights } }
+		localization_key = te_pa_oname_f_40_27
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_environmental } }
+		localization_key = te_pa_oname_f_40_14
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_civil_rights } }
+		localization_key = te_pa_oname_f_40_7
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_war } }
+		localization_key = te_pa_oname_f_40_4
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_transhumanist } }
+		localization_key = te_pa_oname_f_40_43
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_technocratic } }
+		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
 		localization_key = te_pa_org_name_none
 	}
 }
@@ -11936,6 +12468,262 @@ te_pa_org_tname_c = {
 		localization_key = te_pa_oname_f_33_10
 	}
 	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 3 }
+		localization_key = te_pa_oname_f_37_3
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 39 }
+		localization_key = te_pa_oname_f_37_39
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 24 }
+		localization_key = te_pa_oname_f_37_24
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 34 }
+		localization_key = te_pa_oname_f_37_34
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 32 }
+		localization_key = te_pa_oname_f_37_32
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 44 }
+		localization_key = te_pa_oname_f_37_44
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 22 }
+		localization_key = te_pa_oname_f_37_22
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 16 }
+		localization_key = te_pa_oname_f_37_16
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 28 }
+		localization_key = te_pa_oname_f_37_28
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 9 }
+		localization_key = te_pa_oname_f_37_9
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 27 }
+		localization_key = te_pa_oname_f_37_27
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 14 }
+		localization_key = te_pa_oname_f_37_14
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 7 }
+		localization_key = te_pa_oname_f_37_7
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 4 }
+		localization_key = te_pa_oname_f_37_4
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 43 }
+		localization_key = te_pa_oname_f_37_43
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 46 }
+		localization_key = te_pa_oname_f_37_46
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 3 }
+		localization_key = te_pa_oname_f_38_3
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 39 }
+		localization_key = te_pa_oname_f_38_39
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 24 }
+		localization_key = te_pa_oname_f_38_24
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 34 }
+		localization_key = te_pa_oname_f_38_34
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 32 }
+		localization_key = te_pa_oname_f_38_32
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 44 }
+		localization_key = te_pa_oname_f_38_44
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 22 }
+		localization_key = te_pa_oname_f_38_22
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 16 }
+		localization_key = te_pa_oname_f_38_16
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 28 }
+		localization_key = te_pa_oname_f_38_28
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 9 }
+		localization_key = te_pa_oname_f_38_9
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 27 }
+		localization_key = te_pa_oname_f_38_27
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 14 }
+		localization_key = te_pa_oname_f_38_14
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 7 }
+		localization_key = te_pa_oname_f_38_7
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 4 }
+		localization_key = te_pa_oname_f_38_4
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 43 }
+		localization_key = te_pa_oname_f_38_43
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 46 }
+		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 3 }
+		localization_key = te_pa_oname_f_39_3
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 39 }
+		localization_key = te_pa_oname_f_39_39
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 24 }
+		localization_key = te_pa_oname_f_39_24
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 34 }
+		localization_key = te_pa_oname_f_39_34
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 32 }
+		localization_key = te_pa_oname_f_39_32
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 44 }
+		localization_key = te_pa_oname_f_39_44
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 22 }
+		localization_key = te_pa_oname_f_39_22
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 16 }
+		localization_key = te_pa_oname_f_39_16
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 28 }
+		localization_key = te_pa_oname_f_39_28
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 9 }
+		localization_key = te_pa_oname_f_39_9
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 27 }
+		localization_key = te_pa_oname_f_39_27
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 14 }
+		localization_key = te_pa_oname_f_39_14
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 7 }
+		localization_key = te_pa_oname_f_39_7
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 4 }
+		localization_key = te_pa_oname_f_39_4
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 43 }
+		localization_key = te_pa_oname_f_39_43
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 46 }
+		localization_key = te_pa_oname_f_39_46
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 3 }
+		localization_key = te_pa_oname_f_40_3
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 39 }
+		localization_key = te_pa_oname_f_40_39
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 24 }
+		localization_key = te_pa_oname_f_40_24
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 34 }
+		localization_key = te_pa_oname_f_40_34
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 32 }
+		localization_key = te_pa_oname_f_40_32
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 44 }
+		localization_key = te_pa_oname_f_40_44
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 22 }
+		localization_key = te_pa_oname_f_40_22
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 16 }
+		localization_key = te_pa_oname_f_40_16
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 28 }
+		localization_key = te_pa_oname_f_40_28
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 9 }
+		localization_key = te_pa_oname_f_40_9
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 27 }
+		localization_key = te_pa_oname_f_40_27
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 14 }
+		localization_key = te_pa_oname_f_40_14
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 7 }
+		localization_key = te_pa_oname_f_40_7
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 4 }
+		localization_key = te_pa_oname_f_40_4
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 43 }
+		localization_key = te_pa_oname_f_40_43
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 46 }
+		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
 		localization_key = te_pa_org_name_none
 	}
 }
@@ -12012,6 +12800,70 @@ te_pa_org_short_c = {
 	text = {
 		trigger = { OR = { var:te_pa_r_mvn ?= 11 var:te_pa_l_mvn ?= 11 } }
 		localization_key = te_pa_oshort_movement_cultural_majority
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 3 var:te_pa_l_mvn ?= 3 } }
+		localization_key = te_pa_oshort_movement_anti_slavery
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 39 var:te_pa_l_mvn ?= 39 } }
+		localization_key = te_pa_oshort_movement_royalist_constitutional
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 24 var:te_pa_l_mvn ?= 24 } }
+		localization_key = te_pa_oshort_movement_liberal
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 34 var:te_pa_l_mvn ?= 34 } }
+		localization_key = te_pa_oshort_movement_radical
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 32 var:te_pa_l_mvn ?= 32 } }
+		localization_key = te_pa_oshort_movement_positivist
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 44 var:te_pa_l_mvn ?= 44 } }
+		localization_key = te_pa_oshort_movement_utilitarian
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 22 var:te_pa_l_mvn ?= 22 } }
+		localization_key = te_pa_oshort_movement_land_reform
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 16 var:te_pa_l_mvn ?= 16 } }
+		localization_key = te_pa_oshort_movement_feminist
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 28 var:te_pa_l_mvn ?= 28 } }
+		localization_key = te_pa_oshort_movement_modernizer
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 9 var:te_pa_l_mvn ?= 9 } }
+		localization_key = te_pa_oshort_movement_corporatist
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 27 var:te_pa_l_mvn ?= 27 } }
+		localization_key = te_pa_oshort_movement_minority_rights
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 14 var:te_pa_l_mvn ?= 14 } }
+		localization_key = te_pa_oshort_movement_environmental
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 7 var:te_pa_l_mvn ?= 7 } }
+		localization_key = te_pa_oshort_movement_civil_rights
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 4 var:te_pa_l_mvn ?= 4 } }
+		localization_key = te_pa_oshort_movement_anti_war
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 43 var:te_pa_l_mvn ?= 43 } }
+		localization_key = te_pa_oshort_movement_transhumanist
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 46 var:te_pa_l_mvn ?= 46 } }
+		localization_key = te_pa_oshort_movement_technocratic
 	}
 	text = {
 		localization_key = te_pa_empty
@@ -12954,6 +13806,138 @@ te_pa_od_law_c = {
 		localization_key = law_official_nationality
 	}
 	text = {
+		trigger = { var:te_pa_l_olaw ?= 173 }
+		localization_key = law_constitutional_review
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 174 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 175 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 176 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 177 }
+		localization_key = law_commercialized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 178 }
+		localization_key = law_no_ministry_of_intelligence_and_security
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 179 }
+		localization_key = law_algorithmic_governance
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 180 }
+		localization_key = law_technocracy
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 181 }
+		localization_key = law_automated_bureaucracy
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 182 }
+		localization_key = law_ministry_of_science
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 183 }
+		localization_key = law_protected_class
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 184 }
+		localization_key = law_womens_suffrage
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 185 }
+		localization_key = law_women_in_the_workplace
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 186 }
+		localization_key = law_full_equality_and_protection
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 187 }
+		localization_key = law_licensed_modification
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 188 }
+		localization_key = law_comprehensive_rights
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 189 }
+		localization_key = law_national_bank
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 190 }
+		localization_key = law_per_capita_based_taxation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 191 }
+		localization_key = law_ministry_of_the_environment
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 192 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 193 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 194 }
+		localization_key = law_ban_on_genetic_modification
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 195 }
+		localization_key = law_judicial_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 196 }
+		localization_key = law_limited_war
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 197 }
+		localization_key = law_ministry_of_international_aid
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 198 }
+		localization_key = law_humanitarian_regulations
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 199 }
+		localization_key = law_no_ministry_of_war
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 200 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 201 }
+		localization_key = law_unrestricted_augmentation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 202 }
+		localization_key = law_regulated_augmentation_market
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 203 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 204 }
+		localization_key = law_corporate_genetic_licensing
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 205 }
+		localization_key = law_unrestricted_automation
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -13649,6 +14633,138 @@ te_pa_od_law_rpt = {
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 172 }
 		localization_key = law_official_nationality
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 173 }
+		localization_key = law_constitutional_review
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 174 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 175 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 176 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 177 }
+		localization_key = law_commercialized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 178 }
+		localization_key = law_no_ministry_of_intelligence_and_security
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 179 }
+		localization_key = law_algorithmic_governance
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 180 }
+		localization_key = law_technocracy
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 181 }
+		localization_key = law_automated_bureaucracy
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 182 }
+		localization_key = law_ministry_of_science
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 183 }
+		localization_key = law_protected_class
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 184 }
+		localization_key = law_womens_suffrage
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 185 }
+		localization_key = law_women_in_the_workplace
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 186 }
+		localization_key = law_full_equality_and_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 187 }
+		localization_key = law_licensed_modification
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 188 }
+		localization_key = law_comprehensive_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 189 }
+		localization_key = law_national_bank
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 190 }
+		localization_key = law_per_capita_based_taxation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 191 }
+		localization_key = law_ministry_of_the_environment
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 192 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 193 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 194 }
+		localization_key = law_ban_on_genetic_modification
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 195 }
+		localization_key = law_judicial_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 196 }
+		localization_key = law_limited_war
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 197 }
+		localization_key = law_ministry_of_international_aid
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 198 }
+		localization_key = law_humanitarian_regulations
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 199 }
+		localization_key = law_no_ministry_of_war
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 200 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 201 }
+		localization_key = law_unrestricted_augmentation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 202 }
+		localization_key = law_regulated_augmentation_market
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 203 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 204 }
+		localization_key = law_corporate_genetic_licensing
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 205 }
+		localization_key = law_unrestricted_automation
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -14348,6 +15464,138 @@ te_pa_od_law_rpl = {
 		localization_key = law_official_nationality
 	}
 	text = {
+		trigger = { var:te_pa_r_opl_law ?= 173 }
+		localization_key = law_constitutional_review
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 174 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 175 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 176 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 177 }
+		localization_key = law_commercialized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 178 }
+		localization_key = law_no_ministry_of_intelligence_and_security
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 179 }
+		localization_key = law_algorithmic_governance
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 180 }
+		localization_key = law_technocracy
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 181 }
+		localization_key = law_automated_bureaucracy
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 182 }
+		localization_key = law_ministry_of_science
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 183 }
+		localization_key = law_protected_class
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 184 }
+		localization_key = law_womens_suffrage
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 185 }
+		localization_key = law_women_in_the_workplace
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 186 }
+		localization_key = law_full_equality_and_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 187 }
+		localization_key = law_licensed_modification
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 188 }
+		localization_key = law_comprehensive_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 189 }
+		localization_key = law_national_bank
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 190 }
+		localization_key = law_per_capita_based_taxation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 191 }
+		localization_key = law_ministry_of_the_environment
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 192 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 193 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 194 }
+		localization_key = law_ban_on_genetic_modification
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 195 }
+		localization_key = law_judicial_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 196 }
+		localization_key = law_limited_war
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 197 }
+		localization_key = law_ministry_of_international_aid
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 198 }
+		localization_key = law_humanitarian_regulations
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 199 }
+		localization_key = law_no_ministry_of_war
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 200 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 201 }
+		localization_key = law_unrestricted_augmentation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 202 }
+		localization_key = law_regulated_augmentation_market
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 203 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 204 }
+		localization_key = law_corporate_genetic_licensing
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 205 }
+		localization_key = law_unrestricted_automation
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -15045,6 +16293,138 @@ te_pa_od_law_rdm = {
 		localization_key = law_official_nationality
 	}
 	text = {
+		trigger = { var:te_pa_r_odemand ?= 173 }
+		localization_key = law_constitutional_review
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 174 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 175 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 176 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 177 }
+		localization_key = law_commercialized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 178 }
+		localization_key = law_no_ministry_of_intelligence_and_security
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 179 }
+		localization_key = law_algorithmic_governance
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 180 }
+		localization_key = law_technocracy
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 181 }
+		localization_key = law_automated_bureaucracy
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 182 }
+		localization_key = law_ministry_of_science
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 183 }
+		localization_key = law_protected_class
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 184 }
+		localization_key = law_womens_suffrage
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 185 }
+		localization_key = law_women_in_the_workplace
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 186 }
+		localization_key = law_full_equality_and_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 187 }
+		localization_key = law_licensed_modification
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 188 }
+		localization_key = law_comprehensive_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 189 }
+		localization_key = law_national_bank
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 190 }
+		localization_key = law_per_capita_based_taxation
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 191 }
+		localization_key = law_ministry_of_the_environment
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 192 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 193 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 194 }
+		localization_key = law_ban_on_genetic_modification
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 195 }
+		localization_key = law_judicial_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 196 }
+		localization_key = law_limited_war
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 197 }
+		localization_key = law_ministry_of_international_aid
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 198 }
+		localization_key = law_humanitarian_regulations
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 199 }
+		localization_key = law_no_ministry_of_war
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 200 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 201 }
+		localization_key = law_unrestricted_augmentation
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 202 }
+		localization_key = law_regulated_augmentation_market
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 203 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 204 }
+		localization_key = law_corporate_genetic_licensing
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 205 }
+		localization_key = law_unrestricted_automation
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -15740,6 +17120,138 @@ te_pa_od_law_cn = {
 	text = {
 		trigger = { var:te_pa_od_stage ?= 172 }
 		localization_key = law_official_nationality
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 173 }
+		localization_key = law_constitutional_review
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 174 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 175 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 176 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 177 }
+		localization_key = law_commercialized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 178 }
+		localization_key = law_no_ministry_of_intelligence_and_security
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 179 }
+		localization_key = law_algorithmic_governance
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 180 }
+		localization_key = law_technocracy
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 181 }
+		localization_key = law_automated_bureaucracy
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 182 }
+		localization_key = law_ministry_of_science
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 183 }
+		localization_key = law_protected_class
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 184 }
+		localization_key = law_womens_suffrage
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 185 }
+		localization_key = law_women_in_the_workplace
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 186 }
+		localization_key = law_full_equality_and_protection
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 187 }
+		localization_key = law_licensed_modification
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 188 }
+		localization_key = law_comprehensive_rights
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 189 }
+		localization_key = law_national_bank
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 190 }
+		localization_key = law_per_capita_based_taxation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 191 }
+		localization_key = law_ministry_of_the_environment
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 192 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 193 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 194 }
+		localization_key = law_ban_on_genetic_modification
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 195 }
+		localization_key = law_judicial_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 196 }
+		localization_key = law_limited_war
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 197 }
+		localization_key = law_ministry_of_international_aid
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 198 }
+		localization_key = law_humanitarian_regulations
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 199 }
+		localization_key = law_no_ministry_of_war
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 200 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 201 }
+		localization_key = law_unrestricted_augmentation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 202 }
+		localization_key = law_regulated_augmentation_market
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 203 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 204 }
+		localization_key = law_corporate_genetic_licensing
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 205 }
+		localization_key = law_unrestricted_automation
 	}
 	text = {
 		localization_key = te_pa_od_law_none

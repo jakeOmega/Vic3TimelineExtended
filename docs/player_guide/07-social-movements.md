@@ -330,7 +330,10 @@ dynastic movements form one too, of the kind its page calls a Vanguard or
 paramilitary (see [The Vanguard or
 paramilitary](#the-vanguard-or-paramilitary)), and the movements of a people,
 its minorities, faiths and national causes, form a National organization (see
-[The National organization](#the-national-organization)). Each has a row in the Movements
+[The National organization](#the-national-organization)), and the reform
+movements, from the abolitionists and liberals to the feminists and
+environmentalists, form a Reform league (see [The Reform
+league](#the-reform-league)). Each has a row in the Movements
 section of the Private Actors tab and a page in the Private Actors window, laid
 out as a firm's (see [Private actors](03-economy.md#private-actors)): who it is,
 its currencies and its holdings at the left; its petition, your requests and
@@ -581,6 +584,41 @@ abroad](03-economy.md#concessions-abroad)). Recognition, a deal and Favor calm
 it as they calm a Union; a ban, Sweeps and a Restrained posture push it toward
 arms.
 
+### The Reform league
+
+A reform movement works to change the law on one cause: the abolitionists,
+constitutional royalists, liberals, radicals, positivists, utilitarians, land
+reformers, feminists, modernizers, corporatists, minority rights, civil rights,
+environmental, anti-war, transhumanist and technocratic movements. Each forms a
+Reform league, named for its country and cause: the British Abolitionist
+Society, the French Feminist League. Its armed wing is a Defense Corps.
+
+It pursues Its Demand, Recognition, Growth and Resistance. While Moderate it
+petitions, campaigns and rallies, as a Union does. Every league but the
+minority rights one opens locals as a Union does, and you can ask it for one
+with Open a Local Here; its Hold Back request is Suspend the Campaign.
+
+| Act | Stage | Does |
+|---|---|---|
+| Boycott | Militant | While you enact the law it demands: the firm spending most against that law loses Standing and Connections, as under the Union's Boycott |
+| Disobedience | Militant | A tax strike in your capital: tax collection −15% there for a year. At most once in two years, and not while it holds back |
+| Sabotage | Armed, with Dynamite | As the Union's Sabotage |
+| Attack | Armed, with Dynamite | As the Vanguard's Attack |
+
+**Its press.** While Moderate or Militant, a league keeps a press, as a firm
+does (see [Holdings and their
+strength](03-economy.md#holdings-and-their-strength)). It starts small and at
+no cost, and has none under Outlawed Dissent, or under Censorship while you
+hold the league Restrained. At full strength its campaign money counts 25%
+more, and while you enact the law it demands, each firm spending against that
+law is more likely to have its secret moves exposed. Its press closes when the
+league goes Underground and opens again no sooner than five years later.
+
+While the Civil Rights journal entry runs, the civil rights league asks for no
+law the entry settles (Multicultural, Minority Rights Protection or Affirmative
+Action), and its rallies add nothing: the entry's Movement Support already
+measures its pull.
+
 ### Petitions from an organization
 
 The Union petitions you on the same terms as a firm, and one petition, a firm's
@@ -624,7 +662,8 @@ button is grayed with its reason and priced in its hover; the figures are in
 [Organization details](18-appendix-social-movements.md#organization-details).
 
 - Requests ask it to hold back (a Union's Industrial Truce, a Vanguard's Keep
-  Off the Streets, a National organization's Suspend the Campaign), Call Off
+  Off the Streets, a National organization's or Reform league's Suspend the
+  Campaign), Call Off
   the Strike, Stand Down on a law its movement opposes, Come Into the Open, Lay Down Arms. Back
   This Law and Back the Groups in Government spend its campaign money on your
   side instead. Past Moderate, what your Electoral Finance law will not let it
@@ -645,7 +684,8 @@ breaks it.
 An AI government lets a paramilitary whose group governs march, forbids one it
 restrains, and otherwise polices the route; after an attempt on its ruler it
 prosecutes, bans, sweeps and declares Emergency Measures wherever it can. It
-recognizes a Union or National organization whose group governs, bans a
+recognizes a Union or National organization whose group governs, and a
+Reform league only while it is Moderate, bans a
 Militant one whose group is marginalized where the ban costs nothing, asks it to call off its
 strike while the Strike entry runs, and meets an armed Union with terms it would
 accept, failing that a Sweep or a prosecution. It pledges a law only where its

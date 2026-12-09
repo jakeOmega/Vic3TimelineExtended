@@ -171,7 +171,11 @@ ALLOW = {
        for name, it in (("te_pa_orgv_pick", "ordered_company"), ("te_pa_orgv_can_drive", "any_company"),
                         ("te_pa_orgv_can_strike", "any_company"), ("te_pa_orgv_can_boycott", "any_company"),
                         # Organizations A2b: the Union's armed verbs (§ 10.3) test the harsh town's firm likewise
-                        ("te_pa_orgv_can_sabotage", "any_company"), ("te_pa_orgv_can_assassinate", "any_company"))},
+                        ("te_pa_orgv_can_sabotage", "any_company"), ("te_pa_orgv_can_assassinate", "any_company"),
+                        # Organizations D: the Reform league's Boycott tests and picks the firm whose open side money
+                        # is against the law it demands (§ 10.7), read in the firm's own scope
+                        ("te_pa_orgv_can_boycott_rl", "any_company"),
+                        ("te_pa_orgv_do_boycott_rl", "ordered_company"))},
     ("walker", "te_pa_orgv_reveal_cell", "every_company"):
         "Its network exposed (§ 21.7): each firm's town it pressed in secret becomes known to be its (te_pa_rv_town_known "
         "1), behind te_pa_rv_by_org and its own reference; written on the firm, read by the firm's card.",
@@ -280,6 +284,10 @@ REF_KINDS = {
     ("scope", "te_pa_slot_taker"): "movement",
     ("scope", "te_pa_slot_chal"): "movement",
     ("scope", "te_pa_slot_old"): "movement",
+    # organizations D: the press's owner added to or dropped from its country's te_pa_presses (a firm's press, and
+    # since slice D a Reform league's; te_pa_press_hits tests an entry's kind before comparing it with a firm)
+    ("scope", "te_pa_press_new"): "either",
+    ("scope", "te_pa_press_gone"): "either",
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
     # organizations A2a: the firm a Union's verb strikes, the firm a hook reports, and the rivals' firms whose
@@ -401,6 +409,14 @@ TEXT_ALLOW: dict = {
     # gates, among them a Union's or the Vanguard's sabotage of a firm's works.
     ("text", "text set", "concept_te_pa_org_bombing_desc"):
         "the bombings Dynamite gates include the sabotage of a firm's works",
+    # Organizations D: the Reform league boycotts firms funding against its Demand and, Armed, sabotages a firm's works;
+    # its press (on its holdings page) is the firms' Press, whose concept gives the firm's rule and then the league's.
+    ("text", "text set", "concept_te_pa_org_kind_reform_desc"):
+        "the Reform league's moves by stage: the Boycott of firms funding against its Demand, sabotage of firms",
+    ("text", "text set", "concept_te_pa_press_desc"):
+        "the Press is a firm's holding first; a Reform league keeps one too, as its last line says",
+    ("text", "text set", "te_pa_org_h_press_tt"):
+        "the league's press pushes the exposure of each firm spending against its Demand while it is enacted",
 }
 
 # The walk table (§ 7.3): every walk over companies, or over a list of them, in a Private Actors definition, by its
@@ -607,6 +623,9 @@ WALKS = {
     # Organizations A2b: Sabotage and Assassinate test the firm they strike at, as the verbs above
     "te_pa_orgv_can_sabotage": {"any_company": ["org"]},
     "te_pa_orgv_can_assassinate": {"any_company": ["org"]},
+    # Organizations D: the Reform league's Boycott tests and picks the firm spending against its Demand
+    "te_pa_orgv_can_boycott_rl": {"any_company": ["org"]},
+    "te_pa_orgv_do_boycott_rl": {"ordered_company": ["org"]},
     "te_pa_orgv_reveal_cell": {"every_company": ["org"]},
     "te_pa_orgv_suspend": {"every_company": ["org"]},
     # A2a's review: a revolution's winner (te_pa_repair_after_civil_war, country scope) lets go of each of its firms'

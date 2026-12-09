@@ -310,10 +310,24 @@ te_pa_sa_can_close_press_row = {
 
 # The firm (an entry of the country list te_pa_presses), with scope:te_pa_expose_firm a firm whose secret holding is
 # being rolled: its press presses on that firm (§ 8.5: the other side of its law, or a cartel that sells its input).
+# An entry may be a Reform league (organizations slice D, § 10.7): its press presses on a firm whose open side money is
+# against the law it demands while its country enacts that law (te_pa_orgv_tgt_against, its Boycott's target). The
+# entry's kind is tested before it is compared with the firm rolled: a league is never that firm, and comparing a
+# movement with a company logs an error at each evaluation (the kind table, test_pa_actor_reach.py).
 te_pa_press_hits = {
 	te_pa_v_press > 0
 	exists = scope:te_pa_expose_firm
-	NOT = { this = scope:te_pa_expose_firm }
+	trigger_if = {
+		limit = { te_pa_is_ma = yes }
+		te_pa_gen_od_enacting = { VAR = te_pa_org_demand }
+		scope:te_pa_expose_firm = { te_pa_orgv_tgt_against = yes }
+	}
+	trigger_else = {
+		NOT = { this = scope:te_pa_expose_firm }
+		te_pa_press_hits_firm = yes
+	}
+}
+te_pa_press_hits_firm = {
 	OR = {
 		# The two backed opposite sides of the law being enacted.
 		AND = {

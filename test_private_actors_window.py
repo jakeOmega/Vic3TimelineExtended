@@ -428,18 +428,20 @@ VANILLA_CONCEPTS = os.path.join(REPO, "vanilla_parsed", "common", "game_concepts
 
 
 # U2 of the play-test notes of 2026-12-03 ("aims should be concepts. Kinds probably should as well"): an organization's
-# eight aims in code order (te_pa_goal 301-308), each key its own in script (te_pa_p_o_<aim>_value), and the three kinds
-# built (te_pa_gen_org_arch 1-3; the Reform league, 4, is slice D's and keeps its plain name).
+# eight aims in code order (te_pa_goal 301-308), each key its own in script (te_pa_p_o_<aim>_value), and the four kinds
+# built (te_pa_gen_org_arch 1-4; the Reform league, 4, slice D's).
 ORG_AIMS = (("demand", 301), ("recog", 302), ("growth", 303), ("resist", 304), ("power", 305), ("share", 306),
             ("auton", 307), ("defend", 308))
-ORG_KINDS = (("union", 1), ("vanguard", 2), ("national", 3))
+ORG_KINDS = (("union", 1), ("vanguard", 2), ("national", 3), ("reform", 4))
 # The aims each kind pursues, as its concept names them: Labor's Share is the Union's alone (te_pa_p_o_share_value reads
 # te_pa_gen_org_arch = 1), Power the Vanguard or paramilitary's (arch 2), Autonomy the National organization's (arch 3),
-# and Recognition every kind's but the Vanguard's (te_pa_osa_recognizable).
+# Recognition every kind's but the Vanguard's (te_pa_osa_recognizable), and Defend Its Own only a side's (te_pa_orgv_left
+# or te_pa_orgv_right, which leave out the National organization and the Reform league).
 ORG_KIND_AIMS = {
     "union": {"demand", "recog", "growth", "resist", "share", "defend"},
     "vanguard": {"demand", "growth", "resist", "defend", "power"},
     "national": {"demand", "recog", "growth", "resist", "auton"},
+    "reform": {"demand", "recog", "growth", "resist"},
 }
 ORGV_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_orgv_values.txt")
 ORGV_C_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_orgv_c_values.txt")

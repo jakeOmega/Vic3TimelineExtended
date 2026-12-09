@@ -88113,6 +88113,13 @@ te_pa_gen_mvm_quarter = {
 		limit = { has_variable = te_pa_mvx_movement_corporatist }
 		add_modifier = { name = te_pa_mvmoney_movement_corporatist multiplier = var:te_pa_mvx_movement_corporatist }
 	}
+	te_pa_mvm_quarter_one = { MV = movement_environmental }
+	remove_modifier = te_pa_mvmoney_movement_environmental
+	te_pa_debug_camp_mv_arm = { MV = movement_environmental N = 14 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_environmental }
+		add_modifier = { name = te_pa_mvmoney_movement_environmental multiplier = var:te_pa_mvx_movement_environmental }
+	}
 	te_pa_mvm_quarter_one = { MV = movement_fascist }
 	remove_modifier = te_pa_mvmoney_movement_fascist
 	te_pa_debug_camp_mv_arm = { MV = movement_fascist N = 15 }
@@ -88281,6 +88288,13 @@ te_pa_gen_mvm_quarter = {
 		limit = { has_variable = te_pa_mvx_movement_yugoslav_national }
 		add_modifier = { name = te_pa_mvmoney_movement_yugoslav_national multiplier = var:te_pa_mvx_movement_yugoslav_national }
 	}
+	te_pa_mvm_quarter_one = { MV = movement_technocratic }
+	remove_modifier = te_pa_mvmoney_movement_technocratic
+	te_pa_debug_camp_mv_arm = { MV = movement_technocratic N = 46 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_technocratic }
+		add_modifier = { name = te_pa_mvmoney_movement_technocratic multiplier = var:te_pa_mvx_movement_technocratic }
+	}
 }
 
 # Scope: a country. Every type's movement money modifier off: the teardown (the rule switched off).
@@ -88293,6 +88307,7 @@ te_pa_gen_mvm_remove_all = {
 	remove_modifier = te_pa_mvmoney_movement_civil_rights
 	remove_modifier = te_pa_mvmoney_movement_communist
 	remove_modifier = te_pa_mvmoney_movement_corporatist
+	remove_modifier = te_pa_mvmoney_movement_environmental
 	remove_modifier = te_pa_mvmoney_movement_fascist
 	remove_modifier = te_pa_mvmoney_movement_feminist
 	remove_modifier = te_pa_mvmoney_movement_german_national
@@ -88317,6 +88332,7 @@ te_pa_gen_mvm_remove_all = {
 	remove_modifier = te_pa_mvmoney_movement_transhumanist
 	remove_modifier = te_pa_mvmoney_movement_utilitarian
 	remove_modifier = te_pa_mvmoney_movement_yugoslav_national
+	remove_modifier = te_pa_mvmoney_movement_technocratic
 }
 
 # Scope: a country, scope:te_pa_cm_mv the movement a firm's campaign money went to or against: the money
@@ -88353,6 +88369,10 @@ te_pa_gen_mvm_add = {
 	else_if = {
 		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_corporatist } }
 		te_pa_mvm_add_one = { MV = movement_corporatist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_environmental } }
+		te_pa_mvm_add_one = { MV = movement_environmental }
 	}
 	else_if = {
 		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_fascist } }
@@ -88450,6 +88470,10 @@ te_pa_gen_mvm_add = {
 		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_yugoslav_national } }
 		te_pa_mvm_add_one = { MV = movement_yugoslav_national }
 	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_technocratic } }
+		te_pa_mvm_add_one = { MV = movement_technocratic }
+	}
 }
 
 # Scope: a company, scope:te_pa_cm_mv the movement its secret money went to or against: what the spend's
@@ -88487,6 +88511,10 @@ te_pa_gen_cmv_add = {
 	else_if = {
 		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_corporatist } }
 		te_pa_cmv_add_one = { MV = movement_corporatist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_environmental } }
+		te_pa_cmv_add_one = { MV = movement_environmental }
 	}
 	else_if = {
 		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_fascist } }
@@ -88584,6 +88612,10 @@ te_pa_gen_cmv_add = {
 		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_yugoslav_national } }
 		te_pa_cmv_add_one = { MV = movement_yugoslav_national }
 	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_technocratic } }
+		te_pa_cmv_add_one = { MV = movement_technocratic }
+	}
 }
 
 # Scope: a company whose secret campaign money was exposed (scope:te_pa_home its country): what it bought
@@ -88597,6 +88629,7 @@ te_pa_gen_cmv_take = {
 	te_pa_cmv_take_one = { MV = movement_civil_rights }
 	te_pa_cmv_take_one = { MV = movement_communist }
 	te_pa_cmv_take_one = { MV = movement_corporatist }
+	te_pa_cmv_take_one = { MV = movement_environmental }
 	te_pa_cmv_take_one = { MV = movement_fascist }
 	te_pa_cmv_take_one = { MV = movement_feminist }
 	te_pa_cmv_take_one = { MV = movement_german_national }
@@ -88621,6 +88654,7 @@ te_pa_gen_cmv_take = {
 	te_pa_cmv_take_one = { MV = movement_transhumanist }
 	te_pa_cmv_take_one = { MV = movement_utilitarian }
 	te_pa_cmv_take_one = { MV = movement_yugoslav_national }
+	te_pa_cmv_take_one = { MV = movement_technocratic }
 }
 
 # Scope: a company, the quarter: what its secret money bought each movement fades with the total.
@@ -88633,6 +88667,7 @@ te_pa_gen_cmv_quarter = {
 	te_pa_cmv_quarter_one = { MV = movement_civil_rights }
 	te_pa_cmv_quarter_one = { MV = movement_communist }
 	te_pa_cmv_quarter_one = { MV = movement_corporatist }
+	te_pa_cmv_quarter_one = { MV = movement_environmental }
 	te_pa_cmv_quarter_one = { MV = movement_fascist }
 	te_pa_cmv_quarter_one = { MV = movement_feminist }
 	te_pa_cmv_quarter_one = { MV = movement_german_national }
@@ -88657,6 +88692,7 @@ te_pa_gen_cmv_quarter = {
 	te_pa_cmv_quarter_one = { MV = movement_transhumanist }
 	te_pa_cmv_quarter_one = { MV = movement_utilitarian }
 	te_pa_cmv_quarter_one = { MV = movement_yugoslav_national }
+	te_pa_cmv_quarter_one = { MV = movement_technocratic }
 }
 
 # Scope: a company: its records of secret movement money go (the money faded below the floor, the clear).
@@ -88669,6 +88705,7 @@ te_pa_gen_cmv_clear = {
 	te_pa_cmv_clear_one = { MV = movement_civil_rights }
 	te_pa_cmv_clear_one = { MV = movement_communist }
 	te_pa_cmv_clear_one = { MV = movement_corporatist }
+	te_pa_cmv_clear_one = { MV = movement_environmental }
 	te_pa_cmv_clear_one = { MV = movement_fascist }
 	te_pa_cmv_clear_one = { MV = movement_feminist }
 	te_pa_cmv_clear_one = { MV = movement_german_national }
@@ -88693,6 +88730,7 @@ te_pa_gen_cmv_clear = {
 	te_pa_cmv_clear_one = { MV = movement_transhumanist }
 	te_pa_cmv_clear_one = { MV = movement_utilitarian }
 	te_pa_cmv_clear_one = { MV = movement_yugoslav_national }
+	te_pa_cmv_clear_one = { MV = movement_technocratic }
 }
 
 # Scope: a country (scope:te_pa_pv_home): the Politics section's movement rows, one a type with money on it.
@@ -88705,6 +88743,7 @@ te_pa_gen_mv_view_rebuild = {
 	te_pa_mv_view_one = { MV = movement_civil_rights N = 7 }
 	te_pa_mv_view_one = { MV = movement_communist N = 8 }
 	te_pa_mv_view_one = { MV = movement_corporatist N = 9 }
+	te_pa_mv_view_one = { MV = movement_environmental N = 14 }
 	te_pa_mv_view_one = { MV = movement_fascist N = 15 }
 	te_pa_mv_view_one = { MV = movement_feminist N = 16 }
 	te_pa_mv_view_one = { MV = movement_german_national N = 17 }
@@ -88729,6 +88768,7 @@ te_pa_gen_mv_view_rebuild = {
 	te_pa_mv_view_one = { MV = movement_transhumanist N = 43 }
 	te_pa_mv_view_one = { MV = movement_utilitarian N = 44 }
 	te_pa_mv_view_one = { MV = movement_yugoslav_national N = 45 }
+	te_pa_mv_view_one = { MV = movement_technocratic N = 46 }
 }
 
 # Scope: a company (te_pa_do_expand, Dominance's verb below the cartel's share, § 6.1 stage 1: the firm builds in
@@ -129884,6 +129924,8 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_org_parallel_until_$MV$ } remove_variable = te_pa_mam_org_parallel_until_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_parallel_at } } set_variable = { name = te_pa_mam_org_parallel_at_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_parallel_at } }
 		else_if = { limit = { has_variable = te_pa_mam_org_parallel_at_$MV$ } remove_variable = te_pa_mam_org_parallel_at_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_press_again } } set_variable = { name = te_pa_mam_press_again_$MV$ value = scope:te_pa_mam_actor.var:te_pa_press_again } }
+		else_if = { limit = { has_variable = te_pa_mam_press_again_$MV$ } remove_variable = te_pa_mam_press_again_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ord_exempt } } set_variable = { name = te_pa_mam_ord_exempt_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ord_exempt } }
 		else_if = { limit = { has_variable = te_pa_mam_ord_exempt_$MV$ } remove_variable = te_pa_mam_ord_exempt_$MV$ }
 		set_variable = { name = te_pa_mam_month_$MV$ value = te_history_month_index }
@@ -130320,6 +130362,8 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_org_parallel_until } remove_variable = te_pa_org_parallel_until }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_parallel_at_$MV$ } } set_variable = { name = te_pa_org_parallel_at value = scope:te_pa_home.var:te_pa_mam_org_parallel_at_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_parallel_at } remove_variable = te_pa_org_parallel_at }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_press_again_$MV$ } } set_variable = { name = te_pa_press_again value = scope:te_pa_home.var:te_pa_mam_press_again_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_press_again } remove_variable = te_pa_press_again }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ord_exempt_$MV$ } } set_variable = { name = te_pa_ord_exempt value = scope:te_pa_home.var:te_pa_mam_ord_exempt_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_ord_exempt } remove_variable = te_pa_ord_exempt }
 	scope:te_pa_home = {
@@ -130563,6 +130607,7 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_org_disobey_month_$MV$ } remove_variable = te_pa_mam_org_disobey_month_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_parallel_until_$MV$ } remove_variable = te_pa_mam_org_parallel_until_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_parallel_at_$MV$ } remove_variable = te_pa_mam_org_parallel_at_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_press_again_$MV$ } remove_variable = te_pa_mam_press_again_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_ord_exempt_$MV$ } remove_variable = te_pa_mam_ord_exempt_$MV$ }
 	if = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_month_$MV$ } remove_variable = te_pa_mam_month_$MV$ }
@@ -131004,6 +131049,8 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_org_parallel_until_$MV$ } remove_variable = te_pa_mam_org_parallel_until_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_parallel_at_$MV$ } } set_variable = { name = te_pa_mam_org_parallel_at_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_parallel_at_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_parallel_at_$MV$ } remove_variable = te_pa_mam_org_parallel_at_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_press_again_$MV$ } } set_variable = { name = te_pa_mam_press_again_$MV$ value = scope:te_cw_loser.var:te_pa_mam_press_again_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_press_again_$MV$ } remove_variable = te_pa_mam_press_again_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ord_exempt_$MV$ } } set_variable = { name = te_pa_mam_ord_exempt_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ord_exempt_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_ord_exempt_$MV$ } remove_variable = te_pa_mam_ord_exempt_$MV$ }
 		set_variable = { name = te_pa_mam_month_$MV$ value = scope:te_cw_loser.var:te_pa_mam_month_$MV$ }
@@ -131638,6 +131685,13 @@ te_pa_gen_ma_stamps_shift = {
 	}
 	if = {
 		limit = {
+			has_variable = te_pa_press_again
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_press_again add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
 			has_variable = te_pa_pv_pat
 			scope:te_pa_home = { has_variable = te_pa_ma_gap }
 		}
@@ -131850,6 +131904,15 @@ te_pa_gen_org_name_draw = {
 			1 = { trigger = { game_date >= 1900.1.1 } set_variable = { name = te_pa_org_name value = 33 } }  # Autonomy Congress
 		}
 	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 4 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 37 } }  # League
+			1 = { set_variable = { name = te_pa_org_name value = 38 } }  # Society
+			1 = { set_variable = { name = te_pa_org_name value = 39 } }  # Association
+			1 = { set_variable = { name = te_pa_org_name value = 40 } }  # Union
+		}
+	}
 }
 
 # Scope: a political movement, an organization, the first time it reaches Armed (te_pa_org_stage_set). Its
@@ -131896,6 +131959,12 @@ te_pa_gen_org_wing_draw = {
 			1 = { trigger = { game_date >= 1945.1.1 } set_variable = { name = te_pa_org_wing value = 36 } }  # Freedom Fighters
 		}
 	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 4 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_wing value = 41 } }  # Defense Corps
+		}
+	}
 }
 
 # ---------------------------------------------------------------------------
@@ -131906,12 +131975,42 @@ te_pa_gen_org_wing_draw = {
 # holds locals; nothing for any other type.
 te_pa_gen_lc_do = {
 	if = { limit = { is_political_movement_type = movement_labor } $DO$ = { MV = movement_labor } }
+	else_if = { limit = { is_political_movement_type = movement_anti_slavery } $DO$ = { MV = movement_anti_slavery } }
+	else_if = { limit = { is_political_movement_type = movement_royalist_constitutional } $DO$ = { MV = movement_royalist_constitutional } }
+	else_if = { limit = { is_political_movement_type = movement_liberal } $DO$ = { MV = movement_liberal } }
+	else_if = { limit = { is_political_movement_type = movement_radical } $DO$ = { MV = movement_radical } }
+	else_if = { limit = { is_political_movement_type = movement_positivist } $DO$ = { MV = movement_positivist } }
+	else_if = { limit = { is_political_movement_type = movement_utilitarian } $DO$ = { MV = movement_utilitarian } }
+	else_if = { limit = { is_political_movement_type = movement_land_reform } $DO$ = { MV = movement_land_reform } }
+	else_if = { limit = { is_political_movement_type = movement_feminist } $DO$ = { MV = movement_feminist } }
+	else_if = { limit = { is_political_movement_type = movement_modernizer } $DO$ = { MV = movement_modernizer } }
+	else_if = { limit = { is_political_movement_type = movement_corporatist } $DO$ = { MV = movement_corporatist } }
+	else_if = { limit = { is_political_movement_type = movement_environmental } $DO$ = { MV = movement_environmental } }
+	else_if = { limit = { is_political_movement_type = movement_civil_rights } $DO$ = { MV = movement_civil_rights } }
+	else_if = { limit = { is_political_movement_type = movement_anti_war } $DO$ = { MV = movement_anti_war } }
+	else_if = { limit = { is_political_movement_type = movement_transhumanist } $DO$ = { MV = movement_transhumanist } }
+	else_if = { limit = { is_political_movement_type = movement_technocratic } $DO$ = { MV = movement_technocratic } }
 }
 
 # Any scope (the state pulse, the teardown, a revolution's winner). DO = { MV = <key> } for every key a local
 # is held under.
 te_pa_gen_lc_each = {
 	$DO$ = { MV = movement_labor }
+	$DO$ = { MV = movement_anti_slavery }
+	$DO$ = { MV = movement_royalist_constitutional }
+	$DO$ = { MV = movement_liberal }
+	$DO$ = { MV = movement_radical }
+	$DO$ = { MV = movement_positivist }
+	$DO$ = { MV = movement_utilitarian }
+	$DO$ = { MV = movement_land_reform }
+	$DO$ = { MV = movement_feminist }
+	$DO$ = { MV = movement_modernizer }
+	$DO$ = { MV = movement_corporatist }
+	$DO$ = { MV = movement_environmental }
+	$DO$ = { MV = movement_civil_rights }
+	$DO$ = { MV = movement_anti_war }
+	$DO$ = { MV = movement_transhumanist }
+	$DO$ = { MV = movement_technocratic }
 }
 
 # State scope, the state pulse (te_pa_lc_state_monthly): the one refresh site of each key's local modifier,
@@ -131923,11 +132022,101 @@ te_pa_gen_lc_refresh = {
 		limit = { te_pa_lc_on = { MV = movement_labor } }
 		add_modifier = { name = te_pa_local_movement_labor multiplier = var:te_pa_st_lc_movement_labor_mult }
 	}
+	remove_modifier = te_pa_local_movement_anti_slavery
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_anti_slavery } }
+		add_modifier = { name = te_pa_local_movement_anti_slavery multiplier = var:te_pa_st_lc_movement_anti_slavery_mult }
+	}
+	remove_modifier = te_pa_local_movement_royalist_constitutional
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_royalist_constitutional } }
+		add_modifier = { name = te_pa_local_movement_royalist_constitutional multiplier = var:te_pa_st_lc_movement_royalist_constitutional_mult }
+	}
+	remove_modifier = te_pa_local_movement_liberal
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_liberal } }
+		add_modifier = { name = te_pa_local_movement_liberal multiplier = var:te_pa_st_lc_movement_liberal_mult }
+	}
+	remove_modifier = te_pa_local_movement_radical
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_radical } }
+		add_modifier = { name = te_pa_local_movement_radical multiplier = var:te_pa_st_lc_movement_radical_mult }
+	}
+	remove_modifier = te_pa_local_movement_positivist
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_positivist } }
+		add_modifier = { name = te_pa_local_movement_positivist multiplier = var:te_pa_st_lc_movement_positivist_mult }
+	}
+	remove_modifier = te_pa_local_movement_utilitarian
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_utilitarian } }
+		add_modifier = { name = te_pa_local_movement_utilitarian multiplier = var:te_pa_st_lc_movement_utilitarian_mult }
+	}
+	remove_modifier = te_pa_local_movement_land_reform
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_land_reform } }
+		add_modifier = { name = te_pa_local_movement_land_reform multiplier = var:te_pa_st_lc_movement_land_reform_mult }
+	}
+	remove_modifier = te_pa_local_movement_feminist
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_feminist } }
+		add_modifier = { name = te_pa_local_movement_feminist multiplier = var:te_pa_st_lc_movement_feminist_mult }
+	}
+	remove_modifier = te_pa_local_movement_modernizer
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_modernizer } }
+		add_modifier = { name = te_pa_local_movement_modernizer multiplier = var:te_pa_st_lc_movement_modernizer_mult }
+	}
+	remove_modifier = te_pa_local_movement_corporatist
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_corporatist } }
+		add_modifier = { name = te_pa_local_movement_corporatist multiplier = var:te_pa_st_lc_movement_corporatist_mult }
+	}
+	remove_modifier = te_pa_local_movement_environmental
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_environmental } }
+		add_modifier = { name = te_pa_local_movement_environmental multiplier = var:te_pa_st_lc_movement_environmental_mult }
+	}
+	remove_modifier = te_pa_local_movement_civil_rights
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_civil_rights } }
+		add_modifier = { name = te_pa_local_movement_civil_rights multiplier = var:te_pa_st_lc_movement_civil_rights_mult }
+	}
+	remove_modifier = te_pa_local_movement_anti_war
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_anti_war } }
+		add_modifier = { name = te_pa_local_movement_anti_war multiplier = var:te_pa_st_lc_movement_anti_war_mult }
+	}
+	remove_modifier = te_pa_local_movement_transhumanist
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_transhumanist } }
+		add_modifier = { name = te_pa_local_movement_transhumanist multiplier = var:te_pa_st_lc_movement_transhumanist_mult }
+	}
+	remove_modifier = te_pa_local_movement_technocratic
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_technocratic } }
+		add_modifier = { name = te_pa_local_movement_technocratic multiplier = var:te_pa_st_lc_movement_technocratic_mult }
+	}
 }
 
 # State scope (te_pa_lc_teardown, the rule off): every key's local modifier off; the locals stay.
 te_pa_gen_lc_remove_all = {
 	remove_modifier = te_pa_local_movement_labor
+	remove_modifier = te_pa_local_movement_anti_slavery
+	remove_modifier = te_pa_local_movement_royalist_constitutional
+	remove_modifier = te_pa_local_movement_liberal
+	remove_modifier = te_pa_local_movement_radical
+	remove_modifier = te_pa_local_movement_positivist
+	remove_modifier = te_pa_local_movement_utilitarian
+	remove_modifier = te_pa_local_movement_land_reform
+	remove_modifier = te_pa_local_movement_feminist
+	remove_modifier = te_pa_local_movement_modernizer
+	remove_modifier = te_pa_local_movement_corporatist
+	remove_modifier = te_pa_local_movement_environmental
+	remove_modifier = te_pa_local_movement_civil_rights
+	remove_modifier = te_pa_local_movement_anti_war
+	remove_modifier = te_pa_local_movement_transhumanist
+	remove_modifier = te_pa_local_movement_technocratic
 }
 
 # Privileges and Liabilities (private_actors_config.PV_GRANTS). Country scope, ROOT this country

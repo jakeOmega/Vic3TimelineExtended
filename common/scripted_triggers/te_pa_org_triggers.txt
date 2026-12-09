@@ -23,6 +23,13 @@ te_pa_org_open_org = {
 	te_pa_v_stage <= 2
 	NOT = { has_variable = te_pa_org_banned }
 }
+# press, the Reform league's (slice D, § 10.7): while its open body is open and its country's speech law allows a press
+# (the firms' te_pa_press_allowed: none under Outlawed Dissent, none for a Restrained one under Censorship).
+te_pa_org_press_open = {
+	te_pa_gen_org_arch = 4
+	te_pa_org_open_org = yes
+	te_pa_press_allowed = yes
+}
 # cell, its secret network: from te_pa_gen_org_cell_from (Underground; the Vanguard flavor's from Militant).
 te_pa_org_open_cell = {
 	te_pa_v_stage >= te_pa_gen_org_cell_from

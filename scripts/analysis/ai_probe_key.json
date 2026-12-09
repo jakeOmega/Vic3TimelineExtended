@@ -3175,7 +3175,9 @@
    "n_org_cn_boycott",
    "n_org_cn_sabotage",
    "n_org_cn_sabotage_s",
-   "n_org_parallel_swept"
+   "n_org_parallel_swept",
+   "n_org_rl_boycott",
+   "n_org_rl_disobey"
   ],
   "Z9": [
    "n_org_deed",
@@ -3277,6 +3279,8 @@
   "cn_sabotage": 441,
   "cn_sabotage_s": 442,
   "parallel_swept": 443,
+  "rl_boycott": 444,
+  "rl_disobey": 445,
   "deed": 450,
   "protect": 451,
   "deed_let": 452,
@@ -4367,6 +4371,14 @@
   "443": [
    "state",
    "has its parallel administration broken up by a Sweep"
+  ],
+  "444": [
+   "routine",
+   "calls a boycott of a firm spending against the law it demands"
+  ],
+  "445": [
+   "routine",
+   "leads a tax strike in the capital"
   ],
   "450": [
    "routine",

@@ -273,15 +273,20 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
 class GateTest(unittest.TestCase):
     def test_org_built_is_labor_and_the_vanguard_and_the_gate_names_them_alone(self):
         # slice B1: the Union and the Vanguard or paramilitary's sixteen types; slice B2: the seventeenth, the cultural
-        # majority's; slice C: and the National organization's eleven (§ 7.1)
+        # majority's; slice C: and the National organization's eleven; slice D: and the Reform league's sixteen, the
+        # design's fifteen and the Technocratic Movement (§ 7.1)
         self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_VANGUARD_B2,
-                                         *cfg.ORG_NATIONAL_C))
+                                         *cfg.ORG_NATIONAL_C, *cfg.ORG_REFORM_D))
         self.assertEqual(len(cfg.ORG_VANGUARD_B1), 16)
         self.assertEqual(cfg.ORG_VANGUARD_B2, ("movement_cultural_majority",))
         self.assertEqual(cfg.ORG_ARCHETYPE["movement_cultural_majority"], ("vanguard", "paramilitary"))
         self.assertEqual(len(cfg.ORG_NATIONAL_C), 11)
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "national" for m in cfg.ORG_NATIONAL_C))
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "vanguard" for m in cfg.ORG_VANGUARD_B1))
+        self.assertEqual(len(cfg.ORG_REFORM_D), 16)
+        self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "reform" for m in cfg.ORG_REFORM_D))
+        # every type with an organization is built (the state church's has none, § 7.3)
+        self.assertEqual(sorted(cfg.ORG_BUILT), sorted(m for m, row in cfg.ORG_ARCHETYPE.items() if row is not None))
         gate = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built")).strip()
         self.assertEqual(sorted(re.findall(r"is_political_movement_type = (\w+)", gate)), sorted(cfg.ORG_BUILT))
 

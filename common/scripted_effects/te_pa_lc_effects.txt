@@ -242,10 +242,14 @@ te_pa_lc_end = {
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ct_body }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ct_rivals }
 	# The self-check's arm on this state goes with it (the review's L4): a local ended outside the state pulse leaves no
-	# local here for the pulse to read, so the arm would stand and the check never speak.
+	# local here for the pulse to read, so the arm would stand and the check never speak. Only this key's arm (slice D:
+	# another organization's local here may have armed it).
 	if = {
-		limit = { global_var:te_pa_sc_lc_st ?= this }
-		te_pa_lc_sc_clear = yes
+		limit = {
+			global_var:te_pa_sc_lc_st ?= this
+			has_global_variable = te_pa_sc_lc_key_$MV$
+		}
+		te_pa_lc_sc_clear = { MV = $MV$ }
 	}
 	# Off the index once no local of the country stands here (another organization's may, under another key).
 	if = {
@@ -829,12 +833,15 @@ te_pa_lc_line = {
 # (te_pa_sc_lc_miss); the next local to take its modifier arms it again, and BROKEN is logged only on a second miss in a
 # row (an OK in between clears the mark). A copy gone in between (the organization closed, the local ended) lets the arm
 # go, and a local that ends outside the state pulse clears an arm on its state (te_pa_lc_end), so the next local to take
-# its modifier arms it again. Degenerate inputs never arm: a multiplier of 0 is no modifier.
+# its modifier arms it again. Degenerate inputs never arm: a multiplier of 0 is no modifier. The arm names its key
+# (te_pa_sc_lc_key_<key>): slice D's Reform leagues hold locals too, so another key's local may stand in the armed state,
+# and only the key that armed it reads it or lets it go.
 te_pa_lc_sc_one = {
 	if = {
 		limit = {
 			has_global_variable = te_pa_sc_lc_st
 			global_var:te_pa_sc_lc_st ?= this
+			has_global_variable = te_pa_sc_lc_key_$MV$
 			NOT = { has_global_variable = te_pa_sc_lc_done }
 		}
 		if = {
@@ -870,10 +877,10 @@ te_pa_lc_sc_one = {
 					debug_log = "TE_SELF_CHECK BROKEN org_local_modifier country=[THIS.GetCountry.GetTagName] mult=[GetGlobalVariable('te_pa_sc_lc_mult').GetValue|2] radicals=[GetGlobalVariable('te_pa_sc_lc_before_r').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_r').GetValue|3] support=[GetGlobalVariable('te_pa_sc_lc_before_s').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_s').GetValue|3] (a second miss in a row; expected -0.1 and +0.2 times the multiplier; fallback: the movement's support through its country-wide money modifier, te_pa_mvmoney_<type>, and no radicals line) date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
 			}
-			te_pa_lc_sc_clear = yes
+			te_pa_lc_sc_clear = { MV = $MV$ }
 		}
 		else = {
-			te_pa_lc_sc_clear = yes
+			te_pa_lc_sc_clear = { MV = $MV$ }
 		}
 	}
 	else_if = {
@@ -884,6 +891,7 @@ te_pa_lc_sc_one = {
 			NOT = { has_modifier = te_pa_local_$MV$ }
 		}
 		set_global_variable = { name = te_pa_sc_lc_st value = this }
+		set_global_variable = { name = te_pa_sc_lc_key_$MV$ value = 1 }
 		set_global_variable = { name = te_pa_sc_lc_mult value = var:te_pa_st_lc_$MV$_mult }
 		set_global_variable = { name = te_pa_sc_lc_before_r value = modifier:state_radicals_from_political_movements_mult }
 		set_global_variable = { name = te_pa_sc_lc_before_s value = modifier:state_pop_support_$MV$_mult }
@@ -891,6 +899,7 @@ te_pa_lc_sc_one = {
 }
 te_pa_lc_sc_clear = {
 	remove_global_variable = te_pa_sc_lc_st
+	remove_global_variable = te_pa_sc_lc_key_$MV$
 	remove_global_variable = te_pa_sc_lc_mult
 	remove_global_variable = te_pa_sc_lc_before_r
 	remove_global_variable = te_pa_sc_lc_before_s
