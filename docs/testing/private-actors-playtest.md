@@ -152,6 +152,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `friction_flow_bounded` (Cultural Friction's U1, its own rule, on by default: `cultural_friction.md`) | the first incorporated state whose people grew by net arrivals of more than 1% in a year and whose newcomers weigh 5% of its people or more, at its yearly walk a year after its first reading (from the first full year after loading) | the weighted flow is at most the state's own net arrivals (5% over, plus a thousandth of the people): the newcomers weigh at most 1 a head and are among the people. The line gives `flow`, `residual` and `weighted_share`; a negative flow in a growing state (its natives arriving while its newcomers settle in) is no failure | the walk's natural rate or the readings are off: the flow counts more newcomers than the state gained | the census's own net migration × the state's weighted share of non-primary people |
 | `friction_support_read` (Cultural Friction's U2) | the first state refresh with a country's friction (`te_fr_xe`) at 0.2 or more whose four modifiers' cultural-majority part moved by 0.05 or more since the last (a `START` line gives the figure wanted); the verdict a week later, through the owner (`te_fric.1`) | the state's `state_pop_support_movement_cultural_majority_mult` is the one before, less the last refresh's part, plus this one's, to 0.01: the engine sums the four modifiers' lines at their multipliers | the sum is off, or another line moved in the week (the line names both figures: read the state's modifiers) | a ladder of static modifiers at tenths, the census's pattern |
 | `pv_movement_sum` (the privileges spec's U2) | the first organization's quarter at which its movement holds State Media Access's modifier and Rally's and none of the system's others that move its attraction, with a sibling movement of its country holding none (`te_pa_debug_pv_movement_sum`, from `te_pa_osa_quarter`, before the quarter refreshes either) | the movement's `political_movement_pop_attraction_mult` less the sibling's (`own`) is the sum of the two, 0.1 × (`media` + `rally`), within 0.005: two of the frame's modifiers on one movement add up | `own` is 0.1 × the larger rung alone: the engine keeps one copy of the key; `BROKEN ... unread` after five quarters that matched neither: the reading does not see a movement's own modifiers, so read a movement's growth in game instead (item 874) | hold each movement to one of the frame's modifiers at a time, the larger counting |
+| `org_pan_religious_forms` (E, § 7.5) | the first pan-religious movement in a game, at its creation (`te_prm_selfcheck_forms`, from its `on_created`) | its faith is 10% or more of its country's pops (`home=1`) and of two other countries' or more (`abroad`, their count): the selection's walk over every country (`any_country = { count >= 2 … }` with the religion as `root`) reads as written | a movement formed for a faith below 10% of its country or of fewer than two other countries (`home=0` or `abroad` 0 or 1): the walk does not read the religion as `root` | tighten the creation trigger to the state religion's neighbors (the design's § 18 E) |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -5719,3 +5720,41 @@ abolitionist and liberal movements; push one past 3% with the console where it i
       and attacks the state with the most turmoil; both lines read as the Union's and the Vanguard's.
 1023. **The AI.** In an observer run, an AI government whose group governs recognizes a league while it is Moderate,
       and not once it is Militant.
+
+### The pan-religious movement and the Faith organization (items 1024 to 1033; 2026-12-09)
+
+Organizations slice E (`private_actors.md` § Organizations, "The Faith flavor"; `social_movements.md` § The Mod's
+Political Movements). The movement needs Pan-Nationalism and a faith of 10% at home and in two other countries: on the
+1836 fixture, research Pan-Nationalism with the console in a country with a large Catholic, Sunni or Protestant share
+(Austria, the Ottoman Empire, Prussia).
+
+1024. **Forming.** Once Pan-Nationalism is researched, a Pan-Catholic (or Pan-Sunni, Pan-Protestant) Movement forms
+      for a faith of 10% or more at home that two other countries hold at 10% or more; none forms for atheism or for a
+      faith held by one other country only. `debug.log` holds `TE_SELF_CHECK OK org_pan_religious_forms home=1
+      abroad=` with two or more.
+1025. **Its support.** The movement's support hover lists the faith's poor, its clergy and low acceptance, and, while a
+      country whose state religion is the faith is at war with this one or is its subject, "A Country of the Faith at
+      War With Us or Our Subject" at x1.5.
+1026. **Disbanding.** Push the faith below 5% of the country, or below 8% in all but one other country, with the
+      console: the movement disbands, and its organization suspends as any other.
+1027. **Its ideology.** The movement's ideology reads Pan-Religious: it approves Theocracy and State Religion, strongly
+      approves Religious Schools, and strongly disapproves of Total Separation and State Atheism; every other law of
+      the three groups reads neutral.
+1028. **The organization and its names.** At 3% support it founds a National organization named for its faith: the
+      Catholic Unity Congress, Solidarity Union or Assembly of the Faithful. Its page's Kind line links the National
+      organization's concept, whose text names a faith across borders. Its armed wing, once Armed, is the Catholic
+      Volunteers, or the Catholic Fighters from 1945. A second faith's movement in the same country takes a second
+      slot and a second organization.
+1029. **Its states.** Its Disobedience, Parallel Administration, Boycott, Sabotage and Attack land only in incorporated
+      states where its faith is 10% or more of the pops, among the three with most turmoil there; in a country where
+      no such state is left, those verbs pass to the next on its list.
+1030. **Its reach.** With an outsider's concession in one of its states, an Armed Faith organization's Attack on that
+      state cuts the concession's stronger slot by 20 times its wing's reach and gives it +20 Trouble for a year; the
+      ledger shows the attack (419 or 420) and the concession's sabotage (441 or 442). An Attack on a state with no
+      concession writes the attack's line alone.
+1031. **The demand.** Its Demand names State Religion, Religious Schools or Theocracy where its country lacks one and
+      can move to it, and its petitions name the same laws.
+1032. **The rising.** Where the faith is the state religion, its movement's civil war is a revolution; where it is
+      not, a secession of the states where it is 10% or more. Its organization joins it as any National
+      organization's does, and it never kills civilians.
+1033. **The base.** With the debug readings on, its militancy hover's base reads 17, and its lines read 30, 55 and 75.

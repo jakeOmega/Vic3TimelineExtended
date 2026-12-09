@@ -131347,6 +131347,37 @@ te_pa_gen_ma_slot_find = {
 			set_variable = { name = te_pa_org_slot value = 4 }
 		}
 	}
+	else_if = {
+		limit = { is_political_movement_type = movement_pan_religious }
+		if = {
+			limit = {
+				owner ?= { var:te_pa_mai1_type ?= 47 }
+				religion ?= { this = prev.owner.var:te_pa_mai1_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 1 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai2_type ?= 47 }
+				religion ?= { this = prev.owner.var:te_pa_mai2_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 2 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai3_type ?= 47 }
+				religion ?= { this = prev.owner.var:te_pa_mai3_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 3 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai4_type ?= 47 }
+				religion ?= { this = prev.owner.var:te_pa_mai4_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 4 }
+		}
+	}
 }
 
 # Scope: a political movement, a movement actor (te_pa_ma_attach after a restore; te_pa_resume's movement
@@ -131895,7 +131926,7 @@ te_pa_gen_org_name_draw = {
 		}
 	}
 	else_if = {
-		limit = { te_pa_gen_org_arch = 3 }
+		limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 0 }
 		random_list = {
 			1 = { set_variable = { name = te_pa_org_name value = 29 } }  # National Union
 			1 = { set_variable = { name = te_pa_org_name value = 30 } }  # People's Council
@@ -131911,6 +131942,14 @@ te_pa_gen_org_name_draw = {
 			1 = { set_variable = { name = te_pa_org_name value = 38 } }  # Society
 			1 = { set_variable = { name = te_pa_org_name value = 39 } }  # Association
 			1 = { set_variable = { name = te_pa_org_name value = 40 } }  # Union
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 4 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 42 } }  # Unity Congress
+			1 = { set_variable = { name = te_pa_org_name value = 43 } }  # Solidarity Union
+			1 = { set_variable = { name = te_pa_org_name value = 44 } }  # Assembly of the Faithful
 		}
 	}
 }
@@ -131952,7 +131991,7 @@ te_pa_gen_org_wing_draw = {
 		}
 	}
 	else_if = {
-		limit = { te_pa_gen_org_arch = 3 }
+		limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 0 }
 		random_list = {
 			1 = { trigger = { game_date < 1900.1.1 } set_variable = { name = te_pa_org_wing value = 34 } }  # Volunteer Army
 			1 = { trigger = { game_date >= 1900.1.1 } set_variable = { name = te_pa_org_wing value = 35 } }  # Liberation Army
@@ -131963,6 +132002,13 @@ te_pa_gen_org_wing_draw = {
 		limit = { te_pa_gen_org_arch = 4 }
 		random_list = {
 			1 = { set_variable = { name = te_pa_org_wing value = 41 } }  # Defense Corps
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 4 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_wing value = 45 } }  # Volunteers
+			1 = { trigger = { game_date >= 1945.1.1 } set_variable = { name = te_pa_org_wing value = 46 } }  # Fighters
 		}
 	}
 }

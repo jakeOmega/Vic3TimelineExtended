@@ -128,6 +128,22 @@ Polish National Committee
 Serbian National Defense
 Muslim Brotherhood
 Catholic League
+# Faiths' organizations across borders (slice E: the Faith flavor's parts are rendered with every religion's name)
+Catholic Action
+World Jewish Congress
+World Muslim Congress
+Muslim World League
+Muslim Congress
+World Council of Churches
+World Fellowship of Buddhists
+Maha Bodhi Society
+Young Men's Christian Association
+Agudath Israel
+Jamaat-e-Islami
+Shiromani Akali Dal
+Hizb ut-Tahrir
+Islamic Salvation Front
+Christian Democratic Union
 # Reform societies
 Anti-Slavery Society
 American Anti-Slavery Society

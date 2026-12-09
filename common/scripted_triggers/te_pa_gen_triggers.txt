@@ -10481,6 +10481,7 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_anti_war
 		is_political_movement_type = movement_transhumanist
 		is_political_movement_type = movement_technocratic
+		is_political_movement_type = movement_pan_religious
 		AND = {
 			te_pa_ma_debug_on > 0
 			OR = {
@@ -10529,6 +10530,7 @@ te_pa_gen_ma_hosted = {
 				is_political_movement_type = movement_utilitarian
 				is_political_movement_type = movement_yugoslav_national
 				is_political_movement_type = movement_technocratic
+				is_political_movement_type = movement_pan_religious
 			}
 		}
 	}
@@ -10558,6 +10560,7 @@ te_pa_gen_ma_slot_type = {
 		is_political_movement_type = movement_muslim_nationalist
 		is_political_movement_type = movement_religious_minority
 		is_political_movement_type = movement_slave_revolt
+		is_political_movement_type = movement_pan_religious
 	}
 }
 
@@ -10692,6 +10695,7 @@ te_pa_gen_ma_listed_i1 = {
 		var:te_pa_mai1_type ?= 37
 		var:te_pa_mai1_type ?= 29
 		var:te_pa_mai1_type ?= 18
+		var:te_pa_mai1_type ?= 47
 	}
 }
 te_pa_gen_ma_listed_i2 = {
@@ -10701,6 +10705,7 @@ te_pa_gen_ma_listed_i2 = {
 		var:te_pa_mai2_type ?= 37
 		var:te_pa_mai2_type ?= 29
 		var:te_pa_mai2_type ?= 18
+		var:te_pa_mai2_type ?= 47
 	}
 }
 te_pa_gen_ma_listed_i3 = {
@@ -10710,6 +10715,7 @@ te_pa_gen_ma_listed_i3 = {
 		var:te_pa_mai3_type ?= 37
 		var:te_pa_mai3_type ?= 29
 		var:te_pa_mai3_type ?= 18
+		var:te_pa_mai3_type ?= 47
 	}
 }
 te_pa_gen_ma_listed_i4 = {
@@ -10719,6 +10725,7 @@ te_pa_gen_ma_listed_i4 = {
 		var:te_pa_mai4_type ?= 37
 		var:te_pa_mai4_type ?= 29
 		var:te_pa_mai4_type ?= 18
+		var:te_pa_mai4_type ?= 47
 	}
 }
 
@@ -11019,6 +11026,13 @@ te_pa_gen_ma_won_i1 = {
 			NOT = { var:te_pa_mai3_type ?= 40 }
 			NOT = { var:te_pa_mai4_type ?= 40 }
 		}
+		AND = {
+			var:te_pa_mai1_type ?= 47
+			var:te_cw_type ?= movement_type:movement_pan_religious
+			NOT = { var:te_pa_mai2_type ?= 47 }
+			NOT = { var:te_pa_mai3_type ?= 47 }
+			NOT = { var:te_pa_mai4_type ?= 47 }
+		}
 	}
 }
 te_pa_gen_ma_won_i2 = {
@@ -11057,6 +11071,13 @@ te_pa_gen_ma_won_i2 = {
 			NOT = { var:te_pa_mai1_type ?= 40 }
 			NOT = { var:te_pa_mai3_type ?= 40 }
 			NOT = { var:te_pa_mai4_type ?= 40 }
+		}
+		AND = {
+			var:te_pa_mai2_type ?= 47
+			var:te_cw_type ?= movement_type:movement_pan_religious
+			NOT = { var:te_pa_mai1_type ?= 47 }
+			NOT = { var:te_pa_mai3_type ?= 47 }
+			NOT = { var:te_pa_mai4_type ?= 47 }
 		}
 	}
 }
@@ -11097,6 +11118,13 @@ te_pa_gen_ma_won_i3 = {
 			NOT = { var:te_pa_mai2_type ?= 40 }
 			NOT = { var:te_pa_mai4_type ?= 40 }
 		}
+		AND = {
+			var:te_pa_mai3_type ?= 47
+			var:te_cw_type ?= movement_type:movement_pan_religious
+			NOT = { var:te_pa_mai1_type ?= 47 }
+			NOT = { var:te_pa_mai2_type ?= 47 }
+			NOT = { var:te_pa_mai4_type ?= 47 }
+		}
 	}
 }
 te_pa_gen_ma_won_i4 = {
@@ -11136,6 +11164,13 @@ te_pa_gen_ma_won_i4 = {
 			NOT = { var:te_pa_mai2_type ?= 40 }
 			NOT = { var:te_pa_mai3_type ?= 40 }
 		}
+		AND = {
+			var:te_pa_mai4_type ?= 47
+			var:te_cw_type ?= movement_type:movement_pan_religious
+			NOT = { var:te_pa_mai1_type ?= 47 }
+			NOT = { var:te_pa_mai2_type ?= 47 }
+			NOT = { var:te_pa_mai3_type ?= 47 }
+		}
 	}
 }
 
@@ -11143,7 +11178,7 @@ te_pa_gen_ma_won_i4 = {
 # private_actors_config.ORG_BUILT, which grows a slice at a time): a hosted movement of another type is a bare
 # movement actor, with no militancy, stage, holding or name.
 te_pa_gen_org_built = {
-	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_civil_rights is_political_movement_type = movement_communist is_political_movement_type = movement_corporatist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_environmental is_political_movement_type = movement_fascist is_political_movement_type = movement_feminist is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_labor is_political_movement_type = movement_land_reform is_political_movement_type = movement_legitimist is_political_movement_type = movement_liberal is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_positivist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_radical is_political_movement_type = movement_reactionary is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist is_political_movement_type = movement_technocratic is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian is_political_movement_type = movement_yugoslav_national }
+	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_civil_rights is_political_movement_type = movement_communist is_political_movement_type = movement_corporatist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_environmental is_political_movement_type = movement_fascist is_political_movement_type = movement_feminist is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_labor is_political_movement_type = movement_land_reform is_political_movement_type = movement_legitimist is_political_movement_type = movement_liberal is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_positivist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_radical is_political_movement_type = movement_reactionary is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist is_political_movement_type = movement_technocratic is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian is_political_movement_type = movement_yugoslav_national }
 }
 
 # Scope: a country, a revolution's uprising. The movement type that rose (var:te_cw_type, the civil-war
@@ -11182,6 +11217,7 @@ te_pa_gen_org_built_cw_type = {
 		var:te_cw_type ?= movement_type:movement_muslim_nationalist
 		var:te_cw_type ?= movement_type:movement_nihilist
 		var:te_cw_type ?= movement_type:movement_orleanist
+		var:te_cw_type ?= movement_type:movement_pan_religious
 		var:te_cw_type ?= movement_type:movement_positivist
 		var:te_cw_type ?= movement_type:movement_pro_slavery
 		var:te_cw_type ?= movement_type:movement_radical
@@ -11209,7 +11245,7 @@ te_pa_gen_org_arm_open = {
 # (the organizations design § 10.10, private_actors_config.ORG_REGICIDE): the anarchist and nihilist Vanguard
 # flavor, every Legitimist, every National organization (slice C) and the pan-religious one (slice E).
 te_pa_gen_org_regicide = {
-	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_yugoslav_national }
+	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_yugoslav_national }
 }
 
 # Scope: a political movement, an organization. Its type carries violence against civilians at Armed (the
@@ -11428,6 +11464,7 @@ te_pa_gen_od_in_force = {
 		AND = { var:$VAR$ ?= 203 owner = { has_law = law_type:law_creative_commons } }
 		AND = { var:$VAR$ ?= 204 owner = { has_law = law_type:law_corporate_genetic_licensing } }
 		AND = { var:$VAR$ ?= 205 owner = { has_law = law_type:law_unrestricted_automation } }
+		AND = { var:$VAR$ ?= 206 owner = { has_law = law_type:law_religious_schools } }
 	}
 }
 
@@ -11640,6 +11677,7 @@ te_pa_gen_od_enacting = {
 		AND = { var:$VAR$ ?= 203 owner = { is_enacting_law = law_type:law_creative_commons } }
 		AND = { var:$VAR$ ?= 204 owner = { is_enacting_law = law_type:law_corporate_genetic_licensing } }
 		AND = { var:$VAR$ ?= 205 owner = { is_enacting_law = law_type:law_unrestricted_automation } }
+		AND = { var:$VAR$ ?= 206 owner = { is_enacting_law = law_type:law_religious_schools } }
 	}
 }
 
@@ -11853,6 +11891,7 @@ te_pa_gen_od_open = {
 		AND = { var:$VAR$ ?= 203 owner = { te_pa_gen_law_open_law_creative_commons = yes } }
 		AND = { var:$VAR$ ?= 204 owner = { NOT = { has_law = law_type:law_corporate_genetic_licensing } any_law = { type = law_type:law_corporate_genetic_licensing law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 205 owner = { te_pa_gen_law_open_law_unrestricted_automation = yes } }
+		AND = { var:$VAR$ ?= 206 owner = { NOT = { has_law = law_type:law_religious_schools } any_law = { type = law_type:law_religious_schools law_is_available = yes } } }
 	}
 }
 
@@ -12066,6 +12105,7 @@ te_pa_gen_od_gov_keeps = {
 		AND = { var:$VAR$ ?= 203 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_creative_commons value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_creative_commons value < neutral } } } } }
 		AND = { var:$VAR$ ?= 204 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_corporate_genetic_licensing value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_corporate_genetic_licensing value < neutral } } } } }
 		AND = { var:$VAR$ ?= 205 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_unrestricted_automation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_unrestricted_automation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 206 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_religious_schools value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_religious_schools value < neutral } } } } }
 	}
 }
 
@@ -12080,7 +12120,7 @@ te_pa_gen_od_gov_keeps = {
 te_pa_gen_od_barred = {
 	has_variable = $VAR$
 	OR = {
-		NOT = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_civil_rights is_political_movement_type = movement_communist is_political_movement_type = movement_corporatist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_environmental is_political_movement_type = movement_fascist is_political_movement_type = movement_feminist is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_labor is_political_movement_type = movement_land_reform is_political_movement_type = movement_legitimist is_political_movement_type = movement_liberal is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_positivist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_radical is_political_movement_type = movement_reactionary is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist is_political_movement_type = movement_technocratic is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian is_political_movement_type = movement_yugoslav_national } }
+		NOT = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_civil_rights is_political_movement_type = movement_communist is_political_movement_type = movement_corporatist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_environmental is_political_movement_type = movement_fascist is_political_movement_type = movement_feminist is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_labor is_political_movement_type = movement_land_reform is_political_movement_type = movement_legitimist is_political_movement_type = movement_liberal is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_positivist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_radical is_political_movement_type = movement_reactionary is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist is_political_movement_type = movement_technocratic is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian is_political_movement_type = movement_yugoslav_national } }
 		AND = { is_political_movement_type = movement_anarchist NOT = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 2 var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 5 var:$VAR$ ?= 6 var:$VAR$ ?= 8 var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 17 var:$VAR$ ?= 20 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 46 var:$VAR$ ?= 47 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 58 var:$VAR$ ?= 59 var:$VAR$ ?= 61 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 69 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 76 var:$VAR$ ?= 77 var:$VAR$ ?= 81 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 89 var:$VAR$ ?= 90 var:$VAR$ ?= 94 var:$VAR$ ?= 96 var:$VAR$ ?= 97 var:$VAR$ ?= 98 var:$VAR$ ?= 101 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 107 var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 167 var:$VAR$ ?= 168 var:$VAR$ ?= 169 var:$VAR$ ?= 170 var:$VAR$ ?= 175 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 205 } } }
 		AND = { is_political_movement_type = movement_anti_communist NOT = { OR = { var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 8 var:$VAR$ ?= 20 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 31 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 61 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 76 var:$VAR$ ?= 77 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 94 var:$VAR$ ?= 97 var:$VAR$ ?= 98 var:$VAR$ ?= 101 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 107 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 166 var:$VAR$ ?= 175 var:$VAR$ ?= 177 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 190 } } }
 		AND = { is_political_movement_type = movement_anti_slavery NOT = { OR = { var:$VAR$ ?= 148 var:$VAR$ ?= 149 var:$VAR$ ?= 150 var:$VAR$ ?= 152 var:$VAR$ ?= 156 } } }
@@ -12092,15 +12132,15 @@ te_pa_gen_od_barred = {
 		AND = { is_political_movement_type = movement_corporatist NOT = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 25 var:$VAR$ ?= 40 var:$VAR$ ?= 55 var:$VAR$ ?= 66 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 77 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 97 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 168 var:$VAR$ ?= 169 var:$VAR$ ?= 170 } } }
 		AND = { is_political_movement_type = movement_cossack NOT = { OR = { var:$VAR$ ?= 10 var:$VAR$ ?= 28 var:$VAR$ ?= 57 var:$VAR$ ?= 68 var:$VAR$ ?= 108 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 129 var:$VAR$ ?= 136 var:$VAR$ ?= 142 var:$VAR$ ?= 151 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 163 var:$VAR$ ?= 177 var:$VAR$ ?= 200 } } }
 		AND = { is_political_movement_type = movement_cultural_majority NOT = { OR = { var:$VAR$ ?= 79 var:$VAR$ ?= 88 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 172 } } }
-		AND = { is_political_movement_type = movement_cultural_minority NOT = { OR = { var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 } } }
-		AND = { is_political_movement_type = movement_dominican_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
+		AND = { is_political_movement_type = movement_cultural_minority NOT = { OR = { var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 206 } } }
+		AND = { is_political_movement_type = movement_dominican_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 206 } } }
 		AND = { is_political_movement_type = movement_environmental NOT = { OR = { var:$VAR$ ?= 83 var:$VAR$ ?= 84 var:$VAR$ ?= 126 var:$VAR$ ?= 127 var:$VAR$ ?= 191 var:$VAR$ ?= 192 var:$VAR$ ?= 193 var:$VAR$ ?= 194 var:$VAR$ ?= 204 } } }
 		AND = { is_political_movement_type = movement_fascist NOT = { OR = { var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 77 var:$VAR$ ?= 79 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 88 var:$VAR$ ?= 90 var:$VAR$ ?= 97 var:$VAR$ ?= 101 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
 		AND = { is_political_movement_type = movement_feminist NOT = { OR = { var:$VAR$ ?= 21 var:$VAR$ ?= 33 var:$VAR$ ?= 50 var:$VAR$ ?= 51 var:$VAR$ ?= 62 var:$VAR$ ?= 130 var:$VAR$ ?= 131 var:$VAR$ ?= 134 var:$VAR$ ?= 145 var:$VAR$ ?= 147 var:$VAR$ ?= 162 var:$VAR$ ?= 183 var:$VAR$ ?= 184 var:$VAR$ ?= 185 var:$VAR$ ?= 186 var:$VAR$ ?= 187 var:$VAR$ ?= 188 } } }
-		AND = { is_political_movement_type = movement_german_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
-		AND = { is_political_movement_type = movement_hindu_nationalist NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 158 var:$VAR$ ?= 159 var:$VAR$ ?= 160 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
-		AND = { is_political_movement_type = movement_india_pan_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
-		AND = { is_political_movement_type = movement_italian_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
+		AND = { is_political_movement_type = movement_german_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 206 } } }
+		AND = { is_political_movement_type = movement_hindu_nationalist NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 158 var:$VAR$ ?= 159 var:$VAR$ ?= 160 var:$VAR$ ?= 161 var:$VAR$ ?= 172 var:$VAR$ ?= 206 } } }
+		AND = { is_political_movement_type = movement_india_pan_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 206 } } }
+		AND = { is_political_movement_type = movement_italian_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 206 } } }
 		AND = { is_political_movement_type = movement_labor NOT = { OR = { var:$VAR$ ?= 1 var:$VAR$ ?= 2 var:$VAR$ ?= 3 var:$VAR$ ?= 4 var:$VAR$ ?= 5 var:$VAR$ ?= 6 var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 77 var:$VAR$ ?= 81 var:$VAR$ ?= 97 var:$VAR$ ?= 102 var:$VAR$ ?= 106 var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 167 var:$VAR$ ?= 168 var:$VAR$ ?= 169 var:$VAR$ ?= 170 var:$VAR$ ?= 205 } } }
 		AND = { is_political_movement_type = movement_land_reform NOT = { OR = { var:$VAR$ ?= 23 var:$VAR$ ?= 24 var:$VAR$ ?= 95 var:$VAR$ ?= 100 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 117 var:$VAR$ ?= 177 } } }
 		AND = { is_political_movement_type = movement_legitimist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 129 var:$VAR$ ?= 142 var:$VAR$ ?= 161 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
@@ -12108,15 +12148,16 @@ te_pa_gen_od_barred = {
 		AND = { is_political_movement_type = movement_meiji_restorationist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 153 var:$VAR$ ?= 154 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
 		AND = { is_political_movement_type = movement_miguelist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 161 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
 		AND = { is_political_movement_type = movement_minority_rights NOT = { OR = { var:$VAR$ ?= 80 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 171 var:$VAR$ ?= 172 } } }
-		AND = { is_political_movement_type = movement_modernizer NOT = { OR = { var:$VAR$ ?= 2 var:$VAR$ ?= 10 var:$VAR$ ?= 28 var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 31 var:$VAR$ ?= 57 var:$VAR$ ?= 68 var:$VAR$ ?= 76 var:$VAR$ ?= 94 var:$VAR$ ?= 98 var:$VAR$ ?= 107 var:$VAR$ ?= 108 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 120 var:$VAR$ ?= 166 var:$VAR$ ?= 177 var:$VAR$ ?= 182 var:$VAR$ ?= 189 var:$VAR$ ?= 190 } } }
-		AND = { is_political_movement_type = movement_muslim_nationalist NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_modernizer NOT = { OR = { var:$VAR$ ?= 2 var:$VAR$ ?= 10 var:$VAR$ ?= 28 var:$VAR$ ?= 29 var:$VAR$ ?= 30 var:$VAR$ ?= 31 var:$VAR$ ?= 57 var:$VAR$ ?= 68 var:$VAR$ ?= 76 var:$VAR$ ?= 94 var:$VAR$ ?= 98 var:$VAR$ ?= 107 var:$VAR$ ?= 108 var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 120 var:$VAR$ ?= 166 var:$VAR$ ?= 177 var:$VAR$ ?= 182 var:$VAR$ ?= 189 var:$VAR$ ?= 190 var:$VAR$ ?= 206 } } }
+		AND = { is_political_movement_type = movement_muslim_nationalist NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 var:$VAR$ ?= 206 } } }
 		AND = { is_political_movement_type = movement_nihilist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 48 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 116 var:$VAR$ ?= 129 var:$VAR$ ?= 142 var:$VAR$ ?= 161 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
 		AND = { is_political_movement_type = movement_orleanist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
+		AND = { is_political_movement_type = movement_pan_religious NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 40 var:$VAR$ ?= 55 var:$VAR$ ?= 66 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 120 var:$VAR$ ?= 129 var:$VAR$ ?= 142 var:$VAR$ ?= 161 var:$VAR$ ?= 206 } } }
 		AND = { is_political_movement_type = movement_positivist NOT = { OR = { var:$VAR$ ?= 18 var:$VAR$ ?= 19 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 48 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 74 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 91 var:$VAR$ ?= 92 var:$VAR$ ?= 93 var:$VAR$ ?= 101 var:$VAR$ ?= 116 var:$VAR$ ?= 129 var:$VAR$ ?= 142 var:$VAR$ ?= 161 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 181 var:$VAR$ ?= 182 } } }
 		AND = { is_political_movement_type = movement_pro_slavery NOT = { OR = { var:$VAR$ ?= 148 var:$VAR$ ?= 149 var:$VAR$ ?= 150 var:$VAR$ ?= 151 var:$VAR$ ?= 152 var:$VAR$ ?= 156 var:$VAR$ ?= 163 var:$VAR$ ?= 200 } } }
-		AND = { is_political_movement_type = movement_radical NOT = { OR = { var:$VAR$ ?= 8 var:$VAR$ ?= 18 var:$VAR$ ?= 19 var:$VAR$ ?= 20 var:$VAR$ ?= 23 var:$VAR$ ?= 24 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 39 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 43 var:$VAR$ ?= 44 var:$VAR$ ?= 45 var:$VAR$ ?= 47 var:$VAR$ ?= 49 var:$VAR$ ?= 54 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 60 var:$VAR$ ?= 61 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 74 var:$VAR$ ?= 75 var:$VAR$ ?= 78 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 91 var:$VAR$ ?= 92 var:$VAR$ ?= 93 var:$VAR$ ?= 95 var:$VAR$ ?= 96 var:$VAR$ ?= 100 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 117 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 137 var:$VAR$ ?= 139 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 175 var:$VAR$ ?= 178 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 181 } } }
+		AND = { is_political_movement_type = movement_radical NOT = { OR = { var:$VAR$ ?= 8 var:$VAR$ ?= 18 var:$VAR$ ?= 19 var:$VAR$ ?= 20 var:$VAR$ ?= 23 var:$VAR$ ?= 24 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 39 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 43 var:$VAR$ ?= 44 var:$VAR$ ?= 45 var:$VAR$ ?= 47 var:$VAR$ ?= 49 var:$VAR$ ?= 54 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 60 var:$VAR$ ?= 61 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 74 var:$VAR$ ?= 75 var:$VAR$ ?= 78 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 91 var:$VAR$ ?= 92 var:$VAR$ ?= 93 var:$VAR$ ?= 95 var:$VAR$ ?= 96 var:$VAR$ ?= 100 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 117 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 137 var:$VAR$ ?= 139 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 175 var:$VAR$ ?= 178 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 181 var:$VAR$ ?= 206 } } }
 		AND = { is_political_movement_type = movement_reactionary NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 79 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 88 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 161 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
-		AND = { is_political_movement_type = movement_religious_minority NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 } } }
+		AND = { is_political_movement_type = movement_religious_minority NOT = { OR = { var:$VAR$ ?= 48 var:$VAR$ ?= 116 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 136 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 161 var:$VAR$ ?= 172 var:$VAR$ ?= 206 } } }
 		AND = { is_political_movement_type = movement_royalist_absolutist NOT = { OR = { var:$VAR$ ?= 18 var:$VAR$ ?= 19 var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 74 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 91 var:$VAR$ ?= 92 var:$VAR$ ?= 93 var:$VAR$ ?= 101 var:$VAR$ ?= 129 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 142 var:$VAR$ ?= 143 var:$VAR$ ?= 161 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 181 } } }
 		AND = { is_political_movement_type = movement_royalist_constitutional NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
 		AND = { is_political_movement_type = movement_slave_revolt NOT = { OR = { var:$VAR$ ?= 114 var:$VAR$ ?= 115 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 137 var:$VAR$ ?= 138 var:$VAR$ ?= 139 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 148 var:$VAR$ ?= 149 var:$VAR$ ?= 150 var:$VAR$ ?= 152 var:$VAR$ ?= 155 var:$VAR$ ?= 156 var:$VAR$ ?= 172 var:$VAR$ ?= 177 } } }
@@ -12124,8 +12165,8 @@ te_pa_gen_od_barred = {
 		AND = { is_political_movement_type = movement_technocratic NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 56 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
 		AND = { is_political_movement_type = movement_tokugawa_loyalist NOT = { OR = { var:$VAR$ ?= 25 var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 40 var:$VAR$ ?= 41 var:$VAR$ ?= 55 var:$VAR$ ?= 56 var:$VAR$ ?= 66 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 71 var:$VAR$ ?= 72 var:$VAR$ ?= 73 var:$VAR$ ?= 86 var:$VAR$ ?= 87 var:$VAR$ ?= 90 var:$VAR$ ?= 101 var:$VAR$ ?= 153 var:$VAR$ ?= 154 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
 		AND = { is_political_movement_type = movement_transhumanist NOT = { OR = { var:$VAR$ ?= 6 var:$VAR$ ?= 15 var:$VAR$ ?= 16 var:$VAR$ ?= 34 var:$VAR$ ?= 36 var:$VAR$ ?= 37 var:$VAR$ ?= 126 var:$VAR$ ?= 127 var:$VAR$ ?= 130 var:$VAR$ ?= 131 var:$VAR$ ?= 134 var:$VAR$ ?= 164 var:$VAR$ ?= 165 var:$VAR$ ?= 169 var:$VAR$ ?= 170 var:$VAR$ ?= 187 var:$VAR$ ?= 194 var:$VAR$ ?= 201 var:$VAR$ ?= 202 var:$VAR$ ?= 203 var:$VAR$ ?= 204 var:$VAR$ ?= 205 } } }
-		AND = { is_political_movement_type = movement_utilitarian NOT = { OR = { var:$VAR$ ?= 2 var:$VAR$ ?= 31 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 137 var:$VAR$ ?= 139 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 162 var:$VAR$ ?= 166 var:$VAR$ ?= 183 var:$VAR$ ?= 184 var:$VAR$ ?= 185 var:$VAR$ ?= 190 } } }
-		AND = { is_political_movement_type = movement_yugoslav_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 } } }
+		AND = { is_political_movement_type = movement_utilitarian NOT = { OR = { var:$VAR$ ?= 2 var:$VAR$ ?= 31 var:$VAR$ ?= 120 var:$VAR$ ?= 125 var:$VAR$ ?= 128 var:$VAR$ ?= 137 var:$VAR$ ?= 139 var:$VAR$ ?= 144 var:$VAR$ ?= 146 var:$VAR$ ?= 155 var:$VAR$ ?= 162 var:$VAR$ ?= 166 var:$VAR$ ?= 183 var:$VAR$ ?= 184 var:$VAR$ ?= 185 var:$VAR$ ?= 190 var:$VAR$ ?= 206 } } }
+		AND = { is_political_movement_type = movement_yugoslav_national NOT = { OR = { var:$VAR$ ?= 26 var:$VAR$ ?= 27 var:$VAR$ ?= 38 var:$VAR$ ?= 41 var:$VAR$ ?= 42 var:$VAR$ ?= 47 var:$VAR$ ?= 56 var:$VAR$ ?= 59 var:$VAR$ ?= 67 var:$VAR$ ?= 70 var:$VAR$ ?= 73 var:$VAR$ ?= 75 var:$VAR$ ?= 90 var:$VAR$ ?= 96 var:$VAR$ ?= 101 var:$VAR$ ?= 111 var:$VAR$ ?= 118 var:$VAR$ ?= 119 var:$VAR$ ?= 120 var:$VAR$ ?= 121 var:$VAR$ ?= 122 var:$VAR$ ?= 123 var:$VAR$ ?= 124 var:$VAR$ ?= 132 var:$VAR$ ?= 133 var:$VAR$ ?= 135 var:$VAR$ ?= 136 var:$VAR$ ?= 138 var:$VAR$ ?= 140 var:$VAR$ ?= 141 var:$VAR$ ?= 143 var:$VAR$ ?= 157 var:$VAR$ ?= 159 var:$VAR$ ?= 172 var:$VAR$ ?= 179 var:$VAR$ ?= 180 var:$VAR$ ?= 206 } } }
 		AND = {
 			OR = { is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_religious_minority is_political_movement_type = movement_minority_rights is_political_movement_type = movement_civil_rights }
 			OR = {
@@ -12396,6 +12437,7 @@ te_pa_gen_od_ig_below = {
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 203 } law_stance = { law = law_type:law_creative_commons value < $STANCE$ } }
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 204 } law_stance = { law = law_type:law_corporate_genetic_licensing value < $STANCE$ } }
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 205 } law_stance = { law = law_type:law_unrestricted_automation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 206 } law_stance = { law = law_type:law_religious_schools value < $STANCE$ } }
 	}
 }
 
@@ -12644,6 +12686,7 @@ te_pa_gen_od_ig_hostile = {
 		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 203 } law_stance = { law = law_type:law_creative_commons value < neutral } }
 		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 204 } law_stance = { law = law_type:law_corporate_genetic_licensing value < neutral } }
 		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 205 } law_stance = { law = law_type:law_unrestricted_automation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 206 } law_stance = { law = law_type:law_religious_schools value < neutral } }
 	}
 }
 
@@ -12857,6 +12900,7 @@ te_pa_gen_od_mv_against = {
 		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 203 } law_enactment_stance = { law = law_type:law_creative_commons value < neutral } }
 		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 204 } law_enactment_stance = { law = law_type:law_corporate_genetic_licensing value < neutral } }
 		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 205 } law_enactment_stance = { law = law_type:law_unrestricted_automation value < neutral } }
+		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 206 } law_enactment_stance = { law = law_type:law_religious_schools value < neutral } }
 	}
 }
 

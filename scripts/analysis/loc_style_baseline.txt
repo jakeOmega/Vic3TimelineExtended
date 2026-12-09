@@ -705,7 +705,6 @@ wall-of-text	concept_te_pa_org_goal_growth_desc
 wall-of-text	concept_te_pa_org_goal_power_desc
 wall-of-text	concept_te_pa_org_goal_resist_desc
 wall-of-text	concept_te_pa_org_goal_share_desc
-wall-of-text	concept_te_pa_org_kind_national_desc
 wall-of-text	concept_te_pa_org_kind_union_desc
 wall-of-text	concept_te_pa_org_kind_vanguard_desc
 wall-of-text	concept_te_pa_petition_desc

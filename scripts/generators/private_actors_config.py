@@ -216,7 +216,13 @@ ORG_REFORM_D: tuple = (
     "movement_modernizer", "movement_corporatist", "movement_minority_rights", "movement_environmental",
     "movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_technocratic",
 )
-MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C, *ORG_REFORM_D)
+# Slice E (the organizations design § 7.5, § 18 E): the pan-religious type the mod adds
+# (common/political_movements/te_pan_religious_movement.txt), a National organization of the Faith flavor. It picks a
+# religion for each movement (Plan.ma_keyed), so a country can hold one a faith, and it is hosted through the identity
+# slots (§ 14, ORG_SLOT_N) beside slice C's.
+ORG_FAITH_E: tuple = ("movement_pan_religious",)
+MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C, *ORG_REFORM_D,
+                    *ORG_FAITH_E)
 # Organizations' local branches (the holding requests' step 4 and 5, docs/superpowers/specs/2026-12-04-pa-holding-
 # requests-design.md § 4.6; common/scripted_effects/te_pa_lc_effects.txt): the archetypes whose organizations hold
 # locals, each keyed as its mirror is (the hosted type's key), and may be asked for one by Open a Local Here. The owner,
@@ -613,9 +619,11 @@ MA_STAGED_FIELDS: tuple = (
 
 # The archetypes (§ 7.2) and their numbers in script (te_pa_gen_org_arch; 0 for a type with no organization).
 ORG_ARCHETYPE_N = {"union": 1, "vanguard": 2, "national": 3, "reform": 4}
-# The flavors of the Vanguard or paramilitary (§ 7.2) and their numbers in script (te_pa_gen_org_flavor; 0 for the other
-# archetypes). The pan-religious type of slice E adds the National organization's flavor "faith" here (§ 7.5).
-ORG_FLAVOR_N = {"vanguard": 1, "paramilitary": 2, "legitimist": 3}
+# The flavors of the Vanguard or paramilitary (§ 7.2) and their numbers in script (te_pa_gen_org_flavor; 0 for an
+# archetype's unflavored kind). Slice E's pan-religious type adds the National organization's second flavor, "faith"
+# (§ 7.5): its states are those where its faith is 10% (te_pa_orgv_c_has_tgt), and its Attack reaches a foreign
+# concession in the state struck (te_pa_orgv_hit_state). The plain National organization stays flavor 0.
+ORG_FLAVOR_N = {"vanguard": 1, "paramilitary": 2, "legitimist": 3, "faith": 4}
 
 
 @dataclass(frozen=True)
@@ -636,6 +644,9 @@ ORG_FLAVOR = {
     "paramilitary": OrgFlavor(cell_from=3, arm_from=2, arm_open=True,
                               strikes="the Union and the left's organizations, their leaders"),
     "legitimist": OrgFlavor(cell_from=3, arm_from=4, arm_open=False, strikes="the state's presence"),
+    # the National organization's default columns; whom it strikes beyond the state, foreign firms' holdings in its
+    # states, which are their concessions there (a firm's own works, seat and towns are in its own country's states)
+    "faith": OrgFlavor(cell_from=3, arm_from=4, arm_open=False, strikes="the state's presence, foreign concessions"),
 }
 
 # The mapping's rule (§ 7.1), as data the generator reads. Step 4's ideology sets: the type's own ideology key
@@ -644,6 +655,9 @@ ORG_RULE_REVOLUTIONARY = ("ideology_socialist_movement", "ideology_communist_mov
                           "ideology_nihilist_movement")
 ORG_RULE_RIGHT = ("ideology_fascist_movement", "ideology_anti_communist_movement", "ideology_reactionary_movement",
                   "ideology_pro_slavery_movement")
+# Slice E (§ 7.5): a religious type whose ideology is a faith's cause across borders is the National organization's Faith
+# flavor; every other religious type not of the state church is the plain National organization.
+ORG_RULE_FAITH = ("ideology_pan_religious_movement",)
 
 # Every movement type the generator knows, with its archetype and flavor (None for an archetype with none), or None for
 # a type with no organization. test_gen_private_actors.py holds it to gen_private_actors.org_archetype_by_rule: a type
@@ -682,6 +696,8 @@ ORG_ARCHETYPE: dict = {
     "movement_yugoslav_national": ("national", None),
     "movement_dominican_national": ("national", None),
     "movement_cossack": ("national", None),
+    # National organization, flavor Faith (slice E, § 7.5)
+    "movement_pan_religious": ("national", "faith"),
     # Reform league
     "movement_anti_slavery": ("reform", None),
     "movement_royalist_constitutional": ("reform", None),
@@ -730,9 +746,10 @@ ORG_ARCHETYPE_NOTED = {
 # The base militancy by type (§ 8.1, the owner's change of 2026-12-01: "perhaps different ideologies get a minor boost
 # to militancy, so vanguardist or fascists are more likely to be militant, all else equal, versus socialists?"), within
 # 10 points of the flavor's one figure before (ORG_BASE_WAS), each archetype's order the design's, held by a test. The
-# pan-religious type of slice E takes 17.
+# pan-religious type of slice E takes 17, within 10 of the National organization's 15, which its Faith flavor shares.
 ORG_BASE_WAS = {("union", None): 10, ("vanguard", "vanguard"): 30, ("vanguard", "paramilitary"): 25,
-                ("vanguard", "legitimist"): 20, ("national", None): 15, ("reform", None): 5}
+                ("vanguard", "legitimist"): 20, ("national", None): 15, ("national", "faith"): 15,
+                ("reform", None): 5}
 ORG_BASE = {
     "movement_labor": 10,
     "movement_nihilist": 34, "movement_anarchist": 32, "movement_communist": 30, "movement_socialist": 22,
@@ -745,6 +762,7 @@ ORG_BASE = {
     "movement_dominican_national": 15, "movement_cossack": 15, "movement_hindu_nationalist": 15,
     "movement_muslim_nationalist": 15, "movement_italian_national": 14, "movement_india_pan_national": 12,
     "movement_german_national": 10, "movement_religious_minority": 10,
+    "movement_pan_religious": 17,
     "movement_land_reform": 9, "movement_anti_slavery": 8, "movement_radical": 8, "movement_corporatist": 7,
     "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
     "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3, "movement_positivist": 3,
@@ -774,6 +792,7 @@ ORG_LINES = {
     ("vanguard", "paramilitary"): (25, 50, 70),
     ("vanguard", "legitimist"): (30, 50, 75),
     ("national", None): (30, 55, 75),
+    ("national", "faith"): (30, 55, 75),
     ("reform", None): (35, 60, 85),
 }
 
@@ -791,14 +810,17 @@ ORG_REGICIDE = (
     "movement_muslim_nationalist", "movement_hindu_nationalist", "movement_india_pan_national",
     "movement_german_national", "movement_italian_national", "movement_yugoslav_national",
     "movement_dominican_national", "movement_cossack",
+    "movement_pan_religious",
 )
 
 # The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
 # Vanguard or paramilitary's 17 (B1's sixteen, ORG_VANGUARD_B1; B2's the cultural majority's, ORG_VANGUARD_B2); C the National
-# organization's 11 (ORG_NATIONAL_C); D the Reform league's 16 (ORG_REFORM_D); E the pan-religious type. A type hosted
+# organization's 11 (ORG_NATIONAL_C); D the Reform league's 16 (ORG_REFORM_D); E the pan-religious type (ORG_FAITH_E,
+# the National organization's Faith flavor). A type hosted
 # outside it (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy, stage,
 # holding or name.
-ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C, *ORG_REFORM_D)
+ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C, *ORG_REFORM_D,
+                   *ORG_FAITH_E)
 # The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
 # list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
 # movement has no organization (§ 7.3).
@@ -878,6 +900,7 @@ MOVEMENT_NUMBER_ORDER: tuple = (
     "movement_utilitarian",  # 44
     "movement_yugoslav_national",  # 45
     "movement_technocratic",  # 46, 2026-12-04
+    "movement_pan_religious",  # 47, 2026-12-09 (slice E)
 )
 
 
@@ -948,6 +971,14 @@ ORG_NAME_PARTS: tuple = (
     OrgNamePart("Association", "reform", None, "adj_short"),
     OrgNamePart("Union", "reform", None, "adj_short"),
     OrgNamePart("Defense Corps", "reform", None, "adj_short", wing=True),
+    # 42-46 the National organization's Faith flavor (slice E, § 7.5): [Who] the faith. The design's "Unity League"
+    # rendered "Catholic Unity League" and "Muslim Unity League", the Catholic League's and the Muslim League's words
+    # and one more (the deny-list test with every religion's name): changed before any save stored a number
+    OrgNamePart("Unity Congress", "national", "faith", "who"),
+    OrgNamePart("Solidarity Union", "national", "faith", "who"),
+    OrgNamePart("Assembly of the Faithful", "national", "faith", "who"),
+    OrgNamePart("Volunteers", "national", "faith", "who", wing=True),
+    OrgNamePart("Fighters", "national", "faith", "who", wing=True, from_year=1945),
 )
 # A movement type with no short name in vanilla (§ 21.13): the generator writes te_pa_org_short_<type> from its own key
 # where vanilla has one ($movement_<type>_short$), and from these where it has none.
@@ -1077,6 +1108,8 @@ ORG_DEMAND_LAWS: tuple = (
     "law_ministry_of_international_aid", "law_humanitarian_regulations", "law_no_ministry_of_war",
     "law_no_colonial_affairs", "law_unrestricted_augmentation", "law_regulated_augmentation_market",
     "law_creative_commons", "law_corporate_genetic_licensing", "law_unrestricted_automation",
+    # Slice E's (the pan-religious type), by slice B's rule, less the laws already listed.
+    "law_religious_schools",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
@@ -1511,6 +1544,12 @@ ORG_DEMAND_GROUPS: dict = {
                                     "lawgroup_education_system", "lawgroup_state_power"),
                                    "a Hindu order: the faith's place in the state, its caste law, who belongs, its "
                                    "schools and self-rule"),
+    # order (slice E): the faith's place in the law first (its ideology's State Religion, and against Total Separation and
+    # State Atheism), then its schools, then government by the faith
+    "movement_pan_religious": (("lawgroup_church_and_state", "lawgroup_education_system",
+                                "lawgroup_governance_principles"),
+                               "a faith across borders: its place in the law, its schools and, at its furthest, "
+                               "government by the faith"),
     # order: one India of all its peoples first (who belongs and the minorities' rights), then its tongues and
     # schools, the vote, voice and liberties, and how its provinces are joined
     "movement_india_pan_national": (("lawgroup_citizenship", "lawgroup_minority_rights", *_OD_NATION[1:]),

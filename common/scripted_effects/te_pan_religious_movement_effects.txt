@@ -1,0 +1,64 @@
+﻿# The pan-religious movement's own script (common/political_movements/te_pan_religious_movement.txt; Private Actors,
+# organizations slice E, docs/superpowers/specs/2026-12-01-pa-organizations-design.md § 7.5). It reads the movement,
+# not an organization: kept apart from the organizations' script (te_pa_org_*), which pa_identity_audit holds to the
+# identity bar, since a check of whether the movement's faith is spread has to read that faith.
+
+# org_pan_religious_forms (§ 7.5, § 18 E: unread whether movement_pan_religious's religion_selection_trigger, its walk
+# over every country with the religion as root, selects a faith spread across borders). Political movement scope, the
+# first pan-religious movement of a game, at its creation (its on_created): OK when its faith is at least 10% of its
+# country's pops and of at least two other countries' pops; BROKEN otherwise. Logged: home 1 when the country's share
+# holds, abroad the count of other countries at 10%, the movement among the scopes. A movement with no owner or no faith
+# logs home 0 abroad 0, BROKEN, which no faith that passed the trigger can give. Fallback: tighten the creation trigger
+# to the state religion's neighbors.
+te_prm_selfcheck_forms = {
+	if = {
+		limit = { NOT = { has_global_variable = te_prm_sc_done } }
+		set_global_variable = { name = te_prm_sc_done value = 1 }
+		set_global_variable = { name = te_prm_sc_home value = 0 }
+		set_global_variable = { name = te_prm_sc_abroad value = 0 }
+		owner ?= { save_scope_as = te_prm_sc_country }
+		religion ?= { save_scope_as = te_prm_sc_faith }
+		if = {
+			limit = {
+				exists = scope:te_prm_sc_country
+				exists = scope:te_prm_sc_faith
+			}
+			if = {
+				limit = {
+					scope:te_prm_sc_country = {
+						religion_percent_country = {
+							target = scope:te_prm_sc_faith
+							value >= 0.1
+						}
+					}
+				}
+				set_global_variable = { name = te_prm_sc_home value = 1 }
+			}
+			every_country = {
+				limit = {
+					NOT = { this = scope:te_prm_sc_country }
+					religion_percent_country = {
+						target = scope:te_prm_sc_faith
+						value >= 0.1
+					}
+				}
+				change_global_variable = { name = te_prm_sc_abroad add = 1 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_prm_sc_home >= 1
+				global_var:te_prm_sc_abroad >= 2
+			}
+			debug_log = "TE_SELF_CHECK OK org_pan_religious_forms home=[GetGlobalVariable('te_prm_sc_home').GetValue|0] abroad=[GetGlobalVariable('te_prm_sc_abroad').GetValue|0] (the first pan-religious movement's faith is 10% of its country and of two other countries or more: the selection's walk over every country reads the religion as root) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN org_pan_religious_forms home=[GetGlobalVariable('te_prm_sc_home').GetValue|0] abroad=[GetGlobalVariable('te_prm_sc_abroad').GetValue|0] (a pan-religious movement formed for a faith below 10% of its country, or of fewer than two other countries: the selection's walk does not read the religion as root; fallback: tighten the creation trigger to the state religion's neighbors) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		debug_log_scopes = yes
+		remove_global_variable = te_prm_sc_home
+		remove_global_variable = te_prm_sc_abroad
+		clear_saved_scope = te_prm_sc_country
+		clear_saved_scope = te_prm_sc_faith
+	}
+}

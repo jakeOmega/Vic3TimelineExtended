@@ -51,6 +51,8 @@ SLOT_PEOPLE = {
     "movement_cultural_minority": "culture", "movement_slave_revolt": "culture",
     "movement_religious_minority": "religion", "movement_muslim_nationalist": "religion",
     "movement_hindu_nationalist": "religion",
+    # slice E (§ 7.5): the pan-religious type the mod adds, one a faith
+    "movement_pan_religious": "religion",
 }
 
 _PLAN = None

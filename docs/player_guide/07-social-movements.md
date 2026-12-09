@@ -329,7 +329,8 @@ Labor Assembly or the French Trades Council. The revolutionary, right-wing and
 dynastic movements form one too, of the kind its page calls a Vanguard or
 paramilitary (see [The Vanguard or
 paramilitary](#the-vanguard-or-paramilitary)), and the movements of a people,
-its minorities, faiths and national causes, form a National organization (see
+its minorities, faiths and national causes, and the Pan-Religious Movement of
+a faith spread across borders, form a National organization (see
 [The National organization](#the-national-organization)), and the reform
 movements, from the abolitionists and liberals to the feminists and
 environmentalists, form a Reform league (see [The Reform
@@ -535,14 +536,20 @@ details](18-appendix-social-movements.md#organization-details).
 
 The movements of a people form a National organization: a cultural or religious
 minority, a slave revolt, the Muslim and Hindu nationalists, the Indian, German,
-Italian, Yugoslav and Dominican national movements, and the Cossacks. It is
-named for its people or its cause, with no country adjective: the Irish
-People's Council, the Catholic National Union, the German National Union, the
-Cossack Rights Committee. Its armed wing is a Volunteer Army before 1900, a
-Liberation Army from 1900 and Freedom Fighters from 1945.
+Italian, Yugoslav and Dominican national movements, the Cossacks, and the
+Pan-Religious Movement, which a faith forms in each country where it is at
+least a tenth of the people and as much in two other countries (see [New
+political movements](06-politics.md#new-political-movements)). It is named for
+its people or its cause, with no country adjective: the Irish People's Council,
+the Catholic National Union, the German National Union, the Cossack Rights
+Committee. Its armed wing is a Volunteer Army before 1900, a Liberation Army
+from 1900 and Freedom Fighters from 1945. A faith across borders has names of
+its own, such as the Catholic Unity Congress or the Sunni Assembly of the
+Faithful, and its armed wing is the faith's Volunteers, or Fighters from 1945.
 
 **The four largest.** A country can hold many minority and faith movements, so
-only the four largest have organizations; the national causes and the Cossacks
+only the four largest have organizations, the Pan-Religious Movements among
+them; the national causes and the Cossacks
 have one each and are not counted. A movement over 3% takes a free place. When
 none is free, a larger movement takes the place of the smallest organization
 once its support is at least a quarter larger and a point larger, at two
@@ -555,26 +562,31 @@ under a new name.
 It pursues Its Demand, Recognition, Growth, Resistance and **Autonomy**, which
 it wants most where its people are least accepted in their homeland:
 acceptance below 40 in any homeland state, then below 60 and 80. A faith's
-organization reads its three most restless states; the national causes and the
+organization reads its three most restless states (for a faith across borders,
+those where its faith is at least a tenth of the people); the national causes and the
 Cossacks never seek Autonomy. Its Demand is the law its movement most wants,
 where that law bears on its people: their citizenship and rights, their faith's
 place in the state, their language and schools, or self-rule. A minority's
 organization asks only for a broader citizenship or minority law than the one
 in force, such as Indifference early on, or Protection once it can be enacted.
 A religious minority's often asks for Devolved Administration or a law on
-religion, and a slave revolt's for Slavery Banned.
+religion, and a slave revolt's for Slavery Banned. A faith across borders asks
+for its faith's place in the law, Religious Schools or, at its furthest,
+Theocracy.
 
 Its acts land in its states: its people's homeland states for a culture's
 organization, and the three incorporated states with the most turmoil for a
-faith's or a cause's. Each scales with the strength of the holding that acts.
+faith's or a cause's; for a faith across borders, the three most restless of
+those where its faith is at least a tenth of the people. Each scales with the
+strength of the holding that acts.
 
 | Act | Stage | Does |
 |---|---|---|
 | Disobedience | Militant, Underground | Tax Refusal in one of its states: tax collection −15% for a year. At most once in two years, and not while it holds back |
 | Parallel Administration | Underground, Armed | Its own courts and tax collectors in its most restless state for two years: tax collection −25% and bureaucracy cost +10%. It collects half a year's dues a year there, and a Sweep against it breaks it up |
-| Boycott | Militant | A foreign concession in its people's homeland has 15 more Trouble for a year |
+| Boycott | Militant | A foreign concession in its people's homeland, or in one of its states for a faith's organization, has 15 more Trouble for a year |
 | Sabotage | Armed, with Dynamite | A foreign concession there loses strength and has 20 more Trouble for a year, or one of its states loses infrastructure, as the Vanguard's Sabotage |
-| Attack | Armed, with Dynamite | One of its states loses tax collection and construction speed for a year, as the Vanguard's Attack |
+| Attack | Armed, with Dynamite | One of its states loses tax collection and construction speed for a year, as the Vanguard's Attack. A faith across borders' Attack on a state with a foreign concession strikes the concession too, as its Sabotage does |
 | Assassinate | Armed | A governing group's leader: the group most against its Demand, or the strongest where it makes none; rarely your ruler or heir |
 
 While a culture's organization is Militant or above, every foreign concession

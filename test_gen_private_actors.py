@@ -478,9 +478,10 @@ class MovementActorTest(unittest.TestCase):
         # switch's other types beside it
         # slice B1: and the Vanguard or paramilitary's sixteen types; slice B2: and the cultural majority's; slice C:
         # and the National organization's eleven; slice D: and the Reform league's sixteen, which leaves no type the
-        # debug host takes unhosted
+        # debug host takes unhosted; slice E: and the pan-religious type the mod adds
         self.assertEqual(cfg.MA_HOSTED, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_VANGUARD_B2,
-                                         *cfg.ORG_NATIONAL_C, *cfg.ORG_REFORM_D))
+                                         *cfg.ORG_NATIONAL_C, *cfg.ORG_REFORM_D,
+                                         *cfg.ORG_FAITH_E))
         self.assertEqual(sorted(cfg.MA_HOSTED), sorted(gen.ma_debug_hosted(self.plan)))
         # slice B2 hosts the last type that waited
         self.assertEqual(cfg.MA_HOST_WAITS, {})
@@ -1560,6 +1561,8 @@ pm_te_pa_test_farm_base = {
 
 
 MOD_MOVEMENTS = "common/political_movements/new_ideological_movements.txt"
+# Slice E: the pan-religious type, the National organization's Faith flavor, in a file of its own
+MOD_PAN_RELIGIOUS = "common/political_movements/te_pan_religious_movement.txt"
 MOD_MOVEMENT_MODIFIERS = "common/modifier_type_definitions/movement_modifier_types.txt"
 
 
@@ -1580,13 +1583,15 @@ class SyntheticTypeTest(unittest.TestCase):
         shutil.copy(ROOT / gen.ERAS_FILE, root / gen.ERAS_FILE)
         # Organizations slice D: ORG_BUILT names the mod's own movement types (the Reform league's environmental, civil
         # rights, anti-war, transhumanist and technocratic types), so the tree holds their definitions, and the attraction
-        # modifiers their locals raise (LC_ARCHETYPES holds the league: the generator refuses an unregistered one)
-        for rel in (MOD_MOVEMENTS, MOD_MOVEMENT_MODIFIERS):
+        # modifiers their locals raise (LC_ARCHETYPES holds the league: the generator refuses an unregistered one); slice
+        # E: and the pan-religious type
+        for rel in (MOD_MOVEMENTS, MOD_PAN_RELIGIOUS, MOD_MOVEMENT_MODIFIERS):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, root / rel)
         # and their short names, which the league's name parts splice ($movement_<type>_short$, § 21.13)
         loc = gen.entity_loc(ROOT)
-        mod_types = re.findall(r"(?m)^\ufeff?(movement_\w+) = \{", (ROOT / MOD_MOVEMENTS).read_text(encoding="utf-8"))
+        mod_types = [m for rel in (MOD_MOVEMENTS, MOD_PAN_RELIGIOUS)
+                     for m in re.findall(r"(?m)^\ufeff?(movement_\w+) = \{", (ROOT / rel).read_text(encoding="utf-8"))]
         shorts = "".join(f' {m}_short:0 "{loc(f"{m}_short")}"\n' for m in mod_types if loc(f"{m}_short"))
         (root / "localization/english").mkdir(parents=True, exist_ok=True)
         (root / "localization/english/te_synthetic_l_english.yml").write_text(

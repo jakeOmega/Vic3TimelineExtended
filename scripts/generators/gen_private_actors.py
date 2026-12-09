@@ -3241,6 +3241,8 @@ def org_archetype_by_rule(plan: Plan, movement: str):
     if category in ("movement_category_cultural", "movement_category_pan_national"):
         return ("national", None)
     if category == "movement_category_religious":
+        if ideology in cfg.ORG_RULE_FAITH:
+            return ("national", "faith")
         return None if state_religion else ("national", None)
     if category == "movement_category_cultural_majority":
         return ("vanguard", "paramilitary")
@@ -3344,9 +3346,16 @@ def _org_types_test(types) -> str:
 
 
 def _org_kind_test(kind: tuple) -> str:
+    """The trigger that singles out a kind's organizations. An archetype's unflavored kind beside a flavored one of the
+    same archetype (the National organization beside its Faith flavor, slice E) tests flavor 0 too, so a chain that
+    tests the unflavored kind first does not take the flavored kind's organizations."""
     arch, flavor = kind
     test = f"te_pa_gen_org_arch = {cfg.ORG_ARCHETYPE_N[arch]}"
-    return test + (f" te_pa_gen_org_flavor = {cfg.ORG_FLAVOR_N[flavor]}" if flavor else "")
+    if flavor:
+        return test + f" te_pa_gen_org_flavor = {cfg.ORG_FLAVOR_N[flavor]}"
+    if any(row is not None and row[0] == arch and row[1] is not None for row in cfg.ORG_ARCHETYPE.values()):
+        return test + " te_pa_gen_org_flavor = 0"
+    return test
 
 
 def render_org_values(plan: Plan) -> str:
@@ -3379,12 +3388,18 @@ def render_org_values(plan: Plan) -> str:
                          f"value = {number} }}")
     out.append(_block(lines + ["}"]))
     lines = _comment(
-        "Scope: a political movement. The flavor of its Vanguard or paramilitary (§ 7.2, ORG_FLAVOR_N): 1 the "
-        "Vanguard, 2 the Paramilitary, 3 the Legitimist; 0 for another archetype.")
+        "Scope: a political movement. The flavor of its organization (§ 7.2, § 7.5, ORG_FLAVOR_N): 1 the Vanguard, 2 "
+        "the Paramilitary, 3 the Legitimist (the Vanguard or paramilitary's), 4 the Faith (the National "
+        "organization's, slice E); 0 for an archetype's unflavored kind.")
     lines += ["te_pa_gen_org_flavor = {", "\tvalue = 0"]
-    for n, (flavor, number) in enumerate(cfg.ORG_FLAVOR_N.items()):
+    written = 0
+    for flavor, number in cfg.ORG_FLAVOR_N.items():
         types = [m for m, row in mapped.items() if row[1] == flavor]
-        lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ {_org_types_test(types)} }} value = {number} }}")
+        if not types:
+            continue
+        lines.append(f"\t{'if' if written == 0 else 'else_if'} = {{ limit = {{ {_org_types_test(types)} }} "
+                     f"value = {number} }}")
+        written += 1
     out.append(_block(lines + ["}"]))
     lines = _comment(
         "Scope: a political movement. Militancy's base term by type (§ 8.1, ORG_BASE: the owner's change of "
