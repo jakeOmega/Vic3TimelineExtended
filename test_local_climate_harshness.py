@@ -200,5 +200,111 @@ class ScriptMatchesMirror(unittest.TestCase):
         self.assertEqual(self.sv.read("te_climate_stress_mortality_now", env), 6.0)
 
 
+MODIFIERS = ROOT / "common" / "static_modifiers" / "local_climate_modifiers.txt"
+EFFECTS = ROOT / "common" / "scripted_effects" / "local_climate_effects.txt"
+ON_ACTIONS = ROOT / "common" / "on_actions" / "local_climate_on_actions.txt"
+EFFECT = "te_update_local_climate_modifier"
+ICON = "icon = gfx/interface/icons/timed_modifier_icons/modifier_system.dds"
+# Each Harshness modifier, its fields per unit, the variable its multiplier reads and its apply gate (plan D4).
+HARSH_MODIFIERS = {
+    "local_climate_works": ("state_construction_mult = -0.01 state_infrastructure_mult = -0.01",
+                            "te_climate_works_applied", "0.5"),
+    "local_climate_farming": ("building_group_bg_agriculture_throughput_add = -0.01 "
+                              "building_group_bg_plantations_throughput_add = -0.01 "
+                              "building_group_bg_ranching_throughput_add = -0.005",
+                              "te_climate_farm_applied", "0.5"),
+    "local_climate_heat_stress": ("state_mortality_mult = 0.015 state_death_cause_chr_mult = 0.015 "
+                                  "state_standard_of_living_add = -0.25",
+                                  "te_climate_stress_applied", "0.35"),
+}
+WARMING_APPLIED = "te_climate_warming_applied"
+
+
+def text_of(path):
+    import re
+    return re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
+
+
+class Modifier(unittest.TestCase):
+    """The three Harshness modifiers and their refresh (plan D4, D5)."""
+
+    def test_static_modifiers(self):
+        from test_local_climate_comfort import squash, top_block
+        text = MODIFIERS.read_text(encoding="utf-8-sig")
+        for name, (fields, _, _) in HARSH_MODIFIERS.items():
+            self.assertEqual(squash(top_block(text, name) or ""), f"{ICON} {fields}", name)
+
+    def test_tile_mortality_matches_the_modifier(self):
+        self.assertEqual(cal.load_constants()["te_climate_stress_mortality_per_point"], 1.5)
+        self.assertIn("state_mortality_mult = 0.015", HARSH_MODIFIERS["local_climate_heat_stress"][0])
+
+    def refresh(self):
+        from test_local_climate_comfort import squash, top_block
+        return squash(top_block(EFFECTS.read_text(encoding="utf-8-sig"), EFFECT) or "")
+
+    def test_refresh_applies_each_above_its_gate(self):
+        body = self.refresh()
+        for name, (_, var, gate) in HARSH_MODIFIERS.items():
+            with self.subTest(modifier=name):
+                remove = f"remove_modifier_if_exists_effect = {{ MODIFIER = {name} }}"
+                store = f"set_variable = {{ name = {var} value = "
+                apply = (f"if = {{ limit = {{ var:{var} > {gate} }} "
+                         f"add_modifier = {{ name = {name} multiplier = var:{var} }} }}")
+                self.assertEqual(body.count(remove), 1)
+                self.assertEqual(body.count(store), 1)
+                self.assertEqual(body.count(apply), 1)
+                self.assertLess(body.index(remove), body.index(apply))
+                self.assertLess(body.index(store), body.index(apply))
+        self.assertIn("set_variable = { name = te_climate_works_applied value = te_climate_works_penalty }", body)
+        self.assertIn("set_variable = { name = te_climate_stress_applied value = te_climate_heat_stress }", body)
+        self.assertIn(f"set_variable = {{ name = {WARMING_APPLIED} value = temperature_anomaly_display }}", body)
+
+    def test_refresh_reads_heat_stress_once(self):
+        """Farming is stored from the stress just stored, which is te_climate_farm_penalty's own formula: evaluating
+        te_climate_farm_penalty would compute the heat stress a second time."""
+        from test_local_climate_comfort import values_body
+        body = self.refresh()
+        self.assertIn("set_variable = { name = te_climate_farm_applied value = { value = te_climate_farm_cold_dry "
+                      "add = { value = var:te_climate_stress_applied multiply = te_climate_stress_farm_per_point } } }",
+                      body)
+        self.assertLess(body.index("name = te_climate_stress_applied"), body.index("name = te_climate_farm_applied"))
+        self.assertEqual(values_body("te_climate_farm_penalty"),
+                         "value = te_climate_farm_cold_dry add = { value = te_climate_heat_stress "
+                         "multiply = te_climate_stress_farm_per_point }")
+
+    def test_refresh_never_removes_variables(self):
+        import re
+        names = [var for _, var, _ in HARSH_MODIFIERS.values()] + [WARMING_APPLIED]
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                text = text_of(path)
+                for var in names:
+                    self.assertIsNone(re.search(rf"remove_variable\s*=\s*(\{{\s*name\s*=\s*)?{var}\b", text),
+                                      (path.name, var))
+
+    def test_monthly_pass_catches_up_on_drift(self):
+        from test_local_climate_comfort import squash, top_block
+        body = squash(top_block(ON_ACTIONS.read_text(encoding="utf-8-sig"), "local_climate_first_on_action") or "")
+        self.assertEqual(body, f"trigger = {{ OR = {{ NOT = {{ has_variable = {WARMING_APPLIED} }} "
+                               "te_climate_warming_drift >= te_climate_refresh_step } } "
+                               f"effect = {{ {EFFECT} = yes }}")
+
+    def test_drift_is_two_sided_and_zero_unset(self):
+        from test_local_climate_comfort import ScriptValues
+        sv = ScriptValues(VALUES)
+        self.assertEqual(sv.read("te_climate_warming_drift", {"temperature_anomaly_display": 2.0}), 0.0)
+        for felt, want in ((1.3, 0.3), (0.7, 0.3), (1.0, 0.0)):
+            env = {"temperature_anomaly_display": felt, f"var:{WARMING_APPLIED}": 1.0}
+            self.assertAlmostEqual(sv.read("te_climate_warming_drift", env), want, places=9)
+
+    def test_modifier_loc(self):
+        from test_local_climate_comfort import loc_value
+        for name, label in (("local_climate_works", "Local Climate"), ("local_climate_farming", "Local Climate"),
+                            ("local_climate_heat_stress", "Extreme Heat")):
+            with self.subTest(modifier=name):
+                self.assertEqual(loc_value(name), label)
+                self.assertIn("[concept_local_climate]", loc_value(f"{name}_desc") or "")
+
+
 if __name__ == "__main__":
     unittest.main()

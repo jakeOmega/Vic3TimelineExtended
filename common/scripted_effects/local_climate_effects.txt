@@ -1,8 +1,9 @@
 ﻿# Local Climate (docs/superpowers/specs/2026-11-01-local-climate-design.md § 5.1).
 # State scope, called only from local_climate_on_actions.txt: yearly on every state
-# (local_climate_yearly_on_action), and monthly on a state that has never had it
+# (local_climate_yearly_on_action), and monthly on a state that has never had it or whose
+# felt warming has moved te_climate_refresh_step since its last refresh
 # (local_climate_first_on_action: a new game's first month, a save from before this,
-# a newly colonized or split-off state). Both are state pulses, so ROOT is the state
+# a newly colonized or split-off state, a termination shock or a debug jump). Both are state pulses, so ROOT is the state
 # and add_modifier's multiplier reads it; on_game_started has no ROOT and would
 # apply x1 (scripting_best_practices.md § "`add_modifier { multiplier = var:X }`
 # Resolves Against ROOT").
@@ -11,8 +12,9 @@
 # negative part as a positive percent (a mild winter, § 12), both set on every refresh and
 # never removed: the modifiers' multipliers read them on later ticks too, and the state
 # panel's Comfort rows show them. te_climate_base_penalty is the penalty before any relief,
-# for the Map Room's Base Comfort map (te_journal_maps.txt); the first application keys on
-# it, the newest of the three, so a save from before it fills the map within a month. At most one of the two modifiers applies. At 0.5 and under the state carries no modifier: the game shows
+# for the Map Room's Base Comfort map (te_journal_maps.txt). The Harshness variables
+# (te_climate_works_applied, _farm_applied, _stress_applied) and te_climate_warming_applied
+# follow the same rule; the monthly pass keys on te_climate_warming_applied, the newest. At most one of the two modifiers applies. At 0.5 and under the state carries no modifier: the game shows
 # the percentage whole, and the attraction breakdown would list "Local Climate -0%". The tile's
 # Comfort rows gate on the same > 0.5 (a GUI has no >=), so the two agree at exactly 0.5.
 te_update_local_climate_modifier = {
@@ -39,5 +41,38 @@ te_update_local_climate_modifier = {
 	else_if = {
 		limit = { var:te_climate_bonus_applied > 0.5 }
 		add_modifier = { name = local_climate_amenity multiplier = var:te_climate_bonus_applied }
+	}
+	# Harshness (docs/superpowers/plans/2026-12-09-unified-local-climate.md, D1-D5): construction and
+	# infrastructure, farming and extreme heat, each stored and applied past its gate (0.5 percent, or 0.35
+	# heat-stress points, which is 0.5% mortality) so no breakdown lists "-0%". Heat stress is stored before
+	# farming, which takes a share of it from the stored figure rather than computing it again.
+	remove_modifier_if_exists_effect = { MODIFIER = local_climate_works }
+	remove_modifier_if_exists_effect = { MODIFIER = local_climate_farming }
+	remove_modifier_if_exists_effect = { MODIFIER = local_climate_heat_stress }
+	set_variable = { name = te_climate_works_applied value = te_climate_works_penalty }
+	set_variable = { name = te_climate_stress_applied value = te_climate_heat_stress }
+	set_variable = {
+		name = te_climate_farm_applied
+		value = {
+			value = te_climate_farm_cold_dry
+			add = {
+				value = var:te_climate_stress_applied
+				multiply = te_climate_stress_farm_per_point
+			}
+		}
+	}
+	# The felt anomaly this refresh read: the monthly pass refreshes again once it moves te_climate_refresh_step.
+	set_variable = { name = te_climate_warming_applied value = temperature_anomaly_display }
+	if = {
+		limit = { var:te_climate_works_applied > 0.5 }
+		add_modifier = { name = local_climate_works multiplier = var:te_climate_works_applied }
+	}
+	if = {
+		limit = { var:te_climate_farm_applied > 0.5 }
+		add_modifier = { name = local_climate_farming multiplier = var:te_climate_farm_applied }
+	}
+	if = {
+		limit = { var:te_climate_stress_applied > 0.35 }
+		add_modifier = { name = local_climate_heat_stress multiplier = var:te_climate_stress_applied }
 	}
 }

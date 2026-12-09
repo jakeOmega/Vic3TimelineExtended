@@ -645,8 +645,9 @@ class Modifier(unittest.TestCase):
                          "state_migration_pull_mult = 0.01")
 
     def test_refresh_shape(self):
+        # Comfort's half opens the refresh; Harshness's follows (test_local_climate_harshness.py).
         body = squash(top_block(EFFECTS.read_text(encoding="utf-8-sig"), EFFECT) or "")
-        self.assertEqual(body, "remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort } "
+        self.assertStartsWith(body, "remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort } "
                                "remove_modifier_if_exists_effect = { MODIFIER = local_climate_amenity } "
                                f"set_variable = {{ name = {APPLIED} value = te_climate_penalty }} "
                                # The bonus from the stored penalty, which is te_climate_bonus's own
@@ -657,7 +658,10 @@ class Modifier(unittest.TestCase):
                                f"if = {{ limit = {{ var:{APPLIED} > 0.5 }} "
                                f"add_modifier = {{ name = local_climate_discomfort multiplier = var:{APPLIED} }} }} "
                                f"else_if = {{ limit = {{ var:{BONUS} > 0.5 }} "
-                               f"add_modifier = {{ name = local_climate_amenity multiplier = var:{BONUS} }} }}")
+                               f"add_modifier = {{ name = local_climate_amenity multiplier = var:{BONUS} }} }} ")
+
+    def assertStartsWith(self, text, prefix):
+        self.assertEqual(text[:len(prefix)], prefix)
 
     def test_refresh_copies_the_bonus_formula(self):
         """The refresh writes the bonus from the stored penalty instead of evaluating te_climate_bonus, which
@@ -680,7 +684,9 @@ class Modifier(unittest.TestCase):
         self.assertEqual(squash(top_block(text, "local_climate_yearly_on_action") or ""),
                          f"effect = {{ {EFFECT} = yes }}")
         self.assertEqual(squash(top_block(text, "local_climate_first_on_action") or ""),
-                         f"trigger = {{ NOT = {{ has_variable = {BASE} }} }} effect = {{ {EFFECT} = yes }}")
+                         "trigger = { OR = { NOT = { has_variable = te_climate_warming_applied } "
+                         "te_climate_warming_drift >= te_climate_refresh_step } } "
+                         f"effect = {{ {EFFECT} = yes }}")
         # One refresh site plus the first application, and nothing else calls the effect.
         calls = [(path.name, n) for path, text in script_texts("common", "events")
                  for n in [len(re.findall(rf"\b{EFFECT}\s*=\s*yes\b", text))] if n]

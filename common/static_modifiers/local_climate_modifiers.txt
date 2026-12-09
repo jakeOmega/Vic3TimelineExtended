@@ -20,3 +20,29 @@ local_climate_amenity = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_system.dds
 	state_migration_pull_mult = 0.01
 }
+
+# Harshness (docs/superpowers/plans/2026-12-09-unified-local-climate.md, D1-D4): the climate's penalty-only physical
+# effects, each applied with multiplier = its figure (te_climate_works_penalty, te_climate_farm_penalty, both percent,
+# and te_climate_heat_stress, points) by the same refresh. Each field has one owner per cause: these carry the level a
+# state's climate sets, the trimmed vanilla traits its landform (te_climate_trait_injections.txt), and Climate
+# Dislocation the friction of adapting to warming. Hidden from the state panel's modifier rows like the two above; the
+# Local Climate tile shows them.
+local_climate_works = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_system.dds
+	state_construction_mult = -0.01
+	state_infrastructure_mult = -0.01
+}
+# Ranching takes half: a herd moves and shelters where a crop can't.
+local_climate_farming = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_system.dds
+	building_group_bg_agriculture_throughput_add = -0.01
+	building_group_bg_plantations_throughput_add = -0.01
+	building_group_bg_ranching_throughput_add = -0.005
+}
+# Per heat-stress point. Never eased by technology: air conditioning doesn't cool a field or a street.
+local_climate_heat_stress = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_system.dds
+	state_mortality_mult = 0.015
+	state_death_cause_chr_mult = 0.015
+	state_standard_of_living_add = -0.25
+}

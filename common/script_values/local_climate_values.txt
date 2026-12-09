@@ -533,16 +533,36 @@ te_climate_heat_stress = {
 		min = 0
 	}
 }
-# D2: local_climate_farming's multiplier, percent: frost, scarce water and heat stress.
-te_climate_farm_penalty = {
+# D2: frost and scarce water's share of Farming, 0 for a region with no record.
+te_climate_farm_cold_dry = {
 	value = 0
 	if = {
 		limit = { te_climate_has_record > 0 }
 		add = te_climate_farm_cold
 		add = te_climate_farm_dry
-		add = {
-			value = te_climate_heat_stress
-			multiply = te_climate_stress_farm_per_point
+	}
+}
+# D2: local_climate_farming's multiplier, percent: frost, scarce water and heat stress. The refresh stores the same
+# sum from the heat stress it has just stored, rather than evaluating this and computing the stress again
+# (test_local_climate_harshness.py holds the two to one formula).
+te_climate_farm_penalty = {
+	value = te_climate_farm_cold_dry
+	add = {
+		value = te_climate_heat_stress
+		multiply = te_climate_stress_farm_per_point
+	}
+}
+# D5: how far the world's felt anomaly has moved since the state's last refresh, either way; 0 before its first.
+# The monthly pass refreshes a state once this reaches te_climate_refresh_step.
+te_climate_warming_drift = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_warming_applied }
+		value = temperature_anomaly_display
+		subtract = var:te_climate_warming_applied
+		if = {
+			limit = { temperature_anomaly_display < var:te_climate_warming_applied }
+			multiply = -1
 		}
 	}
 }
