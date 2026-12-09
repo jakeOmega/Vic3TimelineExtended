@@ -695,37 +695,6 @@ types te_pa_tab_types
 		}
 	}
 
-	### A currency: "Label: value" over a bar of 0 to its top (Connections and
-	### Standing 100; Funds its cap, so the bar is te_pa_r_funds_fill, 0 to 1).
-	### 156, three to a row with 6 between: 480. The instance gives the text,
-	### its hover, and the bar's value and max.
-	type te_pa_currency = flowcontainer {
-		direction = vertical
-		ignoreinvisible = yes
-		spacing = 2
-		block "currency_tooltip" {}
-
-		textbox = {
-			autoresize = yes
-			minimumsize = { 156 -1 }
-			maximumsize = { 156 -1 }
-			align = left|nobaseline
-			using = te_pa_fontsize_row
-			block "currency_text" {}
-		}
-		widget = {
-			size = { 156 8 }
-
-			gold_progressbar_horizontal = {
-				size = { 100% 100% }
-				blockoverride "values" {
-					min = 0
-					block "currency_bar" {}
-				}
-			}
-		}
-	}
-
 	### The currencies' short bars on the row's one line (spec § 6.6; the
 	### third pass's Favor made them four): a 40 by 10 slot a bar, its hover
 	### the slot's, the bar 7 tall inside. The instance gives the hover and
