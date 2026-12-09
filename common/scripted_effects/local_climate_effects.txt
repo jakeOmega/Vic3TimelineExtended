@@ -3,9 +3,9 @@
 # (local_climate_yearly_on_action), and monthly on a state that has never had it or whose
 # felt warming has moved te_climate_refresh_step since its last refresh
 # (local_climate_first_on_action: a new game's first month, a save from before this,
-# a newly colonized or split-off state, a termination shock or a debug jump). Both are state pulses, so ROOT is the state
-# and add_modifier's multiplier reads it; on_game_started has no ROOT and would
-# apply x1 (scripting_best_practices.md § "`add_modifier { multiplier = var:X }`
+# a newly colonized or split-off state, a termination shock or a debug jump). Both are
+# state pulses, so ROOT is the state and add_modifier's multiplier reads it; on_game_started
+# has no ROOT and would apply x1 (scripting_best_practices.md § "`add_modifier { multiplier = var:X }`
 # Resolves Against ROOT").
 #
 # te_climate_penalty_applied is the penalty in force and te_climate_bonus_applied its
@@ -14,10 +14,23 @@
 # panel's Comfort rows show them. te_climate_base_penalty is the penalty before any relief,
 # for the Map Room's Base Comfort map (te_journal_maps.txt). The Harshness variables
 # (te_climate_works_applied, _farm_applied, _stress_applied) and te_climate_warming_applied
-# follow the same rule; the monthly pass keys on te_climate_warming_applied, the newest. At most one of the two modifiers applies. At 0.5 and under the state carries no modifier: the game shows
-# the percentage whole, and the attraction breakdown would list "Local Climate -0%". The tile's
-# Comfort rows gate on the same > 0.5 (a GUI has no >=), so the two agree at exactly 0.5.
+# follow the same rule; the monthly pass keys on te_climate_warming_applied, the newest.
+#
+# At most one of Comfort's two modifiers applies. At 0.5 and under the state carries no
+# modifier: the game shows the percentage whole, and the attraction breakdown would list
+# "Local Climate -0%". The tile's Comfort rows gate on the same > 0.5 (a GUI has no >=),
+# so the two agree at exactly 0.5. Harshness's three gate the same way (heat stress at 0.35
+# points, 0.5% mortality).
 te_update_local_climate_modifier = {
+	# PENDING REMOVAL at the next save-breaking vanilla patch: a save from before Unified Local Climate (2026-12-09)
+	# carries the retired regional warming bands, which nothing refreshes now. A state's first Harshness refresh
+	# takes them off, here at the head, so no pulse sees a state with both. It leaves the inert gw_regional_*
+	# variables: a remove_variable of a variable nothing sets logs "used but never set" at every load.
+	if = {
+		limit = { NOT = { has_variable = te_climate_warming_applied } }
+		remove_modifier_if_exists_effect = { MODIFIER = global_warming_tropics }
+		remove_modifier_if_exists_effect = { MODIFIER = global_warming_high_latitudes }
+	}
 	remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort }
 	remove_modifier_if_exists_effect = { MODIFIER = local_climate_amenity }
 	set_variable = { name = te_climate_penalty_applied value = te_climate_penalty }

@@ -494,5 +494,83 @@ class Traits(unittest.TestCase):
                 self.assertAlmostEqual(found[trait].get(key, 0.0), -vanilla[field] / 100, places=9, msg=(trait, field))
 
 
+BANDS = ("global_warming_tropics", "global_warming_high_latitudes")
+RETIRED_FIELDS = ("state_mortality_mult", "state_death_cause_chr_mult", "state_standard_of_living_add",
+                  "building_group_bg_agriculture_throughput_add", "building_throughput_add")
+PANEL_KEYS = ("gw_cond_penalty_tt", "gw_how_penalty", "gw_how_penalty_2", "je_world_climate_reason",
+              "global_warming_desc")
+
+
+def script_value_bodies():
+    """{name: body text} for every top-level script value in common/script_values (a block or a constant)."""
+    out = {}
+    for path in sorted((ROOT / "common" / "script_values").glob("*.txt")):
+        text = path.read_text(encoding="utf-8-sig")
+        for m in re.finditer(r"(?m)^(\w+)\s*=\s*(\{|-?[\d.]+)", text):
+            out[m.group(1)] = _block_after(text, m.start()) if m.group(2) == "{" else m.group(2)
+    return out
+
+
+class Retired(unittest.TestCase):
+    """Task 6: the latitude bands retire; Climate Warming keeps the weather, and the state harms are Local Climate's
+    (plan § Field ownership, D9)."""
+
+    def test_world_modifier_keeps_only_global_lines(self):
+        from test_local_climate_comfort import top_block
+        body = top_block(ROOT.joinpath("common", "static_modifiers", "extra_modifiers.txt")
+                         .read_text(encoding="utf-8-sig"), "global_warming") or ""
+        fields = set(re.findall(r"(?m)^\s*(\w+)\s*=", body))
+        self.assertFalse(fields & set(RETIRED_FIELDS), sorted(fields & set(RETIRED_FIELDS)))
+        self.assertIn("state_harvest_condition_wildfire_duration_mult = 0.5", body)
+
+    def test_no_band_refresh_remains(self):
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                text = path.read_text(encoding="utf-8-sig")
+                for band in BANDS:
+                    self.assertIsNone(re.search(rf"add_modifier\s*=\s*\{{\s*name\s*=\s*{band}\b", text),
+                                      (path.name, band))
+                self.assertIsNone(re.search(r"(?m)^gw_regional_\w+\s*=", text), path.name)
+
+    def test_old_save_strip(self):
+        """A save from before this carries a band on its states: the refresh takes it off before the state's first
+        Harshness application, at the head of the effect, so no pulse can re-add or race it. It leaves the old
+        gw_regional_* variables, inert, since removing a variable nothing sets logs "used but never set"."""
+        from test_local_climate_comfort import squash
+        body = Modifier().refresh()
+        strip = ("if = { limit = { NOT = { has_variable = te_climate_warming_applied } } "
+                 + " ".join(f"remove_modifier_if_exists_effect = {{ MODIFIER = {band} }}" for band in BANDS) + " }")
+        self.assertTrue(body.startswith(strip), body[:300])
+        self.assertNotIn("gw_regional", body)
+        for path in sorted((ROOT / "common" / "on_actions").glob("*.txt")):
+            text = squash(path.read_text(encoding="utf-8-sig"))
+            for band in BANDS:
+                self.assertNotIn(f"MODIFIER = {band}", text, path.name)
+
+    def test_no_latitude_gate_on_state_warming(self):
+        """Every script value the five Local Climate modifiers' stored figures read, followed through, gates on no
+        tropic and on no latitude literal: a state's warming comes from its own record."""
+        bodies = script_value_bodies()
+        seen, todo = set(), set(re.findall(r"\w+", Modifier().refresh())) & set(bodies)
+        while todo:
+            name = todo.pop()
+            seen.add(name)
+            todo |= (set(re.findall(r"\w+", bodies[name])) & set(bodies)) - seen
+        self.assertIn("te_climate_heat_stress", seen)
+        for name in sorted(seen):
+            self.assertNotIn("in_tropics", bodies[name], name)
+            # A sign test (te_climate_abs_latitude's < 0) is no gate; a band's edge (23.4, 55) is.
+            self.assertIsNone(re.search(r"latitude\w*\s*[<>]=?\s*-?(?!0\b)\d", bodies[name]), name)
+
+    def test_panel_text_names_no_band(self):
+        from test_local_climate_comfort import loc_value
+        for key in PANEL_KEYS:
+            text = loc_value(key) or ""
+            self.assertTrue(text, key)
+            for word in ("Tropical Warming", "High-Latitude", "global_warming_tropics", "global_warming_high_latitudes",
+                         "gw_regional"):
+                self.assertNotIn(word, text, key)
+
+
 if __name__ == "__main__":
     unittest.main()

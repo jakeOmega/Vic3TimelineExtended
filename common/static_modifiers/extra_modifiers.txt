@@ -1354,16 +1354,15 @@ banking_crash_intervention_capital_controls = {
 
 # ----- Global Warming severity stage (a scaling modifier the World Climate entry declares for every country) -----
 # Per degree: the entry declares it at the felt temperature anomaly, floored at 0 (je_world_climate.txt).
-# A state in the tropics or the high latitudes also carries its band's modifier below (#1681).
+# Climate Warming keeps the weather: the harvest conditions, climate refugees and dearer upkeep. Each other field has
+# one owner per cause (Unified Local Climate, docs/superpowers/plans/2026-12-09-unified-local-climate.md § "Field
+# ownership"): a state's mortality, standard of living, farms and building are its Local Climate's
+# (local_climate_works, _farming, _heat_stress, local_climate_modifiers.txt), and the cost of a climate moving faster
+# than a country adapts is gw_climate_dislocation's.
 global_warming = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
-	state_mortality_mult = 0.05
-	state_death_cause_chr_mult = 0.05
-	state_standard_of_living_add = -1.0
-	building_group_bg_agriculture_throughput_add = -0.1
 	state_migration_quota_mult = 0.01                     # climate refugees; scales: mild=2.5, moderate=5, severe=10, catastrophic=20
 	goods_input_construction_mult = 0.05                  # increased maintenance costs
-	building_throughput_add = -0.025                      # general economic disruption
 	state_harvest_condition_flood_impact_mult = 0.25
 	state_harvest_condition_flood_duration_mult = 0.25
 	state_harvest_condition_drought_impact_mult = 0.25
@@ -1386,19 +1385,17 @@ global_warming = {
 
 }
 
-# ----- Regional Climate Warming (#1681) -----
-# docs/superpowers/specs/2026-11-13-regional-climate-warming-design.md § 4.
-# On top of global_warming, per degree of the felt anomaly, on a state between the
-# tropics or 55 degrees or more from the equator; a mid-latitude state carries
-# neither. State modifiers, refreshed from the monthly state pulse by
-# gw_regional_refresh_effect (global_warming_regional_effects.txt), their one
-# refresh site, at multiplier = var:gw_regional_applied, the anomaly Climate Warming
-# applies at. The self-check reads heatwave duration (global_warming 0.5 and a band's
-# 0.25 or -0.25; the termination shock the only other carrier). Each mortality line has its
-# Causes of Death tag beside it at the same value (demographics_params.DEATH_CAUSE_TAGS,
-# "chr", as global_warming's). test_gw_regional.py pins the lines.
+# ----- Regional Climate Warming (#1681), retired -----
+# PENDING REMOVAL at the next save-breaking vanilla patch: Unified Local Climate (2026-12-09) retired both bands, and
+# nothing adds them now. They stay defined only so te_update_local_climate_modifier can take them off a save from
+# before it (local_climate_effects.txt, at the head of the refresh); delete them, their loc and their registry and
+# census entries (gen_nation_tab.py, demographics_params.py) together.
+# docs/superpowers/specs/2026-11-13-regional-climate-warming-design.md § 4 (superseded).
+# They applied on top of global_warming, per degree of the felt anomaly, to a state between
+# the tropics or 55 degrees or more from the equator. Each mortality line has its Causes of
+# Death tag beside it at the same value (demographics_params.DEATH_CAUSE_TAGS, "chr").
 
-# The tropics: heat already near what people and crops can bear.
+# The tropics: heat already near what people and crops can bear. PENDING REMOVAL (above).
 global_warming_tropics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	state_mortality_mult = 0.025
@@ -1412,7 +1409,7 @@ global_warming_tropics = {
 
 # The high latitudes: milder winters and a longer growing season, and more forest fire.
 # Totals with global_warming: mortality +2%, SoL -0.5, farms +2% a degree (its -10% farm
-# line and -2.5% on every building against +14.5% here).
+# line and -2.5% on every building against +14.5% here). PENDING REMOVAL (above).
 global_warming_high_latitudes = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_positive.dds
 	state_mortality_mult = -0.03

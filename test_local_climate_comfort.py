@@ -645,8 +645,10 @@ class Modifier(unittest.TestCase):
                          "state_migration_pull_mult = 0.01")
 
     def test_refresh_shape(self):
-        # Comfort's half opens the refresh; Harshness's follows (test_local_climate_harshness.py).
+        # Comfort's half opens the refresh, after the old-save strip; Harshness's follows
+        # (test_local_climate_harshness.py pins both).
         body = squash(top_block(EFFECTS.read_text(encoding="utf-8-sig"), EFFECT) or "")
+        body = body[body.index("} remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort") + 2:]
         self.assertStartsWith(body, "remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort } "
                                "remove_modifier_if_exists_effect = { MODIFIER = local_climate_amenity } "
                                f"set_variable = {{ name = {APPLIED} value = te_climate_penalty }} "
