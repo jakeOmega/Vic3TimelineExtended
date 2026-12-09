@@ -175,7 +175,9 @@
 	# gw_t_adapted.
 	scaling_modifiers_while_active = {
 		modifier = gw_climate_dislocation
-		value = gw_dislocation_scale
+		value = {
+			value = gw_dislocation_scale
+		}
 	}
 
 	# Weakened Monsoon: the aerosol mask's regional cost, scaled by the mask in

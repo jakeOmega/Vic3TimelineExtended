@@ -233,7 +233,7 @@ class Script(unittest.TestCase):
         from test_local_climate_comfort import squash
         entry = squash(text(ROOT / "common" / "journal_entries" / "je_global_warming.txt"))
         self.assertIn("scaling_modifiers_while_active = { modifier = gw_climate_dislocation "
-                      "value = gw_dislocation_scale }", entry)
+                      "value = { value = gw_dislocation_scale } }", entry)
         for folder in ("common", "events"):
             for path in sorted((ROOT / folder).rglob("*.txt")):
                 self.assertIsNone(re.search(r"add_modifier\s*=\s*(\{\s*name\s*=\s*)?gw_climate_dislocation\b",
@@ -252,7 +252,7 @@ class Script(unittest.TestCase):
 
 WIDGET = ROOT / "gui" / "journal_entry_widgets" / "global_warming_widget.gui"
 CELL_KEYS = ("gw_ov_dislocation_caption", "gw_ov_dislocation_word", "gw_ov_dislocation_adapted",
-             "gw_ov_dislocation_third", "gw_cond_dislocation_tt")
+             "gw_ov_dislocation_third", "gw_cond_dislocation_tt", "gw_cond_dislocation_adapted_line")
 
 
 def entry_value(name):
@@ -287,9 +287,15 @@ class Surface(unittest.TestCase):
         geoengineering ramp, a mask's first years) reads right; Adapted once the gap closes."""
         from test_local_climate_comfort import loc_value
         tooltip = loc_value("gw_cond_dislocation_tt")
-        self.assertIn(f"SelectLocalization(GreaterThan_CFixedPoint({entry_value('temperature_anomaly_display')}, "
+        # Adapted first, as the cell says it, so a seeded country never reads "0.00 °C cooler" (review, 2026-12-09); the
+        # direction nests in the false branch, the shape the tile's class chains use.
+        self.assertIn(f"SelectLocalization(GreaterThan_CFixedPoint({entry_value('gw_dislocation_min_gap')}, "
+                      f"{entry_value('gw_dislocation_gap')}), 'gw_cond_dislocation_adapted_line', "
+                      f"SelectLocalization(GreaterThan_CFixedPoint({entry_value('temperature_anomaly_display')}, "
                       f"{entry_value('gw_t_adapted_now')}), 'gw_cond_dislocation_warmer', "
-                      "'gw_cond_dislocation_cooler')", tooltip)
+                      "'gw_cond_dislocation_cooler'))", tooltip)
+        self.assertIn("adapted", loc_value("gw_cond_dislocation_adapted_line"))
+        self.assertNotIn("°C", loc_value("gw_cond_dislocation_adapted_line"))
         self.assertIn("warmer", loc_value("gw_cond_dislocation_warmer"))
         self.assertIn("cooler", loc_value("gw_cond_dislocation_cooler"))
         for value in ("gw_t_adapted_now", "temperature_anomaly_display", "gw_dislocation_rate", "gw_dislocation_scale"):
