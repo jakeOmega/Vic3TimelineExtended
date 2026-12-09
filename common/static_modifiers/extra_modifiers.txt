@@ -1404,7 +1404,7 @@ gw_climate_dislocation = {
 # nothing adds them now. They stay defined only so te_update_local_climate_modifier can take them off a save from
 # before it (local_climate_effects.txt, at the head of the refresh); delete them, their loc and their registry and
 # census entries (gen_nation_tab.py, demographics_params.py) together.
-# docs/superpowers/specs/2026-11-13-regional-climate-warming-design.md § 4 (superseded).
+# docs/superpowers/archive/specs/2026-11-13-regional-climate-warming-design.md § 4 (superseded).
 # They applied on top of global_warming, per degree of the felt anomaly, to a state between
 # the tropics or 55 degrees or more from the equator. Each mortality line has its Causes of
 # Death tag beside it at the same value (demographics_params.DEATH_CAUSE_TAGS, "chr").

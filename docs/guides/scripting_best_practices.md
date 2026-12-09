@@ -6488,7 +6488,7 @@ way in the game. A building's `possible` is in state scope, so `in_tropics = yes
 wide: on the space elevator's site it roughly doubled the eligible states (about 183 against the hand-kept 92), and
 the owner kept the list (2026-11-12, #1672). No trigger tests a latitude beyond the tropics' edge: for one, read the record's
 `te_climate_abs_latitude` (whole degrees, an if-chain over every state region, so read it once and store the answer),
-as Regional Climate Warming's high-latitude band does (`gw_regional_band_value`, #1681).
+as Regional Climate Warming's high-latitude band did (`gw_regional_band_value`, #1681, retired 2026-12-09).
 
 ## A New Building Hires a Tenth of a Level's Jobs a Week, and a Building Group's `max_hiring_rate = 1.0` Did Not Change That (1.15.1, Measured)
 

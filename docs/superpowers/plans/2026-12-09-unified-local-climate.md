@@ -8,7 +8,7 @@
 
 **Tech Stack:** Paradox script (`common/`, `events/`, `gui/`, loc YAML). Python 3.12 for the calibration mirror and the model, unittest/pytest, and the `ScriptValues` interpreter in `test_local_climate_comfort.py`.
 
-**Spec:** `docs/superpowers/specs/2026-12-09-unified-local-climate-design.md` (the owner's brief, as given). Background: `docs/systems/mod_systems/local_climate.md`, `docs/systems/mod_systems/global_warming.md`, and the regional-warming spec it retires, `docs/superpowers/specs/2026-11-13-regional-climate-warming-design.md`.
+**Spec:** `docs/superpowers/specs/2026-12-09-unified-local-climate-design.md` (the owner's brief, as given). Background: `docs/systems/mod_systems/local_climate.md`, `docs/systems/mod_systems/global_warming.md`, and the regional-warming spec it retires, `docs/superpowers/archive/specs/2026-11-13-regional-climate-warming-design.md`.
 
 ## Global Constraints
 

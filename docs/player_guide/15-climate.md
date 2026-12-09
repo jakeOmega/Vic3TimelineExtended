@@ -180,10 +180,8 @@ multiplied by the current anomaly (read again every few days), after any aerosol
 ([Aerosol Injection](#aerosol-injection)). It comes from a second journal entry,
 World Climate, which opens at 0.1 °C as Global Warming does and holds nothing to
 choose: it is the world's climate, shared by every country, and lists them all.
-At 1 °C the modifier is:
+Climate Warming is the weather. At 1 °C the modifier is:
 
-- +5% mortality and −1 standard of living in every state;
-- −10% farm throughput and −2.5% throughput for every building;
 - +5% construction goods used by buildings;
 - +1% migration quota, as climate refugees move;
 - 25% worse floods, droughts, extreme winds and torrential rains, and 50% worse
@@ -193,36 +191,33 @@ heatwaves and wildfires, in both impact and duration;
 harvest conditions that help.
 
 At 2 °C every line doubles, and at 3 °C it triples. The Warming Penalty box at
-the top of the entry shows today's standard of living and mortality lines; hover
-it for every line and the multiplier.
+the top of the entry shows how much worse droughts and heatwaves are today;
+hover it for every line and the multiplier.
 
-Warming does not fall on every state alike. On top of Climate Warming, and at
-the same multiplier, a state between the tropics carries Tropical Warming and a
-state 55° or more from the equator carries High-Latitude Warming; a state
-between the two carries neither. The high latitudes are in practice the far
-north: Scandinavia, Finland, the Baltic, Scotland and Ulster, Iceland,
-Greenland, Russia from Moscow and Kazan northward, Siberia, Alaska and northern
-Canada. With Climate Warming, each degree comes to the figures below; the
-throughput rows count the −2.5% every building takes:
+What warming does to people and harvests follows each state's own [local
+climate](08-states.md#local-climate). Warming makes the hottest days hotter,
+and where they pass what the body can bear, a state takes Extreme Heat: more
+deaths, a lower standard of living and poorer farms, worse with each degree.
+No technology eases it, since air conditioning cools rooms, not fields or
+streets. At +2 °C a state such as Delhi takes about +7% mortality, −1.2
+standard of living and −17% farm output, and Georgia about +5% mortality and
+−11% farm output, while London and Bavaria take nothing. A cold state gains
+instead: its winters thaw, so the cold that holds back its farms and building
+eases. Warming also moves each state's comfort: hot states lose more migration
+pull to heat, and cold states less to cold. A country whose people live mostly
+in hot, humid places feels warming first and hardest, and has the most reason to
+adopt Climate Adaptation early.
 
-| Per 1 °C | Tropics | Mid-latitudes | High latitudes |
-|---|---|---|---|
-| Mortality | +7.5% | +5% | +2% |
-| Standard of living | −1.5 | −1 | −0.5 |
-| Farm throughput | −17.5% | −12.5% | +2% |
-| Plantation throughput | −7.5% | −2.5% | −2.5% |
-| Heatwaves | 75% worse | 50% worse | 25% worse |
-| Frost | 15% milder | 15% milder | 30% milder |
-| Wildfire impact | 50% worse | 50% worse | 75% worse |
-
-Each state lists its band's modifier among its own. The Warming Penalty hover
-gives both bands' lines and how many of your states carry each. A country whose
-people live mostly between the tropics feels warming first and hardest, and has
-the most reason to adopt Climate Adaptation early.
-
-Warming also moves every state's [local climate](08-states.md#local-climate):
-hot days and winters rise, winters most near the poles, so hot states lose
-more migration pull to heat and cold states less to cold.
+A country's farms, towns and trades are also built for the climate they know.
+Each country is adapted to some temperature, and each year it closes 5% of the
+gap between that and the warming it feels, or 10% under Climate Adaptation.
+While a gap remains it carries Climate Dislocation: for each degree of gap,
+−4% throughput in every building, −15% farm and plantation output, and −5%
+construction and infrastructure, counting at most 2 °C. Steady warming holds the
+gap near 0.6 °C without Climate Adaptation and 0.3 °C with it. A sudden change,
+such as the aerosols ending, opens a wide gap that takes decades to close, and a
+sudden cooling costs as much as a sudden warming. The Climate Dislocation box on
+the dashboard gives yours.
 
 ## The climate dashboard
 
@@ -235,11 +230,13 @@ it has no status line: the overview carries the tier and the readings.
 ![The Climate tab of the Market panel with a tier in force: the overview (tier, Market Leader, the warming penalty, the Temperature bar and its threshold line, the emissions table and the two pies) and Mitigation Policies.](images/global_warming_tab.png)
 
 The overview opens with boxes, two to a row: Warming, the tier and where the
-next one begins (hover it for what the tier means); Warming Penalty, today's
-standard of living and mortality lines of the Climate Warming modifier; and
-Market, Leader or Member, which says whether you set fossil-fuel tariffs. A
-Treaty box, Bound with repeals locked, joins them while an Emissions Reduction
-treaty binds you.
+next one begins (hover it for what the tier means); Warming Penalty, how much
+worse droughts and heatwaves are under the Climate Warming modifier; Climate
+Dislocation, the gap between the warming you feel and the climate you are
+adapted to and what it costs your farms, or Adapted (hover it for whether it is
+warmer or cooler, your adaptation rate and every line); and Market, Leader or
+Member, which says whether you set fossil-fuel tariffs. A Treaty box, Bound
+with repeals locked, joins them while an Emissions Reduction treaty binds you.
 
 Below them is the Temperature bar, from 0 to 4 °C, with a headline such as
 "1.61 → 1.81 °C (+0.02/yr)": the anomaly now, the anomaly in ten years if every
@@ -325,7 +322,7 @@ fuels.
 | Carbon Tax | National | none | Industrial emissions −20%; coal and oil output −10%; taxes on oil extraction doubled, manufacturing taxes +10%. |
 | Renewable Investment | National | none | Industrial emissions −15%; household emissions −25%; Renewable Energy Plants +20% throughput; conventional power plants −10% throughput; hydro, nuclear, fusion and renewable plants built 25% faster. Costs 0.5% of GDP a year, listed under Climate Policy in the Budget panel's Breakdown tab. |
 | Emission Standards | National | 200 | Industrial emissions −10%; generated pollution −25%; −5% throughput for every building. |
-| Climate Adaptation | National | 250 | Mortality −2.5% and standard of living +1 in every state. |
+| Climate Adaptation | National | 250 | Climate Dislocation's gap closes 10% a year instead of 5%; droughts, heatwaves and floods 25% less harmful. |
 | Reforestation Subsidies | National | 100 | Farm throughput +5%; droughts and floods 25% weaker and shorter. |
 | Carbon Removal Support | National | 100 | Carbon Conversion Works require subsidies and gain +5% throughput; Environmental Movement radicalism −5 percentage points. |
 | Public Transit | National | 150 | Transportation output +10%; oil input −5%; infrastructure built 10% faster; pops' automobiles add less infrastructure. |
@@ -373,8 +370,8 @@ Once you start, stopping is expensive unless others keep flying.
 The haze has two more costs. A country whose capital lies in South Asia, the
 Himalayas, Indochina, Indonesia, southern China or West Africa carries Weakened
 Monsoon while any mask is up: for each degree masked, −5% farm throughput and
-droughts 25% worse and longer. That takes back half the farm relief the mask
-brings there and all of its drought relief. And other countries object: those in
+droughts 25% worse and longer. That takes back part of the farm relief the
+mask brings there, through cooler hot days, and all of its drought relief. And other countries object: those in
 the monsoon regions, and those that would not run it themselves (their will for
 it, below, is more than 15 points short of its threshold), each lose 10 relations
 with a country that starts it, and 5 more every January while it keeps it up.
@@ -390,7 +387,7 @@ every policy it keeps a score, its will, and compares it with that policy's
 threshold in the table below. Every policy's will starts from a shared core: 20
 points per degree of warming beneath any aerosol haze (at most 100), 15 more with the Ministry of the
 Environment established, and 8 more if an environmentalist leads an interest
-group in government. Five signals then push it up or down, weighted by who each
+group in government. Six signals then push it up or down, weighted by who each
 policy costs or helps:
 
 - laissez-faire economics, against every policy;
@@ -400,7 +397,8 @@ policy costs or helps:
 but counts against Climate Adaptation and Reforestation Subsidies;
 - how far the market is a net exporter of coal and oil, strongly against
 Fossil-Fuel Divestment, the Carbon Tax and Fossil-Fuel Tariffs, and mildly
-against Renewable Investment, Public Transit and Emission Standards.
+against Renewable Investment, Public Transit and Emission Standards;
+- the gap Climate Dislocation leaves, for Climate Adaptation alone.
 
 Aerosol Injection turns most of them around: laissez-faire, industrialists in
 government and fuel exports count for it, since it asks nothing of industry, and
@@ -437,8 +435,8 @@ at most one of the seven lapse a year, unless it is short of authority.
 | Aerosol Injection | 60 |
 | Fossil-Fuel Divestment | 70 |
 
-In practice most countries take up Climate Adaptation around 1.25 °C if they
-have the authority, countries with an environment ministry move early, and
+In practice most countries take up Climate Adaptation a little above 1 °C if
+they have the authority, countries with an environment ministry move early, and
 Fossil-Fuel Divestment is rare below 3 °C. A laissez-faire oil exporter may
 never divest, but is the likeliest to fly aerosols, from about 1.6 °C with
 industrialists in government; most countries wait for 3 °C.
