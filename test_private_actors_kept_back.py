@@ -23,6 +23,7 @@ import re
 import unittest
 
 from test_private_actors_suit import Engine, Scope, block, gui_type, no_comments, text
+from gui_test_helpers import pa_gui
 
 CORE_VALUES = "common/script_values/te_pa_core_values.txt"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
@@ -236,7 +237,7 @@ class TextTest(unittest.TestCase):
     """Each hover names what it says, binds where the GUI shows it, and says nothing as the player on a public tab."""
 
     def test_the_hovers_are_bound(self):
-        widgets = text("gui/te_pa_widgets.gui")
+        widgets = pa_gui()
         self.assertIn('tooltip = "te_pa_row_funds_tt"', gui_type("te_pa_page_currencies"))
         self.assertIn('tooltip = "te_pa_ov_kb_tt"', gui_type("te_pa_overview_panel"))
         self.assertIn("text = \"[Country.GetCustom('te_pa_ov_kb_line')]\"", gui_type("te_pa_overview_panel"))

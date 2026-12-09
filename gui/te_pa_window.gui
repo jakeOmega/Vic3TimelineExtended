@@ -1,0 +1,3274 @@
+﻿### Private Actors: the Private Actors window (te_pa_actor_popup, which
+### gui/te_popups.gui instances; the comment before it is the window's
+### contract) and a firm's page, section by section (te_pa_page_*). A
+### holding's card is in gui/te_pa_cards.gui, the grant picker's shapes in
+### gui/te_pa_grants.gui, a movement actor's page in gui/te_pa_movement.gui,
+### and what more than one of them draws in gui/te_pa_widgets.gui, which
+### lists the library. The data every page reads: gui/te_pa_tab.gui's
+### header. System: docs/systems/mod_systems/private_actors.md § The Window.
+
+types te_pa_window_types
+{
+	### ----------------------------------------------------------------------
+	### THE PRIVATE ACTORS WINDOW (the second pass, Task W2; spec § 6.6, the
+	### owner: "an Actor window, similar to the Space Race's Colony and Fleet
+	### windows"). The country's firms at the left, one a button with the
+	### petition mark; the shown firm's page at the right. Opened by a roster
+	### row's arrow (te_pa_firm_open_button: te_pa_actor_focus names the firm,
+	### its company's GetNameNoFormatting, and te_popup = pa_actor opens the
+	### window); instanced in te_popups (gui/te_popups.gui).
+	###
+	### DATA. The content sits under the tab's scope-free gate
+	### (te_window_private_actors_tab_sgui, the game rule) with the player as
+	### Country on the same block, as the Colonies window's does (gotchas #22,
+	### #29). The list and the pages are each a datamodel of the player's
+	### te_pa_rows: an item a row container (Scope.GetScriptContainer). A page
+	### sits under its row's item, shown only while te_pa_actor_focus names its
+	### firm, so only the shown firm's page is built and read.
+	###
+	### A PAGE READS ITS ROW. Every figure is the row's copy of its firm
+	### (ScriptContainer.GetVariableValue('te_pa_r_*'), te_pa_row_sync) or a
+	### value on the row (te_pa_window_values.txt and the tab's te_pa_row_*),
+	### and a tooltip inside it reads the row, the company or a state or
+	### building reached from them, a ledger or Abroad line, or a scripted
+	### GUI, never Country (gotcha #24). The petition box is the exception: it
+	### reads the country's move, under datacontext = "[GetPlayer]" set inside
+	### the item (te_pa_page_petition). Every part draws at 0: a bar at 0, a
+	### card with no ceiling line, "Not read yet" over a section whose every
+	### figure is 0 (a firm before its first turn or quarter on this build).
+	###
+	### SECRETS (§ 4.6). The row holds what the state knows: a secret holding
+	### reads 0 there, so it ranks 0 and draws no card; a concession kept
+	### quietly is left out of the card's list and the counts; Recent shows
+	### only the ledger lines whose author is known.
+	###
+	### ANOTHER COUNTRY'S FIRM. Deferred: the window opens on the player's own
+	### firms only, from the tab's arrow, which sits under te_own_country_only
+	### (spec § 6.6 has another country's firm open the same page without the
+	### buttons; the page would need its list from that country, and
+	### National Info a way to open it). Every control on the page sits under
+	### te_own_country_only and the observer test even so.
+	###
+	### WIDTHS. The window's 1840 less its margins (2 x 35) leaves 1770 for two
+	### scroll boxes side by side, each with vanilla's scrollbar of 8 (the
+	### owner, 2026-12-02: the list scrolls apart from the page): the list's
+	### 240 (212 between margins of 10) and the page's 1528 (480 + 30 + 480 +
+	### 30 + 480 = 1500 between margins of 10, 2 to spare in the window). The
+	### owner, 2026-12-08: "we can fairly size for at least 1920x1080, so ...
+	### three columns instead of 2, so 1900" and "if it is draggable, you can
+	### drag it out of the way of something else you are looking at"; three
+	### columns of the 480 the cells were built for (the plan's 1300 held 472,
+	### the tab's 480 types and the petition box fit these) and the 30 the
+	### library's columns keep apart come to 1838, so 1840, not the 1900 whose
+	### 60 more would be dead space. The height is a share of the screen, 90%,
+	### so a taller screen shows more of the two scroll boxes before they
+	### scroll. Rows 17, headings 20; test_private_actors_window holds each
+	### fixed cell to its longest text.
+	### ----------------------------------------------------------------------
+	type te_pa_actor_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'pa_actor')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_pa_aw_title"
+		}
+		blockoverride "popup_size" {
+			size = { 1840 90% }
+		}
+		### Hidden while the grant picker is up over the window (its key,
+		### te_pa_pv_pick), so Escape and a click outside close the picker
+		### alone, as the Fleets window's close buttons hide under its pickers.
+		blockoverride "popup_close" {
+			visible = "[Not( GetVariableSystem.Exists('te_pa_pv_pick') )]"
+			onclick = "[GetVariableSystem.Clear('te_popup')]"
+		}
+		### Two scroll boxes in place of the shell's one (the owner, 2026-12-02:
+		### "it'd be nice to have the firms list on the left on a different
+		### scrollbox than the main section"): the body's list and page each
+		### scroll by themselves (te_pa_actor_popup_body), so scrolling a long
+		### page never carries the list off view. The shell's popup_scroll
+		### block holds the scrollarea a popup otherwise scrolls in.
+		blockoverride "popup_scroll" {
+			hbox = {
+				visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				datacontext = "[GetPlayer]"
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+
+				te_pa_actor_popup_body = {}
+			}
+			vbox = {
+				visible = "[Not( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 10 6 }
+
+				te_pa_note = {
+					text = "te_pa_aw_off"
+				}
+				expand = {}
+			}
+		}
+	}
+
+	### The window's content: at the left how many firms the country has and
+	### each on a button, a click showing its page; beside them the shown
+	### firm's page, or one line while none is chosen. A firm the window was
+	### opened on that has since gone shows no page; its neighbours are a click
+	### away at the left. The list and the page are two scrollareas, each
+	### scrolled by itself (the owner, 2026-12-02: scrolling down a firm with
+	### many holdings carried the top of the list off view): an hbox that
+	### fills the window under its header, the list's box a fixed 240, the
+	### page's the rest, as vanilla's building browser keeps its filters'
+	### scrollarea beside its list (size = { 434 -1 }, expanding down).
+	type te_pa_actor_popup_body = hbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+
+		### The list's own scroll box: 240, its 212 between margins of 10 and
+		### vanilla's scrollbar of 8 (vertical_scrollbar's min_width).
+		scrollarea = {
+			size = { 240 -1 }
+			layoutpolicy_horizontal = fixed
+			layoutpolicy_vertical = expanding
+			scrollbaralign_vertical = right
+			scrollbarpolicy_horizontal = always_off
+
+			scrollwidget = {
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					margin = { 10 6 }
+
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						minimumsize = { 212 -1 }
+
+						### The chassis S3: the movement actors above the firms, under their
+						### own heading, only while the country has one.
+						te_pa_ma_actor_list = {}
+						widget = {
+							size = { 212 30 }
+
+							textbox = {
+								parentanchor = left|vcenter
+								autoresize = yes
+								max_width = 130
+								align = left|nobaseline
+								using = te_pa_fontsize_heading
+								default_format = "#title"
+								text = "te_pa_roster_header"
+							}
+							textbox = {
+								parentanchor = right|vcenter
+								autoresize = yes
+								max_width = 74
+								align = right|nobaseline
+								using = te_pa_fontsize_row
+								tooltip = "te_pa_ov_firms_tt"
+								text = "te_pa_roster_count"
+							}
+							divider_clean = {
+								parentanchor = bottom|left
+								blockoverride "size" {
+									size = { 212 2 }
+								}
+							}
+						}
+						textbox = {
+							visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_pa_rows') )]"
+							autoresize = yes
+							multiline = yes
+							maximumsize = { 212 -1 }
+							align = left|nobaseline
+							using = te_pa_fontsize_row
+							default_format = "#lore"
+							text = "te_pa_roster_none"
+						}
+						flowcontainer = {
+							datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 2
+
+							item = {
+								te_pa_actor_switch_row = {
+									datacontext = "[Scope.GetScriptContainer]"
+								}
+							}
+						}
+					}
+				}
+			}
+
+			scrollbar_vertical = {
+				using = vertical_scrollbar
+			}
+			scrollbar_horizontal = {
+				using = horizontal_scrollbar
+			}
+		}
+		### The page's: the rest of the window's 1770 inside its margins,
+		### 1528, which holds the page's 1500 between margins of 10 and its
+		### scrollbar.
+		scrollarea = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			scrollbaralign_vertical = right
+			scrollbarpolicy_horizontal = always_off
+
+			scrollwidget = {
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					margin = { 10 6 }
+
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						minimumsize = { 1500 -1 }
+
+						te_pa_note = {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_focus') )]"
+							text = "[SelectLocalization( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ), 'te_pa_aw_pick', 'te_pa_ma_aw_pick' )]"
+						}
+						### The QoL pass's cross-links: another country's firm, read-only
+						### (te_pa_firm_view_button). Its row is the one item of our own
+						### te_pa_view_rows, and its page sits under its own country's
+						### datacontext (its capital's, te_pa_view_cap, gotcha #15's stored
+						### capital), so every control on it (te_own_country_only) hides and
+						### its concessions read its country's lists. Our own pages hide
+						### meanwhile.
+						flowcontainer = {
+							visible = "[And( GetVariableSystem.Exists('te_pa_actor_foreign'), GetPlayer.MakeScope.Var('te_pa_view_cap').IsSet )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							flowcontainer = {
+								datacontext = "[GetPlayer.MakeScope.Var('te_pa_view_cap').GetState.GetCountry]"
+								direction = vertical
+								ignoreinvisible = yes
+								spacing = 6
+
+								te_pa_note = {
+									tooltip = "te_pa_aw_foreign_tt"
+									text = "te_pa_aw_foreign"
+								}
+								flowcontainer = {
+									datamodel = "[GetPlayer.MakeScope.GetList('te_pa_view_rows')]"
+									direction = vertical
+									ignoreinvisible = yes
+
+									item = {
+										flowcontainer = {
+											datacontext = "[Scope.GetScriptContainer]"
+											direction = vertical
+											ignoreinvisible = yes
+
+											te_pa_actor_page = {}
+										}
+									}
+								}
+							}
+						}
+						flowcontainer = {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
+							datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							item = {
+								flowcontainer = {
+									datacontext = "[Scope.GetScriptContainer]"
+									visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
+									direction = vertical
+									ignoreinvisible = yes
+
+									te_pa_actor_page = {}
+								}
+							}
+						}
+						### The chassis S3: a movement actor's page, from its own list
+						### (te_pa_ma_rows), built only while the focus names its
+						### movement, as a firm's page is.
+						flowcontainer = {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
+							datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							item = {
+								flowcontainer = {
+									datacontext = "[Scope.GetScriptContainer]"
+									visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+									direction = vertical
+									ignoreinvisible = yes
+
+									te_pa_ma_page = {}
+								}
+							}
+						}
+					}
+				}
+			}
+
+			scrollbar_vertical = {
+				using = vertical_scrollbar
+			}
+			scrollbar_horizontal = {
+				using = horizontal_scrollbar
+			}
+		}
+	}
+
+	### A firm in the window's list: its company's icon, its name and the
+	### petition mark while its petition is under way, on a button
+	### (clean_button, as the Colonies window's list), greyed for the firm
+	### shown; its hover gives the name whole (te_pa_aw_switch_tt). 212: 4 + 28
+	### + 4 + 150 + 4 + 18 + 4. The name wraps rather than ending in "..."
+	### (style rule 3): two lines at the row font fill the row's 44 and hold a
+	### name such as "East Roman Plantations Inc.", and a longer one, up to the
+	### 78 letters of a dynamic "Synthetic Fuels & Rubber Conglomerate of Union
+	### of European Socialist Republics", takes more lines while the row grows
+	### to them, as vanilla's war goal list does (add_wargoal_type_item: a
+	### container with resizeparent sizes its button). Only a single word wider
+	### than the line, as in a few German companies' names
+	### ("Maschinenfabriks-Gesellschaft"), can still elide, and the hover holds
+	### it. The mark reads the country's move live, as the roster's row does (a
+	### widget's visible sees the whole chain); its hover reads nothing.
+	type te_pa_actor_switch_row = button {
+		using = clean_button
+		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
+		tooltip = "te_pa_aw_switch_tt"
+
+		container = {
+			resizeparent = yes
+			minimumsize = { 212 44 }
+			maximumsize = { 212 -1 }
+
+			icon = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+				position = { 4 0 }
+				size = { 28 28 }
+				parentanchor = left|vcenter
+				texture = "[Company.GetCompanyType.GetIcon]"
+			}
+			textbox = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+				position = { 36 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 150 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				raw_text = "[Company.GetNameNoFormatting]"
+			}
+			widget = {
+				position = { 190 0 }
+				size = { 18 18 }
+				parentanchor = left|vcenter
+				visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
+
+				icon = {
+					visible = "[ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )]"
+					size = { 18 18 }
+					parentanchor = center
+					texture = "gfx/interface/icons/private_actors_icons/petition.dds"
+					tooltip = "te_pa_aw_petition_mark_tt"
+				}
+			}
+		}
+	}
+
+	### One firm's page (the row's container the datacontext): three 480
+	### columns, 30 between (the owner, 2026-12-08: the window sized for a
+	### 1920 x 1080 screen, so three columns where it had two). A movement's
+	### page has the same three (te_pa_ma_page; the owner, 2026-12-08: "We
+	### should standardize between movements and firms"). The first, the
+	### actor itself: who it is and its posture, its currencies, each closed
+	### to its figure and bar, and its holdings as cards, the most pressing
+	### first, each closed to its head. The second, what passes between it
+	### and the government, then why it acts: its petition, its requests, the
+	### state's actions on it, its goals, Market Power, Boldness and the
+	### interest groups it is tied to. The third: its privileges and
+	### liabilities, its property and its recent ledger lines. The columns
+	### are as long as their sections; no section moves between columns by
+	### itself.
+	type te_pa_actor_page = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 30
+
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 10
+			minimumsize = { 480 -1 }
+
+			te_pa_page_header = {}
+			te_pa_page_currencies = {}
+			te_pa_page_holdings = {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 10
+			minimumsize = { 480 -1 }
+
+			te_pa_page_petition = {}
+			te_pa_page_favors = {}
+			te_pa_page_firm = {}
+			te_pa_page_goals = {}
+			te_pa_page_power = {}
+			te_pa_page_boldness = {}
+			te_pa_page_ties = {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 10
+			minimumsize = { 480 -1 }
+
+			te_pa_page_grants = {}
+			te_pa_page_property = {}
+			te_pa_page_recent = {}
+		}
+	}
+
+	### Playtest notes P6, the second step (the plan's decision P-f): the
+	### standing orders' override on a firm's or an organization's page, the
+	### exception to the country's rule set on the tab. The setting in force
+	### at the left in the posture's cell (192; "Standing Orders: Follow" is
+	### about 215 at 17, so it shrinks toward 15 before it elides), read live
+	### from the record (te_pa_ord_row_exempt); then its two modes as buttons,
+	### Follow Orders and Exempt, 140 each (140 + 4 + 140 = 284, the
+	### posture's three buttons' width), the setting in force grayed, own
+	### country only and not for an observer. The instance gives the label's
+	### hover and each button's scripted GUI and hover.
+	type te_pa_ord_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 4
+
+		widget = {
+			size = { 192 28 }
+			block "ord_row_label" {}
+
+			textbox = {
+				size = { 192 28 }
+				fontsize_min = 15
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ), 'te_pa_page_ord_exempt', 'te_pa_page_ord_follow' )]"
+			}
+		}
+		widget = {
+			using = te_own_country_only
+			size = { 284 28 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = horizontal
+				spacing = 4
+
+				button = {
+					using = default_button_action
+					size = { 140 28 }
+					block "ord_follow" {}
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 132
+						using = te_pa_fontsize_row
+						text = "te_pa_ord_follow_btn"
+					}
+				}
+				button = {
+					using = default_button_action
+					size = { 140 28 }
+					block "ord_exempt" {}
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 132
+						using = te_pa_fontsize_row
+						text = "te_pa_ord_exempt_btn"
+					}
+				}
+			}
+		}
+	}
+
+	### The page's head: the company's icon (vanilla's company tooltip; a
+	### click closes the window and opens its panel), its name and the map
+	### button (its holdings on the Map Room's One Firm map); its posture
+	### with the three buttons that set it (192, 4, 284: the posture's
+	### scripted GUIs, rooted on the player with the row as te_pa_row); its
+	### executive; where it is (its headquarters' state, and its works' state
+	### where they differ, § 6.4; the first version's seat until the rules
+	### track has read the headquarters); its goal and the reason's keyword.
+	type te_pa_page_header = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		widget = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+			size = { 480 44 }
+
+			button = {
+				size = { 40 40 }
+				parentanchor = left|vcenter
+				texture = "[Company.GetCompanyType.GetIcon]"
+				onclick = "[GetVariableSystem.Clear('te_popup')]"
+				onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
+
+				tooltipwidget = {
+					FancyTooltip_Company = {}
+				}
+
+				### Vanilla's go-to arrow on its corner, so the icon reads as the
+				### button it is (the owner, 2026-12-08: "make clearer that the
+				### icon next to the movement or firm is a button"); see-through,
+				### so the click and the hover stay the icon's.
+				button_icon_goto = {
+					size = { 20 20 }
+					parentanchor = bottom|right
+					position = { 4 4 }
+					alwaystransparent = yes
+				}
+			}
+			textbox = {
+				position = { 48 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 395 44 }
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				raw_text = "[Company.GetNameNoFormatting]"
+			}
+			### The firm's holdings on the Map Room's One Firm map (te_map_widgets.gui), 8 right of the name's 395.
+			te_jmap_fp_map_button = {}
+		}
+		divider_clean = {
+			blockoverride "size" {
+				size = { 480 2 }
+			}
+		}
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+
+			### The posture in force: its icon 24 (te_pa_r_posture 1 Favored,
+			### -1 Restrained, else Tolerated, as te_pa_posture_name reads it),
+			### 4, its word 164: 192.
+			widget = {
+				size = { 192 28 }
+				tooltip = "te_pa_row_posture_tt"
+
+				icon = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/posture_favored.dds"
+				}
+				icon = {
+					visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/posture_tolerated.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/posture_restrained.dds"
+				}
+				### "Posture: Restrained" is about 161 at 17: it shrinks toward 15
+				### before it elides, as the overview's firm name does.
+				textbox = {
+					position = { 28 0 }
+					size = { 164 28 }
+					fontsize_min = 15
+					elide = right
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					text = "te_pa_row_posture"
+				}
+			}
+			widget = {
+				using = te_own_country_only
+				size = { 284 28 }
+
+				flowcontainer = {
+					visible = "[Not( GetMetaPlayer.IsObserver )]"
+					direction = horizontal
+					spacing = 4
+
+					button = {
+						using = default_button_action
+						size = { 92 28 }
+						datacontext = "[GetScriptedGui('te_pa_posture_favored_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_posture_favored_btn_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 84
+							using = te_pa_fontsize_row
+							text = "te_pa_posture_favored_btn"
+						}
+					}
+					button = {
+						using = default_button_action
+						size = { 92 28 }
+						datacontext = "[GetScriptedGui('te_pa_posture_tolerated_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_posture_tolerated_btn_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 84
+							using = te_pa_fontsize_row
+							text = "te_pa_posture_tolerated_btn"
+						}
+					}
+					button = {
+						using = default_button_action
+						size = { 92 28 }
+						datacontext = "[GetScriptedGui('te_pa_posture_restrained_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_posture_restrained_btn_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 84
+							using = te_pa_fontsize_row
+							text = "te_pa_posture_restrained_btn"
+						}
+					}
+				}
+			}
+		}
+		### Playtest notes P6, the second step: whether the standing orders
+		### act on this firm (te_pa_ord_row).
+		te_pa_ord_row = {
+			blockoverride "ord_row_label" {
+				tooltip = "te_pa_page_ord_tt"
+			}
+			blockoverride "ord_follow" {
+				datacontext = "[GetScriptedGui('te_pa_ord_follow_sgui')]"
+				tooltip = "te_pa_ord_follow_btn_tt"
+			}
+			blockoverride "ord_exempt" {
+				datacontext = "[GetScriptedGui('te_pa_ord_exempt_sgui')]"
+				tooltip = "te_pa_ord_exempt_btn_tt"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_row_exec_tt"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_row_exec', 'te_pa_row_exec_none' )]"
+		}
+		### Where it is: the headquarters' state once a turn has found it
+		### (te_pa_r_hq_state, te_pa_read_seat), and the works' state beside it
+		### where the two differ (te_pa_r_seat_hq 0); with none found, the seat
+		### alone.
+		flowcontainer = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_hq_state')]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_cell = {
+					minimumsize = { 212 -1 }
+					maximumsize = { 212 -1 }
+					tooltip = "te_pa_aw_hq_tt"
+					text = "te_pa_aw_hq"
+				}
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_hq_state').GetState]"
+				}
+			}
+			flowcontainer = {
+				visible = "[And( ScriptContainer.HasVariable('te_pa_r_seat'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_seat_hq'), '(CFixedPoint)0' ) )]"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_cell = {
+					minimumsize = { 212 -1 }
+					maximumsize = { 212 -1 }
+					tooltip = "te_pa_aw_works_tt"
+					text = "te_pa_aw_works"
+				}
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState]"
+				}
+			}
+		}
+		te_pa_line = {
+			visible = "[And( Not( ScriptContainer.HasVariable('te_pa_r_hq_state') ), Not( ScriptContainer.HasVariable('te_pa_r_seat') ) )]"
+			tooltip = "te_pa_det_seat_tt"
+			text = "te_pa_det_seat_none"
+		}
+		te_pa_linked_line = {
+			visible = "[And( Not( ScriptContainer.HasVariable('te_pa_r_hq_state') ), ScriptContainer.HasVariable('te_pa_r_seat') )]"
+			blockoverride "linked_text" {
+				tooltip = "te_pa_det_seat_tt"
+				text = "te_pa_det_seat"
+			}
+			blockoverride "linked_goto" {
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState]"
+				}
+			}
+		}
+		### Its goal and the reason's keyword while it has one, each a game
+		### concept's link (te_pa_goal_link, te_pa_reason_keyword).
+		te_pa_line = {
+			tooltip = "te_pa_row_goal_kw_tt"
+			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' ), 'te_pa_aw_goal', 'te_pa_aw_goal_none' )]"
+		}
+		### The third pass's laws track (L5): its campaign for a law while it
+		### has one, the law with the Politics panel's arrow, its chance at its
+		### last turn against the line it petitions at, and what holds it; the
+		### hover names the movement with most support against the law and its
+		### mood (te_pa_r_camp_*, the row's copy: te_pa_camp_row_sync).
+		te_pa_linked_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_camp_law'), '(CFixedPoint)0' )]"
+			blockoverride "linked_text" {
+				tooltip = "te_pa_aw_camp_tt"
+				text = "te_pa_aw_camp"
+			}
+			blockoverride "linked_goto" {
+				te_pa_law_goto = {}
+			}
+		}
+		### The summary (the owner, 2026-12-02): Favor, the cartel, Market
+		### Power, Boldness and Grievance, read without scrolling.
+		te_pa_page_summary = {}
+		### The Watch line (the QoL pass's foreshadowing): what its next turn
+		### or quarter may change, an item a line, shown only while something
+		### is near a line (te_pa_page_watch_n). Every item is the row's copy
+		### of what the state knows (te_pa_watch_write), so nothing secret is
+		### foretold.
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_watch_n'), '(CFixedPoint)0' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+			margin_top = 2
+
+			te_pa_line = {
+				tooltip = "te_pa_watch_tt"
+				text = "te_pa_watch_head"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_goal'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_goal_tt"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_goal_gap'), '(CFixedPoint)0' ), 'te_pa_watch_goal', 'te_pa_watch_goal_ahead' )]"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_cartel'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_cartel_tt"
+				text = "te_pa_watch_cartel"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_relief'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_relief_tt"
+				text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_relief'), '(CFixedPoint)2' ), 'te_pa_watch_relief_wait', 'te_pa_watch_relief_near' )]"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_cn'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_cn_tt"
+				text = "te_pa_watch_cn"
+			}
+			### Issue #2160: a holding under a rival's pressure near its ceiling.
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_rv'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_rv_tt"
+				text = "te_pa_watch_rv"
+			}
+		}
+	}
+
+	### The summary at the head of a firm's page (the owner, 2026-12-02: "add
+	### a few of the most critical pieces of info ... to the top summary, so
+	### they can be viewed without scrolling"): the owner's five, in the
+	### owner's order, a line each under a rule, each with its section's own
+	### hover. A meter where the section has one: Favor's (the same
+	### te_pa_page_meter as its section), the cartel's strength with its
+	### ceiling as a line and "Unproven" beside it while the cartel is illegal
+	### and the state holds no proof (te_pa_row_cartel_unproven: never for a
+	### lawful cartel; nothing on a row the sync has not reached on this
+	### build), Boldness's total with the
+	### ladder's three lines. The figure alone where it has none: Market Power
+	### and Grievance. "Not read yet" in Market Power's and Boldness's place
+	### before the firm's first turn on this build, as their sections say it.
+	### The full breakdowns, details and actions stay in the sections below.
+	type te_pa_page_summary = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin_top = 2
+
+		divider_clean = {
+			blockoverride "size" {
+				size = { 480 2 }
+			}
+		}
+		te_pa_page_meter = {
+			tooltip = "te_pa_row_fv_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
+				}
+			}
+			blockoverride "meter_text" {
+				text = "te_pa_row_fv"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
+				max = 100
+			}
+		}
+		### The cartel: its strength over 196 with the ceiling's line, 8, and
+		### its proof word 76, in a meter's bar of 280; "Cartel: None" and no
+		### bar while it holds none.
+		te_pa_sum_row = {
+			blockoverride "sum_tooltip" {
+				tooltip = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' ), 'te_pa_sum_cartel_tt', 'te_pa_sum_cartel_none_tt' )]"
+			}
+			blockoverride "sum_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/hold_cartel.dds"
+				}
+			}
+			blockoverride "sum_text" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' ), 'te_pa_sum_cartel', 'te_pa_sum_cartel_none' )]"
+			}
+			blockoverride "sum_bar" {
+				widget = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' )]"
+					size = { 196 22 }
+					tooltip = "te_pa_sum_cartel_tt"
+
+					gold_progressbar_horizontal = {
+						size = { 196 8 }
+						parentanchor = vcenter
+						blockoverride "values" {
+							min = 0
+							value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_cartel') )]"
+							max = 100
+						}
+					}
+					te_pa_page_mark = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil'), '(CFixedPoint)0' )]"
+						size = { 196 22 }
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil') )]"
+						max = 100
+						blockoverride "mark_tooltip" {
+							tooltip = "te_pa_aw_ceil_cartel_tt"
+						}
+					}
+				}
+				textbox = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven'), '(CFixedPoint)0' )]"
+					position = { 204 0 }
+					autoresize = yes
+					minimumsize = { 76 22 }
+					maximumsize = { 76 22 }
+					align = right|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#R"
+					tooltip = "te_pa_sum_unproven_tt"
+					text = "te_pa_cartel_unproven"
+				}
+			}
+		}
+		te_pa_sum_line = {
+			tooltip = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ), 'te_pa_det_share_tt', 'te_pa_aw_not_read_tt' )]"
+			blockoverride "sum_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/power.dds"
+				}
+			}
+			blockoverride "sum_text" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ), 'te_pa_sum_power', 'te_pa_sum_power_unread' )]"
+			}
+		}
+		### Boldness: its total over the ladder's three lines, as its section's
+		### Total row draws it (te_pa_page_boldness).
+		te_pa_sum_row = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' )]"
+			blockoverride "sum_tooltip" {
+				tooltip = "te_pa_det_bold_tt"
+			}
+			blockoverride "sum_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/boldness.dds"
+				}
+			}
+			blockoverride "sum_text" {
+				text = "te_pa_sum_bold"
+			}
+			blockoverride "sum_bar" {
+				widget = {
+					size = { 280 22 }
+					tooltip = "te_pa_det_bold_tt"
+
+					gold_progressbar_horizontal = {
+						size = { 280 8 }
+						parentanchor = vcenter
+						blockoverride "values" {
+							min = 0
+							value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_ladder_bold') )]"
+							max = 100
+						}
+					}
+					te_pa_page_mark = {
+						size = { 280 22 }
+						value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line') )]"
+						max = 100
+						blockoverride "mark_tooltip" {
+							tooltip = "te_pa_aw_line_quiet_tt"
+						}
+					}
+					te_pa_page_mark = {
+						size = { 280 22 }
+						value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line') )]"
+						max = 100
+						blockoverride "mark_tooltip" {
+							tooltip = "te_pa_aw_line_defy_tt"
+						}
+					}
+					te_pa_page_mark = {
+						size = { 280 22 }
+						value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line') )]"
+						max = 100
+						blockoverride "mark_tooltip" {
+							tooltip = "te_pa_aw_line_protector_tt"
+						}
+					}
+				}
+			}
+		}
+		te_pa_sum_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_aw_not_read_tt"
+			blockoverride "sum_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/boldness.dds"
+				}
+			}
+			blockoverride "sum_text" {
+				text = "te_pa_sum_bold_unread"
+			}
+		}
+		### Grievance has no icon of its own (#2259 painted none): its line
+		### keeps the icon's 24 so its text lines up with the rest.
+		te_pa_sum_line = {
+			tooltip = "te_pa_det_griev_tt"
+			blockoverride "sum_text" {
+				text = "te_pa_det_griev"
+			}
+		}
+	}
+
+	### A summary line with a bar: te_pa_page_meter's cells (icon 20, 4, text
+	### 168, in 192; 8; the bar's 280), the bar's slot left to the instance
+	### ("sum_bar"), so the cartel's strength can share it with its proof
+	### word. The hover sits on the text's cell; a bar's widget carries its
+	### own, and a line on it (a ceiling, a ladder's step) its own.
+	type te_pa_sum_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+
+		widget = {
+			size = { 192 22 }
+			block "sum_tooltip" {}
+
+			block "sum_icon" {}
+			textbox = {
+				position = { 24 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				minimumsize = { 168 22 }
+				maximumsize = { 168 22 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				block "sum_text" {}
+			}
+		}
+		widget = {
+			size = { 280 22 }
+
+			block "sum_bar" {}
+		}
+	}
+
+	### A summary line with no bar (Market Power, Grievance, and Boldness
+	### before it is read): its icon 20, 4, the text 456, the row's width,
+	### the hover on the line.
+	type te_pa_sum_line = widget {
+		size = { 480 22 }
+
+		block "sum_icon" {}
+		textbox = {
+			position = { 24 0 }
+			parentanchor = left|vcenter
+			autoresize = yes
+			max_width = 456
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "sum_text" {}
+		}
+	}
+
+	### The petition box on its firm's page, while its petition is under way:
+	### the tab's box (te_pa_petition_box), which reads the country's move. Its
+	### reads, its hovers' included, get the player's Country from this
+	### block's datacontext, set inside the row's item (gotcha #24). The outer
+	### test first, so a country with no move reads no company.
+	type te_pa_page_petition = flowcontainer {
+		datacontext = "[GetPlayer]"
+		visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
+		direction = vertical
+		ignoreinvisible = yes
+
+		flowcontainer = {
+			visible = "[ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_petition_box = {}
+		}
+	}
+
+	### The three currencies (§ 6.6: "each with its sources on the page, not
+	### only on hover"): each its figure over its bar, then what moved it over
+	### the firm's last turn-year (te_pa_tally_year's tallies), or "Not read
+	### yet" while every one is 0. Each collapses to its figure and its bar
+	### (the owner, 2026-12-08): its drop-down opens what moved it, on a
+	### client-side flag (te_pa_cur_<currency>_open) shared by every firm's
+	### page, closed by default. Funds: income by source and spending by use, two columns of
+	### 236. Connections: gained, faded, spent and won or lost by events.
+	### Standing: its resting level term by term (the base, the six terms,
+	### each signed and colored, and the foundation's floor while it holds
+	### Standing above them), then where it drifts to and what events moved
+	### it. "Not read yet" over the terms while every one is 0 (a firm before
+	### its first quarter on this build).
+	type te_pa_page_currencies = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_aw_currencies"
+			}
+		}
+		te_pa_cur_meter = {
+			tooltip = "te_pa_row_funds_tt"
+			blockoverride "meter_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_cur_funds_open')]"
+					tooltip = "te_pa_cur_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_cur_funds_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_cur_funds_open')]"
+					}
+				}
+			}
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_funds.dds"
+				}
+			}
+			blockoverride "meter_text" {
+				text = "te_pa_aw_funds"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
+				max = 1
+			}
+		}
+		te_pa_note = {
+			visible = "[And( GetVariableSystem.Exists('te_pa_cur_funds_open'), Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_funds_read'), '(CFixedPoint)0' ) ) )]"
+			tooltip = "te_pa_aw_not_read_tt"
+			text = "te_pa_aw_not_read"
+		}
+		flowcontainer = {
+			visible = "[And( GetVariableSystem.Exists('te_pa_cur_funds_open'), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_funds_read'), '(CFixedPoint)0' ) )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 1
+
+				textbox = {
+					autoresize = yes
+					maximumsize = { 236 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#title"
+					tooltip = "te_pa_aw_income_tt"
+					text = "te_pa_aw_income"
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_inc_ret_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_ret"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_ret')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_inc_rent_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_rent"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_rent')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_inc_conc_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_conc"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_conc')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_inc_trade_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_trade"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_trade')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_inc_relief_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_relief"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_relief')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_inc_other_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_other"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_other')|D0]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 1
+
+				textbox = {
+					autoresize = yes
+					maximumsize = { 236 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#title"
+					tooltip = "te_pa_aw_spending_tt"
+					text = "te_pa_aw_spending"
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_points_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_points"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_points')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_upkeep_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_upkeep"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_upkeep')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_found_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_found"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_found')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_camp_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_camp"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_camp')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_tech_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_tech"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_tech')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_labor_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_labor"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_labor')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_abroad_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_abroad"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_abroad')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_other_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_other"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_other')|D0]"
+					}
+				}
+				### Issue #2160: what it spent pressing its rivals openly.
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_rival_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_rival"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_rival')|D0]"
+					}
+				}
+			}
+		}
+
+		te_pa_cur_meter = {
+			tooltip = "te_pa_row_conn_tt"
+			blockoverride "meter_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_cur_conn_open')]"
+					tooltip = "te_pa_cur_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_cur_conn_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_cur_conn_open')]"
+					}
+				}
+			}
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_conn.dds"
+				}
+			}
+			blockoverride "meter_text" {
+				text = "te_pa_row_conn"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
+				max = 100
+			}
+		}
+		te_pa_note = {
+			visible = "[And( GetVariableSystem.Exists('te_pa_cur_conn_open'), Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_conn_read'), '(CFixedPoint)0' ) ) )]"
+			tooltip = "te_pa_aw_not_read_tt"
+			text = "te_pa_aw_not_read"
+		}
+		flowcontainer = {
+			visible = "[And( GetVariableSystem.Exists('te_pa_cur_conn_open'), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_conn_read'), '(CFixedPoint)0' ) )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 1
+
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_conn_in_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_gained"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_in')|1]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_conn_out_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_faded"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_out')|1]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_conn_spent_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_spent"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_spent')|1]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_conn_ev_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_events"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_ev')|+=1]"
+					}
+				}
+			}
+		}
+
+		te_pa_cur_meter = {
+			tooltip = "te_pa_row_stand_tt"
+			blockoverride "meter_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_cur_stand_open')]"
+					tooltip = "te_pa_cur_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_cur_stand_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_cur_stand_open')]"
+					}
+				}
+			}
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_stand.dds"
+				}
+			}
+			blockoverride "meter_text" {
+				text = "te_pa_row_stand"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
+				max = 100
+			}
+		}
+		te_pa_note = {
+			visible = "[And( GetVariableSystem.Exists('te_pa_cur_stand_open'), Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_stand_read'), '(CFixedPoint)0' ) ) )]"
+			tooltip = "te_pa_aw_not_read_tt"
+			text = "te_pa_aw_not_read"
+		}
+		flowcontainer = {
+			visible = "[And( GetVariableSystem.Exists('te_pa_cur_stand_open'), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_stand_read'), '(CFixedPoint)0' ) )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 1
+
+			te_pa_note = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_sn_read'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_aw_not_read_tt"
+				text = "te_pa_aw_not_read"
+			}
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_sn_read'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 1
+
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_base_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_base"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_climate_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_climate"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_climate')|+=1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_employ_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_employ"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_employ')|+=1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_wage_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_wage"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_wage')|+=1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_price_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_price"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_price')|+=1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_cartel_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_cartel"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_cartel')|+=1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_town_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_town"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_town')|+=1]"
+					}
+				}
+				te_pa_page_term = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_sn_found_holds'), '(CFixedPoint)0' )]"
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_found_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_found"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_found')|0]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_stand_anchor_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_drift"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_stand_anchor')|0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_stand_ev_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_events"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_stand_ev')|+=0]"
+					}
+				}
+			}
+		}
+
+		### The third pass's Favor (te_pa_favor_effects.txt): what the government
+		### has in hand with the firm, 0 to 100, and the year's changes by cause
+		### to its last turn.
+		te_pa_cur_meter = {
+			tooltip = "te_pa_row_fv_tt"
+			blockoverride "meter_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_cur_fv_open')]"
+					tooltip = "te_pa_cur_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_cur_fv_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_cur_fv_open')]"
+					}
+				}
+			}
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
+				}
+			}
+			blockoverride "meter_text" {
+				text = "te_pa_row_fv"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
+				max = 100
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('te_pa_cur_fv_open')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 1
+
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_earned_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_earned"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_earned')|+=0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_petition_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_petition"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_petition')|+=0]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_spent_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_spent"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_spent')|0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_lost_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_lost"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_lost')|0]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_fade_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_fade"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_rest_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_rest"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]"
+					}
+				}
+			}
+		}
+	}
+
+	### Market Power (§ 6.2): the headline (te_pa_det_share, its points,
+	### te_pa_row_power_points), then its two factors as bars, Hold and Reach,
+	### and Reach's three parts, the largest marked; a firm whose good cannot
+	### be traded has no world price to be free of (te_pa_r_reach_local), so
+	### one line says so instead. "Not read yet" until its first turn on this
+	### build. Bars 0 to 1; the largest part's flag sits in its
+	### figure's cell.
+	type te_pa_page_power = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_icon" {
+				icon = {
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/power.dds"
+				}
+			}
+			blockoverride "heading_text" {
+				position = { 30 0 }
+				text = "te_pa_link_power"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_det_share_tt"
+			text = "te_pa_det_share"
+		}
+		te_pa_note = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_aw_not_read_tt"
+			text = "te_pa_aw_not_read"
+		}
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			te_pa_page_bar_row = {
+				tooltip = "te_pa_aw_hold_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_hold"
+				}
+				blockoverride "bar_values" {
+					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_hold') )]"
+					max = 1
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_hold')|%0]"
+				}
+			}
+			te_pa_page_bar_row = {
+				tooltip = "te_pa_aw_reach_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_reach"
+				}
+				blockoverride "bar_values" {
+					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_reach') )]"
+					max = 1
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_reach')|%0]"
+				}
+			}
+			te_pa_line = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reach_local'), '(CFixedPoint)1' )]"
+				tooltip = "te_pa_aw_reach_local_tt"
+				text = "te_pa_aw_reach_local"
+			}
+			flowcontainer = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reach_local'), '(CFixedPoint)1' ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				te_pa_page_bar_row = {
+					tooltip = "te_pa_aw_reach_tariff_tt"
+					blockoverride "bar_label" {
+						text = "te_pa_aw_l_reach_tariff"
+					}
+					blockoverride "bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_reach_tariff') )]"
+						max = 1
+					}
+					blockoverride "bar_value" {
+						text = "[ScriptContainer.GetVariableValue('te_pa_r_reach_tariff')|%0]"
+					}
+					blockoverride "bar_flag" {
+						icon = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_reach_tariff_top'), '(CFixedPoint)0' )]"
+							size = { 18 18 }
+							parentanchor = left|vcenter
+							texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
+							tooltip = "te_pa_aw_reach_top_tt"
+						}
+					}
+				}
+				te_pa_page_bar_row = {
+					tooltip = "te_pa_aw_reach_world_tt"
+					blockoverride "bar_label" {
+						text = "te_pa_aw_l_reach_world"
+					}
+					blockoverride "bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_reach_world') )]"
+						max = 1
+					}
+					blockoverride "bar_value" {
+						text = "[ScriptContainer.GetVariableValue('te_pa_r_reach_world')|%0]"
+					}
+					blockoverride "bar_flag" {
+						icon = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_reach_world_top'), '(CFixedPoint)0' )]"
+							size = { 18 18 }
+							parentanchor = left|vcenter
+							texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
+							tooltip = "te_pa_aw_reach_top_tt"
+						}
+					}
+				}
+				te_pa_page_bar_row = {
+					tooltip = "te_pa_aw_reach_adv_tt"
+					blockoverride "bar_label" {
+						text = "te_pa_aw_l_reach_adv"
+					}
+					blockoverride "bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_reach_adv') )]"
+						max = 1
+					}
+					blockoverride "bar_value" {
+						text = "[ScriptContainer.GetVariableValue('te_pa_r_reach_adv')|%0]"
+					}
+					blockoverride "bar_flag" {
+						icon = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_reach_adv_top'), '(CFixedPoint)0' )]"
+							size = { 18 18 }
+							parentanchor = left|vcenter
+							texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
+							tooltip = "te_pa_aw_reach_top_tt"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### Boldness (§§ 6.6, 6.7; the owner: "There is no indication of why a
+	### particular firm's Boldness is what it is"): a signed bar a term, on one
+	### scale, then the total, 0 to 100, with the ladder's three lines on it
+	### (te_pa_ld_quiet_line, _defy_line, _protector_line, read as the
+	### total's hover, te_pa_det_bold_tt, reads them). The terms sum to the
+	### total before its clamp. "Not read yet" over the terms while every one
+	### is 0; the total is the first version's figure and always shows.
+	type te_pa_page_boldness = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_icon" {
+				icon = {
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/boldness.dds"
+				}
+			}
+			blockoverride "heading_text" {
+				position = { 30 0 }
+				text = "te_pa_link_bold"
+			}
+		}
+		te_pa_note = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_aw_not_read_tt"
+			text = "te_pa_aw_not_read"
+		}
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_base_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_base"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_base'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_base'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_base')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_temper_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_temper"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_temper'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_temper'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_temper')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_swing_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_swing"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_swing'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_swing'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_swing')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_griev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_link_griev"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_griev'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_griev'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_power_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_power"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_power'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_power'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_power')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_funds_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_funds"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_funds'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_funds'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_funds')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_attach_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_attach"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_attach'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_attach'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_attach')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_cn_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_cn"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_cn'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_cn'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_cn')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_reach_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_reach"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_reach'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_reach'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_reach')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_entr_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_entr"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_entr'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_entr'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_entr')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				tooltip = "te_pa_aw_bd_favor_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_favor"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_favor'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_favor'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_favor')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_aw_bd_gold_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_gold"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_gold'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_gold'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_gold')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_pv'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_aw_bd_pv_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_aw_l_bd_pv"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_pv'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_pv'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_pv')|+=0]"
+				}
+			}
+		}
+		te_pa_page_bar_row = {
+			tooltip = "te_pa_det_bold_tt"
+			blockoverride "bar_label" {
+				text = "te_pa_aw_l_bd_total"
+			}
+			blockoverride "bar_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_ladder_bold') )]"
+				max = 100
+			}
+			blockoverride "bar_marks" {
+				te_pa_page_mark = {
+					size = { 260 22 }
+					value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line') )]"
+					max = 100
+					blockoverride "mark_tooltip" {
+						tooltip = "te_pa_aw_line_quiet_tt"
+					}
+				}
+				te_pa_page_mark = {
+					size = { 260 22 }
+					value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line') )]"
+					max = 100
+					blockoverride "mark_tooltip" {
+						tooltip = "te_pa_aw_line_defy_tt"
+					}
+				}
+				te_pa_page_mark = {
+					size = { 260 22 }
+					value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line') )]"
+					max = 100
+					blockoverride "mark_tooltip" {
+						tooltip = "te_pa_aw_line_protector_tt"
+					}
+				}
+			}
+			blockoverride "bar_value" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_ladder_bold')|0]"
+			}
+		}
+	}
+
+	### A goal's row: the held mark 20, 4, the goal's icon 20 ("goal_icon"),
+	### 4, its short name 150 (the goal's concept link,
+	### te_pa_goal_link_short_<g>), 4, its score as a bar 216, 4, the score
+	### 58: 480. A score is the pressure (0 to 100) times
+	### the weight (te_pa_weight_min to te_pa_weight_max, 0.5 to 1.5),
+	### te_pa_goal_held_bonus (15) more for the held goal, and this turn's
+	### chance (te_pa_goal_chance, 5 either way): the bar's 170. The instance
+	### gives the hover (its pressure, weight and chance) and the blocks.
+	type te_pa_page_goal_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 4
+
+		widget = {
+			size = { 20 22 }
+
+			te_pa_goal_held_icon = {
+				block "goal_held" {}
+			}
+		}
+		icon = {
+			size = { 20 20 }
+			parentanchor = vcenter
+			block "goal_icon" {}
+		}
+		textbox = {
+			autoresize = yes
+			minimumsize = { 150 22 }
+			maximumsize = { 150 22 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "goal_name" {}
+		}
+		widget = {
+			size = { 216 22 }
+
+			gold_progressbar_horizontal = {
+				size = { 216 8 }
+				parentanchor = vcenter
+				blockoverride "values" {
+					min = 0
+					block "goal_bar" {}
+					### 100 × 1.5 + 15 + 5, the highest score: the pressure's 100
+					### times the weight's cap (te_pa_weight_max), plus the held
+					### goal's te_pa_goal_held_bonus and the top of its chance,
+					### te_pa_goal_chance. It must follow all three.
+					max = 170
+				}
+			}
+		}
+		textbox = {
+			autoresize = yes
+			minimumsize = { 58 22 }
+			maximumsize = { 58 22 }
+			align = right|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#v"
+			block "goal_score" {}
+		}
+	}
+
+	### The eight goals (§ 6.6): each its score as a bar, the held one ticked,
+	### its name a concept link, its pressure, weight and chance on its row's
+	### hover.
+	### Then the firm's position: the law being enacted and its stance, its
+	### Grievance, its campaign money, a pledge, a pledge of investment rights
+	### (the Concessions track's C7) and a retrenchment while any runs.
+	type te_pa_page_goals = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_det_goals_sub"
+			}
+			blockoverride "heading_right" {
+				tooltip = "te_pa_det_score_tt"
+				text = "te_pa_det_score_head"
+			}
+		}
+		te_pa_page_goal_row = {
+			tooltip = "te_pa_aw_goal_1_tt"
+			blockoverride "goal_held" {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_inputs.dds"
+			}
+			blockoverride "goal_name" {
+				text = "te_pa_goal_link_short_inputs"
+			}
+			blockoverride "goal_bar" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_inputs') )]"
+			}
+			blockoverride "goal_score" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_s_inputs')|0]"
+			}
+		}
+		te_pa_page_goal_row = {
+			tooltip = "te_pa_aw_goal_2_tt"
+			blockoverride "goal_held" {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_market.dds"
+			}
+			blockoverride "goal_name" {
+				text = "te_pa_goal_link_short_market"
+			}
+			blockoverride "goal_bar" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_market') )]"
+			}
+			blockoverride "goal_score" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_s_market')|0]"
+			}
+		}
+		te_pa_page_goal_row = {
+			tooltip = "te_pa_aw_goal_3_tt"
+			blockoverride "goal_held" {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_abroad.dds"
+			}
+			blockoverride "goal_name" {
+				text = "te_pa_goal_link_short_abroad"
+			}
+			blockoverride "goal_bar" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_abroad') )]"
+			}
+			blockoverride "goal_score" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_s_abroad')|0]"
+			}
+		}
+		te_pa_page_goal_row = {
+			tooltip = "te_pa_aw_goal_4_tt"
+			blockoverride "goal_held" {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_law.dds"
+			}
+			blockoverride "goal_name" {
+				text = "te_pa_goal_link_short_law"
+			}
+			blockoverride "goal_bar" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_law') )]"
+			}
+			blockoverride "goal_score" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_s_law')|0]"
+			}
+		}
+		te_pa_page_goal_row = {
+			tooltip = "te_pa_aw_goal_5_tt"
+			blockoverride "goal_held" {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_dominance.dds"
+			}
+			blockoverride "goal_name" {
+				text = "te_pa_goal_link_short_dominance"
+			}
+			blockoverride "goal_bar" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_dominance') )]"
+			}
+			blockoverride "goal_score" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_s_dominance')|0]"
+			}
+		}
+		te_pa_page_goal_row = {
+			tooltip = "te_pa_aw_goal_6_tt"
+			blockoverride "goal_held" {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_labor.dds"
+			}
+			blockoverride "goal_name" {
+				text = "te_pa_goal_link_short_labor"
+			}
+			blockoverride "goal_bar" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_labor') )]"
+			}
+			blockoverride "goal_score" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_s_labor')|0]"
+			}
+		}
+		te_pa_page_goal_row = {
+			tooltip = "te_pa_aw_goal_7_tt"
+			blockoverride "goal_held" {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)7' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_tech.dds"
+			}
+			blockoverride "goal_name" {
+				text = "te_pa_goal_link_short_tech"
+			}
+			blockoverride "goal_bar" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_tech') )]"
+			}
+			blockoverride "goal_score" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_s_tech')|0]"
+			}
+		}
+		te_pa_page_goal_row = {
+			tooltip = "te_pa_aw_goal_8_tt"
+			blockoverride "goal_held" {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)8' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_survival.dds"
+			}
+			blockoverride "goal_name" {
+				text = "te_pa_goal_link_short_survival"
+			}
+			blockoverride "goal_bar" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_survival') )]"
+			}
+			blockoverride "goal_score" {
+				text = "[ScriptContainer.GetVariableValue('te_pa_r_s_survival')|0]"
+			}
+		}
+
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_pa_det_position_sub"
+			}
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_det_enacting_tt"
+			text = "te_pa_det_enacting_none"
+		}
+		te_pa_linked_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' )]"
+			blockoverride "linked_text" {
+				tooltip = "te_pa_det_enacting_tt"
+				text = "te_pa_det_enacting"
+			}
+			blockoverride "linked_goto" {
+				te_pa_law_goto = {}
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_det_griev_tt"
+			text = "te_pa_det_griev"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_det_money_tt"
+			text = "te_pa_det_money"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pl_kind'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_row_pledge_tt"
+			text = "te_pa_det_pledge"
+		}
+		te_pa_linked_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rp_state')]"
+			blockoverride "linked_text" {
+				tooltip = "te_pa_row_rights_pledge_tt"
+				text = "te_pa_det_rights_pledge"
+			}
+			blockoverride "linked_goto" {
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState]"
+				}
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_retrench'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_retrench_tt"
+			text = "te_pa_det_retrench"
+		}
+	}
+
+	### The holdings (§ 6.6; the owner: "the most important (high trouble,
+	### important, etc.) at the top"): a card each, the most pressing first,
+	### every card closed to its head until opened (the owner, 2026-12-08:
+	### "each type of holding collapsible and collapsed by default"), so all
+	### seven show and no Show All is needed. A GUI cannot sort, so each
+	### holding has a place, 1 to 7 (te_pa_page_holding_pos_<h>,
+	### te_pa_window_values.txt: rank, then strength, then the chips' order),
+	### and the section draws seven slots, slot k holding every card under
+	### the test that its place is k: slot k draws exactly the k-th card. A
+	### slot past the count of holdings is hidden whole.
+	type te_pa_page_holdings = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 6
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_det_holdings_sub"
+			}
+			blockoverride "heading_right" {
+				tooltip = "te_pa_aw_order_tt"
+				text = "te_pa_aw_holdings_count"
+			}
+		}
+		te_pa_note = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_det_holdings_none_tt"
+			text = "te_pa_det_holdings_none"
+		}
+		flowcontainer = {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)1' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_card_cartel = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cartel'), '(CFixedPoint)1' )]"
+			}
+			te_pa_card_reg = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_reg'), '(CFixedPoint)1' )]"
+			}
+			te_pa_card_press = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_press'), '(CFixedPoint)1' )]"
+			}
+			te_pa_card_town = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_town'), '(CFixedPoint)1' )]"
+			}
+			te_pa_card_lab = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_lab'), '(CFixedPoint)1' )]"
+			}
+			te_pa_card_found = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_found'), '(CFixedPoint)1' )]"
+			}
+			te_pa_card_cn = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)1' )]"
+			}
+		}
+		flowcontainer = {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)2' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_card_cartel = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cartel'), '(CFixedPoint)2' )]"
+			}
+			te_pa_card_reg = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_reg'), '(CFixedPoint)2' )]"
+			}
+			te_pa_card_press = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_press'), '(CFixedPoint)2' )]"
+			}
+			te_pa_card_town = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_town'), '(CFixedPoint)2' )]"
+			}
+			te_pa_card_lab = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_lab'), '(CFixedPoint)2' )]"
+			}
+			te_pa_card_found = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_found'), '(CFixedPoint)2' )]"
+			}
+			te_pa_card_cn = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)2' )]"
+			}
+		}
+		flowcontainer = {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)3' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_card_cartel = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cartel'), '(CFixedPoint)3' )]"
+			}
+			te_pa_card_reg = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_reg'), '(CFixedPoint)3' )]"
+			}
+			te_pa_card_press = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_press'), '(CFixedPoint)3' )]"
+			}
+			te_pa_card_town = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_town'), '(CFixedPoint)3' )]"
+			}
+			te_pa_card_lab = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_lab'), '(CFixedPoint)3' )]"
+			}
+			te_pa_card_found = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_found'), '(CFixedPoint)3' )]"
+			}
+			te_pa_card_cn = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)3' )]"
+			}
+		}
+		flowcontainer = {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)4' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_card_cartel = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cartel'), '(CFixedPoint)4' )]"
+			}
+			te_pa_card_reg = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_reg'), '(CFixedPoint)4' )]"
+			}
+			te_pa_card_press = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_press'), '(CFixedPoint)4' )]"
+			}
+			te_pa_card_town = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_town'), '(CFixedPoint)4' )]"
+			}
+			te_pa_card_lab = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_lab'), '(CFixedPoint)4' )]"
+			}
+			te_pa_card_found = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_found'), '(CFixedPoint)4' )]"
+			}
+			te_pa_card_cn = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)4' )]"
+			}
+		}
+		flowcontainer = {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)5' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_card_cartel = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cartel'), '(CFixedPoint)5' )]"
+			}
+			te_pa_card_reg = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_reg'), '(CFixedPoint)5' )]"
+			}
+			te_pa_card_press = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_press'), '(CFixedPoint)5' )]"
+			}
+			te_pa_card_town = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_town'), '(CFixedPoint)5' )]"
+			}
+			te_pa_card_lab = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_lab'), '(CFixedPoint)5' )]"
+			}
+			te_pa_card_found = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_found'), '(CFixedPoint)5' )]"
+			}
+			te_pa_card_cn = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)5' )]"
+			}
+		}
+		flowcontainer = {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)6' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_card_cartel = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cartel'), '(CFixedPoint)6' )]"
+			}
+			te_pa_card_reg = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_reg'), '(CFixedPoint)6' )]"
+			}
+			te_pa_card_press = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_press'), '(CFixedPoint)6' )]"
+			}
+			te_pa_card_town = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_town'), '(CFixedPoint)6' )]"
+			}
+			te_pa_card_lab = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_lab'), '(CFixedPoint)6' )]"
+			}
+			te_pa_card_found = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_found'), '(CFixedPoint)6' )]"
+			}
+			te_pa_card_cn = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)6' )]"
+			}
+		}
+		flowcontainer = {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)7' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_pa_card_cartel = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cartel'), '(CFixedPoint)7' )]"
+			}
+			te_pa_card_reg = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_reg'), '(CFixedPoint)7' )]"
+			}
+			te_pa_card_press = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_press'), '(CFixedPoint)7' )]"
+			}
+			te_pa_card_town = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_town'), '(CFixedPoint)7' )]"
+			}
+			te_pa_card_lab = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_lab'), '(CFixedPoint)7' )]"
+			}
+			te_pa_card_found = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_found'), '(CFixedPoint)7' )]"
+			}
+			te_pa_card_cn = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)7' )]"
+			}
+		}
+	}
+
+	### The third pass's Favor (te_pa_favor_effects.txt, F3 and F5): calling in
+	### a favor, after the state's actions on the firm. What it holds, the
+	### requests in force, then the four requests, Ease the Cartel and Stand
+	### Down, Back This Law and Back the Groups in Government, pa4's Keep the
+	### Peace (Invest Here is asked from the state's own card,
+	### te_state_pa_inv) and issue #2160's Leave Them Be, each its price
+	### and the firm's Favor on its hover, and grayed with its reasons. Under
+	### te_own_country_only and the observer test, rooted on the player with
+	### the row as te_pa_row, as the state's actions are.
+	type te_pa_page_favors = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ofv_page_heading"
+			}
+			blockoverride "heading_right" {
+				tooltip = "te_pa_row_fv_tt"
+				text = "te_pa_aw_favor"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_ease_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_eased_tt"
+			text = "te_pa_fv_card_eased"
+		}
+		te_pa_line = {
+			visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_down'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_back'), '(CFixedPoint)0' ) ) )]"
+			tooltip = "te_pa_fv_card_down_tt"
+			text = "te_pa_fv_card_down"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_back'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_back_tt"
+			text = "te_pa_fv_card_back"
+		}
+		### pa4: Invest Here (asked from the state's own card) and Keep the
+		### Peace in force; then Leave Them Be's term (issue #2160).
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_inv_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_inv_tt"
+			text = "te_pa_fv_card_inv"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_peace_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_peace_tt"
+			text = "te_pa_fv_card_peace"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_leave_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_leave_tt"
+			text = "te_pa_fv_card_leave"
+		}
+		### P2 of the play-test notes of 2026-12-03: what the firm wants now
+		### that would earn its Favor, as the tab's What Our Firms Want gives
+		### it; our own firm only.
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fw_n'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				te_pa_line = {
+					tooltip = "te_pa_fw_card_head_tt"
+					text = "te_pa_fw_card_head"
+				}
+				te_pa_fw_lines = {}
+			}
+		}
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 2
+
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_ease_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_ease_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_ease_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_down_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_down_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_down_btn"
+						}
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_back_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_back_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_back_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_gov_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_gov_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_gov_btn"
+						}
+					}
+				}
+				### pa4's Keep the Peace and issue #2160's Leave Them Be, a third row
+				### of two.
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_peace_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_peace_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_peace_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_leave_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_leave_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_leave_btn"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### The state's actions on the firm itself, after its holdings (§ 6.6: an
+	### action sits under the holding it acts on, and the rest here): what is
+	### under way (a case, an inquiry, an arbitration, a relief line), then
+	### Inquiry and Audit the Regulator (each looks for what the state cannot
+	### see, and a secret holding has no card), Send Troops and Arbitrate (on
+	### its workers at its seat), and End the Relief Line while one runs.
+	### Under te_own_country_only and the observer test, rooted on the player
+	### with the row as te_pa_row; each grayed with its reasons and its effect
+	### on its hover.
+
+	### Privileges and Liabilities (the privileges spec § 11; te_pa_pv_effects.txt): the firm's Entrenchment and Burden, then its grants as a grid of tiles (the grant picker, te_pa_pv_grid_firm, generated), each opening the popup (te_pa_pv_popup) that shows what the grant does here and holds its buttons: grant, impose, revoke and lift, the folded four's among them (Grant a Charter and the Levy).
+	type te_pa_page_grants = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_pv_card_sub"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_pv_card_eb_tt"
+			text = "te_pa_pv_card_eb"
+		}
+		te_pa_line = {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
+			tooltip = "te_pa_pv_card_om_tt"
+			text = "te_pa_pv_card_om"
+		}
+		te_pa_pv_grid_firm = {}
+		te_pa_note = {
+			using = te_own_country_only
+			text = "te_pa_pvg_card_hint"
+		}
+	}
+
+	### The state's actions on the firm itself (§ 6.6), as an organization's
+	### page names its own (te_pa_osa_page_heading): what is running, then the
+	### buttons. The actions on a holding sit on its card.
+	type te_pa_page_firm = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_osa_page_heading"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_case'), '(CFixedPoint)0' )]"
+			tooltip = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_case_labor'), '(CFixedPoint)0' ), 'te_pa_det_case_labor_tt', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_defy'), '(CFixedPoint)0' ), 'te_pa_aw_case_enforce_tt', 'te_pa_det_case_tt' ) )]"
+			text = "te_pa_det_case"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_inquiry'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_inquiry_tt"
+			text = "te_pa_det_inquiry"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_arb_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_arb_tt"
+			text = "te_pa_det_arb"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rl_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_relief_tt"
+			text = "te_pa_det_relief"
+		}
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 2
+
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_sa_inquiry_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_sa_inquiry_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_sa_inquiry_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_sa_audit_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_sa_audit_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_sa_audit_btn"
+						}
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_sa_troops_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_sa_troops_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_sa_troops_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_sa_arbitrate_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_sa_arbitrate_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_sa_arbitrate_btn"
+						}
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rl_left'), '(CFixedPoint)0' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				using = te_own_country_only
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					visible = "[Not( GetMetaPlayer.IsObserver )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+					margin_top = 2
+
+					flowcontainer = {
+						direction = horizontal
+						ignoreinvisible = yes
+						spacing = 8
+
+						te_pa_action_button = {
+							datacontext = "[GetScriptedGui('te_pa_sa_end_relief_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							tooltip = "te_pa_sa_end_relief_btn_tt"
+							blockoverride "action_text" {
+								text = "te_pa_sa_end_relief_btn"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### Playtest notes U1 (2026-12-03, the owner: "a company has no display of
+	### support for IGs"): the interest groups the firm is tied to, open,
+	### from what the politics module keeps (te_pa_ties_row; display only).
+	### Its executive's group (read live through te_pa_r_exec) and its
+	### owners' group; the law it wants while its goal is A Friendly Law
+	### (reasons 41 to 44, as the goal's line names it); then the groups its
+	### open money gives patronage, largest first, up to three, each with
+	### its part of the strength patronage gives the group; and its wager,
+	### only where the spend that placed it was open in part. Each line's
+	### hover gives its figures and why in sentences. Secret money is in no
+	### figure here.
+	type te_pa_page_ties = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				tooltip = "te_pa_ties_tt"
+				text = "te_pa_ties_header"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ties_exec_tt"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_ties_exec', 'te_pa_ties_exec_none' )]"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ties_own_tt"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_own_ig'), 'te_pa_ties_own', 'te_pa_ties_own_none' )]"
+		}
+		te_pa_line = {
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)4' ), And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reason'), '(CFixedPoint)40' ), LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reason'), '(CFixedPoint)45' ) ) )]"
+			tooltip = "te_pa_ties_law_tt"
+			text = "te_pa_ties_law"
+		}
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_pa_ties_pat_sub"
+			}
+		}
+		te_pa_note = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ties_pat_none_tt"
+			text = "te_pa_ties_pat_none"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ties_pat_1_tt"
+			text = "te_pa_ties_pat_1"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)1' )]"
+			tooltip = "te_pa_ties_pat_2_tt"
+			text = "te_pa_ties_pat_2"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)2' )]"
+			tooltip = "te_pa_ties_pat_3_tt"
+			text = "te_pa_ties_pat_3"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_bet_ig')]"
+			tooltip = "te_pa_ties_bet_tt"
+			text = "te_pa_ties_bet"
+		}
+	}
+
+	### What the firm owns (§ 6.4): GUI alone, as vanilla's company panel lists
+	### it (company_hq_assets_item): its headquarters' assets and each regional
+	### headquarters' (the Charter Companies feature), a building a line with
+	### the levels owned and vanilla's hover. Nothing stored. Collapsed, as the
+	### ledger is (te_pa_property_open), since the list can run to dozens.
+	type te_pa_page_property = flowcontainer {
+		datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		section_header_button = {
+			blockoverride "layout" {
+				size = { 480 38 }
+			}
+			blockoverride "left_text" {
+				text = "te_pa_aw_property"
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_pa_property_open')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[Not( GetVariableSystem.Exists('te_pa_property_open') )]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[GetVariableSystem.Exists('te_pa_property_open')]"
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('te_pa_property_open')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 6
+
+			flowcontainer = {
+				visible = "[Company.GetBuilding.IsValid]"
+				datacontext = "[Company.GetBuilding]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				te_pa_note = {
+					visible = "[IsDataModelEmpty( Building.GetBuildingAssets )]"
+					text = "te_pa_aw_property_none"
+				}
+				te_pa_page_hq_assets = {}
+			}
+			te_pa_note = {
+				visible = "[Not( Company.GetBuilding.IsValid )]"
+				text = "te_pa_aw_property_no_hq"
+			}
+			flowcontainer = {
+				visible = "[HasDlcFeature('mp1_charter_companies')]"
+				datamodel = "[Company.GetRegionalHQs]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+
+				item = {
+					te_pa_page_hq_assets = {
+						blockoverride "hq_header" {
+							text = "COMPANY_REGIONAL_HQ_HEADER"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### One headquarters' assets (a Building the datacontext): its header, then
+	### a line a building it owns: the building's icon 26, 6, its name and
+	### state 348, the levels owned 100 (vanilla's PROPERTY_SHARE_ENTRY_LABEL
+	### and its hover, PROPERTY_SHARE_CHART_TOOLTIP). A line not yet resolved
+	### reads vanilla's BUILDING_OWNERSHIP_INVALID_ENTRY.
+	type te_pa_page_hq_assets = flowcontainer {
+		visible = "[Not( IsDataModelEmpty( Building.GetBuildingAssets ) )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			maximumsize = { 480 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#title"
+			block "hq_header" {
+				text = "COMPANY_HQ_HEADER"
+			}
+		}
+		flowcontainer = {
+			datamodel = "[Building.GetBuildingAssets]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			item = {
+				widget = {
+					size = { 480 28 }
+					tooltip = "PROPERTY_SHARE_CHART_TOOLTIP"
+
+					background = {
+						using = entry_bg_simple
+					}
+					flowcontainer = {
+						visible = "[BuildingOwnership.GetOwnedBuilding.IsValid]"
+						direction = horizontal
+						spacing = 6
+						parentanchor = vcenter
+
+						icon = {
+							size = { 26 26 }
+							parentanchor = vcenter
+							texture = "[BuildingOwnership.GetOwnedBuilding.GetIcon]"
+						}
+						textbox = {
+							autoresize = yes
+							minimumsize = { 348 26 }
+							maximumsize = { 348 26 }
+							align = left|nobaseline
+							elide = right
+							using = te_pa_fontsize_row
+							parentanchor = vcenter
+							text = "PROPERTY_SHARE_ENTRY_LABEL"
+						}
+						textbox = {
+							autoresize = yes
+							minimumsize = { 94 26 }
+							maximumsize = { 94 26 }
+							align = right|nobaseline
+							using = te_pa_fontsize_row
+							parentanchor = vcenter
+							default_format = "#v"
+							raw_text = "[BuildingOwnership.GetLevel|v]"
+						}
+					}
+					textbox = {
+						visible = "[Not( BuildingOwnership.GetOwnedBuilding.IsValid )]"
+						parentanchor = vcenter
+						autoresize = yes
+						max_width = 480
+						align = left|nobaseline
+						using = te_pa_fontsize_row
+						text = "BUILDING_OWNERSHIP_INVALID_ENTRY"
+					}
+				}
+			}
+		}
+	}
+
+	### This firm's lines in the country's ledger (te_pa_ledger_view, its
+	### newest 20, the tab's ledger), each the tab's line with its hover. A
+	### line shows only when its author is known (a secret move names no
+	### author, § 4.6), its firm is still there, and the author is the shown
+	### firm, read on two nested tests so a line with no author reads no
+	### company, and none whose author is a movement actor (te_pa_l_is_ma_value,
+	### the chassis S3: te_pa_ma_page_recent shows those); the list has no
+	### spacing, so a hidden line takes none, and a
+	### shown one has its own margin. "None" while te_pa_page_recent_n counts
+	### none. The list is the firm's country's, reached from the company.
+	type te_pa_page_recent = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_aw_recent"
+			}
+		}
+		te_pa_note = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_recent_n'), '(CFixedPoint)0' ) )]"
+			text = "te_pa_aw_recent_none"
+		}
+		flowcontainer = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetCountry]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				datamodel = "[Country.MakeScope.GetList('te_pa_ledger_view')]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				item = {
+					flowcontainer = {
+						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[And( And( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), Not( ScriptContainer.HasVariable('te_pa_l_gone') ) ), ScriptContainer.HasVariable('te_pa_l_actor') ), EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ) )]"
+						direction = vertical
+						ignoreinvisible = yes
+
+						flowcontainer = {
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.GetNameNoFormatting )]"
+							direction = vertical
+							ignoreinvisible = yes
+							margin_bottom = 4
+
+							te_pa_ledger_row = {}
+						}
+					}
+				}
+			}
+		}
+	}
+}

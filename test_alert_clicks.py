@@ -23,14 +23,13 @@ import re
 import unittest
 from pathlib import Path
 
-from gui_test_helpers import _block_at, _read, _strip_comments, _type_body
+from gui_test_helpers import _block_at, _read, _strip_comments, _type_body, pa_gui
 from paradox_file_parser import ParadoxFileParser
 from scripts.generators import gen_te_systems_window as window_gen
 
 ROOT = Path(__file__).resolve().parent
 OURS = ROOT / "gui" / "00_te_alert_clicks.gui"
 VANILLA = ROOT / "test_fixtures" / "vanilla_gui" / "topfrontend.gui"
-PA_WIDGETS = ROOT / "gui" / "te_pa_widgets.gui"
 WINDOW = ROOT / "gui" / "te_systems_window.gui"
 SR_WIDGETS = ROOT / "gui" / "journal_entry_widgets" / "space_race_widget.gui"
 ALERT_TYPES = ROOT / "common" / "alert_types"
@@ -353,7 +352,7 @@ class ClickTest(unittest.TestCase):
                 self.assertNotRegex(body, r"\b(texture|gfxtype|tooltip|size|onrightclick)\b")
 
     def test_the_firm_click_opens_the_window_as_the_roster_arrow_does(self):
-        arrow = own_lines(_type_body(text(PA_WIDGETS), "te_pa_firm_open_button"), "onclick")
+        arrow = own_lines(_type_body(_strip_comments(pa_gui(ROOT)), "te_pa_firm_open_button"), "onclick")
         expected = [line.replace("Company.", FIRM + ".") for line in arrow]
         got = own_lines(self.bodies["te_alert_click_pa_firm"], "onclick")
         self.assertEqual([re.sub(r"\s", "", x) for x in got], [re.sub(r"\s", "", x) for x in expected])

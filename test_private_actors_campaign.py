@@ -21,6 +21,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -428,7 +429,7 @@ class SurfacesTest(unittest.TestCase):
     """L5's surfaces: the page line, the petition box and te_pa.4."""
 
     def test_the_page_line(self):
-        gui = text("gui/te_pa_widgets.gui")
+        gui = pa_gui(ROOT)
         header = gui[gui.index("type te_pa_page_header"):gui.index("type te_pa_page_petition")]
         start = header.index("te_pa_r_camp_law")
         line = header[start:header.index("te_pa_law_goto = {}", start)]
@@ -439,7 +440,7 @@ class SurfacesTest(unittest.TestCase):
         self.assertLess(start, header.index("te_pa_page_watch_n"))
 
     def test_the_petition_box_reads_live(self):
-        gui = text("gui/te_pa_widgets.gui")
+        gui = pa_gui(ROOT)
         box = gui[gui.index("type te_pa_petition_box"):gui.index("type te_pa_petition_panel")]
         self.assertIn("Country.MakeScope.ScriptValue('te_pa_pt_box_law_value')", box)
         loc = text("localization/english/te_miscellaneous_l_english.yml")
@@ -650,7 +651,7 @@ class MovementMoneyTest(unittest.TestCase):
         self.assertNotIn("te_pa_mvt_", down)
         refresh = block(POLITICS_EFFECTS, "te_pa_pol_refresh")
         self.assertLess(refresh.index("te_pa_gen_pol_view_rebuild = yes"), refresh.index("te_pa_mv_view_refresh = yes"))
-        gui = text("gui/te_pa_widgets.gui")
+        gui = pa_gui(ROOT)
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_mv_view')]\"", gui)
         self.assertIn("IsDataModelEmpty( Country.MakeScope.GetList('te_pa_mv_view') )", gui)
         # the Nation tab's entry: All Modifiers alone, as the laboratories' (32 types, at a section's MAX_GROUP)

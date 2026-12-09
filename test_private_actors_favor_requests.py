@@ -25,6 +25,7 @@ from pathlib import Path
 
 from test_private_actors_favor import block, code, flat, loc, numbers, read
 from test_private_actors_workforce import items, parse
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 FX = "common/scripted_effects/te_pa_favor_effects.txt"
@@ -42,7 +43,6 @@ GEN_TR = "common/scripted_triggers/te_pa_gen_triggers.txt"
 GEN_PULL_FX = "common/scripted_effects/te_pa_gen_pull_effects.txt"
 GEN_PULL_VA = "common/script_values/te_pa_gen_pull_values.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
-GUI = "gui/te_pa_widgets.gui"
 STATE_GUI = "gui/te_state_panel_widgets.gui"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 NEW_FX = ("te_pa_fv_req_inv", "te_pa_fv_inv_terms_tt", "te_pa_fv_inv_mark", "te_pa_fv_inv_state_monthly",
@@ -449,7 +449,7 @@ class RuleClearAndSurfacesTest(unittest.TestCase):
             self.assertIn(f"FROM = {var} TO = te_pa_r_{var[6:]}", sync)
 
     def test_the_favors_card(self):
-        gui = read(GUI)
+        gui = pa_gui(ROOT)
         card = gui[gui.index("type te_pa_page_favors"):gui.index("type te_pa_page_firm")]
         self.assertIn("GetScriptedGui('te_pa_fv_peace_sgui')", card)
         self.assertIn("te_pa_fv_row_inv_left", card)
@@ -467,7 +467,7 @@ class RuleClearAndSurfacesTest(unittest.TestCase):
                 keys |= set(re.findall(r"custom_tooltip = (\w+)", body))
                 keys |= set(re.findall(r"text = (\w+)", body))
         keys |= {"te_pa_fv_pay_inv_tt", "te_pa_fv_pay_peace_tt", "te_pa_fv_inv_list_does_tt"}
-        gui = read(GUI) + read(STATE_GUI)
+        gui = pa_gui(ROOT) + read(STATE_GUI)
         keys |= {k for k in re.findall(r'(?:text|tooltip) = "(te_(?:pa_fv|state_pa_inv)\w*)"', gui)}
         self.assertGreater(len(keys), 30)
         for key in sorted(keys):

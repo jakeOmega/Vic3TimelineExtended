@@ -337,7 +337,7 @@ KIND_ALLOW = {
        for n in ("unsound", "expelled", "above", "unpaid", "no_basis", "rows")},
 }
 
-# The GUI types that draw a movement actor (the chassis S3, gui/te_pa_widgets.gui): the tab's section (its rows, and
+# The GUI types that draw a movement actor (the chassis S3, gui/te_pa_movement.gui): the tab's section (its rows, and
 # their arrow), the window's list, a page (its Recent among it) and a ledger line, which the tab's ledger and the page
 # draw by the entry's kind. The text check reads them and every type they draw. Each slice that adds a type a movement
 # actor's row, page or ledger line draws adds it here.

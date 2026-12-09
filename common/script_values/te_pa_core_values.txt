@@ -1102,7 +1102,7 @@ te_pa_cycle_value = {
 }
 
 # ---------------------------------------------------------------------------
-# The tab (Task 3, gui/te_pa_widgets.gui)
+# The tab (Task 3, gui/te_pa_tab.gui)
 # ---------------------------------------------------------------------------
 
 # Company scope. The Funds bar's fill: its Funds over its cap, five years' accrual at today's rate (te_pa_funds_cap),
@@ -1201,7 +1201,7 @@ te_pa_tab_steady = {
 
 # Container scope, a row: how many holdings its firm has (strength above 0). The firm detail's Holdings section
 # says "None" while this is 0. The six a company holds are here already, each 0 until its task builds it; Task 9's
-# Concession adds its line, beside its chip and its detail line (gui/te_pa_widgets.gui's header).
+# Concession adds its line, beside its chip and its detail line (gui/te_pa_tab.gui's header).
 te_pa_row_holdings_count = {
 	value = 0
 	if = { limit = { has_variable = te_pa_r_cartel var:te_pa_r_cartel > 0 } add = 1 }

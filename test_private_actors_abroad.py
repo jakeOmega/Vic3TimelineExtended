@@ -29,6 +29,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -39,7 +40,6 @@ EFFECTS = "common/scripted_effects/te_pa_abroad_effects.txt"
 TRIGGERS = "common/scripted_triggers/te_pa_abroad_triggers.txt"
 VALUES = "common/script_values/te_pa_abroad_values.txt"
 EVENTS = "events/te_pa_abroad_events.txt"
-GUI = "gui/te_pa_widgets.gui"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 
 
@@ -583,7 +583,7 @@ class MapTest(unittest.TestCase):
 class AbroadSectionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.gui = text(GUI)
+        cls.gui = pa_gui(ROOT)
 
     def test_its_lists_and_rows(self):
         panel = gui_type(self.gui, "te_pa_abroad_panel")
