@@ -492,8 +492,8 @@ te_pa_orgv_c_cn_cut = {
 # ---------------------------------------------------------------------------
 
 # A verb's line at its target state (scope:te_pa_orgv_st_tgt), the Funds spent its size: SECRET with its author unknown
-# where it acts in secret (Underground or Armed) and its holding HIDDEN (cell or arm) is unexposed, else OPEN; the line
-# left as scope:te_pa_l_new.
+# where it acts in secret (Underground or Armed) and its holding HIDDEN (cell or arm) is Unlocated, the sole suspect
+# marked, else OPEN; the line left as scope:te_pa_l_new.
 te_pa_orgv_c_line = {
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_orgv_st_tgt = { save_scope_as = te_pa_l_target }
@@ -501,9 +501,10 @@ te_pa_orgv_c_line = {
 	if = {
 		limit = {
 			te_pa_osa_hidden_stage = yes
-			te_pa_st_hidden_$HIDDEN$ = yes
+			te_pa_org_unloc_$HIDDEN$ = yes
 		}
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = $SECRET$ KNOWN = 0 } }
+		te_pa_org_suspect_line = { H = $HIDDEN$ }
 	}
 	else = {
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = $OPEN$ KNOWN = 1 } }

@@ -802,10 +802,11 @@ class MovementGuiTest(unittest.TestCase):
         budget.setUpClass()
         # An organization's row (A2b, play-test item 468), measured in the game's EBGaramond at 17 (2026-12-02), each
         # pinned by its text, so a longer one needs measuring again (this budget's 8.5 a character and 10% asks more):
-        # its chips in the 88 slot a word a line, "Recognized," the widest at 82.0;
+        # its chips in the 88 slot a word a line, "Recognized," the widest at 82.0 (Actionable Secrecy's "Recognized,
+        # Unlocated" the longest text, two words on two lines as "Recognized, Pledge");
         longest = max((budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_")
                        and not k.endswith("_tt")), key=len)
-        self.assertEqual(longest, "Recognized, Pledge")
+        self.assertEqual(longest, "Recognized, Unlocated")
         chips = {budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_") and not k.endswith("_tt")}
         self.assertEqual(max((w for c in chips for w in c.split()), key=len), "Recognized,")
         # its stage in the 134 condition's cell, "In the Uprising" the widest at 103.2 (110.0 in bold);

@@ -48,19 +48,21 @@ te_pa_osa_holding_back = {
 te_pa_osa_pledge_running = {
 	te_pa_osa_v_deal > te_history_month_index
 }
-# A holding of it was exposed in the last three years (§ 10.5: its leaders are known).
-te_pa_osa_exposed_recently = {
+# The state can reach it (§ 10.5: its leaders are known): a holding of it was exposed in the last three years, or its
+# militia marches in the open with any strength (te_pa_org_marches_arm; the owner, 2026-12-09, asked whether a militia
+# that marches in the open should count for Prosecute and Sweep: "yes it should I think"). One OR, so "= no" is safe.
+te_pa_osa_located = {
 	OR = {
 		te_pa_osa_v_cell_known > te_pa_org_known_since
 		te_pa_osa_v_arm_known > te_pa_org_known_since
+		te_pa_org_marches_arm = yes
 	}
 }
-# Its leaders are known (Prosecute): always at Moderate and Militant; at Underground and Armed once a holding was exposed
-# in the last three years.
+# Its leaders are known (Prosecute): always at Moderate and Militant; at Underground and Armed once it is Located.
 te_pa_osa_leaders_known = {
 	OR = {
 		te_pa_osa_open_stage = yes
-		te_pa_osa_exposed_recently = yes
+		te_pa_osa_located = yes
 	}
 }
 # Its archetype may be recognized: the Union, the National organization, the Reform league (§ 10.5).
@@ -83,9 +85,10 @@ te_pa_osa_terms_recognizes = {
 te_pa_osa_terms_waited = {
 	te_pa_osa_v_terms <= te_pa_osa_since_24
 }
-# A holding H (cell, arm) the state does not know of and it holds: what an exposure roll is for.
+# A holding H (cell, arm) it holds with any strength and the state has not located (te_pa_org_unloc_<H>, Actionable
+# Secrecy): what an exposure roll is for.
 te_pa_osa_secret_held = {
-	te_pa_st_hidden_$H$ = yes
+	te_pa_org_unloc_$H$ = yes
 	te_pa_v_$H$ > 0
 }
 # Its Favor carries a request's price (REQ hold, open, arms).
@@ -155,7 +158,7 @@ te_pa_osa_sweep_ready = {
 	te_pa_osa_live = yes
 	te_pa_osa_hidden_stage = yes
 	OR = {
-		te_pa_osa_exposed_recently = yes
+		te_pa_osa_located = yes
 		owner ?= { te_pa_osa_em_in_force = yes }
 	}
 	te_pa_osa_sweep_running = no
@@ -315,7 +318,7 @@ te_pa_osa_sweep_row = {
 		text = te_pa_osa_sweep_known_tt
 		OR = {
 			te_pa_osa_em_in_force = yes
-			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_osa_exposed_recently = yes } }
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_osa_located = yes } }
 		}
 	}
 	te_pa_osa_row_isnt = { IS = te_pa_osa_sweep_running TT = te_pa_osa_no_sweep_tt }

@@ -1501,7 +1501,7 @@ types te_pa_movement_types
 			}
 			blockoverride "holding_line" {
 				tooltip = "te_pa_org_h_cell_tt"
-				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell', 'te_pa_org_page_h_cell_none' ) )]"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell', 'te_pa_org_page_h_cell_none' )]"
 			}
 		}
 		te_pa_org_holding_line = {
@@ -1510,7 +1510,7 @@ types te_pa_movement_types
 			}
 			blockoverride "holding_line" {
 				tooltip = "te_pa_org_h_arm_tt"
-				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm', 'te_pa_org_page_h_arm_none' ) )]"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm', 'te_pa_org_page_h_arm_none' )]"
 			}
 		}
 		### Slice D: a Reform league's press (te_pa_org_press_quarter), the
@@ -2643,7 +2643,9 @@ types te_pa_movement_types
 	### it (te_pa_l_gone, S4's suspend), or when the movement no longer
 	### resolves (PoliticalMovement.IsValid, as vanilla's character panel
 	### tests Character.GetPoliticalMovement); "author unknown" for a secret
-	### line. The hover says how long ago.
+	### line, naming the organization our intelligence officers believe it
+	### was where it was the sole suspect (te_pa_l_suspect, Actionable
+	### Secrecy). The hover says how long ago.
 	type te_pa_ma_ledger_row = textbox {
 		autoresize = yes
 		multiline = yes
@@ -2652,6 +2654,6 @@ types te_pa_movement_types
 		align = left|nobaseline
 		using = te_pa_fontsize_row
 		tooltip = "te_pa_ledger_row_tt"
-		text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), 'te_pa_ma_ledger_row_unknown', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_ma_ledger_row_org', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_gone'), 'te_pa_ma_ledger_row_gone', SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_ma_ledger_row_named', 'te_pa_ma_ledger_row_gone' ) ) ) )]"
+		text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.HasVariable('te_pa_l_suspect'), 'te_pa_ma_ledger_row_suspect', 'te_pa_ma_ledger_row_unknown' ), SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_ma_ledger_row_org', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_gone'), 'te_pa_ma_ledger_row_gone', SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_ma_ledger_row_named', 'te_pa_ma_ledger_row_gone' ) ) ) )]"
 	}
 }

@@ -1702,7 +1702,7 @@ class OrganizationLiabilitiesTest(unittest.TestCase):
             self.assertIn("NOT = { has_variable = te_pa_pv_asm }", flat(block(rel, name)), name)
         arm = flat(block(self.ORG_TRIGGERS, "te_pa_org_open_arm"))
         self.assertIn("trigger_if = { limit = { has_variable = te_pa_pv_asm } te_pa_v_stage >= 4 }", arm)
-        hidden = flat(block(self.ORG_TRIGGERS, "te_pa_st_hidden_arm"))
+        hidden = flat(block(self.ORG_TRIGGERS, "te_pa_org_hides_arm"))
         self.assertIn("OR = { te_pa_gen_org_arm_open = no has_variable = te_pa_pv_asm }", hidden)
         self.assertIn("subtract = te_pa_pv_asm_ceiling", flat(block(PV_VALUES, "te_pa_ct_org_pv_value")))
 

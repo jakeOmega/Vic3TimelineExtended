@@ -2043,7 +2043,7 @@ te_pa_pv_org_fit_ends = {
 # (inj) and the Political Neutrality Covenant (neu), by agreement or imposed. Each is te_pa_pv_impose_neg's,
 # te_pa_pv_impose_coerced's (KIND = org) and te_pa_pv_lift's (the sguis), and its restraints are read where they bite,
 # each hook naming it: the voice (te_pa_org_has_voice), Connections (te_pa_conn_inflow_year), the street and the wing
-# (te_pa_orgv_can_rally, te_pa_orgv_may_march, te_pa_orgv_can_street_fight, te_pa_org_open_arm, te_pa_st_hidden_arm),
+# (te_pa_orgv_can_rally, te_pa_orgv_may_march, te_pa_orgv_can_street_fight, te_pa_org_open_arm, te_pa_org_hides_arm),
 # the open body's ceiling (te_pa_ct_org_pv_value), dues and prices (te_pa_ma_dues_year, te_pa_<h>_price_value), direct
 # action (the Strike, Boycott, Disobedience and Parallel Administration triggers), petitions and money (the Demand's and
 # recognition's petitions, Campaign, the government's two money requests) and Standing (te_pa_org_stand_neutral). A ban

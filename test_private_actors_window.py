@@ -369,7 +369,7 @@ TERMS = {
                          "te_pa_ceiling_base", "te_pa_ceiling_org_recog")),
     "cells": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
                      "te_pa_ceiling_cell_base", "te_pa_ceiling_cell_mil_div", "te_pa_ceiling_police_step",
-                     "te_pa_ceiling_cell_home_affairs", "te_pa_org_known_months")),
+                     "te_pa_ceiling_cell_home_affairs")),
     "armed_wing": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
                           "te_pa_ceiling_arm_base", "te_pa_ceiling_arm_mil_div", "te_pa_ceiling_police_step",
                           "te_pa_org_convict_hold_months")),
@@ -392,6 +392,9 @@ TERMS = {
     "concession": ("te_pa_holding_concession", ("te_pa_cn_trouble_wear_line",)),
     "locals": ("te_pa_lc_page_title", ("te_pa_lc_support_step", "te_pa_lc_max", "te_pa_gen_lc_radicals",
                                        "te_pa_gen_lc_support")),
+    # Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1): a network or armed wing we
+    # know of and cannot reach, and the months an exposure Locates it for
+    "unlocated": (None, ("te_pa_org_known_months",)),
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
@@ -407,7 +410,8 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "pv_adm": "Delegated Administration", "pv_rsv": "Guaranteed Representation",
               "pv_pob": "Public-Office Ban", "pv_asm": "Assembly and Uniform Restrictions", "pv_frz": "Asset Freeze",
               "pv_inj": "Direct-Action Injunction", "pv_neu": "Political Neutrality Covenant",
-              "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing"}
+              "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing",
+              "unlocated": "Unlocated"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
@@ -697,8 +701,8 @@ TERM_SURFACES = {
     "te_pa_org_row_mil": ("militancy",),
     "te_pa_org_page_mil": ("militancy",),
     "te_pa_org_h_org_tt": ("open_body",),
-    "te_pa_org_h_cell_tt": ("cells", "militancy"),
-    "te_pa_org_h_arm_tt": ("armed_wing", "militancy"),
+    "te_pa_org_h_cell_tt": ("cells", "unlocated", "militancy"),
+    "te_pa_org_h_arm_tt": ("armed_wing", "unlocated", "militancy"),
 }
 # The hovers cut to the firm's own figures once a concept said the rest, each by a phrase of the rule it gave.
 TERM_CUTS = {

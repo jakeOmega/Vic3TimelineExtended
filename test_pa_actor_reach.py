@@ -250,6 +250,8 @@ REF_KINDS = {
     # and the Union's authorship as the state knows it, on the firm and on its row; its campaign money's spender
     # (te_pa_campaign_spend saves the actor that spends, a firm or an organization)
     ("scope", "te_pa_orgv_mv"): "movement",
+    # Actionable Secrecy: the organization the sole-suspect test leaves out of its walk (te_pa_org_sole_suspect)
+    ("scope", "te_pa_sus_mv"): "movement",
     # holding requests step 4: the organization whose locals a walk loads and saves (te_pa_lc_effects.txt)
     ("scope", "te_pa_lc_mv"): "movement",
     ("scope", "te_pa_orgv_foe"): "movement",

@@ -75,11 +75,10 @@ te_pa_orgv_tgt_fight = {
 	}
 }
 
-# Street Fight's author unknown: at Underground or Armed, its network unexposed (the network does the street's work
+# Street Fight's author unknown: at Underground or Armed, its network Unlocated (the network does the street's work
 # whatever the holding whose reach it fights with; te_pa_orgv_reveal_cell names its secret fights, 417).
 te_pa_orgv_fight_hidden = {
-	te_pa_osa_hidden_stage = yes
-	te_pa_st_hidden_cell = yes
+	te_pa_org_covert_cell = yes
 }
 
 # ---------------------------------------------------------------------------
