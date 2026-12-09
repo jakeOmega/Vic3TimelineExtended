@@ -126,7 +126,7 @@ def main():
         base, policy = simulate(path, RATE_BASE), simulate(path, adapted)
         cells = "  ".join(f"{y}: {path[y]:.2f} {base[y][1]:.2f}/{policy[y][1]:.2f}" for y in EVIDENCE_YEARS)
         print(f"  {kind:6}  felt gap/gap  {cells}")
-    print(f"\nRapid path, base rate: net farm output against 2015 (percent), the cold regions and Manitoba.")
+    print("\nRapid path, base rate: net farm output against 2015 (percent), the cold regions and Manitoba.")
     for state in ("STATE_YUKON_TERRITORY", "STATE_OB", "STATE_NUNAVUT", "STATE_YAKUTSK", "STATE_UPPER_YENISEYSK",
                   "STATE_MANITOBA"):
         net = net_farm(state, PATHS["rapid"], RATE_BASE)
