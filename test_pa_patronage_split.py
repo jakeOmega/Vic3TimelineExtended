@@ -300,12 +300,15 @@ class SplitScriptTest(unittest.TestCase):
         spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
         note = spend[:spend.index("te_pa_cm_split_note = yes")]
         self.assertIn("limit = { te_pa_is_ma = no }", note[note.rindex("if = {"):])
-        # its open money is counted on its country by group, not on its record; no secret record of a firm's
+        # its open money is counted on its country by group (the Politics section's organizations' line) and, since
+        # its page's Political Ties (2026-12-09), on its own record under the firms' name too; no secret record
         part = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
         firm_side, org_side = part.split("else = {", 1)
         self.assertIn("te_pa_pu_add_one = { IG = $IG$ }", firm_side)
         self.assertIn("te_pa_cms_add_one = { IG = $IG$ }", firm_side)
         self.assertIn("te_pa_pom_add_one = { IG = $IG$ }", org_side)
+        self.assertIn("te_pa_pu_add_one = { IG = $IG$ }", org_side)
+        self.assertNotIn("te_pa_cms_add_one", org_side)
         pom = block(POLITICS_EFFECTS, "te_pa_pom_add_one")
         self.assertIn("change_variable = { name = te_pa_pom_$IG$ add = scope:te_pa_stake_firm.var:te_pa_cm_part_units }",
                       pom)

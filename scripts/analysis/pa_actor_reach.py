@@ -1442,7 +1442,8 @@ def record_field_findings(m: Model, roots: dict, mirror, derived, staged) -> lis
     lasting set (private_actors_config.MA_MIRROR_FIELDS), the fields a turn or quarter writes afresh (MA_DERIVED_FIELDS)
     or the temporaries (MA_STAGED_FIELDS), each of which every definition that writes it also removes. A field in none,
     or one in two, is a Finding of kind "record_field"; a staged field a definition writes and does not remove, of kind
-    "staged"."""
+    "staged". An entry ending in "*" classes every field its prefix begins (a record kept one an interest group,
+    te_pa_pu_ig_*, whose groups are the game's, not the config's)."""
     r = _FieldReach(m)
     r.run(roots)
     lists = {"mirror": set(mirror), "derived": set(derived), "staged": set(staged)}
@@ -1451,7 +1452,8 @@ def record_field_findings(m: Model, roots: dict, mirror, derived, staged) -> lis
         if not name.startswith("te_pa_"):
             continue
         where, chain = sorted(wheres.items())[0]
-        homes = [k for k, v in lists.items() if name in v]
+        homes = [k for k, v in lists.items()
+                 if name in v or any(f.endswith("*") and name.startswith(f[:-1]) for f in v)]
         if not homes:
             found.append(Finding("record_field", name, where, chain,
                                  "a record field written on a movement actor in no list: add it to "

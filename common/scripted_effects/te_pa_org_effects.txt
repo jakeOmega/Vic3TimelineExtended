@@ -886,6 +886,11 @@ te_pa_org_row_copy = {
 	set_variable = { name = te_pa_r_oimmune_left value = scope:te_pa_r_oimmune_left_now }
 	set_variable = { name = te_pa_r_oterms value = scope:te_pa_r_oterms_now }
 	set_variable = { name = te_pa_r_oban_legit value = scope:te_pa_r_oban_legit_now }
+	# Its page's Political Ties (the owner, 2026-12-08: "Movements should probably get a political ties and patronage
+	# section to match firms"): up to three groups its open money gave patronage that still counts, largest first, each
+	# with its part of the strength patronage gives the group and why its last spend went there, from its own records
+	# by group as a firm's are (te_pa_ties_rank, te_pa_politics_effects.txt; te_pa_pu_<group>, te_pa_pat_part_one).
+	te_pa_ties_rank = yes
 	# A2a: its goal, and the years it has been shut out of power once its lockout's size discount has begun to fade
 	# (te_pa_orgv_effects.txt).
 	# Holding requests step 5: the Locals card's head (te_pa_lc_effects.txt).

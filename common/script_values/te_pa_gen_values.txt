@@ -21619,8 +21619,8 @@ te_pa_gen_ig_n = {
 	else_if = { limit = { is_interest_group_type = ig_trade_unions } value = 8 }
 }
 
-# Scope: an interest group, with scope:te_pa_tie_firm a firm: the patronage the firm's open money gave the group
-# (te_pa_pu_<group>, units, fading as the group's total does), 0 with none.
+# Scope: an interest group, with scope:te_pa_tie_firm a firm or an organization: the patronage its open money
+# gave the group (te_pa_pu_<group>, units, fading as the group's total does), 0 with none.
 te_pa_gen_tie_pu = {
 	value = 0
 	if = {
