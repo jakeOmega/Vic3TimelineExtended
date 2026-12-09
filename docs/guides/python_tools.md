@@ -377,8 +377,10 @@ its later classes ran (five files define `setUpModule` or `tearDownModule`). The
 `timeout 3600 python3 -m unittest discover -s . -p 'test_*.py'` runs the same tests one at a time. The two totals differ by about 20:
 a class whose `setUpClass` raises `SkipTest` (no game install) is one skip to unittest and one per test to pytest.
 
-On the owner's machine, pytest needs `env -u PYTHONPATH` in front (`env -u PYTHONPATH timeout 1500 .venv/bin/python -m pytest …`):
-the shell's `PYTHONPATH` carries a ROS install whose pytest plugin crashes collection before any test runs.
+On the owner's machine ROS is loaded on demand since 2026-12-09 (`ros`, an alias in `~/.zshrc`), so a new shell has no
+`PYTHONPATH`. A shell that has run `ros`, or a session started from one, carries ROS's, whose pytest plugins crash
+collection before any test runs: put `env -u PYTHONPATH` in front (`env -u PYTHONPATH timeout 1500 .venv/bin/python -m pytest …`),
+which is harmless anywhere.
 
 Cache what a test helper parses when tests call it in a loop. `test_demographics_registry`'s `_raw_blocks` re-read
 about 2 MB of script for every `_Engine`, and some tests build one per loop pass: about 700 s of the Demographics
