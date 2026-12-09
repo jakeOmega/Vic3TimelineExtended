@@ -246,7 +246,8 @@ class RowCopyTest(unittest.TestCase):
 
     def test_a_type_without_locals_copies_off(self):
         w = world()
-        w.mv.mvtype = "movement_radical"
+        w.mv.mvtype = "movement_communist"       # a Vanguard type: its locals come by its own verb, later work
+        self.assertNotIn(cfg.ORG_ARCHETYPE[w.mv.mvtype][0], cfg.LC_ARCHETYPES)
         w.local("A", 30)
         row = self.copy(w)
         self.assertEqual((row.vars["te_pa_r_lc_on"], row.vars["te_pa_r_lc_rq"]), (0.0, 0.0))

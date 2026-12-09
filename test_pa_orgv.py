@@ -378,29 +378,32 @@ GOALS_EFFECTS_REL = "common/scripted_effects/te_pa_goals_effects.txt"
 # Sabotage of infrastructure (test_pa_orgv_c.py says why the design's order moved).
 # Slice B2 (§ 13.3): the deed, violence against civilians, after Assassinate of a leader in Power's and after Street
 # Fight in Defend Its Own's; its kit is by type, not by archetype and flavor (test_pa_orgv_b2.py).
-VERB_LISTS = {301: ["demand", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive", "expropriate"],
+VERB_LISTS = {301: ["demand", "boycott_rl", "disobey_rl", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive", "expropriate"],
               306: ["strike", "drive", "boycott", "assassinate", "sabotage"],
-              304: ["disobey", "street_fight", "attack", "sabotage", "sabotage_infra", "sabotage_cn", "terms"],
+              304: ["disobey_rl", "disobey", "street_fight", "attack", "sabotage", "sabotage_infra", "sabotage_cn", "terms"],
               305: ["assn_leader", "deed", "attack", "sabotage", "sabotage_infra", "expropriate", "street_fight",
                     "rally"],
               307: ["parallel", "disobey", "boycott_cn", "assn_leader", "sabotage_cn", "attack", "sabotage_infra"],
               308: ["street_fight", "deed", "assassinate", "assn_leader"]}
 # § 10.7's tables: the stages each verb is in the kit at, by archetype and flavor ((1, 0) the Union; (2, 1) the
-# Vanguard, (2, 2) the Paramilitary, (2, 3) the Legitimist; (3, 0) the National organization, slice C). A verb an
-# archetype lacks has no stage.
-KINDS = ((1, 0), (2, 1), (2, 2), (2, 3), (3, 0))
+# Vanguard, (2, 2) the Paramilitary, (2, 3) the Legitimist; (3, 0) the National organization, slice C; (4, 0) the
+# Reform league, slice D). A verb an archetype lacks has no stage.
+KINDS = ((1, 0), (2, 1), (2, 2), (2, 3), (3, 0), (4, 0))
 KIT = {
     "drive": {(1, 0): {1, 2, 3}}, "strike": {(1, 0): {2, 3}}, "boycott": {(1, 0): {2}},
     "campaign": {k: {1} for k in KINDS},
-    "sabotage": {(1, 0): {4}, (2, 1): {4}}, "assassinate": {(1, 0): {4}},
+    "sabotage": {(1, 0): {4}, (2, 1): {4}, (4, 0): {4}}, "assassinate": {(1, 0): {4}},
     "street_fight": {(1, 0): {4}, (2, 1): {2, 3, 4}, (2, 2): {2, 3, 4}, (2, 3): {2, 3, 4}},
-    "expropriate": {(2, 1): {3, 4}}, "attack": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}, (3, 0): {4}},
+    "expropriate": {(2, 1): {3, 4}}, "attack": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}, (3, 0): {4}, (4, 0): {4}},
     "sabotage_infra": {(2, 1): {4}, (3, 0): {4}},
     "assn_leader": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}, (3, 0): {4}},
     # slice C: the National organization's own (§ 10.7: Disobedience at Militant and Underground, Parallel
     # Administration at Underground and Armed, the concession's Boycott at Militant and its Sabotage at Armed)
-    "disobey": {(3, 0): {2, 3}}, "parallel": {(3, 0): {3, 4}}, "boycott_cn": {(3, 0): {2}},
+    "disobey": {(3, 0): {2, 3}, (4, 0): {2}}, "parallel": {(3, 0): {3, 4}}, "boycott_cn": {(3, 0): {2}},
     "sabotage_cn": {(3, 0): {4}},
+    # slice D: the Reform league's own (§ 10.7: the Boycott of a firm funding against its Demand at Militant;
+    # Disobedience, in the capital, at Militant through the shared kit)
+    "boycott_rl": {(4, 0): {2}},
 }
 ORGV_B_TRIGGERS = "common/scripted_triggers/te_pa_orgv_b_triggers.txt"
 ORGV_C_TRIGGERS = "common/scripted_triggers/te_pa_orgv_c_triggers.txt"
@@ -728,8 +731,12 @@ class TurnAndStrikeTest(unittest.TestCase):
                       "set_local_variable = { name = te_pa_orgv_did_$V$ value = 1 } }", t)
         self.assertEqual(t.count("te_pa_orgv_done value = 1"), 1)
         # each verb pays through the firms' one spender, which sets te_pa_spent 1 or 0
-        for v in ("drive", "strike", "boycott"):
-            self.assertIn("te_pa_spend_funds = {", self.body(f"te_pa_orgv_do_{v}"))
+        for v in ("drive", "strike", "boycott_hit"):
+            self.assertIn("te_pa_spend_funds = {", self.body(f"te_pa_orgv_do_{v}" if v != "boycott_hit"
+                                                              else "te_pa_orgv_boycott_hit"))
+        # the Union's Boycott and the Reform league's (slice D) are one hit on the firm each picks, by its own line
+        self.assertIn("te_pa_orgv_boycott_hit = { LINE = 404 }", self.body("te_pa_orgv_do_boycott"))
+        self.assertIn("te_pa_orgv_boycott_hit = { LINE = 444 }", self.body("te_pa_orgv_do_boycott_rl"))
         self.assertIn("te_pa_campaign_spend = { SIZE = full }", self.body("te_pa_orgv_do_campaign"))
         self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_value USE = other }",
                       re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_orgv_rally")))
@@ -971,7 +978,8 @@ class OwnTest(unittest.TestCase):
         fx = text(ORGV_EFFECTS)
         self.assertIn("te_pa_orgv_line = { OPEN = 400 SECRET = 401 }", fx)
         self.assertIn("te_pa_orgv_line = { OPEN = 402 SECRET = 403 }", fx)
-        self.assertIn("te_pa_orgv_line = { OPEN = 404 SECRET = 404 }", fx)
+        self.assertIn("te_pa_orgv_line = { OPEN = $LINE$ SECRET = $LINE$ }", fx)
+        self.assertIn("te_pa_orgv_boycott_hit = { LINE = 404 }", fx)
         for n in range(400, 405):
             with self.subTest(code=n):
                 self.assertIn(f"var:te_pa_l_verb ?= {n} }}\n\t\tlocalization_key = te_pa_ledger_verb_{n}", cl)

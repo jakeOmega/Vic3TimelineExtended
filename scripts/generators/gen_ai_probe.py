@@ -742,6 +742,10 @@ PA_LEDGER = {
     441: ("routine", "sabotages a foreign concession"),
     442: ("routine", "sabotages a foreign concession through an armed cell"),
     443: ("state", "has its parallel administration broken up by a Sweep"),
+    # Organizations D (§ 10.3; te_pa_orgv_effects.txt, te_pa_orgv_c_effects.txt): the Reform league's Boycott of a firm
+    # spending against its Demand and its tax strike in the capital, routine as the others' verbs
+    444: ("routine", "calls a boycott of a firm spending against the law it demands"),
+    445: ("routine", "leads a tax strike in the capital"),
     # Organizations B2 (§ 13.3, § 10.5; te_pa_orgv_b2_effects.txt): the attack on civilians, routine as the others'
     # verbs; Protect, the state's; the window's verdict, an outcome
     450: ("routine", "attacks civilians in a state"),
@@ -943,6 +947,9 @@ PA_ORG_COUNTERS = {
     # their own (its Attack, Sabotage of infrastructure and Assassinate count in Z7's, B1's lines)
     "disobey": 436, "disobey_s": 437, "parallel": 438, "parallel_s": 439, "cn_boycott": 440, "cn_sabotage": 441,
     "cn_sabotage_s": 442, "parallel_swept": 443,
+    # D: the Reform league's two verbs of its own (§ 10.3), in Z8 with the National organization's (its Attack and
+    # Sabotage count in Z6's and Z7's lines)
+    "rl_boycott": 444, "rl_disobey": 445,
     # B2: the attack on civilians, Protect and the window's verdict (§ 13.3, § 21.19), in Z9, a line of their own
     "deed": 450, "protect": 451, "deed_let": 452, "deed_answered": 453,
 }

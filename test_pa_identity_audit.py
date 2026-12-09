@@ -1421,6 +1421,9 @@ class RepositoryTest(unittest.TestCase):
             # C (§ 14): the movement taking an identity slot, whose own link alone the slot key is stored from (the
             # store's form, `_slot_store`), and the slot's challenger, named in the notice
             "te_pa_slot_taker", "te_pa_slot_chal",
+            # D (§ 10.7): a Reform league's press, the league itself added to or dropped from its country's te_pa_presses
+            # (the names the firm's press already uses), no read of others' people
+            "te_pa_press_new", "te_pa_press_gone",
         }, result.acting_saves)
         self.assertGreater(result.roots, 50, "the organizations' and the movement actors' definitions are its roots")
         self.assertGreater(result.definitions_read, result.roots)

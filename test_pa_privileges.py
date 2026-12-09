@@ -1475,8 +1475,12 @@ class PackageFiveTest(unittest.TestCase):
 
     def test_the_demands_far_end(self):
         turn = flat(block(self.ORGV_EFFECTS, "te_pa_orgv_turn"))
+        # slice D: a far end its type's running journal entry settles leaves the Demand at the rung it had
         far = ("if = { limit = { has_variable = te_pa_org_demand te_pa_pv_overmighty = yes te_pa_gen_od_far > 0 } "
-               "set_variable = { name = te_pa_org_demand value = te_pa_gen_od_far } }")
+               "set_local_variable = { name = te_pa_orgv_od_near value = var:te_pa_org_demand } "
+               "set_variable = { name = te_pa_org_demand value = te_pa_gen_od_far } "
+               "if = { limit = { te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } } "
+               "set_variable = { name = te_pa_org_demand value = local_var:te_pa_orgv_od_near } } }")
         self.assertIn(far, turn)
         self.assertLess(turn.index(far), turn.index("te_pa_orgv_od_selfcheck = yes"))
         gen = no_comments(text(GEN_VALUES))

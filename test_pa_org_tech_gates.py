@@ -429,7 +429,8 @@ class UnderWayTest(unittest.TestCase):
 # The text
 # ---------------------------------------------------------------------------
 
-LINKED = ("goal_power", "goal_resist", "goal_share", "goal_auton", "kind_union", "kind_vanguard", "kind_national")
+LINKED = ("goal_power", "goal_resist", "goal_share", "goal_auton", "kind_union", "kind_vanguard", "kind_national",
+          "kind_reform")
 
 
 class TextTest(unittest.TestCase):

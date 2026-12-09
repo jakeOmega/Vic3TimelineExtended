@@ -477,9 +477,11 @@ class MovementActorTest(unittest.TestCase):
         # organizations A2b: the labor movement is hosted on main (the owner, 2026-12-02: "Let's do it!"), the debug
         # switch's other types beside it
         # slice B1: and the Vanguard or paramilitary's sixteen types; slice B2: and the cultural majority's; slice C:
-        # and the National organization's eleven
+        # and the National organization's eleven; slice D: and the Reform league's sixteen, which leaves no type the
+        # debug host takes unhosted
         self.assertEqual(cfg.MA_HOSTED, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_VANGUARD_B2,
-                                         *cfg.ORG_NATIONAL_C))
+                                         *cfg.ORG_NATIONAL_C, *cfg.ORG_REFORM_D))
+        self.assertEqual(sorted(cfg.MA_HOSTED), sorted(gen.ma_debug_hosted(self.plan)))
         # slice B2 hosts the last type that waited
         self.assertEqual(cfg.MA_HOST_WAITS, {})
         listed = "".join(f"\t\tis_political_movement_type = {m}\n" for m in cfg.MA_HOSTED)
@@ -1557,6 +1559,10 @@ pm_te_pa_test_farm_base = {
 }
 
 
+MOD_MOVEMENTS = "common/political_movements/new_ideological_movements.txt"
+MOD_MOVEMENT_MODIFIERS = "common/modifier_type_definitions/movement_modifier_types.txt"
+
+
 class SyntheticTypeTest(unittest.TestCase):
     """A company type of two building types in a temp tree, regenerated end to end."""
 
@@ -1572,6 +1578,19 @@ class SyntheticTypeTest(unittest.TestCase):
         # Task 7: the research and theft amounts are shares of each era's technology cost
         (root / gen.ERAS_FILE).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / gen.ERAS_FILE, root / gen.ERAS_FILE)
+        # Organizations slice D: ORG_BUILT names the mod's own movement types (the Reform league's environmental, civil
+        # rights, anti-war, transhumanist and technocratic types), so the tree holds their definitions, and the attraction
+        # modifiers their locals raise (LC_ARCHETYPES holds the league: the generator refuses an unregistered one)
+        for rel in (MOD_MOVEMENTS, MOD_MOVEMENT_MODIFIERS):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / rel, root / rel)
+        # and their short names, which the league's name parts splice ($movement_<type>_short$, § 21.13)
+        loc = gen.entity_loc(ROOT)
+        mod_types = re.findall(r"(?m)^\ufeff?(movement_\w+) = \{", (ROOT / MOD_MOVEMENTS).read_text(encoding="utf-8"))
+        shorts = "".join(f' {m}_short:0 "{loc(f"{m}_short")}"\n' for m in mod_types if loc(f"{m}_short"))
+        (root / "localization/english").mkdir(parents=True, exist_ok=True)
+        (root / "localization/english/te_synthetic_l_english.yml").write_text(
+            "\ufeffl_english:\n" + shorts, encoding="utf-8")
         cls.result = gen.regenerate(root=root)
         cls.effects = (root / gen.EFFECTS_OUT).read_text(encoding="utf-8-sig")
         cls.plan = gen.build_plan(gen.load_state(root))

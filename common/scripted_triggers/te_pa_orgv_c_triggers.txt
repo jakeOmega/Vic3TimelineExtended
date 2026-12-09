@@ -15,11 +15,20 @@
 # The kit (§ 10.7, the National organization's table)
 # ---------------------------------------------------------------------------
 
-# Disobedience (§ 10.3): Militant and Underground (slice D adds the Reform league's, in the capital).
+# Disobedience (§ 10.3): the National organization's at Militant and Underground; the Reform league's at Militant (slice
+# D, § 10.7's Militant row), in the capital (te_pa_orgv_c_has_tgt, te_pa_orgv_c_pick).
 te_pa_orgv_kit_disobey = {
-	te_pa_gen_org_arch = 3
-	te_pa_v_stage >= 2
-	te_pa_v_stage <= 3
+	OR = {
+		AND = {
+			te_pa_gen_org_arch = 3
+			te_pa_v_stage >= 2
+			te_pa_v_stage <= 3
+		}
+		AND = {
+			te_pa_gen_org_arch = 4
+			te_pa_v_stage = 2
+		}
+	}
 }
 # Parallel Administration (§ 10.3): Underground and Armed.
 te_pa_orgv_kit_parallel = {
@@ -43,13 +52,19 @@ te_pa_orgv_kit_sabotage_cn = {
 # Its states (§ 21.10): where Disobedience, Parallel Administration, the concession's verbs and Attack land
 # ---------------------------------------------------------------------------
 
-# Its country holds one of its states that passes the verb's test (te_pa_orgv_c_tgt_<V>): for a people's organization
-# (te_pa_gen_org_people 1) a state of its people's homeland, incorporated or not (§ 21.10: "its people's homeland
-# states"); for a faith's or a cause's, an incorporated state. The verb takes the turn only where its pick finds one
+# Its country holds one of its states that passes the verb's test (te_pa_orgv_c_tgt_<V>): for the Reform league (slice
+# D) its country's capital alone; for a people's organization (te_pa_gen_org_people 1) a state of its people's homeland,
+# incorporated or not (§ 21.10: "its people's homeland states"); for a faith's or a cause's, an incorporated state. The verb takes the turn only where its pick finds one
 # among the three with most turmoil (te_pa_orgv_c_pick), so a state further down lets the test pass and the verb spend
 # nothing, and the turn falls to the next on the list (te_pa_orgv_try).
 te_pa_orgv_c_has_tgt = {
 	trigger_if = {
+		limit = { te_pa_gen_org_arch = 4 }
+		owner = {
+			capital ?= { te_pa_orgv_c_tgt_$V$ = yes }
+		}
+	}
+	trigger_else_if = {
 		limit = { te_pa_gen_org_people = 1 }
 		owner = {
 			any_scope_state = {
@@ -125,6 +140,13 @@ te_pa_orgv_can_disobey = {
 	te_pa_orgv_c_v_disobey <= te_pa_orgv_c_disobey_since
 	te_pa_orgv_affordable = yes
 	te_pa_orgv_c_has_tgt = { V = disobey }
+}
+# The Reform league's Disobedience in the capital (slice D), as the 301 list's own verb: a Militant league whose aim is
+# its Demand refuses its taxes in the capital as the National organization does in its states (te_pa_orgv_can_disobey,
+# whose kit holds it to the league's Militant stage), so the National organization's Demand list is left as it was.
+te_pa_orgv_can_disobey_rl = {
+	te_pa_gen_org_arch = 4
+	te_pa_orgv_can_disobey = yes
 }
 # Parallel Administration: one at a time (te_pa_orgv_c_parallel_on), a quarter's dues, one of its states not under one.
 te_pa_orgv_can_parallel = {

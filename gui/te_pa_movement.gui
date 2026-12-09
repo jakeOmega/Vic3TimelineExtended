@@ -1513,6 +1513,18 @@ types te_pa_movement_types
 				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm', 'te_pa_org_page_h_arm_none' ) )]"
 			}
 		}
+		### Slice D: a Reform league's press (te_pa_org_press_quarter), the
+		### firms' press icon; the other kinds hold none, so no line.
+		te_pa_org_holding_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), '(CFixedPoint)4' )]"
+			blockoverride "holding_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/hold_press.dds"
+			}
+			blockoverride "holding_line" {
+				tooltip = "te_pa_org_h_press_tt"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press'), '(CFixedPoint)0' ), 'te_pa_org_page_h_press', 'te_pa_org_page_h_press_none' )]"
+			}
+		}
 	}
 
 	### Holding requests step 5 (private_actors.md § Organizations, "Locals"):

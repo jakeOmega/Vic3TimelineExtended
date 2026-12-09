@@ -790,10 +790,22 @@ te_pa_ceiling_press_stake_max = 2
 
 # Company scope. The weight of its law at stake, 0 to 2: the largest of its side on the law being enacted (the stake's,
 # issue #2188), its stance on the worst in force and its side on the best it could move to (§ 8.1's -2 to 2), 0 with
-# none at stake.
+# none at stake. A Reform league's press (organizations slice D): its law at stake is its Demand, 1 while it holds one
+# and 2 while its country enacts it.
 te_pa_press_stake_weight = {
 	value = 0
 	if = {
+		limit = { te_pa_is_ma = yes }
+		if = {
+			limit = { has_variable = te_pa_org_demand }
+			value = 1
+		}
+		if = {
+			limit = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }
+			value = 2
+		}
+	}
+	else_if = {
 		limit = { te_pa_has_stake = yes }
 		value = te_pa_v_law_best
 		min = te_pa_v_side_enacting
@@ -869,6 +881,8 @@ te_pa_press_price_value = {
 	value = te_pa_press_base_price
 	multiply = te_pa_point_factor
 	multiply = te_pa_world_factor_value
+	# A Reform league's press under an Asset Freeze (2026-12-09) pays through frozen accounts, as its other holdings do.
+	if = { limit = { has_variable = te_pa_pv_frz } multiply = te_pa_pv_frz_price_mult }
 }
 te_pa_press_upkeep_value = {
 	value = te_pa_press_base_upkeep
@@ -905,7 +919,8 @@ te_pa_press_own_term = {
 	multiply = -1
 }
 
-# Company scope (a press's firm, an entry of te_pa_presses): its press's push on the firm being rolled.
+# A press's holder, an entry of te_pa_presses (a firm, or a Reform league since organizations slice D): its press's
+# push on the firm being rolled.
 te_pa_press_push_value = {
 	value = te_pa_v_press
 	divide = 100

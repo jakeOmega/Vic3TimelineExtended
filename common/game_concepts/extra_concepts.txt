@@ -429,6 +429,7 @@ concept_te_pa_org_goal_defend = {}
 concept_te_pa_org_kind_union = {}
 concept_te_pa_org_kind_vanguard = {}
 concept_te_pa_org_kind_national = {}
+concept_te_pa_org_kind_reform = {}
 # The bombings an organization needs Dynamite for (P5 of the play-test notes of 2026-12-03, the owner's P-e: "As the
 # table"): Attack and the three Sabotages, gated by te_pa_orgv_explosives. The aims' and kinds' concepts link it on the
 # acts it covers, so a concept at the hover's 500 characters still names the gate.

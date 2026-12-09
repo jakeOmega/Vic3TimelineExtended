@@ -5688,3 +5688,34 @@ they start at the same vertical position as 'Posture' is on the left" (`private_
       Activity Bar).
 1013. **The AI.** In an observer run, no AI government imposes any of the five, and it lets an injunction or covenant
       lapse at te_pa.480.
+
+### The Reform league (items 1014 to 1023; 2026-12-09)
+
+Organizations slice D (`private_actors.md` § Organizations, "The Reform league"). Britain on the 1836 fixture has
+abolitionist and liberal movements; push one past 3% with the console where it is not.
+
+1014. **Forming and names.** A reform movement at 3% support forms a league named for its country and cause ("British
+      Abolitionist Society" and its kin); its row and page show it, the page's Kind line links the Reform league
+      concept, and the concept's founding figure renders as 3%. Its armed wing, once Armed, is a Defense Corps.
+1015. **Holdings.** The open body reads "League branches". In its first quarter at Moderate the Press line shows 5
+      and grows; its hover lists the two full-strength effects with their figures and, below them, the ceiling's
+      terms. Under Outlawed Dissent, or under Censorship with the league Restrained, the line reads that it has none.
+1016. **Locals.** A league opens locals as a Union does, and Open a Local Here on a state card asks one; a minority
+      rights league opens none and the button is not offered for it.
+1017. **Boycott.** With a Militant league whose Demand is being enacted and a firm whose side money is against it,
+      the league's turn writes line 444 naming that firm, and the firm's Standing and Connections fall. With no law
+      in enactment, the league takes no Boycott.
+1018. **Disobedience in the capital.** A Militant league takes Tax Refusal in the capital, with the notice "Tax
+      Strike" and line 445, and not again for two years. A league aiming at Resistance writes 445, never the National
+      organization's 436 or 437.
+1019. **The press's effects.** At full strength, the league's campaign money shows 25% more. While its Demand is
+      enacted, a firm spending against it shows the league's press in its exposure chance; no firm's press war picks
+      the league's press.
+1020. **The press closes.** Push the league Underground or ban it: the Press line reads none and its country's list
+      of presses drops it. Bring it back to Moderate: no press for five years from the closing.
+1021. **The Civil Rights entry.** While Civil Rights runs, the civil rights league's Demand is never Multicultural,
+      Minority Rights Protection or Affirmative Action, and it takes no Rally.
+1022. **Armed.** With Dynamite researched, an Armed league sabotages the firm with the strongest harsh company town
+      and attacks the state with the most turmoil; both lines read as the Union's and the Vanguard's.
+1023. **The AI.** In an observer run, an AI government whose group governs recognizes a league while it is Moderate,
+      and not once it is Militant.

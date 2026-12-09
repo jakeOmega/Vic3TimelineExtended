@@ -137,6 +137,8 @@ te_pa_org_quarter = {
 		te_pa_org_h_quarter = { H = org }
 		te_pa_org_h_quarter = { H = cell }
 		te_pa_org_h_quarter = { H = arm }
+		# Slice D: the Reform league's press (te_pa_org_press_quarter, below).
+		te_pa_org_press_quarter = yes
 		# Holding requests step 4: its locals' steps, each on its state (te_pa_lc_effects.txt).
 		te_pa_lc_quarter = yes
 		# slice B1 (§ 10.1, § 11.2): a Favored organization of the other side costs it Standing, as a Favored rival
@@ -369,6 +371,11 @@ te_pa_org_holdings_move = {
 		te_pa_org_h_zero = { H = org }
 		# Holding requests step 4 (the review's F1): its locals end with its open body (te_pa_lc_effects.txt).
 		te_pa_lc_fall = yes
+		# Slice D: a Reform league's press closes with its open body (§ 10.7: Underground, its press is abroad).
+		if = {
+			limit = { te_pa_v_press > 0 }
+			te_pa_org_press_end = yes
+		}
 	}
 	else_if = {
 		limit = {
@@ -493,6 +500,68 @@ te_pa_org_rv_drop_cell = {
 }
 te_pa_org_rv_drop_arm = {
 }
+# Slice D: no firm presses an organization's press (the press war picks among firms, te_pa_rv_pick), so none to drop.
+te_pa_org_rv_drop_press = {
+}
+
+# Political movement scope, te_pa_org_quarter (not frozen, its stage read). The Reform league's press (slice D, § 10.7:
+# "a society for a law: lectures, petitions, the press"; the chassis's `press` holding, design § 6.3): open while it
+# may hold one (te_pa_org_press_open: a Reform league, Moderate or Militant, not banned, and a speech law that allows a
+# press, the firms' te_pa_press_allowed), it is seeded at te_pa_press_start, free, the first quarter it may, and joins
+# its country's list of presses (te_pa_presses, which the firms' exposure hook walks: te_pa_press_hits); then the
+# strength module's step, as a firm's press takes (its ceiling the firms', te_pa_press_ceiling_value, its law at stake
+# its Demand: te_pa_press_stake_weight). It closes where it may no longer hold one, or at 0. A press closed waits
+# te_pa_press_again_months before it is seeded again, as a firm's does. Its fall to Underground closes it in
+# te_pa_org_holdings_move. What it does: its campaign money counts more (te_pa_press_cm_factor, read on any spender),
+# and the firms spending against its Demand while its country enacts it are likelier exposed (te_pa_press_hits).
+te_pa_org_press_quarter = {
+	if = {
+		limit = { te_pa_v_press > 0 }
+		if = {
+			limit = { te_pa_org_press_open = no }
+			te_pa_org_press_end = yes
+		}
+		else = {
+			te_pa_strength_step = { H = press }
+			if = {
+				limit = { te_pa_v_press <= 0 }
+				te_pa_org_press_end = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			te_pa_org_press_open = yes
+			te_pa_wait_over = { VAR = te_pa_press_again }
+		}
+		te_pa_drop = { VAR = te_pa_press_again }
+		set_variable = { name = te_pa_press value = te_pa_press_start }
+		save_scope_as = te_pa_press_new
+		owner = {
+			if = {
+				limit = {
+					NOT = { is_target_in_variable_list = { name = te_pa_presses target = scope:te_pa_press_new } }
+				}
+				add_to_variable_list = { name = te_pa_presses target = scope:te_pa_press_new }
+			}
+		}
+		te_pa_strength_step = { H = press }
+	}
+}
+
+# Political movement scope. Its press ends: its strength and the strength module's figures go (te_pa_org_h_zero), it
+# leaves its country's list, and it is not seeded again for te_pa_press_again_months.
+te_pa_org_press_end = {
+	te_pa_org_h_zero = { H = press }
+	set_variable = { name = te_pa_press_again value = te_pa_press_again_value }
+	save_scope_as = te_pa_press_gone
+	owner = {
+		if = {
+			limit = { has_variable_list = te_pa_presses }
+			remove_list_variable = { name = te_pa_presses target = scope:te_pa_press_gone }
+		}
+	}
+}
 
 # Political movement scope, an organization, te_pa_strength_buy_order's movement branch (N points a holding at most):
 # its holdings in the order its stage wants them (§ 21.1). Moderate and Militant the open body first, then the
@@ -518,6 +587,8 @@ te_pa_org_buy = {
 		}
 		else = {
 			te_pa_strength_buy = { H = org N = $N$ }
+			# Slice D: the Reform league's press after its open body (none for the other kinds: it holds none)
+			te_pa_strength_buy = { H = press N = $N$ }
 			te_pa_strength_buy = { H = cell N = $N$ }
 			te_pa_strength_buy = { H = arm N = $N$ }
 			# Holding requests step 4: its locals after its three, at the open stages (closed, their ceiling is 0)
@@ -840,6 +911,13 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_dy TO = te_pa_r_org_dy }
 	# U3: its ceiling's terms (te_pa_strength_effects.txt § Ceiling terms); the secret two's in te_pa_org_row_secret.
 	te_pa_ct_terms_org = { DO = copy }
+	# Slice D: a Reform league's press (te_pa_org_press_quarter), its strength, ceiling, upkeep and trend, and its
+	# ceiling's terms, for its line on the page.
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press TO = te_pa_r_press }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_ceil TO = te_pa_r_press_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_upk TO = te_pa_r_press_upk }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_dy TO = te_pa_r_press_dy }
+	te_pa_ct_terms_press = { DO = copy }
 	te_pa_org_row_secret = { H = cell }
 	te_pa_org_row_secret = { H = arm }
 	# A1b (§ 16): its flavor (Hold Back's name), the chips (banned, recognized, a pledge running), its movement's

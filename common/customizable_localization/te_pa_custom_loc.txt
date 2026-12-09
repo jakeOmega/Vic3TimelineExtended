@@ -1102,6 +1102,15 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 443 }
 		localization_key = te_pa_ledger_verb_443
 	}
+	# Organizations D: the Reform league's Boycott of a firm spending against its Demand, and its tax strike in the capital.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 444 }
+		localization_key = te_pa_ledger_verb_444
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 445 }
+		localization_key = te_pa_ledger_verb_445
+	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 450 }
 		localization_key = te_pa_ledger_verb_450
@@ -5629,6 +5638,10 @@ te_pa_org_kind_link = {
 		localization_key = te_pa_org_kind_link_national
 	}
 	text = {
+		trigger = { var:te_pa_r_oarch ?= 4 }
+		localization_key = te_pa_org_kind_link_reform
+	}
+	text = {
 		localization_key = te_pa_org_arch_4
 	}
 }
@@ -5641,6 +5654,10 @@ te_pa_org_h_org_c = {
 	text = {
 		trigger = { var:te_pa_r_oarch ?= 1 }
 		localization_key = te_pa_org_h_org_1
+	}
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 4 }
+		localization_key = te_pa_org_h_org_4
 	}
 	text = {
 		localization_key = te_pa_org_h_org

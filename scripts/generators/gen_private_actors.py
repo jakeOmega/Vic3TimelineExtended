@@ -3748,6 +3748,56 @@ def _od_law_keys() -> list:
     return keys
 
 
+def _od_entry_check() -> None:
+    """ORG_DEMAND_ENTRY_EXCLUDES names hosted types, journal entries and Demand laws (slice D)."""
+    for movement, (entry, keys) in cfg.ORG_DEMAND_ENTRY_EXCLUDES.items():
+        if movement not in cfg.MA_HOSTED:
+            raise ValueError(f"ORG_DEMAND_ENTRY_EXCLUDES names {movement}, which is not hosted (MA_HOSTED)")
+        if not entry.startswith("je_"):
+            raise ValueError(f"ORG_DEMAND_ENTRY_EXCLUDES' entry for {movement}, {entry}, is no journal entry key")
+        missing = [k for k in keys if k not in cfg.ORG_DEMAND_LAWS]
+        if missing:
+            raise ValueError(f"ORG_DEMAND_ENTRY_EXCLUDES' laws for {movement} are not in ORG_DEMAND_LAWS: {missing}")
+
+
+def _od_entry_test(movement: str, entry: str) -> str:
+    return f"is_political_movement_type = {movement} owner = {{ has_journal_entry = {entry} }}"
+
+
+def _od_entry_bar(key: str) -> str:
+    """The limit's terms that leave law KEY out of te_pa_gen_od_best's choice while an entry that settles it runs for a
+    type it speaks for (ORG_DEMAND_ENTRY_EXCLUDES); empty for a law no entry settles."""
+    return "".join(f" NOT = {{ AND = {{ {_od_entry_test(m, entry)} }} }}"
+                   for m, (entry, keys) in sorted(cfg.ORG_DEMAND_ENTRY_EXCLUDES.items()) if key in keys)
+
+
+def _od_entry_blocks(laws: list) -> list:
+    """te_pa_gen_od_entry_on and te_pa_gen_od_entry_barred (slice D, ORG_DEMAND_ENTRY_EXCLUDES)."""
+    _od_entry_check()
+    number = {key: n for n, key, _law in laws}
+    items = sorted(cfg.ORG_DEMAND_ENTRY_EXCLUDES.items())
+    on = [f"\t\tAND = {{ {_od_entry_test(m, entry)} }}" for m, (entry, _keys) in items]
+    lines = _comment(
+        "Scope: a political movement, an organization. A journal entry runs in its country that settles laws of its "
+        "type's cause itself (private_actors_config.ORG_DEMAND_ENTRY_EXCLUDES: the Civil Rights entry for the "
+        "civil-rights league): its Rally is closed while it runs (te_pa_orgv_can_rally), the entry's bar being that "
+        "movement's pull already.")
+    lines += ["te_pa_gen_od_entry_on = {", "\tOR = {", *on, "\t}", "}"] if on else \
+        ["te_pa_gen_od_entry_on = {", "\talways = no", "}"]
+    out = [_block(lines)]
+    barred = [f"\t\tAND = {{ {_od_entry_test(m, entry)} OR = {{ "
+              + " ".join(f"var:$VAR$ ?= {number[k]}" for k in keys) + " } }"
+              for m, (entry, keys) in items]
+    lines = _comment(
+        "Scope: a political movement, an organization; VAR names a record field holding a Demand's number "
+        "(ORG_DEMAND_LAWS). The law is one a journal entry running in its country settles for its type "
+        "(ORG_DEMAND_ENTRY_EXCLUDES), so it is not its Demand while the entry runs (te_pa_orgv_turn).")
+    lines += ["te_pa_gen_od_entry_barred = {", "\tOR = {", *barred, "\t}", "}"] if barred else \
+        ["te_pa_gen_od_entry_barred = {", "\talways = no", "}"]
+    out.append(_block(lines))
+    return out
+
+
 def _od_barred_lines(laws: list, groups: dict) -> list:
     """te_pa_gen_od_barred's cases (the review of 2026-12-04, the owner's ruling of that day): a type outside the
     causes table (failing closed), each type's Demand outside its cause's groups (ORG_DEMAND_GROUPS), then each ladder
@@ -3875,6 +3925,7 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
     lines += ["te_pa_gen_od_barred = {", "\thas_variable = $VAR$", "\tOR = {",
               *_od_barred_lines(laws, plan.od_groups or {}), "\t}", "}"]
     triggers.append(_block(lines))
+    triggers += _od_entry_blocks(laws)
     # Slice B1 (§ 21.18): an interest group's stance on the acting organization's Demand (scope:te_pa_orgv_mv's
     # te_pa_org_demand) below STANCE (neutral or disapprove), read in the group: an Assassinate's "most hostile
     # governing group", tested in an iterator's limit (#2298: never an if inside a value's every_*).
@@ -4044,7 +4095,7 @@ def render_org_demand_best(plan: Plan) -> tuple[str, str]:
         for i, (level, n, key, rules_out) in enumerate(candidates):
             has = " ".join(f"has_law = law_type:{k}" for k in rules_out)
             lines.append(f"\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ owner = {{ "
-                         f"{_od_open_test(key, laws[key])} NOT = {{ OR = {{ {has} }} }} }} }} "
+                         f"{_od_open_test(key, laws[key])} NOT = {{ OR = {{ {has} }} }} }}{_od_entry_bar(key)} }} "
                          f"value = {level * _OD_LEVEL_STEP + n} }}")
         lines.append("}")
         values.append(_block(lines))
@@ -6048,13 +6099,16 @@ def render_draw_groups_custom(plan: Plan) -> str:
 def lc_keys(plan: Plan) -> list[str]:
     """Organizations' locals (the holding requests' step 4, te_pa_lc_effects.txt): the hosted types keyed by type
     whose archetype holds locals (private_actors_config.LC_ARCHETYPES), each a local's key (te_pa_st_lc_<key>_*), in
-    MA_HOSTED's order. The identity slots' keys are later work."""
+    MA_HOSTED's order, less private_actors_config.LC_NO_LOCALS. The identity slots' keys are later work."""
     for arch in cfg.LC_ARCHETYPES:
         if arch not in cfg.ORG_ARCHETYPE_N:
             raise ValueError(f"LC_ARCHETYPES names {arch}, which is no archetype (ORG_ARCHETYPE_N)")
+    for m in cfg.LC_NO_LOCALS:
+        if m not in cfg.MA_HOSTED or org_kind(m)[0] not in cfg.LC_ARCHETYPES:
+            raise ValueError(f"LC_NO_LOCALS names {m}, which no archetype of LC_ARCHETYPES hosts (remove it)")
     type_keys = set(ma_type_keys(plan))
-    return [m for m in cfg.MA_HOSTED
-            if m in type_keys and m in cfg.ORG_ARCHETYPE and org_kind(m)[0] in cfg.LC_ARCHETYPES]
+    return [m for m in cfg.MA_HOSTED if m in type_keys and m in cfg.ORG_ARCHETYPE
+            and org_kind(m)[0] in cfg.LC_ARCHETYPES and m not in cfg.LC_NO_LOCALS]
 
 
 def lc_request_keys(plan: Plan) -> list[str]:

@@ -273,14 +273,16 @@ class FormTest(unittest.TestCase):
     def test_the_ledger_lines(self):
         custom = text("common/customizable_localization/te_pa_custom_loc.txt")
         loc = text("localization/english/te_miscellaneous_l_english.yml")
-        for code in range(436, 444):
+        # 436 to 443 the National organization's (slice C), 444 and 445 the Reform league's Boycott and tax strike
+        # (slice D)
+        for code in range(436, 446):
             with self.subTest(code=code):
                 self.assertIn(f"te_pa_ledger_verb_{code}", custom)
                 self.assertRegex(loc, rf"\n te_pa_ledger_verb_{code}:\d? \"")
                 self.assertIn(code, gen_ai_probe.PA_LEDGER)
                 self.assertIn(code, gen_ai_probe.PA_ORG_COUNTERS.values())
         self.assertEqual(gen_ai_probe.PA_LEDGER[443][0], "state")
-        self.assertEqual({gen_ai_probe.PA_ORG_COUNTERS[c] for c in gen_ai_probe.PA_ORG_C_COUNTERS}, set(range(436, 444)))
+        self.assertEqual({gen_ai_probe.PA_ORG_COUNTERS[c] for c in gen_ai_probe.PA_ORG_C_COUNTERS}, set(range(436, 446)))
         # the secret lines are told once the network (437, 439) or the wing (442) is exposed
         self.assertIn("437", block(ORGV_EFFECTS, "te_pa_orgv_reveal_cell"))
         self.assertIn("439", block(ORGV_EFFECTS, "te_pa_orgv_reveal_cell"))
