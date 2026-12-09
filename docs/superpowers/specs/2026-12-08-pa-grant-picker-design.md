@@ -63,6 +63,10 @@ concept:
   rows of four under its one heading (`gen_private_actors.PV_TILES_A_ROW`), and no word of a concept name may be wider
   than the box, since a word does not wrap: Regulatory Self-Governance's tile reads Regulatory Autonomy and the
   Extraterritorial Charter's Overseas Charter ("Self-Governance" is about 120 at 16).
+  **Amended 2026-12-09** (the owner: "I was hoping to have the era-localized name be in the button - e.g. Standing
+  Procurement"): the tile's caption is the grant's name in our era (`te_pa_pvgen_<id>_name`), not its concept's. A name
+  too long for two lines at 16, or with a word wider than the box ("Extraterritorial", "Self-Regulation"), shrinks to
+  12 (`fontsize_min`) before it elides, as vanilla's tab labels do.
 - **States** (style rule 4: lit when it exists, dimmed when not):
   - held: the icon at full colour on a gold-edged box, the word its years ("4 years"), or its mode for a two-mode
     liability ("Negotiated", "Imposed") and "Covert" for a covert one;

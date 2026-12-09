@@ -858,8 +858,8 @@ you can act on it now. Click a tile to see what the grant would do under your la
 three parts (on granting, each year while it holds and as it ages), with
 today's figures beside the figures with the grant in force, and the buttons
 that grant, impose, revoke and lift it. Some grants take a new name in a later
-era. In game each grant is also a concept under the name
-below, linked from the line a button prints for it and from the actor's
+era, and the tile shows your era's name. In game each grant is also a concept
+under the name below, linked from the line a button prints for it and from the actor's
 history, so its hover says what it does before you grant it.
 
 | Grant | For | Kind | What it does |

@@ -6695,7 +6695,10 @@ def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row"
         held = _rv(f"te_pa_r_pv_{g.id}_up_{axis}")
         # a give-back's held figure is at or below 0, so it shows while below
         shown = f"LessThan_CFixedPoint( {held}, '(CFixedPoint)0' )" if _pv_refund(g, axis) else _gt0(held)
-        out += _pv_row(f"te_pa_pvg_l_upk_{axis}", f"{key}_{'v' if live else 'held_v'}", f"{key}_tt", kind=kind,
+        # a give-back is labeled for what it does ("Gives 12 bureaucracy"), not as a negative upkeep (the owner,
+        # 2026-12-09: "phrase it as giving bureaucracy rather than negative maintenance")
+        label = f"te_pa_pvg_l_gives_{axis}" if _pv_refund(g, axis) else f"te_pa_pvg_l_upk_{axis}"
+        out += _pv_row(label, f"{key}_{'v' if live else 'held_v'}", f"{key}_tt", kind=kind,
                        visible=None if live else shown, indent=indent)
     return out
 
@@ -6889,7 +6892,9 @@ def _pv_tile(g, pick) -> list:
         f'\t\t\t\tblockoverride "tile_icon" {{ texture = "{pick.icon}" }}',
         f'\t\t\t\tblockoverride "tile_alpha" {{ alpha = "[Select_float( {held}, \'(float)1\', \'(float)0.45\' )]" }}',
         f'\t\t\t\tblockoverride "tile_held" {{ visible = "[{held}]" }}',
-        f'\t\t\t\tblockoverride "tile_name" {{ text = "concept_te_pa_pv_{PV_CONCEPT.get(g.id, g.id)}" }}',
+        # the grant's name in our era, as its popup's buttons give it (the owner, 2026-12-09: "Standing Procurement"
+        # on the tile, not the concept's "Procurement Contract")
+        f'\t\t\t\tblockoverride "tile_name" {{ text = "te_pa_pvgen_{g.id}_name" }}',
         f'\t\t\t\tblockoverride "tile_word_held" {{ visible = "[{held}]" text = "te_pa_pvgen_{g.id}_word" }}',
         f'\t\t\t\tblockoverride "tile_word_open" {{ visible = "[And( Not( {held} ), And( {mine}, {valid_any} ) )]" }}',
         f'\t\t\t\tblockoverride "tile_word_shut" {{ visible = "[And( Not( {held} ), And( {mine}, Not( {valid_any} ) ) )]" }}',
@@ -7008,15 +7013,22 @@ def pv_picker_loc_entries() -> dict:
                 live = f"[{_sv(f'te_pa_gen_pvr_upk_{i}_{axis}')}|0]"
                 held_fig = f"[{_rv(f'te_pa_r_pv_{i}_up_{axis}')}|0]"
             word = f"$te_pa_pvg_axis_{axis}$"
+            refund = _pv_refund(g, axis)
+            if refund:
+                # held at or below 0: shown as what it gives, a positive figure
+                live = f"[Abs_CFixedPoint( {_sv(f'te_pa_gen_pvr_upk_{i}_{axis}')} )|0]"
+                held_fig = f"[Abs_CFixedPoint( {_rv(f'te_pa_r_pv_{i}_up_{axis}')} )|0]"
             put(f"te_pa_pvgen_{i}_upk_{axis}_v", f"#v {live}#! {word}")
             put(f"te_pa_pvgen_{i}_upk_{axis}_held_v", f"#v {held_fig}#! {word}")
-            tip = [f"#b $te_pa_pvg_l_upk_{axis}$#!"]
+            tip = [f"#b $te_pa_pvg_l_{'gives' if refund else 'upk'}_{axis}$#!"]
             if axis == "legit":
                 tip.append(f"$te_pa_pvg_legit_tt$ [GetPlayer.GetModifier.GetValueWithBreakdownFor('country_pv_{i}_legit_add')]")
             else:
                 if axis == "exp":
                     base = "#v " + _pv_money_fig_loc(put, f"te_pa_pvgen_{i}_upk_exp_base_fig",
                                                      _sv(f"te_pa_gen_pvr_base_{i}_exp")) + "#!"
+                elif refund:
+                    base = f"#v [Abs_CFixedPoint( {_sv(f'te_pa_gen_pvr_base_{i}_{axis}')} )|0]#!"
                 else:
                     base = f"#v [{_sv(f'te_pa_gen_pvr_base_{i}_{axis}')}|0]#!"
                 priced = g.law_priced and (not g.law_axes or axis in g.law_axes)
@@ -7028,11 +7040,11 @@ def pv_picker_loc_entries() -> dict:
                     tip.append(f"$te_pa_pvg_upk_base$ {base}. $te_pa_pvg_upk_no_law$")
                 if axis == "bur":
                     # the base's working: a share of one institution level here, times the actor's size; a
-                    # give-back says so (the figure's sign is the base's)
+                    # give-back says so, and its figures read as what it gives (positive)
                     share = dict(g.upkeep)["bur"]
                     if share < 0:
                         tip.append("$te_pa_pvg_upk_back$")
-                    tip.append(f"$te_pa_pvg_upk_bur_a$ #v {share * 100:g}%#! $te_pa_pvg_upk_bur_b$ "
+                    tip.append(f"$te_pa_pvg_upk_bur_a$ #v {abs(share) * 100:g}%#! $te_pa_pvg_upk_bur_b$ "
                                f"#v [{_sv('te_pa_gen_pvr_bur_unit')}|0]#! $te_pa_pvg_upk_bur_c$ "
                                f"#v [{_sv('te_pa_gen_pvr_bur_size')}|2]#! $te_pa_pvg_upk_bur_d_{g.kind}$")
                 if axis in g.coerced_axes:
