@@ -500,9 +500,10 @@ class StorageTest(unittest.TestCase):
             self.assertIn(f"te_pa_ct_row = {{ H = {h} }}", sync)
         org = read(ORG_EFFECTS)
         self.assertIn("te_pa_ct_terms_org = { DO = copy }", block(org, "te_pa_org_row_copy"))
-        secret = block(org, "te_pa_org_row_secret")
-        self.assertLess(secret.index("te_pa_ct_terms_$H$ = { DO = zero }"), secret.index("else = {"))
-        self.assertGreater(secret.index("te_pa_ct_terms_$H$ = { DO = copy }"), secret.index("else = {"))
+        # Actionable Secrecy: an organization's network and wing are never secret, so their terms are always copied
+        hold = block(org, "te_pa_org_row_hold")
+        self.assertIn("te_pa_ct_terms_$H$ = { DO = copy }", hold)
+        self.assertNotIn("DO = zero", hold)
         self.assertIn("te_pa_ct_terms_$H$ = { DO = drop }", block(org, "te_pa_org_h_zero"))
         abroad = read(ABROAD_EFFECTS)
         fill = block(abroad, "te_pa_ab_row_fill")

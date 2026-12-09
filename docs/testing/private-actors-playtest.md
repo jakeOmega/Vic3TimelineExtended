@@ -5758,3 +5758,32 @@ Political Movements). The movement needs Pan-Nationalism and a faith of 10% at h
       not, a secession of the states where it is 10% or more. Its organization joins it as any National
       organization's does, and it never kills civilians.
 1033. **The base.** With the debug readings on, its militancy hover's base reads 17, and its lines read 30, 55 and 75.
+
+### Actionable Secrecy: Unlocated holdings and the sole suspect (items 1034 to 1041; 2026-12-09)
+
+Phase 0 of `docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md` (`private_actors.md`
+§ Organizations, "Actionable Secrecy"). An organization's network and armed wing are always shown; they are Unlocated
+until exposed. On the 1836 fixture, push a revolutionary-left movement's organization Underground and then Armed with
+the console (its militancy), with a second organization of the same holding kind and without one.
+
+1034. **The page.** An Underground organization's Holdings section shows the Secret Network's strength, ceiling and
+      yearly change, then "Unlocated" in red. After an exposure (an Inquiry and a few turns, or a Sweep under Emergency
+      Measures) it reads "Located for N more months" in green, N 36 at the exposure and falling a month at a time.
+      A paramilitary's militia at Militant reads "in the open", and so does a deputized wing whatever its last exposure.
+1035. **The roster chip.** Its row in the tab shows "Unlocated" in the chip slot while its network or wing is, "Banned,
+      Unlocated" when banned, and no Unlocated once both are Located.
+1036. **The spending.** The network's and wing's upkeep and points show in its Funds as open spending (they read as
+      secret spending before this change); the armed verbs' own spending is still secret.
+1037. **The sole suspect, in the ledger.** With no other organization holding an Unlocated network, a secret Strike or
+      Drive line reads "Author unknown: a movement …. Our intelligence officers suspect the <name>." With a second
+      Underground organization holding one, the same act reads "Author unknown" alone.
+1038. **The sole suspect, in a notice.** An Armed organization's Attack, Sabotage of infrastructure or Expropriation,
+      with its wing (or network) the only Unlocated one of its kind, posts the author-unknown notice with "Our
+      intelligence officers believe the <name> is behind it." after "we do not know …". With a second suspect the
+      sentence is absent; check two notices in a row, one each way, so a stale suspect would show.
+1039. **Exposure names the lines.** After the network is exposed, its earlier secret lines name it, and a suspect line
+      becomes a named line.
+1040. **The gates.** Prosecute and Sweep stay greyed against an Underground organization until a holding is Located
+      (Sweep also under Emergency Measures), as before.
+1041. **The texts.** The holding hovers, the Unlocated concept, the Chance of Exposure hover and the Sweep button say
+      "Unlocated", and none says the network is secret spending or of unknown strength.

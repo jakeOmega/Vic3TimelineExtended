@@ -390,8 +390,12 @@ the organization joins it and stands still until the war ends.
 
 Its holdings are its Union locals, its secret cells and its workers' militia,
 bought each quarter from its members' dues. Your speech and labor association
-laws cap the locals, and your police laws the hidden ones. You see a hidden
-holding's strength only for three years after it is exposed.
+laws cap the locals, and your police laws the cells and the militia. You always
+see each holding's strength. Secret cells, and an armed wing that does not
+march in the open, are **Unlocated** until exposed: you know they exist, but not
+where their members meet. An exposure locates one for three years, and the
+organization's page counts down the months. Its row in the tab says
+"Unlocated" while either is.
 
 ### What a Union does
 
@@ -416,8 +420,11 @@ home is the strongest.
 | Sabotage | Armed, with Dynamite | The firm's strongest holding loses strength, and its seat's state produces less for a year |
 | Street Fight | Armed | Pressure on a paramilitary organization (see below) |
 
-A secret act shows in your ledger with its author unknown until the cells or
-the wing that did it are exposed. A firm's strikebreaking, bloodshed and Send
+While the organization is Underground or Armed, an act done through
+Unlocated cells or an Unlocated wing shows in your ledger with its author
+unknown until they are exposed. If no other organization holds Unlocated cells
+(or an Unlocated wing), your intelligence officers name the one they suspect,
+in the ledger and in the act's notice. A firm's strikebreaking, bloodshed and Send
 Troops anger the Union; welfare, arbitration and a labor case you win calm it.
 For a year after an armed organization attacks, sabotages or kills, you lose 2
 Legitimacy for it.

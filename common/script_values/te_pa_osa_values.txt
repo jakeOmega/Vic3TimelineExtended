@@ -756,6 +756,11 @@ te_pa_osa_chips_value = {
 		limit = { var:te_pa_r_opledge ?= 1 }
 		add = 1
 	}
+	# Actionable Secrecy: a network or armed wing held and Unlocated (te_pa_r_ounloc, te_pa_org_row_copy)
+	if = {
+		limit = { var:te_pa_r_ounloc ?= 1 }
+		add = 1
+	}
 }
 
 # The Favor a breach and a Revoke take, as positive figures for their hovers.

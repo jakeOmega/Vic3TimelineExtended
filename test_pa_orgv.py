@@ -766,7 +766,7 @@ class TurnAndStrikeTest(unittest.TestCase):
 
     def test_a_secret_strike_is_described_without_its_author(self):
         strike = self.body("te_pa_orgv_do_strike")
-        self.assertIn("if = { limit = { scope:te_pa_orgv_mv = { te_pa_osa_hidden_stage = yes } } "
+        self.assertIn("if = { limit = { scope:te_pa_orgv_mv = { te_pa_org_covert_cell = yes } } "
                       "set_variable = { name = te_pa_st_strike_known value = 0 } } else = { "
                       "set_variable = { name = te_pa_st_strike_known value = 1 } }", strike)
         mon = self.body("te_pa_orgv_strike_state_monthly")

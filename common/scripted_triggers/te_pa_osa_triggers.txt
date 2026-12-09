@@ -83,9 +83,10 @@ te_pa_osa_terms_recognizes = {
 te_pa_osa_terms_waited = {
 	te_pa_osa_v_terms <= te_pa_osa_since_24
 }
-# A holding H (cell, arm) the state does not know of and it holds: what an exposure roll is for.
+# A holding H (cell, arm) it holds with any strength and the state has not located (te_pa_org_unloc_<H>, Actionable
+# Secrecy): what an exposure roll is for.
 te_pa_osa_secret_held = {
-	te_pa_st_hidden_$H$ = yes
+	te_pa_org_unloc_$H$ = yes
 	te_pa_v_$H$ > 0
 }
 # Its Favor carries a request's price (REQ hold, open, arms).

@@ -533,6 +533,7 @@ concept_te_pa_militancy = {}
 concept_te_pa_open_body = {}
 concept_te_pa_cells = {}
 concept_te_pa_armed_wing = {}
+concept_te_pa_unlocated = {}
 concept_te_pa_regulator = {}
 concept_te_pa_press = {}
 concept_te_pa_foundation = {}

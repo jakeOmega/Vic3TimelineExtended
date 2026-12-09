@@ -373,12 +373,12 @@ class RowsTest(unittest.TestCase):
         sync = core["te_pa_row_sync"][1]
         cls.written = set()
         # Organizations A1a: the sync's movement branch calls te_pa_org_row_copy for an organization, which copies its
-        # secret holdings through te_pa_org_row_secret (H = cell, arm); their writes are the sync's.
+        # network and wing through te_pa_org_row_hold (H = cell, arm); their writes are the sync's.
         org_text = (ROOT / "common/scripted_effects/te_pa_org_effects.txt").read_text(encoding="utf-8-sig")
         bodies = [sync]
         for h in ("cell", "arm"):
             p = ParadoxFileParser()
-            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$H$", h) + "}"))[0]["te_pa_org_row_secret"][1])
+            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$H$", h) + "}"))[0]["te_pa_org_row_hold"][1])
         p = ParadoxFileParser()
         org_parsed = p.parse_object(p.tokenize("{" + org_text + "}"))[0]
         bodies.append(org_parsed["te_pa_org_row_copy"][1])

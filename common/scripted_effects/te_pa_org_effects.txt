@@ -909,7 +909,8 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_ceil TO = te_pa_r_org_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_upk TO = te_pa_r_org_upk }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_dy TO = te_pa_r_org_dy }
-	# U3: its ceiling's terms (te_pa_strength_effects.txt § Ceiling terms); the secret two's in te_pa_org_row_secret.
+	# U3: its ceiling's terms (te_pa_strength_effects.txt § Ceiling terms); the network's and the wing's in
+	# te_pa_org_row_hold.
 	te_pa_ct_terms_org = { DO = copy }
 	# Slice D: a Reform league's press (te_pa_org_press_quarter), its strength, ceiling, upkeep and trend, and its
 	# ceiling's terms, for its line on the page.
@@ -918,8 +919,19 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_upk TO = te_pa_r_press_upk }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_dy TO = te_pa_r_press_dy }
 	te_pa_ct_terms_press = { DO = copy }
-	te_pa_org_row_secret = { H = cell }
-	te_pa_org_row_secret = { H = arm }
+	te_pa_org_row_hold = { H = cell }
+	te_pa_org_row_hold = { H = arm }
+	# Actionable Secrecy: the roster row's Unlocated chip, while either is held and Unlocated (te_pa_osa_chips_value)
+	set_variable = { name = te_pa_r_ounloc value = 0 }
+	if = {
+		limit = {
+			OR = {
+				var:te_pa_r_cell_unloc ?= 1
+				var:te_pa_r_arm_unloc ?= 1
+			}
+		}
+		set_variable = { name = te_pa_r_ounloc value = 1 }
+	}
 	# A1b (§ 16): its flavor (Hold Back's name), the chips (banned, recognized, a pledge running), its movement's
 	# bolstering and suppression (read only beside the posture), the requests' prices, and the state's actions' figures
 	# (its exposure chance, a case's chance, the months left of a case, a Sweep, an inquiry, Hold Back, a pledge and an
@@ -1029,26 +1041,36 @@ te_pa_org_row_top_one = {
 	}
 }
 
-# Row (container) scope, te_pa_org_row_copy: holding H's strength, ceiling, upkeep and trend as the state knows them,
-# 0 with te_pa_r_<h>_hid 1 while it is a secret (te_pa_st_hidden_<h> on the movement).
-te_pa_org_row_secret = {
+# Row (container) scope, te_pa_org_row_copy: holding H's (cell, arm) strength, ceiling, upkeep and trend and its
+# ceiling's terms as they stand, since Actionable Secrecy keeps none of an organization's secret
+# (te_pa_st_hidden_<h>, spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1), and what the state knows of
+# where it is: te_pa_r_<h>_unloc 1 while it holds some and it is Unlocated (te_pa_org_unloc_<h>), and
+# te_pa_r_<h>_loc_left the months left of the three years an exposure Locates it for (te_pa_org_loc_left_<h>; 0 outside
+# them, as for a wing that marches in the open).
+te_pa_org_row_hold = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$ TO = te_pa_r_$H$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_ceil TO = te_pa_r_$H$_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_upk TO = te_pa_r_$H$_upk }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_dy TO = te_pa_r_$H$_dy }
+	te_pa_ct_terms_$H$ = { DO = copy }
+	set_variable = { name = te_pa_r_$H$_unloc value = 0 }
 	if = {
-		limit = { scope:te_pa_sync_firm = { te_pa_st_hidden = { H = $H$ } } }
-		set_variable = { name = te_pa_r_$H$_hid value = 1 }
-		set_variable = { name = te_pa_r_$H$ value = 0 }
-		set_variable = { name = te_pa_r_$H$_ceil value = 0 }
-		set_variable = { name = te_pa_r_$H$_upk value = 0 }
-		set_variable = { name = te_pa_r_$H$_dy value = 0 }
-		# U3: its ceiling's terms read 0 too, as its ceiling does.
-		te_pa_ct_terms_$H$ = { DO = zero }
+		limit = {
+			scope:te_pa_sync_firm = {
+				te_pa_v_$H$ > 0
+				te_pa_org_unloc_$H$ = yes
+			}
+		}
+		set_variable = { name = te_pa_r_$H$_unloc value = 1 }
 	}
-	else = {
-		set_variable = { name = te_pa_r_$H$_hid value = 0 }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$ TO = te_pa_r_$H$ }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_ceil TO = te_pa_r_$H$_ceil }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_upk TO = te_pa_r_$H$_upk }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_dy TO = te_pa_r_$H$_dy }
-		te_pa_ct_terms_$H$ = { DO = copy }
+	# the months it stays Located, 0 for a wing in the open (te_pa_org_hides_arm), which the page calls open
+	set_variable = { name = te_pa_r_$H$_loc_left value = 0 }
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_org_hides_$H$ = yes } }
+		scope:te_pa_sync_firm = {
+			save_scope_value_as = { name = te_pa_r_loc_left_now value = te_pa_org_loc_left_$H$ }
+		}
+		set_variable = { name = te_pa_r_$H$_loc_left value = scope:te_pa_r_loc_left_now }
 	}
 }
 

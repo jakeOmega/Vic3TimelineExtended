@@ -5726,6 +5726,9 @@ te_pa_ofv_hold_name_c = {
 }
 
 # The row's chips (§ 16), in the stage cell's second line after its militancy: banned, recognized, a pledge running.
+# Actionable Secrecy adds Unlocated (te_pa_r_ounloc) after Banned or Pledge, never beside Recognized (a recognized
+# organization is open, and holds no network or wing out of sight); with Banned and Pledge both, two words fill the
+# slot, and the page gives the rest.
 te_pa_org_chips_c = {
 	type = container
 	random_valid = no
@@ -5735,6 +5738,13 @@ te_pa_org_chips_c = {
 			var:te_pa_r_opledge ?= 1
 		}
 		localization_key = te_pa_org_chips_banned_pledge
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_obanned ?= 1
+			var:te_pa_r_ounloc ?= 1
+		}
+		localization_key = te_pa_org_chips_banned_unloc
 	}
 	text = {
 		trigger = { var:te_pa_r_obanned ?= 1 }
@@ -5752,8 +5762,73 @@ te_pa_org_chips_c = {
 		localization_key = te_pa_org_chips_recog
 	}
 	text = {
+		trigger = {
+			var:te_pa_r_opledge ?= 1
+			var:te_pa_r_ounloc ?= 1
+		}
+		localization_key = te_pa_org_chips_pledge_unloc
+	}
+	text = {
 		trigger = { var:te_pa_r_opledge ?= 1 }
 		localization_key = te_pa_org_chips_pledge
+	}
+	text = {
+		trigger = { var:te_pa_r_ounloc ?= 1 }
+		localization_key = te_pa_org_chips_unloc
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1): what the state knows of where
+# an organization's network (cell) or armed wing (arm) is, after its figures on the page (te_pa_org_page_h_<h>):
+# Unlocated (te_pa_r_<h>_unloc), Located with the months the exposure has left (te_pa_r_<h>_loc_left), or Located with
+# no term, for a wing that marches in the open or a deputized auxiliary.
+te_pa_org_loc_cell_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_cell_unloc ?= 1 }
+		localization_key = te_pa_org_page_unloc
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_cell_loc_left
+			var:te_pa_r_cell_loc_left > 0
+		}
+		localization_key = te_pa_org_page_loc_cell
+	}
+	text = {
+		localization_key = te_pa_org_page_loc
+	}
+}
+te_pa_org_loc_arm_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_arm_unloc ?= 1 }
+		localization_key = te_pa_org_page_unloc
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_arm_loc_left
+			var:te_pa_r_arm_loc_left > 0
+		}
+		localization_key = te_pa_org_page_loc_arm
+	}
+	text = {
+		localization_key = te_pa_org_page_loc
+	}
+}
+# A notice that names no author (te_pa_orgv_b_notice, te_pa_orgv_arm_notice): the sentence naming the sole suspect where
+# te_pa_org_suspect_stage found one, else nothing.
+te_pa_org_suspect_cn = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_org_note_suspect ?= 1 }
+		localization_key = te_pa_org_suspect_note
 	}
 	text = {
 		localization_key = te_pa_empty

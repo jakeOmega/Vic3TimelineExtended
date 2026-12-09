@@ -680,7 +680,6 @@ wall-of-text	concept_te_pa_basis_desc
 wall-of-text	concept_te_pa_boldness_desc
 wall-of-text	concept_te_pa_cartel_control_desc
 wall-of-text	concept_te_pa_ceiling_desc
-wall-of-text	concept_te_pa_cells_desc
 wall-of-text	concept_te_pa_connections_desc
 wall-of-text	concept_te_pa_firm_research_desc
 wall-of-text	concept_te_pa_foundation_desc
