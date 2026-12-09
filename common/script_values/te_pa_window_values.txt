@@ -982,7 +982,7 @@ te_pa_page_watch_n = {
 # ---------------------------------------------------------------------------
 
 # Container scope, a movement actor's row: 1 once any of its Funds' sources or uses over its last turn-year is above 0
-# (its dues, other income, points, upkeep and open acts: what its row holds), so "Not read yet" shows before its first turn.
+# (its dues, other income, points, upkeep, open campaigns and open acts: what its row holds), so "Not read yet" shows before its first turn.
 te_pa_page_ma_funds_read = {
 	value = 0
 	if = {
@@ -992,6 +992,7 @@ te_pa_page_ma_funds_read = {
 				AND = { has_variable = te_pa_r_inc_other var:te_pa_r_inc_other > 0 }
 				AND = { has_variable = te_pa_r_out_points var:te_pa_r_out_points > 0 }
 				AND = { has_variable = te_pa_r_out_upkeep var:te_pa_r_out_upkeep > 0 }
+				AND = { has_variable = te_pa_r_out_camp var:te_pa_r_out_camp > 0 }
 				AND = { has_variable = te_pa_r_out_acts var:te_pa_r_out_acts > 0 }
 			}
 		}

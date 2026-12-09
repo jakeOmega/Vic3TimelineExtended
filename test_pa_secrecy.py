@@ -340,9 +340,16 @@ class ActsMoneyTest(unittest.TestCase):
                       flat(WINDOW_VALUES, "te_pa_page_ma_funds_read"))
         gui = re.sub(r"\s+", " ", text(MOVEMENT_GUI))
         upkeep = gui.index("GetVariableValue('te_pa_r_out_upkeep')")
-        self.assertRegex(gui[upkeep:upkeep + 600],
-                         r"tooltip = \"te_pa_ma_out_acts_tt\" .* text = \"te_pa_ma_l_acts\" .*"
-                         r"GetVariableValue\('te_pa_r_out_acts'\)")
+        # Campaigns, then Acts, under Upkeep (the owner, 2026-12-09, on a Campaigns line: "sure, let's add this too")
+        self.assertRegex(gui[upkeep:upkeep + 1200],
+                         r"tooltip = \"te_pa_aw_out_camp_tt\" .* text = \"te_pa_aw_l_camp\" .*"
+                         r"GetVariableValue\('te_pa_r_out_camp'\).* tooltip = \"te_pa_ma_out_acts_tt\" .* "
+                         r"text = \"te_pa_ma_l_acts\" .*GetVariableValue\('te_pa_r_out_acts'\)")
+        movement = text(CORE_EFFECTS)[text(CORE_EFFECTS).index("# A movement actor's row (the chassis S2"):]
+        self.assertIn("te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_camp_y TO = te_pa_r_out_camp }",
+                      movement)
+        self.assertIn("AND = { has_variable = te_pa_r_out_camp var:te_pa_r_out_camp > 0 }",
+                      flat(WINDOW_VALUES, "te_pa_page_ma_funds_read"))
         strings = loc()
         self.assertEqual(strings["te_pa_ma_l_acts"], "Acts")
         self.assertIn("an act whose author is unknown is not shown", strings["te_pa_ma_out_acts_tt"])

@@ -830,6 +830,7 @@ class MovementGuiTest(unittest.TestCase):
                                           ("te_pa_ma_l_dues", 136, "row", "99"),
                                           ("te_pa_ma_l_upkeep", 136, "row", "99"),
                                           ("te_pa_ma_l_acts", 136, "row", "99"),
+                                          ("te_pa_aw_l_camp", 136, "row", "99"),
                                           ("te_pa_ma_page_funds", 192, "row", "999,999"),
                                           ("te_pa_ma_page_conn", 192, "row", "100"),
                                           ("te_pa_ma_page_cond", 236, "row", "Weakening"),
