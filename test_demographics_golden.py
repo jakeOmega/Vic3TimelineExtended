@@ -108,7 +108,14 @@ moved). What moved, as the fixed-point twins measured the drifts (test_demograph
 No cohort crossed half a person either way, and no recorded number moved by more than 5.0e-4 of itself. The three
 were re-recorded on this tree (TE_RECORD_GOLDEN_CASES), so their slots now carry the 300-year ring's own names (which
 _ring300 leaves as they are) and they hold the names added since their last record (te_dg_ring, te_dg_of1,
-te_dg_om1, te_dg_dc_second). The model's two cases and the lines' two are as they were."""
+te_dg_om1, te_dg_dc_second). The model's two cases and the lines' two are as they were.
+
+The dependency ratio's working ages (owner, 2026-12-09) change one number in three cases and nothing else: te_dg_dependency
+counts the people outside the census's working ages (te_demog_dependency_store, from te_dg_wa_share) where it counted
+the bands under 15 and 65 and over. The farm cases hold no pension and allow child labor, so nobody is past the working
+ages and the 10-14s are in them: 0.78168 to 0.39345 and 0.78391 to 0.3961. rich_full's Old Age Pension at 65 with the
+children kept out ends the working ages where the bands did, so its 0.76255 moves in the fifth place only (0.76258).
+Those three numbers alone were rewritten; the model's cases hold no dependency ratio."""
 
 import functools
 import hashlib

@@ -1074,7 +1074,12 @@ class TestCohortScript(unittest.TestCase):
         self.close(eng.vars["te_dg_young_share"], s["young"], rel=1e-4, what="0-14")
         self.close(eng.vars["te_dg_working_share"], s["working"], rel=1e-4, what="15-64")
         self.close(eng.vars["te_dg_old_share"], s["old"], rel=1e-4, what="65+")
-        self.close(eng.vars["te_dg_dependency"], (s["young"] + s["old"]) / s["working"], rel=1e-4, what="dependency")
+        # the dependency ratio counts the working ages, not these bands (2026-12-09): the model's, from the work figures
+        wa = eng.vars["te_dg_wa_share"]
+        self.close(eng.vars["te_dg_dependency"], (1 - wa) / wa, rel=1e-6, what="dependency from the working-age share")
+        qf, qm, _ = demographics_model.group_rates(self.INP)
+        want = demographics_model.work_figures(ring, self.INP, demographics_model.old_age(qf, qm))
+        self.close(eng.vars["te_dg_dependency"], want["dependency"], rel=1e-3, what="dependency")
         self.close(eng.vars["te_dg_sex_balance"], s["men_per_100_women"], rel=1e-4, what="men per 100 women")
         self.assertLess(abs(eng.vars["te_dg_median"] - s["median"]), 0.5, "median (bands vs single years)")
         women_15_49 = sum(f for a, f, _m in ring.by_age() if 15 <= a <= 49)
@@ -1612,13 +1617,26 @@ class TestCohortScript(unittest.TestCase):
     def _work_figures(self, eng, ring, inp, rel=1e-4):
         qf, qm, _ = demographics_model.group_rates(dataclasses.replace(inp, medicine=ring.medicine))
         want = demographics_model.work_figures(ring, inp, demographics_model.old_age(qf, qm))
-        for name in ("wa_share", "at_work", "pensioners", "need"):
+        for name in ("wa_share", "at_work", "pensioners", "need", "dependency"):
             self.close(eng.vars[f"te_dg_{name}"], want[name], rel=rel, what=name)
 
     def test_seed_work_figures_match_the_model(self):
         inp = self._work_inp()
         eng, ring = self.seed_both(inp=inp)
         self._work_figures(eng, ring, inp)
+
+    def test_the_dependency_ratio_follows_the_end_of_the_working_ages(self):
+        """2026-12-09: dependants are everyone outside the working ages, so a later pension age (what life extension
+        asks for) lowers the ratio at the next count, where the bands at 15 and 65 never moved with it."""
+        ratios = []
+        for age in (60.0, 67.0, 80.0):
+            eng, ring = self.seed_both(inp=self._work_inp(pension_age=age))
+            ratios.append(eng.vars["te_dg_dependency"])
+            young = eng.vars["te_dg_young_share"]
+            self.assertGreater(eng.vars["te_dg_dependency"], 0.0)
+            self.assertLess(eng.vars["te_dg_wa_share"], 1 - young + 1e-9, "a share of working age, at most all but the young")
+        self.assertGreater(ratios[0], ratios[1])
+        self.assertGreater(ratios[1], ratios[2])
 
     def test_step_work_figures_match_the_model(self):
         inp = self._work_inp()
@@ -4907,7 +4925,12 @@ class TestCountry(unittest.TestCase):
         self.assertAlmostEqual(v["te_dg_young_share"], young / total, places=9)
         self.assertAlmostEqual(v["te_dg_old_share"], old / total, places=9)
         self.assertAlmostEqual(v["te_dg_working_share"], 1 - (young + old) / total, places=9)
-        self.assertAlmostEqual(v["te_dg_dependency"], (young + old) / (total - young - old), places=9)
+        # the dependency ratio is not the bands': the country's working-age share, the states' weighted by people
+        # (2026-12-09; te_demog_dependency_store), so the ratio of the sums
+        self.assertAlmostEqual(v["te_dg_wa_share"], sum(s["te_dg_wa_share"] * s["te_dg_people"] for s in states) / people,
+                               places=6)
+        self.assertAlmostEqual(v["te_dg_dependency"], (1 - v["te_dg_wa_share"]) / v["te_dg_wa_share"], places=5)
+        self.assertNotAlmostEqual(v["te_dg_dependency"], (young + old) / (total - young - old), places=2)
         self.assertTrue(15 < v["te_dg_median"] < 35)
 
     def test_urban_pattern(self):
@@ -5047,6 +5070,20 @@ class TestCountry(unittest.TestCase):
         self.assertFalse("te_dg_census_year" in eng.vars)
         self.assertFalse("te_dg_median" in eng.vars)
         self.assertFalse("te_dg_pjf0" in eng.vars)
+
+    def test_a_country_whose_states_have_no_work_figures_writes_no_dependency_ratio(self):
+        """The ratio reads the working-age share, which a country takes from its states' work figures (an old save's
+        states have none until their next count): none, so no ratio and no arrow, and the second census, with the
+        figures kept from the first, reads nothing absent."""
+        states = self.three()
+        for s in states:
+            del s["te_dg_wa_share"]
+        eng = self.country(states)
+        eng.call("te_demog_country_census")
+        self.assertFalse("te_dg_dependency" in eng.vars)
+        eng.call("te_demog_country_census")
+        self.assertEqual((eng.vars["te_dg_trend_ok"], eng.vars["te_dg_stepped"]), (1.0, 1.0))
+        self.assertFalse("te_dg_dependency" in eng.vars or "te_dg_prev_dependency" in eng.vars)
 
     def test_the_country_keeps_last_years_figures_after_a_step_only(self):
         names = ("median", "young_share", "working_share", "old_share", "dependency", "sex_balance", "cbr", "cdr",
