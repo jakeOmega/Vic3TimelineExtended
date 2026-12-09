@@ -208,6 +208,9 @@ te_pa_monthly = {
 				te_pa_ma_turn = yes
 			}
 		}
+		# Phase 1's container host (te_pa_ca_effects.txt): the container actors' host step and their turns, after the
+		# movement actors'. Nothing on main: no type is hosted outside the debug switch, so no country holds te_pa_cas.
+		te_pa_ca_monthly = yes
 		if = {
 			limit = { NOT = { has_variable = te_pa_q_in } }
 			set_variable = { name = te_pa_q_in value = te_pa_quarter_months }
@@ -1019,6 +1022,8 @@ te_pa_quarter = {
 		}
 		te_pa_ma_quarter_one = yes
 	}
+	# Phase 1's container host: each container actor's quarter, after the movement actors' (te_pa_ca_quarter).
+	te_pa_ca_quarter = yes
 	# The privileges spec § 8.2: counter-polarization, once every movement actor's quarter has run, so each reads its
 	# Demand as its turn left it (te_pa_pv_effects.txt).
 	te_pa_pv_counter_quarter = yes
@@ -1203,6 +1208,11 @@ te_pa_tally_year = {
 		limit = { te_pa_is_ma = yes }
 		te_pa_tally_move = { K = inc_dues }
 	}
+	# Phase 1's container host: a container actor's income by its type (te_pa_ca_quarter_one), on its record alone.
+	else_if = {
+		limit = { te_pa_is_ca = yes }
+		te_pa_tally_move = { K = inc_ca }
+	}
 	te_pa_tally_move = { K = out_points }
 	te_pa_tally_move = { K = out_upkeep }
 	te_pa_tally_move = { K = out_found }
@@ -1308,7 +1318,15 @@ te_pa_favored_rival_quarter = {
 # country list, te_pa_ma_rows, so no firm row carries a field for it.
 te_pa_row_make = {
 	save_scope_as = te_pa_row_firm
-	owner = { save_scope_as = te_pa_row_home }
+	# Phase 1's container host: a container actor has no owner; its country is its parent.
+	if = {
+		limit = { te_pa_is_ca = yes }
+		clear_saved_scope = te_pa_row_home
+		parent ?= { save_scope_as = te_pa_row_home }
+	}
+	else = {
+		owner = { save_scope_as = te_pa_row_home }
+	}
 	clear_saved_scope = te_pa_row_new
 	create_container = {
 		tags = { te_pa_row }
@@ -1322,6 +1340,10 @@ te_pa_row_make = {
 		if = {
 			limit = { te_pa_is_ma = yes }
 			scope:te_pa_row_home = { add_to_variable_list = { name = te_pa_ma_rows target = scope:te_pa_row_new } }
+		}
+		else_if = {
+			limit = { te_pa_is_ca = yes }
+			scope:te_pa_row_home = { add_to_variable_list = { name = te_pa_ca_rows target = scope:te_pa_row_new } }
 		}
 		else = {
 			scope:te_pa_row_home = { add_to_variable_list = { name = te_pa_rows target = scope:te_pa_row_new } }
@@ -1345,9 +1367,13 @@ te_pa_row_sync = {
 	set_variable = { name = te_pa_funds_fill value = te_pa_funds_fill_value }
 	# A firm's alone from here to its row's copy (the chassis S2, § 7.6): its holdings' and income's figures as the
 	# state knows them, its moves and the state's actions on it, its pledges, relief, Boldness, the Watch line, its
-	# campaign, defiance and rivals. A movement actor's row is the else branch below.
+	# campaign, defiance and rivals. A movement actor's row is the else branch below, a container actor's the first
+	# branch there (te_pa_ca_row_copy, Phase 1's container host).
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = {
+			te_pa_is_ma = no
+			te_pa_is_ca = no
+		}
 		# P4 of the play-test notes of 2026-12-04: its concession cap by size, for the concessions card's head
 		# (te_pa_r_cn_cap; te_pa_r_size gives the hover its share of the world's GDP).
 		set_variable = { name = te_pa_cn_cap_shown value = te_pa_cn_max_firm }
@@ -1372,6 +1398,10 @@ te_pa_row_sync = {
 	}
 	save_scope_as = te_pa_sync_firm
 	if = {
+		limit = { te_pa_is_ca = yes }
+		te_pa_ca_row_copy = yes
+	}
+	else_if = {
 		limit = { te_pa_is_ma = no }
 		# Task 4b: its declared move as the row shows it (the country holds the move), its case's months left, and whether
 		# an inquiry is open.
@@ -2185,6 +2215,8 @@ te_pa_rows_check = {
 			te_pa_row_sync = yes
 		}
 	}
+	# Phase 1's container host: the container actors' list, te_pa_ca_rows, the same way from te_pa_cas.
+	te_pa_ca_rows_check = yes
 	# Step 2 of the holding requests: once a country, every firm's records made from a save's variables
 	# (te_pa_rec_effects.txt).
 	te_pa_rec_migrate = yes
@@ -2225,6 +2257,8 @@ te_pa_rows_sweep = {
 			destroy_container = yes
 		}
 	}
+	# Phase 1's container host: a container actor's row whose actor is gone (te_pa_ca_rows_sweep).
+	te_pa_ca_rows_sweep = yes
 	# Step 2 of the holding requests: a record of a firm gone or now another country's leaves this country's list of
 	# records (te_pa_rec_effects.txt).
 	te_pa_rec_rows_sweep = yes
@@ -2447,6 +2481,8 @@ te_pa_teardown = {
 			remove_variable = te_pa_row
 		}
 	}
+	# Phase 1's container host: the container actors' rows the same way; their records stay (te_pa_ca_teardown).
+	te_pa_ca_teardown = yes
 	remove_variable = te_pa_q_in
 }
 
@@ -2512,6 +2548,9 @@ te_pa_resume = {
 			}
 			te_pa_gen_ma_stamps_shift = yes
 		}
+		# Phase 1's container host: each container actor's stamps by the same months (te_pa_ca_resume). A container
+		# waits for no host, so no stamp of its moves anywhere else.
+		te_pa_ca_resume = yes
 		remove_variable = te_pa_ma_gap
 	}
 }
@@ -2904,6 +2943,9 @@ te_pa_repair_after_civil_war = {
 		te_pa_gen_ma_each_type = { DO = te_pa_gen_ma_cw_restore }
 		# Holding requests step 4: the loser's locals in the winner's states are the winner's (te_pa_lc_effects.txt).
 		te_pa_lc_cw_take = yes
+		# Phase 1's container host: the nation's container actors move to the winner, the winner's own war-time ones end
+		# (te_pa_ca_cw_take).
+		te_pa_ca_cw_take = yes
 		# Organizations A1a (§ 9.2, § 21.16): the type that won takes power, its waiting record set Moderate in the
 		# mirror just copied (te_pa_org_took_power_mark); then the win's TE_ORG cw_won line (te_pa_org_took_power_note).
 		# Both only where the host can hold an organization (te_pa_gen_ma_any_hosted), so main walks no type here.

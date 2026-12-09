@@ -1675,6 +1675,15 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 617 }
 		localization_key = te_pa_ledger_verb_617
 	}
+	# Phase 1's container host (700-719, te_pa_ca_effects.txt): a container actor established and dissolved.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 700 }
+		localization_key = te_pa_ledger_verb_700
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 701 }
+		localization_key = te_pa_ledger_verb_701
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

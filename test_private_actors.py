@@ -597,9 +597,10 @@ class LedgerTest(unittest.TestCase):
                 # a movement actor's own lines 301-479 (the chassis design § 7.6: its goals from 301, the chassis's
                 # 340-359; the organizations' 360-479, the organizations design § 21.20: te_pa_org_effects.txt); the
                 # privileges spec's 480-699 (a firm's grants and an organization's, te_pa_pv_effects.txt; 559 until
-                # the eight-a-side grants of 2026-12-08)
-                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 699,
-                                f"codes run 1-257 and 301-699, not {verb}")
+                # the eight-a-side grants of 2026-12-08); a container actor's 700-999 (Phase 1's container host,
+                # te_pa_ca_effects.txt: its own 700-719, then Phase 2's and Phase 3's types)
+                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 999,
+                                f"codes run 1-257 and 301-999, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)
@@ -938,9 +939,13 @@ class GrievanceFadeTest(unittest.TestCase):
         for path in te_pa_files("common/scripted_effects", "events", "common/on_actions", generated=True):
             text = path.read_text(encoding="utf-8-sig")
             callers += [path.name for _ in re.finditer(r"\bte_pa_griev_fade_year = yes", text)]
-        # The chassis S2: a movement actor's turn (te_pa_ma_turn, te_pa_ma_effects.txt) is its other caller, also first.
-        self.assertEqual(callers, ["te_pa_core_effects.txt", "te_pa_ma_effects.txt"],
-                         "once a year: the turns, a firm's and a movement actor's, are its callers")
+        # The chassis S2: a movement actor's turn (te_pa_ma_turn, te_pa_ma_effects.txt) is its other caller, also first;
+        # Phase 1's container host: a container actor's turn (te_pa_ca_turn, te_pa_ca_effects.txt) the third.
+        self.assertEqual(callers, ["te_pa_ca_effects.txt", "te_pa_core_effects.txt", "te_pa_ma_effects.txt"],
+                         "once a year: the turns, a firm's, a movement actor's and a container actor's, are its callers")
+        ca_turn = block("common/scripted_effects/te_pa_ca_effects.txt", "te_pa_ca_turn")
+        ca_steps = [ln.strip() for ln in ca_turn.splitlines()[1:-1] if ln.strip() and not ln.strip().startswith("#")]
+        self.assertEqual(ca_steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])
         ma_turn = block("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_turn")
         ma_steps = [ln.strip() for ln in ma_turn.splitlines()[1:-1] if ln.strip() and not ln.strip().startswith("#")]
         self.assertEqual(ma_steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])

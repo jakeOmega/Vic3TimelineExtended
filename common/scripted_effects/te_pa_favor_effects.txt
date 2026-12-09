@@ -142,9 +142,12 @@ te_pa_fv_turn = {
 		remove_variable = te_pa_fv_quiet
 	}
 	# A tariff moved its way earns a firm Favor; tariffs are the firm's (the chassis § 7.5), so a movement actor's turn
-	# (te_pa_ma_turn) takes the fade and Favored's point alone.
+	# (te_pa_ma_turn) takes the fade and Favored's point alone, and so does a container actor's (te_pa_ca_turn).
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = {
+			te_pa_is_ma = no
+			te_pa_is_ca = no
+		}
 		te_pa_fv_tariff_slot = { S = out DIR = up }
 		te_pa_fv_tariff_slot = { S = in1 DIR = down }
 		te_pa_fv_tariff_slot = { S = in2 DIR = down }

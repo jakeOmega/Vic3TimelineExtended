@@ -179,9 +179,13 @@ class StandingAnchorTest(unittest.TestCase):
         values = all_values()
         neutral = values["te_pa_stand_neutral_now"]
         # organizations A1b (§ 21.14): a movement actor's own neutral value in place of the firm's six terms
+        # Phase 1's container host: a container actor's by its type (te_pa_ca_stand_neutral), before the firm's terms
         self.assertEqual(re.findall(r"(?:value|add) = (te_pa_\w+)", neutral),
-                         ["te_pa_stand_neutral", "te_pa_ma_stand_neutral"] + [f"te_pa_v_sn_{t}" for t in SN_TERMS])
-        self.assertRegex(neutral, r"limit = \{ te_pa_is_ma = yes \}\s*value = te_pa_ma_stand_neutral\s*\}\s*else = \{")
+                         ["te_pa_stand_neutral", "te_pa_ma_stand_neutral", "te_pa_ca_stand_neutral"]
+                         + [f"te_pa_v_sn_{t}" for t in SN_TERMS])
+        self.assertRegex(neutral, r"limit = \{ te_pa_is_ma = yes \}\s*value = te_pa_ma_stand_neutral\s*\}\s*"
+                                  r"(?:#[^\n]*\n\s*)*else_if = \{\s*limit = \{ te_pa_is_ca = yes \}\s*value = te_pa_ca_stand_neutral\s*\}"
+                                  r"\s*else = \{")
         self.assertNotIn("subtract", neutral, "every term carries its own sign")
         self.assertLess(neutral.index("te_pa_v_sn_price"), neutral.index("min = 0"))
         self.assertIn("max = 100", neutral)
@@ -319,6 +323,8 @@ class TalliesTest(unittest.TestCase):
         # The chassis S4: a movement actor's record's start, as te_pa_make_record's, and its restore from the mirror
         # (the values it had when its movement went, not a change).
         ("te_pa_ma_effects.txt", "te_pa_ma_attach"), ("te_pa_gen_effects.txt", "te_pa_gen_ma_mirror_read"),
+        # Phase 1's container host: a container actor's record's start and its quarter, the movement actor's counterparts.
+        ("te_pa_ca_effects.txt", "te_pa_ca_make"), ("te_pa_ca_effects.txt", "te_pa_ca_quarter_one"),
     }
 
     def test_only_the_two_effects_change_connections_and_standing(self):

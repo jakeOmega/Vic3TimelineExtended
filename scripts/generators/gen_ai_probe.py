@@ -904,6 +904,8 @@ PA_LEDGER = {
     615: ("state", "stays bound to political neutrality, now enforced against its will"),
     616: ("state", "is freed of its neutrality covenant: its government let the agreement lapse"),
     617: ("outcome", "is freed of its neutrality covenant: it is banned"),
+    # Phase 1's container host (te_pa_ca_effects.txt): a container actor established and dissolved
+    700: ("chassis", "is established"), 701: ("chassis", "is dissolved"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

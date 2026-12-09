@@ -217,7 +217,10 @@ class KindTest(unittest.TestCase):
                             line):
                         continue
                     readers.append(f"{path.relative_to(ROOT)}: {line.strip()}")
-        self.assertEqual(readers, ["common/scripted_triggers/te_pa_core_triggers.txt: var:te_pa_kind ?= 2"])
+        # Phase 1's container host adds the one other reader: te_pa_is_ca, kind 3 (docs/superpowers/plans/
+        # 2026-12-09-pa-container-host.md).
+        self.assertEqual(readers, ["common/scripted_triggers/te_pa_core_triggers.txt: var:te_pa_kind ?= 2",
+                                   "common/scripted_triggers/te_pa_core_triggers.txt: var:te_pa_kind ?= 3"])
 
 
 class DispatcherTest(unittest.TestCase):
@@ -229,6 +232,8 @@ class DispatcherTest(unittest.TestCase):
         body = self.core["te_pa_funds_year"][1]
         self.assertEqual(list(items(body)), [
             ("if", "=", {"limit": ("=", {"te_pa_is_ma": ("=", "yes")}), "value": ("=", "te_pa_ma_dues_year")}),
+            # Phase 1's container host: a container actor's income by its type, before the firm's else
+            ("else_if", "=", {"limit": ("=", {"te_pa_is_ca": ("=", "yes")}), "value": ("=", "te_pa_ca_income_year")}),
             ("else", "=", {"value": ("=", "te_pa_funds_year_firm")}),
         ])
 
@@ -513,8 +518,9 @@ class TurnTest(unittest.TestCase):
 
     def test_favors_tariff_is_the_firms_alone(self):
         fv = block(FAVOR_EFFECTS, "te_pa_fv_turn")
-        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = no \}((?:.|\n)*?)\n\t\}", fv)
-        self.assertIsNotNone(m, "the tariff slots under te_pa_is_ma = no")
+        # Phase 1's container host: a container actor takes no tariff either (te_pa_is_ca = no beside the firm's test)
+        m = re.search(r"if = \{\s*limit = \{\s*te_pa_is_ma = no\s*te_pa_is_ca = no\s*\}((?:.|\n)*?)\n\t\}", fv)
+        self.assertIsNotNone(m, "the tariff slots under te_pa_is_ma = no and te_pa_is_ca = no")
         self.assertEqual(m.group(1).count("te_pa_fv_tariff_slot"), 3)
         self.assertEqual(fv.count("te_pa_fv_tariff_slot"), 3)
 
@@ -569,17 +575,25 @@ class RowsTest(unittest.TestCase):
         cls.sync = block(CORE_EFFECTS, "te_pa_row_sync")
 
     def test_the_list_is_the_kind(self):
-        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*(.*?)\n\t\t\}\s*else = \{\s*(.*?)\n\t\t\}",
+        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*(.*?)\n\t\t\}\s*"
+                      r"else_if = \{\s*limit = \{ te_pa_is_ca = yes \}\s*(.*?)\n\t\t\}\s*else = \{\s*(.*?)\n\t\t\}",
                       self.make, re.S)
         self.assertIsNotNone(m)
         self.assertIn("add_to_variable_list = { name = te_pa_ma_rows target = scope:te_pa_row_new }", m.group(1))
-        self.assertIn("add_to_variable_list = { name = te_pa_rows target = scope:te_pa_row_new }", m.group(2))
-        self.assertEqual(self.make.count("add_to_variable_list"), 2)
+        # Phase 1's container host: a container actor's row on its own list
+        self.assertIn("add_to_variable_list = { name = te_pa_ca_rows target = scope:te_pa_row_new }", m.group(2))
+        self.assertIn("add_to_variable_list = { name = te_pa_rows target = scope:te_pa_row_new }", m.group(3))
+        self.assertEqual(self.make.count("add_to_variable_list"), 3)
 
     def test_a_firms_figures_are_copied_for_a_firm_alone(self):
         firm_end = self.sync.index("else = {")
         firm, movement = self.sync[:firm_end], self.sync[firm_end:]
-        self.assertEqual(firm.count("limit = { te_pa_is_ma = no }"), 2)
+        # Phase 1's container host: the shown figures' gate holds a container actor out too, and its row is its own
+        # branch (te_pa_ca_row_copy) before the firm's
+        self.assertEqual(len(re.findall(r"limit = \{\s*te_pa_is_ma = no\s*te_pa_is_ca = no\s*\}", firm)), 1)
+        self.assertEqual(firm.count("limit = { te_pa_is_ma = no }"), 1)
+        self.assertRegex(firm, r"if = \{\s*limit = \{ te_pa_is_ca = yes \}\s*te_pa_ca_row_copy = yes\s*\}\s*"
+                               r"else_if = \{\s*limit = \{ te_pa_is_ma = no \}")
         # S4: the one movement gate is the mirror's write at the sync's end, after the movement branch
         self.assertEqual(self.sync.count("te_pa_is_ma = yes"), 1)
         mirror = self.sync.index("limit = { te_pa_is_ma = yes }")
@@ -687,9 +701,13 @@ class LedgerKindTest(unittest.TestCase):
         # inside the new entry, after its actor: a rewritten entry keeps the field its actor gave it
         self.assertLess(add.index("name = te_pa_l_actor value = scope:te_pa_l_actor"), m.start())
         self.assertLess(m.start(), add.index("scope:te_pa_l_replace = {"))
-        self.assertEqual(add.count("te_pa_l_akind"), 1)
+        # Phase 1's container host: a container actor's entry carries kind 3 and its type, read -1 by the value
+        self.assertEqual(add.count("te_pa_l_akind"), 2)
+        self.assertRegex(add, r"else_if = \{\s*limit = \{ scope:te_pa_l_actor \?= \{ te_pa_is_ca = yes \} \}\s*"
+                              r"set_variable = \{ name = te_pa_l_akind value = 3 \}")
         value = block(LEDGER_VALUES, "te_pa_l_is_ma_value")
         self.assertIn("if = { limit = { var:te_pa_l_akind ?= 2 } value = 1 }", value)
+        self.assertIn("else_if = { limit = { var:te_pa_l_akind ?= 3 } value = -1 }", value)
         self.assertIn("value = 0", value)
 
     def test_the_turn_writes_weakening_and_no_line_for_a_new_voice(self):

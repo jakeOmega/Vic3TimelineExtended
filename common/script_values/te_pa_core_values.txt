@@ -592,13 +592,19 @@ te_pa_funds_prosperity_factor = {
 }
 
 # Any actor's scope. A year's own income at today's rate, by the actor's kind (the chassis design § 7.2): a firm's
-# retained earnings (te_pa_funds_year_firm), a movement actor's dues (te_pa_ma_dues_year, te_pa_ma_values.txt). Every
-# reader of the Funds rate reads this one: the quarter's accrual, the cap and the room under it, the starting Funds,
-# and every price sized as a year's accrual.
+# retained earnings (te_pa_funds_year_firm), a movement actor's dues (te_pa_ma_dues_year, te_pa_ma_values.txt), a
+# container actor's income by its type (te_pa_ca_income_year, te_pa_ca_values.txt). Every reader of the Funds rate reads
+# this one: the quarter's accrual, the cap and the room under it, the starting Funds, and every price sized as a year's
+# accrual.
 te_pa_funds_year = {
 	if = {
 		limit = { te_pa_is_ma = yes }
 		value = te_pa_ma_dues_year
+	}
+	# Phase 1's container host: a container actor's income by its type (te_pa_ca_income_year, te_pa_ca_values.txt).
+	else_if = {
+		limit = { te_pa_is_ca = yes }
+		value = te_pa_ca_income_year
 	}
 	else = {
 		value = te_pa_funds_year_firm
@@ -886,6 +892,11 @@ te_pa_stand_neutral_now = {
 	if = {
 		limit = { te_pa_is_ma = yes }
 		value = te_pa_ma_stand_neutral
+	}
+	# Phase 1's container host: a container actor's by its type (te_pa_ca_stand_neutral, te_pa_ca_values.txt).
+	else_if = {
+		limit = { te_pa_is_ca = yes }
+		value = te_pa_ca_stand_neutral
 	}
 	else = {
 		add = te_pa_v_sn_cartel

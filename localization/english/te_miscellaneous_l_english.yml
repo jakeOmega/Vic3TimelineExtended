@@ -12719,6 +12719,8 @@
  te_pa_ledger_verb_615:0 "stays bound to political neutrality, now enforced against its will"
  te_pa_ledger_verb_616:0 "is released from its neutrality covenant: the government let the agreement lapse"
  te_pa_ledger_verb_617:0 "is released from its neutrality covenant: it is banned outright"
+ te_pa_ledger_verb_700:0 "is established"
+ te_pa_ledger_verb_701:0 "is dissolved"
  te_pa_ledger_verb_62:0 "breaks its workers' strike in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] with bloodshed"
  te_pa_ledger_verb_63:0 "is exposed as having hired men to break its workers' strike"
  te_pa_ledger_verb_64:0 "builds a company town in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"

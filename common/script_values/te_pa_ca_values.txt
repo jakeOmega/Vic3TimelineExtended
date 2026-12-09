@@ -1,0 +1,87 @@
+﻿# Private Actors Phase 1: the container host's readings (docs/superpowers/plans/2026-12-09-pa-container-host.md; spec
+# docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 2.2; docs/systems/mod_systems/
+# private_actors.md § The Container Host). A container actor is a script container on its country that holds a Private
+# Actors record (te_pa_kind 3, te_pa_is_ca; te_pa_ca_effects.txt). Its type (te_pa_ca_type) chooses each reading here:
+# 1 the debug actor (te_pa_ca_debug_on), 2 kept for Phase 2's Regional Blocs, 3 for Phase 3's Criminal Network. A type
+# adds its branch to each reading when it is built.
+
+# The debug host's switch (the switch pattern of te_pa_ma_debug_on). 1: every country (but an uprising while its war
+# runs) holds one debug actor, for a soak of the host. 0 on main: none, so the host makes nothing and the tab and the
+# window show nothing new.
+te_pa_ca_debug_on = 0
+
+# ---------------------------------------------------------------------------
+# Income (te_pa_funds_year's container branch)
+# ---------------------------------------------------------------------------
+
+# The debug actor's income a year as a share of its country's GDP: the dues of a movement with a tenth of the
+# country's support (0.1 x te_pa_ma_dues_share 0.0025), so the soak's Funds sit where a mid-sized movement actor's do.
+# New money, debited from no one (second pass § 6.1: an actor that is not a firm never touches the investment pool).
+te_pa_ca_debug_income_share = 0.00025
+
+# Container actor scope. Its country's GDP a year (gdp is yearly), 0 with none. A container has no owner; its country
+# is its parent (set_parent moves it to a revolution's winner, te_pa_ca_cw_take).
+te_pa_ca_home_gdp = {
+	value = 0
+	parent ?= { add = gdp }
+	min = 0
+}
+
+# Container actor scope. Its own income a year at today's rate, by its type: te_pa_funds_year's container branch, so
+# the quarter's income, the Funds cap and the room under it, the starting Funds and every price sized as a year's
+# accrual read it.
+te_pa_ca_income_year = {
+	value = 0
+	if = {
+		limit = { var:te_pa_ca_type ?= 1 }
+		value = te_pa_ca_home_gdp
+		multiply = te_pa_ca_debug_income_share
+	}
+	min = 0
+}
+
+# Container actor scope. A quarter's income (te_pa_ca_quarter_one), held to the room under its Funds cap, as a
+# movement actor's dues are (te_pa_ma_dues_quarter).
+te_pa_ca_income_quarter = {
+	value = te_pa_funds_quarter
+	max = te_pa_funds_room
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Standing (te_pa_stand_neutral_now's container branch)
+# ---------------------------------------------------------------------------
+
+# Container actor scope. The neutral value its Standing drifts to: the chassis's 50 until a type brings terms of its
+# own.
+te_pa_ca_stand_neutral = {
+	value = te_pa_stand_neutral
+}
+
+# ---------------------------------------------------------------------------
+# The turn's readings
+# ---------------------------------------------------------------------------
+
+# Container actor scope. The home Banking Cycle, as a firm's turn writes it (te_pa_cycle_value, a country value).
+te_pa_ca_cycle_value = {
+	value = 0
+	parent ?= { add = te_pa_cycle_value }
+}
+
+# ---------------------------------------------------------------------------
+# The tab
+# ---------------------------------------------------------------------------
+
+# Country scope: how many container actors the country has (its te_pa_ca_rows), the count beside the section's
+# heading.
+te_pa_ca_tab_n = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ca_rows }
+		every_in_list = {
+			variable = te_pa_ca_rows
+			limit = { has_tag = te_pa_row }
+			add = 1
+		}
+	}
+}

@@ -4915,6 +4915,14 @@
   "617": [
    "outcome",
    "is freed of its neutrality covenant: it is banned"
+  ],
+  "700": [
+   "chassis",
+   "is established"
+  ],
+  "701": [
+   "chassis",
+   "is dissolved"
   ]
  }
 }

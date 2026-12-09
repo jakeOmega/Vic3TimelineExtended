@@ -271,6 +271,8 @@ class SpendTest(unittest.TestCase):
         # The actor chassis S4: a movement actor's record's start, and its restore from the mirror.
         ("te_pa_ma_attach", "0"),
         ("te_pa_gen_ma_mirror_read", "scope:te_pa_home.var:te_pa_mam_funds_$MV$"),
+        # Phase 1's container host: a container actor's record's start (te_pa_ca_effects.txt).
+        ("te_pa_ca_make", "0"),
     }
 
     def test_te_pa_spend_funds_is_the_only_spender(self):
