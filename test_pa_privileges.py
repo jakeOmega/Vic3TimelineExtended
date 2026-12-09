@@ -1836,6 +1836,33 @@ class PickerGuiTest(unittest.TestCase):
                     self.assertIn(f'tooltip = "{tip}"', button)
                     self.assertIn(f'text = "{label}"', button)
 
+    def test_a_tile_reads_its_era_name(self):
+        # the owner, 2026-12-09: the tile names the grant in our era, as its buttons do, not by its concept
+        loc = text(LOC_GENERATED)
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                self.assertIn(f'blockoverride "tile_name" {{ text = "te_pa_pvgen_{g.id}_name" }}', picker_tile(g.id))
+                self.assertIn(f"te_pa_pvgen_{g.id}_name:0 \"[GetPlayer.GetCustom('te_pa_gen_pv_name_{g.id}')]\"", loc)
+        tile = text("gui/te_pa_widgets.gui")
+        tile = tile[tile.index("type te_pa_pv_tile = "):]
+        name = tile[:tile.index('block "tile_name"')]
+        name = name[name.rindex("textbox = {"):]
+        self.assertIn("fontsize_min = 12", name)
+
+    def test_a_give_back_reads_as_given(self):
+        # the owner, 2026-12-09: "phrase it as giving bureaucracy rather than negative maintenance"
+        gui, loc = text(PICKER_GUI), text(LOC_GENERATED)
+        refunds = [(g, a) for g in cfg.PV_GRANTS for a, base in g.upkeep if isinstance(base, (int, float)) and base < 0]
+        self.assertIn(("rsg", "bur"), [(g.id, a) for g, a in refunds])
+        for g, axis in refunds:
+            key = f"te_pa_pvgen_{g.id}_upk_{axis}"
+            with self.subTest(grant=g.id):
+                self.assertNotIn(f'"te_pa_pvg_l_upk_{axis}"', gui[gui.index(f"{key}_tt") - 400:gui.index(f"{key}_tt")])
+                for suffix in ("v", "held_v"):
+                    line = re.search(rf"^ {key}_{suffix}:0 \"(.*)\"$", loc, re.M).group(1)
+                    self.assertTrue(line.startswith("#v [Abs_CFixedPoint( "), line)
+                self.assertIn(f"{key}_tt:0 \"#b $te_pa_pvg_l_gives_{axis}$#!", loc)
+
     def test_the_tiles_are_ours_to_click(self):
         for g in cfg.PV_GRANTS:
             with self.subTest(grant=g.id):

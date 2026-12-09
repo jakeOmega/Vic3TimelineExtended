@@ -28,7 +28,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_charter.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_charter" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_charter_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_charter_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_sa_charter_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_charter'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_sa_charter_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -41,7 +41,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_champ.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_champ" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_champ_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_champ_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_champ_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_champ'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_champ_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -54,7 +54,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_seat.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_seat" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_seat_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_seat_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_seat_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_seat'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_seat_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -67,7 +67,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_proc.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_proc" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_proc_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_proc_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_proc_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_proc_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -85,7 +85,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_rsg.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_rsg" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_rsg_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_rsg_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_rsg_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_rsg_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -98,7 +98,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_ext.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_ext" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_ext_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_ext_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_ext_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_ext_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -111,7 +111,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_tax.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_tax" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_tax_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_tax_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_tax_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_tax_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -124,7 +124,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_llc.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_llc" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_llc_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_llc_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_llc_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_llc_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -143,7 +143,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_ovs.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_oversight" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_ovs_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_ovs_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Or( GetScriptedGui('te_pa_pv_ovs_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_ovs_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovs'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( Or( GetScriptedGui('te_pa_pv_ovs_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_ovs_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) ) )]" }
@@ -156,7 +156,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_gold.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_gold" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_gold_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_gold_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Or( GetScriptedGui('te_pa_pv_gold_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_gold_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_gold'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( Or( GetScriptedGui('te_pa_pv_gold_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_gold_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) ) )]" }
@@ -169,7 +169,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_ip.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_ip" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_ip_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_ip_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Or( GetScriptedGui('te_pa_pv_ip_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_ip_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ip'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( Or( GetScriptedGui('te_pa_pv_ip_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_ip_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) ) )]" }
@@ -182,7 +182,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_levy.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_levy'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_levy'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_levy" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_levy_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_levy'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_levy_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_levy'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_sa_levy_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_levy'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_sa_levy_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -200,7 +200,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_scr.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_scr'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_scr'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_scr" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_scr_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_scr'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_scr_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_scr'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Or( GetScriptedGui('te_pa_pv_scr_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_scr_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_scr'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( Or( GetScriptedGui('te_pa_pv_scr_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_scr_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) ) )]" }
@@ -213,7 +213,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_util.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_util'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_util'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_util" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_util_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_util'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_util_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_util'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Or( GetScriptedGui('te_pa_pv_util_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_util_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_util'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( Or( GetScriptedGui('te_pa_pv_util_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_util_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) ) )]" }
@@ -226,7 +226,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_lcd.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_lcd'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_lcd'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_lcd" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_lcd_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_lcd'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_lcd_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_lcd'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Or( GetScriptedGui('te_pa_pv_lcd_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_lcd_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_lcd'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( Or( GetScriptedGui('te_pa_pv_lcd_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_lcd_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) ) )]" }
@@ -239,7 +239,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_pol.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pol'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pol'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_pol" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_pol_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pol'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_pol_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pol'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_pol_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pol'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_pol_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -911,7 +911,7 @@ types te_pa_grants_generated
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_upk_bur_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_gives_bur" }
 					blockoverride "row_value" { text = "te_pa_pvgen_rsg_upk_bur_v" }
 				}
 				te_pa_pv_row = {
@@ -985,7 +985,7 @@ types te_pa_grants_generated
 				te_pa_pv_row = {
 					visible = "[LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg_up_bur'), '(CFixedPoint)0' )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_upk_bur_tt" }
-					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_gives_bur" }
 					blockoverride "row_value" { text = "te_pa_pvgen_rsg_upk_bur_held_v" }
 				}
 				te_pa_pv_row = {
@@ -3017,7 +3017,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_recog.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_recog'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_recog'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_recog" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_recog_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_recog'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_recog_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_recog'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_osa_recognize_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_recog'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_osa_recognize_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -3030,7 +3030,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_pat.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_pat" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_pat_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_pat_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_pat_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_pat'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_pat_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -3043,7 +3043,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_media.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_media" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_media_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_media_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_media_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_media'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_media_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -3062,7 +3062,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_ovo.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_oversight" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_ovo_name" }
 				blockoverride "tile_word_held" { visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) )]" text = "te_pa_pvgen_ovo_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Or( GetScriptedGui('te_pa_pv_ovo_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_ovo_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ovo_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( Or( GetScriptedGui('te_pa_pv_ovo_neg_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), GetScriptedGui('te_pa_pv_ovo_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) ) )]" }
@@ -3075,7 +3075,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_thr.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_thr" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_thr_name" }
 				blockoverride "tile_word_held" { visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) )]" text = "te_pa_pvgen_thr_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_thr_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr'), '(CFixedPoint)0' ), Or( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_thr_cov'), '(CFixedPoint)0' ) ), Country.IsLocalPlayer ) ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_thr_imp_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
@@ -3088,7 +3088,7 @@ types te_pa_grants_generated
 				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_ban.dds" }
 				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ban'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
 				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ban'), '(CFixedPoint)0' )]" }
-				blockoverride "tile_name" { text = "concept_te_pa_pv_ban" }
+				blockoverride "tile_name" { text = "te_pa_pvgen_ban_name" }
 				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ban'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_ban_word" }
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ban'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_osa_ban_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ban'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_osa_ban_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }

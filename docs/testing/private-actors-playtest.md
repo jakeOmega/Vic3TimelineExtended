@@ -5498,3 +5498,16 @@ Political Ties, the grant tiles' words take color, and the header's icon shows i
 974. **Private ownership ending.** Enact Command Economy: a decree ends at the month (579), and its buttons say why they
      are closed.
 975. **The AI.** In an observer run, no AI government imposes any of the four.
+
+### Era names on the tiles, and bureaucracy given (items 976 to 978; 2026-12-09)
+
+976. **The tile's name.** A firm's grant picker in 1836: each tile reads the grant's first-era name (Purveyance Charter,
+     Trade Self-Regulation, Overseas Company Charter), the same name its popup's buttons give. After the era technology,
+     the later name (Standing State Contract, then Standing Procurement). Nothing is cut with "..." where it could
+     shrink instead.
+977. **The longest names.** "Special Economic Zone Charter", "Extraterritorial Concession", "Workplace Compliance
+     Monitor" and "Bar on Political Subscriptions" fit the tile's box on two lines, in a smaller type; no word overruns
+     the tile's edge, and the status word beneath stays clear.
+978. **Gives.** Regulatory Self-Governance's popup shows its bureaucracy row as "Gives 12 bureaucracy" (a positive
+     figure), both before the grant and once held; its hover says it gives bureaucracy rather than taking it, at 10% of
+     a level. The grant's line hover and its concept say "gives", with no negative upkeep anywhere.
