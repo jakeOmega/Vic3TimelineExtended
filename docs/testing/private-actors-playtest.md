@@ -223,31 +223,32 @@ headquarters' among them) and `gov_share` (0 none, 1 some, 2 all), before and af
 | 3 built_other_owner | a level, not the headquarters' | the building form is ignored or read otherwise: `home_investors` and `gov_share` say whose it is. If every case reads 3, a firm's Funds can still pay for levels the engine places (`start_privately_funded_building_construction`, which names no investor), with no say in who owns them |
 | 4 nothing | no level | `create_building` refused: read `error.log`. On an existing building (cases 2 and 4), `create_building` may do nothing when asked for fewer levels than the building has (`scripting_best_practices.md` § "Building Lifecycle Effect Gotchas") |
 
-**The answer (run 2026-12-08, vanilla 1.15.3).** Two games. A copy of the owner's 2063 save as Byzantium (SpaceX,
-no region form: `region_form=0`) was stopped early: form 1 failed as below, and cases 3 and 4 were not reached. A fresh
-1836 game as Belgium (John Cockerill, `region_form=1`) ran all eight tries, each reading **verdict 4**, with
-`hq_owns` 2→2 throughout. Form 1 logged `Invalid state in  for Belgium for building ownership` every time; form 2
-logged nothing.
-
-A verdict 4 with `gov_share` -1→0 is not nothing: the building was created at level 0. The probe's blocks carry no
-`level`, and a control of nine setups (the harness's `--setup`, run on the 1836 game, each read at once and again
-a week on, the two alike) found what that does:
+**The answer (run 2026-12-08, vanilla 1.15.3): the probe asked with the wrong block, and the right one works.**
+Two games ran the probe. A copy of the owner's 2063 save as Byzantium (SpaceX, no region form: `region_form=0`) was
+stopped early. A fresh 1836 game as Belgium (John Cockerill, `region_form=1`) ran all eight tries, each reading
+**verdict 4**, with `hq_owns` 2→2 throughout; form 1 logged `Invalid state in  for Belgium for building ownership`
+every time, and form 2 logged nothing. A verdict 4 with `gov_share` -1→0 is not nothing: the building was created at
+level 0. Vanilla's history writes a firm's ownership as `company = { type = company_john_cockerill country = c:BEL
+levels = N }`, the company type with no region; the probe wrote `building = { type = building_company_john_cockerill
+… }`, the block for a manor house or a financial district. Two controls on the same 1836 game (the harness's
+`--setup`, each read at once and again six or seven days on, the two alike) tried the blocks:
 
 | Block, for a steel mill | Where | Result |
 |---|---|---|
-| `add_ownership = { country = { country = c:BEL levels = 1 } }`, no `level` | new site at home | level 1, all the government's (the control) |
-| the headquarters as owner, region literal, no `level` | new site at home | a level-0 building, no error (the probe's form 2) |
-| the headquarters as owner, region literal, `level = 1` | new site at home | level 1, all the government's, headquarters 2→2 |
-| the headquarters as owner, no region, `level = 1` | new site at home | level 1, all the government's, no error |
-| the headquarters as owner, region literal, `level = 1` | new site abroad (Kentucky) | level 1, the state owner's government, Belgium's investors 0, headquarters 2→2 |
-| the headquarters as owner, region literal, `level = 3` | the level-2 mill in Wallonia | level 5, the new levels the government's, headquarters 2→2 |
+| `company = { type = company_john_cockerill country = c:BEL levels = 1 }`, no `level` | new site at home | level 1, privately held, headquarters 2→3 |
+| the same | new site abroad (Kentucky) | level 1, Belgium's investors hold it, headquarters 3→4 |
+| the same | the level-2 mill in Wallonia | level 1, headquarters 4→3: the block replaces the level |
+| the same with `level = 1` | new site at home | level 1, all the government's, headquarters unchanged |
+| `building = { type = building_manor_house country = c:BEL levels = 1 region = STATE_FLANDERS }`, a wheat farm | new site at home | level 1, privately held, the manor house's wheat levels 4→5 |
+| `building = { type = building_company_john_cockerill … }`, no `level` (the probe's forms 1 and 2) | new site at home or abroad | a level-0 building; form 1 also logs the error |
+| the same with `level = 1` or `3` | new site; the level-2 mill | the levels exist, all the government's (level 5 on the mill), headquarters unchanged |
 
-So **the headquarters gets no level from this block**: every case is verdict 3 (built for another owner) once the
-block is given a `level`, and 4 (a level-0 shell) when it is not. A firm's Funds cannot buy levels it owns this way.
-The levels the block creates are the state owner's government's. Not tried, so open: a vanilla owner type in the same
-block (`building_manor_house` or `building_financial_district`, which vanilla's history names with a literal region),
-and `start_privately_funded_building_construction`. The answer is also in `scripting_best_practices.md` § "Building
-Lifecycle Effect Gotchas" and `private_actors.md` § Later Work.
+So **a firm's Funds can buy levels it owns**, on a new site at home or in a foreign state, with the `company` block
+and no `level`; it is verdict 1 there. Never on an existing building, which the block resets. Not tried: more than
+one level at a time, a firm other than John Cockerill, and a foreign state whose laws bar the firm. The probe itself
+(`te_dbg_ob_build1`, `te_pa_gen_ob_build_region`) still builds the wrong block, so a rerun reads verdict 4 again; the
+control's setups are the reference until the probe is changed to the `company` block. The answer is also in
+`scripting_best_practices.md` § "Building Lifecycle Effect Gotchas" and `private_actors.md` § Later Work.
 
 **A load-time line to know.** Every launch logs `create_building effect [ Adding ownership for invalid building
 type ]` thirteen times, at the last branches of the generated region form (`te_pa_gen_ob_build_region`: the types
