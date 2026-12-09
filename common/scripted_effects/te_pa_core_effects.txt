@@ -1803,7 +1803,7 @@ te_pa_row_sync = {
 	else = {
 		# A movement actor's row (the chassis S2, § 7.6; on te_pa_ma_rows, te_pa_row_make): what a movement actor has.
 		# Its condition and the home cycle; its Funds and their fill, its dues and other income over its last turn-year and
-		# what it spent on points and upkeep; Connections and Standing with their year's tallies and Standing's anchor;
+		# what it spent on points, upkeep and its open acts; Connections and Standing with their year's tallies and Standing's anchor;
 		# Grievance, the posture, the turns taken and the months to the next; its voice's temperament, the voice and the
 		# seat; Favor and its year. Its goals, holdings and moves join with the modules that bring them (S5); S3 draws it.
 		var:te_pa_row ?= {
@@ -1820,6 +1820,8 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_other_y TO = te_pa_r_inc_other }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_points_y TO = te_pa_r_out_points }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_upkeep_y TO = te_pa_r_out_upkeep }
+			# Actionable Secrecy's follow-up: what an organization spent in the open on its acts (te_pa_org_out_acts_value)
+			set_variable = { name = te_pa_r_out_acts value = scope:te_pa_sync_firm.te_pa_org_out_acts_value }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn TO = te_pa_r_conn }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand TO = te_pa_r_stand }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn_in_y TO = te_pa_r_conn_in }

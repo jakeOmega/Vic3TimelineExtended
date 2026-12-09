@@ -2309,6 +2309,19 @@ types te_pa_movement_types
 						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_upkeep')|D0]"
 					}
 				}
+				# Actionable Secrecy's follow-up: what it spent in the open on its acts; an act whose author is unknown
+				# books its money as secret spending, which no line shows (te_pa_org_out_acts_value)
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_ma_out_acts_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_ma_l_acts"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_acts')|D0]"
+					}
+				}
 			}
 		}
 

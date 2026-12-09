@@ -849,6 +849,27 @@ te_pa_org_loc_left_arm = {
 	min = 0
 }
 
+# What it spent in the open on its acts over its last turn-year, its page's Acts line (te_pa_r_out_acts; Actionable
+# Secrecy's follow-up, the owner, 2026-12-09: "sure, as a followup pr"). An organization's rival, labor and other
+# spending is all its acts' and its locals' (Drive, Street Fight, Sabotage; Strike, a new local; Boycott, Rally,
+# Disobedience, the deed, the attempts and attacks). An act whose author is unknown books its money as secret instead,
+# which reaches no row field.
+te_pa_org_out_acts_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_out_rival_y }
+		add = var:te_pa_out_rival_y
+	}
+	if = {
+		limit = { has_variable = te_pa_out_labor_y }
+		add = var:te_pa_out_labor_y
+	}
+	if = {
+		limit = { has_variable = te_pa_out_other_y }
+		add = var:te_pa_out_other_y
+	}
+}
+
 # The stage one up and one down from its own (te_pa_org_stage_read's TO).
 te_pa_org_stage_next = { value = te_pa_v_stage add = 1 max = 4 }
 te_pa_org_stage_prev = { value = te_pa_v_stage subtract = 1 min = 1 }

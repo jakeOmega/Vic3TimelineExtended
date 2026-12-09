@@ -225,14 +225,18 @@ te_pa_orgv_c_pick = {
 
 # Its state with most turmoil not already refusing takes te_pa_org_disobey for a year (tax collection -15% at the open
 # body's reach, the network's at Underground: te_pa_orgv_reach_now), its last month stamped (once in two years); a
-# quarter's dues, secret at Underground. Its line (436 in the open, 437 with its author unknown while its network is
+# quarter's dues, secret while its author is unknown. Its line (436 in the open, 437 with its author unknown while its network is
 # unexposed) and a notice to a player.
 te_pa_orgv_do_disobey = {
 	te_pa_orgv_c_pick = { V = disobey }
 	if = {
 		limit = { exists = scope:te_pa_orgv_st_tgt }
+		# secret while its line hides its author (te_pa_orgv_c_line's gate, HIDDEN = cell; Actionable Secrecy)
 		if = {
-			limit = { te_pa_osa_hidden_stage = yes }
+			limit = {
+				te_pa_osa_hidden_stage = yes
+				te_pa_org_unloc_cell = yes
+			}
 			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
 		}
 		else = {
@@ -308,7 +312,8 @@ te_pa_orgv_mark_disobey = {
 # ---------------------------------------------------------------------------
 
 # Its state with most turmoil takes te_pa_org_parallel for two years at its network's reach (tax collection -25%, the
-# state's bureaucracy cost +10%), the state and the end kept on its record (one at a time); a quarter's dues, secret.
+# state's bureaucracy cost +10%), the state and the end kept on its record (one at a time); a quarter's dues, secret
+# while its author is unknown.
 # Its Funds gain half a year's dues at its next turn while it stands (te_pa_orgv_c_parallel_pay); a Sweep of it ends
 # it (te_pa_orgv_c_parallel_end). Its line (438 with its network known, 439 with its author unknown) and a notice. Its
 # Funds gain its first half-year's dues at once (te_pa_orgv_c_parallel_take), so its two years pay twice.
@@ -316,7 +321,14 @@ te_pa_orgv_do_parallel = {
 	te_pa_orgv_c_pick = { V = parallel }
 	if = {
 		limit = { exists = scope:te_pa_orgv_st_tgt }
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		# secret while its line hides its author (te_pa_orgv_c_line's gate, HIDDEN = cell; Actionable Secrecy)
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes te_pa_org_unloc_cell = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_local_variable = { name = te_pa_orgv_sm value = te_pa_org_reach_cell }
@@ -436,13 +448,22 @@ te_pa_orgv_do_boycott_cn = {
 }
 # Sabotage: Armed. A concession in its state with most turmoil that holds one and no Sabotage of the last year: the
 # stronger slot loses 20 times the armed wing's reach (never below 0: one at 0 is abandoned at its quarter), and
-# Trouble +20 for a year (te_pa_st_csab_until); a quarter's dues, secret; its attack's month (Political Violence, § 9.3).
+# Trouble +20 for a year (te_pa_st_csab_until); a quarter's dues, secret while its author is unknown; its attack's month
+# (Political Violence, § 9.3).
 # Its line (441 with its wing known, 442 with its author unknown) and a notice.
 te_pa_orgv_do_sabotage_cn = {
 	te_pa_orgv_c_pick = { V = sabotage_cn }
 	if = {
 		limit = { exists = scope:te_pa_orgv_st_tgt }
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		# secret while its line hides its author (te_pa_orgv_c_line's gate, HIDDEN = arm), else pressing a rival's
+		# holding (Actionable Secrecy)
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes te_pa_org_unloc_arm = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = rival }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			te_pa_orgv_c_cn_strike = yes
