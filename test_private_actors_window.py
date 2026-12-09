@@ -981,11 +981,19 @@ WINDOW_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_window_valu
 # A card a holding, in the chips' order, the fixed order the holdings' ties fall back on.
 CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
 # The page's three columns (the owner, 2026-12-08, the second pass, to match the movement's page): the firm, its money
-# and what it holds; what passes between it and the state, and where it stands; its privileges and liabilities.
+# and what it holds; what passes between it and the state, and where it stands; its privileges and liabilities. The
+# middle in the owner's order of 2026-12-09: the actions, then political ties and patronage, then Goals, then
+# Boldness, then Market Power.
 COLUMNS = [["te_pa_page_header", "te_pa_page_currencies", "te_pa_page_holdings"],
-           ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_firm", "te_pa_page_goals", "te_pa_page_power",
-            "te_pa_page_boldness", "te_pa_page_ties"],
+           ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_firm", "te_pa_page_ties", "te_pa_page_goals",
+            "te_pa_page_boldness", "te_pa_page_power"],
            ["te_pa_page_grants", "te_pa_page_property", "te_pa_page_recent"]]
+# A movement's page in kind (the owner, 2026-12-09, the firm's order): its actions, its ties, its Aims, its Militancy.
+MA_COLUMNS = [["te_pa_ma_page_header", "te_pa_ma_page_org", "te_pa_ma_page_currencies", "te_pa_ma_page_holdings",
+               "te_pa_ma_page_locals"],
+              ["te_pa_ma_page_petition", "te_pa_ma_page_requests", "te_pa_ma_page_actions", "te_pa_ma_page_ties",
+               "te_pa_ma_page_aims", "te_pa_ma_page_militancy"],
+              ["te_pa_ma_page_grants", "te_pa_ma_page_recent"]]
 LEFT = COLUMNS[0] + COLUMNS[1]
 RIGHT = COLUMNS[2]
 # Where each of the state's actions sits (spec § 6.6, "grouped under the holding each acts on"): the card of the
@@ -2930,6 +2938,126 @@ class SummaryTest(unittest.TestCase):
         self.assertIn('text = "te_pa_ma_page_fv"', head)
         self.assertIn('tooltip = "te_pa_ma_row_fv_tt"', head)
         self.assertLess(head.index("te_pa_ma_page_griev"), head.index("te_pa_ma_page_fv"))
+
+
+
+class PageLayoutTest(unittest.TestCase):
+    """The owner's notes of 2026-12-09 on the actor window: the middle column reordered (the actions, then political
+    ties and patronage, then Goals or Aims, then Boldness or Militancy, then Market Power); Goals, Aims, Market Power,
+    Boldness and Militancy each closed by default to a head line, as the currencies and the holdings were on
+    2026-12-08; and the middle and right columns start level with the posture, so the name heads the page."""
+
+    # Each closing section: its type, its flag, its drop-down's hover, what shows while it is closed and what only
+    # while it is open.
+    SECTIONS = (
+        ("te_pa_page_goals", "te_pa_goals_open", "te_pa_goals_expand_tt", (),
+         ("te_pa_det_position_sub", "te_pa_det_griev", "te_pa_det_pledge", "te_pa_det_retrench")),
+        ("te_pa_page_power", "te_pa_power_open", "te_pa_power_expand_tt", ("te_pa_det_share", "te_pa_aw_not_read"),
+         ("te_pa_aw_l_hold", "te_pa_aw_l_reach", "te_pa_aw_reach_local", "te_pa_aw_l_reach_tariff")),
+        ("te_pa_page_boldness", "te_pa_bold_open", "te_pa_terms_expand_tt", ("te_pa_aw_l_bd_total",),
+         ("te_pa_aw_l_bd_base", "te_pa_link_griev", "te_pa_aw_l_bd_favor", "te_pa_aw_l_bd_pv")),
+        ("te_pa_ma_page_aims", "te_pa_ma_aims_open", "te_pa_aims_expand_tt", ("te_pa_aw_not_read",), ()),
+        ("te_pa_ma_page_militancy", "te_pa_ma_mil_open", "te_pa_terms_expand_tt", ("te_pa_aw_l_bd_total",),
+         ("te_pa_org_l_ml_base", "te_pa_org_l_ml_temper", "te_pa_org_l_ml_convict")),
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(pa_gui())
+        cls.loc = _all_loc()
+
+    def columns(self, name):
+        """The page's three column blocks, in order."""
+        page = _type_body(self.gui, name)
+        found, at = [], 0
+        while True:
+            at = page.find("flowcontainer = {", at)
+            if at < 0:
+                return found
+            block = _block_from(page, at)
+            found.append(block)
+            at += len(block)
+
+    def test_the_columns_in_order(self):
+        for name, prefix, expected in (("te_pa_actor_page", "te_pa_page_", COLUMNS),
+                                       ("te_pa_ma_page", "te_pa_ma_page_", MA_COLUMNS)):
+            with self.subTest(page=name):
+                got = [re.findall(rf"({prefix}\w+) = \{{\}}", c) for c in self.columns(name)]
+                self.assertEqual(got, expected)
+
+    def test_the_middle_and_right_start_level_with_the_posture(self):
+        """Columns 2 and 3 take a top margin of the head's name cell, its spacing, the rule under the name and the
+        spacing again, so their first section starts level with the posture's row (the firm's) or line (a movement's);
+        column 1 takes none."""
+        for page, header in (("te_pa_actor_page", "te_pa_page_header"), ("te_pa_ma_page", "te_pa_ma_page_header")):
+            with self.subTest(page=page):
+                head = _type_body(self.gui, header)
+                spacing = int(re.search(r"\bspacing = (\d+)", head).group(1))
+                name_cell = re.search(r"widget = \{[^{}]*?size = \{ 480 (\d+) \}", head)
+                rule = re.search(r"divider_clean = \{\s*blockoverride \"size\" \{\s*size = \{ 480 (\d+) \}", head)
+                self.assertIsNotNone(name_cell)
+                self.assertIsNotNone(rule)
+                # the name cell, then the rule, then the posture: nothing else above it
+                self.assertLess(name_cell.start(), rule.start())
+                self.assertEqual(head.count("divider_clean = {"), 1)
+                offset = int(name_cell.group(1)) + spacing + int(rule.group(1)) + spacing
+                self.assertEqual(offset, 54)
+                margins = [re.findall(r"^\t*margin_top = (\d+)", c.split("{", 1)[1].split("{", 1)[0], re.M)
+                           for c in self.columns(page)]
+                self.assertEqual(margins, [[], [str(offset)], [str(offset)]])
+
+    def test_each_section_closes_to_its_head(self):
+        for name, flag, tooltip, shown, opened in self.SECTIONS:
+            with self.subTest(section=name):
+                body = _type_body(self.gui, name)
+                # rule 7: a section that starts closed names its flag _open
+                self.assertTrue(flag.endswith("_open"))
+                self.assertIn(tooltip, self.loc)
+                heading = _block_from(body, body.index("te_pa_heading = {"))
+                toggle = _block_from(heading, heading.index('blockoverride "heading_toggle" {'))
+                self.assertIn("te_pa_expand_toggle = {", toggle)
+                self.assertIn(f"onclick = \"[GetVariableSystem.Toggle('{flag}')]\"", toggle)
+                self.assertIn(f'tooltip = "{tooltip}"', toggle)
+                self.assertIn(f"visible = \"[Not( GetVariableSystem.Exists('{flag}') )]\"", toggle)
+                self.assertIn(f"visible = \"[GetVariableSystem.Exists('{flag}')]\"", toggle)
+                # the name moves right of the drop-down (20, and 8 as a currency's meter has)
+                self.assertRegex(heading, r'blockoverride "heading_text" \{\s*position = \{ (28|58) 0 \}')
+                rest = body.replace(heading, "")
+                # the block each test on the flag shows, outside the heading
+                gated = [_block_from(rest, rest.rindex("{", 0, m.start()))
+                         for m in re.finditer(rf"visible = \"\[[^\"]*GetVariableSystem\.Exists\('{flag}'\)", rest)]
+                self.assertTrue(gated)
+                for key in opened:
+                    self.assertTrue(any(f'"{key}"' in g for g in gated), key)
+                for key in shown:
+                    self.assertIn(f'"{key}"', rest)
+                    self.assertFalse(any(f'"{key}"' in g for g in gated), key)
+        # a section that opens its whole body has its flag tested once, the drop-down's twice
+        self.assertEqual(_type_body(self.gui, "te_pa_page_boldness").count("te_pa_bold_open"), 5)
+        self.assertEqual(_type_body(self.gui, "te_pa_ma_page_militancy").count("te_pa_ma_mil_open"), 4)
+
+    def test_goals_and_aims_close_to_the_held_row(self):
+        """Closed, the firm's Goals show the goal it holds and its Aims the aim it holds: each row shows while the
+        flag is set or it is the held one; an aim's row, as before, only for an aim its kind weighs."""
+        goals = _type_body(self.gui, "te_pa_page_goals")
+        rows = re.findall(r"te_pa_page_goal_row = \{\s*visible = \"([^\"]+)\"", goals)
+        self.assertEqual(rows, [f"[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( "
+                                f"ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint){n}' ) )]"
+                                for n in range(1, 9)])
+        aims = _type_body(self.gui, "te_pa_ma_page_aims")
+        rows = re.findall(r"te_pa_page_goal_row = \{\s*visible = \"([^\"]+)\"", aims)
+        self.assertEqual(len(rows), 8)
+        for row, (aim, code) in zip(rows, re.findall(r"te_pa_r_p_o_(\w+)'\), '\(CFixedPoint\)0' \) \), "
+                                                     r"EqualTo_CFixedPoint\( ScriptContainer\.GetVariableValue\("
+                                                     r"'te_pa_r_ogoal'\), '\(CFixedPoint\)(\d+)'", aims)):
+            with self.subTest(aim=aim):
+                self.assertEqual(row, f"[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), "
+                                      f"GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_{aim}'), "
+                                      f"'(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue("
+                                      f"'te_pa_r_ogoal'), '(CFixedPoint){code}' ) )]")
+                held = _block_from(aims, aims.rindex("te_pa_page_goal_row = {", 0, aims.index(row)))
+                self.assertIn(f"EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), "
+                              f"'(CFixedPoint){code}' )", held.split('blockoverride "goal_held"', 1)[1])
 
 
 if __name__ == "__main__":

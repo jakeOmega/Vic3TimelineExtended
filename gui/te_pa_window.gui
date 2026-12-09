@@ -395,12 +395,22 @@ types te_pa_window_types
 	### actor itself: who it is and its posture, its currencies, each closed
 	### to its figure and bar, and its holdings as cards, the most pressing
 	### first, each closed to its head. The second, what passes between it
-	### and the government, then why it acts: its petition, its requests, the
-	### state's actions on it, its goals, Market Power, Boldness and the
-	### interest groups it is tied to. The third: its privileges and
-	### liabilities, its property and its recent ledger lines. The columns
-	### are as long as their sections; no section moves between columns by
-	### itself.
+	### and the government, then why it acts (the owner, 2026-12-09: the
+	### actions first, then political ties and patronage, then Goals, then
+	### Boldness, then Market Power): its petition, its requests, the state's
+	### actions on it, the interest groups it is tied to, its goals, Boldness
+	### and Market Power, the last three each closed to its head line. The
+	### third: its privileges and liabilities, its property and its recent
+	### ledger lines. The columns are as long as their sections; no section
+	### moves between columns by itself.
+	###
+	### The second and third columns start level with the posture's row (the
+	### owner, 2026-12-09: "so they start at the same vertical position as
+	### 'Posture' is on the left. This make the name serve as a sort of header
+	### banner for the page"): margin_top 54, the header's name cell 44, its
+	### spacing 4, the rule under the name 2 and the spacing 4 again
+	### (te_pa_page_header; a movement's te_pa_ma_page_header has the same
+	### head). test_private_actors_window holds the two to each other.
 	type te_pa_actor_page = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -420,20 +430,22 @@ types te_pa_window_types
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 10
+			margin_top = 54
 			minimumsize = { 480 -1 }
 
 			te_pa_page_petition = {}
 			te_pa_page_favors = {}
 			te_pa_page_firm = {}
-			te_pa_page_goals = {}
-			te_pa_page_power = {}
-			te_pa_page_boldness = {}
 			te_pa_page_ties = {}
+			te_pa_page_goals = {}
+			te_pa_page_boldness = {}
+			te_pa_page_power = {}
 		}
 		flowcontainer = {
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 10
+			margin_top = 54
 			minimumsize = { 480 -1 }
 
 			te_pa_page_grants = {}
@@ -1751,22 +1763,39 @@ types te_pa_window_types
 	### be traded has no world price to be free of (te_pa_r_reach_local), so
 	### one line says so instead. "Not read yet" until its first turn on this
 	### build. Bars 0 to 1; the largest part's flag sits in its
-	### figure's cell.
+	### figure's cell. Closed by default to its headline (the owner,
+	### 2026-12-09, as the currencies close to their figures): the drop-down
+	### at the heading's left opens the parts, on a client-side flag
+	### (te_pa_power_open) shared by every firm's page. "Not read yet" shows
+	### closed too, since the headline reads 0 until the first turn.
 	type te_pa_page_power = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 4
 
 		te_pa_heading = {
+			blockoverride "heading_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_power_open')]"
+					tooltip = "te_pa_power_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_power_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_power_open')]"
+					}
+				}
+			}
 			blockoverride "heading_icon" {
 				icon = {
+					position = { 28 0 }
 					size = { 24 24 }
 					parentanchor = left|vcenter
 					texture = "gfx/interface/icons/private_actors_icons/power.dds"
 				}
 			}
 			blockoverride "heading_text" {
-				position = { 30 0 }
+				position = { 58 0 }
 				text = "te_pa_link_power"
 			}
 		}
@@ -1780,7 +1809,7 @@ types te_pa_window_types
 			text = "te_pa_aw_not_read"
 		}
 		flowcontainer = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )]"
+			visible = "[And( GetVariableSystem.Exists('te_pa_power_open'), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ) )]"
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 2
@@ -1899,31 +1928,48 @@ types te_pa_window_types
 	### total's hover, te_pa_det_bold_tt, reads them). The terms sum to the
 	### total before its clamp. "Not read yet" over the terms while every one
 	### is 0; the total is the first version's figure and always shows.
+	### Closed by default to the total (the owner, 2026-12-09, as the
+	### currencies close to their figures and bars): the drop-down at the
+	### heading's left opens the terms, on a client-side flag (te_pa_bold_open)
+	### shared by every firm's page.
 	type te_pa_page_boldness = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 2
 
 		te_pa_heading = {
+			blockoverride "heading_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_bold_open')]"
+					tooltip = "te_pa_terms_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_bold_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_bold_open')]"
+					}
+				}
+			}
 			blockoverride "heading_icon" {
 				icon = {
+					position = { 28 0 }
 					size = { 24 24 }
 					parentanchor = left|vcenter
 					texture = "gfx/interface/icons/private_actors_icons/boldness.dds"
 				}
 			}
 			blockoverride "heading_text" {
-				position = { 30 0 }
+				position = { 58 0 }
 				text = "te_pa_link_bold"
 			}
 		}
 		te_pa_note = {
-			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' ) )]"
+			visible = "[And( GetVariableSystem.Exists('te_pa_bold_open'), Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' ) ) )]"
 			tooltip = "te_pa_aw_not_read_tt"
 			text = "te_pa_aw_not_read"
 		}
 		flowcontainer = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' )]"
+			visible = "[And( GetVariableSystem.Exists('te_pa_bold_open'), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' ) )]"
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 2
@@ -2234,13 +2280,31 @@ types te_pa_window_types
 	### Then the firm's position: the law being enacted and its stance, its
 	### Grievance, its campaign money, a pledge, a pledge of investment rights
 	### (the Concessions track's C7) and a retrenchment while any runs.
+	### Closed by default to the held goal's row (the owner, 2026-12-09, as a
+	### holding's card closes to its head line): the drop-down at the
+	### heading's left opens the other seven and the position, on a
+	### client-side flag (te_pa_goals_open) shared by every firm's page. A
+	### firm before its first turn holds no goal, so it closes to the heading.
 	type te_pa_page_goals = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 2
 
 		te_pa_heading = {
+			blockoverride "heading_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_goals_open')]"
+					tooltip = "te_pa_goals_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_goals_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_goals_open')]"
+					}
+				}
+			}
 			blockoverride "heading_text" {
+				position = { 28 0 }
 				text = "te_pa_det_goals_sub"
 			}
 			blockoverride "heading_right" {
@@ -2249,6 +2313,7 @@ types te_pa_window_types
 			}
 		}
 		te_pa_page_goal_row = {
+			visible = "[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)1' ) )]"
 			tooltip = "te_pa_aw_goal_1_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)1' )]"
@@ -2267,6 +2332,7 @@ types te_pa_window_types
 			}
 		}
 		te_pa_page_goal_row = {
+			visible = "[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)2' ) )]"
 			tooltip = "te_pa_aw_goal_2_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)2' )]"
@@ -2285,6 +2351,7 @@ types te_pa_window_types
 			}
 		}
 		te_pa_page_goal_row = {
+			visible = "[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)3' ) )]"
 			tooltip = "te_pa_aw_goal_3_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)3' )]"
@@ -2303,6 +2370,7 @@ types te_pa_window_types
 			}
 		}
 		te_pa_page_goal_row = {
+			visible = "[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)4' ) )]"
 			tooltip = "te_pa_aw_goal_4_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)4' )]"
@@ -2321,6 +2389,7 @@ types te_pa_window_types
 			}
 		}
 		te_pa_page_goal_row = {
+			visible = "[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)5' ) )]"
 			tooltip = "te_pa_aw_goal_5_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)5' )]"
@@ -2339,6 +2408,7 @@ types te_pa_window_types
 			}
 		}
 		te_pa_page_goal_row = {
+			visible = "[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)6' ) )]"
 			tooltip = "te_pa_aw_goal_6_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)6' )]"
@@ -2357,6 +2427,7 @@ types te_pa_window_types
 			}
 		}
 		te_pa_page_goal_row = {
+			visible = "[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)7' ) )]"
 			tooltip = "te_pa_aw_goal_7_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)7' )]"
@@ -2375,6 +2446,7 @@ types te_pa_window_types
 			}
 		}
 		te_pa_page_goal_row = {
+			visible = "[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)8' ) )]"
 			tooltip = "te_pa_aw_goal_8_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)8' )]"
@@ -2393,55 +2465,62 @@ types te_pa_window_types
 			}
 		}
 
-		te_pa_subheader = {
-			blockoverride "subheader_text" {
-				text = "te_pa_det_position_sub"
-			}
-		}
-		te_pa_line = {
-			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' ) )]"
-			tooltip = "te_pa_det_enacting_tt"
-			text = "te_pa_det_enacting_none"
-		}
-		te_pa_linked_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' )]"
-			blockoverride "linked_text" {
-				tooltip = "te_pa_det_enacting_tt"
-				text = "te_pa_det_enacting"
-			}
-			blockoverride "linked_goto" {
-				te_pa_law_goto = {}
-			}
-		}
-		te_pa_line = {
-			tooltip = "te_pa_det_griev_tt"
-			text = "te_pa_det_griev"
-		}
-		te_pa_line = {
-			tooltip = "te_pa_det_money_tt"
-			text = "te_pa_det_money"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pl_kind'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_row_pledge_tt"
-			text = "te_pa_det_pledge"
-		}
-		te_pa_linked_line = {
-			visible = "[ScriptContainer.HasVariable('te_pa_r_rp_state')]"
-			blockoverride "linked_text" {
-				tooltip = "te_pa_row_rights_pledge_tt"
-				text = "te_pa_det_rights_pledge"
-			}
-			blockoverride "linked_goto" {
-				te_pa_state_goto = {
-					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState]"
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('te_pa_goals_open')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			te_pa_subheader = {
+				blockoverride "subheader_text" {
+					text = "te_pa_det_position_sub"
 				}
 			}
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_retrench'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_det_retrench_tt"
-			text = "te_pa_det_retrench"
+			te_pa_line = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_det_enacting_tt"
+				text = "te_pa_det_enacting_none"
+			}
+			te_pa_linked_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' )]"
+				blockoverride "linked_text" {
+					tooltip = "te_pa_det_enacting_tt"
+					text = "te_pa_det_enacting"
+				}
+				blockoverride "linked_goto" {
+					te_pa_law_goto = {}
+				}
+			}
+			te_pa_line = {
+				tooltip = "te_pa_det_griev_tt"
+				text = "te_pa_det_griev"
+			}
+			te_pa_line = {
+				tooltip = "te_pa_det_money_tt"
+				text = "te_pa_det_money"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pl_kind'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_row_pledge_tt"
+				text = "te_pa_det_pledge"
+			}
+			te_pa_linked_line = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_rp_state')]"
+				blockoverride "linked_text" {
+					tooltip = "te_pa_row_rights_pledge_tt"
+					text = "te_pa_det_rights_pledge"
+				}
+				blockoverride "linked_goto" {
+					te_pa_state_goto = {
+						datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState]"
+					}
+				}
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_retrench'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_det_retrench_tt"
+				text = "te_pa_det_retrench"
+			}
 		}
 	}
 

@@ -71,7 +71,11 @@ types te_pa_widget_types
 	### A section's heading: its name at the left, a count at the right, a rule
 	### under both. A heading with an icon ("heading_icon": a 24 icon at the
 	### left) moves its name 30 right in its "heading_text" (Market Power's,
-	### Boldness's).
+	### Boldness's). A section that closes puts its drop-down first
+	### ("heading_toggle": a te_pa_expand_toggle, 20, at the left), and its icon
+	### 28 right and its name 28 more, as a currency's meter does
+	### (te_pa_page_goals, te_pa_page_power, te_pa_page_boldness and a
+	### movement's Aims and Militancy).
 	type te_pa_heading = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -79,6 +83,7 @@ types te_pa_widget_types
 		widget = {
 			size = { 480 30 }
 
+			block "heading_toggle" {}
 			block "heading_icon" {}
 			textbox = {
 				parentanchor = left|vcenter
