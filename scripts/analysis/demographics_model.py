@@ -925,10 +925,20 @@ def work_figures(ring, inp, old_age):
             if lo <= a <= hi:
                 split_f += pf * rate_f * k
                 split_all += (pf * rate_f + pm * rate_m) * k
-    return {"wa_share": wa / max(total, 1.0), "at_work": workers / max(wa, 1.0),
+    wa_share = wa / max(total, 1.0)
+    return {"wa_share": wa_share, "at_work": workers / max(wa, 1.0),
             "pensioners": pens / max(total, 1.0), "need": need / max(total, 1.0) / P.HEALTH_NEED_1836,
             "past": past / max(total, 1.0),
+            "dependency": dependency_ratio(wa_share),
             "fws_work": split_f / split_all if split_all > 0 else None}
+
+
+def dependency_ratio(wa_share):
+    """Dependants per person of working age, from the share of the people of working age (te_demog_dependency_store):
+    everyone below the working ages (15, or 10 under a child labor law that lets children work) or past their end (the
+    pension age, the old-age threshold under UBI, none with neither). It was the bands' (0-14 + 65+) / 15-64 until
+    2026-12-09, which counted the old as dependants however long life extension kept them at work."""
+    return (1.0 - wa_share) / max(wa_share, 0.01)
 
 
 def wf_target(figures):

@@ -341,7 +341,7 @@ What the offline evidence already says (2026-10-12):
 1. **Display only, a new 1836 game.** The Population panel's Demographics tab shows Work and Retirement after the
    overview (open), and the state subtab after Causes of Death. Nothing ends in "…": "84 (Linked to Average)" is the
    longest value. The overview shows Working Age (about 70% in Britain) and Old Age From (about 58-62) where the
-   dependency ratio was; the Working Age hover gives the dependency ratio.
+   dependency ratio was; the Working Age hover gives the dependency ratio, which counts the people outside the working ages (2026-12-09), not those under 15 and over 64: Raised (70) or Linked to Common Longevity lowers it at the next census, and under 1836's no-pension rules it is the children alone.
 2. **The buttons under Display only (a country with Old Age Pension; enact it by the console).** All five greyed, one
    line above them ("Pension settings act only under the Full Demographics rule"); each tooltip lists the failing
    condition and the effect. No Pension Bill row.

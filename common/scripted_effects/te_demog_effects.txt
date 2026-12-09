@@ -103,7 +103,9 @@
 #   te_dg_dependency, te_dg_sex_balance, te_dg_cbr, te_dg_cdr, te_dg_w1549
 #                       the panel's figures (te_dg_w1549, women aged 15-49, is
 #                       the country's TFR weight), each with last year's in
-#                       te_dg_prev_<name> from the second census on
+#                       te_dg_prev_<name> from the second census on. The dependency
+#                       ratio is the exception: it reads the working ages, not the
+#                       bands (te_demog_dependency_store)
 #   te_dg_dc_inf, _ext, _chr, _work, _mat, _war, _kill, te_dg_dc_total, te_dg_dc_lead, te_dg_dc_second, te_dg_dc_fit
 #                       issue #1029: last step's deaths by cause, people, their sum, the largest's and the next
 #                       largest's codes, and the estimate's fit (te_demog_cause_deaths_store, below); a seed sets them 0
@@ -193,8 +195,9 @@
 #   te_dg_cbf<b>, te_dg_cbm<b>  people in band b, the sum of its states' te_dg_bf<b>, te_dg_bm<b>
 #   te_dg_cof<i>, te_dg_com<i>  people past the pyramid's row starts, its states' te_dg_of<i>, te_dg_om<i> summed, and
 #                       the rows it shows, te_dg_pyr_top, te_dg_pxf<i>, te_dg_pxm<i>, as a state's (issue #1075)
-#   te_dg_median, te_dg_young_share, te_dg_working_share, te_dg_old_share, te_dg_dependency,
+#   te_dg_median, te_dg_young_share, te_dg_working_share, te_dg_old_share,
 #   te_dg_sex_balance, te_dg_w1549  from those bands, as a state's (te_demog_store_figures)
+#   te_dg_dependency    from the country's te_dg_wa_share (te_demog_dependency_store, after te_demog_work_country_store)
 #   te_dg_tfr           the states' weighted by their women aged 15-49
 #   te_dg_e0, te_dg_e65 the states' weighted by people, and te_dg_e0f, te_dg_e0m (women's and men's) the same way;
 #                       te_dg_imr by births (by people while the
@@ -2586,6 +2589,7 @@ te_demog_state_figures = {
 	te_demog_band_figures = { B = te_dg_b }
 	te_demog_keep_figures = yes
 	te_demog_store_figures = yes
+	te_demog_dependency_store = yes
 	# births and deaths per 1,000 people
 	set_variable = { name = te_dg_cbr value = { value = var:te_dg_births divide = { value = var:te_dg_people min = 1 } multiply = 1000 } }
 	# true deaths: less the uploads its last step booked (uploaded minds, call 6; te_demog_um_step)
@@ -2619,7 +2623,11 @@ te_demog_keep_figures = {
 		set_variable = { name = te_dg_prev_young_share value = var:te_dg_young_share }
 		set_variable = { name = te_dg_prev_working_share value = var:te_dg_working_share }
 		set_variable = { name = te_dg_prev_old_share value = var:te_dg_old_share }
-		set_variable = { name = te_dg_prev_dependency value = var:te_dg_dependency }
+		# absent in a country none of whose states has the work figures yet (te_demog_dependency_store)
+		if = {
+			limit = { has_variable = te_dg_dependency }
+			set_variable = { name = te_dg_prev_dependency value = var:te_dg_dependency }
+		}
 		set_variable = { name = te_dg_prev_sex_balance value = var:te_dg_sex_balance }
 		set_variable = { name = te_dg_prev_cbr value = var:te_dg_cbr }
 		set_variable = { name = te_dg_prev_cdr value = var:te_dg_cdr }
@@ -2628,17 +2636,39 @@ te_demog_keep_figures = {
 }
 
 # THIS = a state or a country, after te_demog_band_figures: the figures from the bands,
-# shares of all the people, the dependency ratio and the sex balance.
+# shares of all the people and the sex balance. The dependency ratio is not among them:
+# it counts the working ages the census uses, not the bands at 15 and 65 (te_demog_dependency_store).
 te_demog_store_figures = {
 	set_variable = { name = te_dg_median value = local_var:te_dg_median }
 	set_variable = { name = te_dg_young_share value = { value = local_var:te_dg_young divide = { value = local_var:te_dg_total min = 1 } } }
 	set_variable = { name = te_dg_working_share value = { value = local_var:te_dg_working divide = { value = local_var:te_dg_total min = 1 } } }
 	set_variable = { name = te_dg_old_share value = { value = local_var:te_dg_old divide = { value = local_var:te_dg_total min = 1 } } }
-	# dependants per person of working age: (0-14 + 65+) / 15-64
-	set_variable = { name = te_dg_dependency value = { value = local_var:te_dg_young add = local_var:te_dg_old divide = { value = local_var:te_dg_working min = 1 } } }
 	# men per 100 women aged 20-59
 	set_variable = { name = te_dg_sex_balance value = { value = local_var:te_dg_m2059 divide = { value = local_var:te_dg_w2059 min = 1 } multiply = 100 } }
 	set_variable = { name = te_dg_w1549 value = local_var:te_dg_w1549 }
+}
+
+# THIS = a state, after te_demog_store_figures (te_demog_work_finish ran in the same seed or step), or a country,
+# after te_demog_work_country_store: the dependency ratio, dependants per person of working age, from the share of
+# the people of working age (te_dg_wa_share). Dependants are everyone outside the working ages: children below
+# them (15, or 10 where a child labor law lets them work) and whoever is past their end, the pension age, or
+# under UBI the age old age begins, or none with neither (demographics_model.work_figures). It followed the
+# bands at 15 and 65 until 2026-12-09, so a country where life extension keeps people at work still counted its
+# 65-year-olds and the very old as dependants. A country's share is its states' weighted by people, so the ratio
+# of the sums, not an average of ratios. With no share yet (a country none of whose states has the work figures)
+# the ratio is not written, and keeps last year's, as the share does.
+te_demog_dependency_store = {
+	if = {
+		limit = { has_variable = te_dg_wa_share }
+		set_variable = {
+			name = te_dg_dependency
+			value = {
+				value = 1
+				subtract = var:te_dg_wa_share
+				divide = { value = var:te_dg_wa_share min = 0.01 }
+			}
+		}
+	}
 }
 
 # THIS = a state or a country, after its figures are stored, with the local te_dg_from_step
@@ -2842,6 +2872,7 @@ te_demog_country_census = {
 		te_demog_lx_country_store = yes
 		# phase 2 step 2: the work figures, then the pension and health bills
 		te_demog_work_country_store = yes
+		te_demog_dependency_store = yes
 		set_variable = { name = te_dg_cbr value = { value = local_var:te_dg_c_births divide = { value = local_var:te_dg_c_people min = 1 } multiply = 1000 } }
 		set_variable = { name = te_dg_cdr value = { value = local_var:te_dg_c_deaths divide = { value = local_var:te_dg_c_people min = 1 } multiply = 1000 } }
 		set_variable = { name = te_dg_net_migration value = local_var:te_dg_c_mig }
