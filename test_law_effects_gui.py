@@ -10,6 +10,7 @@ import re
 import sys
 import unittest
 from unittest import mock
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -341,7 +342,7 @@ class FirmsBlockTest(unittest.TestCase):
         for its three largest; under a side with no spender yet, level 2's names with the switch on (the law being
         enacted handed to script), the count alone with it off. Its "and N more" reads a stored figure
         (te_pa_tip_more_<side>), shown with the switch off only under named spenders."""
-        widgets = _read(ROOT / "gui" / "te_pa_widgets.gui")
+        widgets = pa_gui(ROOT)
         panel = widgets[widgets.index("type te_pa_politics_panel = "):]
         for flag in self.FLAGS:
             block = gen.firms_block(any_law=flag)

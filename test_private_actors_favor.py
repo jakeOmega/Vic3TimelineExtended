@@ -26,6 +26,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -43,7 +44,6 @@ TRUST_VALUES = "common/script_values/te_pa_trust_values.txt"
 TRUST_TRIGGERS = "common/scripted_triggers/te_pa_trust_triggers.txt"
 MODIFIERS = "common/static_modifiers/te_pa_modifiers.txt"
 MESSAGES = "common/messages/te_pa_messages.txt"
-GUI = "gui/te_pa_widgets.gui"
 WHYS = ("earned", "petition", "spent", "lost", "fade")
 REQUESTS = ("ease", "down", "back", "gov")
 
@@ -1043,7 +1043,7 @@ class SurfacesTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = read(GUI)
+        cls.gui = pa_gui(ROOT)
         cls.loc = loc()
 
     def test_the_favors_card_sits_with_the_states_actions(self):

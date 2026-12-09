@@ -35,6 +35,7 @@ import re
 import unittest
 
 from test_private_actors_basis import ROOT, block, chain, gen_ai_probe, get, items, parse, te_pa, text, walk
+from gui_test_helpers import pa_gui
 
 RIGHTS_EFFECTS = "common/scripted_effects/te_pa_rights_effects.txt"
 RIGHTS_TRIGGERS = "common/scripted_triggers/te_pa_rights_triggers.txt"
@@ -1228,7 +1229,7 @@ class ReachWordsTest(unittest.TestCase):
                       self.loc["te_pa_rp_box_interest_via"])
 
     def test_the_box_has_its_line_and_the_ways(self):
-        gui = text("gui/te_pa_widgets.gui")
+        gui = pa_gui(ROOT)
         at = gui.index('text = "te_pa_rp_box_reach"')
         line = gui[gui.rindex("te_pa_line = {", 0, at):at]
         self.assertIn("EqualTo_CFixedPoint( Country.MakeScope.Var('te_pa_move_kind').GetValue, '(CFixedPoint)6' )", line)

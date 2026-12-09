@@ -5,7 +5,7 @@
 ### The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md):
 ### each kind's grid of tiles, for its card (te_pa_page_grants, te_pa_ma_page_grants), and each kind's sections
 ### of the popup (te_pa_pv_popup), one a grant, shown on the client-side key te_pa_pv_pick. The shapes are
-### te_pa_widgets.gui's. Every figure reads the row: its copy of the actor, or a value read live on it
+### te_pa_grants.gui's. Every figure reads the row: its copy of the actor, or a value read live on it
 ### (te_pa_gen_pvr_*).
 
 types te_pa_grants_generated

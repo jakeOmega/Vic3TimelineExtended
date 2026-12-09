@@ -1,0 +1,499 @@
+﻿### Private Actors: the grant picker's shapes (te_pa_pv_*; spec
+### docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): a grant's
+### tile, the popup's head, rows, columns and buttons, and the popup itself
+### (te_pa_pv_popup, which gui/te_popups.gui instances). Each kind's grid and
+### popup sections are generated from them (gen_private_actors.py,
+### gui/te_pa_grants_generated.gui), and the cards that hold the grids are
+### te_pa_page_grants (gui/te_pa_window.gui) and te_pa_ma_page_grants
+### (gui/te_pa_movement.gui). The library's map: gui/te_pa_widgets.gui.
+### System: docs/systems/mod_systems/private_actors.md § Privileges and
+### Liabilities.
+
+types te_pa_grant_types
+{
+	### --- The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md) ---
+	### The card's grid and the popup a tile opens are generated
+	### (gen_private_actors.py, gui/te_pa_grants_generated.gui: te_pa_pv_grid_firm,
+	### te_pa_pv_grid_org, te_pa_pv_popup_firm, te_pa_pv_popup_org), one instance
+	### a grant from private_actors_config.PV_PICKER; these are their shapes.
+
+	### A grant's tile, 114 x 132, four to the card's 480 (spacing 8): its icon
+	### in a 52 inset box, its name in our era (the owner, 2026-12-09: the
+	### era's name, as the popup's buttons give it, not the concept's) at 16,
+	### two lines at most: a line is 22 high at 16, so the box is 46 (at 40 the
+	### game cut each long name to one line with "...", seen 2026-12-08). A
+	### name too long for two lines, or with a word wider than the box
+	### ("Extraterritorial"), shrinks to 12 before it elides, as vanilla's
+	### tab_text_properties does; and a status word. Lit
+	### with the selection frame while the actor holds it ("tile_held"),
+	### dimmed to 0.45 while not ("tile_alpha", on each of its parts so the
+	### button's own hover stays whole). A click opens the popup on it; the
+	### instance gives the click, the guard (our own country, not an
+	### observer) and the hover. The words: "tile_word_held" (its years or
+	### its mode), "tile_word_open" (we may make it now, green),
+	### "tile_word_shut" (we may not, red: its hover says why; the owner,
+	### 2026-12-08, "color the available versus unavailable bit") and
+	### "tile_word_other" (another country's firm, read-only).
+	type te_pa_pv_tile = button {
+		using = clean_button
+		size = { 114 132 }
+
+		icon = {
+			size = { 100% 100% }
+			using = highlighted_square_selection
+			block "tile_held" {}
+		}
+		widget = {
+			size = { 52 52 }
+			position = { 0 8 }
+			parentanchor = hcenter
+			alwaystransparent = yes
+
+			background = {
+				using = dark_area
+				alpha = 0.3
+			}
+			icon = {
+				size = { 44 44 }
+				parentanchor = center
+				block "tile_icon" {}
+				block "tile_alpha" {}
+			}
+		}
+		textbox = {
+			position = { 0 64 }
+			parentanchor = hcenter
+			size = { 108 46 }
+			multiline = yes
+			align = hcenter|top
+			using = te_pa_fontsize_overview
+			fontsize_min = 12
+			elide = right
+			block "tile_name" {}
+			block "tile_alpha" {}
+		}
+		textbox = {
+			position = { 0 110 }
+			parentanchor = hcenter
+			size = { 108 18 }
+			align = hcenter|nobaseline
+			using = te_pa_fontsize_overview
+			default_format = "#variable"
+			block "tile_word_held" {}
+		}
+		textbox = {
+			position = { 0 110 }
+			parentanchor = hcenter
+			size = { 108 18 }
+			align = hcenter|nobaseline
+			using = te_pa_fontsize_overview
+			default_format = "#G"
+			text = "te_pa_pvg_word_open"
+			block "tile_word_open" {}
+		}
+		textbox = {
+			position = { 0 110 }
+			parentanchor = hcenter
+			size = { 108 18 }
+			align = hcenter|nobaseline
+			using = te_pa_fontsize_overview
+			default_format = "#R"
+			text = "te_pa_pvg_word_shut"
+			block "tile_word_shut" {}
+		}
+		textbox = {
+			position = { 0 110 }
+			parentanchor = hcenter
+			size = { 108 18 }
+			align = hcenter|nobaseline
+			using = te_pa_fontsize_overview
+			default_format = "#weak"
+			text = "te_pa_pvg_word_none"
+			block "tile_word_other" {}
+		}
+	}
+
+	### The label over each of the grid's two rows ("Privileges",
+	### "Liabilities").
+	type te_pa_pv_grid_label = textbox {
+		autoresize = yes
+		align = left|nobaseline
+		using = te_pa_fontsize_row
+		default_format = "#lore"
+		block "label_text" {}
+	}
+
+	### The popup's head: the grant's icon at 64 in a 72 inset box, its name
+	### for this era at 20 (its hover the concept), whether it is a privilege
+	### or a liability and the actor's name, and its status here.
+	type te_pa_pv_head = widget {
+		size = { 660 84 }
+
+		widget = {
+			size = { 72 72 }
+			position = { 0 0 }
+			parentanchor = left|vcenter
+
+			background = {
+				using = dark_area
+				alpha = 0.3
+			}
+			icon = {
+				size = { 64 64 }
+				parentanchor = center
+				block "head_icon" {}
+			}
+		}
+		flowcontainer = {
+			position = { 88 0 }
+			parentanchor = left|vcenter
+			direction = vertical
+			spacing = 2
+
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 572 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				block "head_name" {}
+				block "head_name_tip" {}
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 572 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				block "head_side" {}
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 572 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#lore"
+				block "head_status" {}
+			}
+		}
+	}
+
+	### A part's heading in the popup ("On Granting", "Each Year While It
+	### Holds", "As It Ages"), at 20 over a 660 rule.
+	type te_pa_pv_part_head = flowcontainer {
+		direction = vertical
+		spacing = 1
+		margin_top = 8
+
+		textbox = {
+			autoresize = yes
+			align = left|nobaseline
+			using = te_pa_fontsize_heading
+			default_format = "#title"
+			block "part_text" {}
+		}
+		divider_clean = {
+			blockoverride "size" {
+				size = { 660 2 }
+			}
+		}
+	}
+
+	### A row of the popup, 660: its label (260) and its figure (392), each
+	### wrapping; the hover ("row_tip") on both, so it holds wherever the
+	### pointer is on the row.
+	type te_pa_pv_row = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 260 -1 }
+			maximumsize = { 260 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			block "row_label" {}
+			block "row_tip" {}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 392 -1 }
+			maximumsize = { 392 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "row_value" {}
+			block "row_tip" {}
+		}
+	}
+
+	### A row of one of a liability's two columns, 304: label 140, figure 156.
+	type te_pa_pv_mrow = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 140 -1 }
+			maximumsize = { 140 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			block "row_label" {}
+			block "row_tip" {}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 156 -1 }
+			maximumsize = { 156 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "row_value" {}
+			block "row_tip" {}
+		}
+	}
+
+	### A liability's two modes side by side (the owner, 2026-12-08:
+	### "Side by side, with negotiate and imposed as concepts, so players
+	### know that they apply when you do/don't have favors"): a column each,
+	### 320 with 20 between, under the parts the two share.
+	type te_pa_pv_columns = flowcontainer {
+		direction = horizontal
+		spacing = 20
+		margin_top = 8
+		block "columns" {}
+	}
+
+	### One mode's column: its concept at 20 and its rows. Its button is not
+	### in it but in te_pa_pv_slots under both columns, so the two buttons
+	### stand on one line however many rows either column has (the owner,
+	### 2026-12-08: "force the negotiated and imposed enact buttons to line
+	### up").
+	type te_pa_pv_column = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		minimumsize = { 320 -1 }
+		maximumsize = { 320 -1 }
+		margin = { 8 6 }
+
+		background = {
+			using = entry_bg_simple
+		}
+		textbox = {
+			autoresize = yes
+			align = left|nobaseline
+			using = te_pa_fontsize_heading
+			default_format = "#title"
+			block "column_head" {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			block "column_rows" {}
+		}
+	}
+
+	### The parts a liability's two modes share, above their columns, in a
+	### box as wide as the two (660, the owner, 2026-12-08: "the shared
+	### effects are not in a box - we should put them in a full width box"):
+	### its heading at 20 and its rows (te_pa_pv_brow).
+	type te_pa_pv_box = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		minimumsize = { 660 -1 }
+		maximumsize = { 660 -1 }
+		margin = { 8 6 }
+
+		background = {
+			using = entry_bg_simple
+		}
+		textbox = {
+			autoresize = yes
+			align = left|nobaseline
+			using = te_pa_fontsize_heading
+			default_format = "#title"
+			block "box_head" {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			block "box_rows" {}
+		}
+	}
+
+	### A row of the shared box, 644 inside its margins: label 252, figure
+	### 384.
+	type te_pa_pv_brow = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 252 -1 }
+			maximumsize = { 252 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			block "row_label" {}
+			block "row_tip" {}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 384 -1 }
+			maximumsize = { 384 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "row_value" {}
+			block "row_tip" {}
+		}
+	}
+
+	### The modes' buttons, one 320 slot under each column with 20 between,
+	### so both stand on one line (gui_modding_guide.md gotcha #52: each
+	### button centred in a fixed slot).
+	type te_pa_pv_slots = flowcontainer {
+		direction = horizontal
+		spacing = 20
+		block "slots" {}
+	}
+	type te_pa_pv_slot = widget {
+		size = { 320 40 }
+
+		flowcontainer = {
+			parentanchor = center
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+			flowcontainer = {
+				using = te_own_country_only
+				block "slot_button" {}
+			}
+		}
+	}
+
+	### The popup's button: the action and the grant's name for this era
+	### ("Negotiate Court-Appointed Monitor"), 296 wide so it fits a mode's
+	### slot. A long name shrinks to 12 before it is cut, as vanilla's tab
+	### names do (tab_text_properties).
+	type te_pa_pv_button = button {
+		using = default_button_action
+		size = { 296 30 }
+
+		textbox = {
+			parentanchor = center
+			size = { 284 28 }
+			align = center|nobaseline
+			using = te_pa_fontsize_row
+			fontsize_min = 12
+			elide = right
+			block "action_text" {}
+		}
+	}
+
+	### A privilege's button (Grant or Revoke) or a liability's Lift, centred
+	### in a 660 slot.
+	type te_pa_pv_buttons = widget {
+		size = { 660 40 }
+
+		flowcontainer = {
+			parentanchor = center
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+			flowcontainer = {
+				direction = horizontal
+				spacing = 12
+				using = te_own_country_only
+				block "buttons" {}
+			}
+		}
+	}
+
+	### The popup (te_popups.gui, after the window it draws over): the grant
+	### the client-side key te_pa_pv_pick names, for the actor the window
+	### shows, read from that actor's row as the window's page reads it. Up
+	### while the window is and the key exists; its close buttons, Escape and
+	### a click outside clear the key alone, and the window's own close
+	### buttons hide meanwhile (as the Fleets window's under a picker). Cancel
+	### clears it too, and so does each of its buttons once it has acted.
+	type te_pa_pv_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[And( GetVariableSystem.HasValue('te_popup', 'pa_actor'), GetVariableSystem.Exists('te_pa_pv_pick') )]"
+		}
+		blockoverride "popup_title" {
+			text = "te_pa_pvg_title"
+		}
+		blockoverride "popup_size" {
+			size = { 760 820 }
+		}
+		blockoverride "popup_close" {
+			onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				datacontext = "[GetPlayer]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_pv_popup_firm = {}
+						}
+					}
+				}
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_pv_popup_org = {}
+						}
+					}
+				}
+			}
+		}
+		blockoverride "popup_footer" {
+			widget = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 44 }
+
+				te_pa_action_button = {
+					parentanchor = center
+					onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+					blockoverride "action_text" {
+						text = "te_pa_pvg_cancel"
+					}
+				}
+			}
+		}
+	}
+	### --- end grant picker ---
+}

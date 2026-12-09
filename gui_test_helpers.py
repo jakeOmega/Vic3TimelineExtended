@@ -6,6 +6,8 @@ Existing tests move onto it only when they are next touched, not in a sweep.
 
 - _read, _strip_comments, _close, _block_at, _type_body, _children and
   _instances read Paradox GUI markup.
+- PA_GUI_FILES and pa_gui give the Private Actors GUI library, one file an
+  area, read as one text.
 - assert_wide_matches_narrow checks a wide composer against its narrow ones.
 - history_charts gives the history charts a section instances, from the
   generated wrappers (scripts/generators/gen_te_history_charts.py).
@@ -31,6 +33,18 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 def _read(path):
     with open(path, encoding="utf-8-sig") as f:
         return f.read()
+
+
+# The Private Actors GUI library, one file an area since 2026-12-09 (gui/te_pa_widgets.gui's header says what each
+# holds): the shared templates and small types, the tab, the window, the holding cards, the grant picker's shapes and
+# the movement actors' types. Not the generated te_pa_grants_generated.gui. A test reads the library whole, so a type
+# may move between these files without a test noticing; test_gui_test_helpers.py fails on a te_pa_*.gui left out.
+PA_GUI_FILES = tuple(f"gui/te_pa_{area}.gui" for area in ("widgets", "tab", "window", "cards", "grants", "movement"))
+
+
+def pa_gui(root=REPO):
+    """The Private Actors GUI library's files joined in PA_GUI_FILES' order, each without its BOM."""
+    return "\n".join(_read(os.path.join(root, rel)) for rel in PA_GUI_FILES)
 
 
 def _strip_comments(text):

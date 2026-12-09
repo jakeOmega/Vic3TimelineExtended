@@ -10,11 +10,13 @@ for the Census Data window). Each failing case names the message it expects,
 so a case can't pass on some other failure.
 """
 import os
+import re
 import tempfile
 import unittest
 
-from gui_test_helpers import (ScriptedGuis, _children, assert_wide_matches_narrow, loc_closure, loc_keys_of,
-                              own_branch_spans, printed_keys, scripted_guis, scripted_keys, tooltip_calls)
+from gui_test_helpers import (PA_GUI_FILES, REPO, ScriptedGuis, _children, assert_wide_matches_narrow, loc_closure,
+                              loc_keys_of, own_branch_spans, pa_gui, printed_keys, scripted_guis, scripted_keys,
+                              tooltip_calls)
 
 NARROW = """
 types fixture {
@@ -1028,6 +1030,22 @@ class ScriptedTooltipTest(unittest.TestCase):
         self.assertEqual(scripted_guis().keys("te_window_colonial_empire_entry_unlock_sgui", "IsValidTooltip", loc),
                          {"ce_unlock_colonies_tt", "ce_unlock_not_secured_tt", "ce_unlock_no_collapse_tt",
                           "ce_unlock_no_civil_war_tt", "ce_unlock_no_recent_end_tt"})
+
+
+
+class PrivateActorsLibraryTest(unittest.TestCase):
+    """pa_gui reads the whole Private Actors GUI library (split by area 2026-12-09): a hand-written te_pa_*.gui left
+    out of PA_GUI_FILES would be a file no Private Actors test reads."""
+
+    def test_every_hand_written_file_is_read(self):
+        on_disk = sorted(f"gui/{name}" for name in os.listdir(os.path.join(REPO, "gui"))
+                         if name.startswith("te_pa_") and name.endswith(".gui") and not name.endswith("_generated.gui"))
+        self.assertEqual(on_disk, sorted(PA_GUI_FILES))
+
+    def test_each_type_is_defined_once(self):
+        names = re.findall(r"(?m)^\ttype (\w+) = ", pa_gui())
+        self.assertTrue(names)
+        self.assertEqual(sorted(n for n in set(names) if names.count(n) > 1), [])
 
 
 if __name__ == "__main__":

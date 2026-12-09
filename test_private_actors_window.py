@@ -44,10 +44,10 @@ import os
 import re
 import unittest
 
+from gui_test_helpers import PA_GUI_FILES, pa_gui
 from test_banking_layout import _all_loc, _block_from, _read, _type_body
 
 REPO = os.path.dirname(os.path.abspath(__file__))
-GUI = os.path.join(REPO, "gui", "te_pa_widgets.gui")
 SGUIS = os.path.join(REPO, "common", "scripted_guis", "te_pa_sguis.txt")
 CONCEPTS = os.path.join(REPO, "common", "game_concepts", "extra_concepts.txt")
 CUSTOM_LOC = os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt")
@@ -157,7 +157,7 @@ class KeywordTest(unittest.TestCase):
         self.assertEqual(ours, {f"concept_te_pa_reason_{k}" for k in KEYWORDS})
 
     def test_the_row_shows_the_keyword_and_the_reading_on_hover(self):
-        row = _type_body(_read(GUI), "te_pa_firm_row")
+        row = _type_body(pa_gui(), "te_pa_firm_row")
         self.assertIn("ScriptContainer.GetCustom('te_pa_reason_keyword')", row)
         # the figure behind the keyword is on the cell's hover: the reason's sentence, which reads the row's figure,
         # while the firm holds a goal (te_pa_row_goal_why), a plain line while it holds none
@@ -183,7 +183,7 @@ class GoalConceptTest(unittest.TestCase):
     def setUpClass(cls):
         cls.loc = _all_loc()
         cls.concepts = set(re.findall(r"(?m)^(concept_\w+) = \{", _read(CONCEPTS)))
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
 
     def rendered(self, value, depth=0):
         """What a hover prints: splices and concept links by their names, formatting out."""
@@ -503,7 +503,7 @@ class OrgConceptTest(unittest.TestCase):
                          + [("", "te_pa_org_arch_4")])
         self.assertEqual(self.loc["te_pa_org_page_goal"], "Aim: [ScriptContainer.GetCustom('te_pa_org_goal_link')]")
         self.assertEqual(self.loc["te_pa_org_page_arch"], "Kind: [ScriptContainer.GetCustom('te_pa_org_kind_link')]")
-        gui = _no_comments(_read(GUI))
+        gui = _no_comments(pa_gui())
         self.assertIn('text = "te_pa_org_page_goal"', gui)
         self.assertIn('text = "te_pa_org_page_arch"', gui)
         # the kind hover's heading keeps the plain name
@@ -538,7 +538,7 @@ class _TermTexts:
         for path in sorted(glob.glob(os.path.join(SCRIPT_VALUES_DIR, "*.txt"))):
             for m in re.finditer(r"(?m)^(\w+) = (-?[\d.]+)?", _read(path)):
                 cls.values[m.group(1)] = float(m.group(2)) if m.group(2) else None
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
 
     def figure(self, name, fmt):
         """A named value as the text prints it, its literal where it has one, else three figures wide."""
@@ -793,7 +793,7 @@ class PetitionBoxTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _read(GUI)
+        cls.gui = pa_gui()
         cls.loc = _all_loc()
         cls.box = _type_body(cls.gui, "te_pa_petition_box")
 
@@ -922,7 +922,7 @@ class RowTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _read(GUI)
+        cls.gui = pa_gui()
         cls.loc = _all_loc()
         cls.row = _no_comments(_type_body(cls.gui, "te_pa_firm_row"))
 
@@ -968,7 +968,6 @@ class RowTest(unittest.TestCase):
 POPUPS = os.path.join(REPO, "gui", "te_popups.gui")
 ABROAD_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")
 WINDOW_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_window_values.txt")
-GUI_PATH = "gui/te_pa_widgets.gui"
 # A card a holding, in the chips' order, the fixed order the holdings' ties fall back on.
 CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
 # The page's three columns (the owner, 2026-12-08, the second pass, to match the movement's page): the firm, its money
@@ -997,10 +996,10 @@ FOCUS = "GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeSc
 
 
 def _page_types():
-    """The window's types in this file: every type te_pa_actor_popup draws, all the way down."""
+    """The window's types in the Private Actors GUI library: every type te_pa_actor_popup draws, all the way down."""
     from gui_test_helpers import mod_types, type_closure
     types = mod_types()
-    return {n: types[n] for n in type_closure({"te_pa_actor_popup"}, types) if types[n].path == GUI_PATH}
+    return {n: types[n] for n in type_closure({"te_pa_actor_popup"}, types) if types[n].path in PA_GUI_FILES}
 
 
 def _keys_shown(text):
@@ -1029,7 +1028,7 @@ class WindowTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.types = _page_types()
 
@@ -1309,8 +1308,8 @@ class StandingBreakdownTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
-        cls.raw = _read(GUI)
+        cls.gui = _no_comments(pa_gui())
+        cls.raw = pa_gui()
         cls.loc = _all_loc()
         cls.values = _read(WINDOW_VALUES)
         cls.types = _page_types()
@@ -1499,7 +1498,7 @@ class SignTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # comments kept: a figure's color code starts with "#", which _no_comments would cut
-        cls.gui = _read(GUI)
+        cls.gui = pa_gui()
         cls.state = _read(os.path.join(REPO, "gui", "te_state_panel_widgets.gui"))
 
     def test_every_card_figure_is_signed_and_colored(self):
@@ -1546,7 +1545,7 @@ class ConcessionsCardTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.card = _type_body(cls.gui, "te_pa_card_cn")
         cls.row = _type_body(cls.gui, "te_pa_card_cn_row")
@@ -1623,7 +1622,7 @@ class WindowWidthTest(unittest.TestCase):
         cls.budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         cls.budget.setUpClass()
         cls.units = UNITS
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
 
     def fits(self, key, width, font="row", number="99"):
         with self.subTest(key=key, width=width):
@@ -1774,7 +1773,7 @@ class WindowWidthTest(unittest.TestCase):
         for key in labels:
             self.fits(key, 136)
         # the figures from the file as it stands: a color code starts with "#", which _no_comments would cut
-        raws = sorted(set(re.findall(r'blockoverride "kv_value" \{\s*raw_text = "([^"]+)"', _read(GUI))))
+        raws = sorted(set(re.findall(r'blockoverride "kv_value" \{\s*raw_text = "([^"]+)"', pa_gui())))
         self.assertGreater(len(raws), 30)
         for raw in raws:
             self.raw_fits(raw, 92)
@@ -1827,7 +1826,7 @@ class WindowWidthTest(unittest.TestCase):
         self.assertEqual(len(labels), 8)
         for key in labels:
             self.fits(key, 176)
-        raws = sorted(set(re.findall(r'blockoverride "term_value" \{\s*raw_text = "([^"]+)"', _read(GUI))))
+        raws = sorted(set(re.findall(r'blockoverride "term_value" \{\s*raw_text = "([^"]+)"', pa_gui())))
         self.assertEqual(len(raws), 8)
         for raw in raws:
             self.raw_fits(raw, 60)
@@ -1920,7 +1919,7 @@ class SecondLookTest(unittest.TestCase):
     def setUpClass(cls):
         cls.window = _read(WINDOW_VALUES)
         cls.core = _read(CORE_VALUES)
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
 
     def test_the_shown_floor(self):
         self.assertRegex(self.core, r"(?m)^te_pa_shown_min = 0\.01$")
@@ -1973,7 +1972,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.fx = _no_comments(_read(ABROAD_EFFECTS))
         cls.fill = _txt_block(cls.fx, "te_pa_ab_row_fill")
@@ -2198,7 +2197,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
         self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_draw'), '(CFixedPoint)0' )",
                       cell)
         self.assertIn("raw_text = \"#G [ScriptContainer.GetVariableValue('te_pa_ab_draw')|=%0]#!\"", _type_body(
-            _read(GUI), "te_pa_card_cn_row"))
+            pa_gui(), "te_pa_card_cn_row"))
         self.assertIn('text = "te_pa_aw_l_draw"', cell)
         tt = self.loc["te_pa_cn_draw_tt"]
         self.assertIn("GetCustom('te_pa_cn_draw_groups')", tt)
@@ -2334,8 +2333,8 @@ class RosterViewTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.raw = _code(_read(GUI))
-        cls.gui = _no_comments(_read(GUI))
+        cls.raw = _code(pa_gui())
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.roster = _type_body(cls.gui, "te_pa_roster_panel")
         cls.row = _type_body(cls.raw, "te_pa_firm_row_expanded")
@@ -2697,7 +2696,7 @@ class ScrollBoxTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.body = _type_body(cls.gui, "te_pa_actor_popup_body")
         cls.boxes = _blocks(cls.body, "scrollarea = {")
 
@@ -2778,7 +2777,7 @@ class SummaryTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.summary = _type_body(cls.gui, "te_pa_page_summary")
 
@@ -2851,7 +2850,7 @@ class SummaryTest(unittest.TestCase):
         for needed in ("has_variable = te_pa_r_cartel", "var:te_pa_r_cartel > 0", "var:te_pa_r_cartel_proven ?= 0",
                        "NOT = { var:te_pa_r_cartel_open ?= 1 }", "NOT = { var:te_pa_r_charter ?= 1 }"):
             self.assertIn(needed, value)
-        gui = open(os.path.join(REPO, "gui/te_pa_widgets.gui"), encoding="utf-8-sig").read()
+        gui = pa_gui()
         self.assertEqual(gui.count("ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven')"), 2)
         self.assertNotIn("GetVariableValue('te_pa_r_cartel_proven')", gui)
         status = open(os.path.join(REPO, "common/customizable_localization/te_pa_custom_loc.txt"), encoding="utf-8-sig").read()

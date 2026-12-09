@@ -986,7 +986,7 @@ te_pa_row_press_cm = {
 }
 
 # ---------------------------------------------------------------------------
-# The tab's Politics section (country scope, gui/te_pa_widgets.gui): the stored figures, 0 while unset
+# The tab's Politics section (country scope, gui/te_pa_tab.gui): the stored figures, 0 while unset
 # ---------------------------------------------------------------------------
 
 te_pa_pol_has_law = { value = 0 if = { limit = { has_variable = te_pa_side_law } value = 1 } }

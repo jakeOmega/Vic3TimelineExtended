@@ -1,6 +1,7 @@
-"""The Private Actors tab of the Timeline Extended window (gui/te_pa_widgets.gui;
-plan Task 3, spec § 14): the tab's place (the economy strip's sixth, public in
-National Info), its gates (the game rule: off the strip with the rule off), its
+"""The Private Actors tab of the Timeline Extended window (gui/te_pa_tab.gui, read
+with the rest of the library through gui_test_helpers.pa_gui; plan Task 3, spec
+§ 14): the tab's place (the economy strip's sixth, public in National Info), its
+gates (the game rule: off the strip with the rule off), its
 full-screen columns, the roster's rows and the firm detail, the posture
 buttons and their scripted GUIs (te_pa_sguis.txt), the ledger, each fixed cell
 against its longest text, and what a row's hovers may read.
@@ -15,12 +16,11 @@ import os
 import re
 import unittest
 
-from gui_test_helpers import assert_wide_matches_narrow
+from gui_test_helpers import PA_GUI_FILES, assert_wide_matches_narrow, pa_gui
 from scripts.generators import gen_te_systems_window as window_gen
 from test_banking_layout import MARGIN, _all_loc, _block_from, _read, _type_body
 
 REPO = os.path.dirname(os.path.abspath(__file__))
-GUI = os.path.join(REPO, "gui", "te_pa_widgets.gui")
 POPUPS = os.path.join(REPO, "gui", "te_popups.gui")
 SGUIS = os.path.join(REPO, "common", "scripted_guis", "te_pa_sguis.txt")
 TAB_SGUIS = os.path.join(REPO, "common", "scripted_guis", "te_system_tab_sguis.txt")
@@ -44,7 +44,7 @@ GOALS = ("inputs", "market", "abroad", "law", "dominance", "labor", "tech", "sur
 POSTURES = {"favored": ("1", "14"), "tolerated": ("0", "15"), "restrained": ("-1", "16")}
 
 _SIZES = {m.group(1): int(m.group(2)) for m in re.finditer(
-    r"template te_pa_fontsize_(\w+) \{\s*fontsize = (\d+)", _read(GUI))}
+    r"template te_pa_fontsize_(\w+) \{\s*fontsize = (\d+)", pa_gui())}
 UNITS = {"row": 10.0 / 20 * _SIZES["row"], "heading": 10.0 / 20 * _SIZES["heading"],
          "overview": 8.6 / 16 * _SIZES["overview"]}
 
@@ -63,7 +63,7 @@ class _Budget:
     @classmethod
     def setUpClass(cls):
         cls.loc = _all_loc()
-        cls.gui = _read(GUI)
+        cls.gui = pa_gui()
 
     def shown(self, key, number=NUMBER, depth=0):
         """The widest text the key can show: splices and concepts resolved,
@@ -196,11 +196,11 @@ class WidthTest(_Budget, unittest.TestCase):
 class StructureTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.gui = _read(GUI)
+        cls.gui = pa_gui()
         cls.loc = _all_loc()
 
     def test_the_bom(self):
-        for path in (GUI, SGUIS):
+        for path in (*(os.path.join(REPO, rel) for rel in PA_GUI_FILES), SGUIS):
             with self.subTest(path=os.path.relpath(path, REPO)):
                 with open(path, "rb") as f:
                     head = f.read(6)

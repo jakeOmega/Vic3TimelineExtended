@@ -28,6 +28,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -501,7 +502,7 @@ class RuleAndClearTest(unittest.TestCase):
         self.assertIn("value = var:te_pa_ch_until subtract = te_history_month_index divide = 12 ceiling = yes min = 0",
                       left)
         # the cartel card on the firm's page says it in a line of its own
-        gui = (ROOT / "gui/te_pa_widgets.gui").read_text(encoding="utf-8-sig")
+        gui = pa_gui(ROOT)
         line = gui[gui.index('tooltip = "te_pa_det_charter_left_tt"') - 200:]
         self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_ch_left'), '(CFixedPoint)0'", line[:400])
         self.assertIn("te_pa_r_ch_left", loc()["te_pa_det_charter_left"])

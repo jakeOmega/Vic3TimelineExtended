@@ -23,6 +23,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -43,7 +44,6 @@ ORGV = "common/scripted_effects/te_pa_orgv_effects.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 WINDOW_VALUES = "common/script_values/te_pa_window_values.txt"
-GUI = "gui/te_pa_widgets.gui"
 HOLDINGS = ("cartel", "press", "town", "lab")
 CEILINGS = {
     "cartel": "common/script_values/te_pa_trust_values.txt",
@@ -541,7 +541,7 @@ class VerbTest(unittest.TestCase):
         # the year's use is tallied and reaches the row and the page
         self.assertIn("te_pa_tally_move = { K = out_rival }", code(block(CORE, "te_pa_tally_year")))
         self.assertIn("FROM = te_pa_out_rival_y TO = te_pa_r_out_rival", code(block(CORE, "te_pa_row_sync")))
-        self.assertIn("te_pa_r_out_rival", read(GUI))
+        self.assertIn("te_pa_r_out_rival", pa_gui(ROOT))
 
     def test_every_attack_needs_boldness_no_retrenching_owned_funds_a_year_and_no_request(self):
         may = flat(block(TR, "te_pa_rv_may_press"))
@@ -762,7 +762,7 @@ class LeaveThemBeTest(unittest.TestCase):
         self.assertIn("te_pa_fv_leave_turn = yes", flat(block(FX, "te_pa_rv_turn")))
         self.assertIn("te_pa_month_shift = { VAR = te_pa_fv_leave_until }", flat(block(FV_FX, "te_pa_favor_resume")))
         self.assertIn("te_pa_drop = { VAR = te_pa_fv_leave_until }", flat(block(FV_FX, "te_pa_favor_clear")))
-        gui = read(GUI)
+        gui = pa_gui(ROOT)
         self.assertIn("GetScriptedGui('te_pa_fv_leave_sgui')", gui)
         self.assertIn("te_pa_fv_row_leave_left", gui)
 
@@ -867,7 +867,7 @@ class RuleTest(unittest.TestCase):
 
 class SurfaceTest(unittest.TestCase):
     def test_the_card_line_the_hover_and_the_watch(self):
-        gui = read(GUI)
+        gui = pa_gui(ROOT)
         self.assertIn('block "card_pressure" {}', gui)
         for h in HOLDINGS:
             with self.subTest(holding=h):

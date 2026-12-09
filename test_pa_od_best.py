@@ -30,6 +30,7 @@ from pathlib import Path
 from test_pa_org import block, cfg, items, text
 from test_pa_org_pt import (_STANCE, ORGV_EFFECTS, OSA_EFFECTS, PT_VALUES, barred, ideology_stances, law_groups,
                             law_parent, movement_ideologies, one_line)
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 GEN_VALUES = "common/script_values/te_pa_gen_values.txt"
@@ -473,7 +474,7 @@ class WiringTest(unittest.TestCase):
                       text(ORGV_EFFECTS))
 
     def test_the_page_says_when_there_is_none(self):
-        gui = text("gui/te_pa_widgets.gui")
+        gui = pa_gui(ROOT)
         m = re.search(r"te_pa_line = \{\s*visible = \"([^\"]*)\"\s*text = \"te_pa_org_page_no_demand\"", gui)
         self.assertIsNotNone(m)
         self.assertIn("GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)0'", m.group(1))

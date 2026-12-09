@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# PRIVATE ACTORS: the tab's scripted GUIs (gui/te_pa_widgets.gui;
+# PRIVATE ACTORS: the tab's scripted GUIs (gui/te_pa_tab.gui;
 # docs/systems/mod_systems/private_actors.md § The Tab)
 # ============================================================================
 # The posture control (§ 4.7), three buttons on each firm (on its roster row until the second pass, Task W1, made
@@ -1053,7 +1053,7 @@ te_pa_ab_inquire_sgui = {
 	}
 }
 
-# The petition box (the second pass's Task W1, spec § 6.6; te_pa_petition_box in gui/te_pa_widgets.gui): Grant, Stand
+# The petition box (the second pass's Task W1, spec § 6.6; te_pa_petition_box in gui/te_pa_tab.gui): Grant, Stand
 # aside and Refuse answer the country's declared move now, at any point in its countdown, as the end event's options of
 # the same shape do (te_pa_move_answer_now, te_pa_moves_effects.txt: the move cleared first, so the countdown ends and
 # no event follows; a Rescue that can name a term opens te_pa.101, as the event's does). No saved scope: the move is

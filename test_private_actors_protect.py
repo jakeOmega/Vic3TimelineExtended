@@ -34,6 +34,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 EFFECTS = "common/scripted_effects/te_pa_protect_effects.txt"
@@ -324,7 +325,7 @@ class LadderTest(unittest.TestCase):
                       block("common/script_values/te_pa_relief_values.txt", "te_pa_boldness_value"))
         self.assertIn("te_pa_v_bold_swing", block(VALUES, "te_pa_bd_swing_value"))
         # the firm's detail shows it
-        self.assertIn("te_pa_r_ladder_bold", text("gui/te_pa_widgets.gui") + text(
+        self.assertIn("te_pa_r_ladder_bold", pa_gui(ROOT) + text(
             "localization/english/te_miscellaneous_l_english.yml"))
 
     def test_a_declined_protector_falls_back_down(self):
@@ -599,7 +600,7 @@ class RuleThreeAndFiveTest(unittest.TestCase):
         # the row's fields are te_pa_ab_row_fill's (the second pass's W3: the state card's concession lines take them too)
         self.assertIn("te_pa_ab_row_fill = { N = $N$ }", block(ABROAD, "te_pa_ab_row_make"))
         self.assertIn("te_pa_pr_row_copy = { N = $N$ }", block(ABROAD, "te_pa_ab_row_fill"))
-        gui = text("gui/te_pa_widgets.gui")
+        gui = pa_gui(ROOT)
         self.assertIn("te_pa_ab_inquire_button = {", gui)
         self.assertIn("te_pa_ab_expel_button = {", gui)
 

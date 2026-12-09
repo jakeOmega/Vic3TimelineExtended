@@ -30,6 +30,7 @@ from pathlib import Path
 from test_private_actors_favor import block, code, flat, loc, numbers, read
 from test_private_actors_favor_price import FavorEngine, NEOCAM, country, firm
 from test_private_actors_suit import Scope
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 HV = "common/script_values/te_pa_hreq_values.txt"
@@ -41,7 +42,6 @@ SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 PROBE = "scripts/generators/gen_ai_probe.py"
 STATE_GUI = "gui/te_state_panel_widgets.gui"
-PA_GUI = "gui/te_pa_widgets.gui"
 REQS = ("htown", "hfound", "hlab", "hcn")
 BASES = {"htown": 10, "hfound": 10, "hlab": 12, "hcn": 15}
 VERBS = {"htown": 463, "hfound": 464, "hlab": 465, "hcn": 466}
@@ -596,7 +596,7 @@ class GuiTest(unittest.TestCase):
         self.assertIn('text = "te_pa_hr_btn_new"', line)
 
     def test_ask_in_what_our_firms_want(self):
-        gui = read(PA_GUI)
+        gui = pa_gui(ROOT)
         firm_line = gui[gui.index("type te_pa_fw_firm_line = widget {"):]
         slot = firm_line[firm_line.index('block "fw_actions" {'):firm_line.index("te_pa_firm_link = {")]
         self.assertIn("size = { 68 24 }", slot)  # 68 + 4 + the arrow's 20 = 92 of the slot's 96

@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# PRIVATE ACTORS: the firm's page in the Private Actors window (gui/te_pa_widgets.gui, te_pa_actor_page; the second
+# PRIVATE ACTORS: the firm's page in the Private Actors window (gui/te_pa_window.gui, te_pa_actor_page; the second
 # pass's Task W2, spec docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6)
 # ============================================================================
 # Container scope, a firm's row (an entry of the country list te_pa_rows), each read from the page as
@@ -322,7 +322,7 @@ te_pa_page_cn_expelled = {
 	}
 }
 
-# The concessions' card's head (gui/te_pa_widgets.gui, te_pa_card_cn), after Contested and Troubled: Above Ceiling
+# The concessions' card's head (gui/te_pa_cards.gui, te_pa_card_cn), after Contested and Troubled: Above Ceiling
 # while one of the firm's concessions its home knows of is above its ceiling (te_pa_ab_st 2), else Unpaid while one is
 # unpaid at its last quarter (1), as every other card's head reads its own holding.
 te_pa_page_cn_above = {
@@ -975,7 +975,7 @@ te_pa_page_watch_n = {
 }
 
 # ---------------------------------------------------------------------------
-# A movement actor's page (the chassis S3, design § 7.6; gui/te_pa_widgets.gui, te_pa_ma_*), reading the row of a
+# A movement actor's page (the chassis S3, design § 7.6; gui/te_pa_movement.gui, te_pa_ma_*), reading the row of a
 # movement actor (an entry of te_pa_ma_rows); the page's Connections and Standing take the firm's te_pa_page_conn_read
 # and te_pa_page_stand_read, which read only fields both kinds' rows hold. The section's count and the dues hover's
 # figure are the movement's own values (te_pa_ma_values.txt).

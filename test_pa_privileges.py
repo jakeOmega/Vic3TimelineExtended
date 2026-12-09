@@ -34,6 +34,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import PA_GUI_FILES, pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -54,7 +55,6 @@ MOVES_VALUES = "common/script_values/te_pa_moves_values.txt"
 MODIFIERS = "common/static_modifiers/te_pa_modifiers.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
-GUI = "gui/te_pa_widgets.gui"
 GUIDE = "docs/player_guide/03-economy.md"
 AXES = {"auth": "country_authority_cost_add", "bur": "country_bureaucracy_cost_add", "exp": "country_expenses_add",
         "legit": "country_legitimacy_base_add"}
@@ -576,7 +576,7 @@ class SurfacesTest(unittest.TestCase):
         # The grant picker: each button sits in the popup's generated sections, in a block of a shape that guards it
         # (te_pa_pv_buttons' "buttons", te_pa_pv_slot's "slot_button": a liability's modes' buttons stand in a row
         # of slots under their columns since 2026-12-08), and each kind's in its own popup.
-        gui = text(GUI)
+        gui = pa_gui(ROOT)
         picker = text(PICKER_GUI)
         card = picker[picker.index("type te_pa_pv_popup_firm = "):picker.index("type te_pa_pv_grid_org = ")]
         sguis = re.findall(r"(?m)^(te_pa_pv_\w+_sgui) = \{", text(SGUIS))
@@ -1370,7 +1370,7 @@ class PackageFiveTest(unittest.TestCase):
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_overmighty")), "te_pa_gen_pv_entr_value >= te_pa_pv_line")
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_om_firm")), "te_pa_is_ma = no te_pa_pv_overmighty = yes")
         # both cards show it at the line, each with its kind's effects
-        gui = text(GUI)
+        gui = pa_gui(ROOT)
         shown = ("GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), "
                  "GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )")
         self.assertEqual(gui.count(shown), 2)
@@ -1387,7 +1387,7 @@ class PackageFiveTest(unittest.TestCase):
         line = numbers(PV_VALUES)["te_pa_pv_line"]
         self.assertEqual(line, int(line), "the guide and the cards print it as a whole number")
         # no card compares Entrenchment with a number of its own
-        self.assertNotRegex(text(GUI), r"GetVariableValue\('te_pa_r_pv_e'\)\s*,\s*'\(CFixedPoint\)")
+        self.assertNotRegex(pa_gui(ROOT), r"GetVariableValue\('te_pa_r_pv_e'\)\s*,\s*'\(CFixedPoint\)")
         # the text prints the script value, never a figure
         concepts = text("localization/english/te_concepts_l_english.yml")
         misc = text(self.MISC_LOC)
@@ -1668,7 +1668,7 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
         self.assertTrue(proc.startswith("te_pa_read_levels = yes te_pa_pv_grant_set"))
 
     def test_the_pages_show_the_resting_level(self):
-        gui = text(GUI)
+        gui = pa_gui(ROOT)
         firm = gui[gui.index("type te_pa_page_currencies = "):]
         firm = firm[:firm.index("\n\ttype ")]
         org = gui[gui.index("type te_pa_ma_page_currencies = "):]
@@ -1843,7 +1843,7 @@ class PickerGuiTest(unittest.TestCase):
             with self.subTest(grant=g.id):
                 self.assertIn(f'blockoverride "tile_name" {{ text = "te_pa_pvgen_{g.id}_name" }}', picker_tile(g.id))
                 self.assertIn(f"te_pa_pvgen_{g.id}_name:0 \"[GetPlayer.GetCustom('te_pa_gen_pv_name_{g.id}')]\"", loc)
-        tile = text("gui/te_pa_widgets.gui")
+        tile = text("gui/te_pa_grants.gui")
         tile = tile[tile.index("type te_pa_pv_tile = "):]
         name = tile[:tile.index('block "tile_name"')]
         name = name[name.rindex("textbox = {"):]
@@ -1870,7 +1870,7 @@ class PickerGuiTest(unittest.TestCase):
                               picker_tile(g.id))
 
     def test_the_window_yields_to_the_pick(self):
-        gui = text(GUI)
+        gui = pa_gui(ROOT)
         window = gui[gui.index("type te_pa_actor_popup = "):]
         close = window[window.index('blockoverride "popup_close"'):]
         close = close[:close.index("}")]
@@ -1883,7 +1883,7 @@ class PickerGuiTest(unittest.TestCase):
         self.assertIn("GetVariableSystem.HasValue('te_popup', 'pa_actor')", popup)
 
     def test_whatever_opens_the_window_clears_the_pick(self):
-        for path in ("gui/te_pa_widgets.gui", "gui/00_te_alert_clicks.gui"):
+        for path in (*PA_GUI_FILES, "gui/00_te_alert_clicks.gui"):
             lines = text(path).splitlines()
             for n, line in enumerate(lines):
                 if "GetVariableSystem.Set( 'te_pa_actor_focus'" in line:

@@ -2112,7 +2112,7 @@ te_pa_cmd_expel = {
 }
 
 # ---------------------------------------------------------------------------
-# The Abroad section (§ 14; gui/te_pa_widgets.gui), country scope
+# The Abroad section (§ 14; gui/te_pa_tab.gui), country scope
 # ---------------------------------------------------------------------------
 
 # Its rows, rebuilt each quarter (te_pa_quarter) and after a player's Expel: te_pa_ab_here, the foreign firms'

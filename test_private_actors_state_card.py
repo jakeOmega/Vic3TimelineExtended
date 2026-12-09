@@ -28,6 +28,7 @@ import os
 import re
 import unittest
 
+from gui_test_helpers import pa_gui
 from test_banking_layout import _all_loc, _block_from, _read, _type_body
 
 REPO = os.path.dirname(os.path.abspath(__file__))
@@ -45,7 +46,6 @@ SGUIS = os.path.join(REPO, "common", "scripted_guis", "te_pa_sguis.txt")
 CUSTOM_LOC = os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt")
 STATE_GUI = os.path.join(REPO, "gui", "te_state_panel_widgets.gui")
 STATES_PANEL = os.path.join(REPO, "gui", "states_panel.gui")
-PA_GUI = os.path.join(REPO, "gui", "te_pa_widgets.gui")
 PLAYTEST = os.path.join(REPO, "docs", "testing", "private-actors-playtest.md")
 
 # The kinds of a line (te_pa_k_kind), the plan's seven, the headquarters and an organization's local (holding requests
@@ -414,7 +414,7 @@ class AbroadButtonsTest(unittest.TestCase):
         self.assertIn("Not( GetMetaPlayer.IsObserver )", holder)
         self.assertIn("'(CFixedPoint)6'", holder)
         for button in ("te_pa_ab_inquire_button", "te_pa_ab_expel_button"):
-            body = _type_body(_read(PA_GUI), button)
+            body = _type_body(pa_gui(), button)
             self.assertIn("AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope )", body)
 
 
@@ -462,7 +462,7 @@ class CardGuiTest(unittest.TestCase):
                       holder[holder.rindex("size = { 24 28 }"):])
         self.assertIn("Not( GetMetaPlayer.IsObserver )", holder[holder.rindex("size = { 24 28 }"):])
         # the button is W2's: it sets the window's keys
-        opener = _type_body(_read(PA_GUI), "te_pa_firm_open_button")
+        opener = _type_body(pa_gui(), "te_pa_firm_open_button")
         self.assertIn("'te_pa_actor_focus', Company.GetNameNoFormatting", opener)
         self.assertIn("'te_popup', 'pa_actor'", opener)
 

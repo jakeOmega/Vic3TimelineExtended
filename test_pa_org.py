@@ -30,6 +30,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -766,7 +767,7 @@ class MilitancyTest(unittest.TestCase):
                       "'(CFixedPoint)-10' ), 'te_pa_org_why_despite'", why)
         self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_top2'), "
                       "'(CFixedPoint)0' ), 'te_pa_org_why_two', 'te_pa_org_why_one'", why)
-        gui = re.sub(r"\s+", " ", text("gui/te_pa_widgets.gui"))
+        gui = re.sub(r"\s+", " ", pa_gui(ROOT))
         self.assertIn("visible = \"[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), "
                       "'(CFixedPoint)1' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_top1'), "
                       "'(CFixedPoint)0' ) )]\" tooltip = \"te_pa_org_mil_tt\" text = \"te_pa_org_page_why\"", gui)

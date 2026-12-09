@@ -34,6 +34,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -1975,7 +1976,6 @@ class SeveralShownTest(unittest.TestCase):
         self.assertEqual(run.value("te_pa_row_lab_research", other), 0.6)
 
 
-GUI = "gui/te_pa_widgets.gui"
 SC_READ = re.compile(r"ScriptContainer\.(?:GetVariableValue|HasVariable|MakeScope\.Var)\(\s*'(\w+)'\s*\)")
 SC_VALUE = re.compile(r"ScriptContainer\.MakeScope\.ScriptValue\(\s*'(\w+)'\s*\)")
 SGUI = re.compile(r"GetScriptedGui\(\s*'(\w+)'\s*\)")
@@ -2014,7 +2014,7 @@ class RecordRowsReadTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = src(GUI).read_text(encoding="utf-8-sig")
+        cls.gui = pa_gui(src("gui").parent)
         cls.gui_all = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted(src("gui").glob("te_*.gui")))
         cls.loc = {}
         for path in sorted(src("localization/english").rglob("*_l_english.yml")):
