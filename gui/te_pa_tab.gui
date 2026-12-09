@@ -748,21 +748,6 @@ types te_pa_tab_types
 		}
 	}
 
-	### The arrow at the end of a roster row (spec § 6.6): opens the Private
-	### Actors window on the firm. The instance gives the datacontext, a
-	### Company. Client-side keys only: te_pa_actor_focus names the firm (its
-	### company's GetNameNoFormatting, as te_pa_firm_open_ named it) and
-	### te_popup = pa_actor opens the window (te_pa_actor_popup, Task W2).
-	type te_pa_firm_open_button = button_icon_goto {
-		size = { 24 24 }
-		parentanchor = vcenter
-		tooltip = "te_pa_firm_open_tt"
-		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
-		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Company.GetNameNoFormatting )]"
-		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
-		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
-	}
-
 	### One firm: an item of te_pa_rows, its row container the datacontext.
 	### One line (the second pass, spec § 6.6; the owner approved the sketch):
 	### the company's icon (vanilla's company tooltip, a click to its panel),

@@ -4,11 +4,11 @@
 ### whatever order the files load (docs/guides/gui_modding_guide.md § "Types
 ### and Templates Resolve Across Files"):
 ###   - gui/te_pa_widgets.gui (this file): the type ladder's templates
-###     (te_pa_fontsize_*, rule 3) and the pieces more than one area draws:
-###     the tab's panel, a section's headings, lines, notes and cells; the
-###     arrows a line links with (te_pa_state_goto and its kin); the state's
-###     action buttons; a page's figure cells, meters, bars and marks, and
-###     the drop-down (te_pa_expand_toggle).
+###     (te_pa_fontsize_*, rule 3) and the small pieces the areas share: the
+###     tab's panel, a section's headings, lines, notes and cells; the arrows
+###     (te_pa_firm_open_button to a firm's page, te_pa_state_goto and its
+###     kin); the state's action buttons; a page's figure cells, meters, bars
+###     and marks, and the drop-down (te_pa_expand_toggle).
 ###   - gui/te_pa_tab.gui: the Private Actors tab, its panels, the Help page
 ###     and te_pa_tab_body. Its header is the library's contract: the data
 ###     every panel reads, a tooltip inside a row, another country, widths,
@@ -23,7 +23,10 @@
 ###   - gui/te_pa_movement.gui: the movement actors' types (te_pa_ma_*): the
 ###     tab's section, the window's list, a movement actor's page and its
 ###     ledger line.
-### The comment before each type is its contract. House style:
+### A larger piece another area draws too stays in its own area's file: the
+### petition box and a row's currency bar in the tab's, the standing orders'
+### override and a goal's row in the window's, the holding card in the
+### cards'. The comment before each type is its contract. House style:
 ### docs/guides/gui_style_guide.md. System:
 ### docs/systems/mod_systems/private_actors.md § The Tab, § The Window.
 
@@ -177,6 +180,21 @@ types te_pa_widget_types
 		maximumsize = { 236 -1 }
 		align = left|nobaseline
 		using = te_pa_fontsize_row
+	}
+
+	### The arrow at the end of a roster row (spec § 6.6): opens the Private
+	### Actors window on the firm. The instance gives the datacontext, a
+	### Company. Client-side keys only: te_pa_actor_focus names the firm (its
+	### company's GetNameNoFormatting, as te_pa_firm_open_ named it) and
+	### te_popup = pa_actor opens the window (te_pa_actor_popup, Task W2).
+	type te_pa_firm_open_button = button_icon_goto {
+		size = { 24 24 }
+		parentanchor = vcenter
+		tooltip = "te_pa_firm_open_tt"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Company.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
 
 	### ----------------------------------------------------------------------

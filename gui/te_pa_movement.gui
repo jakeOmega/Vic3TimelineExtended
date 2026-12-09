@@ -2,8 +2,11 @@
 ### the comment before te_pa_ma_open_button is their contract): the tab's
 ### section, the window's list, a movement actor's page section by section,
 ### and its line in the tab's ledger. No firm type draws a movement, and no
-### movement type reads a company; the pieces a firm's page shares with them
-### are in gui/te_pa_widgets.gui, which lists the library. System:
+### movement type reads a company. What they share with the firms' types is
+### mostly in gui/te_pa_widgets.gui, which lists the library; a few pieces
+### stay with the firms' own: te_pa_row_bar and te_pa_box_button
+### (gui/te_pa_tab.gui), te_pa_ord_row and te_pa_page_goal_row
+### (gui/te_pa_window.gui), te_pa_holding_card (gui/te_pa_cards.gui). System:
 ### docs/systems/mod_systems/private_actors.md § The Movement Host,
 ### § Organizations.
 

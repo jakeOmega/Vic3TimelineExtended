@@ -100,7 +100,7 @@ types te_alert_clicks {
 
 	### A Firm's Petition and A Petition Falls Due: the Private Actors window on
 	### the petitioning firm's page, which holds the petition box, as the
-	### roster's arrow opens it (te_pa_firm_open_button, gui/te_pa_tab.gui):
+	### roster's arrow opens it (te_pa_firm_open_button, gui/te_pa_widgets.gui):
 	### the firm is the country's te_pa_move_firm, which both alerts' `valid`
 	### require. Not for an observer, who has no GetPlayer and for whom the
 	### window never shows: vanilla's button stays.
