@@ -824,6 +824,21 @@ PA_LEDGER = {
     # organization, on the rival organization's line (540) or the overmighty one's (541)
     540: ("state", "turns toward revolt against the privileges its government gives a rival organization"),
     541: ("state", "is so privileged by its government that a rival movement turns toward revolt against it"),
+    # The firm privileges of 2026-12-08 (te_pa_pv_effects.txt, 550-562): Regulatory Self-Governance, the
+    # Extraterritorial Charter, Tax Exemption, Limited Liability
+    550: ("state", "is given regulatory self-governance by its government"),
+    551: ("state", "loses its self-governance: its government revoked it"),
+    552: ("outcome", "loses its self-governance: the antitrust law in force has no regulator"),
+    553: ("state", "is given an extraterritorial charter by its government"),
+    554: ("state", "loses its charter abroad: its government revoked it"),
+    555: ("outcome", "loses its charter abroad: it holds no concession and no country"),
+    556: ("outcome", "governs abroad by its old charter (a firm that owns a country)"),
+    557: ("state", "is given a tax exemption by its government"),
+    558: ("state", "loses its tax exemption: its government revoked it"),
+    559: ("outcome", "loses its tax exemption: no law in force allows one"),
+    560: ("state", "is given a limited liability charter by its government"),
+    561: ("state", "loses its limited liability: its government revoked it"),
+    562: ("outcome", "loses its limited liability: no law in force allows one"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

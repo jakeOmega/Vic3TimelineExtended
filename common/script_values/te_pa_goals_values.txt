@@ -154,11 +154,12 @@ te_pa_p_inputs_tariff_in2 = {
 	}
 }
 
-# The larger of the two, 0-30.
+# The larger of the two, 0-30; none for a firm under Tax Exemption, which pays no duty on them (te_pa_pv_values.txt).
 te_pa_p_inputs_tariff = {
 	value = te_pa_p_inputs_tariff_in1
 	min = te_pa_p_inputs_tariff_in2
 	min = 0
+	if = { limit = { has_variable = te_pa_pv_tax } value = 0 }
 }
 
 te_pa_p_inputs_in1 = {
@@ -304,11 +305,12 @@ te_pa_p_law_tariff_want = {
 	max = te_pa_p_law_tariff_max
 }
 
-# The larger tariff level, 0-3, on an input the market imports.
+# The larger tariff level, 0-3, on an input the market imports; none under Tax Exemption, as Cheaper Inputs reads.
 te_pa_tariff_on_inputs = {
 	value = 0
 	if = { limit = { var:te_pa_g_in1_imported ?= 1 } value = te_pa_v_in1_tariff }
 	if = { limit = { var:te_pa_g_in2_imported ?= 1 } min = te_pa_v_in2_tariff }
+	if = { limit = { has_variable = te_pa_pv_tax } value = 0 }
 }
 
 te_pa_p_law_value = {

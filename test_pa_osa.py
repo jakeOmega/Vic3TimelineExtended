@@ -701,6 +701,9 @@ CONDITIONS = {
     "te_pa_osa_can_recognize = yes": lambda c: (not c["hidden"] and c["arch"] in (1, 3, 4) and not c["banned"]
                                                 and not c["recog"]),
     "var:te_pa_ig_gov ?= 1": lambda c: c["ig_gov"],
+    # an AI government grants a privilege only while the organization's privileges, with it, weigh 3 or less
+    # (te_pa_pv_ai_room; the owner, 2026-12-08): recognition is weight 1
+    "te_pa_pv_ai_room = { W = 1 }": lambda c: c["room"],
     "OR = { te_pa_v_stage = 1 te_pa_gen_org_arch = 1 te_pa_gen_org_arch = 3 }":
         lambda c: c["stage"] == 1 or c["arch"] in (1, 3),
     "te_pa_v_stage = 2": lambda c: c["stage"] == 2,
@@ -757,7 +760,7 @@ def model_action(c) -> str | None:
             return "te_pa_osa_terms"
         return None
     recognizable = c["arch"] in (1, 3, 4) and not c["banned"] and not c["recog"]
-    if recognizable and c["ig_gov"] and (c["stage"] == 1 or c["arch"] in (1, 3)):
+    if recognizable and c["ig_gov"] and c["room"] and (c["stage"] == 1 or c["arch"] in (1, 3)):
         return "te_pa_osa_recognize"
     if c["stage"] == 2 and not c["banned"] and not c["pledge"] and c["marginal"] and c["ban_free"]:
         return "te_pa_osa_ban"
@@ -773,7 +776,7 @@ CIRCUMSTANCE = {"hidden": False, "pledge": False, "terms_waited": True, "terms_v
                 "em": False, "sweep_running": False, "authority": 200, "police": True, "em_set": False, "armed_n": 1,
                 "case": False, "immune": False, "inquiry": False, "wrongs_most": False, "arch": 1, "banned": False,
                 "recog": False, "ig_gov": False, "marginal": False, "ban_free": False, "stage": 1,
-                "calloff_ok": False, "strike_je": False, "sweep_tech": True}
+                "calloff_ok": False, "strike_je": False, "sweep_tech": True, "room": True}
 
 # Variations, each a key and the values it takes, over which the table is run for each stage.
 VARIED = {
@@ -784,9 +787,9 @@ VARIED = {
         "wrongs_most": (False, True), "terms_waited": (False, True)},
     2: {"arch": (1, 2, 3, 4), "ig_gov": (False, True), "marginal": (False, True), "ban_free": (False, True),
         "pledge": (False, True), "banned": (False, True), "recog": (False, True), "calloff_ok": (False, True),
-        "strike_je": (False, True)},
+        "strike_je": (False, True), "room": (False, True)},
     1: {"arch": (1, 2, 4), "ig_gov": (False, True), "recog": (False, True), "banned": (False, True),
-        "calloff_ok": (False, True), "strike_je": (False, True)},
+        "calloff_ok": (False, True), "strike_je": (False, True), "room": (False, True)},
 }
 
 

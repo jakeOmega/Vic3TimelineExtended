@@ -3482,6 +3482,21 @@ ICONS: dict[str, dict[str, dict]] = {
         "pv_ban": {"subject": "a pair of closed arched dark wooden double doors chained shut with a heavy rusty iron "
                               "chain and a big black padlock", "seed": 2,
                    "now": f"{_GI}/law_icons/outlawed_dissent.dds"},
+        # The firm privileges of 2026-12-08 (the owner's eight-a-side plan, PR 2): unpainted, each on a byte copy of a
+        # Private Actors icon of its theme until a paint run picks a seed (private_actors_gui_icons.md § The grant
+        # picker; test_private_actors_icons.py's AWAITING_PAINT).
+        "pv_rsg": {"subject": "a thick closed rulebook with a plain dark green leather cover and brass corners, a small "
+                              "brass hand bell resting on top of it", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_regulator.dds"},
+        "pv_ext": {"subject": "a tall flagpole with a plain red-and-white striped company flag, planted in a small "
+                              "wooden stockade fort on a sandy island", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_concession.dds"},
+        "pv_tax": {"subject": "a neat stack of plain gold coins each stamped with a small star, a dark wooden tax "
+                              "stamp lying beside it upside down", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_llc": {"subject": "a round bronze shield with a raised rim standing in front of a small dark iron "
+                              "strongbox", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/boldness.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.

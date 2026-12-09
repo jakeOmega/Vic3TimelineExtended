@@ -567,9 +567,10 @@ class LedgerTest(unittest.TestCase):
                 # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt);
                 # a movement actor's own lines 301-479 (the chassis design § 7.6: its goals from 301, the chassis's
                 # 340-359; the organizations' 360-479, the organizations design § 21.20: te_pa_org_effects.txt); the
-                # privileges spec's 480-559 (a firm's grants and an organization's, te_pa_pv_effects.txt)
-                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 559,
-                                f"codes run 1-257 and 301-559, not {verb}")
+                # privileges spec's 480-699 (a firm's grants and an organization's, te_pa_pv_effects.txt; 559 until
+                # the eight-a-side grants of 2026-12-08)
+                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 699,
+                                f"codes run 1-257 and 301-699, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)

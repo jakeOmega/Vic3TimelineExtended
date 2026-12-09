@@ -79,11 +79,13 @@ te_pa_case_heavy_buys = {
 	}
 }
 
-# The regulator can be audited over the firm: the antitrust law has a regulator, and a year has passed since the
-# last audit. Whether the firm has captured it is what the audit is for, so that is not asked.
+# The regulator can be audited over the firm: the antitrust law has a regulator, a year has passed since the last
+# audit, and the firm does not police itself (Regulatory Self-Governance, te_pa_pv_rsg: the government has handed the
+# industry its own rules). Whether the firm has captured it is what the audit is for, so that is not asked.
 te_pa_sa_can_audit = {
 	owner = { te_pa_law_has_regulator = yes }
 	te_pa_wait_over = { VAR = te_pa_audit_again }
+	NOT = { has_variable = te_pa_pv_rsg }
 }
 
 # Its rents can be levied: it holds a cartel lawful under the law in force (and so proven) and no levy yet.
@@ -193,6 +195,10 @@ te_pa_sa_can_audit_row = {
 	custom_tooltip = {
 		text = te_pa_sa_audit_wait_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_wait_over = { VAR = te_pa_audit_again } } }
+	}
+	custom_tooltip = {
+		text = te_pa_pv_no_rsg_audit_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_rsg } } }
 	}
 }
 

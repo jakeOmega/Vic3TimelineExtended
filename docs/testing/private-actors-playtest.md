@@ -5003,8 +5003,8 @@ first guess.
      its group's Patronage go at the next refresh. Revoke Patronage: its own group, not an executive's, loses approval.
 844. **The AI.** In an unattended run, an AI government with no champion to name gives a Favored firm whose group governs
      a seat; at war, a Favored arms or shipbuilding firm a contract; and a Favored, Militant organization whose group
-     governs patronage. One grant a quarter, none to an actor that already holds a privilege, none again to the same one
-     within ten years.
+     governs patronage. One grant a quarter, none taking one actor's privileges past 3 in weight (until 2026-12-08:
+     none to an actor that already held a privilege), none again to the same one within ten years.
 845. **The names.** Before Corporate Management the three read Board of Trade Seat, Purveyance Charter and Sinecures
      and Prefectures; after it Sectoral Advisory Board, Standing State Contract and Civil-Service Quotas; after Computer
      Networks Policy Council Seat, Standing Procurement and Directorate Appointments, on the cards and in the ceilings'
@@ -5140,8 +5140,8 @@ session (the GUI cards and every text follow it) or wait for the owner's call on
      organization below the line and back over: another ledger line, no second notice.
 884. **Off and on.** Switch the rule off: An Entitled Rival leaves every movement; on again, the next quarter puts it
      back.
-885. **Beside Cultural Friction.** An AI government gives an actor one privilege at most, so in an observer run no actor
-     crosses the line: confirm that no movement shows An Entitled Rival by 1900. Then, playing a country with high
+885. **Beside Cultural Friction.** An AI government lets an actor's privileges weigh at most 3, so in an observer run
+     no actor crosses the line: confirm that no movement shows An Entitled Rival by 1900. Then, playing a country with high
      friction (the United States in the 1880s, say), make a cultural majority or fascist organization Entitled and
      watch the movements that oppose its Demand for a decade: their radicalism under An Entitled Rival while Cultural
      Friction strengthens the organization's own movement. Say whether the two together drive the country toward
@@ -5237,7 +5237,7 @@ checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Noth
      1840 wide, 90% of the screen high, inside the screen with a margin on each side, the list at the left and the page
      filling the rest. Say if it is cut off at either edge, or leaves a gap at the foot of the page's scroll box.
 908. **Three columns.** A firm's page draws three columns of equal width with a gap between (the second pass of
-     2026-12-08, items 945 to 953): the head, currencies and holdings; the petition, Requests, The State's Actions,
+     2026-12-08, items 957 to 965): the head, currencies and holdings; the petition, Requests, The State's Actions,
      goals, Market Power, Boldness and the interest-group ties; Privileges and Liabilities, property and recent lines.
      Nothing overlaps or is cut at the right of the third, and no horizontal scrollbar. Say which column runs longest
      on a firm with three holdings and on one with all seven, closed and open, and whether any section looks in the
@@ -5389,39 +5389,80 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
      not Entitled at once (3), and reaches 3.75 at fifteen years; revoking costs 2 Grievance, 20 Favor and 2 approval at
      tenure 0.
 
-### The owner's notes of 2026-12-08: closed sections, and a movement's page to match a firm's (items 945 to 953; 2026-12-08)
+### The AI's weight rule (items 945 to 947; 2026-12-08)
+
+945. **More than one privilege, never Entitled.** An observer run to 1900: some AI-run firms hold two privileges (a
+     seat and a contract, say), none of them a charter with a champion, and no actor's card ever reads Entitled. A
+     firm's privileges never weigh more than 3 on its grants card.
+946. **The charter petition.** An AI government answers a charter petition from a firm with a seat (weight 1) as its
+     weights say; from a National Champion it stands aside with "its privileges already weigh as much as the
+     government lets one firm hold" on the ledger line (reason 23).
+947. **Recognition.** An AI government recognizes an organization only with room for it, which every organization has
+     until organizations' weight-2 privileges exist.
+
+### The four firm privileges (items 948 to 956; 2026-12-08)
+
+948. **The grid.** A firm's card shows its privileges in two rows of four under one heading, then its liabilities;
+     every tile's name sits inside its box ("Regulatory Autonomy", "Overseas Charter", "Limited Liability" on two
+     lines at most, no word cut at the box's edge). An organization's card is unchanged. The four new tiles draw
+     borrowed icons (a regulator, a concession, funds, Boldness) until their paint run.
+949. **The charter at the start.** A new 1836 game: the East India, Hudson's Bay and Russian-American companies' cards
+     hold an Overseas Charter from the first month, with a ledger line once the country's ledger exists, and the country
+     paid no Favor for it. An older save: the same firms hold it after the first month, once (`te_pa_pv_v2`).
+950. **The give-back.** Grant Regulatory Autonomy to a firm in a country with no other grant: the Budget's
+     bureaucracy shows a line from the privileges' give-back, about 10% of an institution level times the firm's size,
+     with a positive flag icon; the popup's held upkeep row reads a negative bureaucracy figure and its hover says it
+     is given back. Add Golden Share on another firm (10%): the give-back nets to about nothing and neither modifier
+     line shows a stray 0. Revoke it: the give-back line goes the same month.
+951. **Self-governance's limits.** With Regulatory Autonomy held, Audit the Regulator is greyed out with its reason,
+     Special Oversight's buttons say they can't stand beside it, and the captured regulator's ceiling hover shows +20
+     on its own line. Switch to an antitrust law without a regulator: the grant ends at the month (ledger 552).
+952. **The charter abroad.** A firm with a concession and the charter: the concession's ceiling hover shows +20 on a
+     charter line, Trouble at half what it was, one concession more allowed, and the Boldness hover a Charters row of
+     +10. Lose the last concession (and no country of its own): the charter ends at the month (555).
+953. **The exemption's money.** Grant a Tax Exemption: the Budget's privileges line rises by about half the firm's
+     weekly Funds growth; at the quarter the firm's State Payments line takes what the treasury paid since the grant,
+     and its Funds cap room grows by as much. Revoke mid-quarter: the payments so far are credited at once.
+954. **Cheaper Inputs without tariffs.** A firm whose Cheaper Inputs comes from an import tariff on an input: with the
+     exemption, that pressure is gone from its goals hover.
+955. **Limited Liability.** Boldness +20 on the Charters row (with an Overseas Charter, +30); a firm looking for
+     concessions looks again after half its usual wait; a failing firm under it cuts one thing every two quarters.
+956. **The laws.** Under Command Economy or Cooperative Ownership the exemption's and limited liability's buttons say
+     why they are closed, and enacting either law ends both at the month (559, 562); the exemption settles first.
+
+### The owner's notes of 2026-12-08: closed sections, and a movement's page to match a firm's (items 957 to 965; 2026-12-08)
 
 The owner, 2026-12-08: each currency and each holding closes to one line, holdings move to the left column, every
 holding has a concept, a firm's and a movement's pages share their columns, a movement gains Aims, Militancy and
 Political Ties, the grant tiles' words take color, and the header's icon shows it is a button (`private_actors.md`
 § The Window). Nothing here has been seen in game.
 
-945. **Currencies closed.** A firm's page opens with Funds, Connections, Standing and Favor each on one line: a
+957. **Currencies closed.** A firm's page opens with Funds, Connections, Standing and Favor each on one line: a
      drop-down arrow at the left, the name and figure, the bar. No breakdown shows. Click an arrow: it turns and what
      moved that currency opens beneath; click again and it closes. The bar stops short of the right edge and the
      arrow does not overlap the name. An opened currency stays open on the next firm's page; a movement's page has its
      own four, closed until opened there.
-946. **Holding cards closed.** A firm with several holdings: each card is one line, the arrow, the icon, the name, the
+958. **Holding cards closed.** A firm with several holdings: each card is one line, the arrow, the icon, the name, the
      strength, and a red word at the right while one applies (Contested, Troubled, Above Ceiling, Unpaid). Every card it
      holds shows, with no Show All. Click the arrow: the bar, its effects, its price and upkeep, its lines and its
      buttons open below; each card opens alone, and stays open as the order moves it.
-947. **The head line's widest.** A firm with Captured Regulator at strength 100 and Above Ceiling, and one with a dozen
+959. **The head line's widest.** A firm with Captured Regulator at strength 100 and Above Ceiling, and one with a dozen
      company towns or concessions ("Company Town ×12", "Strongest 100"): nothing overlaps or elides on the line, and the
      strength figures of the cards start at one column.
-948. **Concepts.** Hover the names on the Cartel, Company Town and Concessions cards and an organization's Locals: each
+960. **Concepts.** Hover the names on the Cartel, Company Town and Concessions cards and an organization's Locals: each
      is a concept link, drawn as Laboratory's and Press's are; its description gives figures (no blank, raw bracket or
      stray 0 where a number belongs).
-949. **Requests and The State's Actions** sit in a firm's middle column, under the petition, each under its own heading,
+961. **Requests and The State's Actions** sit in a firm's middle column, under the petition, each under its own heading,
      the requests first, as on a movement's page. Their buttons work as before.
-950. **A movement's Aims.** An organization past its first turn: Aims shows a bar for each aim its kind weighs, the
+962. **A movement's Aims.** An organization past its first turn: Aims shows a bar for each aim its kind weighs, the
      held one ticked, the same aim the header names. Hover a row: its pressure, weight and chance. Before its first
      turn on this build: "Not read yet".
-951. **A movement's Militancy.** A row for each term at work, signed and colored as Boldness's, none for a term at 0;
+963. **A movement's Militancy.** A row for each term at work, signed and colored as Boldness's, none for a term at 0;
      the total matches the militancy on its row in the tab, with its lines up and down a stage marked. Hover a row:
      the whole table.
-952. **A movement's Political Ties.** Its Group, its voice's group (or that it has no voice), its law while it has a
+964. **A movement's Political Ties.** Its Group, its voice's group (or that it has no voice), its law while it has a
      Demand, and under Its Patronage the line naming the group its open money goes to. The header no longer names its
      group.
-953. **Tiles and the header's icon.** On our own page a grant tile reads Available in green or Unavailable in red. The
+965. **Tiles and the header's icon.** On our own page a grant tile reads Available in green or Unavailable in red. The
      icon at the head of a firm's and a movement's page shows a small arrow at its lower right; a click anywhere on it,
      arrow included, closes the window and opens the company or the movement, as before.

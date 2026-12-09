@@ -513,6 +513,7 @@ te_pa_ct_cn_terms = {
 	te_pa_ct_cndo_$DO$ = { N = $N$ T = posture }
 	te_pa_ct_cndo_$DO$ = { N = $N$ T = legal }
 	te_pa_ct_cndo_$DO$ = { N = $N$ T = interest }
+	te_pa_ct_cndo_$DO$ = { N = $N$ T = pv }
 	te_pa_ct_cndo_$DO$ = { N = $N$ T = held }
 }
 

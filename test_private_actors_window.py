@@ -326,6 +326,12 @@ TERMS = {
     "pv_champ": (None, ("te_pa_gen_pv_champ_up_auth",)),
     "pv_seat": (None, ("te_pa_pv_seat_ceiling", "te_pa_pv_seat_conn_year", "te_pa_gen_pv_seat_up_auth")),
     "pv_proc": (None, ("te_pa_gen_pv_proc_up_auth",)),
+    # the firm privileges of 2026-12-08
+    "pv_rsg": (None, ("te_pa_pv_rsg_reg_ceiling", "te_pa_pv_rsg_back_value")),
+    "pv_ext": (None, ("te_pa_pv_ext_cn_ceiling", "te_pa_pv_ext_cn_more", "te_pa_bd_ext_points",
+                      "te_pa_gen_pv_ext_up_auth")),
+    "pv_tax": (None, ("te_pa_pv_tax_funds_share",)),
+    "pv_llc": (None, ("te_pa_bd_llc_points", "te_pa_gen_pv_llc_up_auth")),
     "pv_oversight": (None, ("te_pa_pv_ovs_expose", "te_pa_pv_ovs_reg_ceiling", "te_pa_pv_ovo_cell_ceiling",
                             "te_pa_gen_pv_ovs_up_bur", "te_pa_gen_pv_ovs_up_auth")),
     "pv_gold": (None, ("te_pa_pv_gold_share", "te_pa_bd_gold_points", "te_pa_gen_pv_gold_up_bur")),
@@ -375,16 +381,17 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "hold": "Hold", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
               "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
               "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
-              "pv_oversight": "Special Oversight", "pv_gold": "Golden Share", "pv_ip": "Compulsory IP Licensing",
+              "pv_rsg": "Regulatory Autonomy", "pv_ext": "Overseas Charter", "pv_tax": "Tax Exemption",
+              "pv_llc": "Limited Liability", "pv_oversight": "Special Oversight", "pv_gold": "Golden Share", "pv_ip": "Compulsory IP Licensing",
               "pv_levy": "Cartel Rent Levy", "pv_recog": "Legal Recognition", "pv_pat": "Patronage Appointments",
               "pv_media": "State Media Access", "pv_thr": "Targeted Throttling", "pv_ban": "Proscription",
               "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
-TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ban")},
-                **{f"pv_{g}": {"1"} for g in ("seat", "proc", "oversight", "gold", "ip", "levy", "recog", "pat",
-                                              "media", "thr")}}
+TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban")},
+                **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
+                                              "recog", "pat", "media", "thr")}}
 # A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
 # actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to
 # fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave. Favor and Privilege
