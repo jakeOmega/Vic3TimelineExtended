@@ -407,11 +407,13 @@ class SecretMoneyTest(unittest.TestCase):
 class TiesTest(unittest.TestCase):
     """Playtest notes U1 (2026-12-03, the owner: "The Politics box shows support by company, but a company has no
     display of support for IGs"): a firm page's Political Ties, display only, from figures the module keeps; secret
-    money in none of them (§ 4.6)."""
+    money in none of them (§ 4.6). Since 2026-12-09 an organization's page ranks its own patronage the same way (the
+    owner, 2026-12-08: "Movements should probably get a political ties and patronage section to match firms")."""
 
     @classmethod
     def setUpClass(cls):
         cls.row = block(POLITICS_EFFECTS, "te_pa_ties_row")
+        cls.rank = block(POLITICS_EFFECTS, "te_pa_ties_rank")
         cls.slot = block(POLITICS_EFFECTS, "te_pa_ties_slot")
         cls.mark = block(POLITICS_EFFECTS, "te_pa_ties_mark")
 
@@ -427,15 +429,17 @@ class TiesTest(unittest.TestCase):
 
     def test_display_only(self):
         # it writes the row and nothing else: no figure of the firm's or its country's changes
-        for name, body in (("row", self.row), ("slot", self.slot), ("mark", self.mark)):
+        for name, body in (("row", self.row), ("rank", self.rank), ("slot", self.slot), ("mark", self.mark)):
             with self.subTest(part=name):
                 self.assertNotIn("change_variable", body)
                 for var in re.findall(r"set_variable = \{ name = (\w+)", body):
                     self.assertTrue(var.startswith("te_pa_r_"), var)
 
     def test_the_groups_largest_first_from_the_open_money(self):
+        self.assertIn("te_pa_ties_rank = yes", self.row)
+        self.assertIn("set_variable = { name = te_pa_r_tie_n value = 0 }", self.rank)
         for k in (1, 2, 3):
-            self.assertIn(f"te_pa_ties_slot = {{ K = {k} POS = {k - 1} }}", self.row)
+            self.assertIn(f"te_pa_ties_slot = {{ K = {k} POS = {k - 1} }}", self.rank)
         self.assertIn("count >= $K$", self.slot)
         self.assertIn("order_by = te_pa_gen_tie_pu", self.slot)
         self.assertIn("check_range_bounds = no", self.slot)
@@ -459,7 +463,7 @@ class TiesTest(unittest.TestCase):
         values = text(gen.VALUES_OUT)
         tie = values[values.index("\nte_pa_gen_tie_pu = {"):]
         tie = tie[:tie.index("\n}")]
-        for body in (self.row, self.slot, self.mark, tie):
+        for body in (self.row, self.rank, self.slot, self.mark, tie):
             for secret in ("te_pa_cms_", "te_pa_cm_secret", "te_pa_cm_hidden"):
                 self.assertNotIn(secret, body)
         # the wager is named only where the spend that placed it was open in part
@@ -478,6 +482,85 @@ class TiesTest(unittest.TestCase):
             self.assertIn(f"te_pa_ties_mark = {{ K = $K$ P = {p} }}", self.slot)
         self.assertIn("te_pa_gen_ig_n = scope:te_pa_sync_firm.var:te_pa_cmx_$P$", self.mark)
         self.assertIn("value = scope:te_pa_sync_firm.var:te_pa_cmx_why_$P$", self.mark)
+
+    # ---- an organization's (the movement page's Political Ties, 2026-12-09) ----
+
+    def test_an_organization_keeps_its_open_patronage_by_group(self):
+        # its spend's part onto its own record under the firms' name, beside its country's organizations' total, its
+        # open units alone (the record never sees its secret part, which goes to te_pa_org_cm_secret)
+        part = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
+        org = part[part.index("else = {"):]
+        self.assertLess(org.index("te_pa_pom_add_one = { IG = $IG$ }"), org.index("te_pa_pu_add_one = { IG = $IG$ }"))
+        add = block(POLITICS_EFFECTS, "te_pa_pu_add_one")
+        self.assertIn("change_variable = { name = te_pa_pu_$IG$ add = te_pa_cm_part_open_units_value }", add)
+        for secret in ("te_pa_cms_", "te_pa_cm_secret", "te_pa_cm_hidden", "secret_units"):
+            self.assertNotIn(secret, add)
+        # te_pa_pom_add_one stages and removes its own temporary, so the record's add reads the spend's figures
+        pom = block(POLITICS_EFFECTS, "te_pa_pom_add_one")
+        self.assertIn("remove_variable = te_pa_cm_part_units", pom)
+        # its last patronage spend's one part noted as a firm's first, for the hover's reason; no b or c
+        spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
+        note = spend[spend.index("te_pa_cm_split_note = yes"):]
+        note = note[:note.index("te_pa_cm_lines = { OPEN = 44")]
+        self.assertIn("else = {\n\t\t\t\tte_pa_cm_note_part = { WHO = te_pa_cm_ig N = a SH = te_pa_cm_sh "
+                      "WHY = te_pa_cm_why }", note)
+        self.assertNotIn("N = b", note)
+
+    def test_an_organizations_tally_fades_with_the_totals_after_its_row(self):
+        quarter = block(POLITICS_EFFECTS, "te_pa_politics_quarter")
+        walk_at = quarter.index("every_political_movement = {")
+        movements = quarter[walk_at:quarter.index("te_pa_pol_refresh = yes")]
+        self.assertIn("te_pa_is_ma = yes", movements)
+        self.assertIn("has_variable = te_pa_init", movements)
+        self.assertIn("te_pa_gen_pu_quarter = yes", movements)
+        self.assertLess(quarter.index("te_pa_gen_patronage_quarter = yes"), walk_at)
+        # the organization's quarter (its row's sync) runs before the country's patronage fade, as a firm's does
+        core = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
+        self.assertLess(core.index("te_pa_ma_quarter_one = yes"), core.index("te_pa_politics_quarter = yes"))
+        self.assertIn("te_pa_row_sync = yes", block("common/scripted_effects/te_pa_ma_effects.txt",
+                                                    "te_pa_ma_quarter_one"))
+
+    def test_an_organizations_tally_goes_at_its_suspend_and_is_never_mirrored(self):
+        suspend = block("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_suspend")
+        self.assertIn("te_pa_gen_pu_clear = yes", suspend)
+        for var in ("te_pa_cmx_a", "te_pa_cmx_sh_a", "te_pa_cmx_why_a"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", suspend)
+        # outside the MIRROR = yes branch, so every suspend drops it, a displacement's and a revolution's included
+        mirror = suspend[suspend.index("always = $MIRROR$"):]
+        mirror = mirror[:mirror.index("te_pa_ledger_firm = { VERB = 342 }")]
+        self.assertNotIn("te_pa_gen_pu_clear", mirror)
+        sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+        import private_actors_config as cfg
+        for field in ("te_pa_pu_ig_*", "te_pa_cmx_a", "te_pa_cmx_sh_a", "te_pa_cmx_why_a"):
+            with self.subTest(field=field):
+                self.assertIn(field, cfg.MA_DERIVED_FIELDS)
+                self.assertNotIn(field, cfg.MA_MIRROR_FIELDS)
+        self.assertFalse([f for f in cfg.MA_MIRROR_FIELDS if f.startswith(("te_pa_pu_", "te_pa_cmx_"))])
+
+    def test_an_organizations_row_and_page(self):
+        org = text("common/scripted_effects/te_pa_org_effects.txt")
+        copy = org[org.index("\nte_pa_org_row_copy = {"):]
+        self.assertIn("te_pa_ties_rank = yes", copy[:copy.index("\n}")])
+        # the hover's reason: 16 its own group, 8 the government's side, 1 the law's side, else earlier money
+        loc = text("common/customizable_localization/te_pa_custom_loc.txt")
+        for k in (1, 2, 3):
+            why = loc[loc.index(f"\nte_pa_oties_why_{k} = {{"):]
+            why = why[:why.index("\n}")]
+            with self.subTest(place=k):
+                for mark, key in ((16, "own"), (8, "gov"), (1, "law")):
+                    self.assertIn(f"trigger = {{ var:te_pa_r_tie_w{k} ?= {mark} }}\n\t\tlocalization_key = "
+                                  f"te_pa_oties_why_{key}", why)
+                self.assertTrue(why.rstrip().endswith("localization_key = te_pa_oties_why_old\n\t}"), why[-80:])
+        # the page: the no-money line only while there is none, then the firm's three lines with an organization's
+        # hover
+        gui = text("gui/te_pa_widgets.gui")
+        page = gui[gui.index("type te_pa_ma_page_ties = flowcontainer {"):]
+        page = page[:page.index("\n\t}\n")]
+        self.assertIn("visible = \"[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), "
+                      "'(CFixedPoint)0' )]\"\n\t\t\ttooltip = \"te_pa_oties_pat_tt\"", page)
+        for k in (1, 2, 3):
+            self.assertIn(f"'(CFixedPoint){k - 1}' )]\"\n\t\t\ttooltip = \"te_pa_oties_pat_{k}_tt\"\n\t\t\t"
+                          f"text = \"te_pa_ties_pat_{k}\"", page)
 
 
 class TeardownTest(unittest.TestCase):

@@ -376,11 +376,16 @@ te_pa_campaign_spend = {
 				te_pa_cm_pat_part = { WHO = te_pa_cm_ig3 SH = te_pa_cm_sh_c_value }
 			}
 			# Organizations A2a: an organization places no wager, and keeps no split's record (the Politics section counts
-			# its open money on its country, te_pa_pom_<group>, te_pa_pat_part_one).
+			# its open money on its country, te_pa_pom_<group>, te_pa_pat_part_one). Its one part's group and marks (16 its
+			# own group, 8 the government's side, 1 the law's side) are noted as a firm's first part is (te_pa_cmx_a,
+			# _sh_a, _why_a), for its page's Political Ties (te_pa_ties_mark), and nothing of b or c.
 			if = {
 				limit = { te_pa_is_ma = no }
 				te_pa_cm_split_note = yes
 				te_pa_bet_place = { FORM = 2 }
+			}
+			else = {
+				te_pa_cm_note_part = { WHO = te_pa_cm_ig N = a SH = te_pa_cm_sh WHY = te_pa_cm_why }
 			}
 			te_pa_cm_lines = { OPEN = 44 TWO = te_pa_cm_ig2 THREE = te_pa_cm_ig3 }
 		}
@@ -1063,9 +1068,13 @@ te_pa_pat_part_one = {
 	}
 	remove_variable = te_pa_cm_part_units
 	# Organizations A2a: an organization's money goes whole to one group (its own, or since A2b the one a request of the
-	# government's names); what its open part bought is counted on its country by group (te_pa_pom_<group>; its secret
-	# part, A2b's, is not), not on its record, so the Politics section's shares add up with it (te_pa_pv_firms) and its
-	# record holds no firm's field.
+	# government's names); what its open part bought is counted on its country by group with every other
+	# organization's (te_pa_pom_<group>; its secret part, A2b's, is not), so the Politics section's shares add up with
+	# it (te_pa_pv_firms walks companies alone). The movement page's Political Ties (the owner, 2026-12-08: "Movements
+	# should probably get a political ties and patronage section to match firms"): the same units onto its own record
+	# too, under the firms' name (te_pa_pu_<group>, te_pa_pu_add_one: its open part alone), so its page ranks the groups
+	# as a firm's does (te_pa_ties_rank). Kept on the live record only (MA_DERIVED_FIELDS, never mirrored): faded with
+	# the firms' at the country's quarter (te_pa_politics_quarter), dropped at its suspend (te_pa_ma_suspend).
 	if = {
 		limit = { te_pa_is_ma = no }
 		if = {
@@ -1076,6 +1085,7 @@ te_pa_pat_part_one = {
 	}
 	else = {
 		te_pa_pom_add_one = { IG = $IG$ }
+		te_pa_pu_add_one = { IG = $IG$ }
 	}
 }
 
@@ -1103,7 +1113,10 @@ te_pa_pom_add_one = {
 # te_pa_pat_floor), so a group's total is its firms' records
 # plus what no record names (secret money, which no figure that names a firm counts, § 4.6; money from firms since
 # gone). The Politics section's hover names a group's largest patrons from it (te_pa_pv_firms). The generated
-# te_pa_gen_pu_quarter and _clear call these for every group.
+# te_pa_gen_pu_quarter and _clear call these for every group. An organization keeps the same record on its movement
+# (te_pa_pat_part_one, beside its country's te_pa_pom_<group>), faded at the same quarter and dropped at its suspend,
+# for its page's Political Ties only: the Politics section's hover walks companies, and counts the organizations'
+# part from te_pa_pom_<group>.
 te_pa_pu_add_one = {
 	if = {
 		limit = { te_pa_cm_part_open_units_value > 0 }
@@ -1160,7 +1173,7 @@ te_pa_cm_split_note = {
 }
 
 # Company scope, inside te_pa_cm_split_note: one part's record (scope:$WHO$ its group, var:$SH$ its share, var:$WHY$
-# its marks), or none.
+# its marks), or none. Also an organization's one part, N = a, from te_pa_campaign_spend's patronage branch.
 te_pa_cm_note_part = {
 	te_pa_drop = { VAR = te_pa_cmx_$N$ }
 	set_variable = { name = te_pa_cmx_sh_$N$ value = 0 }
@@ -1442,21 +1455,19 @@ te_pa_pv_slot = {
 #   te_pa_r_own_ig      its owners' group (te_pa_own_ig, read at its turn; none with no headquarters' owners). Its
 #                       executive's group the page reads live from te_pa_r_exec.
 #   te_pa_r_tie_n       how many groups its open money gave patronage that still counts (0 to 3), and for each, largest
-#                       first (te_pa_ties_slot): te_pa_r_tie_ig<K> the group, te_pa_r_tie_s<K> its share of the
-#                       group's patronage, te_pa_r_tie_p<K> the strength patronage gives the group,
-#                       te_pa_r_tie_c<K> its part of that strength, and te_pa_r_tie_w<K> why its last patronage spend
-#                       went there (te_pa_cmx_why's marks: 1 the side its law asks for, 2 its owners', 4 its
-#                       executive's, added; 8 the government's side; 0 earlier money, fading).
+#                       first (te_pa_ties_rank, te_pa_ties_slot; an organization's row takes the same places):
+#                       te_pa_r_tie_ig<K> the group, te_pa_r_tie_s<K> its share of the group's patronage,
+#                       te_pa_r_tie_p<K> the strength patronage gives the group, te_pa_r_tie_c<K> its part of that
+#                       strength, and te_pa_r_tie_w<K> why its last patronage spend went there (te_pa_cmx_why's marks:
+#                       1 the side its law asks for, 2 its owners', 4 its executive's, added; 8 the government's side;
+#                       an organization's 16, its own group; 0 earlier money, fading).
 #   te_pa_r_bet_ig      the group its wager rides on, and te_pa_r_bet_form its kind (1 a party in a campaign, 2
 #                       patronage), only where the spend that placed it had an open part (te_pa_bet_seen).
 # Secret money stays out: a firm's records by group count its open money alone, and a group's total, which holds the
 # secret money too, is shown only as the strength it gives.
 te_pa_ties_row = {
 	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_own_ig TO = te_pa_r_own_ig }
-	set_variable = { name = te_pa_r_tie_n value = 0 }
-	te_pa_ties_slot = { K = 1 POS = 0 }
-	te_pa_ties_slot = { K = 2 POS = 1 }
-	te_pa_ties_slot = { K = 3 POS = 2 }
+	te_pa_ties_rank = yes
 	te_pa_ties_selfcheck = yes
 	te_pa_drop = { VAR = te_pa_r_bet_ig }
 	te_pa_drop = { VAR = te_pa_r_bet_form }
@@ -1472,10 +1483,25 @@ te_pa_ties_row = {
 	}
 }
 
-# Container scope, te_pa_ties_row: place K (position POS, K - 1) among the groups the firm's open money gave patronage,
-# largest first, taken only when K groups have some (as te_pa_pv_slot's places are). The group's figures are read in
-# its own scope (te_pa_tie_share, te_pa_tie_strength, te_pa_tie_part), and the mark of the part of its last spend that
-# went there (te_pa_ties_mark).
+# Container scope, a row, scope:te_pa_sync_firm its actor: Its Patronage's places, up to three groups its open money
+# gave patronage that still counts, largest first (te_pa_r_tie_n and each place's te_pa_r_tie_ig<K>, _s<K>, _p<K>,
+# _c<K> and _w<K>, te_pa_ties_row's header). A firm's from te_pa_ties_row; an organization's from te_pa_org_row_copy
+# (the owner, 2026-12-08: "Movements should probably get a political ties and patronage section to match firms"),
+# whose records by group are the firms' (te_pa_pu_<group>, te_pa_pat_part_one) and whose last spend's one part is noted
+# as a firm's first (te_pa_cmx_a, _why_a: 16 its own group, 8 the government's side, 1 the law's side), so the same
+# places read either. Secret money is in neither's records.
+te_pa_ties_rank = {
+	set_variable = { name = te_pa_r_tie_n value = 0 }
+	te_pa_ties_slot = { K = 1 POS = 0 }
+	te_pa_ties_slot = { K = 2 POS = 1 }
+	te_pa_ties_slot = { K = 3 POS = 2 }
+}
+
+# Container scope, te_pa_ties_rank: place K (position POS, K - 1) among the groups the actor's open money gave
+# patronage, largest first, taken only when K groups have some (as te_pa_pv_slot's places are). The group's figures
+# are read in its own scope (te_pa_tie_share, te_pa_tie_strength, te_pa_tie_part), and the mark of the part of its
+# last spend that went there (te_pa_ties_mark). The actor is read through scope:te_pa_tie_firm, a firm or an
+# organization (its movement's owner is its country, as a company's is).
 te_pa_ties_slot = {
 	clear_saved_scope = te_pa_tie_pick
 	te_pa_drop = { VAR = te_pa_r_tie_ig$K$ }
@@ -1555,8 +1581,9 @@ te_pa_ties_selfcheck = {
 	}
 }
 
-# Container scope, te_pa_ties_slot: where part P of the firm's last patronage spend went to place K's group, that
-# part's marks are the place's reason (te_pa_r_tie_w<K>).
+# Container scope, te_pa_ties_slot: where part P of the actor's last patronage spend went to place K's group, that
+# part's marks are the place's reason (te_pa_r_tie_w<K>). An organization's spend has one part, a (te_pa_cmx_b and _c
+# are never on its record).
 te_pa_ties_mark = {
 	if = {
 		limit = {
@@ -2060,6 +2087,16 @@ te_pa_politics_quarter = {
 	# pa7: what each firm's open money gave each group fades with the groups' totals, on the same day, so the
 	# Politics section's shares (te_pa_pv_firms, from the refresh below) compare like with like.
 	every_company = { te_pa_gen_pu_quarter = yes }
+	# And each organization's own (te_pa_pu_<group> on its movement, the movement page's Political Ties): on its
+	# quarter's day, after its row's sync (te_pa_ma_quarter_one runs before this), as the firms' rows sync before theirs
+	# fade, so a page's share is its record over the group's total, both faded or neither.
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ma = yes
+		}
+		te_pa_gen_pu_quarter = yes
+	}
 	# The third pass's laws track (L1): the movement money modifiers' one refresh site.
 	te_pa_gen_mvm_quarter = yes
 	te_pa_pol_refresh = yes

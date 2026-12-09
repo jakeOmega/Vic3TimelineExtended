@@ -10476,11 +10476,12 @@ blockoverride "link_own" {
 	### where its money goes (te_pa_r_ma_ig; the header's line until then),
 	### its voice's group, read live through te_pa_r_exec, and the law of its
 	### Demand while it has one (te_pa_r_odemand, named as its aim's line
-	### names it). Then its patronage: an organization's open money goes
-	### whole to one group, counted on its country by group with every other
-	### organization's (te_pa_pom_<group>, te_pa_pat_part_one), not on its own
-	### record, so the section says where it goes and the hover why, with no
-	### figure of its own. Secret money is in nothing here.
+	### names it). Then its patronage, as a firm's: up to three groups its
+	### open money gave patronage that still counts, largest first, each with
+	### its part of the strength patronage gives the group (te_pa_ties_rank,
+	### from its own records by group, te_pa_pu_<group>), the firm's line
+	### with an organization's hover; with none, where its money would go.
+	### Secret money is in nothing here.
 	type te_pa_ma_page_ties = flowcontainer {
 		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 		direction = vertical
@@ -10512,8 +10513,24 @@ blockoverride "link_own" {
 			}
 		}
 		te_pa_note = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_oties_pat_tt"
 			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_ma_ig'), 'te_pa_oties_pat', 'te_pa_oties_pat_none' )]"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_oties_pat_1_tt"
+			text = "te_pa_ties_pat_1"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)1' )]"
+			tooltip = "te_pa_oties_pat_2_tt"
+			text = "te_pa_ties_pat_2"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)2' )]"
+			tooltip = "te_pa_oties_pat_3_tt"
+			text = "te_pa_ties_pat_3"
 		}
 	}
 

@@ -5780,3 +5780,65 @@ te_pa_ties_why_3 = {
 		localization_key = te_pa_ties_why_old
 	}
 }
+
+# The movement page's Political Ties (the owner, 2026-12-08: "Movements should probably get a political ties and
+# patronage section to match firms"): why an organization's money reached place K (te_pa_r_tie_w<K>, te_pa_ties_rank):
+# the marks of its last patronage spend, which goes whole to one group (16 the group it speaks for, 8 the government's
+# side, 1 the side of the law being enacted, at a request of the government's), or earlier money, fading, with none.
+te_pa_oties_why_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 16 }
+		localization_key = te_pa_oties_why_own
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 8 }
+		localization_key = te_pa_oties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 1 }
+		localization_key = te_pa_oties_why_law
+	}
+	text = {
+		localization_key = te_pa_oties_why_old
+	}
+}
+te_pa_oties_why_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 16 }
+		localization_key = te_pa_oties_why_own
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 8 }
+		localization_key = te_pa_oties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 1 }
+		localization_key = te_pa_oties_why_law
+	}
+	text = {
+		localization_key = te_pa_oties_why_old
+	}
+}
+te_pa_oties_why_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 16 }
+		localization_key = te_pa_oties_why_own
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 8 }
+		localization_key = te_pa_oties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 1 }
+		localization_key = te_pa_oties_why_law
+	}
+	text = {
+		localization_key = te_pa_oties_why_old
+	}
+}

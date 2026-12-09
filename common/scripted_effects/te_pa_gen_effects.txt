@@ -97050,7 +97050,8 @@ te_pa_gen_pat_add = {
 # Scope: a company, the spender, scope:te_pa_cm_part_ig the interest group one part of its patronage goes
 # to (pa7, the split; te_pa_cm_pat_part): the part onto the group's total, its secret part onto the firm's
 # record for the group (te_pa_cms_<group>), so an exposure takes it back from the group it was given to,
-# and its open part onto the other record (te_pa_pu_<group>).
+# and its open part onto the other record (te_pa_pu_<group>; an organization's onto its country's
+# te_pa_pom_<group> and its own te_pa_pu_<group>).
 te_pa_gen_pat_part = {
 	if = {
 		limit = { scope:te_pa_cm_part_ig ?= { is_interest_group_type = ig_armed_forces } }
@@ -97161,7 +97162,8 @@ te_pa_gen_cmp_add = {
 	}
 }
 
-# Scope: a company, the quarter: what its open money gave each group fades with the group's total (pa7).
+# Scope: a company or an organization (a movement actor), the quarter: what its open money gave each group
+# fades with the group's total (pa7; an organization's for its page's Political Ties).
 te_pa_gen_pu_quarter = {
 	te_pa_pu_quarter_one = { IG = ig_armed_forces }
 	te_pa_pu_quarter_one = { IG = ig_devout }
@@ -97173,7 +97175,8 @@ te_pa_gen_pu_quarter = {
 	te_pa_pu_quarter_one = { IG = ig_trade_unions }
 }
 
-# Scope: a company: its records of what its open money gave each group go (the clear).
+# Scope: a company or an organization: its records of what its open money gave each group go (a firm's
+# clear; an organization's suspend, te_pa_ma_suspend).
 te_pa_gen_pu_clear = {
 	te_pa_pu_clear_one = { IG = ig_armed_forces }
 	te_pa_pu_clear_one = { IG = ig_devout }
