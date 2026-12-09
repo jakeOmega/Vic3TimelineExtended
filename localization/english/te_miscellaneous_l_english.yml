@@ -13244,7 +13244,7 @@
  te_pa_osa_terms_legit_desc:0 "We have come to terms with an organization that has attacked civilians."
  te_pa_osa_terms_waited_tt:0 "We have offered it no terms in the last two years"
  te_pa_oties_law:0 "Its Law: [ScriptContainer.GetCustom('te_pa_od_law_rdm')]"
- te_pa_oties_law_tt:0 "#b Its Law#!\nThe law its [concept_te_pa_org_goal_demand] asks for, read at its last turn: the law its movement most desires where that law bears on the people it speaks for, otherwise a law of its cause. While its aim is its Demand, it petitions or campaigns for this law."
+ te_pa_oties_law_tt:0 "#b Its Law#!\nThe law the organization's [concept_te_pa_org_goal_demand] asks for, as read at its last turn. This is the law its movement most desires, where that law bears on the people the organization speaks for. Otherwise, it is a law of the organization's cause.\n\nWhile its aim is its Demand, the organization petitions or campaigns for this law."
  te_pa_oties_pat:0 "Its open money buys patronage for the [ScriptContainer.MakeScope.Var('te_pa_r_ma_ig').GetInterestGroup.GetName]."
  te_pa_oties_pat_none:0 "Its movement influences no interest group now, so its money buys no patronage."
  te_pa_oties_pat_tt:0 "#b Its Patronage#!\nOutside an election, an organization's open money buys patronage for the group it speaks for, or for the group a request of the government names. Patronage fades over about three years once the money stops. What every organization gives a group is counted together, so no figure here is the organization's own part."
