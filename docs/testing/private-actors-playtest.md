@@ -195,8 +195,9 @@ only where form 1 gave the headquarters nothing).
 2. In the console: `event te_debug_pa_build.1`. Unpause for about three weeks: each try is read two days on, and
    there are at most eight.
 3. Read `/logs/debug?debug_log=only&q=TE_PROBE_PA_BUILD` (or grep `debug.log` for the tag). In `error.log`, look for
-   a line naming `create_building`, `add_ownership` or `region`. A load-time error about the region in form 1's
-   block means the region is required: drop form 1 (`te_dbg_ob_build1`) and read form 2 alone.
+   a line naming `create_building`, `add_ownership` or `region`. Form 1's block logs `Invalid state in  for <home>
+   for building ownership` at run time, once per try: the region is what it lacks. `error.log` is written in
+   blocks, so read it after `stop` (the run folder's copy), not while the game runs.
 
 **The lines.** `firm=` names the firm, its headquarters' state and its main building type. The firm is the
 country's smallest company the probe knows, preferring one whose headquarters stands in a region its type names
@@ -222,7 +223,36 @@ headquarters' among them) and `gov_share` (0 none, 1 some, 2 all), before and af
 | 3 built_other_owner | a level, not the headquarters' | the building form is ignored or read otherwise: `home_investors` and `gov_share` say whose it is. If every case reads 3, a firm's Funds can still pay for levels the engine places (`start_privately_funded_building_construction`, which names no investor), with no say in who owns them |
 | 4 nothing | no level | `create_building` refused: read `error.log`. On an existing building (cases 2 and 4), `create_building` may do nothing when asked for fewer levels than the building has (`scripting_best_practices.md` § "Building Lifecycle Effect Gotchas") |
 
-Record the answers in that section of `scripting_best_practices.md` and in `private_actors.md` § Later Work.
+**The answer (run 2026-12-08, vanilla 1.15.3).** Two games. A copy of the owner's 2063 save as Byzantium (SpaceX,
+no region form: `region_form=0`) was stopped early: form 1 failed as below, and cases 3 and 4 were not reached. A fresh
+1836 game as Belgium (John Cockerill, `region_form=1`) ran all eight tries, each reading **verdict 4**, with
+`hq_owns` 2→2 throughout. Form 1 logged `Invalid state in  for Belgium for building ownership` every time; form 2
+logged nothing.
+
+A verdict 4 with `gov_share` -1→0 is not nothing: the building was created at level 0. The probe's blocks carry no
+`level`, and a control of nine setups (the harness's `--setup`, run on the 1836 game, each read at once and again
+a week on, the two alike) found what that does:
+
+| Block, for a steel mill | Where | Result |
+|---|---|---|
+| `add_ownership = { country = { country = c:BEL levels = 1 } }`, no `level` | new site at home | level 1, all the government's (the control) |
+| the headquarters as owner, region literal, no `level` | new site at home | a level-0 building, no error (the probe's form 2) |
+| the headquarters as owner, region literal, `level = 1` | new site at home | level 1, all the government's, headquarters 2→2 |
+| the headquarters as owner, no region, `level = 1` | new site at home | level 1, all the government's, no error |
+| the headquarters as owner, region literal, `level = 1` | new site abroad (Kentucky) | level 1, the state owner's government, Belgium's investors 0, headquarters 2→2 |
+| the headquarters as owner, region literal, `level = 3` | the level-2 mill in Wallonia | level 5, the new levels the government's, headquarters 2→2 |
+
+So **the headquarters gets no level from this block**: every case is verdict 3 (built for another owner) once the
+block is given a `level`, and 4 (a level-0 shell) when it is not. A firm's Funds cannot buy levels it owns this way.
+The levels the block creates are the state owner's government's. Not tried, so open: a vanilla owner type in the same
+block (`building_manor_house` or `building_financial_district`, which vanilla's history names with a literal region),
+and `start_privately_funded_building_construction`. The answer is also in `scripting_best_practices.md` § "Building
+Lifecycle Effect Gotchas" and `private_actors.md` § Later Work.
+
+**A load-time line to know.** Every launch logs `create_building effect [ Adding ownership for invalid building
+type ]` thirteen times, at the last branches of the generated region form (`te_pa_gen_ob_build_region`: the types
+from `building_company_vodka_monopoly` to `building_company_zastava`). The engine does not accept those headquarters
+types in that block, so the region form cannot be tried for those firms. The cause is not found.
 
 ## In the game
 
