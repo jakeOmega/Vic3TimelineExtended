@@ -84,6 +84,7 @@ te_climate_stress_linear = 1 # stress points per degree of heat index past the s
 te_climate_stress_quadratic = 0.15 # the curve: each degree hotter stresses more than the last
 te_climate_stress_farm_per_point = 3.5 # percent of farm output per stress point
 te_climate_refresh_step = 0.25 # degrees of felt warming since a state's last refresh that bring the next one forward (D5)
+te_climate_stress_mortality_per_point = 1.5 # percent mortality per stress point: local_climate_heat_stress's state_mortality_mult, for the tile
 
 # |latitude| of the region's reference place.
 te_climate_abs_latitude = {
@@ -435,4 +436,139 @@ te_climate_penalty_shown = {
 		limit = { has_variable = te_climate_penalty_applied }
 		value = 1
 	}
+}
+
+# --- Harshness (docs/superpowers/plans/2026-12-09-unified-local-climate.md, D1-D4) ---------------------------------
+# Penalty-only, in percent (heat stress in points); a region with no row reads 0. The refresh
+# (te_update_local_climate_modifier) stores the three totals and applies local_climate_works, _farming and _heat_stress.
+
+# D1, D2: degrees of frost in the coldest month at today's warming.
+te_climate_frost = {
+	value = 0
+	subtract = te_climate_winter_eff
+	min = 0
+}
+# D1, D2: 1 for scarce water (aridity 2), 0 for limited or none; the class's arithmetic, so no class pays by a knee.
+te_climate_scarce_water = {
+	value = te_climate_aridity
+	subtract = 1
+	min = 0
+}
+# D1: construction and infrastructure frost takes, after cold relief, past the knee.
+te_climate_works_cold = {
+	value = 1
+	subtract = te_climate_relief_cold
+	multiply = te_climate_frost
+	subtract = te_climate_works_cold_knee
+	min = 0
+	multiply = te_climate_works_cold_per_degree
+	max = te_climate_works_cold_max
+}
+# D1: construction and infrastructure scarce water takes, after water relief.
+te_climate_works_dry = {
+	value = 1
+	subtract = te_climate_relief_water
+	multiply = te_climate_scarce_water
+	multiply = te_climate_works_dry_scarce
+}
+# D1: local_climate_works's multiplier, percent.
+te_climate_works_penalty = {
+	value = 0
+	if = {
+		limit = { te_climate_has_record > 0 }
+		add = te_climate_works_cold
+		add = te_climate_works_dry
+	}
+}
+# D2: farm output frost takes past the knee; no relief, since no technology lengthens a growing season.
+te_climate_farm_cold = {
+	value = te_climate_frost
+	subtract = te_climate_farm_cold_knee
+	min = 0
+	multiply = te_climate_farm_cold_per_degree
+	max = te_climate_farm_cold_max
+}
+# D2: farm output scarce water takes, after a share of water relief.
+te_climate_farm_dry = {
+	value = te_climate_relief_water
+	multiply = te_climate_farm_water_relief_share
+	multiply = -1
+	add = 1
+	multiply = te_climate_scarce_water
+	multiply = te_climate_farm_dry_scarce
+}
+# D3: the heat index at anomaly 0, 1836's.
+te_climate_heat_index_1836 = {
+	value = te_climate_heat_index
+	subtract = {
+		value = te_climate_normals_warming
+		multiply = te_climate_index_per_degree
+	}
+}
+# D3: heat-stress points, q(heat index now) - q(heat index in 1836), q(h) = linear e + quadratic e^2 with
+# e = max(0, h - start). No relief: air conditioning doesn't cool a field or a street. Each excess is read once and
+# saved (save_temporary_value_as; docs/audits/late_game_performance.md, item 12); it doesn't read te_climate_heat_excess,
+# which starts at Comfort's 26.
+te_climate_heat_stress = {
+	value = 0
+	if = {
+		limit = { te_climate_has_record > 0 }
+		value = te_climate_heat_index_eff
+		subtract = te_climate_stress_start
+		min = 0
+		save_temporary_value_as = te_climate_stress_excess_now
+		multiply = te_climate_stress_quadratic
+		add = te_climate_stress_linear
+		multiply = scope:te_climate_stress_excess_now
+		save_temporary_value_as = te_climate_stress_q_now
+		value = te_climate_heat_index_1836
+		subtract = te_climate_stress_start
+		min = 0
+		save_temporary_value_as = te_climate_stress_excess_1836
+		multiply = te_climate_stress_quadratic
+		add = te_climate_stress_linear
+		multiply = scope:te_climate_stress_excess_1836
+		multiply = -1
+		add = scope:te_climate_stress_q_now
+		min = 0
+	}
+}
+# D2: local_climate_farming's multiplier, percent: frost, scarce water and heat stress.
+te_climate_farm_penalty = {
+	value = 0
+	if = {
+		limit = { te_climate_has_record > 0 }
+		add = te_climate_farm_cold
+		add = te_climate_farm_dry
+		add = {
+			value = te_climate_heat_stress
+			multiply = te_climate_stress_farm_per_point
+		}
+	}
+}
+# The tile's figures: what the last refresh applied, 0 until a state's first refresh.
+te_climate_works_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_works_applied }
+		value = var:te_climate_works_applied
+	}
+}
+te_climate_farm_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_farm_applied }
+		value = var:te_climate_farm_applied
+	}
+}
+te_climate_stress_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_stress_applied }
+		value = var:te_climate_stress_applied
+	}
+}
+te_climate_stress_mortality_now = {
+	value = te_climate_stress_now
+	multiply = te_climate_stress_mortality_per_point
 }

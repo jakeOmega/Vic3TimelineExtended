@@ -21,6 +21,8 @@ def load(name, path):
 
 
 cal = load("local_climate_calibration", "scripts/analysis/local_climate_calibration.py")
+gen = load("gen_local_climate", "scripts/generators/gen_local_climate.py")
+VALUES = ROOT / "common" / "script_values" / "local_climate_values.txt"
 
 HEARTLANDS = ("STATE_HOME_COUNTIES", "STATE_ILE_DE_FRANCE", "STATE_OHIO", "STATE_ILLINOIS", "STATE_MOSCOW",
               "STATE_NEW_CASTILE", "STATE_COLORADO", "STATE_SVEALAND")
@@ -123,6 +125,79 @@ class Mirror(unittest.TestCase):
             for field, value in residue.items():
                 self.assertLessEqual(value, cal.VANILLA_CLIMATE_TRAITS[trait][field], (trait, field))
             self.assertEqual(residue["migration"], 0, trait)
+
+
+# Plan D1-D3's constants, as Task 1 set them (percent, or stress points).
+HARSHNESS = {
+    "te_climate_works_cold_knee": 10, "te_climate_works_cold_per_degree": 0.6, "te_climate_works_cold_max": 15,
+    "te_climate_works_dry_scarce": 10, "te_climate_farm_cold_knee": 10, "te_climate_farm_cold_per_degree": 1,
+    "te_climate_farm_cold_max": 25, "te_climate_farm_dry_scarce": 15, "te_climate_farm_water_relief_share": 0.6,
+    "te_climate_stress_start": 27, "te_climate_stress_linear": 1, "te_climate_stress_quadratic": 0.15,
+    "te_climate_stress_farm_per_point": 3.5, "te_climate_refresh_step": 0.25,
+    "te_climate_stress_mortality_per_point": 1.5,
+}
+# script value -> the mirror's key
+SCRIPT_KEYS = {"te_climate_works_penalty": "works", "te_climate_farm_penalty": "farm",
+               "te_climate_heat_stress": "stress"}
+
+
+class ScriptMatchesMirror(unittest.TestCase):
+    """local_climate_values.txt's Harshness values compute what harshness() computes, for every row, era 1-13 and
+    felt anomaly -1 to 4 °C (the brief's acceptance: the ScriptValues mirror over eras 1-13 and 0-4 °C)."""
+
+    ERAS = tuple(range(1, 14))
+    WARMING = (-1.0, 0.0, 1.1, 2.0, 3.0, 4.0)
+
+    @classmethod
+    def setUpClass(cls):
+        from test_local_climate_comfort import ScriptValues, carrier_sums
+        cls.sv = ScriptValues(VALUES)
+        cls.c, cls.s = cal.load_constants(), cal.relief_schedule()
+        cls.sums = {era: carrier_sums(era) for era in cls.ERAS}
+
+    def env(self, row, era, warming, has_record=1):
+        from test_local_climate_comfort import record_env
+        return {**record_env(row, has_record), **self.sums[era], "temperature_anomaly_display": warming}
+
+    def test_every_row_matches_the_mirror(self):
+        from test_local_climate_comfort import neutral_row
+        worst = (0.0, None)
+        for row in gen.load_rows() + [neutral_row()]:
+            for era in self.ERAS:
+                for warming in self.WARMING:
+                    env = self.env(row, era, warming)
+                    mirror = cal.harshness(row, era, self.c, self.s, warming)
+                    for sv, key in SCRIPT_KEYS.items():
+                        got = self.sv.read(sv, env)
+                        if abs(got - mirror[key]) > worst[0]:
+                            worst = (abs(got - mirror[key]), (row.state, era, warming, sv, got, mirror[key]))
+        self.assertLess(worst[0], 1e-6, worst[1])
+
+    def test_no_record_no_harshness_in_script(self):
+        from test_local_climate_comfort import neutral_row
+        row = neutral_row()
+        for era in (1, 13):
+            env = self.env(row, era, 4.0, has_record=0)
+            for sv in SCRIPT_KEYS:
+                self.assertEqual(self.sv.read(sv, env), 0.0, (sv, era))
+
+    def test_constants_match_script(self):
+        constants = cal.load_constants(VALUES)
+        self.assertEqual({k: constants.get(k) for k in HARSHNESS}, HARSHNESS)
+        self.assertEqual(set(cal.HARSHNESS_CONSTANTS), set(HARSHNESS))
+
+    def test_tile_values_read_the_applied_variables(self):
+        from test_local_climate_comfort import neutral_row
+        env = self.env(neutral_row(), 1, 0.0)
+        for sv in ("te_climate_works_now", "te_climate_farm_now", "te_climate_stress_now",
+                   "te_climate_stress_mortality_now"):
+            self.assertEqual(self.sv.read(sv, dict(env)), 0.0, f"{sv} unset")
+        env.update({"var:te_climate_works_applied": 7.5, "var:te_climate_farm_applied": 12.0,
+                    "var:te_climate_stress_applied": 4.0})
+        self.assertEqual(self.sv.read("te_climate_works_now", env), 7.5)
+        self.assertEqual(self.sv.read("te_climate_farm_now", env), 12.0)
+        self.assertEqual(self.sv.read("te_climate_stress_now", env), 4.0)
+        self.assertEqual(self.sv.read("te_climate_stress_mortality_now", env), 6.0)
 
 
 if __name__ == "__main__":
