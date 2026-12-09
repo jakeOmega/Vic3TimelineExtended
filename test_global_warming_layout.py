@@ -425,20 +425,24 @@ class RoundTwoTest(unittest.TestCase):
 class PenaltyCellTest(unittest.TestCase):
     """GW-8: the Warming Penalty cell prints two of the Climate Warming
     modifier's lines at today's scale. Its per-degree values are the static
-    modifier's, which the entry applies at multiplier = the anomaly."""
+    modifier's, which the entry applies at multiplier = the anomaly. Since
+    Unified Local Climate (2026-12-09) the modifier keeps the weather alone, so
+    the cell gives drought and heatwave impact; a state's mortality and standard
+    of living are its Local Climate's."""
 
     def test_the_cell_figures_follow_the_modifier(self):
         mods = _read(os.path.join(REPO, "common", "static_modifiers", "extra_modifiers.txt"))
         gw = _top_level(mods, "global_warming")
-        sol = float(re.search(r"state_standard_of_living_add = (-?[\d.]+)", gw).group(1))
-        mort = float(re.search(r"state_mortality_mult = (-?[\d.]+)", gw).group(1))
+        drought = float(re.search(r"state_harvest_condition_drought_impact_mult = (-?[\d.]+)", gw).group(1))
+        heatwave = float(re.search(r"state_harvest_condition_heatwave_impact_mult = (-?[\d.]+)", gw).group(1))
         values = _read(VALUES)
-        self.assertRegex(_top_level(values, "gw_disp_penalty_sol"),
-                         r"^\s*value = gw_warming_penalty_scale_display\s*multiply = (-?[\d.]+)\s*$")
-        got_sol = float(re.search(r"multiply = (-?[\d.]+)", _top_level(values, "gw_disp_penalty_sol")).group(1))
-        got_mort = float(re.search(r"multiply = (-?[\d.]+)", _top_level(values, "gw_disp_penalty_mortality_pct")).group(1))
-        self.assertEqual(got_sol, sol)
-        self.assertEqual(got_mort, mort * 100)
+        for name in ("gw_disp_penalty_drought_pct", "gw_disp_penalty_heatwave_pct"):
+            self.assertRegex(_top_level(values, name),
+                             r"^\s*value = gw_warming_penalty_scale_display\s*multiply = (-?[\d.]+)\s*$")
+        got_drought = float(re.search(r"multiply = (-?[\d.]+)", _top_level(values, "gw_disp_penalty_drought_pct")).group(1))
+        got_heatwave = float(re.search(r"multiply = (-?[\d.]+)", _top_level(values, "gw_disp_penalty_heatwave_pct")).group(1))
+        self.assertEqual(got_drought, drought * 100)
+        self.assertEqual(got_heatwave, heatwave * 100)
         # The World Climate entry declares the modifier at the felt anomaly floored at 0 (#1404, #1448), and
         # the cell's scale is the same figure.
         world = os.path.join(REPO, "common", "journal_entries", "je_world_climate.txt")
@@ -446,8 +450,8 @@ class PenaltyCellTest(unittest.TestCase):
                                        r"\s*min = 0\s*\}")
         self.assertRegex(_top_level(values, "gw_warming_penalty_scale_display"),
                          r"^\s*value = temperature_anomaly_display\s*min = 0\s*$")
-        self.assertIn("gw_disp_penalty_sol", _loc_value("gw_ov_penalty_word"))
-        self.assertIn("gw_disp_penalty_mortality_pct", _loc_value("gw_ov_penalty_third"))
+        self.assertIn("gw_disp_penalty_drought_pct", _loc_value("gw_ov_penalty_word"))
+        self.assertIn("gw_disp_penalty_heatwave_pct", _loc_value("gw_ov_penalty_third"))
         # The anomaly itself is the temperature row's; the cell no longer repeats it.
         self.assertNotIn("gw_warming_penalty_scale_display", _loc_value("gw_ov_penalty_word"))
 

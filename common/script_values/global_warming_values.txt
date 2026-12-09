@@ -565,20 +565,24 @@ gw_world_n_fossil_fuel_tariffs_display = {
 # Warming modifier's lines at today's scale, figures the temperature row
 # doesn't already give. The per-degree values are the global_warming static
 # modifier's (common/static_modifiers/extra_modifiers.txt:
-# state_standard_of_living_add = -1.0, state_mortality_mult = 0.05), which the
-# journal entry applies with multiplier = temperature_anomaly_display;
-# test_global_warming_layout.PenaltyCellTest holds the two equal.
+# state_harvest_condition_drought_impact_mult = 0.25,
+# state_harvest_condition_heatwave_impact_mult = 0.5), which the journal entry
+# applies with multiplier = temperature_anomaly_display;
+# test_global_warming_layout.PenaltyCellTest holds them equal. The modifier keeps
+# the weather alone since Unified Local Climate (2026-12-09): a state's mortality
+# and standard of living are its Local Climate's.
 # Scope: any
 # ----------------------------------------------------------------------------
-gw_disp_penalty_sol = {
+# In percent: 0.25 a degree.
+gw_disp_penalty_drought_pct = {
 	value = gw_warming_penalty_scale_display
-	multiply = -1.0
+	multiply = 25
 }
 
-# In percent: 0.05 a degree.
-gw_disp_penalty_mortality_pct = {
+# In percent: 0.5 a degree.
+gw_disp_penalty_heatwave_pct = {
 	value = gw_warming_penalty_scale_display
-	multiply = 5
+	multiply = 50
 }
 
 # Country scope: the country's emissions this year as the sum of its states' snapshots, just taken

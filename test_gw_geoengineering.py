@@ -373,9 +373,10 @@ class PolicyTest(unittest.TestCase):
             "value": "0", "if": {"limit": {"gw_country_in_monsoon_region": "yes"}, "add": "gw_aerosol_mask"}})
         monsoon = load(MODIFIERS)["gw_aerosol_monsoon_modifier"]
         warming = load(MODIFIERS)["global_warming"]
-        # Half the farm relief back, none of the drought relief, per degree masked.
-        self.assertEqual(float(monsoon["building_group_bg_agriculture_throughput_add"]),
-                         float(warming["building_group_bg_agriculture_throughput_add"]) / 2)
+        # Per degree masked: -5% farms, part of the relief a cooler climate brings farms through Local Climate's
+        # heat stress (global_warming has no farm line since Unified Local Climate), and none of the drought relief.
+        self.assertNotIn("building_group_bg_agriculture_throughput_add", warming)
+        self.assertEqual(float(monsoon["building_group_bg_agriculture_throughput_add"]), -0.05)
         self.assertEqual(monsoon["state_harvest_condition_drought_impact_mult"],
                          warming["state_harvest_condition_drought_impact_mult"])
 

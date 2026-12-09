@@ -1512,8 +1512,9 @@ aerosol_injection_cost_modifier = {
 # The haze weakens the summer monsoons (Geoengineering). A scaling modifier on
 # the journal entry of a country whose capital lies in a monsoon region
 # (gw_country_in_monsoon_region), at the aerosol mask in degrees: per degree
-# masked, half the farm relief the mask brings back and none of its drought
-# relief (the global_warming modifier is -10% farms, +25% droughts a degree).
+# masked, -5% farms, part of the relief a cooler climate brings farms through
+# Local Climate's heat stress, and none of the mask's drought relief (the
+# global_warming modifier is +25% droughts a degree).
 gw_aerosol_monsoon_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	building_group_bg_agriculture_throughput_add = -0.05
