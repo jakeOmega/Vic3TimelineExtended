@@ -4770,7 +4770,8 @@ def render_politics_effects(plan: Plan) -> str:
             "# Scope: a company, the spender, scope:te_pa_cm_part_ig the interest group one part of its patronage goes",
             "# to (pa7, the split; te_pa_cm_pat_part): the part onto the group's total, its secret part onto the firm's",
             "# record for the group (te_pa_cms_<group>), so an exposure takes it back from the group it was given to,",
-            "# and its open part onto the other record (te_pa_pu_<group>)."]),
+            "# and its open part onto the other record (te_pa_pu_<group>; an organization's onto its country's",
+            "# te_pa_pom_<group> and its own te_pa_pu_<group>)."]),
         per_group("te_pa_gen_cms_take", "te_pa_cms_take_one", [
             "# Scope: a company whose secret campaign money was exposed (scope:te_pa_home its country): what it bought",
             "# each group off that group's patronage total."]),
@@ -4783,9 +4784,11 @@ def render_politics_effects(plan: Plan) -> str:
             "# money backs (te_pa_cm_cmp_part; te_pa_cm_pick): the money and the momentum that part bought onto the",
             "# party's record for this election."]),
         per_group("te_pa_gen_pu_quarter", "te_pa_pu_quarter_one", [
-            "# Scope: a company, the quarter: what its open money gave each group fades with the group's total (pa7)."]),
+            "# Scope: a company or an organization (a movement actor), the quarter: what its open money gave each group",
+            "# fades with the group's total (pa7; an organization's for its page's Political Ties)."]),
         per_group("te_pa_gen_pu_clear", "te_pa_pu_clear_one", [
-            "# Scope: a company: its records of what its open money gave each group go (the clear)."]),
+            "# Scope: a company or an organization: its records of what its open money gave each group go (a firm's",
+            "# clear; an organization's suspend, te_pa_ma_suspend)."]),
         per_group("te_pa_gen_campaign_clear", "te_pa_cmp_clear_one", [
             "# Scope: a country, an election settled (te_pa_election_settle): every party's record of campaign money."]),
         per_group("te_pa_gen_pol_view_rebuild", "te_pa_pol_view_one", [
@@ -4893,13 +4896,13 @@ def render_politics_values(plan: Plan) -> str:
             + "\n".join(_tie_value(plan, *spec) for spec in TIE_VALUES))
 
 
-# Playtest notes U1 (2026-12-03): a firm's page's Political Ties (te_pa_ties_row) ranks the groups by what the firm's
-# open money gave each, and reads each group's patronage figures. Each is an interest group's value read from a record
+# Playtest notes U1 (2026-12-03): a firm's page's Political Ties (te_pa_ties_row; an organization's since 2026-12-09,
+# te_pa_ties_rank) ranks the groups by what the actor's open money gave each, and reads each group's patronage figures. Each is an interest group's value read from a record
 # kept per group: (its name, the record's holder, the record's name before the group's key, its comment).
 TIE_VALUES = (
     ("te_pa_gen_tie_pu", "scope:te_pa_tie_firm", "te_pa_pu_",
-     ["# Scope: an interest group, with scope:te_pa_tie_firm a firm: the patronage the firm's open money gave the group",
-      "# (te_pa_pu_<group>, units, fading as the group's total does), 0 with none."]),
+     ["# Scope: an interest group, with scope:te_pa_tie_firm a firm or an organization: the patronage its open money",
+      "# gave the group (te_pa_pu_<group>, units, fading as the group's total does), 0 with none."]),
     ("te_pa_gen_tie_pat", "owner", "te_pa_pat_",
      ["# Scope: an interest group: its patronage on its country (te_pa_pat_<group>, units, from every firm and",
       "# organization, open and secret), 0 with none."]),

@@ -408,11 +408,18 @@ class RowsTest(unittest.TestCase):
         p = ParadoxFileParser()
         lc_parsed = p.parse_object(p.tokenize("{" + lc_text + "}"))[0]
         bodies += [lc_parsed[k][1] for k in ("te_pa_lc_row_copy", "te_pa_lc_head_zero", "te_pa_lc_head_add")]
-        # Playtest notes U1: the firm branch calls te_pa_ties_row, whose places (te_pa_ties_slot, te_pa_ties_mark; K 1
-        # to 3) write the Political Ties' fields
+        # Playtest notes U1: the firm branch calls te_pa_ties_row, whose places (te_pa_ties_rank, then te_pa_ties_slot
+        # and te_pa_ties_mark, K 1 to 3) write the Political Ties' fields; since 2026-12-09 an organization's
+        # te_pa_org_row_copy calls te_pa_ties_rank too (test_an_organizations_row_ranks_its_ties, below)
         politics = (ROOT / "common/scripted_effects/te_pa_politics_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
-        bodies.append(p.parse_object(p.tokenize("{" + politics + "}"))[0]["te_pa_ties_row"][1])
+        politics_parsed = p.parse_object(p.tokenize("{" + politics + "}"))[0]
+        bodies += [politics_parsed["te_pa_ties_row"][1], politics_parsed["te_pa_ties_rank"][1]]
+        cls.org_row_copy_calls = {k for k, _ in walk(org_parsed["te_pa_org_row_copy"][1])}
+        cls.ties_rank_writes = {dict(items(v))["name"] for k, v in walk(politics_parsed["te_pa_ties_rank"][1])
+                                if k == "set_variable"}
+        cls.ties_rank_slots = [dict(items(v)) for k, v in walk(politics_parsed["te_pa_ties_rank"][1])
+                               if k == "te_pa_ties_slot"]
         for k in (1, 2, 3):
             p = ParadoxFileParser()
             parsed = p.parse_object(p.tokenize("{" + politics.replace("$K$", str(k)) + "}"))[0]
@@ -458,6 +465,28 @@ class RowsTest(unittest.TestCase):
         self.assertTrue(reads, "the custom loc reads row variables")
         missing = {name: where for name, where in reads.items() if name not in self.written}
         self.assertEqual(missing, {}, "a row variable the tab reads that te_pa_row_sync never writes")
+
+    def test_an_organizations_row_ranks_its_ties(self):
+        # The owner, 2026-12-08: "Movements should probably get a political ties and patronage section to match
+        # firms". The movement page's Its Patronage reads the same places as a firm's (te_pa_r_tie_n and each place's
+        # group and figures), so the organization's row copy writes them through the firm's ranking.
+        self.assertIn("te_pa_ties_rank", self.org_row_copy_calls)
+        self.assertEqual(self.ties_rank_writes, {"te_pa_r_tie_n"})
+        self.assertEqual(self.ties_rank_slots, [{"K": str(k), "POS": str(k - 1)} for k in (1, 2, 3)])
+        gui = (ROOT / "gui/te_pa_movement.gui").read_text(encoding="utf-8-sig")
+        page = gui[gui.index("type te_pa_ma_page_ties = flowcontainer {"):]
+        page = page[:page.index("\n\t}\n")]
+        read = set(re.findall(r"(?:Var\('|GetVariableValue\('|HasVariable\(')(te_pa_r_tie_\w+)", page))
+        self.assertEqual(read, {"te_pa_r_tie_n"})
+        loc = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        for k in (1, 2, 3):
+            with self.subTest(place=k):
+                self.assertIn(f'text = "te_pa_ties_pat_{k}"', page)
+                self.assertIn(f'tooltip = "te_pa_oties_pat_{k}_tt"', page)
+                tip = re.search(rf'^ te_pa_oties_pat_{k}_tt:0 "(.*)"$', loc, re.M).group(1)
+                for field in re.findall(r"(te_pa_r_tie_\w+)", tip):
+                    self.assertIn(field, self.written)
+                self.assertIn(f"te_pa_oties_why_{k}", tip)
 
     def test_the_sync_copies_the_firm_and_the_figures_task_3_shows(self):
         for name in ("te_pa_r_firm", "te_pa_r_goal", "te_pa_r_reason", "te_pa_r_reason_val", "te_pa_r_reason_good",

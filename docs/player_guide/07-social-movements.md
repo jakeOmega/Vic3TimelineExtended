@@ -337,8 +337,11 @@ its currencies and its holdings at the left; its petition, your requests and
 actions, its aims, its militancy term by term and its Political Ties in the
 middle; its privileges and liabilities and its recent lines at the right.
 Political Ties names the group it speaks for, the group of its voice (the
-character who speaks for it) and the law it demands, and says which group its
-open money goes to. Other movements
+character who speaks for it) and the law it demands. Under Its Patronage it
+lists, as a firm's page does, up to three groups its open money still gives
+patronage, each with the political strength that money gives the group, and
+says which group its money would go to while it gives none; money given in
+secret is not counted there. Other movements
 have no organization. The Private Actors rule pauses organizations when it is
 switched off, and they carry on from where they were when it is switched back
 on.

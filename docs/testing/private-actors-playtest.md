@@ -5507,7 +5507,7 @@ Political Ties, the grant tiles' words take color, and the header's icon shows i
      the whole table.
 964. **A movement's Political Ties.** Its Group, its voice's group (or that it has no voice), its law while it has a
      Demand, and under Its Patronage the line naming the group its open money goes to. The header no longer names its
-     group.
+     group. (Since items 976 to 981 that line shows only while its money has given none; with some, its figures.)
 965. **Tiles and the header's icon.** On our own page a grant tile reads Available in green or Unavailable in red. The
      icon at the head of a firm's and a movement's page shows a small arrow at its lower right; a click anywhere on it,
      arrow included, closes the window and opens the company or the movement, as before.
@@ -5544,15 +5544,46 @@ Political Ties, the grant tiles' words take color, and the header's icon shows i
      are closed.
 975. **The AI.** In an observer run, no AI government imposes any of the four.
 
-### Era names on the tiles, and bureaucracy given (items 976 to 978; 2026-12-09)
+### A movement's patronage by group (items 976 to 981; 2026-12-09)
 
-976. **The tile's name.** A firm's grant picker in 1836: each tile reads the grant's first-era name (Purveyance Charter,
+The owner, 2026-12-08: "Movements should probably get a political ties and patronage section to match firms". Each
+organization now keeps what its open money gave each group, as a firm does, and its page's Its Patronage shows up to
+three groups with figures (`private_actors.md` § The Window, "Political Ties"). A plain build serves: a country whose
+Electoral Finance law allows open money, a Union past Moderate with Funds, and a firm that patronizes the same group;
+let a few quarters pass outside an election. Nothing here has been seen in game.
+
+976. **The lines.** After the organization's first patronage spend, Its Patronage on its page shows its group, "<group>:
+     +x% political strength", in place of the line naming where its money goes. Hover it: the organization's share of
+     all the group's patronage, the group's whole figure from patronage and the organization's part, which equals the
+     share times the whole, and "because it is the group the organization speaks for". The whole figure matches the
+     group's row in the tab's Politics section, and the share matches that row's hover line for "Movements'
+     organizations" when it is the only organization giving to the group.
+977. **Two and three groups.** Ask the organization to Back the Groups in Government, and later to Back This Law, each
+     outside an election, so its money reaches other groups: up to three lines, the largest first. The newest line's
+     hover says the government asked it to back the groups in government (or the law being enacted); an older group's
+     says its patronage comes from earlier money and is fading.
+978. **It fades with the totals.** Once its money stops reaching a group (its Funds run dry, or it gives elsewhere):
+     each quarter its figures there fall with the group's whole figure, its share staying put while no one else gives,
+     and the line goes once the group's patronage is gone; "Its open money gives no patronage now" and the group it would go to come back. A
+     firm's lines for the same group fall alike, and the firm's and the organization's shares never add to more than
+     the whole.
+979. **Secret money stays hidden.** A Militant organization under Donation Limits gives in secret: the group's whole
+     figure rises, the organization's part does not, and the Politics section still counts it under "Given in secret".
+980. **Disbanding and re-forming.** Let the organization's movement disband, then re-form: the new page reads "Its open
+     money gives no patronage now" until it spends again, while the group's whole figure keeps its earlier patronage,
+     fading. The same after a displacement from an identity slot, and after an uprising of the movement wins.
+981. **The rule off and on.** Switch the rule off and on again in the same quarter: the lines come back with their
+     figures, which have not faded while it was off (neither has the group's whole figure).
+
+### Era names on the tiles, and bureaucracy given (items 982 to 984; 2026-12-09)
+
+982. **The tile's name.** A firm's grant picker in 1836: each tile reads the grant's first-era name (Purveyance Charter,
      Trade Self-Regulation, Overseas Company Charter), the same name its popup's buttons give. After the era technology,
      the later name (Standing State Contract, then Standing Procurement). Nothing is cut with "..." where it could
      shrink instead.
-977. **The longest names.** "Special Economic Zone Charter", "Extraterritorial Concession", "Workplace Compliance
+983. **The longest names.** "Special Economic Zone Charter", "Extraterritorial Concession", "Workplace Compliance
      Monitor" and "Bar on Political Subscriptions" fit the tile's box on two lines, in a smaller type; no word overruns
      the tile's edge, and the status word beneath stays clear.
-978. **Gives.** Regulatory Self-Governance's popup shows its bureaucracy row as "Gives 12 bureaucracy" (a positive
+984. **Gives.** Regulatory Self-Governance's popup shows its bureaucracy row as "Gives 12 bureaucracy" (a positive
      figure), both before the grant and once held; its hover says it gives bureaucracy rather than taking it, at 10% of
      a level. The grant's line hover and its concept say "gives", with no negative upkeep anywhere.

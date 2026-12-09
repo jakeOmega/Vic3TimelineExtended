@@ -519,6 +519,13 @@ MA_DERIVED_FIELDS: tuple = (
     # (te_pa_pv_media_apply, te_pa_orgv_rally_apply) and dropped where it goes; a movement restored without the
     # modifier has it applied again at its quarter before anything reads the rung (the pv_movement_sum self-check)
     "te_pa_pv_media_m", "te_pa_org_rally_m",
+    # the movement page's Political Ties (the owner, 2026-12-08: "Movements should probably get a political ties and
+    # patronage section to match firms"): what its open money gave each group (te_pa_pu_<group>, one an interest group
+    # type, the firms' name; "*" classes every group's), added at each patronage spend and faded at the country's
+    # quarter, and its last patronage spend's group, share and marks (te_pa_cmx_a, _sh_a, _why_a, written afresh at
+    # each). Not mirrored: the tally fades on its country while a record waits, so te_pa_ma_suspend drops all four and
+    # a re-formed organization starts with none (its patronage stays in its country's te_pa_pom_<group>)
+    "te_pa_pu_ig_*", "te_pa_cmx_a", "te_pa_cmx_sh_a", "te_pa_cmx_why_a",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).

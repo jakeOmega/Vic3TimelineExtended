@@ -463,7 +463,8 @@ te_pa_ma_attach = {
 # hosted is not to be mirrored (te_pa_gen_ma_mirror_clear clears its mirror); a revolution's winner's own record gives
 # way to the nation's, which the restore has just copied over its mirror. Always: its ledger lines marked gone, its own
 # last line among them (its kind stays on it, so the kind test reads it to the last); its row let go by any country
-# viewing it, then destroyed and taken off te_pa_ma_rows; te_pa_init and te_pa_turn_in removed, so the object never
+# viewing it, then destroyed and taken off te_pa_ma_rows; its records of the patronage its open money gave each group
+# dropped (te_pa_pu_<group>, the page's Political Ties); te_pa_init and te_pa_turn_in removed, so the object never
 # carries a live record. A movement actor declares no move and stands for no election until S5, which adds
 # te_pa_actions_clear here when it opens them to one.
 te_pa_ma_suspend = {
@@ -525,6 +526,14 @@ te_pa_ma_suspend = {
 		}
 		remove_variable = te_pa_row
 	}
+	# The movement page's Political Ties: what its open money gave each group (te_pa_pu_<group>) and its last patronage
+	# spend's note (te_pa_cmx_a, _sh_a, _why_a) go, never mirrored, so a re-formed organization starts with none and no
+	# record left on a live movement (a displacement, the host switched off) comes back unfaded. Its patronage stays in
+	# its country's totals (te_pa_pat_<group>, te_pa_pom_<group>), fading there.
+	te_pa_gen_pu_clear = yes
+	te_pa_drop = { VAR = te_pa_cmx_a }
+	te_pa_drop = { VAR = te_pa_cmx_sh_a }
+	te_pa_drop = { VAR = te_pa_cmx_why_a }
 	te_pa_drop = { VAR = te_pa_init }
 	te_pa_drop = { VAR = te_pa_turn_in }
 }

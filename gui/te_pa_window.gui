@@ -2831,16 +2831,6 @@ types te_pa_window_types
 		}
 	}
 
-	### The state's actions on the firm itself, after its holdings (§ 6.6: an
-	### action sits under the holding it acts on, and the rest here): what is
-	### under way (a case, an inquiry, an arbitration, a relief line), then
-	### Inquiry and Audit the Regulator (each looks for what the state cannot
-	### see, and a secret holding has no card), Send Troops and Arbitrate (on
-	### its workers at its seat), and End the Relief Line while one runs.
-	### Under te_own_country_only and the observer test, rooted on the player
-	### with the row as te_pa_row; each grayed with its reasons and its effect
-	### on its hover.
-
 	### Privileges and Liabilities (the privileges spec § 11; te_pa_pv_effects.txt): the firm's Entrenchment and Burden, then its grants as a grid of tiles (the grant picker, te_pa_pv_grid_firm, generated), each opening the popup (te_pa_pv_popup) that shows what the grant does here and holds its buttons: grant, impose, revoke and lift, the folded four's among them (Grant a Charter and the Levy).
 	type te_pa_page_grants = flowcontainer {
 		direction = vertical
@@ -2869,8 +2859,14 @@ types te_pa_window_types
 	}
 
 	### The state's actions on the firm itself (§ 6.6), as an organization's
-	### page names its own (te_pa_osa_page_heading): what is running, then the
-	### buttons. The actions on a holding sit on its card.
+	### page names its own (te_pa_osa_page_heading): what is running (a case,
+	### an inquiry, an arbitration, a relief line), then the buttons: Inquiry
+	### and Audit the Regulator (each looks for what the state cannot see, and
+	### a secret holding has no card), Send Troops and Arbitrate (on its
+	### workers at its seat), and End the Relief Line while one runs. The
+	### actions on a holding sit on its card. Under te_own_country_only and
+	### the observer test, rooted on the player with the row as te_pa_row;
+	### each grayed with its reasons and its effect on its hover.
 	type te_pa_page_firm = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes

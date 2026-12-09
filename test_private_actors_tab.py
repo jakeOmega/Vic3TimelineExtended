@@ -31,11 +31,10 @@ CORE_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_core_values.t
 CONCEPTS = os.path.join(REPO, "common", "game_concepts", "extra_concepts.txt")
 
 # The longest a printed figure can be: a count two digits, a currency (0 to
-# 100) three, a share four ("100%"), money five ("99.9K").
+# 100) three, a share four ("100%").
 NUMBER = "99"
 CURRENCY = "100"
 SHARE = "100%"
-MONEY = "999.9M"
 # The holdings a company holds (§ 4.4), each a strength te_pa_r_<h> on the row.
 HOLDINGS = ("cartel", "reg", "press", "town", "lab", "found")
 # The goals in code order (te_pa_goal 1-8).
@@ -177,16 +176,6 @@ class WidthTest(_Budget, unittest.TestCase):
         self.assertIn("maximumsize = { 236 -1 }", cell)
         self.assertIn("multiline = yes", cell)     # a goal's name or an executive's wraps
         self.fits("te_pa_row_exec_none", 236, "row")
-
-    def test_the_currencies(self):
-        cur = _type_body(self.gui, "te_pa_currency")
-        self.assertIn("maximumsize = { 156 -1 }", cur)
-        self.assertIn("size = { 156 8 }", cur)
-        self.assertEqual(3 * 156 + 2 * 6, 480)
-        self.fits("te_pa_row_funds", 156, "row", MONEY)
-        self.fits("te_pa_row_funds_small", 156, "row", "999")
-        self.fits("te_pa_row_conn", 156, "row", CURRENCY)
-        self.fits("te_pa_row_stand", 156, "row", CURRENCY)
 
     def test_the_detail_cells(self):
         self.fits("te_pa_det_share", 236, "row", SHARE)
@@ -406,7 +395,7 @@ class StructureTest(unittest.TestCase):
         key a row or a ledger line shows reads its ScriptContainer (or a company or state reached from it), or
         GetPlayer under the guard, never the tab's Country."""
         # (the firm's page in the window, the second pass's Task W2: test_private_actors_window.py's WindowTest)
-        types = ("te_pa_firm_row", "te_pa_goal_held_icon", "te_pa_holding_chips", "te_pa_currency",
+        types = ("te_pa_firm_row", "te_pa_goal_held_icon", "te_pa_holding_chips",
                  "te_pa_ledger_row", "te_pa_row_bar", "te_pa_firm_open_button",
                  # the roster's expanded view (test_private_actors_window.py's RosterViewTest)
                  "te_pa_firm_row_expanded", "te_pa_rx_currency", "te_pa_rx_chips", "te_pa_rx_chip")
