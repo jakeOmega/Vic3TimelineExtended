@@ -5587,3 +5587,46 @@ let a few quarters pass outside an election. Nothing here has been seen in game.
 984. **Gives.** Regulatory Self-Governance's popup shows its bureaucracy row as "Gives 12 bureaucracy" (a positive
      figure), both before the grant and once held; its hover says it gives bureaucracy rather than taking it, at 10% of
      a level. The grant's line hover and its concept say "gives", with no negative upkeep anywhere.
+
+### The five organization privileges (items 985 to 996; 2026-12-09)
+
+985. **The grid.** A recognized organization's privileges fill two rows of four; "Sole Recognized Body", "Grant-in-Aid",
+     "Special Constabulary", "Communal Self-Administration" and "Reserved Seats" (in 1836) each sit inside the tile's
+     name box, on two lines at most. The five new tiles draw borrowed icons until their paint run.
+986. **Exclusive Representation.** Grant it to the one recognized organization backing its group: its open body's
+     ceiling hover shows +20, its dues line in the Funds hover rises by half, its militancy hover shows −5 on the
+     privileges line, and it earns 20 Favor. A second organization backing the same group: its open body's ceiling
+     hover shows −15, and Recognize (and talks' recognition term) is closed with a line naming the rival's grant.
+     Recognize two organizations of one group first: Exclusive Representation's button is closed for both and says why.
+987. **Corporatized Unions.** Under it the Exclusive Representation line in the law's tooltip shows its authority
+     upkeep a quarter lower, and the grant's popup reads the lower figure.
+988. **Public Funding.** Grant it to a Moderate organization: the Budget breakdown's Privileges line grows by half its
+     dues a week; at its quarter its Funds hover shows the payment on the "other" line, and its militancy −5. Revoke it
+     mid-quarter: the weeks already paid are credited before it ends (587). Let it go Underground: it lapses (588) at
+     once, its last payment credited.
+989. **Auxiliary Deputization.** Grant it to a Moderate organization below the armed wing's stage: its armed wing opens
+     (and shows) at once, its ceiling hover +20, and Prosecute its leaders is closed with a line naming the grant. Every
+     other organization of the country shows −10 on its cells' and armed wing's ceilings; two holders show it on each
+     other. Enact Anarchy: it lapses at the month (591).
+990. **Delegated Administration.** Grant it to a recognized organization: the bureaucracy row reads "Gives" with a
+     positive figure (15% of a level), the open body's ceiling hover +15, Connections +5 a year more, Standing's
+     anchor +10 and militancy −10. Revoke its recognition: it lapses at once (594), and the bureaucracy given goes the
+     same month.
+991. **Guaranteed Representation.** Grant it to an organization whose group is out of government: its militancy
+     hover's lockout term goes and the share-of-power term reads as for a governing group; Standing's government term
+     the same; its group's clout rises by a tenth (the group's hover names the modifier). Two of the group's
+     organizations holding it give one modifier, not two. Refuse its petition: it waits half as long to petition again,
+     and the Refuse button's hover says so.
+992. **The line.** Hold two weight-2 privileges on one organization (say Exclusive Representation and Delegated
+     Administration): the card reads Entitled the day the second is held, and § 8.2's Demand far end, its talks
+     refusal and counter-polarization (items 880 to 885) can now be checked on an organization.
+993. **Ban.** Ban an organization holding Public Funding, Deputization and Guaranteed Representation: all three end at
+     once with their ledger lines (588, 591, 597), and their buttons say why they are closed.
+994. **Revoking.** Each Revoke button costs Grievance, Favor and its group's approval at the table's figures (3, −30,
+     −3 for a weight-2 grant; 2, −20, −2 for Public Funding), each × the tenure factor, with ledger 584, 587, 590, 593,
+     596.
+995. **Era names.** After the era technologies, each tile and popup button reads the later name (Exclusive
+     Representation then Designated Social Partner; State Subsidy then Core Public Funding; Auxiliary Police then
+     Volunteer Security Auxiliary; Delegated Administration then Devolved Service Delivery; Functional Representation
+     then Guaranteed Representation).
+996. **The AI.** In an observer run, no AI government grants any of the five.
