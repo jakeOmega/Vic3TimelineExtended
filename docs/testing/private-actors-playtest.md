@@ -5408,8 +5408,8 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
      the actions' modifier. A firm at Standing 30 or above reads "None, at its Standing", and imposing costs no approval.
      No cost line reads "some approval" (the Levy's included); Proscription's column has no Approval row.
 941. **Bureaucracy scales.** Golden Share on a firm with about 2% of the buildings in a country of 10 million people
-     in incorporated states: Privilege Bureaucracy rises by about 10 (a level's 100 × 10%); in one of 50 million, about
-     50; in one of 500,000, 1 (the floor of 10 × 10%). A firm with 8% of the buildings takes double, one with 0.5% half.
+     in incorporated states: Privilege Bureaucracy rises by about 50 (a level's 100 × 50%); in one of 50 million, about
+     250; in one of 500,000, 5 (the floor of 10 × 50%). A firm with 8% of the buildings takes double, one with 0.5% half.
      The upkeep row's hover gives the share, the level and the size. An organization's oversight follows its
      movement's support against 10%.
 942. **The level for the player.** As the player, the level follows a month after incorporating a large state (a
@@ -5443,9 +5443,9 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
      hold an Overseas Charter from the first month, with a ledger line once the country's ledger exists, and the country
      paid no Favor for it. An older save: the same firms hold it after the first month, once (`te_pa_pv_v2`).
 950. **The give-back.** Grant Regulatory Autonomy to a firm in a country with no other grant: the Budget's
-     bureaucracy shows a line from the privileges' give-back, about 10% of an institution level times the firm's size,
+     bureaucracy shows a line from the privileges' give-back, about 50% of an institution level times the firm's size,
      with a positive flag icon; the popup's held upkeep row reads a negative bureaucracy figure and its hover says it
-     is given back. Add Golden Share on another firm (10%): the give-back nets to about nothing and neither modifier
+     is given back. Add Golden Share on another firm (50%): the give-back nets to about nothing and neither modifier
      line shows a stray 0. Revoke it: the give-back line goes the same month.
 951. **Self-governance's limits.** With Regulatory Autonomy held, Audit the Regulator is greyed out with its reason,
      Special Oversight's buttons say they can't stand beside it, and the captured regulator's ceiling hover shows +20

@@ -34814,15 +34814,15 @@ te_pa_gen_pv_rvf_proc = { value = te_pa_gen_pv_proc_rv_favor multiply = te_pa_ge
 te_pa_gen_pv_rva_proc = { value = te_pa_gen_pv_proc_rv_appr multiply = te_pa_gen_pv_rv_mult_proc round = yes min = te_pa_pv_appr_most_neg }
 
 # rsg: Regulatory Self-Governance: the industry writes and polices its own rules. Its captured regulator's
-# ceiling +20 and no audit of it; it gives the state's bureaucracy back, a tenth of an institution level for a
-# firm of middling size (the owner: "great!"), a negative upkeep; never beside Special Oversight; the groups
-# hostile to business resent it.
+# ceiling +20 and no audit of it; it gives the state's bureaucracy back, half an institution level for a firm
+# of middling size (a tenth until the owner's 5x of every grant's bureaucracy, 2026-12-09), a negative upkeep;
+# never beside Special Oversight; the groups hostile to business resent it.
 te_pa_gen_pv_rsg_weight = 1
 te_pa_gen_pv_rsg_rv_griev = 2
 te_pa_gen_pv_rsg_rv_favor = -20
 te_pa_gen_pv_rsg_rv_appr = -2
 te_pa_gen_pv_gfv_rsg = { value = te_pa_gen_pv_rsg_weight multiply = te_pa_pv_grant_favor }
-te_pa_gen_pv_rsg_bur_share = -0.1
+te_pa_gen_pv_rsg_bur_share = -0.5
 te_pa_gen_pv_rsg_up_bur = { value = te_pa_gen_pv_rsg_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_age_rsg = {
 	value = 0
@@ -35020,7 +35020,7 @@ te_pa_gen_pv_rva_llc = { value = te_pa_gen_pv_llc_rv_appr multiply = te_pa_gen_p
 # (the larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap
 # halved.
 te_pa_gen_pv_ovs_weight = 1
-te_pa_gen_pv_ovs_bur_share = 0.2
+te_pa_gen_pv_ovs_bur_share = 1.0
 te_pa_gen_pv_ovs_up_bur = { value = te_pa_gen_pv_ovs_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_ovs_up_auth = 50
 te_pa_gen_pv_age_ovs = {
@@ -35056,7 +35056,7 @@ te_pa_gen_pv_neg_ovs = { value = 0 if = { limit = { has_variable = te_pa_pv_ovs 
 # gold: Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the
 # treasury each quarter, by the Levy's route; Boldness -5.
 te_pa_gen_pv_gold_weight = 1
-te_pa_gen_pv_gold_bur_share = 0.1
+te_pa_gen_pv_gold_bur_share = 0.5
 te_pa_gen_pv_gold_up_bur = { value = te_pa_gen_pv_gold_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_age_gold = {
 	value = 0
@@ -35152,7 +35152,7 @@ te_pa_gen_pv_years_levy = { value = te_pa_gen_pv_age_levy divide = 12 floor = ye
 # ceilings -15, Security Abroad's pressure halved, no petition for protection abroad; never beside an
 # Extraterritorial Charter (the owner: "Investment Screening for this last one").
 te_pa_gen_pv_scr_weight = 1
-te_pa_gen_pv_scr_bur_share = 0.1
+te_pa_gen_pv_scr_bur_share = 0.5
 te_pa_gen_pv_scr_up_bur = { value = te_pa_gen_pv_scr_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_scr_up_auth = 50
 te_pa_gen_pv_age_scr = {
@@ -35189,7 +35189,7 @@ te_pa_gen_pv_neg_scr = { value = 0 if = { limit = { has_variable = te_pa_pv_scr 
 # agreement a regulated return, Survival's pressure halved; cheaper under Regulated Utilities and
 # Interventionism.
 te_pa_gen_pv_util_weight = 1
-te_pa_gen_pv_util_bur_share = 0.1
+te_pa_gen_pv_util_bur_share = 0.5
 te_pa_gen_pv_util_up_bur = { value = te_pa_gen_pv_util_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_util_up_auth = 50
 te_pa_gen_pv_age_util = {
@@ -35227,7 +35227,7 @@ te_pa_gen_pv_neg_util = { value = 0 if = { limit = { has_variable = te_pa_pv_uti
 # or Cooperative Ownership; the Industrialists resent it imposed (the owner: "Great ideas!", the workforce
 # being what no other grant restrained).
 te_pa_gen_pv_lcd_weight = 1
-te_pa_gen_pv_lcd_bur_share = 0.1
+te_pa_gen_pv_lcd_bur_share = 0.5
 te_pa_gen_pv_lcd_up_bur = { value = te_pa_gen_pv_lcd_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_lcd_up_auth = 50
 te_pa_gen_pv_age_lcd = {
@@ -35342,7 +35342,7 @@ te_pa_gen_pv_pat_rv_griev = 2
 te_pa_gen_pv_pat_rv_favor = -20
 te_pa_gen_pv_pat_rv_appr = -2
 te_pa_gen_pv_gfv_pat = { value = te_pa_gen_pv_pat_weight multiply = te_pa_pv_grant_favor }
-te_pa_gen_pv_pat_bur_share = 0.2
+te_pa_gen_pv_pat_bur_share = 1.0
 te_pa_gen_pv_pat_up_bur = { value = te_pa_gen_pv_pat_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_pat_up_auth = 50
 te_pa_gen_pv_age_pat = {
@@ -35598,7 +35598,7 @@ te_pa_gen_pv_adm_rv_griev = 3
 te_pa_gen_pv_adm_rv_favor = -30
 te_pa_gen_pv_adm_rv_appr = -3
 te_pa_gen_pv_gfv_adm = { value = te_pa_gen_pv_adm_weight multiply = te_pa_pv_grant_favor }
-te_pa_gen_pv_adm_bur_share = -0.15
+te_pa_gen_pv_adm_bur_share = -0.75
 te_pa_gen_pv_adm_up_bur = { value = te_pa_gen_pv_adm_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_age_adm = {
 	value = 0
@@ -35694,7 +35694,7 @@ te_pa_gen_pv_rva_rsv = { value = te_pa_gen_pv_rsv_rv_appr multiply = te_pa_gen_p
 # (the larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong
 # Privacy Rights.
 te_pa_gen_pv_ovo_weight = 1
-te_pa_gen_pv_ovo_bur_share = 0.2
+te_pa_gen_pv_ovo_bur_share = 1.0
 te_pa_gen_pv_ovo_up_bur = { value = te_pa_gen_pv_ovo_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_ovo_up_auth = 50
 te_pa_gen_pv_age_ovo = {
@@ -35827,7 +35827,7 @@ te_pa_gen_pv_upk_asm_auth = { value = te_pa_gen_pv_asm_up_auth multiply = te_pa_
 # frz: Asset Freeze: half its dues are withheld, and its holdings cost 50% more to build; never beside Public
 # Funding. A ban leaves it in force.
 te_pa_gen_pv_frz_weight = 1
-te_pa_gen_pv_frz_bur_share = 0.1
+te_pa_gen_pv_frz_bur_share = 0.5
 te_pa_gen_pv_frz_up_bur = { value = te_pa_gen_pv_frz_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_age_frz = {
 	value = 0
@@ -35858,7 +35858,7 @@ te_pa_gen_pv_upk_frz_bur = { value = te_pa_gen_pv_frz_up_bur min = 0 }
 # inj: Direct-Action Injunction: no Strike, Boycott, Disobedience or Parallel Administration; by agreement, a
 # no-strike pledge.
 te_pa_gen_pv_inj_weight = 1
-te_pa_gen_pv_inj_bur_share = 0.1
+te_pa_gen_pv_inj_bur_share = 0.5
 te_pa_gen_pv_inj_up_bur = { value = te_pa_gen_pv_inj_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_inj_up_auth = 50
 te_pa_gen_pv_age_inj = {
@@ -35893,7 +35893,7 @@ te_pa_gen_pv_neg_inj = { value = 0 if = { limit = { has_variable = te_pa_pv_inj 
 # neu: Political Neutrality Covenant: no petition for its Demand or recognition, no campaign money; imposed,
 # its Standing rests 10 lower, which an agreement spares it; never beside Guaranteed Representation.
 te_pa_gen_pv_neu_weight = 1
-te_pa_gen_pv_neu_bur_share = 0.1
+te_pa_gen_pv_neu_bur_share = 0.5
 te_pa_gen_pv_neu_up_bur = { value = te_pa_gen_pv_neu_bur_share multiply = te_pa_pv_bur_scale_value }
 te_pa_gen_pv_neu_up_auth = 50
 te_pa_gen_pv_age_neu = {
