@@ -118,3 +118,19 @@ one's +2.8% (now capped at 5.2 h), so no technology lowers comfort and every sta
 | London | With Water-tube Boiler, London's Comfort turns green, about +1%, at the next yearly refresh; about +3% by era 10's technologies | The `subtract` block in `te_climate_winter_term` |
 | A good climate keeps its draw | Guadalajara (Jalisco) reads about +10% at every era, never less as technologies arrive | The relief multiplying the draw again |
 | Relief descriptions | Winter Relief's and Winter Sun Relief's descriptions say they move the state toward a mild or bright winter's draw | |
+
+## Unified Local Climate: the climate traits trimmed (2026-12-09)
+
+Plan `docs/superpowers/plans/2026-12-09-unified-local-climate.md` D7. Local Climate now carries the climate that
+vanilla's nine climate traits counted (Northern Canadian and Siberian Terrain, seven deserts), and an `INJECT` in
+`common/state_traits/te_climate_trait_injections.txt` trims each trait to a landform residue. That an `INJECT`'s
+`modifier` block sums with vanilla's on a **state trait** hasn't been read; these two tooltips read it. No
+`TE_SELF_CHECK` stands in: every field the traits touch has other carriers in the same state (laws, buildings, Local
+Climate itself), so no figure isolates a trait's line.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Nunavut's trait tooltip** (Northern Canadian Terrain, the state panel's traits) | −10% construction, −10% infrastructure and −5% farms. **No** migration-pull line and no "0%" line | "+0%" migration pull, or vanilla's −20%/−50% lines beside the injected ones: state traits don't sum. REPLACE the nine traits, restating vanilla's block with the residue (the brief's fallback), and record the read in `scripting_best_practices.md` § "CONFIRMED: an `INJECT:` block sums" |
+| **Tarapacá's trait tooltip** (Atacama Desert; Antofagasta's reads the same) | Only +15% sulfur mines and the mod's +20% lithium mines: the four −10% climate lines net to nothing | As above. Lithium missing as well: the mining INJECT itself isn't read |
+| **Alaska** | Siberian Terrain reads −10% construction and −10% infrastructure; the tile's Building row about −19% and Farming about −15% in 1836, its Comfort about −40% | Building near −9%: the record still reads Sitka (`local_climate_generated.txt` not regenerated) |
+

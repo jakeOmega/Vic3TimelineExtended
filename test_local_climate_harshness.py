@@ -7,6 +7,8 @@ and infrastructure), Farming and Extreme Heat, mirrored in scripts/analysis/loca
     python3 -m pytest test_local_climate_harshness.py -q
 """
 import importlib.util
+import os
+import re
 import unittest
 from pathlib import Path
 
@@ -399,6 +401,97 @@ class Tile(unittest.TestCase):
         concept = loc_value("concept_local_climate_desc")
         for row in ("Building", "Farming", "Extreme heat"):
             self.assertIn(row, concept)
+
+
+TRAITS_DIR = ROOT / "common" / "state_traits"
+TRAIT_INJECTIONS = TRAITS_DIR / "te_climate_trait_injections.txt"
+# Each D7 field and the modifier type that carries it; VANILLA_CLIMATE_TRAITS and TRAIT_RESIDUE hold positive
+# percent penalties, so a field's engine value is minus a hundredth of the figure.
+TRAIT_FIELDS = {"construction": "state_construction_mult", "infrastructure": "state_infrastructure_mult",
+                "farms": "building_group_bg_agriculture_throughput_add",
+                "plantations": "building_group_bg_plantations_throughput_add",
+                "ranching": "building_group_bg_ranching_throughput_add", "migration": "state_migration_pull_mult"}
+
+
+def _block_after(text, start):
+    """The body of the brace block that opens at or after `start`."""
+    i = text.index("{", start) + 1
+    depth, j = 1, i
+    while depth:
+        c = text[j]
+        if c == "#":
+            j = text.index("\n", j)
+            continue
+        depth += {"{": 1, "}": -1}.get(c, 0)
+        j += 1
+    return text[i:j - 1]
+
+
+def trait_blocks(path, prefix=""):
+    """{trait: {modifier key: value}} for each `<prefix>state_trait_X = { modifier = { ... } }` in a file."""
+    text = path.read_text(encoding="utf-8-sig")
+    out = {}
+    for m in re.finditer(rf"(?m)^{re.escape(prefix)}(state_trait_\w+)\s*=\s*\{{", text):
+        body = _block_after(text, m.start())
+        mod = re.search(r"\bmodifier\s*=\s*\{", body)
+        lines = _block_after(body, mod.start()) if mod else ""
+        out[m.group(1)] = {k: float(v) for k, v in re.findall(r"(\w+)\s*=\s*(-?[\d.]+)", lines)}
+    return out
+
+
+def injected():
+    """Every mod INJECT into a vanilla state trait, summed across the mod's state-trait files."""
+    total = {}
+    for path in sorted(TRAITS_DIR.glob("*.txt")):
+        for trait, fields in trait_blocks(path, "INJECT:").items():
+            for key, value in fields.items():
+                total.setdefault(trait, {}).setdefault(key, 0.0)
+                total[trait][key] += value
+    return total
+
+
+class Traits(unittest.TestCase):
+    """D7: the nine vanilla climate traits hand their climate to Local Climate. INJECTs sum with vanilla's modifier
+    block (scripting_best_practices.md, "CONFIRMED: an INJECT: block sums"), so each carries residue - vanilla."""
+
+    def test_inject_nets_to_the_residue(self):
+        inject = injected()
+        for trait, vanilla in cal.VANILLA_CLIMATE_TRAITS.items():
+            for field, key in TRAIT_FIELDS.items():
+                with self.subTest(trait=trait, field=field):
+                    net = -vanilla[field] / 100 + inject.get(trait, {}).get(key, 0.0)
+                    self.assertAlmostEqual(net, -cal.TRAIT_RESIDUE[trait][field] / 100, places=9)
+
+    def test_migration_pull_cancelled(self):
+        inject = injected()
+        for trait in ("state_trait_northern_canadian_terrain", "state_trait_siberian_terrain"):
+            self.assertEqual(-cal.VANILLA_CLIMATE_TRAITS[trait]["migration"] / 100
+                             + inject[trait]["state_migration_pull_mult"], 0.0, trait)
+
+    def test_only_climate_traits_touched(self):
+        new = trait_blocks(TRAIT_INJECTIONS, "INJECT:")
+        self.assertEqual(set(new), set(cal.VANILLA_CLIMATE_TRAITS) - {"state_trait_atacama_desert"})
+        for trait, fields in new.items():
+            self.assertLessEqual(set(fields), set(TRAIT_FIELDS.values()), trait)
+            self.assertNotIn(0.0, fields.values(), f"{trait}: a zero line would show as +0%")
+        for trait, fields in injected().items():
+            if trait not in cal.VANILLA_CLIMATE_TRAITS:
+                self.assertFalse(set(fields) & set(TRAIT_FIELDS.values()), trait)
+
+    def test_pinned_vanilla_matches_the_game(self):
+        game = Path(os.environ.get("VIC3_BASE_GAME") or "/nonexistent") / "game" / "common" / "state_traits"
+        if not game.is_dir():
+            from path_constants import base_game_path
+            game = Path(base_game_path) / "game" / "common" / "state_traits"
+        if not game.is_dir():
+            self.skipTest("needs the game")
+        found = {}
+        for path in sorted(game.glob("*.txt")):
+            found.update({t: f for t, f in trait_blocks(path).items() if t in cal.VANILLA_CLIMATE_TRAITS})
+        self.assertEqual(set(found), set(cal.VANILLA_CLIMATE_TRAITS))
+        for trait, vanilla in cal.VANILLA_CLIMATE_TRAITS.items():
+            for field, key in TRAIT_FIELDS.items():
+                self.assertAlmostEqual(found[trait].get(key, 0.0), -vanilla[field] / 100, places=9, msg=(trait, field))
 
 
 if __name__ == "__main__":
