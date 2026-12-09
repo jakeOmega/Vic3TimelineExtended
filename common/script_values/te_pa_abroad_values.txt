@@ -1123,7 +1123,7 @@ te_pa_ex_lean_value = {
 }
 
 # ---------------------------------------------------------------------------
-# The Abroad section's readers (gui/te_pa_widgets.gui), country scope
+# The Abroad section's readers (gui/te_pa_tab.gui), country scope
 # ---------------------------------------------------------------------------
 
 te_pa_ab_here_n = {

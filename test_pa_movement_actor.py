@@ -37,6 +37,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 MA_VALUES = "common/script_values/te_pa_ma_values.txt"
@@ -635,7 +636,7 @@ class RowsTest(unittest.TestCase):
                         users.add(path.name)
         self.assertEqual(users, {"te_pa_core_effects.txt", "te_pa_ma_values.txt", "te_pa_ma_effects.txt"})
         # the GUI names it inside its expressions, which mask blanks: read it with the comments alone cut
-        gui = re.sub(r"#[^\n]*", "", (ROOT / "gui" / "te_pa_widgets.gui").read_text(encoding="utf-8-sig"))
+        gui = re.sub(r"#[^\n]*", "", pa_gui(ROOT))
         named = set()
         for m in re.finditer(r"(?m)^\ttype (\w+) = ", gui):
             end = gui.find("\n\ttype ", m.end())
@@ -647,22 +648,21 @@ class RowsTest(unittest.TestCase):
 
 LEDGER_EFFECTS = "common/scripted_effects/te_pa_ledger_effects.txt"
 LEDGER_VALUES = "common/script_values/te_pa_ledger_values.txt"
-WIDGETS = "gui/te_pa_widgets.gui"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 MA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 
 
 def gui_type(name: str) -> str:
-    """The body of `type name = ...` in te_pa_widgets.gui, comments stripped."""
-    source = mask(text(WIDGETS))
+    """The body of `type name = ...` in the Private Actors GUI library, comments stripped."""
+    source = mask(pa_gui(ROOT))
     m = re.search(rf"(?m)^\ttype {re.escape(name)} = \w+ \{{", source)
     assert m, f"no type {name}"
     depth, i = 0, m.end() - 1
     while True:
         depth += {"{": 1, "}": -1}.get(source[i], 0)
         if depth == 0:
-            return text(WIDGETS)[m.end():i]
+            return pa_gui(ROOT)[m.end():i]
         i += 1
 
 

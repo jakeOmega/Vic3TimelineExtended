@@ -245,17 +245,18 @@ _GUI_SYSTEMS = {
     "pa": "private_actors_icons",
 }
 _GUI_FILES = {
-    "banking": "gui/journal_entry_widgets/banking_dashboard_widget.gui",
-    "ch": "gui/journal_entry_widgets/cultural_hegemony_widget.gui",
-    "covert": "gui/journal_entry_widgets/covert_operations_widget.gui",
-    "gw": "gui/journal_entry_widgets/global_warming_widget.gui",
-    "gm": "gui/journal_entry_widgets/grand_monuments_widget.gui",
-    "st_res": "gui/journal_entry_widgets/strategic_reserve_widget.gui",
-    "nuclear": "gui/journal_entry_widgets/nuclear_overview_widget.gui",
-    "colonial": "gui/journal_entry_widgets/colonial_empire_widget.gui",
-    "space": "gui/journal_entry_widgets/space_race_widget.gui",
-    "demog": "gui/te_demographics_widgets.gui",
-    "pa": "gui/te_pa_widgets.gui",
+    "banking": ("gui/journal_entry_widgets/banking_dashboard_widget.gui",),
+    "ch": ("gui/journal_entry_widgets/cultural_hegemony_widget.gui",),
+    "covert": ("gui/journal_entry_widgets/covert_operations_widget.gui",),
+    "gw": ("gui/journal_entry_widgets/global_warming_widget.gui",),
+    "gm": ("gui/journal_entry_widgets/grand_monuments_widget.gui",),
+    "st_res": ("gui/journal_entry_widgets/strategic_reserve_widget.gui",),
+    "nuclear": ("gui/journal_entry_widgets/nuclear_overview_widget.gui",),
+    "colonial": ("gui/journal_entry_widgets/colonial_empire_widget.gui",),
+    "space": ("gui/journal_entry_widgets/space_race_widget.gui",),
+    "demog": ("gui/te_demographics_widgets.gui",),
+    # the Private Actors GUI library, by area (gui/te_pa_widgets.gui lists it)
+    "pa": tuple(f"gui/te_pa_{area}.gui" for area in ("widgets", "tab", "window", "cards", "grants", "movement")),
 }
 
 # folder/size/mode/fill/style drive rendering and composing. A category that
@@ -604,10 +605,10 @@ CATEGORIES = {
                             grade_folder="alert_icons", neighbours="alert_icons", gui=(), style=UN_STYLE)
        for sys_, folder in _GUI_SYSTEMS.items()},
     **{f"{sys_}_state": dict(folder=folder, size=150, mode="derived", grade_folder="alert_icons",
-                             neighbours="alert_icons", gui=(_GUI_FILES[sys_],))
+                             neighbours="alert_icons", gui=_GUI_FILES[sys_])
        for sys_, folder in _GUI_SYSTEMS.items()},
     **{sys_: dict(folder=folder, size=150, mode="cutout", fill=0.92, grade_strength=0.5,
-                  grade_folder="alert_icons", neighbours="alert_icons", gui=(_GUI_FILES[sys_],), style=UN_STYLE)
+                  grade_folder="alert_icons", neighbours="alert_icons", gui=_GUI_FILES[sys_], style=UN_STYLE)
        for sys_, folder in _GUI_SYSTEMS.items()},
     # Space Fleets' banner (space_race_gui_icons.md, "Space Fleets: the banner"): the picture that
     # heads the section, one per drive level, in te_sr_fleet_banner (480 x 110). Written at twice

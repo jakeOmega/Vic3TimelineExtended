@@ -7,13 +7,13 @@ import re
 import subprocess
 import sys
 import unittest
+from gui_test_helpers import pa_gui
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "image_pipeline"))
 import icon_prompts as ip  # noqa: E402
 
 PA = "gfx/interface/icons/private_actors_icons/"
-WIDGETS = os.path.join(ROOT, "gui", "te_pa_widgets.gui")
 STATE = os.path.join(ROOT, "gui", "te_state_panel_widgets.gui")
 ALERTS = os.path.join(ROOT, "common", "alert_types", "te_pa_alerts.txt")
 
@@ -66,7 +66,7 @@ class PrivateActorsIconsTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.raw = _read(WIDGETS)
+        cls.raw = pa_gui(ROOT)
         cls.gui = _no_comments(cls.raw)
         cls.state = _no_comments(_read(STATE))
         cls.card = _type_body(cls.state, "te_state_pa_line")

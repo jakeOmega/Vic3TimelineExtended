@@ -26,9 +26,9 @@ Run: .venv/bin/python -m pytest test_private_actors_qol.py -q
 import re
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
-GUI = "gui/te_pa_widgets.gui"
 CARD_GUI = "gui/te_state_panel_widgets.gui"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
 CORE_VALUES = "common/script_values/te_pa_core_values.txt"
@@ -92,7 +92,7 @@ class WatchTest(unittest.TestCase):
     def setUpClass(cls):
         cls.core = read(CORE_EFFECTS)
         cls.values = read(CORE_VALUES)
-        cls.gui = read(GUI)
+        cls.gui = pa_gui(ROOT)
         cls.loc = loc()
 
     def test_the_sync_writes_it_and_the_row_copies_it(self):
@@ -192,7 +192,7 @@ class OrdersTest(unittest.TestCase):
         cls.effects = read(ACTIONS_EFFECTS)
         cls.triggers = read(ACTIONS_TRIGGERS)
         cls.sguis = read(SGUIS)
-        cls.gui = read(GUI)
+        cls.gui = pa_gui(ROOT)
         cls.loc = loc()
 
     def test_they_run_monthly_between_the_moves_and_the_pressure(self):
@@ -426,7 +426,7 @@ class OrdersTest(unittest.TestCase):
 class CrossLinkTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.gui = read(GUI)
+        cls.gui = pa_gui(ROOT)
         cls.card = read(CARD_GUI)
         cls.core = read(CORE_EFFECTS)
         cls.loc = loc()

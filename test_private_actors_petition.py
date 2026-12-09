@@ -34,6 +34,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 POLITICS_EFFECTS = "common/scripted_effects/te_pa_politics_effects.txt"
@@ -631,7 +632,7 @@ class AnswerReadsTest(unittest.TestCase):
         self.assertIn("te_pa_drop = { VAR = te_pa_pt_kind }", block(POLITICS_EFFECTS, "te_pa_pt_close"))
         self.assertIn("te_pa_pol_pt_relief = { value = 0 if = { limit = { var:te_pa_pt_kind ?= 4 } value = 1 } }",
                       text(POLITICS_VALUES))
-        gui = (ROOT / "gui/te_pa_widgets.gui").read_text(encoding="utf-8-sig")
+        gui = pa_gui(ROOT)
         petition = gui[gui.index('text = "te_pa_pol_pt_sub"'):gui.index('text = "te_pa_pol_money_sub"')]
         relief = "Country.MakeScope.ScriptValue('te_pa_pol_pt_relief')"
         not_relief = f"[Not( GreaterThan_CFixedPoint( {relief}, '(CFixedPoint)0' ) )]"

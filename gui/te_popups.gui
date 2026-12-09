@@ -62,7 +62,7 @@
 ###                      embark, and how many (te_sr_land_popup, likewise)
 ###   pa_actor           the Private Actors window: one firm's page, with
 ###                      every firm of the country listed at its left
-###                      (te_pa_actor_popup, te_pa_widgets.gui). The firm
+###                      (te_pa_actor_popup, te_pa_window.gui). The firm
 ###                      shown is a second client-side key, te_pa_actor_focus
 ###                      (its company's GetNameNoFormatting), set by the arrow
 ###                      at the end of a roster row and by the window's own
@@ -70,7 +70,7 @@
 ###                      gate with the player as Country, as below; it has no
 ###                      journal entry to read. A grant's tile on a page
 ###                      opens the grant picker over it (te_pa_pv_popup,
-###                      te_pa_widgets.gui) on a third key, te_pa_pv_pick
+###                      te_pa_grants.gui) on a third key, te_pa_pv_pick
 ###                      (the grant's id in PV_GRANTS); while it exists the
 ###                      window's own close buttons are hidden, so Escape and
 ###                      a click outside close the picker alone, as with the

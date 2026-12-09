@@ -31,6 +31,7 @@ import unittest
 from pathlib import Path
 
 import long_tooltip_audit
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 ACTIONS_VALUES = "common/script_values/te_pa_actions_values.txt"
@@ -38,7 +39,6 @@ WINDOW_VALUES = "common/script_values/te_pa_window_values.txt"
 ACTIONS_EFFECTS = "common/scripted_effects/te_pa_actions_effects.txt"
 ACTIONS_TRIGGERS = "common/scripted_triggers/te_pa_actions_triggers.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
-WIDGETS = "gui/te_pa_widgets.gui"
 MODIFIERS = "common/static_modifiers/te_pa_modifiers.txt"
 EVENTS = "events/te_pa_trust_events.txt"
 
@@ -71,7 +71,7 @@ def no_comments(body: str) -> str:
 
 def gui_type(name: str) -> str:
     """A GUI type's body, brace to brace, comments kept (a raw_text's "#R ...#!")."""
-    body = text(WIDGETS)
+    body = pa_gui(ROOT)
     start = body.index(f"\ttype {name} = ")
     i = body.index("{", start)
     depth = 0

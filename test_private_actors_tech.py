@@ -31,6 +31,7 @@ from decimal import ROUND_FLOOR, Decimal
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -390,7 +391,7 @@ class LabResearchTest(unittest.TestCase):
         cls.text = (ROOT / TECH_EFFECTS).read_text(encoding="utf-8-sig")
         cls.values_text = (ROOT / TECH_VALUES).read_text(encoding="utf-8-sig")
         cls.loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization" / "english").glob("*.yml"))
-        cls.gui = (ROOT / "gui/te_pa_widgets.gui").read_text(encoding="utf-8-sig")
+        cls.gui = pa_gui(ROOT)
 
     def value_body(self, name: str) -> str:
         body = self.values_text[self.values_text.index(f"\n{name} = {{") + 1:]
