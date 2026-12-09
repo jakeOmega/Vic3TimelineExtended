@@ -5792,3 +5792,11 @@ the console (its militancy), with a second organization of the same holding kind
       at once, and the hovers name the marching militia; with the militia at 0 they close again.
 1041. **The texts.** The holding hovers, the Unlocated concept, the Chance of Exposure hover and the Sweep button say
       "Unlocated", and none says the network is secret spending or of unknown strength.
+1042. **Acts and Campaigns on the Funds.** An organization's page, Funds opened, lists Campaigns and Acts under Points
+      Bought and Upkeep. A Militant
+      Union that ran a Drive shows its price there after its next turn; an Underground one with its network Unlocated
+      shows 0 for the same Drive (its line has no author), and after its network is exposed its next Drive shows. A
+      failed attempt on an executive shows its price; a successful one with the wing Unlocated does not. Its Funds still
+      fall by the secret money: the page does not explain that drop, by design. Campaigns, between Upkeep and Acts,
+      shows the open part of its campaign money: a Moderate organization's Back This Law shows its price there after its
+      next turn.

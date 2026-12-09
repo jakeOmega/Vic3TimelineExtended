@@ -152,7 +152,8 @@ te_pa_orgv_do_expropriate = {
 
 # Attack: the incorporated state with most turmoil (the National organization's: one of its states, slice C) takes
 # te_pa_org_attacked for a year at the armed wing's reach (tax collection -15%, construction -10%: te_pa_orgv_mark), the
-# attack's month for the Political Violence term (§ 9.1), a quarter's dues, secret; its line (419 with its wing known,
+# attack's month for the Political Violence term (§ 9.1), a quarter's dues (secret while its author is unknown); its line
+# (419 with its wing known,
 # 420 with its author unknown) and a notice.
 te_pa_orgv_do_attack = {
 	te_pa_orgv_hit_state = { M = attacked OPEN = 419 SECRET = 420 KNOWN = te_pa_org_attack_known UNKNOWN = te_pa_org_attack_unknown }
@@ -185,7 +186,14 @@ te_pa_orgv_hit_state = {
 	}
 	if = {
 		limit = { exists = scope:te_pa_orgv_st_tgt }
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		# secret while its line hides its author (te_pa_org_unloc_arm, below; Actionable Secrecy)
+		if = {
+			limit = { te_pa_org_unloc_arm = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_local_variable = { name = te_pa_orgv_sm value = te_pa_org_reach_arm }
@@ -338,8 +346,8 @@ te_pa_orgv_do_assn_leader = {
 # The attempt, past the turn's roll (a harness setup calls it directly to force one). A carrier of § 10.10 aims at the
 # head of state 5% of the time and at the heir 5% where its chance there is above 0 (te_pa_orgv_regicide_open; the
 # weights are literals, as random_list takes no script value for one);
-# otherwise, and always for the rest, at its leader (te_pa_orgv_pick_leader). A quarter's dues, secret, its attack's
-# month and the attempt's month (the Union's once-in-five-years stamp).
+# otherwise, and always for the rest, at its leader (te_pa_orgv_pick_leader). A quarter's dues (secret while its author
+# can stay unknown: te_pa_orgv_assn_money_open), its attack's month and the attempt's month (the Union's once-in-five-years stamp).
 te_pa_orgv_assn_leader_attempt = {
 	set_local_variable = { name = te_pa_orgv_aim value = 0 }
 	if = {
@@ -368,7 +376,15 @@ te_pa_orgv_assn_leader_attempt = {
 				exists = scope:te_pa_orgv_victim
 			}
 		}
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		# secret while its line can hide its author: an attempt on a leader with its wing Unlocated (a failure moves it
+		# to the open, te_pa_orgv_assn_leader_roll); one on the head of state or the heir always exposes the wing
+		if = {
+			limit = { local_var:te_pa_orgv_aim ?= 0 te_pa_org_unloc_arm = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_variable = { name = te_pa_org_assn_month value = te_history_month_index }
@@ -500,15 +516,25 @@ te_pa_orgv_assn_leader_roll = {
 			limit = { exists = scope:te_pa_orgv_ig_tgt }
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 427 KNOWN = 1 } }
 			te_pa_orgv_leader_lines = yes
+			te_pa_orgv_assn_money_open = yes
 			te_pa_orgv_expose_arm = yes
 			te_pa_orgv_b_notice = { KNOWN = te_pa_org_assn_lead_failed UNKNOWN = te_pa_org_assn_lead_failed HIDDEN = arm }
 		}
 		else = {
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 428 KNOWN = 1 } }
 			te_pa_orgv_leader_lines = yes
+			te_pa_orgv_assn_money_open = yes
 			te_pa_orgv_expose_arm = yes
 			te_pa_orgv_b_notice = { KNOWN = te_pa_org_assn_voice_failed UNKNOWN = te_pa_org_assn_voice_failed HIDDEN = arm }
 		}
+	}
+}
+# A failed attempt on a leader: its money, booked secret while its wing was Unlocated, moves to the open with the wing
+# it exposes (called before te_pa_orgv_expose_arm, while the wing is still Unlocated).
+te_pa_orgv_assn_money_open = {
+	if = {
+		limit = { te_pa_org_unloc_arm = yes }
+		te_pa_spend_reclass = { AMOUNT = var:te_pa_spend_amt FROM = secret TO = other }
 	}
 }
 # The line just written (scope:te_pa_l_new) names the group (te_pa_l_ig, its number) or the other organization.

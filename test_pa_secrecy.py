@@ -14,7 +14,9 @@ and Located for three years after. Pinned here:
 - the row copies the network's and wing's figures and marks each Unlocated, or Located for so many months; the page
   line, the roster's chip and the ledger row read them; the notices splice the suspect sentence.
 
-The exposure roll, Prosecute and Sweep keep their gates (the owner's answer 2); test_pa_osa.py holds those.
+The exposure roll keeps its gate (the owner's answer 2); Prosecute and Sweep need the organization Located, a marching
+militia counting (test_pa_osa.py holds the rest of those). The follow-up: an act's money is secret spending exactly while
+its line hides its author, and the page's Acts line shows the open part.
 
 Run: .venv/bin/python -m pytest test_pa_secrecy.py -q
 """
@@ -35,6 +37,8 @@ B_EFFECTS = "common/scripted_effects/te_pa_orgv_b_effects.txt"
 C_EFFECTS = "common/scripted_effects/te_pa_orgv_c_effects.txt"
 ORG_VALUES = "common/script_values/te_pa_org_values.txt"
 OSA_VALUES = "common/script_values/te_pa_osa_values.txt"
+CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
+WINDOW_VALUES = "common/script_values/te_pa_window_values.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 MOVEMENT_GUI = "gui/te_pa_movement.gui"
 LOC_DIR = ROOT / "localization" / "english"
@@ -267,6 +271,88 @@ class RowTest(unittest.TestCase):
         self.assertLess(order.index("te_pa_org_chips_pledge_unloc"), order.index("te_pa_org_chips_pledge"))
         self.assertEqual(order[-2:], ["te_pa_org_chips_unloc", "te_pa_empty"])
         self.assertIn("var:te_pa_r_ounloc ?= 1", flat(OSA_VALUES, "te_pa_osa_chips_value"))
+
+
+class ActsMoneyTest(unittest.TestCase):
+    """The follow-up (the owner, 2026-12-09: "sure, as a followup pr"): an act's money is secret spending exactly while its
+    line hides its author, so the page's Acts line shows what the state can attribute and no more."""
+
+    SPEND = re.compile(r"if = \{ limit = \{ (?P<gate>[^{}]*?) \} te_pa_spend_funds = \{ AMOUNT = te_pa_orgv_price_value "
+                       r"USE = secret \} \} else = \{ te_pa_spend_funds = \{ AMOUNT = te_pa_orgv_price_value "
+                       r"USE = (?P<open>\w+) \} \}")
+    # Each act: its spend's gate, the same as its line's, and the use its open money takes.
+    ACTS = {
+        (ORGV_EFFECTS, "te_pa_orgv_do_drive"): ("te_pa_org_covert_cell = yes", "rival"),
+        (ORGV_EFFECTS, "te_pa_orgv_do_strike"): ("te_pa_org_covert_cell = yes", "labor"),
+        (ORGV_EFFECTS, "te_pa_orgv_boycott_hit"): ("te_pa_org_covert_cell = yes", "other"),
+        (ORGV_EFFECTS, "te_pa_orgv_do_sabotage"): ("te_pa_org_unloc_arm = yes", "rival"),
+        (ORGV_EFFECTS, "te_pa_orgv_assn_attempt"): ("te_pa_org_unloc_arm = yes", "other"),
+        (B_EFFECTS, "te_pa_orgv_do_street_fight"): ("te_pa_orgv_fight_hidden = yes", "rival"),
+        (B_EFFECTS, "te_pa_orgv_hit_state"): ("te_pa_org_unloc_arm = yes", "other"),
+        # an attempt on the head of state or the heir always exposes the wing, so it pays openly
+        (B_EFFECTS, "te_pa_orgv_assn_leader_attempt"): ("local_var:te_pa_orgv_aim ?= 0 te_pa_org_unloc_arm = yes", "other"),
+        (C_EFFECTS, "te_pa_orgv_do_disobey"): ("te_pa_osa_hidden_stage = yes te_pa_org_unloc_cell = yes", "other"),
+        (C_EFFECTS, "te_pa_orgv_do_parallel"): ("te_pa_osa_hidden_stage = yes te_pa_org_unloc_cell = yes", "other"),
+        (C_EFFECTS, "te_pa_orgv_do_sabotage_cn"): ("te_pa_osa_hidden_stage = yes te_pa_org_unloc_arm = yes", "rival"),
+    }
+
+    def test_each_act_books_secret_money_by_its_lines_gate(self):
+        for (rel, name), (gate, use) in self.ACTS.items():
+            with self.subTest(act=name):
+                spends = [m.groupdict() for m in self.SPEND.finditer(flat(rel, name))]
+                self.assertEqual(spends, [{"gate": gate, "open": use}])
+
+    def test_the_lines_use_those_gates(self):
+        self.assertIn("limit = { te_pa_org_covert_cell = yes }", flat(ORGV_EFFECTS, "te_pa_orgv_line"))
+        self.assertIn("limit = { te_pa_org_unloc_arm = yes }", flat(ORGV_EFFECTS, "te_pa_orgv_arm_line"))
+        self.assertIn("limit = { te_pa_osa_hidden_stage = yes te_pa_org_unloc_$HIDDEN$ = yes }",
+                      flat(C_EFFECTS, "te_pa_orgv_c_line"))
+        self.assertIn("limit = { te_pa_org_unloc_arm = yes } scope:te_pa_home = { te_pa_ledger_add = { VERB = $SECRET$ "
+                      "KNOWN = 0 } }", flat(B_EFFECTS, "te_pa_orgv_hit_state"))
+        self.assertIn("limit = { te_pa_orgv_fight_hidden = yes } scope:te_pa_home = { te_pa_ledger_add = { VERB = 417 "
+                      "KNOWN = 0 } }", flat(B_EFFECTS, "te_pa_orgv_do_street_fight"))
+        for name, held in (("te_pa_orgv_do_disobey", "cell"), ("te_pa_orgv_do_parallel", "cell")):
+            with self.subTest(act=name):
+                self.assertIn(f"HIDDEN = {held} }}", flat(C_EFFECTS, name))
+
+    def test_no_act_books_secret_money_unconditionally(self):
+        price = "te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }"
+        found = sum(text(rel).count(price) for rel in (ORGV_EFFECTS, B_EFFECTS, C_EFFECTS))
+        self.assertEqual(found, len(self.ACTS))
+
+    def test_a_failed_attempt_moves_its_money_to_the_open(self):
+        reclass = "te_pa_spend_reclass = { AMOUNT = var:te_pa_spend_amt FROM = secret TO = other }"
+        # the Union's attempt on an executive: before the wing is marked exposed, so the test still finds it Unlocated
+        self.assertIn("te_pa_ledger_add = { VERB = 411 KNOWN = 1 } } if = { limit = { te_pa_org_unloc_arm = yes } "
+                      f"{reclass} set_variable = {{ name = te_pa_org_arm_known", flat(ORGV_EFFECTS, "te_pa_orgv_assn_attempt"))
+        self.assertEqual(flat(B_EFFECTS, "te_pa_orgv_assn_money_open"),
+                         f"if = {{ limit = {{ te_pa_org_unloc_arm = yes }} {reclass} }}")
+        self.assertEqual(flat(B_EFFECTS, "te_pa_orgv_assn_leader_roll").count(
+            "te_pa_orgv_assn_money_open = yes te_pa_orgv_expose_arm = yes"), 2)
+
+    def test_the_acts_line(self):
+        self.assertEqual(flat(ORG_VALUES, "te_pa_org_out_acts_value"),
+                         "value = 0 " + " ".join(f"if = {{ limit = {{ has_variable = te_pa_out_{u}_y }} "
+                                                 f"add = var:te_pa_out_{u}_y }}" for u in ("rival", "labor", "other")))
+        self.assertIn("set_variable = { name = te_pa_r_out_acts value = scope:te_pa_sync_firm.te_pa_org_out_acts_value }",
+                      text(CORE_EFFECTS))
+        self.assertIn("AND = { has_variable = te_pa_r_out_acts var:te_pa_r_out_acts > 0 }",
+                      flat(WINDOW_VALUES, "te_pa_page_ma_funds_read"))
+        gui = re.sub(r"\s+", " ", text(MOVEMENT_GUI))
+        upkeep = gui.index("GetVariableValue('te_pa_r_out_upkeep')")
+        # Campaigns, then Acts, under Upkeep (the owner, 2026-12-09, on a Campaigns line: "sure, let's add this too")
+        self.assertRegex(gui[upkeep:upkeep + 1200],
+                         r"tooltip = \"te_pa_aw_out_camp_tt\" .* text = \"te_pa_aw_l_camp\" .*"
+                         r"GetVariableValue\('te_pa_r_out_camp'\).* tooltip = \"te_pa_ma_out_acts_tt\" .* "
+                         r"text = \"te_pa_ma_l_acts\" .*GetVariableValue\('te_pa_r_out_acts'\)")
+        movement = text(CORE_EFFECTS)[text(CORE_EFFECTS).index("# A movement actor's row (the chassis S2"):]
+        self.assertIn("te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_camp_y TO = te_pa_r_out_camp }",
+                      movement)
+        self.assertIn("AND = { has_variable = te_pa_r_out_camp var:te_pa_r_out_camp > 0 }",
+                      flat(WINDOW_VALUES, "te_pa_page_ma_funds_read"))
+        strings = loc()
+        self.assertEqual(strings["te_pa_ma_l_acts"], "Acts")
+        self.assertIn("an act whose author is unknown is not shown", strings["te_pa_ma_out_acts_tt"])
 
 
 class TextTest(unittest.TestCase):

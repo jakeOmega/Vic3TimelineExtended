@@ -295,7 +295,10 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
          "te_pa_org_frozen",
          # the privileges spec (§ 6.2): a covert grant's yearly roll, from the organization's turn, at its exposure
          # chance (te_pa_pv_ovo_roll)
-         "te_pa_org_expose_value"}
+         "te_pa_org_expose_value",
+         # Actionable Secrecy's follow-up: its open acts' spending, read by any movement actor's row copy (te_pa_row_sync;
+         # a value: it writes nothing, and is 0 where none of the three tallies is held)
+         "te_pa_org_out_acts_value"}
 
 
 class GateTest(unittest.TestCase):

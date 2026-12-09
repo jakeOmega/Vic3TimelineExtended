@@ -609,15 +609,17 @@ class RowsTest(unittest.TestCase):
         """The movement branch repeats 32 of the firm's copy lines (Funds, Connections, Standing, Favor and their
         years). The firm tests that hold te_pa_row_sync by a line's presence anywhere in it (test_private_actors_funds.py
         TallyTest, test_private_actors_favor.py, test_private_actors.py RowsTest and the rest) would pass with the firm's
-        own line gone and the movement's left, so each line the movement branch holds, but its dues, its support and its
-        group, stands in the firm's branch too."""
+        own line gone and the movement's left, so each line the movement branch holds, but its dues, its support, its
+        group and its open acts, stands in the firm's branch too."""
         firm_end = self.sync.index("else = {")
         firm, movement = self.sync[:firm_end], self.sync[firm_end:]
         own = {"te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues }",
                # the chassis S3: its support at its last turn, which its page shows
                "te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ma_sup_last TO = te_pa_r_ma_sup }",
                # playtest notes U1: the group it speaks for (a firm's ties are te_pa_ties_row's)
-               "te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_ma_ig TO = te_pa_r_ma_ig }"}
+               "te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_ma_ig TO = te_pa_r_ma_ig }",
+               # Actionable Secrecy's follow-up: an organization's open acts, its page's Acts line
+               "set_variable = { name = te_pa_r_out_acts value = scope:te_pa_sync_firm.te_pa_org_out_acts_value }"}
         repeated = [ln for ln in lines(movement) if ln.startswith(("te_pa_copy_", "set_variable")) and ln not in own]
         self.assertGreater(len(repeated), 20)
         firm_lines = set(lines(firm))
@@ -827,6 +829,8 @@ class MovementGuiTest(unittest.TestCase):
                                           ("te_pa_ma_roster_header", 130, "heading", "99"),
                                           ("te_pa_ma_l_dues", 136, "row", "99"),
                                           ("te_pa_ma_l_upkeep", 136, "row", "99"),
+                                          ("te_pa_ma_l_acts", 136, "row", "99"),
+                                          ("te_pa_aw_l_camp", 136, "row", "99"),
                                           ("te_pa_ma_page_funds", 192, "row", "999,999"),
                                           ("te_pa_ma_page_conn", 192, "row", "100"),
                                           ("te_pa_ma_page_cond", 236, "row", "Weakening"),
