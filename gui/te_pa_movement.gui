@@ -457,12 +457,17 @@ types te_pa_movement_types
 	### 2026-12-08): three columns of 480, 30 between. The first: who it is,
 	### its posture, voice, condition, support and Grievance, its currencies,
 	### then what it holds. The second: its petition, requests and the
-	### state's actions, then why it acts: its aims, its militancy term by
-	### term and the interest groups it is tied to. The third: its privileges
-	### and liabilities, then its recent ledger lines. A hosted type's
-	### sections (its goals, holdings and petitions, S5) join here. Every
-	### figure is the row's copy (te_pa_row_sync's movement branch); every
-	### hover reads the row, the movement or a ledger line.
+	### state's actions, then the interest groups it is tied to, then why it
+	### acts: its aims and its militancy term by term, each closed to its
+	### head line (the owner, 2026-12-09, the firm's order: the actions,
+	### political ties and patronage, Aims, Militancy). The third: its
+	### privileges and liabilities, then its recent ledger lines. The second
+	### and third start level with its posture's line (margin_top 54, as
+	### te_pa_actor_page's: its header's name cell 44, its spacing 4, the
+	### rule 2 and the spacing 4 again). A hosted type's sections (its goals,
+	### holdings and petitions, S5) join here. Every figure is the row's copy
+	### (te_pa_row_sync's movement branch); every hover reads the row, the
+	### movement or a ledger line.
 	type te_pa_ma_page = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -484,19 +489,21 @@ types te_pa_movement_types
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 10
+			margin_top = 54
 			minimumsize = { 480 -1 }
 
 			te_pa_ma_page_petition = {}
 			te_pa_ma_page_requests = {}
 			te_pa_ma_page_actions = {}
+			te_pa_ma_page_ties = {}
 			te_pa_ma_page_aims = {}
 			te_pa_ma_page_militancy = {}
-			te_pa_ma_page_ties = {}
 		}
 		flowcontainer = {
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 10
+			margin_top = 54
 			minimumsize = { 480 -1 }
 
 			te_pa_ma_page_grants = {}
@@ -775,7 +782,11 @@ types te_pa_movement_types
 	### them (te_pa_org_aim_copy). An aim its kind does not weigh reads a
 	### pressure of 0 and is never held, so a row shows while its pressure is
 	### above 0 or it is held. No aim has an icon of its own, so the row's
-	### icon is hidden. "Not read yet" before its first turn.
+	### icon is hidden. "Not read yet" before its first turn. Closed by
+	### default to the held aim's row (the owner, 2026-12-09, as the firm's
+	### Goals close): the drop-down at the heading's left opens the others,
+	### on a client-side flag (te_pa_ma_aims_open) shared by every
+	### organization's page.
 	type te_pa_ma_page_aims = flowcontainer {
 		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 		direction = vertical
@@ -783,7 +794,20 @@ types te_pa_movement_types
 		spacing = 2
 
 		te_pa_heading = {
+			blockoverride "heading_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_ma_aims_open')]"
+					tooltip = "te_pa_aims_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_ma_aims_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_ma_aims_open')]"
+					}
+				}
+			}
 			blockoverride "heading_text" {
+				position = { 28 0 }
 				text = "te_pa_org_page_aims"
 			}
 			blockoverride "heading_right" {
@@ -797,7 +821,7 @@ types te_pa_movement_types
 			text = "te_pa_aw_not_read"
 		}
 		te_pa_page_goal_row = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_demand'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)301' ) )]"
+			visible = "[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_demand'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)301' ) )]"
 			tooltip = "te_pa_org_aim_demand_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)301' )]"
@@ -816,7 +840,7 @@ types te_pa_movement_types
 			}
 		}
 		te_pa_page_goal_row = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_recog'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)302' ) )]"
+			visible = "[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_recog'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)302' ) )]"
 			tooltip = "te_pa_org_aim_recog_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)302' )]"
@@ -835,7 +859,7 @@ types te_pa_movement_types
 			}
 		}
 		te_pa_page_goal_row = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_growth'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)303' ) )]"
+			visible = "[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_growth'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)303' ) )]"
 			tooltip = "te_pa_org_aim_growth_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)303' )]"
@@ -854,7 +878,7 @@ types te_pa_movement_types
 			}
 		}
 		te_pa_page_goal_row = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_resist'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)304' ) )]"
+			visible = "[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_resist'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)304' ) )]"
 			tooltip = "te_pa_org_aim_resist_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)304' )]"
@@ -873,7 +897,7 @@ types te_pa_movement_types
 			}
 		}
 		te_pa_page_goal_row = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_power'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)305' ) )]"
+			visible = "[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_power'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)305' ) )]"
 			tooltip = "te_pa_org_aim_power_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)305' )]"
@@ -892,7 +916,7 @@ types te_pa_movement_types
 			}
 		}
 		te_pa_page_goal_row = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_share'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)306' ) )]"
+			visible = "[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_share'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)306' ) )]"
 			tooltip = "te_pa_org_aim_share_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)306' )]"
@@ -911,7 +935,7 @@ types te_pa_movement_types
 			}
 		}
 		te_pa_page_goal_row = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_auton'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)307' ) )]"
+			visible = "[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_auton'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)307' ) )]"
 			tooltip = "te_pa_org_aim_auton_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)307' )]"
@@ -930,7 +954,7 @@ types te_pa_movement_types
 			}
 		}
 		te_pa_page_goal_row = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_defend'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)308' ) )]"
+			visible = "[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_defend'), '(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)308' ) )]"
 			tooltip = "te_pa_org_aim_defend_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)308' )]"
@@ -959,6 +983,10 @@ types te_pa_movement_types
 	### (te_pa_org_mil_tt), which names every term and adds them up. Then the
 	### total, 0 to 100, with the lines to its next stage and back on it
 	### (te_pa_r_line_up, te_pa_r_line_down), each while it is above 0.
+	### Closed by default to the total (the owner, 2026-12-09, as the firm's
+	### Boldness closes): the drop-down at the heading's left opens the
+	### terms, on a client-side flag (te_pa_ma_mil_open) shared by every
+	### organization's page.
 	type te_pa_ma_page_militancy = flowcontainer {
 		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 		direction = vertical
@@ -966,12 +994,26 @@ types te_pa_movement_types
 		spacing = 2
 
 		te_pa_heading = {
+			blockoverride "heading_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_ma_mil_open')]"
+					tooltip = "te_pa_terms_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_ma_mil_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_ma_mil_open')]"
+					}
+				}
+			}
 			blockoverride "heading_text" {
+				position = { 28 0 }
 				tooltip = "te_pa_org_mil_tt"
 				text = "te_pa_link_mil"
 			}
 		}
 		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('te_pa_ma_mil_open')]"
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 2
