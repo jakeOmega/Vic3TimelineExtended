@@ -165,7 +165,9 @@ class Formula(unittest.TestCase):
         self.assertFalse(raw[3:].startswith(b"\xef\xbb\xbf"), "doubled BOM")
 
     def test_constants_match_script(self):
-        self.assertEqual(cal.load_constants(VALUES), CONSTANTS)
+        # Harshness's constants share the file; test_local_climate_harshness.py pins them.
+        comfort = {k: v for k, v in cal.load_constants(VALUES).items() if k not in cal.HARSHNESS_CONSTANTS}
+        self.assertEqual(comfort, CONSTANTS)
 
     def test_penalty_body_names_every_term(self):
         body = values_body("te_climate_penalty")

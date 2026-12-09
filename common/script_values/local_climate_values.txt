@@ -59,6 +59,31 @@ te_climate_amp_max = 2.5
 # world's anomaly is today's; 1836, at anomaly 0, is this much colder, times the amplification
 # (owner, 2026-11-01).
 te_climate_normals_warming = 1.1
+# Harshness (2026-12-09 plan, D1-D3; docs/superpowers/plans/2026-12-09-unified-local-climate.md): the
+# penalty-only physical effects of the climate, in percent, beside Comfort's draw. Every term is >= 0.
+#   frost = max(0, 0 - winter')
+#   works = min(cold max, max(0, frost x (1 - cold relief) - cold knee) x per degree)       construction and infrastructure
+#         + dry scarce x max(0, aridity - 1) x (1 - water relief)                          no knee: aridity is a class
+#   farm  = min(cold max, max(0, frost - cold knee) x per degree)                          no relief: the growing season
+#         + dry scarce x max(0, aridity - 1) x (1 - water relief share x water relief)     irrigation never fully replaces rain
+#         + stress farm per point x stress
+#   stress = max(0, q(heat index') - q(heat index in 1836)), q(h) = linear x e + quadratic x e^2, e = max(0, h - start)
+#            no relief: air conditioning doesn't cool a field or a street
+# Works has no heat term: a knee that spares 1836's hottest row leaves it nothing once relief arrives (plan D1).
+te_climate_works_cold_knee = 10 # degrees of frost, after cold relief, a city builds through unhindered
+te_climate_works_cold_per_degree = 0.6 # percent per degree of frost past the knee
+te_climate_works_cold_max = 15 # the most frost alone takes from construction and infrastructure
+te_climate_works_dry_scarce = 10 # percent for scarce water (aridity 2), before water relief
+te_climate_farm_cold_knee = 10 # degrees of frost a growing season absorbs
+te_climate_farm_cold_per_degree = 1 # percent of farm output per degree of frost past the knee
+te_climate_farm_cold_max = 25 # the most frost alone takes from farms
+te_climate_farm_dry_scarce = 15 # percent of farm output for scarce water, before water relief
+te_climate_farm_water_relief_share = 0.6 # the share of water relief farms get: irrigation never fully replaces rain
+te_climate_stress_start = 27 # the heat index above which heat stresses people and crops outdoors
+te_climate_stress_linear = 1 # stress points per degree of heat index past the start
+te_climate_stress_quadratic = 0.15 # the curve: each degree hotter stresses more than the last
+te_climate_stress_farm_per_point = 3.5 # percent of farm output per stress point
+te_climate_refresh_step = 0.25 # degrees of felt warming since a state's last refresh that bring the next one forward (D5)
 
 # |latitude| of the region's reference place.
 te_climate_abs_latitude = {

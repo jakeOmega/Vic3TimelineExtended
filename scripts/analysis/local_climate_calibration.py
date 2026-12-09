@@ -11,11 +11,15 @@ anchor regions and, since a mass migration picks a country by the average attrac
 eligible states, each anchor country's mean penalty over its 1836 heartland.
 test_local_climate_comfort.py pins the anchors' targets.
 
-    python3 scripts/analysis/local_climate_calibration.py [--warming W]
+    python3 scripts/analysis/local_climate_calibration.py [--warming W] [--harshness | --traits]
 
 W is the world's felt anomaly, °C (temperature_anomaly_display): 0 in 1836, about 1.1 today. The record
 holds today's normals, so each region's hot days feel W less te_climate_normals_warming, and its winter
 that times its latitude's amplification; the default W = 0 is 1836.
+
+--harshness prints Harshness (docs/superpowers/plans/2026-12-09-unified-local-climate.md, D1-D3) by era for the
+anchors and every region carrying a vanilla climate trait; --traits prints the 1836 trait table (Local Climate
+plus each trait's residue against vanilla's trait) and the regions with no climate trait that Harshness reaches.
 """
 import argparse
 import importlib.util
@@ -183,9 +187,8 @@ def terms(row, era, c, schedule, warming=0.0):
     te_climate_normals_warming, so the row's hot days feel the anomaly less that, and its winter that times
     its latitude's amplification. Relief closes its share of each term's gap to the term's best: 0 for the four
     costs, minus the largest draw for winter and sunshine (spec § 14). Mirrors local_climate_values.txt step by step."""
-    summer_felt = warming - c["te_climate_normals_warming"]
-    winter = row.winter_mean_c + summer_felt * amplification(row.latitude, c)
-    excess = max(0.0, row.heat_index + summer_felt * c["te_climate_index_per_degree"] - c["te_climate_heat_start"])
+    winter = _winter_eff(row, c, warming)
+    excess = max(0.0, _heat_index_eff(row, c, warming) - c["te_climate_heat_start"])
     raw = {
         "heat": (excess * c["te_climate_heat_quadratic"] + c["te_climate_heat_linear"]) * excess,
         "cold": max(0.0, c["te_climate_cold_start"] - winter) * c["te_climate_cold_weight"],
@@ -210,6 +213,142 @@ def terms(row, era, c, schedule, warming=0.0):
     return out
 
 
+def _winter_eff(row, c, warming):
+    """winter': the coldest month's mean at the world's felt anomaly `warming`, amplified by latitude."""
+    return row.winter_mean_c + (warming - c["te_climate_normals_warming"]) * amplification(row.latitude, c)
+
+
+def _heat_index_eff(row, c, warming):
+    """The heat index at the world's felt anomaly `warming` (the record holds at te_climate_normals_warming)."""
+    return row.heat_index + (warming - c["te_climate_normals_warming"]) * c["te_climate_index_per_degree"]
+
+
+# Harshness (plan 2026-12-09, D1-D3): the penalty-only physical effects beside Comfort's draw.
+HARSHNESS_CONSTANTS = (
+    "te_climate_works_cold_knee", "te_climate_works_cold_per_degree", "te_climate_works_cold_max",
+    "te_climate_works_dry_scarce", "te_climate_farm_cold_knee", "te_climate_farm_cold_per_degree",
+    "te_climate_farm_cold_max", "te_climate_farm_dry_scarce", "te_climate_farm_water_relief_share",
+    "te_climate_stress_start", "te_climate_stress_linear", "te_climate_stress_quadratic",
+    "te_climate_stress_farm_per_point", "te_climate_refresh_step",
+)
+HARSH_ERAS = (1, 3, 6, 7, 10, 13)
+# The nine vanilla climate traits the plan trims (D7), as positive percent penalties per field, and what each
+# keeps: its landform residue. Vanilla's values were read from the 1.15.3 game files (2026-12-09);
+# test_local_climate_harshness.py checks them against the game where it is installed.
+_FIELDS = ("construction", "infrastructure", "farms", "plantations", "ranching", "migration")
+
+
+def _trait(*values):
+    return dict(zip(_FIELDS, values))
+
+
+_DESERTS = ("state_trait_sahara_desert", "state_trait_gobi_desert", "state_trait_taklamakan_desert",
+            "state_trait_the_great_basin_desert", "state_trait_australian_desert")
+VANILLA_CLIMATE_TRAITS = {
+    "state_trait_northern_canadian_terrain": _trait(20, 20, 20, 0, 0, 50),
+    "state_trait_siberian_terrain": _trait(20, 20, 0, 0, 10, 50),
+    **{t: _trait(25, 25, 20, 20, 10, 0) for t in _DESERTS},
+    "state_trait_arabian_desert": _trait(25, 25, 20, 20, 0, 0),
+    "state_trait_atacama_desert": _trait(10, 10, 10, 10, 0, 0),
+}
+TRAIT_RESIDUE = {
+    "state_trait_northern_canadian_terrain": _trait(10, 10, 5, 0, 0, 0),  # the Shield's bedrock and muskeg
+    "state_trait_siberian_terrain": _trait(10, 10, 0, 0, 0, 0),  # bog and distance
+    **{t: _trait(15, 15, 5, 5, 5, 0) for t in _DESERTS},  # sand, salt flats and empty country
+    "state_trait_arabian_desert": _trait(15, 15, 5, 5, 0, 0),
+    "state_trait_atacama_desert": _trait(0, 0, 0, 0, 0, 0),  # keeps only its sulfur and lithium
+}
+
+
+def _stress_q(heat_index, c):
+    e = max(0.0, heat_index - c["te_climate_stress_start"])
+    return c["te_climate_stress_linear"] * e + c["te_climate_stress_quadratic"] * e * e
+
+
+def harshness(row, era, c, schedule, warming=0.0):
+    """A row's Harshness for a country holding every relief carrier up to `era`, at the world's felt anomaly
+    `warming`: Works (construction and infrastructure, percent), Farming (percent) and its parts, and the
+    heat-stress points. Every value is >= 0. Mirrors local_climate_values.txt's Harshness values."""
+    frost = max(0.0, 0.0 - _winter_eff(row, c, warming))
+    scarce = max(0, row.aridity - 1)
+    water = relief_at(schedule, "water", era)
+    works_cold = min(c["te_climate_works_cold_max"],
+                     max(0.0, frost * (1 - relief_at(schedule, "cold", era)) - c["te_climate_works_cold_knee"])
+                     * c["te_climate_works_cold_per_degree"])
+    works_dry = c["te_climate_works_dry_scarce"] * scarce * (1 - water)
+    farm_cold = min(c["te_climate_farm_cold_max"],
+                    max(0.0, frost - c["te_climate_farm_cold_knee"]) * c["te_climate_farm_cold_per_degree"])
+    farm_dry = c["te_climate_farm_dry_scarce"] * scarce * (1 - c["te_climate_farm_water_relief_share"] * water)
+    stress = max(0.0, _stress_q(_heat_index_eff(row, c, warming), c) - _stress_q(_heat_index_eff(row, c, 0.0), c))
+    return {"works_cold": works_cold, "works_dry": works_dry, "works": works_cold + works_dry,
+            "farm_cold": farm_cold, "farm_dry": farm_dry, "stress": stress,
+            "farm": farm_cold + farm_dry + c["te_climate_stress_farm_per_point"] * stress}
+
+
+STATE_REGIONS = os.path.join(REPO, "map_data", "state_regions")
+_REGION_RE = re.compile(r"(?ms)^(STATE_\w+)\s*=\s*\{(.*?)^\}")
+_TRAITS_RE = re.compile(r"traits\s*=\s*\{([^}]*)\}")
+
+
+def climate_traits_by_state(folder=STATE_REGIONS):
+    """State region -> the D7 climate traits its definition lists (the mod's map_data copies)."""
+    out = {}
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".txt") or "seas" in name:
+            continue
+        with open(os.path.join(folder, name), encoding="utf-8-sig") as f:
+            for state, body in _REGION_RE.findall(f.read()):
+                m = _TRAITS_RE.search(body)
+                traits = set(re.findall(r"state_trait_\w+", m.group(1))) if m else set()
+                if traits & set(VANILLA_CLIMATE_TRAITS):
+                    out[state] = traits & set(VANILLA_CLIMATE_TRAITS)
+    return out
+
+
+def print_harshness(c, schedule, rows, warming):
+    traits = climate_traits_by_state()
+    heads = "".join(f"  era {e:>2}" for e in HARSH_ERAS)
+    print(f"Harshness at a felt anomaly of {warming:+.1f} °C, for a country holding every relief carrier up to each era.")
+    print(f"Works is construction and infrastructure, Farming farms and plantations (ranching takes half), percent;"
+          f" stress is points.\n\n  {'Region':<26}  {'place':<14}  {'':<6}{heads}")
+    for state in list(ANCHORS) + sorted(s for s in traits if s not in ANCHORS):
+        r = rows.get(state)
+        if r is None:
+            continue
+        for key, label in (("works", "works"), ("farm", "farm"), ("stress", "stress")):
+            vals = "".join(f"  {harshness(r, e, c, schedule, warming)[key]:6.1f}" for e in HARSH_ERAS)
+            print(f"  {state if key == 'works' else '':<26}  {r.ref_place[:14] if key == 'works' else '':<14}  {label:<6}{vals}")
+
+
+def print_traits(c, schedule, rows):
+    """1836: each trait region's Local Climate plus its trait's residue, against vanilla's trait; then the regions
+    with no climate trait whose 1836 Harshness passes 0.5%."""
+    traits = climate_traits_by_state()
+    print("1836: Local Climate Harshness plus the trait's residue, against vanilla's trait, percent.\n")
+    print(f"  {'Region':<26}  {'place':<14}  {'trait':<34}  {'construction':>14}  {'farms':>14}  {'ranching':>14}")
+    for state in sorted(traits):
+        r = rows.get(state)
+        if r is None:
+            print(f"  {state:<26}  (no record)")
+            continue
+        h = harshness(r, 1, c, schedule, 0.0)
+        for trait in sorted(traits[state]):
+            v, res = VANILLA_CLIMATE_TRAITS[trait], TRAIT_RESIDUE[trait]
+            print(f"  {state:<26}  {r.ref_place[:14]:<14}  {trait.removeprefix('state_trait_'):<34}"
+                  f"  {v['construction']:4.0f} -> {h['works'] + res['construction']:5.1f}"
+                  f"  {v['farms']:4.0f} -> {h['farm'] + res['farms']:5.1f}"
+                  f"  {v['ranching']:4.0f} -> {h['farm'] / 2 + res['ranching']:5.1f}")
+    harsh = []
+    for state, r in sorted(rows.items()):
+        h = harshness(r, 1, c, schedule, 0.0)
+        if h["works"] > 0.5 or h["farm"] > 0.5:
+            harsh.append((state, r, h))
+    bare = [x for x in harsh if x[0] not in traits]
+    print(f"\n{len(harsh)} regions pass 0.5% Harshness in 1836; {len(bare)} carry no climate trait:")
+    for state, r, h in bare:
+        print(f"  {state:<26}  {r.ref_place[:14]:<14}  works {h['works']:5.1f}  farms {h['farm']:5.1f}")
+
+
 def _load_rows():
     spec = importlib.util.spec_from_file_location("gen_local_climate", GENERATOR)
     module = importlib.util.module_from_spec(spec)
@@ -221,8 +360,18 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--warming", type=float, default=0.0,
                         help="the world's felt anomaly, °C (temperature_anomaly_display); default 0, 1836")
+    parser.add_argument("--harshness", action="store_true",
+                        help="print Harshness (Works, Farming, heat stress) by era instead of Comfort")
+    parser.add_argument("--traits", action="store_true",
+                        help="print the 1836 trait table (Local Climate plus residue against vanilla's traits)")
     args = parser.parse_args(argv)
     c, schedule, rows = load_constants(), relief_schedule(), _load_rows()
+    if args.harshness:
+        print_harshness(c, schedule, rows, args.warming)
+        return 0
+    if args.traits:
+        print_traits(c, schedule, rows)
+        return 0
     heads = "".join(f"  era {e:>2}" for e in ERAS)
     print(f"Local Climate calibration: penalty in percent of migration attraction, world anomaly {args.warming:+.1f} °C "
           f"(the record's normals hold at {c['te_climate_normals_warming']:+.1f}),")
