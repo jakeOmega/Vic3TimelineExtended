@@ -112,10 +112,6 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
     ``te_pa_gen_charter_remove`` (``remove_monopoly`` on the main building type, where the company holds it), the
     trigger ``te_pa_gen_forbids_monopoly``, the values ``te_pa_gen_forbidding_law_index`` and
     ``te_pa_gen_forbidding_law_set`` (country scope), and the country custom loc ``te_pa_gen_forbidding_law_name``.
-  - The owned-build probe (console only, ``event te_debug_pa_build.1``): the effects ``te_pa_gen_ob_types`` (a
-    type's headquarters and main building types to the probe's step) and ``te_pa_gen_ob_build_region`` (the
-    ownership block's region form, a literal region from the type's ``preferred_headquarters``, ``Plan.hq_regions``),
-    and the triggers ``te_pa_gen_ob_known`` and ``te_pa_gen_ob_region_ready``.
 * Technology (plan Task 7; spec § 10): ``add_technology_progress`` takes a literal amount, and script has no technology
   iterator and no link from a key to a technology, so every technology gets its rules here, on covert tech theft's
   pattern (``gen_covert_tech_theft.py``). Technologies are numbered by key from 1 over every researchable one
@@ -196,8 +192,6 @@ PICKER_GUI_OUT = Path("gui/te_pa_grants_generated.gui")
 LOC_CATEGORY = "PA_GENERATED"
 VANILLA_MODIFIER_TYPES = Path("vanilla_parsed/common/modifier_types.json")
 MODIFIER_TYPES_DIR = Path("common/modifier_type_definitions")
-# The owned-build probe's literal regions are read from the mod's state regions (land_state_regions).
-STATE_REGIONS_DIR = Path("map_data/state_regions")
 # The trust's rents and the foundation's modifiers, a firm type each (organize_loc files their names by these
 # prefixes), and the country variables that hold each rents modifier's multiplier.
 CARTEL_RENTS_PREFIX = "te_pa_cartel_rents_"
@@ -827,10 +821,6 @@ class Plan:
     od_stances: dict = None
     od_group_laws: dict = None
     od_parents: dict = None
-    # The owned-build probe (te_debug_pa_build.1): each sector type's preferred_headquarters that are land state
-    # regions of map_data, in its definition's order, by key; a type with none is left out. Not in version(): the
-    # probe numbers nothing.
-    hq_regions: dict = None
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -1092,29 +1082,7 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 movement_rows={m: movement_row(data.political_movements, m) for m in data.political_movements or {}},
                 od_groups={key: _unwrap(_body(data.laws, key).get("group")) for key in _od_law_keys()
                            if key in data.laws},
-                hq_regions=probe_hq_regions(data, sectors, land_state_regions(root)),
                 **_od_best_data(data))
-
-
-def land_state_regions(root: Path = ROOT) -> frozenset:
-    """Every land state region the mod's map_data defines (its full copy of vanilla's files, the seas' file left out)."""
-    found: set = set()
-    for path in sorted((root / STATE_REGIONS_DIR).glob("*.txt")):
-        if path.name.startswith("99_"):
-            continue
-        found.update(re.findall(r"(?m)^(STATE_[A-Z0-9_]+)\s*=", path.read_text(encoding="utf-8-sig")))
-    return frozenset(found)
-
-
-def probe_hq_regions(data: Data, sectors: list, land: frozenset) -> dict:
-    """The owned-build probe's literal regions: each sector type's preferred_headquarters that are land regions."""
-    out = {}
-    for s in sectors:
-        regions = tuple(r for r in _names(_body(data.company_types, s.company).get("preferred_headquarters"))
-                        if r in land)
-        if regions:
-            out[s.company] = tuple(dict.fromkeys(regions))
-    return out
 
 
 def _od_type_ideologies(movements: dict, key: str) -> tuple:
@@ -5676,79 +5644,6 @@ def render_rival_triggers(plan: Plan) -> str:
     return RIVAL_PREAMBLE + "\n".join(out)
 
 
-BUILD_PROBE_PREAMBLE = """\
-# The owned-build probe (console only, `event te_debug_pa_build.1`; its steps are te_debug_pa_build_effects.txt). It
-# asks whether create_building can give a firm's own headquarters the level it creates, at home and abroad, in a
-# state without the building and in one that has it: the question a firm building from its Funds rests on.
-#
-# te_pa_gen_ob_types (company scope; DO one of pick, before, build1, after): a branch a type, calling the probe's
-# step te_dbg_ob_<DO> with its headquarters' building type (building_ + the type key, as te_pa_gen_hq_find) and its
-# main building type (Sector.expand's first).
-#
-# te_pa_gen_ob_build_region (company scope; scope:te_dbg_ob_target_s, te_dbg_ob_home_s and te_dbg_ob_hq_st saved):
-# the ownership block's second form, with its region. A region read from a scope is reported refused, so each branch
-# names a literal one: the type's preferred_headquarters that are land state regions (Plan.hq_regions), the one its
-# headquarters stands in. No branch, no build: te_dbg_ob_built2 stays unset and the probe logs the form unavailable.
-"""
-
-
-def render_build_probe(plan: Plan) -> str:
-    lines = ["te_pa_gen_ob_types = {"]
-    for position, s in enumerate(plan.sectors):
-        keyword = "if" if position == 0 else "else_if"
-        lines.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }} "
-                     f"te_dbg_ob_$DO$ = {{ HQ = building_{s.company} BUILD = {s.expand[0]} }} }}")
-    lines.append("}")
-    effects = [_block(lines)]
-    lines = ["te_pa_gen_ob_build_region = {"]
-    position = 0
-    for s in plan.sectors:
-        regions = (plan.hq_regions or {}).get(s.company)
-        if not regions:
-            continue
-        keyword = "if" if position == 0 else "else_if"
-        position += 1
-        lines += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}"]
-        for n, region in enumerate(regions):
-            inner = "if" if n == 0 else "else_if"
-            lines += [
-                f"\t\t{inner} = {{",
-                f"\t\t\tlimit = {{ scope:te_dbg_ob_hq_st ?= {{ state_region = s:{region} }} }}",
-                "\t\t\tscope:te_dbg_ob_target_s = {",
-                "\t\t\t\tcreate_building = {",
-                f"\t\t\t\t\tbuilding = {s.expand[0]}",
-                f"\t\t\t\t\tadd_ownership = {{ building = {{ type = building_{s.company} "
-                f"country = scope:te_dbg_ob_home_s levels = 1 region = {region} }} }}",
-                "\t\t\t\t}",
-                "\t\t\t}",
-                "\t\t\tset_global_variable = { name = te_dbg_ob_built2 value = 1 }",
-                "\t\t}",
-            ]
-        lines.append("\t}")
-    lines.append("}")
-    effects.append(_block(lines))
-    return BUILD_PROBE_PREAMBLE + "\n".join(effects)
-
-
-def render_build_probe_triggers(plan: Plan) -> str:
-    known = ["# Scope: a company. The owned-build probe has a branch for its type (te_pa_gen_ob_types).",
-             "te_pa_gen_ob_known = {", "\tOR = {"]
-    known += [f"\t\tis_company_type = company_type:{s.company}" for s in plan.sectors]
-    known += ["\t}", "}"]
-    ready = ["# Scope: a company. Its headquarters stands in one of the literal regions te_pa_gen_ob_build_region names "
-             "for its type,", "# so the probe can try the ownership block's region form for it.",
-             "te_pa_gen_ob_region_ready = {", "\tOR = {"]
-    for s in plan.sectors:
-        regions = (plan.hq_regions or {}).get(s.company)
-        if not regions:
-            continue
-        where = " ".join(f"state_region = s:{r}" for r in regions)
-        ready.append(f"\t\tAND = {{ is_company_type = company_type:{s.company} owner = {{ any_scope_state = {{ "
-                     f"has_building = building_{s.company} OR = {{ {where} }} }} }} }}")
-    ready += ["\t}", "}"]
-    return _block(known) + "\n" + _block(ready)
-
-
 def render_effects(plan: Plan) -> str:
     return "\n".join([
         HEADER + EFFECTS_PREAMBLE,
@@ -5789,7 +5684,6 @@ def render_effects(plan: Plan) -> str:
         render_org_name_effects(plan),
         render_lc_effects(plan),
         render_pv_effects(plan),
-        render_build_probe(plan),
     ])
 
 
@@ -5877,7 +5771,6 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_org_demand_best(plan)[1])
     parts.append(render_lc_triggers(plan))
     parts.append(render_pv_triggers(plan))
-    parts.append(render_build_probe_triggers(plan))
     return "\n".join(parts)
 
 
