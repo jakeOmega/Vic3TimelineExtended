@@ -859,6 +859,10 @@ history, so its hover says what it does before you grant it.
 | National Champion | A firm with a cartel, under Dirigiste Policy or National Champion Exemption | Privilege | Under Dirigiste Policy its cartel is legal and proven; under National Champion Exemption it can't be sued. It takes 75 authority, a quarter less under Dirigiste Policy, and the Petty Bourgeoisie resent it. It ends at no cost if you leave both laws |
 | Council Seat | A firm, except under Anarchy | Privilege | A Friendly Law presses it a quarter less, its press and foundation ceilings rise by 10 and its Connections grow 5 a year faster. It takes 75 authority, more or less under some laws, and the groups hostile to business resent it |
 | Procurement Contract | A firm, except under Command Economy or Cooperative Ownership | Privilege | The treasury pays it a weekly sum set by its share of your buildings, up to 0.25% of GDP a year, credited to its Funds each quarter, and Survival and A Protected Market press it half as hard. It also takes 25 authority, more or less under some laws |
+| Regulatory Autonomy | A firm, while your antitrust law has a regulator | Privilege | Its industry polices itself: its captured regulator's ceiling rises by 20 and you can't audit the regulator. Rather than take bureaucracy it gives 10% of an institution level back, and the groups hostile to business resent it. It can't stand beside Special Oversight |
+| Overseas Charter | A firm with a concession abroad or a country of its own | Privilege | Its concessions' ceilings rise by 20 and their Trouble is halved, it may hold one concession more than its size allows, and its Boldness rises by 10. It takes 75 authority. A firm that owns a country, as the East India Company does, holds one from the start |
+| Tax Exemption | A firm, except under Command Economy or Cooperative Ownership | Privilege | Its Funds grow half as fast again, the treasury paying the extra each week and the firm credited each quarter, and the tariffs on its inputs no longer push it toward Cheaper Inputs. The Petty Bourgeoisie resent it |
+| Limited Liability | A firm, except under Command Economy or Cooperative Ownership | Privilege | Its Boldness rises by 20, it looks for a new concession abroad twice as often, and if it is failing it cuts back one thing every half-year rather than every quarter. It takes 25 authority |
 | Special Oversight | A firm | Liability | A state monitor on its books: the chance its secret holdings are exposed rises by up to 20 points over its first year (an Inquiry's 30 counts instead while one is open), its captured regulator's ceiling falls by 15 and the cap on its open campaign money is halved. It takes 20% of an institution level's bureaucracy, less under the secret police and consumer protection laws, and 50 authority if imposed |
 | Golden Share | A firm, except under Command Economy or Cooperative Ownership | Liability | Each quarter the treasury takes a fifth of what the firm earned outside its cartel's rents, and its Boldness falls by 5. It takes 10% of an institution level's bureaucracy, less under the interventionist laws and more under the free-market ones |
 | Compulsory IP Licensing | A firm with a laboratory, under Traditional or Strict IP Protection | Liability | Its patents are open to all comers: its laboratory works on the technology you are researching and its research counts a quarter more, but its edge over rivals is halved and its laboratory's and cartel's ceilings fall by 10. It takes 75 authority if imposed, less at war and under some laws, and the Industrialists resent it then. It ends at no cost if the firm loses its last laboratory or you leave both laws |
@@ -878,7 +882,7 @@ firm by its share of your buildings, an organization by its movement's
 support. The popup gives the figure for the actor you are looking at.
 
 Granting a privilege earns you the actor's Favor at once, 10 a point of weight
-(so 20 for a National Champion, 10 for the rest), once
+(so 20 for a National Champion or an Overseas Charter, 10 for the rest), once
 in ten years for the same grant. A charter and recognition pay by their own
 rules. An actor's privileges add up to its **Entrenchment**, their weights
 growing a quarter heavier over fifteen years of **Tenure**. Entrenchment makes a firm bolder,
@@ -917,13 +921,15 @@ only agree while you hold a year's worth. When you can't pay, the actor asks
 what you mean to do: let the agreement lapse, at no cost, or enforce it, at the
 price of imposing it.
 
-An AI government gives an actor one privilege at most, never revokes one by
+An AI government never lets an actor's privileges weigh more than 3 in all,
+so none of its actors becomes Entitled. It never revokes a privilege by
 choice, and makes one grant a quarter: up to two National Champions, its
-largest Favored firms with a cartel and no other privilege; failing that, a
-council seat for a Favored firm whose group governs, a contract for a Favored
-arms or shipbuilding firm while at war or under Ministry of War, or patronage
-for a Favored, Militant organization whose group governs; failing all of these,
-it puts its most powerful Restrained firm under Special Oversight. It agrees no
+largest Favored firms with a cartel and no charter; failing that, a council
+seat for a Favored firm whose group governs, a contract for a Favored arms or
+shipbuilding firm while at war or under Ministry of War, or patronage for a
+Favored, Militant organization whose group governs; failing all of these,
+it puts its most powerful Restrained firm under Special Oversight. It grants
+no Regulatory Autonomy, Overseas Charter, Tax Exemption or Limited Liability. It agrees no
 liability and lets an agreement lapse when it can't pay. In a game saved before the grants existed, a
 Favored firm whose cartel your law made legal or immune that way becomes a
 National Champion.

@@ -12,7 +12,8 @@ shows and the vanilla texture it replaced.
 which the registry holds in full. Thirty-three were painted on 2026-11-29 (the owner's sheets of that day, from
 `~/flux_runs/for_owner/pa_icons_1128/`) and wired on 2026-12-02 (the three alerts since #2197); the Condition box,
 Favor and an organization's holdings and first two stages were painted on 2026-12-02, the two organization alerts
-came with #2255, and the grant picker's fourteen were painted on 2026-12-08.
+came with #2255, and the grant picker's first fourteen were painted on 2026-12-08; the four firm privileges added that
+day await a paint run (§ The grant picker).
 
 **Where each is set.** Every icon is a literal `texture = "…"` line: the tab's and the window's in
 `gui/te_pa_widgets.gui`, the state card's in `gui/te_state_panel_widgets.gui` (`te_state_pa_line`), the alerts' in
@@ -116,7 +117,7 @@ the Privileges and Liabilities card (`te_pa_pv_tile`, 44 px in a 52 px box) and 
 `pv_<id>` file. Painted on 2026-12-08 and checked on the GUI with vanilla placeholders first, as the owner asked; the
 owner's sheet of that night is `~/flux_runs/for_owner/pa_grant_picker_1208/`. A tile not held draws its icon at 45%
 (`tile_alpha`), where the darkest (the money box, the padlock, the chair) read weakest; seen in game the same morning. A
-firm's four privileges are its first row and its four liabilities its second; an organization's three and three.
+firm's privileges are its first rows and its liabilities the next, four tiles a row; an organization's three and three.
 
 | Grant | Key | Shows | Replaced (`gfx/interface/icons/…`) |
 |---|---|---|---|
@@ -124,6 +125,10 @@ firm's four privileges are its first row and its four liabilities its second; an
 | National Champion | `pv_champ` | a two-handled gold trophy cup on a dark wooden plinth | `law_icons/state_capitalism.dds` |
 | Council Seat | `pv_seat` | a tall-backed council chair in tufted red leather | `law_icons/corporate_state.dds` |
 | Procurement Contract | `pv_proc` | a wooden supply crate with a stack of gold coins on its lid | `law_icons/interventionism.dds` |
+| Regulatory Autonomy | `pv_rsg` | awaiting paint: a closed green rulebook with brass corners, a hand bell on top | draws a copy of `private_actors_icons/hold_regulator.dds` |
+| Overseas Charter | `pv_ext` | awaiting paint: a striped company flag over a wooden stockade fort on a sandy island | draws a copy of `private_actors_icons/hold_concession.dds` |
+| Tax Exemption | `pv_tax` | awaiting paint: a stack of star-stamped gold coins, a tax stamp lying upside down beside it | draws a copy of `private_actors_icons/cur_funds.dds` |
+| Limited Liability | `pv_llc` | awaiting paint: a round bronze shield before a dark iron strongbox | draws a copy of `private_actors_icons/boldness.dds` |
 | Special Oversight (a firm's) | `pv_ovs` | a magnifying glass with a dark iron rim, a pale blue glint on its lens | `law_icons/regulatory_bodies.dds` |
 | Golden Share | `pv_gold` | a gold coin cut like a pie, one slice pulled out | `company_charter_icons/investment_charter.dds` |
 | Compulsory IP Licensing | `pv_ip` | a dark iron padlock with its shackle broken open, a brass cogwheel before it | `company_charter_icons/industry_charter.dds` |
@@ -134,6 +139,11 @@ firm's four privileges are its first row and its four liabilities its second; an
 | Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
 | Proscription | `pv_ban` | wooden double doors, a chain across them and a black padlock | `law_icons/outlawed_dissent.dds` |
+
+**Awaiting paint** (2026-12-08): the image pipeline runs on the owner's machine, so the four firm privileges added that
+day draw byte copies of the Private Actors icons of their themes, each at its own `pv_<id>` path, and their registry
+entries carry no seed (`"seed": None`, the copy as `"now"`). `test_private_actors_icons.py`'s `AWAITING_PAINT` names
+them; a grant leaves it when its painted pick is committed.
 
 The two Special Oversights differ on purpose: a firm's is an audit (the glass), an organization's is watching (the eye).
 Proscription's doors are the open meeting hall of an organization's holdings (`ohold_org`) shut.

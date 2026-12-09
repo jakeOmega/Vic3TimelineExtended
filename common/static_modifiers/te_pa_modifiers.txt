@@ -28,6 +28,13 @@ te_pa_pv_bur = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_bureaucracy_cost_add = 1
 }
+# The bureaucracy the grants give back, where the sum is below 0: Regulatory Self-Governance's industry polices
+# itself and frees the state's officials (the owner, 2026-12-08), netted against the other grants' upkeep first, so a
+# country carries one of te_pa_pv_bur and this at most. Its multiplier is the sum's size (te_pa_pv_refresh_now).
+te_pa_pv_bur_back = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_bureaucracy_cost_add = -1
+}
 te_pa_pv_exp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1

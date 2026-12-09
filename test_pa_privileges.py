@@ -13,7 +13,8 @@ What is pinned here:
   (a firm's by te_pa_pv_resume, an organization's by the chassis' MA_MONTH_STAMPS); the save's migration stamps the old
   1s and names the champions the Favored posture made;
 - the readers: Dirigiste Policy's lawful cartel and the exemption's immunity read the champion, not the posture; Ease
-  the Cartel prices the cartel by the same test; an AI government gives one actor one privilege at most (reason 23);
+  the Cartel prices the cartel by the same test; an AI government lets one actor's privileges weigh at most 3, under
+  the Entitled line (reason 23);
 - the upkeep: four country modifiers with one refresh site (ROOT-guarded, removed before added, deferred inside the
   pulse to its end), a resentful group's ladder of literals, the teardown and the law's price on a champion;
 - Entrenchment's and Favor's readers: the resting level, Boldness's two terms and the price term, by a model;
@@ -102,13 +103,17 @@ def values(*rels: str) -> dict:
 class TableTest(unittest.TestCase):
     def test_the_four_folded_and_the_champion(self):
         grants = {g.id: g for g in cfg.PV_GRANTS}
-        self.assertEqual(list(grants), ["charter", "champ", "seat", "proc", "ovs", "gold", "ip", "levy", "recog", "pat",
-                                        "media", "ovo", "thr", "ban"])
+        self.assertEqual(list(grants), ["charter", "champ", "seat", "proc", "rsg", "ext", "tax", "llc", "ovs", "gold",
+                                        "ip", "levy", "recog", "pat", "media", "ovo", "thr", "ban"])
         self.assertEqual({g.id: (g.kind, g.side, g.var) for g in cfg.PV_GRANTS}, {
             "charter": ("firm", "privilege", "te_pa_charter"),
             "champ": ("firm", "privilege", "te_pa_pv_champ"),
             "seat": ("firm", "privilege", "te_pa_pv_seat"),
             "proc": ("firm", "privilege", "te_pa_pv_proc"),
+            "rsg": ("firm", "privilege", "te_pa_pv_rsg"),
+            "ext": ("firm", "privilege", "te_pa_pv_ext"),
+            "tax": ("firm", "privilege", "te_pa_pv_tax"),
+            "llc": ("firm", "privilege", "te_pa_pv_llc"),
             "ovs": ("firm", "liability", "te_pa_pv_ovs"),
             "gold": ("firm", "liability", "te_pa_pv_gold"),
             "ip": ("firm", "liability", "te_pa_pv_ip"),
@@ -140,6 +145,9 @@ class TableTest(unittest.TestCase):
                     self.assertIn(axis, cfg.PV_AXES)
                     if isinstance(base, str):
                         self.assertIn(base, pv_values, "a named base is a script value of the frame")
+                    elif base < 0:
+                        # a give-back (Regulatory Self-Governance, 2026-12-08): only bureaucracy, netted at the country
+                        self.assertEqual(axis, "bur")
                     else:
                         self.assertGreater(base, 0)
                 for axis in g.law_axes:
@@ -203,7 +211,9 @@ class GeneratedTest(unittest.TestCase):
                         self.assertEqual(upk, f"value = te_pa_gen_pv_{g.id}_up_{axis} multiply = "
                                               f"te_pa_gen_pv_law_{g.id} min = 0")
                     else:
-                        self.assertEqual(upk, f"value = te_pa_gen_pv_{g.id}_up_{axis} min = 0")
+                        # a give-back is held at or below 0, every other upkeep at or above
+                        clamp = "max = 0" if not isinstance(base, str) and base < 0 else "min = 0"
+                        self.assertEqual(upk, f"value = te_pa_gen_pv_{g.id}_up_{axis} {clamp}")
                     self.assertIn(f"if = {{ limit = {{ has_variable = {g.var} }} add = te_pa_gen_pv_upk_{g.id}_{axis} }}",
                                   flat(block(GEN_VALUES, f"te_pa_gen_pv_up_{axis}_value")))
                 if g.law_legit:
@@ -324,12 +334,39 @@ class ReadersTest(unittest.TestCase):
         laws = flat(text("common/laws/extra_laws.txt"))
         self.assertIn("country_pv_champ_cost_mult = -0.25", laws)
 
-    def test_an_ai_government_gives_one_actor_one_privilege(self):
+    def test_an_ai_government_never_makes_an_actor_entitled(self):
+        # the owner, 2026-12-08: an AI government grants a privilege only while the actor's privileges' weights, with
+        # the new one's, stay at or under te_pa_pv_ai_most_w; at tenure's most that stays under the Entitled line
+        nums = numbers(PV_VALUES)
+        most = nums["te_pa_pv_ai_most_w"]
+        self.assertEqual(most, 3)
+        tf_most = 1 + float(re.search(r"te_pa_pv_tf_entr_rise = ([\d.]+)", no_comments(text(PV_VALUES))).group(1))
+        self.assertEqual(tf_most, 1.25)
+        self.assertLess(most * tf_most, nums["te_pa_pv_line"])
+        for w in (1, 2):
+            self.assertEqual(flat(block(PV_VALUES, f"te_pa_pv_ai_room_{w}")),
+                             f"value = te_pa_pv_ai_most_w subtract = {w}")
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_ai_room")), "te_pa_gen_pv_priv_w <= te_pa_pv_ai_room_$W$")
+        # the summed weight is each held privilege's table weight, by kind
+        gen = text(GEN_VALUES)
+        priv_w = gen[gen.index("te_pa_gen_pv_priv_w = {"):gen.index("te_pa_gen_pv_held_n = {")]
+        for g in cfg.PV_GRANTS:
+            if g.side == "privilege":
+                self.assertIn(f"if = {{ limit = {{ has_variable = {g.var} }} add = {g.weight} }}", priv_w, g.id)
         withhold = flat(block(MOVES_VALUES, "te_pa_ai_withhold_charter"))
-        self.assertEqual(withhold, "value = 0 if = { limit = { te_pa_gen_pv_priv_n > 0 } value = 23 }")
+        self.assertEqual(withhold, "value = 0 if = { limit = { te_pa_gen_pv_priv_w > te_pa_pv_ai_room_2 } value = 23 }")
         fit = flat(block(PV_TRIGGERS, "te_pa_pv_ai_champ_fit"))
-        for needed in ("var:te_pa_posture ?= 1", "te_pa_gen_pv_priv_n <= 0", "te_pa_wait_over = { VAR = te_pa_pv_ai_again }"):
+        for needed in ("var:te_pa_posture ?= 1", "NOT = { has_variable = te_pa_pv_champ }", "te_pa_pv_ai_room = { W = 2 }",
+                       "te_pa_wait_over = { VAR = te_pa_pv_ai_again }"):
             self.assertIn(needed, fit)
+        self.assertNotIn("te_pa_gen_pv_priv_n", fit)
+        # every AI grant of a privilege reads the room at the grant's own weight, recognition among them
+        weight = {g.id: g.weight for g in cfg.PV_GRANTS}
+        for g in ("champ", "seat", "proc", "pat"):
+            self.assertIn(f"te_pa_pv_ai_room = {{ W = {weight[g]} }}", flat(block(PV_TRIGGERS, f"te_pa_pv_ai_{g}_fit")), g)
+        ai_open = flat(block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_ai_open"))
+        self.assertIn(f"te_pa_osa_can_recognize = yes var:te_pa_ig_gov ?= 1 te_pa_pv_ai_room = {{ W = {weight['recog']} }}",
+                      ai_open)
         quarter = flat(block(PV_EFFECTS, "te_pa_pv_ai_quarter"))
         self.assertIn("is_ai = yes", quarter)
         self.assertIn("te_pa_pv_champ_n < te_pa_pv_ai_champ_most", quarter)
@@ -550,6 +587,8 @@ class SurfacesTest(unittest.TestCase):
                                       "te_pa_pv_proc_revoke_sgui", "te_pa_pv_pat_grant_sgui",
                                       "te_pa_pv_pat_revoke_sgui", "te_pa_pv_media_grant_sgui",
                                       "te_pa_pv_media_revoke_sgui", "te_pa_pv_thr_imp_sgui", "te_pa_pv_thr_lift_sgui",
+                                      *(f"te_pa_pv_{g}_{a}_sgui" for g in ("rsg", "ext", "tax", "llc")
+                                        for a in ("grant", "revoke")),
                                       *(f"te_pa_pv_{g}_{a}_sgui" for g in ("ovs", "gold", "ovo", "ip")
                                         for a in ("neg", "imp", "lift"))})
         for sgui in sguis:
@@ -591,6 +630,8 @@ class SurfacesTest(unittest.TestCase):
     GRANT_LINES = {
         "charter": ("te_pa_charter_grant_tt", "te_pa_sa_charter_does_tt"),
         "champ": ("te_pa_pv_champ_set_tt",), "seat": ("te_pa_pv_seat_set_tt",), "proc": ("te_pa_pv_proc_set_tt",),
+        "rsg": ("te_pa_pv_rsg_set_tt",), "ext": ("te_pa_pv_ext_set_tt",), "tax": ("te_pa_pv_tax_set_tt",),
+        "llc": ("te_pa_pv_llc_set_tt",),
         "ovs": ("te_pa_pv_ovs_neg_set_tt", "te_pa_pv_ovs_imp_set_tt"),
         "gold": ("te_pa_pv_gold_neg_set_tt", "te_pa_pv_gold_imp_set_tt"),
         "ip": ("te_pa_pv_ip_neg_set_tt", "te_pa_pv_ip_imp_set_tt"), "levy": ("te_pa_sa_levy_does_tt",),
@@ -820,10 +861,12 @@ class PackageTwoTest(unittest.TestCase):
         self.assertEqual(dict(g.upkeep)["exp"], "te_pa_pv_proc_week_value")
         self.assertEqual(g.law_axes, ("auth",))
         # its Funds are credited at the quarter as a relief line's are, and the Funds cap's room grows by as much
-        settle = flat(block(PV_EFFECTS, "te_pa_pv_proc_settle"))
-        self.assertIn("te_pa_income = { AMOUNT = var:te_pa_pv_proc_credit SRC = relief }", settle)
-        self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_pv_proc_credit }", settle)
-        self.assertTrue(settle.endswith("remove_variable = te_pa_pv_proc_credit }"))
+        # (one settle for each grant the treasury pays weekly, the contract's and the Tax Exemption's, since 2026-12-08)
+        self.assertEqual(flat(block(PV_EFFECTS, "te_pa_pv_proc_settle")), "te_pa_pv_pay_settle = { ID = proc }")
+        settle = flat(block(PV_EFFECTS, "te_pa_pv_pay_settle"))
+        self.assertIn("te_pa_income = { AMOUNT = var:te_pa_pv_$ID$_credit SRC = relief }", settle)
+        self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_pv_$ID$_credit }", settle)
+        self.assertTrue(settle.endswith("remove_variable = te_pa_pv_$ID$_credit }"))
         quarter = flat(text(CORE_EFFECTS))
         self.assertLess(quarter.index("te_pa_pv_proc_quarter = yes"), quarter.index("te_pa_relief_firm_quarter = yes"))
         end = flat(block(PV_EFFECTS, "te_pa_pv_proc_end"))
@@ -876,7 +919,7 @@ class PackageTwoTest(unittest.TestCase):
         for g in ("seat", "proc", "pat"):
             fit = flat(block(PV_TRIGGERS, f"te_pa_pv_ai_{g}_fit"))
             with self.subTest(grant=g):
-                for needed in ("var:te_pa_posture ?= 1", "te_pa_gen_pv_priv_n <= 0",
+                for needed in ("var:te_pa_posture ?= 1", f"NOT = {{ has_variable = te_pa_pv_{g} }}",
                                "te_pa_wait_over = { VAR = te_pa_pv_ai_again }"):
                     self.assertIn(needed, fit)
         self.assertIn("te_pa_gen_is_military = yes", flat(block(PV_TRIGGERS, "te_pa_pv_ai_proc_fit")))
@@ -1500,10 +1543,10 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
     first draft's, a contract reads its firm's levels as it is awarded, and the page shows the resting level."""
 
     # a contract weighs 1 since the owner's ruling of 2026-12-08 (2 until then), so it pays 10
-    PAYS = {"champ": 20, "seat": 10, "proc": 10, "pat": 10, "media": 10}
+    PAYS = {"champ": 20, "seat": 10, "proc": 10, "rsg": 10, "ext": 20, "tax": 10, "llc": 10, "pat": 10, "media": 10}
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
-    def test_five_privileges_pay_weight_times_ten(self):
+    def test_the_paying_privileges_pay_weight_times_ten(self):
         n = numbers(PV_VALUES)
         self.assertEqual(n["te_pa_pv_grant_favor"], 10)
         paying = {g.id: g.weight * n["te_pa_pv_grant_favor"] for g in cfg.PV_GRANTS if g.pays_favor}
@@ -1542,11 +1585,13 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
         self.assertEqual(effects.count("te_pa_pv_champ_set = { VERB = 484 PAY = no }"), 1)
         self.assertEqual(effects.count("te_pa_pv_champ_set = { VERB = 480 PAY = yes }"), 2)   # the button's, the AI's
         for gid, var, verb in (("seat", "te_pa_pv_seat", 485), ("pat", "te_pa_pv_pat", 491),
-                               ("media", "te_pa_pv_media", 526), ("proc", "te_pa_pv_proc", 487)):
+                               ("media", "te_pa_pv_media", 526), ("proc", "te_pa_pv_proc", 487),
+                               ("rsg", "te_pa_pv_rsg", 550), ("ext", "te_pa_pv_ext", 553), ("tax", "te_pa_pv_tax", 557),
+                               ("llc", "te_pa_pv_llc", 560)):
             with self.subTest(grant=gid):
                 self.assertIn(f"te_pa_pv_grant_set = {{ VAR = {var} VERB = {verb} ID = {gid} }}", effects)
         # no other call reaches grant_set, so a liability's imposition pays nothing
-        self.assertEqual(len(re.findall(r"te_pa_pv_grant_set = \{ VAR", effects)), 6)
+        self.assertEqual(len(re.findall(r"te_pa_pv_grant_set = \{ VAR", effects)), 10)
 
     def test_the_stamps_wait_with_their_actor(self):
         resume = flat(block(PV_EFFECTS, "te_pa_pv_resume"))
@@ -1746,15 +1791,19 @@ class PickerGuiTest(unittest.TestCase):
     def test_a_held_upkeep_row_hides_at_nothing(self):
         # seen in game 2026-12-08: Special Oversight held by agreement drew "Upkeep 0 authority" beside its
         # bureaucracy, the authority being charged only while imposed. A held upkeep row shows only while its own
-        # held figure is above 0 (the held figures are never negative: each upkeep value has min = 0).
+        # held figure is above 0 (the held figures are never negative: each upkeep value has min = 0), or a give-back's
+        # below 0 (Regulatory Self-Governance's bureaucracy, held at max = 0).
         gui = text(PICKER_GUI)
+        back = {(g.id, axis) for g in cfg.PV_GRANTS for axis, base in g.upkeep if not isinstance(base, str) and base < 0}
+        self.assertEqual(back, {("rsg", "bur")})
         held = list(re.finditer(r'text = "te_pa_pvgen_(\w+?)_upk_(\w+)_held_v"', gui))
         self.assertTrue(held)
         for m in held:
             grant, axis = m.groups()
             with self.subTest(grant=grant, axis=axis):
                 row = gui[gui.rindex("te_pa_pv_", 0, m.start()):m.start()]
-                self.assertIn(f"GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_{grant}_up_{axis}'),"
+                side = "LessThan" if (grant, axis) in back else "GreaterThan"
+                self.assertIn(f"{side}_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_{grant}_up_{axis}'),"
                               " '(CFixedPoint)0' )", row)
 
     def test_each_button_acts_and_closes_the_pick(self):

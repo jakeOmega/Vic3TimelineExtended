@@ -5003,8 +5003,8 @@ first guess.
      its group's Patronage go at the next refresh. Revoke Patronage: its own group, not an executive's, loses approval.
 844. **The AI.** In an unattended run, an AI government with no champion to name gives a Favored firm whose group governs
      a seat; at war, a Favored arms or shipbuilding firm a contract; and a Favored, Militant organization whose group
-     governs patronage. One grant a quarter, none to an actor that already holds a privilege, none again to the same one
-     within ten years.
+     governs patronage. One grant a quarter, none taking one actor's privileges past 3 in weight (until 2026-12-08:
+     none to an actor that already held a privilege), none again to the same one within ten years.
 845. **The names.** Before Corporate Management the three read Board of Trade Seat, Purveyance Charter and Sinecures
      and Prefectures; after it Sectoral Advisory Board, Standing State Contract and Civil-Service Quotas; after Computer
      Networks Policy Council Seat, Standing Procurement and Directorate Appointments, on the cards and in the ceilings'
@@ -5140,8 +5140,8 @@ session (the GUI cards and every text follow it) or wait for the owner's call on
      organization below the line and back over: another ledger line, no second notice.
 884. **Off and on.** Switch the rule off: An Entitled Rival leaves every movement; on again, the next quarter puts it
      back.
-885. **Beside Cultural Friction.** An AI government gives an actor one privilege at most, so in an observer run no actor
-     crosses the line: confirm that no movement shows An Entitled Rival by 1900. Then, playing a country with high
+885. **Beside Cultural Friction.** An AI government lets an actor's privileges weigh at most 3, so in an observer run
+     no actor crosses the line: confirm that no movement shows An Entitled Rival by 1900. Then, playing a country with high
      friction (the United States in the 1880s, say), make a cultural majority or fascist organization Entitled and
      watch the movements that oppose its Demand for a decade: their radicalism under An Entitled Rival while Cultural
      Friction strengthens the organization's own movement. Say whether the two together drive the country toward
@@ -5386,3 +5386,44 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
 944. **The contract at weight 1.** Granting a contract pays 10 Favor (not 20); a firm with a charter and a contract is
      not Entitled at once (3), and reaches 3.75 at fifteen years; revoking costs 2 Grievance, 20 Favor and 2 approval at
      tenure 0.
+
+### The AI's weight rule (items 945 to 947; 2026-12-08)
+
+945. **More than one privilege, never Entitled.** An observer run to 1900: some AI-run firms hold two privileges (a
+     seat and a contract, say), none of them a charter with a champion, and no actor's card ever reads Entitled. A
+     firm's privileges never weigh more than 3 on its grants card.
+946. **The charter petition.** An AI government answers a charter petition from a firm with a seat (weight 1) as its
+     weights say; from a National Champion it stands aside with "its privileges already weigh as much as the
+     government lets one firm hold" on the ledger line (reason 23).
+947. **Recognition.** An AI government recognizes an organization only with room for it, which every organization has
+     until organizations' weight-2 privileges exist.
+
+### The four firm privileges (items 948 to 956; 2026-12-08)
+
+948. **The grid.** A firm's card shows its privileges in two rows of four under one heading, then its liabilities;
+     every tile's name sits inside its box ("Regulatory Autonomy", "Overseas Charter", "Limited Liability" on two
+     lines at most, no word cut at the box's edge). An organization's card is unchanged. The four new tiles draw
+     borrowed icons (a regulator, a concession, funds, Boldness) until their paint run.
+949. **The charter at the start.** A new 1836 game: the East India, Hudson's Bay and Russian-American companies' cards
+     hold an Overseas Charter from the first month, with a ledger line once the country's ledger exists, and the country
+     paid no Favor for it. An older save: the same firms hold it after the first month, once (`te_pa_pv_v2`).
+950. **The give-back.** Grant Regulatory Autonomy to a firm in a country with no other grant: the Budget's
+     bureaucracy shows a line from the privileges' give-back, about 10% of an institution level times the firm's size,
+     with a positive flag icon; the popup's held upkeep row reads a negative bureaucracy figure and its hover says it
+     is given back. Add Golden Share on another firm (10%): the give-back nets to about nothing and neither modifier
+     line shows a stray 0. Revoke it: the give-back line goes the same month.
+951. **Self-governance's limits.** With Regulatory Autonomy held, Audit the Regulator is greyed out with its reason,
+     Special Oversight's buttons say they can't stand beside it, and the captured regulator's ceiling hover shows +20
+     on its own line. Switch to an antitrust law without a regulator: the grant ends at the month (ledger 552).
+952. **The charter abroad.** A firm with a concession and the charter: the concession's ceiling hover shows +20 on a
+     charter line, Trouble at half what it was, one concession more allowed, and the Boldness hover a Charters row of
+     +10. Lose the last concession (and no country of its own): the charter ends at the month (555).
+953. **The exemption's money.** Grant a Tax Exemption: the Budget's privileges line rises by about half the firm's
+     weekly Funds growth; at the quarter the firm's State Payments line takes what the treasury paid since the grant,
+     and its Funds cap room grows by as much. Revoke mid-quarter: the payments so far are credited at once.
+954. **Cheaper Inputs without tariffs.** A firm whose Cheaper Inputs comes from an import tariff on an input: with the
+     exemption, that pressure is gone from its goals hover.
+955. **Limited Liability.** Boldness +20 on the Charters row (with an Overseas Charter, +30); a firm looking for
+     concessions looks again after half its usual wait; a failing firm under it cuts one thing every two quarters.
+956. **The laws.** Under Command Economy or Cooperative Ownership the exemption's and limited liability's buttons say
+     why they are closed, and enacting either law ends both at the month (559, 562); the exemption settles first.

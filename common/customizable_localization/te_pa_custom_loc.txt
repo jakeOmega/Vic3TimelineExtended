@@ -1386,6 +1386,60 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 541 }
 		localization_key = te_pa_ledger_verb_541
 	}
+	# The firm privileges of 2026-12-08 (550-562): self-governance, the charter abroad (556 its old charter, a firm that
+	# owns a country), the tax exemption and limited liability, each given, revoked and ended.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 550 }
+		localization_key = te_pa_ledger_verb_550
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 551 }
+		localization_key = te_pa_ledger_verb_551
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 552 }
+		localization_key = te_pa_ledger_verb_552
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 553 }
+		localization_key = te_pa_ledger_verb_553
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 554 }
+		localization_key = te_pa_ledger_verb_554
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 555 }
+		localization_key = te_pa_ledger_verb_555
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 556 }
+		localization_key = te_pa_ledger_verb_556
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 557 }
+		localization_key = te_pa_ledger_verb_557
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 558 }
+		localization_key = te_pa_ledger_verb_558
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 559 }
+		localization_key = te_pa_ledger_verb_559
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 560 }
+		localization_key = te_pa_ledger_verb_560
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 561 }
+		localization_key = te_pa_ledger_verb_561
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 562 }
+		localization_key = te_pa_ledger_verb_562
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

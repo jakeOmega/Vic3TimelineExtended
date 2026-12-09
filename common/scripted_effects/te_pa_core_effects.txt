@@ -355,6 +355,12 @@ te_pa_make_record = {
 		limit = { scope:te_pa_home = { has_variable = te_pa_q_in } }
 		te_pa_ledger_firm = { VERB = 12 }
 	}
+	# The firm privileges of 2026-12-08: a firm that owns a country (the East India Company, the Hudson's Bay Company)
+	# governs abroad by its old charter from the start, its line after its founding's (te_pa_pv_effects.txt).
+	if = {
+		limit = { any_owned_country = { exists = this } }
+		te_pa_pv_ext_start = yes
+	}
 }
 
 # ---------------------------------------------------------------------------
@@ -982,6 +988,8 @@ te_pa_quarter = {
 		# The privileges spec § 7.2, grant 3: a procurement contract's payments since the last credit, before the
 		# relief line's quarter moves the sums credited into the Funds cap's room (te_pa_pv_effects.txt).
 		te_pa_pv_proc_quarter = yes
+		# The firm privileges of 2026-12-08: a Tax Exemption's payments the same way.
+		te_pa_pv_tax_quarter = yes
 		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
 		# (te_pa_relief_effects.txt).
 		te_pa_relief_firm_quarter = yes
@@ -1718,6 +1726,7 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_entr TO = te_pa_r_bd_entr }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_favor TO = te_pa_r_bd_favor }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_gold TO = te_pa_r_bd_gold }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_pv TO = te_pa_r_bd_pv }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy_shown TO = te_pa_r_defy }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pp_shown TO = te_pa_r_pp_months }
@@ -1873,6 +1882,8 @@ te_pa_bd_write = {
 	set_variable = { name = te_pa_bd_favor value = te_pa_bd_favor_value }
 	# The privileges spec § 7.2, grant 5: a Golden Share's veto at the board.
 	set_variable = { name = te_pa_bd_gold value = te_pa_bd_gold_value }
+	# The firm privileges of 2026-12-08: the Extraterritorial and Limited Liability Charters' daring.
+	set_variable = { name = te_pa_bd_pv value = te_pa_bd_pv_value }
 	set_variable = { name = te_pa_ladder_bold value = te_pa_ladder_bold_value }
 	set_variable = { name = te_pa_bd_cn_shown value = te_pa_bd_cn_shown_value }
 	set_variable = { name = te_pa_ladder_bold_shown value = te_pa_ladder_bold_shown_value }

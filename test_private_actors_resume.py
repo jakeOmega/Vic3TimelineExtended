@@ -98,8 +98,10 @@ SECTIONS = {
     # and, since #2455, the month each of the three grants that pay Favor last paid it
     "te_pa_pv_resume": {"te_pa_charter", "te_pa_levy", "te_pa_pv_champ", "te_pa_pv_seat", "te_pa_pv_proc",
                         "te_pa_pv_champ_fv_month", "te_pa_pv_seat_fv_month", "te_pa_pv_proc_fv_month",
-                        "te_pa_pv_proc_paid", "te_pa_pv_ai_again", "te_pa_pv_ovs", "te_pa_pv_gold", "te_pa_pv_ip",
-                        "te_pa_pv_scandal_until"},
+                        "te_pa_pv_proc_paid", "te_pa_pv_rsg", "te_pa_pv_ext", "te_pa_pv_tax", "te_pa_pv_llc",
+                        "te_pa_pv_rsg_fv_month", "te_pa_pv_ext_fv_month", "te_pa_pv_tax_fv_month",
+                        "te_pa_pv_llc_fv_month", "te_pa_pv_tax_paid", "te_pa_pv_ai_again", "te_pa_pv_ovs",
+                        "te_pa_pv_gold", "te_pa_pv_ip", "te_pa_pv_scandal_until"},
     "te_pa_workforce_resume": {"te_pa_arb_until", "te_pa_sb_barred_until", "te_pa_sb_secret_until"},
     "te_pa_workforce_state_resume": {"te_pa_st_sb_until", "te_pa_st_town_q"},
     "te_pa_tech_resume": {"te_pa_lab_again"},

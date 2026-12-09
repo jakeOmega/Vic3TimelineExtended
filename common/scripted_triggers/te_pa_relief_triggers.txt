@@ -27,7 +27,7 @@ te_pa_retrench_cut_mark = {
 
 # A quarter or more has passed since its last cut, so the quarter cuts the next (one a quarter, in the fixed order).
 te_pa_retrench_due = {
-	te_pa_retrench_since >= te_pa_quarter_months
+	te_pa_retrench_since >= te_pa_retrench_gap_value
 }
 
 # Task 9's hook, last in the order (§ 11.1: "then its weakest concession"): the firm holds a concession it still

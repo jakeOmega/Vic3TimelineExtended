@@ -10,7 +10,7 @@
 #            Licensing). Enforce It makes it coerced at § 5.5's imposition; Let It Lapse, the default, ends it at no
 #            cost, so an event left unanswered costs nothing the player didn't choose. Each answer gets a ledger line.
 #
-# Ids from 480, beside the ledger's block (480-559).
+# Ids from 480, beside the ledger's block (480-699).
 
 te_pa.480 = {
 	type = country_event

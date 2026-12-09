@@ -415,6 +415,16 @@ te_pa_pv_sum_bur = {
 		add = te_pa_gen_pv_up_bur_value
 	}
 }
+# Country scope, te_pa_pv_refresh_now (te_pa_pv_s_bur set). The bureaucracy the grants give back on the net, where they
+# give back more than they take (Regulatory Self-Governance): te_pa_pv_bur_back's multiplier, 0 or more.
+te_pa_pv_s_bur_back_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_s_bur }
+		subtract = var:te_pa_pv_s_bur
+	}
+	min = 0
+}
 te_pa_pv_sum_exp = {
 	value = 0
 	every_company = {
@@ -461,6 +471,21 @@ te_pa_pv_champ_n = {
 	}
 }
 te_pa_pv_ai_champ_most = 2
+# The weight of privileges an AI government lets one actor hold (the owner, 2026-12-08: "Maybe they never make their
+# actors Entitled?", then "good!" to this rule). It grants a privilege only while the actor's privileges' weights, with
+# the new one's, stay at or under it (te_pa_pv_ai_room). With tenure's 1.25 at most, 3 reads 3.75 Entrenchment, under
+# te_pa_pv_line (4), so no AI-run actor is Entitled. It replaced "one privilege an actor", which held a firm to a
+# single grant however light. test_pa_privileges.py holds it under the line.
+te_pa_pv_ai_most_w = 3
+# Actor scope's room for a privilege of each weight: the most its privileges may weigh before the grant.
+te_pa_pv_ai_room_1 = {
+	value = te_pa_pv_ai_most_w
+	subtract = 1
+}
+te_pa_pv_ai_room_2 = {
+	value = te_pa_pv_ai_most_w
+	subtract = 2
+}
 # An AI government's grant once made is not reconsidered for ten years (§ 10): the month the wait ends.
 te_pa_pv_ai_again_years = 10
 te_pa_pv_ai_again_value = {
@@ -532,10 +557,12 @@ te_pa_pv_ovo_over_inq_value = {
 	subtract = te_pa_osa_expose_inquiry_term
 	min = 0
 }
-# Company scope. The captured regulator's ceiling term (te_pa_ct_terms_reg).
+# Company scope. The captured regulator's ceiling term (te_pa_ct_terms_reg): oversight's -15, or Regulatory
+# Self-Governance's +20 (never both: each grant's button asks that the other is absent).
 te_pa_ct_reg_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_ovs } subtract = te_pa_pv_ovs_reg_ceiling }
+	if = { limit = { has_variable = te_pa_pv_rsg } add = te_pa_pv_rsg_reg_ceiling }
 }
 # Company scope. The open campaign money's cap factor.
 te_pa_pv_ovs_cm_value = {
@@ -682,4 +709,84 @@ te_pa_pv_counter_part_value = {
 	value = te_pa_gen_pv_entr_value
 	subtract = te_pa_pv_counter_less
 	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The firm privileges of 2026-12-08 (the owner's eight-a-side plan, PR 2): Regulatory Self-Governance (te_pa_pv_rsg),
+# the Extraterritorial Administrative Charter (te_pa_pv_ext), Tax Exemption (te_pa_pv_tax), the Limited Liability
+# Charter (te_pa_pv_llc). Every figure is a first guess but the owner's.
+# ---------------------------------------------------------------------------
+
+# Regulatory Self-Governance: its captured regulator's ceiling this much higher (te_pa_ct_reg_pv_value), and no audit
+# of it (te_pa_sa_can_audit_row). Its upkeep gives bureaucracy back (PV_GRANTS: -0.1 of a level x its size).
+te_pa_pv_rsg_reg_ceiling = 20
+# The bureaucracy it gives back for a firm of middling size, as a positive figure for the texts (outside an actor's
+# record te_pa_pv_size_factor_value is 1).
+te_pa_pv_rsg_back_value = {
+	value = te_pa_gen_pv_rsg_up_bur
+	multiply = -1
+}
+
+# The Extraterritorial Administrative Charter: its concessions' ceilings this much higher (te_pa_ct_cn_pv_value), their
+# Trouble times this (te_pa_cn_trouble_value), this many concessions more than its size allows (te_pa_cn_max_firm), and
+# its Boldness this much higher (te_pa_bd_pv_value).
+te_pa_pv_ext_cn_ceiling = 20
+te_pa_pv_ext_trouble_mult = 0.5
+te_pa_pv_ext_cn_more = 1
+te_pa_bd_ext_points = 10
+# State scope, a concession's slot loaded (scope:te_pa_cn_firm its firm): the charter's ceiling term.
+te_pa_ct_cn_pv_value = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_cn_firm ?= { has_variable = te_pa_pv_ext } }
+		add = te_pa_pv_ext_cn_ceiling
+	}
+}
+
+# Tax Exemption: its Funds grow this much more (the share of its accrual the treasury pays it, te_pa_pv_tax_week_value).
+te_pa_pv_tax_funds_share = 0.5
+# Company scope. The exemption a year, pounds: half its year's accrual at today's rate (te_pa_funds_year, a firm's
+# through the dispatcher), the same at the quarter it lands, so the payment follows the accrual.
+te_pa_pv_tax_year_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_pv_tax_funds_share
+	min = 0
+}
+# Company scope. The exemption a week, pounds: its upkeep on the treasury axis (te_pa_gen_pv_tax_up_exp), the
+# procurement contract's way.
+te_pa_pv_tax_week_value = {
+	value = te_pa_pv_tax_year_value
+	divide = te_pa_weeks_a_year
+	min = 0
+}
+# Company scope. What the treasury has paid the exemption since its payments were last credited (te_pa_pv_tax_paid).
+te_pa_pv_tax_due_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_pv_tax
+			has_variable = te_pa_pv_tax_paid
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_pv_tax_paid
+		min = 0
+		multiply = te_pa_weeks_a_year
+		divide = te_pa_months_a_year
+		multiply = te_pa_gen_pv_upk_tax_exp
+	}
+	min = 0
+}
+
+# The Limited Liability Charter: its Boldness this much higher (te_pa_bd_pv_value), the wait between its looks for a
+# concession times this (te_pa_cn_again_months_value), and the quarters between its cuts when it fails times this
+# (te_pa_retrench_gap_value): it retreats half as fast.
+te_pa_bd_llc_points = 20
+te_pa_pv_llc_again_mult = 0.5
+te_pa_pv_llc_retrench_mult = 2
+
+# Company scope. Boldness's privileges term (te_pa_bd_pv): the charters' daring.
+te_pa_bd_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_ext } add = te_pa_bd_ext_points }
+	if = { limit = { has_variable = te_pa_pv_llc } add = te_pa_bd_llc_points }
 }

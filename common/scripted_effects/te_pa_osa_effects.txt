@@ -1398,6 +1398,7 @@ te_pa_org_ai_open = {
 		limit = {
 			te_pa_osa_can_recognize = yes
 			var:te_pa_ig_gov ?= 1
+			te_pa_pv_ai_room = { W = 1 }
 			OR = {
 				te_pa_v_stage = 1
 				te_pa_gen_org_arch = 1

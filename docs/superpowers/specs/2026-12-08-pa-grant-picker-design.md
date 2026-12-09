@@ -59,6 +59,10 @@ concept:
   game, 2026-12-08);
   under that one status word. The era name, up to 53 letters, is the popup's title and the tile's hover, not the
   tile's caption (call: style rule 3, nothing ends in "...").
+  **Amended 2026-12-08**, with eight grants a side (the privileges spec's § 7.3 amendment): a side's tiles wrap into
+  rows of four under its one heading (`gen_private_actors.PV_TILES_A_ROW`), and no word of a concept name may be wider
+  than the box, since a word does not wrap: Regulatory Self-Governance's tile reads Regulatory Autonomy and the
+  Extraterritorial Charter's Overseas Charter ("Self-Governance" is about 120 at 16).
 - **States** (style rule 4: lit when it exists, dimmed when not):
   - held: the icon at full colour on a gold-edged box, the word its years ("4 years"), or its mode for a two-mode
     liability ("Negotiated", "Imposed") and "Covert" for a covert one;

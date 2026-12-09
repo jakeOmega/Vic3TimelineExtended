@@ -10,7 +10,7 @@
 
 types te_pa_grants_generated
 {
-	### The firm's grid: its privileges, then its liabilities, a row each.
+	### The firm's grid: its privileges, then its liabilities, each under its label in rows of 4.
 	type te_pa_pv_grid_firm = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -72,6 +72,63 @@ types te_pa_grants_generated
 				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_proc_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
 				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_proc_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
 				blockoverride "tile_word_other" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_proc'), '(CFixedPoint)0' ) ), Not( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ) ) )]" }
+			}
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 8
+
+			te_pa_pv_tile = {
+				onclick = "[GetVariableSystem.Set( 'te_pa_pv_pick', 'rsg' )]"
+				enabled = "[And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )]"
+				tooltip = "te_pa_pvgen_rsg_tile_tt"
+				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_rsg.dds" }
+				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
+				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' )]" }
+				blockoverride "tile_name" { text = "concept_te_pa_pv_rsg" }
+				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_rsg_word" }
+				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_rsg_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
+				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_rsg_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
+				blockoverride "tile_word_other" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' ) ), Not( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ) ) )]" }
+			}
+			te_pa_pv_tile = {
+				onclick = "[GetVariableSystem.Set( 'te_pa_pv_pick', 'ext' )]"
+				enabled = "[And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )]"
+				tooltip = "te_pa_pvgen_ext_tile_tt"
+				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_ext.dds" }
+				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
+				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' )]" }
+				blockoverride "tile_name" { text = "concept_te_pa_pv_ext" }
+				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_ext_word" }
+				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_ext_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
+				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_ext_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
+				blockoverride "tile_word_other" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' ) ), Not( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ) ) )]" }
+			}
+			te_pa_pv_tile = {
+				onclick = "[GetVariableSystem.Set( 'te_pa_pv_pick', 'tax' )]"
+				enabled = "[And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )]"
+				tooltip = "te_pa_pvgen_tax_tile_tt"
+				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_tax.dds" }
+				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
+				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' )]" }
+				blockoverride "tile_name" { text = "concept_te_pa_pv_tax" }
+				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_tax_word" }
+				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_tax_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
+				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_tax_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
+				blockoverride "tile_word_other" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' ) ), Not( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ) ) )]" }
+			}
+			te_pa_pv_tile = {
+				onclick = "[GetVariableSystem.Set( 'te_pa_pv_pick', 'llc' )]"
+				enabled = "[And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) )]"
+				tooltip = "te_pa_pvgen_llc_tile_tt"
+				blockoverride "tile_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_llc.dds" }
+				blockoverride "tile_alpha" { alpha = "[Select_float( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' ), '(float)1', '(float)0.45' )]" }
+				blockoverride "tile_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' )]" }
+				blockoverride "tile_name" { text = "concept_te_pa_pv_llc" }
+				blockoverride "tile_word_held" { visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' )]" text = "te_pa_pvgen_llc_word" }
+				blockoverride "tile_word_open" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_pv_llc_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]" }
+				blockoverride "tile_word_shut" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' ) ), And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), Not( GetScriptedGui('te_pa_pv_llc_grant_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) ) )]" }
+				blockoverride "tile_word_other" { visible = "[And( Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' ) ), Not( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ) ) )]" }
 			}
 		}
 		te_pa_pv_grid_label = { blockoverride "label_text" { text = "te_pa_pvg_row_liab" } }
@@ -755,6 +812,640 @@ types te_pa_grants_generated
 							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
 							tooltip = "te_pa_pv_proc_revoke_btn_tt"
 							blockoverride "action_text" { text = "te_pa_pv_proc_revoke_btn" }
+						}
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.HasValue( 'te_pa_pv_pick', 'rsg' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+
+			te_pa_pv_head = {
+				blockoverride "head_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_rsg.dds" }
+				blockoverride "head_name" { text = "te_pa_pvgen_rsg_name" }
+				blockoverride "head_name_tip" { tooltip = "concept_te_pa_pv_rsg_desc" }
+				blockoverride "head_side" { text = "te_pa_pvgen_rsg_side" }
+				blockoverride "head_status" { text = "te_pa_pvgen_rsg_status" }
+			}
+			flowcontainer = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_grant" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_favor_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_favor_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_resent_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_resent_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_upk_bur_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_upk_bur_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rsg_reg_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_rsg_reg" }
+					blockoverride "row_value" { text = "te_pa_pvg_rsg_reg_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_rsg_audit" }
+					blockoverride "row_value" { text = "te_pa_pvg_rsg_audit_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rest_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rest" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_rest_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_entr_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_entr" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_bold_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_bold" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
+				}
+				te_pa_pv_row = {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_rv_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_later" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_rv_v" }
+				}
+				te_pa_pv_buttons = {
+					blockoverride "buttons" {
+						te_pa_pv_button = {
+							datacontext = "[GetScriptedGui('te_pa_pv_rsg_grant_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+							tooltip = "te_pa_pv_rsg_grant_btn_tt"
+							blockoverride "action_text" { text = "te_pa_pv_rsg_grant_btn" }
+						}
+					}
+				}
+			}
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_revoke" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rv_held_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_now" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_rv_held_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
+				}
+				te_pa_pv_row = {
+					visible = "[LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_rsg_up_bur'), '(CFixedPoint)0' )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_upk_bur_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_upk_bur" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_upk_bur_held_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rsg_reg_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_rsg_reg" }
+					blockoverride "row_value" { text = "te_pa_pvg_rsg_reg_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_rsg_audit" }
+					blockoverride "row_value" { text = "te_pa_pvg_rsg_audit_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_l_held" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_years_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_entr_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_part" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_part_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_rv_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_15" }
+					blockoverride "row_value" { text = "te_pa_pvgen_rsg_rv15_v" }
+				}
+				te_pa_pv_buttons = {
+					blockoverride "buttons" {
+						te_pa_pv_button = {
+							datacontext = "[GetScriptedGui('te_pa_pv_rsg_revoke_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+							tooltip = "te_pa_pv_rsg_revoke_btn_tt"
+							blockoverride "action_text" { text = "te_pa_pv_rsg_revoke_btn" }
+						}
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.HasValue( 'te_pa_pv_pick', 'ext' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+
+			te_pa_pv_head = {
+				blockoverride "head_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_ext.dds" }
+				blockoverride "head_name" { text = "te_pa_pvgen_ext_name" }
+				blockoverride "head_name_tip" { tooltip = "concept_te_pa_pv_ext_desc" }
+				blockoverride "head_side" { text = "te_pa_pvgen_ext_side" }
+				blockoverride "head_status" { text = "te_pa_pvgen_ext_status" }
+			}
+			flowcontainer = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_grant" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ext_favor_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ext_favor_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ext_upk_auth_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ext_upk_auth_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_ext_ceil_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_ext_ceil" }
+					blockoverride "row_value" { text = "te_pa_pvg_ext_ceil_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_ext_trouble" }
+					blockoverride "row_value" { text = "te_pa_pvg_ext_trouble_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_ext_cap" }
+					blockoverride "row_value" { text = "te_pa_pvg_ext_cap_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_ext_bold" }
+					blockoverride "row_value" { text = "te_pa_pvg_ext_bold_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rest_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rest" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_rest_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ext_entr_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_entr" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_bold_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_bold" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_bold_v" }
+				}
+				te_pa_pv_row = {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ext_rv_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_later" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ext_rv_v" }
+				}
+				te_pa_pv_buttons = {
+					blockoverride "buttons" {
+						te_pa_pv_button = {
+							datacontext = "[GetScriptedGui('te_pa_pv_ext_grant_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+							tooltip = "te_pa_pv_ext_grant_btn_tt"
+							blockoverride "action_text" { text = "te_pa_pv_ext_grant_btn" }
+						}
+					}
+				}
+			}
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_revoke" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rv_held_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_now" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ext_rv_held_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
+				}
+				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ext_up_auth'), '(CFixedPoint)0' )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ext_upk_auth_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ext_upk_auth_held_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_ext_ceil_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_ext_ceil" }
+					blockoverride "row_value" { text = "te_pa_pvg_ext_ceil_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_ext_trouble" }
+					blockoverride "row_value" { text = "te_pa_pvg_ext_trouble_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_ext_cap" }
+					blockoverride "row_value" { text = "te_pa_pvg_ext_cap_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_ext_bold" }
+					blockoverride "row_value" { text = "te_pa_pvg_ext_bold_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_l_held" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ext_years_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ext_entr_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_part" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ext_part_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ext_rv_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_15" }
+					blockoverride "row_value" { text = "te_pa_pvgen_ext_rv15_v" }
+				}
+				te_pa_pv_buttons = {
+					blockoverride "buttons" {
+						te_pa_pv_button = {
+							datacontext = "[GetScriptedGui('te_pa_pv_ext_revoke_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+							tooltip = "te_pa_pv_ext_revoke_btn_tt"
+							blockoverride "action_text" { text = "te_pa_pv_ext_revoke_btn" }
+						}
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.HasValue( 'te_pa_pv_pick', 'tax' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+
+			te_pa_pv_head = {
+				blockoverride "head_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_tax.dds" }
+				blockoverride "head_name" { text = "te_pa_pvgen_tax_name" }
+				blockoverride "head_name_tip" { tooltip = "concept_te_pa_pv_tax_desc" }
+				blockoverride "head_side" { text = "te_pa_pvgen_tax_side" }
+				blockoverride "head_status" { text = "te_pa_pvgen_tax_status" }
+			}
+			flowcontainer = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_grant" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_favor_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_favor_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_resent_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_resent_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_upk_exp_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_upk_exp" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_upk_exp_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_tax_funds_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_tax_funds" }
+					blockoverride "row_value" { text = "te_pa_pvg_tax_funds_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_tax_inputs_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_tax_inputs" }
+					blockoverride "row_value" { text = "te_pa_pvg_tax_inputs_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rest_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rest" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_rest_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_entr_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_entr" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_bold_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_bold" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
+				}
+				te_pa_pv_row = {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_rv_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_later" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_rv_v" }
+				}
+				te_pa_pv_buttons = {
+					blockoverride "buttons" {
+						te_pa_pv_button = {
+							datacontext = "[GetScriptedGui('te_pa_pv_tax_grant_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+							tooltip = "te_pa_pv_tax_grant_btn_tt"
+							blockoverride "action_text" { text = "te_pa_pv_tax_grant_btn" }
+						}
+					}
+				}
+			}
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_revoke" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rv_held_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_now" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_rv_held_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
+				}
+				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_tax_up_exp'), '(CFixedPoint)0' )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_upk_exp_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_upk_exp" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_upk_exp_held_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_tax_funds_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_tax_funds" }
+					blockoverride "row_value" { text = "te_pa_pvg_tax_funds_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_tax_inputs_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_tax_inputs" }
+					blockoverride "row_value" { text = "te_pa_pvg_tax_inputs_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_l_held" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_years_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_entr_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_part" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_part_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_rv_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_15" }
+					blockoverride "row_value" { text = "te_pa_pvgen_tax_rv15_v" }
+				}
+				te_pa_pv_buttons = {
+					blockoverride "buttons" {
+						te_pa_pv_button = {
+							datacontext = "[GetScriptedGui('te_pa_pv_tax_revoke_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+							tooltip = "te_pa_pv_tax_revoke_btn_tt"
+							blockoverride "action_text" { text = "te_pa_pv_tax_revoke_btn" }
+						}
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.HasValue( 'te_pa_pv_pick', 'llc' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+
+			te_pa_pv_head = {
+				blockoverride "head_icon" { texture = "gfx/interface/icons/private_actors_icons/pv_llc.dds" }
+				blockoverride "head_name" { text = "te_pa_pvgen_llc_name" }
+				blockoverride "head_name_tip" { tooltip = "concept_te_pa_pv_llc_desc" }
+				blockoverride "head_side" { text = "te_pa_pvgen_llc_side" }
+				blockoverride "head_status" { text = "te_pa_pvgen_llc_status" }
+			}
+			flowcontainer = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_grant" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_llc_favor_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
+					blockoverride "row_value" { text = "te_pa_pvgen_llc_favor_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_llc_upk_auth_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
+					blockoverride "row_value" { text = "te_pa_pvgen_llc_upk_auth_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_llc_bold" }
+					blockoverride "row_value" { text = "te_pa_pvg_llc_bold_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_llc_again_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_llc_again" }
+					blockoverride "row_value" { text = "te_pa_pvg_llc_again_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_llc_retrench_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_llc_retrench" }
+					blockoverride "row_value" { text = "te_pa_pvg_llc_retrench_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rest_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rest" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_rest_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_llc_entr_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_entr" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_bold_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_bold" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
+				}
+				te_pa_pv_row = {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_llc_rv_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_later" }
+					blockoverride "row_value" { text = "te_pa_pvgen_llc_rv_v" }
+				}
+				te_pa_pv_buttons = {
+					blockoverride "buttons" {
+						te_pa_pv_button = {
+							datacontext = "[GetScriptedGui('te_pa_pv_llc_grant_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+							tooltip = "te_pa_pv_llc_grant_btn_tt"
+							blockoverride "action_text" { text = "te_pa_pv_llc_grant_btn" }
+						}
+					}
+				}
+			}
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_revoke" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_rv_held_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_now" }
+					blockoverride "row_value" { text = "te_pa_pvgen_llc_rv_held_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
+				}
+				te_pa_pv_row = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_llc_up_auth'), '(CFixedPoint)0' )]"
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_llc_upk_auth_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_upk_auth" }
+					blockoverride "row_value" { text = "te_pa_pvgen_llc_upk_auth_held_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_llc_bold" }
+					blockoverride "row_value" { text = "te_pa_pvg_llc_bold_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_llc_again_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_llc_again" }
+					blockoverride "row_value" { text = "te_pa_pvg_llc_again_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvg_llc_retrench_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_llc_retrench" }
+					blockoverride "row_value" { text = "te_pa_pvg_llc_retrench_v" }
+				}
+				te_pa_pv_part_head = {
+					blockoverride "part_text" { text = "te_pa_pvg_h_age" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_label" { text = "te_pa_pvg_l_held" }
+					blockoverride "row_value" { text = "te_pa_pvgen_llc_years_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_llc_entr_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_part" }
+					blockoverride "row_value" { text = "te_pa_pvgen_llc_part_v" }
+				}
+				te_pa_pv_row = {
+					blockoverride "row_tip" { tooltip = "te_pa_pvgen_llc_rv_tt" }
+					blockoverride "row_label" { text = "te_pa_pvg_l_rv_15" }
+					blockoverride "row_value" { text = "te_pa_pvgen_llc_rv15_v" }
+				}
+				te_pa_pv_buttons = {
+					blockoverride "buttons" {
+						te_pa_pv_button = {
+							datacontext = "[GetScriptedGui('te_pa_pv_llc_revoke_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+							tooltip = "te_pa_pv_llc_revoke_btn_tt"
+							blockoverride "action_text" { text = "te_pa_pv_llc_revoke_btn" }
 						}
 					}
 				}
@@ -1483,7 +2174,7 @@ types te_pa_grants_generated
 		}
 	}
 
-	### The org's grid: its privileges, then its liabilities, a row each.
+	### The org's grid: its privileges, then its liabilities, each under its label in rows of 4.
 	type te_pa_pv_grid_org = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes

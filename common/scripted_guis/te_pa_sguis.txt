@@ -357,6 +357,120 @@ te_pa_pv_proc_revoke_sgui = {
 	}
 }
 
+# The firm privileges of 2026-12-08 (the owner's eight-a-side plan, PR 2): te_pa_pv_effects.txt § The firm privileges.
+
+# Grant Regulatory Self-Governance.
+te_pa_pv_rsg_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_rsg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_rsg_grant_does_tt
+		te_pa_pv_rsg_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_rsg_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unrsg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_rsg_revoke_does_tt
+		te_pa_pv_revoke = { ID = rsg VAR = te_pa_pv_rsg VERB = 551 }
+	}
+}
+
+# Grant an Extraterritorial Administrative Charter.
+te_pa_pv_ext_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ext_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ext_grant_does_tt
+		te_pa_pv_ext_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_ext_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unext_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ext_revoke_does_tt
+		te_pa_pv_revoke = { ID = ext VAR = te_pa_pv_ext VERB = 554 }
+	}
+}
+
+# Grant a Tax Exemption.
+te_pa_pv_tax_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_tax_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_tax_grant_does_tt
+		te_pa_pv_tax_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_tax_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_untax_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_tax_revoke_does_tt
+		te_pa_pv_tax_revoke = yes
+	}
+}
+
+# Grant a Limited Liability Charter.
+te_pa_pv_llc_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_llc_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_llc_grant_does_tt
+		te_pa_pv_llc_grant = yes
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_llc_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unllc_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_llc_revoke_does_tt
+		te_pa_pv_revoke = { ID = llc VAR = te_pa_pv_llc VERB = 561 }
+	}
+}
+
 # Give Patronage Appointments, from the grants card on an organization's page (§ 7.2, grant 1, call 6).
 te_pa_pv_pat_grant_sgui = {
 	scope = country
