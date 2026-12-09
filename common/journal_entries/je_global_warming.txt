@@ -169,6 +169,15 @@
 	# the contextless World Climate entry declares it once for the world
 	# (je_world_climate.txt, #1448). What stays here differs by country.
 
+	# Climate Dislocation: the gap between the felt anomaly and the climate this
+	# country is adapted to, capped (climate_dislocation_values.txt; plan
+	# 2026-12-09 D6). The entry's root is the country, so the value reads its
+	# gw_t_adapted.
+	scaling_modifiers_while_active = {
+		modifier = gw_climate_dislocation
+		value = gw_dislocation_scale
+	}
+
 	# Weakened Monsoon: the aerosol mask's regional cost, scaled by the mask in
 	# degrees whoever flies it, for a country whose capital lies in a monsoon
 	# region.

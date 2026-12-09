@@ -110,5 +110,131 @@ class Model(unittest.TestCase):
                 self.assertAlmostEqual(model.simulate(model.PATHS[path], rate)[year][1], adapted, delta=0.006)
 
 
+DISLOCATION_VALUES = ROOT / "common" / "script_values" / "climate_dislocation_values.txt"
+DISLOCATION_EFFECTS = ROOT / "common" / "scripted_effects" / "climate_dislocation_effects.txt"
+DISLOCATION_ON_ACTIONS = ROOT / "common" / "on_actions" / "climate_dislocation_on_actions.txt"
+EXTRA_MODIFIERS = ROOT / "common" / "static_modifiers" / "extra_modifiers.txt"
+RULE = "rule:global_warming_enabled"
+FIELDS = {"building_throughput_add": "throughput", "building_group_bg_agriculture_throughput_add": "farms",
+          "building_group_bg_plantations_throughput_add": "farms", "state_construction_mult": "construction",
+          "state_infrastructure_mult": "infrastructure"}
+
+
+def text(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+def block(path, name):
+    from test_local_climate_comfort import squash, top_block
+    return squash(top_block(text(path), name) or "")
+
+
+def env(t_felt, t_adapted=None, adaptation=0.0, rule=True):
+    out = {"temperature_anomaly_display": t_felt, "modifier:country_climate_adaptation_rate_add": adaptation}
+    if t_adapted is not None:
+        out["var:gw_t_adapted"] = t_adapted
+    if rule:
+        out[RULE] = 1
+    return out
+
+
+class Script(unittest.TestCase):
+    """Task 8: Dislocation in script, held to the model (plan D6)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from test_local_climate_comfort import ScriptValues
+        cls.sv = ScriptValues(DISLOCATION_VALUES)
+
+    def test_scale_matches_the_model(self):
+        grid = [x / 4 for x in range(-4, 17)]
+        for t_felt in grid:
+            for t_adapted in grid:
+                with self.subTest(t_felt=t_felt, t_adapted=t_adapted):
+                    self.assertAlmostEqual(self.sv.read("gw_dislocation_scale", env(t_felt, t_adapted)),
+                                           model.scale(t_adapted, t_felt), places=9)
+        self.assertEqual(self.sv.read("gw_dislocation_scale", env(1.005, 1.0)), 0)
+        self.assertAlmostEqual(self.sv.read("gw_dislocation_scale", env(1.01, 1.0)), 0.01, places=9)
+        self.assertEqual(self.sv.read("gw_dislocation_scale", env(2.5)), 0, "unset")
+
+    def test_step_matches_the_model(self):
+        for t_felt, t_adapted, adaptation in ((1.0, 0.0, 0.0), (2.4, 1.1, 0.05), (0.5, 2.0, 0.0), (3.0, 1.0, 2.0)):
+            rate = min(1.0, max(0.0, model.RATE_BASE + adaptation))
+            self.assertAlmostEqual(self.sv.read("gw_t_adapted_next", env(t_felt, t_adapted, adaptation)),
+                                   model.step(t_adapted, t_felt, rate), places=9)
+        # Unset, the step seeds at the felt anomaly: no gap, no shock.
+        self.assertAlmostEqual(self.sv.read("gw_t_adapted_next", env(1.7)), 1.7, places=9)
+        self.assertAlmostEqual(self.sv.read("gw_t_adapted_now", env(1.7)), 1.7, places=9)
+
+    def test_rate_reads_the_modifier(self):
+        for adaptation, rate in ((0.0, 0.05), (0.05, 0.10), (2.0, 1.0), (-0.2, 0.0)):
+            self.assertAlmostEqual(self.sv.read("gw_dislocation_rate", env(1.0, 1.0, adaptation)), rate, places=9)
+
+    def test_rule_off_zeroes_dislocation(self):
+        for t_adapted in (0.0, 1.0, 3.0):
+            self.assertEqual(self.sv.read("gw_dislocation_scale", env(2.5, t_adapted, rule=False)), 0)
+            self.assertEqual(self.sv.read("gw_dislocation_gap", env(2.5, t_adapted, rule=False)), 0)
+
+    def test_constants_match_the_model(self):
+        self.assertEqual(self.sv.read("gw_dislocation_rate_base", {}), model.RATE_BASE)
+        self.assertEqual(self.sv.read("gw_dislocation_gap_max", {}), model.GAP_MAX)
+        self.assertEqual(self.sv.read("gw_dislocation_min_gap", {}), model.MIN_GAP)
+        body = block(EXTRA_MODIFIERS, "gw_climate_dislocation")
+        import re
+        fields = dict(re.findall(r"(\w+) = (-?[\d.]+)", body))
+        self.assertEqual(set(fields), set(FIELDS))
+        for field, effect in FIELDS.items():
+            self.assertAlmostEqual(float(fields[field]), -model.EFFECTS[effect] / 100, places=12, msg=field)
+        self.assertIn(f"country_climate_adaptation_rate_add = {model.RATE_ADAPTATION}",
+                      block(EXTRA_MODIFIERS, "climate_adaptation_modifier"))
+
+    def test_yearly_effect_snaps_when_rule_off(self):
+        self.assertEqual(block(DISLOCATION_EFFECTS, "gw_dislocation_yearly_effect"),
+                         "if = { limit = { NOT = { has_game_rule = global_warming_enabled } } "
+                         "set_variable = { name = gw_t_adapted value = temperature_anomaly_display } } "
+                         "else = { set_variable = { name = gw_t_adapted value = gw_t_adapted_next } }")
+
+    def test_monthly_seed_reads_the_felt_anomaly(self):
+        from test_local_climate_comfort import squash
+        self.assertEqual(block(DISLOCATION_EFFECTS, "gw_dislocation_seed_effect"),
+                         "set_variable = { name = gw_t_adapted value = temperature_anomaly_display }")
+        self.assertEqual(block(DISLOCATION_ON_ACTIONS, "gw_dislocation_seed_on_action"),
+                         "trigger = { NOT = { has_variable = gw_t_adapted } } "
+                         "effect = { gw_dislocation_seed_effect = yes }")
+        self.assertEqual(block(DISLOCATION_ON_ACTIONS, "gw_dislocation_yearly_on_action"),
+                         "effect = { gw_dislocation_yearly_effect = yes }")
+        pulses = squash(text(DISLOCATION_ON_ACTIONS))
+        self.assertIn("on_monthly_pulse_country = { on_actions = { gw_dislocation_seed_on_action } }", pulses)
+        self.assertIn("on_yearly_pulse_country = { on_actions = { gw_dislocation_yearly_on_action } }", pulses)
+
+    def test_uprising_copies_the_parent(self):
+        on_start = block(ROOT / "common" / "on_actions" / "te_civil_war_on_actions.txt", "te_civil_war_on_start")
+        self.assertIn("gw_dislocation_on_uprising = yes", on_start)
+        self.assertEqual(block(DISLOCATION_EFFECTS, "gw_dislocation_on_uprising"),
+                         "if = { limit = { exists = scope:target has_variable = gw_t_adapted } "
+                         "scope:target = { set_variable = { name = gw_t_adapted value = ROOT.var:gw_t_adapted } } }")
+
+    def test_entry_declares_dislocation(self):
+        import re
+        from test_local_climate_comfort import squash
+        entry = squash(text(ROOT / "common" / "journal_entries" / "je_global_warming.txt"))
+        self.assertIn("scaling_modifiers_while_active = { modifier = gw_climate_dislocation "
+                      "value = gw_dislocation_scale }", entry)
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                self.assertIsNone(re.search(r"add_modifier\s*=\s*(\{\s*name\s*=\s*)?gw_climate_dislocation\b",
+                                            text(path)), path.name)
+
+    def test_adaptation_trades_flat_buffs(self):
+        """Owner call 6: Climate Adaptation trades its flat mortality and standard of living for the faster
+        adaptation and a quarter off the impact of droughts, heatwaves and floods."""
+        body = block(EXTRA_MODIFIERS, "climate_adaptation_modifier")
+        for gone in ("state_mortality_mult", "state_death_cause_chr_mult", "state_standard_of_living_add"):
+            self.assertNotIn(gone, body)
+        for harvest in ("drought", "heatwave", "flood"):
+            self.assertIn(f"state_harvest_condition_{harvest}_impact_mult = -0.25", body)
+        self.assertIn("country_authority_cost_add = 250", body)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -5984,6 +5984,7 @@
  te_debug_gw.1.l:0 "Log every country's AI climate will to debug.log (search GW_AI_WILL)"
  te_debug_gw.1.m:0 "Set warming to 4.2°C (Apocalyptic)"
  te_debug_gw.1.n:0 "Run a year of the aerosol mask now (twelve monthly steps)"
+ te_debug_gw.1.o:0 "Log your Climate Dislocation to debug.log (search GW_DISLOCATION), then adapt every country to today's climate"
  te_debug_gw.1.t:0 "Climate Test Console"
 
 #

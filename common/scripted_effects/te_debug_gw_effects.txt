@@ -291,3 +291,22 @@ te_debug_gw_advance_mask = {
 	gw_aerosol_update_mask_effect = yes
 	debug_log = "GW_AEROSOL: mask=[GetGlobalVariable('gw_g_aerosol_mask').GetValue] target=[GetGlobalVariable('gw_g_aerosol_target').GetValue] deployers=[GetGlobalVariable('gw_g_n_aerosol_injection').GetValue] world_gdp=[GetGlobalVariable('gw_g_gdp_sum').GetValue] their_gdp=[GetGlobalVariable('gw_g_aerosol_gdp').GetValue]"
 }
+
+# Option o: the player's Climate Dislocation in one GW_DISLOCATION line, then every country adapted to today's
+# climate (gw_t_adapted set to the felt anomaly), so the gap and the modifier read 0 from the next day. The
+# te_dbg_gw_* variables exist only for the length of the log line.
+# Scope: country (the player)
+te_debug_gw_dislocation = {
+	set_variable = { name = te_dbg_gw_felt value = temperature_anomaly_display }
+	set_variable = { name = te_dbg_gw_adapted value = gw_t_adapted_now }
+	set_variable = { name = te_dbg_gw_rate value = gw_dislocation_rate }
+	set_variable = { name = te_dbg_gw_scale value = gw_dislocation_scale }
+	debug_log = "GW_DISLOCATION: [THIS.GetCountry.GetNameNoFormatting] felt=[THIS.Var('te_dbg_gw_felt').GetValue|2] adapted=[THIS.Var('te_dbg_gw_adapted').GetValue|2] rate=[THIS.Var('te_dbg_gw_rate').GetValue|2] scale=[THIS.Var('te_dbg_gw_scale').GetValue|2]"
+	remove_variable = te_dbg_gw_felt
+	remove_variable = te_dbg_gw_adapted
+	remove_variable = te_dbg_gw_rate
+	remove_variable = te_dbg_gw_scale
+	every_country = {
+		gw_dislocation_seed_effect = yes
+	}
+}

@@ -449,6 +449,7 @@ class ScriptValues:
     TOKEN = re.compile(r"[{}]|[<>]=?|=|[^\s{}=<>]+")
 
     def __init__(self, path=VALUES):
+        self.path = path
         tokens = self.TOKEN.findall(re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig")))
         items, _ = self._parse(tokens, 0)
         self.defs = {key: value for key, _, value in items}
@@ -476,13 +477,14 @@ class ScriptValues:
         if value in env:
             return env[value]
         if value not in self.defs:
-            raise KeyError(f"{value}: neither a script value in {VALUES.name} nor stubbed")
+            raise KeyError(f"{value}: neither a script value in {self.path.name} nor stubbed")
         return self.read(self.defs[value], env)
 
     def _limit(self, items, env):
         compare = {"<": operator.lt, ">": operator.gt, "<=": operator.le, ">=": operator.ge, "=": operator.eq}
-        # has_variable = X holds when the env stubs var:X.
-        return all(f"var:{value}" in env if key == "has_variable" else
+        # has_variable = X holds when the env stubs var:X; has_game_rule = X when it stubs rule:X.
+        stubs = {"has_variable": "var:", "has_game_rule": "rule:"}
+        return all(f"{stubs[key]}{value}" in env if key in stubs else
                    compare[op](self.read(key, env), self.read(value, env)) for key, op, value in items)
 
     def _block(self, items, env, acc=0.0):

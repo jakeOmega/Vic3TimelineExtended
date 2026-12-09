@@ -1,0 +1,33 @@
+﻿# Climate Dislocation's adapted temperature (climate_dislocation_values.txt explains it). Country scope.
+
+# Seeds gw_t_adapted at the felt anomaly: 1836's 0, an old save's warming, a released or formed country's. Called
+# from gw_dislocation_seed_on_action, monthly, on a country that has none.
+gw_dislocation_seed_effect = {
+	set_variable = { name = gw_t_adapted value = temperature_anomaly_display }
+}
+
+# The yearly step. With the climate rule off the warming is held at 0, and the adapted temperature follows it at
+# once, so switching the rule back on starts with no gap.
+gw_dislocation_yearly_effect = {
+	if = {
+		limit = { NOT = { has_game_rule = global_warming_enabled } }
+		set_variable = { name = gw_t_adapted value = temperature_anomaly_display }
+	}
+	else = {
+		set_variable = { name = gw_t_adapted value = gw_t_adapted_next }
+	}
+}
+
+# A civil war's rebels start as adapted as the nation they split from (te_civil_war_on_start: ROOT the original,
+# scope:target the uprising). The winner keeps its own variables anyway.
+gw_dislocation_on_uprising = {
+	if = {
+		limit = {
+			exists = scope:target
+			has_variable = gw_t_adapted
+		}
+		scope:target = {
+			set_variable = { name = gw_t_adapted value = ROOT.var:gw_t_adapted }
+		}
+	}
+}

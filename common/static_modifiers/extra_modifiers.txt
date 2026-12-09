@@ -1385,6 +1385,20 @@ global_warming = {
 
 }
 
+# ----- Climate Dislocation (Unified Local Climate, 2026-12-09, D6) -----
+# Per degree of the gap between the felt anomaly and the climate a country is adapted to, capped at 2 °C:
+# je_global_warming.txt declares it at gw_dislocation_scale (climate_dislocation_values.txt). The cost of a climate
+# moving faster than farms, towns and trades adjust; it fades as the country catches up, and Climate Adaptation
+# doubles the pace. test_climate_dislocation.py holds the lines to the model's EFFECTS.
+gw_climate_dislocation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_throughput_add = -0.04
+	building_group_bg_agriculture_throughput_add = -0.15
+	building_group_bg_plantations_throughput_add = -0.15
+	state_construction_mult = -0.05
+	state_infrastructure_mult = -0.05
+}
+
 # ----- Regional Climate Warming (#1681), retired -----
 # PENDING REMOVAL at the next save-breaking vanilla patch: Unified Local Climate (2026-12-09) retired both bands, and
 # nothing adds them now. They stay defined only so te_update_local_climate_modifier can take them off a save from
@@ -1458,11 +1472,14 @@ renewable_investment_cost_modifier = {
 	country_te_budget_expense_climate_add = 1
 }
 
+# Faster adaptation (Climate Dislocation's rate doubles, 0.05 to 0.10) and a quarter off the impact of the weather
+# warming brings (owner call 6, 2026-12-09): it no longer gives a flat mortality or standard-of-living buff.
 climate_adaptation_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	state_mortality_mult = -0.025
-	state_death_cause_chr_mult = -0.025
-	state_standard_of_living_add = 1
+	country_climate_adaptation_rate_add = 0.05
+	state_harvest_condition_drought_impact_mult = -0.25
+	state_harvest_condition_heatwave_impact_mult = -0.25
+	state_harvest_condition_flood_impact_mult = -0.25
 	country_authority_cost_add = 250
 	country_environmental_movement_radicalism_add = -0.10	# read by movement_environmental (GW-3)
 }
