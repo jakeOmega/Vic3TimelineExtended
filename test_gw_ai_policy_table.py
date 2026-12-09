@@ -8,7 +8,7 @@ above it, repeal only a band below it. That only works while each button pair
 reads the SAME threshold, and nothing in the engine notices when a pair drifts
 apart -- a repeal gate above its adopt gate flips a policy every roll, and an
 adopt with no repeal is the old ratchet again. Each policy's will is a shared
-core plus the same five signals under per-policy weights; the weights are a
+core plus the same six signals under per-policy weights; the weights are a
 table in the values file's header, checked here against the code so the table
 a reader edits is the one the game runs. Everything is derived from the
 journal entry's `scripted_button = gw_*` lines.
@@ -28,10 +28,10 @@ VALUES = ROOT / "common/script_values/global_warming_ai_values.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/global_warming_triggers.txt"
 MODIFIERS = ROOT / "common/static_modifiers/extra_modifiers.txt"
 
-# The five signals every policy's will weighs, in the header table's column
+# The six signals every policy's will weighs, in the header table's column
 # order. Industrialists is the one that flips on its own (at elections) and is
 # yes/no, so its weight must stay inside the repeal band in every row.
-SIGNALS = ("laissez_faire", "industrialists", "movement", "wealth", "fossil")
+SIGNALS = ("laissez_faire", "industrialists", "movement", "wealth", "fossil", "dislocation")
 ELECTION_SIGNALS = ("industrialists",)
 
 
@@ -195,6 +195,16 @@ class GwAiPolicyTableTest(unittest.TestCase):
             with self.subTest(policy=p):
                 _, weights, _ = _code_weights(self.values, p)
                 self.assertEqual(weights, table[p])
+
+    def test_dislocation_weighs_only_on_adaptation(self):
+        """Unified Local Climate D8: Climate Dislocation is the one condition Climate Adaptation answers directly,
+        full at a 1 °C gap; no other policy weighs it."""
+        table = _header_table()
+        for p in _policies():
+            with self.subTest(policy=p):
+                self.assertEqual(table[p]["dislocation"], 15 if p == "climate_adaptation" else 0)
+        body = " ".join(_top_level_block(_text(VALUES), "gw_ai_sig_dislocation").split())
+        self.assertEqual(body, "gw_ai_sig_dislocation = { value = gw_dislocation_gap max = 1 }")
 
     def test_band_is_wider_than_any_election_driven_term(self):
         band = int(self.values["gw_ai_repeal_band"][1])

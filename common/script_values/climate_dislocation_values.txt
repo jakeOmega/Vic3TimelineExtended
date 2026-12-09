@@ -10,6 +10,13 @@
 gw_dislocation_rate_base = 0.05 # the share of the gap a country closes each year
 gw_dislocation_gap_max = 2 # °C: the scale's cap (-8% throughput, -30% farms)
 gw_dislocation_min_gap = 0.01 # °C: under it the modifier stays off
+gw_dislocation_rate_adaptation = 0.05 # climate_adaptation_modifier's country_climate_adaptation_rate_add, for its text
+
+# The rate under Climate Adaptation, for the policy's text (GW_CLIMATE_ADAPTATION_DESC).
+gw_dislocation_rate_with_adaptation = {
+	value = gw_dislocation_rate_base
+	add = gw_dislocation_rate_adaptation
+}
 
 # The yearly share: the base, plus Climate Adaptation's country_climate_adaptation_rate_add, clamped 0-1.
 gw_dislocation_rate = {
@@ -61,4 +68,11 @@ gw_dislocation_scale = {
 		value = gw_dislocation_gap
 		max = gw_dislocation_gap_max
 	}
+}
+
+# The Global Warming panel's Dislocation cell: farm output lost at today's scale, percent (gw_climate_dislocation's
+# -0.15 a degree; test_climate_dislocation.py holds the two together).
+gw_disp_dislocation_farms_pct = {
+	value = gw_dislocation_scale
+	multiply = 15
 }

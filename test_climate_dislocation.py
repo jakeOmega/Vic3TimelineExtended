@@ -236,5 +236,77 @@ class Script(unittest.TestCase):
         self.assertIn("country_authority_cost_add = 250", body)
 
 
+WIDGET = ROOT / "gui" / "journal_entry_widgets" / "global_warming_widget.gui"
+CELL_KEYS = ("gw_ov_dislocation_caption", "gw_ov_dislocation_word", "gw_ov_dislocation_adapted",
+             "gw_ov_dislocation_third", "gw_cond_dislocation_tt")
+
+
+def entry_value(name):
+    return f"JournalEntry.GetCountry.MakeScope.ScriptValue('{name}')"
+
+
+class Surface(unittest.TestCase):
+    """Task 9: the Global Warming panel's Dislocation cell and Climate Adaptation's text (plan D6, D8)."""
+
+    def cell(self):
+        gui = text(WIDGET)
+        i = gui.index('tooltip = "gw_cond_dislocation_tt"')
+        start = gui.rindex("te_banking_ov_cell = {", 0, i)
+        return gui[start:gui.index("### Row 2:", i)]
+
+    def test_cell_reads_the_entry_country(self):
+        """Every figure the cell and its hover read is the entry's own country's, so another market's Climate tab
+        still shows the viewer's dislocation."""
+        import re
+        from test_local_climate_comfort import loc_value
+        cell = self.cell()
+        for key in ("gw_ov_dislocation_word", "gw_ov_dislocation_adapted", "gw_ov_dislocation_third"):
+            self.assertIn(f'"{key}"', cell)
+        reads = re.findall(r"([\w.]*)MakeScope\.ScriptValue", cell + "".join(loc_value(k) or "" for k in CELL_KEYS))
+        self.assertTrue(reads)
+        self.assertEqual(set(reads), {"JournalEntry.GetCountry."})
+        self.assertIn(entry_value("gw_dislocation_gap"), loc_value("gw_ov_dislocation_word"))
+        self.assertIn(f"GreaterThan_CFixedPoint({entry_value('gw_dislocation_scale')}, '(CFixedPoint)0')", cell)
+
+    def test_tooltip_names_the_direction(self):
+        """Warmer or cooler than the country is adapted to, by the sign of T_felt - T_adapted, so a cooling (a
+        geoengineering ramp, a mask's first years) reads right; Adapted once the gap closes."""
+        from test_local_climate_comfort import loc_value
+        tooltip = loc_value("gw_cond_dislocation_tt")
+        self.assertIn(f"SelectLocalization(GreaterThan_CFixedPoint({entry_value('temperature_anomaly_display')}, "
+                      f"{entry_value('gw_t_adapted_now')}), 'gw_cond_dislocation_warmer', "
+                      "'gw_cond_dislocation_cooler')", tooltip)
+        self.assertIn("warmer", loc_value("gw_cond_dislocation_warmer"))
+        self.assertIn("cooler", loc_value("gw_cond_dislocation_cooler"))
+        for value in ("gw_t_adapted_now", "temperature_anomaly_display", "gw_dislocation_rate", "gw_dislocation_scale"):
+            self.assertIn(entry_value(value), tooltip, value)
+        self.assertIn("[GetStaticModifier('gw_climate_dislocation').GetDesc]", tooltip)
+        # Without the policy, a line says it would double the rate.
+        self.assertIn(f"SelectLocalization(GreaterThan_CFixedPoint({entry_value('gw_dislocation_rate')}, "
+                      f"{entry_value('gw_dislocation_rate_base')}), 'gw_cond_dislocation_policy_on', "
+                      "'gw_cond_dislocation_policy_off')", tooltip)
+        self.assertIn("double", loc_value("gw_cond_dislocation_policy_off"))
+
+    def test_third_line_is_the_farm_cost(self):
+        from test_local_climate_comfort import ScriptValues
+        sv = ScriptValues(DISLOCATION_VALUES)
+        self.assertAlmostEqual(sv.read("gw_disp_dislocation_farms_pct", env(1.6, 1.0)), 0.6 * model.EFFECTS["farms"],
+                               places=9)
+
+    def test_adaptation_text_names_the_rate(self):
+        """The policy's text splices the rate, base and with the policy, rather than typing a figure, and names the
+        harvests, not the mortality or standard of living it gave before."""
+        from test_local_climate_comfort import ScriptValues, loc_value
+        desc = loc_value("GW_CLIMATE_ADAPTATION_DESC")
+        for value in ("gw_dislocation_rate_base", "gw_dislocation_rate_with_adaptation"):
+            self.assertIn(f"ScriptValue('{value}')", desc, value)
+        for gone in ("mortality", "standard of living"):
+            self.assertNotIn(gone, desc.lower())
+        sv = ScriptValues(DISLOCATION_VALUES)
+        self.assertEqual(sv.read("gw_dislocation_rate_adaptation", {}), model.RATE_ADAPTATION)
+        self.assertAlmostEqual(sv.read("gw_dislocation_rate_with_adaptation", {}),
+                               model.RATE_BASE + model.RATE_ADAPTATION, places=12)
+
+
 if __name__ == "__main__":
     unittest.main()
