@@ -394,9 +394,9 @@ laws cap the locals, and your police laws the cells and the militia. You always
 see each holding's strength. Secret cells, and an armed wing that does not
 march in the open, are **Unlocated** until exposed: you know they exist, but not
 where their members meet. An exposure locates one for three years, and the
-organization's page counts down the months. Prosecute and Sweep need an
-exposure in those three years, as before; a militia marching in the open is
-never exposed, so it does not count.
+organization's page counts down the months. Against an organization
+underground or armed, Prosecute and Sweep need an exposure in those three
+years, or a militia marching in the open, which needs no finding.
 
 ### What a Union does
 

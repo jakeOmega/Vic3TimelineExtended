@@ -703,7 +703,8 @@ CONDITIONS = {
     "te_pa_osa_can_prosecute = yes": lambda c: ((not c["hidden"] or c["exposed"]) and not c["case"] and not c["immune"]
                                                 and not c["dep"]),
     "te_pa_osa_can_inquiry = yes": lambda c: not c["inquiry"],
-    "te_pa_osa_exposed_recently = no": lambda c: not c["exposed"],
+    # Located: a holding exposed in the last three years, or a militia marching in the open (Actionable Secrecy)
+    "te_pa_osa_located = no": lambda c: not c["exposed"],
     "te_pa_osa_ai_wrongs >= te_pa_osa_ai_half_mil": lambda c: c["wrongs_most"],
     "te_pa_osa_can_recognize = yes": lambda c: (not c["hidden"] and c["arch"] in (1, 3, 4) and not c["banned"]
                                                 and not c["recog"]),
@@ -731,7 +732,7 @@ TRIGGER_LINES = {
     # P5: what the moment asks (te_pa_osa_sweep_ready), and the technology on the organization's country
     "te_pa_osa_can_sweep": {"te_pa_osa_sweep_ready = yes", "owner ?= { te_pa_osa_sweep_tech = yes }"},
     "te_pa_osa_sweep_ready": {"te_pa_osa_live = yes", "te_pa_osa_hidden_stage = yes",
-                              "OR = { te_pa_osa_exposed_recently = yes owner ?= { te_pa_osa_em_in_force = yes } }",
+                              "OR = { te_pa_osa_located = yes owner ?= { te_pa_osa_em_in_force = yes } }",
                               "te_pa_osa_sweep_running = no",
                               "owner ?= { te_pa_free_authority >= te_pa_osa_sweep_authority }"},
     "te_pa_osa_sweep_tech": {"has_technology_researched = identification_documents"},

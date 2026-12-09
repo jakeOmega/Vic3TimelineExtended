@@ -102,6 +102,21 @@ class SecrecyTest(unittest.TestCase):
                                  rf"^value = -1000 if = {{ limit = {{ has_variable = te_pa_org_{h}_known }} "
                                  rf"value = var:te_pa_org_{h}_known }}$")
 
+    def test_a_marching_militia_counts_as_located_for_the_gates(self):
+        # the owner, 2026-12-09, asked whether a militia that marches in the open should count for Prosecute and Sweep:
+        # "yes it should I think"
+        self.assertEqual(flat(OSA_TRIGGERS, "te_pa_osa_located"),
+                         "OR = { te_pa_osa_v_cell_known > te_pa_org_known_since te_pa_osa_v_arm_known > "
+                         "te_pa_org_known_since te_pa_org_marches_arm = yes }")
+        self.assertEqual(flat(ORG_TRIGGERS, "te_pa_org_marches_arm"),
+                         "te_pa_org_open_arm = yes te_pa_v_arm > 0 te_pa_org_hides_arm = no")
+        # one AND, so "= no" negates the whole under either reading of a multi-child negation
+        self.assertRegex(flat(ORG_TRIGGERS, "te_pa_org_hides_arm"), r"^AND = \{ .* \}$")
+        for gate in ("te_pa_osa_leaders_known", "te_pa_osa_sweep_ready"):
+            with self.subTest(gate=gate):
+                self.assertIn("te_pa_osa_located = yes", flat(OSA_TRIGGERS, gate))
+        self.assertNotIn("te_pa_osa_exposed_recently", text(OSA_TRIGGERS))
+
     def test_only_an_unlocated_holding_rolls_exposure(self):
         self.assertEqual(flat(OSA_TRIGGERS, "te_pa_osa_secret_held"), "te_pa_org_unloc_$H$ = yes te_pa_v_$H$ > 0")
 

@@ -86,7 +86,7 @@ te_pa_st_hidden_arm = { always = no }
 # Located for three years after (te_pa_org_cell_known, A1b's exposure, § 21.7); the wing likewise, but the
 # Paramilitary's militia, which marches in the open (§ 7.2), and a deputized auxiliary. While a holding is Unlocated the
 # acts done through it go unattributed (te_pa_org_covert_cell, the armed verbs' lines and notices); Prosecute and Sweep
-# need one Located (te_pa_osa_exposed_recently). Only Unlocated holdings roll exposure (te_pa_osa_secret_held).
+# need one Located, or a militia marching in the open (te_pa_osa_located). Only Unlocated holdings roll exposure (te_pa_osa_secret_held).
 te_pa_org_unloc = {
 	te_pa_org_unloc_$H$ = yes
 }
@@ -101,14 +101,24 @@ te_pa_org_unloc_arm = {
 }
 # The wing works out of sight, so it can be Unlocated: not the Paramilitary's militia, which marches in the open, nor a
 # deputized auxiliary. The page calls a wing that does not hide "in the open", whatever its last exposure (te_pa_org_row_hold).
+# One AND, so te_pa_org_marches_arm's "= no" negates the whole (scripting_best_practices.md, "Write NOR or NAND").
 te_pa_org_hides_arm = {
-	# Assembly and Uniform Restrictions (2026-12-09): a paramilitary in uniform no more, its wing as secret as another's
-	OR = {
-		te_pa_gen_org_arm_open = no
-		has_variable = te_pa_pv_asm
+	AND = {
+		# Assembly and Uniform Restrictions (2026-12-09): a paramilitary in uniform no more, its wing as secret as another's
+		OR = {
+			te_pa_gen_org_arm_open = no
+			has_variable = te_pa_pv_asm
+		}
+		# Auxiliary Deputization (2026-12-09): the state's own auxiliary is no secret
+		NOT = { has_variable = te_pa_pv_dep }
 	}
-	# Auxiliary Deputization (2026-12-09): the state's own auxiliary is no secret
-	NOT = { has_variable = te_pa_pv_dep }
+}
+# Its wing marches in the open with members: open at its stage, with any strength, and not hiding. It counts as Located
+# for Prosecute and Sweep (te_pa_osa_located; the owner, 2026-12-09).
+te_pa_org_marches_arm = {
+	te_pa_org_open_arm = yes
+	te_pa_v_arm > 0
+	te_pa_org_hides_arm = no
 }
 te_pa_org_hides_cell = { always = yes }
 # Exposed in the last three years (te_pa_org_known_months): Located. One comparison through a guarded reader (-1000 when

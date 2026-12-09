@@ -5786,7 +5786,9 @@ the console (its militancy), with a second organization of the same holding kind
       sentence is absent; check two notices in a row, one each way, so a stale suspect would show.
 1039. **Exposure names the lines.** After the network is exposed, its earlier secret lines name it, and a suspect line
       becomes a named line.
-1040. **The gates.** Prosecute and Sweep stay greyed against an Underground organization until a holding is Located
-      (Sweep also under Emergency Measures), as before.
+1040. **The gates.** Prosecute and Sweep stay greyed against an Underground revolutionary-left organization until a
+      holding is Located (Sweep also under Emergency Measures), as before. Against an Underground or Armed
+      paramilitary whose militia marches with any strength (no Assembly and Uniform Restrictions), both are open
+      at once, and the hovers name the marching militia; with the militia at 0 they close again.
 1041. **The texts.** The holding hovers, the Unlocated concept, the Chance of Exposure hover and the Sweep button say
       "Unlocated", and none says the network is secret spending or of unknown strength.

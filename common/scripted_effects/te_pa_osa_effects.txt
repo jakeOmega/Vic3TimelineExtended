@@ -1385,7 +1385,7 @@ te_pa_org_ai_underground = {
 	if = {
 		limit = {
 			te_pa_osa_can_inquiry = yes
-			te_pa_osa_exposed_recently = no
+			te_pa_osa_located = no
 		}
 		te_pa_osa_inquiry = yes
 		te_pa_org_ai_took = yes
