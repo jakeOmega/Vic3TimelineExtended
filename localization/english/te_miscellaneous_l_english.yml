@@ -581,6 +581,7 @@
  POLICY_POSSIBLE_RENEWABLE_INVESTMENT:0 "Wants Renewable Investment"
  POPULATION_TRANSFER_BLOCKED_BY_MULTICULTURAL:0 "The receiving country does not have [GetLawType('law_multicultural').GetName]"
  POPULATION_TRANSFER_BLOCKED_HIGH_ACCEPTANCE:0 "The conceding country holds at least one [concept_cultural_community] of the receiving country's [concept_primary_cultures] with [concept_acceptance] below 60. The transfer moves every pop of all the receiving country's primary cultures that the conceding country doesn't share, including well-accepted ones."
+ POP_TE_COUNTRY_OF_THE_FAITH:0 "A Country of the Faith at War With Us or Our Subject"
  POWER_BLOC_COHESION_CREDITORS_COMMAND_ECONOMY:0 "[concept_power_bloc_member] with $law_command_economy$ ($identity_creditors_consortium$)"
  POWER_BLOC_COHESION_CREDITORS_LEADER_DEBT:0 "[Concept('concept_power_bloc_leader','$concept_power_bloc_leader_extra_short|q$')] debt ($identity_creditors_consortium$)"
  POWER_BLOC_COHESION_CREDITORS_LEADER_DEFAULT:0 "[Concept('concept_power_bloc_leader','$concept_power_bloc_leader_extra_short|q$')] in [concept_default] ($identity_creditors_consortium$)"

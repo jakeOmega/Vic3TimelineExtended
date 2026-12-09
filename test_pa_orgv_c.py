@@ -201,7 +201,9 @@ class SizesTest(unittest.TestCase):
             with self.subTest(reach=reach):
                 self.assertAlmostEqual(CEval({"te_pa_org_reach_arm": reach}).value("te_pa_orgv_c_csab_cut_value"),
                                        20 * reach)
-        body = flat(C_EFFECTS, "te_pa_orgv_do_sabotage_cn")
+        self.assertIn("te_pa_orgv_c_cn_strike = yes", flat(C_EFFECTS, "te_pa_orgv_do_sabotage_cn"))
+        body = flat(C_EFFECTS, "te_pa_orgv_c_cn_strike")
+        self.assertIn("te_pa_orgv_cut value = te_pa_orgv_c_csab_cut_value", body)
         self.assertIn("limit = { te_pa_orgv_c_cn_on = { N = 1 } te_pa_orgv_c_cn_str_1 >= te_pa_orgv_c_cn_str_2 } "
                       "te_pa_orgv_c_cn_cut = { N = 1 }", body)
         self.assertIn("else_if = { limit = { te_pa_orgv_c_cn_on = { N = 2 } } te_pa_orgv_c_cn_cut = { N = 2 } }", body)

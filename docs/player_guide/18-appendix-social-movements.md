@@ -261,14 +261,15 @@ that for a strong one. Attack and Sabotage need Dynamite.
 |---|---|
 | Disobedience | Tax Refusal in one of its states: tax collection −15% for a year. Once in two years, never while it holds back |
 | Parallel Administration | In its state with the most turmoil, for two years: tax collection −25% and bureaucracy cost +10%. Half a year's dues into its Funds when it starts and at each of its turns while it stands, never past its Funds' cap. One at a time; a Sweep against the organization ends it |
-| Boycott | A foreign concession in its people's homeland: Trouble +15 for a year |
+| Boycott | A foreign concession in its people's homeland (a faith's organization: in one of its states): Trouble +15 for a year |
 | Sabotage | A foreign concession there: Trouble +20 for a year and 20 off the concession's strength; or, as the Vanguard's, infrastructure −20% and construction −10% for a year in one of its states |
-| Attack | As the Vanguard's, in one of its states |
+| Attack | As the Vanguard's, in one of its states. A Pan-Religious Movement's organization also strikes a foreign concession there: Trouble +20 for a year and 20 off its strength |
 | Assassinate | As the Vanguard's: the leader of the governing group most against its Demand, or the strongest group where it makes none |
 
 **Autonomy** weighs 60 where its people's acceptance is below 40 in any of its
 homeland states, 40 below 60, 20 below 80, and nothing above; a faith's
-organization reads the three incorporated states with the most turmoil. Its
+organization reads the three incorporated states with the most turmoil (a
+Pan-Religious Movement's, of those where its faith is 10% of the people). Its
 weight rises with its leader's boldness. A culture's organization at Militant
 or above adds 10 Trouble to every foreign concession in its homeland.
 

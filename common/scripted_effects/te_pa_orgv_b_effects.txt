@@ -163,6 +163,7 @@ te_pa_orgv_do_sabotage_infra = {
 # The shared body: the target state (scope:te_pa_orgv_st_tgt), the spend, the mark, the stamp, the line and the notice.
 # The National organization's target is among its states, one not under the mark already (slice C, § 21.10:
 # te_pa_orgv_c_pick); every other archetype's the incorporated state with most turmoil (§ 21.18).
+# The Faith flavor's strike reaches a concession in the state as well (te_pa_orgv_c_cn_strike, slice E).
 te_pa_orgv_hit_state = {
 	clear_saved_scope = te_pa_orgv_st_tgt
 	if = {
@@ -199,6 +200,14 @@ te_pa_orgv_hit_state = {
 				scope:te_pa_home = { te_pa_ledger_add = { VERB = $OPEN$ KNOWN = 1 } }
 			}
 			te_pa_orgv_b_notice = { KNOWN = $KNOWN$ UNKNOWN = $UNKNOWN$ HIDDEN = arm }
+			# The Faith flavor's reach (slice E, § 7.5): foreign firms' holdings in the struck state, its concessions.
+			if = {
+				limit = {
+					te_pa_gen_org_flavor = 4
+					scope:te_pa_orgv_st_tgt = { te_pa_orgv_c_cn_any = yes }
+				}
+				te_pa_orgv_c_cn_strike = yes
+			}
 		}
 	}
 	clear_saved_scope = te_pa_orgv_st_tgt

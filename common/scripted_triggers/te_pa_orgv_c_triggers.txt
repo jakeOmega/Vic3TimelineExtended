@@ -54,7 +54,9 @@ te_pa_orgv_kit_sabotage_cn = {
 
 # Its country holds one of its states that passes the verb's test (te_pa_orgv_c_tgt_<V>): for the Reform league (slice
 # D) its country's capital alone; for a people's organization (te_pa_gen_org_people 1) a state of its people's homeland,
-# incorporated or not (§ 21.10: "its people's homeland states"); for a faith's or a cause's, an incorporated state. The verb takes the turn only where its pick finds one
+# incorporated or not (§ 21.10: "its people's homeland states"); for the Faith flavor (slice E, § 7.5) an incorporated
+# state where its faith is 10% of the pops; for any other faith's or a cause's, an incorporated state. The verb takes the
+# turn only where its pick finds one
 # among the three with most turmoil (te_pa_orgv_c_pick), so a state further down lets the test pass and the verb spend
 # nothing, and the turn falls to the next on the list (te_pa_orgv_try).
 te_pa_orgv_c_has_tgt = {
@@ -69,6 +71,16 @@ te_pa_orgv_c_has_tgt = {
 		owner = {
 			any_scope_state = {
 				state_region = { is_homeland = scope:te_pa_orgv_mv.culture }
+				te_pa_orgv_c_tgt_$V$ = yes
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = { te_pa_gen_org_flavor = 4 }
+		owner = {
+			any_scope_state = {
+				is_incorporated = yes
+				religion_percent_state = { target = scope:te_pa_orgv_mv.religion value >= 0.1 }
 				te_pa_orgv_c_tgt_$V$ = yes
 			}
 		}

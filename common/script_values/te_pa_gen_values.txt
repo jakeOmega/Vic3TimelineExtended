@@ -25619,6 +25619,7 @@ te_pa_gen_mv_n = {
 	else_if = { limit = { is_political_movement_type = movement_utilitarian } value = 44 }
 	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 45 }
 	else_if = { limit = { is_political_movement_type = movement_technocratic } value = 46 }
+	else_if = { limit = { is_political_movement_type = movement_pan_religious } value = 47 }
 }
 
 # Scope: a state. The pop-support modifier (modifier:state_pop_support_<type>_mult) of the movement type
@@ -25995,7 +25996,7 @@ te_pa_gen_org_arch = {
 	value = 0
 	if = { limit = { is_political_movement_type = movement_labor } value = 1 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_fascist is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist } } value = 2 }
-	else_if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_religious_minority is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_yugoslav_national } } value = 3 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_religious_minority is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_yugoslav_national } } value = 3 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_civil_rights is_political_movement_type = movement_corporatist is_political_movement_type = movement_environmental is_political_movement_type = movement_feminist is_political_movement_type = movement_land_reform is_political_movement_type = movement_liberal is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_positivist is_political_movement_type = movement_radical is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_technocratic is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 4 }
 }
 
@@ -26007,16 +26008,18 @@ te_pa_gen_org_arch = {
 te_pa_gen_org_people = {
 	value = 0
 	if = { limit = { OR = { is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_slave_revolt } } value = 1 }
-	else_if = { limit = { OR = { is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_religious_majority is_political_movement_type = movement_religious_minority } } value = 2 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_religious_majority is_political_movement_type = movement_religious_minority } } value = 2 }
 }
 
-# Scope: a political movement. The flavor of its Vanguard or paramilitary (§ 7.2, ORG_FLAVOR_N): 1 the
-# Vanguard, 2 the Paramilitary, 3 the Legitimist; 0 for another archetype.
+# Scope: a political movement. The flavor of its organization (§ 7.2, § 7.5, ORG_FLAVOR_N): 1 the Vanguard, 2
+# the Paramilitary, 3 the Legitimist (the Vanguard or paramilitary's), 4 the Faith (the National
+# organization's, slice E); 0 for an archetype's unflavored kind.
 te_pa_gen_org_flavor = {
 	value = 0
 	if = { limit = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_communist is_political_movement_type = movement_nihilist is_political_movement_type = movement_socialist } } value = 1 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_anti_communist is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_fascist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary } } value = 2 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_orleanist is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_tokugawa_loyalist } } value = 3 }
+	else_if = { limit = { is_political_movement_type = movement_pan_religious } value = 4 }
 }
 
 # Scope: a political movement. Militancy's base term by type (§ 8.1, ORG_BASE: the owner's change of
@@ -26033,7 +26036,7 @@ te_pa_gen_org_base = {
 	else_if = { limit = { OR = { is_political_movement_type = movement_miguelist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist } } value = 22 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_reactionary } } value = 20 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_legitimist is_political_movement_type = movement_royalist_absolutist } } value = 18 }
-	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 17 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_pan_religious is_political_movement_type = movement_yugoslav_national } } value = 17 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_orleanist } } value = 15 }
 	else_if = { limit = { is_political_movement_type = movement_italian_national } value = 14 }
 	else_if = { limit = { is_political_movement_type = movement_india_pan_national } value = 12 }
@@ -26056,7 +26059,8 @@ te_pa_gen_org_line_2 = {
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 } value = 25 }
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 } value = 25 }
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 } value = 30 }
-	else_if = { limit = { te_pa_gen_org_arch = 3 } value = 30 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 0 } value = 30 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 4 } value = 30 }
 	else_if = { limit = { te_pa_gen_org_arch = 4 } value = 35 }
 }
 
@@ -26068,7 +26072,8 @@ te_pa_gen_org_line_3 = {
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 } value = 45 }
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 } value = 50 }
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 } value = 50 }
-	else_if = { limit = { te_pa_gen_org_arch = 3 } value = 55 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 0 } value = 55 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 4 } value = 55 }
 	else_if = { limit = { te_pa_gen_org_arch = 4 } value = 60 }
 }
 
@@ -26080,7 +26085,8 @@ te_pa_gen_org_line_4 = {
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 } value = 70 }
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 } value = 70 }
 	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 } value = 75 }
-	else_if = { limit = { te_pa_gen_org_arch = 3 } value = 75 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 0 } value = 75 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 4 } value = 75 }
 	else_if = { limit = { te_pa_gen_org_arch = 4 } value = 85 }
 }
 
@@ -26343,6 +26349,7 @@ te_pa_gen_od_law_n = {
 		else_if = { limit = { this = law_type:law_creative_commons } add = 203 }
 		else_if = { limit = { this = law_type:law_corporate_genetic_licensing } add = 204 }
 		else_if = { limit = { this = law_type:law_unrestricted_automation } add = 205 }
+		else_if = { limit = { this = law_type:law_religious_schools } add = 206 }
 	}
 }
 
@@ -33530,6 +33537,41 @@ te_pa_gen_od_gov_stance = {
 			}
 		}
 	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 206 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_religious_schools value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_religious_schools value > neutral }
+					law_stance = { law = law_type:law_religious_schools value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_religious_schools value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_religious_schools value < neutral }
+					law_stance = { law = law_type:law_religious_schools value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_bureaucracy that
@@ -34709,6 +34751,7 @@ te_pa_gen_odb_modernizer_movement_2_economic_system = {
 te_pa_gen_odb_modernizer_movement_2_education_system = {
 	value = 0
 	if = { limit = { owner = { NOT = { has_law = law_type:law_public_schools } any_law = { type = law_type:law_public_schools law_is_available = yes } NOT = { OR = { has_law = law_type:law_public_schools } } } } value = 4120 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_religious_schools } any_law = { type = law_type:law_religious_schools law_is_available = yes } NOT = { OR = { has_law = law_type:law_private_schools has_law = law_type:law_public_schools has_law = law_type:law_religious_schools has_law = law_type:law_terakoya } } } } value = 3206 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_land_reform that
@@ -35005,6 +35048,33 @@ te_pa_gen_odb_pacifist_rules_of_war = {
 	value = 0
 	if = { limit = { owner = { NOT = { has_law = law_type:law_limited_war } any_law = { type = law_type:law_limited_war law_is_available = yes } NOT = { OR = { has_law = law_type:law_limited_war } } } } value = 5196 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_humanitarian_regulations } any_law = { type = law_type:law_humanitarian_regulations law_is_available = yes } NOT = { OR = { has_law = law_type:law_humanitarian_regulations has_law = law_type:law_limited_war } } } } value = 4198 }
+}
+
+# Scope: a political movement, an organization. The law of lawgroup_church_and_state that
+# ideology_pan_religious_movement rates highest above the law in force, one its country could move to, as its
+# level x 1000 + its number in ORG_DEMAND_LAWS (level 3 neutral, 4 approve, 5 strongly approve); 0 with none
+# (od_best_candidates).
+te_pa_gen_odb_pan_religious_movement_church_and_state = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_state_religion } any_law = { type = law_type:law_state_religion law_is_available = yes } NOT = { OR = { has_law = law_type:law_caesaropapism has_law = law_type:law_millet_system has_law = law_type:law_people_of_the_book has_law = law_type:law_state_religion } } } } value = 4142 }
+}
+
+# Scope: a political movement, an organization. The law of lawgroup_education_system that
+# ideology_pan_religious_movement rates highest above the law in force, one its country could move to, as its
+# level x 1000 + its number in ORG_DEMAND_LAWS (level 3 neutral, 4 approve, 5 strongly approve); 0 with none
+# (od_best_candidates).
+te_pa_gen_odb_pan_religious_movement_education_system = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_religious_schools } any_law = { type = law_type:law_religious_schools law_is_available = yes } NOT = { OR = { has_law = law_type:law_religious_schools } } } } value = 5206 }
+}
+
+# Scope: a political movement, an organization. The law of lawgroup_governance_principles that
+# ideology_pan_religious_movement rates highest above the law in force, one its country could move to, as its
+# level x 1000 + its number in ORG_DEMAND_LAWS (level 3 neutral, 4 approve, 5 strongly approve); 0 with none
+# (od_best_candidates).
+te_pa_gen_odb_pan_religious_movement_governance_principles = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_theocracy } any_law = { type = law_type:law_theocracy law_is_available = yes } NOT = { OR = { has_law = law_type:law_theocracy } } } } value = 4087 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_citizenship that
@@ -35878,6 +35948,7 @@ te_pa_gen_odb_utilitarian_movement_childrens_rights = {
 te_pa_gen_odb_utilitarian_movement_education_system = {
 	value = 0
 	if = { limit = { owner = { NOT = { has_law = law_type:law_public_schools } any_law = { type = law_type:law_public_schools law_is_available = yes } NOT = { OR = { has_law = law_type:law_public_schools } } } } value = 4120 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_religious_schools } any_law = { type = law_type:law_religious_schools law_is_available = yes } NOT = { OR = { has_law = law_type:law_private_schools has_law = law_type:law_public_schools has_law = law_type:law_religious_schools has_law = law_type:law_terakoya } } } } value = 3206 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_minority_rights that
@@ -36386,6 +36457,7 @@ te_pa_gen_od_best = {
 		else_if = { limit = { te_pa_gen_odb_utilitarian_movement_taxation >= 4000 } value = te_pa_gen_odb_utilitarian_movement_taxation }
 		else_if = { limit = { te_pa_gen_odb_utilitarian_movement_rights_of_women >= 4000 } value = te_pa_gen_odb_utilitarian_movement_rights_of_women }
 		else_if = { limit = { te_pa_gen_odb_utilitarian_movement_minority_rights >= 4000 } value = te_pa_gen_odb_utilitarian_movement_minority_rights }
+		else_if = { limit = { te_pa_gen_odb_utilitarian_movement_education_system >= 3000 } value = te_pa_gen_odb_utilitarian_movement_education_system }
 		else_if = { limit = { te_pa_gen_odb_utilitarian_movement_taxation >= 3000 } value = te_pa_gen_odb_utilitarian_movement_taxation }
 		else_if = { limit = { te_pa_gen_odb_utilitarian_movement_minority_rights >= 3000 } value = te_pa_gen_odb_utilitarian_movement_minority_rights }
 	}
@@ -36415,6 +36487,7 @@ te_pa_gen_od_best = {
 			else_if = { limit = { te_pa_gen_odb_modernizer_movement_2_taxation >= 4000 } value = te_pa_gen_odb_modernizer_movement_2_taxation }
 			else_if = { limit = { te_pa_gen_odb_modernizer_movement_2_economic_system >= 4000 } value = te_pa_gen_odb_modernizer_movement_2_economic_system }
 			else_if = { limit = { te_pa_gen_odb_modernizer_movement_2_land_reform >= 4000 } value = te_pa_gen_odb_modernizer_movement_2_land_reform }
+			else_if = { limit = { te_pa_gen_odb_modernizer_movement_2_education_system >= 3000 } value = te_pa_gen_odb_modernizer_movement_2_education_system }
 			else_if = { limit = { te_pa_gen_odb_modernizer_movement_2_economic_system >= 3000 } value = te_pa_gen_odb_modernizer_movement_2_economic_system }
 			else_if = { limit = { te_pa_gen_odb_modernizer_movement_2_land_reform >= 3000 } value = te_pa_gen_odb_modernizer_movement_2_land_reform }
 		}
@@ -36483,6 +36556,12 @@ te_pa_gen_od_best = {
 		limit = { is_political_movement_type = movement_technocratic }
 		if = { limit = { te_pa_gen_odb_technocratic_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_technocratic_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_technocratic_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_technocratic_movement_distribution_of_power }
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_pan_religious }
+		if = { limit = { te_pa_gen_odb_pan_religious_movement_church_and_state >= 4000 } value = te_pa_gen_odb_pan_religious_movement_church_and_state }
+		else_if = { limit = { te_pa_gen_odb_pan_religious_movement_education_system >= 4000 } value = te_pa_gen_odb_pan_religious_movement_education_system }
+		else_if = { limit = { te_pa_gen_odb_pan_religious_movement_governance_principles >= 4000 } value = te_pa_gen_odb_pan_religious_movement_governance_principles }
 	}
 	modulo = 1000
 }
@@ -36964,6 +37043,7 @@ te_pa_gen_od_hostile_n = {
 	else_if = { limit = { var:te_pa_org_demand ?= 203 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_creative_commons value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 204 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_corporate_genetic_licensing value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 205 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_unrestricted_automation value < neutral } } add = 1 } } }
+	else_if = { limit = { var:te_pa_org_demand ?= 206 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_religious_schools value < neutral } } add = 1 } } }
 }
 
 # Privileges and Liabilities (private_actors_config.PV_GRANTS; the privileges spec, docs/superpowers/specs/

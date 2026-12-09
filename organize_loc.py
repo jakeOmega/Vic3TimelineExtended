@@ -282,7 +282,8 @@ def treaty_article_families(project_directory):
 
 
 def find_political_movement_keys(project_directory):
-    """Finds implicit keys for political movements."""
+    """Finds implicit keys for political movements: the type's key, `_name` and `_short` (the engine's short name, which
+    vanilla gives every type; the pan-religious type's was filed to te_unused_l_english.yml, 2026-12-09)."""
     movement_keys = set()
     movements_path = os.path.join(project_directory, "common", "political_movements")
     if not os.path.isdir(movements_path):
@@ -294,6 +295,7 @@ def find_political_movement_keys(project_directory):
                 for base_key in matches:
                     movement_keys.add(base_key)
                     movement_keys.add(f"{base_key}_name")
+                    movement_keys.add(f"{base_key}_short")
     return movement_keys
 
 

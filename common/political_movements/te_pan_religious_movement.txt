@@ -1,0 +1,350 @@
+﻿# The pan-religious movement (Private Actors, organizations slice E; docs/superpowers/specs/2026-12-01-pa-organizations-design.md
+# § 7.5): a faith's cause across borders, its place in the law at home and its solidarity with its faithful abroad. One
+# type for every faith: it names none but atheism, which it leaves out. Vanilla's religious movements are a faith's place
+# in one country (the state religion's traditionalists, a non-state faith of 10%), its two religious nationalisms India's;
+# this one is general across faiths, and may be the state religion's. A country holds one a faith, so it is a slot type
+# of the organizations (te_pa_org_slot_effects.txt): a National organization of the Faith flavor
+# (docs/systems/mod_systems/private_actors.md § Organizations).
+movement_pan_religious = {
+	category = movement_category_religious
+
+	ideology = ideology_pan_religious_movement
+	character_ideologies = {
+		ideology_theocrat
+		ideology_traditionalist
+	}
+
+	# Pan-Nationalism, vanilla's gate for its pan movements. Weight 50, below the religious minority's 200.
+	creation_trigger = {
+		has_technology_researched = pan-nationalism
+	}
+	creation_weight = {
+		value = 50
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+		te_prm_selfcheck_forms = yes
+	}
+
+	# Root the country. Below 5% of the country, or no longer spread: fewer than two other countries where it is 8% of
+	# the pops (it forms at 10%; the gap, as vanilla's religious minority's 8% against its 10%, keeps a faith on the
+	# line from forming and disbanding month by month).
+	disband_trigger = {
+		scope:political_movement ?= {
+			OR = {
+				root = {
+					religion_percent_country = {
+						target = scope:political_movement.religion
+						value < 0.05
+					}
+				}
+				NOT = {
+					any_country = {
+						count >= 2
+						NOT = { this = root }
+						religion_percent_country = {
+							target = scope:political_movement.religion
+							value >= 0.08
+						}
+					}
+				}
+			}
+		}
+	}
+	on_disbanded = {
+	}
+
+	# Root the religion, scope:country the country. Not atheism; at least 10% of the country's pops; and spread, at
+	# least 10% of the pops of at least two other countries. It may be the state religion. The cheap tests come first,
+	# so the walk over every country is read only for the country's few large faiths once it has Pan-Nationalism.
+	religion_selection_trigger = {
+		NOT = {
+			rel:atheist = this
+		}
+		scope:country = {
+			has_technology_researched = pan-nationalism
+			religion_percent_country = {
+				target = root
+				value >= 0.1
+			}
+		}
+		any_country = {
+			count >= 2
+			NOT = { this = scope:country }
+			religion_percent_country = {
+				target = root
+				value >= 0.1
+			}
+		}
+	}
+	religion_selection_weight = {
+		value = 100
+	}
+
+	# Its faith's theocrats and traditionalists, the Devout most.
+	character_support_trigger = {
+		religion = scope:religion
+		OR = {
+			has_ideology = ideology:ideology_theocrat
+			has_ideology = ideology:ideology_traditionalist
+		}
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_interest_group_type = ig_devout
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_theocrat
+			}
+			multiply = {
+				value = 3
+			}
+		}
+	}
+
+	# The faith's own pops, of any culture.
+	pop_support_trigger = {
+		religion = scope:religion
+	}
+
+	pop_support_factors = {
+		movement_support_religious_discrimination
+		movement_support_poverty
+		movement_support_clergymen
+		movement_support_te_country_of_the_faith
+	}
+
+	# Vanilla's religious factors: poverty, the clergy, and discrimination against the faith in the pop's state (the
+	# religious minority's figures; a state religion's pops are seldom discriminated against, so its share comes from
+	# the clergy and the poor). A base below the minority's, so a state religion's movement does not take every pop of
+	# the faith. And one factor of its own: x1.5 while a country where the faith is the state religion is at war with
+	# this one or is its subject, a reading of standing between countries that names no faith.
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
+		add = {
+			value = 3
+			desc = "POP_BASE_SUPPORT"
+		}
+
+		if = {
+			limit = {
+				standard_of_living < state.average_expected_sol
+			}
+			add = {
+				desc = "POP_POVERTY"
+				value = state.average_expected_sol
+				subtract = standard_of_living
+				max = 10
+			}
+		}
+
+		if = {
+			limit = {
+				is_pop_type = clergymen
+			}
+			add = {
+				value = 25
+				desc = "POP_CLERGYMEN"
+			}
+		}
+
+		if = {
+			limit = {
+				state = {
+					state_religious_acceptance = {
+						target = PREV.religion
+						value < religious_acceptance_high
+					}
+				}
+			}
+			add = {
+				desc = "POP_RELIGIOUS_DISCRIMINATION"
+				value = 100
+				subtract = pop_acceptance
+				divide = 10
+			}
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						any_enemy_in_war = {
+							country_has_state_religion = root.religion
+						}
+						any_subject_or_below = {
+							country_has_state_religion = root.religion
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "POP_TE_COUNTRY_OF_THE_FAITH"
+			}
+		}
+	}
+
+	# The state religion's movement takes the state (vanilla's religious majority's weights, by the faith's share of
+	# each state); another faith's secedes where it is 10% of a state (the religious minority's).
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+			religion ?= {
+				is_state_religion = root.owner
+			}
+		}
+
+		weight = {
+			value = 100
+		}
+
+		interest_group_can_join = {
+			leader = {
+				religion = scope:political_movement.religion
+			}
+		}
+
+		state_weight = {
+			value = 1
+			if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.5
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.25
+					}
+				}
+				add = 25
+			}
+			else_if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.1
+					}
+				}
+				add = 10
+			}
+		}
+	}
+
+	secession = {
+		can_secede_during_revolution = yes
+		possible = {
+			political_movement_support >= 0.05
+			religion ?= {
+				NOT = {
+					is_state_religion = root.owner
+				}
+			}
+			owner ?= {
+				any_scope_state = {
+					religion_percent_state = {
+						target = root.religion
+						value >= 0.1
+					}
+				}
+			}
+		}
+
+		weight = {
+			value = 1000
+		}
+
+		interest_group_can_join = {
+			leader = {
+				religion = scope:political_movement.religion
+			}
+		}
+
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					is_capital = no
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.1
+					}
+				}
+				add = {
+					value = "this.religion_percent_state(scope:political_movement.religion)"
+					add = {
+						value = this.turmoil
+						multiply = 0.5
+					}
+					multiply = 100
+				}
+			}
+		}
+	}
+
+	# The faith's standard of living against the country's (vanilla's religious movements), and a religious revolution
+	# next door; vanilla's post-defeat damping last.
+	additional_radicalism_factors = {
+		add = {
+			value = "owner.average_sol"
+			subtract = "owner.average_sol_for_religion(scope:religion)"
+			multiply = 0.05
+			max = 0.5
+			min = 0
+			desc = "STANDARD_OF_LIVING_FOR_RELIGION"
+		}
+		add = movement_radicalism_neighboring_religious_revolution
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
