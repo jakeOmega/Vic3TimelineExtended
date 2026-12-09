@@ -131884,3 +131884,3839 @@ te_pa_gen_pv_row_copy = {
 	set_variable = { name = te_pa_r_pv_ban value = scope:te_pa_r_pv_ban_now }
 	set_variable = { name = te_pa_r_pv_ban_y value = scope:te_pa_r_pv_ban_y_now }
 }
+
+# The owned-build probe (console only, `event te_debug_pa_build.1`; its steps are te_debug_pa_build_effects.txt). It
+# asks whether create_building can give a firm's own headquarters the level it creates, at home and abroad, in a
+# state without the building and in one that has it: the question a firm building from its Funds rests on.
+#
+# te_pa_gen_ob_types (company scope; DO one of pick, before, build1, after): a branch a type, calling the probe's
+# step te_dbg_ob_<DO> with its headquarters' building type (building_ + the type key, as te_pa_gen_hq_find) and its
+# main building type (Sector.expand's first).
+#
+# te_pa_gen_ob_build_region (company scope; scope:te_dbg_ob_target_s, te_dbg_ob_home_s and te_dbg_ob_hq_st saved):
+# the ownership block's second form, with its region. A region read from a scope is reported refused, so each branch
+# names a literal one: the type's preferred_headquarters that are land state regions (Plan.hq_regions), the one its
+# headquarters stands in. No branch, no build: te_dbg_ob_built2 stays unset and the probe logs the form unavailable.
+te_pa_gen_ob_types = {
+	if = { limit = { is_company_type = company_type:company_a_markwald_and_company } te_dbg_ob_$DO$ = { HQ = building_company_a_markwald_and_company BUILD = building_rice_farm } }
+	else_if = { limit = { is_company_type = company_type:company_airbus } te_dbg_ob_$DO$ = { HQ = building_company_airbus BUILD = building_aerospace_industry } }
+	else_if = { limit = { is_company_type = company_type:company_ajinomoto } te_dbg_ob_$DO$ = { HQ = building_company_ajinomoto BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_aker_mek } te_dbg_ob_$DO$ = { HQ = building_company_aker_mek BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_alibaba } te_dbg_ob_$DO$ = { HQ = building_company_alibaba BUILD = building_network_infrastructure } }
+	else_if = { limit = { is_company_type = company_type:company_allatini_mills } te_dbg_ob_$DO$ = { HQ = building_company_allatini_mills BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya } te_dbg_ob_$DO$ = { HQ = building_company_altos_hornos_de_vizcaya BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_amazon } te_dbg_ob_$DO$ = { HQ = building_company_amazon BUILD = building_network_infrastructure } }
+	else_if = { limit = { is_company_type = company_type:company_anglo_persian_oil } te_dbg_ob_$DO$ = { HQ = building_company_anglo_persian_oil BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company } te_dbg_ob_$DO$ = { HQ = building_company_anglo_sicilian_sulphur_company BUILD = building_sulfur_mine } }
+	else_if = { limit = { is_company_type = company_type:company_ansaldo } te_dbg_ob_$DO$ = { HQ = building_company_ansaldo BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_ap_moller } te_dbg_ob_$DO$ = { HQ = building_company_ap_moller BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_apple } te_dbg_ob_$DO$ = { HQ = building_company_apple BUILD = building_electrics_industry_appliances } }
+	else_if = { limit = { is_company_type = company_type:company_argentinian_wine } te_dbg_ob_$DO$ = { HQ = building_company_argentinian_wine BUILD = building_vineyard } }
+	else_if = { limit = { is_company_type = company_type:company_armstrong_whitworth } te_dbg_ob_$DO$ = { HQ = building_company_armstrong_whitworth BUILD = building_munition_plant } }
+	else_if = { limit = { is_company_type = company_type:company_asml } te_dbg_ob_$DO$ = { HQ = building_company_asml BUILD = building_tooling_workshop } }
+	else_if = { limit = { is_company_type = company_type:company_assam_company } te_dbg_ob_$DO$ = { HQ = building_company_assam_company BUILD = building_tea_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_axiom_space } te_dbg_ob_$DO$ = { HQ = building_company_axiom_space BUILD = building_space_resort } }
+	else_if = { limit = { is_company_type = company_type:company_b_grimm } te_dbg_ob_$DO$ = { HQ = building_company_b_grimm BUILD = building_rice_farm } }
+	else_if = { limit = { is_company_type = company_type:company_bacardi } te_dbg_ob_$DO$ = { HQ = building_company_bacardi BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_bae_systems } te_dbg_ob_$DO$ = { HQ = building_company_bae_systems BUILD = building_aerospace_industry } }
+	else_if = { limit = { is_company_type = company_type:company_basf } te_dbg_ob_$DO$ = { HQ = building_company_basf BUILD = building_chemical_plant } }
+	else_if = { limit = { is_company_type = company_type:company_basic_advanced_materials } te_dbg_ob_$DO$ = { HQ = building_company_basic_advanced_materials BUILD = building_advanced_material_fabricator } }
+	else_if = { limit = { is_company_type = company_type:company_basic_aerospace } te_dbg_ob_$DO$ = { HQ = building_company_basic_aerospace BUILD = building_aerospace_industry } }
+	else_if = { limit = { is_company_type = company_type:company_basic_agriculture_1 } te_dbg_ob_$DO$ = { HQ = building_company_basic_agriculture_1 BUILD = building_wheat_farm } }
+	else_if = { limit = { is_company_type = company_type:company_basic_agriculture_2 } te_dbg_ob_$DO$ = { HQ = building_company_basic_agriculture_2 BUILD = building_rice_farm } }
+	else_if = { limit = { is_company_type = company_type:company_basic_autarky } te_dbg_ob_$DO$ = { HQ = building_company_basic_autarky BUILD = building_synthetics_plant_oil } }
+	else_if = { limit = { is_company_type = company_type:company_basic_biotechnology } te_dbg_ob_$DO$ = { HQ = building_company_basic_biotechnology BUILD = building_synthetics_plant_biomass } }
+	else_if = { limit = { is_company_type = company_type:company_basic_chemicals } te_dbg_ob_$DO$ = { HQ = building_company_basic_chemicals BUILD = building_chemical_plant } }
+	else_if = { limit = { is_company_type = company_type:company_basic_colonial_plantations_1 } te_dbg_ob_$DO$ = { HQ = building_company_basic_colonial_plantations_1 BUILD = building_tea_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_basic_colonial_plantations_2 } te_dbg_ob_$DO$ = { HQ = building_company_basic_colonial_plantations_2 BUILD = building_sugar_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_basic_electrics } te_dbg_ob_$DO$ = { HQ = building_company_basic_electrics BUILD = building_electrics_industry_radio } }
+	else_if = { limit = { is_company_type = company_type:company_basic_electronics } te_dbg_ob_$DO$ = { HQ = building_company_basic_electronics BUILD = building_electronic_components_and_semiconductor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_basic_entertainment } te_dbg_ob_$DO$ = { HQ = building_company_basic_entertainment BUILD = building_art_academy } }
+	else_if = { limit = { is_company_type = company_type:company_basic_fabrics } te_dbg_ob_$DO$ = { HQ = building_company_basic_fabrics BUILD = building_cotton_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_basic_fishing } te_dbg_ob_$DO$ = { HQ = building_company_basic_fishing BUILD = building_fishing_wharf } }
+	else_if = { limit = { is_company_type = company_type:company_basic_food } te_dbg_ob_$DO$ = { HQ = building_company_basic_food BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_basic_forestry } te_dbg_ob_$DO$ = { HQ = building_company_basic_forestry BUILD = building_logging_camp } }
+	else_if = { limit = { is_company_type = company_type:company_basic_gold_mining } te_dbg_ob_$DO$ = { HQ = building_company_basic_gold_mining BUILD = building_gold_mine } }
+	else_if = { limit = { is_company_type = company_type:company_basic_home_goods } te_dbg_ob_$DO$ = { HQ = building_company_basic_home_goods BUILD = building_furniture_manufactory } }
+	else_if = { limit = { is_company_type = company_type:company_basic_metal_mining } te_dbg_ob_$DO$ = { HQ = building_company_basic_metal_mining BUILD = building_nickel_cobalt_mine } }
+	else_if = { limit = { is_company_type = company_type:company_basic_metalworks } te_dbg_ob_$DO$ = { HQ = building_company_basic_metalworks BUILD = building_tooling_workshop } }
+	else_if = { limit = { is_company_type = company_type:company_basic_mineral_mining } te_dbg_ob_$DO$ = { HQ = building_company_basic_mineral_mining BUILD = building_sulfur_mine } }
+	else_if = { limit = { is_company_type = company_type:company_basic_motors } te_dbg_ob_$DO$ = { HQ = building_company_basic_motors BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_basic_munitions } te_dbg_ob_$DO$ = { HQ = building_company_basic_munitions BUILD = building_munition_plant } }
+	else_if = { limit = { is_company_type = company_type:company_basic_oil } te_dbg_ob_$DO$ = { HQ = building_company_basic_oil BUILD = building_synthetics_plant_oil } }
+	else_if = { limit = { is_company_type = company_type:company_basic_paper } te_dbg_ob_$DO$ = { HQ = building_company_basic_paper BUILD = building_paper_mill } }
+	else_if = { limit = { is_company_type = company_type:company_basic_power } te_dbg_ob_$DO$ = { HQ = building_company_basic_power BUILD = building_hydro_plant } }
+	else_if = { limit = { is_company_type = company_type:company_basic_shipyards } te_dbg_ob_$DO$ = { HQ = building_company_basic_shipyards BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_basic_silk_and_dye } te_dbg_ob_$DO$ = { HQ = building_company_basic_silk_and_dye BUILD = building_dye_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_basic_software } te_dbg_ob_$DO$ = { HQ = building_company_basic_software BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_basic_steel } te_dbg_ob_$DO$ = { HQ = building_company_basic_steel BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_basic_synthetics } te_dbg_ob_$DO$ = { HQ = building_company_basic_synthetics BUILD = building_synthetics_plant_silk } }
+	else_if = { limit = { is_company_type = company_type:company_basic_textiles } te_dbg_ob_$DO$ = { HQ = building_company_basic_textiles BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_basic_weapons } te_dbg_ob_$DO$ = { HQ = building_company_basic_weapons BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_basic_wine_and_fruit } te_dbg_ob_$DO$ = { HQ = building_company_basic_wine_and_fruit BUILD = building_banana_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_basileiades } te_dbg_ob_$DO$ = { HQ = building_company_basileiades BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_bayer } te_dbg_ob_$DO$ = { HQ = building_company_bayer BUILD = building_chemical_plant } }
+	else_if = { limit = { is_company_type = company_type:company_bengal_coal_company } te_dbg_ob_$DO$ = { HQ = building_company_bengal_coal_company BUILD = building_coal_mine } }
+	else_if = { limit = { is_company_type = company_type:company_bgi } te_dbg_ob_$DO$ = { HQ = building_company_bgi BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_bhp_group } te_dbg_ob_$DO$ = { HQ = building_company_bhp_group BUILD = building_ocean_mine } }
+	else_if = { limit = { is_company_type = company_type:company_biocon } te_dbg_ob_$DO$ = { HQ = building_company_biocon BUILD = building_synthetics_plant_opium } }
+	else_if = { limit = { is_company_type = company_type:company_biontech } te_dbg_ob_$DO$ = { HQ = building_company_biontech BUILD = building_synthetics_plant_opium } }
+	else_if = { limit = { is_company_type = company_type:company_blackberry } te_dbg_ob_$DO$ = { HQ = building_company_blackberry BUILD = building_electrics_industry } }
+	else_if = { limit = { is_company_type = company_type:company_boeing } te_dbg_ob_$DO$ = { HQ = building_company_boeing BUILD = building_aerospace_industry } }
+	else_if = { limit = { is_company_type = company_type:company_bolckow_vaughan } te_dbg_ob_$DO$ = { HQ = building_company_bolckow_vaughan BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation } te_dbg_ob_$DO$ = { HQ = building_company_bombay_burmah_trading_corporation BUILD = building_rubber_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_bombay_dyeing_company } te_dbg_ob_$DO$ = { HQ = building_company_bombay_dyeing_company BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_boston_dynamics } te_dbg_ob_$DO$ = { HQ = building_company_boston_dynamics BUILD = building_robotics_industry } }
+	else_if = { limit = { is_company_type = company_type:company_bp } te_dbg_ob_$DO$ = { HQ = building_company_bp BUILD = building_synthetics_plant_oil } }
+	else_if = { limit = { is_company_type = company_type:company_branobel } te_dbg_ob_$DO$ = { HQ = building_company_branobel BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_broken_hill_proprietary_company } te_dbg_ob_$DO$ = { HQ = building_company_broken_hill_proprietary_company BUILD = building_gold_mine } }
+	else_if = { limit = { is_company_type = company_type:company_bunge_born } te_dbg_ob_$DO$ = { HQ = building_company_bunge_born BUILD = building_wheat_farm } }
+	else_if = { limit = { is_company_type = company_type:company_bytedance } te_dbg_ob_$DO$ = { HQ = building_company_bytedance BUILD = building_art_academy } }
+	else_if = { limit = { is_company_type = company_type:company_calcutta_electric } te_dbg_ob_$DO$ = { HQ = building_company_calcutta_electric BUILD = building_power_plant } }
+	else_if = { limit = { is_company_type = company_type:company_caribbean_petroleum } te_dbg_ob_$DO$ = { HQ = building_company_caribbean_petroleum BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_catl } te_dbg_ob_$DO$ = { HQ = building_company_catl BUILD = building_advanced_material_fabricator } }
+	else_if = { limit = { is_company_type = company_type:company_ccci } te_dbg_ob_$DO$ = { HQ = building_company_ccci BUILD = building_rubber_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_cfr } te_dbg_ob_$DO$ = { HQ = building_company_cfr BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_cgv } te_dbg_ob_$DO$ = { HQ = building_company_cgv BUILD = building_vineyard } }
+	else_if = { limit = { is_company_type = company_type:company_chr_hansens } te_dbg_ob_$DO$ = { HQ = building_company_chr_hansens BUILD = building_chemical_plant } }
+	else_if = { limit = { is_company_type = company_type:company_cochlear } te_dbg_ob_$DO$ = { HQ = building_company_cochlear BUILD = building_electrics_industry_appliances } }
+	else_if = { limit = { is_company_type = company_type:company_colt_firearms } te_dbg_ob_$DO$ = { HQ = building_company_colt_firearms BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas } te_dbg_ob_$DO$ = { HQ = building_company_compania_sansinena_de_carnes_congeladas BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_construction_power_bloc } te_dbg_ob_$DO$ = { HQ = building_company_construction_power_bloc BUILD = building_construction_sector } }
+	else_if = { limit = { is_company_type = company_type:company_cordoba_railway } te_dbg_ob_$DO$ = { HQ = building_company_cordoba_railway BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_csfa } te_dbg_ob_$DO$ = { HQ = building_company_csfa BUILD = building_sulfur_mine } }
+	else_if = { limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat } te_dbg_ob_$DO$ = { HQ = building_company_da_afghan_nassaji_sherkat BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_dassault_aviation } te_dbg_ob_$DO$ = { HQ = building_company_dassault_aviation BUILD = building_aerospace_industry } }
+	else_if = { limit = { is_company_type = company_type:company_david_sassoon } te_dbg_ob_$DO$ = { HQ = building_company_david_sassoon BUILD = building_opium_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_de_beers } te_dbg_ob_$DO$ = { HQ = building_company_de_beers BUILD = building_gold_mine } }
+	else_if = { limit = { is_company_type = company_type:company_disney } te_dbg_ob_$DO$ = { HQ = building_company_disney BUILD = building_tourism_industry } }
+	else_if = { limit = { is_company_type = company_type:company_dmc } te_dbg_ob_$DO$ = { HQ = building_company_dmc BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_dobrush_paper } te_dbg_ob_$DO$ = { HQ = building_company_dobrush_paper BUILD = building_paper_mill } }
+	else_if = { limit = { is_company_type = company_type:company_douro_wine_company } te_dbg_ob_$DO$ = { HQ = building_company_douro_wine_company BUILD = building_vineyard } }
+	else_if = { limit = { is_company_type = company_type:company_dupont } te_dbg_ob_$DO$ = { HQ = building_company_dupont BUILD = building_explosives_factory } }
+	else_if = { limit = { is_company_type = company_type:company_duro_y_compania } te_dbg_ob_$DO$ = { HQ = building_company_duro_y_compania BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_east_india_company } te_dbg_ob_$DO$ = { HQ = building_company_east_india_company BUILD = building_tea_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_eea } te_dbg_ob_$DO$ = { HQ = building_company_eea BUILD = building_power_plant } }
+	else_if = { limit = { is_company_type = company_type:company_egyptian_rail } te_dbg_ob_$DO$ = { HQ = building_company_egyptian_rail BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_el_aguila } te_dbg_ob_$DO$ = { HQ = building_company_el_aguila BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_electricidad_de_caracas } te_dbg_ob_$DO$ = { HQ = building_company_electricidad_de_caracas BUILD = building_power_plant } }
+	else_if = { limit = { is_company_type = company_type:company_elso_budapesti_gozmalom } te_dbg_ob_$DO$ = { HQ = building_company_elso_budapesti_gozmalom BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_eni } te_dbg_ob_$DO$ = { HQ = building_company_eni BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_ericsson } te_dbg_ob_$DO$ = { HQ = building_company_ericsson BUILD = building_electrics_industry } }
+	else_if = { limit = { is_company_type = company_type:company_erste_brunner } te_dbg_ob_$DO$ = { HQ = building_company_erste_brunner BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_espana_industrial } te_dbg_ob_$DO$ = { HQ = building_company_espana_industrial BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_estaleiro_maua } te_dbg_ob_$DO$ = { HQ = building_company_estaleiro_maua BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_estanifera_llallagua } te_dbg_ob_$DO$ = { HQ = building_company_estanifera_llallagua BUILD = building_copper_mine } }
+	else_if = { limit = { is_company_type = company_type:company_famae } te_dbg_ob_$DO$ = { HQ = building_company_famae BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_fanuc } te_dbg_ob_$DO$ = { HQ = building_company_fanuc BUILD = building_robotics_industry } }
+	else_if = { limit = { is_company_type = company_type:company_fcm } te_dbg_ob_$DO$ = { HQ = building_company_fcm BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_ferranti_ltd } te_dbg_ob_$DO$ = { HQ = building_company_ferranti_ltd BUILD = building_electrics_industry_radio } }
+	else_if = { limit = { is_company_type = company_type:company_ferrari } te_dbg_ob_$DO$ = { HQ = building_company_ferrari BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_fiat } te_dbg_ob_$DO$ = { HQ = building_company_fiat BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_fiskars } te_dbg_ob_$DO$ = { HQ = building_company_fiskars BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_foochow_arsenal } te_dbg_ob_$DO$ = { HQ = building_company_foochow_arsenal BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_ford_motor } te_dbg_ob_$DO$ = { HQ = building_company_ford_motor BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_franco_belge } te_dbg_ob_$DO$ = { HQ = building_company_franco_belge BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_fundicao_ipanema } te_dbg_ob_$DO$ = { HQ = building_company_fundicao_ipanema BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_fundidora_monterrey } te_dbg_ob_$DO$ = { HQ = building_company_fundidora_monterrey BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_galician_carpathian_oil } te_dbg_ob_$DO$ = { HQ = building_company_galician_carpathian_oil BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_gazprom } te_dbg_ob_$DO$ = { HQ = building_company_gazprom BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_gebruder_thonet } te_dbg_ob_$DO$ = { HQ = building_company_gebruder_thonet BUILD = building_furniture_manufactory } }
+	else_if = { limit = { is_company_type = company_type:company_genentech } te_dbg_ob_$DO$ = { HQ = building_company_genentech BUILD = building_synthetics_plant_opium } }
+	else_if = { limit = { is_company_type = company_type:company_general_electric } te_dbg_ob_$DO$ = { HQ = building_company_general_electric BUILD = building_electrics_industry_appliances } }
+	else_if = { limit = { is_company_type = company_type:company_getzner_mutter } te_dbg_ob_$DO$ = { HQ = building_company_getzner_mutter BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_google } te_dbg_ob_$DO$ = { HQ = building_company_google BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_gotaverken } te_dbg_ob_$DO$ = { HQ = building_company_gotaverken BUILD = building_tooling_workshop } }
+	else_if = { limit = { is_company_type = company_type:company_gran_azucarera } te_dbg_ob_$DO$ = { HQ = building_company_gran_azucarera BUILD = building_sugar_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_great_indian_railway } te_dbg_ob_$DO$ = { HQ = building_company_great_indian_railway BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_grodno_tobacco } te_dbg_ob_$DO$ = { HQ = building_company_grodno_tobacco BUILD = building_tobacco_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_guinness } te_dbg_ob_$DO$ = { HQ = building_company_guinness BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_guthrie } te_dbg_ob_$DO$ = { HQ = building_company_guthrie BUILD = building_tea_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_gwr } te_dbg_ob_$DO$ = { HQ = building_company_gwr BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_hanka_precision } te_dbg_ob_$DO$ = { HQ = building_company_hanka_precision BUILD = building_nanofabrication_center } }
+	else_if = { limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa } te_dbg_ob_$DO$ = { HQ = building_company_hanseong_jeongi_hoesa BUILD = building_power_plant } }
+	else_if = { limit = { is_company_type = company_type:company_hanyang_arsenal } te_dbg_ob_$DO$ = { HQ = building_company_hanyang_arsenal BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_hbc } te_dbg_ob_$DO$ = { HQ = building_company_hbc BUILD = building_fishing_wharf } }
+	else_if = { limit = { is_company_type = company_type:company_hispano_suiza } te_dbg_ob_$DO$ = { HQ = building_company_hispano_suiza BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_hp } te_dbg_ob_$DO$ = { HQ = building_company_hp BUILD = building_electrics_industry_appliances } }
+	else_if = { limit = { is_company_type = company_type:company_huawei } te_dbg_ob_$DO$ = { HQ = building_company_huawei BUILD = building_network_infrastructure } }
+	else_if = { limit = { is_company_type = company_type:company_hyundai } te_dbg_ob_$DO$ = { HQ = building_company_hyundai BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_ig_farben } te_dbg_ob_$DO$ = { HQ = building_company_ig_farben BUILD = building_synthetics_plant_rubber } }
+	else_if = { limit = { is_company_type = company_type:company_ikea } te_dbg_ob_$DO$ = { HQ = building_company_ikea BUILD = building_furniture_manufactory } }
+	else_if = { limit = { is_company_type = company_type:company_ilva } te_dbg_ob_$DO$ = { HQ = building_company_ilva BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_imperial_arsenal } te_dbg_ob_$DO$ = { HQ = building_company_imperial_arsenal BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_imperial_ethiopian_railways } te_dbg_ob_$DO$ = { HQ = building_company_imperial_ethiopian_railways BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_imperial_tobacco } te_dbg_ob_$DO$ = { HQ = building_company_imperial_tobacco BUILD = building_tobacco_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_infosys } te_dbg_ob_$DO$ = { HQ = building_company_infosys BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_infrastructure } te_dbg_ob_$DO$ = { HQ = building_company_infrastructure BUILD = building_highway } }
+	else_if = { limit = { is_company_type = company_type:company_ingen } te_dbg_ob_$DO$ = { HQ = building_company_ingen BUILD = building_tourism_industry } }
+	else_if = { limit = { is_company_type = company_type:company_ingolstadt_electrical_company } te_dbg_ob_$DO$ = { HQ = building_company_ingolstadt_electrical_company BUILD = building_power_plant } }
+	else_if = { limit = { is_company_type = company_type:company_intel } te_dbg_ob_$DO$ = { HQ = building_company_intel BUILD = building_electronic_components_and_semiconductor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_iranian_state_railway } te_dbg_ob_$DO$ = { HQ = building_company_iranian_state_railway BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_izhevsk_arms_plant } te_dbg_ob_$DO$ = { HQ = building_company_izhevsk_arms_plant BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_j_p_coats } te_dbg_ob_$DO$ = { HQ = building_company_j_p_coats BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_jakub_klein } te_dbg_ob_$DO$ = { HQ = building_company_jakub_klein BUILD = building_paper_mill } }
+	else_if = { limit = { is_company_type = company_type:company_jardine_matheson } te_dbg_ob_$DO$ = { HQ = building_company_jardine_matheson BUILD = building_port } }
+	else_if = { limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus } te_dbg_ob_$DO$ = { HQ = building_company_jiangnan_weaving_bureaus BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_jingdezhen } te_dbg_ob_$DO$ = { HQ = building_company_jingdezhen BUILD = building_glassworks } }
+	else_if = { limit = { is_company_type = company_type:company_john_brown } te_dbg_ob_$DO$ = { HQ = building_company_john_brown BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_john_cockerill } te_dbg_ob_$DO$ = { HQ = building_company_john_cockerill BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_john_holt } te_dbg_ob_$DO$ = { HQ = building_company_john_holt BUILD = building_rubber_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_john_hughes } te_dbg_ob_$DO$ = { HQ = building_company_john_hughes BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_jsr } te_dbg_ob_$DO$ = { HQ = building_company_jsr BUILD = building_synthetics_plant_rubber } }
+	else_if = { limit = { is_company_type = company_type:company_jsw_steel } te_dbg_ob_$DO$ = { HQ = building_company_jsw_steel BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_kablin } te_dbg_ob_$DO$ = { HQ = building_company_kablin BUILD = building_paper_mill } }
+	else_if = { limit = { is_company_type = company_type:company_kaiping_mining } te_dbg_ob_$DO$ = { HQ = building_company_kaiping_mining BUILD = building_coal_mine } }
+	else_if = { limit = { is_company_type = company_type:company_kharitonenko_and_son } te_dbg_ob_$DO$ = { HQ = building_company_kharitonenko_and_son BUILD = building_wheat_farm } }
+	else_if = { limit = { is_company_type = company_type:company_kinkozan_sobei } te_dbg_ob_$DO$ = { HQ = building_company_kinkozan_sobei BUILD = building_glassworks } }
+	else_if = { limit = { is_company_type = company_type:company_kirgizian_mining_company } te_dbg_ob_$DO$ = { HQ = building_company_kirgizian_mining_company BUILD = building_coal_mine } }
+	else_if = { limit = { is_company_type = company_type:company_klanicko_drustvo } te_dbg_ob_$DO$ = { HQ = building_company_klanicko_drustvo BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen } te_dbg_ob_$DO$ = { HQ = building_company_konigliche_porzellan_manufaktur_meissen BUILD = building_glassworks } }
+	else_if = { limit = { is_company_type = company_type:company_kouppas } te_dbg_ob_$DO$ = { HQ = building_company_kouppas BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_kreenholmi_manufaktuur } te_dbg_ob_$DO$ = { HQ = building_company_kreenholmi_manufaktuur BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_krupp } te_dbg_ob_$DO$ = { HQ = building_company_krupp BUILD = building_munition_plant } }
+	else_if = { limit = { is_company_type = company_type:company_la_rosada } te_dbg_ob_$DO$ = { HQ = building_company_la_rosada BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_lanfang_kongsi } te_dbg_ob_$DO$ = { HQ = building_company_lanfang_kongsi BUILD = building_gold_mine } }
+	else_if = { limit = { is_company_type = company_type:company_lee_wilson } te_dbg_ob_$DO$ = { HQ = building_company_lee_wilson BUILD = building_cotton_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_lilpop } te_dbg_ob_$DO$ = { HQ = building_company_lilpop BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_lkab } te_dbg_ob_$DO$ = { HQ = building_company_lkab BUILD = building_iron_mine } }
+	else_if = { limit = { is_company_type = company_type:company_lockheed_martin } te_dbg_ob_$DO$ = { HQ = building_company_lockheed_martin BUILD = building_aerospace_industry } }
+	else_if = { limit = { is_company_type = company_type:company_ludwig_moser_and_sons } te_dbg_ob_$DO$ = { HQ = building_company_ludwig_moser_and_sons BUILD = building_glassworks } }
+	else_if = { limit = { is_company_type = company_type:company_madura_mills } te_dbg_ob_$DO$ = { HQ = building_company_madura_mills BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_maison_worth } te_dbg_ob_$DO$ = { HQ = building_company_maison_worth BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_malaxa } te_dbg_ob_$DO$ = { HQ = building_company_malaxa BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_manfred_weiss } te_dbg_ob_$DO$ = { HQ = building_company_manfred_weiss BUILD = building_munition_plant } }
+	else_if = { limit = { is_company_type = company_type:company_mantero_seta } te_dbg_ob_$DO$ = { HQ = building_company_mantero_seta BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_mantetsu } te_dbg_ob_$DO$ = { HQ = building_company_mantetsu BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_maple_and_co } te_dbg_ob_$DO$ = { HQ = building_company_maple_and_co BUILD = building_furniture_manufactory } }
+	else_if = { limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon } te_dbg_ob_$DO$ = { HQ = building_company_maschinenfabrik_oerlikon BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_maslosoyuz } te_dbg_ob_$DO$ = { HQ = building_company_maslosoyuz BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_massey_harris } te_dbg_ob_$DO$ = { HQ = building_company_massey_harris BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_mate_gavrilovic } te_dbg_ob_$DO$ = { HQ = building_company_mate_gavrilovic BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_mav } te_dbg_ob_$DO$ = { HQ = building_company_mav BUILD = building_tooling_workshop } }
+	else_if = { limit = { is_company_type = company_type:company_megastructure_consortium } te_dbg_ob_$DO$ = { HQ = building_company_megastructure_consortium BUILD = building_advanced_material_fabricator } }
+	else_if = { limit = { is_company_type = company_type:company_michelin } te_dbg_ob_$DO$ = { HQ = building_company_michelin BUILD = building_synthetics_plant_rubber } }
+	else_if = { limit = { is_company_type = company_type:company_microsoft } te_dbg_ob_$DO$ = { HQ = building_company_microsoft BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_mines_anzin } te_dbg_ob_$DO$ = { HQ = building_company_mines_anzin BUILD = building_coal_mine } }
+	else_if = { limit = { is_company_type = company_type:company_misr } te_dbg_ob_$DO$ = { HQ = building_company_misr BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_mitsubishi } te_dbg_ob_$DO$ = { HQ = building_company_mitsubishi BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_mitsui } te_dbg_ob_$DO$ = { HQ = building_company_mitsui BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_monsanto } te_dbg_ob_$DO$ = { HQ = building_company_monsanto BUILD = building_synthetics_plant_sugar } }
+	else_if = { limit = { is_company_type = company_type:company_moscow_irrigation_company } te_dbg_ob_$DO$ = { HQ = building_company_moscow_irrigation_company BUILD = building_cotton_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_mozambique_company } te_dbg_ob_$DO$ = { HQ = building_company_mozambique_company BUILD = building_tea_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_nam_dinh } te_dbg_ob_$DO$ = { HQ = building_company_nam_dinh BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_national_iranian_oil } te_dbg_ob_$DO$ = { HQ = building_company_national_iranian_oil BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_nederlandse_petroleum } te_dbg_ob_$DO$ = { HQ = building_company_nederlandse_petroleum BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_netflix } te_dbg_ob_$DO$ = { HQ = building_company_netflix BUILD = building_art_academy } }
+	else_if = { limit = { is_company_type = company_type:company_neurovault } te_dbg_ob_$DO$ = { HQ = building_company_neurovault BUILD = building_mind_upload_nexus } }
+	else_if = { limit = { is_company_type = company_type:company_nhm } te_dbg_ob_$DO$ = { HQ = building_company_nhm BUILD = building_sugar_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_nicolas_portalis } te_dbg_ob_$DO$ = { HQ = building_company_nicolas_portalis BUILD = building_silk_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_nintendo } te_dbg_ob_$DO$ = { HQ = building_company_nintendo BUILD = building_electrics_industry_appliances } }
+	else_if = { limit = { is_company_type = company_type:company_noda_shoyu } te_dbg_ob_$DO$ = { HQ = building_company_noda_shoyu BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_nokia } te_dbg_ob_$DO$ = { HQ = building_company_nokia BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_norsk_hydro } te_dbg_ob_$DO$ = { HQ = building_company_norsk_hydro BUILD = building_chemical_plant } }
+	else_if = { limit = { is_company_type = company_type:company_novo_nordisk } te_dbg_ob_$DO$ = { HQ = building_company_novo_nordisk BUILD = building_synthetics_plant_opium } }
+	else_if = { limit = { is_company_type = company_type:company_nvidia } te_dbg_ob_$DO$ = { HQ = building_company_nvidia BUILD = building_electronic_components_and_semiconductor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft } te_dbg_ob_$DO$ = { HQ = building_company_oesterreichisch_alpine_montangesellschaft BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_oevg } te_dbg_ob_$DO$ = { HQ = building_company_oevg BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_office_cherifien_des_phosphates } te_dbg_ob_$DO$ = { HQ = building_company_office_cherifien_des_phosphates BUILD = building_sulfur_mine } }
+	else_if = { limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company } te_dbg_ob_$DO$ = { HQ = building_company_ong_lung_sheng_tea_company BUILD = building_tea_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_openai } te_dbg_ob_$DO$ = { HQ = building_company_openai BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_opium_export_monopoly } te_dbg_ob_$DO$ = { HQ = building_company_opium_export_monopoly BUILD = building_opium_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_oracle } te_dbg_ob_$DO$ = { HQ = building_company_oracle BUILD = building_network_infrastructure } }
+	else_if = { limit = { is_company_type = company_type:company_orient_express } te_dbg_ob_$DO$ = { HQ = building_company_orient_express BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_oriental_consolidated_mining } te_dbg_ob_$DO$ = { HQ = building_company_oriental_consolidated_mining BUILD = building_gold_mine } }
+	else_if = { limit = { is_company_type = company_type:company_oriental_development_company } te_dbg_ob_$DO$ = { HQ = building_company_oriental_development_company BUILD = building_rice_farm } }
+	else_if = { limit = { is_company_type = company_type:company_ottoman_tobacco_regie } te_dbg_ob_$DO$ = { HQ = building_company_ottoman_tobacco_regie BUILD = building_tobacco_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_panama_company } te_dbg_ob_$DO$ = { HQ = building_company_panama_company BUILD = building_trade_center } }
+	else_if = { limit = { is_company_type = company_type:company_paradox } te_dbg_ob_$DO$ = { HQ = building_company_paradox BUILD = building_electrics_industry } }
+	else_if = { limit = { is_company_type = company_type:company_pedro_domecq } te_dbg_ob_$DO$ = { HQ = building_company_pedro_domecq BUILD = building_vineyard } }
+	else_if = { limit = { is_company_type = company_type:company_pernambuco_textiles } te_dbg_ob_$DO$ = { HQ = building_company_pernambuco_textiles BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_perskhlopok } te_dbg_ob_$DO$ = { HQ = building_company_perskhlopok BUILD = building_cotton_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_persshelk } te_dbg_ob_$DO$ = { HQ = building_company_persshelk BUILD = building_silk_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_peruvian_amazon } te_dbg_ob_$DO$ = { HQ = building_company_peruvian_amazon BUILD = building_rubber_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_petrobras } te_dbg_ob_$DO$ = { HQ = building_company_petrobras BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_pfizer } te_dbg_ob_$DO$ = { HQ = building_company_pfizer BUILD = building_synthetics_plant_opium } }
+	else_if = { limit = { is_company_type = company_type:company_philips } te_dbg_ob_$DO$ = { HQ = building_company_philips BUILD = building_electrics_industry } }
+	else_if = { limit = { is_company_type = company_type:company_pirelli } te_dbg_ob_$DO$ = { HQ = building_company_pirelli BUILD = building_synthetics_plant_rubber } }
+	else_if = { limit = { is_company_type = company_type:company_poznanski_cotton_products } te_dbg_ob_$DO$ = { HQ = building_company_poznanski_cotton_products BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_prussian_state_railways } te_dbg_ob_$DO$ = { HQ = building_company_prussian_state_railways BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_putilov_company } te_dbg_ob_$DO$ = { HQ = building_company_putilov_company BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_ralli_brothers } te_dbg_ob_$DO$ = { HQ = building_company_ralli_brothers BUILD = building_rice_farm } }
+	else_if = { limit = { is_company_type = company_type:company_ramirez } te_dbg_ob_$DO$ = { HQ = building_company_ramirez BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_rejoovenesense } te_dbg_ob_$DO$ = { HQ = building_company_rejoovenesense BUILD = building_synthetics_plant_opium } }
+	else_if = { limit = { is_company_type = company_type:company_rekal } te_dbg_ob_$DO$ = { HQ = building_company_rekal BUILD = building_mind_upload_nexus } }
+	else_if = { limit = { is_company_type = company_type:company_reliance } te_dbg_ob_$DO$ = { HQ = building_company_reliance BUILD = building_chemical_plant } }
+	else_if = { limit = { is_company_type = company_type:company_renault } te_dbg_ob_$DO$ = { HQ = building_company_renault BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_resita_works } te_dbg_ob_$DO$ = { HQ = building_company_resita_works BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_rheinmetall } te_dbg_ob_$DO$ = { HQ = building_company_rheinmetall BUILD = building_munition_plant } }
+	else_if = { limit = { is_company_type = company_type:company_ricordi } te_dbg_ob_$DO$ = { HQ = building_company_ricordi BUILD = building_art_academy } }
+	else_if = { limit = { is_company_type = company_type:company_roche } te_dbg_ob_$DO$ = { HQ = building_company_roche BUILD = building_synthetics_plant_opium } }
+	else_if = { limit = { is_company_type = company_type:company_rodriguez_arguelles_y_cia } te_dbg_ob_$DO$ = { HQ = building_company_rodriguez_arguelles_y_cia BUILD = building_tobacco_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_rolls_royce } te_dbg_ob_$DO$ = { HQ = building_company_rolls_royce BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_romanian_star } te_dbg_ob_$DO$ = { HQ = building_company_romanian_star BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_rosatom } te_dbg_ob_$DO$ = { HQ = building_company_rosatom BUILD = building_nuclear_plant } }
+	else_if = { limit = { is_company_type = company_type:company_roscosmos } te_dbg_ob_$DO$ = { HQ = building_company_roscosmos BUILD = building_aerospace_industry } }
+	else_if = { limit = { is_company_type = company_type:company_rosen_association } te_dbg_ob_$DO$ = { HQ = building_company_rosen_association BUILD = building_synthetics_plant_meat } }
+	else_if = { limit = { is_company_type = company_type:company_rossi } te_dbg_ob_$DO$ = { HQ = building_company_rossi BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_russian_american_company } te_dbg_ob_$DO$ = { HQ = building_company_russian_american_company BUILD = building_logging_camp } }
+	else_if = { limit = { is_company_type = company_type:company_russo-baltic_wagon_factory } te_dbg_ob_$DO$ = { HQ = building_company_russo-baltic_wagon_factory BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_saint_etienne } te_dbg_ob_$DO$ = { HQ = building_company_saint_etienne BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_samsung } te_dbg_ob_$DO$ = { HQ = building_company_samsung BUILD = building_electrics_industry_appliances } }
+	else_if = { limit = { is_company_type = company_type:company_san_miguel } te_dbg_ob_$DO$ = { HQ = building_company_san_miguel BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_sao_paulo_railway } te_dbg_ob_$DO$ = { HQ = building_company_sao_paulo_railway BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_sap } te_dbg_ob_$DO$ = { HQ = building_company_sap BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_saudi_aramco } te_dbg_ob_$DO$ = { HQ = building_company_saudi_aramco BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_savva_morozov } te_dbg_ob_$DO$ = { HQ = building_company_savva_morozov BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_schichau } te_dbg_ob_$DO$ = { HQ = building_company_schichau BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_schneider_creusot } te_dbg_ob_$DO$ = { HQ = building_company_schneider_creusot BUILD = building_artillery_foundry } }
+	else_if = { limit = { is_company_type = company_type:company_secn } te_dbg_ob_$DO$ = { HQ = building_company_secn BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_shell } te_dbg_ob_$DO$ = { HQ = building_company_shell BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_sherkat_shemali } te_dbg_ob_$DO$ = { HQ = building_company_sherkat_shemali BUILD = building_cotton_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_sherkate_eslamiya } te_dbg_ob_$DO$ = { HQ = building_company_sherkate_eslamiya BUILD = building_textile_mill } }
+	else_if = { limit = { is_company_type = company_type:company_shopify } te_dbg_ob_$DO$ = { HQ = building_company_shopify BUILD = building_highway } }
+	else_if = { limit = { is_company_type = company_type:company_siam_electrical_company_limited } te_dbg_ob_$DO$ = { HQ = building_company_siam_electrical_company_limited BUILD = building_power_plant } }
+	else_if = { limit = { is_company_type = company_type:company_sibur } te_dbg_ob_$DO$ = { HQ = building_company_sibur BUILD = building_chemical_plant } }
+	else_if = { limit = { is_company_type = company_type:company_siemens_and_halske } te_dbg_ob_$DO$ = { HQ = building_company_siemens_and_halske BUILD = building_electrics_industry } }
+	else_if = { limit = { is_company_type = company_type:company_skoda } te_dbg_ob_$DO$ = { HQ = building_company_skoda BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin } te_dbg_ob_$DO$ = { HQ = building_company_societe_francaise_charbonnages_du_tonkin BUILD = building_coal_mine } }
+	else_if = { limit = { is_company_type = company_type:company_societe_mokta_el_hadid } te_dbg_ob_$DO$ = { HQ = building_company_societe_mokta_el_hadid BUILD = building_iron_mine } }
+	else_if = { limit = { is_company_type = company_type:company_softbank } te_dbg_ob_$DO$ = { HQ = building_company_softbank BUILD = building_network_infrastructure } }
+	else_if = { limit = { is_company_type = company_type:company_sony } te_dbg_ob_$DO$ = { HQ = building_company_sony BUILD = building_art_academy } }
+	else_if = { limit = { is_company_type = company_type:company_spacex } te_dbg_ob_$DO$ = { HQ = building_company_spacex BUILD = building_aerospace_industry } }
+	else_if = { limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume } te_dbg_ob_$DO$ = { HQ = building_company_stabilimento_tecnico_di_fiume BUILD = building_explosives_factory } }
+	else_if = { limit = { is_company_type = company_type:company_standard_oil } te_dbg_ob_$DO$ = { HQ = building_company_standard_oil BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_steel_brothers } te_dbg_ob_$DO$ = { HQ = building_company_steel_brothers BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_stt } te_dbg_ob_$DO$ = { HQ = building_company_stt BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_sudamericana_de_vapores } te_dbg_ob_$DO$ = { HQ = building_company_sudamericana_de_vapores BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_suez_company } te_dbg_ob_$DO$ = { HQ = building_company_suez_company BUILD = building_trade_center } }
+	else_if = { limit = { is_company_type = company_type:company_sumitomo } te_dbg_ob_$DO$ = { HQ = building_company_sumitomo BUILD = building_copper_mine } }
+	else_if = { limit = { is_company_type = company_type:company_sunhwaguk } te_dbg_ob_$DO$ = { HQ = building_company_sunhwaguk BUILD = building_tobacco_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_tashkent_railroad } te_dbg_ob_$DO$ = { HQ = building_company_tashkent_railroad BUILD = building_railway } }
+	else_if = { limit = { is_company_type = company_type:company_tata } te_dbg_ob_$DO$ = { HQ = building_company_tata BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_tencent } te_dbg_ob_$DO$ = { HQ = building_company_tencent BUILD = building_software_industry } }
+	else_if = { limit = { is_company_type = company_type:company_tessier_ashpool } te_dbg_ob_$DO$ = { HQ = building_company_tessier_ashpool BUILD = building_mind_upload_nexus } }
+	else_if = { limit = { is_company_type = company_type:company_thyssen } te_dbg_ob_$DO$ = { HQ = building_company_thyssen BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_tokyo_electric_light_company } te_dbg_ob_$DO$ = { HQ = building_company_tokyo_electric_light_company BUILD = building_power_plant } }
+	else_if = { limit = { is_company_type = company_type:company_toyota } te_dbg_ob_$DO$ = { HQ = building_company_toyota BUILD = building_automotive_industry } }
+	else_if = { limit = { is_company_type = company_type:company_trubia } te_dbg_ob_$DO$ = { HQ = building_company_trubia BUILD = building_arms_industry } }
+	else_if = { limit = { is_company_type = company_type:company_tsmc } te_dbg_ob_$DO$ = { HQ = building_company_tsmc BUILD = building_electronic_components_and_semiconductor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_turkish_petroleum } te_dbg_ob_$DO$ = { HQ = building_company_turkish_petroleum BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_tycho_manufacturing } te_dbg_ob_$DO$ = { HQ = building_company_tycho_manufacturing BUILD = building_space_elevator } }
+	else_if = { limit = { is_company_type = company_type:company_uniao_fabril } te_dbg_ob_$DO$ = { HQ = building_company_uniao_fabril BUILD = building_chemical_plant } }
+	else_if = { limit = { is_company_type = company_type:company_united_fruit } te_dbg_ob_$DO$ = { HQ = building_company_united_fruit BUILD = building_sugar_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_united_tobacco_factories } te_dbg_ob_$DO$ = { HQ = building_company_united_tobacco_factories BUILD = building_tobacco_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_universal } te_dbg_ob_$DO$ = { HQ = building_company_universal BUILD = building_art_academy } }
+	else_if = { limit = { is_company_type = company_type:company_ursus } te_dbg_ob_$DO$ = { HQ = building_company_ursus BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_us_steel } te_dbg_ob_$DO$ = { HQ = building_company_us_steel BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_vale } te_dbg_ob_$DO$ = { HQ = building_company_vale BUILD = building_ocean_mine } }
+	else_if = { limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel } te_dbg_ob_$DO$ = { HQ = building_company_van_vlissingen_en_dudok_van_heel BUILD = building_motor_industry } }
+	else_if = { limit = { is_company_type = company_type:company_verizon } te_dbg_ob_$DO$ = { HQ = building_company_verizon BUILD = building_network_infrastructure } }
+	else_if = { limit = { is_company_type = company_type:company_vodka_monopoly } te_dbg_ob_$DO$ = { HQ = building_company_vodka_monopoly BUILD = building_food_industry } }
+	else_if = { limit = { is_company_type = company_type:company_volkswagen } te_dbg_ob_$DO$ = { HQ = building_company_volkswagen BUILD = building_highway } }
+	else_if = { limit = { is_company_type = company_type:company_wadia_shipbuilders } te_dbg_ob_$DO$ = { HQ = building_company_wadia_shipbuilders BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_west_ural_petroleum } te_dbg_ob_$DO$ = { HQ = building_company_west_ural_petroleum BUILD = building_oil_rig } }
+	else_if = { limit = { is_company_type = company_type:company_white_star_line } te_dbg_ob_$DO$ = { HQ = building_company_white_star_line BUILD = building_port } }
+	else_if = { limit = { is_company_type = company_type:company_william_cramp } te_dbg_ob_$DO$ = { HQ = building_company_william_cramp BUILD = building_shipyard } }
+	else_if = { limit = { is_company_type = company_type:company_william_sandford } te_dbg_ob_$DO$ = { HQ = building_company_william_sandford BUILD = building_steel_mill } }
+	else_if = { limit = { is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft } te_dbg_ob_$DO$ = { HQ = building_company_witkowitzer_bergbau_und_huttengewerkschaft BUILD = building_iron_mine } }
+	else_if = { limit = { is_company_type = company_type:company_yasuda } te_dbg_ob_$DO$ = { HQ = building_company_yasuda BUILD = building_sulfur_mine } }
+	else_if = { limit = { is_company_type = company_type:company_ynchausti_y_compania } te_dbg_ob_$DO$ = { HQ = building_company_ynchausti_y_compania BUILD = building_sugar_plantation } }
+	else_if = { limit = { is_company_type = company_type:company_yoyodyne_propulsion } te_dbg_ob_$DO$ = { HQ = building_company_yoyodyne_propulsion BUILD = building_antimatter_engine } }
+	else_if = { limit = { is_company_type = company_type:company_zastava } te_dbg_ob_$DO$ = { HQ = building_company_zastava BUILD = building_arms_industry } }
+}
+
+te_pa_gen_ob_build_region = {
+	if = {
+		limit = { is_company_type = company_type:company_a_markwald_and_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BANGKOK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_rice_farm
+					add_ownership = { building = { type = building_company_a_markwald_and_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BANGKOK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_airbus }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LANGUEDOC } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_airbus country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LANGUEDOC } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BAVARIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_airbus country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BAVARIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ajinomoto }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_ajinomoto country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_aker_mek }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EASTERN_NORWAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_aker_mek country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EASTERN_NORWAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_alibaba }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZHEJIANG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_network_infrastructure
+					add_ownership = { building = { type = building_company_alibaba country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZHEJIANG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_allatini_mills }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MACEDONIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_allatini_mills country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MACEDONIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BASQUE_COUNTRY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_altos_hornos_de_vizcaya country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BASQUE_COUNTRY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_amazon }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WASHINGTON } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_network_infrastructure
+					add_ownership = { building = { type = building_company_amazon country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WASHINGTON } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_persian_oil }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KHUZESTAN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_anglo_persian_oil country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KHUZESTAN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SICILY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_sulfur_mine
+					add_ownership = { building = { type = building_company_anglo_sicilian_sulphur_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SICILY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ansaldo }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PIEDMONT } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_ansaldo country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PIEDMONT } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ap_moller }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZEALAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_ap_moller country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZEALAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_apple }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry_appliances
+					add_ownership = { building = { type = building_company_apple country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_armstrong_whitworth }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_YORKSHIRE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_munition_plant
+					add_ownership = { building = { type = building_company_armstrong_whitworth country = scope:te_dbg_ob_home_s levels = 1 region = STATE_YORKSHIRE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_asml }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GELRE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tooling_workshop
+					add_ownership = { building = { type = building_company_asml country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GELRE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_assam_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ASSAM } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tea_plantation
+					add_ownership = { building = { type = building_company_assam_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ASSAM } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_axiom_space }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TEXAS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_space_resort
+					add_ownership = { building = { type = building_company_axiom_space country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TEXAS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_space_resort
+					add_ownership = { building = { type = building_company_axiom_space country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_b_grimm }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BANGKOK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_rice_farm
+					add_ownership = { building = { type = building_company_b_grimm country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BANGKOK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bae_systems }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HOME_COUNTIES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_bae_systems country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HOME_COUNTIES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basf }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BADEN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_chemical_plant
+					add_ownership = { building = { type = building_company_basf country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BADEN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basileiades }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ATTICA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_basileiades country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ATTICA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bayer }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RHINELAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_chemical_plant
+					add_ownership = { building = { type = building_company_bayer country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RHINELAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bengal_coal_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WEST_BENGAL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_coal_mine
+					add_ownership = { building = { type = building_company_bengal_coal_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WEST_BENGAL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bgi }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GUANGDONG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_software_industry
+					add_ownership = { building = { type = building_company_bgi country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GUANGDONG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bhp_group }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_VICTORIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_ocean_mine
+					add_ownership = { building = { type = building_company_bhp_group country = scope:te_dbg_ob_home_s levels = 1 region = STATE_VICTORIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biocon }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MYSORE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_opium
+					add_ownership = { building = { type = building_company_biocon country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MYSORE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biontech }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HESSE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_opium
+					add_ownership = { building = { type = building_company_biontech country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HESSE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_blackberry }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ONTARIO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry
+					add_ownership = { building = { type = building_company_blackberry country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ONTARIO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boeing }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WASHINGTON } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_boeing country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WASHINGTON } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bolckow_vaughan }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_YORKSHIRE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_bolckow_vaughan country = scope:te_dbg_ob_home_s levels = 1 region = STATE_YORKSHIRE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOMBAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_rubber_plantation
+					add_ownership = { building = { type = building_company_bombay_burmah_trading_corporation country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOMBAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_dyeing_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOMBAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_bombay_dyeing_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOMBAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boston_dynamics }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MASSACHUSETTS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_robotics_industry
+					add_ownership = { building = { type = building_company_boston_dynamics country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MASSACHUSETTS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bp }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HOME_COUNTIES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_oil
+					add_ownership = { building = { type = building_company_bp country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HOME_COUNTIES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_branobel }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_AZERBAIJAN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_branobel country = scope:te_dbg_ob_home_s levels = 1 region = STATE_AZERBAIJAN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_broken_hill_proprietary_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_SOUTH_WALES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_gold_mine
+					add_ownership = { building = { type = building_company_broken_hill_proprietary_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_SOUTH_WALES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bytedance }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BEIJING } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_art_academy
+					add_ownership = { building = { type = building_company_bytedance country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BEIJING } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_calcutta_electric }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WEST_BENGAL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_power_plant
+					add_ownership = { building = { type = building_company_calcutta_electric country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WEST_BENGAL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_caribbean_petroleum }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZULIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_caribbean_petroleum country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZULIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MIRANDA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_caribbean_petroleum country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MIRANDA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_catl }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FUJIAN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_advanced_material_fabricator
+					add_ownership = { building = { type = building_company_catl country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FUJIAN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cgv }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CHAMPAGNE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_vineyard
+					add_ownership = { building = { type = building_company_cgv country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CHAMPAGNE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_chr_hansens }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZEALAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_chemical_plant
+					add_ownership = { building = { type = building_company_chr_hansens country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZEALAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cochlear }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_SOUTH_WALES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry_appliances
+					add_ownership = { building = { type = building_company_cochlear country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_SOUTH_WALES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_colt_firearms }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CONNECTICUT } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_colt_firearms country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CONNECTICUT } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BUENOS_AIRES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_compania_sansinena_de_carnes_congeladas country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BUENOS_AIRES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cordoba_railway }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LA_PAMPA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_railway
+					add_ownership = { building = { type = building_company_cordoba_railway country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LA_PAMPA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_csfa }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ANTOFAGASTA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_sulfur_mine
+					add_ownership = { building = { type = building_company_csfa country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ANTOFAGASTA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BALKH } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_da_afghan_nassaji_sherkat country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BALKH } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dassault_aviation }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ILE_DE_FRANCE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_dassault_aviation country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ILE_DE_FRANCE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_david_sassoon }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOMBAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_opium_plantation
+					add_ownership = { building = { type = building_company_david_sassoon country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOMBAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_de_beers }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CAPE_COLONY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_gold_mine
+					add_ownership = { building = { type = building_company_de_beers country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CAPE_COLONY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_disney }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tourism_industry
+					add_ownership = { building = { type = building_company_disney country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dmc }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BURGUNDY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_dmc country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BURGUNDY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dobrush_paper }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MOGILEV } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_paper_mill
+					add_ownership = { building = { type = building_company_dobrush_paper country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MOGILEV } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dupont }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_DELAWARE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_explosives_factory
+					add_ownership = { building = { type = building_company_dupont country = scope:te_dbg_ob_home_s levels = 1 region = STATE_DELAWARE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_duro_y_compania }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ASTURIAS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_duro_y_compania country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ASTURIAS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eea }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LIMA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_power_plant
+					add_ownership = { building = { type = building_company_eea country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LIMA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_electricidad_de_caracas }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MIRANDA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_power_plant
+					add_ownership = { building = { type = building_company_electricidad_de_caracas country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MIRANDA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eni }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LAZIO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_eni country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LAZIO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ericsson }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SVEALAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry
+					add_ownership = { building = { type = building_company_ericsson country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SVEALAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_espana_industrial }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CATALONIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_espana_industrial country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CATALONIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estaleiro_maua }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RIO_DE_JANEIRO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_estaleiro_maua country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RIO_DE_JANEIRO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estanifera_llallagua }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_POTOSI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_copper_mine
+					add_ownership = { building = { type = building_company_estanifera_llallagua country = scope:te_dbg_ob_home_s levels = 1 region = STATE_POTOSI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_famae }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SANTIAGO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_famae country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SANTIAGO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fanuc }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HOKUSHINETSU } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_robotics_industry
+					add_ownership = { building = { type = building_company_fanuc country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HOKUSHINETSU } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fcm }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PROVENCE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_fcm country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PROVENCE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferranti_ltd }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LANCASHIRE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry_radio
+					add_ownership = { building = { type = building_company_ferranti_ltd country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LANCASHIRE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferrari }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EMILIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_ferrari country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EMILIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiat }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PIEDMONT } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_fiat country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PIEDMONT } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiskars }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_UUSIMAA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_fiskars country = scope:te_dbg_ob_home_s levels = 1 region = STATE_UUSIMAA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_foochow_arsenal }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FUJIAN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_foochow_arsenal country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FUJIAN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ford_motor }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MICHIGAN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_ford_motor country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MICHIGAN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_franco_belge }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FLANDERS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_franco_belge country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FLANDERS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WALLONIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_franco_belge country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WALLONIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundicao_ipanema }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SAO_PAULO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_fundicao_ipanema country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SAO_PAULO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundidora_monterrey }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RIO_GRANDE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_fundidora_monterrey country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RIO_GRANDE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_galician_carpathian_oil }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EAST_GALICIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_galician_carpathian_oil country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EAST_GALICIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WEST_GALICIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_galician_carpathian_oil country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WEST_GALICIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gazprom }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_INGRIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_gazprom country = scope:te_dbg_ob_home_s levels = 1 region = STATE_INGRIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gebruder_thonet }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_AUSTRIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_furniture_manufactory
+					add_ownership = { building = { type = building_company_gebruder_thonet country = scope:te_dbg_ob_home_s levels = 1 region = STATE_AUSTRIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_genentech }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_opium
+					add_ownership = { building = { type = building_company_genentech country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_general_electric }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MASSACHUSETTS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry_appliances
+					add_ownership = { building = { type = building_company_general_electric country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MASSACHUSETTS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_YORK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry_appliances
+					add_ownership = { building = { type = building_company_general_electric country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_YORK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_google }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_software_industry
+					add_ownership = { building = { type = building_company_google country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gotaverken }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GOTALAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tooling_workshop
+					add_ownership = { building = { type = building_company_gotaverken country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GOTALAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_grodno_tobacco }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BREST } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tobacco_plantation
+					add_ownership = { building = { type = building_company_grodno_tobacco country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BREST } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guinness }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LEINSTER } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_guinness country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LEINSTER } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guthrie }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MALAYA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tea_plantation
+					add_ownership = { building = { type = building_company_guthrie country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MALAYA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanka_precision }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_nanofabrication_center
+					add_ownership = { building = { type = building_company_hanka_precision country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SEOUL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_power_plant
+					add_ownership = { building = { type = building_company_hanseong_jeongi_hoesa country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SEOUL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanyang_arsenal }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EASTERN_HUBEI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_hanyang_arsenal country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EASTERN_HUBEI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hbc }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MANITOBA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_fishing_wharf
+					add_ownership = { building = { type = building_company_hbc country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MANITOBA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hp }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry_appliances
+					add_ownership = { building = { type = building_company_hp country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_huawei }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GUANGDONG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_network_infrastructure
+					add_ownership = { building = { type = building_company_huawei country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GUANGDONG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hyundai }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SEOUL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_hyundai country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SEOUL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ig_farben }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HESSE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_rubber
+					add_ownership = { building = { type = building_company_ig_farben country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HESSE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ikea }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GOTALAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_furniture_manufactory
+					add_ownership = { building = { type = building_company_ikea country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GOTALAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ilva }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PIEDMONT } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_ilva country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PIEDMONT } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_arsenal }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EASTERN_THRACE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_imperial_arsenal country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EASTERN_THRACE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infosys }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MYSORE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_software_industry
+					add_ownership = { building = { type = building_company_infosys country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MYSORE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingen }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tourism_industry
+					add_ownership = { building = { type = building_company_ingen country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_COSTA_RICA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tourism_industry
+					add_ownership = { building = { type = building_company_ingen country = scope:te_dbg_ob_home_s levels = 1 region = STATE_COSTA_RICA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingolstadt_electrical_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BAVARIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_power_plant
+					add_ownership = { building = { type = building_company_ingolstadt_electrical_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BAVARIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_intel }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electronic_components_and_semiconductor_industry
+					add_ownership = { building = { type = building_company_intel country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_izhevsk_arms_plant }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PERM } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_izhevsk_arms_plant country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PERM } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_j_p_coats }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LOWLANDS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_j_p_coats country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LOWLANDS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jardine_matheson }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GUANGDONG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_port
+					add_ownership = { building = { type = building_company_jardine_matheson country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GUANGDONG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SUZHOU } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_jiangnan_weaving_bureaus country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SUZHOU } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZHEJIANG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_jiangnan_weaving_bureaus country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZHEJIANG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NANJING } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_jiangnan_weaving_bureaus country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NANJING } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jingdezhen }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_JIANGXI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_glassworks
+					add_ownership = { building = { type = building_company_jingdezhen country = scope:te_dbg_ob_home_s levels = 1 region = STATE_JIANGXI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_brown }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LOWLANDS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_john_brown country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LOWLANDS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_cockerill }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WALLONIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_john_cockerill country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WALLONIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FLANDERS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_john_cockerill country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FLANDERS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_hughes }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KHARKOV } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_john_hughes country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KHARKOV } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TAURIDA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_john_hughes country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TAURIDA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsr }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_rubber
+					add_ownership = { building = { type = building_company_jsr country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsw_steel }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOMBAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_jsw_steel country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOMBAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kaiping_mining }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BEIJING } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_coal_mine
+					add_ownership = { building = { type = building_company_kaiping_mining country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BEIJING } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZHILI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_coal_mine
+					add_ownership = { building = { type = building_company_kaiping_mining country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZHILI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kharitonenko_and_son }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KHARKOV } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_wheat_farm
+					add_ownership = { building = { type = building_company_kharitonenko_and_son country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KHARKOV } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kinkozan_sobei }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANSAI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_glassworks
+					add_ownership = { building = { type = building_company_kinkozan_sobei country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANSAI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kirgizian_mining_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SEMIRECHE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_coal_mine
+					add_ownership = { building = { type = building_company_kirgizian_mining_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SEMIRECHE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SAXONY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_glassworks
+					add_ownership = { building = { type = building_company_konigliche_porzellan_manufaktur_meissen country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SAXONY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kouppas }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ATTICA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_kouppas country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ATTICA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kreenholmi_manufaktuur }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TALINN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_kreenholmi_manufaktuur country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TALINN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_krupp }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RUHR } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_munition_plant
+					add_ownership = { building = { type = building_company_krupp country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RUHR } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_la_rosada }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BAJO_PARAGUAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_la_rosada country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BAJO_PARAGUAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lanfang_kongsi }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WEST_BORNEO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_gold_mine
+					add_ownership = { building = { type = building_company_lanfang_kongsi country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WEST_BORNEO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EAST_BORNEO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_gold_mine
+					add_ownership = { building = { type = building_company_lanfang_kongsi country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EAST_BORNEO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NORTH_BORNEO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_gold_mine
+					add_ownership = { building = { type = building_company_lanfang_kongsi country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NORTH_BORNEO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lee_wilson }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ARKANSAS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_cotton_plantation
+					add_ownership = { building = { type = building_company_lee_wilson country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ARKANSAS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lilpop }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MAZOVIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_lilpop country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MAZOVIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GREATER_POLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_lilpop country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GREATER_POLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lkab }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NORRLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_iron_mine
+					add_ownership = { building = { type = building_company_lkab country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NORRLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lockheed_martin }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MARYLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_lockheed_martin country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MARYLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ludwig_moser_and_sons }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOHEMIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_glassworks
+					add_ownership = { building = { type = building_company_ludwig_moser_and_sons country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOHEMIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_madura_mills }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MADRAS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_madura_mills country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MADRAS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maison_worth }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ILE_DE_FRANCE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_maison_worth country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ILE_DE_FRANCE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_malaxa }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WALLACHIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_malaxa country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WALLACHIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_manfred_weiss }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CENTRAL_HUNGARY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_munition_plant
+					add_ownership = { building = { type = building_company_manfred_weiss country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CENTRAL_HUNGARY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantero_seta }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LOMBARDY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_mantero_seta country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LOMBARDY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantetsu }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SHENGJING } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_railway
+					add_ownership = { building = { type = building_company_mantetsu country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SHENGJING } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maple_and_co }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HOME_COUNTIES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_furniture_manufactory
+					add_ownership = { building = { type = building_company_maple_and_co country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HOME_COUNTIES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EAST_SWITZERLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_maschinenfabrik_oerlikon country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EAST_SWITZERLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maslosoyuz }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EAST_GALICIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_maslosoyuz country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EAST_GALICIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_massey_harris }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ONTARIO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_massey_harris country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ONTARIO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mav }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CENTRAL_HUNGARY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tooling_workshop
+					add_ownership = { building = { type = building_company_mav country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CENTRAL_HUNGARY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_microsoft }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WASHINGTON } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_software_industry
+					add_ownership = { building = { type = building_company_microsoft country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WASHINGTON } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mines_anzin }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FRENCH_LOW_COUNTRIES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_coal_mine
+					add_ownership = { building = { type = building_company_mines_anzin country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FRENCH_LOW_COUNTRIES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_misr }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LOWER_EGYPT } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_misr country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LOWER_EGYPT } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsubishi }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_mitsubishi country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsui }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_mitsui country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_monsanto }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MISSOURI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_sugar
+					add_ownership = { building = { type = building_company_monsanto country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MISSOURI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_moscow_irrigation_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FERGANA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_cotton_plantation
+					add_ownership = { building = { type = building_company_moscow_irrigation_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FERGANA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mozambique_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MOCAMBIQUE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tea_plantation
+					add_ownership = { building = { type = building_company_mozambique_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MOCAMBIQUE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZAMBEZIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tea_plantation
+					add_ownership = { building = { type = building_company_mozambique_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZAMBEZIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LOURENCO_MARQUES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tea_plantation
+					add_ownership = { building = { type = building_company_mozambique_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LOURENCO_MARQUES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nam_dinh }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TONKIN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_nam_dinh country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TONKIN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_national_iranian_oil }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KHUZESTAN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_national_iranian_oil country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KHUZESTAN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_netflix }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_art_academy
+					add_ownership = { building = { type = building_company_netflix country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_neurovault }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_mind_upload_nexus
+					add_ownership = { building = { type = building_company_neurovault country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WASHINGTON } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_mind_upload_nexus
+					add_ownership = { building = { type = building_company_neurovault country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WASHINGTON } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nhm }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WEST_JAVA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_sugar_plantation
+					add_ownership = { building = { type = building_company_nhm country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WEST_JAVA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nicolas_portalis }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LEBANON } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_silk_plantation
+					add_ownership = { building = { type = building_company_nicolas_portalis country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LEBANON } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nintendo }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANSAI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry_appliances
+					add_ownership = { building = { type = building_company_nintendo country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANSAI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_noda_shoyu }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_noda_shoyu country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nokia }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_UUSIMAA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_software_industry
+					add_ownership = { building = { type = building_company_nokia country = scope:te_dbg_ob_home_s levels = 1 region = STATE_UUSIMAA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_norsk_hydro }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WESTERN_NORWAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_chemical_plant
+					add_ownership = { building = { type = building_company_norsk_hydro country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WESTERN_NORWAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_novo_nordisk }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZEALAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_opium
+					add_ownership = { building = { type = building_company_novo_nordisk country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZEALAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nvidia }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electronic_components_and_semiconductor_industry
+					add_ownership = { building = { type = building_company_nvidia country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oevg }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_AUSTRIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_oevg country = scope:te_dbg_ob_home_s levels = 1 region = STATE_AUSTRIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ZHEJIANG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_tea_plantation
+					add_ownership = { building = { type = building_company_ong_lung_sheng_tea_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ZHEJIANG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_openai }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_software_industry
+					add_ownership = { building = { type = building_company_openai country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_opium_export_monopoly }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ISFAHAN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_opium_plantation
+					add_ownership = { building = { type = building_company_opium_export_monopoly country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ISFAHAN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oracle }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TEXAS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_network_infrastructure
+					add_ownership = { building = { type = building_company_oracle country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TEXAS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_orient_express }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EASTERN_THRACE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_railway
+					add_ownership = { building = { type = building_company_orient_express country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EASTERN_THRACE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_consolidated_mining }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PYONGYANG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_gold_mine
+					add_ownership = { building = { type = building_company_oriental_consolidated_mining country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PYONGYANG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_development_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SEOUL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_rice_farm
+					add_ownership = { building = { type = building_company_oriental_development_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SEOUL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_panama_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PANAMA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_trade_center
+					add_ownership = { building = { type = building_company_panama_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PANAMA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_paradox }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SVEALAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry
+					add_ownership = { building = { type = building_company_paradox country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SVEALAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pernambuco_textiles }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PERNAMBUCO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_pernambuco_textiles country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PERNAMBUCO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_peruvian_amazon }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PASTAZA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_rubber_plantation
+					add_ownership = { building = { type = building_company_peruvian_amazon country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PASTAZA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_petrobras }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RIO_DE_JANEIRO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_petrobras country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RIO_DE_JANEIRO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pfizer }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_YORK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_opium
+					add_ownership = { building = { type = building_company_pfizer country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_YORK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_philips }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HOLLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry
+					add_ownership = { building = { type = building_company_philips country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HOLLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GELRE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry
+					add_ownership = { building = { type = building_company_philips country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GELRE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pirelli }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LOMBARDY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_rubber
+					add_ownership = { building = { type = building_company_pirelli country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LOMBARDY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_poznanski_cotton_products }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GREATER_POLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_poznanski_cotton_products country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GREATER_POLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_putilov_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_INGRIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_putilov_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_INGRIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ralli_brothers }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOMBAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_rice_farm
+					add_ownership = { building = { type = building_company_ralli_brothers country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOMBAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WEST_BENGAL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_rice_farm
+					add_ownership = { building = { type = building_company_ralli_brothers country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WEST_BENGAL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ramirez }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ALENTEJO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_ramirez country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ALENTEJO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rejoovenesense }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MASSACHUSETTS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_opium
+					add_ownership = { building = { type = building_company_rejoovenesense country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MASSACHUSETTS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rekal }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_mind_upload_nexus
+					add_ownership = { building = { type = building_company_rekal country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_YORK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_mind_upload_nexus
+					add_ownership = { building = { type = building_company_rekal country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_YORK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_reliance }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOMBAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_chemical_plant
+					add_ownership = { building = { type = building_company_reliance country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOMBAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_renault }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ILE_DE_FRANCE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_renault country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ILE_DE_FRANCE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_resita_works }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BANAT } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_resita_works country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BANAT } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rheinmetall }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RUHR } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_munition_plant
+					add_ownership = { building = { type = building_company_rheinmetall country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RUHR } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NORTH_RHINE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_munition_plant
+					add_ownership = { building = { type = building_company_rheinmetall country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NORTH_RHINE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ricordi }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LOMBARDY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_art_academy
+					add_ownership = { building = { type = building_company_ricordi country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LOMBARDY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roche }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_EAST_SWITZERLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_opium
+					add_ownership = { building = { type = building_company_roche country = scope:te_dbg_ob_home_s levels = 1 region = STATE_EAST_SWITZERLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rolls_royce }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MIDLANDS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_rolls_royce country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MIDLANDS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_romanian_star }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WALLACHIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_romanian_star country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WALLACHIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosatom }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MOSCOW } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_nuclear_plant
+					add_ownership = { building = { type = building_company_rosatom country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MOSCOW } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roscosmos }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MOSCOW } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_roscosmos country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MOSCOW } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosen_association }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WASHINGTON } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_synthetics_plant_meat
+					add_ownership = { building = { type = building_company_rosen_association country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WASHINGTON } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rossi }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RIO_GRANDE_DO_SUL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_rossi country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RIO_GRANDE_DO_SUL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russo-baltic_wagon_factory }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RIGA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_russo-baltic_wagon_factory country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RIGA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saint_etienne }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RHONE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_saint_etienne country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RHONE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_samsung }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SEOUL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry_appliances
+					add_ownership = { building = { type = building_company_samsung country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SEOUL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sao_paulo_railway }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SAO_PAULO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_railway
+					add_ownership = { building = { type = building_company_sao_paulo_railway country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SAO_PAULO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sap }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BADEN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_software_industry
+					add_ownership = { building = { type = building_company_sap country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BADEN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saudi_aramco }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEJD } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_saudi_aramco country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEJD } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_savva_morozov }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MOSCOW } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_savva_morozov country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MOSCOW } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schichau }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WEST_PRUSSIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_schichau country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WEST_PRUSSIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schneider_creusot }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BURGUNDY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_artillery_foundry
+					add_ownership = { building = { type = building_company_schneider_creusot country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BURGUNDY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shell }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HOLLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_shell country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HOLLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkat_shemali }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BALKH } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_cotton_plantation
+					add_ownership = { building = { type = building_company_sherkat_shemali country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BALKH } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkate_eslamiya }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ISFAHAN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_textile_mill
+					add_ownership = { building = { type = building_company_sherkate_eslamiya country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ISFAHAN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shopify }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ONTARIO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_highway
+					add_ownership = { building = { type = building_company_shopify country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ONTARIO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siam_electrical_company_limited }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BANGKOK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_power_plant
+					add_ownership = { building = { type = building_company_siam_electrical_company_limited country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BANGKOK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sibur }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TOBOLSK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_chemical_plant
+					add_ownership = { building = { type = building_company_sibur country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TOBOLSK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siemens_and_halske }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BRANDENBURG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electrics_industry
+					add_ownership = { building = { type = building_company_siemens_and_halske country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BRANDENBURG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_skoda }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOHEMIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_skoda country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOHEMIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TONKIN } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_coal_mine
+					add_ownership = { building = { type = building_company_societe_francaise_charbonnages_du_tonkin country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TONKIN } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_mokta_el_hadid }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CONSTANTINE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_iron_mine
+					add_ownership = { building = { type = building_company_societe_mokta_el_hadid country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CONSTANTINE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_softbank }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_network_infrastructure
+					add_ownership = { building = { type = building_company_softbank country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sony }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_art_academy
+					add_ownership = { building = { type = building_company_sony country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_spacex }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_spacex country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TEXAS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_aerospace_industry
+					add_ownership = { building = { type = building_company_spacex country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TEXAS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stt }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ISTRIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_stt country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ISTRIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sudamericana_de_vapores }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SANTIAGO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_sudamericana_de_vapores country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SANTIAGO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_suez_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SINAI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_trade_center
+					add_ownership = { building = { type = building_company_suez_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SINAI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sumitomo }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANSAI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_copper_mine
+					add_ownership = { building = { type = building_company_sumitomo country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANSAI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tashkent_railroad }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FERGANA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_railway
+					add_ownership = { building = { type = building_company_tashkent_railroad country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FERGANA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tata }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOMBAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_tata country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOMBAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tencent }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GUANGDONG } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_software_industry
+					add_ownership = { building = { type = building_company_tencent country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GUANGDONG } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tessier_ashpool }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ILE_DE_FRANCE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_mind_upload_nexus
+					add_ownership = { building = { type = building_company_tessier_ashpool country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ILE_DE_FRANCE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_mind_upload_nexus
+					add_ownership = { building = { type = building_company_tessier_ashpool country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_thyssen }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RUHR } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_thyssen country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RUHR } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tokyo_electric_light_company }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_power_plant
+					add_ownership = { building = { type = building_company_tokyo_electric_light_company country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_toyota }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TOKAI } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_automotive_industry
+					add_ownership = { building = { type = building_company_toyota country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TOKAI } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_trubia }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ASTURIAS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_trubia country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ASTURIAS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tsmc }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FORMOSA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_electronic_components_and_semiconductor_industry
+					add_ownership = { building = { type = building_company_tsmc country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FORMOSA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_turkish_petroleum }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BAGHDAD } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_turkish_petroleum country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BAGHDAD } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BASRA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_turkish_petroleum country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BASRA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MOSUL } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_turkish_petroleum country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MOSUL } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tycho_manufacturing }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_FLORIDA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_space_elevator
+					add_ownership = { building = { type = building_company_tycho_manufacturing country = scope:te_dbg_ob_home_s levels = 1 region = STATE_FLORIDA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_TEXAS } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_space_elevator
+					add_ownership = { building = { type = building_company_tycho_manufacturing country = scope:te_dbg_ob_home_s levels = 1 region = STATE_TEXAS } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_fruit }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LOUISIANA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_sugar_plantation
+					add_ownership = { building = { type = building_company_united_fruit country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LOUISIANA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_universal }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_ILE_DE_FRANCE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_art_academy
+					add_ownership = { building = { type = building_company_universal country = scope:te_dbg_ob_home_s levels = 1 region = STATE_ILE_DE_FRANCE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HOLLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_art_academy
+					add_ownership = { building = { type = building_company_universal country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HOLLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ursus }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_GREATER_POLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_ursus country = scope:te_dbg_ob_home_s levels = 1 region = STATE_GREATER_POLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_us_steel }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_PENNSYLVANIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_us_steel country = scope:te_dbg_ob_home_s levels = 1 region = STATE_PENNSYLVANIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vale }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_RIO_DE_JANEIRO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_ocean_mine
+					add_ownership = { building = { type = building_company_vale country = scope:te_dbg_ob_home_s levels = 1 region = STATE_RIO_DE_JANEIRO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_HOLLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_motor_industry
+					add_ownership = { building = { type = building_company_van_vlissingen_en_dudok_van_heel country = scope:te_dbg_ob_home_s levels = 1 region = STATE_HOLLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_verizon }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_YORK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_network_infrastructure
+					add_ownership = { building = { type = building_company_verizon country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_YORK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vodka_monopoly }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_INGRIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_vodka_monopoly country = scope:te_dbg_ob_home_s levels = 1 region = STATE_INGRIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MOSCOW } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_food_industry
+					add_ownership = { building = { type = building_company_vodka_monopoly country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MOSCOW } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_volkswagen }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_SAXONY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_highway
+					add_ownership = { building = { type = building_company_volkswagen country = scope:te_dbg_ob_home_s levels = 1 region = STATE_SAXONY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_wadia_shipbuilders }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_BOMBAY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_wadia_shipbuilders country = scope:te_dbg_ob_home_s levels = 1 region = STATE_BOMBAY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_west_ural_petroleum }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_URALSK } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_oil_rig
+					add_ownership = { building = { type = building_company_west_ural_petroleum country = scope:te_dbg_ob_home_s levels = 1 region = STATE_URALSK } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_white_star_line }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_LANCASHIRE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_port
+					add_ownership = { building = { type = building_company_white_star_line country = scope:te_dbg_ob_home_s levels = 1 region = STATE_LANCASHIRE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_cramp }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_JERSEY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_william_cramp country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_JERSEY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_DELAWARE } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_william_cramp country = scope:te_dbg_ob_home_s levels = 1 region = STATE_DELAWARE } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_MARYLAND } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_shipyard
+					add_ownership = { building = { type = building_company_william_cramp country = scope:te_dbg_ob_home_s levels = 1 region = STATE_MARYLAND } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_sandford }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_SOUTH_WALES } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_steel_mill
+					add_ownership = { building = { type = building_company_william_sandford country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_SOUTH_WALES } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yasuda }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_KANTO } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_sulfur_mine
+					add_ownership = { building = { type = building_company_yasuda country = scope:te_dbg_ob_home_s levels = 1 region = STATE_KANTO } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_NEW_JERSEY } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_antimatter_engine
+					add_ownership = { building = { type = building_company_yoyodyne_propulsion country = scope:te_dbg_ob_home_s levels = 1 region = STATE_NEW_JERSEY } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_CALIFORNIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_antimatter_engine
+					add_ownership = { building = { type = building_company_yoyodyne_propulsion country = scope:te_dbg_ob_home_s levels = 1 region = STATE_CALIFORNIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_zastava }
+		if = {
+			limit = { scope:te_dbg_ob_hq_st ?= { state_region = s:STATE_WESTERN_SERBIA } }
+			scope:te_dbg_ob_target_s = {
+				create_building = {
+					building = building_arms_industry
+					add_ownership = { building = { type = building_company_zastava country = scope:te_dbg_ob_home_s levels = 1 region = STATE_WESTERN_SERBIA } }
+				}
+			}
+			set_global_variable = { name = te_dbg_ob_built2 value = 1 }
+		}
+	}
+}

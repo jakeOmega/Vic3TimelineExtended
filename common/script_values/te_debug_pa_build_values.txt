@@ -1,0 +1,10 @@
+﻿# ============================================================================
+# THE OWNED-BUILD PROBE's values: `event te_debug_pa_build.1` (console only)
+# ============================================================================
+
+# Company scope. Higher for a smaller firm, so ordered_company's first pick is
+# the firm with the fewest owned levels (te_pa_owned_levels_ladder).
+te_dbg_ob_smallness = {
+	value = 0
+	subtract = te_pa_owned_levels_ladder
+}
