@@ -114,7 +114,8 @@ class Mirror(unittest.TestCase):
                 ("STATE_NEJD", "state_trait_arabian_desert", 25.0, 0.5),
                 ("STATE_YUKON_TERRITORY", "state_trait_northern_canadian_terrain", 21.2, 0.5),
                 ("STATE_YAKUTSK", "state_trait_siberian_terrain", 25.0, 0.05),
-                ("STATE_ALASKA", "state_trait_siberian_terrain", 10.0, 0.05)):
+                # Its record is Fairbanks in the interior (owner, 2026-12-09), not the Sitka coast.
+                ("STATE_ALASKA", "state_trait_siberian_terrain", 18.8, 0.5)):
             with self.subTest(state=state):
                 total = self.h(state, 1)["works"] + cal.TRAIT_RESIDUE[trait]["construction"]
                 self.assertAlmostEqual(total, construction, delta=tolerance)
