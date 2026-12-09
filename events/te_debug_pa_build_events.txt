@@ -1,0 +1,33 @@
+﻿# ============================================================================
+# THE OWNED-BUILD PROBE — fired only from the console: `event te_debug_pa_build.1`
+# ============================================================================
+# Nothing in the mod fires .1. It asks whether create_building can give a firm's
+# own headquarters the level it creates, at home and abroad, on a new site and on
+# an existing building, with and without the ownership block's region
+# (te_debug_pa_build_effects.txt). Fire it as a country with a company, on a copy
+# of a save, and unpause for about three weeks: the levels it creates stay. Read
+# the lines with `/logs/debug?debug_log=only&q=TE_PROBE_PA_BUILD`, and error.log
+# for a line naming create_building; docs/testing/private-actors-playtest.md,
+# "The owned-build probe", says what each answer settles.
+# ============================================================================
+namespace = te_debug_pa_build
+
+te_debug_pa_build.1 = { # REVIEWED 2026-12-08: console-only engine probe (`event te_debug_pa_build.1`); never fired by script on purpose
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_dbg_ob_begin = yes
+	}
+}
+
+# The read two days after each try, and the next try. Queued with a delay, so it
+# takes no trigger: one false on the day it is queued would drop it for good.
+te_debug_pa_build.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_dbg_ob_read = yes
+	}
+}

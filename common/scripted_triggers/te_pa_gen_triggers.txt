@@ -12647,3 +12647,586 @@ te_pa_gen_pv_holds_any = {
 		has_variable = te_pa_org_banned
 	}
 }
+
+# Scope: a company. The owned-build probe has a branch for its type (te_pa_gen_ob_types).
+te_pa_gen_ob_known = {
+	OR = {
+		is_company_type = company_type:company_a_markwald_and_company
+		is_company_type = company_type:company_airbus
+		is_company_type = company_type:company_ajinomoto
+		is_company_type = company_type:company_aker_mek
+		is_company_type = company_type:company_alibaba
+		is_company_type = company_type:company_allatini_mills
+		is_company_type = company_type:company_altos_hornos_de_vizcaya
+		is_company_type = company_type:company_amazon
+		is_company_type = company_type:company_anglo_persian_oil
+		is_company_type = company_type:company_anglo_sicilian_sulphur_company
+		is_company_type = company_type:company_ansaldo
+		is_company_type = company_type:company_ap_moller
+		is_company_type = company_type:company_apple
+		is_company_type = company_type:company_argentinian_wine
+		is_company_type = company_type:company_armstrong_whitworth
+		is_company_type = company_type:company_asml
+		is_company_type = company_type:company_assam_company
+		is_company_type = company_type:company_axiom_space
+		is_company_type = company_type:company_b_grimm
+		is_company_type = company_type:company_bacardi
+		is_company_type = company_type:company_bae_systems
+		is_company_type = company_type:company_basf
+		is_company_type = company_type:company_basic_advanced_materials
+		is_company_type = company_type:company_basic_aerospace
+		is_company_type = company_type:company_basic_agriculture_1
+		is_company_type = company_type:company_basic_agriculture_2
+		is_company_type = company_type:company_basic_autarky
+		is_company_type = company_type:company_basic_biotechnology
+		is_company_type = company_type:company_basic_chemicals
+		is_company_type = company_type:company_basic_colonial_plantations_1
+		is_company_type = company_type:company_basic_colonial_plantations_2
+		is_company_type = company_type:company_basic_electrics
+		is_company_type = company_type:company_basic_electronics
+		is_company_type = company_type:company_basic_entertainment
+		is_company_type = company_type:company_basic_fabrics
+		is_company_type = company_type:company_basic_fishing
+		is_company_type = company_type:company_basic_food
+		is_company_type = company_type:company_basic_forestry
+		is_company_type = company_type:company_basic_gold_mining
+		is_company_type = company_type:company_basic_home_goods
+		is_company_type = company_type:company_basic_metal_mining
+		is_company_type = company_type:company_basic_metalworks
+		is_company_type = company_type:company_basic_mineral_mining
+		is_company_type = company_type:company_basic_motors
+		is_company_type = company_type:company_basic_munitions
+		is_company_type = company_type:company_basic_oil
+		is_company_type = company_type:company_basic_paper
+		is_company_type = company_type:company_basic_power
+		is_company_type = company_type:company_basic_shipyards
+		is_company_type = company_type:company_basic_silk_and_dye
+		is_company_type = company_type:company_basic_software
+		is_company_type = company_type:company_basic_steel
+		is_company_type = company_type:company_basic_synthetics
+		is_company_type = company_type:company_basic_textiles
+		is_company_type = company_type:company_basic_weapons
+		is_company_type = company_type:company_basic_wine_and_fruit
+		is_company_type = company_type:company_basileiades
+		is_company_type = company_type:company_bayer
+		is_company_type = company_type:company_bengal_coal_company
+		is_company_type = company_type:company_bgi
+		is_company_type = company_type:company_bhp_group
+		is_company_type = company_type:company_biocon
+		is_company_type = company_type:company_biontech
+		is_company_type = company_type:company_blackberry
+		is_company_type = company_type:company_boeing
+		is_company_type = company_type:company_bolckow_vaughan
+		is_company_type = company_type:company_bombay_burmah_trading_corporation
+		is_company_type = company_type:company_bombay_dyeing_company
+		is_company_type = company_type:company_boston_dynamics
+		is_company_type = company_type:company_bp
+		is_company_type = company_type:company_branobel
+		is_company_type = company_type:company_broken_hill_proprietary_company
+		is_company_type = company_type:company_bunge_born
+		is_company_type = company_type:company_bytedance
+		is_company_type = company_type:company_calcutta_electric
+		is_company_type = company_type:company_caribbean_petroleum
+		is_company_type = company_type:company_catl
+		is_company_type = company_type:company_ccci
+		is_company_type = company_type:company_cfr
+		is_company_type = company_type:company_cgv
+		is_company_type = company_type:company_chr_hansens
+		is_company_type = company_type:company_cochlear
+		is_company_type = company_type:company_colt_firearms
+		is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas
+		is_company_type = company_type:company_construction_power_bloc
+		is_company_type = company_type:company_cordoba_railway
+		is_company_type = company_type:company_csfa
+		is_company_type = company_type:company_da_afghan_nassaji_sherkat
+		is_company_type = company_type:company_dassault_aviation
+		is_company_type = company_type:company_david_sassoon
+		is_company_type = company_type:company_de_beers
+		is_company_type = company_type:company_disney
+		is_company_type = company_type:company_dmc
+		is_company_type = company_type:company_dobrush_paper
+		is_company_type = company_type:company_douro_wine_company
+		is_company_type = company_type:company_dupont
+		is_company_type = company_type:company_duro_y_compania
+		is_company_type = company_type:company_east_india_company
+		is_company_type = company_type:company_eea
+		is_company_type = company_type:company_egyptian_rail
+		is_company_type = company_type:company_el_aguila
+		is_company_type = company_type:company_electricidad_de_caracas
+		is_company_type = company_type:company_elso_budapesti_gozmalom
+		is_company_type = company_type:company_eni
+		is_company_type = company_type:company_ericsson
+		is_company_type = company_type:company_erste_brunner
+		is_company_type = company_type:company_espana_industrial
+		is_company_type = company_type:company_estaleiro_maua
+		is_company_type = company_type:company_estanifera_llallagua
+		is_company_type = company_type:company_famae
+		is_company_type = company_type:company_fanuc
+		is_company_type = company_type:company_fcm
+		is_company_type = company_type:company_ferranti_ltd
+		is_company_type = company_type:company_ferrari
+		is_company_type = company_type:company_fiat
+		is_company_type = company_type:company_fiskars
+		is_company_type = company_type:company_foochow_arsenal
+		is_company_type = company_type:company_ford_motor
+		is_company_type = company_type:company_franco_belge
+		is_company_type = company_type:company_fundicao_ipanema
+		is_company_type = company_type:company_fundidora_monterrey
+		is_company_type = company_type:company_galician_carpathian_oil
+		is_company_type = company_type:company_gazprom
+		is_company_type = company_type:company_gebruder_thonet
+		is_company_type = company_type:company_genentech
+		is_company_type = company_type:company_general_electric
+		is_company_type = company_type:company_getzner_mutter
+		is_company_type = company_type:company_google
+		is_company_type = company_type:company_gotaverken
+		is_company_type = company_type:company_gran_azucarera
+		is_company_type = company_type:company_great_indian_railway
+		is_company_type = company_type:company_grodno_tobacco
+		is_company_type = company_type:company_guinness
+		is_company_type = company_type:company_guthrie
+		is_company_type = company_type:company_gwr
+		is_company_type = company_type:company_hanka_precision
+		is_company_type = company_type:company_hanseong_jeongi_hoesa
+		is_company_type = company_type:company_hanyang_arsenal
+		is_company_type = company_type:company_hbc
+		is_company_type = company_type:company_hispano_suiza
+		is_company_type = company_type:company_hp
+		is_company_type = company_type:company_huawei
+		is_company_type = company_type:company_hyundai
+		is_company_type = company_type:company_ig_farben
+		is_company_type = company_type:company_ikea
+		is_company_type = company_type:company_ilva
+		is_company_type = company_type:company_imperial_arsenal
+		is_company_type = company_type:company_imperial_ethiopian_railways
+		is_company_type = company_type:company_imperial_tobacco
+		is_company_type = company_type:company_infosys
+		is_company_type = company_type:company_infrastructure
+		is_company_type = company_type:company_ingen
+		is_company_type = company_type:company_ingolstadt_electrical_company
+		is_company_type = company_type:company_intel
+		is_company_type = company_type:company_iranian_state_railway
+		is_company_type = company_type:company_izhevsk_arms_plant
+		is_company_type = company_type:company_j_p_coats
+		is_company_type = company_type:company_jakub_klein
+		is_company_type = company_type:company_jardine_matheson
+		is_company_type = company_type:company_jiangnan_weaving_bureaus
+		is_company_type = company_type:company_jingdezhen
+		is_company_type = company_type:company_john_brown
+		is_company_type = company_type:company_john_cockerill
+		is_company_type = company_type:company_john_holt
+		is_company_type = company_type:company_john_hughes
+		is_company_type = company_type:company_jsr
+		is_company_type = company_type:company_jsw_steel
+		is_company_type = company_type:company_kablin
+		is_company_type = company_type:company_kaiping_mining
+		is_company_type = company_type:company_kharitonenko_and_son
+		is_company_type = company_type:company_kinkozan_sobei
+		is_company_type = company_type:company_kirgizian_mining_company
+		is_company_type = company_type:company_klanicko_drustvo
+		is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen
+		is_company_type = company_type:company_kouppas
+		is_company_type = company_type:company_kreenholmi_manufaktuur
+		is_company_type = company_type:company_krupp
+		is_company_type = company_type:company_la_rosada
+		is_company_type = company_type:company_lanfang_kongsi
+		is_company_type = company_type:company_lee_wilson
+		is_company_type = company_type:company_lilpop
+		is_company_type = company_type:company_lkab
+		is_company_type = company_type:company_lockheed_martin
+		is_company_type = company_type:company_ludwig_moser_and_sons
+		is_company_type = company_type:company_madura_mills
+		is_company_type = company_type:company_maison_worth
+		is_company_type = company_type:company_malaxa
+		is_company_type = company_type:company_manfred_weiss
+		is_company_type = company_type:company_mantero_seta
+		is_company_type = company_type:company_mantetsu
+		is_company_type = company_type:company_maple_and_co
+		is_company_type = company_type:company_maschinenfabrik_oerlikon
+		is_company_type = company_type:company_maslosoyuz
+		is_company_type = company_type:company_massey_harris
+		is_company_type = company_type:company_mate_gavrilovic
+		is_company_type = company_type:company_mav
+		is_company_type = company_type:company_megastructure_consortium
+		is_company_type = company_type:company_michelin
+		is_company_type = company_type:company_microsoft
+		is_company_type = company_type:company_mines_anzin
+		is_company_type = company_type:company_misr
+		is_company_type = company_type:company_mitsubishi
+		is_company_type = company_type:company_mitsui
+		is_company_type = company_type:company_monsanto
+		is_company_type = company_type:company_moscow_irrigation_company
+		is_company_type = company_type:company_mozambique_company
+		is_company_type = company_type:company_nam_dinh
+		is_company_type = company_type:company_national_iranian_oil
+		is_company_type = company_type:company_nederlandse_petroleum
+		is_company_type = company_type:company_netflix
+		is_company_type = company_type:company_neurovault
+		is_company_type = company_type:company_nhm
+		is_company_type = company_type:company_nicolas_portalis
+		is_company_type = company_type:company_nintendo
+		is_company_type = company_type:company_noda_shoyu
+		is_company_type = company_type:company_nokia
+		is_company_type = company_type:company_norsk_hydro
+		is_company_type = company_type:company_novo_nordisk
+		is_company_type = company_type:company_nvidia
+		is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft
+		is_company_type = company_type:company_oevg
+		is_company_type = company_type:company_office_cherifien_des_phosphates
+		is_company_type = company_type:company_ong_lung_sheng_tea_company
+		is_company_type = company_type:company_openai
+		is_company_type = company_type:company_opium_export_monopoly
+		is_company_type = company_type:company_oracle
+		is_company_type = company_type:company_orient_express
+		is_company_type = company_type:company_oriental_consolidated_mining
+		is_company_type = company_type:company_oriental_development_company
+		is_company_type = company_type:company_ottoman_tobacco_regie
+		is_company_type = company_type:company_panama_company
+		is_company_type = company_type:company_paradox
+		is_company_type = company_type:company_pedro_domecq
+		is_company_type = company_type:company_pernambuco_textiles
+		is_company_type = company_type:company_perskhlopok
+		is_company_type = company_type:company_persshelk
+		is_company_type = company_type:company_peruvian_amazon
+		is_company_type = company_type:company_petrobras
+		is_company_type = company_type:company_pfizer
+		is_company_type = company_type:company_philips
+		is_company_type = company_type:company_pirelli
+		is_company_type = company_type:company_poznanski_cotton_products
+		is_company_type = company_type:company_prussian_state_railways
+		is_company_type = company_type:company_putilov_company
+		is_company_type = company_type:company_ralli_brothers
+		is_company_type = company_type:company_ramirez
+		is_company_type = company_type:company_rejoovenesense
+		is_company_type = company_type:company_rekal
+		is_company_type = company_type:company_reliance
+		is_company_type = company_type:company_renault
+		is_company_type = company_type:company_resita_works
+		is_company_type = company_type:company_rheinmetall
+		is_company_type = company_type:company_ricordi
+		is_company_type = company_type:company_roche
+		is_company_type = company_type:company_rodriguez_arguelles_y_cia
+		is_company_type = company_type:company_rolls_royce
+		is_company_type = company_type:company_romanian_star
+		is_company_type = company_type:company_rosatom
+		is_company_type = company_type:company_roscosmos
+		is_company_type = company_type:company_rosen_association
+		is_company_type = company_type:company_rossi
+		is_company_type = company_type:company_russian_american_company
+		is_company_type = company_type:company_russo-baltic_wagon_factory
+		is_company_type = company_type:company_saint_etienne
+		is_company_type = company_type:company_samsung
+		is_company_type = company_type:company_san_miguel
+		is_company_type = company_type:company_sao_paulo_railway
+		is_company_type = company_type:company_sap
+		is_company_type = company_type:company_saudi_aramco
+		is_company_type = company_type:company_savva_morozov
+		is_company_type = company_type:company_schichau
+		is_company_type = company_type:company_schneider_creusot
+		is_company_type = company_type:company_secn
+		is_company_type = company_type:company_shell
+		is_company_type = company_type:company_sherkat_shemali
+		is_company_type = company_type:company_sherkate_eslamiya
+		is_company_type = company_type:company_shopify
+		is_company_type = company_type:company_siam_electrical_company_limited
+		is_company_type = company_type:company_sibur
+		is_company_type = company_type:company_siemens_and_halske
+		is_company_type = company_type:company_skoda
+		is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin
+		is_company_type = company_type:company_societe_mokta_el_hadid
+		is_company_type = company_type:company_softbank
+		is_company_type = company_type:company_sony
+		is_company_type = company_type:company_spacex
+		is_company_type = company_type:company_stabilimento_tecnico_di_fiume
+		is_company_type = company_type:company_standard_oil
+		is_company_type = company_type:company_steel_brothers
+		is_company_type = company_type:company_stt
+		is_company_type = company_type:company_sudamericana_de_vapores
+		is_company_type = company_type:company_suez_company
+		is_company_type = company_type:company_sumitomo
+		is_company_type = company_type:company_sunhwaguk
+		is_company_type = company_type:company_tashkent_railroad
+		is_company_type = company_type:company_tata
+		is_company_type = company_type:company_tencent
+		is_company_type = company_type:company_tessier_ashpool
+		is_company_type = company_type:company_thyssen
+		is_company_type = company_type:company_tokyo_electric_light_company
+		is_company_type = company_type:company_toyota
+		is_company_type = company_type:company_trubia
+		is_company_type = company_type:company_tsmc
+		is_company_type = company_type:company_turkish_petroleum
+		is_company_type = company_type:company_tycho_manufacturing
+		is_company_type = company_type:company_uniao_fabril
+		is_company_type = company_type:company_united_fruit
+		is_company_type = company_type:company_united_tobacco_factories
+		is_company_type = company_type:company_universal
+		is_company_type = company_type:company_ursus
+		is_company_type = company_type:company_us_steel
+		is_company_type = company_type:company_vale
+		is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel
+		is_company_type = company_type:company_verizon
+		is_company_type = company_type:company_vodka_monopoly
+		is_company_type = company_type:company_volkswagen
+		is_company_type = company_type:company_wadia_shipbuilders
+		is_company_type = company_type:company_west_ural_petroleum
+		is_company_type = company_type:company_white_star_line
+		is_company_type = company_type:company_william_cramp
+		is_company_type = company_type:company_william_sandford
+		is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft
+		is_company_type = company_type:company_yasuda
+		is_company_type = company_type:company_ynchausti_y_compania
+		is_company_type = company_type:company_yoyodyne_propulsion
+		is_company_type = company_type:company_zastava
+	}
+}
+
+# Scope: a company. Its headquarters stands in one of the literal regions te_pa_gen_ob_build_region names for its type,
+# so the probe can try the ownership block's region form for it.
+te_pa_gen_ob_region_ready = {
+	OR = {
+		AND = { is_company_type = company_type:company_a_markwald_and_company owner = { any_scope_state = { has_building = building_company_a_markwald_and_company OR = { state_region = s:STATE_BANGKOK } } } }
+		AND = { is_company_type = company_type:company_airbus owner = { any_scope_state = { has_building = building_company_airbus OR = { state_region = s:STATE_LANGUEDOC state_region = s:STATE_BAVARIA } } } }
+		AND = { is_company_type = company_type:company_ajinomoto owner = { any_scope_state = { has_building = building_company_ajinomoto OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_aker_mek owner = { any_scope_state = { has_building = building_company_aker_mek OR = { state_region = s:STATE_EASTERN_NORWAY } } } }
+		AND = { is_company_type = company_type:company_alibaba owner = { any_scope_state = { has_building = building_company_alibaba OR = { state_region = s:STATE_ZHEJIANG } } } }
+		AND = { is_company_type = company_type:company_allatini_mills owner = { any_scope_state = { has_building = building_company_allatini_mills OR = { state_region = s:STATE_MACEDONIA } } } }
+		AND = { is_company_type = company_type:company_altos_hornos_de_vizcaya owner = { any_scope_state = { has_building = building_company_altos_hornos_de_vizcaya OR = { state_region = s:STATE_BASQUE_COUNTRY } } } }
+		AND = { is_company_type = company_type:company_amazon owner = { any_scope_state = { has_building = building_company_amazon OR = { state_region = s:STATE_WASHINGTON } } } }
+		AND = { is_company_type = company_type:company_anglo_persian_oil owner = { any_scope_state = { has_building = building_company_anglo_persian_oil OR = { state_region = s:STATE_KHUZESTAN } } } }
+		AND = { is_company_type = company_type:company_anglo_sicilian_sulphur_company owner = { any_scope_state = { has_building = building_company_anglo_sicilian_sulphur_company OR = { state_region = s:STATE_SICILY } } } }
+		AND = { is_company_type = company_type:company_ansaldo owner = { any_scope_state = { has_building = building_company_ansaldo OR = { state_region = s:STATE_PIEDMONT } } } }
+		AND = { is_company_type = company_type:company_ap_moller owner = { any_scope_state = { has_building = building_company_ap_moller OR = { state_region = s:STATE_ZEALAND } } } }
+		AND = { is_company_type = company_type:company_apple owner = { any_scope_state = { has_building = building_company_apple OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_armstrong_whitworth owner = { any_scope_state = { has_building = building_company_armstrong_whitworth OR = { state_region = s:STATE_YORKSHIRE } } } }
+		AND = { is_company_type = company_type:company_asml owner = { any_scope_state = { has_building = building_company_asml OR = { state_region = s:STATE_GELRE } } } }
+		AND = { is_company_type = company_type:company_assam_company owner = { any_scope_state = { has_building = building_company_assam_company OR = { state_region = s:STATE_ASSAM } } } }
+		AND = { is_company_type = company_type:company_axiom_space owner = { any_scope_state = { has_building = building_company_axiom_space OR = { state_region = s:STATE_TEXAS state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_b_grimm owner = { any_scope_state = { has_building = building_company_b_grimm OR = { state_region = s:STATE_BANGKOK } } } }
+		AND = { is_company_type = company_type:company_bae_systems owner = { any_scope_state = { has_building = building_company_bae_systems OR = { state_region = s:STATE_HOME_COUNTIES } } } }
+		AND = { is_company_type = company_type:company_basf owner = { any_scope_state = { has_building = building_company_basf OR = { state_region = s:STATE_BADEN } } } }
+		AND = { is_company_type = company_type:company_basileiades owner = { any_scope_state = { has_building = building_company_basileiades OR = { state_region = s:STATE_ATTICA } } } }
+		AND = { is_company_type = company_type:company_bayer owner = { any_scope_state = { has_building = building_company_bayer OR = { state_region = s:STATE_RHINELAND } } } }
+		AND = { is_company_type = company_type:company_bengal_coal_company owner = { any_scope_state = { has_building = building_company_bengal_coal_company OR = { state_region = s:STATE_WEST_BENGAL } } } }
+		AND = { is_company_type = company_type:company_bgi owner = { any_scope_state = { has_building = building_company_bgi OR = { state_region = s:STATE_GUANGDONG } } } }
+		AND = { is_company_type = company_type:company_bhp_group owner = { any_scope_state = { has_building = building_company_bhp_group OR = { state_region = s:STATE_VICTORIA } } } }
+		AND = { is_company_type = company_type:company_biocon owner = { any_scope_state = { has_building = building_company_biocon OR = { state_region = s:STATE_MYSORE } } } }
+		AND = { is_company_type = company_type:company_biontech owner = { any_scope_state = { has_building = building_company_biontech OR = { state_region = s:STATE_HESSE } } } }
+		AND = { is_company_type = company_type:company_blackberry owner = { any_scope_state = { has_building = building_company_blackberry OR = { state_region = s:STATE_ONTARIO } } } }
+		AND = { is_company_type = company_type:company_boeing owner = { any_scope_state = { has_building = building_company_boeing OR = { state_region = s:STATE_WASHINGTON } } } }
+		AND = { is_company_type = company_type:company_bolckow_vaughan owner = { any_scope_state = { has_building = building_company_bolckow_vaughan OR = { state_region = s:STATE_YORKSHIRE } } } }
+		AND = { is_company_type = company_type:company_bombay_burmah_trading_corporation owner = { any_scope_state = { has_building = building_company_bombay_burmah_trading_corporation OR = { state_region = s:STATE_BOMBAY } } } }
+		AND = { is_company_type = company_type:company_bombay_dyeing_company owner = { any_scope_state = { has_building = building_company_bombay_dyeing_company OR = { state_region = s:STATE_BOMBAY } } } }
+		AND = { is_company_type = company_type:company_boston_dynamics owner = { any_scope_state = { has_building = building_company_boston_dynamics OR = { state_region = s:STATE_MASSACHUSETTS } } } }
+		AND = { is_company_type = company_type:company_bp owner = { any_scope_state = { has_building = building_company_bp OR = { state_region = s:STATE_HOME_COUNTIES } } } }
+		AND = { is_company_type = company_type:company_branobel owner = { any_scope_state = { has_building = building_company_branobel OR = { state_region = s:STATE_AZERBAIJAN } } } }
+		AND = { is_company_type = company_type:company_broken_hill_proprietary_company owner = { any_scope_state = { has_building = building_company_broken_hill_proprietary_company OR = { state_region = s:STATE_NEW_SOUTH_WALES } } } }
+		AND = { is_company_type = company_type:company_bytedance owner = { any_scope_state = { has_building = building_company_bytedance OR = { state_region = s:STATE_BEIJING } } } }
+		AND = { is_company_type = company_type:company_calcutta_electric owner = { any_scope_state = { has_building = building_company_calcutta_electric OR = { state_region = s:STATE_WEST_BENGAL } } } }
+		AND = { is_company_type = company_type:company_caribbean_petroleum owner = { any_scope_state = { has_building = building_company_caribbean_petroleum OR = { state_region = s:STATE_ZULIA state_region = s:STATE_MIRANDA } } } }
+		AND = { is_company_type = company_type:company_catl owner = { any_scope_state = { has_building = building_company_catl OR = { state_region = s:STATE_FUJIAN } } } }
+		AND = { is_company_type = company_type:company_cgv owner = { any_scope_state = { has_building = building_company_cgv OR = { state_region = s:STATE_CHAMPAGNE } } } }
+		AND = { is_company_type = company_type:company_chr_hansens owner = { any_scope_state = { has_building = building_company_chr_hansens OR = { state_region = s:STATE_ZEALAND } } } }
+		AND = { is_company_type = company_type:company_cochlear owner = { any_scope_state = { has_building = building_company_cochlear OR = { state_region = s:STATE_NEW_SOUTH_WALES } } } }
+		AND = { is_company_type = company_type:company_colt_firearms owner = { any_scope_state = { has_building = building_company_colt_firearms OR = { state_region = s:STATE_CONNECTICUT } } } }
+		AND = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas owner = { any_scope_state = { has_building = building_company_compania_sansinena_de_carnes_congeladas OR = { state_region = s:STATE_BUENOS_AIRES } } } }
+		AND = { is_company_type = company_type:company_cordoba_railway owner = { any_scope_state = { has_building = building_company_cordoba_railway OR = { state_region = s:STATE_LA_PAMPA } } } }
+		AND = { is_company_type = company_type:company_csfa owner = { any_scope_state = { has_building = building_company_csfa OR = { state_region = s:STATE_ANTOFAGASTA } } } }
+		AND = { is_company_type = company_type:company_da_afghan_nassaji_sherkat owner = { any_scope_state = { has_building = building_company_da_afghan_nassaji_sherkat OR = { state_region = s:STATE_BALKH } } } }
+		AND = { is_company_type = company_type:company_dassault_aviation owner = { any_scope_state = { has_building = building_company_dassault_aviation OR = { state_region = s:STATE_ILE_DE_FRANCE } } } }
+		AND = { is_company_type = company_type:company_david_sassoon owner = { any_scope_state = { has_building = building_company_david_sassoon OR = { state_region = s:STATE_BOMBAY } } } }
+		AND = { is_company_type = company_type:company_de_beers owner = { any_scope_state = { has_building = building_company_de_beers OR = { state_region = s:STATE_CAPE_COLONY } } } }
+		AND = { is_company_type = company_type:company_disney owner = { any_scope_state = { has_building = building_company_disney OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_dmc owner = { any_scope_state = { has_building = building_company_dmc OR = { state_region = s:STATE_BURGUNDY } } } }
+		AND = { is_company_type = company_type:company_dobrush_paper owner = { any_scope_state = { has_building = building_company_dobrush_paper OR = { state_region = s:STATE_MOGILEV } } } }
+		AND = { is_company_type = company_type:company_dupont owner = { any_scope_state = { has_building = building_company_dupont OR = { state_region = s:STATE_DELAWARE } } } }
+		AND = { is_company_type = company_type:company_duro_y_compania owner = { any_scope_state = { has_building = building_company_duro_y_compania OR = { state_region = s:STATE_ASTURIAS } } } }
+		AND = { is_company_type = company_type:company_eea owner = { any_scope_state = { has_building = building_company_eea OR = { state_region = s:STATE_LIMA } } } }
+		AND = { is_company_type = company_type:company_electricidad_de_caracas owner = { any_scope_state = { has_building = building_company_electricidad_de_caracas OR = { state_region = s:STATE_MIRANDA } } } }
+		AND = { is_company_type = company_type:company_eni owner = { any_scope_state = { has_building = building_company_eni OR = { state_region = s:STATE_LAZIO } } } }
+		AND = { is_company_type = company_type:company_ericsson owner = { any_scope_state = { has_building = building_company_ericsson OR = { state_region = s:STATE_SVEALAND } } } }
+		AND = { is_company_type = company_type:company_espana_industrial owner = { any_scope_state = { has_building = building_company_espana_industrial OR = { state_region = s:STATE_CATALONIA } } } }
+		AND = { is_company_type = company_type:company_estaleiro_maua owner = { any_scope_state = { has_building = building_company_estaleiro_maua OR = { state_region = s:STATE_RIO_DE_JANEIRO } } } }
+		AND = { is_company_type = company_type:company_estanifera_llallagua owner = { any_scope_state = { has_building = building_company_estanifera_llallagua OR = { state_region = s:STATE_POTOSI } } } }
+		AND = { is_company_type = company_type:company_famae owner = { any_scope_state = { has_building = building_company_famae OR = { state_region = s:STATE_SANTIAGO } } } }
+		AND = { is_company_type = company_type:company_fanuc owner = { any_scope_state = { has_building = building_company_fanuc OR = { state_region = s:STATE_HOKUSHINETSU } } } }
+		AND = { is_company_type = company_type:company_fcm owner = { any_scope_state = { has_building = building_company_fcm OR = { state_region = s:STATE_PROVENCE } } } }
+		AND = { is_company_type = company_type:company_ferranti_ltd owner = { any_scope_state = { has_building = building_company_ferranti_ltd OR = { state_region = s:STATE_LANCASHIRE } } } }
+		AND = { is_company_type = company_type:company_ferrari owner = { any_scope_state = { has_building = building_company_ferrari OR = { state_region = s:STATE_EMILIA } } } }
+		AND = { is_company_type = company_type:company_fiat owner = { any_scope_state = { has_building = building_company_fiat OR = { state_region = s:STATE_PIEDMONT } } } }
+		AND = { is_company_type = company_type:company_fiskars owner = { any_scope_state = { has_building = building_company_fiskars OR = { state_region = s:STATE_UUSIMAA } } } }
+		AND = { is_company_type = company_type:company_foochow_arsenal owner = { any_scope_state = { has_building = building_company_foochow_arsenal OR = { state_region = s:STATE_FUJIAN } } } }
+		AND = { is_company_type = company_type:company_ford_motor owner = { any_scope_state = { has_building = building_company_ford_motor OR = { state_region = s:STATE_MICHIGAN } } } }
+		AND = { is_company_type = company_type:company_franco_belge owner = { any_scope_state = { has_building = building_company_franco_belge OR = { state_region = s:STATE_FLANDERS state_region = s:STATE_WALLONIA } } } }
+		AND = { is_company_type = company_type:company_fundicao_ipanema owner = { any_scope_state = { has_building = building_company_fundicao_ipanema OR = { state_region = s:STATE_SAO_PAULO } } } }
+		AND = { is_company_type = company_type:company_fundidora_monterrey owner = { any_scope_state = { has_building = building_company_fundidora_monterrey OR = { state_region = s:STATE_RIO_GRANDE } } } }
+		AND = { is_company_type = company_type:company_galician_carpathian_oil owner = { any_scope_state = { has_building = building_company_galician_carpathian_oil OR = { state_region = s:STATE_EAST_GALICIA state_region = s:STATE_WEST_GALICIA } } } }
+		AND = { is_company_type = company_type:company_gazprom owner = { any_scope_state = { has_building = building_company_gazprom OR = { state_region = s:STATE_INGRIA } } } }
+		AND = { is_company_type = company_type:company_gebruder_thonet owner = { any_scope_state = { has_building = building_company_gebruder_thonet OR = { state_region = s:STATE_AUSTRIA } } } }
+		AND = { is_company_type = company_type:company_genentech owner = { any_scope_state = { has_building = building_company_genentech OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_general_electric owner = { any_scope_state = { has_building = building_company_general_electric OR = { state_region = s:STATE_MASSACHUSETTS state_region = s:STATE_NEW_YORK } } } }
+		AND = { is_company_type = company_type:company_google owner = { any_scope_state = { has_building = building_company_google OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_gotaverken owner = { any_scope_state = { has_building = building_company_gotaverken OR = { state_region = s:STATE_GOTALAND } } } }
+		AND = { is_company_type = company_type:company_grodno_tobacco owner = { any_scope_state = { has_building = building_company_grodno_tobacco OR = { state_region = s:STATE_BREST } } } }
+		AND = { is_company_type = company_type:company_guinness owner = { any_scope_state = { has_building = building_company_guinness OR = { state_region = s:STATE_LEINSTER } } } }
+		AND = { is_company_type = company_type:company_guthrie owner = { any_scope_state = { has_building = building_company_guthrie OR = { state_region = s:STATE_MALAYA } } } }
+		AND = { is_company_type = company_type:company_hanka_precision owner = { any_scope_state = { has_building = building_company_hanka_precision OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_hanseong_jeongi_hoesa owner = { any_scope_state = { has_building = building_company_hanseong_jeongi_hoesa OR = { state_region = s:STATE_SEOUL } } } }
+		AND = { is_company_type = company_type:company_hanyang_arsenal owner = { any_scope_state = { has_building = building_company_hanyang_arsenal OR = { state_region = s:STATE_EASTERN_HUBEI } } } }
+		AND = { is_company_type = company_type:company_hbc owner = { any_scope_state = { has_building = building_company_hbc OR = { state_region = s:STATE_MANITOBA } } } }
+		AND = { is_company_type = company_type:company_hp owner = { any_scope_state = { has_building = building_company_hp OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_huawei owner = { any_scope_state = { has_building = building_company_huawei OR = { state_region = s:STATE_GUANGDONG } } } }
+		AND = { is_company_type = company_type:company_hyundai owner = { any_scope_state = { has_building = building_company_hyundai OR = { state_region = s:STATE_SEOUL } } } }
+		AND = { is_company_type = company_type:company_ig_farben owner = { any_scope_state = { has_building = building_company_ig_farben OR = { state_region = s:STATE_HESSE } } } }
+		AND = { is_company_type = company_type:company_ikea owner = { any_scope_state = { has_building = building_company_ikea OR = { state_region = s:STATE_GOTALAND } } } }
+		AND = { is_company_type = company_type:company_ilva owner = { any_scope_state = { has_building = building_company_ilva OR = { state_region = s:STATE_PIEDMONT } } } }
+		AND = { is_company_type = company_type:company_imperial_arsenal owner = { any_scope_state = { has_building = building_company_imperial_arsenal OR = { state_region = s:STATE_EASTERN_THRACE } } } }
+		AND = { is_company_type = company_type:company_infosys owner = { any_scope_state = { has_building = building_company_infosys OR = { state_region = s:STATE_MYSORE } } } }
+		AND = { is_company_type = company_type:company_ingen owner = { any_scope_state = { has_building = building_company_ingen OR = { state_region = s:STATE_CALIFORNIA state_region = s:STATE_COSTA_RICA } } } }
+		AND = { is_company_type = company_type:company_ingolstadt_electrical_company owner = { any_scope_state = { has_building = building_company_ingolstadt_electrical_company OR = { state_region = s:STATE_BAVARIA } } } }
+		AND = { is_company_type = company_type:company_intel owner = { any_scope_state = { has_building = building_company_intel OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_izhevsk_arms_plant owner = { any_scope_state = { has_building = building_company_izhevsk_arms_plant OR = { state_region = s:STATE_PERM } } } }
+		AND = { is_company_type = company_type:company_j_p_coats owner = { any_scope_state = { has_building = building_company_j_p_coats OR = { state_region = s:STATE_LOWLANDS } } } }
+		AND = { is_company_type = company_type:company_jardine_matheson owner = { any_scope_state = { has_building = building_company_jardine_matheson OR = { state_region = s:STATE_GUANGDONG } } } }
+		AND = { is_company_type = company_type:company_jiangnan_weaving_bureaus owner = { any_scope_state = { has_building = building_company_jiangnan_weaving_bureaus OR = { state_region = s:STATE_SUZHOU state_region = s:STATE_ZHEJIANG state_region = s:STATE_NANJING } } } }
+		AND = { is_company_type = company_type:company_jingdezhen owner = { any_scope_state = { has_building = building_company_jingdezhen OR = { state_region = s:STATE_JIANGXI } } } }
+		AND = { is_company_type = company_type:company_john_brown owner = { any_scope_state = { has_building = building_company_john_brown OR = { state_region = s:STATE_LOWLANDS } } } }
+		AND = { is_company_type = company_type:company_john_cockerill owner = { any_scope_state = { has_building = building_company_john_cockerill OR = { state_region = s:STATE_WALLONIA state_region = s:STATE_FLANDERS } } } }
+		AND = { is_company_type = company_type:company_john_hughes owner = { any_scope_state = { has_building = building_company_john_hughes OR = { state_region = s:STATE_KHARKOV state_region = s:STATE_TAURIDA } } } }
+		AND = { is_company_type = company_type:company_jsr owner = { any_scope_state = { has_building = building_company_jsr OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_jsw_steel owner = { any_scope_state = { has_building = building_company_jsw_steel OR = { state_region = s:STATE_BOMBAY } } } }
+		AND = { is_company_type = company_type:company_kaiping_mining owner = { any_scope_state = { has_building = building_company_kaiping_mining OR = { state_region = s:STATE_BEIJING state_region = s:STATE_ZHILI } } } }
+		AND = { is_company_type = company_type:company_kharitonenko_and_son owner = { any_scope_state = { has_building = building_company_kharitonenko_and_son OR = { state_region = s:STATE_KHARKOV } } } }
+		AND = { is_company_type = company_type:company_kinkozan_sobei owner = { any_scope_state = { has_building = building_company_kinkozan_sobei OR = { state_region = s:STATE_KANSAI } } } }
+		AND = { is_company_type = company_type:company_kirgizian_mining_company owner = { any_scope_state = { has_building = building_company_kirgizian_mining_company OR = { state_region = s:STATE_SEMIRECHE } } } }
+		AND = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen owner = { any_scope_state = { has_building = building_company_konigliche_porzellan_manufaktur_meissen OR = { state_region = s:STATE_SAXONY } } } }
+		AND = { is_company_type = company_type:company_kouppas owner = { any_scope_state = { has_building = building_company_kouppas OR = { state_region = s:STATE_ATTICA } } } }
+		AND = { is_company_type = company_type:company_kreenholmi_manufaktuur owner = { any_scope_state = { has_building = building_company_kreenholmi_manufaktuur OR = { state_region = s:STATE_TALINN } } } }
+		AND = { is_company_type = company_type:company_krupp owner = { any_scope_state = { has_building = building_company_krupp OR = { state_region = s:STATE_RUHR } } } }
+		AND = { is_company_type = company_type:company_la_rosada owner = { any_scope_state = { has_building = building_company_la_rosada OR = { state_region = s:STATE_BAJO_PARAGUAY } } } }
+		AND = { is_company_type = company_type:company_lanfang_kongsi owner = { any_scope_state = { has_building = building_company_lanfang_kongsi OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO } } } }
+		AND = { is_company_type = company_type:company_lee_wilson owner = { any_scope_state = { has_building = building_company_lee_wilson OR = { state_region = s:STATE_ARKANSAS } } } }
+		AND = { is_company_type = company_type:company_lilpop owner = { any_scope_state = { has_building = building_company_lilpop OR = { state_region = s:STATE_MAZOVIA state_region = s:STATE_GREATER_POLAND } } } }
+		AND = { is_company_type = company_type:company_lkab owner = { any_scope_state = { has_building = building_company_lkab OR = { state_region = s:STATE_NORRLAND } } } }
+		AND = { is_company_type = company_type:company_lockheed_martin owner = { any_scope_state = { has_building = building_company_lockheed_martin OR = { state_region = s:STATE_MARYLAND } } } }
+		AND = { is_company_type = company_type:company_ludwig_moser_and_sons owner = { any_scope_state = { has_building = building_company_ludwig_moser_and_sons OR = { state_region = s:STATE_BOHEMIA } } } }
+		AND = { is_company_type = company_type:company_madura_mills owner = { any_scope_state = { has_building = building_company_madura_mills OR = { state_region = s:STATE_MADRAS } } } }
+		AND = { is_company_type = company_type:company_maison_worth owner = { any_scope_state = { has_building = building_company_maison_worth OR = { state_region = s:STATE_ILE_DE_FRANCE } } } }
+		AND = { is_company_type = company_type:company_malaxa owner = { any_scope_state = { has_building = building_company_malaxa OR = { state_region = s:STATE_WALLACHIA } } } }
+		AND = { is_company_type = company_type:company_manfred_weiss owner = { any_scope_state = { has_building = building_company_manfred_weiss OR = { state_region = s:STATE_CENTRAL_HUNGARY } } } }
+		AND = { is_company_type = company_type:company_mantero_seta owner = { any_scope_state = { has_building = building_company_mantero_seta OR = { state_region = s:STATE_LOMBARDY } } } }
+		AND = { is_company_type = company_type:company_mantetsu owner = { any_scope_state = { has_building = building_company_mantetsu OR = { state_region = s:STATE_SHENGJING } } } }
+		AND = { is_company_type = company_type:company_maple_and_co owner = { any_scope_state = { has_building = building_company_maple_and_co OR = { state_region = s:STATE_HOME_COUNTIES } } } }
+		AND = { is_company_type = company_type:company_maschinenfabrik_oerlikon owner = { any_scope_state = { has_building = building_company_maschinenfabrik_oerlikon OR = { state_region = s:STATE_EAST_SWITZERLAND } } } }
+		AND = { is_company_type = company_type:company_maslosoyuz owner = { any_scope_state = { has_building = building_company_maslosoyuz OR = { state_region = s:STATE_EAST_GALICIA } } } }
+		AND = { is_company_type = company_type:company_massey_harris owner = { any_scope_state = { has_building = building_company_massey_harris OR = { state_region = s:STATE_ONTARIO } } } }
+		AND = { is_company_type = company_type:company_mav owner = { any_scope_state = { has_building = building_company_mav OR = { state_region = s:STATE_CENTRAL_HUNGARY } } } }
+		AND = { is_company_type = company_type:company_microsoft owner = { any_scope_state = { has_building = building_company_microsoft OR = { state_region = s:STATE_WASHINGTON } } } }
+		AND = { is_company_type = company_type:company_mines_anzin owner = { any_scope_state = { has_building = building_company_mines_anzin OR = { state_region = s:STATE_FRENCH_LOW_COUNTRIES } } } }
+		AND = { is_company_type = company_type:company_misr owner = { any_scope_state = { has_building = building_company_misr OR = { state_region = s:STATE_LOWER_EGYPT } } } }
+		AND = { is_company_type = company_type:company_mitsubishi owner = { any_scope_state = { has_building = building_company_mitsubishi OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_mitsui owner = { any_scope_state = { has_building = building_company_mitsui OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_monsanto owner = { any_scope_state = { has_building = building_company_monsanto OR = { state_region = s:STATE_MISSOURI } } } }
+		AND = { is_company_type = company_type:company_moscow_irrigation_company owner = { any_scope_state = { has_building = building_company_moscow_irrigation_company OR = { state_region = s:STATE_FERGANA } } } }
+		AND = { is_company_type = company_type:company_mozambique_company owner = { any_scope_state = { has_building = building_company_mozambique_company OR = { state_region = s:STATE_MOCAMBIQUE state_region = s:STATE_ZAMBEZIA state_region = s:STATE_LOURENCO_MARQUES } } } }
+		AND = { is_company_type = company_type:company_nam_dinh owner = { any_scope_state = { has_building = building_company_nam_dinh OR = { state_region = s:STATE_TONKIN } } } }
+		AND = { is_company_type = company_type:company_national_iranian_oil owner = { any_scope_state = { has_building = building_company_national_iranian_oil OR = { state_region = s:STATE_KHUZESTAN } } } }
+		AND = { is_company_type = company_type:company_netflix owner = { any_scope_state = { has_building = building_company_netflix OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_neurovault owner = { any_scope_state = { has_building = building_company_neurovault OR = { state_region = s:STATE_CALIFORNIA state_region = s:STATE_WASHINGTON } } } }
+		AND = { is_company_type = company_type:company_nhm owner = { any_scope_state = { has_building = building_company_nhm OR = { state_region = s:STATE_WEST_JAVA } } } }
+		AND = { is_company_type = company_type:company_nicolas_portalis owner = { any_scope_state = { has_building = building_company_nicolas_portalis OR = { state_region = s:STATE_LEBANON } } } }
+		AND = { is_company_type = company_type:company_nintendo owner = { any_scope_state = { has_building = building_company_nintendo OR = { state_region = s:STATE_KANSAI } } } }
+		AND = { is_company_type = company_type:company_noda_shoyu owner = { any_scope_state = { has_building = building_company_noda_shoyu OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_nokia owner = { any_scope_state = { has_building = building_company_nokia OR = { state_region = s:STATE_UUSIMAA } } } }
+		AND = { is_company_type = company_type:company_norsk_hydro owner = { any_scope_state = { has_building = building_company_norsk_hydro OR = { state_region = s:STATE_WESTERN_NORWAY } } } }
+		AND = { is_company_type = company_type:company_novo_nordisk owner = { any_scope_state = { has_building = building_company_novo_nordisk OR = { state_region = s:STATE_ZEALAND } } } }
+		AND = { is_company_type = company_type:company_nvidia owner = { any_scope_state = { has_building = building_company_nvidia OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_oevg owner = { any_scope_state = { has_building = building_company_oevg OR = { state_region = s:STATE_AUSTRIA } } } }
+		AND = { is_company_type = company_type:company_ong_lung_sheng_tea_company owner = { any_scope_state = { has_building = building_company_ong_lung_sheng_tea_company OR = { state_region = s:STATE_ZHEJIANG } } } }
+		AND = { is_company_type = company_type:company_openai owner = { any_scope_state = { has_building = building_company_openai OR = { state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_opium_export_monopoly owner = { any_scope_state = { has_building = building_company_opium_export_monopoly OR = { state_region = s:STATE_ISFAHAN } } } }
+		AND = { is_company_type = company_type:company_oracle owner = { any_scope_state = { has_building = building_company_oracle OR = { state_region = s:STATE_TEXAS } } } }
+		AND = { is_company_type = company_type:company_orient_express owner = { any_scope_state = { has_building = building_company_orient_express OR = { state_region = s:STATE_EASTERN_THRACE } } } }
+		AND = { is_company_type = company_type:company_oriental_consolidated_mining owner = { any_scope_state = { has_building = building_company_oriental_consolidated_mining OR = { state_region = s:STATE_PYONGYANG } } } }
+		AND = { is_company_type = company_type:company_oriental_development_company owner = { any_scope_state = { has_building = building_company_oriental_development_company OR = { state_region = s:STATE_SEOUL } } } }
+		AND = { is_company_type = company_type:company_panama_company owner = { any_scope_state = { has_building = building_company_panama_company OR = { state_region = s:STATE_PANAMA } } } }
+		AND = { is_company_type = company_type:company_paradox owner = { any_scope_state = { has_building = building_company_paradox OR = { state_region = s:STATE_SVEALAND } } } }
+		AND = { is_company_type = company_type:company_pernambuco_textiles owner = { any_scope_state = { has_building = building_company_pernambuco_textiles OR = { state_region = s:STATE_PERNAMBUCO } } } }
+		AND = { is_company_type = company_type:company_peruvian_amazon owner = { any_scope_state = { has_building = building_company_peruvian_amazon OR = { state_region = s:STATE_PASTAZA } } } }
+		AND = { is_company_type = company_type:company_petrobras owner = { any_scope_state = { has_building = building_company_petrobras OR = { state_region = s:STATE_RIO_DE_JANEIRO } } } }
+		AND = { is_company_type = company_type:company_pfizer owner = { any_scope_state = { has_building = building_company_pfizer OR = { state_region = s:STATE_NEW_YORK } } } }
+		AND = { is_company_type = company_type:company_philips owner = { any_scope_state = { has_building = building_company_philips OR = { state_region = s:STATE_HOLLAND state_region = s:STATE_GELRE } } } }
+		AND = { is_company_type = company_type:company_pirelli owner = { any_scope_state = { has_building = building_company_pirelli OR = { state_region = s:STATE_LOMBARDY } } } }
+		AND = { is_company_type = company_type:company_poznanski_cotton_products owner = { any_scope_state = { has_building = building_company_poznanski_cotton_products OR = { state_region = s:STATE_GREATER_POLAND } } } }
+		AND = { is_company_type = company_type:company_putilov_company owner = { any_scope_state = { has_building = building_company_putilov_company OR = { state_region = s:STATE_INGRIA } } } }
+		AND = { is_company_type = company_type:company_ralli_brothers owner = { any_scope_state = { has_building = building_company_ralli_brothers OR = { state_region = s:STATE_BOMBAY state_region = s:STATE_WEST_BENGAL } } } }
+		AND = { is_company_type = company_type:company_ramirez owner = { any_scope_state = { has_building = building_company_ramirez OR = { state_region = s:STATE_ALENTEJO } } } }
+		AND = { is_company_type = company_type:company_rejoovenesense owner = { any_scope_state = { has_building = building_company_rejoovenesense OR = { state_region = s:STATE_MASSACHUSETTS } } } }
+		AND = { is_company_type = company_type:company_rekal owner = { any_scope_state = { has_building = building_company_rekal OR = { state_region = s:STATE_CALIFORNIA state_region = s:STATE_NEW_YORK } } } }
+		AND = { is_company_type = company_type:company_reliance owner = { any_scope_state = { has_building = building_company_reliance OR = { state_region = s:STATE_BOMBAY } } } }
+		AND = { is_company_type = company_type:company_renault owner = { any_scope_state = { has_building = building_company_renault OR = { state_region = s:STATE_ILE_DE_FRANCE } } } }
+		AND = { is_company_type = company_type:company_resita_works owner = { any_scope_state = { has_building = building_company_resita_works OR = { state_region = s:STATE_BANAT } } } }
+		AND = { is_company_type = company_type:company_rheinmetall owner = { any_scope_state = { has_building = building_company_rheinmetall OR = { state_region = s:STATE_RUHR state_region = s:STATE_NORTH_RHINE } } } }
+		AND = { is_company_type = company_type:company_ricordi owner = { any_scope_state = { has_building = building_company_ricordi OR = { state_region = s:STATE_LOMBARDY } } } }
+		AND = { is_company_type = company_type:company_roche owner = { any_scope_state = { has_building = building_company_roche OR = { state_region = s:STATE_EAST_SWITZERLAND } } } }
+		AND = { is_company_type = company_type:company_rolls_royce owner = { any_scope_state = { has_building = building_company_rolls_royce OR = { state_region = s:STATE_MIDLANDS } } } }
+		AND = { is_company_type = company_type:company_romanian_star owner = { any_scope_state = { has_building = building_company_romanian_star OR = { state_region = s:STATE_WALLACHIA } } } }
+		AND = { is_company_type = company_type:company_rosatom owner = { any_scope_state = { has_building = building_company_rosatom OR = { state_region = s:STATE_MOSCOW } } } }
+		AND = { is_company_type = company_type:company_roscosmos owner = { any_scope_state = { has_building = building_company_roscosmos OR = { state_region = s:STATE_MOSCOW } } } }
+		AND = { is_company_type = company_type:company_rosen_association owner = { any_scope_state = { has_building = building_company_rosen_association OR = { state_region = s:STATE_WASHINGTON } } } }
+		AND = { is_company_type = company_type:company_rossi owner = { any_scope_state = { has_building = building_company_rossi OR = { state_region = s:STATE_RIO_GRANDE_DO_SUL } } } }
+		AND = { is_company_type = company_type:company_russo-baltic_wagon_factory owner = { any_scope_state = { has_building = building_company_russo-baltic_wagon_factory OR = { state_region = s:STATE_RIGA } } } }
+		AND = { is_company_type = company_type:company_saint_etienne owner = { any_scope_state = { has_building = building_company_saint_etienne OR = { state_region = s:STATE_RHONE } } } }
+		AND = { is_company_type = company_type:company_samsung owner = { any_scope_state = { has_building = building_company_samsung OR = { state_region = s:STATE_SEOUL } } } }
+		AND = { is_company_type = company_type:company_sao_paulo_railway owner = { any_scope_state = { has_building = building_company_sao_paulo_railway OR = { state_region = s:STATE_SAO_PAULO } } } }
+		AND = { is_company_type = company_type:company_sap owner = { any_scope_state = { has_building = building_company_sap OR = { state_region = s:STATE_BADEN } } } }
+		AND = { is_company_type = company_type:company_saudi_aramco owner = { any_scope_state = { has_building = building_company_saudi_aramco OR = { state_region = s:STATE_NEJD } } } }
+		AND = { is_company_type = company_type:company_savva_morozov owner = { any_scope_state = { has_building = building_company_savva_morozov OR = { state_region = s:STATE_MOSCOW } } } }
+		AND = { is_company_type = company_type:company_schichau owner = { any_scope_state = { has_building = building_company_schichau OR = { state_region = s:STATE_WEST_PRUSSIA } } } }
+		AND = { is_company_type = company_type:company_schneider_creusot owner = { any_scope_state = { has_building = building_company_schneider_creusot OR = { state_region = s:STATE_BURGUNDY } } } }
+		AND = { is_company_type = company_type:company_shell owner = { any_scope_state = { has_building = building_company_shell OR = { state_region = s:STATE_HOLLAND } } } }
+		AND = { is_company_type = company_type:company_sherkat_shemali owner = { any_scope_state = { has_building = building_company_sherkat_shemali OR = { state_region = s:STATE_BALKH } } } }
+		AND = { is_company_type = company_type:company_sherkate_eslamiya owner = { any_scope_state = { has_building = building_company_sherkate_eslamiya OR = { state_region = s:STATE_ISFAHAN } } } }
+		AND = { is_company_type = company_type:company_shopify owner = { any_scope_state = { has_building = building_company_shopify OR = { state_region = s:STATE_ONTARIO } } } }
+		AND = { is_company_type = company_type:company_siam_electrical_company_limited owner = { any_scope_state = { has_building = building_company_siam_electrical_company_limited OR = { state_region = s:STATE_BANGKOK } } } }
+		AND = { is_company_type = company_type:company_sibur owner = { any_scope_state = { has_building = building_company_sibur OR = { state_region = s:STATE_TOBOLSK } } } }
+		AND = { is_company_type = company_type:company_siemens_and_halske owner = { any_scope_state = { has_building = building_company_siemens_and_halske OR = { state_region = s:STATE_BRANDENBURG } } } }
+		AND = { is_company_type = company_type:company_skoda owner = { any_scope_state = { has_building = building_company_skoda OR = { state_region = s:STATE_BOHEMIA } } } }
+		AND = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin owner = { any_scope_state = { has_building = building_company_societe_francaise_charbonnages_du_tonkin OR = { state_region = s:STATE_TONKIN } } } }
+		AND = { is_company_type = company_type:company_societe_mokta_el_hadid owner = { any_scope_state = { has_building = building_company_societe_mokta_el_hadid OR = { state_region = s:STATE_CONSTANTINE } } } }
+		AND = { is_company_type = company_type:company_softbank owner = { any_scope_state = { has_building = building_company_softbank OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_sony owner = { any_scope_state = { has_building = building_company_sony OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_spacex owner = { any_scope_state = { has_building = building_company_spacex OR = { state_region = s:STATE_CALIFORNIA state_region = s:STATE_TEXAS } } } }
+		AND = { is_company_type = company_type:company_stt owner = { any_scope_state = { has_building = building_company_stt OR = { state_region = s:STATE_ISTRIA } } } }
+		AND = { is_company_type = company_type:company_sudamericana_de_vapores owner = { any_scope_state = { has_building = building_company_sudamericana_de_vapores OR = { state_region = s:STATE_SANTIAGO } } } }
+		AND = { is_company_type = company_type:company_suez_company owner = { any_scope_state = { has_building = building_company_suez_company OR = { state_region = s:STATE_SINAI } } } }
+		AND = { is_company_type = company_type:company_sumitomo owner = { any_scope_state = { has_building = building_company_sumitomo OR = { state_region = s:STATE_KANSAI } } } }
+		AND = { is_company_type = company_type:company_tashkent_railroad owner = { any_scope_state = { has_building = building_company_tashkent_railroad OR = { state_region = s:STATE_FERGANA } } } }
+		AND = { is_company_type = company_type:company_tata owner = { any_scope_state = { has_building = building_company_tata OR = { state_region = s:STATE_BOMBAY } } } }
+		AND = { is_company_type = company_type:company_tencent owner = { any_scope_state = { has_building = building_company_tencent OR = { state_region = s:STATE_GUANGDONG } } } }
+		AND = { is_company_type = company_type:company_tessier_ashpool owner = { any_scope_state = { has_building = building_company_tessier_ashpool OR = { state_region = s:STATE_ILE_DE_FRANCE state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_thyssen owner = { any_scope_state = { has_building = building_company_thyssen OR = { state_region = s:STATE_RUHR } } } }
+		AND = { is_company_type = company_type:company_tokyo_electric_light_company owner = { any_scope_state = { has_building = building_company_tokyo_electric_light_company OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_toyota owner = { any_scope_state = { has_building = building_company_toyota OR = { state_region = s:STATE_TOKAI } } } }
+		AND = { is_company_type = company_type:company_trubia owner = { any_scope_state = { has_building = building_company_trubia OR = { state_region = s:STATE_ASTURIAS } } } }
+		AND = { is_company_type = company_type:company_tsmc owner = { any_scope_state = { has_building = building_company_tsmc OR = { state_region = s:STATE_FORMOSA } } } }
+		AND = { is_company_type = company_type:company_turkish_petroleum owner = { any_scope_state = { has_building = building_company_turkish_petroleum OR = { state_region = s:STATE_BAGHDAD state_region = s:STATE_BASRA state_region = s:STATE_MOSUL } } } }
+		AND = { is_company_type = company_type:company_tycho_manufacturing owner = { any_scope_state = { has_building = building_company_tycho_manufacturing OR = { state_region = s:STATE_FLORIDA state_region = s:STATE_TEXAS } } } }
+		AND = { is_company_type = company_type:company_united_fruit owner = { any_scope_state = { has_building = building_company_united_fruit OR = { state_region = s:STATE_LOUISIANA } } } }
+		AND = { is_company_type = company_type:company_universal owner = { any_scope_state = { has_building = building_company_universal OR = { state_region = s:STATE_ILE_DE_FRANCE state_region = s:STATE_HOLLAND } } } }
+		AND = { is_company_type = company_type:company_ursus owner = { any_scope_state = { has_building = building_company_ursus OR = { state_region = s:STATE_GREATER_POLAND } } } }
+		AND = { is_company_type = company_type:company_us_steel owner = { any_scope_state = { has_building = building_company_us_steel OR = { state_region = s:STATE_PENNSYLVANIA } } } }
+		AND = { is_company_type = company_type:company_vale owner = { any_scope_state = { has_building = building_company_vale OR = { state_region = s:STATE_RIO_DE_JANEIRO } } } }
+		AND = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel owner = { any_scope_state = { has_building = building_company_van_vlissingen_en_dudok_van_heel OR = { state_region = s:STATE_HOLLAND } } } }
+		AND = { is_company_type = company_type:company_verizon owner = { any_scope_state = { has_building = building_company_verizon OR = { state_region = s:STATE_NEW_YORK } } } }
+		AND = { is_company_type = company_type:company_vodka_monopoly owner = { any_scope_state = { has_building = building_company_vodka_monopoly OR = { state_region = s:STATE_INGRIA state_region = s:STATE_MOSCOW } } } }
+		AND = { is_company_type = company_type:company_volkswagen owner = { any_scope_state = { has_building = building_company_volkswagen OR = { state_region = s:STATE_SAXONY } } } }
+		AND = { is_company_type = company_type:company_wadia_shipbuilders owner = { any_scope_state = { has_building = building_company_wadia_shipbuilders OR = { state_region = s:STATE_BOMBAY } } } }
+		AND = { is_company_type = company_type:company_west_ural_petroleum owner = { any_scope_state = { has_building = building_company_west_ural_petroleum OR = { state_region = s:STATE_URALSK } } } }
+		AND = { is_company_type = company_type:company_white_star_line owner = { any_scope_state = { has_building = building_company_white_star_line OR = { state_region = s:STATE_LANCASHIRE } } } }
+		AND = { is_company_type = company_type:company_william_cramp owner = { any_scope_state = { has_building = building_company_william_cramp OR = { state_region = s:STATE_NEW_JERSEY state_region = s:STATE_DELAWARE state_region = s:STATE_MARYLAND } } } }
+		AND = { is_company_type = company_type:company_william_sandford owner = { any_scope_state = { has_building = building_company_william_sandford OR = { state_region = s:STATE_NEW_SOUTH_WALES } } } }
+		AND = { is_company_type = company_type:company_yasuda owner = { any_scope_state = { has_building = building_company_yasuda OR = { state_region = s:STATE_KANTO } } } }
+		AND = { is_company_type = company_type:company_yoyodyne_propulsion owner = { any_scope_state = { has_building = building_company_yoyodyne_propulsion OR = { state_region = s:STATE_NEW_JERSEY state_region = s:STATE_CALIFORNIA } } } }
+		AND = { is_company_type = company_type:company_zastava owner = { any_scope_state = { has_building = building_company_zastava OR = { state_region = s:STATE_WESTERN_SERBIA } } } }
+	}
+}

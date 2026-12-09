@@ -179,6 +179,51 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
   a decade, more than five is over it), the answers by kind, the share the posture's default decided, and the
   state's actions. Judge whether the world is busy without being noisy, and which kinds of move crowd out the rest.
 
+## The owned-build probe (console, 2026-12-08)
+
+Can `create_building` give a firm's own headquarters the level it creates? A firm that builds from its Funds where
+it holds a concession or another holding (`private_actors.md` § Later Work) rests on the answer. The mod has only
+named a country as the owner (`add_ownership = { country = { … } }`), vanilla's history names an ownership building
+(a manor house, a financial district) with a literal region, and a modder reports that region refusing a scope. The probe tries the block naming the
+headquarters' building type, with no region (form 1) and with the headquarters' region as a literal (form 2, tried
+only where form 1 gave the headquarters nothing).
+
+**Run it** on a copy of a save, since the levels it creates stay:
+
+1. Load as a country that has a company. The rule can be on or off; with it on, the firm's own concession is the
+   first choice abroad.
+2. In the console: `event te_debug_pa_build.1`. Unpause for about three weeks: each try is read two days on, and
+   there are at most eight.
+3. Read `/logs/debug?debug_log=only&q=TE_PROBE_PA_BUILD` (or grep `debug.log` for the tag). In `error.log`, look for
+   a line naming `create_building`, `add_ownership` or `region`. A load-time error about the region in form 1's
+   block means the region is required: drop form 1 (`te_dbg_ob_build1`) and read form 2 alone.
+
+**The lines.** `firm=` names the firm, its headquarters' state and its main building type. The firm is the
+country's smallest company the probe knows, preferring one whose headquarters stands in a region its type names
+as preferred; `region_form=0` means no firm of the country has that, and form 2 can't be tried. `pick case=N`
+gives each case's state:
+
+| Case | Where | Picked |
+|---|---|---|
+| 1 | a new site at home | an incorporated state without the building that can construct it (form 2 uses a second one) |
+| 2 | the building at home | a state with the building at level 1 to 10 (both forms use it) |
+| 3 | a new site abroad | `where=1` the firm's concession, `2` a subject's or a fellow bloc member's state, `3` any but a decentralized nation's (form 2 uses a second one) |
+| 4 | the building abroad | the same order, a building at level 1 to 10 |
+
+Each try then logs `result case= form= verdict=`, with `level`, `hq_owns` (the headquarters' levels of the type,
+worldwide), `home_investors` (the levels the home's investors hold in that building, the government's and the
+headquarters' among them) and `gov_share` (0 none, 1 some, 2 all), before and after. `verdict=no_state` or
+`unavailable` is a skip. The run ends with `done`.
+
+| Verdict | Means | For the feature |
+|---|---|---|
+| 1 owned | the state gained a level and the headquarters one of the type | build it: a firm's Funds buy levels it owns, with the form that worked, where the cases that read 1 allow (3 and 4 are concessions and holdings) |
+| 2 owned_no_new_level | the headquarters gained levels of the type, the building no new level | the block passed existing levels to it, or built them elsewhere: read `level` and `hq_owns`. On an existing building (cases 2 and 4) a firm could buy into a building, not build one |
+| 3 built_other_owner | a level, not the headquarters' | the building form is ignored or read otherwise: `home_investors` and `gov_share` say whose it is. If every case reads 3, a firm's Funds can still pay for levels the engine places (`start_privately_funded_building_construction`, which names no investor), with no say in who owns them |
+| 4 nothing | no level | `create_building` refused: read `error.log`. On an existing building (cases 2 and 4), `create_building` may do nothing when asked for fewer levels than the building has (`scripting_best_practices.md` § "Building Lifecycle Effect Gotchas") |
+
+Record the answers in that section of `scripting_best_practices.md` and in `private_actors.md` § Later Work.
+
 ## In the game
 
 1. **Records and turns.** Start a game with Private Actors Enabled and play six months. With the console, read
