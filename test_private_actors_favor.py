@@ -1046,9 +1046,15 @@ class SurfacesTest(unittest.TestCase):
         cls.gui = read(GUI)
         cls.loc = loc()
 
-    def test_the_favors_card_follows_the_firms_actions(self):
+    def test_the_favors_card_sits_with_the_states_actions(self):
+        # the owner, 2026-12-08: the firm's requests and the state's actions in the page's middle column, the requests
+        # first, as the movement's page has its requests above its actions
+        page = re.search(r"type te_pa_actor_page = \w+ \{.*?\n\t\}\n", self.gui, re.S).group(0)
+        self.assertLess(page.index("te_pa_page_favors = {}"), page.index("te_pa_page_firm = {}"))
+        ma = re.search(r"type te_pa_ma_page = \w+ \{.*?\n\t\}\n", self.gui, re.S).group(0)
+        self.assertLess(ma.index("te_pa_ma_page_requests = {}"), ma.index("te_pa_ma_page_actions = {}"))
         holdings = re.search(r"type te_pa_page_holdings = flowcontainer \{.*?\n\t\}\n", self.gui, re.S).group(0)
-        self.assertLess(holdings.index("te_pa_page_firm = {}"), holdings.index("te_pa_page_favors = {}"))
+        self.assertNotIn("te_pa_page_favors = {}", holdings)
         card = re.search(r"type te_pa_page_favors = flowcontainer \{.*?\n\t\}\n", self.gui, re.S).group(0)
         self.assertIn("using = te_own_country_only", card)
         self.assertIn("[Not( GetMetaPlayer.IsObserver )]", card)

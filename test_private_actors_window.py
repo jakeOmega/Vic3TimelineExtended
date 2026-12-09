@@ -371,6 +371,14 @@ TERMS = {
     "laboratory": ("te_pa_holding_lab", ("te_pa_gen_research_lab_extra", "te_pa_gen_lab_throughput",
                                          "te_pa_lab_strict_factor", "te_pa_ceiling_lab_ip", "te_pa_ceiling_lab_mos",
                                          "te_pa_lab_robbed")),
+    # the window's holding cards (the owner, 2026-12-08: "We should ensure every type of holding has a concept
+    # associated"): the cartel, the company town, the concessions and an organization's locals
+    "cartel": ("te_pa_holding_cartel", ("te_pa_cartel_power_points", "te_pa_cartel_funds_extra", "te_pa_cartel_ru_cap")),
+    "town": ("te_pa_holding_town", ("te_pa_gen_town_sol", "te_pa_gen_town_migration", "te_pa_gen_town_throughput",
+                                    "te_pa_town_conn_year", "te_pa_town_to_mild")),
+    "concession": ("te_pa_holding_concession", ("te_pa_cn_trouble_wear_line",)),
+    "locals": ("te_pa_lc_page_title", ("te_pa_lc_support_step", "te_pa_lc_max", "te_pa_gen_lc_radicals",
+                                       "te_pa_gen_lc_support")),
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
@@ -608,8 +616,9 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
 # The labels' links, for the labels whose plain key is a concept's name (a label can't print its own concept).
 TERM_LINKS = {"funds": "funds", "conn": "connections", "stand": "standing", "power": "market_power",
               "bold": "boldness", "griev": "grievance", "trouble": "trouble", "privilege": "privilege",
-              # issue #2453: the four holding cards' names
-              "reg": "regulator", "press": "press", "found": "foundation", "lab": "laboratory"}
+              # issue #2453: the four holding cards' names, and (the owner, 2026-12-08) the other three and the locals
+              "reg": "regulator", "press": "press", "found": "foundation", "lab": "laboratory",
+              "cartel": "cartel", "town": "town", "lc": "locals"}
 BASIS_HOVERS = ("none", "hidden", "subject", "rights", "bloc", "cc", "open", "frontier")
 HOLDINGS = ("cartel", "reg", "press", "town", "lab", "found")
 # Every label that names a term, by its key, and the terms it prints as their concepts (gui_style_guide.md rule 3).
@@ -745,12 +754,18 @@ class TermLinkTest(_TermTexts, unittest.TestCase):
             with self.subTest(shown=key):
                 self.assertTrue(f'"{key}"' in everything or f"'{key}'" in picked
                                 or re.search(rf"localization_key = {key}\b", custom), key)
-        # the four holding cards print their names as links (issue #2453); the row's chips keep the plain name
-        for h in ("reg", "press", "found", "lab"):
+        # every holding card prints its name as a link (issue #2453; the owner, 2026-12-08, for the cartel, the
+        # company town and the concessions), alone or with its count ("x 3": te_pa_aw_head_<h>_n, which splices the
+        # link); the row's chips keep the plain name
+        for h in ("cartel", "reg", "press", "town", "found", "lab", "cn"):
             with self.subTest(card=h):
                 card = _type_body(self.gui, f"te_pa_card_{h}")
-                self.assertIn(f'text = "te_pa_link_{h}"', card)
+                name = re.search(r'blockoverride "card_name" \{[^}]*?text = "([^"]+)"', card).group(1)
+                self.assertTrue(name == f"te_pa_link_{h}" or f"'te_pa_link_{h}'" in name, name)
+                for key in re.findall(r"'(te_pa_aw_head_\w+)'", name):
+                    self.assertIn(f"$te_pa_link_{h}$", self.loc[key])
                 self.assertNotIn(f'text = "te_pa_holding_{h}"', card)
+                self.assertNotIn('te_pa_aw_holding_cn', card)
         # the concession card's privilege cell prints the link key, Frontier Trade for a trading post
         row = _type_body(self.gui, "te_pa_card_cn_row")
         self.assertIn("'te_pa_aw_l_trade', 'te_pa_link_privilege' )]", row)
@@ -956,10 +971,12 @@ WINDOW_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_window_valu
 GUI_PATH = "gui/te_pa_widgets.gui"
 # A card a holding, in the chips' order, the fixed order the holdings' ties fall back on.
 CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
-# The page's three columns (the owner, 2026-12-08): the firm itself and its money; where it stands; what it holds.
-COLUMNS = [["te_pa_page_header", "te_pa_page_petition", "te_pa_page_currencies"],
-           ["te_pa_page_power", "te_pa_page_boldness", "te_pa_page_goals", "te_pa_page_ties"],
-           ["te_pa_page_holdings", "te_pa_page_property", "te_pa_page_recent"]]
+# The page's three columns (the owner, 2026-12-08, the second pass, to match the movement's page): the firm, its money
+# and what it holds; what passes between it and the state, and where it stands; its privileges and liabilities.
+COLUMNS = [["te_pa_page_header", "te_pa_page_currencies", "te_pa_page_holdings"],
+           ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_firm", "te_pa_page_goals", "te_pa_page_power",
+            "te_pa_page_boldness", "te_pa_page_ties"],
+           ["te_pa_page_grants", "te_pa_page_property", "te_pa_page_recent"]]
 LEFT = COLUMNS[0] + COLUMNS[1]
 RIGHT = COLUMNS[2]
 # Where each of the state's actions sits (spec § 6.6, "grouped under the holding each acts on"): the card of the
@@ -1074,7 +1091,10 @@ class WindowTest(unittest.TestCase):
         # and each in its own column: the page's three flowcontainers, in order
         columns = [re.findall(r"(te_pa_page_\w+) = \{\}", chunk) for chunk in page.split("minimumsize = { 480 -1 }")[1:]]
         self.assertEqual(columns, COLUMNS)
-        self.assertIn("te_pa_page_firm = {}", _type_body(self.gui, "te_pa_page_holdings"))
+        # the holdings hold the cards alone: the firm's requests and the state's actions are in the middle column
+        holdings = _type_body(self.gui, "te_pa_page_holdings")
+        for section in ("te_pa_page_firm", "te_pa_page_grants", "te_pa_page_favors"):
+            self.assertNotIn(f"{section} = {{}}", holdings)
 
     def test_the_petition_box_is_on_its_firms_page_only(self):
         box = _type_body(self.gui, "te_pa_page_petition")
@@ -1169,22 +1189,21 @@ class WindowTest(unittest.TestCase):
             self.assertIn(f"te_pa_posture_{posture}_btn_tt", header)
         self.assertIn('text = "te_pa_row_posture"', header)
 
-    def test_holdings_show_three_then_all(self):
-        """§ 6.6: the holdings that matter most first, three shown and the rest under Show All. A GUI cannot sort,
-        so each holding has a place, 1 to 7 (te_pa_page_holding_pos_<h>), and the section draws seven slots, each
-        holding every card under a test that its place is the slot's: slot k draws the k-th card exactly."""
+    def test_holdings_show_every_card_closed(self):
+        """§ 6.6: the holdings that matter most first. A GUI cannot sort, so each holding has a place, 1 to 7
+        (te_pa_page_holding_pos_<h>), and the section draws seven slots, each holding every card under a test that its
+        place is the slot's: slot k draws the k-th card exactly. Every slot shows (the owner, 2026-12-08: each card
+        closes to its head line, so Show All went), and each card opens on a flag of its own, closed by default."""
         hold = _type_body(self.gui, "te_pa_page_holdings")
         count = "ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')"
-        flag = "[GetVariableSystem.Exists('te_pa_holdings_all_open')]"
-        rest = hold.index(f'visible = "{flag}"')
-        rest_block = _block_from(hold, hold.rindex("{", 0, rest))
+        self.assertNotIn("te_pa_holdings_all_open", self.gui)
+        self.assertNotIn("te_pa_aw_show_all", hold)
         found = set()
         for k in range(1, 8):
             m = re.search(rf"visible = \"\[GreaterThanOrEqualTo_CFixedPoint\( {re.escape(count)}, "
                           rf"'\(CFixedPoint\){k}' \)\]\"", hold)
             self.assertIsNotNone(m, f"no slot {k}")
             slot = _block_from(hold, hold.rindex("{", 0, m.start()))
-            self.assertEqual(slot in rest_block, k > 3, f"slot {k}")
             for card, h, n in re.findall(r"te_pa_card_(\w+) = \{\s*visible = \"\[EqualTo_CFixedPoint\( ScriptContainer"
                                          r"\.MakeScope\.ScriptValue\('te_pa_page_holding_pos_(\w+)'\), "
                                          r"'\(CFixedPoint\)(\d)' \)\]\"\s*\}", slot):
@@ -1192,17 +1211,28 @@ class WindowTest(unittest.TestCase):
                 found.add((h, k))
             self.assertEqual(slot.count("te_pa_card_"), len(CARDS))
         self.assertEqual(found, {(h, k) for h in CARDS for k in range(1, 8)})
-        # Show All, centred under the cards, while more than three are held
-        at = hold.index("GetVariableSystem.Toggle('te_pa_holdings_all_open')")
-        shown = hold.rindex("visible", 0, at)
-        row = _block_from(hold, hold.rindex("{", 0, shown))
-        self.assertIn(f"[GreaterThan_CFixedPoint( {count}, '(CFixedPoint)3' )]", hold[shown:at])
-        self.assertGreater(hold.index("te_pa_page_firm = {}"), at)
-        self.assertIn("parentanchor = center", row)
-        self.assertIn("SelectLocalization( Not( GetVariableSystem.Exists('te_pa_holdings_all_open') ), "
-                      "'te_pa_aw_show_all', 'te_pa_aw_show_fewer' )", row)
         for h in CARDS:
-            self.assertRegex(self.gui, rf"type te_pa_card_{h} = te_pa_holding_card \{{")
+            with self.subTest(card=h):
+                self.assertRegex(self.gui, rf"type te_pa_card_{h} = te_pa_holding_card \{{")
+                self.assert_closed_by_default(_type_body(self.gui, f"te_pa_card_{h}"), f"te_pa_hold_{h}_open")
+        # an organization's locals use the same card
+        self.assert_closed_by_default(_type_body(self.gui, "te_pa_ma_page_locals"), "te_pa_hold_lc_open")
+
+    def assert_closed_by_default(self, card, flag):
+        """The card's drop-down toggles its own flag, its arrow points down while the flag is unset, and its body shows
+        only while it is set: the head line (name, number held, highest strength, status) always shows."""
+        toggle = re.search(r'blockoverride "card_toggle" \{', card)
+        self.assertIsNotNone(toggle)
+        toggle = _block_from(card, toggle.end() - 1)
+        self.assertIn("te_pa_expand_toggle = {", toggle)
+        self.assertIn(f"onclick = \"[GetVariableSystem.Toggle('{flag}')]\"", toggle)
+        self.assertIn('tooltip = "te_pa_hold_expand_tt"', toggle)
+        self.assertIn(f"visible = \"[Not( GetVariableSystem.Exists('{flag}') )]\"", toggle)
+        self.assertIn(f"visible = \"[GetVariableSystem.Exists('{flag}')]\"", toggle)
+        body = re.search(r'blockoverride "card_body_shown" \{', card)
+        self.assertIsNotNone(body)
+        self.assertEqual(_block_from(card, body.end() - 1).split("{", 1)[1].strip().rstrip("}").strip(),
+                         f"visible = \"[GetVariableSystem.Exists('{flag}')]\"")
 
     def test_the_order_is_rank_then_strength_then_the_chips(self):
         values = _read(WINDOW_VALUES)
@@ -1361,8 +1391,11 @@ class StandingBreakdownTest(unittest.TestCase):
         terms = _block_from(self.stand, self.stand.rindex("{", 0, at))
         self.assertEqual(terms.count("te_pa_page_term = {"), 8)
         self.assertNotIn("te_pa_aw_l_drift", terms)
-        # both sit inside the Standing section's own gate, with the anchor's row after them
-        outer_at = self.stand.index("ScriptValue('te_pa_page_stand_read'), '(CFixedPoint)0' )]\"\n")
+        # both sit inside the Standing section's own gate, shown while its drop-down is open (the owner, 2026-12-08),
+        # with the anchor's row after them
+        outer_at = self.stand.index("visible = \"[And( GetVariableSystem.Exists('te_pa_cur_stand_open'), "
+                                    "GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue("
+                                    "'te_pa_page_stand_read'), '(CFixedPoint)0' ) )]\"\n")
         outer = _block_from(self.stand, self.stand.rindex("{", 0, outer_at))
         self.assertIn(terms, outer)
         self.assertGreater(outer.index("te_pa_aw_l_drift"), outer.index(terms))
@@ -1803,10 +1836,21 @@ class WindowWidthTest(unittest.TestCase):
         card = _type_body(self.gui, "te_pa_holding_card")
         self.assertIn("margin = { 8 6 }", card)
         self.assertIn("minimumsize = { 480 -1 }", card)
+        # the head line (the owner, 2026-12-08: the card closes to it): the drop-down 20, 2, the icon 24, 4, the name 170,
+        # the number held and highest strength 122, the status 122 at the right
         self.assertIn("size = { 464 28 }", card)
-        self.assertIn("max_width = 280", card)
-        self.assertIn("max_width = 150", card)
-        self.assertLessEqual(24 + 6 + 280 + 150, 464)
+        head = card[card.index("size = { 464 28 }"):card.index('block "card_body_shown"')]
+        self.assertIn("position = { 22 0 }", head)
+        self.assertIn("position = { 50 0 }", head)
+        self.assertIn("position = { 220 0 }", head)
+        self.assertEqual(re.findall(r"max_width = (\d+)", head), ["170", "122", "122"])
+        self.assertEqual(head.count("using = te_pa_fontsize_row"), 3)
+        self.assertNotIn("te_pa_fontsize_heading", head)
+        self.assertEqual(_type_body(self.gui, "te_pa_expand_toggle").count("size = { 20 22 }"), 1)
+        self.assertLessEqual(20 + 2, 22)
+        self.assertLessEqual(22 + 24 + 4, 50)
+        self.assertLessEqual(50 + 170, 220)
+        self.assertEqual(220 + 122 + 122, 464)
         self.assertIn("maximumsize = { 130 22 }", card)
         self.assertIn("size = { 136 22 }", card)
         self.assertIn("maximumsize = { 122 22 }", card)
@@ -1818,10 +1862,22 @@ class WindowWidthTest(unittest.TestCase):
             self.fits(f"te_pa_aw_dy_{h}", 58, number="-12")
         line = _type_body(self.gui, "te_pa_card_line")
         self.assertIn("maximumsize = { 464 -1 }", line)
+        def keys(body, block):
+            text = re.search(rf'blockoverride "{block}" \{{[^{{}}]*?text = "([^"]+)"', body).group(1)
+            # a SelectLocalization's two keys, after its test (which names the field it reads)
+            return re.findall(r"'(te_pa_\w+)'", text.split("),", 1)[-1]) or [text]
+
+        heads = {h: _type_body(self.gui, f"te_pa_card_{h}") for h in CARDS}
+        heads["lc"] = _type_body(self.gui, "te_pa_ma_page_locals")
+        for h, body in heads.items():
+            # the name, alone or with its count at two figures ("Laboratories x 12")
+            for key in keys(body, "card_name"):
+                self.fits(key, 170)
+            # "Strength 100", or "Strongest 100" while two or more are held
+            for key in keys(body, "card_head_figure"):
+                self.fits(key, 122, number="100")
         for h in CARDS:
-            body = _type_body(self.gui, f"te_pa_card_{h}")
-            name = re.search(r'blockoverride "card_name" \{\s*tooltip = "\w+"\s*text = "(\w+)"', body).group(1)
-            self.fits(name, 280, "heading")
+            body = heads[h]
             strength = re.search(r'blockoverride "card_strength_text" \{\s*tooltip = "\w+"\s*text = "(\w+)"', body)
             self.fits(strength.group(1), 130, number="100")
             ceiling = re.search(r'blockoverride "card_ceiling_text" \{[^{}]*text = "(\w+)"', body)
@@ -1830,7 +1886,7 @@ class WindowWidthTest(unittest.TestCase):
             self.fits(ceiling.group(1), 122, number="99" if h in ("town", "lab", "found") else "100")
         for key in ("te_pa_aw_status_action", "te_pa_aw_status_trouble", "te_pa_aw_status_above",
                     "te_pa_aw_status_unpaid"):
-            self.fits(key, 150)
+            self.fits(key, 122)
 
     def test_the_buttons(self):
         for name, width, text in (("te_pa_card_button", 228, 220), ("te_pa_action_button", 236, 228)):

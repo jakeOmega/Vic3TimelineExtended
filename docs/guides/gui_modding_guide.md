@@ -688,12 +688,12 @@ The GUI has no built-in sort/filter. Use game-side `ordered_` iterators or scrip
 
 ### Ordering a fixed set of cards
 
-A GUI cannot sort a fixed set of widgets either, but script can give each one a place. The Private Actors window shows a firm's holdings, seven kinds each with a card type of its own, the most pressing first, three shown and the rest under Show All (`te_pa_page_holdings` in `gui/te_pa_widgets.gui`, the values in `common/script_values/te_pa_window_values.txt`):
+A GUI cannot sort a fixed set of widgets either, but script can give each one a place. The Private Actors window shows a firm's holdings, seven kinds each with a card type of its own, the most pressing first, each closed to its head line until opened (`te_pa_page_holdings` in `gui/te_pa_widgets.gui`, the values in `common/script_values/te_pa_window_values.txt`):
 
 1. **A key a card, all distinct.** A script value a card (`te_pa_page_holding_key_<h>`) packs the order's terms into one number, the first term in the highest digits: the rank × 100000, plus the strength floored to a tenth × 100, plus a fixed digit, 1 to 7, a card. The digit breaks every tie, so no two keys are equal.
 2. **A place a card.** `te_pa_page_holding_pos_<h>` is 1 plus the number of other cards' keys above its own (six `if` lines), so the cards held take the places 1 to N exactly; a card not held has rank 0 and place 0.
 3. **A slot a place.** The section draws seven slots in order. Slot k instances every card, each `visible` only while its place is k, so the slot draws exactly one; the slot is hidden whole while fewer than k are held.
-4. **Show All** is a client-side flag around slots 4 to 7 (`GetVariableSystem.Toggle('te_pa_holdings_all_open')`), its button shown while more than three are held.
+4. **Opening a card** is a client-side flag a card (`GetVariableSystem.Toggle('te_pa_hold_<h>_open')`) on its body, not on its slot, so a card stays open as its place changes. Until 2026-12-08 a flag around slots 4 to 7 held the rest under Show All; closed cards made the room for all seven.
 
 It costs N × N instances (49 here), each `visible` working out its card's place from seven keys: cheap for the one page that is shown, too dear for a list of rows. A list that script builds is better sorted in script, with `ordered_in_list` into a variable list the GUI shows as a datamodel (`te_pa_ledger_view_rebuild`).
 

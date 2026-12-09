@@ -120,7 +120,9 @@ class PrivateActorsIconsTest(unittest.TestCase):
         harsh = "GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' )"
         for where in (_type_body(self.gui, "te_pa_holding_chips"), _type_body(self.gui, "te_pa_rx_chips"),
                       _type_body(self.gui, "te_pa_card_town")):
-            pairs = re.findall(r'visible = "\[([^"]+)\]"\s*size = \{ \d+ \d+ \}\s*(?:parentanchor = [\w|]+\s*)?'
+            # the card's head sets its icon at a position of its own (the drop-down sits to its left)
+            pairs = re.findall(r'visible = "\[([^"]+)\]"\s*(?:position = \{ -?\d+ -?\d+ \}\s*)?'
+                               r'size = \{ \d+ \d+ \}\s*(?:parentanchor = [\w|]+\s*)?'
                                rf'texture = "{re.escape(PA)}(hold_town\w*)\.dds"', where)
             self.assertEqual(dict((icon, shown) for shown, icon in pairs),
                              {"hold_town": f"Not( {harsh} )", "hold_town_harsh": harsh})
