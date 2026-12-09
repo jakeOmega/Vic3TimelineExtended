@@ -466,7 +466,7 @@ te_pa_town_from_strikebreak = {
 		else_if = {
 			limit = {
 				te_pa_can_found_town = yes
-				owner = { te_pa_no_harsh_town_law = no }
+				te_pa_town_harsh_open = yes
 			}
 			# The new town's record is let go of the loaded one before it turns harsh (te_pa_rec_detach).
 			te_pa_rec_detach = { H = town }
@@ -485,7 +485,7 @@ te_pa_town_grow_strikebreak = {
 	if = {
 		limit = {
 			NOT = { var:te_pa_town_harsh ?= 1 }
-			owner = { te_pa_no_harsh_town_law = no }
+			te_pa_town_harsh_open = yes
 		}
 		te_pa_town_make_harsh = yes
 		te_pa_ledger_firm = { VERB = 66 }
@@ -562,6 +562,8 @@ te_pa_town_quarter = {
 			# town stands in: at its seat the seat's share, as before; elsewhere (a town asked for there, or left
 			# behind by a seat that moved) its share there (P3 of the play-test notes of 2026-12-03).
 			set_variable = { name = te_pa_town_emp value = te_pa_town_employ_value }
+			# A Labor Consent Decree turns a harsh town mild (2026-12-08), before its strength step reads its kind.
+			te_pa_pv_lcd_soften = yes
 			te_pa_strength_step = { H = town }
 			if = {
 				limit = { var:te_pa_town_harsh ?= 1 }

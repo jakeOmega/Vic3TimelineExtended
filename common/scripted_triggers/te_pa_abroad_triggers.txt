@@ -411,6 +411,8 @@ te_pa_cn_may_look = {
 	te_pa_retrenching = no
 	owner = { te_pa_private_ownership_ended = no }
 	te_pa_wait_over = { VAR = te_pa_cn_again }
+	# Investment Screening (2026-12-08): the state vets what it takes abroad, and opens it nothing new.
+	NOT = { has_variable = te_pa_pv_scr }
 }
 
 te_pa_can_open_concession = {

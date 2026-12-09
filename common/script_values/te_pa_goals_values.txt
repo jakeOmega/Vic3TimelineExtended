@@ -230,6 +230,8 @@ te_pa_p_market_value = {
 
 te_pa_p_abroad_value = {
 	value = te_pa_v_cn_press
+	# Investment Screening (2026-12-08): x0.5.
+	multiply = te_pa_pv_scr_press_value
 	min = 0
 	max = te_pa_pressure_max
 }
@@ -385,6 +387,8 @@ te_pa_p_dominance_value = {
 	value = te_pa_p_dom_power
 	add = te_pa_p_dom_rival
 	multiply = te_pa_p_dom_cartel_factor
+	# Public Utility Designation (2026-12-08): x0.5.
+	multiply = te_pa_pv_util_dom_value
 	if = { limit = { owner = { te_pa_dominance_illegal = yes } } value = 0 }
 	min = 0
 	max = te_pa_pressure_max
@@ -530,6 +534,8 @@ te_pa_p_survival_value = {
 	}
 	# The privileges spec § 7.2, grant 3: an assured buyer, x0.5 under Guaranteed Procurement.
 	multiply = te_pa_pv_proc_press_value
+	# Public Utility Designation by agreement, the regulated return (2026-12-08): x0.5.
+	multiply = te_pa_pv_util_surv_value
 	min = 0
 	max = te_pa_pressure_max
 }

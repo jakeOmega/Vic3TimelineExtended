@@ -337,6 +337,10 @@ TERMS = {
     "pv_gold": (None, ("te_pa_pv_gold_share", "te_pa_bd_gold_points", "te_pa_gen_pv_gold_up_bur")),
     "pv_ip": (None, ("te_pa_pv_ip_research_more", "te_pa_pv_ip_ceiling", "te_pa_pv_ip_auth")),
     "pv_levy": (None, ("te_pa_levy_share",)),
+    "pv_scr": (None, ("te_pa_pv_scr_cn_ceiling",)),
+    "pv_util": (None, ("te_pa_pv_util_cartel_cap",)),
+    "pv_lcd": (None, ()),
+    "pv_pol": (None, ("te_pa_gen_pv_pol_up_auth",)),
     "pv_recog": (None, ("te_pa_ml_recog_pts", "te_pa_ceiling_org_recog", "te_pa_org_stand_recog",
                         "te_pa_osa_recog_conn", "te_pa_osa_recog_fv")),
     "pv_pat": (None, ("te_pa_pv_pat_mil", "te_pa_gen_pv_pat_up_bur", "te_pa_gen_pv_pat_up_auth")),
@@ -383,7 +387,8 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
               "pv_rsg": "Regulatory Autonomy", "pv_ext": "Overseas Charter", "pv_tax": "Tax Exemption",
               "pv_llc": "Limited Liability", "pv_oversight": "Special Oversight", "pv_gold": "Golden Share", "pv_ip": "Compulsory IP Licensing",
-              "pv_levy": "Cartel Rent Levy", "pv_recog": "Legal Recognition", "pv_pat": "Patronage Appointments",
+              "pv_levy": "Cartel Rent Levy", "pv_scr": "Investment Screening", "pv_util": "Public Utility",
+              "pv_lcd": "Labor Consent Decree", "pv_pol": "Political Activity Bar", "pv_recog": "Legal Recognition", "pv_pat": "Patronage Appointments",
               "pv_media": "State Media Access", "pv_thr": "Targeted Throttling", "pv_ban": "Proscription",
               "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
@@ -391,6 +396,7 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
 TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban")},
                 **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
+                                              "scr", "util", "lcd", "pol",
                                               "recog", "pat", "media", "thr")}}
 # A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
 # actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to

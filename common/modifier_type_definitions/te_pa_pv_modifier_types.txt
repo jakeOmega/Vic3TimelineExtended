@@ -98,6 +98,16 @@ country_pv_ip_cost_mult = {
 	game_data = { ai_value = 0 }
 }
 
+# Public Utility Designation (the firm liabilities of 2026-12-08): its upkeep moves by this share. Regulated Utilities and
+# Interventionism lower it.
+country_pv_util_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
 # State Media Access (§ 7.2, grant 6): its authority upkeep moves by this share. Censorship, Outlawed Dissent, the
 # Ministries of Propaganda and Thought Control and State-Controlled Internet lower it; Protected Speech, Right of
 # Assembly, Open Government and Net Neutrality raise it.

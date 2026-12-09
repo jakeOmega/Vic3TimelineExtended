@@ -15946,6 +15946,78 @@ te_pa_gen_pv_name_levy = {
 	}
 }
 
+# Country scope. The scr grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_scr = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_scr_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_scr_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_scr_1
+	}
+}
+
+# Country scope. The util grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_util = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_util_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_util_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_util_1
+	}
+}
+
+# Country scope. The lcd grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_lcd = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_lcd_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_lcd_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_lcd_1
+	}
+}
+
+# Country scope. The pol grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_pol = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_pol_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_pol_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_pol_1
+	}
+}
+
 # Country scope. The recog grant's name in the country's era (§ 6.3: the second name from
 # corporate_management, the third from computer_networks).
 te_pa_gen_pv_name_recog = {

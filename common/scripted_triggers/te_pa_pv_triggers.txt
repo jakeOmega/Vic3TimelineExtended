@@ -130,6 +130,8 @@ te_pa_pv_can_seat_row = {
 		text = te_pa_pv_no_seat_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_seat } } }
 	}
+	# Never beside a Political Activity Bar (2026-12-08).
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pol TT = te_pa_pv_seat_no_pol_tt }
 }
 
 # Revoke the council seat.
@@ -203,6 +205,8 @@ te_pa_pv_can_ext_row = {
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_pv_ext_fits = yes } }
 	}
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_ext TT = te_pa_pv_no_ext_tt }
+	# Never beside Investment Screening (2026-12-08).
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_scr TT = te_pa_pv_ext_no_scr_tt }
 }
 te_pa_pv_can_unext_row = {
 	te_pa_sa_row_ours = yes
@@ -233,6 +237,103 @@ te_pa_pv_can_llc_row = {
 te_pa_pv_can_unllc_row = {
 	te_pa_sa_row_ours = yes
 	te_pa_pv_row_holds = { VAR = te_pa_pv_llc TT = te_pa_pv_has_llc_tt }
+}
+
+# ---------------------------------------------------------------------------
+# The firm liabilities of 2026-12-08 (the owner's eight-a-side plan, PR 3): Investment Screening (scr), Public Utility
+# Designation (util), the Labor Consent Decree (lcd), each by agreement or imposed, and the Political Activity Bar
+# (pol), imposed only. Their numbers are te_pa_pv_values.txt's, their effects te_pa_pv_effects.txt's and the hooks'
+# own files' (each names the grant).
+# ---------------------------------------------------------------------------
+
+# Country scope. A utility designation sets prices: under Laissez-Faire no law lets the state set them.
+te_pa_pv_util_law = {
+	NOT = { has_law = law_type:law_laissez_faire }
+}
+# Company scope. A firm a designation works on: a utility (te_pa_cartel_utility: infrastructure or power), under a law
+# that lets the state set prices. It ends at the month where it no longer fits (te_pa_pv_month, 573).
+te_pa_pv_util_fits = {
+	te_pa_cartel_utility = yes
+	owner ?= { te_pa_pv_util_law = yes }
+}
+
+# Investment Screening: never beside an Extraterritorial Charter, nor twice.
+te_pa_pv_can_scr_neg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ext TT = te_pa_pv_scr_no_ext_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_scr TT = te_pa_pv_no_scr_tt }
+	te_pa_pv_row_favor_covers = { ID = scr }
+}
+te_pa_pv_can_scr_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ext TT = te_pa_pv_scr_no_ext_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_scr TT = te_pa_pv_no_scr_tt }
+}
+te_pa_pv_can_scr_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_scr TT = te_pa_pv_has_scr_tt }
+}
+
+# Public Utility Designation: a utility, under a law that lets the state set prices, each a line of its own.
+te_pa_pv_can_util_neg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_util_fits = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_util TT = te_pa_pv_no_util_tt }
+	te_pa_pv_row_favor_covers = { ID = util }
+}
+te_pa_pv_can_util_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_util_fits = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_util TT = te_pa_pv_no_util_tt }
+}
+te_pa_pv_can_util_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_util TT = te_pa_pv_has_util_tt }
+}
+# Country scope, scope:te_pa_row a firm's row.
+te_pa_pv_row_util_fits = {
+	custom_tooltip = {
+		text = te_pa_pv_util_law_tt
+		te_pa_pv_util_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_util_sector_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_cartel_utility = yes } }
+	}
+}
+
+# The Labor Consent Decree: private ownership in force (te_pa_pv_proc_law, the contract's gate).
+te_pa_pv_can_lcd_neg_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lcd TT = te_pa_pv_no_lcd_tt }
+	te_pa_pv_row_favor_covers = { ID = lcd }
+}
+te_pa_pv_can_lcd_imp_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lcd TT = te_pa_pv_no_lcd_tt }
+}
+te_pa_pv_can_lcd_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_lcd TT = te_pa_pv_has_lcd_tt }
+}
+
+# The Political Activity Bar: never beside a Council Seat, nor twice.
+te_pa_pv_can_pol_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_seat TT = te_pa_pv_pol_no_seat_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pol TT = te_pa_pv_no_pol_tt }
+}
+te_pa_pv_can_pol_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_pol TT = te_pa_pv_has_pol_tt }
 }
 
 # Give Patronage Appointments (an organization's row, te_pa_osa_triggers.txt's helpers).
@@ -366,6 +467,9 @@ te_pa_pv_asks = {
 		has_variable = te_pa_pv_gold_ask
 		has_variable = te_pa_pv_ip_ask
 		has_variable = te_pa_pv_ovo_ask
+		has_variable = te_pa_pv_scr_ask
+		has_variable = te_pa_pv_util_ask
+		has_variable = te_pa_pv_lcd_ask
 	}
 }
 # ---------------------------------------------------------------------------

@@ -102,6 +102,8 @@ te_pa_pt_law_gap_over = {
 # refusal over, and no petition of its own under way (scope:te_pa_firm the firm, the turn's).
 te_pa_camp_may_begin = {
 	has_variable = te_pa_want_law
+	# The Political Activity Bar (2026-12-08): no campaign for a law.
+	NOT = { has_variable = te_pa_pv_pol }
 	te_pa_goal_score_value >= te_pa_pt_score
 	NOT = { has_variable = te_pa_pl_kind }
 	te_pa_wait_over = { VAR = te_pa_law_again }
@@ -118,6 +120,8 @@ te_pa_camp_may_begin = {
 # (te_pa_law_keep_value), so the chances' yearly drift does not end it; its law losing all backing does.
 te_pa_camp_keeps = {
 	te_pa_camp_law_allowed = { VAR = te_pa_camp_law }
+	# The Political Activity Bar (2026-12-08) ends a campaign under way at its next turn.
+	NOT = { has_variable = te_pa_pv_pol }
 	OR = {
 		AND = {
 			has_variable = te_pa_want_law

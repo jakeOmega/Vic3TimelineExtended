@@ -12,8 +12,8 @@ shows and the vanilla texture it replaced.
 which the registry holds in full. Thirty-three were painted on 2026-11-29 (the owner's sheets of that day, from
 `~/flux_runs/for_owner/pa_icons_1128/`) and wired on 2026-12-02 (the three alerts since #2197); the Condition box,
 Favor and an organization's holdings and first two stages were painted on 2026-12-02, the two organization alerts
-came with #2255, and the grant picker's first fourteen were painted on 2026-12-08; the four firm privileges added that
-day await a paint run (§ The grant picker).
+came with #2255, and the grant picker's first fourteen were painted on 2026-12-08; the four firm privileges and the
+four firm liabilities added that day await a paint run (§ The grant picker).
 
 **Where each is set.** Every icon is a literal `texture = "…"` line: the tab's and the window's in
 `gui/te_pa_widgets.gui`, the state card's in `gui/te_state_panel_widgets.gui` (`te_state_pa_line`), the alerts' in
@@ -133,6 +133,10 @@ firm's privileges are its first rows and its liabilities the next, four tiles a 
 | Golden Share | `pv_gold` | a gold coin cut like a pie, one slice pulled out | `company_charter_icons/investment_charter.dds` |
 | Compulsory IP Licensing | `pv_ip` | a dark iron padlock with its shackle broken open, a brass cogwheel before it | `company_charter_icons/industry_charter.dds` |
 | Cartel Rent Levy | `pv_levy` | a dark iron money box, two gold coins dropping into its slot | `law_icons/graduated_taxation.dds` |
+| Investment Screening | `pv_scr` | awaiting paint: a crate of gold coins on a dock under a brass magnifying glass | draws a copy of `private_actors_icons/move_abroad.dds` |
+| Public Utility | `pv_util` | awaiting paint: a steel electricity pylon with a brass price tag hanging from an arm | draws a copy of `private_actors_icons/power.dds` |
+| Labor Consent Decree | `pv_lcd` | awaiting paint: a worker's grey cloth cap on a clipboard with a checklist | draws a copy of `private_actors_icons/goal_labor.dds` |
+| Political Activity Bar | `pv_pol` | awaiting paint: a ballot box sealed with red wax and tape, a purse of coins beside it | draws a copy of `private_actors_icons/goal_law.dds` |
 | Legal Recognition | `pv_recog` | a green knight's shield with a gold band and a bronze rim | `law_icons/right_to_associate.dds` |
 | Patronage Appointments | `pv_pat` | a gold chain of office with a red enamel medallion | `law_icons/appointed_bureaucrats.dds` |
 | State Media Access | `pv_media` | a chrome broadcast microphone on a short stand | `law_icons/protected_speech.dds` |
@@ -140,8 +144,8 @@ firm's privileges are its first rows and its liabilities the next, four tiles a 
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
 | Proscription | `pv_ban` | wooden double doors, a chain across them and a black padlock | `law_icons/outlawed_dissent.dds` |
 
-**Awaiting paint** (2026-12-08): the image pipeline runs on the owner's machine, so the four firm privileges added that
-day draw byte copies of the Private Actors icons of their themes, each at its own `pv_<id>` path, and their registry
+**Awaiting paint** (2026-12-08): the image pipeline runs on the owner's machine, so the four firm privileges and the
+four firm liabilities added that day draw byte copies of the Private Actors icons of their themes, each at its own `pv_<id>` path, and their registry
 entries carry no seed (`"seed": None`, the copy as `"now"`). `test_private_actors_icons.py`'s `AWAITING_PAINT` names
 them; a grant leaves it when its painted pick is committed.
 

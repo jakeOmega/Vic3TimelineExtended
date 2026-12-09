@@ -207,6 +207,11 @@ te_pa_pv_law_press_mult = {
 		limit = { has_variable = te_pa_pv_seat }
 		value = te_pa_pv_seat_law_mult
 	}
+	# The Political Activity Bar (2026-12-08): a firm barred from politics presses for its law half as hard.
+	if = {
+		limit = { has_variable = te_pa_pv_pol }
+		multiply = te_pa_pv_pol_law_mult
+	}
 	if = {
 		limit = { te_pa_pv_overmighty = yes }
 		multiply = te_pa_pv_om_law_mult
@@ -613,6 +618,9 @@ te_pa_fv_by_pv_ovs_neg = { value = te_pa_gen_pv_ovs_neg_favor multiply = -1 }
 te_pa_fv_by_pv_gold_neg = { value = te_pa_gen_pv_gold_neg_favor multiply = -1 }
 te_pa_fv_by_pv_ovo_neg = { value = te_pa_gen_pv_ovo_neg_favor multiply = -1 }
 te_pa_fv_by_pv_ip_neg = { value = te_pa_gen_pv_ip_neg_favor multiply = -1 }
+te_pa_fv_by_pv_scr_neg = { value = te_pa_gen_pv_scr_neg_favor multiply = -1 }
+te_pa_fv_by_pv_util_neg = { value = te_pa_gen_pv_util_neg_favor multiply = -1 }
+te_pa_fv_by_pv_lcd_neg = { value = te_pa_gen_pv_lcd_neg_favor multiply = -1 }
 # ---------------------------------------------------------------------------
 # Package 4: Compulsory IP Licensing (§ 7.2, grant 4; te_pa_pv_ip on the firm) and the media pair (grant 6:
 # te_pa_pv_media and te_pa_pv_thr on the organization)
@@ -668,6 +676,8 @@ te_pa_ct_lab_pv_value = {
 te_pa_ct_cartel_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }
+	# Public Utility Designation (2026-12-08): the ceiling held to its cap, whatever the other terms add.
+	if = { limit = { has_variable = te_pa_pv_util } add = te_pa_pv_util_cartel_cut_value }
 }
 
 # ---------------------------------------------------------------------------
@@ -741,6 +751,11 @@ te_pa_ct_cn_pv_value = {
 		limit = { scope:te_pa_cn_firm ?= { has_variable = te_pa_pv_ext } }
 		add = te_pa_pv_ext_cn_ceiling
 	}
+	# Investment Screening (2026-12-08)
+	if = {
+		limit = { scope:te_pa_cn_firm ?= { has_variable = te_pa_pv_scr } }
+		subtract = te_pa_pv_scr_cn_ceiling
+	}
 }
 
 # Tax Exemption: its Funds grow this much more (the share of its accrual the treasury pays it, te_pa_pv_tax_week_value).
@@ -790,3 +805,65 @@ te_pa_bd_pv_value = {
 	if = { limit = { has_variable = te_pa_pv_ext } add = te_pa_bd_ext_points }
 	if = { limit = { has_variable = te_pa_pv_llc } add = te_pa_bd_llc_points }
 }
+
+# ---------------------------------------------------------------------------
+# The firm liabilities of 2026-12-08 (PR 3 of the owner's eight-a-side plan; private_actors_config.PV_GRANTS' scr, util,
+# lcd and pol)
+# ---------------------------------------------------------------------------
+
+# Investment Screening: its concessions' ceilings this much lower (te_pa_ct_cn_pv_value), and Security Abroad's
+# pressure times this (te_pa_p_abroad_value). It opens no concession (te_pa_cn_may_look, te_pa_dv_can_concession,
+# te_pa_hr_fits_hcn) and petitions for no protection abroad (te_pa_can_declare_protection, te_pa_pr_can_nat_petition).
+te_pa_pv_scr_cn_ceiling = 15
+te_pa_pv_scr_press_mult = 0.5
+# Company scope. Security Abroad's pressure factor.
+te_pa_pv_scr_press_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_pv_scr }
+		value = te_pa_pv_scr_press_mult
+	}
+}
+
+# Public Utility Designation: its cartel's ceiling held to this (te_pa_ct_cartel_pv_value), Dominance's pressure times
+# the factor (te_pa_p_dominance_value), and by agreement Survival's too, the regulated return (te_pa_p_survival_value).
+te_pa_pv_util_cartel_cap = 20
+te_pa_pv_util_press_mult = 0.5
+# Company scope. The cartel ceiling's term under a designation: what takes the other terms down to the cap, at most 0.
+# Licensing's cut counts among the others, so the ceiling is the cap or less, as a law's cap holds a town's
+# (te_pa_ct_town_law_value).
+te_pa_pv_util_cartel_cut_value = {
+	value = te_pa_pv_util_cartel_cap
+	subtract = te_pa_ct_cartel_power_value
+	subtract = te_pa_ct_cartel_ru_value
+	subtract = te_pa_ct_cartel_ip_value
+	if = {
+		limit = { has_variable = te_pa_pv_ip }
+		add = te_pa_pv_ip_ceiling
+	}
+	max = 0
+}
+# Company scope. Dominance's pressure factor.
+te_pa_pv_util_dom_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_pv_util }
+		value = te_pa_pv_util_press_mult
+	}
+}
+# Company scope. Survival's pressure factor: the regulated return, only by agreement.
+te_pa_pv_util_surv_value = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_pa_pv_util
+			has_variable = te_pa_pv_util_neg
+		}
+		value = te_pa_pv_util_press_mult
+	}
+}
+
+# The Political Activity Bar: A Friendly Law's pressure times this (te_pa_pv_law_press_mult). No campaign money
+# (te_pa_cm_allowed), no petition (te_pa_can_declare_law) and no campaign for a law (te_pa_camp_may_begin,
+# te_pa_camp_keeps).
+te_pa_pv_pol_law_mult = 0.5

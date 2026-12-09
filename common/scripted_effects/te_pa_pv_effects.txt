@@ -16,6 +16,9 @@
 #   te_pa_pv_tax          the month it was given a Tax Exemption (the same)
 #   te_pa_pv_tax_paid     the month the exemption's payments were last credited to its Funds (te_pa_pv_pay_settle)
 #   te_pa_pv_llc          the month it was given a Limited Liability Charter (the same)
+#   te_pa_pv_scr, te_pa_pv_util, te_pa_pv_lcd, te_pa_pv_pol  the month a firm liability of 2026-12-08 was imposed
+#                         (Investment Screening, Public Utility Designation, the Labor Consent Decree, the Political
+#                         Activity Bar); the first three's _neg and _ask as Special Oversight's
 # On an organization (its record, mirrored: private_actors_config.ORG_RECORD_PV):
 #   te_pa_pv_pat          the month it was given patronage appointments (§ 7.2, grant 1, call 6)
 #   te_pa_pv_ai_again     as a firm's
@@ -58,6 +61,13 @@
 #   560 is given a Limited Liability Charter by its government
 #   561 loses its limited liability: its government revoked it
 #   562 loses its limited liability: no law in force allows one (no cost)
+# The firm liabilities of 2026-12-08 (563-582), each two-mode one by agreement, imposed, lifted, enforced at te_pa.480
+# and let lapse there, in that order:
+#   563-567 Investment Screening
+#   568-572 Public Utility Designation; 573 it ends: the firm is no utility, or Laissez-Faire is in force (no cost)
+#   574-578 the Labor Consent Decree; 579 it ends: private ownership has ended (no cost)
+#   580 is barred from political activity by its government; 581 the bar is lifted
+#   582 turns its harsh company town mild under its decree (te_pa_pv_lcd_soften)
 
 # ---------------------------------------------------------------------------
 # The upkeep: four country modifiers and the resentful groups' (§ 5.1)
@@ -280,6 +290,22 @@ te_pa_pv_month = {
 		every_company = {
 			limit = { has_variable = te_pa_pv_llc }
 			te_pa_pv_grant_end = { VAR = te_pa_pv_llc VERB = 562 }
+		}
+	}
+	# The firm liabilities of 2026-12-08: a utility designation where the firm is no utility or the law lets the state
+	# set no prices, a labor consent decree where private ownership has ended.
+	every_company = {
+		limit = {
+			has_variable = te_pa_pv_util
+			te_pa_pv_util_fits = no
+		}
+		te_pa_pv_liab_end = { ID = util VAR = te_pa_pv_util VERB = 573 }
+	}
+	if = {
+		limit = { te_pa_pv_proc_law = no }
+		every_company = {
+			limit = { has_variable = te_pa_pv_lcd }
+			te_pa_pv_liab_end = { ID = lcd VAR = te_pa_pv_lcd VERB = 579 }
 		}
 	}
 	# Package 3: a Golden Share ends where private ownership has ended (§ 7.2, grant 5's gate), and Special Oversight
@@ -796,6 +822,22 @@ te_pa_pv_llc_grant = {
 	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
+# Company scope, a town's quarter (te_pa_town_quarter, its record loaded): under a Labor Consent Decree (2026-12-08) a
+# harsh town turns mild, as five years of welfare would make it (te_pa_town_make_mild), with a line of its own (582).
+# The decree's other half, that none turns harsh or is founded harsh, is te_pa_town_harsh_open's.
+te_pa_pv_lcd_soften = {
+	if = {
+		limit = {
+			has_variable = te_pa_pv_lcd
+			var:te_pa_town_harsh ?= 1
+		}
+		te_pa_drop = { VAR = te_pa_town_harsh }
+		te_pa_drop = { VAR = te_pa_town_harsh_q }
+		te_pa_drop = { VAR = te_pa_town_welfare_n }
+		te_pa_ledger_firm = { VERB = 582 }
+	}
+}
+
 # ---------------------------------------------------------------------------
 # Revoking a Monopoly Charter (§ 4.4: new; until the spec only a law that forbids monopolies ended one)
 # ---------------------------------------------------------------------------
@@ -1051,6 +1093,11 @@ te_pa_pv_resume = {
 		te_pa_month_shift = { VAR = te_pa_pv_tax_fv_month }
 		te_pa_month_shift = { VAR = te_pa_pv_llc_fv_month }
 		te_pa_month_shift = { VAR = te_pa_pv_tax_paid }
+		# The firm liabilities of 2026-12-08.
+		te_pa_month_shift = { VAR = te_pa_pv_scr }
+		te_pa_month_shift = { VAR = te_pa_pv_util }
+		te_pa_month_shift = { VAR = te_pa_pv_lcd }
+		te_pa_month_shift = { VAR = te_pa_pv_pol }
 		te_pa_month_shift = { VAR = te_pa_pv_ovs }
 		te_pa_month_shift = { VAR = te_pa_pv_gold }
 		te_pa_month_shift = { VAR = te_pa_pv_ip }
@@ -1086,6 +1133,16 @@ te_pa_pv_clear = {
 	te_pa_drop = { VAR = te_pa_pv_ip }
 	te_pa_drop = { VAR = te_pa_pv_ip_neg }
 	te_pa_drop = { VAR = te_pa_pv_ip_ask }
+	te_pa_drop = { VAR = te_pa_pv_scr }
+	te_pa_drop = { VAR = te_pa_pv_scr_neg }
+	te_pa_drop = { VAR = te_pa_pv_scr_ask }
+	te_pa_drop = { VAR = te_pa_pv_util }
+	te_pa_drop = { VAR = te_pa_pv_util_neg }
+	te_pa_drop = { VAR = te_pa_pv_util_ask }
+	te_pa_drop = { VAR = te_pa_pv_lcd }
+	te_pa_drop = { VAR = te_pa_pv_lcd_neg }
+	te_pa_drop = { VAR = te_pa_pv_lcd_ask }
+	te_pa_drop = { VAR = te_pa_pv_pol }
 	te_pa_drop = { VAR = te_pa_pv_ai_again }
 }
 
@@ -1201,6 +1258,9 @@ te_pa_pv_neg_turn = {
 	te_pa_pv_neg_charge = { ID = ovs VAR = te_pa_pv_ovs }
 	te_pa_pv_neg_charge = { ID = gold VAR = te_pa_pv_gold }
 	te_pa_pv_neg_charge = { ID = ip VAR = te_pa_pv_ip }
+	te_pa_pv_neg_charge = { ID = scr VAR = te_pa_pv_scr }
+	te_pa_pv_neg_charge = { ID = util VAR = te_pa_pv_util }
+	te_pa_pv_neg_charge = { ID = lcd VAR = te_pa_pv_lcd }
 }
 # Actor scope, its yearly turn: a negotiated liability's Favor charge (§ 5.6), spent quietly so the fade's grace doesn't
 # restart (call 29). Where its Favor can't cover the charge, nothing is paid and the liability waits on the
@@ -1279,7 +1339,7 @@ te_pa_pv_ask_month = {
 	}
 }
 # Actor scope: the first of its asked liabilities is staged on its country (te_pa_pv_ask_actor, te_pa_pv_ask_id: 1
-# ovs, 2 gold, 3 ovo, 4 ip) and the event fires.
+# ovs, 2 gold, 3 ovo, 4 ip, 5 scr, 6 util, 7 lcd) and the event fires.
 te_pa_pv_ask_stage = {
 	save_scope_as = te_pa_pv_ask_on
 	owner = {
@@ -1296,6 +1356,18 @@ te_pa_pv_ask_stage = {
 			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_ip_ask } }
 			set_variable = { name = te_pa_pv_ask_id value = 4 }
 		}
+		else_if = {
+			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_scr_ask } }
+			set_variable = { name = te_pa_pv_ask_id value = 5 }
+		}
+		else_if = {
+			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_util_ask } }
+			set_variable = { name = te_pa_pv_ask_id value = 6 }
+		}
+		else_if = {
+			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_lcd_ask } }
+			set_variable = { name = te_pa_pv_ask_id value = 7 }
+		}
 		else = {
 			set_variable = { name = te_pa_pv_ask_id value = 3 }
 		}
@@ -1304,7 +1376,8 @@ te_pa_pv_ask_stage = {
 }
 
 # Country scope (ROOT), scope:te_pa_act_firm the actor, te_pa.480's Enforce It: the asked liability (te_pa_pv_ask_id)
-# becomes coerced, at § 5.5's imposition (te_pa_pv_coerce_cost_firm or _org). Ledger 503, 508, 513 or 523.
+# becomes coerced, at § 5.5's imposition (te_pa_pv_coerce_cost_firm or _org). Ledger 503, 508, 513, 523, 566, 571 or
+# 577.
 te_pa_pv_enforce = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
@@ -1327,6 +1400,24 @@ te_pa_pv_enforce = {
 				te_pa_drop = { VAR = te_pa_pv_ip_ask }
 				te_pa_ledger_firm = { VERB = 523 }
 			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 5 } }
+				te_pa_drop = { VAR = te_pa_pv_scr_neg }
+				te_pa_drop = { VAR = te_pa_pv_scr_ask }
+				te_pa_ledger_firm = { VERB = 566 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 6 } }
+				te_pa_drop = { VAR = te_pa_pv_util_neg }
+				te_pa_drop = { VAR = te_pa_pv_util_ask }
+				te_pa_ledger_firm = { VERB = 571 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 7 } }
+				te_pa_drop = { VAR = te_pa_pv_lcd_neg }
+				te_pa_drop = { VAR = te_pa_pv_lcd_ask }
+				te_pa_ledger_firm = { VERB = 577 }
+			}
 			else = {
 				te_pa_drop = { VAR = te_pa_pv_ovo_neg }
 				te_pa_drop = { VAR = te_pa_pv_ovo_ask }
@@ -1346,7 +1437,7 @@ te_pa_pv_enforce = {
 }
 
 # Country scope (ROOT), scope:te_pa_act_firm the actor, te_pa.480's Let It Lapse: the asked liability ends at no cost.
-# Ledger 504, 509, 514 or 524.
+# Ledger 504, 509, 514, 524, 567, 572 or 578.
 te_pa_pv_lapse = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
@@ -1362,6 +1453,18 @@ te_pa_pv_lapse = {
 			else_if = {
 				limit = { root = { var:te_pa_pv_ask_id ?= 4 } }
 				te_pa_pv_liab_end = { ID = ip VAR = te_pa_pv_ip VERB = 524 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 5 } }
+				te_pa_pv_liab_end = { ID = scr VAR = te_pa_pv_scr VERB = 567 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 6 } }
+				te_pa_pv_liab_end = { ID = util VAR = te_pa_pv_util VERB = 572 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 7 } }
+				te_pa_pv_liab_end = { ID = lcd VAR = te_pa_pv_lcd VERB = 578 }
 			}
 			else = {
 				te_pa_pv_liab_end = { ID = ovo VAR = te_pa_pv_ovo VERB = 514 }

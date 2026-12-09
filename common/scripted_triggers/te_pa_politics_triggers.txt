@@ -62,6 +62,8 @@ te_pa_stake_is_enacting = {
 # cautious executive won't risk (te_pa_cm_secret_bold).
 te_pa_cm_allowed = {
 	owner = { te_pa_private_ownership_ended = no }
+	# The Political Activity Bar (2026-12-08).
+	NOT = { has_variable = te_pa_pv_pol }
 	trigger_if = {
 		limit = { owner = { te_pa_ef_public = yes } }
 		te_pa_v_bold >= te_pa_cm_secret_bold
@@ -383,6 +385,8 @@ te_pa_tariffs_settable = {
 # campaign or petition for in its country (te_pa_camp_law_allowed: the owner's rule of 2026-11-30, for now).
 te_pa_can_declare_law = {
 	te_pa_move_open = yes
+	# The Political Activity Bar (2026-12-08): no petition, for a law or a tariff.
+	NOT = { has_variable = te_pa_pv_pol }
 	te_pa_goal_score_value >= te_pa_pt_score
 	te_pa_v_conn >= te_pa_pt_conn
 	NOT = { has_variable = te_pa_pl_kind }

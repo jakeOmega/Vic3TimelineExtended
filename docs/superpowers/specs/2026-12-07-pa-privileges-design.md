@@ -751,6 +751,29 @@ after the fixes of #2473). The first wave added four firm privileges, each a tab
 With them came the AI's rule of § 10 (an actor's privileges weigh at most 3 with the new one's). An AI government
 grants none of the four yet.
 
+The second wave added four firm liabilities, each restraining what no earlier grant did: the firm's reach abroad, its
+prices as a utility, its workforce and its politics. The first three have both modes (8 Favor a year by agreement, 10%
+of a level's bureaucracy × size, and 50 authority only while coerced); the bar is imposed only. Their names are the
+owner's choices of 2026-12-08, American in spelling ("License").
+
+- **Investment Screening** (`scr`, weight 1; Foreign Trading License → Capital Export Controls → Investment Screening,
+  the owner: "I might just do Investment Screening for this last one"). No new concession and no petition for
+  protection abroad, its concessions' ceilings −15, Security of Its Assets Abroad's pressure × 0.5. Never beside the
+  Extraterritorial Charter.
+- **Public Utility Designation** (`util`, weight 1; Common Carrier Obligation → Public Utility Rate Order → Universal
+  Service Mandate). Only a firm in infrastructure or power, and not under Laissez-Faire; cheaper under Regulated
+  Utilities and Interventionism. Its cartel's ceiling held to 20, Dominance's pressure × 0.5, and by agreement a
+  regulated return: Survival's pressure × 0.5 as well.
+- **Labor Consent Decree** (`lcd`, weight 1; Factory Inspection Order → Workplace Compliance Monitor, the owner
+  dropping the middle name). Not under Command Economy or Cooperative Ownership. No harsh company town (a harsh one
+  turns mild at its quarter) and no strikebreaking. The Industrialists resent it imposed.
+- **Political Activity Bar** (`pol`, weight 1; Bar on Political Subscriptions → Lobbying Prohibition → Political
+  Spending Ban). Imposed only, 50 authority. No campaign money, no petition and no campaign for a law, A Friendly
+  Law's pressure × 0.5 (the owner: "Great ideas!"). Never beside a Council Seat. The proposal's "its press pushes no
+  law" is dropped: a firm's press works on its rivals' exposure, not on a law.
+
+An AI government imposes none of the four yet.
+
 ## 8. The overmighty actor
 
 The owner's cost "the actor growing stronger and harder to restrain" is the frame's real cap. One grant makes a

@@ -1,4 +1,4 @@
-"""Generate the AI telemetry probe: what every AI country has, does and decides, logged to debug.log.
+﻿"""Generate the AI telemetry probe: what every AI country has, does and decides, logged to debug.log.
 
 TEMPORARY (2026-11-15). The probe exists to show where the game's AI falls short in this mod, in the owner's order
 of importance: economic growth, technological advancement, legal modernization, military modernization, expansion.
@@ -839,6 +839,28 @@ PA_LEDGER = {
     560: ("state", "is given a limited liability charter by its government"),
     561: ("state", "loses its limited liability: its government revoked it"),
     562: ("outcome", "loses its limited liability: no law in force allows one"),
+    # The firm liabilities of 2026-12-08 (te_pa_pv_effects.txt, 563-582): Investment Screening, Public Utility
+    # Designation, the Labor Consent Decree, the Political Activity Bar
+    563: ("state", "accepts investment screening by agreement with its government"),
+    564: ("state", "is put under investment screening by its government against its will"),
+    565: ("state", "is freed of investment screening by its government"),
+    566: ("state", "stays under investment screening, now enforced against its will"),
+    567: ("state", "is freed of investment screening: its government let the agreement lapse"),
+    568: ("state", "accepts designation as a public utility by agreement with its government"),
+    569: ("state", "is designated a public utility by its government against its will"),
+    570: ("state", "is released from its utility designation by its government"),
+    571: ("state", "stays designated a public utility, now enforced against its will"),
+    572: ("state", "is released from its utility designation: its government let the agreement lapse"),
+    573: ("outcome", "is released from its utility designation: no longer a utility, or under Laissez-Faire"),
+    574: ("state", "accepts a labor consent decree by agreement with its government"),
+    575: ("state", "is put under a labor consent decree by its government against its will"),
+    576: ("state", "is released from its labor consent decree by its government"),
+    577: ("state", "stays under its labor consent decree, now enforced against its will"),
+    578: ("state", "is released from its labor consent decree: its government let the agreement lapse"),
+    579: ("outcome", "is released from its labor consent decree: private ownership has ended"),
+    580: ("state", "is barred from political activity by its government"),
+    581: ("state", "is freed of the bar on its political activity by its government"),
+    582: ("outcome", "makes its company town mild, as its labor consent decree requires"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

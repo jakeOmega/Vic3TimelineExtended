@@ -104,7 +104,8 @@ class TableTest(unittest.TestCase):
     def test_the_four_folded_and_the_champion(self):
         grants = {g.id: g for g in cfg.PV_GRANTS}
         self.assertEqual(list(grants), ["charter", "champ", "seat", "proc", "rsg", "ext", "tax", "llc", "ovs", "gold",
-                                        "ip", "levy", "recog", "pat", "media", "ovo", "thr", "ban"])
+                                        "ip", "levy", "scr", "util", "lcd", "pol", "recog", "pat", "media", "ovo",
+                                        "thr", "ban"])
         self.assertEqual({g.id: (g.kind, g.side, g.var) for g in cfg.PV_GRANTS}, {
             "charter": ("firm", "privilege", "te_pa_charter"),
             "champ": ("firm", "privilege", "te_pa_pv_champ"),
@@ -118,6 +119,10 @@ class TableTest(unittest.TestCase):
             "gold": ("firm", "liability", "te_pa_pv_gold"),
             "ip": ("firm", "liability", "te_pa_pv_ip"),
             "levy": ("firm", "liability", "te_pa_levy"),
+            "scr": ("firm", "liability", "te_pa_pv_scr"),
+            "util": ("firm", "liability", "te_pa_pv_util"),
+            "lcd": ("firm", "liability", "te_pa_pv_lcd"),
+            "pol": ("firm", "liability", "te_pa_pv_pol"),
             "recog": ("org", "privilege", "te_pa_org_recog"),
             "pat": ("org", "privilege", "te_pa_pv_pat"),
             "media": ("org", "privilege", "te_pa_pv_media"),
@@ -589,8 +594,10 @@ class SurfacesTest(unittest.TestCase):
                                       "te_pa_pv_media_revoke_sgui", "te_pa_pv_thr_imp_sgui", "te_pa_pv_thr_lift_sgui",
                                       *(f"te_pa_pv_{g}_{a}_sgui" for g in ("rsg", "ext", "tax", "llc")
                                         for a in ("grant", "revoke")),
-                                      *(f"te_pa_pv_{g}_{a}_sgui" for g in ("ovs", "gold", "ovo", "ip")
-                                        for a in ("neg", "imp", "lift"))})
+                                      *(f"te_pa_pv_{g}_{a}_sgui" for g in ("ovs", "gold", "ovo", "ip", "scr", "util",
+                                                                            "lcd")
+                                        for a in ("neg", "imp", "lift")),
+                                      "te_pa_pv_pol_imp_sgui", "te_pa_pv_pol_lift_sgui"})
         for sgui in sguis:
             with self.subTest(sgui=sgui):
                 home = org_card if sgui.startswith(("te_pa_pv_pat_", "te_pa_pv_ovo_", "te_pa_pv_media_",
@@ -604,7 +611,7 @@ class SurfacesTest(unittest.TestCase):
     def test_every_verb_has_its_line(self):
         custom = text(CUSTOM_LOC)
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
-        verbs = [*range(480, 494), *range(500, 518), *range(520, 533)]
+        verbs = [*range(480, 494), *range(500, 518), *range(520, 533), *range(563, 583)]
         for verb in verbs:
             with self.subTest(verb=verb):
                 self.assertRegex(custom, rf"var:te_pa_lg_verb_\$N\$ ?\?= {verb}\b|te_pa_ledger_verb_{verb}\b")
@@ -635,6 +642,9 @@ class SurfacesTest(unittest.TestCase):
         "ovs": ("te_pa_pv_ovs_neg_set_tt", "te_pa_pv_ovs_imp_set_tt"),
         "gold": ("te_pa_pv_gold_neg_set_tt", "te_pa_pv_gold_imp_set_tt"),
         "ip": ("te_pa_pv_ip_neg_set_tt", "te_pa_pv_ip_imp_set_tt"), "levy": ("te_pa_sa_levy_does_tt",),
+        "scr": ("te_pa_pv_scr_neg_set_tt", "te_pa_pv_scr_imp_set_tt"),
+        "util": ("te_pa_pv_util_neg_set_tt", "te_pa_pv_util_imp_set_tt"),
+        "lcd": ("te_pa_pv_lcd_neg_set_tt", "te_pa_pv_lcd_imp_set_tt"), "pol": ("te_pa_pv_pol_imp_set_tt",),
         "recog": ("te_pa_osa_recognize_does_tt",), "pat": ("te_pa_pv_pat_set_tt",),
         "media": ("te_pa_pv_media_set_tt",), "ovo": ("te_pa_pv_ovo_neg_set_tt", "te_pa_pv_ovo_imp_set_tt"),
         "thr": ("te_pa_pv_thr_imp_set_tt",), "ban": ("te_pa_osa_ban_does_tt",),
@@ -970,11 +980,16 @@ class PackageThreeTest(unittest.TestCase):
                       "te_pa_fv_by_pv_$ID$_neg WHY = spent } remove_variable = te_pa_fv_quiet",
                       flat(block("common/scripted_effects/te_pa_favor_effects.txt", "te_pa_fv_pv_charge")))
         self.assertIn("set_variable = { name = te_pa_pv_$ID$_ask value = 1 }", charge)
-        for g, where in (("ovs", block(PV_EFFECTS, "te_pa_pv_neg_turn")),
-                         ("gold", block(PV_EFFECTS, "te_pa_pv_neg_turn")),
-                         ("ovo", block(self.OSA_EFFECTS, "te_pa_org_turn"))):
+        # every agreed liability is charged at its actor's turn and has the Favor read the charge names: the
+        # read is undefined if missed, and three of the 2026-12-08 liabilities first shipped without it
+        turns = {"firm": flat(block(PV_EFFECTS, "te_pa_pv_neg_turn")),
+                 "org": flat(block(self.OSA_EFFECTS, "te_pa_org_turn"))}
+        agreed = [g for g in cfg.PV_GRANTS if g.side == "liability" and "negotiated" in g.modes]
+        self.assertTrue({"ovs", "gold", "ovo", "scr", "util", "lcd"} <= {g.id for g in agreed})
+        for grant in agreed:
+            g = grant.id
             with self.subTest(grant=g):
-                self.assertIn(f"te_pa_pv_neg_charge = {{ ID = {g} VAR = te_pa_pv_{g} }}", flat(where))
+                self.assertIn(f"te_pa_pv_neg_charge = {{ ID = {g} VAR = te_pa_pv_{g} }}", turns[grant.kind])
                 self.assertEqual(flat(block(PV_VALUES, f"te_pa_fv_by_pv_{g}_neg")),
                                  f"value = te_pa_gen_pv_{g}_neg_favor multiply = -1")
         self.assertIn("te_pa_pv_neg_turn = yes", flat(block(PV_EFFECTS, "te_pa_pv_turn")))
@@ -1234,10 +1249,13 @@ class PackageFourTest(unittest.TestCase):
         self.assertTrue(flat(block(self.TECH_VALUES, "te_pa_lab_ip_factor")).endswith(
             "if = { limit = { has_variable = te_pa_pv_ip } multiply = te_pa_pv_ip_edge_mult }"))
         # the two ceilings, each a term of its own on the hover
+        # (the cartel's term also holds a Public Utility's cap, the firm liabilities of 2026-12-08)
+        util = " if = { limit = { has_variable = te_pa_pv_util } add = te_pa_pv_util_cartel_cut_value }"
         for h, raw in (("lab", self.TECH_VALUES), ("cartel", "common/script_values/te_pa_trust_values.txt")):
             with self.subTest(ceiling=h):
                 self.assertEqual(flat(block(PV_VALUES, f"te_pa_ct_{h}_pv_value")),
-                                 "value = 0 if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }")
+                                 "value = 0 if = { limit = { has_variable = te_pa_pv_ip } subtract = te_pa_pv_ip_ceiling }"
+                                 + (util if h == "cartel" else ""))
                 self.assertIn(f"add = te_pa_ct_{h}_pv_value", flat(block(raw, f"te_pa_ct_{h}_raw")))
                 self.assertIn(f"te_pa_ct_do_$DO$ = {{ H = {h} T = pv }}",
                               flat(block("common/scripted_effects/te_pa_strength_effects.txt", f"te_pa_ct_terms_{h}")))

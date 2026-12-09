@@ -3497,6 +3497,19 @@ ICONS: dict[str, dict[str, dict]] = {
         "pv_llc": {"subject": "a round bronze shield with a raised rim standing in front of a small dark iron "
                               "strongbox", "seed": None,
                    "now": "gfx/interface/icons/private_actors_icons/boldness.dds"},
+        # The firm liabilities of 2026-12-08 (PR 3), unpainted the same way.
+        "pv_scr": {"subject": "a small open wooden crate of gold coins on a dock, a large brass magnifying glass held "
+                              "over it", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/move_abroad.dds"},
+        "pv_util": {"subject": "a dark steel electricity pylon with a plain brass price tag hanging from one of its "
+                               "arms on a short string", "seed": None,
+                    "now": "gfx/interface/icons/private_actors_icons/power.dds"},
+        "pv_lcd": {"subject": "a factory worker's grey cloth cap resting on a brown leather clipboard with a white "
+                              "checklist and a pencil", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_labor.dds"},
+        "pv_pol": {"subject": "a wooden ballot box with its slot sealed by a red wax seal and a strip of white tape, "
+                              "a small purse of coins beside it", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.

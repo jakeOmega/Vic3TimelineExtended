@@ -4254,6 +4254,7 @@ law_regulated_utilities = {
 		building_company_government_dividends_add = 0.10                    # stable utility revenues
 		building_group_bg_infrastructure_construction_efficiency_add = 0.25 # infrastructure is more efficient with centralized planning
 		country_wealth_concentration_economy_add = -5                       # Wealth Concentration's economic laws term (spec §4.2)
+		country_pv_util_cost_mult = -0.25                                   # Public Utility Designation's upkeep (2026-12-08)
 	}
 
 	ai_enact_weight_modifier = {

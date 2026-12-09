@@ -956,7 +956,9 @@ class DominanceEaseTest(unittest.TestCase):
         dom = list(items(goals["te_pa_p_dominance_value"][1]))
         keys = [k for k, _ in dom]
         self.assertLess(keys.index("add"), keys.index("multiply"))
-        self.assertEqual(dict(dom)["multiply"], "te_pa_p_dom_cartel_factor")
+        self.assertEqual(next(v for k, v in dom if k == "multiply"), "te_pa_p_dom_cartel_factor")
+        # then a Public Utility designation's (the firm liabilities of 2026-12-08)
+        self.assertEqual([v for k, v in dom if k == "multiply"], ["te_pa_p_dom_cartel_factor", "te_pa_pv_util_dom_value"])
         self.assertLess(keys.index("multiply"), keys.index("if"))
         # the plain sentence on the goal's hover on the firm's page (the goal's concept is at the 500 characters the
         # long-tooltip audit allows)

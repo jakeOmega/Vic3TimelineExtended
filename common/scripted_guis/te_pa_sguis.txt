@@ -471,6 +471,160 @@ te_pa_pv_llc_revoke_sgui = {
 	}
 }
 
+# Impose by agreement: Investment Screening (the firm liabilities of 2026-12-08; § 5.6).
+te_pa_pv_scr_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_scr_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_scr_neg_does_tt
+		te_pa_pv_impose_neg = { ID = scr VAR = te_pa_pv_scr VERB = 563 }
+	}
+}
+
+# Impose against its will: Investment Screening.
+te_pa_pv_scr_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_scr_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_scr_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = scr VAR = te_pa_pv_scr VERB = 564 KIND = firm }
+	}
+}
+
+# Lift: Investment Screening.
+te_pa_pv_scr_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_scr_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_scr_lift_does_tt
+		te_pa_pv_lift = { ID = scr VAR = te_pa_pv_scr VERB = 565 }
+	}
+}
+
+# Impose by agreement: Public Utility Designation (the firm liabilities of 2026-12-08; § 5.6).
+te_pa_pv_util_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_util_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_util_neg_does_tt
+		te_pa_pv_impose_neg = { ID = util VAR = te_pa_pv_util VERB = 568 }
+	}
+}
+
+# Impose against its will: Public Utility Designation.
+te_pa_pv_util_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_util_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_util_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = util VAR = te_pa_pv_util VERB = 569 KIND = firm }
+	}
+}
+
+# Lift: Public Utility Designation.
+te_pa_pv_util_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_util_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_util_lift_does_tt
+		te_pa_pv_lift = { ID = util VAR = te_pa_pv_util VERB = 570 }
+	}
+}
+
+# Impose by agreement: the Labor Consent Decree (the firm liabilities of 2026-12-08; § 5.6).
+te_pa_pv_lcd_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_lcd_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_lcd_neg_does_tt
+		te_pa_pv_impose_neg = { ID = lcd VAR = te_pa_pv_lcd VERB = 574 }
+	}
+}
+
+# Impose against its will: the Labor Consent Decree.
+te_pa_pv_lcd_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_lcd_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_lcd_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = lcd VAR = te_pa_pv_lcd VERB = 575 KIND = firm }
+	}
+}
+
+# Lift: the Labor Consent Decree.
+te_pa_pv_lcd_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_lcd_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_lcd_lift_does_tt
+		te_pa_pv_lift = { ID = lcd VAR = te_pa_pv_lcd VERB = 576 }
+	}
+}
+
+# Impose: the Political Activity Bar (the firm liabilities of 2026-12-08), imposed only, as the levy.
+te_pa_pv_pol_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pol_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pol_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = pol VAR = te_pa_pv_pol VERB = 580 KIND = firm }
+	}
+}
+
+# Lift: the Political Activity Bar.
+te_pa_pv_pol_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pol_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pol_lift_does_tt
+		te_pa_pv_lift = { ID = pol VAR = te_pa_pv_pol VERB = 581 }
+	}
+}
+
 # Give Patronage Appointments, from the grants card on an organization's page (§ 7.2, grant 1, call 6).
 te_pa_pv_pat_grant_sgui = {
 	scope = country

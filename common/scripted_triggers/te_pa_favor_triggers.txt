@@ -279,6 +279,8 @@ te_pa_fv_can_gov_row = {
 	# F9: where its firms keep no money, that is the one reason given.
 	trigger_if = {
 		limit = { te_pa_private_ownership_ended = no }
+		# A Political Activity Bar (2026-12-08) gives no campaign money (te_pa_cm_allowed), so it is named first.
+		te_pa_pv_row_lacks = { VAR = te_pa_pv_pol TT = te_pa_pv_seat_no_pol_tt }
 		custom_tooltip = {
 			text = te_pa_fv_gov_money_tt
 			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_cm_allowed = yes } }
