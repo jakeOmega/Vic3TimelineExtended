@@ -14018,7 +14018,7 @@
  te_pa_pvg_fund_mil:0 "[Concept('concept_te_pa_militancy','Militancy')]"
  te_pa_pvg_fund_mil_v:0 "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fund_mil')|0]#! lower"
  te_pa_pvg_fund_pay:0 "[concept_te_pa_funds]"
- te_pa_pvg_fund_pay_tt:0 "The treasury pays the organization half again what its dues bring in, each week, and the sum reaches its Funds each quarter. The payments above are what it pays now."
+ te_pa_pvg_fund_pay_tt:0 "Each week the treasury pays the organization #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fund_share')|%0]#! of what its dues bring in, and the sum reaches its Funds each quarter. The payments above are what it pays now."
  te_pa_pvg_fund_pay_v:0 "Half its dues again"
  te_pa_pvg_gold_bold:0 "[concept_te_pa_boldness]"
  te_pa_pvg_gold_bold_v:0 "#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! lower"

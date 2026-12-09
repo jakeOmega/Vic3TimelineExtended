@@ -520,6 +520,8 @@ def env_of(r: dict) -> dict:
            "te_pa_org_friction_kind": r["fric_kind"], "owner.has_variable:te_fr_xe": r["xe"] is not None,
            "var:te_pa_bold_t": r["bold"], "var:te_pa_force": r["force"], "var:te_pa_griev": r["griev"],
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
+           # a share of power (te_pa_org_has_voice): its group governs, or it holds Guaranteed Representation (2026-12-09)
+           "te_pa_org_has_voice": r["gov"] or r.get("rsv", False),
            "var:te_pa_posture": r["posture"], "var:te_pa_cycle": -1 if r["slump"] else 0,
            "te_history_month_index": 1000,
            # the privileges spec's Burden (te_pa_gen_values.txt): a ban is the organization's one liability, weight 2
@@ -643,8 +645,12 @@ class MilitancyTest(unittest.TestCase):
         self.assertIn("OR = { NOT = { has_variable = te_pa_org_shut_since } te_pa_org_not_shut = yes } } "
                       "set_variable = { name = te_pa_org_shut_since value = te_history_month_index }", shut)
         not_shut = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_not_shut"))
-        for reads in ("var:te_pa_ig_gov ?= 1", "te_pa_org_content = yes"):
+        for reads in ("te_pa_org_has_voice = yes", "te_pa_org_content = yes"):
             self.assertIn(reads, not_shut)
+        # a share of power: its group governs, or Guaranteed Representation's seats (2026-12-09)
+        voice = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_has_voice"))
+        for reads in ("var:te_pa_ig_gov ?= 1", "has_variable = te_pa_pv_rsv"):
+            self.assertIn(reads, voice)
         # The owner's "fail to get laws passed they want": a law in enactment, which may yet fail, resets nothing (the
         # review of A2a); a law its movement stands for resets the stamp when it passes (on_law_activated, ROOT the
         # law), behind the host's switch and the rule.

@@ -565,6 +565,8 @@ MA_STAGED_FIELDS: tuple = (
     # organizations (C): the challenger's own mark while the org_slots_largest self-check counts the other movements
     # that beat the slot (te_pa_org_selfcheck_slots_largest_arm)
     "te_pa_mv_slot_sc",
+    # Public Funding (2026-12-09): the quarter's credit while te_pa_pv_fund_settle pays it
+    "te_pa_pv_fund_credit",
 )
 
 # ---------------------------------------------------------------------------
