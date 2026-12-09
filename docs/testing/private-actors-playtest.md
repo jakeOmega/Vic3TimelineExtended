@@ -5282,14 +5282,15 @@ checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Noth
      1840 wide, 90% of the screen high, inside the screen with a margin on each side, the list at the left and the page
      filling the rest. Say if it is cut off at either edge, or leaves a gap at the foot of the page's scroll box.
 908. **Three columns.** A firm's page draws three columns of equal width with a gap between (the second pass of
-     2026-12-08, items 957 to 965): the head, currencies and holdings; the petition, Requests, The State's Actions,
-     goals, Market Power, Boldness and the interest-group ties; Privileges and Liabilities, property and recent lines.
+     2026-12-08, items 957 to 965, and the order of 2026-12-09, items 985 to 990): the head, currencies and holdings;
+     the petition, Requests, The State's Actions, the interest-group ties, goals, Boldness and Market Power;
+     Privileges and Liabilities, property and recent lines.
      Nothing overlaps or is cut at the right of the third, and no horizontal scrollbar. Say which column runs longest
      on a firm with three holdings and on one with all seven, closed and open, and whether any section looks in the
      wrong column; moving a section is one line in `te_pa_actor_page`.
 909. **A movement's page.** Open a movement actor (a Union or other organization): three columns as well, who it is,
-     its currencies, holdings and Locals; its petition, requests, actions, Aims, Militancy and Political Ties; its
-     Privileges and Liabilities and recent lines.
+     its currencies, holdings and Locals; its petition, requests, actions, Political Ties, Aims and Militancy (the
+     order of 2026-12-09); its Privileges and Liabilities and recent lines.
 910. **Drag.** Press on the window's header and drag. It moves with the mouse and the dim behind it stays put. Try a
      bare part of the body too, and a button, a scroll bar and the list (they should keep their own click). Drag it so
      it is partly off the screen, then let go: it stays there. Say if nothing moves, if the dim moves with it, or if the
@@ -5587,3 +5588,35 @@ let a few quarters pass outside an election. Nothing here has been seen in game.
 984. **Gives.** Regulatory Self-Governance's popup shows its bureaucracy row as "Gives 12 bureaucracy" (a positive
      figure), both before the grant and once held; its hover says it gives bureaucracy rather than taking it, at 10% of
      a level. The grant's line hover and its concept say "gives", with no negative upkeep anywhere.
+
+### The owner's notes of 2026-12-09: Goals, Market Power and Boldness closed, the middle column reordered (items 985 to 990; 2026-12-09)
+
+The owner, 2026-12-09: "make Goals/Aims, Market Power, and Boldness/Militancy collapsible and collapsed by default
+too"; the middle column's order "the actions you can take ... Next should be political ties and patronage. Then should
+be Goals/Aims, then Boldness/Militancy, then Market Power for firms"; and "moving the middle and right column down, so
+they start at the same vertical position as 'Posture' is on the left" (`private_actors.md` § The Window, "The page" and
+"Movement actors"). Nothing here has been seen in game.
+
+985. **The middle column's order.** A firm's page, top to bottom: the petition box while its petition runs, Requests,
+     The State's Actions, Political Ties, Goals, Boldness, Market Power. An organization's: its petition, Requests,
+     The State's Actions, Political Ties, Aims, Militancy.
+986. **The columns start at the posture.** On a firm's page and an organization's, the first heading of the middle
+     column and of the right column sit level with the posture's row at the left (the firm's "Posture:" and its three
+     buttons; an organization's posture line), under the name and its rule. Say if either sits a few pixels high or
+     low.
+987. **Goals closed.** A firm's Goals open closed: a drop-down arrow at the heading's left, "Goals" beside it, "Score"
+     at the right, and one row beneath, the goal the firm holds, ticked, with its score. Position and the other seven
+     goals are hidden. Click the arrow: the other goals and the Position lines open beneath; click again and they
+     close. A firm before its first turn on this build shows the heading alone. Hover the arrow: what it opens.
+988. **Market Power and Boldness closed.** Market Power closes to its heading and its headline line (its figure and
+     points), with "Not read yet" under it before the firm's first turn on this build; open, Hold, Reach and Reach's
+     parts (or the line for a good that cannot be traded). Boldness closes to its
+     heading and its Total bar with the ladder's three lines; open, its terms. On both headings the icon sits right of
+     the arrow and the name right of the icon, with nothing overlapping; the concept links still hover.
+989. **Aims and Militancy closed.** An organization's Aims close to the held aim's row ("Not read yet" before its first
+     turn); open, every aim its kind weighs. Its Militancy closes to its total with the lines up and down a stage;
+     open, its terms. Neither heading's arrow overlaps its name, and Militancy's heading still gives the whole table on
+     hover.
+990. **The flags are shared, a firm's apart from a movement's.** Open Goals on one firm's page, then click another
+     firm: its Goals are open too. An organization's Aims stay closed until opened there, and Boldness, Market Power
+     and Militancy each keep their own state.
