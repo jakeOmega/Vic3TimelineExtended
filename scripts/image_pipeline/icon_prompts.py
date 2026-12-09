@@ -3511,6 +3511,22 @@ ICONS: dict[str, dict[str, dict]] = {
         "pv_pol": {"subject": "a wooden ballot box with its slot sealed by a red wax seal and a strip of white tape, "
                               "a small purse of coins beside it", "seed": None,
                    "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
+        # The organization privileges of 2026-12-09 (PR 4), unpainted the same way.
+        "pv_excl": {"subject": "a single tall brass speaking trumpet standing upright on a dark wooden lectern, a "
+                               "plain green sash draped over the lectern", "seed": None,
+                    "now": "gfx/interface/icons/private_actors_icons/ohold_org.dds"},
+        "pv_fund": {"subject": "a small dark leather purse tied with a green ribbon resting on a plain stone treasury "
+                               "step, gold coins spilling from its mouth", "seed": None,
+                    "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_dep": {"subject": "a plain white cloth armband with a bright brass badge pinned to it, a short wooden "
+                              "baton lying across it", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/ohold_arm.dds"},
+        "pv_adm": {"subject": "a brass rubber stamp on a neat stack of cream forms, a small green ledger beside them",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_post.dds"},
+        "pv_rsv": {"subject": "a single dark wooden parliamentary bench seat with a green leather cushion and a small "
+                              "brass plate on its back", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/petition.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.

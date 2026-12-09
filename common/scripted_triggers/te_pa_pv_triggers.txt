@@ -563,6 +563,127 @@ te_pa_pv_row_ip_fits = {
 }
 
 # ---------------------------------------------------------------------------
+# The organization privileges of 2026-12-09 (PR 4 of the owner's eight-a-side plan): Exclusive Representation (excl),
+# Public Funding (fund), Auxiliary Deputization (dep), Delegated Administration (adm), Guaranteed Representation (rsv)
+# ---------------------------------------------------------------------------
+
+# Political movement scope, an organization. A rival of an Exclusive Representation: another organization backing the
+# same group holds it (the owner, 2026-12-09: "seems right"). Its group carries te_pa_pv_excl_ig while one of its
+# organizations holds it (te_pa_pv_ig_marks).
+te_pa_pv_excl_rival = {
+	NOT = { has_variable = te_pa_pv_excl }
+	var:te_pa_ma_ig ?= { has_variable = te_pa_pv_excl_ig }
+}
+# Political movement scope, an organization. Another recognized organization backs its group, so it can't be the
+# group's one body: its group counts two or more recognized organizations (te_pa_pv_recog_ig, te_pa_pv_ig_marks).
+te_pa_pv_excl_crowded = {
+	var:te_pa_ma_ig ?= {
+		has_variable = te_pa_pv_recog_ig
+		var:te_pa_pv_recog_ig >= 2
+	}
+}
+# Political movement scope, an organization. Another organization of its country is deputized (the owner, 2026-12-09:
+# Deputization's cuts fall on "all others"): its cells' and armed wing's ceilings are lower.
+te_pa_pv_dep_other = {
+	trigger_if = {
+		limit = { has_variable = te_pa_pv_dep }
+		owner ?= {
+			any_political_movement = {
+				count >= 2
+				has_variable = te_pa_pv_dep
+			}
+		}
+	}
+	trigger_else = {
+		owner ?= { any_political_movement = { has_variable = te_pa_pv_dep } }
+	}
+}
+
+# Political movement scope. Whether each still holds (te_pa_pv_org_fit_ends): Exclusive Representation and Delegated
+# Administration while it is recognized (recognition lapses at a ban and at Underground), Public Funding and
+# Deputization while it is open and not banned, Deputization and Guaranteed Representation not under Anarchy (Council
+# Seat's rule, te_pa_pv_seat_law), Guaranteed Representation while it is not banned.
+te_pa_pv_excl_fits = {
+	has_variable = te_pa_org_recog
+	NOT = { has_variable = te_pa_org_banned }
+}
+te_pa_pv_fund_fits = {
+	te_pa_osa_open_stage = yes
+	NOT = { has_variable = te_pa_org_banned }
+}
+te_pa_pv_dep_fits = {
+	te_pa_osa_open_stage = yes
+	NOT = { has_variable = te_pa_org_banned }
+	owner ?= { te_pa_pv_seat_law = yes }
+}
+te_pa_pv_adm_fits = {
+	has_variable = te_pa_org_recog
+	NOT = { has_variable = te_pa_org_banned }
+}
+te_pa_pv_rsv_fits = {
+	NOT = { has_variable = te_pa_org_banned }
+	owner ?= { te_pa_pv_seat_law = yes }
+}
+
+# The buttons (an organization's row, te_pa_osa_row_ours). Each condition a line of its own.
+te_pa_pv_can_excl_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_recognized_now TT = te_pa_osa_recognized_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_pv_excl_crowded TT = te_pa_pv_excl_alone_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_excl TT = te_pa_pv_no_excl_tt }
+}
+te_pa_pv_can_unexcl_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_excl TT = te_pa_pv_has_excl_tt }
+}
+te_pa_pv_can_fund_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_fund TT = te_pa_pv_no_fund_tt }
+}
+te_pa_pv_can_unfund_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_fund TT = te_pa_pv_has_fund_tt }
+}
+te_pa_pv_can_dep_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_seat_law_tt
+		te_pa_pv_seat_law = yes
+	}
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_dep TT = te_pa_pv_no_dep_tt }
+}
+te_pa_pv_can_undep_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_dep TT = te_pa_pv_has_dep_tt }
+}
+te_pa_pv_can_adm_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_recognized_now TT = te_pa_osa_recognized_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_adm TT = te_pa_pv_no_adm_tt }
+}
+te_pa_pv_can_unadm_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_adm TT = te_pa_pv_has_adm_tt }
+}
+te_pa_pv_can_rsv_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_seat_law_tt
+		te_pa_pv_seat_law = yes
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_no_rsv_tt }
+}
+te_pa_pv_can_unrsv_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rsv TT = te_pa_pv_has_rsv_tt }
+}
+
+# ---------------------------------------------------------------------------
 # The overmighty line (§ 8; package 5)
 # ---------------------------------------------------------------------------
 

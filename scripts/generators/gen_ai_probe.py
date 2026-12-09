@@ -861,6 +861,23 @@ PA_LEDGER = {
     580: ("state", "is barred from political activity by its government"),
     581: ("state", "is freed of the bar on its political activity by its government"),
     582: ("outcome", "makes its company town mild, as its labor consent decree requires"),
+    # The organization privileges of 2026-12-09 (te_pa_pv_effects.txt, 583-597): Exclusive Representation, Public
+    # Funding, Auxiliary Deputization, Delegated Administration, Guaranteed Representation
+    583: ("state", "is made its group's one representative by its government"),
+    584: ("state", "loses its exclusive representation: its government revoked it"),
+    585: ("outcome", "loses its exclusive representation: it is no longer recognized"),
+    586: ("state", "is given public funding by its government"),
+    587: ("state", "loses its public funding: its government revoked it"),
+    588: ("outcome", "loses its public funding: it is banned or has gone underground"),
+    589: ("state", "is deputized as an auxiliary by its government"),
+    590: ("state", "is stood down as an auxiliary: its government revoked its deputization"),
+    591: ("outcome", "is stood down as an auxiliary: it is banned, underground, or under anarchy"),
+    592: ("state", "is given a share of administration by its government"),
+    593: ("state", "loses its share of administration: its government revoked it"),
+    594: ("outcome", "loses its share of administration: it is no longer recognized"),
+    595: ("state", "is guaranteed representation by its government"),
+    596: ("state", "loses its guaranteed representation: its government revoked it"),
+    597: ("outcome", "loses its guaranteed representation: it is banned, or under anarchy"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

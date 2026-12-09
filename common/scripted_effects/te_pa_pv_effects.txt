@@ -21,12 +21,19 @@
 #                         Activity Bar); the first three's _neg and _ask as Special Oversight's
 # On an organization (its record, mirrored: private_actors_config.ORG_RECORD_PV):
 #   te_pa_pv_pat          the month it was given patronage appointments (§ 7.2, grant 1, call 6)
+#   te_pa_pv_excl, te_pa_pv_fund, te_pa_pv_dep, te_pa_pv_adm, te_pa_pv_rsv  the month an organization privilege of
+#                         2026-12-09 was granted (Exclusive Representation, Public Funding, Auxiliary Deputization,
+#                         Delegated Administration, Guaranteed Representation)
+#   te_pa_pv_fund_paid    the month the funding's payments were last credited to its Funds (te_pa_pv_fund_settle)
 #   te_pa_pv_ai_again     as a firm's
 # On the country:
 #   te_pa_pv_s_<axis>     the summed upkeep on each axis, the four modifiers' multipliers (kept: a multiplier is read
 #                         again after it is applied)
 #   te_pa_pv_s_bur_back   the bureaucracy given back, the net below 0 as a positive figure: te_pa_pv_bur_back's
 #                         multiplier
+# On an interest group (te_pa_pv_ig_marks; the organization privileges of 2026-12-09):
+#   te_pa_pv_excl_ig      one of its organizations holds Exclusive Representation (te_pa_pv_excl_rival)
+#   te_pa_pv_recog_ig     how many of its organizations are recognized (te_pa_pv_excl_crowded)
 #   te_pa_pv_v1           the save's migration has run (§ 7.2, call 22)
 #   te_pa_pv_v2           the firm privileges' migration has run: a firm that owns a country holds its charter abroad
 #   te_pa_pv_res_ig       on an interest group, staged while te_pa_gen_pv_resent_refresh sums the grants it resents
@@ -138,6 +145,9 @@ te_pa_pv_refresh_now = {
 				}
 				te_pa_gen_pv_resent_refresh = yes
 				te_pa_pv_patron_refresh = yes
+				# the organization privileges of 2026-12-09: their groups' marks, and Guaranteed Representation's clout
+				te_pa_pv_ig_marks = yes
+				te_pa_pv_rsv_refresh = yes
 			}
 		}
 	}
@@ -343,6 +353,21 @@ te_pa_pv_month = {
 			}
 		}
 		te_pa_pv_media_lapse = yes
+	}
+	# The organization privileges of 2026-12-09: each ends where it no longer holds (te_pa_pv_org_fit_ends; a ban, a
+	# recognition's end and a fall to Underground end them at once, and this is the net).
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			OR = {
+				has_variable = te_pa_pv_excl
+				has_variable = te_pa_pv_fund
+				has_variable = te_pa_pv_dep
+				has_variable = te_pa_pv_adm
+				has_variable = te_pa_pv_rsv
+			}
+		}
+		te_pa_pv_org_fit_ends = yes
 	}
 	# A negotiated liability whose Favor ran out goes to the player (te_pa.480), and a covert oversight's scandal runs
 	# its five years (§ 6.2).
@@ -637,6 +662,11 @@ te_pa_pv_org_quarter = {
 	}
 	else = {
 		te_pa_pv_media_clear = yes
+	}
+	# Public Funding (2026-12-09): what the treasury paid since the last credit.
+	if = {
+		limit = { has_variable = te_pa_pv_fund }
+		te_pa_pv_fund_settle = yes
 	}
 }
 
@@ -1047,6 +1077,11 @@ te_pa_pv_teardown = {
 	every_interest_group = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_resented }
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_patron }
+		# the organization privileges of 2026-12-09: Guaranteed Representation's clout and the groups' marks (the first
+		# pulse back sets both again)
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_rsv_clout }
+		te_pa_drop = { VAR = te_pa_pv_excl_ig }
+		te_pa_drop = { VAR = te_pa_pv_recog_ig }
 	}
 	every_political_movement = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm }
@@ -1723,5 +1758,217 @@ te_pa_pv_counter_ladder = {
 		else_if = { limit = { var:te_pa_pv_counter_w >= 0.75 } add_modifier = { name = te_pa_pv_counter multiplier = 0.75 } }
 		else_if = { limit = { var:te_pa_pv_counter_w >= 0.5 } add_modifier = { name = te_pa_pv_counter multiplier = 0.5 } }
 		else_if = { limit = { var:te_pa_pv_counter_w >= 0.25 } add_modifier = { name = te_pa_pv_counter multiplier = 0.25 } }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The organization privileges of 2026-12-09 (PR 4 of the owner's eight-a-side plan): Exclusive Representation (excl),
+# Public Funding (fund), Auxiliary Deputization (dep), Delegated Administration (adm), Guaranteed Representation (rsv).
+# Each grant is te_pa_pv_grant_set's and each revocation te_pa_pv_revoke's (the sguis), but Public Funding's, whose
+# payments settle first (the procurement contract's way). Ledger 583 to 597: each grant's grant, revoke and lapse.
+# ---------------------------------------------------------------------------
+
+# Country scope. The marks its groups carry for the organizations backing them: te_pa_pv_excl_ig while one holds
+# Exclusive Representation (its rivals, te_pa_pv_excl_rival), te_pa_pv_recog_ig how many are recognized
+# (te_pa_pv_excl_crowded). From the country's refresh, and where a recognition starts or ends (te_pa_osa_recog_core,
+# te_pa_osa_revoke, te_pa_osa_recog_lapse), so a button reads them current.
+te_pa_pv_ig_marks = {
+	every_interest_group = {
+		te_pa_drop = { VAR = te_pa_pv_excl_ig }
+		te_pa_drop = { VAR = te_pa_pv_recog_ig }
+	}
+	every_political_movement = {
+		limit = {
+			te_pa_osa_is_org = yes
+			OR = {
+				has_variable = te_pa_pv_excl
+				has_variable = te_pa_org_recog
+			}
+		}
+		if = {
+			limit = { has_variable = te_pa_pv_excl }
+			var:te_pa_ma_ig ?= { set_variable = te_pa_pv_excl_ig }
+		}
+		if = {
+			limit = { has_variable = te_pa_org_recog }
+			var:te_pa_ma_ig ?= {
+				if = {
+					limit = { NOT = { has_variable = te_pa_pv_recog_ig } }
+					set_variable = { name = te_pa_pv_recog_ig value = 0 }
+				}
+				change_variable = { name = te_pa_pv_recog_ig add = 1 }
+			}
+		}
+	}
+}
+
+# Country scope, the country's refresh (te_pa_pv_refresh_now, its one site): Guaranteed Representation's seats raise
+# its group's clout (te_pa_pv_rsv_clout, untimed, once however many of the group's organizations hold it), and a group
+# none of whose organizations holds it loses it.
+te_pa_pv_rsv_refresh = {
+	every_interest_group = {
+		set_variable = { name = te_pa_pv_rsv_ig value = 0 }
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			has_variable = te_pa_pv_rsv
+		}
+		var:te_pa_ma_ig ?= { set_variable = { name = te_pa_pv_rsv_ig value = 1 } }
+	}
+	every_interest_group = {
+		if = {
+			limit = { var:te_pa_pv_rsv_ig ?= 1 }
+			if = {
+				limit = { NOT = { has_modifier = te_pa_pv_rsv_clout } }
+				add_modifier = { name = te_pa_pv_rsv_clout }
+			}
+		}
+		else = {
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_rsv_clout }
+		}
+		remove_variable = te_pa_pv_rsv_ig
+	}
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Exclusive Representation.
+te_pa_pv_excl_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_excl_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_excl VERB = 583 ID = excl }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Public Funding. Its payments are credited from this
+# month (te_pa_pv_fund_paid).
+te_pa_pv_fund_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_fund_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_fund VERB = 586 ID = fund }
+			set_variable = { name = te_pa_pv_fund_paid value = te_history_month_index }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Political movement scope. The funding ends: what the treasury paid since its last credit reaches it first, then its
+# stamp and its payments' month go. VERB 587 revoked, 588 lapsed.
+te_pa_pv_fund_end = {
+	te_pa_pv_fund_settle = yes
+	te_pa_drop = { VAR = te_pa_pv_fund_paid }
+	te_pa_pv_grant_end = { VAR = te_pa_pv_fund VERB = $VERB$ }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Revoke the funding, at a privilege's revocation cost.
+te_pa_pv_fund_revoke = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_pv_revoke_cost = { ID = fund }
+		hidden_effect = { te_pa_pv_fund_end = { VERB = 587 } }
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Political movement scope. What the treasury paid the funding since its last credit (te_pa_pv_fund_due_value) reaches
+# its Funds as other income (a movement's Funds tally only dues and other), and its payments' month moves on. Behind the
+# staged figure, which a tooltip's walk never sets.
+te_pa_pv_fund_settle = {
+	if = {
+		limit = { has_variable = te_pa_pv_fund_paid }
+		set_variable = { name = te_pa_pv_fund_credit value = te_pa_pv_fund_due_value }
+		set_variable = { name = te_pa_pv_fund_paid value = te_history_month_index }
+	}
+	if = {
+		limit = { has_variable = te_pa_pv_fund_credit }
+		if = {
+			limit = { var:te_pa_pv_fund_credit > 0 }
+			te_pa_income = { AMOUNT = var:te_pa_pv_fund_credit SRC = other }
+		}
+		remove_variable = te_pa_pv_fund_credit
+	}
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Auxiliary Deputization. Its wing opens at its next
+# quarter (te_pa_osa_quarter's seed), as a wing reopens.
+te_pa_pv_dep_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_dep_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_dep VERB = 589 ID = dep }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Delegated Administration.
+te_pa_pv_adm_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_adm_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_adm VERB = 592 ID = adm }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Guaranteed Representation.
+te_pa_pv_rsv_grant = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = {
+			text = te_pa_pv_rsv_set_tt
+			te_pa_pv_grant_set = { VAR = te_pa_pv_rsv VERB = 595 ID = rsv }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Political movement scope, an organization. Each of the five that no longer holds (te_pa_pv_<id>_fits) ends at once,
+# at no cost, with its line (the lapse verbs): at a ban (te_pa_osa_ban), when its recognition is revoked or lapses
+# (te_pa_osa_revoke, te_pa_osa_recog_lapse), at a fall to Underground (te_pa_osa_stage_after), and each month
+# (te_pa_pv_month, the net, which also catches Anarchy). The country's refresh is the caller's, or the month's.
+te_pa_pv_org_fit_ends = {
+	if = {
+		limit = {
+			has_variable = te_pa_pv_excl
+			te_pa_pv_excl_fits = no
+		}
+		te_pa_pv_grant_end = { VAR = te_pa_pv_excl VERB = 585 }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_fund
+			te_pa_pv_fund_fits = no
+		}
+		te_pa_pv_fund_end = { VERB = 588 }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_dep
+			te_pa_pv_dep_fits = no
+		}
+		te_pa_pv_grant_end = { VAR = te_pa_pv_dep VERB = 591 }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_adm
+			te_pa_pv_adm_fits = no
+		}
+		te_pa_pv_grant_end = { VAR = te_pa_pv_adm VERB = 594 }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_rsv
+			te_pa_pv_rsv_fits = no
+		}
+		te_pa_pv_grant_end = { VAR = te_pa_pv_rsv VERB = 597 }
 	}
 }

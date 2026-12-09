@@ -165,7 +165,10 @@ te_pa_org_stand_neutral = {
 	if = { limit = { has_variable = te_pa_org_recog } add = te_pa_org_stand_recog }
 	# the privileges spec (§ 7.2, grant 6): State Media Access
 	if = { limit = { has_variable = te_pa_pv_media } add = te_pa_pv_media_stand }
-	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_org_stand_gov }
+	# the organization privileges of 2026-12-09: Delegated Administration, and Guaranteed Representation's seats,
+	# which count as in government (te_pa_org_has_voice: the term once, whichever gives it)
+	if = { limit = { has_variable = te_pa_pv_adm } add = te_pa_pv_adm_stand }
+	if = { limit = { te_pa_org_has_voice = yes } add = te_pa_org_stand_gov }
 	if = { limit = { has_variable = te_pa_org_banned } subtract = te_pa_org_stand_banned }
 	add = te_pa_osa_stand_convict_term
 	if = { limit = { te_pa_v_stage >= 4 } subtract = te_pa_org_stand_armed }

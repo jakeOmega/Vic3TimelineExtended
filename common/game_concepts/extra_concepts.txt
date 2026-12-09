@@ -511,6 +511,11 @@ concept_te_pa_pv_recog = {}
 concept_te_pa_pv_pat = {}
 concept_te_pa_pv_media = {}
 concept_te_pa_pv_thr = {}
+concept_te_pa_pv_excl = {}
+concept_te_pa_pv_fund = {}
+concept_te_pa_pv_dep = {}
+concept_te_pa_pv_adm = {}
+concept_te_pa_pv_rsv = {}
 concept_te_pa_pv_ban = {}
 # Issue #2453 (the owner's play-test note of 2026-12-08: a mod term that's only named, never explained, is as helpful as
 # "we give the firm a sproink"): the terms the grant concepts and the privilege lines name. An organization's militancy

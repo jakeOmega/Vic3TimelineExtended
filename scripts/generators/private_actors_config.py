@@ -282,7 +282,12 @@ ORG_RECORD_READ: tuple = (
 # ORG_RECORD_READ's. The test holds every organization grant of PV_GRANTS to the mirror.
 ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_media", "te_pa_pv_thr", "te_pa_pv_ai_again",
                         # the month each of its privileges last paid its Favor (te_pa_pv_grant_pay, issue #2455)
-                        "te_pa_pv_pat_fv_month", "te_pa_pv_media_fv_month")
+                        "te_pa_pv_pat_fv_month", "te_pa_pv_media_fv_month",
+                        # the organization privileges of 2026-12-09, their Favor's months, and Public Funding's
+                        # payments' month (te_pa_pv_fund_paid)
+                        "te_pa_pv_excl", "te_pa_pv_fund", "te_pa_pv_dep", "te_pa_pv_adm", "te_pa_pv_rsv",
+                        "te_pa_pv_excl_fv_month", "te_pa_pv_fund_fv_month", "te_pa_pv_dep_fv_month",
+                        "te_pa_pv_adm_fv_month", "te_pa_pv_rsv_fv_month", "te_pa_pv_fund_paid")
 # Its grants' flags, mirrored but no month (package 3): a negotiated Special Oversight (te_pa_pv_ovo_neg), one whose
 # Favor ran out and waits on the government's answer (te_pa_pv_ovo_ask), and a covert one exposed (te_pa_pv_ovo_out);
 # package 4's covert throttling exposed (te_pa_pv_thr_out).
@@ -560,6 +565,8 @@ MA_STAGED_FIELDS: tuple = (
     # organizations (C): the challenger's own mark while the org_slots_largest self-check counts the other movements
     # that beat the slot (te_pa_org_selfcheck_slots_largest_arm)
     "te_pa_mv_slot_sc",
+    # Public Funding (2026-12-09): the quarter's credit while te_pa_pv_fund_settle pays it
+    "te_pa_pv_fund_credit",
 )
 
 # ---------------------------------------------------------------------------
@@ -2435,6 +2442,40 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_media_1", "te_pa_pv_name_media_2", "te_pa_pv_name_media_3"),
             why="State Media Access (§ 7.2, grant 6): its movement's attraction +0.10, more with Mass Media and Social "
                 "Media, Standing's anchor +10; dearer, and legitimacy, under the laws that protect speech"),
+    # The organization privileges of 2026-12-09 (PR 4 of the owner's eight-a-side plan): a monopoly of
+    # representation, money, a policing role, a share of administration and a guaranteed voice. The owner's answers:
+    # Deputization's cuts fall on every other organization, Exclusive Representation's rivals are the organizations
+    # backing the same group, Delegated Administration gives bureaucracy and Guaranteed Representation counts as in
+    # government.
+    PvGrant("excl", "org", "privilege", "te_pa_pv_excl", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
+            pays_favor=True, resented_by="demand_hostile", law_priced=True,
+            names=("te_pa_pv_name_excl_1", "te_pa_pv_name_excl_2", "te_pa_pv_name_excl_3"),
+            why="Exclusive Representation: the one body the state deals with for its group. Its open body's ceiling "
+                "+20, its dues x1.5, militancy -5; every other organization backing its group has its open body's "
+                "ceiling -15 and can't be recognized. Only for a recognized organization whose group no other "
+                "recognized organization backs; cheaper under Corporatized Unions"),
+    PvGrant("fund", "org", "privilege", "te_pa_pv_fund", 1, upkeep=(("exp", "te_pa_pv_fund_week_value"),),
+            revoke=(2, -20, -2), pays_favor=True, resented_by="demand_hostile",
+            names=("te_pa_pv_name_fund_1", "te_pa_pv_name_fund_2", "te_pa_pv_name_fund_3"),
+            why="Public Funding: the treasury pays it half its dues again each year, credited at its quarter, and "
+                "militancy -5; only at Moderate or Militant"),
+    PvGrant("dep", "org", "privilege", "te_pa_pv_dep", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
+            pays_favor=True, resented_by="demand_hostile",
+            names=("te_pa_pv_name_dep_1", "te_pa_pv_name_dep_2", "te_pa_pv_name_dep_3"),
+            why="Auxiliary Deputization: its armed wing a lawful auxiliary. The wing is open at any stage and never "
+                "secret, its ceiling +20, and its leaders can't be prosecuted; every other organization's cells and "
+                "armed wing have their ceilings -10. Only at Moderate or Militant, not under Anarchy"),
+    PvGrant("adm", "org", "privilege", "te_pa_pv_adm", 2, upkeep=(("bur", -0.15),), revoke=(3, -30, -3),
+            pays_favor=True, resented_by="demand_hostile",
+            names=("te_pa_pv_name_adm_1", "te_pa_pv_name_adm_2", "te_pa_pv_name_adm_3"),
+            why="Delegated Administration: it runs services for its members. It gives bureaucracy back, its open "
+                "body's ceiling +15, Connections faster, Standing +10, militancy -10; only for a recognized "
+                "organization"),
+    PvGrant("rsv", "org", "privilege", "te_pa_pv_rsv", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
+            pays_favor=True, resented_by="demand_hostile",
+            names=("te_pa_pv_name_rsv_1", "te_pa_pv_name_rsv_2", "te_pa_pv_name_rsv_3"),
+            why="Guaranteed Representation: seats of its own. It counts as in government for its militancy and its "
+                "Standing, its group's clout +10%, and half the wait after a refused Demand; not under Anarchy"),
     PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 0.2), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             covert_law="te_pa_pv_ovo_covert_law",
@@ -2565,6 +2606,26 @@ PV_PICKER: tuple = (
            (("grant", "te_pa_pv_media_grant_sgui", "te_pa_pv_media_grant_btn", "te_pa_pv_media_grant_btn_tt"),
             ("revoke", "te_pa_pv_media_revoke_sgui", "te_pa_pv_media_revoke_btn", "te_pa_pv_media_revoke_btn_tt")),
            year_rows=(("attract", True), ("stand", False))),
+    PvPick("excl", _ICONS + "private_actors_icons/pv_excl.dds",
+           (("grant", "te_pa_pv_excl_grant_sgui", "te_pa_pv_excl_grant_btn", "te_pa_pv_excl_grant_btn_tt"),
+            ("revoke", "te_pa_pv_excl_revoke_sgui", "te_pa_pv_excl_revoke_btn", "te_pa_pv_excl_revoke_btn_tt")),
+           year_rows=(("ceil", True), ("dues", False), ("mil", False), ("rivals", True))),
+    PvPick("fund", _ICONS + "private_actors_icons/pv_fund.dds",
+           (("grant", "te_pa_pv_fund_grant_sgui", "te_pa_pv_fund_grant_btn", "te_pa_pv_fund_grant_btn_tt"),
+            ("revoke", "te_pa_pv_fund_revoke_sgui", "te_pa_pv_fund_revoke_btn", "te_pa_pv_fund_revoke_btn_tt")),
+           year_rows=(("pay", True), ("mil", False))),
+    PvPick("dep", _ICONS + "private_actors_icons/pv_dep.dds",
+           (("grant", "te_pa_pv_dep_grant_sgui", "te_pa_pv_dep_grant_btn", "te_pa_pv_dep_grant_btn_tt"),
+            ("revoke", "te_pa_pv_dep_revoke_sgui", "te_pa_pv_dep_revoke_btn", "te_pa_pv_dep_revoke_btn_tt")),
+           year_rows=(("arm", True), ("immune", False), ("others", True))),
+    PvPick("adm", _ICONS + "private_actors_icons/pv_adm.dds",
+           (("grant", "te_pa_pv_adm_grant_sgui", "te_pa_pv_adm_grant_btn", "te_pa_pv_adm_grant_btn_tt"),
+            ("revoke", "te_pa_pv_adm_revoke_sgui", "te_pa_pv_adm_revoke_btn", "te_pa_pv_adm_revoke_btn_tt")),
+           year_rows=(("ceil", False), ("conn", False), ("stand", False), ("mil", False))),
+    PvPick("rsv", _ICONS + "private_actors_icons/pv_rsv.dds",
+           (("grant", "te_pa_pv_rsv_grant_sgui", "te_pa_pv_rsv_grant_btn", "te_pa_pv_rsv_grant_btn_tt"),
+            ("revoke", "te_pa_pv_rsv_revoke_sgui", "te_pa_pv_rsv_revoke_btn", "te_pa_pv_rsv_revoke_btn_tt")),
+           year_rows=(("gov", True), ("clout", False), ("wait", False))),
     PvPick("ovo", _ICONS + "private_actors_icons/pv_ovo.dds",
            (("neg", "te_pa_pv_ovo_neg_sgui", "te_pa_pv_ovo_neg_btn", "te_pa_pv_ovo_neg_btn_tt"),
             ("imp", "te_pa_pv_ovo_imp_sgui", "te_pa_pv_ovo_imp_btn", "te_pa_pv_ovo_imp_btn_tt"),

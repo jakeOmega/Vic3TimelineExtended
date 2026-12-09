@@ -202,7 +202,7 @@ class PrivateActorsIconsTest(unittest.TestCase):
 # The grants whose icon awaits a paint run (the image pipeline runs on the owner's machine): each draws a byte copy of a
 # Private Actors icon of its theme at its own path, and its prompt has no seed yet. A grant leaves the set when its
 # painted pick is committed.
-AWAITING_PAINT = {"rsg", "ext", "tax", "llc", "scr", "util", "lcd", "pol"}
+AWAITING_PAINT = {"rsg", "ext", "tax", "llc", "scr", "util", "lcd", "pol", "excl", "fund", "dep", "adm", "rsv"}
 
 
 class GrantPickerIconsTest(unittest.TestCase):

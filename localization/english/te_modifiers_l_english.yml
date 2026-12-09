@@ -317,6 +317,8 @@
  country_policy_rate_floor_add_desc:0 "The lowest rate your central bank is able to set. Normally nothing below zero: charge savers to keep money in a bank and they will keep it in cash instead. A currency with no cash to keep can be pushed past that point."
  country_pv_champ_cost_mult:0 "National Champion Upkeep"
  country_pv_champ_cost_mult_desc:0 "How much more or less authority each National Champion takes. A champion never costs less than a quarter of its base."
+ country_pv_excl_cost_mult:0 "Exclusive Representation Upkeep"
+ country_pv_excl_cost_mult_desc:0 "How much more or less authority each organization with exclusive representation takes."
  country_pv_gold_cost_mult:0 "Golden Share Upkeep"
  country_pv_gold_cost_mult_desc:0 "How much more or less bureaucracy each golden share the state holds in a firm takes."
  country_pv_ip_cost_mult:0 "Compulsory Licensing Upkeep"

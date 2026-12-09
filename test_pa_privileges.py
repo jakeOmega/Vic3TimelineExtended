@@ -104,8 +104,8 @@ class TableTest(unittest.TestCase):
     def test_the_four_folded_and_the_champion(self):
         grants = {g.id: g for g in cfg.PV_GRANTS}
         self.assertEqual(list(grants), ["charter", "champ", "seat", "proc", "rsg", "ext", "tax", "llc", "ovs", "gold",
-                                        "ip", "levy", "scr", "util", "lcd", "pol", "recog", "pat", "media", "ovo",
-                                        "thr", "ban"])
+                                        "ip", "levy", "scr", "util", "lcd", "pol", "recog", "pat", "media", "excl",
+                                        "fund", "dep", "adm", "rsv", "ovo", "thr", "ban"])
         self.assertEqual({g.id: (g.kind, g.side, g.var) for g in cfg.PV_GRANTS}, {
             "charter": ("firm", "privilege", "te_pa_charter"),
             "champ": ("firm", "privilege", "te_pa_pv_champ"),
@@ -126,6 +126,11 @@ class TableTest(unittest.TestCase):
             "recog": ("org", "privilege", "te_pa_org_recog"),
             "pat": ("org", "privilege", "te_pa_pv_pat"),
             "media": ("org", "privilege", "te_pa_pv_media"),
+            "excl": ("org", "privilege", "te_pa_pv_excl"),
+            "fund": ("org", "privilege", "te_pa_pv_fund"),
+            "dep": ("org", "privilege", "te_pa_pv_dep"),
+            "adm": ("org", "privilege", "te_pa_pv_adm"),
+            "rsv": ("org", "privilege", "te_pa_pv_rsv"),
             "ovo": ("org", "liability", "te_pa_pv_ovo"),
             "thr": ("org", "liability", "te_pa_pv_thr"),
             "ban": ("org", "liability", "te_pa_org_banned"),
@@ -592,7 +597,8 @@ class SurfacesTest(unittest.TestCase):
                                       "te_pa_pv_proc_revoke_sgui", "te_pa_pv_pat_grant_sgui",
                                       "te_pa_pv_pat_revoke_sgui", "te_pa_pv_media_grant_sgui",
                                       "te_pa_pv_media_revoke_sgui", "te_pa_pv_thr_imp_sgui", "te_pa_pv_thr_lift_sgui",
-                                      *(f"te_pa_pv_{g}_{a}_sgui" for g in ("rsg", "ext", "tax", "llc")
+                                      *(f"te_pa_pv_{g}_{a}_sgui" for g in ("rsg", "ext", "tax", "llc", "excl", "fund",
+                                                                            "dep", "adm", "rsv")
                                         for a in ("grant", "revoke")),
                                       *(f"te_pa_pv_{g}_{a}_sgui" for g in ("ovs", "gold", "ovo", "ip", "scr", "util",
                                                                             "lcd")
@@ -601,7 +607,8 @@ class SurfacesTest(unittest.TestCase):
         for sgui in sguis:
             with self.subTest(sgui=sgui):
                 home = org_card if sgui.startswith(("te_pa_pv_pat_", "te_pa_pv_ovo_", "te_pa_pv_media_",
-                                                    "te_pa_pv_thr_")) else card
+                                                    "te_pa_pv_thr_", "te_pa_pv_excl_", "te_pa_pv_fund_",
+                                                    "te_pa_pv_dep_", "te_pa_pv_adm_", "te_pa_pv_rsv_")) else card
                 at = home.index(f"GetScriptedGui('{sgui}')")
                 slot = home[:at][home[:at].rindex("blockoverride "):]
                 self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "slot_button"')), sgui)
@@ -611,7 +618,7 @@ class SurfacesTest(unittest.TestCase):
     def test_every_verb_has_its_line(self):
         custom = text(CUSTOM_LOC)
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
-        verbs = [*range(480, 494), *range(500, 518), *range(520, 533), *range(563, 583)]
+        verbs = [*range(480, 494), *range(500, 518), *range(520, 533), *range(563, 583), *range(583, 598)]
         for verb in verbs:
             with self.subTest(verb=verb):
                 self.assertRegex(custom, rf"var:te_pa_lg_verb_\$N\$ ?\?= {verb}\b|te_pa_ledger_verb_{verb}\b")
@@ -646,7 +653,9 @@ class SurfacesTest(unittest.TestCase):
         "util": ("te_pa_pv_util_neg_set_tt", "te_pa_pv_util_imp_set_tt"),
         "lcd": ("te_pa_pv_lcd_neg_set_tt", "te_pa_pv_lcd_imp_set_tt"), "pol": ("te_pa_pv_pol_imp_set_tt",),
         "recog": ("te_pa_osa_recognize_does_tt",), "pat": ("te_pa_pv_pat_set_tt",),
-        "media": ("te_pa_pv_media_set_tt",), "ovo": ("te_pa_pv_ovo_neg_set_tt", "te_pa_pv_ovo_imp_set_tt"),
+        "media": ("te_pa_pv_media_set_tt",), "excl": ("te_pa_pv_excl_set_tt",), "fund": ("te_pa_pv_fund_set_tt",),
+        "dep": ("te_pa_pv_dep_set_tt",), "adm": ("te_pa_pv_adm_set_tt",), "rsv": ("te_pa_pv_rsv_set_tt",),
+        "ovo": ("te_pa_pv_ovo_neg_set_tt", "te_pa_pv_ovo_imp_set_tt"),
         "thr": ("te_pa_pv_thr_imp_set_tt",), "ban": ("te_pa_osa_ban_does_tt",),
     }
 
@@ -1556,12 +1565,85 @@ class PackageFiveTest(unittest.TestCase):
         self.assertIn("**The overmighty line**", text("docs/systems/mod_systems/private_actors.md"))
 
 
+class OrganizationPrivilegesTest(unittest.TestCase):
+    """The five organization privileges of 2026-12-09 (PR 4 of the owner's eight-a-side plan): an organization holds
+    eight, four of weight 2, so two of them reach the line; their hooks, the group marks and where each lapses."""
+
+    ORG_VALUES = "common/script_values/te_pa_org_values.txt"
+    OSA_VALUES = "common/script_values/te_pa_osa_values.txt"
+    OSA_EFFECTS = "common/scripted_effects/te_pa_osa_effects.txt"
+    OSA_TRIGGERS = "common/scripted_triggers/te_pa_osa_triggers.txt"
+    ORG_TRIGGERS = "common/scripted_triggers/te_pa_org_triggers.txt"
+    NEW = ("excl", "fund", "dep", "adm", "rsv")
+
+    def test_eight_privileges_and_two_of_them_reach_the_line(self):
+        org = [g for g in cfg.PV_GRANTS if g.kind == "org" and g.side == "privilege"]
+        self.assertEqual(len(org), 8)
+        heavy = sorted(g.weight for g in org if g.id in self.NEW)
+        line = numbers(PV_VALUES)["te_pa_pv_line"]
+        self.assertGreaterEqual(heavy[-1] + heavy[-2], line)
+        self.assertTrue(all(g.pays_favor and g.resented_by == "demand_hostile" for g in org if g.id in self.NEW))
+
+    def test_the_clout_figure_is_the_modifiers(self):
+        mod = re.search(r"te_pa_pv_rsv_clout = \{[^}]*interest_group_pol_str_mult = (-?[\d.]+)", text(MODIFIERS))
+        self.assertIsNotNone(mod)
+        self.assertEqual(float(mod.group(1)), numbers(PV_VALUES)["te_pa_pv_rsv_clout_share"])
+
+    def test_guaranteed_representation_counts_as_in_government(self):
+        voice = flat(block(self.ORG_TRIGGERS, "te_pa_org_has_voice"))
+        self.assertIn("var:te_pa_ig_gov ?= 1", voice)
+        self.assertIn("has_variable = te_pa_pv_rsv", voice)
+        self.assertIn("te_pa_org_has_voice = no", flat(block(self.ORG_VALUES, "te_pa_ml_lockout_value")))
+        self.assertIn("te_pa_org_has_voice = yes", flat(block(self.ORG_VALUES, "te_pa_ml_share_value")))
+        self.assertIn("te_pa_org_has_voice = yes", flat(block(self.OSA_VALUES, "te_pa_org_stand_neutral")))
+        self.assertIn("te_pa_org_has_voice = yes", flat(block(self.ORG_TRIGGERS, "te_pa_org_not_shut")))
+
+    def test_the_group_marks_and_the_clout_from_the_refresh(self):
+        now = flat(block(PV_EFFECTS, "te_pa_pv_refresh_now"))
+        self.assertIn("te_pa_pv_ig_marks = yes te_pa_pv_rsv_refresh = yes", now)
+        rsv = flat(block(PV_EFFECTS, "te_pa_pv_rsv_refresh"))
+        self.assertIn("add_modifier = { name = te_pa_pv_rsv_clout }", rsv)
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_rsv_clout }", rsv)
+        # a recognition made or ended moves the marks at once, not only at the month
+        for name in ("te_pa_osa_recog_core", "te_pa_osa_revoke", "te_pa_osa_recog_lapse"):
+            self.assertIn("owner ?= { te_pa_pv_ig_marks = yes }", flat(block(self.OSA_EFFECTS, name)), name)
+
+    def test_exclusive_representation_shuts_its_rivals_out(self):
+        rival = flat(block(PV_TRIGGERS, "te_pa_pv_excl_rival"))
+        self.assertIn("has_variable = te_pa_pv_excl_ig", rival)
+        for name in ("te_pa_osa_terms_recognizes", "te_pa_osa_can_recognize"):
+            self.assertIn("te_pa_pv_excl_rival = no", flat(block(self.OSA_TRIGGERS, name)), name)
+        self.assertIn("te_pa_pv_excl_rival_tt", flat(block(self.OSA_TRIGGERS, "te_pa_osa_recognize_row")))
+        self.assertIn("te_pa_pv_excl_dues_mult", flat(block("common/script_values/te_pa_ma_values.txt",
+                                                            "te_pa_ma_dues_year")))
+
+    def test_deputization_opens_the_wing_and_stops_a_case(self):
+        self.assertIn("has_variable = te_pa_pv_dep", flat(block(self.ORG_TRIGGERS, "te_pa_org_open_arm")))
+        self.assertIn("NOT = { has_variable = te_pa_pv_dep }", flat(block(self.OSA_TRIGGERS,
+                                                                           "te_pa_osa_can_prosecute")))
+        for name in ("te_pa_ct_cell_pv_value", "te_pa_ct_arm_pv_value"):
+            self.assertIn("te_pa_pv_dep_other = yes", flat(block(PV_VALUES, name)), name)
+
+    def test_each_lapses_where_it_no_longer_fits(self):
+        ends = flat(block(PV_EFFECTS, "te_pa_pv_org_fit_ends"))
+        for gid, verb in (("excl", 585), ("dep", 591), ("adm", 594), ("rsv", 597)):
+            self.assertIn(f"te_pa_pv_{gid}_fits = no", ends)
+            self.assertIn(f"te_pa_pv_grant_end = {{ VAR = te_pa_pv_{gid} VERB = {verb} }}", ends)
+        # Public Funding settles what it owes before it ends
+        self.assertIn("te_pa_pv_fund_end = { VERB = 588 }", ends)
+        self.assertIn("te_pa_pv_fund_settle = yes", flat(block(PV_EFFECTS, "te_pa_pv_fund_end")))
+        for name in ("te_pa_osa_revoke", "te_pa_osa_recog_lapse", "te_pa_osa_ban", "te_pa_osa_stage_after"):
+            self.assertIn("te_pa_pv_org_fit_ends = yes", flat(block(self.OSA_EFFECTS, name)), name)
+        self.assertIn("te_pa_pv_org_fit_ends = yes", flat(block(PV_EFFECTS, "te_pa_pv_month")))
+
+
 class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
     """Issue #2455, the owner's play-test note of 2026-12-08: a grant pays Favor, the authority upkeep is five times the
     first draft's, a contract reads its firm's levels as it is awarded, and the page shows the resting level."""
 
     # a contract weighs 1 since the owner's ruling of 2026-12-08 (2 until then), so it pays 10
-    PAYS = {"champ": 20, "seat": 10, "proc": 10, "rsg": 10, "ext": 20, "tax": 10, "llc": 10, "pat": 10, "media": 10}
+    PAYS = {"champ": 20, "seat": 10, "proc": 10, "rsg": 10, "ext": 20, "tax": 10, "llc": 10, "pat": 10, "media": 10,
+            "excl": 20, "fund": 10, "dep": 20, "adm": 20, "rsv": 20}
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
     def test_the_paying_privileges_pay_weight_times_ten(self):
@@ -1605,11 +1687,13 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
         for gid, var, verb in (("seat", "te_pa_pv_seat", 485), ("pat", "te_pa_pv_pat", 491),
                                ("media", "te_pa_pv_media", 526), ("proc", "te_pa_pv_proc", 487),
                                ("rsg", "te_pa_pv_rsg", 550), ("ext", "te_pa_pv_ext", 553), ("tax", "te_pa_pv_tax", 557),
-                               ("llc", "te_pa_pv_llc", 560)):
+                               ("llc", "te_pa_pv_llc", 560), ("excl", "te_pa_pv_excl", 583),
+                               ("fund", "te_pa_pv_fund", 586), ("dep", "te_pa_pv_dep", 589),
+                               ("adm", "te_pa_pv_adm", 592), ("rsv", "te_pa_pv_rsv", 595)):
             with self.subTest(grant=gid):
                 self.assertIn(f"te_pa_pv_grant_set = {{ VAR = {var} VERB = {verb} ID = {gid} }}", effects)
         # no other call reaches grant_set, so a liability's imposition pays nothing
-        self.assertEqual(len(re.findall(r"te_pa_pv_grant_set = \{ VAR", effects)), 10)
+        self.assertEqual(len(re.findall(r"te_pa_pv_grant_set = \{ VAR", effects)), 15)
 
     def test_the_stamps_wait_with_their_actor(self):
         resume = flat(block(PV_EFFECTS, "te_pa_pv_resume"))
@@ -1813,7 +1897,7 @@ class PickerGuiTest(unittest.TestCase):
         # below 0 (Regulatory Self-Governance's bureaucracy, held at max = 0).
         gui = text(PICKER_GUI)
         back = {(g.id, axis) for g in cfg.PV_GRANTS for axis, base in g.upkeep if not isinstance(base, str) and base < 0}
-        self.assertEqual(back, {("rsg", "bur")})
+        self.assertEqual(back, {("rsg", "bur"), ("adm", "bur")})
         held = list(re.finditer(r'text = "te_pa_pvgen_(\w+?)_upk_(\w+)_held_v"', gui))
         self.assertTrue(held)
         for m in held:

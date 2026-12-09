@@ -61,6 +61,14 @@ te_pa_pv_patron = {
 	interest_group_approval_add = 1
 }
 
+# On an interest group, untimed while an organization backing it holds Guaranteed Representation (te_pa_pv_rsv_refresh,
+# the one refresh site, from the country's; the organization privileges of 2026-12-09): its seats are the group's.
+# Once however many of the group's organizations hold it. Dropped when the rule is switched off (te_pa_pv_teardown).
+te_pa_pv_rsv_clout = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_pol_str_mult = 0.1
+}
+
 # On a movement, untimed while its organization holds patronage appointments (te_pa_pv_org_quarter, the one refresh
 # site; the privileges spec § 7.2, grant 1): its people in office calm it. Dropped when the movement dissolves
 # (te_pa_org_suspend) and when the rule is switched off (te_pa_pv_teardown).

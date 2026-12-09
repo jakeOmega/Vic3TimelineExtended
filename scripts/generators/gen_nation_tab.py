@@ -379,6 +379,7 @@ NOT_ON_COUNTRY = {
     # Private Actors' privileges: a group's resentment of the grants (te_pa_pv_resent_ladder)
     "te_pa_pv_resented": "interest groups",
     "te_pa_pv_patron": "interest groups",
+    "te_pa_pv_rsv_clout": "interest groups",
     "te_pa_pv_seat_calm": "political movements",
     # Private Actors' privileges (packages 4 and 5): State Media Access's and Targeted Throttling's attraction, and
     # counter-polarization's radicalism, on the movement

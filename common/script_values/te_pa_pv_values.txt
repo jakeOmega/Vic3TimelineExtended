@@ -193,6 +193,8 @@ te_pa_pv_conn_year_value = {
 		}
 		value = te_pa_pv_seat_conn_year
 	}
+	# Delegated Administration (2026-12-09): its offices bring its people into the state's business.
+	if = { limit = { has_variable = te_pa_pv_adm } add = te_pa_pv_adm_conn_year }
 	# § 8.2: an organization's clout
 	if = {
 		limit = { te_pa_is_ma = yes }
@@ -235,16 +237,26 @@ te_pa_ct_org_pv_value = {
 	add = te_pa_pv_clout_ceiling_value
 	# Targeted Throttling (§ 7.2, grant 6): its outlets choked.
 	if = { limit = { has_variable = te_pa_pv_thr } subtract = te_pa_pv_thr_ceiling }
+	# The organization privileges of 2026-12-09: the one body the state deals with, and the others of its group shut
+	# out; the services it runs for its members.
+	if = { limit = { has_variable = te_pa_pv_excl } add = te_pa_pv_excl_ceiling }
+	if = { limit = { te_pa_pv_excl_rival = yes } subtract = te_pa_pv_excl_rival_ceiling }
+	if = { limit = { has_variable = te_pa_pv_adm } add = te_pa_pv_adm_ceiling }
 }
 te_pa_ct_cell_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_pat } subtract = te_pa_pv_seat_ceiling }
 	# Special Oversight (§ 7.2, grant 2): its cells are watched.
 	if = { limit = { has_variable = te_pa_pv_ovo } subtract = te_pa_pv_ovo_cell_ceiling }
+	# Auxiliary Deputization (2026-12-09): another organization's auxiliaries police it.
+	if = { limit = { te_pa_pv_dep_other = yes } subtract = te_pa_pv_dep_other_ceiling }
 }
 te_pa_ct_arm_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_pat } subtract = te_pa_pv_seat_ceiling }
+	# Auxiliary Deputization (2026-12-09): its own wing a lawful auxiliary, another's policing it.
+	if = { limit = { has_variable = te_pa_pv_dep } add = te_pa_pv_dep_ceiling }
+	if = { limit = { te_pa_pv_dep_other = yes } subtract = te_pa_pv_dep_other_ceiling }
 }
 
 # ---------------------------------------------------------------------------
@@ -868,3 +880,78 @@ te_pa_pv_util_surv_value = {
 # (te_pa_cm_allowed), no petition (te_pa_can_declare_law) and no campaign for a law (te_pa_camp_may_begin,
 # te_pa_camp_keeps).
 te_pa_pv_pol_law_mult = 0.5
+
+# ---------------------------------------------------------------------------
+# The organization privileges of 2026-12-09 (PR 4 of the owner's eight-a-side plan; private_actors.md § Privileges and
+# Liabilities). Every figure a first guess.
+# ---------------------------------------------------------------------------
+
+# Exclusive Representation: its open body's ceiling this much higher (te_pa_ct_org_pv_value), and its rivals' (the
+# other organizations backing its group, te_pa_pv_excl_rival) this much lower; its dues by this factor
+# (te_pa_ma_dues_year); its militancy this much lower (te_pa_ml_grant_value).
+te_pa_pv_excl_ceiling = 20
+te_pa_pv_excl_rival_ceiling = 15
+te_pa_pv_excl_dues_mult = 1.5
+te_pa_pv_excl_mil = 5
+
+# Public Funding: the treasury pays it this share of its year's dues (te_pa_ma_dues_year, today's), weekly as its upkeep
+# on the treasury axis, credited to its Funds at its quarter (te_pa_pv_fund_settle); its militancy this much lower.
+te_pa_pv_fund_share = 0.5
+te_pa_pv_fund_mil = 5
+# Political movement scope. The funding a year, pounds.
+te_pa_pv_fund_year_value = {
+	value = te_pa_ma_dues_year
+	multiply = te_pa_pv_fund_share
+	min = 0
+}
+# Political movement scope. The funding a week, pounds: its upkeep on the treasury axis (te_pa_gen_pv_fund_up_exp), the
+# procurement contract's way.
+te_pa_pv_fund_week_value = {
+	value = te_pa_pv_fund_year_value
+	divide = te_pa_weeks_a_year
+	min = 0
+}
+# Political movement scope. What the treasury has paid the funding since its payments were last credited
+# (te_pa_pv_fund_paid).
+te_pa_pv_fund_due_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_pv_fund
+			has_variable = te_pa_pv_fund_paid
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_pv_fund_paid
+		min = 0
+		multiply = te_pa_weeks_a_year
+		divide = te_pa_months_a_year
+		multiply = te_pa_gen_pv_upk_fund_exp
+	}
+	min = 0
+}
+
+# Auxiliary Deputization: its armed wing's ceiling this much higher; every other organization's cells' and armed
+# wing's this much lower (te_pa_pv_dep_other).
+te_pa_pv_dep_ceiling = 20
+te_pa_pv_dep_other_ceiling = 10
+
+# Delegated Administration: its open body's ceiling this much higher, Connections a year this much faster, Standing's
+# anchor this much higher (te_pa_org_stand_neutral) and its militancy this much lower.
+te_pa_pv_adm_ceiling = 15
+te_pa_pv_adm_conn_year = 5
+te_pa_pv_adm_stand = 10
+te_pa_pv_adm_mil = 10
+# The bureaucracy it gives back for an organization of middling size, as a positive figure for the texts (outside an
+# actor's record te_pa_pv_size_factor_value is 1).
+te_pa_pv_adm_back_value = {
+	value = te_pa_gen_pv_adm_up_bur
+	multiply = -1
+}
+
+# Guaranteed Representation: the wait before it petitions again after a refusal, by this factor
+# (te_pa_org_pt_again_end). Its group's clout is te_pa_pv_rsv_clout's (te_pa_pv_rsv_refresh); its share of power
+# te_pa_org_has_voice's.
+te_pa_pv_rsv_wait_mult = 0.5
+# Its group's clout, for the texts: te_pa_pv_rsv_clout's interest_group_pol_str_mult (test_pa_privileges.py holds the
+# two together).
+te_pa_pv_rsv_clout_share = 0.1

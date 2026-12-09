@@ -42,6 +42,7 @@ from gui_test_helpers import pa_gui
 ROOT = Path(__file__).resolve().parent
 MA_VALUES = "common/script_values/te_pa_ma_values.txt"
 CORE_VALUES = "common/script_values/te_pa_core_values.txt"
+PV_VALUES = "common/script_values/te_pa_pv_values.txt"
 CORE_TRIGGERS = "common/scripted_triggers/te_pa_core_triggers.txt"
 DESIGN = "docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
@@ -128,7 +129,10 @@ class Eval:
 
     def holds(self, limit) -> bool:
         for key, op, v in items(limit):
-            if v in ("yes", "no"):
+            if key == "has_variable":
+                # a variable on the movement, read from env as "has_variable:<name>" (unset unless the test sets it)
+                ok = bool(self.env.get("has_variable:" + v, False))
+            elif v in ("yes", "no"):
                 ok = bool(self.env[key]) == (v == "yes")
             else:
                 a, b = self.num(key), self.num(v)
@@ -250,10 +254,12 @@ class DuesTest(unittest.TestCase):
     def setUpClass(cls):
         cls.values = parse(MA_VALUES)
         cls.values.update({k: v for k, v in parse(CORE_VALUES).items() if k not in cls.values})
+        cls.values.update({k: v for k, v in parse(PV_VALUES).items() if k not in cls.values})
 
-    def dues(self, support: float, gdp: float, suppressed: bool = False, org_halved: bool = False) -> float:
+    def dues(self, support: float, gdp: float, suppressed: bool = False, org_halved: bool = False,
+             excl: bool = False) -> float:
         env = {"this.political_movement_support": support, "owner.gdp": gdp, "is_being_suppressed": suppressed,
-               "te_pa_org_dues_halved": org_halved}
+               "te_pa_org_dues_halved": org_halved, "has_variable:te_pa_pv_excl": excl}
         return Eval(self.values, env).value("te_pa_ma_dues_year")
 
     def test_the_sizes_are_named_numbers(self):
@@ -270,6 +276,8 @@ class DuesTest(unittest.TestCase):
         self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True) / gdp, 0.000125)
         # Organizations A1a (§ 21.15): banned, Underground or Armed halves them too, one factor, never stacked
         self.assertAlmostEqual(self.dues(0.1, gdp, org_halved=True) / gdp, 0.000125)
+        # Exclusive Representation (2026-12-09): everyone its group counts pays it, x1.5
+        self.assertAlmostEqual(self.dues(0.1, gdp, excl=True) / gdp, 0.000375)
         self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True, org_halved=True) / gdp, 0.000125)
         self.assertEqual(self.dues(0.0, gdp), 0)
         self.assertEqual(self.dues(0.3, 0), 0, "no country GDP, no dues")
