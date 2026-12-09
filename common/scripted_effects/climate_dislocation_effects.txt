@@ -1,13 +1,15 @@
 ﻿# Climate Dislocation's adapted temperature (climate_dislocation_values.txt explains it). Country scope.
 
 # Seeds gw_t_adapted at the felt anomaly: 1836's 0, an old save's warming, a released or formed country's. Called
-# from gw_dislocation_seed_on_action, monthly, on a country that has none.
+# from gw_dislocation_seed_on_action, monthly, on a country that has none; and for every country from the rule-off
+# branch of global_warming_events_on_action (extra_on_actions.txt), right after it zeroes the warming.
 gw_dislocation_seed_effect = {
 	set_variable = { name = gw_t_adapted value = temperature_anomaly_display }
 }
 
-# The yearly step. With the climate rule off the warming is held at 0, and the adapted temperature follows it at
-# once, so switching the rule back on starts with no gap.
+# The yearly step. With the climate rule off the warming is held at 0, and the adapted temperature follows it: the
+# monthly global pulse snaps every country as it zeroes the warming, and this branch does the same, so switching
+# the rule back on starts with no gap.
 gw_dislocation_yearly_effect = {
 	if = {
 		limit = { NOT = { has_game_rule = global_warming_enabled } }

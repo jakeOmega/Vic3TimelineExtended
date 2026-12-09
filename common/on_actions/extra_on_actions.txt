@@ -1139,6 +1139,14 @@ global_warming_events_on_action = {
 				value = 0
 			}
 			gw_aerosol_clear_mask_effect = yes
+			# Climate Dislocation: every country adapted to the 0 the warming now
+			# restarts from, in the same block, so switching the rule back on
+			# starts with no gap. Left to each country's yearly step, one whose
+			# pulse hadn't come round took a cooling gap of the whole old anomaly
+			# (climate_dislocation_effects.txt; test_climate_dislocation.py).
+			every_country = {
+				gw_dislocation_seed_effect = yes
+			}
 		}
 
 		# Recurring random events for countries experiencing global warming.

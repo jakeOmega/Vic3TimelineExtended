@@ -194,6 +194,20 @@ class Script(unittest.TestCase):
                          "set_variable = { name = gw_t_adapted value = temperature_anomaly_display } } "
                          "else = { set_variable = { name = gw_t_adapted value = gw_t_adapted_next } }")
 
+    def test_rule_off_reset_snaps_every_country(self):
+        """Review Focus 1, found writing Task 10's play-test row. With the rule off, the one global monthly pulse
+        zeroes the emissions global, so the felt anomaly restarts at 0. A country whose yearly step hadn't come round
+        kept its old adapted temperature, and with the rule back on took a cooling gap of the whole old anomaly (1.5 °C:
+        -6% throughput, -22% farms). The reset snaps every country in the same block, after the mask is cleared, so
+        no window remains."""
+        from test_local_climate_comfort import squash
+        body = squash(text(ROOT / "common" / "on_actions" / "extra_on_actions.txt"))
+        pulse = body.index("global_warming_events_on_action = {")
+        reset = body.index("set_global_variable = { name = greenhouse_gas_emissions value = 0 }", pulse)
+        self.assertEqual(body[reset:reset + 200].split(" } } ")[0] + " } }",
+                         "set_global_variable = { name = greenhouse_gas_emissions value = 0 } "
+                         "gw_aerosol_clear_mask_effect = yes every_country = { gw_dislocation_seed_effect = yes } }")
+
     def test_monthly_seed_reads_the_felt_anomaly(self):
         from test_local_climate_comfort import squash
         self.assertEqual(block(DISLOCATION_EFFECTS, "gw_dislocation_seed_effect"),
