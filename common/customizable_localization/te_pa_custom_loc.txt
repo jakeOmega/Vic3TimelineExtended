@@ -5284,7 +5284,7 @@ te_pa_ledger_rv_goal = {
 
 # ---------------------------------------------------------------------------
 # A movement actor's row (the chassis S3, design § 7.6; an entry of te_pa_ma_rows, drawn by the movement's own widgets
-# in gui/te_pa_widgets.gui). Its condition's word (te_pa_r_cond: 1 growing, -1 weakening, 0 steady; the firm's words
+# in gui/te_pa_movement.gui). Its condition's word (te_pa_r_cond: 1 growing, -1 weakening, 0 steady; the firm's words
 # are te_pa_cond_name's), and what its posture does to it (te_pa_r_posture), which is less than to a firm: it holds
 # no holding and makes no petition until a hosted type brings them.
 # ---------------------------------------------------------------------------

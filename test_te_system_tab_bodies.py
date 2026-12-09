@@ -127,7 +127,7 @@ WINDOW_BODIES = [
      "te_grid_tab_layout", ["te_grid_overview_panel", "te_grid_grids_panel", "te_grid_stations_panel",
                             "te_grid_next_panel"],
      None),
-    ("te_pa_tab_body", os.path.join(REPO, "gui", "te_pa_widgets.gui"),
+    ("te_pa_tab_body", os.path.join(REPO, "gui", "te_pa_tab.gui"),
      "te_pa_tab_header", "te_window_private_actors_tab_sgui", None,
      "te_pa_tab_layout", ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel",
                           "te_pa_wants_panel", "te_pa_ma_roster_panel", "te_pa_roster_panel",

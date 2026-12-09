@@ -12,12 +12,12 @@ import sys
 import unittest
 
 import test_journal_map_modes as jm
+from gui_test_helpers import _strip_comments, pa_gui
 
 SEL = 93
 SECTION = "One firm's holdings"
 # The kinds in the paint's order (te_jmap_fp_lead): its number, its state variable's suffix and its color's.
 KINDS = ((2, "cn"), (3, "lab"), (4, "town"), (5, "found"), (6, "rhq"))
-PA_WIDGETS = "gui/te_pa_widgets.gui"
 
 
 def effects_section():
@@ -100,7 +100,7 @@ class PageButtonTest(unittest.TestCase):
         self.assertIn("datacontext = \"[GetPlayerJournalEntry('je_te_map_room')]\"", body)
 
     def test_it_sits_in_the_page_head_beside_the_name(self):
-        widgets = jm.code(PA_WIDGETS)
+        widgets = _strip_comments(pa_gui())
         head = jm.block(widgets[widgets.index("type te_pa_page_header"):], "te_pa_page_header")
         self.assertIn("te_jmap_fp_map_button = {}", head)
         # the name leaves the button its 29 and 8 between: 48 + 395 + 8 + 29 = 480

@@ -22,6 +22,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 MOVES_EFFECTS = "common/scripted_effects/te_pa_moves_effects.txt"
@@ -34,7 +35,6 @@ EVENTS = "events/te_pa_trust_events.txt"
 # Every file of the namespace: a kind's end event sits in its chain's file (Task 5b's te_pa.4 in the politics events).
 EVENT_FILES = ("events/te_pa_trust_events.txt", "events/te_pa_politics_events.txt", "events/te_pa_relief_events.txt",
                "events/te_pa_abroad_events.txt")
-WIDGETS = "gui/te_pa_widgets.gui"
 
 
 def text(rel) -> str:
@@ -528,7 +528,7 @@ class StateActionsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sguis = parse(SGUIS)
-        cls.gui = text(WIDGETS)
+        cls.gui = pa_gui(ROOT)
         cls.picker = text("gui/te_pa_grants_generated.gui")
 
     def test_every_action_has_a_scripted_gui_with_is_valid_and_its_cost(self):

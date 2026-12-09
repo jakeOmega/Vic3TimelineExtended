@@ -781,7 +781,11 @@ def _plain(txt: str) -> str:
 def gui_company_refs(root: Path, names: set) -> set:
     hits = set()
     rx = re.compile(r"'(te_pa_[A-Za-z0-9_]+)'")
-    for rel in ("gui/te_pa_widgets.gui", "gui/te_state_panel_widgets.gui", "gui/te_popups.gui"):
+    # the Private Actors GUI library, every hand-written gui/te_pa_*.gui (te_pa_widgets.gui lists them), the state
+    # card's types and the popups
+    library = sorted(p.relative_to(root).as_posix() for p in root.glob("gui/te_pa_*.gui")
+                     if not p.name.endswith("_generated.gui"))
+    for rel in (*library, "gui/te_state_panel_widgets.gui", "gui/te_popups.gui"):
         p = root / rel
         if not p.exists():
             continue

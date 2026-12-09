@@ -23,6 +23,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -45,7 +46,11 @@ def code(text):
 
 
 def block(rel, name):
-    text = code(read(rel))
+    return block_in(read(rel), name)
+
+
+def block_in(source, name):
+    text = code(source)
     m = re.search(rf"(?m)^\t*{re.escape(name)} = (?:\w+ )?\{{", text)
     assert m, name
     depth, i = 0, m.end() - 1
@@ -74,7 +79,6 @@ CARD_FX = "common/scripted_effects/te_pa_card_effects.txt"
 ORG_FX = "common/scripted_effects/te_pa_org_effects.txt"
 SGUIS = "common/scripted_guis/te_pa_osa_sguis.txt"
 STATE_GUI = "gui/te_state_panel_widgets.gui"
-PA_GUI = "gui/te_pa_widgets.gui"
 JMAP_TR = "common/scripted_triggers/te_journal_map_triggers.txt"
 JMAP = "common/journal_entries/te_journal_maps.txt"
 GEN_TR = "common/scripted_triggers/te_pa_gen_triggers.txt"
@@ -369,8 +373,8 @@ class CardLineTest(unittest.TestCase):
         self.assertIn("te_pa_row_sync = yes", block(SGUIS, "te_pa_lc_rq_sgui"))
 
     def test_the_page_reads_the_rows_of_its_own_organization(self):
-        card = block(PA_GUI, "type te_pa_ma_page_locals")
-        self.assertIn("te_pa_ma_page_locals = {}", flat(block(PA_GUI, "type te_pa_ma_page")))
+        card = block_in(pa_gui(ROOT), "type te_pa_ma_page_locals")
+        self.assertIn("te_pa_ma_page_locals = {}", flat(block_in(pa_gui(ROOT), "type te_pa_ma_page")))
         # the country's rows read as Recent reads its ledger (the second review's C: Var('x').GetCountry renders
         # blank), each row shown only for the page's own organization
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_lc_rows')]\"", card)

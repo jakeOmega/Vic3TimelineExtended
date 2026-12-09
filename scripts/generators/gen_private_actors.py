@@ -6606,9 +6606,10 @@ def render_pv_picker_values(root: Path = ROOT) -> str:
                 lines.append(_pvr(f"gfv_{g.id}", f"te_pa_gen_pvp_gfv_{g.id}"))
     return _block(lines)
 
-# The grant picker's GUI and figure strings (PV_PICKER; the picker spec §§ 4, 5). The shapes are te_pa_widgets.gui's
-# hand-written types (te_pa_pv_tile, te_pa_pv_head, te_pa_pv_part_head, te_pa_pv_row, te_pa_pv_mrow, te_pa_pv_column,
-# te_pa_action_button); this writes an instance a grant: its tile in its kind's grid and its section of the popup.
+# The grant picker's GUI and figure strings (PV_PICKER; the picker spec §§ 4, 5). The shapes are hand-written types,
+# te_pa_grants.gui's (te_pa_pv_tile, te_pa_pv_head, te_pa_pv_part_head, te_pa_pv_row, te_pa_pv_mrow, te_pa_pv_column)
+# and te_pa_widgets.gui's te_pa_action_button; this writes an instance a grant: its tile in its kind's grid and its
+# section of the popup.
 PV_CONCEPT = {"ovs": "oversight", "ovo": "oversight"}
 PV_AXIS_WORD = {"auth": "authority", "bur": "bureaucracy", "exp": "treasury", "legit": "legit"}
 
@@ -6907,7 +6908,7 @@ def render_pv_picker_gui() -> str:
            "### The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md):",
            "### each kind's grid of tiles, for its card (te_pa_page_grants, te_pa_ma_page_grants), and each kind's sections",
            "### of the popup (te_pa_pv_popup), one a grant, shown on the client-side key te_pa_pv_pick. The shapes are",
-           "### te_pa_widgets.gui's. Every figure reads the row: its copy of the actor, or a value read live on it",
+           "### te_pa_grants.gui's. Every figure reads the row: its copy of the actor, or a value read live on it",
            "### (te_pa_gen_pvr_*).", "", "types te_pa_grants_generated", "{"]
     picks = {p.id: p for p in cfg.PV_PICKER}
     for kind in ("firm", "org"):

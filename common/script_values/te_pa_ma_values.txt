@@ -127,7 +127,7 @@ te_pa_ma_cond_value = {
 }
 
 # ---------------------------------------------------------------------------
-# What the tab and the window show (the chassis S3; gui/te_pa_widgets.gui, te_pa_ma_*)
+# What the tab and the window show (the chassis S3; gui/te_pa_movement.gui, te_pa_ma_*)
 # ---------------------------------------------------------------------------
 
 # Country scope: how many movement actors the country has (its te_pa_ma_rows), the count beside the section's heading.

@@ -15,9 +15,9 @@ Favor and an organization's holdings and first two stages were painted on 2026-1
 came with #2255, and the grant picker's first fourteen were painted on 2026-12-08; the four firm privileges and the
 four firm liabilities added that day await a paint run (§ The grant picker).
 
-**Where each is set.** Every icon is a literal `texture = "…"` line: the tab's and the window's in
-`gui/te_pa_widgets.gui`, the state card's in `gui/te_state_panel_widgets.gui` (`te_state_pa_line`), the alerts' in
-`common/alert_types/te_pa_alerts.txt`. No script reads the paths. `test_private_actors_icons.py` holds each slot to its
+**Where each is set.** Every icon is a literal `texture = "…"` line: the tab's and the window's in the Private Actors
+GUI library (the `gui/te_pa_*.gui` files, mapped in `gui/te_pa_widgets.gui`'s header), the state card's in
+`gui/te_state_panel_widgets.gui` (`te_state_pa_line`), the alerts' in `common/alert_types/te_pa_alerts.txt`. No script reads the paths. `test_private_actors_icons.py` holds each slot to its
 file, every path to a tracked file with a pick in the registry, and no replaced vanilla texture left.
 
 **The rule for the set** is the UN's and Banking's: one bold object an icon, readable at the size drawn. The chips are

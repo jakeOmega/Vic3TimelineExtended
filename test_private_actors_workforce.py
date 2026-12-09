@@ -29,6 +29,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -41,7 +42,6 @@ WF_TRIGGERS = "common/scripted_triggers/te_pa_workforce_triggers.txt"
 WF_VALUES = "common/script_values/te_pa_workforce_values.txt"
 GOALS_VALUES = "common/script_values/te_pa_goals_values.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
-WIDGETS = "gui/te_pa_widgets.gui"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 LAWS = "vanilla_parsed/common/laws.json"
@@ -521,7 +521,7 @@ class ActionsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sguis = parse(SGUIS)
-        cls.gui = text(WIDGETS)
+        cls.gui = pa_gui(ROOT)
 
     def test_each_action_has_its_gui_test_and_cost(self):
         for action, cost in self.ACTIONS.items():

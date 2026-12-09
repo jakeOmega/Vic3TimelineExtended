@@ -473,7 +473,7 @@ class RowsTest(unittest.TestCase):
         self.assertIn("te_pa_ties_rank", self.org_row_copy_calls)
         self.assertEqual(self.ties_rank_writes, {"te_pa_r_tie_n"})
         self.assertEqual(self.ties_rank_slots, [{"K": str(k), "POS": str(k - 1)} for k in (1, 2, 3)])
-        gui = (ROOT / "gui/te_pa_widgets.gui").read_text(encoding="utf-8-sig")
+        gui = (ROOT / "gui/te_pa_movement.gui").read_text(encoding="utf-8-sig")
         page = gui[gui.index("type te_pa_ma_page_ties = flowcontainer {"):]
         page = page[:page.index("\n\t}\n")]
         read = set(re.findall(r"(?:Var\('|GetVariableValue\('|HasVariable\(')(te_pa_r_tie_\w+)", page))

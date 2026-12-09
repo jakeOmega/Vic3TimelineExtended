@@ -2514,9 +2514,9 @@ pa6s3_read`; then the pictures (`view set:com_open_window=te_systems_window then
 444. **The before's one company read on a movement, and the logs.** On the before, the tab's ledger draws a movement
     actor's lines with the firm's row, whose text reads `Var('te_pa_l_actor').GetCompany.IsValid` on the movement:
     note what it shows ("A dissolved firm …" when the read is false, a blank name when true) and any `gui.log` or
-    `error.log` line naming `te_pa_widgets.gui`, `GetCompany`, "Failed to", "Invalid promote", "Could not find" or
+    `error.log` line naming a `gui/te_pa_*.gui` file, `GetCompany`, "Failed to", "Invalid promote", "Could not find" or
     "is not valid" from that moment. On this build no such line is drawn by the firm's row (item 442), and a line
-    of either log naming `te_pa_widgets.gui`, `GetPoliticalMovement`, `te_pa_ma_` or `te_pa_l_is_ma_value` is a data
+    of either log naming a `gui/te_pa_*.gui` file, `GetPoliticalMovement`, `te_pa_ma_` or `te_pa_l_is_ma_value` is a data
     error in a movement's widget: report it with the picture it went with. **Read in part on 2026-12-01**: neither
     session's `error.log` or `debug.log` holds a line naming `te_pa_widgets.gui`, `GetCompany`,
     `GetPoliticalMovement`, `te_pa_ma_` or `te_pa_l_is_ma_value` (`gui.log` was not copied into the run folders). The
@@ -2868,7 +2868,7 @@ it can be item 455's session with these readings added. The setups are A1a's (§
     adjective; crop it. `stop`. In the run folder's `error.log`: `grep -a -c "Duplicated key
     has_indian_primary_culture"` is 1 or more (the copy covers the load; 0 means it began after the `.gui` files
     loaded, as S3's did, so the next grep proves nothing: start again), `grep -a -n "Invalid promote\|failed reading
-    property\|te_pa_widgets.gui"` prints nothing, and `grep -a "Data error in loc string 'te_pa" error.log | wc -l` is
+    property\|gui/te_pa_"` prints nothing, and `grep -a "Data error in loc string 'te_pa" error.log | wc -l` is
     0. `grep -a -n "te_pa_org\|GetAdjectiveNoFormatting\|GetPoliticalMovement"
     error.log debug.log | grep -av "TE_A1A\|TE_ORG_STAGE\|TE_ORG cw_\|is set but is never used\|is used but is never set"`
     prints nothing. The row's name without its adjective: the row's own key does not see the `Country` its list is
@@ -4697,7 +4697,7 @@ Here line under Ask a Firm, its kind-9 line, the Union page's Locals card and th
      "Failed to fetch variable" line. Each reason finds the organization itself (the earlier build saved it inside a
      hidden trigger, which the hover's pass loses).
 747. **The Union's page with locals.** A row a local under "N of M held". At launch, no "Invalid promote" or "failed
-     reading property" line names te_pa_widgets.gui.
+     reading property" line names a gui/te_pa_*.gui file.
 748. **The click.** Press it in a state whose population you know: the Union's Favor falls by the price hovered, the
      ledger's line 472 carries it, the state card gains the local's line at once, and the page's N rises with a new row,
      its next point and upkeep "not read yet" until its first quarter. A fast double click gives one local and one

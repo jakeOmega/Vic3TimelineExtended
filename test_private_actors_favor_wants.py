@@ -22,7 +22,8 @@ import re
 import unittest
 from pathlib import Path
 
-from test_private_actors_favor import FX, GUI, TR, VA, block, blocks, code, flat, loc, numbers, read
+from gui_test_helpers import pa_gui
+from test_private_actors_favor import FX, TR, VA, block, blocks, code, flat, loc, numbers, read
 
 ROOT = Path(__file__).resolve().parent
 ABROAD_FX = "common/scripted_effects/te_pa_abroad_effects.txt"
@@ -42,7 +43,7 @@ def p2(rel: str) -> str:
 
 
 def gui_type(name: str) -> str:
-    text = read(GUI)
+    text = pa_gui(ROOT)
     m = re.search(rf"^\ttype {name} = \w+ \{{", text, re.M)
     assert m, f"no type {name}"
     depth, i = 0, m.end() - 1
@@ -388,7 +389,7 @@ class BlockTest(unittest.TestCase):
         self.assertIn("ScriptValue('te_pa_fw_n'), '(CFixedPoint)0'", inner)
         # the header's count describes, so it is stored once a month rather than walked every frame
         self.assertIn("Country.MakeScope.Var('te_pa_fw_firms').GetValue", self.loc["te_pa_fw_count"])
-        self.assertNotIn("te_pa_fw_firms_n", read(GUI))
+        self.assertNotIn("te_pa_fw_firms_n", pa_gui(ROOT))
         self.assertIn("set_variable = { name = te_pa_fw_firms value = te_pa_fw_firms_n }",
                       flat(block(FX, "te_pa_fv_monthly")))
         # the note that says there is none shows only open, as the list

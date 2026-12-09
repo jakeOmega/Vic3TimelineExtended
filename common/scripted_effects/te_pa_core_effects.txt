@@ -1895,7 +1895,7 @@ te_pa_bd_write = {
 
 # Country scope, the player's (the scripted GUI's root; scope:te_pa_view_src and scope:te_pa_view_slot saved). The firm
 # the arrow names, its row as the one item of te_pa_view_rows and its home's capital as te_pa_view_cap, which the
-# window's foreign page reads (gui/te_pa_widgets.gui, te_pa_actor_popup_body). A firm with no row, or a home with no
+# window's foreign page reads (gui/te_pa_window.gui, te_pa_actor_popup_body). A firm with no row, or a home with no
 # capital, keeps nothing.
 te_pa_view_keep = {
 	clear_saved_scope = te_pa_view_pick
@@ -2227,7 +2227,7 @@ te_pa_rows_sweep = {
 }
 
 # ---------------------------------------------------------------------------
-# The tab (Task 3, gui/te_pa_widgets.gui)
+# The tab (Task 3, gui/te_pa_tab.gui)
 # ---------------------------------------------------------------------------
 
 # Country scope. The tab's overview, stored at the end of each monthly pulse and when a firm is cleared, since it
@@ -2653,7 +2653,7 @@ te_pa_clear_firm = {
 		remove_variable = te_pa_turn_in
 	}
 	# Its ledger lines name a company about to go: the tab prints "a dissolved firm" for a line marked so, rather
-	# than reading a company that no longer exists (te_pa_l_gone; gui/te_pa_widgets.gui, the ledger). A movement
+	# than reading a company that no longer exists (te_pa_l_gone; gui/te_pa_tab.gui, the ledger). A movement
 	# actor's line (te_pa_l_akind, the chassis S3) is never compared with the company: the engine logs a script error
 	# for each comparison of a political movement with a company.
 	save_scope_as = te_pa_gone_firm

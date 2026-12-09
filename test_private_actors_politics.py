@@ -553,7 +553,7 @@ class TiesTest(unittest.TestCase):
                 self.assertTrue(why.rstrip().endswith("localization_key = te_pa_oties_why_old\n\t}"), why[-80:])
         # the page: the no-money line only while there is none, then the firm's three lines with an organization's
         # hover
-        gui = text("gui/te_pa_widgets.gui")
+        gui = text("gui/te_pa_movement.gui")
         page = gui[gui.index("type te_pa_ma_page_ties = flowcontainer {"):]
         page = page[:page.index("\n\t}\n")]
         self.assertIn("visible = \"[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), "
