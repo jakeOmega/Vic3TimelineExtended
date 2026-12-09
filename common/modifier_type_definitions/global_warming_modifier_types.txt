@@ -49,6 +49,16 @@ country_environmental_movement_radicalism_add = {
 	}
 }
 
+# Climate Dislocation's adaptation rate (Unified Local Climate, 2026-12-09, D6): the share of the gap between the
+# felt anomaly and gw_t_adapted a country closes each year, on top of gw_dislocation_rate_base. Climate Adaptation
+# carries 0.05, so the policy's tooltip shows the faster pace; gw_dislocation_rate reads the country's total.
+country_climate_adaptation_rate_add = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+
 # Geoengineering's marker (era 13 spec § 7.5). The technology unlocks the
 # Stratospheric Aerosol Injection climate policy, which the engine does not
 # list, so before it had this and its weather-modification lines the tech tree

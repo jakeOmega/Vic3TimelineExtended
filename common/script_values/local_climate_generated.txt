@@ -947,7 +947,7 @@ te_climate_summer_humidity = {
 	else_if = { limit = { state_region = s:STATE_LOUISIANA } value = 3 }
 	else_if = { limit = { state_region = s:STATE_NEW_YORK } value = 2 }
 	else_if = { limit = { state_region = s:STATE_VIRGINIA } value = 2 }
-	else_if = { limit = { state_region = s:STATE_ALASKA } value = 1 }
+	else_if = { limit = { state_region = s:STATE_ALASKA } value = 0 }
 	else_if = { limit = { state_region = s:STATE_WASHINGTON } value = 1 }
 	else_if = { limit = { state_region = s:STATE_OREGON } value = 1 }
 	else_if = { limit = { state_region = s:STATE_IDAHO } value = 0 }
@@ -1628,7 +1628,7 @@ te_climate_winter_mean = {
 	else_if = { limit = { state_region = s:STATE_LOUISIANA } value = 12 }
 	else_if = { limit = { state_region = s:STATE_NEW_YORK } value = 1 }
 	else_if = { limit = { state_region = s:STATE_VIRGINIA } value = 4 }
-	else_if = { limit = { state_region = s:STATE_ALASKA } value = 1 }
+	else_if = { limit = { state_region = s:STATE_ALASKA } value = -22 }
 	else_if = { limit = { state_region = s:STATE_WASHINGTON } value = 5 }
 	else_if = { limit = { state_region = s:STATE_OREGON } value = 5 }
 	else_if = { limit = { state_region = s:STATE_IDAHO } value = 0 }
@@ -3671,7 +3671,7 @@ te_climate_latitude = {
 	else_if = { limit = { state_region = s:STATE_LOUISIANA } value = 30 }
 	else_if = { limit = { state_region = s:STATE_NEW_YORK } value = 41 }
 	else_if = { limit = { state_region = s:STATE_VIRGINIA } value = 38 }
-	else_if = { limit = { state_region = s:STATE_ALASKA } value = 57 }
+	else_if = { limit = { state_region = s:STATE_ALASKA } value = 65 }
 	else_if = { limit = { state_region = s:STATE_WASHINGTON } value = 48 }
 	else_if = { limit = { state_region = s:STATE_OREGON } value = 46 }
 	else_if = { limit = { state_region = s:STATE_IDAHO } value = 44 }
@@ -4352,7 +4352,7 @@ te_climate_hot_day = {
 	else_if = { limit = { state_region = s:STATE_LOUISIANA } value = 35.1 }
 	else_if = { limit = { state_region = s:STATE_NEW_YORK } value = 35.9 }
 	else_if = { limit = { state_region = s:STATE_VIRGINIA } value = 36.8 }
-	else_if = { limit = { state_region = s:STATE_ALASKA } value = 23.1 }
+	else_if = { limit = { state_region = s:STATE_ALASKA } value = 30.4 }
 	else_if = { limit = { state_region = s:STATE_WASHINGTON } value = 32.9 }
 	else_if = { limit = { state_region = s:STATE_OREGON } value = 37 }
 	else_if = { limit = { state_region = s:STATE_IDAHO } value = 40.4 }
@@ -5033,7 +5033,7 @@ te_climate_heat_index = {
 	else_if = { limit = { state_region = s:STATE_LOUISIANA } value = 29.8 }
 	else_if = { limit = { state_region = s:STATE_NEW_YORK } value = 28.8 }
 	else_if = { limit = { state_region = s:STATE_VIRGINIA } value = 29.7 }
-	else_if = { limit = { state_region = s:STATE_ALASKA } value = 18.4 }
+	else_if = { limit = { state_region = s:STATE_ALASKA } value = 22 }
 	else_if = { limit = { state_region = s:STATE_WASHINGTON } value = 24.2 }
 	else_if = { limit = { state_region = s:STATE_OREGON } value = 26.9 }
 	else_if = { limit = { state_region = s:STATE_IDAHO } value = 26.5 }
@@ -5714,7 +5714,7 @@ te_climate_winter_sun = {
 	else_if = { limit = { state_region = s:STATE_LOUISIANA } value = 4.8 }
 	else_if = { limit = { state_region = s:STATE_NEW_YORK } value = 4 }
 	else_if = { limit = { state_region = s:STATE_VIRGINIA } value = 4.7 }
-	else_if = { limit = { state_region = s:STATE_ALASKA } value = 1.3 }
+	else_if = { limit = { state_region = s:STATE_ALASKA } value = 2.3 }
 	else_if = { limit = { state_region = s:STATE_WASHINGTON } value = 2.2 }
 	else_if = { limit = { state_region = s:STATE_OREGON } value = 2.4 }
 	else_if = { limit = { state_region = s:STATE_IDAHO } value = 3.7 }

@@ -291,7 +291,8 @@ class Tile(unittest.TestCase):
         """Every reading row hides when the region has no row, so the no-data line shows alone."""
         body = gui_type(WIDGETS.read_text(encoding="utf-8-sig"), "te_state_climate_tile")
         rows = body.split("te_state_tile_row = {")[1:]
-        self.assertEqual(len(rows), 10)  # six readings and Comfort's four (cost, bonus, none, pending)
+        self.assertEqual(len(rows), 15)  # six readings, Comfort's four (cost, bonus, none, pending) and Harshness's five
+        # (Building and Farming each a value and a None, Extreme heat one)
         for row in rows:
             self.assertIn("row_visible", row)
             self.assertIn("ScriptValue('te_climate_has_record'), '(CFixedPoint)0')", row.split("row_tooltip")[0])

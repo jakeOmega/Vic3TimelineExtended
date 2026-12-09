@@ -165,7 +165,9 @@ class Formula(unittest.TestCase):
         self.assertFalse(raw[3:].startswith(b"\xef\xbb\xbf"), "doubled BOM")
 
     def test_constants_match_script(self):
-        self.assertEqual(cal.load_constants(VALUES), CONSTANTS)
+        # Harshness's constants share the file; test_local_climate_harshness.py pins them.
+        comfort = {k: v for k, v in cal.load_constants(VALUES).items() if k not in cal.HARSHNESS_CONSTANTS}
+        self.assertEqual(comfort, CONSTANTS)
 
     def test_penalty_body_names_every_term(self):
         body = values_body("te_climate_penalty")
@@ -447,6 +449,7 @@ class ScriptValues:
     TOKEN = re.compile(r"[{}]|[<>]=?|=|[^\s{}=<>]+")
 
     def __init__(self, path=VALUES):
+        self.path = path
         tokens = self.TOKEN.findall(re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig")))
         items, _ = self._parse(tokens, 0)
         self.defs = {key: value for key, _, value in items}
@@ -474,13 +477,14 @@ class ScriptValues:
         if value in env:
             return env[value]
         if value not in self.defs:
-            raise KeyError(f"{value}: neither a script value in {VALUES.name} nor stubbed")
+            raise KeyError(f"{value}: neither a script value in {self.path.name} nor stubbed")
         return self.read(self.defs[value], env)
 
     def _limit(self, items, env):
         compare = {"<": operator.lt, ">": operator.gt, "<=": operator.le, ">=": operator.ge, "=": operator.eq}
-        # has_variable = X holds when the env stubs var:X.
-        return all(f"var:{value}" in env if key == "has_variable" else
+        # has_variable = X holds when the env stubs var:X; has_game_rule = X when it stubs rule:X.
+        stubs = {"has_variable": "var:", "has_game_rule": "rule:"}
+        return all(f"{stubs[key]}{value}" in env if key in stubs else
                    compare[op](self.read(key, env), self.read(value, env)) for key, op, value in items)
 
     def _block(self, items, env, acc=0.0):
@@ -643,8 +647,11 @@ class Modifier(unittest.TestCase):
                          "state_migration_pull_mult = 0.01")
 
     def test_refresh_shape(self):
+        # Comfort's half opens the refresh, after the old-save strip; Harshness's follows
+        # (test_local_climate_harshness.py pins both).
         body = squash(top_block(EFFECTS.read_text(encoding="utf-8-sig"), EFFECT) or "")
-        self.assertEqual(body, "remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort } "
+        body = body[body.index("} remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort") + 2:]
+        self.assertStartsWith(body, "remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort } "
                                "remove_modifier_if_exists_effect = { MODIFIER = local_climate_amenity } "
                                f"set_variable = {{ name = {APPLIED} value = te_climate_penalty }} "
                                # The bonus from the stored penalty, which is te_climate_bonus's own
@@ -655,7 +662,10 @@ class Modifier(unittest.TestCase):
                                f"if = {{ limit = {{ var:{APPLIED} > 0.5 }} "
                                f"add_modifier = {{ name = local_climate_discomfort multiplier = var:{APPLIED} }} }} "
                                f"else_if = {{ limit = {{ var:{BONUS} > 0.5 }} "
-                               f"add_modifier = {{ name = local_climate_amenity multiplier = var:{BONUS} }} }}")
+                               f"add_modifier = {{ name = local_climate_amenity multiplier = var:{BONUS} }} }} ")
+
+    def assertStartsWith(self, text, prefix):
+        self.assertEqual(text[:len(prefix)], prefix)
 
     def test_refresh_copies_the_bonus_formula(self):
         """The refresh writes the bonus from the stored penalty instead of evaluating te_climate_bonus, which
@@ -678,7 +688,9 @@ class Modifier(unittest.TestCase):
         self.assertEqual(squash(top_block(text, "local_climate_yearly_on_action") or ""),
                          f"effect = {{ {EFFECT} = yes }}")
         self.assertEqual(squash(top_block(text, "local_climate_first_on_action") or ""),
-                         f"trigger = {{ NOT = {{ has_variable = {BASE} }} }} effect = {{ {EFFECT} = yes }}")
+                         "trigger = { OR = { NOT = { has_variable = te_climate_warming_applied } "
+                         "te_climate_warming_drift >= te_climate_refresh_step } } "
+                         f"effect = {{ {EFFECT} = yes }}")
         # One refresh site plus the first application, and nothing else calls the effect.
         calls = [(path.name, n) for path, text in script_texts("common", "events")
                  for n in [len(re.findall(rf"\b{EFFECT}\s*=\s*yes\b", text))] if n]
@@ -852,7 +864,8 @@ class Tile(unittest.TestCase):
 
     def test_rows_gate_on_the_record(self):
         rows = tile_rows()
-        self.assertEqual(len(rows), 10)
+        # Comfort's ten, then Harshness's five: Building and Farming (a figure or None), Extreme heat.
+        self.assertEqual(len(rows), 15)
         for gate, _ in rows:
             self.assertIn(HAS_RECORD, gate)
 

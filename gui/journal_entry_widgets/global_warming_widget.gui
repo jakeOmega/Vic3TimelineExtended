@@ -551,6 +551,49 @@ types global_warming_widget_types
 					}
 				}
 
+				### Climate Dislocation (Unified Local Climate, 2026-12-09, D6): the gap
+				### between the felt anomaly and the climate this country is adapted
+				### to, and the farm output it costs; hover for warmer or cooler, the
+				### two temperatures, the rate and every line. A row of its own: row 1
+				### is full and row 2 holds the market's cells. It reads the entry's
+				### own country, so another market's Climate tab still shows ours.
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					te_banking_ov_cell = {
+						tooltip = "gw_cond_dislocation_tt"
+						size = { 238 70 }
+						blockoverride "caption" {
+							text = "gw_ov_dislocation_caption"
+						}
+						blockoverride "icons" {
+							icon = {
+								size = { 100% 100% }
+								texture = "gfx/interface/icons/gw_icons/policy_climate_adaptation.dds"
+							}
+						}
+						blockoverride "word" {
+							te_banking_ov_word = {
+								visible = "[GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.ScriptValue('gw_dislocation_scale'), '(CFixedPoint)0')]"
+								text = "gw_ov_dislocation_word"
+							}
+							te_banking_ov_word = {
+								visible = "[Not(GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.ScriptValue('gw_dislocation_scale'), '(CFixedPoint)0'))]"
+								text = "gw_ov_dislocation_adapted"
+							}
+						}
+						blockoverride "third_line" {
+							te_banking_ov_word = {
+								visible = "[GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.ScriptValue('gw_dislocation_scale'), '(CFixedPoint)0')]"
+								position = { 78 46 }
+								text = "gw_ov_dislocation_third"
+							}
+						}
+					}
+				}
+
 				### Row 2: the market cells. Market leader or member (who sets the
 				### fossil-fuel tariffs), and, while one binds us, the treaty.
 				flowcontainer = {
@@ -1783,6 +1826,9 @@ types global_warming_widget_types
 			}
 			gw_note = {
 				text = "gw_how_penalty_2"
+			}
+			gw_note = {
+				text = "gw_how_penalty_3"
 			}
 			gw_subheader = {
 				blockoverride "subheader_text" {

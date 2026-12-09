@@ -356,7 +356,7 @@ NOT_ON_COUNTRY = {
     "demilitarized_zone_state_modifier": "states", "free_port_*": "states", "migration_crowding": "states",
     "local_climate_discomfort": "states",
     "local_climate_amenity": "states",
-    "global_warming_tropics": "states", "global_warming_high_latitudes": "states",
+    "local_climate_works": "states", "local_climate_farming": "states", "local_climate_heat_stress": "states",
     "minority_protection_state_modifier": "states", "pollution_generation_mult_effect": "states",
     "religious_mission_state_modifier": "states", "tourism_*": "states",
     "inh_concentrated_property": "states", "inh_dispersed_property": "states", "inh_land_hunger": "states",

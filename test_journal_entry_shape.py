@@ -66,6 +66,20 @@ class DroppedFieldsTest(unittest.TestCase):
             with self.subTest(file=rel, entry=entry.key):
                 self.assertEqual(dropped_fields(entry), [])
 
+    def test_scaling_values_are_inline_blocks(self):
+        """Every `scaling_modifiers_while_active` value is an inline block, `value = { value = <name> }`, as every
+        vanilla use is; the bare named form is unproven (scripting_best_practices.md, "1.15 journal entries, scaling
+        modifiers and once-only events"). A value the engine read as 0 would take the modifier off without a word,
+        while the panel, computing from the script value, still showed it (Unified Local Climate review, 2026-12-09)."""
+        found = 0
+        for path in sorted(JE_DIR.glob("*.txt")):
+            body = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
+            for m in re.finditer(r"scaling_modifiers_while_active\s*=\s*\{\s*modifier\s*=\s*(\S+)\s*value\s*=\s*(\S+)", body):
+                found += 1
+                with self.subTest(file=path.name, modifier=m.group(1)):
+                    self.assertEqual(m.group(2), "{")
+        self.assertGreater(found, 20)
+
     def test_every_entry_declares_activation_description(self):
         """1.15 logs "missing an activation_description trigger" for an entry without one (29 mod entries on the
         first 1.15 game); vanilla's default is `activation_description = { always = yes }`."""

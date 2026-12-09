@@ -26,6 +26,9 @@
 #   n    run twelve monthly steps of the aerosol mask (Geoengineering) and
 #        log it (grep GW_AEROSOL): adopt Aerosol Injection first (j), repeal
 #        it (k) and run n again for termination shock
+#   o    log your Climate Dislocation (grep GW_DISLOCATION: felt and adapted
+#        temperature, rate, scale), then set every country's adapted
+#        temperature to the felt anomaly, so the gap reads 0
 # ============================================================================
 namespace = te_debug_gw
 
@@ -134,5 +137,11 @@ te_debug_gw.1 = { # REVIEWED 2026-09-18: console-only test event (`event te_debu
 	option = {
 		name = te_debug_gw.1.n
 		te_debug_gw_advance_mask = yes
+	}
+
+	# ---- Climate Dislocation ----------------------------------------------
+	option = {
+		name = te_debug_gw.1.o
+		te_debug_gw_dislocation = yes
 	}
 }

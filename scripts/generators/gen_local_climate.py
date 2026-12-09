@@ -84,7 +84,6 @@ COLD_BAND_EXCEPTIONS = {
     "STATE_HIMALAYAS": "its people live in the Kathmandu valley, below the snows vanilla's cold covers",
     "STATE_EASTERN_HIMALAYAS": "its people live in Bhutan's valleys (Punakha), below the snows vanilla's cold covers",
     "STATE_TAJIKISTAN": "its people live in the Hisor valley at Dushanbe, below the Pamirs vanilla's cold covers",
-    "STATE_ALASKA": "its people lived on the mild panhandle coast at Sitka, not the arctic interior",
     # Vanilla's cold runs low across dry continental East Asia and the Armenian plateau, though the stations' winters
     # are hard: the record is the station's.
     "STATE_DZUNGARIA": "Urumqi's January is -12 C; vanilla's cold runs low on dry continental winters",

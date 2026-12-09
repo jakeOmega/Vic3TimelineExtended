@@ -54,6 +54,9 @@ te_civil_war_on_start = {
 			# the engine's copy of the origin's laws can overwrite in the build
 			# (extra_effects.txt).
 			banking_law_cascade_on_uprising = yes
+			# The rebels start as adapted to the climate as the nation
+			# (climate_dislocation_effects.txt).
+			gw_dislocation_on_uprising = yes
 		}
 	}
 }

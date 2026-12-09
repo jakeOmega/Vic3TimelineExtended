@@ -1,0 +1,78 @@
+﻿# Climate Dislocation (Unified Local Climate, docs/superpowers/plans/2026-12-09-unified-local-climate.md D6;
+# the model: scripts/analysis/climate_dislocation_model.py, which test_climate_dislocation.py holds these to).
+#
+# Each country carries gw_t_adapted, the climate its farms, towns and trades are built for. Once a year it moves a
+# share of the way toward the felt anomaly (gw_dislocation_yearly_effect), and the Global Warming entry declares
+# gw_climate_dislocation at the gap between them, capped (gw_dislocation_scale). A steady warming leaves a steady
+# gap; a sudden one, or a sudden cooling, a large one that fades over decades. Climate Adaptation doubles the rate.
+# Country scope throughout.
+
+gw_dislocation_rate_base = 0.05 # the share of the gap a country closes each year
+gw_dislocation_gap_max = 2 # °C: the scale's cap (-8% throughput, -30% farms)
+gw_dislocation_min_gap = 0.01 # °C: under it the modifier stays off
+gw_dislocation_rate_adaptation = 0.05 # climate_adaptation_modifier's country_climate_adaptation_rate_add, for its text
+
+# The rate under Climate Adaptation, for the policy's text (GW_CLIMATE_ADAPTATION_DESC).
+gw_dislocation_rate_with_adaptation = {
+	value = gw_dislocation_rate_base
+	add = gw_dislocation_rate_adaptation
+}
+
+# The yearly share: the base, plus Climate Adaptation's country_climate_adaptation_rate_add, clamped 0-1.
+gw_dislocation_rate = {
+	value = gw_dislocation_rate_base
+	add = modifier:country_climate_adaptation_rate_add
+	min = 0
+	max = 1
+}
+
+# The adapted temperature, or the felt anomaly while unset (a country not yet seeded reads no gap).
+gw_t_adapted_now = {
+	value = temperature_anomaly_display
+	if = {
+		limit = { has_variable = gw_t_adapted }
+		value = var:gw_t_adapted
+	}
+}
+
+# The yearly step: T_adapted + rate x (T_felt - T_adapted). Unset, it seeds at the felt anomaly.
+gw_t_adapted_next = {
+	value = temperature_anomaly_display
+	subtract = gw_t_adapted_now
+	multiply = gw_dislocation_rate
+	add = gw_t_adapted_now
+}
+
+# |T_felt - T_adapted|, °C; 0 unset or with the climate rule off. Either way round: a cooling dislocates too.
+gw_dislocation_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_game_rule = global_warming_enabled
+			has_variable = gw_t_adapted
+		}
+		value = temperature_anomaly_display
+		subtract = var:gw_t_adapted
+		if = {
+			limit = { temperature_anomaly_display < var:gw_t_adapted }
+			multiply = -1
+		}
+	}
+}
+
+# gw_climate_dislocation's multiplier: the gap capped at gw_dislocation_gap_max, 0 under gw_dislocation_min_gap.
+gw_dislocation_scale = {
+	value = 0
+	if = {
+		limit = { gw_dislocation_gap >= gw_dislocation_min_gap }
+		value = gw_dislocation_gap
+		max = gw_dislocation_gap_max
+	}
+}
+
+# The Global Warming panel's Dislocation cell: farm output lost at today's scale, percent (gw_climate_dislocation's
+# -0.15 a degree; test_climate_dislocation.py holds the two together).
+gw_disp_dislocation_farms_pct = {
+	value = gw_dislocation_scale
+	multiply = 15
+}

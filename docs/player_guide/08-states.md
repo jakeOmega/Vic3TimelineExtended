@@ -203,6 +203,22 @@ the poles: hot states lose more to heat, and cold ones less to cold.
 The base game's own winter cold, which freezes seas and slows ships, is
 fixed for each region, so warming leaves it as it is.
 
+A harsh climate also costs the work done in a state, and the tile gives that
+in three more rows:
+
+| Row | What it cuts | What causes it |
+|---|---|---|
+| Building | Construction and infrastructure | Hard frost and scarce water. Technology eases both |
+| Farming | Farm and plantation output, and ranching by half as much | Hard frost, scarce water and extreme heat. No technology lengthens a growing season, and irrigation only partly replaces rain |
+| Extreme heat | Raises mortality and lowers standard of living, and adds to Farming | Warming that has made the hottest days hotter than in 1836 ([Climate](15-climate.md)). Shown only once it counts |
+
+In 1836 Yakutsk loses 15% of its building and 25% of its farm output, a desert
+state such as Arizona 10% and 15%, and London nothing. These take over part of
+what the base game's climate traits did: Northern Canadian and Siberian Terrain
+and the seven desert traits keep only what the land itself costs, such as sand
+and distance, and no longer cut migration pull, which the climate's comfort now
+covers.
+
 A mass migration's target needs no arable land, so a city-state or a small
 partial state can draw one. Deserts are kept back by their climate instead,
 until the technologies catch up.

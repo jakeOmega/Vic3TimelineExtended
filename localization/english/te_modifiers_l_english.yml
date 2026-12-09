@@ -29,6 +29,8 @@
  country_cartel_ceiling_add_desc:0 "An increase or decrease to the [concept_te_pa_ceiling] of each firm's cartel. A cartel above its ceiling wears down toward it. The ceiling stays between 0 and 100."
  country_cartel_suit_chance_add:0 "Chance in a Suit against a Cartel the Law Forbids"
  country_cartel_suit_chance_add_desc:0 "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%."
+ country_climate_adaptation_rate_add:0 "Climate Adaptation Rate"
+ country_climate_adaptation_rate_add_desc:0 "How much faster this country closes the gap between the [concept_temperature_anomaly] and the climate it is adapted to, which drives $gw_climate_dislocation$. Without it the country closes 5% of the gap a year."
  country_coal_export_tariffs_rate_add:0 "Maximum $coal$ Export Tariff Rate"
  country_coal_export_tariffs_rate_add_desc:0 "Additional maximum export tariff rate for $coal$. The collected rate scales with the selected tariff level."
  country_coal_import_tariffs_rate_add:0 "Maximum $coal$ Import Tariff Rate"
