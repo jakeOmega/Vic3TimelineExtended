@@ -878,6 +878,28 @@ PA_LEDGER = {
     595: ("state", "is guaranteed representation by its government"),
     596: ("state", "loses its guaranteed representation: its government revoked it"),
     597: ("outcome", "loses its guaranteed representation: it is banned, or under anarchy"),
+    # The organization liabilities of 2026-12-09 (te_pa_pv_effects.txt, 598-617): the Public-Office Ban, Assembly and
+    # Uniform Restrictions, the Asset Freeze, the Direct-Action Injunction, the Political Neutrality Covenant
+    598: ("state", "is barred from public office by its government"),
+    599: ("state", "is freed of the bar on public office by its government"),
+    600: ("outcome", "is freed of the bar on public office: it is banned"),
+    601: ("state", "has its assembly and uniforms restricted by its government"),
+    602: ("state", "is freed of the restrictions on its assembly by its government"),
+    603: ("outcome", "is freed of the restrictions on its assembly: it is banned"),
+    604: ("state", "has its assets frozen by its government"),
+    605: ("state", "has its assets unfrozen by its government"),
+    606: ("state", "accepts an injunction against direct action by agreement with its government"),
+    607: ("state", "is enjoined from direct action by its government against its will"),
+    608: ("state", "is freed of its injunction by its government"),
+    609: ("state", "stays enjoined from direct action, now enforced against its will"),
+    610: ("state", "is freed of its injunction: its government let the agreement lapse"),
+    611: ("outcome", "is freed of its injunction: it is banned"),
+    612: ("state", "accepts a covenant of political neutrality by agreement with its government"),
+    613: ("state", "is bound to political neutrality by its government against its will"),
+    614: ("state", "is freed of its neutrality covenant by its government"),
+    615: ("state", "stays bound to political neutrality, now enforced against its will"),
+    616: ("state", "is freed of its neutrality covenant: its government let the agreement lapse"),
+    617: ("outcome", "is freed of its neutrality covenant: it is banned"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

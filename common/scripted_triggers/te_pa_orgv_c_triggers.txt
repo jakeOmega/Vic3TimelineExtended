@@ -120,6 +120,8 @@ te_pa_orgv_c_cn_any = {
 te_pa_orgv_can_disobey = {
 	te_pa_orgv_kit_disobey = yes
 	te_pa_osa_holding_back = no
+	# A Direct-Action Injunction (2026-12-09)
+	NOT = { has_variable = te_pa_pv_inj }
 	te_pa_orgv_c_v_disobey <= te_pa_orgv_c_disobey_since
 	te_pa_orgv_affordable = yes
 	te_pa_orgv_c_has_tgt = { V = disobey }
@@ -128,6 +130,8 @@ te_pa_orgv_can_disobey = {
 te_pa_orgv_can_parallel = {
 	te_pa_orgv_kit_parallel = yes
 	te_pa_orgv_c_parallel_on = no
+	# A Direct-Action Injunction (2026-12-09)
+	NOT = { has_variable = te_pa_pv_inj }
 	te_pa_orgv_affordable = yes
 	te_pa_orgv_c_has_tgt = { V = parallel }
 }
@@ -135,6 +139,8 @@ te_pa_orgv_can_parallel = {
 te_pa_orgv_can_boycott_cn = {
 	te_pa_orgv_kit_boycott_cn = yes
 	te_pa_osa_holding_back = no
+	# A Direct-Action Injunction (2026-12-09)
+	NOT = { has_variable = te_pa_pv_inj }
 	te_pa_orgv_affordable = yes
 	te_pa_orgv_c_has_tgt = { V = boycott_cn }
 }

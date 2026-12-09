@@ -287,11 +287,15 @@ ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_media", "te_pa
                         # payments' month (te_pa_pv_fund_paid)
                         "te_pa_pv_excl", "te_pa_pv_fund", "te_pa_pv_dep", "te_pa_pv_adm", "te_pa_pv_rsv",
                         "te_pa_pv_excl_fv_month", "te_pa_pv_fund_fv_month", "te_pa_pv_dep_fv_month",
-                        "te_pa_pv_adm_fv_month", "te_pa_pv_rsv_fv_month", "te_pa_pv_fund_paid")
+                        "te_pa_pv_adm_fv_month", "te_pa_pv_rsv_fv_month", "te_pa_pv_fund_paid",
+                        # the organization liabilities of 2026-12-09
+                        "te_pa_pv_pob", "te_pa_pv_asm", "te_pa_pv_frz", "te_pa_pv_inj", "te_pa_pv_neu")
 # Its grants' flags, mirrored but no month (package 3): a negotiated Special Oversight (te_pa_pv_ovo_neg), one whose
 # Favor ran out and waits on the government's answer (te_pa_pv_ovo_ask), and a covert one exposed (te_pa_pv_ovo_out);
 # package 4's covert throttling exposed (te_pa_pv_thr_out).
-ORG_RECORD_PV_FLAGS: tuple = ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out", "te_pa_pv_thr_out")
+ORG_RECORD_PV_FLAGS: tuple = ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out", "te_pa_pv_thr_out",
+                              # the two-mode organization liabilities of 2026-12-09, as Special Oversight's
+                              "te_pa_pv_inj_neg", "te_pa_pv_inj_ask", "te_pa_pv_neu_neg", "te_pa_pv_neu_ask")
 # Organizations A1b (the organizations design § 10.2, § 10.3, § 10.5, § 21.2): the state's actions' and the requests'
 # own marks on the record. Month stamps all but the free ban's flag: an inquiry's end, a case's end (§ 21.6: a month
 # stamp, never a `days =` variable, which a movement keeps for ever), a Sweep's end, Hold Back's end, the last time
@@ -2489,6 +2493,34 @@ PV_GRANTS: tuple = (
             why="Targeted Throttling (§ 7.2, grant 6): its movement's attraction -0.10, more with Mass Media and Social "
                 "Media, its open body's ceiling -10; covert under Protected Speech, Right of Assembly, Open Government "
                 "or Net Neutrality"),
+    # The organization liabilities of 2026-12-09 (PR 5 of the owner's eight-a-side plan): what nothing else restrains,
+    # its people's office, the street, its money, direct action and its politics. Names: the owner's set B for the
+    # street ("let's do this"); a Public-Office Ban cuts Connections hard (the owner: "much lower, not just a little").
+    PvGrant("pob", "org", "liability", "te_pa_pv_pob", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_pob_1", "te_pa_pv_name_pob_2", "te_pa_pv_name_pob_3"),
+            why="Public-Office Ban: its people may hold no office. It counts as shut out of government even while its "
+                "group governs, and its Connections grow a quarter as fast; never beside Patronage Appointments or "
+                "Guaranteed Representation"),
+    PvGrant("asm", "org", "liability", "te_pa_pv_asm", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            law_priced=True,
+            names=("te_pa_pv_name_asm_1", "te_pa_pv_name_asm_2", "te_pa_pv_name_asm_3"),
+            why="Assembly and Uniform Restrictions: no Rally, March or Street Fight, a paramilitary's armed wing hidden "
+                "until it is Armed, its open body's ceiling -10; never beside Auxiliary Deputization; dearer under "
+                "Right of Assembly"),
+    PvGrant("frz", "org", "liability", "te_pa_pv_frz", 1, upkeep=(("bur", 0.1),), modes=("coerced",),
+            names=("te_pa_pv_name_frz_1", "te_pa_pv_name_frz_2", "te_pa_pv_name_frz_3"),
+            why="Asset Freeze: half its dues are withheld, and its holdings cost 50% more to build; never beside "
+                "Public Funding. A ban leaves it in force"),
+    PvGrant("inj", "org", "liability", "te_pa_pv_inj", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+            modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_inj_1", "te_pa_pv_name_inj_2", "te_pa_pv_name_inj_3"),
+            why="Direct-Action Injunction: no Strike, Boycott, Disobedience or Parallel Administration; by agreement, "
+                "a no-strike pledge"),
+    PvGrant("neu", "org", "liability", "te_pa_pv_neu", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+            modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_neu_1", "te_pa_pv_name_neu_2", "te_pa_pv_name_neu_3"),
+            why="Political Neutrality Covenant: no petition for its Demand or recognition, no campaign money; imposed, "
+                "its Standing rests 10 lower, which an agreement spares it; never beside Guaranteed Representation"),
     PvGrant("ban", "org", "liability", "te_pa_org_banned", 2, modes=("coerced",),
             names=("te_pa_pv_name_ban",) * 3,
             why="Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years"),
@@ -2635,6 +2667,28 @@ PV_PICKER: tuple = (
            (("imp", "te_pa_pv_thr_imp_sgui", "te_pa_pv_thr_imp_btn", "te_pa_pv_thr_imp_btn_tt"),
             ("lift", "te_pa_pv_thr_lift_sgui", "te_pa_pv_thr_lift_btn", "te_pa_pv_thr_lift_btn_tt")),
            year_rows=(("attract", True), ("ceil", False), ("covert", True))),
+    PvPick("pob", _ICONS + "private_actors_icons/pv_pob.dds",
+           (("imp", "te_pa_pv_pob_imp_sgui", "te_pa_pv_pob_imp_btn", "te_pa_pv_pob_imp_btn_tt"),
+            ("lift", "te_pa_pv_pob_lift_sgui", "te_pa_pv_pob_lift_btn", "te_pa_pv_pob_lift_btn_tt")),
+           year_rows=(("gov", True), ("conn", False))),
+    PvPick("asm", _ICONS + "private_actors_icons/pv_asm.dds",
+           (("imp", "te_pa_pv_asm_imp_sgui", "te_pa_pv_asm_imp_btn", "te_pa_pv_asm_imp_btn_tt"),
+            ("lift", "te_pa_pv_asm_lift_sgui", "te_pa_pv_asm_lift_btn", "te_pa_pv_asm_lift_btn_tt")),
+           year_rows=(("street", True), ("arm", True), ("ceil", False))),
+    PvPick("frz", _ICONS + "private_actors_icons/pv_frz.dds",
+           (("imp", "te_pa_pv_frz_imp_sgui", "te_pa_pv_frz_imp_btn", "te_pa_pv_frz_imp_btn_tt"),
+            ("lift", "te_pa_pv_frz_lift_sgui", "te_pa_pv_frz_lift_btn", "te_pa_pv_frz_lift_btn_tt")),
+           year_rows=(("dues", False), ("price", True))),
+    PvPick("inj", _ICONS + "private_actors_icons/pv_inj.dds",
+           (("neg", "te_pa_pv_inj_neg_sgui", "te_pa_pv_inj_neg_btn", "te_pa_pv_inj_neg_btn_tt"),
+            ("imp", "te_pa_pv_inj_imp_sgui", "te_pa_pv_inj_imp_btn", "te_pa_pv_inj_imp_btn_tt"),
+            ("lift", "te_pa_pv_inj_lift_sgui", "te_pa_pv_inj_lift_btn", "te_pa_pv_inj_lift_btn_tt")),
+           year_rows=(("action", True),)),
+    PvPick("neu", _ICONS + "private_actors_icons/pv_neu.dds",
+           (("neg", "te_pa_pv_neu_neg_sgui", "te_pa_pv_neu_neg_btn", "te_pa_pv_neu_neg_btn_tt"),
+            ("imp", "te_pa_pv_neu_imp_sgui", "te_pa_pv_neu_imp_btn", "te_pa_pv_neu_imp_btn_tt"),
+            ("lift", "te_pa_pv_neu_lift_sgui", "te_pa_pv_neu_lift_btn", "te_pa_pv_neu_lift_btn_tt")),
+           year_rows=(("petition", True), ("money", False), ("stand", True))),
     PvPick("ban", _ICONS + "private_actors_icons/pv_ban.dds",
            (("imp", "te_pa_osa_ban_sgui", "te_pa_osa_ban_btn", "te_pa_osa_ban_btn_tt"),
             ("lift", "te_pa_osa_lift_sgui", "te_pa_osa_lift_btn", "te_pa_osa_lift_btn_tt")),

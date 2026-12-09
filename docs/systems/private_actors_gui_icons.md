@@ -148,10 +148,15 @@ eight privileges two rows since 2026-12-09 and its three liabilities one.
 | Guaranteed Representation | `pv_rsv` | awaiting paint: a wooden parliamentary bench seat with a green cushion and a brass plate | draws a copy of `private_actors_icons/petition.dds` |
 | Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
+| Public-Office Ban | `pv_pob` | awaiting paint: a dark wooden office door with a brass nameplate, a strip of red tape sealed across it | draws a copy of `private_actors_icons/posture_restrained.dds` |
+| Assembly and Uniform Restrictions | `pv_asm` | awaiting paint: a furled banner on a wooden pole tied with red cord, a folded brown uniform cap beside it | draws a copy of `private_actors_icons/stage_militant.dds` |
+| Asset Freeze | `pv_frz` | awaiting paint: a dark iron strongbox wrapped in a heavy chain, a red wax court seal on its lock | draws a copy of `private_actors_icons/cur_funds.dds` |
+| Direct-Action Injunction | `pv_inj` | awaiting paint: a rolled court writ tied with red ribbon lying across a plain wooden picket sign | draws a copy of `private_actors_icons/goal_labor.dds` |
+| Political Neutrality Covenant | `pv_neu` | awaiting paint: a plain white cloth draped over a wooden ballot box, a small brass plate on its front | draws a copy of `private_actors_icons/goal_law.dds` |
 | Proscription | `pv_ban` | wooden double doors, a chain across them and a black padlock | `law_icons/outlawed_dissent.dds` |
 
 **Awaiting paint** (2026-12-08): the image pipeline runs on the owner's machine, so the four firm privileges and the
-four firm liabilities added that day, and the five organization privileges of 2026-12-09, draw byte copies of the Private Actors icons of their themes, each at its own `pv_<id>` path, and their registry
+four firm liabilities added that day, and the five organization privileges and five organization liabilities of 2026-12-09, draw byte copies of the Private Actors icons of their themes, each at its own `pv_<id>` path, and their registry
 entries carry no seed (`"seed": None`, the copy as `"now"`). `test_private_actors_icons.py`'s `AWAITING_PAINT` names
 them; a grant leaves it when its painted pick is committed.
 

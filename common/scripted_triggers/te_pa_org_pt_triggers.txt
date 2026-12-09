@@ -38,6 +38,8 @@ te_pa_org_pt_may = {
 te_pa_orgv_can_demand = {
 	te_pa_orgv_kit_demand = yes
 	NOT = { has_variable = te_pa_org_banned }
+	# A Political Neutrality Covenant (2026-12-09): no petition
+	NOT = { has_variable = te_pa_pv_neu }
 	NOT = { has_variable = te_pa_org_pl_law }
 	has_variable = te_pa_org_demand
 	te_pa_gen_od_open = { VAR = te_pa_org_demand }
@@ -50,6 +52,8 @@ te_pa_orgv_can_demand = {
 te_pa_orgv_can_recog = {
 	te_pa_orgv_kit_recog = yes
 	te_pa_osa_recognizable = yes
+	# A Political Neutrality Covenant (2026-12-09): no petition
+	NOT = { has_variable = te_pa_pv_neu }
 	NOT = { has_variable = te_pa_org_recog }
 	NOT = { has_variable = te_pa_org_banned }
 	te_pa_org_pt_may = yes
@@ -354,6 +358,8 @@ te_pa_ofv_can_down = {
 }
 te_pa_ofv_can_back = {
 	te_pa_osa_live = yes
+	# A Political Neutrality Covenant (2026-12-09): no campaign money, at our asking or its own
+	NOT = { has_variable = te_pa_pv_neu }
 	te_pa_osa_open_stage = yes
 	te_pa_ofv_enacting = yes
 	te_pa_ofv_backs_law = no
@@ -361,6 +367,8 @@ te_pa_ofv_can_back = {
 }
 te_pa_ofv_can_gov = {
 	te_pa_osa_live = yes
+	# A Political Neutrality Covenant (2026-12-09)
+	NOT = { has_variable = te_pa_pv_neu }
 	te_pa_osa_open_stage = yes
 	te_pa_ofv_gov_waited = yes
 	te_pa_ofv_money_goes = yes
@@ -377,6 +385,7 @@ te_pa_ofv_down_row = {
 }
 te_pa_ofv_back_row = {
 	te_pa_osa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_neu TT = te_pa_pv_lacks_neu_tt }
 	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
 	te_pa_osa_row_is = { IS = te_pa_ofv_enacting TT = te_pa_ofv_enacting_tt }
 	te_pa_osa_row_isnt = { IS = te_pa_ofv_backs_law TT = te_pa_ofv_not_backing_tt }
@@ -384,6 +393,7 @@ te_pa_ofv_back_row = {
 }
 te_pa_ofv_gov_row = {
 	te_pa_osa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_neu TT = te_pa_pv_lacks_neu_tt }
 	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
 	te_pa_osa_row_is = { IS = te_pa_ofv_gov_waited TT = te_pa_ofv_gov_waited_tt }
 	te_pa_osa_row_is = { IS = te_pa_ofv_money_goes TT = te_pa_ofv_money_goes_tt }

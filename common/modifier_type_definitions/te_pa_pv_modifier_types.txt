@@ -146,3 +146,13 @@ country_pv_excl_cost_mult = {
 	script_only = yes
 	game_data = { ai_value = 0 }
 }
+
+# Assembly and Uniform Restrictions (the organization liabilities of 2026-12-09): its authority upkeep moves by this
+# share. Right of Assembly raises it: a law that guarantees the right to assemble makes restricting it dear.
+country_pv_asm_cost_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}

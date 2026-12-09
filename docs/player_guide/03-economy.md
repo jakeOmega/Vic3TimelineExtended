@@ -894,6 +894,11 @@ history, so its hover says what it does before you grant it.
 | Guaranteed Representation | An organization that isn't banned, except under Anarchy | Privilege | Seats of its own: it counts as in government for its militancy and Standing, its interest group's clout rises by 10%, and it waits half as long to press its Demand again after a refusal. It takes 75 authority, and the governing groups that oppose its Demand resent it |
 | Special Oversight | An organization that isn't banned | Liability | Police watch it: the chance its secrets are exposed rises as a firm's does, and its cells' ceiling falls by 10. Under Guaranteed Liberties or Strong Privacy Rights the watch is secret, and each year it may come out: the organization's Grievance jumps by 2 and you lose 5 legitimacy for five years. Its upkeep is a firm's. A ban ends it |
 | Targeted Throttling | An organization that isn't banned, once Mass Communication is researched | Liability | Its movement draws people 10% less, by the same steps as State Media Access, and its open body's ceiling falls by 10. Imposed only, for 50 authority, less under the censorship laws. Under the four laws that make State Media Access cost more it is secret, and may come out as Special Oversight does. A ban ends either |
+| Public-Office Ban | An organization that isn't banned | Liability | Its people may hold no office: it counts as out of government for its militancy and Standing even while its interest group governs, and its Connections grow a quarter as fast. Imposed only, for 50 authority. It can't stand beside Patronage Appointments or Guaranteed Representation. A ban ends it |
+| Assembly and Uniform Restrictions | An organization that isn't banned | Liability | It can't hold a Rally, a March or a Street Fight, and its open body's ceiling falls by 10. A paramilitary raises no armed wing before it is Armed, and its wing is secret, as other organizations' are. Imposed only, for 50 authority, half as much again under Right of Assembly. It can't stand beside Auxiliary Deputization. A ban ends it |
+| Asset Freeze | An organization | Liability | Half its dues are withheld, and its holdings cost 50% more to build. Imposed only, for 10% of an institution level's bureaucracy. It can't stand beside Public Funding. A ban leaves it in force |
+| Direct-Action Injunction | An organization that isn't banned | Liability | It can't Strike, Boycott, take to Disobedience or set up a Parallel Administration, or boycott a concession; a parallel administration already running serves out its term. It takes 10% of an institution level's bureaucracy, and 50 authority if imposed. A ban ends it |
+| Political Neutrality Covenant | An organization that isn't banned | Liability | It petitions for neither its Demand nor its recognition and gives no campaign money: it runs no Campaign, and you can't ask it to back a law or the groups in government. If you impose it, its Standing rests 10 lower; by agreement it keeps its Standing. It takes 10% of an institution level's bureaucracy, and 50 authority if imposed. It can't stand beside Guaranteed Representation. A ban ends it |
 | Proscription | An organization | Liability | The ban |
 
 The bureaucracy a grant takes grows with your country, as an institution's
@@ -934,7 +939,7 @@ year a firm's Grievance rises with it, faster the heavier it is, and an
 organization's militancy rises by 3 to 30 while it lasts. Lifting a liability
 costs nothing.
 
-Special Oversight, Golden Share, Compulsory IP Licensing, Investment Screening, a Public Utility designation and a Labor Consent Decree can be imposed in two ways, which the grant's
+Special Oversight, Golden Share, Compulsory IP Licensing, Investment Screening, a Public Utility designation, a Labor Consent Decree, a Direct-Action Injunction and a Political Neutrality Covenant can be imposed in two ways, which the grant's
 popup sets side by side. **Imposed**
 against the actor's will, they cost Grievance, Favor and approval at once, as
 the state's actions do, and count toward Burden. The popup names the interest
@@ -952,8 +957,10 @@ seat for a Favored firm whose group governs, a contract for a Favored arms or
 shipbuilding firm while at war or under Ministry of War, or patronage for a
 Favored, Militant organization whose group governs; failing all of these,
 it puts its most powerful Restrained firm under Special Oversight. It grants
-no Regulatory Autonomy, Overseas Charter, Tax Exemption or Limited Liability, and imposes
-none of the four firm liabilities below Cartel Rent Levy in the table. It agrees no
+no Regulatory Autonomy, Overseas Charter, Tax Exemption or Limited Liability, and no
+organization privilege below State Media Access in the table. It imposes none
+of the four firm liabilities below Cartel Rent Levy, and none of the five
+organization liabilities below Targeted Throttling. It agrees no
 liability and lets an agreement lapse when it can't pay. In a game saved before the grants existed, a
 Favored firm whose cartel your law made legal or immune that way becomes a
 National Champion.

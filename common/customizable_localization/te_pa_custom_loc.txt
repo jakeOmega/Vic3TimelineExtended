@@ -1583,6 +1583,89 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 597 }
 		localization_key = te_pa_ledger_verb_597
 	}
+	# The organization liabilities of 2026-12-09 (598-617): the office ban and the street's restrictions imposed, lifted
+	# and ended by a ban, the freeze imposed and lifted, the injunction and the covenant each agreed, imposed, lifted,
+	# enforced, let lapse and ended by a ban.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 598 }
+		localization_key = te_pa_ledger_verb_598
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 599 }
+		localization_key = te_pa_ledger_verb_599
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 600 }
+		localization_key = te_pa_ledger_verb_600
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 601 }
+		localization_key = te_pa_ledger_verb_601
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 602 }
+		localization_key = te_pa_ledger_verb_602
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 603 }
+		localization_key = te_pa_ledger_verb_603
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 604 }
+		localization_key = te_pa_ledger_verb_604
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 605 }
+		localization_key = te_pa_ledger_verb_605
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 606 }
+		localization_key = te_pa_ledger_verb_606
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 607 }
+		localization_key = te_pa_ledger_verb_607
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 608 }
+		localization_key = te_pa_ledger_verb_608
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 609 }
+		localization_key = te_pa_ledger_verb_609
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 610 }
+		localization_key = te_pa_ledger_verb_610
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 611 }
+		localization_key = te_pa_ledger_verb_611
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 612 }
+		localization_key = te_pa_ledger_verb_612
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 613 }
+		localization_key = te_pa_ledger_verb_613
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 614 }
+		localization_key = te_pa_ledger_verb_614
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 615 }
+		localization_key = te_pa_ledger_verb_615
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 616 }
+		localization_key = te_pa_ledger_verb_616
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 617 }
+		localization_key = te_pa_ledger_verb_617
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

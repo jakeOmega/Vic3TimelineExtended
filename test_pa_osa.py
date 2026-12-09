@@ -105,6 +105,11 @@ class OsaEval(Eval):
                 ok = v.split(":", 1)[1] in self.laws
             elif key == "has_decree":
                 ok = bool(self.env.get(f"has_decree:{v}", False))
+            elif key == "trigger_if":
+                # the organization liabilities of 2026-12-09: Assembly and Uniform Restrictions hold a paramilitary's
+                # militia to Armed (te_pa_org_open_arm)
+                cond = next(x for k, _o, x in items(v) if k == "limit")
+                ok = not self.holds(cond) or self.holds([{k: (o, x)} for k, o, x in items(v) if k != "limit"])
             elif isinstance(v, (dict, list)) and key not in ("NOT", "OR", "AND") and key not in triggers():
                 ok = self.holds(v)
             elif isinstance(v, (dict, list)) and key in triggers():

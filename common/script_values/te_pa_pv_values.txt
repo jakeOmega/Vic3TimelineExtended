@@ -242,6 +242,8 @@ te_pa_ct_org_pv_value = {
 	if = { limit = { has_variable = te_pa_pv_excl } add = te_pa_pv_excl_ceiling }
 	if = { limit = { te_pa_pv_excl_rival = yes } subtract = te_pa_pv_excl_rival_ceiling }
 	if = { limit = { has_variable = te_pa_pv_adm } add = te_pa_pv_adm_ceiling }
+	# Assembly and Uniform Restrictions (2026-12-09): no meetings in the street.
+	if = { limit = { has_variable = te_pa_pv_asm } subtract = te_pa_pv_asm_ceiling }
 }
 te_pa_ct_cell_pv_value = {
 	value = 0
@@ -634,6 +636,8 @@ te_pa_fv_by_pv_ip_neg = { value = te_pa_gen_pv_ip_neg_favor multiply = -1 }
 te_pa_fv_by_pv_scr_neg = { value = te_pa_gen_pv_scr_neg_favor multiply = -1 }
 te_pa_fv_by_pv_util_neg = { value = te_pa_gen_pv_util_neg_favor multiply = -1 }
 te_pa_fv_by_pv_lcd_neg = { value = te_pa_gen_pv_lcd_neg_favor multiply = -1 }
+te_pa_fv_by_pv_inj_neg = { value = te_pa_gen_pv_inj_neg_favor multiply = -1 }
+te_pa_fv_by_pv_neu_neg = { value = te_pa_gen_pv_neu_neg_favor multiply = -1 }
 # ---------------------------------------------------------------------------
 # Package 4: Compulsory IP Licensing (§ 7.2, grant 4; te_pa_pv_ip on the firm) and the media pair (grant 6:
 # te_pa_pv_media and te_pa_pv_thr on the organization)
@@ -955,3 +959,20 @@ te_pa_pv_rsv_wait_mult = 0.5
 # Its group's clout, for the texts: te_pa_pv_rsv_clout's interest_group_pol_str_mult (test_pa_privileges.py holds the
 # two together).
 te_pa_pv_rsv_clout_share = 0.1
+
+# ---------------------------------------------------------------------------
+# The organization liabilities of 2026-12-09 (PR 5 of the owner's eight-a-side plan; private_actors.md § Privileges and
+# Liabilities)
+# ---------------------------------------------------------------------------
+
+# The Public-Office Ban: its Connections grow at this share of their pace (te_pa_conn_inflow_year; the owner: "much
+# lower, not just a little"). It counts as shut out of government whoever governs (te_pa_org_has_voice).
+te_pa_pv_pob_conn_mult = 0.25
+# Assembly and Uniform Restrictions: its open body's ceiling this much lower (te_pa_ct_org_pv_value).
+te_pa_pv_asm_ceiling = 10
+# The Asset Freeze: the share of its dues it still collects (te_pa_ma_dues_year), and what its holdings' next point
+# costs, by this factor (te_pa_org_price_value, te_pa_cell_price_value, te_pa_arm_price_value).
+te_pa_pv_frz_dues_mult = 0.5
+te_pa_pv_frz_price_mult = 1.5
+# The Political Neutrality Covenant, imposed: Standing's anchor this much lower (te_pa_org_stand_neutral).
+te_pa_pv_neu_stand = 10

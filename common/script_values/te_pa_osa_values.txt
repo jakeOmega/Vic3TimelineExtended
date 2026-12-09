@@ -169,6 +169,14 @@ te_pa_org_stand_neutral = {
 	# which count as in government (te_pa_org_has_voice: the term once, whichever gives it)
 	if = { limit = { has_variable = te_pa_pv_adm } add = te_pa_pv_adm_stand }
 	if = { limit = { te_pa_org_has_voice = yes } add = te_pa_org_stand_gov }
+	# A Political Neutrality Covenant imposed (2026-12-09): an agreement spares it this
+	if = {
+		limit = {
+			has_variable = te_pa_pv_neu
+			NOT = { has_variable = te_pa_pv_neu_neg }
+		}
+		subtract = te_pa_pv_neu_stand
+	}
 	if = { limit = { has_variable = te_pa_org_banned } subtract = te_pa_org_stand_banned }
 	add = te_pa_osa_stand_convict_term
 	if = { limit = { te_pa_v_stage >= 4 } subtract = te_pa_org_stand_armed }

@@ -758,6 +758,9 @@ te_pa_org_turn = {
 		# The privileges spec § 5.6 and § 6.2: its negotiated oversight's Favor charge, and each covert grant's roll
 		# (Special Oversight's, Targeted Throttling's).
 		te_pa_pv_neg_charge = { ID = ovo VAR = te_pa_pv_ovo }
+		# the organization liabilities of 2026-12-09 that an agreement can carry
+		te_pa_pv_neg_charge = { ID = inj VAR = te_pa_pv_inj }
+		te_pa_pv_neg_charge = { ID = neu VAR = te_pa_pv_neu }
 		te_pa_pv_cov_roll = { ID = ovo VERB = 515 }
 		te_pa_pv_cov_roll = { ID = thr VERB = 531 }
 		if = {

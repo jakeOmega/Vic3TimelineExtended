@@ -353,6 +353,12 @@ TERMS = {
     "pv_adm": (None, ("te_pa_pv_adm_ceiling", "te_pa_pv_adm_conn_year", "te_pa_pv_adm_stand", "te_pa_pv_adm_mil",
                       "te_pa_pv_adm_back_value")),
     "pv_rsv": (None, ("te_pa_pv_rsv_clout_share",)),
+    # the organization liabilities of 2026-12-09
+    "pv_pob": (None, ("te_pa_pv_pob_conn_mult", "te_pa_gen_pv_pob_up_auth")),
+    "pv_asm": (None, ("te_pa_pv_asm_ceiling", "te_pa_gen_pv_asm_up_auth")),
+    "pv_frz": (None, ("te_pa_pv_frz_price_mult", "te_pa_gen_pv_frz_up_bur")),
+    "pv_inj": (None, ("te_pa_gen_pv_inj_up_bur", "te_pa_gen_pv_inj_up_auth")),
+    "pv_neu": (None, ("te_pa_pv_neu_stand", "te_pa_gen_pv_neu_up_bur", "te_pa_gen_pv_neu_up_auth")),
     "pv_ban": (None, ("te_pa_ml_repress_banned",)),
     # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
     # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
@@ -399,6 +405,8 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "pv_media": "State Media Access", "pv_thr": "Targeted Throttling", "pv_ban": "Proscription",
               "pv_excl": "Exclusive Representation", "pv_fund": "Public Funding", "pv_dep": "Auxiliary Deputization",
               "pv_adm": "Delegated Administration", "pv_rsv": "Guaranteed Representation",
+              "pv_pob": "Public-Office Ban", "pv_asm": "Assembly and Uniform Restrictions", "pv_frz": "Asset Freeze",
+              "pv_inj": "Direct-Action Injunction", "pv_neu": "Political Neutrality Covenant",
               "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
@@ -407,7 +415,8 @@ TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter"
                                                                         "adm", "rsv")},
                 **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
                                               "scr", "util", "lcd", "pol",
-                                              "recog", "pat", "media", "thr", "fund")}}
+                                              "recog", "pat", "media", "thr", "fund",
+                                              "pob", "asm", "frz", "inj", "neu")}}
 # A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
 # actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to
 # fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave. Favor and Privilege

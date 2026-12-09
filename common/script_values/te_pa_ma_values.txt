@@ -62,6 +62,8 @@ te_pa_ma_dues_year = {
 	else_if = { limit = { te_pa_org_dues_halved = yes } multiply = te_pa_ma_dues_suppressed }
 	# Exclusive Representation (2026-12-09): everyone its group counts pays it.
 	if = { limit = { has_variable = te_pa_pv_excl } multiply = te_pa_pv_excl_dues_mult }
+	# An Asset Freeze (2026-12-09): half of them withheld.
+	if = { limit = { has_variable = te_pa_pv_frz } multiply = te_pa_pv_frz_dues_mult }
 	min = 0
 }
 

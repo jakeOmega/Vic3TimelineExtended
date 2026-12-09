@@ -5663,3 +5663,41 @@ they start at the same vertical position as 'Posture' is on the left" (`private_
       Volunteer Security Auxiliary; Delegated Administration then Devolved Service Delivery; Functional Representation
       then Guaranteed Representation).
 1002. **The AI.** In an observer run, no AI government grants any of the five.
+
+### The five organization liabilities (items 1003 to 1013; 2026-12-09)
+
+1003. **The grid.** An organization's liabilities fill two rows of four; "Disqualification from Office", "Prohibition
+      of Drilling", "Sequestration of Funds", "Combination Injunction" and "Non-Political Charter" (in 1836) each sit
+      inside the tile's name box, on two lines at most. The five new tiles draw borrowed icons until their paint run.
+1004. **Public-Office Ban.** Impose it on an organization whose group governs: its militancy hover gains the lockout
+      term and the share-of-power term reads as for a group out of government; Standing's government term goes; its
+      Connections hover shows a quarter of the year's growth. Patronage Appointments and Guaranteed Representation are
+      closed with a line naming the ban, and the ban's own button is closed on an organization holding either (598).
+1005. **Assembly and Uniform Restrictions.** Impose it on a Militant paramilitary with an open militia: the militia
+      goes hidden at once and its armed wing stands only from Armed; Rally, March and Street Fight are closed with a
+      line naming it; its open body's ceiling hover shows −10. Under Right of Assembly the popup's authority figure is
+      half as much again. Auxiliary Deputization's button is closed while it stands, and the reverse (601).
+1006. **Asset Freeze.** Impose it: the Funds hover's dues line halves, and the price of each holding (the open body, a
+      local, the cells, the armed wing) reads 50% higher where it is built. Public Funding's button is closed while it stands. Ban the organization: the
+      freeze stays, with no ledger line, and can still be imposed and lifted on a banned organization (604, 605).
+1007. **Direct-Action Injunction, imposed.** Impose it on a Militant organization: Strike, Boycott, Disobedience,
+      Parallel Administration and a concession's Boycott are each closed with a line naming it. A parallel
+      administration already running serves out its two years (607).
+1008. **The injunction by agreement.** With 8 Favor or more, Agree to it: no Grievance, no Burden, and 8 Favor charged
+      at the organization's turn. Spend Favor below a year's charge: te_pa.480 names the injunction; Enforce It turns
+      it coerced at the imposition's cost (609), Let It Lapse ends it (610).
+1009. **Political Neutrality Covenant.** Impose it: Demand and recognition petitions, its Campaign, and the
+      government's Back This Law and Back the Groups in Government requests are closed with a line naming it; Standing's
+      hover shows its anchor −10. Agree to it instead: the same closures, but Standing's anchor is unchanged; te_pa.480
+      names the covenant when Favor runs short (615, 616). Guaranteed Representation's button is closed while it
+      stands, and the reverse.
+1010. **Ban.** Ban an organization holding all five: the ban, the restrictions, the injunction and the covenant end at
+      the month with their ledger lines (600, 603, 611, 617); the freeze stays. None of the four can be imposed while
+      it is banned, and each button says why.
+1011. **Lift.** Each Lift button ends its liability free (599, 602, 605, 608, 614), and the Burden on the card falls.
+1012. **Era names.** After the era technologies, each tile and popup button reads the later name (Public-Office Ban then
+      Security Clearance Denial; Political Uniforms Ban then Public Order Restrictions; Asset Freeze then Payment
+      Debanking Order; No-Strike Order then Emergency Action Injunction; Charitable-Status Covenant then Electoral
+      Activity Bar).
+1013. **The AI.** In an observer run, no AI government imposes any of the five, and it lets an injunction or covenant
+      lapse at te_pa.480.

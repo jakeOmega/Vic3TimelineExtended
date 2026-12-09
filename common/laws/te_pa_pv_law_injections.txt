@@ -14,6 +14,7 @@
 #   country_pv_thr_cost_mult    Targeted Throttling's authority (grant 6)
 #   country_pv_util_cost_mult   Public Utility Designation's upkeep (the firm liabilities of 2026-12-08)
 #   country_pv_excl_cost_mult   Exclusive Representation's authority (the organization privileges of 2026-12-09)
+#   country_pv_asm_cost_mult    Assembly and Uniform Restrictions' authority (the organization liabilities of 2026-12-09)
 
 # The governing principles: a council of the realm's firms sits easily in a corporate, technocratic or one-party state,
 # and patronage is how an autocracy, an oligarchy, a one-party or a corporate state runs its offices.
@@ -160,6 +161,8 @@ INJECT:law_right_of_assembly = {
 	modifier = {
 		country_pv_media_cost_mult = 0.25
 		country_pv_media_legit_add = 2
+		# a law that guarantees the right to assemble makes restricting it dear
+		country_pv_asm_cost_mult = 0.5
 	}
 }
 

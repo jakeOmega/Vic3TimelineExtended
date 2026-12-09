@@ -25,6 +25,10 @@
 #                         2026-12-09 was granted (Exclusive Representation, Public Funding, Auxiliary Deputization,
 #                         Delegated Administration, Guaranteed Representation)
 #   te_pa_pv_fund_paid    the month the funding's payments were last credited to its Funds (te_pa_pv_fund_settle)
+#   te_pa_pv_pob, te_pa_pv_asm, te_pa_pv_frz, te_pa_pv_inj, te_pa_pv_neu  the month an organization liability of
+#                         2026-12-09 was imposed (the Public-Office Ban, Assembly and Uniform Restrictions, the Asset
+#                         Freeze, the Direct-Action Injunction, the Political Neutrality Covenant); the last two's _neg
+#                         and _ask as Special Oversight's
 #   te_pa_pv_ai_again     as a firm's
 # On the country:
 #   te_pa_pv_s_<axis>     the summed upkeep on each axis, the four modifiers' multipliers (kept: a multiplier is read
@@ -365,6 +369,11 @@ te_pa_pv_month = {
 				has_variable = te_pa_pv_dep
 				has_variable = te_pa_pv_adm
 				has_variable = te_pa_pv_rsv
+				# the organization liabilities of 2026-12-09 that a ban ends
+				has_variable = te_pa_pv_pob
+				has_variable = te_pa_pv_asm
+				has_variable = te_pa_pv_inj
+				has_variable = te_pa_pv_neu
 			}
 		}
 		te_pa_pv_org_fit_ends = yes
@@ -1374,7 +1383,7 @@ te_pa_pv_ask_month = {
 	}
 }
 # Actor scope: the first of its asked liabilities is staged on its country (te_pa_pv_ask_actor, te_pa_pv_ask_id: 1
-# ovs, 2 gold, 3 ovo, 4 ip, 5 scr, 6 util, 7 lcd) and the event fires.
+# ovs, 2 gold, 3 ovo, 4 ip, 5 scr, 6 util, 7 lcd, 8 inj, 9 neu) and the event fires.
 te_pa_pv_ask_stage = {
 	save_scope_as = te_pa_pv_ask_on
 	owner = {
@@ -1403,6 +1412,14 @@ te_pa_pv_ask_stage = {
 			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_lcd_ask } }
 			set_variable = { name = te_pa_pv_ask_id value = 7 }
 		}
+		else_if = {
+			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_inj_ask } }
+			set_variable = { name = te_pa_pv_ask_id value = 8 }
+		}
+		else_if = {
+			limit = { scope:te_pa_pv_ask_on = { has_variable = te_pa_pv_neu_ask } }
+			set_variable = { name = te_pa_pv_ask_id value = 9 }
+		}
 		else = {
 			set_variable = { name = te_pa_pv_ask_id value = 3 }
 		}
@@ -1411,8 +1428,8 @@ te_pa_pv_ask_stage = {
 }
 
 # Country scope (ROOT), scope:te_pa_act_firm the actor, te_pa.480's Enforce It: the asked liability (te_pa_pv_ask_id)
-# becomes coerced, at § 5.5's imposition (te_pa_pv_coerce_cost_firm or _org). Ledger 503, 508, 513, 523, 566, 571 or
-# 577.
+# becomes coerced, at § 5.5's imposition (te_pa_pv_coerce_cost_firm, or _org for ids 3, 8 and 9). Ledger 503, 508,
+# 513, 523, 566, 571, 577, 609 or 615.
 te_pa_pv_enforce = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
@@ -1453,6 +1470,18 @@ te_pa_pv_enforce = {
 				te_pa_drop = { VAR = te_pa_pv_lcd_ask }
 				te_pa_ledger_firm = { VERB = 577 }
 			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 8 } }
+				te_pa_drop = { VAR = te_pa_pv_inj_neg }
+				te_pa_drop = { VAR = te_pa_pv_inj_ask }
+				te_pa_ledger_firm = { VERB = 609 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 9 } }
+				te_pa_drop = { VAR = te_pa_pv_neu_neg }
+				te_pa_drop = { VAR = te_pa_pv_neu_ask }
+				te_pa_ledger_firm = { VERB = 615 }
+			}
 			else = {
 				te_pa_drop = { VAR = te_pa_pv_ovo_neg }
 				te_pa_drop = { VAR = te_pa_pv_ovo_ask }
@@ -1462,7 +1491,13 @@ te_pa_pv_enforce = {
 		}
 	}
 	if = {
-		limit = { var:te_pa_pv_ask_id ?= 3 }
+		limit = {
+			OR = {
+				var:te_pa_pv_ask_id ?= 3
+				var:te_pa_pv_ask_id ?= 8
+				var:te_pa_pv_ask_id ?= 9
+			}
+		}
 		te_pa_pv_coerce_cost_org = yes
 	}
 	else = {
@@ -1472,7 +1507,7 @@ te_pa_pv_enforce = {
 }
 
 # Country scope (ROOT), scope:te_pa_act_firm the actor, te_pa.480's Let It Lapse: the asked liability ends at no cost.
-# Ledger 504, 509, 514, 524, 567, 572 or 578.
+# Ledger 504, 509, 514, 524, 567, 572, 578, 610 or 616.
 te_pa_pv_lapse = {
 	scope:te_pa_act_firm ?= {
 		custom_tooltip = {
@@ -1500,6 +1535,14 @@ te_pa_pv_lapse = {
 			else_if = {
 				limit = { root = { var:te_pa_pv_ask_id ?= 7 } }
 				te_pa_pv_liab_end = { ID = lcd VAR = te_pa_pv_lcd VERB = 578 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 8 } }
+				te_pa_pv_liab_end = { ID = inj VAR = te_pa_pv_inj VERB = 610 }
+			}
+			else_if = {
+				limit = { root = { var:te_pa_pv_ask_id ?= 9 } }
+				te_pa_pv_liab_end = { ID = neu VAR = te_pa_pv_neu VERB = 616 }
 			}
 			else = {
 				te_pa_pv_liab_end = { ID = ovo VAR = te_pa_pv_ovo VERB = 514 }
@@ -1931,10 +1974,12 @@ te_pa_pv_rsv_grant = {
 	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
-# Political movement scope, an organization. Each of the five that no longer holds (te_pa_pv_<id>_fits) ends at once,
-# at no cost, with its line (the lapse verbs): at a ban (te_pa_osa_ban), when its recognition is revoked or lapses
-# (te_pa_osa_revoke, te_pa_osa_recog_lapse), at a fall to Underground (te_pa_osa_stage_after), and each month
-# (te_pa_pv_month, the net, which also catches Anarchy). The country's refresh is the caller's, or the month's.
+# Political movement scope, an organization. Each of the five privileges that no longer holds (te_pa_pv_<id>_fits)
+# ends at once, at no cost, with its line (the lapse verbs): at a ban (te_pa_osa_ban), when its recognition is revoked
+# or lapses (te_pa_osa_revoke, te_pa_osa_recog_lapse), at a fall to Underground (te_pa_osa_stage_after), and each month
+# (te_pa_pv_month, the net, which also catches Anarchy). A ban also ends four of the organization liabilities of the same
+# day (a Proscribed organization is restrained by its ban), but not an Asset Freeze, which holds what a banned body
+# still owns. The country's refresh is the caller's, or the month's.
 te_pa_pv_org_fit_ends = {
 	if = {
 		limit = {
@@ -1971,4 +2016,41 @@ te_pa_pv_org_fit_ends = {
 		}
 		te_pa_pv_grant_end = { VAR = te_pa_pv_rsv VERB = 597 }
 	}
+	if = {
+		limit = { has_variable = te_pa_org_banned }
+		if = {
+			limit = { has_variable = te_pa_pv_pob }
+			te_pa_pv_liab_end = { ID = pob VAR = te_pa_pv_pob VERB = 600 }
+		}
+		if = {
+			limit = { has_variable = te_pa_pv_asm }
+			te_pa_pv_liab_end = { ID = asm VAR = te_pa_pv_asm VERB = 603 }
+		}
+		if = {
+			limit = { has_variable = te_pa_pv_inj }
+			te_pa_pv_liab_end = { ID = inj VAR = te_pa_pv_inj VERB = 611 }
+		}
+		if = {
+			limit = { has_variable = te_pa_pv_neu }
+			te_pa_pv_liab_end = { ID = neu VAR = te_pa_pv_neu VERB = 617 }
+		}
+	}
 }
+
+# ---------------------------------------------------------------------------
+# The organization liabilities of 2026-12-09 (PR 5 of the owner's eight-a-side plan): the Public-Office Ban (pob),
+# Assembly and Uniform Restrictions (asm) and the Asset Freeze (frz), imposed only, and the Direct-Action Injunction
+# (inj) and the Political Neutrality Covenant (neu), by agreement or imposed. Each is te_pa_pv_impose_neg's,
+# te_pa_pv_impose_coerced's (KIND = org) and te_pa_pv_lift's (the sguis), and its restraints are read where they bite,
+# each hook naming it: the voice (te_pa_org_has_voice), Connections (te_pa_conn_inflow_year), the street and the wing
+# (te_pa_orgv_can_rally, te_pa_orgv_may_march, te_pa_orgv_can_street_fight, te_pa_org_open_arm, te_pa_st_hidden_arm),
+# the open body's ceiling (te_pa_ct_org_pv_value), dues and prices (te_pa_ma_dues_year, te_pa_<h>_price_value), direct
+# action (the Strike, Boycott, Disobedience and Parallel Administration triggers), petitions and money (the Demand's and
+# recognition's petitions, Campaign, the government's two money requests) and Standing (te_pa_org_stand_neutral). A ban
+# ends all but the freeze (te_pa_pv_org_fit_ends). Ledger, in this order:
+#   598 is barred from public office by the government; 599 the ban is lifted; 600 it ends: the organization is banned
+#   601 has its assembly restricted by the government; 602 the restrictions are lifted; 603 they end: it is banned
+#   604 has its assets frozen by the government; 605 they are unfrozen
+#   606-611 the Direct-Action Injunction: agreed, imposed, lifted, enforced at te_pa.480, let lapse there, ended by a ban
+#   612-617 the Political Neutrality Covenant, the same
+# ---------------------------------------------------------------------------
