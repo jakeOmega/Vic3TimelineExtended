@@ -556,7 +556,8 @@ License → Open Licensing Mandate; Sinecures and Prefectures → Civil-Service 
 Gazette Access → Public Broadcast Access → Platform Priority; Police Surveillance → Watch-List Designation →
 Algorithmic Risk Flagging; Stamp-Duty Harassment → Broadcast Exclusion → Shadow-Banning. The same day: Guaranteed
 Procurement weighs 1, its revocation a weight-1 grant's; a grant's bureaucracy is a share of one institution level in
-its country times the actor's size (`private_actors.md` § Privileges and Liabilities, Upkeep); and the popup names the group and points
+its country times the actor's size (`private_actors.md` § Privileges and Liabilities, Upkeep; on 2026-12-09 the owner had every share
+multiplied by five: 50% or 100% of a level, a give-back 50% or 75%); and the popup names the group and points
 an imposition costs.
 
 ## 7. The grants
@@ -730,8 +731,8 @@ after the fixes of #2473). The first wave added four firm privileges, each a tab
 
 - **Regulatory Self-Governance** (`rsg`, weight 1; Trade Self-Regulation → Self-Regulatory Body → Industry Code
   Authority). Open where the antitrust law has a regulator, never beside Special Oversight. The captured regulator's
-  ceiling +20, and Audit the Regulator can't be used on it. Its upkeep gives bureaucracy back, 10% of a level × size
-  (the owner: "great!"), the one negative upkeep: the country nets the sum and lays the remainder below 0 as its own
+  ceiling +20, and Audit the Regulator can't be used on it. Its upkeep gives bureaucracy back, 50% of a level × size
+  (a tenth until 2026-12-09; the owner: "great!"), the one negative upkeep: the country nets the sum and lays the remainder below 0 as its own
   modifier. The groups hostile to business resent it.
 - **Extraterritorial Administrative Charter** (`ext`, weight 2; Overseas Company Charter → Extraterritorial
   Concession → Special Economic Zone Charter). Open to a firm with a concession abroad or a country it owns. Its
@@ -752,7 +753,7 @@ With them came the AI's rule of § 10 (an actor's privileges weigh at most 3 wit
 grants none of the four yet.
 
 The second wave added four firm liabilities, each restraining what no earlier grant did: the firm's reach abroad, its
-prices as a utility, its workforce and its politics. The first three have both modes (8 Favor a year by agreement, 10%
+prices as a utility, its workforce and its politics. The first three have both modes (8 Favor a year by agreement, 50%
 of a level's bureaucracy × size, and 50 authority only while coerced); the bar is imposed only. Their names are the
 owner's choices of 2026-12-08, American in spelling ("License").
 
@@ -793,7 +794,7 @@ hostile to the organization's Demand resent each. The owner's answers of 2026-12
   have their ceilings −10 ("I think all others"). 75 authority.
 - **Delegated Administration** (`adm`, weight 2; Communal Self-Administration → Delegated Administration → Devolved
   Service Delivery; the shared roster's Delegated Civic Administration). Only for a recognized organization. It gives
-  back 15% of a level's bureaucracy ("I think we may want to phrase it as giving bureaucracy rather than negative
+  back 75% of a level's bureaucracy ("I think we may want to phrase it as giving bureaucracy rather than negative
   maintenance"), its open body's ceiling +15, Connections +5 a year, Standing +10, militancy −10.
 - **Guaranteed Representation** (`rsv`, weight 2; Reserved Seats → Functional Representation → Guaranteed
   Representation; the roster's Electoral Privileges). Not under Anarchy. It counts as in government for its militancy
@@ -804,7 +805,7 @@ An AI government grants none of the five yet.
 The fourth wave (2026-12-09) added five organization liabilities, so an organization faces eight: Special Oversight,
 Targeted Throttling, the ban and these. Each restrains what no earlier grant did: its people's office, the street, its
 money, direct action and its politics. All weigh 1. The first three are imposed only; the injunction and the covenant
-have both modes, as the firm liabilities' first three do (8 Favor a year by agreement, 10% of a level's bureaucracy ×
+have both modes, as the firm liabilities' first three do (8 Favor a year by agreement, 50% of a level's bureaucracy ×
 size, and 50 authority only while coerced). None but the freeze can be imposed on a banned organization, and a ban
 ends the other four.
 
@@ -816,7 +817,7 @@ ends the other four.
   Restrictions, the owner's second set: "let's do this"). Imposed only, 50 authority, 50% more under Right of
   Assembly. No Rally, March or Street Fight; a paramilitary's armed wing stands only once it is Armed, and is as secret
   as another's; its open body's ceiling −10. Never beside Auxiliary Deputization.
-- **Asset Freeze** (`frz`; Sequestration of Funds → Asset Freeze → Payment Debanking Order). Imposed only, 10% of a
+- **Asset Freeze** (`frz`; Sequestration of Funds → Asset Freeze → Payment Debanking Order). Imposed only, 50% of a
   level's bureaucracy. Half its dues are withheld and its holdings cost 50% more to build. Never beside Public
   Funding. The one a ban leaves in force.
 - **Direct-Action Injunction** (`inj`; Combination Injunction → No-Strike Order → Emergency Action Injunction). No

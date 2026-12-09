@@ -745,7 +745,7 @@ te_pa_pv_counter_part_value = {
 # ---------------------------------------------------------------------------
 
 # Regulatory Self-Governance: its captured regulator's ceiling this much higher (te_pa_ct_reg_pv_value), and no audit
-# of it (te_pa_sa_can_audit_row). Its upkeep gives bureaucracy back (PV_GRANTS: -0.1 of a level x its size).
+# of it (te_pa_sa_can_audit_row). Its upkeep gives bureaucracy back (PV_GRANTS: -0.5 of a level x its size).
 te_pa_pv_rsg_reg_ceiling = 20
 # The bureaucracy it gives back for a firm of middling size, as a positive figure for the texts (outside an actor's
 # record te_pa_pv_size_factor_value is 1).

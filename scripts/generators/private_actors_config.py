@@ -2355,12 +2355,13 @@ PV_GRANTS: tuple = (
                 "firm's share of the country's building levels and is paid into its Funds; a law prices its authority, "
                 "not the contract. Weight 1 (the owner, 2026-12-08), 2 until then; its revocation a weight-1 grant's since"),
     # The firm privileges of 2026-12-08 (PR 2 of the owner's eight-a-side plan): the owner's choices of that day.
-    PvGrant("rsg", "firm", "privilege", "te_pa_pv_rsg", 1, upkeep=(("bur", -0.1),), revoke=(2, -20, -2),
+    PvGrant("rsg", "firm", "privilege", "te_pa_pv_rsg", 1, upkeep=(("bur", -0.5),), revoke=(2, -20, -2),
             pays_favor=True, resented_by="te_pa_gen_ig_business_hostile",
             names=("te_pa_pv_name_rsg_1", "te_pa_pv_name_rsg_2", "te_pa_pv_name_rsg_3"),
             why="Regulatory Self-Governance: the industry writes and polices its own rules. Its captured regulator's "
-                "ceiling +20 and no audit of it; it gives the state's bureaucracy back, a tenth of an institution level "
-                "for a firm of middling size (the owner: \"great!\"), a negative upkeep; never beside Special Oversight; "
+                "ceiling +20 and no audit of it; it gives the state's bureaucracy back, half an institution level "
+                "for a firm of middling size (a tenth until the owner's 5x of every grant's bureaucracy, 2026-12-09), a "
+                "negative upkeep; never beside Special Oversight; "
                 "the groups hostile to business resent it"),
     PvGrant("ext", "firm", "privilege", "te_pa_pv_ext", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
             pays_favor=True,
@@ -2382,13 +2383,13 @@ PV_GRANTS: tuple = (
                 "its looks for a new concession, half as fast a retreat when it fails (the owner asked for more "
                 "Boldness or shorter waits in place of a shield from the courts); not under Command Economy or "
                 "Cooperative Ownership"),
-    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 0.2), ("auth", 50)),
+    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 1.0), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             names=("te_pa_pv_name_ovs_1", "te_pa_pv_name_ovs_2", "te_pa_pv_name_ovs_3"),
             why="Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year (the "
                 "larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap "
                 "halved"),
-    PvGrant("gold", "firm", "liability", "te_pa_pv_gold", 1, upkeep=(("bur", 0.1),), modes=("negotiated", "coerced"),
+    PvGrant("gold", "firm", "liability", "te_pa_pv_gold", 1, upkeep=(("bur", 0.5),), modes=("negotiated", "coerced"),
             law_priced=True, neg_favor=8,
             names=("te_pa_pv_name_gold_1", "te_pa_pv_name_gold_2", "te_pa_pv_name_gold_3"),
             why="Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the "
@@ -2405,20 +2406,20 @@ PV_GRANTS: tuple = (
             why="Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28)"),
     # The firm liabilities of 2026-12-08 (PR 3 of the owner's eight-a-side plan): what nothing else restrains, the
     # firm's reach abroad, its pricing as a utility, its workforce and its politics.
-    PvGrant("scr", "firm", "liability", "te_pa_pv_scr", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+    PvGrant("scr", "firm", "liability", "te_pa_pv_scr", 1, upkeep=(("bur", 0.5), ("auth", 50)),
             modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
             names=("te_pa_pv_name_scr_1", "te_pa_pv_name_scr_2", "te_pa_pv_name_scr_3"),
             why="Investment Screening: the state vets what the firm takes abroad. No new concession, its concessions' "
                 "ceilings -15, Security Abroad's pressure halved, no petition for protection abroad; never beside an "
                 "Extraterritorial Charter (the owner: \"Investment Screening for this last one\")"),
-    PvGrant("util", "firm", "liability", "te_pa_pv_util", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+    PvGrant("util", "firm", "liability", "te_pa_pv_util", 1, upkeep=(("bur", 0.5), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, coerced_axes=("auth",), neg_favor=8,
             names=("te_pa_pv_name_util_1", "te_pa_pv_name_util_2", "te_pa_pv_name_util_3"),
             why="Public Utility Designation: a utility's prices are set for it. Only a firm of the infrastructure or "
                 "power sectors, not under Laissez-Faire; its cartel's ceiling held to 20, Dominance's pressure "
                 "halved, and by agreement a regulated return, Survival's pressure halved; cheaper under Regulated "
                 "Utilities and Interventionism"),
-    PvGrant("lcd", "firm", "liability", "te_pa_pv_lcd", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+    PvGrant("lcd", "firm", "liability", "te_pa_pv_lcd", 1, upkeep=(("bur", 0.5), ("auth", 50)),
             modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
             resented_by="ig_industrialists", resent_coerced=True,
             names=("te_pa_pv_name_lcd_1", "te_pa_pv_name_lcd_2", "te_pa_pv_name_lcd_3"),
@@ -2433,7 +2434,7 @@ PV_GRANTS: tuple = (
     PvGrant("recog", "org", "privilege", "te_pa_org_recog", 1, revoke=(2, -30, 0),
             names=("te_pa_pv_name_recog",) * 3,
             why="Recognize (§ 4.4): Revoke's cost today is the base"),
-    PvGrant("pat", "org", "privilege", "te_pa_pv_pat", 1, upkeep=(("bur", 0.2), ("auth", 50)), revoke=(2, -20, -2),
+    PvGrant("pat", "org", "privilege", "te_pa_pv_pat", 1, upkeep=(("bur", 1.0), ("auth", 50)), revoke=(2, -20, -2),
             pays_favor=True,
             resented_by="demand_hostile", law_priced=True, law_legit=True,
             names=("te_pa_pv_name_pat_1", "te_pa_pv_name_pat_2", "te_pa_pv_name_pat_3"),
@@ -2469,7 +2470,7 @@ PV_GRANTS: tuple = (
             why="Auxiliary Deputization: its armed wing a lawful auxiliary. The wing is open at any stage and never "
                 "secret, its ceiling +20, and its leaders can't be prosecuted; every other organization's cells and "
                 "armed wing have their ceilings -10. Only at Moderate or Militant, not under Anarchy"),
-    PvGrant("adm", "org", "privilege", "te_pa_pv_adm", 2, upkeep=(("bur", -0.15),), revoke=(3, -30, -3),
+    PvGrant("adm", "org", "privilege", "te_pa_pv_adm", 2, upkeep=(("bur", -0.75),), revoke=(3, -30, -3),
             pays_favor=True, resented_by="demand_hostile",
             names=("te_pa_pv_name_adm_1", "te_pa_pv_name_adm_2", "te_pa_pv_name_adm_3"),
             why="Delegated Administration: it runs services for its members. It gives bureaucracy back, its open "
@@ -2480,7 +2481,7 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_rsv_1", "te_pa_pv_name_rsv_2", "te_pa_pv_name_rsv_3"),
             why="Guaranteed Representation: seats of its own. It counts as in government for its militancy and its "
                 "Standing, its group's clout +10%, and half the wait after a refused Demand; not under Anarchy"),
-    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 0.2), ("auth", 50)),
+    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 1.0), ("auth", 50)),
             modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
             covert_law="te_pa_pv_ovo_covert_law",
             names=("te_pa_pv_name_ovo_1", "te_pa_pv_name_ovo_2", "te_pa_pv_name_ovo_3"),
@@ -2507,16 +2508,16 @@ PV_GRANTS: tuple = (
             why="Assembly and Uniform Restrictions: no Rally, March or Street Fight, a paramilitary's armed wing hidden "
                 "until it is Armed, its open body's ceiling -10; never beside Auxiliary Deputization; dearer under "
                 "Right of Assembly"),
-    PvGrant("frz", "org", "liability", "te_pa_pv_frz", 1, upkeep=(("bur", 0.1),), modes=("coerced",),
+    PvGrant("frz", "org", "liability", "te_pa_pv_frz", 1, upkeep=(("bur", 0.5),), modes=("coerced",),
             names=("te_pa_pv_name_frz_1", "te_pa_pv_name_frz_2", "te_pa_pv_name_frz_3"),
             why="Asset Freeze: half its dues are withheld, and its holdings cost 50% more to build; never beside "
                 "Public Funding. A ban leaves it in force"),
-    PvGrant("inj", "org", "liability", "te_pa_pv_inj", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+    PvGrant("inj", "org", "liability", "te_pa_pv_inj", 1, upkeep=(("bur", 0.5), ("auth", 50)),
             modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
             names=("te_pa_pv_name_inj_1", "te_pa_pv_name_inj_2", "te_pa_pv_name_inj_3"),
             why="Direct-Action Injunction: no Strike, Boycott, Disobedience or Parallel Administration; by agreement, "
                 "a no-strike pledge"),
-    PvGrant("neu", "org", "liability", "te_pa_pv_neu", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+    PvGrant("neu", "org", "liability", "te_pa_pv_neu", 1, upkeep=(("bur", 0.5), ("auth", 50)),
             modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
             names=("te_pa_pv_name_neu_1", "te_pa_pv_name_neu_2", "te_pa_pv_name_neu_3"),
             why="Political Neutrality Covenant: no petition for its Demand or recognition, no campaign money; imposed, "
