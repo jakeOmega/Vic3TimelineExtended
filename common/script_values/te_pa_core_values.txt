@@ -810,6 +810,8 @@ te_pa_conn_inflow_year = {
 	if = { limit = { var:te_pa_posture ?= 1 } multiply = te_pa_conn_favored_mult }
 	else_if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_conn_restrained_mult }
 	add = te_pa_pv_conn_year_value
+	# A Public-Office Ban (2026-12-09): its people kept from office, its Connections grow far slower.
+	if = { limit = { has_variable = te_pa_pv_pob } multiply = te_pa_pv_pob_conn_mult }
 }
 
 te_pa_conn_after_quarter = {

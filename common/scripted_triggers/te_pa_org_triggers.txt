@@ -32,7 +32,15 @@ te_pa_org_open_cell = {
 # A1b's Prosecute).
 te_pa_org_open_arm = {
 	OR = {
-		te_pa_v_stage >= te_pa_gen_org_arm_from
+		AND = {
+			te_pa_v_stage >= te_pa_gen_org_arm_from
+			# Assembly and Uniform Restrictions (2026-12-09): no drilling, so a paramilitary's militia stands only once
+			# the organization is Armed
+			trigger_if = {
+				limit = { has_variable = te_pa_pv_asm }
+				te_pa_v_stage >= 4
+			}
+		}
 		# Auxiliary Deputization (2026-12-09): a lawful auxiliary at any stage
 		has_variable = te_pa_pv_dep
 	}
@@ -71,7 +79,11 @@ te_pa_st_hidden_cell = {
 	}
 }
 te_pa_st_hidden_arm = {
-	te_pa_gen_org_arm_open = no
+	# Assembly and Uniform Restrictions (2026-12-09): a paramilitary in uniform no more, its wing as secret as another's
+	OR = {
+		te_pa_gen_org_arm_open = no
+		has_variable = te_pa_pv_asm
+	}
 	# Auxiliary Deputization (2026-12-09): the state's own auxiliary is no secret
 	NOT = { has_variable = te_pa_pv_dep }
 	NOT = {
@@ -158,6 +170,8 @@ te_pa_org_has_voice = {
 		var:te_pa_ig_gov ?= 1
 		has_variable = te_pa_pv_rsv
 	}
+	# A Public-Office Ban (2026-12-09): its people hold no office, so it is shut out whoever governs.
+	NOT = { has_variable = te_pa_pv_pob }
 }
 
 # Not shut out of power this quarter (te_pa_org_shut_quarter; the owner, 2026-12-02): it has a share of power

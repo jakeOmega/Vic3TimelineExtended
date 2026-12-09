@@ -801,6 +801,34 @@ hostile to the organization's Demand resent each. The owner's answers of 2026-12
 
 An AI government grants none of the five yet.
 
+The fourth wave (2026-12-09) added five organization liabilities, so an organization faces eight: Special Oversight,
+Targeted Throttling, the ban and these. Each restrains what no earlier grant did: its people's office, the street, its
+money, direct action and its politics. All weigh 1. The first three are imposed only; the injunction and the covenant
+have both modes, as the firm liabilities' first three do (8 Favor a year by agreement, 10% of a level's bureaucracy ×
+size, and 50 authority only while coerced). None but the freeze can be imposed on a banned organization, and a ban
+ends the other four.
+
+- **Public-Office Ban** (`pob`; Disqualification from Office → Public-Office Ban → Security Clearance Denial).
+  Imposed only, 50 authority. Its people may hold no office: it counts as shut out of government even while its group
+  governs, and its Connections grow a quarter as fast (the owner: "make Connections much lower, not just a little").
+  Never beside Patronage Appointments or Guaranteed Representation.
+- **Assembly and Uniform Restrictions** (`asm`; Prohibition of Drilling → Political Uniforms Ban → Public Order
+  Restrictions, the owner's second set: "let's do this"). Imposed only, 50 authority, 50% more under Right of
+  Assembly. No Rally, March or Street Fight; a paramilitary's armed wing stands only once it is Armed, and is as secret
+  as another's; its open body's ceiling −10. Never beside Auxiliary Deputization.
+- **Asset Freeze** (`frz`; Sequestration of Funds → Asset Freeze → Payment Debanking Order). Imposed only, 10% of a
+  level's bureaucracy. Half its dues are withheld and its holdings cost 50% more to build. Never beside Public
+  Funding. The one a ban leaves in force.
+- **Direct-Action Injunction** (`inj`; Combination Injunction → No-Strike Order → Emergency Action Injunction). No
+  Strike, Boycott, Disobedience, Parallel Administration or a concession's Boycott; a parallel administration already
+  running serves out its term. By agreement it is a no-strike pledge.
+- **Political Neutrality Covenant** (`neu`; Non-Political Charter → Charitable-Status Covenant → Electoral Activity
+  Bar). No petition for its Demand or for recognition, and no campaign money: its own Campaign and the government's
+  two requests for it. Imposed, its Standing rests 10 lower; an agreement spares it that. Never beside Guaranteed
+  Representation.
+
+An AI government imposes none of the five yet.
+
 ## 8. The overmighty actor
 
 The owner's cost "the actor growing stronger and harder to restrain" is the frame's real cap. One grant makes a

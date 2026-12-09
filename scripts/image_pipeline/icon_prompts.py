@@ -3527,6 +3527,22 @@ ICONS: dict[str, dict[str, dict]] = {
         "pv_rsv": {"subject": "a single dark wooden parliamentary bench seat with a green leather cushion and a small "
                               "brass plate on its back", "seed": None,
                    "now": "gfx/interface/icons/private_actors_icons/petition.dds"},
+        # The organization liabilities of 2026-12-09 (PR 5), unpainted the same way.
+        "pv_pob": {"subject": "a dark wooden office door with a brass nameplate, a strip of red tape sealed across it",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/posture_restrained.dds"},
+        "pv_asm": {"subject": "a furled banner on a wooden pole tied with red cord, a folded brown uniform cap beside "
+                              "it", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/stage_militant.dds"},
+        "pv_frz": {"subject": "a dark iron strongbox wrapped in a heavy chain, a red wax court seal on its lock",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_inj": {"subject": "a rolled court writ tied with red ribbon lying across a plain wooden picket sign",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_labor.dds"},
+        "pv_neu": {"subject": "a plain white cloth draped over a wooden ballot box, a small brass plate on its front",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.

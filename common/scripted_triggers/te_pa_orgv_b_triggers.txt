@@ -148,6 +148,8 @@ te_pa_orgv_kit_assn_leader = {
 te_pa_orgv_can_street_fight = {
 	te_pa_orgv_kit_street_fight = yes
 	te_pa_osa_holding_back = no
+	# Assembly and Uniform Restrictions (2026-12-09)
+	NOT = { has_variable = te_pa_pv_asm }
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
 	owner = { any_political_movement = { te_pa_orgv_tgt_fight = yes } }
@@ -278,6 +280,8 @@ te_pa_orgv_regicide_open = {
 # locals, te_pa_orgv_try), not marched in three years (te_pa_org_march_month), not frozen.
 te_pa_orgv_may_march = {
 	te_pa_orgv_right = yes
+	# Assembly and Uniform Restrictions (2026-12-09)
+	NOT = { has_variable = te_pa_pv_asm }
 	te_pa_v_stage = 2
 	te_pa_org_frozen = no
 	te_pa_orgv_v_march <= te_pa_orgv_march_since

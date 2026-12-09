@@ -344,6 +344,7 @@ te_pa_pv_can_pat_row = {
 		te_pa_pv_seat_law = yes
 	}
 	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pob TT = te_pa_pv_lacks_pob_tt }
 	custom_tooltip = {
 		text = te_pa_pv_no_pat_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_pat } } }
@@ -470,6 +471,8 @@ te_pa_pv_asks = {
 		has_variable = te_pa_pv_scr_ask
 		has_variable = te_pa_pv_util_ask
 		has_variable = te_pa_pv_lcd_ask
+		has_variable = te_pa_pv_inj_ask
+		has_variable = te_pa_pv_neu_ask
 	}
 }
 # ---------------------------------------------------------------------------
@@ -640,6 +643,7 @@ te_pa_pv_can_fund_row = {
 	te_pa_osa_row_ours = yes
 	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
 	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_frz TT = te_pa_pv_lacks_frz_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_fund TT = te_pa_pv_no_fund_tt }
 }
 te_pa_pv_can_unfund_row = {
@@ -654,6 +658,7 @@ te_pa_pv_can_dep_row = {
 	}
 	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
 	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_asm TT = te_pa_pv_lacks_asm_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_dep TT = te_pa_pv_no_dep_tt }
 }
 te_pa_pv_can_undep_row = {
@@ -676,6 +681,8 @@ te_pa_pv_can_rsv_row = {
 		te_pa_pv_seat_law = yes
 	}
 	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pob TT = te_pa_pv_lacks_pob_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_neu TT = te_pa_pv_lacks_neu_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_no_rsv_tt }
 }
 te_pa_pv_can_unrsv_row = {
@@ -695,4 +702,77 @@ te_pa_pv_overmighty = {
 te_pa_pv_om_firm = {
 	te_pa_is_ma = no
 	te_pa_pv_overmighty = yes
+}
+
+# ---------------------------------------------------------------------------
+# The organization liabilities of 2026-12-09 (PR 5 of the owner's eight-a-side plan): the Public-Office Ban (pob),
+# Assembly and Uniform Restrictions (asm), the Asset Freeze (frz), imposed only, and the Direct-Action Injunction (inj)
+# and the Political Neutrality Covenant (neu), by agreement or imposed. A ban ends all but the freeze, so only the
+# freeze may be imposed on a banned organization. Each is never beside the privilege it contradicts, both ways (the
+# privileges' rows test the liability): the office ban beside Patronage Appointments or Guaranteed Representation, the
+# street's restrictions beside Auxiliary Deputization, the freeze beside Public Funding, the covenant beside Guaranteed
+# Representation.
+# ---------------------------------------------------------------------------
+
+te_pa_pv_can_pob_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pat TT = te_pa_pv_lacks_pat_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_lacks_rsv_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pob TT = te_pa_pv_no_pob_tt }
+}
+te_pa_pv_can_pob_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_pob TT = te_pa_pv_has_pob_tt }
+}
+te_pa_pv_can_asm_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_dep TT = te_pa_pv_lacks_dep_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_asm TT = te_pa_pv_no_asm_tt }
+}
+te_pa_pv_can_asm_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_asm TT = te_pa_pv_has_asm_tt }
+}
+te_pa_pv_can_frz_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_fund TT = te_pa_pv_lacks_fund_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_frz TT = te_pa_pv_no_frz_tt }
+}
+te_pa_pv_can_frz_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_frz TT = te_pa_pv_has_frz_tt }
+}
+te_pa_pv_can_inj_neg_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_inj TT = te_pa_pv_no_inj_tt }
+	te_pa_pv_row_favor_covers = { ID = inj }
+}
+te_pa_pv_can_inj_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_inj TT = te_pa_pv_no_inj_tt }
+}
+te_pa_pv_can_inj_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_inj TT = te_pa_pv_has_inj_tt }
+}
+te_pa_pv_can_neu_neg_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_lacks_rsv_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_neu TT = te_pa_pv_no_neu_tt }
+	te_pa_pv_row_favor_covers = { ID = neu }
+}
+te_pa_pv_can_neu_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_lacks_rsv_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_neu TT = te_pa_pv_no_neu_tt }
+}
+te_pa_pv_can_neu_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_neu TT = te_pa_pv_has_neu_tt }
 }

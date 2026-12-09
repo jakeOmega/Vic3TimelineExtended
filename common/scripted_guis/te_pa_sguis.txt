@@ -1583,3 +1583,171 @@ te_pa_fv_leave_sgui = {
 		te_pa_fv_req_leave = yes
 	}
 }
+
+# Impose against its will: the Public-Office Ban (the organization liabilities of 2026-12-09).
+te_pa_pv_pob_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pob_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pob_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = pob VAR = te_pa_pv_pob VERB = 598 KIND = org }
+	}
+}
+
+# Lift: the Public-Office Ban, at no cost.
+te_pa_pv_pob_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pob_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pob_lift_does_tt
+		te_pa_pv_lift = { ID = pob VAR = te_pa_pv_pob VERB = 599 }
+	}
+}
+
+# Impose against its will: Assembly and Uniform Restrictions (the organization liabilities of 2026-12-09).
+te_pa_pv_asm_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_asm_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_asm_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = asm VAR = te_pa_pv_asm VERB = 601 KIND = org }
+	}
+}
+
+# Lift: Assembly and Uniform Restrictions, at no cost.
+te_pa_pv_asm_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_asm_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_asm_lift_does_tt
+		te_pa_pv_lift = { ID = asm VAR = te_pa_pv_asm VERB = 602 }
+	}
+}
+
+# Impose against its will: the Asset Freeze (the organization liabilities of 2026-12-09).
+te_pa_pv_frz_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_frz_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_frz_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = frz VAR = te_pa_pv_frz VERB = 604 KIND = org }
+	}
+}
+
+# Lift: the Asset Freeze, at no cost.
+te_pa_pv_frz_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_frz_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_frz_lift_does_tt
+		te_pa_pv_lift = { ID = frz VAR = te_pa_pv_frz VERB = 605 }
+	}
+}
+
+# Impose by agreement: the Direct-Action Injunction (the organization liabilities of 2026-12-09).
+te_pa_pv_inj_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_inj_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_inj_neg_does_tt
+		te_pa_pv_impose_neg = { ID = inj VAR = te_pa_pv_inj VERB = 606 }
+	}
+}
+
+# Impose against its will: the Direct-Action Injunction (the organization liabilities of 2026-12-09).
+te_pa_pv_inj_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_inj_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_inj_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = inj VAR = te_pa_pv_inj VERB = 607 KIND = org }
+	}
+}
+
+# Lift: the Direct-Action Injunction, at no cost.
+te_pa_pv_inj_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_inj_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_inj_lift_does_tt
+		te_pa_pv_lift = { ID = inj VAR = te_pa_pv_inj VERB = 608 }
+	}
+}
+
+# Impose by agreement: the Political Neutrality Covenant (the organization liabilities of 2026-12-09).
+te_pa_pv_neu_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_neu_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_neu_neg_does_tt
+		te_pa_pv_impose_neg = { ID = neu VAR = te_pa_pv_neu VERB = 612 }
+	}
+}
+
+# Impose against its will: the Political Neutrality Covenant (the organization liabilities of 2026-12-09).
+te_pa_pv_neu_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_neu_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_neu_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = neu VAR = te_pa_pv_neu VERB = 613 KIND = org }
+	}
+}
+
+# Lift: the Political Neutrality Covenant, at no cost.
+te_pa_pv_neu_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_neu_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_neu_lift_does_tt
+		te_pa_pv_lift = { ID = neu VAR = te_pa_pv_neu VERB = 614 }
+	}
+}

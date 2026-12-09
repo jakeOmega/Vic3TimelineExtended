@@ -768,13 +768,29 @@ te_pa_ct_arm_held_value = {
 
 # te_pa_st_s staged (te_pa_strength_effects.txt): the next point's price and the quarter's upkeep, in pounds of the day,
 # on the firms' curve; the loss a quarter unpaid.
-te_pa_org_price_value = { value = te_pa_org_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_org_price_value = {
+	value = te_pa_org_base_price
+	multiply = te_pa_point_factor
+	multiply = te_pa_world_factor_value
+	# An Asset Freeze (2026-12-09): it pays through frozen accounts.
+	if = { limit = { has_variable = te_pa_pv_frz } multiply = te_pa_pv_frz_price_mult }
+}
 te_pa_org_upkeep_value = { value = te_pa_org_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
 te_pa_org_unpaid_quarter = { value = te_pa_org_h_decay_year divide = te_pa_quarters_a_year }
-te_pa_cell_price_value = { value = te_pa_cell_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_cell_price_value = {
+	value = te_pa_cell_base_price
+	multiply = te_pa_point_factor
+	multiply = te_pa_world_factor_value
+	if = { limit = { has_variable = te_pa_pv_frz } multiply = te_pa_pv_frz_price_mult }
+}
 te_pa_cell_upkeep_value = { value = te_pa_cell_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
 te_pa_cell_unpaid_quarter = { value = te_pa_org_h_decay_year divide = te_pa_quarters_a_year }
-te_pa_arm_price_value = { value = te_pa_arm_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_arm_price_value = {
+	value = te_pa_arm_base_price
+	multiply = te_pa_point_factor
+	multiply = te_pa_world_factor_value
+	if = { limit = { has_variable = te_pa_pv_frz } multiply = te_pa_pv_frz_price_mult }
+}
 te_pa_arm_upkeep_value = { value = te_pa_arm_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
 te_pa_arm_unpaid_quarter = { value = te_pa_org_h_decay_year divide = te_pa_quarters_a_year }
 
