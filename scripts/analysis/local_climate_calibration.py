@@ -230,6 +230,7 @@ HARSHNESS_CONSTANTS = (
     "te_climate_farm_cold_max", "te_climate_farm_dry_scarce", "te_climate_farm_water_relief_share",
     "te_climate_stress_start", "te_climate_stress_linear", "te_climate_stress_quadratic",
     "te_climate_stress_farm_per_point", "te_climate_refresh_step", "te_climate_stress_mortality_per_point",
+    "te_climate_stress_sol_per_point",
 )
 HARSH_ERAS = (1, 3, 6, 7, 10, 13)
 # The nine vanilla climate traits the plan trims (D7), as positive percent penalties per field, and what each

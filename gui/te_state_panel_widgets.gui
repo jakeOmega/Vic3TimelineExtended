@@ -2230,6 +2230,84 @@ types te_state_panel_widget_types
 				text = "te_state_climate_pending"
 			}
 		}
+
+		# Harshness (plan 2026-12-09, Task 4): what local_climate_works, _farming and _heat_stress apply, from the
+		# last refresh. Building and Farming show a red figure past the modifier's gate or None under it; Extreme
+		# heat shows only past its gate. All three wait for the state's first Harshness refresh.
+		te_state_tile_row = {
+			blockoverride "row_visible" {
+				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5'))]"
+			}
+			blockoverride "row_tooltip" {
+				tooltip = "te_state_climate_works_tt"
+			}
+			blockoverride "row_label" {
+				text = "TE_STATE_CLIMATE_ROW_WORKS"
+			}
+			blockoverride "row_value" {
+				text = "te_state_climate_works_value"
+			}
+		}
+
+		te_state_tile_row = {
+			blockoverride "row_visible" {
+				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5')))]"
+			}
+			blockoverride "row_tooltip" {
+				tooltip = "te_state_climate_works_tt"
+			}
+			blockoverride "row_label" {
+				text = "TE_STATE_CLIMATE_ROW_WORKS"
+			}
+			blockoverride "row_value" {
+				text = "te_state_climate_comfort_none"
+			}
+		}
+
+		te_state_tile_row = {
+			blockoverride "row_visible" {
+				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5'))]"
+			}
+			blockoverride "row_tooltip" {
+				tooltip = "te_state_climate_farm_tt"
+			}
+			blockoverride "row_label" {
+				text = "TE_STATE_CLIMATE_ROW_FARM"
+			}
+			blockoverride "row_value" {
+				text = "te_state_climate_farm_value"
+			}
+		}
+
+		te_state_tile_row = {
+			blockoverride "row_visible" {
+				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5')))]"
+			}
+			blockoverride "row_tooltip" {
+				tooltip = "te_state_climate_farm_tt"
+			}
+			blockoverride "row_label" {
+				text = "TE_STATE_CLIMATE_ROW_FARM"
+			}
+			blockoverride "row_value" {
+				text = "te_state_climate_comfort_none"
+			}
+		}
+
+		te_state_tile_row = {
+			blockoverride "row_visible" {
+				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_stress_now'), '(CFixedPoint)0.35'))]"
+			}
+			blockoverride "row_tooltip" {
+				tooltip = "te_state_climate_heat_stress_tt"
+			}
+			blockoverride "row_label" {
+				text = "TE_STATE_CLIMATE_ROW_HEAT_STRESS"
+			}
+			blockoverride "row_value" {
+				text = "te_state_climate_heat_stress_value"
+			}
+		}
 		te_state_tile_line = {
 			visible = "[Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'))]"
 			text = "TE_STATE_CLIMATE_NO_DATA"

@@ -85,6 +85,7 @@ te_climate_stress_quadratic = 0.15 # the curve: each degree hotter stresses more
 te_climate_stress_farm_per_point = 3.5 # percent of farm output per stress point
 te_climate_refresh_step = 0.25 # degrees of felt warming since a state's last refresh that bring the next one forward (D5)
 te_climate_stress_mortality_per_point = 1.5 # percent mortality per stress point: local_climate_heat_stress's state_mortality_mult, for the tile
+te_climate_stress_sol_per_point = 0.25 # standard of living per stress point: local_climate_heat_stress's state_standard_of_living_add, for the tile
 
 # |latitude| of the region's reference place.
 te_climate_abs_latitude = {
@@ -591,4 +592,21 @@ te_climate_stress_now = {
 te_climate_stress_mortality_now = {
 	value = te_climate_stress_now
 	multiply = te_climate_stress_mortality_per_point
+}
+te_climate_stress_sol_now = {
+	value = te_climate_stress_now
+	multiply = te_climate_stress_sol_per_point
+}
+# 1 from a state's first Harshness refresh: the tile's Building, Farming and Extreme heat rows wait for it.
+te_climate_harshness_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_warming_applied }
+		value = 1
+	}
+}
+# The Farming hover's heat part, today's.
+te_climate_farm_heat = {
+	value = te_climate_heat_stress
+	multiply = te_climate_stress_farm_per_point
 }

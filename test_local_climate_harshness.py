@@ -135,7 +135,7 @@ HARSHNESS = {
     "te_climate_farm_cold_max": 25, "te_climate_farm_dry_scarce": 15, "te_climate_farm_water_relief_share": 0.6,
     "te_climate_stress_start": 27, "te_climate_stress_linear": 1, "te_climate_stress_quadratic": 0.15,
     "te_climate_stress_farm_per_point": 3.5, "te_climate_refresh_step": 0.25,
-    "te_climate_stress_mortality_per_point": 1.5,
+    "te_climate_stress_mortality_per_point": 1.5, "te_climate_stress_sol_per_point": 0.25,
 }
 # script value -> the mirror's key
 SCRIPT_KEYS = {"te_climate_works_penalty": "works", "te_climate_farm_penalty": "farm",
@@ -305,6 +305,100 @@ class Modifier(unittest.TestCase):
             with self.subTest(modifier=name):
                 self.assertEqual(loc_value(name), label)
                 self.assertIn("[concept_local_climate]", loc_value(f"{name}_desc") or "")
+
+
+class Tile(unittest.TestCase):
+    """The tile's Building, Farming and Extreme heat rows (plan Task 4): each reads what the last refresh applied,
+    and its hover splices every figure it quotes from the script, so a retune can't leave the text stale."""
+
+    @staticmethod
+    def gt(value, threshold):
+        return f"GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('{value}'), '(CFixedPoint){threshold}')"
+
+    @staticmethod
+    def rows(label):
+        from test_local_climate_comfort import tile_rows
+        return [(gate, row) for gate, row in tile_rows() if f'"{label}"' in row]
+
+    def test_harshness_rows_read_applied(self):
+        from test_local_climate_comfort import loc_value
+        for key, value, digits, sign in (("te_state_climate_works_value", "te_climate_works_now", 0, "-"),
+                                         ("te_state_climate_farm_value", "te_climate_farm_now", 0, "-"),
+                                         ("te_state_climate_heat_stress_value", "te_climate_stress_mortality_now", 1,
+                                          "+")):
+            self.assertEqual(loc_value(key), f"#R {sign}[State.MakeScope.ScriptValue('{value}')|{digits}]%#!", key)
+        for label, text in (("TE_STATE_CLIMATE_ROW_WORKS", "Building"), ("TE_STATE_CLIMATE_ROW_FARM", "Farming"),
+                            ("TE_STATE_CLIMATE_ROW_HEAT_STRESS", "Extreme heat")):
+            self.assertEqual(loc_value(label), text)
+
+    def test_rows_wait_for_the_first_refresh(self):
+        """Building and Farming show a red figure past the modifier's gate and None under it, each with the same
+        hover, from the state's first Harshness refresh; until then the Comfort row's Pending speaks for the tile."""
+        from test_local_climate_comfort import HAS_RECORD, values_body
+        self.assertEqual(values_body("te_climate_harshness_shown"),
+                         "value = 0 if = { limit = { has_variable = te_climate_warming_applied } value = 1 }")
+        shown = f"And({HAS_RECORD}, {self.gt('te_climate_harshness_shown', 0)})"
+        for label, value, key, tooltip in (
+                ("TE_STATE_CLIMATE_ROW_WORKS", "te_climate_works_now", "te_state_climate_works_value",
+                 "te_state_climate_works_tt"),
+                ("TE_STATE_CLIMATE_ROW_FARM", "te_climate_farm_now", "te_state_climate_farm_value",
+                 "te_state_climate_farm_tt")):
+            with self.subTest(row=label):
+                rows = self.rows(label)
+                self.assertEqual(len(rows), 2)
+                past = self.gt(value, 0.5)
+                figure = [gate for gate, row in rows if f'"{key}"' in row]
+                none = [gate for gate, row in rows if '"te_state_climate_comfort_none"' in row]
+                self.assertEqual((len(figure), len(none)), (1, 1))
+                self.assertIn(f"And({shown}, {past})", figure[0])
+                self.assertIn(f"And({shown}, Not({past}))", none[0])
+                for _, row in rows:
+                    self.assertIn(f'tooltip = "{tooltip}"', row)
+
+    def test_heat_row_gates_on_points(self):
+        """Extreme heat shows only past local_climate_heat_stress's own gate, 0.35 points (0.5% mortality)."""
+        from test_local_climate_comfort import HAS_RECORD
+        rows = self.rows("TE_STATE_CLIMATE_ROW_HEAT_STRESS")
+        self.assertEqual(len(rows), 1)
+        shown = f"And({HAS_RECORD}, {self.gt('te_climate_harshness_shown', 0)})"
+        self.assertIn(f"And({shown}, {self.gt('te_climate_stress_now', 0.35)})", rows[0][0])
+        self.assertIn('"te_state_climate_heat_stress_value"', rows[0][1])
+        self.assertIn('tooltip = "te_state_climate_heat_stress_tt"', rows[0][1])
+
+    def test_hovers_splice_their_figures(self):
+        from test_local_climate_comfort import loc_value, values_body
+        spliced = {
+            "te_state_climate_works_tt": ("works_now", "works_cold", "works_dry", "frost", "relief_cold",
+                                          "relief_water", "works_cold_knee", "works_cold_per_degree",
+                                          "works_cold_max", "works_dry_scarce", "refresh_step"),
+            "te_state_climate_farm_tt": ("farm_now", "farm_cold", "farm_dry", "farm_heat", "frost",
+                                         "farm_cold_knee", "farm_cold_per_degree", "farm_cold_max",
+                                         "farm_dry_scarce", "refresh_step"),
+            "te_state_climate_heat_stress_tt": ("stress_now", "heat_index_eff", "heat_index_1836", "stress_start",
+                                                "stress_mortality_now", "stress_sol_now", "stress_farm_per_point"),
+        }
+        for key, values in spliced.items():
+            text = loc_value(key) or ""
+            for value in values:
+                self.assertIn(f"State.MakeScope.ScriptValue('te_climate_{value}')", text, (key, value))
+        self.assertIn("[concept_construction]", loc_value("te_state_climate_works_tt"))
+        self.assertIn("[concept_infrastructure]", loc_value("te_state_climate_works_tt"))
+        self.assertIn("Ranches lose half", loc_value("te_state_climate_farm_tt"))
+        self.assertIn("[concept_sol]", loc_value("te_state_climate_heat_stress_tt"))
+        self.assertIn("Air conditioning", loc_value("te_state_climate_heat_stress_tt"))
+        self.assertEqual(values_body("te_climate_farm_heat"),
+                         "value = te_climate_heat_stress multiply = te_climate_stress_farm_per_point")
+        self.assertEqual(values_body("te_climate_stress_sol_now"),
+                         "value = te_climate_stress_now multiply = te_climate_stress_sol_per_point")
+        # The hover's standard-of-living figure is the modifier's, per point.
+        self.assertEqual(cal.load_constants()["te_climate_stress_sol_per_point"], 0.25)
+        self.assertIn("state_standard_of_living_add = -0.25", HARSH_MODIFIERS["local_climate_heat_stress"][0])
+
+    def test_concept_names_the_rows(self):
+        from test_local_climate_comfort import loc_value
+        concept = loc_value("concept_local_climate_desc")
+        for row in ("Building", "Farming", "Extreme heat"):
+            self.assertIn(row, concept)
 
 
 if __name__ == "__main__":

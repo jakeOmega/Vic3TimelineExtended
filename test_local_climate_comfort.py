@@ -860,7 +860,8 @@ class Tile(unittest.TestCase):
 
     def test_rows_gate_on_the_record(self):
         rows = tile_rows()
-        self.assertEqual(len(rows), 10)
+        # Comfort's ten, then Harshness's five: Building and Farming (a figure or None), Extreme heat.
+        self.assertEqual(len(rows), 15)
         for gate, _ in rows:
             self.assertIn(HAS_RECORD, gate)
 
