@@ -18,10 +18,13 @@ types te_pa_grant_types
 	### a grant from private_actors_config.PV_PICKER; these are their shapes.
 
 	### A grant's tile, 114 x 132, four to the card's 480 (spacing 8): its icon
-	### in a 52 inset box, its concept name at 16 (two lines at most; the
-	### longest, "Patronage Appointments", takes two: a line is 22 high at 16,
-	### so the box is 46, and at 40 the game cut each long name to one line
-	### with "...", seen 2026-12-08) and a status word. Lit
+	### in a 52 inset box, its name in our era (the owner, 2026-12-09: the
+	### era's name, as the popup's buttons give it, not the concept's) at 16,
+	### two lines at most: a line is 22 high at 16, so the box is 46 (at 40 the
+	### game cut each long name to one line with "...", seen 2026-12-08). A
+	### name too long for two lines, or with a word wider than the box
+	### ("Extraterritorial"), shrinks to 12 before it elides, as vanilla's
+	### tab_text_properties does; and a status word. Lit
 	### with the selection frame while the actor holds it ("tile_held"),
 	### dimmed to 0.45 while not ("tile_alpha", on each of its parts so the
 	### button's own hover stays whole). A click opens the popup on it; the
@@ -64,6 +67,8 @@ types te_pa_grant_types
 			multiline = yes
 			align = hcenter|top
 			using = te_pa_fontsize_overview
+			fontsize_min = 12
+			elide = right
 			block "tile_name" {}
 			block "tile_alpha" {}
 		}
