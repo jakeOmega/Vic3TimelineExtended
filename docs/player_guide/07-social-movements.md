@@ -331,8 +331,14 @@ paramilitary (see [The Vanguard or
 paramilitary](#the-vanguard-or-paramilitary)), and the movements of a people,
 its minorities, faiths and national causes, form a National organization (see
 [The National organization](#the-national-organization)). Each has a row in the Movements
-section of the Private Actors tab and a page in the Private Actors window, as a
-firm does (see [Private actors](03-economy.md#private-actors)). Other movements
+section of the Private Actors tab and a page in the Private Actors window, laid
+out as a firm's (see [Private actors](03-economy.md#private-actors)): who it is,
+its currencies and its holdings at the left; its petition, your requests and
+actions, its aims, its militancy term by term and its Political Ties in the
+middle; its privileges and liabilities and its recent lines at the right.
+Political Ties names the group it speaks for, the group of its voice (the
+character who speaks for it) and the law it demands, and says which group its
+open money goes to. Other movements
 have no organization. The Private Actors rule pauses organizations when it is
 switched off, and they carry on from where they were when it is switched back
 on.
@@ -386,7 +392,9 @@ Resistance, Labor's Share or Defend Its Own) and takes one act toward it, paid
 from its Funds. Its page shows the aim, with the law for Its Demand, always a
 law on its members' work or welfare ("Its Demand (Workers' Protections)"), and
 its kind; hover either for what it wants, what makes it want it more and what
-it does at each stage. Most acts press the firm whose harsh company town at
+it does at each stage. Its Aims section scores every aim it weighs as a bar,
+the one it holds ticked; hover a row for that aim's pressure, weight and
+chance. Most acts press the firm whose harsh company town at
 home is the strongest.
 
 | Act | Stage | Does |

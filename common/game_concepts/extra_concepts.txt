@@ -522,6 +522,14 @@ concept_te_pa_regulator = {}
 concept_te_pa_press = {}
 concept_te_pa_foundation = {}
 concept_te_pa_laboratory = {}
+# The window's holding cards (the owner, 2026-12-08: "We should ensure every type of holding has a concept
+# associated... Cartel does not seem to... concessions and company towns also have this problem"): the cartel, the
+# company town and the concessions, named from te_pa_holding_<h> as the four above, and an organization's locals,
+# named from its card's title (te_pa_lc_page_title). The cards print them as te_pa_link_<h>.
+concept_te_pa_cartel = {}
+concept_te_pa_town = {}
+concept_te_pa_concession = {}
+concept_te_pa_locals = {}
 # The rights track's third pass (2026-11-30): the reach of a petition for investment rights, how attainable the rights
 # are against the country that grants them, and its words as keywords, as the reasons are (te_pa_rp_box_word,
 # te_pa_rp_row_word, te_pa.160's reach sentence; te_pa_rights_triggers.txt § The grantor and the reach).

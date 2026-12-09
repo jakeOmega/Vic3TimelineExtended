@@ -686,6 +686,7 @@
  state_harvest_condition_cold_snap_impact_mult:0 "Cold Snap Severity"
  supporting_environmental_policy:0 "Supporting environmental policy"
  te_demog_st_e0_n:0 "[State.MakeScope.Var('te_dg_e0').GetValue|1]"
+ te_pa_aw_firm_sub:0 "The Firm"
  te_pa_det_actions_sub:0 "State Actions"
  te_pa_det_bold:0 "Boldness: #v [ScriptContainer.GetVariableValue('te_pa_r_ladder_bold')|0]#! of 100"
  te_pa_det_cartel:0 "$te_pa_holding_cartel$: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!, cutting its sector's throughput by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_cut')|%0]#!"

@@ -436,8 +436,18 @@ class StructureTest(unittest.TestCase):
                                                                   # firm (country variables), the window's focus key
                                                                   "te_pa_move_firm", "te_pa_pt_firm",
                                                                   "te_pa_actor_focus",
-                                                                  # W2: the window's two client-side flags
-                                                                  "te_pa_holdings_all_open", "te_pa_property_open",
+                                                                  # W2: the window's client-side flag (Show All went
+                                                                  # when the cards closed to their heads, 2026-12-08)
+                                                                  "te_pa_property_open",
+                                                                  # the owner, 2026-12-08: each currency and each
+                                                                  # holding card closes to its head on a flag of its own
+                                                                  *(f"te_pa_cur_{c}_open" for c in ("funds", "conn",
+                                                                                                     "stand", "fv")),
+                                                                  *(f"te_pa_ma_cur_{c}_open" for c in ("funds", "conn",
+                                                                                                        "stand", "fv")),
+                                                                  *(f"te_pa_hold_{h}_open" for h in (
+                                                                      "cartel", "reg", "press", "town", "lab", "found",
+                                                                      "cn", "lc")),
                                                                   # the roster's view (Compact or Expanded)
                                                                   "te_pa_roster_view",
                                                                   # the QoL pass's cross-links: the foreign page's

@@ -762,16 +762,20 @@ The Private Actors window lists your firms at the left, in a list that scrolls
 apart from the firm's page; click one to show its page. The head of each page
 sums up what matters most at a glance: its Favor, its cartel's strength (with
 "Unproven" while you hold no proof to sue it), its Market Power, its Boldness
-and its Grievance, each with the same hover as its full section below. The page has the firm's posture and the buttons that set it, whether your
-Standing Orders act on it, its
-executive, its headquarters and its seat, its goal, the petition box while its
-petition runs, its three currencies and its Favor with what moved each over its last year
-(for Funds, its income by source and its spending by use; for Standing, also
-its resting level term by term and the level it drifts to), its Market Power
-with its parts, its Boldness term by term, its eight goals with their pressure,
-weight and score, the law being enacted and its stance on it, its Grievance,
-its holdings, its Political Ties, your actions against it, the buildings it owns and its recent
-lines in the ledger. Political Ties names its executive's and its owners' interest
+and its Grievance, each with the same hover as its full section below. The
+page reads in three columns. The left has the firm's posture and the buttons
+that set it, whether your Standing Orders act on it, its executive, its
+headquarters and its seat, its goal, its three currencies and its Favor, and
+its holdings. Each currency shows its amount and its bar; the arrow at its left
+opens what moved it over the firm's last year (for Funds, its income by source
+and its spending by use; for Standing, also its resting level term by term and
+the level it drifts to). The middle has the petition box while its petition
+runs, the requests you can make of it, your actions against it, its eight goals
+with their pressure, weight and score, the law being enacted and its stance on
+it, its Grievance, its Market Power with its parts, its Boldness term by term
+and its Political Ties. The right has its privileges and liabilities, the
+buildings it owns and its recent lines in the ledger. The firm's icon at the
+head of the page, marked with an arrow, opens the company. Political Ties names its executive's and its owners' interest
 groups, the law it wants while its goal is A Friendly Law, and the groups its
 open money gives patronage, each with the political strength that money gives
 the group; money given in secret is not counted there. A Watch line under its goal warns of what its next turn
@@ -781,14 +785,18 @@ nearing Trouble 60, where the firm may petition you for protection. It names
 nothing the government doesn't know of. Its seat, where its first laboratory and company town go, is
 the state with most of its buildings, which need not be where its headquarters
 stands; the page names one state when the two are the same. Each
-holding is a card with its strength against its ceiling, where the strength is
+holding is a card that shows one line until you open it with the arrow at its
+left: the holding's name, how many the firm holds where it can hold several,
+its strength (the strongest one's, where it holds several), and in red what
+puts it near the top, if anything does. Opened, it shows its strength against
+its ceiling, where the strength is
 heading (its change over a year at its last quarter's pace, such as "+3/yr",
 "-5/yr" while it wears down above its ceiling, or "Steady"), the next point's
 price, its upkeep and what it does in figures, green where it helps your country
 and red where it harms it. The cards come most pressing first: a
 holding in court, under a levy or facing expulsion, then a concession whose
 Trouble is 50 or more, then a holding left unpaid or above its ceiling, then the
-rest by strength. Three show at a time, and Show All lists the rest.
+rest by strength.
 
 An arrow beside a state's name, on the page, the cards and the Abroad section,
 opens that state and moves the map to it; one beside the law being enacted
@@ -845,7 +853,8 @@ cartel, is a grant, which you pay for and which is costly to undo.
 A **privilege** is a standing arrangement that favors one firm or
 organization, and a **liability** one that restrains it. Each actor's page has
 a Privileges and Liabilities card with a tile for each grant, lit while the
-actor holds it. Click a tile to see what the grant would do under your laws, in
+actor holds it and marked Available in green or Unavailable in red by whether
+you can act on it now. Click a tile to see what the grant would do under your laws, in
 three parts (on granting, each year while it holds and as it ages), with
 today's figures beside the figures with the grant in force, and the buttons
 that grant, impose, revoke and lift it. Some grants take a new name in a later

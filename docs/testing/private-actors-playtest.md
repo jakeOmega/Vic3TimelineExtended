@@ -5236,13 +5236,15 @@ checks are in `charts-help-national-info-playtest.md`, "Draggable popups".) Noth
 907. **Size.** Open the window on a 1920 × 1080 screen at UI scale 1.0 (or note your scale and resolution). It is about
      1840 wide, 90% of the screen high, inside the screen with a margin on each side, the list at the left and the page
      filling the rest. Say if it is cut off at either edge, or leaves a gap at the foot of the page's scroll box.
-908. **Three columns.** A firm's page draws three columns of equal width with a gap between: the head, petition and
-     currencies; Market Power, Boldness, goals and the interest-group ties; the holdings, property and recent lines.
+908. **Three columns.** A firm's page draws three columns of equal width with a gap between (the second pass of
+     2026-12-08, items 957 to 965): the head, currencies and holdings; the petition, Requests, The State's Actions,
+     goals, Market Power, Boldness and the interest-group ties; Privileges and Liabilities, property and recent lines.
      Nothing overlaps or is cut at the right of the third, and no horizontal scrollbar. Say which column runs longest
-     on a firm with three holdings and on one with all seven (Show All), and whether any section looks in the wrong
-     column; moving a section is one line in `te_pa_actor_page`.
-909. **A movement's page.** Open a movement actor (a Union or other organization): three columns as well, who it is and
-     what it holds, then its petition, requests, actions and grants, then its currencies and recent lines.
+     on a firm with three holdings and on one with all seven, closed and open, and whether any section looks in the
+     wrong column; moving a section is one line in `te_pa_actor_page`.
+909. **A movement's page.** Open a movement actor (a Union or other organization): three columns as well, who it is,
+     its currencies, holdings and Locals; its petition, requests, actions, Aims, Militancy and Political Ties; its
+     Privileges and Liabilities and recent lines.
 910. **Drag.** Press on the window's header and drag. It moves with the mouse and the dim behind it stays put. Try a
      bare part of the body too, and a button, a scroll bar and the list (they should keep their own click). Drag it so
      it is partly off the screen, then let go: it stays there. Say if nothing moves, if the dim moves with it, or if the
@@ -5427,3 +5429,40 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
      concessions looks again after half its usual wait; a failing firm under it cuts one thing every two quarters.
 956. **The laws.** Under Command Economy or Cooperative Ownership the exemption's and limited liability's buttons say
      why they are closed, and enacting either law ends both at the month (559, 562); the exemption settles first.
+
+### The owner's notes of 2026-12-08: closed sections, and a movement's page to match a firm's (items 957 to 965; 2026-12-08)
+
+The owner, 2026-12-08: each currency and each holding closes to one line, holdings move to the left column, every
+holding has a concept, a firm's and a movement's pages share their columns, a movement gains Aims, Militancy and
+Political Ties, the grant tiles' words take color, and the header's icon shows it is a button (`private_actors.md`
+§ The Window). Nothing here has been seen in game.
+
+957. **Currencies closed.** A firm's page opens with Funds, Connections, Standing and Favor each on one line: a
+     drop-down arrow at the left, the name and figure, the bar. No breakdown shows. Click an arrow: it turns and what
+     moved that currency opens beneath; click again and it closes. The bar stops short of the right edge and the
+     arrow does not overlap the name. An opened currency stays open on the next firm's page; a movement's page has its
+     own four, closed until opened there.
+958. **Holding cards closed.** A firm with several holdings: each card is one line, the arrow, the icon, the name, the
+     strength, and a red word at the right while one applies (Contested, Troubled, Above Ceiling, Unpaid). Every card it
+     holds shows, with no Show All. Click the arrow: the bar, its effects, its price and upkeep, its lines and its
+     buttons open below; each card opens alone, and stays open as the order moves it.
+959. **The head line's widest.** A firm with Captured Regulator at strength 100 and Above Ceiling, and one with a dozen
+     company towns or concessions ("Company Town ×12", "Strongest 100"): nothing overlaps or elides on the line, and the
+     strength figures of the cards start at one column.
+960. **Concepts.** Hover the names on the Cartel, Company Town and Concessions cards and an organization's Locals: each
+     is a concept link, drawn as Laboratory's and Press's are; its description gives figures (no blank, raw bracket or
+     stray 0 where a number belongs).
+961. **Requests and The State's Actions** sit in a firm's middle column, under the petition, each under its own heading,
+     the requests first, as on a movement's page. Their buttons work as before.
+962. **A movement's Aims.** An organization past its first turn: Aims shows a bar for each aim its kind weighs, the
+     held one ticked, the same aim the header names. Hover a row: its pressure, weight and chance. Before its first
+     turn on this build: "Not read yet".
+963. **A movement's Militancy.** A row for each term at work, signed and colored as Boldness's, none for a term at 0;
+     the total matches the militancy on its row in the tab, with its lines up and down a stage marked. Hover a row:
+     the whole table.
+964. **A movement's Political Ties.** Its Group, its voice's group (or that it has no voice), its law while it has a
+     Demand, and under Its Patronage the line naming the group its open money goes to. The header no longer names its
+     group.
+965. **Tiles and the header's icon.** On our own page a grant tile reads Available in green or Unavailable in red. The
+     icon at the head of a firm's and a movement's page shows a small arrow at its lower right; a click anywhere on it,
+     arrow included, closes the window and opens the company or the movement, as before.
