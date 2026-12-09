@@ -437,6 +437,12 @@ class StructureTest(unittest.TestCase):
                                                                   *(f"te_pa_hold_{h}_open" for h in (
                                                                       "cartel", "reg", "press", "town", "lab", "found",
                                                                       "cn", "lc")),
+                                                                  # the owner, 2026-12-09: Goals, Market Power and
+                                                                  # Boldness, and a movement's Aims and Militancy, each
+                                                                  # close to a head line on a flag of its own
+                                                                  "te_pa_goals_open", "te_pa_power_open",
+                                                                  "te_pa_bold_open", "te_pa_ma_aims_open",
+                                                                  "te_pa_ma_mil_open",
                                                                   # the roster's view (Compact or Expanded)
                                                                   "te_pa_roster_view",
                                                                   # the QoL pass's cross-links: the foreign page's

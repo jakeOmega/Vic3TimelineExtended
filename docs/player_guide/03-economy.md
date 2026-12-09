@@ -770,11 +770,15 @@ its holdings. Each currency shows its amount and its bar; the arrow at its left
 opens what moved it over the firm's last year (for Funds, its income by source
 and its spending by use; for Standing, also its resting level term by term and
 the level it drifts to). The middle has the petition box while its petition
-runs, the requests you can make of it, your actions against it, its eight goals
-with their pressure, weight and score, the law being enacted and its stance on
-it, its Grievance, its Market Power with its parts, its Boldness term by term
-and its Political Ties. The right has its privileges and liabilities, the
-buildings it owns and its recent lines in the ledger. The firm's icon at the
+runs, the requests you can make of it, your actions against it and its
+Political Ties, then its eight goals with their pressure, weight and score, the
+law being enacted and its stance on it, its Grievance, its Boldness term by term
+and its Market Power with its parts. Goals, Boldness and Market Power each show
+one line until you open them with the arrow at the heading's left: the goal the
+firm holds, its Boldness total, and its Market Power. The right has its
+privileges and liabilities, the buildings it owns and its recent lines in the
+ledger. The firm's name heads the page, and the middle and right columns start
+level with its posture. The firm's icon at the
 head of the page, marked with an arrow, opens the company. Political Ties names its executive's and its owners' interest
 groups, the law it wants while its goal is A Friendly Law, and the groups its
 open money gives patronage, each with the political strength that money gives
