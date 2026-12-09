@@ -5771,12 +5771,15 @@ the console (its militancy), with a second organization of the same holding kind
       Measures) it reads "Located for N more months" in green, N 36 at the exposure and falling a month at a time.
       A paramilitary's militia at Militant reads "in the open", and so does a deputized wing whatever its last exposure.
 1035. **The roster chip.** Its row in the tab shows "Unlocated" in the chip slot while its network or wing is, "Banned,
-      Unlocated" when banned, and no Unlocated once both are Located.
+      Unlocated" when banned, "Recognized, Unlocated" for a recognized one still holding a network left from
+      Underground, and no Unlocated once both are Located. Both words fit the 88-pixel slot on two lines.
 1036. **The spending.** The network's and wing's upkeep and points show in its Funds as open spending (they read as
       secret spending before this change); the armed verbs' own spending is still secret.
 1037. **The sole suspect, in the ledger.** With no other organization holding an Unlocated network, a secret Strike or
       Drive line reads "Author unknown: a movement …. Our intelligence officers suspect the <name>." With a second
-      Underground organization holding one, the same act reads "Author unknown" alone.
+      Underground organization holding one, the same act reads "Author unknown" alone. A second organization at
+      Moderate with a network left over does not hide the suspect; an Armed one whose wing was convicted to 0 does
+      hide an Attack's.
 1038. **The sole suspect, in a notice.** An Armed organization's Attack, Sabotage of infrastructure or Expropriation,
       with its wing (or network) the only Unlocated one of its kind, posts the author-unknown notice with "Our
       intelligence officers believe the <name> is behind it." after "we do not know …". With a second suspect the

@@ -111,14 +111,14 @@ te_pa_org_hides_arm = {
 	NOT = { has_variable = te_pa_pv_dep }
 }
 te_pa_org_hides_cell = { always = yes }
-# Exposed in the last three years (te_pa_org_known_months): Located.
+# Exposed in the last three years (te_pa_org_known_months): Located. One comparison through a guarded reader (-1000 when
+# never exposed), so "= no" is safe: te_pa_org_unloc_<h> negates it, and a has_variable guard beside its read under a
+# negation would read the variable bare (scripting_best_practices.md, "Write NOR or NAND, Never a Multi-Child NOT").
 te_pa_org_located_cell = {
-	has_variable = te_pa_org_cell_known
-	var:te_pa_org_cell_known > te_pa_org_known_since
+	te_pa_osa_v_cell_known > te_pa_org_known_since
 }
 te_pa_org_located_arm = {
-	has_variable = te_pa_org_arm_known
-	var:te_pa_org_arm_known > te_pa_org_known_since
+	te_pa_osa_v_arm_known > te_pa_org_known_since
 }
 # It acts in secret through its network: Underground or Armed, the network Unlocated. An act it does so goes
 # unattributed (a Drive's, a Strike's, a Boycott's, a Street Fight's, Expropriation's, the Reform league's and the
@@ -127,10 +127,20 @@ te_pa_org_covert_cell = {
 	te_pa_osa_hidden_stage = yes
 	te_pa_org_unloc_cell = yes
 }
+# It acts in secret through its armed wing: Armed (every armed act is Armed-only, and needs no strength or open wing: a
+# convicted wing at 0 still attacks), the wing Unlocated.
+te_pa_org_covert_arm = {
+	te_pa_osa_armed = yes
+	te_pa_org_unloc_arm = yes
+}
+# The open body and the press never act in secret (the Reform league's tax strike passes HIDDEN = org: te_pa_orgv_c_line).
+te_pa_org_covert_org = { always = no }
+te_pa_org_covert_press = { always = no }
 # The sole suspect (the owner, 2026-12-09: "Unattributed, but if there is only one possibility, indicate that 'it is
 # believed by our intelligence officers that [x] is behind the attack' or similar"): no other organization of its
-# country holds an Unlocated holding H (cell or arm) with any strength, so an act done through an Unlocated H can only be
-# its. The line gets te_pa_l_suspect, a player's notice the sentence (te_pa_org_suspect_stage).
+# country, not frozen in an uprising, could act in secret through holding H (te_pa_org_covert_<H>: the network at
+# Underground or Armed, the wing at Armed, each Unlocated), so an act done through an Unlocated H can only be its. The
+# line gets te_pa_l_suspect, a player's notice the sentence (te_pa_org_suspect_stage).
 te_pa_org_sole_suspect = {
 	save_temporary_scope_as = te_pa_sus_mv
 	owner ?= {
@@ -140,8 +150,8 @@ te_pa_org_sole_suspect = {
 				has_variable = te_pa_init
 				te_pa_is_ma = yes
 				te_pa_gen_org_built = yes
-				te_pa_v_$H$ > 0
-				te_pa_org_unloc_$H$ = yes
+				te_pa_org_frozen = no
+				te_pa_org_covert_$H$ = yes
 			}
 		}
 	}

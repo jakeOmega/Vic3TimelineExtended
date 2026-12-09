@@ -91,10 +91,16 @@ class SecrecyTest(unittest.TestCase):
         hides = flat(ORG_TRIGGERS, "te_pa_org_hides_arm")
         self.assertIn("OR = { te_pa_gen_org_arm_open = no has_variable = te_pa_pv_asm }", hides)
         self.assertIn("NOT = { has_variable = te_pa_pv_dep }", hides)
+        # one comparison through the guarded reader (-1000 when never exposed): te_pa_org_unloc_<h> calls it with
+        # "= no", and a has_variable guard beside its read under a negation reads the variable bare
+        # (scripting_best_practices.md, "Write NOR or NAND, Never a Multi-Child NOT"; the review of #2495)
         for h in ("cell", "arm"):
             with self.subTest(holding=h):
                 self.assertEqual(flat(ORG_TRIGGERS, f"te_pa_org_located_{h}"),
-                                 f"has_variable = te_pa_org_{h}_known var:te_pa_org_{h}_known > te_pa_org_known_since")
+                                 f"te_pa_osa_v_{h}_known > te_pa_org_known_since")
+                self.assertRegex(flat("common/script_values/te_pa_osa_values.txt", f"te_pa_osa_v_{h}_known"),
+                                 rf"^value = -1000 if = {{ limit = {{ has_variable = te_pa_org_{h}_known }} "
+                                 rf"value = var:te_pa_org_{h}_known }}$")
 
     def test_only_an_unlocated_holding_rolls_exposure(self):
         self.assertEqual(flat(OSA_TRIGGERS, "te_pa_osa_secret_held"), "te_pa_org_unloc_$H$ = yes te_pa_v_$H$ > 0")
@@ -102,6 +108,12 @@ class SecrecyTest(unittest.TestCase):
     def test_the_network_acts_covertly_only_underground_or_armed(self):
         self.assertEqual(flat(ORG_TRIGGERS, "te_pa_org_covert_cell"),
                          "te_pa_osa_hidden_stage = yes te_pa_org_unloc_cell = yes")
+        # every armed act is Armed-only and needs neither strength nor an open wing
+        self.assertEqual(flat(ORG_TRIGGERS, "te_pa_org_covert_arm"), "te_pa_osa_armed = yes te_pa_org_unloc_arm = yes")
+        # the sole suspect is expanded for every HIDDEN a notice passes, the Reform league's open org included
+        for h in ("org", "press"):
+            with self.subTest(holding=h):
+                self.assertEqual(flat(ORG_TRIGGERS, f"te_pa_org_covert_{h}"), "always = no")
 
 
 class AttributionTest(unittest.TestCase):
@@ -162,10 +174,13 @@ class SoleSuspectTest(unittest.TestCase):
         self.assertTrue(body.startswith("save_temporary_scope_as = te_pa_sus_mv owner ?= { NOT = { "
                                         "any_political_movement = {"), body)
         walk = body[body.index("any_political_movement"):]
+        # who could have done it in secret through H, not who holds strength in it (the review of #2495: a convicted
+        # wing at 0 still attacks; a Moderate organization's leftover network cannot act in secret)
         for part in ("NOT = { this = scope:te_pa_sus_mv }", "te_pa_is_ma = yes", "te_pa_gen_org_built = yes",
-                     "te_pa_v_$H$ > 0", "te_pa_org_unloc_$H$ = yes"):
+                     "te_pa_org_frozen = no", "te_pa_org_covert_$H$ = yes"):
             with self.subTest(part=part):
                 self.assertIn(part, walk)
+        self.assertNotIn("te_pa_v_$H$", walk)
 
     def test_the_owner_is_quoted(self):
         src = text(ORG_TRIGGERS)
@@ -225,6 +240,7 @@ class RowTest(unittest.TestCase):
     def test_the_roster_chip(self):
         chips = flat(CUSTOM_LOC, "te_pa_org_chips_c")
         for key, trigger in (("te_pa_org_chips_banned_unloc", "var:te_pa_r_obanned ?= 1 var:te_pa_r_ounloc ?= 1"),
+                             ("te_pa_org_chips_recog_unloc", "var:te_pa_r_orecog ?= 1 var:te_pa_r_ounloc ?= 1"),
                              ("te_pa_org_chips_pledge_unloc", "var:te_pa_r_opledge ?= 1 var:te_pa_r_ounloc ?= 1"),
                              ("te_pa_org_chips_unloc", "var:te_pa_r_ounloc ?= 1")):
             with self.subTest(key=key):
@@ -232,6 +248,7 @@ class RowTest(unittest.TestCase):
         # the pairs come before their singles, and the plain Unlocated last before the empty text
         order = [m.group(1) for m in re.finditer(r"localization_key = (\w+)", chips)]
         self.assertLess(order.index("te_pa_org_chips_banned_unloc"), order.index("te_pa_org_chips_banned"))
+        self.assertLess(order.index("te_pa_org_chips_recog_unloc"), order.index("te_pa_org_chips_recog"))
         self.assertLess(order.index("te_pa_org_chips_pledge_unloc"), order.index("te_pa_org_chips_pledge"))
         self.assertEqual(order[-2:], ["te_pa_org_chips_unloc", "te_pa_empty"])
         self.assertIn("var:te_pa_r_ounloc ?= 1", flat(OSA_VALUES, "te_pa_osa_chips_value"))

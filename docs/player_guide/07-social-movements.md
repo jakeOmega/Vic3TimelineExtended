@@ -394,8 +394,9 @@ laws cap the locals, and your police laws the cells and the militia. You always
 see each holding's strength. Secret cells, and an armed wing that does not
 march in the open, are **Unlocated** until exposed: you know they exist, but not
 where their members meet. An exposure locates one for three years, and the
-organization's page counts down the months. Its row in the tab says
-"Unlocated" while either is.
+organization's page counts down the months. Prosecute and Sweep need an
+exposure in those three years, as before; a militia marching in the open is
+never exposed, so it does not count.
 
 ### What a Union does
 
@@ -422,8 +423,8 @@ home is the strongest.
 
 While the organization is Underground or Armed, an act done through
 Unlocated cells or an Unlocated wing shows in your ledger with its author
-unknown until they are exposed. If no other organization holds Unlocated cells
-(or an Unlocated wing), your intelligence officers name the one they suspect,
+unknown until they are exposed. If no other organization could have done it
+in secret the same way, your intelligence officers name the one they suspect,
 in the ledger and in the act's notice. A firm's strikebreaking, bloodshed and Send
 Troops anger the Union; welfare, arbitration and a labor case you win calm it.
 For a year after an armed organization attacks, sabotages or kills, you lose 2

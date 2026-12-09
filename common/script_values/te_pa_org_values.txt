@@ -486,8 +486,8 @@ te_pa_org_seed_arm = 10
 # minimum (§ 21.1: strength / 50, held to 0.2), so it does nothing a holding of 0 would not.
 te_pa_org_h_floor = { value = te_pa_org_seed_org multiply = 0.5 }
 
-# Paid in Funds; org at the press's base price and upkeep, cell and arm at the cartel's (secret, so they pay as secret
-# spending while te_pa_st_hidden holds them).
+# Paid in Funds; org at the press's base price and upkeep, cell and arm at the cartel's (open spending since Actionable
+# Secrecy: te_pa_st_hidden_<h> is always no for an organization).
 te_pa_org_base_price = { value = te_pa_strength_base_price }
 te_pa_org_base_upkeep = { value = te_pa_strength_base_upkeep }
 te_pa_org_in_conn = 0

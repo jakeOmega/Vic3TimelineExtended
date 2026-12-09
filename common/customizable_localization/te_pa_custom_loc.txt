@@ -5726,9 +5726,9 @@ te_pa_ofv_hold_name_c = {
 }
 
 # The row's chips (§ 16), in the stage cell's second line after its militancy: banned, recognized, a pledge running.
-# Actionable Secrecy adds Unlocated (te_pa_r_ounloc) after Banned or Pledge, never beside Recognized (a recognized
-# organization is open, and holds no network or wing out of sight); with Banned and Pledge both, two words fill the
-# slot, and the page gives the rest.
+# Actionable Secrecy adds Unlocated (te_pa_r_ounloc) after Banned, Recognized or Pledge: a recognized organization can
+# still hold a network left from Underground, which wears down over years. The slot holds two words, so with three the
+# first two show (Banned or Recognized, then Pledge) and the page gives the rest.
 te_pa_org_chips_c = {
 	type = container
 	random_valid = no
@@ -5756,6 +5756,13 @@ te_pa_org_chips_c = {
 			var:te_pa_r_opledge ?= 1
 		}
 		localization_key = te_pa_org_chips_recog_pledge
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_orecog ?= 1
+			var:te_pa_r_ounloc ?= 1
+		}
+		localization_key = te_pa_org_chips_recog_unloc
 	}
 	text = {
 		trigger = { var:te_pa_r_orecog ?= 1 }
