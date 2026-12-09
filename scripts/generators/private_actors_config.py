@@ -2385,6 +2385,33 @@ PV_GRANTS: tuple = (
     PvGrant("levy", "firm", "liability", "te_pa_levy", 1, modes=("coerced",),
             names=("te_pa_pv_name_levy",) * 3,
             why="Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28)"),
+    # The firm liabilities of 2026-12-08 (PR 3 of the owner's eight-a-side plan): what nothing else restrains, the
+    # firm's reach abroad, its pricing as a utility, its workforce and its politics.
+    PvGrant("scr", "firm", "liability", "te_pa_pv_scr", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+            modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_scr_1", "te_pa_pv_name_scr_2", "te_pa_pv_name_scr_3"),
+            why="Investment Screening: the state vets what the firm takes abroad. No new concession, its concessions' "
+                "ceilings -15, Security Abroad's pressure halved, no petition for protection abroad; never beside an "
+                "Extraterritorial Charter (the owner: \"Investment Screening for this last one\")"),
+    PvGrant("util", "firm", "liability", "te_pa_pv_util", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+            modes=("negotiated", "coerced"), law_priced=True, coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_util_1", "te_pa_pv_name_util_2", "te_pa_pv_name_util_3"),
+            why="Public Utility Designation: a utility's prices are set for it. Only a firm of the infrastructure or "
+                "power sectors, not under Laissez-Faire; its cartel's ceiling held to 20, Dominance's pressure "
+                "halved, and by agreement a regulated return, Survival's pressure halved; cheaper under Regulated "
+                "Utilities and Interventionism"),
+    PvGrant("lcd", "firm", "liability", "te_pa_pv_lcd", 1, upkeep=(("bur", 0.1), ("auth", 50)),
+            modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
+            resented_by="ig_industrialists", resent_coerced=True,
+            names=("te_pa_pv_name_lcd_1", "te_pa_pv_name_lcd_2", "te_pa_pv_name_lcd_3"),
+            why="Labor Consent Decree: the firm answers to inspectors for how it treats its workers. Its company "
+                "towns can't be harsh (a harsh one turns mild at its quarter) and it can't break strikes; not under "
+                "Command Economy or Cooperative Ownership; the Industrialists resent it imposed (the owner: \"Great "
+                "ideas!\", the workforce being what no other grant restrained)"),
+    PvGrant("pol", "firm", "liability", "te_pa_pv_pol", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_pol_1", "te_pa_pv_name_pol_2", "te_pa_pv_name_pol_3"),
+            why="Political Activity Bar: the firm keeps out of politics. No campaign money, no petition and no "
+                "campaign for a law, A Friendly Law's pressure halved; never beside a Council Seat; imposed only"),
     PvGrant("recog", "org", "privilege", "te_pa_org_recog", 1, revoke=(2, -30, 0),
             names=("te_pa_pv_name_recog",) * 3,
             why="Recognize (§ 4.4): Revoke's cost today is the base"),
@@ -2499,6 +2526,25 @@ PV_PICKER: tuple = (
            (("imp", "te_pa_sa_levy_sgui", "te_pa_sa_levy_btn", "te_pa_sa_levy_btn_tt"),
             ("lift", "te_pa_sa_lift_sgui", "te_pa_sa_lift_btn", "te_pa_sa_lift_btn_tt")),
            now_rows=(("now", True),), year_rows=(("take", True),)),
+    PvPick("scr", _ICONS + "private_actors_icons/pv_scr.dds",
+           (("neg", "te_pa_pv_scr_neg_sgui", "te_pa_pv_scr_neg_btn", "te_pa_pv_scr_neg_btn_tt"),
+            ("imp", "te_pa_pv_scr_imp_sgui", "te_pa_pv_scr_imp_btn", "te_pa_pv_scr_imp_btn_tt"),
+            ("lift", "te_pa_pv_scr_lift_sgui", "te_pa_pv_scr_lift_btn", "te_pa_pv_scr_lift_btn_tt")),
+           year_rows=(("look", True), ("ceil", False), ("abroad", False))),
+    PvPick("util", _ICONS + "private_actors_icons/pv_util.dds",
+           (("neg", "te_pa_pv_util_neg_sgui", "te_pa_pv_util_neg_btn", "te_pa_pv_util_neg_btn_tt"),
+            ("imp", "te_pa_pv_util_imp_sgui", "te_pa_pv_util_imp_btn", "te_pa_pv_util_imp_btn_tt"),
+            ("lift", "te_pa_pv_util_lift_sgui", "te_pa_pv_util_lift_btn", "te_pa_pv_util_lift_btn_tt")),
+           year_rows=(("cartel", True), ("dom", False), ("surv", True))),
+    PvPick("lcd", _ICONS + "private_actors_icons/pv_lcd.dds",
+           (("neg", "te_pa_pv_lcd_neg_sgui", "te_pa_pv_lcd_neg_btn", "te_pa_pv_lcd_neg_btn_tt"),
+            ("imp", "te_pa_pv_lcd_imp_sgui", "te_pa_pv_lcd_imp_btn", "te_pa_pv_lcd_imp_btn_tt"),
+            ("lift", "te_pa_pv_lcd_lift_sgui", "te_pa_pv_lcd_lift_btn", "te_pa_pv_lcd_lift_btn_tt")),
+           year_rows=(("town", True), ("strike", False))),
+    PvPick("pol", _ICONS + "private_actors_icons/pv_pol.dds",
+           (("imp", "te_pa_pv_pol_imp_sgui", "te_pa_pv_pol_imp_btn", "te_pa_pv_pol_imp_btn_tt"),
+            ("lift", "te_pa_pv_pol_lift_sgui", "te_pa_pv_pol_lift_btn", "te_pa_pv_pol_lift_btn_tt")),
+           year_rows=(("money", False), ("petition", True), ("law", False))),
     PvPick("recog", _ICONS + "private_actors_icons/pv_recog.dds",
            (("grant", "te_pa_osa_recognize_sgui", "te_pa_osa_recognize_btn", "te_pa_osa_recognize_btn_tt"),
             ("revoke", "te_pa_osa_revoke_sgui", "te_pa_osa_revoke_btn", "te_pa_osa_revoke_btn_tt")),

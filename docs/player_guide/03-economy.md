@@ -867,6 +867,10 @@ history, so its hover says what it does before you grant it.
 | Golden Share | A firm, except under Command Economy or Cooperative Ownership | Liability | Each quarter the treasury takes a fifth of what the firm earned outside its cartel's rents, and its Boldness falls by 5. It takes 10% of an institution level's bureaucracy, less under the interventionist laws and more under the free-market ones |
 | Compulsory IP Licensing | A firm with a laboratory, under Traditional or Strict IP Protection | Liability | Its patents are open to all comers: its laboratory works on the technology you are researching and its research counts a quarter more, but its edge over rivals is halved and its laboratory's and cartel's ceilings fall by 10. It takes 75 authority if imposed, less at war and under some laws, and the Industrialists resent it then. It ends at no cost if the firm loses its last laboratory or you leave both laws |
 | Cartel Rent Levy | A firm with a legal, proven cartel | Liability | Each quarter the treasury takes half of a quarter's cartel rents from the firm's Funds; Grievance +1 when imposed |
+| Investment Screening | A firm | Liability | You vet the money it takes abroad: it opens no new concession and asks no protection for the ones it holds, its concessions' ceilings fall by 15 and Security of Its Assets Abroad presses it half as hard. It takes 10% of an institution level's bureaucracy, and 50 authority if imposed. It can't stand beside an Overseas Charter |
+| Public Utility | A firm in infrastructure or power, except under Laissez-Faire | Liability | You set its prices: its cartel's ceiling is held to 20 and Dominance presses it half as hard; agreed, its return is assured and Survival presses it half as hard too. It takes 10% of an institution level's bureaucracy, and 50 authority if imposed, a quarter less of each under Regulated Utilities or Interventionism. It ends at no cost if the firm leaves those sectors or you enact Laissez-Faire |
+| Labor Consent Decree | A firm, except under Command Economy or Cooperative Ownership | Liability | Inspectors watch how it treats its workers: its harsh company towns turn mild at their next quarter, none is founded harsh, and it can't break strikes. It takes 10% of an institution level's bureaucracy, and 50 authority if imposed, when the Industrialists resent it |
+| Political Activity Bar | A firm | Liability | It gives no campaign money, petitions for no law or tariff and runs no campaign, and A Friendly Law presses it half as hard. Imposed only, for 50 authority. It can't stand beside a Council Seat |
 | Legal Recognition | An organization | Privilege | Lowers its militancy (see [Organizations and militancy](07-social-movements.md#organizations-and-militancy)) |
 | Patronage Appointments | An organization that isn't banned, except under Anarchy | Privilege | Its militancy falls by 15, its Connections grow 5 a year faster, its open body's ceiling rises by 10 and its cells' and armed wing's fall by 10. Its movement is calmer and its group approves of you a little more. It takes 20% of an institution level's bureaucracy and 50 authority, less under some laws, and 3 legitimacy under each of five laws that open the state to scrutiny, and the governing groups that oppose its Demand resent it |
 | State Media Access | An organization that isn't banned, once Mass Communication is researched | Privilege | Its movement draws people 10% more, 15% after Mass Media and 20% after Social Media, and its Standing rises by 10. It takes 50 authority, less under the censorship laws, and under Protected Speech, Right of Assembly, Open Government or Net Neutrality more, with 2 legitimacy. It can't stand beside Targeted Throttling |
@@ -911,7 +915,7 @@ year a firm's Grievance rises with it, faster the heavier it is, and an
 organization's militancy rises by 3 to 30 while it lasts. Lifting a liability
 costs nothing.
 
-Special Oversight, Golden Share and Compulsory IP Licensing can be imposed in two ways, which the grant's
+Special Oversight, Golden Share, Compulsory IP Licensing, Investment Screening, a Public Utility designation and a Labor Consent Decree can be imposed in two ways, which the grant's
 popup sets side by side. **Imposed**
 against the actor's will, they cost Grievance, Favor and approval at once, as
 the state's actions do, and count toward Burden. The popup names the interest
@@ -929,7 +933,8 @@ seat for a Favored firm whose group governs, a contract for a Favored arms or
 shipbuilding firm while at war or under Ministry of War, or patronage for a
 Favored, Militant organization whose group governs; failing all of these,
 it puts its most powerful Restrained firm under Special Oversight. It grants
-no Regulatory Autonomy, Overseas Charter, Tax Exemption or Limited Liability. It agrees no
+no Regulatory Autonomy, Overseas Charter, Tax Exemption or Limited Liability, and imposes
+none of the four firm liabilities below Cartel Rent Levy in the table. It agrees no
 liability and lets an agreement lapse when it can't pay. In a game saved before the grants existed, a
 Favored firm whose cartel your law made legal or immune that way becomes a
 National Champion.

@@ -32,6 +32,18 @@ te_pa.480 = {
 				trigger = { var:te_pa_pv_ask_id ?= 4 }
 			}
 			triggered_desc = {
+				desc = te_pa.480.d_scr
+				trigger = { var:te_pa_pv_ask_id ?= 5 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_util
+				trigger = { var:te_pa_pv_ask_id ?= 6 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_lcd
+				trigger = { var:te_pa_pv_ask_id ?= 7 }
+			}
+			triggered_desc = {
 				trigger = { always = yes }
 				desc = te_pa.480.d
 			}

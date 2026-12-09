@@ -131728,6 +131728,15 @@ te_pa_gen_pv_resent_refresh = {
 			}
 		}
 	}
+	every_company = {
+		limit = { has_variable = te_pa_init has_variable = te_pa_pv_lcd NOT = { has_variable = te_pa_pv_lcd_neg } }
+		root = {
+			every_interest_group = {
+				limit = { is_interest_group_type = ig_industrialists }
+				change_variable = { name = te_pa_pv_res_ig add = 1 }
+			}
+		}
+	}
 	every_political_movement = {
 		limit = { has_variable = te_pa_init has_variable = te_pa_pv_pat }
 		save_scope_as = te_pa_osa_dmv
@@ -131816,6 +131825,24 @@ te_pa_gen_pv_row_copy = {
 		save_scope_value_as = { name = te_pa_r_pv_ip_neg_now value = te_pa_gen_pv_neg_ip }
 		save_scope_value_as = { name = te_pa_r_pv_levy_now value = te_pa_gen_pv_has_levy }
 		save_scope_value_as = { name = te_pa_r_pv_levy_y_now value = te_pa_gen_pv_years_levy }
+		save_scope_value_as = { name = te_pa_r_pv_scr_now value = te_pa_gen_pv_has_scr }
+		save_scope_value_as = { name = te_pa_r_pv_scr_y_now value = te_pa_gen_pv_years_scr }
+		save_scope_value_as = { name = te_pa_r_pv_scr_up_bur_now value = te_pa_gen_pv_upk_scr_bur }
+		save_scope_value_as = { name = te_pa_r_pv_scr_up_auth_now value = te_pa_gen_pv_upk_scr_auth }
+		save_scope_value_as = { name = te_pa_r_pv_scr_neg_now value = te_pa_gen_pv_neg_scr }
+		save_scope_value_as = { name = te_pa_r_pv_util_now value = te_pa_gen_pv_has_util }
+		save_scope_value_as = { name = te_pa_r_pv_util_y_now value = te_pa_gen_pv_years_util }
+		save_scope_value_as = { name = te_pa_r_pv_util_up_bur_now value = te_pa_gen_pv_upk_util_bur }
+		save_scope_value_as = { name = te_pa_r_pv_util_up_auth_now value = te_pa_gen_pv_upk_util_auth }
+		save_scope_value_as = { name = te_pa_r_pv_util_neg_now value = te_pa_gen_pv_neg_util }
+		save_scope_value_as = { name = te_pa_r_pv_lcd_now value = te_pa_gen_pv_has_lcd }
+		save_scope_value_as = { name = te_pa_r_pv_lcd_y_now value = te_pa_gen_pv_years_lcd }
+		save_scope_value_as = { name = te_pa_r_pv_lcd_up_bur_now value = te_pa_gen_pv_upk_lcd_bur }
+		save_scope_value_as = { name = te_pa_r_pv_lcd_up_auth_now value = te_pa_gen_pv_upk_lcd_auth }
+		save_scope_value_as = { name = te_pa_r_pv_lcd_neg_now value = te_pa_gen_pv_neg_lcd }
+		save_scope_value_as = { name = te_pa_r_pv_pol_now value = te_pa_gen_pv_has_pol }
+		save_scope_value_as = { name = te_pa_r_pv_pol_y_now value = te_pa_gen_pv_years_pol }
+		save_scope_value_as = { name = te_pa_r_pv_pol_up_auth_now value = te_pa_gen_pv_upk_pol_auth }
 		save_scope_value_as = { name = te_pa_r_pv_recog_now value = te_pa_gen_pv_has_recog }
 		save_scope_value_as = { name = te_pa_r_pv_recog_y_now value = te_pa_gen_pv_years_recog }
 		save_scope_value_as = { name = te_pa_r_pv_recog_rg_now value = te_pa_gen_pv_rvg_recog }
@@ -131917,6 +131944,24 @@ te_pa_gen_pv_row_copy = {
 	set_variable = { name = te_pa_r_pv_ip_neg value = scope:te_pa_r_pv_ip_neg_now }
 	set_variable = { name = te_pa_r_pv_levy value = scope:te_pa_r_pv_levy_now }
 	set_variable = { name = te_pa_r_pv_levy_y value = scope:te_pa_r_pv_levy_y_now }
+	set_variable = { name = te_pa_r_pv_scr value = scope:te_pa_r_pv_scr_now }
+	set_variable = { name = te_pa_r_pv_scr_y value = scope:te_pa_r_pv_scr_y_now }
+	set_variable = { name = te_pa_r_pv_scr_up_bur value = scope:te_pa_r_pv_scr_up_bur_now }
+	set_variable = { name = te_pa_r_pv_scr_up_auth value = scope:te_pa_r_pv_scr_up_auth_now }
+	set_variable = { name = te_pa_r_pv_scr_neg value = scope:te_pa_r_pv_scr_neg_now }
+	set_variable = { name = te_pa_r_pv_util value = scope:te_pa_r_pv_util_now }
+	set_variable = { name = te_pa_r_pv_util_y value = scope:te_pa_r_pv_util_y_now }
+	set_variable = { name = te_pa_r_pv_util_up_bur value = scope:te_pa_r_pv_util_up_bur_now }
+	set_variable = { name = te_pa_r_pv_util_up_auth value = scope:te_pa_r_pv_util_up_auth_now }
+	set_variable = { name = te_pa_r_pv_util_neg value = scope:te_pa_r_pv_util_neg_now }
+	set_variable = { name = te_pa_r_pv_lcd value = scope:te_pa_r_pv_lcd_now }
+	set_variable = { name = te_pa_r_pv_lcd_y value = scope:te_pa_r_pv_lcd_y_now }
+	set_variable = { name = te_pa_r_pv_lcd_up_bur value = scope:te_pa_r_pv_lcd_up_bur_now }
+	set_variable = { name = te_pa_r_pv_lcd_up_auth value = scope:te_pa_r_pv_lcd_up_auth_now }
+	set_variable = { name = te_pa_r_pv_lcd_neg value = scope:te_pa_r_pv_lcd_neg_now }
+	set_variable = { name = te_pa_r_pv_pol value = scope:te_pa_r_pv_pol_now }
+	set_variable = { name = te_pa_r_pv_pol_y value = scope:te_pa_r_pv_pol_y_now }
+	set_variable = { name = te_pa_r_pv_pol_up_auth value = scope:te_pa_r_pv_pol_up_auth_now }
 	set_variable = { name = te_pa_r_pv_recog value = scope:te_pa_r_pv_recog_now }
 	set_variable = { name = te_pa_r_pv_recog_y value = scope:te_pa_r_pv_recog_y_now }
 	set_variable = { name = te_pa_r_pv_recog_rg value = scope:te_pa_r_pv_recog_rg_now }

@@ -12,6 +12,7 @@
 #   country_pv_media_cost_mult  State Media Access's authority (grant 6)
 #   country_pv_media_legit_add  the legitimacy each grant of State Media Access costs (grant 6)
 #   country_pv_thr_cost_mult    Targeted Throttling's authority (grant 6)
+#   country_pv_util_cost_mult   Public Utility Designation's upkeep (the firm liabilities of 2026-12-08)
 
 # The governing principles: a council of the realm's firms sits easily in a corporate, technocratic or one-party state,
 # and patronage is how an autocracy, an oligarchy, a one-party or a corporate state runs its offices.
@@ -87,6 +88,7 @@ INJECT:law_interventionism = {
 	modifier = {
 		country_pv_proc_cost_mult = -0.25
 		country_pv_gold_cost_mult = -0.25
+		country_pv_util_cost_mult = -0.25
 	}
 }
 INJECT:law_laissez_faire = {

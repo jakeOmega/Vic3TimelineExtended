@@ -47,6 +47,13 @@ te_pa_no_harsh_town_law = {
 	has_law = law_type:law_factory_councils
 }
 
+# Company scope. Its town may turn harsh, or a harsh one be founded: no law forbids it (Factory Councils) and no Labor
+# Consent Decree binds the firm (2026-12-08; te_pa_pv_lcd_soften turns a harsh one mild at its quarter).
+te_pa_town_harsh_open = {
+	owner = { te_pa_no_harsh_town_law = no }
+	NOT = { has_variable = te_pa_pv_lcd }
+}
+
 # A harsh town is held to strength 40 (§ 9.3): Worker Protections (the labor rights law with the minimum wage and the
 # most wage pressure) or Right to Associate.
 te_pa_town_capped_law = {
@@ -74,6 +81,8 @@ te_pa_can_strikebreak_but_money = {
 	te_pa_wait_over = { VAR = te_pa_sb_barred_until }
 	# Favor's Keep the Peace: none, open or secret, while it keeps the peace at the government's request.
 	te_pa_fv_peace_free = yes
+	# A Labor Consent Decree (2026-12-08): none while it answers to the inspectors.
+	NOT = { has_variable = te_pa_pv_lcd }
 }
 
 te_pa_can_strikebreak = {

@@ -5427,3 +5427,35 @@ levels times the firm's levels times the factor, held to the cap in pounds, and 
      concessions looks again after half its usual wait; a failing firm under it cuts one thing every two quarters.
 956. **The laws.** Under Command Economy or Cooperative Ownership the exemption's and limited liability's buttons say
      why they are closed, and enacting either law ends both at the month (559, 562); the exemption settles first.
+
+### The four firm liabilities (items 957 to 966; 2026-12-08)
+
+957. **The grid.** A firm's liabilities fill two rows of four; "Investment Screening", "Public Utility", "Labor
+     Consent Decree" and "Political Activity Bar" each sit inside the tile's name box, on two lines at most. The four new
+     tiles draw borrowed icons (abroad, power, labor, law) until their paint run.
+958. **Screening.** Negotiate Investment Screening for a firm with concessions: the concession's ceiling hover shows
+     −15 on a "privileges and liabilities" line, Security of Its Assets Abroad's pressure in the goals hover halves,
+     the firm opens no new concession (no look, no diversifying, no state request for one) and asks no protection abroad,
+     even after a newly independent country nationalizes its concession. The Overseas Charter's button says it can't
+     stand beside it, and Screening's says the same of a held charter.
+959. **A public utility.** Only a firm in infrastructure or power gets open buttons, and none under Laissez-Faire (the
+     hover names both gates). Imposed: the cartel's ceiling hover shows a negative term that holds the ceiling at 20,
+     and Dominance's pressure halves. Agreed: Survival's pressure halves as well. Upkeep falls a quarter under Regulated
+     Utilities or Interventionism (the law's own tooltip shows the line). Enact Laissez-Faire: it ends at the month (573).
+960. **The decree's towns.** Impose a Labor Consent Decree on a firm with a harsh company town: at the town's next
+     quarter it turns mild with ledger 582 and the state's harsh-town modifier goes. A strike broken before the decree,
+     exposed after it, founds no harsh town and hardens no mild one.
+961. **No strikebreaking.** Under the decree the firm breaks no strike, open or secret, and the Industrialists'
+     approval falls while it is imposed (not while it is agreed).
+962. **The bar.** Impose a Political Activity Bar on a firm running a campaign for a law: the campaign ends at its next
+     turn and no new one begins; it gives no campaign money (Back This Law gives only its speed, and Back the Groups in
+     Government names the bar as its reason) and petitions for no law or tariff. A Friendly Law's pressure halves. The
+     Council Seat's button says it can't stand beside the bar, and the bar's says the same of a seat.
+963. **The ask.** With the government's Favor with a firm under 8, at the firm's turn an agreed Screening, designation or
+     decree goes to An Agreement Comes Due with its own description; Let It Lapse ends it (567, 572, 578), Enforce It
+     makes it imposed (566, 571, 577) at an imposition's cost.
+964. **Lifting.** Each Lift button ends its liability at no cost (565, 570, 576, 581) and the upkeep lines go the same
+     month.
+965. **Private ownership ending.** Enact Command Economy: a decree ends at the month (579), and its buttons say why they
+     are closed.
+966. **The AI.** In an observer run, no AI government imposes any of the four.

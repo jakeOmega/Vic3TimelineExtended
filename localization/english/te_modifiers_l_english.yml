@@ -339,6 +339,8 @@
  country_pv_seat_cost_mult_desc:0 "How much more or less authority each council seat granted to a firm takes. A seat never costs less than a quarter of its base."
  country_pv_thr_cost_mult:0 "Throttling Upkeep"
  country_pv_thr_cost_mult_desc:0 "How much more or less authority each organization whose outlets are throttled takes."
+ country_pv_util_cost_mult:0 "Public Utility Designation Upkeep"
+ country_pv_util_cost_mult_desc:0 "How much more or less bureaucracy and authority each firm designated a public utility takes."
  country_rights_law_enactment_success_add:0 "Enactment Success of Rights Laws"
  country_rights_law_enactment_success_add_desc:0 "For laws on Rights of Women, Slavery, Minority Rights, LGBTQ+ Rights and Privacy Rights. Not while the courts can't challenge the government."
  country_risk_premium_add:0 "Risk Premium"

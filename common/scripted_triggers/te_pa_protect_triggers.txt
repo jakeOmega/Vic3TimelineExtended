@@ -113,6 +113,8 @@ te_pa_pr_worst_asks = {
 # concession is at Trouble 60 or faces a declared expulsion (§ 7.4), and its wait since its last petition is over.
 te_pa_can_declare_protection = {
 	te_pa_move_open = yes
+	# Investment Screening (2026-12-08): a screened firm asks no protection abroad.
+	NOT = { has_variable = te_pa_pv_scr }
 	te_pa_cn_answerable = yes
 	te_pa_wait_over = { VAR = te_pa_pr_again }
 	te_pa_pr_worst_asks = yes
@@ -124,6 +126,7 @@ te_pa_can_declare_protection = {
 te_pa_pr_can_nat_petition = {
 	has_variable = te_pa_init
 	te_pa_move_open = yes
+	NOT = { has_variable = te_pa_pv_scr }
 	te_pa_wait_over = { VAR = te_pa_pr_again }
 	owner = { te_pa_private_ownership_ended = no }
 }

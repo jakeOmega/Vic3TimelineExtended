@@ -1440,6 +1440,89 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 562 }
 		localization_key = te_pa_ledger_verb_562
 	}
+	# The firm liabilities of 2026-12-08 (563-582): screening, a utility designation and a labor consent decree, each
+	# agreed, imposed, lifted, enforced and let lapse (573 and 579 their ends by a gate), the political bar imposed
+	# and lifted, and a harsh town made mild under a decree.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 563 }
+		localization_key = te_pa_ledger_verb_563
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 564 }
+		localization_key = te_pa_ledger_verb_564
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 565 }
+		localization_key = te_pa_ledger_verb_565
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 566 }
+		localization_key = te_pa_ledger_verb_566
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 567 }
+		localization_key = te_pa_ledger_verb_567
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 568 }
+		localization_key = te_pa_ledger_verb_568
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 569 }
+		localization_key = te_pa_ledger_verb_569
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 570 }
+		localization_key = te_pa_ledger_verb_570
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 571 }
+		localization_key = te_pa_ledger_verb_571
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 572 }
+		localization_key = te_pa_ledger_verb_572
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 573 }
+		localization_key = te_pa_ledger_verb_573
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 574 }
+		localization_key = te_pa_ledger_verb_574
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 575 }
+		localization_key = te_pa_ledger_verb_575
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 576 }
+		localization_key = te_pa_ledger_verb_576
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 577 }
+		localization_key = te_pa_ledger_verb_577
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 578 }
+		localization_key = te_pa_ledger_verb_578
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 579 }
+		localization_key = te_pa_ledger_verb_579
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 580 }
+		localization_key = te_pa_ledger_verb_580
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 581 }
+		localization_key = te_pa_ledger_verb_581
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 582 }
+		localization_key = te_pa_ledger_verb_582
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

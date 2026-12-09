@@ -35128,6 +35128,147 @@ te_pa_gen_pv_law_levy = {
 te_pa_gen_pv_has_levy = { value = 0 if = { limit = { has_variable = te_pa_levy } value = 1 } }
 te_pa_gen_pv_years_levy = { value = te_pa_gen_pv_age_levy divide = 12 floor = yes }
 
+# scr: Investment Screening: the state vets what the firm takes abroad. No new concession, its concessions'
+# ceilings -15, Security Abroad's pressure halved, no petition for protection abroad; never beside an
+# Extraterritorial Charter (the owner: "Investment Screening for this last one").
+te_pa_gen_pv_scr_weight = 1
+te_pa_gen_pv_scr_bur_share = 0.1
+te_pa_gen_pv_scr_up_bur = { value = te_pa_gen_pv_scr_bur_share multiply = te_pa_pv_bur_scale_value }
+te_pa_gen_pv_scr_up_auth = 50
+te_pa_gen_pv_age_scr = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_scr } value = te_history_month_index subtract = var:te_pa_pv_scr min = 0 }
+}
+te_pa_gen_pv_tf_scr = {
+	value = te_pa_gen_pv_age_scr
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_scr = {
+	value = te_pa_gen_pv_age_scr
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_scr = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_scr = { value = 0 if = { limit = { has_variable = te_pa_pv_scr } value = 1 } }
+te_pa_gen_pv_years_scr = { value = te_pa_gen_pv_age_scr divide = 12 floor = yes }
+te_pa_gen_pv_upk_scr_bur = { value = te_pa_gen_pv_scr_up_bur min = 0 }
+te_pa_gen_pv_upk_scr_auth = { value = 0 if = { limit = { NOT = { has_variable = te_pa_pv_scr_neg } } add = { value = te_pa_gen_pv_scr_up_auth } } min = 0 }
+te_pa_gen_pv_scr_neg_favor = 8
+te_pa_gen_pv_neg_scr = { value = 0 if = { limit = { has_variable = te_pa_pv_scr has_variable = te_pa_pv_scr_neg } value = 1 } }
+
+# util: Public Utility Designation: a utility's prices are set for it. Only a firm of the infrastructure or
+# power sectors, not under Laissez-Faire; its cartel's ceiling held to 20, Dominance's pressure halved, and by
+# agreement a regulated return, Survival's pressure halved; cheaper under Regulated Utilities and
+# Interventionism.
+te_pa_gen_pv_util_weight = 1
+te_pa_gen_pv_util_bur_share = 0.1
+te_pa_gen_pv_util_up_bur = { value = te_pa_gen_pv_util_bur_share multiply = te_pa_pv_bur_scale_value }
+te_pa_gen_pv_util_up_auth = 50
+te_pa_gen_pv_age_util = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_util } value = te_history_month_index subtract = var:te_pa_pv_util min = 0 }
+}
+te_pa_gen_pv_tf_util = {
+	value = te_pa_gen_pv_age_util
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_util = {
+	value = te_pa_gen_pv_age_util
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_util = {
+	value = 1
+	owner ?= { add = modifier:country_pv_util_cost_mult }
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_util = { value = 0 if = { limit = { has_variable = te_pa_pv_util } value = 1 } }
+te_pa_gen_pv_years_util = { value = te_pa_gen_pv_age_util divide = 12 floor = yes }
+te_pa_gen_pv_upk_util_bur = { value = te_pa_gen_pv_util_up_bur multiply = te_pa_gen_pv_law_util min = 0 }
+te_pa_gen_pv_upk_util_auth = { value = 0 if = { limit = { NOT = { has_variable = te_pa_pv_util_neg } } add = { value = te_pa_gen_pv_util_up_auth multiply = te_pa_gen_pv_law_util } } min = 0 }
+te_pa_gen_pv_util_neg_favor = 8
+te_pa_gen_pv_neg_util = { value = 0 if = { limit = { has_variable = te_pa_pv_util has_variable = te_pa_pv_util_neg } value = 1 } }
+
+# lcd: Labor Consent Decree: the firm answers to inspectors for how it treats its workers. Its company towns
+# can't be harsh (a harsh one turns mild at its quarter) and it can't break strikes; not under Command Economy
+# or Cooperative Ownership; the Industrialists resent it imposed (the owner: "Great ideas!", the workforce
+# being what no other grant restrained).
+te_pa_gen_pv_lcd_weight = 1
+te_pa_gen_pv_lcd_bur_share = 0.1
+te_pa_gen_pv_lcd_up_bur = { value = te_pa_gen_pv_lcd_bur_share multiply = te_pa_pv_bur_scale_value }
+te_pa_gen_pv_lcd_up_auth = 50
+te_pa_gen_pv_age_lcd = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_lcd } value = te_history_month_index subtract = var:te_pa_pv_lcd min = 0 }
+}
+te_pa_gen_pv_tf_lcd = {
+	value = te_pa_gen_pv_age_lcd
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_lcd = {
+	value = te_pa_gen_pv_age_lcd
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_lcd = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_lcd = { value = 0 if = { limit = { has_variable = te_pa_pv_lcd } value = 1 } }
+te_pa_gen_pv_years_lcd = { value = te_pa_gen_pv_age_lcd divide = 12 floor = yes }
+te_pa_gen_pv_upk_lcd_bur = { value = te_pa_gen_pv_lcd_up_bur min = 0 }
+te_pa_gen_pv_upk_lcd_auth = { value = 0 if = { limit = { NOT = { has_variable = te_pa_pv_lcd_neg } } add = { value = te_pa_gen_pv_lcd_up_auth } } min = 0 }
+te_pa_gen_pv_lcd_neg_favor = 8
+te_pa_gen_pv_neg_lcd = { value = 0 if = { limit = { has_variable = te_pa_pv_lcd has_variable = te_pa_pv_lcd_neg } value = 1 } }
+
+# pol: Political Activity Bar: the firm keeps out of politics. No campaign money, no petition and no campaign
+# for a law, A Friendly Law's pressure halved; never beside a Council Seat; imposed only.
+te_pa_gen_pv_pol_weight = 1
+te_pa_gen_pv_pol_up_auth = 50
+te_pa_gen_pv_age_pol = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_pol } value = te_history_month_index subtract = var:te_pa_pv_pol min = 0 }
+}
+te_pa_gen_pv_tf_pol = {
+	value = te_pa_gen_pv_age_pol
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_pol = {
+	value = te_pa_gen_pv_age_pol
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_pol = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_pol = { value = 0 if = { limit = { has_variable = te_pa_pv_pol } value = 1 } }
+te_pa_gen_pv_years_pol = { value = te_pa_gen_pv_age_pol divide = 12 floor = yes }
+te_pa_gen_pv_upk_pol_auth = { value = te_pa_gen_pv_pol_up_auth min = 0 }
+
 # recog: Recognize (§ 4.4): Revoke's cost today is the base.
 te_pa_gen_pv_recog_weight = 1
 te_pa_gen_pv_recog_rv_griev = 2
@@ -35408,6 +35549,10 @@ te_pa_gen_pv_burden_value = {
 		if = { limit = { has_variable = te_pa_pv_gold NOT = { has_variable = te_pa_pv_gold_neg } } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_ip NOT = { has_variable = te_pa_pv_ip_neg } } add = 1 }
 		if = { limit = { has_variable = te_pa_levy } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_scr NOT = { has_variable = te_pa_pv_scr_neg } } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_util NOT = { has_variable = te_pa_pv_util_neg } } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_lcd NOT = { has_variable = te_pa_pv_lcd_neg } } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pol } add = 1 }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
@@ -35475,6 +35620,10 @@ te_pa_gen_pv_held_n = {
 		if = { limit = { has_variable = te_pa_pv_gold } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_ip } add = 1 }
 		if = { limit = { has_variable = te_pa_levy } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_scr } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_util } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_lcd } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pol } add = 1 }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
@@ -35498,6 +35647,10 @@ te_pa_gen_pv_up_auth_value = {
 		if = { limit = { has_variable = te_pa_pv_llc } add = te_pa_gen_pv_upk_llc_auth }
 		if = { limit = { has_variable = te_pa_pv_ovs } add = te_pa_gen_pv_upk_ovs_auth }
 		if = { limit = { has_variable = te_pa_pv_ip } add = te_pa_gen_pv_upk_ip_auth }
+		if = { limit = { has_variable = te_pa_pv_scr } add = te_pa_gen_pv_upk_scr_auth }
+		if = { limit = { has_variable = te_pa_pv_util } add = te_pa_gen_pv_upk_util_auth }
+		if = { limit = { has_variable = te_pa_pv_lcd } add = te_pa_gen_pv_upk_lcd_auth }
+		if = { limit = { has_variable = te_pa_pv_pol } add = te_pa_gen_pv_upk_pol_auth }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
@@ -35515,6 +35668,9 @@ te_pa_gen_pv_up_bur_value = {
 		if = { limit = { has_variable = te_pa_pv_rsg } add = te_pa_gen_pv_upk_rsg_bur }
 		if = { limit = { has_variable = te_pa_pv_ovs } add = te_pa_gen_pv_upk_ovs_bur }
 		if = { limit = { has_variable = te_pa_pv_gold } add = te_pa_gen_pv_upk_gold_bur }
+		if = { limit = { has_variable = te_pa_pv_scr } add = te_pa_gen_pv_upk_scr_bur }
+		if = { limit = { has_variable = te_pa_pv_util } add = te_pa_gen_pv_upk_util_bur }
+		if = { limit = { has_variable = te_pa_pv_lcd } add = te_pa_gen_pv_upk_lcd_bur }
 	}
 	else_if = {
 		limit = { te_pa_is_ma = yes }
@@ -35930,6 +36086,21 @@ te_pa_gen_pvr_law_gold = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_la
 te_pa_gen_pvr_upk_ip_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_ip_auth } }
 te_pa_gen_pvr_base_ip_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_ip_up_auth } }
 te_pa_gen_pvr_law_ip = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_ip } }
+te_pa_gen_pvr_upk_scr_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_scr_bur } }
+te_pa_gen_pvr_upk_scr_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_scr_auth } }
+te_pa_gen_pvr_base_scr_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_scr_up_bur } }
+te_pa_gen_pvr_base_scr_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_scr_up_auth } }
+te_pa_gen_pvr_upk_util_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_util_bur } }
+te_pa_gen_pvr_upk_util_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_util_auth } }
+te_pa_gen_pvr_base_util_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_util_up_bur } }
+te_pa_gen_pvr_base_util_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_util_up_auth } }
+te_pa_gen_pvr_law_util = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_law_util } }
+te_pa_gen_pvr_upk_lcd_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_lcd_bur } }
+te_pa_gen_pvr_upk_lcd_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_lcd_auth } }
+te_pa_gen_pvr_base_lcd_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_lcd_up_bur } }
+te_pa_gen_pvr_base_lcd_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_lcd_up_auth } }
+te_pa_gen_pvr_upk_pol_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_pol_auth } }
+te_pa_gen_pvr_base_pol_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_pol_up_auth } }
 te_pa_gen_pvr_rvg_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvg_recog } }
 te_pa_gen_pvr_rvf_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rvf_recog } }
 te_pa_gen_pvr_rva_recog = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rva_recog } }
