@@ -95,6 +95,17 @@ class EntryTest(unittest.TestCase):
                 with self.subTest(tag=tag, state=st):
                     self.assertIn(f"te_rb_seed_at = {{ S = {st} }}", gen)
 
+    def test_the_first_refresh_waits_for_its_inputs(self):
+        """With no census counts every state weighs 0 and the seeds fall on ties (owner, 2026-12-10): the first refresh
+        waits a month at a time until te_rb_inputs_ready, before any refresh runs."""
+        month = top_level(EFFECTS)["te_rb_country_month"]
+        wait = month.index("te_rb_inputs_ready = no")
+        self.assertLess(wait, month.index("te_rb_refresh = yes"))
+        self.assertLess(month.index("has_variable = te_rb_in_first", month.index("limit")), wait)
+        ready = top_level(TRIGGERS)["te_rb_inputs_ready"]
+        self.assertIn("te_dg_walk_pop", ready)
+        self.assertIn("te_dg_cls_peasants", ready)
+
     def test_type_2_is_hosted(self):
         trig = bare(text(ROOT / "common/scripted_triggers/te_pa_ca_triggers.txt"))
         self.assertIn("var:te_pa_ca_type ?= 2", trig)
