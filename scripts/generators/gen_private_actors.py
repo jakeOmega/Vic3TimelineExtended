@@ -6279,13 +6279,16 @@ PV_PREAMBLE = """\
 # 1 + te_pa_pv_tf_revoke_rise), a privilege's part of Entrenchment (te_pa_gen_pv_part_<id>) and its revocation multiple
 # (te_pa_gen_pv_rv_mult_<id>: the revocation tenure factor times 1 + the actor's other Entrenchment over
 # te_pa_pv_fallout_div, so a lone fresh grant costs its base, § 5.5). Per actor, dispatched by kind (te_pa_is_ma):
-# Entrenchment, Burden, the privileges held and the upkeep on each axis. The figures the table holds are here as
+# Entrenchment, Burden, the privileges held and the upkeep on each axis; a container actor (te_pa_is_ca, the
+# container host) takes neither branch and reads 0, holding no grant. The figures the table holds are here as
 # constants (te_pa_gen_pv_<id>_<what>); the curves are te_pa_pv_values.txt's.
 """
 
 
 def _pv_kind_test(kind: str) -> str:
-    return "te_pa_is_ma = no" if kind == "firm" else "te_pa_is_ma = yes"
+    """A branch's kind gate: a firm's names the container actor too (te_pa_is_ca = no), which would otherwise take
+    it as a firm (the reach analysis's container side, test_pa_actor_reach.py)."""
+    return "te_pa_is_ma = no te_pa_is_ca = no" if kind == "firm" else "te_pa_is_ma = yes"
 
 
 def _pv_by_kind(lines_for) -> list:

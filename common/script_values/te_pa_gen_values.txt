@@ -37054,7 +37054,8 @@ te_pa_gen_od_hostile_n = {
 # 1 + te_pa_pv_tf_revoke_rise), a privilege's part of Entrenchment (te_pa_gen_pv_part_<id>) and its revocation multiple
 # (te_pa_gen_pv_rv_mult_<id>: the revocation tenure factor times 1 + the actor's other Entrenchment over
 # te_pa_pv_fallout_div, so a lone fresh grant costs its base, § 5.5). Per actor, dispatched by kind (te_pa_is_ma):
-# Entrenchment, Burden, the privileges held and the upkeep on each axis. The figures the table holds are here as
+# Entrenchment, Burden, the privileges held and the upkeep on each axis; a container actor (te_pa_is_ca, the
+# container host) takes neither branch and reads 0, holding no grant. The figures the table holds are here as
 # constants (te_pa_gen_pv_<id>_<what>); the curves are te_pa_pv_values.txt's.
 
 # charter: Grant a Charter (§ 4.4): its grandfathering and the Petty Bourgeoisie's resentment stay its own.
@@ -38398,7 +38399,7 @@ te_pa_gen_pv_years_ban = { value = te_pa_gen_pv_age_ban divide = 12 floor = yes 
 te_pa_gen_pv_entr_value = {
 	value = 0
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
 		add = te_pa_gen_pv_part_charter
 		add = te_pa_gen_pv_part_champ
 		add = te_pa_gen_pv_part_seat
@@ -38425,7 +38426,7 @@ te_pa_gen_pv_entr_value = {
 te_pa_gen_pv_burden_value = {
 	value = 0
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
 		if = { limit = { has_variable = te_pa_pv_ovs NOT = { has_variable = te_pa_pv_ovs_neg } } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_gold NOT = { has_variable = te_pa_pv_gold_neg } } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_ip NOT = { has_variable = te_pa_pv_ip_neg } } add = 1 }
@@ -38451,7 +38452,7 @@ te_pa_gen_pv_burden_value = {
 te_pa_gen_pv_priv_n = {
 	value = 0
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
 		if = { limit = { has_variable = te_pa_charter } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
@@ -38478,7 +38479,7 @@ te_pa_gen_pv_priv_n = {
 te_pa_gen_pv_priv_w = {
 	value = 0
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
 		if = { limit = { has_variable = te_pa_charter } add = 2 }
 		if = { limit = { has_variable = te_pa_pv_champ } add = 2 }
 		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
@@ -38503,7 +38504,7 @@ te_pa_gen_pv_priv_w = {
 te_pa_gen_pv_held_n = {
 	value = 0
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
 		if = { limit = { has_variable = te_pa_charter } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_champ } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_seat } add = 1 }
@@ -38545,7 +38546,7 @@ te_pa_gen_pv_held_n = {
 te_pa_gen_pv_up_auth_value = {
 	value = 0
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
 		if = { limit = { has_variable = te_pa_pv_champ } add = te_pa_gen_pv_upk_champ_auth }
 		if = { limit = { has_variable = te_pa_pv_seat } add = te_pa_gen_pv_upk_seat_auth }
 		if = { limit = { has_variable = te_pa_pv_proc } add = te_pa_gen_pv_upk_proc_auth }
@@ -38577,7 +38578,7 @@ te_pa_gen_pv_up_auth_value = {
 te_pa_gen_pv_up_bur_value = {
 	value = 0
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
 		if = { limit = { has_variable = te_pa_pv_rsg } add = te_pa_gen_pv_upk_rsg_bur }
 		if = { limit = { has_variable = te_pa_pv_ovs } add = te_pa_gen_pv_upk_ovs_bur }
 		if = { limit = { has_variable = te_pa_pv_gold } add = te_pa_gen_pv_upk_gold_bur }
@@ -38599,7 +38600,7 @@ te_pa_gen_pv_up_bur_value = {
 te_pa_gen_pv_up_exp_value = {
 	value = 0
 	if = {
-		limit = { te_pa_is_ma = no }
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
 		if = { limit = { has_variable = te_pa_pv_proc } add = te_pa_gen_pv_upk_proc_exp }
 		if = { limit = { has_variable = te_pa_pv_tax } add = te_pa_gen_pv_upk_tax_exp }
 	}
