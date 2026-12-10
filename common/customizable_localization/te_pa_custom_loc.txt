@@ -6093,3 +6093,53 @@ te_pa_oties_why_3 = {
 		localization_key = te_pa_oties_why_old
 	}
 }
+
+# ---------------------------------------------------------------------------
+# A container actor (Phase 1's container host, te_pa_ca_effects.txt; drawn by its own widgets in gui/te_pa_ca.gui)
+# ---------------------------------------------------------------------------
+
+# A container actor's name, by its type, from whichever container it is evaluated on: its row (te_pa_r_ca_type, the
+# tab's row, the window's list and its page), a ledger entry (te_pa_l_ca_type, so a line still reads after its actor
+# has gone) or the actor itself (te_pa_ca_type). The window's focus key is this name after a prefix
+# (Concatenate( 'te_pa_ca:', <row>.GetCustom('te_pa_ca_name') ), gui/te_pa_ca.gui), so the names a type gives must
+# differ within a country: one debug actor a country; Phase 2's Regional Blocs by their anchors (the anchor then rides
+# on the row and the entry, as the type does). The text is plain: no figure, no data context (it is picked through
+# GetCustom on a datamodel item, gui_modding_guide.md, "Text a Custom Localization Picks Reads a Data Context Only When
+# Called Directly on It").
+te_pa_ca_name = {
+	type = container
+	random_valid = no
+	# Type 1, the debug actor (te_pa_ca_debug_on, 0 on main, so no player sees it).
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_ca_type ?= 1
+				var:te_pa_l_ca_type ?= 1
+				var:te_pa_ca_type ?= 1
+			}
+		}
+		localization_key = te_pa_ca_name_1
+	}
+	# Phase 2's Regional Blocs (type 2) add their names here, and Phase 3's Criminal Network (type 3) its name.
+	text = {
+		localization_key = te_pa_ca_name_unknown
+	}
+}
+
+# What a container actor's posture (te_pa_r_posture) does to it: the chassis's shared effects alone, Connections' pace,
+# Favored's Favor and Restrained's Grievance, until a type brings its own (te_pa_ca_page_posture_tt).
+te_pa_ca_posture_does = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_posture ?= 1 }
+		localization_key = te_pa_ca_posture_favored_does_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_posture ?= -1 }
+		localization_key = te_pa_ca_posture_restrained_does_tt
+	}
+	text = {
+		localization_key = te_pa_ca_posture_tolerated_does_tt
+	}
+}
