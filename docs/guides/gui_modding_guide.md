@@ -1879,7 +1879,7 @@ my_dangerous_sgui = {
 
 ## This Mod's GUI Files
 
-Currently 69 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 40 additive files (marked below):
+Currently 70 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 41 additive files (marked below):
 
 | File | Vanilla Panel | Purpose of Override |
 |---|---|---|
@@ -1940,6 +1940,7 @@ Currently 69 GUI files at the top of `gui/`: 29 full-file replacements of vanill
 | `te_pa_widgets.gui` | (additive, type library) | The Private Actors GUI library's shared templates (`te_pa_fontsize_*`) and the small types more than one of its files draws (the panel, headings, lines, cells, the cross-link arrows, the action buttons, a page's figure cells, meters, bars and marks, the drop-down); its header maps the library's seven files |
 | `te_pa_window.gui` | (additive, type library) | The Private Actors window (`te_pa_actor_popup`, which `te_popups.gui` instances: the firms at the left, a firm's page at the right) and a firm's page section by section (`te_pa_page_*`) |
 | `te_popups.gui` | (additive, scripted widget) | The mod's centred popups: one root, `te_popups`, on the popups layer, holding each picker's popup (the Space Race's colony target first) and each history chart's full-screen viewer (`te_chart_popups`, generated), shown on the client-side `te_popup` key. Registered in `gui/scripted_widgets/te_systems_window.txt`; see the popups paragraph under [Creating Standalone Panels](#creating-standalone-panels) |
+| `te_rb_widgets.gui` | (additive, type library) | Regional Blocs' panels: the Private Actors tab's Regional Diversity card (`te_rb_div_card`), with the diversity drag, the relief from cooperating blocs and the give-back |
 | `te_seabed_widgets.gui` | (additive, type library) | The Seabed tab's panels (Global Commons): the overview, the seabed policy buttons, the basins table, the Help page's body (How Seabed Licenses Work) and `te_seabed_tab_body`, the window's Seabed tab |
 | `te_state_panel_widgets.gui` | (additive, type library) | State-view types: the mod's tile (`te_state_tile`) and its two columns of tiles on the Overview (`te_state_tiles`), aligned label/value rows, headroom bars, the tourism card, the Grand Monument card (only where one stands; it instances the journal entry's `gm_row_status`), the Private Actors card (`te_state_pa_card`, only where the state holds a firm's holding) |
 | `te_system_tab_widgets.gui` | (additive, type library) | For system tabs in vanilla panels and the Timeline Extended window: a journal entry's bars, goal bar, status description and button grid (`te_je_*`), `te_tab_buttons_six`, vanilla's tab strip with a sixth slot (the Budget, Diplomacy and Market panels), `te_system_tab_frame`, the shape a system's tab body takes (header, gate, entry, 520 column, the entry's modifier strip `te_je_modifier_strip`, Open Journal Entry), and the "?" to a Help page: `te_help_button` for a header, `te_help_row` for a host with none |

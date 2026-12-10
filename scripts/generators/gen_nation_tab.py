@@ -254,6 +254,10 @@ KEEP_IN_LIST = {
                      "all of them that the system's own monthly refresh adds and removes; each actor's Privileges and "
                      "Liabilities card shows its grants' upkeep, and All Modifiers the modifier",
     "te_pa_pv_bur": "Private Actors' privileges: the bureaucracy the grants to private actors take, as te_pa_pv_auth",
+    "te_rb_unitary_drag": "Regional Blocs: Regional Diversity's drag on a country whose state-power law bears it, at a "
+                          "multiplier of its diversity, relief and give-back, which the system's own monthly refresh "
+                          "(te_rb_drag_refresh) re-adds; the Private Actors tab's Regional Diversity card shows the "
+                          "figures, and All Modifiers the modifier",
     "te_pa_pv_bur_back": "Private Actors' privileges: the bureaucracy the grants to private actors give back where "
                          "they give back more than they take (Regulatory Self-Governance), as te_pa_pv_auth",
     "te_pa_pv_legit": "Private Actors' privileges: the legitimacy the grants cost under the laws in force, as "
@@ -378,6 +382,9 @@ NOT_ON_COUNTRY = {
     "te_pa_osa_em_ig": "interest groups",
     # Private Actors' privileges: a group's resentment of the grants (te_pa_pv_resent_ladder)
     "te_pa_pv_resented": "interest groups",
+    # Regional Blocs (slice b): an outlier state's unrest and a cooperating bloc's member states' tax relief, state
+    # modifiers from the state pulse (te_rb_state_pulse)
+    "te_rb_outlier": "states", "te_rb_member_relief": "states",
     "te_pa_pv_patron": "interest groups",
     "te_pa_pv_rsv_clout": "interest groups",
     "te_pa_pv_seat_calm": "political movements",
