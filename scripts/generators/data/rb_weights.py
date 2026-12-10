@@ -40,6 +40,10 @@ WEIGHTS = {
     # --- anchor, floor, displacement ---
     "anchor_ratio": (1.25, "a member at this times the anchor's weight challenges it"),
     "anchor_checks": (2, "refreshes running a challenger must lead to take the anchor"),
+    # --- the politics view (slice a2: read-only) ---
+    "cohesion_full": (60, "a bloc whose members' mean margin over their next-best bloc reaches this reads Cohesion 100"),
+    "swing_margin": (10, "a member whose margin over its next-best bloc is under this is a swing state"),
+    "trait_min": (0.5, "a profile share is a defining trait where the bloc's mean departs this many spreads from the nation's"),
     "floor": (0.06, "a bloc under this share of its country's weight (or holding one state) is under the floor"),
     "floor_checks": (2, "refreshes running under the floor before a bloc dissolves"),
     "seed_wait": (10, "refreshes before the anchor of a bloc that dissolved or was displaced may seed again"),

@@ -70,6 +70,15 @@ te_rb_anchor_ratio = 1.25
 # refreshes running a challenger must lead to take the anchor
 te_rb_anchor_checks = 2
 
+# a bloc whose members' mean margin over their next-best bloc reaches this reads Cohesion 100
+te_rb_cohesion_full = 60
+
+# a member whose margin over its next-best bloc is under this is a swing state
+te_rb_swing_margin = 10
+
+# a profile share is a defining trait where the bloc's mean departs this many spreads from the nation's
+te_rb_trait_min = 0.5
+
 # a bloc under this share of its country's weight (or holding one state) is under the floor
 te_rb_floor = 0.06
 

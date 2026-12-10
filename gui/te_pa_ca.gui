@@ -372,6 +372,12 @@ types te_pa_ca_types
 			margin_top = 54
 			minimumsize = { 480 -1 }
 
+			te_pa_ca_page_rb_politics = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
+			te_pa_ca_page_rb_cohesion = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
 			te_pa_ca_page_rb_states = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
@@ -453,6 +459,97 @@ types te_pa_ca_types
 			blockoverride "meter_values" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
 				max = 100
+			}
+		}
+	}
+
+	### A Regional Bloc's politics (its row the datacontext; slice a2, read-only): the party its
+	### states' groups back most (read through one of its groups, te_pa_r_rb_party_ig, since a
+	### party is reached through a group) and whether it governs, then the three groups most
+	### over-represented in the bloc against the nation (te_pa_r_rb_top<k>, its share here and
+	### the gap). Every figure is the row's copy of te_rb_politics.
+	type te_pa_ca_page_rb_politics = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_pol_head"
+			}
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_party_ig')]"
+			tooltip = "te_pa_ca_rb_party_tt"
+			text = "te_pa_ca_rb_party"
+		}
+		te_pa_note = {
+			visible = "[And( Not( ScriptContainer.HasVariable('te_pa_r_rb_party_ig') ), Not( ScriptContainer.HasVariable('te_pa_r_rb_top1') ) )]"
+			text = "te_pa_ca_rb_pol_none"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_top1')]"
+			tooltip = "te_pa_ca_rb_top_tt"
+			text = "te_pa_ca_rb_top1"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_top2')]"
+			tooltip = "te_pa_ca_rb_top_tt"
+			text = "te_pa_ca_rb_top2"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_top3')]"
+			tooltip = "te_pa_ca_rb_top_tt"
+			text = "te_pa_ca_rb_top3"
+		}
+	}
+
+	### What holds a Regional Bloc together (its row the datacontext; slice a2): Cohesion, its
+	### defining traits (custom loc te_rb_trait1 and 2 on the row), its members' mean pull by
+	### term, and its swing states (te_pa_r_rb_swings), the members nearest to leaving.
+	type te_pa_ca_page_rb_cohesion = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_coh_head"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_coh_tt"
+			text = "te_pa_ca_rb_coh"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_tr1'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_traits_tt"
+			text = "te_pa_ca_rb_traits"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_pull_tt"
+			text = "te_pa_ca_rb_pull"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_swing_tt"
+			text = "te_pa_ca_rb_swing_n"
+		}
+		flowcontainer = {
+			datamodel = "[ScriptContainer.MakeScope.GetList('te_pa_r_rb_swings')]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			item = {
+				textbox = {
+					datacontext = "[Scope.GetState]"
+					autoresize = yes
+					minimumsize = { 480 -1 }
+					maximumsize = { 480 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_ca_rb_state_tt"
+					text = "te_pa_ca_rb_swing_line"
+				}
 			}
 		}
 	}

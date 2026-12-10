@@ -156,6 +156,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `rb_ring_fill` (Phase 2 a) | the first refresh whose capital anchors bloc 1 (`te_rb_self_checks`) | the capital reads ring 0 and each land neighbour of the same owner ring 0 or 1: `any_neighbouring_state` gives the rings | BROKEN: a neighbour reads no ring, or a higher one | build the rings from the generated adjacency (`scripts/analysis/demographics_state_adjacency.json`) as a literal table |
 | `rb_no_orphans` (Phase 2 a) | the first refresh after 1840 that holds a bloc | every state with a slot names a live bloc of its owner, and every bloc holds a state | BROKEN: a state names a dead or empty slot (the prune or a conquest left it) | clear every state's slot at the start of each refresh (`te_rb_state_clear` on all), so the assignment starts clean |
 | `rb_culture_key` (Phase 2 a) | the first refresh whose bloc 1 stored a culture | the stored culture has people in its anchor: `culture_percent_state` inside a culture walk reads the anchor's plurality | BROKEN: it reads none | drop the culture term (`cult_major` and `cult_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py`) |
+| `rb_ig_share` (Phase 2 a2) | the first refresh that holds a bloc, after the politics store | the country's groups' national shares (`te_rb_s0`) sum to 0.5 or more: the value form of `ig_state_pol_strength_share` reads | BROKEN: under 0.5 (it reads nothing) | a ladder of the trigger form at 0.1 to 0.5 in `te_rb_politics_nat` and `te_rb_politics` |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -5882,4 +5883,18 @@ rule on, every country with 14 incorporated states or more makes blocs; they hav
       as anchor and its name follows.
 1058. **The self-checks.** `rb_ring_fill`, `rb_no_orphans` and `rb_culture_key` read OK (Self-checks above), and
       `error.log` names no `te_rb_` line.
+
+### Phase 2 (a2): the bloc's politics (items 1059 to 1062; 2026-12-10)
+
+Slice (a2) (`private_actors.md` § Regional Blocs, "The politics view"): read-only cards on a bloc's page.
+
+1059. **Politics.** On the 1836 USA's southern bloc: "Backs most" names a party and whether it governs, and the groups
+      most over-represented include the Landowners; on the northern, the Industrialists or the Petty Bourgeoisie.
+      Each group's name and figures draw (no raw key, no `InterestGroup` line in `error.log`).
+1060. **What holds it together.** Cohesion reads 0 to 100; the southern bloc's traits include Slave-holding and
+      Agrarian; the pull line gives four numbers, land the largest.
+1061. **A state's hover.** In the States list, a member's hover gives its pull to this bloc and to its next best by
+      term, the next best named; the anchor's says it stays with its bloc.
+1062. **Swing states.** The swing list names the members nearest to leaving (in the model's 1836 US run: Maryland in
+      the north, none in the south or west); on the Regional Blocs map their hover ends with the swing line.
 

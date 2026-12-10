@@ -1850,8 +1850,14 @@ western bloc.
 Your blocs are listed among the Private Actors tab's Other Actors. A bloc's page
 lists its states, its anchor marked and an unincorporated state starred, and its
 map button opens the Map Room's Regional Blocs map, which colors every state by
-its bloc and stripes each anchor. For now blocs only form and show; they have no
-effects yet.
+its bloc and stripes each anchor. A bloc's page also shows its politics: the party
+its states' interest groups back most, and the groups stronger in its states
+than across the country. Under What Holds It Together it gives the bloc's
+**cohesion** (0 to 100, how much more its states are drawn to it than to their
+next-best bloc), its defining traits, such as Agrarian or Industrial, and its
+**swing states**, the members nearest to leaving at the next yearly count. A
+state's hover in the list says what draws it to the bloc and to its next best.
+For now blocs only form and show; they have no effects yet.
 
 ## Tariffs for all goods at once
 

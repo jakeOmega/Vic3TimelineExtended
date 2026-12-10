@@ -31,7 +31,8 @@ WINDOW_VALUES = ROOT / "common" / "script_values" / "te_pa_window_values.txt"
 
 TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa_ca_switch_row",
          "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
-         "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states"}
+         "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
+         "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') )"
@@ -87,7 +88,7 @@ class ContainerGuiTest(unittest.TestCase):
                       gui_type("te_pa_ca_actor_list"))
         # every list a container type draws from is the container rows', the ledger's or a bloc row's states
         lists = set(re.findall(r"GetList\('(\w+)'\)", self.ca_bare))
-        self.assertEqual(lists, {"te_pa_ca_rows", "te_pa_ledger_view", "te_pa_r_rb_states"})
+        self.assertEqual(lists, {"te_pa_ca_rows", "te_pa_ledger_view", "te_pa_r_rb_states", "te_pa_r_rb_swings"})
 
     def test_the_tab_mounts_it_after_the_movement_actors(self):
         body = gui_type("te_pa_tab_body")

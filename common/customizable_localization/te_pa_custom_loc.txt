@@ -2056,6 +2056,7 @@ te_pa_watch_goal_link = {
 		localization_key = te_pa_goal_link_short_survival
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -2393,6 +2394,7 @@ te_pa_kb_rent_part = {
 		localization_key = te_pa_kb_rent_some
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -2436,6 +2438,7 @@ te_pa_ov_kb_rent_part = {
 		localization_key = te_pa_ov_kb_rent_some
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -3473,6 +3476,7 @@ te_pa_pv_role_1 = {
 		localization_key = te_pa_pv_role_1_loe
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -3509,6 +3513,7 @@ te_pa_pv_role_2 = {
 		localization_key = te_pa_pv_role_2_loe
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -3545,6 +3550,7 @@ te_pa_pv_role_3 = {
 		localization_key = te_pa_pv_role_3_loe
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -3561,6 +3567,7 @@ te_pa_pv_nl_1 = {
 		localization_key = te_pa_pv_why_nostake
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -3577,6 +3584,7 @@ te_pa_pv_nl_2 = {
 		localization_key = te_pa_pv_why_nostake
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -3593,6 +3601,7 @@ te_pa_pv_nl_3 = {
 		localization_key = te_pa_pv_why_nostake
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -3821,6 +3830,7 @@ te_pa_ledger_split = {
 		localization_key = te_pa_ledger_split_44
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4018,6 +4028,7 @@ te_pa_ledger_why_1 = {
 		localization_key = te_pa_ledger_r_6
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4116,6 +4127,7 @@ te_pa_ledger_why_2 = {
 		localization_key = te_pa_ledger_r_6
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4214,6 +4226,7 @@ te_pa_ledger_why_3 = {
 		localization_key = te_pa_ledger_r_6
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4658,6 +4671,7 @@ te_pa_k_name = {
 		localization_key = te_pa_lc_word
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4695,6 +4709,7 @@ te_pa_k_line_hover = {
 		localization_key = te_pa_k_local_tt
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4744,6 +4759,7 @@ te_pa_k_v1_label = {
 		localization_key = te_pa_k_l_lc_radicals
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4788,6 +4804,7 @@ te_pa_k_v1_hover = {
 		localization_key = te_pa_k_lc_radicals_tt
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4813,6 +4830,7 @@ te_pa_k_v2_label = {
 		localization_key = te_pa_k_l_lc_support
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -4836,6 +4854,7 @@ te_pa_k_v2_hover = {
 		localization_key = te_pa_k_lc_support_tt
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -5178,6 +5197,7 @@ te_pa_rp_row_via = {
 		localization_key = te_pa_rp_row_via_text
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -5259,6 +5279,7 @@ te_pa_camp_money_line = {
 		localization_key = te_pa_camp_money_law
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -5387,6 +5408,7 @@ te_pa_pt_risk_text = {
 		localization_key = te_pa_pt_risk
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -5425,6 +5447,7 @@ te_pa_ledger_rv_why = {
 		localization_key = te_pa_ledger_rv_why_4
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -5818,6 +5841,7 @@ te_pa_org_chips_c = {
 		localization_key = te_pa_org_chips_unloc
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -5872,6 +5896,7 @@ te_pa_org_suspect_cn = {
 		localization_key = te_pa_org_suspect_note
 	}
 	text = {
+		trigger = { always = yes }
 		localization_key = te_pa_empty
 	}
 }
@@ -6189,5 +6214,88 @@ te_pa_ca_posture_does = {
 	}
 	text = {
 		localization_key = te_pa_ca_posture_tolerated_does_tt
+	}
+}
+
+# A Regional Bloc's defining traits (te_rb_pol_traits), on its row: te_pa_r_rb_tr1 and _tr2, 1 to 4 a share above
+# the nation's (farming, industry, towns, slaves), 5 to 8 the same below. Generic words, never a culture's name.
+te_rb_trait1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 1 }
+		localization_key = te_pa_ca_rb_trait_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 2 }
+		localization_key = te_pa_ca_rb_trait_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 3 }
+		localization_key = te_pa_ca_rb_trait_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 4 }
+		localization_key = te_pa_ca_rb_trait_4
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 5 }
+		localization_key = te_pa_ca_rb_trait_5
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 6 }
+		localization_key = te_pa_ca_rb_trait_6
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 7 }
+		localization_key = te_pa_ca_rb_trait_7
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 8 }
+		localization_key = te_pa_ca_rb_trait_8
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_pa_empty
+	}
+}
+te_rb_trait2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 1 }
+		localization_key = te_pa_ca_rb_trait_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 2 }
+		localization_key = te_pa_ca_rb_trait_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 3 }
+		localization_key = te_pa_ca_rb_trait_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 4 }
+		localization_key = te_pa_ca_rb_trait_4
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 5 }
+		localization_key = te_pa_ca_rb_trait_5
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 6 }
+		localization_key = te_pa_ca_rb_trait_6
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 7 }
+		localization_key = te_pa_ca_rb_trait_7
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 8 }
+		localization_key = te_pa_ca_rb_trait_8
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_pa_empty
 	}
 }
