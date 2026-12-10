@@ -110,14 +110,15 @@ te_pa_ca_make = {
 	}
 }
 
-# Container actor scope, scope:te_pa_home its country where it has one: the actor ends (te_pa_ca_monthly, a type no
-# longer hosted; te_pa_ca_cw_take, the winner's own war-time actors; a type's own ending in Phase 2 and 3). The ledger's
+# Container actor scope: the actor ends (te_pa_ca_monthly, a type no longer hosted; a type's own ending in Phase 2 and
+# 3). Its country is its parent, saved as scope:te_pa_home here, so a caller need not have saved it. The ledger's
 # 701 with the rule on; its lines marked gone, its own last line among them (a container actor's line names it from
 # the entry's own type, te_pa_l_ca_type, so it still reads after the actor is gone); its row let go by any country
 # viewing it, then destroyed and taken off te_pa_ca_rows; the actor taken off te_pa_cas before the container is
 # destroyed, so the list never holds a dead reference of ours. The caller walks a temporary list, never te_pa_cas.
 te_pa_ca_end = {
 	save_scope_as = te_pa_ca_gone
+	parent ?= { save_scope_as = te_pa_home }
 	if = {
 		limit = {
 			exists = scope:te_pa_home
@@ -245,11 +246,13 @@ te_pa_ca_quarter_one = {
 # holds (its support, voice, group and an organization's fields). Its type, so the row's name reads it; its condition
 # and the home cycle; its Funds and their fill, its own income and other income over its last turn-year and what it
 # spent on points and upkeep; Connections and Standing with their year's tallies and Standing's anchor; Grievance, the
-# posture, the turns taken and the months to the next; the seat; Favor and its year; the grants card's fields.
+# posture, the turns taken and the months to the next; the seat; Favor and its year. Not the grants card's fields
+# (te_pa_gen_pv_row_copy): it reads every grant's upkeep whether the actor holds the grant or not, and those values read
+# owner and a movement's support, which a container does not have. A type that can hold a grant gives those values a
+# container branch first.
 te_pa_ca_row_copy = {
 	var:te_pa_row ?= {
 		set_variable = { name = te_pa_r_ca_type value = scope:te_pa_sync_firm.var:te_pa_ca_type }
-		te_pa_gen_pv_row_copy = yes
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cond TO = te_pa_r_cond }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
@@ -467,28 +470,22 @@ te_pa_ca_resume = {
 
 # Country scope, a revolution's winner (te_pa_repair_after_civil_war, where the revolutionaries won and the loser
 # resolves; scope:te_pa_home the winner, scope:te_cw_loser the loser). The winner continues the nation (owner,
-# 2026-09-26): its own war-time container actors end (an uprising makes none while its war runs, te_pa_ca_may_make, so
-# these stand for a type that formed one some other way), then each of the loser's moves to the winner (set_parent:
-# a container parented on the loser dies with it) and joins the winner's list, which the winner never inherits. Its
-# row was the loser's and dies with it, so the reference goes and the winner's next pulse makes it again
-# (te_pa_ca_rows_check). Its ledger lines stay on the loser's ledger, lost with the firms' (a list; spec § 13).
+# 2026-09-26): where the loser is dead, as a revolution's loser is (te_history_repair_after_civil_war's test), each of
+# its actors moves to the winner (set_parent: a container parented on the loser dies with it), joins the winner's list,
+# which the winner never inherits, and is seated at the winner's capital (the loser's capital state may be gone). The
+# loser's list is cleared after the move, so a second run moves nothing twice. The winner's own actors are left alone:
+# an uprising makes none while its war runs (te_pa_ca_may_make), and ending them here could only ever end the nation's,
+# were the repair run twice. Each moved actor's row was the loser's and dies with it, so the reference goes and the
+# winner's next pulse makes it again (te_pa_ca_rows_check). Its ledger lines stay on the loser's ledger, lost with the
+# firms' (a list; spec § 13).
 te_pa_ca_cw_take = {
 	save_scope_as = te_pa_ca_winner
-	if = {
-		limit = { has_variable_list = te_pa_cas }
-		every_in_list = {
-			variable = te_pa_cas
-			limit = { has_tag = te_pa_ca }
-			add_to_temporary_list = te_pa_ca_war_own
-		}
-		every_in_list = {
-			list = te_pa_ca_war_own
-			te_pa_ca_end = yes
-		}
-	}
 	scope:te_cw_loser ?= {
 		if = {
-			limit = { has_variable_list = te_pa_cas }
+			limit = {
+				is_country_alive = no
+				has_variable_list = te_pa_cas
+			}
 			every_in_list = {
 				variable = te_pa_cas
 				limit = { has_tag = te_pa_ca }
@@ -496,7 +493,9 @@ te_pa_ca_cw_take = {
 				save_scope_as = te_pa_ca_moved
 				scope:te_pa_ca_winner = { add_to_variable_list = { name = te_pa_cas target = scope:te_pa_ca_moved } }
 				te_pa_drop = { VAR = te_pa_row }
+				te_pa_ca_seat = yes
 			}
+			clear_variable_list = te_pa_cas
 		}
 	}
 }

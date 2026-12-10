@@ -2943,8 +2943,7 @@ te_pa_repair_after_civil_war = {
 		te_pa_gen_ma_each_type = { DO = te_pa_gen_ma_cw_restore }
 		# Holding requests step 4: the loser's locals in the winner's states are the winner's (te_pa_lc_effects.txt).
 		te_pa_lc_cw_take = yes
-		# Phase 1's container host: the nation's container actors move to the winner, the winner's own war-time ones end
-		# (te_pa_ca_cw_take).
+		# Phase 1's container host: the nation's container actors move to the winner (te_pa_ca_cw_take).
 		te_pa_ca_cw_take = yes
 		# Organizations A1a (§ 9.2, § 21.16): the type that won takes power, its waiting record set Moderate in the
 		# mirror just copied (te_pa_org_took_power_mark); then the win's TE_ORG cw_won line (te_pa_org_took_power_note).

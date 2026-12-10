@@ -172,14 +172,23 @@ class ContainerRulesTest(unittest.TestCase):
         """te_pa_ca_end takes the actor off te_pa_cas: its callers walk a temporary list."""
         effects = blocks(read(CA_EFFECTS))
         callers = [name for name, body in effects.items() if "te_pa_ca_end = yes" in body]
-        self.assertEqual(sorted(callers), ["te_pa_ca_cw_take", "te_pa_ca_monthly"])
+        self.assertEqual(sorted(callers), ["te_pa_ca_monthly"])
         for name in callers:
             body = effects[name]
             for it, walk in list_walks(body, "te_pa_cas"):
                 self.assertNotIn("te_pa_ca_end", walk, name)
-            ends_in_temp = [w for t in ("te_pa_ca_unhosted", "te_pa_ca_war_own") for _i, w in list_walks(body, t, "list")
+            ends_in_temp = [w for t in ("te_pa_ca_unhosted",) for _i, w in list_walks(body, t, "list")
                             if "te_pa_ca_end = yes" in w]
             self.assertEqual(len(ends_in_temp), body.count("te_pa_ca_end = yes"), name)
+
+    def test_the_row_leaves_out_the_grants_card(self):
+        """te_pa_gen_pv_row_copy reads every grant's upkeep whatever the actor holds, and those values read owner and a
+        movement's support (the independent review): the container's row copy leaves it out until a type can hold one."""
+        self.assertNotIn("te_pa_gen_pv_row_copy", blocks(read(CA_EFFECTS))["te_pa_ca_row_copy"])
+
+    def test_the_end_takes_its_country_from_its_parent(self):
+        end = blocks(read(CA_EFFECTS))["te_pa_ca_end"]
+        self.assertEqual(lines_of(end)[:2], ["save_scope_as = te_pa_ca_gone", "parent ?= { save_scope_as = te_pa_home }"])
 
     def test_an_actor_leaves_the_list_before_its_container_goes(self):
         end = blocks(read(CA_EFFECTS))["te_pa_ca_end"]
@@ -283,12 +292,19 @@ class WiringTest(unittest.TestCase):
         self.assertGreater(won, -1, "only where the revolutionaries won")
         self.assertIn("exists = scope:te_cw_loser", repair[won:at])
         take = blocks(read(CA_EFFECTS))["te_pa_ca_cw_take"]
-        # the winner's own end first (a temporary list), then the loser's move
-        self.assertLess(take.index("te_pa_ca_end = yes"), take.index("scope:te_cw_loser ?= {"))
+        # the winner's own are left alone: ending them could only end the nation's, were the repair run twice
+        self.assertNotIn("te_pa_ca_end", take)
         loser = inner(take, take.index("scope:te_cw_loser ?= {"))
-        self.assertIn("set_parent = scope:te_pa_ca_winner", loser)
-        self.assertIn("add_to_variable_list = { name = te_pa_cas target = scope:te_pa_ca_moved }", loser)
-        self.assertIn("te_pa_drop = { VAR = te_pa_row }", loser)
+        # a dead loser alone, as te_history_repair_after_civil_war's precedent
+        self.assertIn("is_country_alive = no", inner(loser, loser.index("limit = {")))
+        walk = next(body for _it, body in list_walks(loser, "te_pa_cas"))
+        self.assertIn("set_parent = scope:te_pa_ca_winner", walk)
+        self.assertIn("add_to_variable_list = { name = te_pa_cas target = scope:te_pa_ca_moved }", walk)
+        self.assertIn("te_pa_drop = { VAR = te_pa_row }", walk)
+        # seated at the winner's capital after the move (the loser's capital state may be gone)
+        self.assertLess(walk.index("set_parent"), walk.index("te_pa_ca_seat = yes"))
+        # the loser's list cleared after the walk, so a second run moves nothing
+        self.assertGreater(loser.index("clear_variable_list = te_pa_cas"), loser.index("every_in_list"))
 
 
 class LedgerTest(unittest.TestCase):

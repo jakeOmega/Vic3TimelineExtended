@@ -33,7 +33,7 @@
 | Standing's anchor | `te_pa_stand_neutral_now`'s third branch, `te_pa_ca_stand_neutral` (the neutral 50 until a type brings terms) |
 | Holdings | none until a type brings them: the container's turn and quarter call no strength step (built so; a type with holdings adds container branches to `te_pa_strength_buy_quarter` and `te_pa_strength_buy_order` and calls them at the marks in `te_pa_ca_quarter_one`) |
 | Window focus key | `Concatenate( 'te_pa_ca:', <name> )`, the name a custom loc on the row (`te_pa_ca_name`), so a type's names must be distinct within a country (one debug actor a country; Phase 2's blocs by their anchors) |
-| Revolution | at `te_pa_repair_after_civil_war`, where the revolutionaries won: the winner's own container actors end, and the loser's are re-parented to the winner (`set_parent`) and listed on it. No self-check (built so): `set_parent` keeping a container alive past its parent's death, and the dead loser's lists read at `on_civil_war_won`, were read in game on 2026-11-12 (`docs/testing/charts-help-national-info-playtest.md`); play-test item 1049 reads the transfer |
+| Revolution | at `te_pa_repair_after_civil_war`, where the revolutionaries won and the loser is dead: the loser's are re-parented to the winner (`set_parent`), listed on it and re-seated, and the loser's list cleared (the winner's own are left alone: an uprising makes none, and ending them could only end the nation's were the repair run twice; the independent review). No self-check (built so): `set_parent` keeping a container alive past its parent's death, and the dead loser's lists read at `on_civil_war_won`, were read in game on 2026-11-12 (`docs/testing/charts-help-national-info-playtest.md`); play-test item 1049 reads the transfer |
 | Debug host | `te_pa_ca_debug_on` (0 on `main`): while 1, a country with none (not an uprising, `te_cw_origin`) gets one debug actor; while 0, a debug actor ends at its country's next pulse |
 
 ## Review Focus
@@ -41,7 +41,7 @@
 1. A country with no container actor (every country on `main`) runs exactly as before: no list made, no line written. Test: the host's monthly step and every walk are behind `has_variable_list = te_pa_cas` or the debug switch.
 2. A container actor never takes a firm's branch that reads a company (prosperity, executive, `owner`): the reach analysis's container side (Task 3) fails on one.
 3. The rule switched off and on: rows destroyed and rebuilt, records kept, stamps moved once. Test: teardown and resume name `te_pa_ca_rows` and `te_pa_cas`.
-4. A revolution's winner: the nation's actors carried, the winner's war-time ones ended, the list rebuilt (the winner inherits no list). Test: the repair calls `te_pa_ca_cw_take` under `te_cw_rebels_won`.
+4. A revolution's winner: the nation's actors carried, the list rebuilt (the winner inherits no list). Test: the repair calls `te_pa_ca_cw_take` under `te_cw_rebels_won`.
 5. A dead entry on `te_pa_cas` (a container culled with a parent that died) never breaks a walk: every walk filters by `has_tag = te_pa_ca`, and the monthly prune rebuilds the list.
 
 ---
