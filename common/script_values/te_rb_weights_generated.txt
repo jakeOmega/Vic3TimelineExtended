@@ -301,6 +301,18 @@ te_rb_lb_rcl_ceil = 15
 # Leverage lost under Conditional Grants
 te_rb_lb_cgr_lev = 10
 
+# years between an Entitled bloc's demands for a permanent fiscal settlement
+te_rb_ent_ask_years = 10
+
+# Grievance a refused fiscal settlement adds
+te_rb_ent_refuse_griev = 2
+
+# Favor a refused fiscal settlement costs (te_pa_fv_by_rb_ent_refuse)
+te_rb_ent_refuse_favor = 20
+
+# an AI government concedes a permanent settlement to an Entitled bloc of this Leverage or more
+te_rb_ent_ai_lev = 60
+
 # an AI government grants a bloc of this Leverage the privilege that answers its aim
 te_rb_ai_pv_lev = 40
 

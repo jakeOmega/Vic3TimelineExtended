@@ -168,7 +168,11 @@ te_rb_mr_on = {
 # A fiscal compact holds: agreed under te_rb_fc_months ago.
 te_rb_fc_on = {
 	has_variable = te_pa_rb_fc_m
-	te_rb_fc_age < te_rb_fc_months
+	OR = {
+		te_rb_fc_age < te_rb_fc_months
+		# slice c3c: a permanent settlement, conceded to an Entitled bloc's demand (te_pa.6), never runs out
+		has_variable = te_rb_fc_perm
+	}
 }
 # Audited under te_rb_audit_months ago.
 te_rb_audited = {
@@ -362,5 +366,24 @@ te_rb_lb_bars_mr = {
 	OR = {
 		has_variable = te_pa_pv_cgr
 		has_variable = te_pa_pv_rcv
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Slice c3c: Entitled (spec § 3.4). Container actor scope, a bloc: its privileges' Entrenchment has reached the line
+# (te_pa_pv_line), as a firm's or an organization's overmighty turn reads it.
+# ---------------------------------------------------------------------------
+te_rb_entitled = {
+	te_pa_gen_pv_entr_value >= te_pa_pv_line
+}
+# Container actor scope, a bloc at its turn: it demands a permanent fiscal settlement. Entitled, holding none yet, not
+# under Federal Receivership, and its last demand te_rb_ent_ask_years or more ago.
+te_rb_ent_asks = {
+	te_rb_entitled = yes
+	NOT = { has_variable = te_rb_fc_perm }
+	NOT = { has_variable = te_pa_pv_rcv }
+	trigger_if = {
+		limit = { has_variable = te_pa_rb_ent_m }
+		te_rb_ent_age >= te_rb_ent_ask_months
 	}
 }

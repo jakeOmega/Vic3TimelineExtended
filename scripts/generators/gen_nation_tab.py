@@ -258,6 +258,10 @@ KEEP_IN_LIST = {
                           "multiplier of its diversity, relief and give-back, which the system's own monthly refresh "
                           "(te_rb_drag_refresh) re-adds; the Private Actors tab's Regional Diversity card shows the "
                           "figures, and All Modifiers the modifier",
+    "te_rb_entitled_caucus": "Regional Blocs: an Entitled bloc's Caucus blocking reforms, at a multiplier of its "
+                             "Entitled blocs' Caucus strengths, which the system's own monthly refresh "
+                             "(te_rb_drag_refresh) re-adds; each bloc's page shows Entitled and its Caucus, and All "
+                             "Modifiers the modifier",
     "te_pa_pv_bur_back": "Private Actors' privileges: the bureaucracy the grants to private actors give back where "
                          "they give back more than they take (Regulatory Self-Governance), as te_pa_pv_auth",
     "te_pa_pv_legit": "Private Actors' privileges: the legitimacy the grants cost under the laws in force, as "

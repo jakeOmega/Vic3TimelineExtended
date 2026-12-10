@@ -510,7 +510,9 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
                           # a bloc's grants (PV_GRANTS kind "bloc"): each its month and its Favor's month
                           *(f"te_pa_pv_{g}{s}" for g in ("fis", "blk", "rco", "veto", "lpc") for s in ("", "_fv_month")),
                           # its liabilities (slice c3b), imposed only, so no mode and no Favor month
-                          *(f"te_pa_pv_{g}" for g in ("icp", "rcl", "cgr", "rcv")))
+                          *(f"te_pa_pv_{g}" for g in ("icp", "rcl", "cgr", "rcv")),
+                          # its last demand for a permanent fiscal settlement while Entitled (slice c3c)
+                          "te_pa_rb_ent_m")
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the

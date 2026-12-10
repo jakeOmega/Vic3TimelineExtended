@@ -11,7 +11,10 @@
 - the privileges feed the holdings' ceilings and Leverage;
 - slice c3b's four liabilities, imposed only: their buttons' codes (impose 845 + i, lift 850 + i), each never beside the
   privilege it contradicts both ways, Conditional Grants' and Federal Receivership's bar on Non-Compliance, the
-  Receivership's hold on every ceiling and on the Board's and Guard's state effects, Burden's Grievance at the turn.
+  Receivership's hold on every ceiling and on the Board's and Guard's state effects, Burden's Grievance at the turn;
+- slice c3c's Entitled bloc: its Caucus's drag on reforms (te_rb_entitled_caucus, one refresh site, removed before
+  added), its demand for a permanent fiscal settlement once in te_rb_ent_ask_years (855), conceded (856) or refused
+  (857), a player's by te_pa.6 and an AI's in script, and Receivership taking a settlement back.
 
 Run: .venv/bin/python -m pytest test_rb_grants.py -q
 """
@@ -147,6 +150,51 @@ class LiabilityTest(unittest.TestCase):
     def test_burden_brings_grievance_at_the_turn(self):
         self.assertIn("te_pa_pv_burden_griev_value", self.effects["te_rb_lb_turn"])
         self.assertIn("te_rb_lb_turn = yes", self.effects["te_rb_turn"])
+
+
+EVENTS = ROOT / "events/te_pa_pv_events.txt"
+
+
+class EntitledTest(unittest.TestCase):
+    def setUp(self):
+        self.triggers = top_level(TRIGGERS)
+        self.effects = top_level(EFFECTS)
+
+    def test_entitled_reads_the_line(self):
+        self.assertIn("te_pa_gen_pv_entr_value >= te_pa_pv_line", self.triggers["te_rb_entitled"])
+        asks = self.triggers["te_rb_ent_asks"]
+        for need in ("te_rb_entitled = yes", "NOT = { has_variable = te_rb_fc_perm }",
+                     "NOT = { has_variable = te_pa_pv_rcv }", "te_rb_ent_age >= te_rb_ent_ask_months"):
+            self.assertIn(need, asks)
+
+    def test_the_caucus_drag_has_one_refresh_site(self):
+        hits = [n for n, b in self.effects.items() if "name = te_rb_entitled_caucus" in b]
+        self.assertEqual(hits, ["te_rb_drag_refresh"])
+        body = self.effects["te_rb_drag_refresh"]
+        self.assertLess(body.index("MODIFIER = te_rb_entitled_caucus"), body.index("name = te_rb_entitled_caucus"))
+        self.assertIn("MODIFIER = te_rb_entitled_caucus", self.effects["te_rb_teardown"])
+
+    def test_the_demand(self):
+        check = self.effects["te_rb_ent_check"]
+        self.assertIn("te_rb_ent_asks = yes", check)
+        self.assertIn("VERB = 855", check)
+        self.assertIn("var:te_rb_lev >= te_rb_ent_ai_lev", check)
+        self.assertIn("trigger_event = { id = te_pa.6 }", check)
+        self.assertIn("te_rb_ent_check = yes", self.effects["te_rb_turn"])
+        self.assertIn("VERB = 856", self.effects["te_rb_ent_concede"])
+        self.assertIn("set_variable = { name = te_rb_fc_perm value = 1 }", self.effects["te_rb_ent_concede"])
+        self.assertIn("VERB = 857", self.effects["te_rb_ent_refuse"])
+        self.assertIn("has_variable = te_rb_fc_perm", self.triggers["te_rb_fc_on"])
+
+    def test_the_event_answers_it(self):
+        src = EVENTS.read_text(encoding="utf-8-sig")
+        body = src[src.index("te_pa.6 = {"):]
+        self.assertIn("te_rb_ent_concede = yes", body)
+        self.assertIn("te_rb_ent_refuse = yes", body)
+        self.assertIn("te_pa_drop = { VAR = te_rb_ent_ask }", body)
+
+    def test_receivership_takes_a_settlement_back(self):
+        self.assertIn("te_pa_drop = { VAR = te_rb_fc_perm }", self.effects["te_rb_lb_set"])
 
 
 if __name__ == "__main__":

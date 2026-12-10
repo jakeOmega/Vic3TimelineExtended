@@ -5987,3 +5987,17 @@ Slice (c3b) (`private_actors.md` § Regional Blocs, "Liabilities"). Sizes are fi
 1089. **Conditional Grants.** A bloc under it with Leverage over 50 begins no Non-Compliance, and its Leverage shows
       the 10 it loses.
 
+### Phase 2 (c3c): an Entitled bloc's demands (items 1090 to 1093; 2026-12-10)
+
+Slice (c3c) (`private_actors.md` § Regional Blocs, "Entitled"). Sizes are first guesses until the soak.
+
+1090. **The line.** Grant one bloc Fiscal Autonomy and the Regional Veto: its page's Privileges section shows Entitled,
+      and the country lists "Entitled Regional Caucus" within a month, its size following the bloc's Caucus.
+1091. **The demand.** At the bloc's next turn the event "A Region Asks for Its Due" opens, naming the bloc by its seat;
+      the ledger records the demand.
+1092. **Conceding and refusing.** Conceding shows "Fiscal settlement: permanent" on the page and the states list
+      "Regional Fiscal Compact" for good; refusing raises Grievance by 2 and costs 20 Favor. No second demand comes for
+      ten years.
+1093. **Receivership.** Imposing Federal Receivership on a bloc with a settlement removes the page's line and the
+      states' compact modifier within a month.
+

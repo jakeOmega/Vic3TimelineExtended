@@ -938,6 +938,10 @@ PA_LEDGER = {
     851: ("state", "has its Revenue Clawback lifted"),
     852: ("state", "has its Conditional Grants lifted"),
     853: ("state", "comes out of Federal Receivership"),
+    # slice c3c: an Entitled bloc's demand for a permanent fiscal settlement (855), conceded (856) or refused (857)
+    855: ("state", "demands a permanent fiscal settlement"),
+    856: ("outcome", "wins a permanent fiscal settlement"),
+    857: ("outcome", "is refused a permanent fiscal settlement"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

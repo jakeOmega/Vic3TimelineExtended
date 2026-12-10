@@ -737,6 +737,11 @@ types te_pa_ca_types
 			text = "te_pa_ca_rb_fc"
 		}
 		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_fc_perm')]"
+			tooltip = "te_pa_ca_rb_fc_perm_tt"
+			text = "te_pa_ca_rb_fc_perm"
+		}
+		te_pa_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_cmp')]"
 			tooltip = "te_pa_ca_rb_cmp_tt"
 			text = "te_pa_ca_rb_cmp"

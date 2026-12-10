@@ -100,3 +100,53 @@ te_pa.480 = {
 		ai_chance = { base = 0 }
 	}
 }
+
+# Regional Blocs, slice c3c (te_rb_effects.txt § Entitled's demands): an Entitled bloc demands a permanent fiscal
+# settlement (te_rb_ent_check, at its turn, a player's government; an AI's answers in script). var:te_rb_ent_ask the
+# bloc, its seat named as the bloc's name is.
+te_pa.6 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.6.t
+	desc = te_pa.6.d
+	flavor = te_pa.6.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		var:te_rb_ent_ask ?= { te_rb_is_bloc = yes }
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		var:te_rb_ent_ask = {
+			save_scope_as = te_rb_ent_bloc
+			var:te_rb_anchor ?= { save_scope_as = te_rb_ent_seat }
+		}
+	}
+
+	after = {
+		te_pa_drop = { VAR = te_rb_ent_ask }
+	}
+
+	option = { # Concede a permanent settlement
+		name = te_pa.6.a
+		scope:te_rb_ent_bloc = { te_rb_ent_concede = yes }
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Refuse
+		name = te_pa.6.b
+		default_option = yes
+		scope:te_rb_ent_bloc = { te_rb_ent_refuse = yes }
+		ai_chance = { base = 1 }
+	}
+}

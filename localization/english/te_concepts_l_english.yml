@@ -3412,6 +3412,7 @@
  te_rb_dev_board_desc:0 "This state's regional bloc runs a development board that courts settlers and capital to its states. The pull follows the board's strength."
  te_rb_enforcement:0 "Federal Enforcement"
  te_rb_enforcement_desc:0 "The government is enforcing national law on a regional bloc that refused it. The cost is higher against a bloc with a strong State Guard."
+ te_rb_entitled_caucus_desc:0 "An Entitled regional bloc's members in the legislature vote down the government's reforms. The stronger its Caucus, the harder a reform is to pass."
  te_rb_fiscal_compact_desc:0 "This state's regional bloc has a fiscal compact with the capital, and the region keeps part of its taxes."
  te_rb_lb_rcl_states_desc:0 "This state's regional bloc is under a Revenue Clawback, and the capital takes back part of the taxes it raises."
  te_rb_member_relief_desc:0 "This state's regional bloc cooperates with the government under a federal or devolved constitution and collects taxes the capital could not."

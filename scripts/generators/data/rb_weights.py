@@ -124,6 +124,10 @@ WEIGHTS = {
     "lb_rcl_tax": (0.05, "tax capacity in a member state of a bloc under a Revenue Clawback (te_rb_lb_rcl_states)"),
     "lb_rcl_ceil": (15, "Regional Administration's ceiling lost under a Revenue Clawback"),
     "lb_cgr_lev": (10, "Leverage lost under Conditional Grants"),
+    "ent_ask_years": (10, "years between an Entitled bloc's demands for a permanent fiscal settlement"),
+    "ent_refuse_griev": (2, "Grievance a refused fiscal settlement adds"),
+    "ent_refuse_favor": (20, "Favor a refused fiscal settlement costs (te_pa_fv_by_rb_ent_refuse)"),
+    "ent_ai_lev": (60, "an AI government concedes a permanent settlement to an Entitled bloc of this Leverage or more"),
     "ai_pv_lev": (40, "an AI government grants a bloc of this Leverage the privilege that answers its aim"),
     "ai_pv_years": (10, "years between an AI government's grants to one bloc"),
     # --- the actor ---

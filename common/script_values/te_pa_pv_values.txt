@@ -1063,3 +1063,6 @@ te_pa_pv_frz_dues_mult = 0.5
 te_pa_pv_frz_price_mult = 1.5
 # The Political Neutrality Covenant, imposed: Standing's anchor this much lower (te_pa_org_stand_neutral).
 te_pa_pv_neu_stand = 10
+
+# Regional Blocs, slice c3c: the Favor a refused fiscal settlement costs (te_rb_ent_refuse), a loss signed below 0.
+te_pa_fv_by_rb_ent_refuse = { value = te_rb_ent_refuse_favor multiply = -1 }
