@@ -1,0 +1,100 @@
+﻿# Private Actors Phase 2, Regional Blocs' triggers (te_rb_effects.txt; docs/systems/mod_systems/private_actors.md
+# § Regional Blocs).
+
+# Any scope: a container actor that is a Regional Bloc (type 2).
+te_rb_is_bloc = {
+	te_pa_is_ca = yes
+	var:te_pa_ca_type ?= 2
+}
+
+# Country scope: the country runs the bloc refresh: it holds enough incorporated states to form blocs, or holds a
+# bloc (so a country that falls below the line lets its blocs go at the next refresh), and is not an uprising while
+# its civil war runs (te_pa_ca_may_make).
+te_rb_runs = {
+	te_pa_ca_may_make = yes
+	OR = {
+		has_variable = te_rb_b1
+		has_variable = te_rb_b2
+		has_variable = te_rb_b3
+		has_variable = te_rb_b4
+		has_variable = te_rb_b5
+		te_rb_n_inc >= te_rb_min_states
+	}
+}
+
+# State scope, its owner's refresh: it may seed a bloc. Incorporated, read this refresh, no anchor, not the anchor of
+# a bloc that ended within te_rb_seed_wait refreshes (te_rb_seed_no, the refresh count it waits for), and at least
+# te_rb_seed_min_ring rings from every anchor (te_rb_ar_<n>, unset beyond the count).
+te_rb_seed_ok = {
+	is_incorporated = yes
+	has_variable = te_rb_w
+	NOT = { has_variable = te_rb_is_anchor }
+	OR = {
+		NOT = { has_variable = te_rb_seed_no }
+		var:te_rb_seed_no < owner.var:te_rb_yr
+	}
+	te_rb_seed_far = { N = 1 }
+	te_rb_seed_far = { N = 2 }
+	te_rb_seed_far = { N = 3 }
+	te_rb_seed_far = { N = 4 }
+	te_rb_seed_far = { N = 5 }
+}
+
+# State scope: at least te_rb_seed_min_ring rings from bloc N's anchor (or out of its count).
+te_rb_seed_far = {
+	OR = {
+		NOT = { has_variable = te_rb_ar_$N$ }
+		var:te_rb_ar_$N$ >= te_rb_seed_min_ring
+	}
+}
+
+# Country scope, te_rb_color's loop (local te_rb_c the color tried): a state of bloc N touches a state of another bloc,
+# this country's or a neighbour's, that holds color te_rb_c.
+te_rb_col_taken = {
+	any_scope_state = {
+		var:te_rb_slot ?= $N$
+		any_neighbouring_state = {
+			has_variable = te_rb_col
+			var:te_rb_col = local_var:te_rb_c
+			OR = {
+				NOT = { owner ?= scope:te_rb_home }
+				NOT = { var:te_rb_slot ?= $N$ }
+			}
+		}
+	}
+}
+
+# Container actor scope, a bloc: its anchor still stands: a state of its country, in it, flagged as an anchor.
+te_rb_anchor_ok = {
+	var:te_rb_anchor ?= {
+		owner ?= scope:te_rb_home
+		has_variable = te_rb_is_anchor
+		is_incorporated = yes
+	}
+}
+
+# State scope: its slot names a live bloc of its owner (the no-orphan self-check, spec § 3.5 item 6).
+te_rb_slot_live = {
+	OR = {
+		AND = {
+			var:te_rb_slot ?= 1
+			owner ?= { var:te_rb_b1 ?= { has_tag = te_pa_ca } }
+		}
+		AND = {
+			var:te_rb_slot ?= 2
+			owner ?= { var:te_rb_b2 ?= { has_tag = te_pa_ca } }
+		}
+		AND = {
+			var:te_rb_slot ?= 3
+			owner ?= { var:te_rb_b3 ?= { has_tag = te_pa_ca } }
+		}
+		AND = {
+			var:te_rb_slot ?= 4
+			owner ?= { var:te_rb_b4 ?= { has_tag = te_pa_ca } }
+		}
+		AND = {
+			var:te_rb_slot ?= 5
+			owner ?= { var:te_rb_b5 ?= { has_tag = te_pa_ca } }
+		}
+	}
+}

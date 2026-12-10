@@ -1684,6 +1684,31 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 701 }
 		localization_key = te_pa_ledger_verb_701
 	}
+	# Phase 2's Regional Blocs, slice a (te_rb_effects.txt).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 720 }
+		localization_key = te_pa_ledger_verb_720
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 721 }
+		localization_key = te_pa_ledger_verb_721
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 722 }
+		localization_key = te_pa_ledger_verb_722
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 723 }
+		localization_key = te_pa_ledger_verb_723
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 724 }
+		localization_key = te_pa_ledger_verb_724
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 725 }
+		localization_key = te_pa_ledger_verb_725
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -6120,7 +6145,30 @@ te_pa_ca_name = {
 		}
 		localization_key = te_pa_ca_name_1
 	}
-	# Phase 2's Regional Blocs (type 2) add their names here, and Phase 3's Criminal Network (type 3) its name.
+	# Phase 2's Regional Blocs (type 2): "The <anchor> Bloc", the anchor read from whichever of the three it is called
+	# on carries it (a row's te_pa_r_rb_anchor, a ledger line's te_pa_l_rb_anchor, the bloc's own te_rb_anchor), so
+	# the name is the same on each and the focus key matches. Phase 3's Criminal Network (type 3) adds its name here.
+	text = {
+		trigger = {
+			var:te_pa_r_ca_type ?= 2
+			has_variable = te_pa_r_rb_anchor
+		}
+		localization_key = te_pa_ca_name_2_row
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_ca_type ?= 2
+			has_variable = te_pa_l_rb_anchor
+		}
+		localization_key = te_pa_ca_name_2_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_ca_type ?= 2
+			has_variable = te_rb_anchor
+		}
+		localization_key = te_pa_ca_name_2_actor
+	}
 	text = {
 		localization_key = te_pa_ca_name_unknown
 	}

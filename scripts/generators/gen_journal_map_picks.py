@@ -115,6 +115,8 @@ MAPS = [
     # one firm's holdings (2026-12-07, idea 2 of F5), chosen on its page in the Private Actors window: the pick greys
     # until a firm is chosen there (`ready`)
     dict(key="firm_holdings", sel=93, gate="te_pa_on = yes", ready="te_jmap_fp_ready = 1"),
+    # Private Actors Phase 2's Regional Blocs (2026-12-10, plan Task a3): each state in its bloc's color
+    dict(key="regional_blocs", sel=94, gate="te_pa_on = yes"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -172,9 +174,10 @@ GROUPS = [
     dict(key="politics", name="Politics",
          note="turmoil, the loyalists against the radicals, and the people short of full acceptance; then the "
               "political models the world follows, the United Nations and the colonial empires, each while its "
-              "system's rule is on",
+              "system's rule is on; and each country's Regional Blocs, while Private Actors runs",
          rows=[["turmoil", "radicals_loyalists", "discrimination"],
-               ["political_models", "united_nations", "colonies"]]),
+               ["political_models", "united_nations", "colonies"],
+               ["regional_blocs"]]),
     dict(key="military", name="Military and Security",
          note="where the soldiers are, the men of fighting age and the war dead, on one row since the census shares a "
               "country's war dead out to its states by their soldiers; then devastation, the nuclear powers and the "

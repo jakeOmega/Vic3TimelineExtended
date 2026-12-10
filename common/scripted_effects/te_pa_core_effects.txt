@@ -210,6 +210,9 @@ te_pa_monthly = {
 		}
 		# Phase 1's container host (te_pa_ca_effects.txt): the container actors' host step and their turns, after the
 		# movement actors'. Nothing on main: no type is hosted outside the debug switch, so no country holds te_pa_cas.
+		# Phase 2's Regional Blocs (te_rb_effects.txt): the country's yearly refresh, which makes and ends its blocs,
+		# before the container actors' month runs their turns.
+		te_rb_country_month = yes
 		te_pa_ca_monthly = yes
 		if = {
 			limit = { NOT = { has_variable = te_pa_q_in } }

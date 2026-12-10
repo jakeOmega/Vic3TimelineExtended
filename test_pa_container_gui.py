@@ -161,6 +161,11 @@ class ContainerGuiTest(unittest.TestCase):
         pv_copy = _no_comments(txt_block(gen, "te_pa_gen_pv_row_copy"))
         written = set(re.findall(r"\bTO = (te_pa_r_\w+)", copy)) | set(re.findall(r"name = (te_pa_r_\w+)", copy))
         written |= set(re.findall(r"set_variable = \{ name = (te_pa_r_\w+)", pv_copy))
+        # Phase 2's Regional Blocs: their branch of the row copy (te_rb_ca_row_copy, te_rb_effects.txt)
+        self.assertIn("te_rb_ca_row_copy = yes", copy)
+        rb = (ROOT / "common" / "scripted_effects" / "te_rb_effects.txt").read_text(encoding="utf-8-sig")
+        rb_copy = _no_comments(txt_block(rb, "te_rb_ca_row_copy"))
+        written |= set(re.findall(r"\bTO = (te_pa_r_\w+)", rb_copy)) | set(re.findall(r"name = (te_pa_r_\w+)", rb_copy))
         self.assertIn("te_pa_r_fv_rest", written)
         written.add("te_pa_r_firm")
         self.assertGreater(len(written), 25)
@@ -221,8 +226,12 @@ class ContainerGuiTest(unittest.TestCase):
         for key in re.findall(r"localization_key = (\w+)", custom):
             with self.subTest(key=key):
                 self.assertIn(key, self.loc)
-                # plain text: it is picked through GetCustom on a datamodel item, which sees no data context
-                self.assertNotIn("[", self.loc[key])
+                # it is picked through ScriptContainer.GetCustom on a datamodel item, which sees only that item's
+                # context (gui_modding_guide.md, "Text a Custom Localization Picks Reads a Data Context Only When Called
+                # Directly on It"): plain text, or a Regional Bloc's anchor read from the ScriptContainer alone
+                for ref in re.findall(r"\[([^\]]*)\]", self.loc[key]):
+                    self.assertRegex(ref, r"^ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb|pa_l_rb|rb)_anchor'\)"
+                                          r"\.GetState\.GetName$")
         for name in ("te_pa_ca_row", "te_pa_ca_switch_row", "te_pa_ca_page_header"):
             with self.subTest(type=name):
                 self.assertIn("ScriptContainer.GetCustom('te_pa_ca_name')", gui_type(name))
