@@ -441,6 +441,10 @@ class RowsTest(unittest.TestCase):
         gen_text = (ROOT / "common/scripted_effects/te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + gen_text + "}"))[0]["te_pa_gen_pv_row_copy"][1])
+        # Phase 1's container host: the sync's container branch calls te_pa_ca_row_copy, a container actor's row
+        ca_text = (ROOT / "common/scripted_effects/te_pa_ca_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + ca_text + "}"))[0]["te_pa_ca_row_copy"][1])
         for body in bodies:
             for key, value in walk(body):
                 if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag"):
