@@ -54,13 +54,15 @@ types te_pa_ca_types
 	### holdings, petition and grants join the row and the page when the type
 	### brings them (the marks in each type's comment).
 	###
-	### NO GRANTS. The row carries no te_pa_r_pv_* field: te_pa_gen_pv_row_copy
-	### is not run on a container's row (it reads a grant only on an actor of
-	### the grant's kind, #2499, so a container holds none), so the page has no grants card
-	### and Favor's resting level is the chassis's own, te_pa_favor_rest (with
-	### no privilege there is no Entrenchment to raise it, te_pa_fv_rest_value).
-	### A type that brings grants brings their row copy, te_pa_r_fv_rest with
-	### it, and its page reads that field in place of the constant. A ledger line whose entry carries the container's kind
+	### GRANTS. The row carries the grants card's fields as a firm's and a
+	### movement's do (te_pa_ca_row_copy runs te_pa_gen_pv_row_copy, which
+	### reads a grant only on an actor of the grant's kind, #2499: a container
+	### grant, PV_GRANTS kind "ca"), and the page reads Favor's resting level
+	### from it (te_pa_r_fv_rest, raised by Entrenchment). No type holds a
+	### grant on main, so the page draws no grid: a type that brings grants
+	### mounts te_pa_pv_grid_ca, generated once a "ca" grant exists, under
+	### Favor as the movement page mounts te_pa_pv_grid_org, with the card's
+	### Entrenchment and Burden line. A ledger line whose entry carries the container's kind
 	### (te_pa_l_akind 3, so te_pa_l_is_ma_value reads -1) is drawn by
 	### te_pa_ca_ledger_row, here and in the tab's ledger.
 	### ======================================================================
@@ -807,7 +809,7 @@ types te_pa_ca_types
 					text = "te_pa_aw_l_fv_rest"
 				}
 				blockoverride "kv_value" {
-					raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_favor_rest')|0]"
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]"
 				}
 			}
 		}

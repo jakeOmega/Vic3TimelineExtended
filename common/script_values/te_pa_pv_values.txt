@@ -353,21 +353,34 @@ te_pa_pv_bur_unit_now = {
 	min = te_pa_pv_bur_unit_min
 }
 # Actor scope, or country scope (a country is its own owner). The level its owner cached, or the least before the
-# first refresh.
+# first refresh. A container actor has no owner, only its parent (the container host).
 te_pa_pv_bur_unit_value = {
 	value = 0
-	owner ?= {
-		if = {
-			limit = { has_variable = te_pa_pv_bur_unit }
-			add = var:te_pa_pv_bur_unit
+	if = {
+		limit = { te_pa_is_ca = yes }
+		parent ?= {
+			if = {
+				limit = { has_variable = te_pa_pv_bur_unit }
+				add = var:te_pa_pv_bur_unit
+			}
+		}
+	}
+	else = {
+		owner ?= {
+			if = {
+				limit = { has_variable = te_pa_pv_bur_unit }
+				add = var:te_pa_pv_bur_unit
+			}
 		}
 	}
 	min = te_pa_pv_bur_unit_min
 }
 # The actor's size against a reference, held to 0.5-2: watching a giant, or seating a mass movement's people, takes more
 # clerks than a small one. A firm's share of its country's building levels (te_pa_funds_level_share, its levels read at
-# its turn) against 2%; an organization's movement's support against 10%. Outside an actor's record (te_pa_init: a
-# concept or a button's does line, read from the country) it is 1, so those print the figure for a middling actor.
+# its turn) against 2%; an organization's movement's support against 10%; a container actor's 1, a middling actor's,
+# until its type brings a measure of its own (the container host: the firm's branch reads a company's levels). Outside
+# an actor's record (te_pa_init: a concept or a button's does line, read from the country) it is 1, so those print the
+# figure for a middling actor.
 te_pa_pv_size_ref_firm = 0.02
 te_pa_pv_size_ref_org = 0.1
 te_pa_pv_size_min = 0.5
@@ -375,7 +388,10 @@ te_pa_pv_size_max = 2
 te_pa_pv_size_factor_value = {
 	value = 1
 	if = {
-		limit = { has_variable = te_pa_init }
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ca = no
+		}
 		value = 0
 		if = {
 			limit = { te_pa_is_ma = yes }
@@ -400,7 +416,8 @@ te_pa_pv_bur_scale_value = {
 # The country's sums (§ 5.1): one untimed modifier an axis, its multiplier the sum (te_pa_pv_refresh)
 # ---------------------------------------------------------------------------
 
-# Country scope. The upkeep of every grant its actors hold on one axis, each by its laws' factor.
+# Country scope. The upkeep of every grant its actors hold on one axis, each by its laws' factor: its firms', its
+# movement actors' and its container actors' (its list te_pa_cas, each entry tested for the tag).
 te_pa_pv_sum_auth = {
 	value = 0
 	every_company = {
@@ -416,6 +433,19 @@ te_pa_pv_sum_auth = {
 			te_pa_gen_pv_holds_any = yes
 		}
 		add = te_pa_gen_pv_up_auth_value
+	}
+	# the container host: a container actor's grants (kind "ca"), from the country's list of them. Not behind
+	# te_pa_gen_pv_holds_any, which tests every kind's variables: the upkeep's own dispatch reads a container's alone
+	if = {
+		limit = { has_variable_list = te_pa_cas }
+		every_in_list = {
+			variable = te_pa_cas
+			limit = {
+				has_tag = te_pa_ca
+				has_variable = te_pa_init
+			}
+			add = te_pa_gen_pv_up_auth_value
+		}
 	}
 }
 te_pa_pv_sum_bur = {
@@ -433,6 +463,19 @@ te_pa_pv_sum_bur = {
 			te_pa_gen_pv_holds_any = yes
 		}
 		add = te_pa_gen_pv_up_bur_value
+	}
+	# the container host: a container actor's grants (kind "ca"), from the country's list of them. Not behind
+	# te_pa_gen_pv_holds_any, which tests every kind's variables: the upkeep's own dispatch reads a container's alone
+	if = {
+		limit = { has_variable_list = te_pa_cas }
+		every_in_list = {
+			variable = te_pa_cas
+			limit = {
+				has_tag = te_pa_ca
+				has_variable = te_pa_init
+			}
+			add = te_pa_gen_pv_up_bur_value
+		}
 	}
 }
 # Country scope, te_pa_pv_refresh_now (te_pa_pv_s_bur set). The bureaucracy the grants give back on the net, where they
@@ -461,6 +504,19 @@ te_pa_pv_sum_exp = {
 		}
 		add = te_pa_gen_pv_up_exp_value
 	}
+	# the container host: a container actor's grants (kind "ca"), from the country's list of them. Not behind
+	# te_pa_gen_pv_holds_any, which tests every kind's variables: the upkeep's own dispatch reads a container's alone
+	if = {
+		limit = { has_variable_list = te_pa_cas }
+		every_in_list = {
+			variable = te_pa_cas
+			limit = {
+				has_tag = te_pa_ca
+				has_variable = te_pa_init
+			}
+			add = te_pa_gen_pv_up_exp_value
+		}
+	}
 }
 te_pa_pv_sum_legit = {
 	value = 0
@@ -477,6 +533,19 @@ te_pa_pv_sum_legit = {
 			te_pa_gen_pv_holds_any = yes
 		}
 		add = te_pa_gen_pv_up_legit_value
+	}
+	# the container host: a container actor's grants (kind "ca"), from the country's list of them. Not behind
+	# te_pa_gen_pv_holds_any, which tests every kind's variables: the upkeep's own dispatch reads a container's alone
+	if = {
+		limit = { has_variable_list = te_pa_cas }
+		every_in_list = {
+			variable = te_pa_cas
+			limit = {
+				has_tag = te_pa_ca
+				has_variable = te_pa_init
+			}
+			add = te_pa_gen_pv_up_legit_value
+		}
 	}
 }
 # Country scope. The champions it has named (an AI government names at most two, § 10).

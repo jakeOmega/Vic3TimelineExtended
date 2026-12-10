@@ -149,13 +149,19 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertLess(recent.index("var:te_pa_l_akind ?= 3"), recent.index("root.var:te_pa_r_firm"))
 
     def test_it_reads_only_the_fields_its_row_copy_writes(self):
-        """The coordinator, 2026-12-09: the container's row carries no grant's field (te_pa_gen_pv_row_copy is not run
-        on it, and since #2499 it reads a grant only on an actor of the grant's kind), so its page has no grants card and
-        reads Favor's resting level from the chassis's te_pa_favor_rest. Every row field the container's types, text,
-        custom loc and values read is one te_pa_ca_row_copy writes itself (or te_pa_r_firm, te_pa_row_make's)."""
+        """Every row field the container's types, text, custom loc and values read is one te_pa_ca_row_copy writes,
+        itself or through the grants card's row copy it runs (te_pa_gen_pv_row_copy, as a firm's and a movement actor's
+        rows do; or te_pa_r_firm, te_pa_row_make's). Favor's resting level is the row's (te_pa_r_fv_rest, raised by
+        Entrenchment), not the chassis's constant. No type holds a grant on main (no PV_GRANTS row of kind "ca"), so the
+        page reads no grant's field and draws no grid."""
         effects = (ROOT / "common" / "scripted_effects" / "te_pa_ca_effects.txt").read_text(encoding="utf-8-sig")
         copy = _no_comments(txt_block(effects, "te_pa_ca_row_copy"))
+        self.assertIn("te_pa_gen_pv_row_copy = yes", copy)
+        gen = (ROOT / "common" / "scripted_effects" / "te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
+        pv_copy = _no_comments(txt_block(gen, "te_pa_gen_pv_row_copy"))
         written = set(re.findall(r"\bTO = (te_pa_r_\w+)", copy)) | set(re.findall(r"name = (te_pa_r_\w+)", copy))
+        written |= set(re.findall(r"set_variable = \{ name = (te_pa_r_\w+)", pv_copy))
+        self.assertIn("te_pa_r_fv_rest", written)
         written.add("te_pa_r_firm")
         self.assertGreater(len(written), 25)
         custom = CUSTOM_LOC.read_text(encoding="utf-8-sig")
@@ -169,12 +175,14 @@ class ContainerGuiTest(unittest.TestCase):
         read = {f for text in texts for f in re.findall(r"\b(te_pa_r_\w+)", text)}
         self.assertGreater(len(read), 15)
         self.assertEqual(read - written, set())
-        self.assertFalse([f for f in read if f.startswith("te_pa_r_pv_") or f == "te_pa_r_fv_rest"])
+        self.assertFalse([f for f in read if f.startswith("te_pa_r_pv_")])
+        self.assertIn("te_pa_r_fv_rest", read)
         # no grants card, the firm's, the movement's or one of its own, and no grant tile (the open button's clearing
         # of the picker's flag, te_pa_pv_pick, as the firm's and the movement's do, draws nothing)
         drawn = set(re.findall(r"\b(te_pa_\w+) = \{", self.ca_bare))
         self.assertFalse({d for d in drawn if "grant" in d or d.startswith("te_pa_pv_")})
-        self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_favor_rest')", gui_type("te_pa_ca_page_currencies"))
+        self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_fv_rest')", gui_type("te_pa_ca_page_currencies"))
+        self.assertNotIn("te_pa_favor_rest", gui_type("te_pa_ca_page_currencies"))
 
     def test_the_focus_key_is_one_form(self):
         window = _no_comments(_read(str(ROOT / "gui" / "te_pa_window.gui")))

@@ -499,8 +499,15 @@ class UpkeepTest(unittest.TestCase):
                          "value = te_pa_pv_bur_unit_value multiply = te_pa_pv_size_factor_value")
         size = flat(block(PV_VALUES, "te_pa_pv_size_factor_value"))
         self.assertTrue(size.endswith("min = te_pa_pv_size_min max = te_pa_pv_size_max }"))
-        # a concept or a does line reads it from the country, where it is 1: they print a middling actor's figure
-        self.assertTrue(size.startswith("value = 1 if = { limit = { has_variable = te_pa_init } value = 0 "))
+        # a concept or a does line reads it from the country, where it is 1: they print a middling actor's figure; so
+        # does a container actor (the container host), whose type brings no measure of size yet and which the firm's
+        # branch (a company's levels) would misread
+        self.assertTrue(size.startswith("value = 1 if = { limit = { has_variable = te_pa_init te_pa_is_ca = no } "
+                                        "value = 0 "))
+        # a container actor reads its country's level through its parent, having no owner
+        unit = flat(block(PV_VALUES, "te_pa_pv_bur_unit_value"))
+        self.assertRegex(unit, r"^value = 0 if = \{ limit = \{ te_pa_is_ca = yes \} parent \?= \{")
+        self.assertIn("else = { owner ?= {", unit)
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
         for read in re.findall(r"GetPlayer\.MakeScope\.ScriptValue\('te_pa_gen_pv_\w+_up_bur'\)\|0\]#!([^.,]*)", loc):
             self.assertRegex(read, r"^ bureaucracy for an? \w+ of middling size")
