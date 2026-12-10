@@ -31,9 +31,9 @@
 | Ledger | entry kind `te_pa_l_akind` 3 and its type `te_pa_l_ca_type`; `te_pa_l_is_ma_value` reads −1 for it, so the firm row (`= 0`) and the movement row (`> 0`) both hide it and the container row (`< 0`) draws it. Codes **700–719** the container chassis (700 established, 701 dissolved); 720–859 kept for Phase 2, 860–999 for Phase 3 |
 | Income | `te_pa_funds_year`'s third branch, `te_pa_ca_income_year`, by type; the debug actor's is the country's GDP × 0.00025 (the dues of a movement with a tenth's support), new money touching no pool |
 | Standing's anchor | `te_pa_stand_neutral_now`'s third branch, `te_pa_ca_stand_neutral` (the neutral 50 until a type brings terms) |
-| Holdings | none until a type brings them: `te_pa_strength_buy_quarter`'s and `te_pa_strength_buy_order`'s container branches trend and buy nothing |
+| Holdings | none until a type brings them: the container's turn and quarter call no strength step (built so; a type with holdings adds container branches to `te_pa_strength_buy_quarter` and `te_pa_strength_buy_order` and calls them at the marks in `te_pa_ca_quarter_one`) |
 | Window focus key | `Concatenate( 'te_pa_ca:', <name> )`, the name a custom loc on the row (`te_pa_ca_name`), so a type's names must be distinct within a country (one debug actor a country; Phase 2's blocs by their anchors) |
-| Revolution | at `te_pa_repair_after_civil_war`, where the revolutionaries won: the winner's own container actors end, and the loser's are re-parented to the winner (`set_parent`) and listed on it; self-check `ca_revolution` (once a game) reads them alive at the winner's next pulse. Fallback if BROKEN: copy each record onto a new container on the winner |
+| Revolution | at `te_pa_repair_after_civil_war`, where the revolutionaries won: the winner's own container actors end, and the loser's are re-parented to the winner (`set_parent`) and listed on it. No self-check (built so): `set_parent` keeping a container alive past its parent's death, and the dead loser's lists read at `on_civil_war_won`, were read in game on 2026-11-12 (`docs/testing/charts-help-national-info-playtest.md`); play-test item 1049 reads the transfer |
 | Debug host | `te_pa_ca_debug_on` (0 on `main`): while 1, a country with none (not an uprising, `te_cw_origin`) gets one debug actor; while 0, a debug actor ends at its country's next pulse |
 
 ## Review Focus
@@ -48,7 +48,7 @@
 
 ### Task 1: The kind, the record and the host (script)
 
-**Files:** Create `common/scripted_effects/te_pa_ca_effects.txt`, `common/script_values/te_pa_ca_values.txt`, `common/scripted_triggers/te_pa_ca_triggers.txt`. Modify `te_pa_core_triggers.txt` (`te_pa_is_ca`), `te_pa_core_effects.txt` (`te_pa_monthly`, `te_pa_quarter`, `te_pa_rows_check`, `te_pa_rows_sweep`, `te_pa_teardown`, `te_pa_resume`, `te_pa_repair_after_civil_war`, `te_pa_row_make`, `te_pa_row_sync`, `te_pa_tally_year`), `te_pa_core_values.txt` (`te_pa_funds_year`, `te_pa_stand_neutral_now`), `te_pa_ledger_effects.txt` (`te_pa_ledger_add`), `te_pa_ledger_values.txt` (`te_pa_l_is_ma_value`), `te_pa_favor_effects.txt` (`te_pa_fv_turn`), `te_pa_strength_effects.txt`, `te_pa_strength_values.txt`, `te_ai_probe_effects.txt`.
+**Files:** Create `common/scripted_effects/te_pa_ca_effects.txt`, `common/script_values/te_pa_ca_values.txt`, `common/scripted_triggers/te_pa_ca_triggers.txt`. Modify `te_pa_core_triggers.txt` (`te_pa_is_ca`), `te_pa_core_effects.txt` (`te_pa_monthly`, `te_pa_quarter`, `te_pa_rows_check`, `te_pa_rows_sweep`, `te_pa_teardown`, `te_pa_resume`, `te_pa_repair_after_civil_war`, `te_pa_row_make`, `te_pa_row_sync`, `te_pa_tally_year`), `te_pa_core_values.txt` (`te_pa_funds_year`, `te_pa_stand_neutral_now`), `te_pa_ledger_effects.txt` (`te_pa_ledger_add`), `te_pa_ledger_values.txt` (`te_pa_l_is_ma_value`), `te_pa_favor_effects.txt` (`te_pa_fv_turn`), `gen_ai_probe.py` (its declared-move hook holds no container actor's line as a firm's).
 
 **Interfaces (produces):**
 - `te_pa_ca_make = { TYPE = <n> }`: country scope with `scope:te_pa_home` the country; leaves `scope:te_pa_ca_new`.
@@ -78,5 +78,5 @@
 
 ### Task 4: Docs, play-test rows, the AI probe's tiers
 
-- [ ] `private_actors.md` § The Container Host and its row in `docs/systems/mod_systems.md`; the play-test list's rows and the `ca_revolution` self-check row; `gen_ai_probe.py`'s `PA_LEDGER` tiers for 700 and 701, regenerated.
+- [ ] `private_actors.md` § The Container Host and its row in `docs/systems/mod_systems.md`; the play-test list's rows (items 1043 to 1050); `gen_ai_probe.py`'s `PA_LEDGER` tiers for 700 and 701, regenerated.
 - [ ] `timeout 600 .venv/bin/python scripts/preflight.py --quick`, then the system's tests; commit; open the PR (Player guide: no player-facing change).

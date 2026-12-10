@@ -5814,9 +5814,9 @@ parent's death; a dead loser's lists still read at `on_civil_war_won`) were read
 1043. **Nothing on `main`.** With the rule on, a game on `main` shows no container section in the Private Actors tab or
       window, and no ledger line reads "is established" or "is dissolved" for anything but a firm. `error.log` and
       `debug.log` hold no line naming `te_pa_ca`.
-1044. **The soak.** With the debug host's build, the 1836 fixture to 1846 with the rule on: from the second month each
-      country holds one Test Actor (a country the system had already run in gets the ledger's "is established"; a
-      game's first month writes none). No line in `error.log` or `debug.log` names `te_pa_ca`, a container's `owner`,
+1044. **The soak.** With the debug host's build, the 1836 fixture to 1846 with the rule on: after the first monthly pulse
+      each country holds one Test Actor, made with no ledger line (a game's first month writes none); a save from
+      before the build, loaded with it, gets "is established" in each country's ledger at its next pulse. No line in `error.log` or `debug.log` names `te_pa_ca`, a container's `owner`,
       or "Left side and right side during comparison were of different types" with `container` on either side.
       `timing` against a host-less run of the same span: within the band of chance (each actor is one turn a year
       and one quarter step).
