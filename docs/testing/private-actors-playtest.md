@@ -5776,10 +5776,10 @@ the console (its militancy), with a second organization of the same holding kind
 1036. **The spending.** The network's and wing's upkeep and points show in its Funds as open spending (they read as
       secret spending before this change); the armed verbs' own spending is still secret.
 1037. **The sole suspect, in the ledger.** With no other organization holding an Unlocated network, a secret Strike or
-      Drive line reads "Author unknown: a movement …. Our intelligence officers suspect the <name>." With a second
-      Underground organization holding one, the same act reads "Author unknown" alone. A second organization at
-      Moderate with a network left over does not hide the suspect; an Armed one whose wing was convicted to 0 does
-      hide an Attack's.
+      Drive line reads "Author unknown: a movement …. The government's intelligence officers suspect the <name>."
+      With a second Underground organization holding one, the same act reads "Author unknown" alone. A second
+      organization at Moderate with a network left over does not hide the suspect; an Armed one whose wing was
+      convicted to 0 does hide an Attack's.
 1038. **The sole suspect, in a notice.** An Armed organization's Attack, Sabotage of infrastructure or Expropriation,
       with its wing (or network) the only Unlocated one of its kind, posts the author-unknown notice with "Our
       intelligence officers believe the <name> is behind it." after "we do not know …". With a second suspect the
@@ -5800,3 +5800,60 @@ the console (its militancy), with a second organization of the same holding kind
       fall by the secret money: the page does not explain that drop, by design. Campaigns, between Upkeep and Acts,
       shows the open part of its campaign money: a Moderate organization's Back This Law shows its price there after its
       next turn.
+
+### Phase 1: the container host (items 1043 to 1050; 2026-12-09)
+
+Phase 1 of `docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md` (`private_actors.md`
+§ The Container Host): actors whose record lives on a script container, kind 3. On `main` none exists (the debug type
+is the only one hosted, `te_pa_ca_debug_on` 0), so item 1043 is the only reading on `main`; the rest need **the debug
+host's build**, made and put back as pa6 S4's (items 445 to 453) with `te_pa_ca_debug_on` in
+`common/script_values/te_pa_ca_values.txt` in place of `te_pa_ma_debug_on`, deployed for the session and never
+committed. There is no self-check: the engine facts the host rests on (`set_parent` keeps a container alive past its
+parent's death; a dead loser's lists still read at `on_civil_war_won`) were read in game on 2026-11-12.
+
+1043. **Nothing on `main`.** With the rule on, a game on `main` shows no container section in the Private Actors tab or
+      window, and no ledger line reads "is established" or "is dissolved" for anything but a firm. `error.log` and
+      `debug.log` hold no line naming `te_pa_ca`.
+1044. **The soak.** With the debug host's build, the 1836 fixture to 1846 with the rule on: after the first monthly pulse
+      each country holds one Test Actor, made with no ledger line (a game's first month writes none); a save from
+      before the build, loaded with it, gets "is established" in each country's ledger at its next pulse. No line in `error.log` or `debug.log` names `te_pa_ca`, a container's `owner`,
+      or "Left side and right side during comparison were of different types" with `container` on either side.
+      `timing` against a host-less run of the same span: within the band of chance (each actor is one turn a year
+      and one quarter step).
+1045. **The tab.** An "Other Actors" section after Movements shows the country's Test Actor: its name, "Income" (its own
+      income over its last year) and four bars (Funds, Connections, Standing, Favor), with the arrow on one's own
+      country only. The firms' and the movements' sections are as before. The ledger draws the actor's lines (700, and
+      the AI's posture lines 14 to 16) with its own row and its name, and neither the firm's row nor the movement's
+      draws them.
+1046. **The window.** "Other Actors" is in the window's list between Movements and Firms; clicking the Test Actor (the
+      arrow in the tab, or the list's button) opens its page. The focus key is `te_pa_ca:` and the actor's name through
+      a custom loc on a container, given to `Concatenate`: the one reading here no test can make (if no page opens,
+      the fallback is a key built from the type number). The page is read-only: the head (posture line and its hover,
+      Grievance, the Favor meter, Resting Level 20), the four currencies closed by default and "Not read yet" before
+      its first turn, and Recent (its own lines; "None" while it has none, a count read through the actor's parent in
+      a GUI value). No grants card and no buttons. Clicking a firm and a movement after it opens theirs.
+1047. **The money.** After four quarters the actor's Funds have risen by about the country's GDP × 0.00025 (the row's
+      own income over its last year), and its turn count is 1 or 2; nothing it does spends.
+1048. **The rule off and on.** Switch the rule off mid-game: the container section and its rows go; the actor's record
+      stays (`te_pa_cas` still lists it in the console's variable view). Switch it on six months later: the rows come
+      back at the next pulse, its Favor's last-touch month has moved on by the months off, and no "is established"
+      line is written again.
+1049. **A revolution.** With the debug host's build, start a revolution (the console) and let the revolutionaries win:
+      the winner holds the nation's Test Actor with the Funds and turns it had, the uprising held none while its war
+      ran, and its row is back at the winner's next pulse. No line names `te_pa_ca` or `set_parent`.
+1050. **Switched off.** Put `main` back (`te_pa_ca_debug_on` 0) and load the soak's last save: at each country's next
+      pulse its Test Actor ends with "is dissolved", the line still names it, and the section hides.
+
+### The grants row copy by kind, and two public-tab texts (items 1051 and 1052; 2026-12-10)
+
+#2499: every firm's row sync read every grant's values on the company, Public Funding's upkeep among them, which reads
+a movement's support and `is_being_suppressed`. The row copy now reads a grant only on an actor of its kind. #2500: two
+texts the public tab shows said "our" and "we".
+
+1051. **The grants card, and the log.** With the rule on, a firm's and an organization's grants cards read as before
+      (a held grant's years, upkeep and revocation cost; Entrenchment, Burden and Favor's resting level). After a few
+      months, no line in `error.log` or `debug.log` names `is_being_suppressed` or `political_movement_support`.
+1052. **The public tab's texts.** On one's own ledger and another country's, a sole-suspect line reads "Author
+      unknown: a movement …. The government's intelligence officers suspect the <name>." with the name drawn and no
+      `Country` line in `error.log`; the roster chip's hover gives "Unlocated: it has a secret network or armed wing
+      that its government knows of but has not located."

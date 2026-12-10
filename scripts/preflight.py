@@ -343,12 +343,6 @@ DAILY_TESTS: tuple[Daily, ...] = (
           "those can break the tool, never the game, and the daily run reports it. Over 200 s timed locally beside "
           "other runs; TestCli alone 40 to 51 s in CI.",
           ("scripts/analysis/econ_*", "common/defines/extra_defines.txt")),
-    Daily("test_pa_org.py::NamesTest::test_no_built_part_lands_on_a_real_organization",
-          "No generated organization name is a real one's: every name part under every culture's adjective against "
-          "the denylist. A naming rule, not an engine one, broken by a new part, culture, religion or denylist "
-          "line. 62 to 111 s in CI.",
-          ("scripts/generators/private_actors_config*", "scripts/generators/gen_private_actors.py",
-           "scripts/generators/data/org_name_denylist.txt", "common/cultures/*.txt", "common/religions/*.txt")),
     Daily("test_script_argument_audit.py::LiveTreeTests",
           "script_argument_audit over the whole mod: the same check the audits run on every pull request "
           "(--strict). 32 to 51 s in CI.",

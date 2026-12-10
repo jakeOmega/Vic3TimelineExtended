@@ -30,8 +30,8 @@
 ### slice.
 ###
 ### THE LIBRARY. This file is the tab's; gui/te_pa_widgets.gui holds the
-### pieces the tab, the window and the movement actors share and lists the
-### library's six files.
+### pieces the tab, the window, the movement actors and the container actors
+### share and lists the library's seven files.
 ###
 ### A TOOLTIP INSIDE A ROW renders with the row's datacontext alone
 ### (gui_modding_guide.md gotcha #24): it reads the row's ScriptContainer, or
@@ -81,6 +81,14 @@
 ### ledger line the tab's ledger draws by the entry's kind. Each shows only
 ### while te_pa_ma_rows holds a row. No firm type draws a movement, and no
 ### movement type reads a company.
+###
+### CONTAINER ACTORS (Phase 1's container host): an actor whose record lives
+### on a script container (te_pa_kind 3) has its row on the country's
+### te_pa_ca_rows and its own types (te_pa_ca_*, gui/te_pa_ca.gui): a section
+### after the movement actors', a heading of its own between the movements
+### and the firms in the window's list, a read-only page, and a ledger line
+### named by the entry's own type. Each shows only while te_pa_ca_rows holds
+### a row (none on main). No container type reads a company or a movement.
 ###
 ### WHERE LATER TASKS ADD:
 ###   - a holding: its chip (te_pa_holding_chips, one te_pa_holding_chip
@@ -2766,6 +2774,15 @@ blockoverride "link_own" {
 
 							te_pa_ma_ledger_row = {}
 						}
+						### Phase 1's container host: a container actor's line (te_pa_l_akind 3, read -1),
+						### named by its entry's own type, so it reads after its actor is gone.
+						flowcontainer = {
+							visible = "[LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_ca_ledger_row = {}
+						}
 					}
 				}
 			}
@@ -2927,6 +2944,8 @@ blockoverride "link_own" {
 				te_pa_wants_panel = {}
 				### The chassis S3: the movement actors' section, shown only while one exists.
 				te_pa_ma_roster_panel = {}
+				### Phase 1's container host: the container actors' section, shown only while one exists.
+				te_pa_ca_roster_panel = {}
 				te_pa_roster_panel = {}
 				te_pa_politics_panel = {}
 				te_pa_abroad_panel = {}
@@ -2955,6 +2974,9 @@ blockoverride "link_own" {
 			### The chassis S3: the movement actors' section at the foot of
 			### column 1, shown only while one exists.
 			te_pa_ma_roster_panel = {}
+			### Phase 1's container host: the container actors' section under
+			### it, shown only while one exists.
+			te_pa_ca_roster_panel = {}
 		}
 
 		blockoverride "column_2" {

@@ -904,6 +904,8 @@ PA_LEDGER = {
     615: ("state", "stays bound to political neutrality, now enforced against its will"),
     616: ("state", "is freed of its neutrality covenant: its government let the agreement lapse"),
     617: ("outcome", "is freed of its neutrality covenant: it is banned"),
+    # Phase 1's container host (te_pa_ca_effects.txt): a container actor established and dissolved
+    700: ("chassis", "is established"), 701: ("chassis", "is dissolved"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -2330,8 +2332,8 @@ def pa_effects() -> str:
         "# end, the kind, the firm's te_pa_move_why, 1 for the posture's default), and any other answer is the state's own\n"
         "# act (a charter granted unasked, te_pa_sa_charter), counted with the state's actions (a pa_state line, as each\n"
         "# of those logs). Only a firm's line is held or compared as a move's (the actor chassis S4: a movement actor\n"
-        "# declares no move until S5, and comparing a movement with a company logs a script error), so each test of the\n"
-        "# line's author reads its kind first.\n"
+        "# declares no move until S5, and comparing a movement with a company logs a script error; nor a container\n"
+        "# actor's, Private Actors Phase 1), so each test of the line's author reads its kind first.\n"
         "te_aip_pa_ledger = {\n"
         "\tte_aip_ensure_id = yes\n"
         "\tset_variable = { name = te_aip_pa_verb value = $VERB$ }\n"
@@ -2344,7 +2346,7 @@ def pa_effects() -> str:
         "\t\t\t\thas_variable = te_aip_pa_mv_firm\n"
         "\t\t\t\tNOT = { has_variable = te_pa_move_firm }\n"
         "\t\t\t\texists = scope:te_pa_l_actor\n"
-        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
+        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }\n"
         "\t\t\t\tscope:te_pa_l_actor = var:te_aip_pa_mv_firm\n"
         "\t\t\t}\n"
         "\t\t\tset_variable = { name = te_aip_pa_why value = 0 }\n"
@@ -2377,7 +2379,7 @@ def pa_effects() -> str:
         "\t\tif = {\n"
         "\t\t\tlimit = {\n"
         "\t\t\t\texists = scope:te_pa_l_actor\n"
-        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
+        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }\n"
         "\t\t\t}\n"
         "\t\t\tset_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }\n"
         "\t\t\tif = {\n"

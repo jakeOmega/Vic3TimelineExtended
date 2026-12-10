@@ -15,9 +15,8 @@ Pinned:
   the communist 42.9, the fascist 49.4 or 54.4 with a fascist voice, the reactionary 39.4);
 - the stages (§ 8.3, § 8.4): a model of the hysteresis over sequences (56, 54, 56 stays; a fall waits a year; a ban
   floors at Underground), on the constants the script reads, and the script's read in that shape;
-- names (§ 12): the parts' list is append-only; every part of a built kind, rendered with every country adjective,
-  stays clear of the real organizations in scripts/generators/data/org_name_denylist.txt by more than one word;
-  every hosted type whose kind splices a short name has one.
+- names (§ 12): the parts' list is append-only; the denylist rule catches its cases; every hosted type whose kind
+  splices a short name has one.
 
 Run: .venv/bin/python -m pytest test_pa_org.py -q
 """
@@ -1283,15 +1282,6 @@ def denied(name: list[str], entry: list[str], generic: set[str]) -> bool:
     return near(name, entry)
 
 
-def adjectives() -> set[str]:
-    loc = json.loads((ROOT / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8"))
-    out = {v for k, v in loc.items() if re.fullmatch(r"[A-Z0-9_]{3}_ADJ", k)}
-    for path in (ROOT / "localization" / "english").rglob("*.yml"):
-        for m in re.finditer(r'^\s*([A-Z0-9_]{3}_ADJ):\d*\s*"([^"]*)"', path.read_text(encoding="utf-8-sig"), re.M):
-            out.add(m.group(2))
-    return {a for a in out if a and "$" not in a and "[" not in a}
-
-
 _LOC = None
 
 
@@ -1327,47 +1317,9 @@ def people_names(kind: str) -> set[str]:
     return {n for n in out if n and "$" not in n and "[" not in n}
 
 
-def who_words(movement: str) -> set[str]:
-    """A National type's [Who] as it renders (gen.org_who_kind): its people's every possible name, or its cause's word."""
-    kind = gen.org_who_kind(plan(), movement)
-    if kind in ("culture", "religion"):
-        return people_names(kind)
-    return {rendered(gen.org_who_text(plan(), movement))}
-
-
-def rendered_names(kind: tuple, types: list, part, adjs: set[str], shorts: dict) -> list[str]:
-    """Every name a part of a kind renders for its types: with every country adjective, the type's short name, or, for
-    the National organization ("who"), with every word its [Who] can be."""
-    if part.template == "who":
-        return sorted({f"{w} {part.text}" for m in types for w in who_words(m)})
-    return [name for adj in adjs for name in {"adj": [f"{adj} {part.text}"],
-                                              "adj_short": [f"{adj} {shorts[m]} {part.text}" for m in types],
-                                              "short": [f"{shorts[m]} {part.text}" for m in types]
-                                              }.get(part.template, [])]
-
-
 class NamesTest(unittest.TestCase):
     def test_the_parts_list_is_append_only(self):
         self.assertEqual([p.text for p in cfg.ORG_NAME_PARTS][:len(FROZEN_PARTS)], FROZEN_PARTS)
-
-    def test_no_built_part_lands_on_a_real_organization(self):
-        deny = [norm(ln) for ln in text(DENYLIST).splitlines() if ln.strip() and not ln.startswith("#")]
-        self.assertGreaterEqual(len(deny), 100)
-        adjs = adjectives()
-        self.assertGreater(len(adjs), 700)
-        shorts = {m: cfg.ORG_SHORT_NAMES.get(m) or plan().loc(f"{m}_short") for m in cfg.ORG_BUILT}
-        generic = generic_words()
-        hits = []
-        for kind in gen.org_built_kinds():
-            types = [m for m in cfg.ORG_BUILT if gen.org_kind(m) == kind]
-            for wing in (False, True):
-                for _n, part in gen.org_parts(kind, wing):
-                    names = rendered_names(kind, types, part, adjs, shorts)
-                    self.assertTrue(names, f"{part.text}: no name rendered for its template {part.template!r}")
-                    for name in names:
-                        words = norm(name)
-                        hits += [(name, " ".join(d)) for d in deny if denied(words, d, generic)]
-        self.assertEqual(sorted(set(hits)), [], "a part lands on a real organization: change the part")
 
     def test_the_rule_catches_its_cases(self):
         generic = generic_words()

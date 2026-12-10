@@ -1,0 +1,37 @@
+﻿# Private Actors Phase 1: the container host's triggers (te_pa_ca_effects.txt; docs/systems/mod_systems/private_actors.md
+# § The Container Host). The kind itself is te_pa_is_ca (te_pa_core_triggers.txt).
+
+# Container actor scope. Its type is hosted: an actor whose type is not ends at its country's next pulse
+# (te_pa_ca_monthly), as a movement actor whose type is no longer hosted lets its record go. The debug actor (type 1)
+# while te_pa_ca_debug_on is 1. Each type built later adds its own branch (Phase 2's Regional Blocs, 2; Phase 3's
+# Criminal Network, 3), with whatever ends one of its actors that its own pulse does not.
+te_pa_ca_hosted = {
+	OR = {
+		AND = {
+			var:te_pa_ca_type ?= 1
+			te_pa_ca_debug_on > 0
+		}
+	}
+}
+
+# Country scope. The country may hold a new container actor: not an uprising while its civil war runs (te_cw_origin,
+# te_civil_war_effects.txt), since its war-time actors would either end at a revolution's win (the winner continues
+# the nation, te_pa_ca_cw_take) or die with it at its defeat.
+te_pa_ca_may_make = {
+	NOT = { has_variable = te_cw_origin }
+}
+
+# Country scope. The country holds a container actor of type T (a live entry of te_pa_cas).
+te_pa_ca_holds_type = {
+	trigger_if = {
+		limit = { has_variable_list = te_pa_cas }
+		any_in_list = {
+			variable = te_pa_cas
+			has_tag = te_pa_ca
+			var:te_pa_ca_type ?= $T$
+		}
+	}
+	trigger_else = {
+		always = no
+	}
+}

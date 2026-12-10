@@ -11,8 +11,10 @@
 #                   Secrecy: te_pa_org_suspect_line), so the row names whom our intelligence officers believe it was
 #   te_pa_l_month   te_history_month_index when it was written
 #   te_pa_l_gone    1 once the firm is dissolved (te_pa_clear_firm), so the tab names no company that has gone
-#   te_pa_l_akind   2 when the actor is a movement actor (a political movement, the chassis § 7.6), unset for a firm;
-#                   the tab reads it through te_pa_l_is_ma_value and draws the line with the movement's widgets
+#   te_pa_l_akind   2 when the actor is a movement actor (a political movement, the chassis § 7.6), 3 when it is a
+#                   container actor (Phase 1's container host, te_pa_ca_effects.txt), unset for a firm; the tab reads
+#                   it through te_pa_l_is_ma_value (1, -1, 0) and draws the line with its kind's widgets
+#   te_pa_l_ca_type a container actor's type (te_pa_ca_type), on its lines only, so its name renders after it ends
 # The country list te_pa_ledger_view holds the same entries newest first, for the tab (te_pa_ledger_view_rebuild).
 # A change of goal (verbs 1-8, the verb being the new goal) also carries its reason, under the row's own names
 # (te_pa_r_reason, te_pa_r_reason_val, te_pa_r_reason_good, te_pa_r_reason_law), so one set of reason lines
@@ -59,6 +61,10 @@
 #        cells: the owner's note of 2026-12-05); 475 to 479 free
 # The privileges spec's (480 to 699, te_pa_pv_effects.txt; 559 until the eight-a-side grants of 2026-12-08), a firm's
 # grants and an organization's, written after the actor's name: listed in that file's header and its sections.
+# A container actor's own lines (Phase 1's container host, te_pa_ca_effects.txt) take 700 and up: 700-719 the host's,
+# 720-859 kept for Phase 2's Regional Blocs, 860-999 for Phase 3's Criminal Network. The host's, written after the
+# actor's name (te_pa_ca_name, read off the entry's te_pa_l_ca_type):
+#   700  is established (te_pa_ca_make)       701  is dissolved (te_pa_ca_end)
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),
@@ -105,6 +111,13 @@ te_pa_ledger_add = {
 				if = {
 					limit = { scope:te_pa_l_actor ?= { te_pa_is_ma = yes } }
 					set_variable = { name = te_pa_l_akind value = 2 }
+				}
+				# Phase 1's container host: a container actor's line carries its kind and its type, so the tab draws it
+				# with the container's widgets (te_pa_l_is_ma_value reads -1) and names it after the actor has gone.
+				else_if = {
+					limit = { scope:te_pa_l_actor ?= { te_pa_is_ca = yes } }
+					set_variable = { name = te_pa_l_akind value = 3 }
+					set_variable = { name = te_pa_l_ca_type value = scope:te_pa_l_actor.var:te_pa_ca_type }
 				}
 				# Organizations A1a (§ 21.13): an organization's line carries its name's pieces, so it renders after its
 				# movement is gone (te_pa_org_ledger_fields).
@@ -187,7 +200,8 @@ te_pa_ledger_add_replacing = {
 				var:te_pa_l_verb ?= $VERB$
 				var:te_pa_l_known ?= $KNOWN$
 				# a line of the actor's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's; the chassis S3):
-				# the engine logs a script error for each comparison of a political movement with a company
+				# the engine logs a script error for each comparison of a political movement with a company. A container
+				# actor (te_pa_is_ca, the container host) has no line here, so it matches neither
 				OR = {
 					AND = {
 						var:te_pa_l_akind ?= 2
@@ -195,7 +209,7 @@ te_pa_ledger_add_replacing = {
 					}
 					AND = {
 						NOT = { has_variable = te_pa_l_akind }
-						scope:te_pa_l_actor = { te_pa_is_ma = no }
+						scope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }
 					}
 				}
 				var:te_pa_l_actor ?= scope:te_pa_l_actor

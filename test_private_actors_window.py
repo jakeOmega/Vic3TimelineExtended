@@ -932,12 +932,13 @@ class PetitionBoxTest(unittest.TestCase):
         wide = _type_body(self.gui, "te_pa_wide_sections")
         column = wide[wide.index('blockoverride "column_1"'):wide.index('blockoverride "column_2"')]
         # the QoL pass's Standing Orders follow the box, What Our Firms Want them (P2 of the 2026-12-03 play-test
-        # notes), and the chassis S3's movement actors that
+        # notes), and the chassis S3's movement actors that, then Phase 1's container actors
         self.assertEqual(re.findall(r"(te_pa_\w+_panel) = \{\}", column), ["te_pa_overview_panel",
                                                                            "te_pa_petition_panel",
                                                                            "te_pa_orders_panel",
                                                                            "te_pa_wants_panel",
-                                                                           "te_pa_ma_roster_panel"])
+                                                                           "te_pa_ma_roster_panel",
+                                                                           "te_pa_ca_roster_panel"])
         panel = _type_body(self.gui, "te_pa_petition_panel")
         self.assertIn("te_pa_petition_box = {}", panel)
 
@@ -1009,6 +1010,9 @@ MA_COLUMNS = [["te_pa_ma_page_header", "te_pa_ma_page_org", "te_pa_ma_page_curre
               ["te_pa_ma_page_petition", "te_pa_ma_page_requests", "te_pa_ma_page_actions", "te_pa_ma_page_ties",
                "te_pa_ma_page_aims", "te_pa_ma_page_militancy"],
               ["te_pa_ma_page_grants", "te_pa_ma_page_recent"]]
+# A container actor's page (Phase 1's container host, gui/te_pa_ca.gui), read only: who it is and its currencies; the
+# middle empty until a type brings a petition, requests or actions (Phase 2 and 3); its recent lines.
+CA_COLUMNS = [["te_pa_ca_page_header", "te_pa_ca_page_currencies"], [], ["te_pa_ca_page_recent"]]
 LEFT = COLUMNS[0] + COLUMNS[1]
 RIGHT = COLUMNS[2]
 # Where each of the state's actions sits (spec § 6.6, "grouped under the holding each acts on"): the card of the
@@ -1681,7 +1685,8 @@ class WindowWidthTest(unittest.TestCase):
         body = _type_body(self.gui, "te_pa_actor_popup_body")
         self.assertIn("minimumsize = { 212 -1 }", body)
         self.assertIn("minimumsize = { 1500 -1 }", body)
-        for name in ("te_pa_actor_page", "te_pa_ma_page"):
+        # a container actor's page (Phase 1's container host) holds the same three columns
+        for name in ("te_pa_actor_page", "te_pa_ma_page", "te_pa_ca_page"):
             page = _type_body(self.gui, name)
             with self.subTest(page=name):
                 self.assertIn("spacing = 30", page)
@@ -2764,13 +2769,16 @@ class ScrollBoxTest(unittest.TestCase):
 
     def test_the_list_scrolls_apart_from_the_page(self):
         lst, page = self.boxes
-        for needle in ("te_pa_ma_actor_list = {}", 'text = "te_pa_roster_header"', "te_pa_actor_switch_row = {"):
+        # the container actors' list (Phase 1's container host) with the others
+        for needle in ("te_pa_ma_actor_list = {}", "te_pa_ca_actor_list = {}", 'text = "te_pa_roster_header"',
+                       "te_pa_actor_switch_row = {"):
             with self.subTest(needle=needle):
                 self.assertIn(needle, lst)
                 self.assertNotIn(needle, page)
         # the rows' datamodel feeds both: the list's buttons and, under the focus test, the pages
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", lst)
-        for needle in ("te_pa_actor_page = {}", "te_pa_ma_page = {}", "te_pa_aw_pick", "te_pa_aw_foreign"):
+        for needle in ("te_pa_actor_page = {}", "te_pa_ma_page = {}", "te_pa_ca_page = {}", "te_pa_aw_pick",
+                       "te_pa_aw_foreign"):
             with self.subTest(needle=needle):
                 self.assertIn(needle, page)
                 self.assertNotIn(needle, lst)
@@ -2995,7 +3003,8 @@ class PageLayoutTest(unittest.TestCase):
 
     def test_the_columns_in_order(self):
         for name, prefix, expected in (("te_pa_actor_page", "te_pa_page_", COLUMNS),
-                                       ("te_pa_ma_page", "te_pa_ma_page_", MA_COLUMNS)):
+                                       ("te_pa_ma_page", "te_pa_ma_page_", MA_COLUMNS),
+                                       ("te_pa_ca_page", "te_pa_ca_page_", CA_COLUMNS)):
             with self.subTest(page=name):
                 got = [re.findall(rf"({prefix}\w+) = \{{\}}", c) for c in self.columns(name)]
                 self.assertEqual(got, expected)
@@ -3004,7 +3013,8 @@ class PageLayoutTest(unittest.TestCase):
         """Columns 2 and 3 take a top margin of the head's name cell, its spacing, the rule under the name and the
         spacing again, so their first section starts level with the posture's row (the firm's) or line (a movement's);
         column 1 takes none."""
-        for page, header in (("te_pa_actor_page", "te_pa_page_header"), ("te_pa_ma_page", "te_pa_ma_page_header")):
+        for page, header in (("te_pa_actor_page", "te_pa_page_header"), ("te_pa_ma_page", "te_pa_ma_page_header"),
+                             ("te_pa_ca_page", "te_pa_ca_page_header")):
             with self.subTest(page=page):
                 head = _type_body(self.gui, header)
                 spacing = int(re.search(r"\bspacing = (\d+)", head).group(1))

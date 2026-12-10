@@ -38,8 +38,9 @@ STRENGTH_VALUES = "common/script_values/te_pa_strength_values.txt"
 DEBUG_EFFECTS = "common/scripted_effects/te_pa_debug_effects.txt"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 
-# "dues": a movement actor's, new money (the chassis S2, te_pa_ma_quarter_one; tallied on its record alone).
-SOURCES = ("ret", "rent", "conc", "relief", "other", "trade", "dues")
+# "dues": a movement actor's, new money (the chassis S2, te_pa_ma_quarter_one; tallied on its record alone). "ca": a
+# container actor's own income by its type, new money too (Phase 1's container host, te_pa_ca_quarter_one).
+SOURCES = ("ret", "rent", "conc", "relief", "other", "trade", "dues", "ca")
 # "rival": what a firm spends pressing its rivals openly (issue #2160, test_private_actors_rivals.py).
 USES = ("points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other", "rival")
 
@@ -128,6 +129,8 @@ class IncomeTest(unittest.TestCase):
             # when its movement went: a restore, not income.
             ("te_pa_ma_attach", "set_variable", "0"),
             ("te_pa_gen_ma_mirror_read", "set_variable", "scope:te_pa_home.var:te_pa_mam_funds_$MV$"),
+            # Phase 1's container host: a container actor's record starts as a firm's does (te_pa_ca_effects.txt).
+            ("te_pa_ca_make", "set_variable", "0"),
         })
         after = dict(items(parse(CORE_VALUES)["te_pa_funds_after_income"][1]))
         self.assertEqual((after["value"], after["add"]), ("te_pa_v_funds", "var:te_pa_inc_amt"))
@@ -270,10 +273,13 @@ class TallyTest(unittest.TestCase):
 
     def test_the_row_carries_the_year(self):
         sync = code(block(CORE_EFFECTS, "te_pa_row_sync"))
+        # Phase 1's container host: a container actor's own income is copied in its own branch (te_pa_ca_row_copy)
+        ca_copy = code(block("common/scripted_effects/te_pa_ca_effects.txt", "te_pa_ca_row_copy"))
         for src in SOURCES:
             # A secret cartel's rents show as retained earnings (test_private_actors_scales.py, the row's secrecy).
             frm = f"te_pa_inc_{src}_shown" if src in ("ret", "rent", "conc") else f"te_pa_inc_{src}_y"
-            self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = {frm} TO = te_pa_r_inc_{src} }}", sync)
+            self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = {frm} TO = te_pa_r_inc_{src} }}",
+                          ca_copy if src == "ca" else sync)
         for use in USES:
             self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = te_pa_out_{use}_y TO = te_pa_r_out_{use} }}",
                           sync)

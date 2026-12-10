@@ -9,6 +9,14 @@ te_pa_is_ma = {
 	var:te_pa_kind ?= 2
 }
 
+# An actor's scope. A container actor (Private Actors Phase 1, the container host,
+# docs/superpowers/plans/2026-12-09-pa-container-host.md; te_pa_ca_effects.txt): a script container that holds a
+# record, te_pa_kind 3. It is not a movement actor (te_pa_is_ma = no), so a shared definition that branches by kind
+# gives it a branch of its own before the firm's, or keeps its firm-only limit to te_pa_is_ca = no.
+te_pa_is_ca = {
+	var:te_pa_kind ?= 3
+}
+
 # Any scope, scope:te_pa_hq a firm's headquarters (te_pa_own_read). It employs pops of kind TYPE: one of its state's
 # pops works there.
 te_pa_hq_employs = {

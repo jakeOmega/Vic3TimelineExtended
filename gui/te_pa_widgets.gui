@@ -1,5 +1,5 @@
 ﻿### Private Actors: the GUI library's shared templates and small types, and
-### its map. The library is six files by area, each a types block of its own;
+### its map. The library is seven files by area, each a types block of its own;
 ### a type in one instances or derives from a type or template in another
 ### whatever order the files load (docs/guides/gui_modding_guide.md § "Types
 ### and Templates Resolve Across Files"):
@@ -23,6 +23,9 @@
 ###   - gui/te_pa_movement.gui: the movement actors' types (te_pa_ma_*): the
 ###     tab's section, the window's list, a movement actor's page and its
 ###     ledger line.
+###   - gui/te_pa_ca.gui: the container actors' types (te_pa_ca_*, Phase 1's
+###     container host): the tab's section, the window's list, a container
+###     actor's read-only page and its ledger line.
 ### A larger piece another area draws too stays in its own area's file: the
 ### petition box and a row's currency bar in the tab's, the standing orders'
 ### override and a goal's row in the window's, the holding card in the

@@ -31,6 +31,23 @@ THIS, and a read the engine supports for a company and not for a political movem
   ``test_pa_actor_reach.py``'s ``MA_GUI_ROOTS``, name, all the way down through splices, named keys, GetCustom and
   concept links) says no "firm" or "company" and reads no company (``text``); and no such GUI type reads a company
   (``gui_company``).
+* **The container side** (Private Actors Phase 1, the container host: docs/superpowers/plans/2026-12-09-pa-container-
+  host.md, Task 3). A container actor is a script container holding a record (``te_pa_kind`` 3, ``te_pa_is_ca``), and it
+  runs the same shared definitions as THIS. A container has no ``owner`` link, only ``parent``, and a read the engine
+  does not support for a container returns 0 there with no log line too. The reach from the container roots
+  (``test_pa_actor_reach.py``'s ``CA_ROOTS``) enters the ``te_pa_is_ma = no`` side and the ``te_pa_is_ca = yes`` side of
+  a kind gate and skips ``te_pa_is_ca = no`` (a container actor is not a movement actor, so a firm-only block it may
+  reach needs ``te_pa_is_ca = no`` or a container branch before it). It reports ``direct`` (an engine token or link the
+  summaries do not support for a container, read where the actor, a reference that may hold it, or another container
+  is the scope; or the firms' type literals and index as above), ``walker``, ``timed`` (a timed mark never expires on a
+  container either: scripting_best_practices.md § "Per-Entity State: Script Containers", rule 15), ``databound``
+  (as above, with the container's own definitions, ``te_pa_ca_*``, in the movement's place), ``enters_ma`` (a movement
+  actor's own definition entered, but those ``CA_SHARED_MA`` names) and ``firm_gate`` (a gate that names only the
+  movement, ``te_pa_is_ma = no``, a NOT of yes or the else of yes, on the actor with no ``te_pa_is_ca`` beside or before
+  it: the container passes it as a firm, whatever the block holds). Beside it: no firm's or movement's path calls a
+  container actor's own definition outside a container's scope, the container side of a kind gate or a country-scope
+  entry (``enters_ca``); every walk over a list of container actors is a container root; and the kind table, the text
+  check and the comparison checks read the third kind.
 
     .venv/bin/python scripts/analysis/pa_actor_reach.py            # the reach test's findings, with chains
     .venv/bin/python scripts/analysis/pa_actor_reach.py --classes  # every definition's class, as CSV on stdout
@@ -56,8 +73,15 @@ from paradox_file_parser import ParadoxFileParser  # noqa: E402
 
 ACTOR = "company"
 MOVEMENT = "political_movement"
+CONTAINER = "container"
 MA_PREFIXES = ("te_pa_ma_", "te_pa_gen_ma_")
+CA_PREFIXES = ("te_pa_ca_",)
 GATE = "te_pa_is_ma"
+CA_GATE = "te_pa_is_ca"
+# Each kind gate (a trigger on THIS) and the actor kind it is true for: 'f' a firm, 'm' a movement actor, 'c' a container
+# actor. A side's reach evaluates each against its own kind (_gate_truth).
+KIND_GATES = {GATE: "m", CA_GATE: "c"}
+SIDE_KIND = {"firm": "f", "movement": "m", "container": "c"}
 
 CONTROL = {
     "if", "else_if", "else", "limit", "AND", "OR", "NOT", "NOR", "NAND", "trigger_if", "trigger_else_if",
@@ -114,6 +138,33 @@ EXTERNAL_ENTRIES = {"te_pa_clear_before_removal": "company", "te_pa_repair_after
 COUNTRY_MA_ENTRIES = {"te_pa_gen_ma_each_type", "te_pa_gen_ma_any_hosted", "te_pa_gen_ma_each_slot",
                       "te_pa_gen_ma_any_slot_hosted", "te_pa_gen_ma_mirror_drop", "te_pa_ma_debug_on"}
 COUNTRY_MA_PATTERN = re.compile(r"^te_pa_gen_ma_(?:listed|won)_\w+$")
+# A movement actor's own definitions a container actor runs with itself as THIS, each with why it may. The firm-side
+# check (firm_side_findings) passes a call to one of these from a container's scope, and the container side's reach
+# enters it without an enters_ma finding. Each must read and write nothing but THIS's own variables and its country's
+# (scope:te_pa_home): test_pa_actor_reach.py holds each to that (reads_beyond_this_and_home), so a generator change that
+# gives one a movement's link, a company read or a call fails there rather than passing here unseen.
+CA_SHARED_MA = {
+    "te_pa_gen_ma_stamps_shift":
+        "the rule's resume (te_pa_ca_resume, the plan's rule parity): it moves each month stamp of "
+        "private_actors_config.MA_MONTH_STAMPS that THIS holds by scope:te_pa_home.var:te_pa_ma_gap, the months the rule "
+        "was off, so a container actor's stamps move by the same months as a movement actor's, through the one "
+        "generated list of stamps rather than a copy of it; each line is has_variable on THIS and on the country and a "
+        "change_variable on THIS, which a script container supports as a movement does.",
+}
+# A container actor's own definitions the country's steps call in the country's scope (te_pa_core_effects.txt's
+# te_pa_monthly, te_pa_quarter, te_pa_rows_check, te_pa_rows_sweep, te_pa_teardown, te_pa_resume and
+# te_pa_repair_after_civil_war), and the debug switch (a constant, as te_pa_ma_debug_on among COUNTRY_MA_ENTRIES): each
+# holds no actor, and reaches its actors only through a walk over a list of them (CA_LISTS), whose bodies are container
+# roots. The check that no firm's or movement's path enters a container actor's own definitions (enters_ca_findings)
+# passes a call to one of these from a country's scope.
+COUNTRY_CA_ENTRIES = {"te_pa_ca_monthly", "te_pa_ca_quarter", "te_pa_ca_rows_check", "te_pa_ca_rows_sweep",
+                      "te_pa_ca_teardown", "te_pa_ca_resume", "te_pa_ca_cw_take", "te_pa_ca_debug_on"}
+# The lists that hold container actors (te_pa_ca_effects.txt): the country's own (te_pa_cas), the prune's copy of it
+# (te_pa_cas_keep), and the temporary lists a walk fills from it before it ends the actors on them (te_pa_ca_unhosted,
+# te_pa_ca_war_own), so no list is edited while it is walked. A walk over one runs its body with a container actor as
+# THIS: test_pa_actor_reach.py fails unless each such walk is a container root (container_list_walks). A row list
+# (te_pa_ca_rows, te_pa_ca_rows_gone, te_pa_ca_rows_dead) holds rows, not actors.
+CA_LISTS = ("te_pa_cas", "te_pa_cas_keep", "te_pa_ca_unhosted", "te_pa_ca_war_own")
 # The helpers a definition removes a variable through: a removal there counts as the caller's (the staged rule).
 DROP_HELPERS = {"te_pa_drop"}
 
@@ -285,7 +336,8 @@ def scope_from_comment(text: str) -> set:
         (r"\b(Company scope|company scope|firm's scope|Scope: a company|Scope: the firm|in the firm's scope)", "company"),
         (r"\b(Country scope|country scope|Scope: a country|Scope: the country|Scope: its country)", "country"),
         (r"\b(State scope|state scope|Scope: a state|Scope: the state)", "state"),
-        (r"\b(Container scope|container scope|Scope: a container|Scope: a row|Scope: a ledger entry)", "container"),
+        (r"\b(Container scope|container scope|Scope: a container|Scope: a row|Scope: a ledger entry"
+         r"|Container actor scope|container actor scope)", "container"),
         (r"\b(Interest group scope|Scope: an interest group)", "interest_group"),
         (r"\b(Party scope|Scope: a party)", "party"),
         (r"\b(Building scope|Scope: a building)", "building"),
@@ -773,6 +825,20 @@ def link_company_only(engine: Engine, tok: str) -> bool:
     return bool(lk) and ACTOR in lk[0] and MOVEMENT not in lk[0]
 
 
+def container_unsupported(engine: Engine, tok: str) -> bool:
+    """An engine trigger or effect the summaries give scopes for, none of them a script container's and none "none" (any
+    scope): owner's prosperity, a movement's support, a country's GDP. On a container it reads 0 with no log line."""
+    info = engine.command(tok)
+    return bool(info) and "none" not in info and CONTAINER not in info
+
+
+def link_container_unsupported(engine: Engine, tok: str) -> bool:
+    """A link the summaries give input scopes for, none a script container's (owner, executive, capital): a global link
+    (no input scope, container:<name>) passes."""
+    lk = engine.links.get(tok)
+    return bool(lk) and bool(lk[0]) and "none" not in lk[0] and CONTAINER not in lk[0]
+
+
 def _plain(txt: str) -> str:
     """Loc text without its [..] data expressions and $..$ references (what a player reads as words)."""
     return re.sub(r"\$[^$]*\$", " ", re.sub(r"\[[^\]]*\]", " ", txt))
@@ -927,6 +993,38 @@ def model(root: str = str(ROOT), with_loc: bool = False) -> Model:
     return build(Path(root), with_loc)
 
 
+_PLANT_KINDS = {"scripted_effects": "effect", "scripted_triggers": "trigger", "script_values": "value"}
+
+
+def planted(m: Model, texts: dict) -> Model:
+    """A copy of the model with the definitions of texts ({path relative to the root: text}, each under
+    common/scripted_effects, scripted_triggers or script_values) beside its own, or in place of one of the same name,
+    for a test to plant a definition and run a reach over it. Each planted definition's scope is its comment's
+    (scope_from_comment), unclassified otherwise; the shared model, its world and its caches are untouched."""
+    import copy
+    import dataclasses
+    world = copy.copy(m.world)
+    world.by_name = collections.defaultdict(list, m.world.by_name)
+    world._pattern_cache = {}
+    defs = dict(m.defs)
+    for rel, text in texts.items():
+        kind = next(k for folder, k in _PLANT_KINDS.items() if f"/{folder}/" in f"/{rel}")
+        path = m.root / rel
+        comments = collections.defaultdict(collections.deque)
+        for key, comment in top_comments(text):
+            comments[key].append(comment)
+        for node in _nodes(_PARSER.parse_object(_PARSER.tokenize("{" + text + "}"))[0]):
+            if not node.key:
+                continue
+            node.comment = comments[node.key].popleft() if comments[node.key] else ""
+            d = Def(node.key, kind, path, node, "_gen_" in path.name, True, m.root)
+            d.declared = scope_from_comment(node.comment)
+            d.scopes, d.scope_src = set(d.declared), "comment" if d.declared else ""
+            defs[node.key] = d
+            world.by_name[node.key] = [d]
+    return dataclasses.replace(m, defs=defs, world=world)
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # The walk table: every walk over companies, keyed by definition, iterator and its place among that iterator's sites
 # ---------------------------------------------------------------------------------------------------------------
@@ -989,6 +1087,15 @@ class Finding:
 # hold it on a movement's path (a saved scope or variable the firm code fills with a firm); "walk" a company inside a
 # walk over companies (the walker finding covers it); "?" unknown; otherwise the engine's type.
 ACTOR_LIKE = ("MA", "company", "?")
+# The container side's: "CA" the container actor itself (THIS at the root); "CAref" a reference the shared code fills
+# with an actor of any kind (a firm, a movement or a container), which may hold it; "container" a reference only
+# containers are stored in (a container actor, a row or a ledger entry). An engine read a container does not support is
+# a finding on any of them and on "?" (on a row it is as silent as on the actor); a timed mark on any but "?"; a
+# variable read counts as the actor's (the data-bound rule) on "CA", "CAref" and "?", not on a row's or a ledger
+# entry's fields.
+CA_LIKE = ("CA", "CAref", "?", CONTAINER)
+CA_READ_LIKE = ("CA", "CAref", "?")
+CA_MARKED = ("CA", "CAref", CONTAINER)
 # Saved scopes a movement actor's path fills only from a walk over its country's companies, never with an actor: the
 # firm an organization's verb presses (organizations A2a, te_pa_orgv_pick's ordered_company). In the reach they are a
 # company inside that walk ("walk"), which the walker finding on the pick covers, not a reference that may hold the
@@ -996,23 +1103,44 @@ ACTOR_LIKE = ("MA", "company", "?")
 WALK_SAVED = {"te_pa_orgv_target"}
 
 
-def _gate(node: Node):
-    """'yes' / 'no' when the node is `te_pa_is_ma = yes|no` (or NOT = { te_pa_is_ma = yes|no }), else None."""
-    if node.key == GATE and node.val in ("yes", "no"):
-        return node.val
+def _gate_truth(node: Node, side: str):
+    """True or False when the node is a kind gate on THIS (`te_pa_is_ma` or `te_pa_is_ca` = yes|no, or a NOT of one)
+    read for the side's actor: a firm is neither kind, a movement actor te_pa_is_ma's, a container actor te_pa_is_ca's.
+    None for anything else."""
+    if node.key in KIND_GATES and node.val in ("yes", "no"):
+        is_kind = KIND_GATES[node.key] == SIDE_KIND[side]
+        return is_kind if node.val == "yes" else not is_kind
     if node.key == "NOT" and isinstance(node.val, list) and len(node.val) == 1:
-        g = _gate(node.val[0])
-        return {"yes": "no", "no": "yes"}.get(g)
+        t = _gate_truth(node.val[0], side)
+        return None if t is None else not t
     return None
 
 
-def _limit_gate(block) -> tuple:
-    """(has the other side's gate, is exactly this side's gate) of an if's limit, for the movement side."""
+def _names_gate(node: Node, gate: str) -> bool:
+    """The node is `gate = yes|no`, or a NOT of one."""
+    if node.key == gate and node.val in ("yes", "no"):
+        return True
+    return (node.key == "NOT" and isinstance(node.val, list) and len(node.val) == 1
+            and _names_gate(node.val[0], gate))
+
+
+def _limit_nodes(block) -> list:
+    """An if's limit's conditions ([] where it has none)."""
+    limit = next((c for c in block if c.key == "limit"), None) if isinstance(block, list) else None
+    return limit.val if limit is not None and isinstance(limit.val, list) else []
+
+
+def _limit_gate(block, side: str = "movement") -> tuple:
+    """(the limit is false for the side's actor: one of its conditions is a kind gate false for it; the limit is true for
+    it: every condition is a kind gate true for it) of an if's limit. A movement actor skips an if limited to
+    te_pa_is_ma = no and takes one limited to te_pa_is_ma = yes, so its else branches are not walked; a container actor
+    skips te_pa_is_ma = yes and te_pa_is_ca = no and takes te_pa_is_ma = no (the hazard the container side is for: a
+    kind-3 actor takes the firm's side of every gate that names only the movement) and te_pa_is_ca = yes."""
     limit = next((c for c in block if c.key == "limit"), None) if isinstance(block, list) else None
     if limit is None or not isinstance(limit.val, list):
         return False, False
-    gates = [_gate(c) for c in limit.val]
-    return "no" in gates, gates == ["yes"]
+    truths = [_gate_truth(c, side) for c in limit.val]
+    return False in truths, bool(truths) and all(t is True for t in truths)
 
 
 class Reach:
@@ -1027,31 +1155,63 @@ class Reach:
         self.writes: set = set()             # variables written in the reach
         self.loc_keys: dict = {}             # a loc field's key (LOC_FIELDS) in the reach -> first chain
         self.verbs: dict = {}                # a ledger verb the reach writes (te_pa_l_verb = N) -> first chain
-
-    def _flip(self, g):
-        return g if self.side == "movement" else {"yes": "no", "no": "yes"}.get(g, g)
+        # THIS at a root (a root's scope is the side's engine type), and the scopes that may be the actor: for an engine
+        # read the side's actor lacks, for a variable read (the data-bound rule) and for a timed mark
+        self.root_type = CONTAINER if side == "container" else MOVEMENT
+        self.actor = "CA" if side == "container" else "MA"
+        if side == "container":
+            self.like, self.read_like, self.marked = CA_LIKE, CA_READ_LIKE, CA_MARKED
+        else:
+            self.like, self.read_like, self.marked = ACTOR_LIKE, ACTOR_LIKE, ("MA", "company")
 
     def add(self, kind, what, chain, note=""):
         f = Finding(kind, what, chain[-1], tuple(chain), note)
         self.findings.setdefault(f.key, f)
 
+    def bound_token(self, tok: str) -> bool:
+        """An engine trigger or effect the side's actor lacks: on the movement side one a company has and a movement
+        does not (company_only); on the container side one a script container does not support."""
+        if self.side == "container":
+            return container_unsupported(self.engine, tok)
+        return company_only(self.engine, tok)
+
+    def bound_link(self, tok: str) -> bool:
+        if self.side == "container":
+            return link_container_unsupported(self.engine, tok)
+        return link_company_only(self.engine, tok)
+
     # -- definitions --------------------------------------------------------
     def run(self, roots: dict) -> list:
         for name, scope in roots.items():
-            sc = "MA" if scope == MOVEMENT else scope
+            sc = self.actor if scope == self.root_type else scope
             site = walk_root(self.m, name)
             if site is not None:
-                # a walk's body (the chassis's sibling walks, § 7.3): entered with its element as THIS. Only the body
-                # runs on the movement, so the definition that holds it is not counted as reached, and only what the
-                # body writes counts as written (reach_findings' data-bound rule reads r.writes alone)
+                # a walk's body (the chassis's sibling walks, § 7.3), or a block that changes scope to the actor (the
+                # container host's new record, te_pa_ca_make's scope:te_pa_ca_new): entered with its element as THIS.
+                # Only the body runs on the actor, so the definition that holds it is not counted as reached, and only
+                # what the body writes counts as written (reach_findings' data-bound rule reads r.writes alone)
                 self.walk(site[1].block or [], sc, [sc], {}, [name])
             else:
                 self.call(name, sc, {}, [])
         return list(self.findings.values())
 
+    def _ma_allowed(self, name: str, scope: str) -> bool:
+        """A movement actor's own definition the container side may enter: one of CA_SHARED_MA with a container as
+        THIS, or a country's own (COUNTRY_MA_ENTRIES, COUNTRY_MA_PATTERN) in a country's scope."""
+        if name in CA_SHARED_MA and scope in ("CA", "CAref", CONTAINER):
+            return True
+        return scope == "country" and (name in COUNTRY_MA_ENTRIES or bool(COUNTRY_MA_PATTERN.match(name)))
+
     def call(self, name: str, scope: str, args: dict, chain: list):
         d = self.m.get(name)
         if d is None:
+            return
+        if self.side == "container" and name.startswith(MA_PREFIXES) and not self._ma_allowed(name, scope):
+            # not followed: what lies beyond is the movement's own, and this call is the finding
+            f = Finding("enters_ma", name, chain[-1] if chain else name, tuple(chain) + (name,),
+                        f"a movement actor's own definition entered in the {scope} scope on a container actor's path: "
+                        "gate it on te_pa_is_ma = yes, or name it in CA_SHARED_MA with the reason a container may run it")
+            self.findings.setdefault(f.key, f)
             return
         key = (name, scope, tuple(sorted(args.items())))
         if key in self.visited:
@@ -1068,7 +1228,7 @@ class Reach:
         self.walk(body, scope, [scope], args, chain, trig=d.kind == "trigger")
 
     def _and_block_closed(self, block) -> bool:
-        return any(self._flip(_gate(c)) == "no" for c in block)
+        return any(_gate_truth(c, self.side) is False for c in block)
 
     # -- names --------------------------------------------------------------
     @staticmethod
@@ -1087,10 +1247,17 @@ class Reach:
 
     # -- scope moves --------------------------------------------------------
     def ref_scope(self, t: str) -> str:
-        """The reach's scope for a reference typed t by what the firm code stores in it."""
+        """The reach's scope for a reference typed t by what the firm code stores in it. On the container side a
+        reference the shared code fills with an actor (a company among its types, or a container beside another type)
+        may hold the container actor ("CAref"); one only containers are stored in is "container"."""
         if t == "?":
             return "?"
-        if ACTOR in t.split("|"):
+        types = t.split("|")
+        if self.side == "container":
+            if ACTOR in types or (CONTAINER in types and len(types) > 1):
+                return "CAref"
+            return t
+        if ACTOR in types:
             return "company"
         return t
 
@@ -1121,15 +1288,17 @@ class Reach:
                 if seg == "type":
                     cur = "?"
                     continue
-                if link_company_only(self.engine, seg):
+                if self.bound_link(seg):
                     self.direct(f"link:{seg}", cur, chain)
-                cur = self.w.link_out(seg)
+                # a container actor's parent is its country (te_pa_ca_make, te_pa_ca_cw_take's set_parent); the
+                # summaries give parent no output type
+                cur = "country" if seg == "parent" and cur == "CA" else self.w.link_out(seg)
             elif self.callees(seg, args):
                 for c in self.callees(seg, args):
                     self.call(c, cur, {}, chain)
                 cur = "value"
             elif seg in self.engine.triggers:
-                if company_only(self.engine, seg):
+                if self.bound_token(seg):
                     self.direct(f"engine:{seg}", cur, chain)
                 cur = "value"
             else:
@@ -1140,15 +1309,15 @@ class Reach:
 
     # -- findings -----------------------------------------------------------
     def direct(self, what: str, scope: str, chain: list, note: str = ""):
-        if scope in ACTOR_LIKE or note:
+        if scope in self.like or note:
             if scope == "walk":
                 return
-            self.add("direct", what, chain, note or f"read in the {'actor' if scope == 'MA' else scope} scope")
+            self.add("direct", what, chain, note or f"read in the {'actor' if scope == self.actor else scope} scope")
 
     def read(self, var: str, scope: str, chain: list):
         if TYPE_INDEX_VAR.match(var) and scope != "walk":
             self.add("direct", f"var:{var}", chain, "the company-type index")
-        if scope in ACTOR_LIKE:
+        if scope in self.read_like:
             self.reads.setdefault(var, chain)
 
     # -- the walk -----------------------------------------------------------
@@ -1168,7 +1337,7 @@ class Reach:
                 self.call(c, scope, {}, chain)
             return "value"
         if word in self.engine.triggers:
-            if company_only(self.engine, word):
+            if self.bound_token(word):
                 self.direct(f"engine:{word}", scope, chain)
             return "value"
         if word.startswith("building_"):
@@ -1177,8 +1346,26 @@ class Reach:
             self.direct(word, scope, chain, "a per-type generated name")
         return None
 
+    FIRM_GATE_NOTE = ("a container actor takes the firm's side of a kind gate that names only the movement: add "
+                      "te_pa_is_ca = no beside te_pa_is_ma = no, or a container branch (te_pa_is_ca = yes) before it, "
+                      "or list it in CA_ALLOW with the reason the firm's side is right for a container")
+
+    def _firm_gates(self, nodes, scope, chain):
+        """The container side: a te_pa_is_ma gate true for a container actor (te_pa_is_ma = no, or a NOT of yes) read
+        on the actor, or a reference that may hold it, with no te_pa_is_ca gate beside it. The container passes it as a
+        firm does, whatever the block holds (a firm-only block of nothing but variables writes a firm's figures on it
+        silently), so the gate itself is the finding."""
+        if self.side != "container" or scope not in ("CA", "CAref") or any(_names_gate(c, CA_GATE) for c in nodes):
+            return
+        for c in nodes:
+            if _names_gate(c, GATE) and _gate_truth(c, self.side) is True:
+                self.add("firm_gate", "te_pa_is_ma = no", chain, self.FIRM_GATE_NOTE)
+
     def walk(self, nodes, scope, stack, args, chain, trig=False):
         taken = False      # an if of this chain is taken for this side: its else branches are not
+        ma_yes = False     # the container side: an if of this chain is limited to te_pa_is_ma = yes ...
+        ca_seen = False    # ... and none to a te_pa_is_ca gate, so its else is the firm's side
+        self._firm_gates(nodes, scope, chain)
         for n in nodes:
             k, v = n.key, n.val
             if k is None:
@@ -1196,8 +1383,11 @@ class Reach:
                     self.loc_keys.setdefault(key, chain)
             # the kind gate
             if k in ("if", "trigger_if") and isinstance(v, list):
-                other, exact = _limit_gate(v) if self.side == "movement" else _limit_gate_firm(v)
+                other, exact = _limit_gate(v, self.side)
                 taken = exact
+                lim = _limit_nodes(v)
+                ma_yes = any(_names_gate(c, GATE) and _gate_truth(c, "movement") is True for c in lim)
+                ca_seen = any(_names_gate(c, CA_GATE) for c in lim)
                 if other:
                     continue
                 self.walk(v, scope, stack, args, chain, trig)
@@ -1205,11 +1395,18 @@ class Reach:
             if k in ("else_if", "else", "trigger_else_if", "trigger_else") and isinstance(v, list):
                 if taken:
                     continue
+                lim = _limit_nodes(v) if k in ("else_if", "trigger_else_if") else []
                 if k in ("else_if", "trigger_else_if"):
-                    other, exact = _limit_gate(v) if self.side == "movement" else _limit_gate_firm(v)
+                    other, exact = _limit_gate(v, self.side)
                     taken = exact
                     if other:
+                        ma_yes |= any(_names_gate(c, GATE) and _gate_truth(c, "movement") is True for c in lim)
+                        ca_seen |= any(_names_gate(c, CA_GATE) for c in lim)
                         continue
+                if (self.side == "container" and ma_yes and not ca_seen and scope in ("CA", "CAref")
+                        and not any(_names_gate(c, GATE) or _names_gate(c, CA_GATE) for c in lim)):
+                    self.add("firm_gate", f"{k} of te_pa_is_ma = yes", chain, self.FIRM_GATE_NOTE)
+                ca_seen |= any(_names_gate(c, CA_GATE) for c in lim)
                 self.walk(v, scope, stack, args, chain, trig)
                 continue
             if k in ("limit", "AND") and isinstance(v, list) and self._and_block_closed(v):
@@ -1242,6 +1439,10 @@ class Reach:
                 else:
                     self.expr(v, scope, stack, args, chain)
                 continue
+            if k in KIND_GATES and v in ("yes", "no"):
+                # a kind gate is read as one (above): its body, var:te_pa_kind ?= n, is the test of the kind, which a
+                # firm, holding no te_pa_kind, answers too, so it is not followed as a read of a field
+                continue
             cs = self.callees(k, args)
             if cs:
                 if isinstance(v, list):
@@ -1263,7 +1464,7 @@ class Reach:
                     self.expr(v, scope, stack, args, chain)
                 continue
             if self.engine.command(k) is not None:
-                if company_only(self.engine, k):
+                if self.bound_token(k):
                     self.direct(f"engine:{k}", scope, chain)
                 if k == "is_company_type":
                     self.direct(k, scope, chain, "a company type")
@@ -1294,9 +1495,11 @@ class Reach:
                     verb = next((self.subst(c.val, args) for c in v if c.key == "value" and isinstance(c.val, str)), "")
                     if NUM.match(verb):
                         self.verbs.setdefault(int(verb), chain)
-                if timed and scope in ("MA", "company"):
+                if timed and scope in self.marked:
                     self.add("timed", f"{name} ({timed[0]})", chain,
-                             "a timed mark on the actor: days/months/years never expire on a movement")
+                             "a timed mark on a container: days/months/years never expire on one (scripting_best_"
+                             "practices.md § Per-Entity State: Script Containers, rule 15)" if self.side == "container"
+                             else "a timed mark on the actor: days/months/years never expire on a movement")
             elif not k.startswith(("remove", "clear")):
                 self.read(name, scope, chain)
         for c in v:
@@ -1308,31 +1511,24 @@ class Reach:
                 self.walk(c.val, scope, stack, args, chain)
 
 
-def _limit_gate_firm(block) -> tuple:
-    """_limit_gate for the firm's side: the movement's gate is the other side."""
-    limit = next((c for c in block if c.key == "limit"), None) if isinstance(block, list) else None
-    if limit is None or not isinstance(limit.val, list):
-        return False, False
-    gates = [_gate(c) for c in limit.val]
-    return "yes" in gates, gates == ["no"]
-
-
-def writers_index(m: Model) -> dict:
+def writers_index(m: Model, scopes=(ACTOR, MOVEMENT, "?")) -> dict:
     """{variable: definitions that give it a value on an actor-like scope (a company, a political movement or one
-    unknown)}."""
+    unknown; the container side adds a container)}."""
     out: dict[str, set] = collections.defaultdict(set)
     for d in m.defs.values():
         for (var, sc), _ in d.var_writes.items():
-            if sc in (ACTOR, MOVEMENT, "?"):
+            if sc in scopes:
                 out[var].add(d.name)
     return out
 
 
-def movement_bound(m: Model, name: str, _cache: dict = {}) -> bool:
+def movement_bound(m: Model, name: str) -> bool:
     """Whether a definition cannot run on a movement actor: its own movement reach (from it, with a movement actor as
     THIS, entering only the movement's side of each kind gate) finds a direct read or a walk over companies. One that
-    does not run on the actor (a country's or a state's) is bound when the classifier binds it."""
-    key = (id(m), name)
+    does not run on the actor (a country's or a state's) is bound when the classifier binds it. Cached on the model (a
+    planted copy has its own)."""
+    _cache = m.__dict__.setdefault("_movement_bound", {})
+    key = name
     if key not in _cache:
         d = m.get(name)
         if d is None:
@@ -1345,14 +1541,39 @@ def movement_bound(m: Model, name: str, _cache: dict = {}) -> bool:
     return _cache[key]
 
 
-WALK_ROOT = re.compile(r"^(\S+)@((?:every|any|random|ordered)_\w+)#(\d+)$")
+def container_bound(m: Model, name: str) -> bool:
+    """movement_bound's rule for a container actor: a definition it cannot run. A movement actor's own (MA_PREFIXES),
+    but those CA_SHARED_MA names, which the container side never enters (its enters_ma finding); one that does not run
+    on an actor (a country's or a state's) when the classifier binds it; otherwise one whose own container reach (from
+    it, with a container actor as THIS) finds a direct read, a walk over companies or a movement's own definition.
+    Cached on the model."""
+    cache = m.__dict__.setdefault("_container_bound", {})
+    if name not in cache:
+        d = m.get(name)
+        if d is None:
+            cache[name] = False
+        elif name.startswith(MA_PREFIXES) and name not in CA_SHARED_MA:
+            cache[name] = True
+        elif d.scopes and not (d.scopes & {ACTOR, MOVEMENT, CONTAINER, "?"}):
+            cache[name] = d.cls in ("direct", "walker", "transitive")
+        else:
+            cache[name] = False          # a definition that reaches itself is not bound by the loop
+            found = Reach(m, "container").run({name: CONTAINER})
+            cache[name] = any(f.kind in ("direct", "walker", "enters_ma") for f in found)
+    return cache[name]
+
+
+# A root that names a block inside a definition rather than the definition: <definition>@<key>#<n>, the n-th block keyed
+# <key> (an iterator's walk, or a saved scope the block changes to). Plain definition names hold no "@".
+WALK_ROOT = re.compile(r"^([^@\s]+)@([^#\s]+)#(\d+)$")
 
 
 def walk_root(m: Model, name: str):
     """(definition, node) for a root that names a walk's body, ``<definition>@<iterator>#<n>``: the n-th (from 1) block
     of that iterator in the definition, in the order the text holds them; None for a plain definition's name or a site
     the definition does not hold. A chassis slice's sibling walk (``te_pa_monthly@every_political_movement#1``) is
-    rooted this way, so its body is walked with a movement actor as THIS."""
+    rooted this way, so its body is walked with a movement actor as THIS. The key may be any block's that changes scope
+    to the actor: the container host's new record is ``te_pa_ca_make@scope:te_pa_ca_new#1``."""
     mm = WALK_ROOT.match(name)
     if not mm:
         return None
@@ -1395,24 +1616,95 @@ def movement_walks(m: Model) -> dict:
     return out
 
 
-def reach_findings(m: Model, roots: dict) -> list:
-    """The movement reach's findings (direct, databound, walker, timed), each with its chain from the root. A variable
-    read on the actor is data-bound when every definition that writes it on an actor is movement-bound (above) and
-    nothing in the reach writes it. "Writes it" is what the reach itself walked (r.writes, which follows the kind gate's
-    movement side), never that a writer was entered at all: te_pa_row_sync is entered through its movement branch, and
-    a field only its firm branch writes is not written on the movement's path (the chassis S3; S2's review)."""
-    r = Reach(m, "movement")
+def reach_findings(m: Model, roots: dict, side: str = "movement") -> list:
+    """The reach's findings (direct, databound, walker, timed; on the container side enters_ma too), each with its chain
+    from the root. A variable read on the actor is data-bound when every definition that writes it on an actor is bound
+    for the side (movement_bound, container_bound) and nothing in the reach writes it; the side's own definitions
+    (te_pa_ma_*, te_pa_ca_*) are not counted among its writers. "Writes it" is what the reach itself walked (r.writes,
+    which follows the kind gate's side), never that a writer was entered at all: te_pa_row_sync is entered through its
+    movement branch, and a field only its firm branch writes is not written on the movement's path (the chassis S3;
+    S2's review)."""
+    r = Reach(m, side)
     found = r.run(roots)
-    writers = writers_index(m)
+    if side == "container":
+        own, bound, who = CA_PREFIXES, container_bound, "a container actor"
+        writers = writers_index(m, (ACTOR, MOVEMENT, CONTAINER, "?"))
+    else:
+        own, bound, who = MA_PREFIXES, movement_bound, "a movement actor"
+        writers = writers_index(m)
     for var, chain in sorted(r.reads.items()):
-        ws = {w for w in writers.get(var, set()) if not w.startswith(MA_PREFIXES)}
+        ws = {w for w in writers.get(var, set()) if not w.startswith(own)}
         if not ws or var in r.writes:
             continue
-        if all(movement_bound(m, w) for w in ws):
+        if all(bound(m, w) for w in ws):
             found.append(Finding("databound", f"var:{var}", chain[-1], tuple(chain),
-                                 "only definitions a movement actor cannot run write it: " + ", ".join(sorted(ws)[:4])
+                                 f"only definitions {who} cannot run write it: " + ", ".join(sorted(ws)[:4])
                                  + (" …" if len(ws) > 4 else "")))
     return found
+
+
+def container_list_walks(m: Model) -> set:
+    """The roots (``<definition>@<iterator>#<n>``, walk_root's numbering) of every walk over a list of container actors
+    (CA_LISTS) in the Private Actors definitions: each runs its body with a container actor as THIS, so each is a
+    container root (test_pa_actor_reach.py's CA_ROOTS)."""
+    out = set()
+    for d in m.pa_defs:
+        counts: collections.Counter = collections.Counter()
+
+        def rec(nodes):
+            for c in nodes or []:
+                if c.key and _PAIR_LIST_WALK.match(c.key) and isinstance(c.val, list):
+                    counts[c.key] += 1
+                    lname = next((x.val for x in c.val if x.key in ("variable", "list") and isinstance(x.val, str)),
+                                 None)
+                    if lname in CA_LISTS:
+                        out.add(f"{d.name}@{c.key}#{counts[c.key]}")
+                if isinstance(c.val, list):
+                    rec(c.val)
+        rec(d.node.block)
+    return out
+
+
+def reads_beyond_this_and_home(node: Node) -> list:
+    """What a definition reads or calls beyond THIS's own variables and its country's (scope:te_pa_home), as text: [] for
+    a body made only of control blocks, variable commands (has_variable, change_variable, set_variable, remove_variable,
+    and the rest of VAR_KEYS) naming a variable and taking a number, a variable of THIS (var:x) or of the country
+    (scope:te_pa_home.var:x), and blocks in scope:te_pa_home of the same. CA_SHARED_MA's rule: such a definition runs on a
+    container as it does on a movement."""
+    out = []
+    home = "scope:te_pa_home"
+
+    def value_ok(v) -> bool:
+        if not isinstance(v, str):
+            return False
+        return (bool(NUM.match(v)) or v in ("yes", "no") or re.fullmatch(r"(?:scope:te_pa_home\.)?var:\w+", v) is not None)
+
+    def rec(nodes, var_block=False):
+        for c in nodes or []:
+            k, v = c.key, c.val
+            if k is None:
+                if isinstance(v, list):
+                    rec(v)
+                elif not value_ok(v):
+                    out.append(str(v))
+                continue
+            if var_block and k == "name" and isinstance(v, str) and re.fullmatch(r"\w+", v):
+                continue
+            if k in VAR_KEYS and isinstance(v, str) and re.fullmatch(r"\w+", v):
+                continue
+            if k in VAR_KEYS and isinstance(v, list):
+                rec(v, var_block=True)
+                continue
+            if k in CONTROL or k == home or (var_block and k in ("value", "add", "subtract", "multiply", "divide",
+                                                                  "min", "max")):
+                if isinstance(v, list):
+                    rec(v)
+                elif not value_ok(v):
+                    out.append(f"{k} = {v}")
+                continue
+            out.append(f"{k} = {v if isinstance(v, str) else '{ … }'}")
+    rec(node.block or [])
+    return out
 
 
 class _FieldReach(Reach):
@@ -1471,7 +1763,9 @@ def record_field_findings(m: Model, roots: dict, mirror, derived, staged) -> lis
 
 def firm_side_findings(m: Model) -> list:
     """A call into a movement actor's own definitions from a firm's side: outside the movement side of a kind gate,
-    a political movement's scope (an iterator over movements) or a movement on-action."""
+    a political movement's scope (an iterator over movements) or a movement on-action. A CA_SHARED_MA definition
+    called in a container's scope (te_pa_ca_resume's walk over its container actors) passes: the container side holds
+    those calls (its enters_ma finding, and the rule test_pa_actor_reach.py holds each such definition to)."""
     found = []
     for d in m.pa_defs:
         if d.name.startswith(MA_PREFIXES):
@@ -1496,9 +1790,57 @@ class _CallSpy(Reach):
     def call(self, name, scope, args, chain):
         if (name in COUNTRY_MA_ENTRIES or COUNTRY_MA_PATTERN.match(name)) and scope == "country":
             return
+        if name in CA_SHARED_MA and scope == CONTAINER:
+            return
         if name.startswith(MA_PREFIXES) and scope not in (MOVEMENT,):
             self.calls_into_ma.append(Finding("firm_enters_ma", name, chain[-1], tuple(chain) + (name,),
                                               f"called in the {scope} scope, outside the movement side of a kind gate"))
+
+    def direct(self, *a, **k):
+        pass
+
+    def read(self, *a, **k):
+        pass
+
+    def add(self, *a, **k):
+        pass
+
+
+def enters_ca_findings(m: Model) -> list:
+    """A call into a container actor's own definitions (te_pa_ca_*) from a firm's side or a movement's (each Private
+    Actors definition not the container's own, walked once on each side, so each skips the te_pa_is_ca = yes side of a
+    kind gate): outside a container's scope (a walk over a list of them, a saved container actor), or, for the
+    country's steps (COUNTRY_CA_ENTRIES), a country's scope. A Finding of kind "enters_ca"."""
+    found = []
+    for d in m.pa_defs:
+        if d.name.startswith(CA_PREFIXES):
+            continue
+        for side in ("firm", "movement"):
+            r = _CaCallSpy(m, side)
+            for s in sorted(d.scopes) or ["?"]:
+                r.walk(d.node.block or [], s, [s], {}, [d.name])
+            found += r.calls_into_ca
+    return list({f.key: f for f in found}.values())
+
+
+class _CaCallSpy(Reach):
+    """One side (the firm's or the movement's), one definition at a time: records each call into a container actor's
+    own definitions from a scope other than a container's (or a country's, for COUNTRY_CA_ENTRIES), without following
+    calls."""
+
+    def __init__(self, m: Model, side: str):
+        super().__init__(m, side)
+        self.calls_into_ca: list = []
+
+    def call(self, name, scope, args, chain):
+        if not name.startswith(CA_PREFIXES) or scope == CONTAINER:
+            return
+        if name in COUNTRY_CA_ENTRIES and scope == "country":
+            return
+        self.calls_into_ca.append(Finding(
+            "enters_ca", name, chain[-1], tuple(chain) + (name,),
+            f"called on the {self.side}'s side in the {scope} scope: a container actor's own definition runs in a "
+            "container's scope, behind te_pa_is_ca = yes, or (a country's step, COUNTRY_CA_ENTRIES) in a country's"))
 
     def direct(self, *a, **k):
         pass
@@ -1550,7 +1892,8 @@ def ma_gui_bodies(root: str, gui_roots, types: dict | None = None) -> dict:
     return out
 
 
-def text_set(m: Model, roots: dict, gui_roots, loc: dict | None = None, types: dict | None = None) -> dict:
+def text_set(m: Model, roots: dict, gui_roots, loc: dict | None = None, types: dict | None = None,
+             side: str = "movement") -> dict:
     """{loc key: chain} of the text a movement actor's path reaches, each key with the first chain to it: (1) the loc
     fields (LOC_FIELDS) of what the movement reach walks; (2) the ledger lines of the verbs it writes (te_pa_l_verb =
     N, its arguments put in), which are what te_pa_ledger_line renders for its entries, and the fallback; (3) the keys
@@ -1559,11 +1902,12 @@ def text_set(m: Model, roots: dict, gui_roots, loc: dict | None = None, types: d
     then every key those splice ($key$), name ('key'), render through GetCustom, ask a scripted GUI's tooltip for
     (with the scripted GUIs that markup sets as a datacontext), hover inline (#tooltippable;tooltip:<key>) or link as
     a concept in either form (its name and its description), all the way down. te_pa_ledger_line renders only the
-    reached verbs' lines here: the firms' verbs are never a movement actor's. types: as ma_gui_bodies."""
+    reached verbs' lines here: the firms' verbs are never a movement actor's. types: as ma_gui_bodies. side: the reach
+    the roots are walked on ("container" for a container actor's: CA_ROOTS and the GUI types that draw one)."""
     import gui_test_helpers as g
     root = str(m.root)
     loc = g.load_loc(str(m.root / "localization" / "english")) if loc is None else loc
-    r = Reach(m, "movement")
+    r = Reach(m, side)
     r.run(roots)
     custom = g.custom_loc(root)
     custom[LEDGER_LINE] = sorted(k for k in custom.get(LEDGER_LINE, ())
@@ -1612,13 +1956,14 @@ def gui_company_reads(m: Model, gui_roots, types: dict | None = None) -> list:
     return list({f.key: f for f in found}.values())
 
 
-def text_findings(m: Model, roots: dict, gui_roots, loc: dict | None = None, tset: dict | None = None) -> list:
+def text_findings(m: Model, roots: dict, gui_roots, loc: dict | None = None, tset: dict | None = None,
+                  side: str = "movement") -> list:
     """A key of the text set (text_set, or tset when given) whose text names a firm or a company (FIRM_WORD in its
     words) or reads a company (COMPANY_READ in its [..] expressions), as a Finding of kind "text" keyed ("text",
-    "text set", key), with the chain that reaches it."""
+    "text set", key), with the chain that reaches it. side: as text_set."""
     import gui_test_helpers as g
     loc = g.load_loc(str(m.root / "localization" / "english")) if loc is None else loc
-    tset = text_set(m, roots, gui_roots, loc) if tset is None else tset
+    tset = text_set(m, roots, gui_roots, loc, side=side) if tset is None else tset
     found = []
     for key, chain in sorted(tset.items()):
         txt = loc.get(key, "")
@@ -1725,22 +2070,43 @@ def ledger_compare_findings(root, texts: dict | None = None) -> list:
 # movement actors' lines out and then compared every firm's line with the spender, a political movement since an
 # organization's Campaign, and the engine logged a type error at each. Here each condition that must hold before the
 # comparison (the walk's limit up to it, and the limits of the if, else_if and else blocks around the walk) narrows the
-# pairs (the line's kind, the other side's kind), 'f' a firm and 'm' a movement actor, that can reach it, and neither
-# mixed pair may. A condition is read as two sets, the pairs for which it can be true and those for which it can be
-# false, so a NOT or an else is read soundly.
-_PAIR_ALL = frozenset((line, other) for line in "fm" for other in "fm")
-_PAIR_MIXED = frozenset({("f", "m"), ("m", "f")})
+# pairs (the line's kind, the other side's kind), 'f' a firm, 'm' a movement actor and 'c' a container actor (Phase 1's
+# container host), that can reach it, and no mixed pair may. A condition is read as two sets, the pairs for which it can
+# be true and those for which it can be false, so a NOT or an else is read soundly.
+_PAIR_KINDS = "fmc"
+_PAIR_ALL = frozenset((line, other) for line in _PAIR_KINDS for other in _PAIR_KINDS)
+_PAIR_MIXED = frozenset(p for p in _PAIR_ALL if p[0] != p[1])
 _PAIR_NONE = (_PAIR_ALL, _PAIR_ALL)                  # a condition that tests neither kind
+_PAIR_NAMES = {"f": "firm", "m": "movement actor", "c": "container actor"}
 _PAIR_CONTROL = {"if", "else_if", "else", "AND", "OR", "NOT", "NOR", "NAND", "while", "trigger", "effect"}
 _PAIR_WALK_KEYS = {"variable", "limit", "count", "percent", "order_by", "position", "min", "max", "check_range_bounds"}
 _PAIR_LIST_WALK = re.compile(r"^(every|ordered|any|random)_in_list$")
+# What te_pa_l_is_ma_value reads on a line of each kind (te_pa_ledger_values.txt: 1 a movement actor's, -1 a container
+# actor's, 0 a firm's), and the comparisons a reader makes of it.
+_IS_MA_VALUE = {"f": 0, "m": 1, "c": -1}
+_PAIR_CMP = {"=": lambda a, b: a == b, "?=": lambda a, b: a == b, "==": lambda a, b: a == b,
+             "!=": lambda a, b: a != b, ">": lambda a, b: a > b, ">=": lambda a, b: a >= b,
+             "<": lambda a, b: a < b, "<=": lambda a, b: a <= b}
 
 
-def _pair_side(side: str, kind: str) -> tuple:
-    """An exact test that the line ("line") or the other side ("other") is of kind 'f' or 'm': (can be true, can be
-    false)."""
-    yes = frozenset(p for p in _PAIR_ALL if p[0 if side == "line" else 1] == kind)
+def _pair_side(side: str, kinds: str) -> tuple:
+    """An exact test that the line ("line") or the other side ("other") is of one of kinds ('f', 'm', 'c', or several,
+    as "fc"): (can be true, can be false)."""
+    yes = frozenset(p for p in _PAIR_ALL if p[0 if side == "line" else 1] in kinds)
     return yes, _PAIR_ALL - yes
+
+
+def verb_kind(n: int):
+    """The kind whose lines alone carry ledger verb n (te_pa_ledger_effects.txt's header): 'f' a firm's below 300 but
+    the shared posture's 14-16, 'm' a movement actor's 300-699, 'c' a container actor's 700-999 (700-719 the container
+    host's, 720-999 kept for Phase 2's and Phase 3's types); None for a shared verb or a code no range holds."""
+    if n < 300:
+        return None if n in SHARED_VERBS else "f"
+    if n < 700:
+        return "m"
+    if n < 1000:
+        return "c"
+    return None
 
 
 def _pair_ref(word: str, root_is_this: bool) -> str:
@@ -1758,24 +2124,21 @@ def _pair_cond(node: Node, other: str, path, rit: bool) -> tuple:
     """(can be true, can be false) of a condition, for the other side at path `other`, the condition at scope `path`
     (None where unknown)."""
     k, v, op = node.key, node.val, node.op
-    if k == "var:te_pa_l_akind" and op in ("=", "?=") and v == "2":
-        return _pair_side("line", "m")
+    # te_pa_l_akind: 2 a movement actor's line, 3 a container actor's, unset a firm's
+    if k == "var:te_pa_l_akind" and op in ("=", "?=") and v in ("2", "3"):
+        return _pair_side("line", "m" if v == "2" else "c")
     if k == "has_variable" and v == "te_pa_l_akind":
-        return _pair_side("line", "m")
-    if k == "te_pa_l_is_ma_value" and isinstance(v, str):
-        if (op == ">" and v == "0") or (op in ("=", "?=", ">=") and v == "1"):
-            return _pair_side("line", "m")
-        if (op in ("=", "?=", "<=") and v == "0") or (op == "<" and v == "1"):
-            return _pair_side("line", "f")
+        return _pair_side("line", "mc")
+    if k == "te_pa_l_is_ma_value" and isinstance(v, str) and NUM.match(v) and op in _PAIR_CMP:
+        return _pair_side("line", "".join(x for x in _PAIR_KINDS if _PAIR_CMP[op](_IS_MA_VALUE[x], float(v))))
     if k == "var:te_pa_l_verb" and op in ("=", "?=") and isinstance(v, str) and NUM.match(v):
-        n = int(float(v))
-        # true only on a line of the kind that writes the verb; false on either
-        if n >= 300:
-            return _pair_side("line", "m")[0], _PAIR_ALL
-        if n not in SHARED_VERBS:
-            return _pair_side("line", "f")[0], _PAIR_ALL
-    if k == GATE and v in ("yes", "no") and path is not None and path == other:
-        return _pair_side("other", "m" if v == "yes" else "f")
+        kind = verb_kind(int(float(v)))
+        # true only on a line of the kind that writes the verb; false on any
+        if kind:
+            return _pair_side("line", kind)[0], _PAIR_ALL
+    if k in KIND_GATES and v in ("yes", "no") and path is not None and path == other:
+        kind = KIND_GATES[k]
+        return _pair_side("other", kind if v == "yes" else _PAIR_KINDS.replace(kind, ""))
     if isinstance(v, list):
         if k in ("AND", "limit"):
             return _pair_conj(v, other, path, rit)
@@ -1873,30 +2236,31 @@ class _PairWalk:
                 continue
             o = _pair_ref(other, self.rit)
             kind = _ref_kind(other, "", self.ref_kinds, {})
-            allowed = {"company": _pair_side("other", "f")[0], "movement": _pair_side("other", "m")[0]}.get(
-                kind, _PAIR_ALL)
+            allowed = {"company": _pair_side("other", "f")[0], "movement": _pair_side("other", "m")[0],
+                       "container": _pair_side("other", "c")[0]}.get(kind, _PAIR_ALL)
             for lim, lpath, as_false in outer:
                 t, f = _pair_conj(lim, o, lpath, self.rit)
                 allowed &= f if as_false else t
             allowed &= _pair_conj(conds[:i], o, None, self.rit)[0]
             if allowed & _PAIR_MIXED:
-                mixed = " and ".join(f"a {'firm' if a == 'f' else 'movement actor'}'s line with a "
-                                     f"{'firm' if b == 'f' else 'movement actor'}"
+                mixed = " and ".join(f"a {_PAIR_NAMES[a]}'s line with a {_PAIR_NAMES[b]}"
                                      for a, b in sorted(allowed & _PAIR_MIXED))
                 self.found.append(Finding(
                     "kind_pair", f"var:te_pa_l_actor = {other}", self.where, (self.rel, self.where),
                     f"{other} ({kind or 'not in the kind table'}) can be compared as {mixed}: test the line's kind and "
-                    "the other side's together before the comparison (te_pa_ledger_add_replacing's OR of two ANDs)"))
+                    "the other side's together before the comparison (te_pa_ledger_add_replacing's OR: a line of each "
+                    "kind with the other side of that kind, a firm's te_pa_is_ma = no and te_pa_is_ca = no)"))
 
 
 def ledger_pair_findings(root, ref_kinds: dict, texts: dict | None = None) -> list:
     """Each comparison of a ledger line's actor (var:te_pa_l_actor) in a walk over te_pa_ledger or te_pa_ledger_view
     that can run with the line and the other side of different kinds is a Finding of kind "kind_pair" (#2321). The
-    other side's kind is ref_kinds' (test_pa_actor_reach.py's kind table: "company", "movement", or "either", which
-    anything the table lacks is taken to be), narrowed by the walk's limit before the comparison and the limits of the
-    if, else_if and else blocks around the walk: te_pa_is_ma on the other side (inside its own scope block, or bare
-    where the block's scope is that side), and te_pa_l_akind, te_pa_l_is_ma_value or a verb only one kind writes on the
-    line. texts: {path relative to root: text} to read instead of the files (a test plants one)."""
+    other side's kind is ref_kinds' (test_pa_actor_reach.py's kind table: "company", "movement", "container", or
+    "either", any of the three, which anything the table lacks is taken to be), narrowed by the walk's limit before the
+    comparison and the limits of the if, else_if and else blocks around the walk: te_pa_is_ma and te_pa_is_ca on the
+    other side (inside its own scope block, or bare where the block's scope is that side), and te_pa_l_akind,
+    te_pa_l_is_ma_value or a verb only one kind writes on the line. texts: {path relative to root: text} to read instead
+    of the files (a test plants one)."""
     root = Path(root)
     if texts is None:
         texts = {}
@@ -1918,28 +2282,32 @@ def ledger_pair_findings(root, ref_kinds: dict, texts: dict | None = None) -> li
 # that holds a firm logs a script error at each evaluation where the two differ in type
 # ---------------------------------------------------------------------------------------------------------------
 
-KINDS = ("company", "movement", "either")
+KINDS = ("company", "movement", "container", "either")
 _REF = re.compile(r"^(?:(?:scope|var|root|prev|this|owner)[\w:.]*|scope:\w+(?:\.[\w:]+)*)$")
 # te_pa_rv_by_firm and te_pa_rv_by_org (organizations A2a): a holding's author's own kind (its te_pa_kind, read
 # through ?= as a test of that scope), which a reader of te_pa_rv_<h>_by tests before comparing it with a firm or a
 # movement.
-_KIND_TOKENS = ("te_pa_is_ma", "te_pa_l_akind", "te_pa_l_is_ma_value", "te_pa_rv_by_firm", "te_pa_rv_by_org")
-_ROW_LISTS = {"te_pa_rows": "company", "te_pa_ma_rows": "movement"}
+_KIND_TOKENS = ("te_pa_is_ma", "te_pa_is_ca", "te_pa_l_akind", "te_pa_l_is_ma_value", "te_pa_rv_by_firm",
+                "te_pa_rv_by_org")
+_ROW_LISTS = {"te_pa_rows": "company", "te_pa_ma_rows": "movement", "te_pa_ca_rows": "container"}
+# The kinds of the kind table a side's actor may be stored under.
+_SIDE_KINDS = {"movement": ("movement", "either"), "container": ("container", "either")}
 
 
 class _StoreReach(Reach):
-    """The movement reach, recording each saved scope set while the actor is THIS and each variable given the actor as
-    its value (THIS while the actor is THIS, or a saved scope that holds it): where a movement actor is stored."""
+    """A side's reach (the movement's, or the container's), recording each saved scope set while the actor is THIS and
+    each variable given the actor as its value (THIS while the actor is THIS, or a saved scope that holds it): where an
+    actor of the side's kind is stored."""
 
-    def __init__(self, m: Model):
-        super().__init__(m, "movement")
+    def __init__(self, m: Model, side: str = "movement"):
+        super().__init__(m, side)
         self.saved_actor: dict = {}          # saved scope -> first chain
         self.var_actor: dict = {}            # variable -> first chain
-        self.firm_only: list = []            # refs a limit above has held to a firm (`X ?= { te_pa_is_ma = no }`)
+        self.firm_only: list = []            # refs a limit above has held to another kind (`X ?= { te_pa_is_ma = no }`)
         self.created = _created_scopes(m)
 
     def walk(self, nodes, scope, stack, args, chain, trig=False):
-        if scope == "MA":
+        if scope == self.actor:
             for n in nodes or []:
                 if n.key in ("save_scope_as", "save_temporary_scope_as") and isinstance(n.val, str):
                     name = self.subst(n.val, args)
@@ -1947,7 +2315,7 @@ class _StoreReach(Reach):
                         self.saved_actor.setdefault(name, tuple(chain))
         limit = next((n for n in nodes or [] if n.key == "limit" and isinstance(n.val, list)), None)
         held = [c.key for c in (limit.val if limit else []) if c.key and isinstance(c.val, list) and c.op in ("=", "?=")
-                and any(g.key == GATE and g.val == "no" for g in c.val)]
+                and any(_gate_truth(g, self.side) is False for g in c.val)]
         self.firm_only += held
         try:
             return super().walk(nodes, scope, stack, args, chain, trig)
@@ -1958,7 +2326,7 @@ class _StoreReach(Reach):
         if k == "set_variable" and isinstance(v, list):
             name = next((self.subst(c.val, args) for c in v if c.key == "name" and isinstance(c.val, str)), None)
             val = next((self.subst(c.val, args) for c in v if c.key == "value" and isinstance(c.val, str)), "")
-            holds = (val.lower() == "this" and scope == "MA") or (
+            holds = (val.lower() == "this" and scope == self.actor) or (
                 val.startswith("scope:") and "." not in val and val[6:] in self.saved_actor)
             if name and holds and val not in self.firm_only:
                 self.var_actor.setdefault(name, tuple(chain))
@@ -1980,19 +2348,20 @@ def _created_scopes(m: Model) -> set:
     return out
 
 
-def actor_store_findings(m: Model, roots: dict, ref_kinds: dict) -> list:
-    """Every saved scope and variable the movement path stores a movement actor in is in the kind table as "movement" or
-    "either" (a Finding of kind "kind_table" where it is missing or says "company"), so a reference a slice opens to a
-    movement actor is classed when it is opened; and every row of the table names a kind of KINDS."""
-    r = _StoreReach(m)
+def actor_store_findings(m: Model, roots: dict, ref_kinds: dict, side: str = "movement") -> list:
+    """Every saved scope and variable the side's path (the movement's from its roots, or the container's) stores its
+    actor in is in the kind table as that kind ("movement", "container") or "either" (a Finding of kind "kind_table"
+    where it is missing or says another), so a reference a slice opens to an actor is classed when it is opened; and
+    every row of the table names a kind of KINDS."""
+    r = _StoreReach(m, side)
     r.run(roots)
     found = []
     for (kind, name), chain in sorted([(("scope", n), c) for n, c in r.saved_actor.items()]
                                       + [(("var", n), c) for n, c in r.var_actor.items()]):
         got = ref_kinds.get((kind, name))
-        if got not in ("movement", "either"):
+        if got not in _SIDE_KINDS[side]:
             found.append(Finding("kind_table", f"{kind}:{name}", chain[-1] if chain else "?", chain,
-                                 f"a movement actor is stored here, and the kind table says {got or 'nothing'}"))
+                                 f"a {side} actor is stored here, and the kind table says {got or 'nothing'}"))
     for key, kind in ref_kinds.items():
         if kind not in KINDS:
             found.append(Finding("kind_table", f"{key[0]}:{key[1]}", "the table", (), f"no such kind: {kind}"))
@@ -2022,8 +2391,8 @@ def _has_kind_test(node: Node) -> bool:
         if isinstance(n.val, str):
             if any(t in n.val for t in _KIND_TOKENS):
                 return True
-            if n.key == "var:te_pa_l_verb" and n.val.isdigit() and int(n.val) < 300 and int(n.val) not in SHARED_VERBS:
-                return True
+            if n.key == "var:te_pa_l_verb" and n.val.isdigit() and verb_kind(int(n.val)) is not None:
+                return True             # a verb only one kind writes (verb_kind: a firm's, a movement's, a container's)
         return isinstance(n.val, list) and any(rec(c) for c in n.val)
     return rec(node)
 
@@ -2038,8 +2407,8 @@ def _compare_walk(nodes, this, tested, ctx, ref_kinds, d, found, chain):
             if a and b and a != b and not tested:
                 found.append(Finding("kind_compare", f"{n.key} {n.op} {n.val}", d.name, chain,
                                      f"a reference that may hold a {a} compared with one that holds a {b}, with no "
-                                     "test of the kind before it (te_pa_is_ma, te_pa_l_akind, te_pa_l_is_ma_value, or "
-                                     "a verb only a firm writes)"))
+                                     "test of the kind before it (te_pa_is_ma, te_pa_is_ca, te_pa_l_akind, "
+                                     "te_pa_l_is_ma_value, or a verb only one kind writes)"))
         if isinstance(n.val, list):
             inner_ctx = ctx
             lname = next((c.val for c in n.val if c.key in ("variable", "list") and isinstance(c.val, str)), None)
@@ -2051,18 +2420,20 @@ def _compare_walk(nodes, this, tested, ctx, ref_kinds, d, found, chain):
             tested = True
 
 
-def kind_compare_table_findings(m: Model, roots: dict, ref_kinds: dict, texts: dict | None = None) -> list:
-    """The kind table's comparison rule (S3's review; the chassis S4). Over the definitions the movement roots reach,
-    and every Private Actors definition (and custom loc) that names a reference the table calls "either" or
-    "movement", a comparison (= or ?=) of two references of different kinds (an "either" with a "company" or a
-    "movement", a "movement" with a "company") with no test of the kind before it in its block or an enclosing one is a
-    Finding of kind "kind_compare". THIS is "either" in a shared definition the roots reach, "movement" in a movement
-    actor's own, "company" in a firm's own; inside a block that changes scope it is unknown. A walk over te_pa_rows or
-    te_pa_ma_rows gives its rows' te_pa_r_firm that list's kind. texts: {path relative to the root: text} whose
+def kind_compare_table_findings(m: Model, roots: dict, ref_kinds: dict, texts: dict | None = None,
+                                side: str = "movement") -> list:
+    """The kind table's comparison rule (S3's review; the chassis S4). Over the definitions the side's roots reach (the
+    movement's, or the container's), and every Private Actors definition (and custom loc) that names a reference the
+    table calls "either", "movement" or "container", a comparison (= or ?=) of two references of different kinds (an
+    "either" with a "company", a "movement" or a "container", or two of those three) with no test of the kind before it
+    in its block or an enclosing one is a Finding of kind "kind_compare". THIS is "either" in a shared definition the
+    roots reach, "movement" in a movement actor's own, "container" in a container actor's own run in its scope,
+    "company" in a firm's own; inside a block that changes scope it is unknown. A walk over te_pa_rows, te_pa_ma_rows or
+    te_pa_ca_rows gives its rows' te_pa_r_firm that list's kind. texts: {path relative to the root: text} whose
     definitions are read instead of the mod's (a test plants one)."""
-    r = Reach(m, "movement")
+    r = Reach(m, side)
     r.run(roots)
-    either = {f"{k}:{n}" for (k, n), kind in ref_kinds.items() if kind in ("either", "movement")}
+    either = {f"{k}:{n}" for (k, n), kind in ref_kinds.items() if kind in ("either", "movement", "container")}
     found: list = []
     defs = m.pa_defs
     if texts is not None:
@@ -2082,6 +2453,8 @@ def kind_compare_table_findings(m: Model, roots: dict, ref_kinds: dict, texts: d
             continue
         if d.name.startswith(MA_PREFIXES):
             this = "movement"
+        elif d.name.startswith(CA_PREFIXES):
+            this = "container" if d.scopes == {CONTAINER} else ""
         elif reached:
             this = "either"
         elif d.scopes == {ACTOR}:
@@ -2129,8 +2502,14 @@ def main(argv=None) -> int:
                 + ledger_pair_findings(m.root, t.REF_KINDS)
                 + record_field_findings(m, t.MA_ROOTS, *t.ma_field_lists())
                 + actor_store_findings(m, t.MA_ROOTS, t.REF_KINDS)
-                + kind_compare_table_findings(m, t.MA_ROOTS, t.REF_KINDS))
-    allow = {**t.ALLOW, **t.TEXT_ALLOW, **t.KIND_ALLOW}
+                + kind_compare_table_findings(m, t.MA_ROOTS, t.REF_KINDS)
+                # the container side (Phase 1's container host)
+                + reach_findings(m, t.CA_ROOTS, "container") + enters_ca_findings(m)
+                + text_findings(m, t.CA_ROOTS, t.CA_GUI_ROOTS, side="container")
+                + gui_company_reads(m, t.CA_GUI_ROOTS)
+                + actor_store_findings(m, t.CA_ROOTS, t.REF_KINDS, "container")
+                + kind_compare_table_findings(m, t.CA_ROOTS, t.REF_KINDS, side="container"))
+    allow = {**t.ALLOW, **t.TEXT_ALLOW, **t.KIND_ALLOW, **t.CA_ALLOW, **t.CA_TEXT_ALLOW}
     left, unused = allowed(findings, allow)
     for f in findings:
         print(("allowed  " if f.key in allow else "FINDING  ") + str(f))

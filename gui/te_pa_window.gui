@@ -3,6 +3,7 @@
 ### contract) and a firm's page, section by section (te_pa_page_*). A
 ### holding's card is in gui/te_pa_cards.gui, the grant picker's shapes in
 ### gui/te_pa_grants.gui, a movement actor's page in gui/te_pa_movement.gui,
+### a container actor's in gui/te_pa_ca.gui,
 ### and what more than one of them draws in gui/te_pa_widgets.gui, which
 ### lists the library. The data every page reads: gui/te_pa_tab.gui's
 ### header. System: docs/systems/mod_systems/private_actors.md § The Window.
@@ -149,6 +150,9 @@ types te_pa_window_types
 						### The chassis S3: the movement actors above the firms, under their
 						### own heading, only while the country has one.
 						te_pa_ma_actor_list = {}
+						### Phase 1's container host: the container actors under the
+						### movements, under their own heading, only while the country has one.
+						te_pa_ca_actor_list = {}
 						widget = {
 							size = { 212 30 }
 
@@ -232,7 +236,7 @@ types te_pa_window_types
 
 						te_pa_note = {
 							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_focus') )]"
-							text = "[SelectLocalization( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ), 'te_pa_aw_pick', 'te_pa_ma_aw_pick' )]"
+							text = "[SelectLocalization( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ), SelectLocalization( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ), 'te_pa_aw_pick', 'te_pa_ma_aw_pick' ), 'te_pa_ca_aw_pick' )]"
 						}
 						### The QoL pass's cross-links: another country's firm, read-only
 						### (te_pa_firm_view_button). Its row is the one item of our own
@@ -307,6 +311,28 @@ types te_pa_window_types
 									ignoreinvisible = yes
 
 									te_pa_ma_page = {}
+								}
+							}
+						}
+						### Phase 1's container host: a container actor's page, from its own
+						### list (te_pa_ca_rows), built only while the focus names it. Its
+						### focus key is its name (te_pa_ca_name, by its type) after the
+						### prefix 'te_pa_ca:', so it never matches a firm's or a movement's
+						### name (gui/te_pa_ca.gui's contract).
+						flowcontainer = {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
+							datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							item = {
+								flowcontainer = {
+									datacontext = "[Scope.GetScriptContainer]"
+									visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') ) )]"
+									direction = vertical
+									ignoreinvisible = yes
+
+									te_pa_ca_page = {}
 								}
 							}
 						}

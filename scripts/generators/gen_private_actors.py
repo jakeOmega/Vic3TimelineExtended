@@ -6279,13 +6279,16 @@ PV_PREAMBLE = """\
 # 1 + te_pa_pv_tf_revoke_rise), a privilege's part of Entrenchment (te_pa_gen_pv_part_<id>) and its revocation multiple
 # (te_pa_gen_pv_rv_mult_<id>: the revocation tenure factor times 1 + the actor's other Entrenchment over
 # te_pa_pv_fallout_div, so a lone fresh grant costs its base, § 5.5). Per actor, dispatched by kind (te_pa_is_ma):
-# Entrenchment, Burden, the privileges held and the upkeep on each axis. The figures the table holds are here as
+# Entrenchment, Burden, the privileges held and the upkeep on each axis; a container actor (te_pa_is_ca, the
+# container host) takes neither branch and reads 0, holding no grant. The figures the table holds are here as
 # constants (te_pa_gen_pv_<id>_<what>); the curves are te_pa_pv_values.txt's.
 """
 
 
 def _pv_kind_test(kind: str) -> str:
-    return "te_pa_is_ma = no" if kind == "firm" else "te_pa_is_ma = yes"
+    """A branch's kind gate: a firm's names the container actor too (te_pa_is_ca = no), which would otherwise take
+    it as a firm (the reach analysis's container side, test_pa_actor_reach.py)."""
+    return "te_pa_is_ma = no te_pa_is_ca = no" if kind == "firm" else "te_pa_is_ma = yes"
 
 
 def _pv_by_kind(lines_for) -> list:
@@ -7128,21 +7131,32 @@ def _pv_row_fields(g) -> list:
 
 def render_pv_row_copy() -> list:
     """The grants card's row fields, copied from the actor (scope:te_pa_sync_firm) at each sync: Entrenchment, Burden,
-    the grants held, Favor's resting level, and for each grant whether it is held, its years, its upkeep and its revocation cost now. Every
-    grant of every kind, so the effect needs no branch: a grant of the other kind reads 0."""
+    the grants held, Favor's resting level, and for each grant whether it is held, its years, its upkeep and its
+    revocation cost now. Every grant of every kind is set on the row, but a grant's values are read only on an actor of
+    its kind (_pv_kind_test), and a grant of the other kind is set to 0 unread (#2499): Public Funding's upkeep reads a
+    political movement's support and is_being_suppressed, which a firm's sync evaluated on the company."""
     fields = [("te_pa_r_pv_e", "te_pa_gen_pv_entr_value"), ("te_pa_r_pv_b", "te_pa_gen_pv_burden_value"),
               ("te_pa_r_pv_n", "te_pa_gen_pv_held_n"), ("te_pa_r_pv_priv_n", "te_pa_gen_pv_priv_n"),
               # Favor's resting level (§ 5.4), which its row's Favor hover names
               ("te_pa_r_fv_rest", "te_pa_fv_rest_value")]
+    by_kind = {}
     for g in cfg.PV_GRANTS:
-        fields += [(f"te_pa_r_pv_{g.id}{suffix}", value) for suffix, value in _pv_row_fields(g)]
+        by_kind.setdefault(g.kind, []).extend((f"te_pa_r_pv_{g.id}{suffix}", value) for suffix, value in _pv_row_fields(g))
     lines = _comment(
         "Privileges and Liabilities (private_actors_config.PV_GRANTS). A row's scope (scope:te_pa_sync_firm its actor, "
         "te_pa_row_sync and te_pa_org_row_copy): the grants card's fields (§ 11), each read on the actor as a saved "
-        "value and set on the row.")
+        "value and set on the row. A grant's values are read only on an actor of its kind; the other kind's grants "
+        "read 0 (#2499).")
     lines += ["te_pa_gen_pv_row_copy = {", "\tscope:te_pa_sync_firm = {"]
     lines += [f"\t\tsave_scope_value_as = {{ name = {var}_now value = {value} }}" for var, value in fields]
+    for kind, kind_fields in by_kind.items():
+        lines += ["\t\tif = {", f"\t\t\tlimit = {{ {_pv_kind_test(kind)} }}"]
+        lines += [f"\t\t\tsave_scope_value_as = {{ name = {var}_now value = {value} }}" for var, value in kind_fields]
+        lines += ["\t\t}", "\t\telse = {"]
+        lines += [f"\t\t\tsave_scope_value_as = {{ name = {var}_now value = 0 }}" for var, _ in kind_fields]
+        lines += ["\t\t}"]
     lines += ["\t}"]
+    fields += [field for kind_fields in by_kind.values() for field in kind_fields]
     lines += [f"\tset_variable = {{ name = {var} value = scope:{var}_now }}" for var, _ in fields]
     lines += ["}"]
     return lines

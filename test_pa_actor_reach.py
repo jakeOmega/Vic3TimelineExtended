@@ -138,6 +138,58 @@ MA_ROOTS = {
     "te_pa_org_slot_evict@every_political_movement#1": PM,
 }
 
+CA = "container"
+
+# The container roots (Private Actors Phase 1, the container host: docs/superpowers/plans/2026-12-09-pa-container-host.md
+# Task 3), entered with a container actor as THIS: a script container holding a record, te_pa_kind 3, its country its
+# parent (te_pa_ca_effects.txt). Each type Phase 2 and Phase 3 build adds its own turn, quarter and verbs here.
+CA_ROOTS = {
+    # the Funds rate's and Standing's dispatchers (their container branches, te_pa_ca_income_year and
+    # te_pa_ca_stand_neutral), as MA_ROOTS' S1 roots the movement's
+    "te_pa_funds_year": CA,
+    "te_pa_stand_neutral_now": CA,
+    # its making (te_pa_ca_make's body in the new container: the record's fields, its seat, its starting Funds, the
+    # ledger's 700, its row) and its ending (701, its lines marked gone, its row destroyed), its seat, and whether its
+    # type is hosted
+    "te_pa_ca_make@scope:te_pa_ca_new#1": CA,
+    "te_pa_ca_end": CA,
+    "te_pa_ca_seat": CA,
+    "te_pa_ca_hosted": CA,
+    # its turn, its quarter and its row's copy (te_pa_row_sync's container branch)
+    "te_pa_ca_turn": CA,
+    "te_pa_ca_quarter_one": CA,
+    "te_pa_ca_row_copy": CA,
+    # the country's steps' walks over its container actors (CA_LISTS; ContainerReachTest holds every such walk to this
+    # table): the month's hosted test, the ending of an actor no longer hosted and the turn's countdown; the quarter's;
+    # the rows' rebuild; the teardown's walk of the actors (its first two walk the rows); the resume's stamps; a
+    # revolution's winner taking the loser's (te_pa_ca_cw_take: each re-seated on the winner); the prune's test and its
+    # two rebuilding walks; and the trigger whether a type is held
+    "te_pa_ca_monthly@every_in_list#1": CA,
+    "te_pa_ca_monthly@every_in_list#2": CA,
+    "te_pa_ca_monthly@every_in_list#3": CA,
+    "te_pa_ca_quarter@every_in_list#1": CA,
+    "te_pa_ca_rows_check@every_in_list#1": CA,
+    "te_pa_ca_teardown@every_in_list#3": CA,
+    "te_pa_ca_resume@every_in_list#1": CA,
+    "te_pa_ca_cw_take@every_in_list#1": CA,
+    "te_pa_ca_prune@any_in_list#1": CA,
+    "te_pa_ca_prune@every_in_list#1": CA,
+    "te_pa_ca_prune@every_in_list#2": CA,
+    "te_pa_ca_holds_type@any_in_list#1": CA,
+}
+
+# The GUI types that draw a container actor (gui/te_pa_ca.gui, Task 2): the tab's section and its rows, the window's
+# list and its switch rows, the page and its ledger line, for the text check on the container side as MA_GUI_ROOTS is
+# for the movement's. Each type a later phase adds that draws one is an entry here.
+CA_GUI_ROOTS = (
+    "te_pa_ca_roster_panel",
+    "te_pa_ca_row",
+    "te_pa_ca_actor_list",
+    "te_pa_ca_switch_row",
+    "te_pa_ca_page",
+    "te_pa_ca_ledger_row",
+)
+
 # (kind, definition, what) -> why it may stand.
 ALLOW = {
     ("databound", "te_pa_ofv_back_spend", "var:te_pa_ofv_click"):
@@ -208,24 +260,71 @@ ALLOW = {
         "constant that reads nothing of its scope, so the law's call tests it as a country's would; false on main.",
 }
 
+# (kind, definition, what) -> why it may stand on a container actor's path (CA_ROOTS; the container host, Phase 1). Each
+# is a read the reach cannot see is closed or harmless for a container, argued from the script.
+_CA_ORG_LINE = ("te_pa_ledger_add enters te_pa_org_ledger_fields only behind scope:te_pa_l_actor ?= { has_variable = "
+                "te_pa_org_name }: an organization's name, drawn on a political movement (te_pa_gen_org_name_draw) and "
+                "mirrored onto its movement actor's record, never on a container actor, so on a container's line (its "
+                "700, its 701, its posture's 14 to 16) the guard is false and none of the organization's fields is read. "
+                "The reach does not read a variable guard on another scope.")
+CA_ALLOW = {
+    ("databound", "te_pa_ledger_add", "var:te_pa_org_name"): _CA_ORG_LINE,
+    ("databound", "te_pa_org_ledger_fields", "var:te_pa_org_wing"): _CA_ORG_LINE,
+    ("direct", "te_pa_org_ledger_fields", "link:culture"): _CA_ORG_LINE,
+    ("direct", "te_pa_org_ledger_fields", "link:religion"): _CA_ORG_LINE,
+    ("direct", "te_pa_gen_org_people", "engine:is_political_movement_type"): _CA_ORG_LINE,
+    ("databound", "te_pa_holds_cartel", "var:te_pa_cartel"):
+        "A cartel's membership, written on a company (te_pa_do_form_cartel, te_pa_cartel_quarter) and mirrored onto a "
+        "movement actor's record: a container actor never joins one, so te_pa_ai_posture's trust-busting test "
+        "(te_pa_holds_cartel, has_variable first) reads no on its turn (te_pa_ca_turn), and an AI country's container "
+        "takes the posture its interest groups give it, as a firm outside any cartel does.",
+    ("databound", "te_pa_rl_cap_raise_value", "var:te_pa_rl_cap_raise"):
+        "ALLOW's row for the movement, as true of a container: relief is the firm's own (chassis § 7.5), the raise "
+        "written only by the relief quarter and read guarded (has_variable) as 0, so a container actor's Funds cap "
+        "(te_pa_row_sync's te_pa_funds_fill_value) is its year's income (te_pa_ca_income_year) times "
+        "te_pa_funds_cap_years.",
+    ("databound", "te_pa_v_found", "var:te_pa_found"):
+        "A firm's foundation (te_pa_do_endow and the hiring and taint paths write it; a movement actor's record mirrors "
+        "it): a container actor holds none, so te_pa_v_found reads it guarded (has_variable) as 0, and Standing's "
+        "ceiling (te_pa_stand_ceiling, its quarter's anchor) is the container's neutral (te_pa_ca_stand_neutral).",
+}
+
+# ("text", "text set", loc key) -> why its wording may stand where a container actor's is read. The keys its path writes
+# (700, 701, the posture's 14 to 16 and their labels) say nothing of firms.
+CA_TEXT_ALLOW: dict = {
+    ("text", "text set", "te_pa_ca_count_tt"):
+        "the Other Actors header's hover (te_pa_ca_roster_panel, te_pa_ca_actor_list) says what they are by what they "
+        "are not: private actors that are neither firms nor political movements",
+}
+
 # The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can
-# hold. "company": a firm alone; "movement": a movement actor alone; "either". The engine logs "Left side and right side
-# during comparison were of different types" at each comparison (= or ?=) of a political movement with a company, so
-# a comparison of two references of different kinds must come after a test of the kind (te_pa_is_ma, te_pa_l_akind,
-# te_pa_l_is_ma_value, or a ledger verb only a firm writes). actor_store_findings fails on a reference the movement
-# path stores a movement actor in that the table does not call "movement" or "either"; kind_compare_table_findings on
-# a comparison across kinds with no test before it, over what the movement roots reach and every definition that names
-# an "either" or a "movement". S4's "either" set is what its attach, suspend, mirror and repair make reachable; the
-# declared move's references (te_pa_move_firm, te_pa_pt_firm, the petition's and the sides') stay "company" until S5
-# opens the moves to a movement actor, and S5 moves each it opens here.
+# hold. "company": a firm alone; "movement": a movement actor alone; "container": a container actor alone (Phase 1's
+# container host); "either": an actor of any of the three kinds (a firm, a movement actor or, since the container host,
+# a container actor: the shared turn, row and ledger references the container's path fills too). The engine logs "Left
+# side and right side during comparison were of different types" at each comparison (= or ?=) of a political movement
+# with a company, and a container is a third type, so a comparison of two references of different kinds must come after
+# a test of the kind (te_pa_is_ma, te_pa_is_ca, te_pa_l_akind, te_pa_l_is_ma_value, or a ledger verb only a firm
+# writes). actor_store_findings fails on a reference a side's path stores its actor in that the table does not call that
+# kind or "either"; kind_compare_table_findings on a comparison across kinds with no test before it, over what a side's
+# roots reach and every definition that names an "either", a "movement" or a "container". S4's "either" set is what its
+# attach, suspend, mirror and repair make reachable; the declared move's references (te_pa_move_firm, te_pa_pt_firm,
+# the petition's and the sides') stay "company" until S5 opens the moves to a movement actor, and S5 moves each it
+# opens here.
 REF_KINDS = {
-    # where a movement actor is stored on its path (actor_store_findings holds this list to the reach)
-    ("scope", "te_pa_firm"): "either",          # the turn's own (te_pa_turn, te_pa_ma_turn)
+    # where a movement actor is stored on its path (actor_store_findings holds this list to the reach), and, of these,
+    # where a container actor is too (the turn's, the row's and the ledger's: the container side holds those)
+    ("scope", "te_pa_firm"): "either",          # the turn's own (te_pa_turn, te_pa_ma_turn, te_pa_ca_turn)
     ("scope", "te_pa_sync_firm"): "either",     # te_pa_row_sync
     ("scope", "te_pa_row_firm"): "either",      # te_pa_row_make
     ("scope", "te_pa_l_actor"): "either",       # a ledger line's author (te_pa_ledger_firm, te_pa_ledger_add)
     ("var", "te_pa_l_actor"): "either",         # a ledger entry's author
-    ("var", "te_pa_r_firm"): "either",          # a row's actor (te_pa_rows' rows a firm, te_pa_ma_rows' a movement)
+    ("var", "te_pa_r_firm"): "either",          # a row's actor (te_pa_rows' a firm, te_pa_ma_rows' a movement, te_pa_ca_rows' a container)
+    # a container actor alone (te_pa_ca_effects.txt): the new one (te_pa_ca_make), the one ending (te_pa_ca_end), each
+    # kept by the prune's rebuild (te_pa_ca_prune), and each a revolution's winner takes (te_pa_ca_cw_take)
+    ("scope", "te_pa_ca_new"): "container",
+    ("scope", "te_pa_ca_gone"): "container",
+    ("scope", "te_pa_ca_one"): "container",
+    ("scope", "te_pa_ca_moved"): "container",
     ("scope", "te_pa_ma_gone"): "movement",     # te_pa_ma_suspend
     ("scope", "te_pa_mam_actor"): "movement",   # te_pa_gen_ma_mirror_write
     ("scope", "te_pa_note_mv"): "movement",     # organizations A1a: a stage notice's movement (te_pa_org_stage_set)
@@ -326,15 +425,17 @@ REF_KINDS = {
 }
 
 # ("kind_compare", definition, the comparison) -> why it may stand. Each is a firm's own definition that names a
-# reference the table calls "either" and that no movement root reaches (KindTableTest holds them to that), read only
-# where the reference holds a firm.
+# reference the table calls "either" and that no movement root or container root reaches (KindTableTest holds them to
+# that), read only where the reference holds a firm.
 _FIRM_TURN = ("scope:te_pa_firm is the firm whose turn it is: te_pa_turn saves it first, and its modules read it there "
               "(the politics turn, a campaign's start, the rivals' and the cartel suits' picks); a movement actor's turn "
-              "saves its own (te_pa_ma_turn) and reaches none of these")
-_FIRM_SYNC = ("read only in te_pa_row_sync's firm branch (te_pa_is_ma = no), where scope:te_pa_sync_firm is the firm; a "
-              "movement actor's row is the else branch, which reads no move or pledge")
+              "(te_pa_ma_turn) and a container actor's (te_pa_ca_turn) save their own and reach none of these")
+_FIRM_SYNC = ("read only in te_pa_row_sync's firm branch (te_pa_is_ma = no, after the container's te_pa_is_ca = yes), "
+              "where scope:te_pa_sync_firm is the firm; a movement actor's row is the else branch and a container "
+              "actor's the first (te_pa_ca_row_copy), which read no move or pledge")
 _FIRM_PAGE = ("a firm page's concession card reads it (te_pa_card_cn, under the row of a firm on te_pa_rows); no type "
-              "that draws a movement actor draws the card (MA_GUI_ROOTS, gui_company_reads)")
+              "that draws a movement actor or a container actor draws the card (MA_GUI_ROOTS, CA_GUI_ROOTS, "
+              "gui_company_reads)")
 KIND_ALLOW = {
     ("kind_compare", "te_pa_is_move_firm", "var:te_pa_move_firm = scope:te_pa_firm"): _FIRM_TURN,
     ("kind_compare", "te_pa_rv_candidate", "this = scope:te_pa_firm"): _FIRM_TURN,
@@ -728,6 +829,140 @@ class ReachTest(unittest.TestCase):
                 self.assertNotIn(firms, r.writes)
 
 
+PLANT = "common/scripted_effects/te_pa_planted.txt"
+
+
+class ContainerReachTest(unittest.TestCase):
+    """Private Actors Phase 1, the container host (Task 3): a container actor (te_pa_kind 3, a script container, its
+    country its parent) takes the firm's side of every kind gate that names only the movement, and lacks what a company
+    and a political movement have (owner, prosperity, a movement's support), so its path from CA_ROOTS reads nothing a
+    script container does not support, walks no companies, marks nothing timed (a timed variable never expires on a
+    container: scripting_best_practices.md § "Per-Entity State: Script Containers"), enters no movement actor's own
+    definition but CA_SHARED_MA's, and passes no firm's gate unnamed; and no firm's or movement's path enters a
+    container actor's own definition. Each mechanism is shown to fail on planted text."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.m, _ = build()
+
+    def found_on(self, text: str, root: str = "te_pa_planted", rel: str = PLANT) -> set:
+        m = reach.planted(self.m, {rel: text})
+        return {(f.kind, f.where, f.what) for f in reach.reach_findings(m, {root: CA}, "container")}
+
+    def test_the_container_roots_reach_nothing_a_container_lacks(self):
+        found = reach.reach_findings(self.m, CA_ROOTS, "container")
+        left, unused = reach.allowed(found, CA_ALLOW)
+        self.assertEqual([str(f) for f in left], [],
+                         "a container actor's path reaches a read it cannot make (the plan's Review Focus 2): branch it "
+                         "on te_pa_is_ca, or list it in CA_ALLOW with the reason it is harmless")
+        self.assertEqual(unused, [], "a CA_ALLOW row no finding uses: drop it")
+
+    def test_every_container_root_is_defined(self):
+        for name in CA_ROOTS:
+            with self.subTest(root=name):
+                self.assertTrue(reach.root_defined(self.m, name), name)
+
+    def test_every_walk_over_container_actors_is_a_root(self):
+        walks = reach.container_list_walks(self.m)
+        self.assertGreaterEqual(len(walks), 10)
+        self.assertEqual(sorted(walks - set(CA_ROOTS)), [], "a walk over a list of container actors (CA_LISTS) runs "
+                                                            "its body on one: add its root to CA_ROOTS")
+
+    def test_the_reach_runs_the_container_hosts_steps(self):
+        r = reach.Reach(self.m, "container")
+        r.run(CA_ROOTS)
+        for name in ("te_pa_ca_turn", "te_pa_row_sync", "te_pa_ca_row_copy", "te_pa_ledger_add", "te_pa_fv_turn",
+                     "te_pa_ai_posture", "te_pa_ca_income_year", "te_pa_ca_stand_neutral", *reach.CA_SHARED_MA):
+            with self.subTest(reached=name):
+                self.assertIn(name, r.reached)
+        self.assertLessEqual({"700", "701"}, {str(v) for v in r.verbs})
+        # the firm's own branches it no longer takes: a row's firm fields, a firm's grants
+        for firms in ("te_pa_r_cn_n", "te_pa_r_power"):
+            with self.subTest(unwritten=firms):
+                self.assertNotIn(firms, r.writes)
+        self.assertNotIn("te_pa_gen_pv_part_charter", r.reached)
+
+    def test_no_firm_or_movement_path_enters_a_container_actors_definition(self):
+        self.assertEqual([str(f) for f in reach.enters_ca_findings(self.m)], [])
+        for name in reach.COUNTRY_CA_ENTRIES:
+            with self.subTest(entry=name):
+                self.assertTrue(name.startswith(reach.CA_PREFIXES))
+                self.assertIsNotNone(self.m.get(name), "a COUNTRY_CA_ENTRIES name no definition has: drop it")
+
+    def test_each_shared_movement_definition_reads_only_this_and_its_country(self):
+        """CA_SHARED_MA's rule: a movement actor's own definition the container side may enter reads and writes only
+        THIS's variables and its country's (scope:te_pa_home), which a script container supports. Shown to fail on a
+        body that reads beyond them."""
+        for name in reach.CA_SHARED_MA:
+            with self.subTest(shared=name):
+                self.assertEqual(reach.reads_beyond_this_and_home(self.m.get(name).node), [])
+        ok = ("te_pa_gen_ma_stamps_shift = {\n\tif = {\n\t\tlimit = {\n\t\t\thas_variable = te_pa_x\n"
+              "\t\t\tscope:te_pa_home = { has_variable = te_pa_ma_gap }\n\t\t}\n"
+              "\t\tchange_variable = { name = te_pa_x add = scope:te_pa_home.var:te_pa_ma_gap }\n\t}\nEXTRA}\n")
+        for extra, finds in (("", False), ("\towner = { set_variable = { name = te_pa_y value = 1 } }\n", True),
+                             ("\tset_variable = { name = te_pa_y value = prosperity }\n", True),
+                             ("\tte_pa_ma_turn = yes\n", True),
+                             ("\tchange_variable = { name = te_pa_y add = te_pa_ma_dues_quarter }\n", True)):
+            with self.subTest(extra=extra):
+                m = reach.planted(self.m, {"common/scripted_effects/te_pa_gen_planted.txt": ok.replace("EXTRA", extra)})
+                self.assertEqual(bool(reach.reads_beyond_this_and_home(m.get("te_pa_gen_ma_stamps_shift").node)),
+                                 finds)
+
+    def test_what_a_container_lacks_is_found(self):
+        body = "te_pa_planted = {\n\tREAD\n}\n"
+        for read, want in (
+                ("owner = { set_variable = { name = te_pa_x value = 1 } }", ("direct", "link:owner")),
+                ("set_variable = { name = te_pa_x value = prosperity }", ("direct", "link:prosperity")),
+                ("if = { limit = { political_movement_support > 0.1 } set_variable = { name = te_pa_x value = 1 } }",
+                 ("direct", "engine:political_movement_support")),
+                ("every_company = { set_variable = { name = te_pa_x value = 1 } }", ("walker", "every_company")),
+                ("set_variable = { name = te_pa_x value = 1 days = 30 }", ("timed", "te_pa_x (days)")),
+                ("te_pa_ma_turn = yes", ("enters_ma", "te_pa_ma_turn"))):
+            with self.subTest(read=read):
+                self.assertIn((want[0], "te_pa_planted", want[1]), self.found_on(body.replace("READ", read)))
+        # what a container has: its parent (its country), its country by the saved scope, its own variables, a shared
+        # movement definition, and a movement's own behind the movement's side of the gate
+        for read in ("parent = { set_variable = { name = te_pa_x value = 1 } }",
+                     "scope:te_pa_home = { set_variable = { name = te_pa_x value = 1 } }",
+                     "set_variable = { name = te_pa_x value = 1 }", "te_pa_gen_ma_stamps_shift = yes",
+                     "if = { limit = { te_pa_is_ma = yes } te_pa_ma_turn = yes owner = { } }"):
+            with self.subTest(has=read):
+                self.assertEqual(self.found_on(body.replace("READ", read)), set())
+
+    def test_a_firms_gate_a_container_passes_unnamed_is_found(self):
+        """A container actor takes the firm's side of a gate that names only the movement (te_pa_is_ma = no, a NOT of
+        yes, the else of yes): the gate is the finding, whatever its block reads, and naming the container (te_pa_is_ca
+        = no beside it, or a container branch before it) passes it, and closes what the block reads."""
+        body = "te_pa_planted = {\n\tREAD\n}\n"
+        set_x = "set_variable = { name = te_pa_x value = 1 }"
+        for read, want in (
+                (f"if = {{ limit = {{ te_pa_is_ma = no }} {set_x} }}", {"te_pa_is_ma = no"}),
+                (f"if = {{ limit = {{ NOT = {{ te_pa_is_ma = yes }} }} {set_x} }}", {"te_pa_is_ma = no"}),
+                (f"if = {{ limit = {{ te_pa_is_ma = yes }} }} else = {{ {set_x} }}", {"else of te_pa_is_ma = yes"}),
+                (f"if = {{ limit = {{ te_pa_is_ma = no }} owner = {{ {set_x} }} }}", {"te_pa_is_ma = no", "link:owner"}),
+                (f"if = {{ limit = {{ te_pa_is_ma = no te_pa_is_ca = no }} owner = {{ {set_x} }} }}", set()),
+                ("if = { limit = { te_pa_is_ca = yes } } else_if = { limit = { te_pa_is_ma = no } owner = { } }", set()),
+                (f"if = {{ limit = {{ te_pa_is_ma = yes }} }} else_if = {{ limit = {{ te_pa_is_ca = yes }} }} "
+                 f"else = {{ owner = {{ {set_x} }} }}", set())):
+            with self.subTest(read=read):
+                self.assertEqual({f[2] for f in self.found_on(body.replace("READ", read))}, want)
+
+    def test_a_call_into_a_container_actors_definition_is_found(self):
+        """enters_ca: a firm's or a movement's definition calling a container actor's own is found, but behind
+        te_pa_is_ca = yes, in a walk over the container actors, or (a country's step) in a country's scope."""
+        def enters(text: str) -> set:
+            m = reach.planted(self.m, {PLANT: text})
+            return {(f.where, f.what) for f in reach.enters_ca_findings(m) if f.where == "te_pa_planted"}
+        self.assertEqual(enters("te_pa_planted = {\n\tte_pa_ca_turn = yes\n}\n"), {("te_pa_planted", "te_pa_ca_turn")})
+        self.assertEqual(enters("# Country scope.\nte_pa_planted = {\n\tte_pa_ca_turn = yes\n}\n"),
+                         {("te_pa_planted", "te_pa_ca_turn")})
+        for ok in ("te_pa_planted = {\n\tif = { limit = { te_pa_is_ca = yes } te_pa_ca_turn = yes }\n}\n",
+                   "# Country scope.\nte_pa_planted = {\n\tte_pa_ca_monthly = yes\n}\n",
+                   "# Country scope.\nte_pa_planted = {\n\tevery_in_list = { variable = te_pa_cas te_pa_ca_turn = yes }\n}\n"):
+            with self.subTest(ok=ok):
+                self.assertEqual(enters(ok), set())
+
+
 class RecordFieldTest(unittest.TestCase):
     """The chassis S4 (§ 7.4): every record field a movement actor's path writes on it is in one of the three lists
     (private_actors_config.MA_MIRROR_FIELDS, MA_DERIVED_FIELDS, MA_STAGED_FIELDS), and each staged field is removed by
@@ -847,6 +1082,43 @@ class KindTableTest(unittest.TestCase):
         found = reach.actor_store_findings(self.m, MA_ROOTS, {**REF_KINDS, ("var", "te_pa_r_firm"): "company"})
         self.assertEqual([(f.kind, f.what) for f in found], [("kind_table", "var:te_pa_r_firm")])
 
+    def test_every_place_a_container_actor_is_stored_is_in_the_table(self):
+        """The container host: the kind table holds each saved scope and variable a container actor's path stores it
+        in, as "container" or "either"; one it lacks, or calls another kind, fails."""
+        self.assertEqual([str(f) for f in reach.actor_store_findings(self.m, CA_ROOTS, REF_KINDS, CA)], [])
+        r = reach._StoreReach(self.m, CA)
+        r.run(CA_ROOTS)
+        self.assertLessEqual({"te_pa_ca_gone", "te_pa_firm", "te_pa_sync_firm", "te_pa_row_firm", "te_pa_l_actor"},
+                             set(r.saved_actor))
+        self.assertLessEqual({"te_pa_l_actor", "te_pa_r_firm"}, set(r.var_actor))
+        table = {k: v for k, v in REF_KINDS.items() if k != ("scope", "te_pa_ca_gone")}
+        found = reach.actor_store_findings(self.m, CA_ROOTS, table, CA)
+        self.assertEqual([(f.kind, f.what) for f in found], [("kind_table", "scope:te_pa_ca_gone")])
+        for kind in ("company", "movement"):
+            with self.subTest(kind=kind):
+                found = reach.actor_store_findings(self.m, CA_ROOTS, {**REF_KINDS, ("scope", "te_pa_ca_gone"): kind}, CA)
+                self.assertEqual([(f.kind, f.what) for f in found], [("kind_table", "scope:te_pa_ca_gone")])
+
+    def test_no_comparison_across_kinds_runs_on_the_container_side(self):
+        """The rule on the container side: what its roots reach, and every definition that names a container actor's
+        reference, compares no two references of different kinds before a test of the kind. KIND_ALLOW's rows are a
+        firm's own, which no container root reaches either."""
+        found = reach.kind_compare_table_findings(self.m, CA_ROOTS, REF_KINDS, side=CA)
+        left, _unused = reach.allowed(found, KIND_ALLOW)
+        self.assertEqual([str(f) for f in left], [])
+        r = reach.Reach(self.m, CA)
+        r.run(CA_ROOTS)
+        for _kind, where, _what in KIND_ALLOW:
+            with self.subTest(allowed=where):
+                self.assertNotIn(where, r.reached, "an allowed comparison the container roots reach")
+        planted = ("te_pa_planted = {\n\tif = {\n\t\tlimit = { GUARD scope:te_pa_ca_one = scope:te_pa_firm }\n"
+                   "\t\tset_variable = { name = te_pa_x value = 1 }\n\t}\n}\n")
+        for guard, finds in (("", True), ("scope:te_pa_firm = { te_pa_is_ca = yes }", False)):
+            with self.subTest(guard=guard):
+                text = planted.replace("GUARD", guard)
+                self.assertEqual(bool(reach.kind_compare_table_findings(self.m, CA_ROOTS, REF_KINDS, {"x.txt": text},
+                                                                        side=CA)), finds)
+
 
 class TextTest(unittest.TestCase):
     """§ 7.6, the chassis S3: what a player reads of a movement actor says no "firm" or "company" and reads no company.
@@ -952,6 +1224,30 @@ class TextTest(unittest.TestCase):
         # the templates the movement's markup uses are read with it
         self.assertIn("template:te_pa_fontsize_row", reach.ma_gui_bodies(str(self.m.root), MA_GUI_ROOTS))
 
+    def test_a_container_actors_text_says_no_firm(self):
+        """The container host: the text its path writes (its 700 and 701, the posture's lines) and what the GUI types
+        in CA_GUI_ROOTS draw says no "firm" and reads no company; a firm's word planted in its own line is found."""
+        found = reach.text_findings(self.m, CA_ROOTS, CA_GUI_ROOTS, self.loc, side=CA)
+        left, unused = reach.allowed(found, CA_TEXT_ALLOW)
+        self.assertEqual([str(f) for f in left], [], "a container actor's text names a firm or reads a company: give it "
+                                                     "its own key, or list it in CA_TEXT_ALLOW with the reason")
+        self.assertEqual(unused, [], "a CA_TEXT_ALLOW row no finding uses: drop it")
+        self.assertEqual([str(f) for f in reach.gui_company_reads(self.m, CA_GUI_ROOTS)], [])
+        tset = reach.text_set(self.m, CA_ROOTS, CA_GUI_ROOTS, self.loc, side=CA)
+        for key in ("te_pa_ledger_verb_700", "te_pa_ledger_verb_701", "te_pa_ledger_verb_15", "te_pa_posture_favored"):
+            with self.subTest(key=key):
+                self.assertIn(key, tset)
+        self.assertNotIn("te_pa_ledger_verb_343", tset)          # a movement actor's own verb
+        loc = dict(self.loc)
+        loc["te_pa_ledger_verb_700"] = "is founded, as a firm is"
+        self.assertIn("te_pa_ledger_verb_700",
+                      {f.what for f in reach.text_findings(self.m, CA_ROOTS, CA_GUI_ROOTS, loc, side=CA)})
+        self.assertNotIn("te_pa_ledger_verb_700", {f.what for f in reach.text_findings(self.m, MA_ROOTS, MA_GUI_ROOTS,
+                                                                                         loc)})
+        # a GUI type the container's markup draws is an entry in CA_GUI_ROOTS: its keys join the set
+        self.assertIn("te_pa_ma_ledger_row_named",
+                      reach.text_set(self.m, CA_ROOTS, ("te_pa_ma_ledger_row",), self.loc, side=CA))
+
 
 class KindCompareTest(unittest.TestCase):
     """S3's review: the engine logs "Left side and right side during comparison were of different types (left was
@@ -962,7 +1258,8 @@ class KindCompareTest(unittest.TestCase):
     ledger_compare_findings); and (#2321) only where what is tested before it, in the walk's limit and the if and else
     blocks around the walk, leaves the line and the other side of one kind: a reference the kind table calls
     "company" or "movement" against lines of its kind, one that may hold either with its own kind tied to the line's
-    (ledger_pair_findings)."""
+    (ledger_pair_findings). The container host adds a third kind (te_pa_l_akind 3, te_pa_l_is_ma_value -1, verbs 700 to
+    999, te_pa_is_ca), so a firm's side of a tie names the container too."""
 
     def test_no_ledger_line_is_compared_across_kinds(self):
         self.assertEqual([str(f) for f in reach.ledger_compare_findings(ROOT)], [])
@@ -995,10 +1292,12 @@ class KindCompareTest(unittest.TestCase):
                     "\t\t\t\torder_by = te_pa_ledger_recency_order\n\t\t\t\tposition = 0\n"
                     "\t\t\t\tcheck_range_bounds = no\n\t\t\t\tsave_scope_as = te_pa_cm_l_prev\n\t\t\t}\n\t\t}\n\t}\n}\n")
     KIND = "\t\t\t\t\tNOT = { has_variable = te_pa_l_akind }\n"
-    TIE = ("\t\t\t\t\tOR = {\n\t\t\t\t\t\tAND = {\n\t\t\t\t\t\t\tvar:te_pa_l_akind ?= 2\n"
-           "\t\t\t\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = yes }\n\t\t\t\t\t\t}\n\t\t\t\t\t\tAND = {\n"
-           "\t\t\t\t\t\t\tNOT = { has_variable = te_pa_l_akind }\n\t\t\t\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
-           "\t\t\t\t\t\t}\n\t\t\t\t\t}\n")
+    # the tie as #2321 wrote it for two kinds; since the container host its firm's side names the container too (TIE)
+    TIE_TWO = ("\t\t\t\t\tOR = {\n\t\t\t\t\t\tAND = {\n\t\t\t\t\t\t\tvar:te_pa_l_akind ?= 2\n"
+               "\t\t\t\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = yes }\n\t\t\t\t\t\t}\n\t\t\t\t\t\tAND = {\n"
+               "\t\t\t\t\t\t\tNOT = { has_variable = te_pa_l_akind }\n\t\t\t\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
+               "\t\t\t\t\t\t}\n\t\t\t\t\t}\n")
+    TIE = TIE_TWO.replace("{ te_pa_is_ma = no }", "{ te_pa_is_ma = no te_pa_is_ca = no }")
 
     def pair(self, text: str) -> list:
         return [(f.kind, f.where, f.what) for f in
@@ -1016,8 +1315,15 @@ class KindCompareTest(unittest.TestCase):
         self.assertEqual(self.pair(self.CM_LINE_PREV.replace(self.KIND, self.TIE)), [])
         held = self.CM_LINE_PREV.replace("\t\t\t\texists = scope:te_pa_l_target\n",
                                          "\t\t\t\texists = scope:te_pa_l_target\n"
-                                         "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n")
+                                         "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }\n")
         self.assertEqual(self.pair(held), [])
+        # the container host: a firm's side named by te_pa_is_ma = no alone admits a container actor against a firm's
+        # line, in the tie and around the walk
+        found = reach.ledger_pair_findings(ROOT, REF_KINDS, {"common/scripted_effects/planted.txt":
+                                                             self.CM_LINE_PREV.replace(self.KIND, self.TIE_TWO)})
+        self.assertEqual([(f.kind, f.where) for f in found], [("kind_pair", "te_pa_cm_line_prev")])
+        self.assertIn("a firm's line with a container actor", found[0].note)
+        self.assertTrue(self.pair(held.replace(" te_pa_is_ca = no", "")))
         # a tie that pairs a firm's line with a movement, or a guard that may be false on either kind, does not
         crossed = self.TIE.replace("te_pa_is_ma = yes", "te_pa_is_ma = X").replace("te_pa_is_ma = no", "te_pa_is_ma = yes")
         for bad in (crossed.replace("te_pa_is_ma = X", "te_pa_is_ma = no"),
@@ -1031,8 +1337,12 @@ class KindCompareTest(unittest.TestCase):
                 "\t\t\t\tNOT = { has_variable = te_pa_l_akind }\n\t\t\t\tvar:te_pa_l_actor ?= scope:te_pa_l_actor\n"
                 "\t\t\t}\n\t\t}\n")
         gate = "\tif = {\n\t\tlimit = { scope:te_pa_l_actor = { te_pa_is_ma = yes } }\n"
-        self.assertEqual(self.pair("te_pa_planted = {\n" + gate + "\t}\n\telse = {\n" + walk + "\t}\n}\n"), [])
+        container = "\telse_if = {\n\t\tlimit = { scope:te_pa_l_actor = { te_pa_is_ca = yes } }\n\t}\n"
+        self.assertEqual(self.pair("te_pa_planted = {\n" + gate + "\t}\n" + container + "\telse = {\n" + walk
+                                   + "\t}\n}\n"), [])
         self.assertTrue(self.pair("te_pa_planted = {\n" + gate + walk + "\t}\n}\n"))
+        # since the container host the else of te_pa_is_ma = yes alone holds a firm or a container actor
+        self.assertTrue(self.pair("te_pa_planted = {\n" + gate + "\t}\n\telse = {\n" + walk + "\t}\n}\n"))
 
     def test_a_reference_of_one_kind_is_held_to_lines_of_its_kind(self):
         walk = ("te_pa_planted = {\n\tevery_in_list = {\n\t\tvariable = te_pa_ledger\n\t\tlimit = {\n\t\t\tGUARD\n"
@@ -1057,6 +1367,63 @@ class KindCompareTest(unittest.TestCase):
                 found = reach.ledger_pair_findings(ROOT, REF_KINDS,
                                                    {"common/script_values/planted.txt": page.replace("GUARD", guard)})
                 self.assertEqual(bool(found), finds)
+
+    def test_a_container_actor_is_held_to_its_own_lines(self):
+        """The container host's third kind: a container actor's reference (te_pa_ca_gone, "container") is compared only
+        with lines tested to be a container's (te_pa_l_akind 3, te_pa_l_is_ma_value below 0, a verb of 700 to 999); a
+        line that may be a firm's or a movement's (no test, has_variable, akind 2, is_ma_value 0 or less, a movement's
+        verb, a shared one) is found."""
+        walk = ("te_pa_planted = {\n\tevery_in_list = {\n\t\tvariable = te_pa_ledger\n\t\tlimit = {\n\t\t\tGUARD\n"
+                "\t\t\tvar:te_pa_l_actor ?= scope:te_pa_ca_gone\n\t\t}\n\t}\n}\n")
+        for guard, finds in (("has_tag = te_pa_ledger", True), ("has_variable = te_pa_l_akind", True),
+                             ("var:te_pa_l_akind ?= 2", True), ("te_pa_l_is_ma_value <= 0", True),
+                             ("var:te_pa_l_verb ?= 400", True), ("var:te_pa_l_verb ?= 15", True),
+                             ("var:te_pa_l_akind ?= 3", False), ("te_pa_l_is_ma_value < 0", False),
+                             ("te_pa_l_is_ma_value = -1", False), ("var:te_pa_l_verb ?= 700", False),
+                             ("var:te_pa_l_verb ?= 720", False)):
+            with self.subTest(guard=guard):
+                self.assertEqual(bool(self.pair(walk.replace("GUARD", guard))), finds)
+
+    def test_each_reading_of_a_lines_kind_against_the_other_sides(self):
+        """te_pa_l_is_ma_value (1 a movement actor's line, -1 a container actor's, 0 a firm's), te_pa_l_akind and the
+        other side's te_pa_is_ma and te_pa_is_ca, read together on a reference that may hold any kind."""
+        walk = ("te_pa_planted = {\n\tevery_in_list = {\n\t\tvariable = te_pa_ledger\n\t\tlimit = {\n\t\t\tLINE\n"
+                "\t\t\tscope:te_pa_l_actor = { OTHER }\n\t\t\tvar:te_pa_l_actor ?= scope:te_pa_l_actor\n\t\t}\n\t}\n}\n")
+        for line, other, finds in (("te_pa_l_is_ma_value > 0", "te_pa_is_ma = yes", False),
+                                   ("te_pa_l_is_ma_value >= 1", "te_pa_is_ma = yes", False),
+                                   ("te_pa_l_is_ma_value = 0", "te_pa_is_ma = no te_pa_is_ca = no", False),
+                                   ("te_pa_l_is_ma_value = 0", "te_pa_is_ma = no", True),
+                                   ("te_pa_l_is_ma_value >= 0", "te_pa_is_ca = no", True),
+                                   ("te_pa_l_is_ma_value < 0", "te_pa_is_ca = yes", False),
+                                   ("te_pa_l_is_ma_value <= 0", "te_pa_is_ca = yes", True),
+                                   ("te_pa_l_is_ma_value < 1", "te_pa_is_ma = no", True),
+                                   ("var:te_pa_l_akind ?= 3", "te_pa_is_ca = yes", False),
+                                   ("var:te_pa_l_akind ?= 3", "te_pa_is_ma = no", True),
+                                   ("has_variable = te_pa_l_akind", "te_pa_is_ma = yes", True),
+                                   ("NOT = { has_variable = te_pa_l_akind }", "NOT = { te_pa_is_ma = yes } "
+                                                                              "NOT = { te_pa_is_ca = yes }", False)):
+            with self.subTest(line=line, other=other):
+                self.assertEqual(bool(self.pair(walk.replace("LINE", line).replace("OTHER", other))), finds)
+
+    # The container page's Recent count as the GUI branch wrote it (pa-container-host-gui, te_pa_window_values.txt): the
+    # row's actor tested te_pa_is_ca = yes inside var:te_pa_r_firm ?= { } in the if's limit, the line te_pa_l_akind 3.
+    CA_RECENT = ("te_pa_page_ca_recent_n = {\n\tvalue = 0\n\tif = {\n\t\tlimit = {\n\t\t\tvar:te_pa_r_firm ?= {\n"
+                 "\t\t\t\tte_pa_is_ca = yes\n\t\t\t\tparent ?= { has_variable_list = te_pa_ledger_view }\n\t\t\t}\n"
+                 "\t\t}\n\t\tvar:te_pa_r_firm = {\n\t\t\tparent = {\n\t\t\t\tevery_in_list = {\n"
+                 "\t\t\t\t\tvariable = te_pa_ledger_view\n\t\t\t\t\tlimit = {\n\t\t\t\t\t\tvar:te_pa_l_known ?= 1\n"
+                 "\t\t\t\t\t\tNOT = { has_variable = te_pa_l_gone }\n\t\t\t\t\t\tvar:te_pa_l_akind ?= 3\n"
+                 "\t\t\t\t\t\tvar:te_pa_l_actor ?= root.var:te_pa_r_firm\n\t\t\t\t\t}\n\t\t\t\t\tadd = 1\n"
+                 "\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n")
+
+    def test_the_container_pages_recent_count_passes_and_fails_without_either_test(self):
+        def pair(text):
+            return reach.ledger_pair_findings(ROOT, REF_KINDS, {"common/script_values/planted.txt": text})
+        self.assertEqual(pair(self.CA_RECENT), [])
+        for cut in ("\t\t\t\tte_pa_is_ca = yes\n", "\t\t\t\t\t\tvar:te_pa_l_akind ?= 3\n"):
+            with self.subTest(without=cut.strip()):
+                self.assertIn(cut, self.CA_RECENT)
+                self.assertEqual([(f.kind, f.where) for f in pair(self.CA_RECENT.replace(cut, ""))],
+                                 [("kind_pair", "te_pa_page_ca_recent_n")])
 
 
 class ClassifierTest(unittest.TestCase):

@@ -279,6 +279,34 @@ class GeneratedTest(unittest.TestCase):
         sync = flat(block(CORE_EFFECTS, "te_pa_row_sync"))
         self.assertEqual(sync.count("te_pa_gen_pv_row_copy = yes"), 2, "a firm's row and a movement actor's")
 
+    def test_the_row_copy_reads_a_grant_only_on_an_actor_of_its_kind(self):
+        """#2499: every firm's sync read every grant's values on the company, Public Funding's upkeep among them, a
+        movement's value (te_pa_ma_dues_year: political_movement_support, is_being_suppressed). Each kind's grants are
+        read under its kind's gate (a firm's names the container actor too) and set to 0 unread in its else."""
+        copy = flat(block(GEN_EFFECTS, "te_pa_gen_pv_row_copy"))
+        save = r"save_scope_value_as = \{{ name = (te_pa_r_pv_\w+)_now value = {} \}}"
+        reads, zeros = save.format(r"[\w.:]+"), save.format("0")
+        ids = "|".join(sorted((re.escape(g.id) for g in cfg.PV_GRANTS), key=len, reverse=True))
+        grant_of = {g.id: g for g in cfg.PV_GRANTS}
+
+        def grants(fields):
+            return {grant_of[re.match(rf"te_pa_r_pv_({ids})(?:_|$)", f).group(1)].id for f in fields}
+
+        gates = {"firm": "te_pa_is_ma = no te_pa_is_ca = no", "org": "te_pa_is_ma = yes"}
+        rest = copy
+        for kind, gate in gates.items():
+            with self.subTest(kind=kind):
+                m = re.search(rf"if = \{{ limit = \{{ {re.escape(gate)} \}} ((?:{reads} )+)\}} "
+                              rf"else = \{{ ((?:{zeros} )+)\}}", copy)
+                self.assertTrue(m, f"no {kind} branch")
+                read, zero = re.findall(reads, m.group(1)), re.findall(zeros, m.group(3))  # 2: the inner field
+                own = {g.id for g in cfg.PV_GRANTS if g.kind == kind}
+                self.assertEqual(grants(read), own, "the branch reads its own kind's grants and no other's")
+                self.assertEqual(read, zero, "its else sets the same fields to 0")
+                rest = rest.replace(m.group(0), "")
+        self.assertNotRegex(rest, rf"name = te_pa_r_pv_(?:{ids})(?:_\w+)?_now value",
+                            "no grant's field is read outside its kind's branch")
+
 
 class StorageTest(unittest.TestCase):
     def test_each_grant_is_stamped_with_its_month(self):

@@ -388,6 +388,10 @@ class TextTest(unittest.TestCase):
         row = self.loc["te_pa_ma_ledger_row_suspect"]
         self.assertTrue(row.startswith(self.loc["te_pa_ma_ledger_row_unknown"]), row)
         self.assertIn("[ScriptContainer.GetCustom('te_pa_org_name_c')]", row)
+        # The tab is public, so the line is neutral (#2500), and it can't split on Country.IsLocalPlayer: the row is
+        # an item of the country's list, where a key SelectLocalization picks sees no Country (GUI guide gotcha #53).
+        self.assertNotIn("Country", row)
+        self.assertNotRegex(row, r"\b(?:[Oo]ur|[Ww]e)\b")
 
     def test_no_text_calls_the_network_or_wing_secret_spending_or_of_unknown_strength(self):
         for key in ("concept_te_pa_cells_desc", "te_pa_org_h_cell_tt", "te_pa_org_h_arm_tt",

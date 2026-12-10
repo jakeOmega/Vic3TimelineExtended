@@ -37,9 +37,11 @@ def _read(path):
 
 # The Private Actors GUI library, one file an area since 2026-12-09 (gui/te_pa_widgets.gui's header says what each
 # holds): the shared templates and small types, the tab, the window, the holding cards, the grant picker's shapes and
-# the movement actors' types. Not the generated te_pa_grants_generated.gui. A test reads the library whole, so a type
-# may move between these files without a test noticing; test_gui_test_helpers.py fails on a te_pa_*.gui left out.
-PA_GUI_FILES = tuple(f"gui/te_pa_{area}.gui" for area in ("widgets", "tab", "window", "cards", "grants", "movement"))
+# the movement actors' types, and (Phase 1's container host) the container actors' types. Not the generated
+# te_pa_grants_generated.gui. A test reads the library whole, so a type may move between these files without a test
+# noticing; test_gui_test_helpers.py fails on a te_pa_*.gui left out.
+PA_GUI_FILES = tuple(f"gui/te_pa_{area}.gui" for area in ("widgets", "tab", "window", "cards", "grants", "movement",
+                                                           "ca"))
 
 
 def pa_gui(root=REPO):
