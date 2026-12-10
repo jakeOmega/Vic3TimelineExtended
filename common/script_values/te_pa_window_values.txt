@@ -899,7 +899,8 @@ te_pa_page_reach_adv = { value = 0 if = { limit = { has_variable = te_pa_r_reach
 # actor's page reads it too (te_pa_ma_page_recent), and each line's actor is compared with the row's only where the
 # line is of the row's kind (te_pa_l_akind 2 a movement actor's, unset a firm's): the engine logs "Left side and right
 # side during comparison were of different types" at every comparison of a political movement with a company (read
-# in game on 2026-12-01, every frame a firm's page was open beside a movement actor's lines).
+# in game on 2026-12-01, every frame a firm's page was open beside a movement actor's lines). A container actor's row
+# (te_pa_is_ca, the container host) counts none here: it has no owner, and the firm's walk is closed to it.
 te_pa_page_recent_n = {
 	value = 0
 	if = {
@@ -920,7 +921,8 @@ te_pa_page_recent_n = {
 					}
 				}
 			}
-			else = {
+			else_if = {
+				limit = { te_pa_is_ca = no }
 				owner = {
 					every_in_list = {
 						variable = te_pa_ledger_view

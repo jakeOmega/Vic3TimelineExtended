@@ -886,10 +886,10 @@ te_pa_cm_line = {
 # scope:te_pa_l_target the group): saves scope:te_pa_cm_l_prev, the line te_pa_ledger_add_replacing would rewrite for
 # this verb and known flag, where the ledger holds one: the spender's newest of them with this target, found by the
 # replacing walk's own rule, so an organization's line is rewritten as a firm's is (its spend is never split, so its
-# gaps are 0). A line of the spender's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's) is compared
-# with it, and a gone line never: a firm's line compared with an organization logged "Left side and right side during
-# comparison were of different types (left was 'company', right was 'political_movement')" at each Union's Campaign
-# (#2321).
+# gaps are 0). A line of the spender's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's; a container
+# actor, te_pa_is_ca, matches neither) is compared with it, and a gone line never: a firm's line compared with an
+# organization logged "Left side and right side during comparison were of different types (left was 'company', right
+# was 'political_movement')" at each Union's Campaign (#2321).
 te_pa_cm_line_prev = {
 	clear_saved_scope = te_pa_cm_l_prev
 	scope:te_pa_home = {
@@ -912,7 +912,7 @@ te_pa_cm_line_prev = {
 						}
 						AND = {
 							NOT = { has_variable = te_pa_l_akind }
-							scope:te_pa_l_actor = { te_pa_is_ma = no }
+							scope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }
 						}
 					}
 					var:te_pa_l_actor ?= scope:te_pa_l_actor
