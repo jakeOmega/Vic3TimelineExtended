@@ -105,8 +105,11 @@ te_np_fric_fa_friction = {
 	multiply = 0.5
 }
 # The mood: radicals less loyalists, either way, from 0.01, at most 0.5.
-# Positive is Radical Mood, negative Loyal Mood.
-te_np_fric_mood = {
+# Positive is Radical Mood, negative Loyal Mood. The clamped difference is its
+# own value, te_np_fric_mood_raw, which the dead zone reads: a script value that
+# names itself recurses until the stack overflows (the National Politics tab's
+# crash, 2026-12-10; test_script_value_recursion.py).
+te_np_fric_mood_raw = {
 	value = 0
 	if = {
 		limit = { te_np_fric_state = 2 }
@@ -118,10 +121,13 @@ te_np_fric_mood = {
 			multiply = -1
 		}
 	}
+}
+te_np_fric_mood = {
+	value = te_np_fric_mood_raw
 	if = {
 		limit = {
-			te_np_fric_mood < te_fric_mood_min
-			te_np_fric_mood > { value = te_fric_mood_min multiply = -1 }
+			te_np_fric_mood_raw < te_fric_mood_min
+			te_np_fric_mood_raw > { value = te_fric_mood_min multiply = -1 }
 		}
 		value = 0
 	}
