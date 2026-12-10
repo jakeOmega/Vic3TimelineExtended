@@ -15,9 +15,9 @@ The mod adds one button to the sidebar, under Map List, in every game. It opens
 the Timeline Extended window: first the [Nation tab](#the-nation-tab), then a
 tab each for the space race, your Grand Monuments and your colonial empire, the
 same panels as their journal entries, one for the seabed and one for your
-[power grids](03-economy.md#power-grids). Two more rows of
-tabs hold the mod's tabs in the Budget, Market, Population, Society, Diplomacy
-and Military panels, the same as there, so every system is in one place. Full Screen, at
+[power grids](03-economy.md#power-grids). More rows of
+tabs hold the mod's tabs in the Budget, Market, Population, Society, Diplomacy,
+Military and Politics panels, the same as there, so every system is in one place. Full Screen, at
 the window's top right, spreads it across the screen, each tab in columns; Side Panel, at its top
 left there, brings it back to the width of the other panels. The tab you chose
 stays chosen when you switch. Map Room, beside it, opens the Map Room (below).
@@ -394,7 +394,8 @@ is open in every game from the first day.
 
 At the top, five boxes: Legislative Override Capacity, Dynastic Wealth and
 the score it is heading for, Construction Cost, Global Technology, and Judicial
-Independence and its ceiling. The first names the strongest Forceful Legislation
+Independence and its ceiling, whose details are on the
+[National Politics tab](#the-national-politics-tab). The first names the strongest Forceful Legislation
 option open to you, which also depends on the authority you produce.
 
 Below them are five sections: Governance, Society, Economy, Science and Space,
@@ -447,6 +448,24 @@ country's Nation tab in National Info, which shows all of it: the scores, the
 rows, the permanent effects, All Modifiers and the UN lines. A system's weekly
 costs are in the Budget panel's Breakdown tab. Tooltips that break down a
 figure, such as legitimacy, still name every source.
+
+## The National Politics tab
+
+The Politics panel has a fifth tab, National Politics, also in the Timeline
+Extended window and, for any country, in National Info. It gives each of the
+country's national political systems a card: its score and where it is heading,
+what drives it, and what it does now. Two boxes at the top sum them up.
+
+The Judiciary card shows [Judicial Independence](06-politics.md#the-mods-new-laws) heading
+for its ceiling, with next year's change, where the ceiling comes from, whether
+the courts can strike down a law you force through, a challenge before them,
+and what the courts give you now. The Nation tab keeps its Judicial Independence
+box. The Cultural Friction card shows your
+[cultural friction](07-social-movements.md#cultural-friction), its three parts
+as bars, the standard-of-living factor, and what it gives: support for the
+cultural majority and fascist movements in each incorporated state, the
+militancy it adds to their organizations under Private Actors, and, from 1,
+nativist unrest.
 
 ## How the guide is organized
 

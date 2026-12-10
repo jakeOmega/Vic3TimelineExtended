@@ -336,6 +336,14 @@ TABS: list[Tab] = [
             public=True, ni_open="te_ni_nuclear_tab_sgui"),
     _mirror("covert_warfare", 3, "te_military_tab_covert_tt", "te_covert_tab_body", "te_covert_tab_layout",
             "te_military_covert_tab_sgui", "te_military_covert_tab_unlock_sgui", wide="te_covert_wide_sections"),
+    # The Politics panel's tab (gui/politics_panel.gui; spec 2026-12-09-pa-subnational-criminal-corruption
+    # § 2.4), on a fourth strip, narrowed to its tabs: the first two are full at six, and the third can't
+    # take a sixth (Demographics would not fit a six-slot tab). The country's national political systems, a
+    # card each. No journal entry and no game rule behind it, so always open and on the strip, as Nation
+    # and Budget Breakdown.
+    Tab("national_politics", 4, label="te_window_tab_national_politics", tooltip="te_window_tab_national_politics_tt",
+        body="te_national_politics_tab_body", layout="te_np_tab_layout", wide="te_np_wide_sections",
+        public=True),
 ]
 
 # The Space Race's eight entries, in je_space_race.txt's order. Each has its
@@ -470,15 +478,25 @@ def strip_size(width: int) -> list[str]:
 
 
 def _strip(tabs: list[Tab], wide: bool = False, root: str = PLAYER_ROOT) -> list[str]:
+    """One strip. A short one (fewer than five: the fourth, National Politics',
+    2026-12-10) is narrowed to its tabs (strip_width), as National Info's last
+    strip is, so each tab is as wide as a full strip's; in the side panel it
+    sits centered in a row of its own, between two expands."""
     assert len(tabs) <= len(SLOTS_SIX), "te_tab_buttons_six has six slots"
     six = len(tabs) > len(SLOTS)
-    out = [("te_tab_buttons_six" if six else "tab_buttons") + " = {"] + ([f"\t{ln}" for ln in WIDE_STRIP] + [""] if wide else [])
+    short = len(tabs) < len(SLOTS)
+    size = strip_size(strip_width(len(tabs))) if short else (WIDE_STRIP if wide else [])
+    out = [("te_tab_buttons_six" if six else "tab_buttons") + " = {"] + ([f"\t{ln}" for ln in size] + [""] if size else [])
     for i, (slot, tab) in enumerate(zip(SLOTS_SIX, tabs)):
         if i:
             out.append("")
         out.append(f"\t### {tab.key}")
         out += [f"\t{ln}" for ln in _slot(slot, tab, root)]
-    return out + ["}"]
+    out.append("}")
+    if short and not wide:
+        out = (["hbox = {", "\tlayoutpolicy_horizontal = expanding", "\tlayoutpolicy_vertical = fixed", "",
+                "\texpand = {}"] + [f"\t{ln}" if ln else "" for ln in out] + ["\texpand = {}", "}"])
+    return out
 
 
 def _tax_probes_strip(wide: bool = False) -> list[str]:
@@ -970,7 +988,7 @@ NI_FALLBACK = "pops"
 NI_PREFIX = "te_ni"
 # The window's tabs in their order (spec § 6.2): Pops, then the systems, five
 # a strip. A public tab not listed here fails _validate_ni.
-NI_ORDER = ["pops", "demographics", "nation", "banking", "tax_code",
+NI_ORDER = ["pops", "demographics", "nation", "national_politics", "banking", "tax_code",
             "grand_monuments", "colonial_empire", "seabed", "cultural_hegemony", "space_race",
             "nuclear_weapons", "power_grids", "private_actors"]
 NI_PER_STRIP = len(SLOTS)

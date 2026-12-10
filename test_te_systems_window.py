@@ -106,7 +106,8 @@ MIRRORED = [
 STRIP_ORDER = {1: ["nation", "space_race", "grand_monuments", "colonial_empire", "seabed", "power_grids"],
                2: ["banking", "tax_code", "budget_breakdown", "strategic_reserve", "global_warming",
                    "private_actors"],
-               3: ["demographics", "cultural_hegemony", "united_nations", "nuclear_weapons", "covert_warfare"]}
+               3: ["demographics", "cultural_hegemony", "united_nations", "nuclear_weapons", "covert_warfare"],
+               4: ["national_politics"]}
 SR = gen.SR_MILESTONES   # je_space_race.txt order (test_the_gates_read_the_rule_and_the_entries)
 # The systems' full names (owner, 2026-09-30), and the width a tab's name gets:
 # five slots share 540 less vanilla tab_buttons' 3 px margins and two 5 px
@@ -121,7 +122,7 @@ FULL_NAMES = {"nation": "Nation", "space_race": "Space Race", "colonial_empire":
               "strategic_reserve": "Strategic Reserve", "global_warming": "Global Warming",
               "demographics": "Demographics", "cultural_hegemony": "Cultural Hegemony",
               "united_nations": "United Nations", "nuclear_weapons": "Nuclear Weapons",
-              "covert_warfare": "Covert Warfare"}
+              "covert_warfare": "Covert Warfare", "national_politics": "National Politics"}
 def _name_width(slots):
     return (540 - 2 * 3 - 2 * 5) / slots - 2 * 10
 
@@ -626,10 +627,13 @@ class StripTest(unittest.TestCase):
         2026-11-05), and the second since Private Actors (2026-11-28), on
         te_tab_buttons_six, vanilla's strip with a sixth slot as the Budget,
         Diplomacy and Market panels use; the third is vanilla's five-slot
-        tab_buttons. Only the developer tax-probes tab
+        tab_buttons. A fourth since National Politics, the Politics panel's
+        tab (2026-12-10): the third can't take a sixth, whose slot is too
+        narrow for "Demographics", so it is a short strip narrowed to its
+        tabs, centered in a row of its own. Only the developer tax-probes tab
         keeps a strip of its own, after them."""
-        self.assertEqual({row: [t.key for t in gen.TABS if t.row == row] for row in (1, 2, 3)}, STRIP_ORDER)
-        self.assertEqual(len(gen.TABS), 17)
+        self.assertEqual({row: [t.key for t in gen.TABS if t.row == row] for row in (1, 2, 3, 4)}, STRIP_ORDER)
+        self.assertEqual(len(gen.TABS), 18)
         for row, keys in STRIP_ORDER.items():
             with self.subTest(strip=row):
                 strip = self._strip(row)
@@ -638,13 +642,13 @@ class StripTest(unittest.TestCase):
                 self.assertNotIn("visible =", strip.split("blockoverride")[0])
                 at = [strip.index(f'text = "{_tab(k).label}"') for k in keys]
                 self.assertEqual(at, sorted(at))
-                for slot in (SLOTS_SIX if six else SLOTS):
+                for slot in (SLOTS_SIX if six else SLOTS)[:len(keys)]:
                     self.assertIn(f'blockoverride "{slot}_button"', strip)
                 if not six:
                     self.assertNotIn("sixth_button", strip)
-        self.assertEqual(len(re.findall(r"\btab_buttons = \{", _strip_comments(self.strips))), 2)
+        self.assertEqual(len(re.findall(r"\btab_buttons = \{", _strip_comments(self.strips))), 3)
         self.assertEqual(len(re.findall(r"\bte_tab_buttons_six = \{", _strip_comments(self.strips))), 2)
-        last = self._strip(3)
+        last = self._strip(4)
         rest = self.strips[self.strips.index(last) + len(last):]
         self.assertNotIn("te_window_tab_", rest)
         self.assertIn("te_tp_tab_sgui", rest)
@@ -1220,10 +1224,16 @@ class WideTest(unittest.TestCase):
         n = [_block_at(narrow, m.start()) for m in re.finditer(r"\b(?:te_tab_buttons_six|tab_buttons) = \{", narrow)]
         w = [_block_at(wide, m.start()) for m in re.finditer(r"\b(?:te_tab_buttons_six|tab_buttons) = \{", wide)]
         self.assertEqual(len(n), len(w))
-        size = "minimumsize = { 540 -1 }\nmaximumsize = { 540 -1 }"
         for a, b in zip(n, w):
             lines = [ln.strip() for ln in b.splitlines() if ln.strip()]
-            self.assertIn(size, "\n".join(lines))
+            # a full strip at 540, a short one (the fourth) at its own width in both
+            width = re.search(r"minimumsize = \{ (\d+) -1 \}", b).group(1)
+            self.assertIn(f"minimumsize = {{ {width} -1 }}\nmaximumsize = {{ {width} -1 }}", "\n".join(lines))
+            if width != "540":
+                self.assertIn(f"minimumsize = {{ {width} -1 }}", a)
+                self.assertEqual(int(width), gen.strip_width(a.count("_button_click")))
+                self.assertEqual(lines, [ln.strip() for ln in a.splitlines() if ln.strip()])
+                continue
             # the same slots, but for the width (and the developer strip's
             # gate, which its wide row carries)
             self.assertEqual([ln for ln in lines if not ln.endswith("size = { 540 -1 }") and not ln.startswith("visible")],
@@ -1448,11 +1458,14 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(gen.TABS[0].key, "nation")
         self.assertIsNone(gen.TABS[0].open_)
         self.assertIsNone(gen.TABS[0].strip)
-        # every other tab has an open gate, but Budget Breakdown, which has no
-        # entry and no rule (always open, as on the Budget panel)
-        self.assertTrue(all(t.open_ for t in gen.TABS[1:] if t.key != "budget_breakdown"), "every other tab has an open gate")
-        self.assertIsNone(_tab("budget_breakdown").open_)
-        self.assertIsNone(_tab("budget_breakdown").strip)
+        # every other tab has an open gate, but Budget Breakdown and National
+        # Politics, which have no entry and no rule (always open, as on the
+        # Budget and Politics panels)
+        always = {"budget_breakdown", "national_politics"}
+        self.assertTrue(all(t.open_ for t in gen.TABS[1:] if t.key not in always), "every other tab has an open gate")
+        for key in always:
+            self.assertIsNone(_tab(key).open_)
+            self.assertIsNone(_tab(key).strip)
         self.assertEqual(len({t.key for t in gen.TABS}), len(gen.TABS))
         self.assertNotIn("tax_probes", {t.key for t in gen.TABS})
 

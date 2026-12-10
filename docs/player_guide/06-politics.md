@@ -185,9 +185,10 @@ the enactment success of the constitutional law groups by 10% and 15%, and
 Judicial Supremacy that of the rights laws too; each law's tooltip lists what
 it does. Cutting the courts to a ceiling 20 or more below the score raises your
 risk premium and costs legitimacy for five years, and from a gap of 40 lawyers
-take to the streets. Religious Courts need an established religion. The [Nation
-tab](01-introduction.md#the-nation-tab) shows the score heading for its ceiling,
-and what the courts give you now.
+take to the streets. Religious Courts need an established religion. The
+[National Politics tab](01-introduction.md#the-national-politics-tab) of the
+Politics panel shows the score heading for its ceiling, and what the courts give
+you now.
 
 Under Constitutional Review and Judicial Supremacy a law you force through goes
 to the courts once it passes (see [Forceful Legislation](#forceful-legislation)),

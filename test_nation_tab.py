@@ -1036,9 +1036,13 @@ class TabLayoutTest(unittest.TestCase):
                 self.assertIn(f'text = "te_nation_sec_{section}"', block)
         lists = re.search(r"te_nation_lists_count = \{\n(.*?)^\}", _read(gen.VALUES_OUT), re.S | re.M).group(1)
         self.assertEqual(re.findall(r"add = te_nation_list_(\w+)_count", lists), list(gen.SECTIONS))
+        # Judicial Independence's row list moved to the National Politics tab
+        # (gui/te_national_politics_tab.gui, test_national_politics_tab.py).
+        politics = _read(ROOT / "gui" / "te_national_politics_tab.gui")
         for row in gen.ROWS:
             with self.subTest(row=row):
-                self.assertEqual(self.gui.count(f"using = te_nation_row_{row}\n"), 1)
+                self.assertEqual(self.gui.count(f"using = te_nation_row_{row}\n")
+                                 + politics.count(f"using = te_nation_row_{row}\n"), 1)
 
     def test_a_list_item_has_one_visible(self):
         # The filter is the item's only `visible` (gotcha #17).
@@ -1067,22 +1071,12 @@ class TabLayoutTest(unittest.TestCase):
         self.assertLessEqual(used, defined)
 
     def test_the_judiciary_row(self):
-        """Spec § 2.2 and § 7 phase 3: Judicial Independence in Governance,
-        after Legislative Override Capacity and before the Algorithmic
-        Mandate, once the score exists; a bar heading for its ceiling, the
-        ceiling's sources, and the courts' modifiers under it. A fifth
-        overview box."""
+        """Spec § 2.2 and § 7 phase 3: a fifth overview box for Judicial
+        Independence. Its rows moved to the National Politics tab (spec
+        2026-12-09-pa-subnational-criminal-corruption § 2.4;
+        test_national_politics_tab.py), whose card reuses the row list."""
         self.assertEqual(gen.ROWS["judicial_independence"][0], "governance")
         self.assertIn("te_judicial_independence", gen.ROWS["judicial_independence"][1])
-        gov = self.gui[self.gui.index("type te_nation_section_governance = "):
-                       self.gui.index("type te_nation_section_society = ")]
-        at = [gov.index(k) for k in ('"te_nation_override_row"', '"te_nation_jud_row"', '"te_nation_mandate_row"')]
-        self.assertEqual(at, sorted(at))
-        jud = gov[gov.rindex("flowcontainer = {", 0, at[1]):at[2]]
-        self.assertIn("ScriptValue('te_nation_judiciary_on')", jud.split("\n")[1])
-        for value in ("te_jud_display", "te_jud_ceiling"):
-            self.assertIn(f"ScriptValue('{value}')", jud)
-        self.assertIn("using = te_nation_row_judicial_independence", jud)
         loc = _loc()
         self.assertIn("country_judicial_independence_ceiling_add", loc["te_nation_jud_ceiling_row"])
         self.assertIn("country_judicial_independence_ceiling_mult", loc["te_nation_jud_ceiling_paper_row"])

@@ -8,11 +8,11 @@
 ### is on the strip and not shown; Nation's while another tab is.
 
 template te_systems_window_nation_selected {
-	visible = "[And( Not( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_probes'), GetScriptedGui('te_tp_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Not( Or( Or( Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'space_race'), GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'grand_monuments'), GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'colonial_empire'), Or( GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_window_colonial_empire_readout_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'seabed'), GetScriptedGui('te_window_seabed_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'power_grids'), GetScriptedGui('te_window_power_grids_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'banking'), Or( GetScriptedGui('te_budget_banking_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_budget_banking_readout_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_code'), GetScriptedGui('te_budget_tax_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetVariableSystem.HasValue('te_systems_window_tab', 'budget_breakdown') ) ) ), Or( Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'strategic_reserve'), GetScriptedGui('te_market_strategic_reserve_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'global_warming'), GetScriptedGui('te_market_global_warming_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'private_actors'), GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'demographics'), And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'cultural_hegemony'), GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'united_nations'), GetScriptedGui('te_diplomacy_un_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'nuclear_weapons'), GetScriptedGui('te_military_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'covert_warfare'), GetScriptedGui('te_military_covert_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ) ) ) )]"
+	visible = "[And( Not( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_probes'), GetScriptedGui('te_tp_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Not( Or( Or( Or( Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'space_race'), GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'grand_monuments'), GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'colonial_empire'), Or( GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_window_colonial_empire_readout_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'seabed'), GetScriptedGui('te_window_seabed_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'power_grids'), GetScriptedGui('te_window_power_grids_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'banking'), Or( GetScriptedGui('te_budget_banking_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_budget_banking_readout_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_code'), GetScriptedGui('te_budget_tax_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( GetVariableSystem.HasValue('te_systems_window_tab', 'budget_breakdown'), And( GetVariableSystem.HasValue('te_systems_window_tab', 'strategic_reserve'), GetScriptedGui('te_market_strategic_reserve_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), Or( Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'global_warming'), GetScriptedGui('te_market_global_warming_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'private_actors'), GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'demographics'), And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'cultural_hegemony'), GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'united_nations'), GetScriptedGui('te_diplomacy_un_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'nuclear_weapons'), GetScriptedGui('te_military_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'covert_warfare'), GetScriptedGui('te_military_covert_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetVariableSystem.HasValue('te_systems_window_tab', 'national_politics') ) ) ) ) ) )]"
 }
 
 template te_systems_window_nation_unselected {
-	visible = "[Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_probes'), GetScriptedGui('te_tp_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Or( Or( Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'space_race'), GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'grand_monuments'), GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'colonial_empire'), Or( GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_window_colonial_empire_readout_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'seabed'), GetScriptedGui('te_window_seabed_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'power_grids'), GetScriptedGui('te_window_power_grids_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'banking'), Or( GetScriptedGui('te_budget_banking_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_budget_banking_readout_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_code'), GetScriptedGui('te_budget_tax_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetVariableSystem.HasValue('te_systems_window_tab', 'budget_breakdown') ) ) ), Or( Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'strategic_reserve'), GetScriptedGui('te_market_strategic_reserve_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'global_warming'), GetScriptedGui('te_market_global_warming_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'private_actors'), GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'demographics'), And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'cultural_hegemony'), GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'united_nations'), GetScriptedGui('te_diplomacy_un_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'nuclear_weapons'), GetScriptedGui('te_military_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'covert_warfare'), GetScriptedGui('te_military_covert_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ) ) )]"
+	visible = "[Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_probes'), GetScriptedGui('te_tp_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Or( Or( Or( Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'space_race'), GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'grand_monuments'), GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'colonial_empire'), Or( GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_window_colonial_empire_readout_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'seabed'), GetScriptedGui('te_window_seabed_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'power_grids'), GetScriptedGui('te_window_power_grids_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'banking'), Or( GetScriptedGui('te_budget_banking_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_budget_banking_readout_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_code'), GetScriptedGui('te_budget_tax_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( GetVariableSystem.HasValue('te_systems_window_tab', 'budget_breakdown'), And( GetVariableSystem.HasValue('te_systems_window_tab', 'strategic_reserve'), GetScriptedGui('te_market_strategic_reserve_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), Or( Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'global_warming'), GetScriptedGui('te_market_global_warming_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'private_actors'), GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'demographics'), And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'cultural_hegemony'), GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Or( Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'united_nations'), GetScriptedGui('te_diplomacy_un_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'nuclear_weapons'), GetScriptedGui('te_military_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Or( And( GetVariableSystem.HasValue('te_systems_window_tab', 'covert_warfare'), GetScriptedGui('te_military_covert_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetVariableSystem.HasValue('te_systems_window_tab', 'national_politics') ) ) ) ) )]"
 }
 
 template te_systems_window_space_race_selected {
@@ -141,6 +141,14 @@ template te_systems_window_covert_warfare_selected {
 
 template te_systems_window_covert_warfare_unselected {
 	visible = "[And( GetScriptedGui('te_military_covert_tab_unlock_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( And( Not( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_probes'), GetScriptedGui('te_tp_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), And( GetVariableSystem.HasValue('te_systems_window_tab', 'covert_warfare'), GetScriptedGui('te_military_covert_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) )]"
+}
+
+template te_systems_window_national_politics_selected {
+	visible = "[And( Not( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_probes'), GetScriptedGui('te_tp_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), GetVariableSystem.HasValue('te_systems_window_tab', 'national_politics') )]"
+}
+
+template te_systems_window_national_politics_unselected {
+	visible = "[Not( And( Not( And( GetVariableSystem.HasValue('te_systems_window_tab', 'tax_probes'), GetScriptedGui('te_tp_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), GetVariableSystem.HasValue('te_systems_window_tab', 'national_politics') ) )]"
 }
 
 template te_systems_window_tax_probes_selected {
@@ -736,6 +744,40 @@ types te_systems_window_generated_types
 			}
 		}
 
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = fixed
+
+			expand = {}
+			tab_buttons = {
+				minimumsize = { 121 -1 }
+				maximumsize = { 121 -1 }
+
+				### national_politics
+				blockoverride "first_button" {
+					text = "te_window_tab_national_politics"
+					fontsize = 14
+				}
+				blockoverride "first_button_tooltip" {
+					tooltip = "te_window_tab_national_politics_tt"
+				}
+				blockoverride "first_button_click" {
+					onclick = "[GetVariableSystem.Set('te_systems_window_tab', 'national_politics')]"
+				}
+				blockoverride "first_button_visibility" {
+					using = te_systems_window_national_politics_selected
+				}
+				blockoverride "first_button_visibility_checked" {
+					using = te_systems_window_national_politics_unselected
+				}
+				blockoverride "first_button_selected" {
+					text = "te_window_tab_national_politics"
+					fontsize = 14
+				}
+			}
+			expand = {}
+		}
+
 		# TEMPORARY: a strip of its own for the developer tax-probes tab, so arming
 		# the probes never shrinks the system tabs.
 		tab_buttons = {
@@ -1000,6 +1042,20 @@ types te_systems_window_generated_types
 			margin_bottom = 15
 
 			te_covert_tab_body = {}
+		}
+
+		flowcontainer = {
+			name = "te_systems_window_national_politics_tab"
+			datacontext = "[GetPlayer]"
+			using = te_systems_window_national_politics_selected
+			using = default_fade_in_out
+			parentanchor = hcenter
+			direction = vertical
+			ignoreinvisible = yes
+			margin_top = 10
+			margin_bottom = 15
+
+			te_national_politics_tab_body = {}
 		}
 	}
 
@@ -1417,6 +1473,32 @@ types te_systems_window_generated_types
 					fontsize = 14
 				}
 			}
+			tab_buttons = {
+				minimumsize = { 121 -1 }
+				maximumsize = { 121 -1 }
+
+				### national_politics
+				blockoverride "first_button" {
+					text = "te_window_tab_national_politics"
+					fontsize = 14
+				}
+				blockoverride "first_button_tooltip" {
+					tooltip = "te_window_tab_national_politics_tt"
+				}
+				blockoverride "first_button_click" {
+					onclick = "[GetVariableSystem.Set('te_systems_window_tab', 'national_politics')]"
+				}
+				blockoverride "first_button_visibility" {
+					using = te_systems_window_national_politics_selected
+				}
+				blockoverride "first_button_visibility_checked" {
+					using = te_systems_window_national_politics_unselected
+				}
+				blockoverride "first_button_selected" {
+					text = "te_window_tab_national_politics"
+					fontsize = 14
+				}
+			}
 			expand = {}
 		}
 
@@ -1821,6 +1903,27 @@ types te_systems_window_generated_types
 				}
 				blockoverride "te_covert_tab_layout" {
 					te_covert_wide_sections = {}
+				}
+			}
+		}
+
+		flowcontainer = {
+			name = "te_systems_window_national_politics_tab_wide"
+			datacontext = "[GetPlayer]"
+			using = te_systems_window_national_politics_selected
+			using = default_fade_in_out
+			parentanchor = hcenter
+			direction = vertical
+			ignoreinvisible = yes
+			margin_top = 10
+			margin_bottom = 15
+
+			te_national_politics_tab_body = {
+				blockoverride "te_tab_header_size" {
+					size = { 1620 44 }
+				}
+				blockoverride "te_np_tab_layout" {
+					te_np_wide_sections = {}
 				}
 			}
 		}
