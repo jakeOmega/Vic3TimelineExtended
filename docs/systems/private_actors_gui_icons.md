@@ -151,6 +151,10 @@ eight privileges two rows since 2026-12-09 and its three liabilities one.
 | Regulatory Carve-Out (a bloc's) | `pv_rco` | awaiting paint: a law book with a chapter cut out, scissors beside it | draws a copy of `private_actors_icons/goal_law.dds` |
 | Regional Veto (a bloc's) | `pv_veto` | awaiting paint: a red wax VETO stamp on a rolled bill | draws a copy of `private_actors_icons/petition.dds` |
 | Local Police Control (a bloc's) | `pv_lpc` | awaiting paint: a provincial police helmet with a silver star on a truncheon | draws a copy of `private_actors_icons/ohold_arm.dds` |
+| Interstate Commerce Preemption (a bloc's) | `pv_icp` | awaiting paint: a toll barrier at a regional border with a national seal | draws a copy of `private_actors_icons/goal_market.dds` |
+| Revenue Clawback (a bloc's) | `pv_rcl` | awaiting paint: a hook pulling coins back toward a capital's seal | draws a copy of `private_actors_icons/cur_funds.dds` |
+| Conditional Grants (a bloc's) | `pv_cgr` | awaiting paint: a bank draft held down by a padlocked law book | draws a copy of `private_actors_icons/goal_law.dds` |
+| Federal Receivership (a bloc's) | `pv_rcv` | awaiting paint: a governor's chair draped with a national flag, a sealed order on the seat | draws a copy of `private_actors_icons/posture_restrained.dds` |
 | Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
 | Public-Office Ban | `pv_pob` | awaiting paint: a dark wooden office door with a brass nameplate, a strip of red tape sealed across it | draws a copy of `private_actors_icons/posture_restrained.dds` |

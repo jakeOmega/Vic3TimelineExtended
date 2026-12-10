@@ -13130,5 +13130,9 @@ te_pa_gen_pv_holds_any = {
 		has_variable = te_pa_pv_rco
 		has_variable = te_pa_pv_veto
 		has_variable = te_pa_pv_lpc
+		has_variable = te_pa_pv_icp
+		has_variable = te_pa_pv_rcl
+		has_variable = te_pa_pv_cgr
+		has_variable = te_pa_pv_rcv
 	}
 }

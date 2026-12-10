@@ -3543,6 +3543,19 @@ ICONS: dict[str, dict[str, dict]] = {
         "pv_lpc": {"subject": "a dark blue provincial police helmet with a silver star badge resting on a truncheon",
                    "seed": None,
                    "now": "gfx/interface/icons/private_actors_icons/ohold_arm.dds"},
+        # A Regional Bloc's liabilities (Phase 2, slice c3b), unpainted the same way.
+        "pv_icp": {"subject": "a wooden toll barrier across a road at a regional border, a national seal nailed to it",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_market.dds"},
+        "pv_rcl": {"subject": "a brass hook pulling a stack of coins back across a desk toward a capital's seal",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_cgr": {"subject": "a bank draft held down by a padlocked law book, a ribbon tying the two together",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
+        "pv_rcv": {"subject": "a provincial governor's chair with a national flag draped over its back and a sealed "
+                              "order on the seat", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/posture_restrained.dds"},
         # The organization liabilities of 2026-12-09 (PR 5), unpainted the same way.
         "pv_pob": {"subject": "a dark wooden office door with a brass nameplate, a strip of red tape sealed across it",
                    "seed": None,

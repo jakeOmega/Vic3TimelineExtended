@@ -222,3 +222,105 @@ te_rb_pv_lpc_revoke_sgui = {
 		te_rb_pv_cmd_revoke = { ID = lpc VAR = te_pa_pv_lpc VERB = 839 }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Slice c3b: a bloc's liabilities, on the grant picker's popup (te_pa_pv_popup_bloc): impose (845 + i) and lift
+# (850 + i), i by icp, rcl, cgr, rcv. The effect's does line comes first, then what te_rb_lb_cmd_impose or
+# te_rb_lb_cmd_lift writes.
+# ---------------------------------------------------------------------------
+
+te_rb_lb_icp_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_icp_imp_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_icp_imp_does_tt
+		te_rb_lb_cmd_impose = { ID = icp VAR = te_pa_pv_icp VERB = 845 }
+	}
+}
+
+te_rb_lb_icp_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_icp_lift_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_icp_lift_does_tt
+		te_rb_lb_cmd_lift = { VAR = te_pa_pv_icp VERB = 850 }
+	}
+}
+
+te_rb_lb_rcl_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_rcl_imp_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_rcl_imp_does_tt
+		te_rb_lb_cmd_impose = { ID = rcl VAR = te_pa_pv_rcl VERB = 846 }
+	}
+}
+
+te_rb_lb_rcl_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_rcl_lift_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_rcl_lift_does_tt
+		te_rb_lb_cmd_lift = { VAR = te_pa_pv_rcl VERB = 851 }
+	}
+}
+
+te_rb_lb_cgr_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_cgr_imp_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_cgr_imp_does_tt
+		te_rb_lb_cmd_impose = { ID = cgr VAR = te_pa_pv_cgr VERB = 847 }
+	}
+}
+
+te_rb_lb_cgr_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_cgr_lift_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_cgr_lift_does_tt
+		te_rb_lb_cmd_lift = { VAR = te_pa_pv_cgr VERB = 852 }
+	}
+}
+
+te_rb_lb_rcv_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_rcv_imp_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_rcv_imp_does_tt
+		te_rb_lb_cmd_impose = { ID = rcv VAR = te_pa_pv_rcv VERB = 848 }
+	}
+}
+
+te_rb_lb_rcv_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_rcv_lift_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_rcv_lift_does_tt
+		te_rb_lb_cmd_lift = { VAR = te_pa_pv_rcv VERB = 853 }
+	}
+}

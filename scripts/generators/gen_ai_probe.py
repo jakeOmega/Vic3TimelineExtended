@@ -929,6 +929,15 @@ PA_LEDGER = {
     841: ("outcome", "loses Block Grants under a unitary state"),
     842: ("outcome", "loses a Regulatory Carve-Out under a unitary state"),
     844: ("outcome", "loses Local Police Control under a unitary state"),
+    # slice c3b: a bloc's liabilities imposed (845-848) and lifted (850-853)
+    845: ("state", "is put under Interstate Commerce Preemption by its government"),
+    846: ("state", "is put under a Revenue Clawback by its government"),
+    847: ("state", "is put under Conditional Grants by its government"),
+    848: ("state", "is put under Federal Receivership by its government"),
+    850: ("state", "has its Interstate Commerce Preemption lifted"),
+    851: ("state", "has its Revenue Clawback lifted"),
+    852: ("state", "has its Conditional Grants lifted"),
+    853: ("state", "comes out of Federal Receivership"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

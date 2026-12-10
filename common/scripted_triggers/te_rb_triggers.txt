@@ -272,6 +272,7 @@ te_rb_pv_not_lobby = {
 te_rb_pv_can_fis_row = {
 	te_rb_act_ours = yes
 	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rcl TT = te_rb_lb_lacks_rcl_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_fis TT = te_rb_pv_no_fis_tt }
 }
 te_rb_pv_can_blk_row = {
@@ -282,6 +283,7 @@ te_rb_pv_can_blk_row = {
 te_rb_pv_can_rco_row = {
 	te_rb_act_ours = yes
 	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_icp TT = te_rb_lb_lacks_icp_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_rco TT = te_rb_pv_no_rco_tt }
 }
 te_rb_pv_can_veto_row = {
@@ -312,4 +314,53 @@ te_rb_pv_can_unveto_row = {
 te_rb_pv_can_unlpc_row = {
 	te_rb_act_ours = yes
 	te_pa_pv_row_holds = { VAR = te_pa_pv_lpc TT = te_rb_pv_has_lpc_tt }
+}
+
+# ---------------------------------------------------------------------------
+# Slice c3b: a bloc's liabilities, imposed only. Country scope (scope:te_pa_row a bloc's row): each button's conditions,
+# a line each. Any bloc may bear one, a unitary lobby's too (the owner, 2026-12-10). Each is never beside the privilege
+# it contradicts, both ways (the privileges' rows test the liability): Interstate Commerce Preemption beside a
+# Regulatory Carve-Out, a Revenue Clawback beside Fiscal Autonomy.
+# ---------------------------------------------------------------------------
+te_rb_lb_can_icp_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rco TT = te_rb_lb_icp_no_rco_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_icp TT = te_rb_lb_no_icp_tt }
+}
+te_rb_lb_can_rcl_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_fis TT = te_rb_lb_rcl_no_fis_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rcl TT = te_rb_lb_no_rcl_tt }
+}
+te_rb_lb_can_cgr_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cgr TT = te_rb_lb_no_cgr_tt }
+}
+te_rb_lb_can_rcv_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rcv TT = te_rb_lb_no_rcv_tt }
+}
+te_rb_lb_can_icp_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_icp TT = te_rb_lb_has_icp_tt }
+}
+te_rb_lb_can_rcl_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rcl TT = te_rb_lb_has_rcl_tt }
+}
+te_rb_lb_can_cgr_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_cgr TT = te_rb_lb_has_cgr_tt }
+}
+te_rb_lb_can_rcv_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rcv TT = te_rb_lb_has_rcv_tt }
+}
+
+# Container actor scope, a bloc: a liability bars Non-Compliance (Conditional Grants, Federal Receivership).
+te_rb_lb_bars_mr = {
+	OR = {
+		has_variable = te_pa_pv_cgr
+		has_variable = te_pa_pv_rcv
+	}
 }

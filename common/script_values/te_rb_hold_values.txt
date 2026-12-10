@@ -41,14 +41,31 @@ te_pa_ct_rbg_law_value = { value = te_rb_h_base_rbg multiply = { value = te_rb_h
 
 # Slice c3a: what its privileges add (Fiscal Autonomy and a Regulatory Carve-Out to its Regional Administration, Block
 # Grants to its Development Board, the Regional Veto to its Caucus, Local Police Control to its State Guard).
+# slice c3b: a liability takes from it (Interstate Commerce Preemption the Board's, a Revenue Clawback the
+# Administration's), and Federal Receivership takes all the rest, so every ceiling is 0 while it holds.
 te_pa_ct_rba_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_fis } add = te_rb_pv_fis_ceil }
 	if = { limit = { has_variable = te_pa_pv_rco } add = te_rb_pv_rco_ceil }
+	if = { limit = { has_variable = te_pa_pv_rcl } subtract = te_rb_lb_rcl_ceil }
+	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rba_base_value subtract = te_pa_ct_rba_law_value }
 }
-te_pa_ct_rbd_pv_value = { value = 0 if = { limit = { has_variable = te_pa_pv_blk } add = te_rb_pv_blk_ceil } }
-te_pa_ct_rbc_pv_value = { value = 0 if = { limit = { has_variable = te_pa_pv_veto } add = te_rb_pv_veto_ceil } }
-te_pa_ct_rbg_pv_value = { value = 0 if = { limit = { has_variable = te_pa_pv_lpc } add = te_rb_pv_lpc_ceil } }
+te_pa_ct_rbd_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_blk } add = te_rb_pv_blk_ceil }
+	if = { limit = { has_variable = te_pa_pv_icp } subtract = te_rb_lb_icp_ceil }
+	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rbd_base_value subtract = te_pa_ct_rbd_law_value }
+}
+te_pa_ct_rbc_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_veto } add = te_rb_pv_veto_ceil }
+	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rbc_base_value subtract = te_pa_ct_rbc_law_value }
+}
+te_pa_ct_rbg_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_lpc } add = te_rb_pv_lpc_ceil }
+	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rbg_base_value subtract = te_pa_ct_rbg_law_value }
+}
 
 te_pa_rba_ceiling_value = { value = te_pa_ct_rba_base_value add = te_pa_ct_rba_law_value add = te_pa_ct_rba_pv_value min = 0 max = 100 }
 te_pa_rbd_ceiling_value = { value = te_pa_ct_rbd_base_value add = te_pa_ct_rbd_law_value add = te_pa_ct_rbd_pv_value min = 0 max = 100 }
@@ -209,6 +226,7 @@ te_rb_lev_pv_value = {
 	value = te_pa_gen_pv_entr_value
 	multiply = te_rb_lev_entr
 	if = { limit = { has_variable = te_pa_pv_veto } add = te_rb_pv_veto_lev }
+	if = { limit = { has_variable = te_pa_pv_cgr } subtract = te_rb_lb_cgr_lev }
 }
 te_rb_lev_law_value = {
 	value = 0

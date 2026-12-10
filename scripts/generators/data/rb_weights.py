@@ -120,6 +120,10 @@ WEIGHTS = {
     "pv_veto_lev": (10, "Leverage the Regional Veto adds"),
     "pv_lpc_ceil": (20, "State Guard's ceiling under Local Police Control"),
     "pv_lpc_calm": (0.5, "a cooperative State Guard's calm is this share stronger under Local Police Control"),
+    "lb_icp_ceil": (15, "Development Board's ceiling lost under Interstate Commerce Preemption"),
+    "lb_rcl_tax": (0.05, "tax capacity in a member state of a bloc under a Revenue Clawback (te_rb_lb_rcl_states)"),
+    "lb_rcl_ceil": (15, "Regional Administration's ceiling lost under a Revenue Clawback"),
+    "lb_cgr_lev": (10, "Leverage lost under Conditional Grants"),
     "ai_pv_lev": (40, "an AI government grants a bloc of this Leverage the privilege that answers its aim"),
     "ai_pv_years": (10, "years between an AI government's grants to one bloc"),
     # --- the actor ---

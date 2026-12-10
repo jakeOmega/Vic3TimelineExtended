@@ -106,7 +106,8 @@ class TableTest(unittest.TestCase):
         self.assertEqual(list(grants), ["charter", "champ", "seat", "proc", "rsg", "ext", "tax", "llc", "ovs", "gold",
                                         "ip", "levy", "scr", "util", "lcd", "pol", "recog", "pat", "media", "excl",
                                         "fund", "dep", "adm", "rsv", "ovo", "thr", "pob", "asm", "frz", "inj", "neu",
-                                        "ban", "fis", "blk", "rco", "veto", "lpc"])
+                                        "ban", "fis", "blk", "rco", "veto", "lpc",
+                                        "icp", "rcl", "cgr", "rcv"])
         self.assertEqual({g.id: (g.kind, g.side, g.var) for g in cfg.PV_GRANTS}, {
             "charter": ("firm", "privilege", "te_pa_charter"),
             "champ": ("firm", "privilege", "te_pa_pv_champ"),
@@ -146,6 +147,11 @@ class TableTest(unittest.TestCase):
             "rco": ("bloc", "privilege", "te_pa_pv_rco"),
             "veto": ("bloc", "privilege", "te_pa_pv_veto"),
             "lpc": ("bloc", "privilege", "te_pa_pv_lpc"),
+            # its liabilities (slice c3b), imposed only
+            "icp": ("bloc", "liability", "te_pa_pv_icp"),
+            "rcl": ("bloc", "liability", "te_pa_pv_rcl"),
+            "cgr": ("bloc", "liability", "te_pa_pv_cgr"),
+            "rcv": ("bloc", "liability", "te_pa_pv_rcv"),
         })
         pv_values = values(PV_VALUES)
         for g in cfg.PV_GRANTS:
@@ -331,6 +337,8 @@ class StorageTest(unittest.TestCase):
             stamped |= set(re.findall(r"te_pa_pv_impose_(?:neg|coerced) = \{ ID = \w+ VAR = (\w+) ", src))
             # a Regional Bloc's (Phase 2) by te_rb_pv_cmd_grant or te_rb_pv_grant_set = { ID VAR VERB }
             stamped |= set(re.findall(r"te_rb_pv_(?:cmd_grant|grant_set) = \{ ID = \w+ VAR = (\w+) ", src))
+            # and its liabilities (slice c3b) by te_rb_lb_cmd_impose = { ID VAR VERB }
+            stamped |= set(re.findall(r"te_rb_lb_cmd_impose = \{ ID = \w+ VAR = (\w+) ", src))
         self.assertIn("set_variable = { name = $VAR$ value = te_history_month_index }",
                       flat(block(PV_EFFECTS, "te_pa_pv_grant_set")))
         for g in cfg.PV_GRANTS:
@@ -718,6 +726,7 @@ class SurfacesTest(unittest.TestCase):
         "neu": ("te_pa_pv_neu_neg_set_tt", "te_pa_pv_neu_imp_set_tt"), "ban": ("te_pa_osa_ban_does_tt",),
         # a Regional Bloc's (Phase 2, slice c3a)
         **{g: (f"te_rb_pv_{g}_set_tt", f"te_rb_pv_{g}_grant_does_tt") for g in ("fis", "blk", "rco", "veto", "lpc")},
+        **{g: (f"te_rb_lb_{g}_set_tt", f"te_rb_lb_{g}_imp_does_tt") for g in ("icp", "rcl", "cgr", "rcv")},
     }
 
     def test_every_grant_button_says_what_it_grants(self):
