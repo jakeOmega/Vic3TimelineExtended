@@ -17,7 +17,10 @@ A container actor's record lives on a script container (tag te_pa_ca, parent its
   actors' month stamps; a revolution's winner takes the loser's actors by set_parent and ends its own;
 - the ledger: codes 700-719 the host's, written only in te_pa_ca_effects.txt, 720-999 kept for Phase 2 and 3; an entry
   by a container actor carries kind 3 and its type;
-- the debug actor's income is a movement's dues at a tenth's support.
+- the debug actor's income is a movement's dues at a tenth's support;
+- the gaps the host closed for its types: the ledger's replacing walks compare a container actor's own lines with it
+  (LedgerKindTest), and a container grant (PV_GRANTS kind "ca") is read on a container alone, through parent, counted
+  in the country's sums and its months moved at the rule's return (GrantKindTest).
 
 Run: .venv/bin/python -m pytest test_pa_container_actor.py -q
 """
@@ -181,11 +184,13 @@ class ContainerRulesTest(unittest.TestCase):
                             if "te_pa_ca_end = yes" in w]
             self.assertEqual(len(ends_in_temp), body.count("te_pa_ca_end = yes"), name)
 
-    def test_the_row_leaves_out_the_grants_card(self):
-        """te_pa_gen_pv_row_copy reads a grant's values only on an actor of its kind (#2499), and those values read owner
-        and a movement's support (the independent review): the container's row copy leaves it out until a type can hold
-        one."""
-        self.assertNotIn("te_pa_gen_pv_row_copy", blocks(read(CA_EFFECTS))["te_pa_ca_row_copy"])
+    def test_the_row_carries_the_grants_card(self):
+        """te_pa_gen_pv_row_copy reads a grant's values only on an actor of its kind (#2499): a container actor's row
+        runs it as a firm's and a movement actor's do, so a container grant (PV_GRANTS kind "ca") reaches its row, and
+        every other kind's grant reads 0 there (the reach analysis's container side holds it to no owner)."""
+        copy = blocks(read(CA_EFFECTS))["te_pa_ca_row_copy"]
+        self.assertIn("te_pa_gen_pv_row_copy = yes", copy)
+        self.assertLess(copy.index("var:te_pa_row ?= {"), copy.index("te_pa_gen_pv_row_copy = yes"))
 
     def test_the_end_takes_its_country_from_its_parent(self):
         end = blocks(read(CA_EFFECTS))["te_pa_ca_end"]
@@ -273,6 +278,9 @@ class WiringTest(unittest.TestCase):
         walks = list(list_walks(ca, "te_pa_cas"))
         self.assertEqual(len(walks), 1)
         self.assertIn("te_pa_gen_ma_stamps_shift = yes", walks[0][1])
+        # then the type's own stamps (CA_MONTH_STAMPS): the sections' resumes walk firms and the country alone
+        self.assertLess(walks[0][1].index("te_pa_gen_ma_stamps_shift = yes"),
+                        walks[0][1].index("te_pa_gen_ca_stamps_shift = yes"))
 
     def test_the_rule_off_destroys_the_rows_and_keeps_the_records(self):
         teardown = blocks(read(CA_EFFECTS))["te_pa_ca_teardown"]
@@ -331,6 +339,113 @@ class LedgerTest(unittest.TestCase):
         walk = next(body for _it, body in list_walks(end, "te_pa_ledger"))
         limit = inner(walk, walk.index("limit = {"))
         self.assertLess(limit.index("var:te_pa_l_akind ?= 3"), limit.index("var:te_pa_l_actor ?= scope:te_pa_ca_gone"))
+
+
+class LedgerKindTest(unittest.TestCase):
+    """The ledger's line walks that find the actor's own newest line to rewrite (te_pa_ledger_add_replacing, the
+    campaign's te_pa_camp_ledger_replacing and the patronage's te_pa_cm_line_prev) read a line by its actor's kind:
+    a container actor's lines (te_pa_l_akind 3) are compared with it, as a firm's and a movement actor's are with
+    theirs, so a container's routine money rewrites its line, and never with a firm or a movement (the engine logs a
+    comparison of a container with a company)."""
+    WALKS = {LEDGER_EFFECTS: "te_pa_ledger_add_replacing",
+             "common/scripted_effects/te_pa_campaign_effects.txt": "te_pa_camp_ledger_replacing",
+             "common/scripted_effects/te_pa_politics_effects.txt": "te_pa_cm_line_prev"}
+
+    def test_each_walk_has_the_containers_branch_before_the_actor_is_compared(self):
+        branch = re.compile(r"AND = \{\s*var:te_pa_l_akind \?= 3\s*scope:te_pa_l_actor = \{ te_pa_is_ca = yes \}\s*\}")
+        for rel, name in self.WALKS.items():
+            with self.subTest(walk=name):
+                body = blocks(read(rel))[name]
+                walk = next(b for _it, b in list_walks(body, "te_pa_ledger"))
+                limit = inner(walk, walk.index("limit = {"))
+                m = branch.search(limit)
+                self.assertIsNotNone(m, "a container actor's own lines")
+                self.assertLess(m.end(), limit.index("var:te_pa_l_actor ?= scope:te_pa_l_actor"))
+                # the firm's branch still names the container out
+                self.assertIn("scope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }", limit)
+
+
+class GrantKindTest(unittest.TestCase):
+    """The grants (the privileges spec) for a container actor: PV_GRANTS kind "ca". None on main; what the generator
+    writes for one is read here from a grant made for the test, and the hand-written sums and size read below."""
+
+    @classmethod
+    def setUpClass(cls):
+        import dataclasses
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+        import private_actors_config as cfg
+        import gen_private_actors as gen
+        cls.cfg, cls.gen = cfg, gen
+        base = next(g for g in cfg.PV_GRANTS if g.kind == "firm" and g.resented_by.startswith("ig_"))
+        cls.fake = dataclasses.replace(base, id="zzca", kind="ca", var="te_pa_pv_zzca", law_priced=True,
+                                       law_legit=True)
+
+    def with_fake(self, stamps=None):
+        """PV_GRANTS with the test's container grant, and CA_MONTH_STAMPS (its month by default), put back after."""
+        cfg = self.cfg
+        saved = (cfg.PV_GRANTS, cfg.CA_MONTH_STAMPS)
+        self.addCleanup(lambda: (setattr(cfg, "PV_GRANTS", saved[0]), setattr(cfg, "CA_MONTH_STAMPS", saved[1])))
+        cfg.PV_GRANTS = saved[0] + (self.fake,)
+        cfg.CA_MONTH_STAMPS = (self.fake.var,) if stamps is None else stamps
+
+    def test_none_on_main(self):
+        self.assertFalse([g.id for g in self.cfg.PV_GRANTS if g.kind == "ca"])
+        self.assertEqual(self.cfg.CA_MONTH_STAMPS, ())
+
+    def test_a_container_grant_is_read_on_a_container_alone_and_its_country_through_parent(self):
+        self.with_fake()
+        values = self.gen.render_pv_values(None)
+        entr = values[values.index("te_pa_gen_pv_entr_value = {"):]
+        entr = entr[:entr.index("\n}") + 2]
+        self.assertRegex(entr, r"else_if = \{\s*limit = \{ te_pa_is_ca = yes \}\s*add = te_pa_gen_pv_part_zzca\s*\}")
+        own = [line for line in values.splitlines() if "zzca" in line]
+        self.assertFalse([line for line in own if re.search(r"\bowner\b", line)])
+        self.assertTrue([line for line in own if "parent ?= { add = modifier:country_pv_zzca_cost_mult }" in line])
+        copy = "\n".join(self.gen.render_pv_row_copy())
+        self.assertRegex(copy, r"if = \{\s*limit = \{ te_pa_is_ca = yes \}\s*save_scope_value_as = "
+                               r"\{ name = te_pa_r_pv_zzca_now value = te_pa_gen_pv_has_zzca \}")
+
+    def test_its_resentment_walks_the_countrys_list(self):
+        self.with_fake()
+        effects = self.gen.render_pv_effects(None)
+        self.assertRegex(effects, r"if = \{\s*limit = \{ has_variable_list = te_pa_cas \}\s*every_in_list = \{\s*"
+                                  r"variable = te_pa_cas\s*limit = \{ has_tag = te_pa_ca has_variable = te_pa_init "
+                                  r"has_variable = te_pa_pv_zzca \}")
+
+    def test_its_month_moves_at_the_rule_return(self):
+        self.with_fake()
+        self.gen._ma_check_lists()
+        lines = "\n".join(self.gen._stamps_shift_lines(self.cfg.CA_MONTH_STAMPS))
+        self.assertIn("change_variable = { name = te_pa_pv_zzca add = scope:te_pa_home.var:te_pa_ma_gap }", lines)
+
+    def test_the_generator_refuses_a_container_stamp_list_it_cannot_honour(self):
+        for stamps, why in (((), "only from CA_MONTH_STAMPS"), (("te_pa_pv_zzca", "te_pa_fv_touch"), "move twice"),
+                            (("te_pa_pv_zzca", "te_pa_pv_zzca"), "twice")):
+            with self.subTest(stamps=stamps):
+                self.with_fake(stamps)
+                with self.assertRaisesRegex(ValueError, why):
+                    self.gen._ma_check_lists()
+
+    def test_the_shift_on_main_is_the_generated_one(self):
+        shift = blocks(read("common/scripted_effects/te_pa_gen_effects.txt"))["te_pa_gen_ca_stamps_shift"]
+        self.assertEqual(shift.strip(), "\n".join(self.gen._stamps_shift_lines(self.cfg.CA_MONTH_STAMPS)).strip())
+
+    def test_the_country_sums_count_its_container_actors(self):
+        values = blocks(read("common/script_values/te_pa_pv_values.txt"))
+        for axis in ("auth", "bur", "exp", "legit"):
+            with self.subTest(axis=axis):
+                body = values[f"te_pa_pv_sum_{axis}"]
+                guard = body.index("has_variable_list = te_pa_cas")
+                walk = next(b for _it, b in list_walks(body, "te_pa_cas"))
+                self.assertLess(guard, body.index("variable = te_pa_cas"))
+                self.assertIn("has_tag = te_pa_ca", walk)
+                self.assertIn(f"add = te_pa_gen_pv_up_{axis}_value", walk)
+
+    def test_a_container_is_of_middling_size(self):
+        size = blocks(read("common/script_values/te_pa_pv_values.txt"))["te_pa_pv_size_factor_value"]
+        limit = inner(size, size.index("limit = {"))
+        self.assertIn("te_pa_is_ca = no", limit)
 
 
 class IncomeTest(unittest.TestCase):

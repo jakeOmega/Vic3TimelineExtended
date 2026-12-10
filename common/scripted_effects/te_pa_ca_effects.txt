@@ -33,8 +33,10 @@
 # A type is built by adding, each beside the debug actor's: its branch to te_pa_ca_hosted (te_pa_ca_triggers.txt), to
 # te_pa_ca_income_year and te_pa_ca_stand_neutral (te_pa_ca_values.txt) and to the name (te_pa_ca_name,
 # te_pa_custom_loc.txt); its turn and quarter steps at the marks below; its own making where it forms (te_pa_ca_make
-# with its TYPE); and, with holdings, a container branch in te_pa_strength_buy_quarter and te_pa_strength_buy_order
-# (te_pa_strength_effects.txt) and calls to them here.
+# with its TYPE); its own month stamps in private_actors_config.CA_MONTH_STAMPS (te_pa_ca_resume moves them); with
+# grants, PV_GRANTS rows of kind "ca" (their values, row fields and resentment are generated for a container) and its
+# grid (te_pa_pv_grid_ca, generated once a "ca" grant exists) on its page; and, with holdings, a container branch in
+# te_pa_strength_buy_quarter and te_pa_strength_buy_order (te_pa_strength_effects.txt) and calls to them here.
 #
 # Ledger codes 700-719 (te_pa_ledger_effects.txt's header): 700 is established, 701 is dissolved.
 
@@ -246,12 +248,16 @@ te_pa_ca_quarter_one = {
 # holds (its support, voice, group and an organization's fields). Its type, so the row's name reads it; its condition
 # and the home cycle; its Funds and their fill, its own income and other income over its last turn-year and what it
 # spent on points and upkeep; Connections and Standing with their year's tallies and Standing's anchor; Grievance, the
-# posture, the turns taken and the months to the next; the seat; Favor and its year. Not the grants card's fields
-# (te_pa_gen_pv_row_copy): it reads a grant's values only on an actor of the grant's kind, a firm or a movement actor
-# (#2499), so a container would read none, and its page has no grants card. A type that can hold a grant gives the
-# grants' values a container branch, and the row copy a container kind, first.
+# posture, the turns taken and the months to the next; the seat; Favor and its year. And the grants card's fields, as a
+# firm's and a movement actor's rows have them (te_pa_gen_pv_row_copy, generated from PV_GRANTS): Entrenchment, Burden,
+# the grants held, Favor's resting level (te_pa_r_fv_rest, which the page reads), and each grant's figures. A grant's
+# values are read only on an actor of its kind (#2499), a container grant's (kind "ca") on a container actor alone, and
+# they read the country through parent (gen_private_actors._pv_home), so a firm's or an organization's grant reads 0
+# here and nothing reads owner.
 te_pa_ca_row_copy = {
 	var:te_pa_row ?= {
+		# The privileges spec § 11: the grants card's fields (te_pa_gen_pv_row_copy, generated from PV_GRANTS).
+		te_pa_gen_pv_row_copy = yes
 		set_variable = { name = te_pa_r_ca_type value = scope:te_pa_sync_firm.var:te_pa_ca_type }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cond TO = te_pa_r_cond }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
@@ -451,9 +457,11 @@ te_pa_ca_teardown = {
 }
 
 # Country scope, te_pa_resume (scope:te_pa_home the country, its te_pa_ma_gap the months the rule was off, above 0):
-# each container actor's month stamps moved by the months off, the same stamps a movement actor's shared modules keep
+# each container actor's month stamps moved by the months off: the same stamps a movement actor's shared modules keep
 # (private_actors_config.MA_MONTH_STAMPS, te_pa_gen_ma_stamps_shift, which reads only the actor's variables and the
-# gap). A container waits for no host, so the resume is the one place its stamps move.
+# gap), then its type's own, its grants' among them (CA_MONTH_STAMPS, te_pa_gen_ca_stamps_shift). The sections' own
+# resumes (te_pa_pv_resume and the rest) walk firms and the country alone, so a container actor's stamps move here or
+# nowhere: a container waits for no host, so the resume is the one place its stamps move.
 te_pa_ca_resume = {
 	if = {
 		limit = { has_variable_list = te_pa_cas }
@@ -464,6 +472,7 @@ te_pa_ca_resume = {
 				has_variable = te_pa_init
 			}
 			te_pa_gen_ma_stamps_shift = yes
+			te_pa_gen_ca_stamps_shift = yes
 		}
 	}
 }

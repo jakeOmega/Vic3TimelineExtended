@@ -176,6 +176,12 @@ CA_ROOTS = {
     "te_pa_ca_prune@every_in_list#1": CA,
     "te_pa_ca_prune@every_in_list#2": CA,
     "te_pa_ca_holds_type@any_in_list#1": CA,
+    # the grants' country sums, one an axis (te_pa_pv_values.txt): each container actor's upkeep beside its firms' and
+    # movement actors' (a container grant, PV_GRANTS kind "ca")
+    "te_pa_pv_sum_auth@every_in_list#1": CA,
+    "te_pa_pv_sum_bur@every_in_list#1": CA,
+    "te_pa_pv_sum_exp@every_in_list#1": CA,
+    "te_pa_pv_sum_legit@every_in_list#1": CA,
 }
 
 # The GUI types that draw a container actor (gui/te_pa_ca.gui, Task 2): the tab's section and its rows, the window's
@@ -283,6 +289,11 @@ CA_ALLOW = {
         "written only by the relief quarter and read guarded (has_variable) as 0, so a container actor's Funds cap "
         "(te_pa_row_sync's te_pa_funds_fill_value) is its year's income (te_pa_ca_income_year) times "
         "te_pa_funds_cap_years.",
+    ("firm_gate", "te_pa_gen_pv_row_copy", "else of te_pa_is_ma = yes"):
+        "The grants card's row copy (te_pa_ca_row_copy runs it, as a firm's and a movement actor's rows do): each kind's "
+        "grants are read under their kind's gate and set to 0 in its else (#2499), so a container actor takes the "
+        "organization's else and its row reads 0 for every organization grant, as it holds none; its own grants (kind "
+        "\"ca\") are read under te_pa_is_ca = yes.",
     ("databound", "te_pa_v_found", "var:te_pa_found"):
         "A firm's foundation (te_pa_do_endow and the hiring and taint paths write it; a movement actor's record mirrors "
         "it): a container actor holds none, so te_pa_v_found reads it guarded (has_variable) as 0, and Standing's "

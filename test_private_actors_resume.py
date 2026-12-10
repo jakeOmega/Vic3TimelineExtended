@@ -88,6 +88,9 @@ NOT_MOVED_PREFIX = ("te_pa_sc_", "te_pa_mam_")
 # The actor chassis S4: the movement actors' stamps (private_actors_config.MA_MONTH_STAMPS), which te_pa_resume's
 # walk over the movement actors moves through the generated te_pa_gen_ma_stamps_shift.
 MA_STAMPS_SHIFT = "te_pa_gen_ma_stamps_shift"
+# The container host: a container type's own stamps (private_actors_config.CA_MONTH_STAMPS), which te_pa_ca_resume
+# moves through the generated te_pa_gen_ca_stamps_shift after the shared ones.
+CA_STAMPS_SHIFT = "te_pa_gen_ca_stamps_shift"
 
 # Each section's resume and what it moves (a slot's field as te_pa_c<N>_<field>).
 SECTIONS = {
@@ -315,10 +318,11 @@ class Sweep:
         return self.written | self.read
 
 
-def ma_month_stamps() -> set:
+def ma_month_stamps(shift: str = MA_STAMPS_SHIFT) -> set:
     """The movement actors' month stamps (private_actors_config.MA_MONTH_STAMPS), as the generator writes them into
-    te_pa_gen_ma_stamps_shift: the variables its change_variable lines move."""
-    body = block("common/scripted_effects/te_pa_gen_effects.txt", MA_STAMPS_SHIFT)
+    te_pa_gen_ma_stamps_shift, or a container type's (CA_MONTH_STAMPS, te_pa_gen_ca_stamps_shift): the variables its
+    change_variable lines move."""
+    body = block("common/scripted_effects/te_pa_gen_effects.txt", shift)
     return set(re.findall(r"change_variable = \{ name = (\w+) add = scope:te_pa_home\.var:te_pa_ma_gap \}", body))
 
 
@@ -333,8 +337,8 @@ def shifted(effects: dict, start: str) -> set:
             continue
         seen.add(name)
         for key, _op, value in walk(effects[name]):
-            if key == MA_STAMPS_SHIFT:
-                out |= ma_month_stamps()
+            if key in (MA_STAMPS_SHIFT, CA_STAMPS_SHIFT):
+                out |= ma_month_stamps(key)
             if key in ("te_pa_month_shift", "te_pa_month_shift_state") and isinstance(value, (dict, list)):
                 out.add(norm(dict((k, v) for k, _o, v in items(value))["VAR"]))
             elif key == "te_pa_month_shift_slot" and isinstance(value, (dict, list)):

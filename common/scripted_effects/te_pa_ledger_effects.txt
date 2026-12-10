@@ -199,9 +199,9 @@ te_pa_ledger_add_replacing = {
 				NOT = { has_variable = te_pa_l_gone }
 				var:te_pa_l_verb ?= $VERB$
 				var:te_pa_l_known ?= $KNOWN$
-				# a line of the actor's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's; the chassis S3):
-				# the engine logs a script error for each comparison of a political movement with a company. A container
-				# actor (te_pa_is_ca, the container host) has no line here, so it matches neither
+				# a line of the actor's own kind alone (te_pa_l_akind 2 a movement actor's, 3 a container actor's, unset a
+				# firm's; the chassis S3 and the container host): the engine logs a script error for each comparison of a
+				# political movement with a company, and a container is compared only with a container
 				OR = {
 					AND = {
 						var:te_pa_l_akind ?= 2
@@ -210,6 +210,10 @@ te_pa_ledger_add_replacing = {
 					AND = {
 						NOT = { has_variable = te_pa_l_akind }
 						scope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }
+					}
+					AND = {
+						var:te_pa_l_akind ?= 3
+						scope:te_pa_l_actor = { te_pa_is_ca = yes }
 					}
 				}
 				var:te_pa_l_actor ?= scope:te_pa_l_actor

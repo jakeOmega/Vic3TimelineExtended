@@ -499,6 +499,13 @@ MA_MONTH_STAMPS: tuple = (
     # the privileges spec: each of its grants' months, so tenure pauses while it waits
     *ORG_RECORD_PV,
 )
+# The container host (Phase 1 of docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md;
+# private_actors.md § The Container Host): the month stamps a container actor's type keeps of its own, beyond the shared
+# modules' (MA_MONTH_STAMPS, which te_pa_ca_resume moves on a container actor too). The generated
+# te_pa_gen_ca_stamps_shift moves them at the rule's return; a container actor waits for no host, so the resume is the
+# one place they move. Every stamp of a container grant (PvGrant kind "ca") belongs here, as an organization's belong to
+# MA_MONTH_STAMPS. Phase 2's and Phase 3's types add theirs; none on main.
+CA_MONTH_STAMPS: tuple = ()
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
@@ -2467,7 +2474,8 @@ RESOURCE_GROUPS = ("bg_agriculture", "bg_extraction", "bg_plantations", "bg_ranc
 @dataclass(frozen=True)
 class PvGrant:
     id: str             # the short token: te_pa_pv_<id> for a new grant's variable, its loc and its values
-    kind: str           # "firm" (a company's variable) or "org" (an organization's, on its movement)
+    kind: str           # "firm" (a company's variable), "org" (an organization's, on its movement) or "ca" (a
+    #                     container actor's, on its script container: the container host's Phase 2 and 3 types)
     side: str           # "privilege" or "liability"
     var: str            # the variable that holds it, the month it began
     weight: int         # its size, read by Entrenchment (a privilege) or Burden (a coerced liability): 1 or 2

@@ -3002,6 +3002,21 @@ def _ma_check_lists() -> None:
             raise ValueError(f"MA_MONTH_STAMPS names {f}, which is not in MA_MIRROR_FIELDS")
     if "te_pa_ma_born" in cfg.MA_MONTH_STAMPS:
         raise ValueError("te_pa_ma_born is the month the record was made: mirrored, never shifted")
+    # the container host: a container type's own stamps, moved by te_pa_ca_resume beside the shared ones
+    for f in cfg.CA_MONTH_STAMPS:
+        if not f.startswith("te_pa_"):
+            raise ValueError(f"CA_MONTH_STAMPS names {f}, which is no record field (te_pa_*)")
+        if f in cfg.MA_MONTH_STAMPS:
+            raise ValueError(f"{f} is in MA_MONTH_STAMPS, which te_pa_ca_resume moves already: in CA_MONTH_STAMPS too "
+                             "it would move twice")
+    if len(set(cfg.CA_MONTH_STAMPS)) != len(cfg.CA_MONTH_STAMPS):
+        raise ValueError("CA_MONTH_STAMPS names a stamp twice")
+    for g in cfg.PV_GRANTS:
+        if g.kind not in PV_KINDS:
+            raise ValueError(f"grant {g.id}: kind {g.kind!r} is none of {PV_KINDS}")
+        if g.kind == "ca" and g.var not in cfg.CA_MONTH_STAMPS:
+            raise ValueError(f"grant {g.id}: a container grant's month ({g.var}) moves at the rule's return only "
+                             "from CA_MONTH_STAMPS")
 
 
 def _ma_copy(dst: str, src_scope: str, src: str, indent: str) -> list[str]:
@@ -3155,14 +3170,29 @@ def render_ma_host_effects(plan: Plan) -> str:
         "with scope:te_pa_home its country holding te_pa_ma_gap, the months the record waited. Each month stamp the "
         "record keeps (private_actors_config.MA_MONTH_STAMPS) moves on by them, so a wait or a deadline holds as if "
         "no time had passed; nothing while the record holds none, or the country no gap.")
-    lines += ["te_pa_gen_ma_stamps_shift = {"]
-    for f in cfg.MA_MONTH_STAMPS:
-        lines += ["\tif = {", "\t\tlimit = {", f"\t\t\thas_variable = {f}",
-                  "\t\t\tscope:te_pa_home = { has_variable = te_pa_ma_gap }", "\t\t}",
-                  f"\t\tchange_variable = {{ name = {f} add = scope:te_pa_home.var:te_pa_ma_gap }}", "\t}"]
+    lines += ["te_pa_gen_ma_stamps_shift = {", *_stamps_shift_lines(cfg.MA_MONTH_STAMPS), "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Scope: a container actor (te_pa_ca_resume, after te_pa_gen_ma_stamps_shift), with scope:te_pa_home its "
+        "country holding te_pa_ma_gap, the months the rule was off. Each month stamp a container actor's type keeps of "
+        "its own (private_actors_config.CA_MONTH_STAMPS: its grants' and its own module's) moves on by them, as the "
+        "shared ones do; nothing while the actor holds none, or the country no gap.")
+    lines += ["te_pa_gen_ca_stamps_shift = {"]
+    lines += _stamps_shift_lines(cfg.CA_MONTH_STAMPS) or ["\t# none yet: no container type keeps a stamp of its own"]
     lines.append("}")
     out.append(_block(lines))
     return "\n".join(out)
+
+
+def _stamps_shift_lines(stamps) -> list:
+    """Each stamp moved on by the country's te_pa_ma_gap, where the actor holds it and the country a gap."""
+    lines = []
+    for f in stamps:
+        lines += ["\tif = {", "\t\tlimit = {", f"\t\t\thas_variable = {f}",
+                  "\t\t\tscope:te_pa_home = { has_variable = te_pa_ma_gap }", "\t\t}",
+                  f"\t\tchange_variable = {{ name = {f} add = scope:te_pa_home.var:te_pa_ma_gap }}", "\t}"]
+    return lines
 
 
 def render_ma_host_values(plan: Plan) -> str:
@@ -6285,17 +6315,41 @@ PV_PREAMBLE = """\
 """
 
 
+# The grants' kinds (PvGrant.kind), in the order their branches are written: a firm's, an organization's (on its
+# movement actor) and a container actor's (the container host, Phase 2's and 3's types).
+PV_KINDS = ("firm", "org", "ca")
+
+
 def _pv_kind_test(kind: str) -> str:
     """A branch's kind gate: a firm's names the container actor too (te_pa_is_ca = no), which would otherwise take
     it as a firm (the reach analysis's container side, test_pa_actor_reach.py)."""
-    return "te_pa_is_ma = no te_pa_is_ca = no" if kind == "firm" else "te_pa_is_ma = yes"
+    return {"firm": "te_pa_is_ma = no te_pa_is_ca = no", "org": "te_pa_is_ma = yes", "ca": "te_pa_is_ca = yes"}[kind]
+
+
+def _pv_home(g) -> str:
+    """The link from a grant's actor to its country: a container actor has no owner, only its parent (the container
+    host), so a container grant's values read parent where a firm's and an organization's read owner."""
+    return "parent" if g.kind == "ca" else "owner"
+
+
+def _pv_kinds_held() -> list:
+    """The kinds PV_GRANTS holds a grant of, in PV_KINDS' order: the picker's grids and popups are written for these."""
+    return [kind for kind in PV_KINDS if any(g.kind == kind for g in cfg.PV_GRANTS)]
+
+
+def _pv_walk(kind: str) -> tuple:
+    """A country's walk over its actors of one kind, and what its limit starts with: a container actor's is the
+    country's list te_pa_cas, every walk of which filters by the tag (the container host)."""
+    if kind == "ca":
+        return ["\tevery_in_list = {", "\t\tvariable = te_pa_cas"], "has_tag = te_pa_ca "
+    return [f"\t{'every_company' if kind == 'firm' else 'every_political_movement'} = {{"], ""
 
 
 def _pv_by_kind(lines_for) -> list:
     """An actor-scope body dispatched once by kind: lines_for(kind) gives each branch's lines."""
     out = ["\tvalue = 0"]
     word = "if"
-    for kind in ("firm", "org"):
+    for kind in PV_KINDS:
         body = lines_for(kind)
         if body:
             out += [f"\t{word} = {{", f"\t\tlimit = {{ {_pv_kind_test(kind)} }}", *(f"\t\t{b}" for b in body), "\t}"]
@@ -6327,7 +6381,7 @@ def _pv_upk(g, axis) -> str:
     else:
         parts.append("value = 0")
     if axis == "legit" and g.law_legit:
-        parts.append(f"owner ?= {{ add = modifier:country_pv_{g.id}_legit_add }}")
+        parts.append(f"{_pv_home(g)} ?= {{ add = modifier:country_pv_{g.id}_legit_add }}")
     # a give-back (_pv_refund: Regulatory Self-Governance's bureaucracy) is held at or below 0, every other at or above
     return " ".join(parts) + (" max = 0" if _pv_refund(g, axis) else " min = 0")
 
@@ -6391,7 +6445,7 @@ def render_pv_values(plan: Plan) -> str:
             "\tvalue = 1",
         ]
         if g.law_priced:
-            lines.append(f"\towner ?= {{ add = modifier:country_pv_{g.id}_cost_mult }}")
+            lines.append(f"\t{_pv_home(g)} ?= {{ add = modifier:country_pv_{g.id}_cost_mult }}")
         lines += ["\tmin = te_pa_pv_law_floor", "}"]
         # The card's figures (§ 11): held (1 or 0), its whole years, and each axis' upkeep now.
         lines += [
@@ -6408,7 +6462,7 @@ def render_pv_values(plan: Plan) -> str:
         if g.covert_law:
             # covert (1): held under a law that makes it secret, and not yet exposed (§ 6.2)
             lines.append(f"te_pa_gen_pv_cov_{g.id} = {{ value = 0 if = {{ limit = {{ has_variable = {g.var} "
-                         f"NOT = {{ has_variable = te_pa_pv_{g.id}_out }} owner ?= {{ {g.covert_law} = yes }} }} value = 1 }} }}")
+                         f"NOT = {{ has_variable = te_pa_pv_{g.id}_out }} {_pv_home(g)} ?= {{ {g.covert_law} = yes }} }} value = 1 }} }}")
         if g.side == "privilege":
             lines += [
                 f"te_pa_gen_pv_part_{g.id} = {{",
@@ -6881,7 +6935,7 @@ def render_pv_picker_gui() -> str:
            "### te_pa_grants.gui's. Every figure reads the row: its copy of the actor, or a value read live on it",
            "### (te_pa_gen_pvr_*).", "", "types te_pa_grants_generated", "{"]
     picks = {p.id: p for p in cfg.PV_PICKER}
-    for kind in ("firm", "org"):
+    for kind in _pv_kinds_held():
         grants = [g for g in cfg.PV_GRANTS if g.kind == kind]
         out += [f"\t### The {kind}'s grid: its privileges, then its liabilities, each under its label in rows of "
                 f"{PV_TILES_A_ROW}.",
@@ -7101,14 +7155,20 @@ def render_pv_effects(plan: Plan) -> str:
     for g in cfg.PV_GRANTS:
         if not g.resented_by:
             continue
-        walk = "every_company" if g.kind == "firm" else "every_political_movement"
+        if g.kind == "ca" and g.resented_by == "demand_hostile":
+            raise ValueError(f"{g.id}: demand_hostile reads an organization's Demand, which a container actor has none of")
+        walk, tag = _pv_walk(g.kind)
         # a two-mode liability resented only while coerced (resent_coerced): not while it holds by agreement
         neg = f" NOT = {{ has_variable = te_pa_pv_{g.id}_neg }}" if g.resent_coerced else ""
-        lines += [f"\t{walk} = {{", f"\t\tlimit = {{ has_variable = te_pa_init has_variable = {g.var}{neg} }}"]
+        one = [*walk, f"\t\tlimit = {{ {tag}has_variable = te_pa_init has_variable = {g.var}{neg} }}"]
         if g.resented_by == "demand_hostile":
-            lines.append("\t\tsave_scope_as = te_pa_osa_dmv")
-        lines += ["\t\troot = {", "\t\t\tevery_interest_group = {", f"\t\t\t\tlimit = {{ {_pv_resent_test(g)} }}",
-                  f"\t\t\t\tchange_variable = {{ name = te_pa_pv_res_ig add = {g.weight} }}", "\t\t\t}", "\t\t}", "\t}"]
+            one.append("\t\tsave_scope_as = te_pa_osa_dmv")
+        one += ["\t\troot = {", "\t\t\tevery_interest_group = {", f"\t\t\t\tlimit = {{ {_pv_resent_test(g)} }}",
+                f"\t\t\t\tchange_variable = {{ name = te_pa_pv_res_ig add = {g.weight} }}", "\t\t\t}", "\t\t}", "\t}"]
+        if g.kind == "ca":
+            # the country's list of its container actors, walked only where it holds one
+            one = ["\tif = {", "\t\tlimit = { has_variable_list = te_pa_cas }", *("\t" + x for x in one), "\t}"]
+        lines += one
     lines += ["\tevery_interest_group = {", "\t\tte_pa_pv_resent_ladder = yes", "\t\tremove_variable = te_pa_pv_res_ig",
               "\t}", "}"]
     lines += render_pv_row_copy()
