@@ -911,6 +911,10 @@ PA_LEDGER = {
     723: ("threshold", "moves its seat"), 724: ("chassis", "dissolves, and its states join their neighbors"),
     725: ("chassis", "is displaced by a larger region"),
     741: ("posture", "starts giving bureaucracy back"),
+    760: ("goal", "now presses for a larger fiscal share"),
+    761: ("goal", "now presses for regional development"),
+    762: ("goal", "now presses for jurisdictional autonomy"),
+    763: ("goal", "now presses for a national law its region wants"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

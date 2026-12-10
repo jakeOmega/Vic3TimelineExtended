@@ -113,3 +113,43 @@ te_rb_relief_law = {
 	}
 }
 
+
+# Country scope (slice c1): its blocs are unitary lobbies (owner, 2026-12-10: weak blocs, a third of the ceilings, the
+# Caucus alone): its state-power law is none of Federal System, Devolution and Feudal Contracts.
+te_rb_unitary_lobby = {
+	NOR = {
+		has_law = law_type:law_federal_system
+		has_law = law_type:law_devolution
+		has_law = law_type:law_feudal_contracts
+	}
+}
+
+# Container actor scope, a bloc (slice c1): the law its Policy Alignment asks for (te_rb_aim_law, from its first
+# defining trait, never culture) is not in force in its country: 1 slavery kept, 2 Protectionism, 3 Free Trade,
+# 4 Worker Protections.
+te_rb_aim_law_unmet = {
+	OR = {
+		AND = {
+			var:te_rb_aim_law ?= 1
+			parent ?= { has_law = law_type:law_slavery_banned }
+		}
+		AND = {
+			var:te_rb_aim_law ?= 2
+			parent ?= { NOT = { has_law = law_type:law_protectionism } }
+		}
+		AND = {
+			var:te_rb_aim_law ?= 3
+			parent ?= { NOT = { has_law = law_type:law_free_trade } }
+		}
+		AND = {
+			var:te_rb_aim_law ?= 4
+			parent ?= { NOT = { has_law = law_type:law_worker_protections } }
+		}
+	}
+}
+
+# A bloc's holdings are never secret (the strength module's te_pa_st_hidden, slice c1).
+te_pa_st_hidden_rba = { always = no }
+te_pa_st_hidden_rbd = { always = no }
+te_pa_st_hidden_rbc = { always = no }
+te_pa_st_hidden_rbg = { always = no }

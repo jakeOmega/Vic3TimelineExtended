@@ -1871,10 +1871,30 @@ or more, collects up to 20% less tax and costs up to 20% more bureaucracy to
 run. Unitary State and Traditional Vassalage bear all of the score, Federal
 System half and Devolved Administration 35%. Under those two, each regional
 bloc relieves the drag by its share of the country and how far it cooperates:
-a bloc cooperates while you do not restrain it, its Standing is 50 or more and
-its Grievance is under 2, and the relief reaches at most 80%. A bloc that
-cooperates at least halfway also runs part of the administration, giving back
-bureaucracy, and its states collect up to 10% more tax.
+a bloc cooperates while you do not restrain it, its Standing is 50 or more,
+its Grievance is under 2 and its Regional Administration is strong, and the
+relief reaches at most 80%. A bloc that cooperates at least halfway also runs
+part of the administration, giving back bureaucracy, and its states collect up
+to 10% more tax.
+
+**Holdings, Leverage and aims.** A bloc earns a small income from its states and
+spends it on four holdings, each bought point by point up to a ceiling as a
+firm's are: Regional Administration, which adds to its cooperation; a
+Development Board, which draws migrants to its states; a Regional Caucus, its
+voting block in the legislature; and a State Guard, which damps turmoil in its
+states while the bloc cooperates. Under Federal System, Devolved Administration
+and Traditional Vassalage a bloc may hold all four. Under Unitary State a bloc
+is only a provincial lobby: it keeps its Caucus, at a third of the ceiling.
+
+Once a year a bloc picks an aim: a larger fiscal share where its states bear
+the drag, development where its wealth lags its weight, autonomy where its
+states differ most from the rest, or the national law its region's work favors
+(slavery kept, Protectionism, Free Trade or Worker Protections). Its
+**Leverage**, 0 to 100, measures what it can make the capital concede. It rises
+with its Grievance, the drag its states bear, an unmet aim and its Caucus, and
+rests 5 higher under Devolved Administration and 15 under Traditional
+Vassalage. A unitary lobby's Leverage stays under 33. The bloc's page shows
+Leverage with its parts, its aim and its holdings.
 
 ## Tariffs for all goods at once
 

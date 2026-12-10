@@ -1714,6 +1714,22 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_741
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 760 }
+		localization_key = te_pa_ledger_verb_760
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 761 }
+		localization_key = te_pa_ledger_verb_761
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 762 }
+		localization_key = te_pa_ledger_verb_762
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 763 }
+		localization_key = te_pa_ledger_verb_763
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -6271,6 +6287,58 @@ te_rb_trait2 = {
 	text = {
 		trigger = { var:te_pa_r_rb_tr2 ?= 8 }
 		localization_key = te_pa_ca_rb_trait_8
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# A Regional Bloc's aim (slice c1, te_rb_aim_pick), on its row: te_pa_r_rb_aim 1 Fiscal Share, 2 Regional Development,
+# 3 Jurisdictional Autonomy, 4 Policy Alignment; none otherwise.
+te_rb_aim_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 1 }
+		localization_key = te_pa_ca_rb_aim_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 2 }
+		localization_key = te_pa_ca_rb_aim_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 3 }
+		localization_key = te_pa_ca_rb_aim_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 4 }
+		localization_key = te_pa_ca_rb_aim_4
+	}
+	text = {
+		localization_key = te_pa_ca_rb_aim_0
+	}
+}
+
+# Its Policy Alignment's law (te_rb_aim_law_value), on its row: 1 slavery kept, 2 Protectionism, 3 Free Trade, 4 Worker
+# Protections; none otherwise.
+te_rb_aim_law_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 1 }
+		localization_key = te_pa_ca_rb_aim_law_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 2 }
+		localization_key = te_pa_ca_rb_aim_law_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 3 }
+		localization_key = te_pa_ca_rb_aim_law_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 4 }
+		localization_key = te_pa_ca_rb_aim_law_4
 	}
 	text = {
 		localization_key = te_pa_empty

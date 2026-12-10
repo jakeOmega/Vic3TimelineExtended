@@ -364,6 +364,12 @@ types te_pa_ca_types
 
 			te_pa_ca_page_header = {}
 			te_pa_ca_page_currencies = {}
+			te_pa_ca_page_rb_lev = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
+			te_pa_ca_page_rb_holdings = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
 		}
 		flowcontainer = {
 			direction = vertical
@@ -585,6 +591,86 @@ types te_pa_ca_types
 					text = "te_pa_ca_rb_state_line"
 				}
 			}
+		}
+	}
+
+	### A Regional Bloc's Leverage and aim (its row the datacontext; slice c1): Leverage as a
+	### meter, its terms on its hover (te_pa_r_rb_lev_*, so they add up to the figure); its aim
+	### (custom loc te_rb_aim_name) and the pressure behind it; its cooperation (slice b's, with
+	### its Regional Administration).
+	type te_pa_ca_page_rb_lev = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_lev_head"
+			}
+		}
+		te_pa_page_meter = {
+			tooltip = "te_pa_ca_rb_lev_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
+				}
+			}
+			blockoverride "meter_text" {
+				text = "te_pa_ca_rb_lev"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_rb_lev') )]"
+				max = 100
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_aim_tt"
+			text = "te_pa_ca_rb_aim"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_coop_tt"
+			text = "te_pa_ca_rb_coop"
+		}
+	}
+
+	### A Regional Bloc's holdings (its row the datacontext; slice c1): each held one's strength
+	### over its ceiling and its trend, its ceiling's terms and upkeep on its hover; "None" while
+	### it holds none.
+	type te_pa_ca_page_rb_holdings = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_hold_head"
+			}
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rba')]"
+			tooltip = "te_pa_ca_rb_h_rba_tt"
+			text = "te_pa_ca_rb_h_rba"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rbd')]"
+			tooltip = "te_pa_ca_rb_h_rbd_tt"
+			text = "te_pa_ca_rb_h_rbd"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rbc')]"
+			tooltip = "te_pa_ca_rb_h_rbc_tt"
+			text = "te_pa_ca_rb_h_rbc"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rbg')]"
+			tooltip = "te_pa_ca_rb_h_rbg_tt"
+			text = "te_pa_ca_rb_h_rbg"
+		}
+		te_pa_note = {
+			visible = "[Not( Or( Or( ScriptContainer.HasVariable('te_pa_r_rba'), ScriptContainer.HasVariable('te_pa_r_rbd') ), Or( ScriptContainer.HasVariable('te_pa_r_rbc'), ScriptContainer.HasVariable('te_pa_r_rbg') ) ) )]"
+			text = "te_pa_ca_rb_hold_none"
 		}
 	}
 
