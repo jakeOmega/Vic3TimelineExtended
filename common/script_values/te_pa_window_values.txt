@@ -1011,3 +1011,59 @@ te_pa_page_cn_size_share = {
 		divide = gm_world_gdp_1836
 	}
 }
+
+# ---------------------------------------------------------------------------
+# A container actor's page (Phase 1's container host, te_pa_ca_effects.txt; gui/te_pa_ca.gui, te_pa_ca_*), reading the
+# row of a container actor (an entry of te_pa_ca_rows, te_pa_ca_row_copy). Its Connections and Standing take the firm's
+# te_pa_page_conn_read and te_pa_page_stand_read, which read only fields every kind's row holds. A container has no
+# owner: its country is its parent.
+# ---------------------------------------------------------------------------
+
+# Container scope, a container actor's row: 1 once any of its Funds' sources or uses over its last turn-year is above 0
+# (its own income, other income, points and upkeep: what its row holds), so "Not read yet" shows before its first turn.
+te_pa_page_ca_funds_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_inc_ca var:te_pa_r_inc_ca > 0 }
+				AND = { has_variable = te_pa_r_inc_other var:te_pa_r_inc_other > 0 }
+				AND = { has_variable = te_pa_r_out_points var:te_pa_r_out_points > 0 }
+				AND = { has_variable = te_pa_r_out_upkeep var:te_pa_r_out_upkeep > 0 }
+			}
+		}
+		value = 1
+	}
+}
+
+# Container scope, a container actor's row: how many of its country's ledger lines (te_pa_ledger_view) are its own and
+# known, as te_pa_page_recent_n counts a firm's or a movement actor's, so its Recent says "None" while this is 0. Only a
+# line of its own kind (te_pa_l_akind 3) is compared with its actor, so no container is compared with a company or a
+# political movement (the engine logs each such comparison). Its country is its actor's parent (a container has no
+# owner); the page draws the lines by name (te_pa_ca_name on the entry), which this matches while a type's names
+# differ within a country.
+te_pa_page_ca_recent_n = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				te_pa_is_ca = yes
+				parent ?= { has_variable_list = te_pa_ledger_view }
+			}
+		}
+		var:te_pa_r_firm = {
+			parent = {
+				every_in_list = {
+					variable = te_pa_ledger_view
+					limit = {
+						var:te_pa_l_known ?= 1
+						NOT = { has_variable = te_pa_l_gone }
+						var:te_pa_l_akind ?= 3
+						var:te_pa_l_actor ?= root.var:te_pa_r_firm
+					}
+					add = 1
+				}
+			}
+		}
+	}
+}
