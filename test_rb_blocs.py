@@ -25,7 +25,6 @@ import sys
 import unittest
 from pathlib import Path
 
-from paradox_file_parser import ParadoxFileParser
 
 ROOT = Path(__file__).resolve().parent
 EFFECTS = ROOT / "common/scripted_effects/te_rb_effects.txt"

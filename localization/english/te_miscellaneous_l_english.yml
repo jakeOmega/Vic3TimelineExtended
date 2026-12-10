@@ -10785,7 +10785,7 @@
  te_jmap_tt_rb:0 "#b [THIS.GetState.GetName]#!\nIn the #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName] Bloc#!."
  te_jmap_tt_rb_anchor:0 "#b [THIS.GetState.GetName]#!\nThe anchor of the #v [THIS.GetState.GetName] Bloc#!, its largest state."
  te_jmap_tt_rb_none:0 "#b [THIS.GetState.GetName]#!\nIn no regional bloc."
- te_jmap_tt_rb_uninc:0 "#b [THIS.GetState.GetName]#!\nIn the #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName] Bloc#!. Unincorporated, it counts for half its weight and never anchors a bloc."
+ te_jmap_tt_rb_uninc:0 "#b [THIS.GetState.GetName]#!\nIn the #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName] Bloc#!. As an unincorporated state, it counts for half its weight and never anchors a bloc."
  te_jmap_tt_reach_also_subs:0 "Your missile submarines reach this coast too."
  te_jmap_tt_reach_bombers:0 "#b [THIS.GetState.GetName]#!\nIn your bombers' reach."
  te_jmap_tt_reach_bombers_host_next:0 "#b [THIS.GetState.GetName]#!\nIn your bombers' reach: it is next to #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!, which hosts your weapons."

@@ -25,7 +25,6 @@ puts the boundaries where the script will if the stand-ins rank the states as th
 
 import argparse
 import json
-import math
 import re
 import sys
 from pathlib import Path
