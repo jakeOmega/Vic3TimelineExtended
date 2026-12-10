@@ -49,10 +49,18 @@ types te_pa_ca_types
 	###
 	### WHAT IT SHOWS. Funds (its own income by its type, te_pa_r_inc_ca,
 	### and other income; points and upkeep spent), Connections, Standing,
-	### Favor, Grievance and a posture: the chassis's shared figures. A
-	### type's condition, goal, holdings, petition and grants join the row
-	### and the page when the type brings them (the marks in each type's
-	### comment). A ledger line whose entry carries the container's kind
+	### Favor, Grievance and a posture: the chassis's shared figures, each a
+	### field te_pa_ca_row_copy writes itself. A type's condition, goal,
+	### holdings, petition and grants join the row and the page when the type
+	### brings them (the marks in each type's comment).
+	###
+	### NO GRANTS. The row carries no te_pa_r_pv_* field: te_pa_gen_pv_row_copy
+	### is not run on a container's row (every grant's upkeep value it reads
+	### reads owner, which a container lacks), so the page has no grants card
+	### and Favor's resting level is the chassis's own, te_pa_favor_rest (with
+	### no privilege there is no Entrenchment to raise it, te_pa_fv_rest_value).
+	### A type that brings grants brings their row copy, te_pa_r_fv_rest with
+	### it, and its page reads that field in place of the constant. A ledger line whose entry carries the container's kind
 	### (te_pa_l_akind 3, so te_pa_l_is_ma_value reads -1) is drawn by
 	### te_pa_ca_ledger_row, here and in the tab's ledger.
 	### ======================================================================
@@ -335,8 +343,8 @@ types te_pa_ca_types
 	### of 480, 30 between. The first: who it is, its posture and Grievance,
 	### its currencies. The second, empty in Phase 1, takes a type's petition,
 	### requests and the state's actions (Phase 2 and 3), as the others'
-	### pages hold theirs there. The third: its recent ledger lines, under a
-	### type's privileges and liabilities when it has grants. The second and
+	### pages hold theirs there. The third: its recent ledger lines (no grants
+	### card: the row holds no grant's field, the header's NO GRANTS). The second and
 	### third start level with its posture's line (margin_top 54, as the
 	### others': its header's name cell 44, its spacing 4, the rule 2 and the
 	### spacing 4 again). Every figure is the row's copy (te_pa_ca_row_copy);
@@ -799,7 +807,7 @@ types te_pa_ca_types
 					text = "te_pa_aw_l_fv_rest"
 				}
 				blockoverride "kv_value" {
-					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_rest')|0]"
+					raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_favor_rest')|0]"
 				}
 			}
 		}
