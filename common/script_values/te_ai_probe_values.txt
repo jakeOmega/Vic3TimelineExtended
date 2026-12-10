@@ -3285,6 +3285,12 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 724 te_aip_pa_verb_now <= 725 } value = 10 }
 	else_if = { limit = { te_aip_pa_verb_now = 741 } value = 9 }
 	else_if = { limit = { te_aip_pa_verb_now >= 760 te_aip_pa_verb_now <= 763 } value = 8 }
+	else_if = { limit = { te_aip_pa_verb_now = 800 } value = 4 }
+	else_if = { limit = { te_aip_pa_verb_now = 801 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 802 } value = 2 }
+	else_if = { limit = { te_aip_pa_verb_now = 803 } value = 5 }
+	else_if = { limit = { te_aip_pa_verb_now >= 804 te_aip_pa_verb_now <= 805 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 806 } value = 7 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

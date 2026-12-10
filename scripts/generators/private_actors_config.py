@@ -504,8 +504,9 @@ MA_MONTH_STAMPS: tuple = (
 # modules' (MA_MONTH_STAMPS, which te_pa_ca_resume moves on a container actor too). The generated
 # te_pa_gen_ca_stamps_shift moves them at the rule's return; a container actor waits for no host, so the resume is the
 # one place they move. Every stamp of a container grant (PvGrant kind "ca") belongs here, as an organization's belong to
-# MA_MONTH_STAMPS. Phase 2's and Phase 3's types add theirs; none on main.
-CA_MONTH_STAMPS: tuple = ()
+# MA_MONTH_STAMPS. Phase 2's and Phase 3's types add theirs. Phase 2's Regional Blocs (slice c2, te_rb_triggers.txt):
+# a bloc's Non-Compliance, fiscal compact and last audit.
+CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m")
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the

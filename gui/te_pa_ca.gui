@@ -370,6 +370,9 @@ types te_pa_ca_types
 			te_pa_ca_page_rb_holdings = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
+			te_pa_ca_page_rb_actions = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
 		}
 		flowcontainer = {
 			direction = vertical
@@ -671,6 +674,152 @@ types te_pa_ca_types
 		te_pa_note = {
 			visible = "[Not( Or( Or( ScriptContainer.HasVariable('te_pa_r_rba'), ScriptContainer.HasVariable('te_pa_r_rbd') ), Or( ScriptContainer.HasVariable('te_pa_r_rbc'), ScriptContainer.HasVariable('te_pa_r_rbg') ) ) )]"
 			text = "te_pa_ca_rb_hold_none"
+		}
+	}
+
+	### A Regional Bloc's verbs and the state's answers (its row the datacontext; slice c2): its
+	### Non-Compliance, fiscal compact and Interstate Compact while they hold, then, for the
+	### player's own country, the posture (Favor, Tolerate, Restrain: 3 x 156 + 2 x 6 = 480)
+	### and the three actions (te_rb_sguis.txt): Audit Regional Accounts, Negotiate a Fiscal
+	### Compact, Federal Enforcement.
+	type te_pa_ca_page_rb_actions = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_act_head"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_mr_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_mr_tt"
+			text = "te_pa_ca_rb_mr"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fc_tt"
+			text = "te_pa_ca_rb_fc"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_cmp')]"
+			tooltip = "te_pa_ca_rb_cmp_tt"
+			text = "te_pa_ca_rb_cmp"
+		}
+		widget = {
+			using = te_own_country_only
+			size = { 480 64 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				spacing = 8
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+				button = {
+					using = default_button_action
+					size = { 156 28 }
+					datacontext = "[GetScriptedGui('te_rb_posture_favored_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_posture_favored_btn_tt"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 148
+						using = te_pa_fontsize_row
+						text = "te_pa_posture_favored_btn"
+					}
+				}
+				button = {
+					using = default_button_action
+					size = { 156 28 }
+					datacontext = "[GetScriptedGui('te_rb_posture_tolerated_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_posture_tolerated_btn_tt"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 148
+						using = te_pa_fontsize_row
+						text = "te_pa_posture_tolerated_btn"
+					}
+				}
+				button = {
+					using = default_button_action
+					size = { 156 28 }
+					datacontext = "[GetScriptedGui('te_rb_posture_restrained_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_posture_restrained_btn_tt"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 148
+						using = te_pa_fontsize_row
+						text = "te_pa_posture_restrained_btn"
+					}
+				}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_sa_audit_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_audit_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_audit_btn"
+					}
+				}
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_sa_compact_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_compact_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_compact_btn"
+					}
+				}
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_sa_enforce_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_enforce_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_enforce_btn"
+					}
+				}
+				}
+			}
+		}
+	}
+
+	### An action button a third of the page wide: 3 x 156 + 2 x 6 = 480.
+	type te_rb_act_button = button {
+		using = default_button_action
+		size = { 156 28 }
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 148
+			using = te_pa_fontsize_row
+			block "action_text" {}
 		}
 	}
 

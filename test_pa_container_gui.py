@@ -33,7 +33,7 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
-         "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings"}
+         "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') )"
@@ -131,9 +131,12 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertIn("'te_pa_ca_aw_pick'", popup)
 
     def test_no_container_type_reads_a_company_a_movement_an_owner_or_an_identity(self):
+        # a Regional Bloc's buttons (slice c2) are rooted on the player, as every scripted GUI of the mod's is, under
+        # the own-country guard: the call is the one read of the player allowed
+        call = "GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End"
         for name in sorted(TYPES):
             with self.subTest(type=name):
-                self.assertIsNone(FORBIDDEN.search(gui_type(name)))
+                self.assertIsNone(FORBIDDEN.search(gui_type(name).replace(call, "")))
         keys = sorted(k for k in self.loc if k.startswith("te_pa_ca_")
                       or any(k.startswith(f"te_pa_fig_r_{f}") for f in FIGS))
         self.assertGreater(len(keys), 50)
@@ -209,13 +212,25 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertNotIn("'te_pa_ca:'", rest)
 
     def test_the_page_is_read_only(self):
-        clicks = re.findall(r'onclick = "\[(.*?)\]"', self.ca_bare)
+        """Read-only but for a Regional Bloc's posture and actions (slice c2, te_pa_ca_page_rb_actions), each a
+        scripted GUI of te_rb_sguis.txt with the row as its one saved scope, under the own-country guard."""
+        actions = gui_type("te_pa_ca_page_rb_actions")
+        rest = self.ca_bare.replace(actions, "")
+        clicks = re.findall(r'onclick = "\[(.*?)\]"', rest)
         self.assertTrue(clicks)
         for click in clicks:
             with self.subTest(click=click):
                 self.assertRegex(click, r"^GetVariableSystem\.(Set|Clear|Toggle)\(")
         for needle in ("GetScriptedGui", "Execute", "PostCommand", "OpenPanel", "InformationPanelBar"):
-            self.assertNotIn(needle, self.ca_bare)
+            self.assertNotIn(needle, rest)
+        self.assertIn("using = te_own_country_only", actions)
+        sguis = re.findall(r"GetScriptedGui\('(\w+)'\)", actions)
+        self.assertEqual(len(sguis), 6)
+        own = (ROOT / "common" / "scripted_guis" / "te_rb_sguis.txt").read_text(encoding="utf-8-sig")
+        for name in sguis:
+            with self.subTest(sgui=name):
+                self.assertTrue(name.startswith("te_rb_"))
+                self.assertIn(f"\n{name} = {{", own)
         # the arrow to the window, the player's, under the own-country guard
         row = gui_type("te_pa_ca_row")
         arrow = row[row.rindex("widget = {"):]

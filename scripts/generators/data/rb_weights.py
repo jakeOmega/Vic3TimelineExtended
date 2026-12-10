@@ -93,6 +93,22 @@ WEIGHTS = {
     "aim_auto": (100, "Jurisdictional Autonomy's pressure for each unit of its members' mean divergence"),
     "aim_auto_unitary": (1.5, "Jurisdictional Autonomy's pressure is multiplied by this under Unitary State"),
     "aim_policy": (50, "Policy Alignment's pressure while the law its first trait asks for is not in force"),
+    # --- slice c2: the bloc's verbs and the state's actions ---
+    "mr_lev": (50, "a bloc of this Leverage that does not cooperate and presses an aim begins Non-Compliance at its turn"),
+    "mr_months": (24, "Non-Compliance lasts this many months, unless Federal Enforcement ends it"),
+    "mr_tax": (-0.15, "tax capacity in a state under Non-Compliance (te_rb_noncompliance)"),
+    "cmp_lev": (10, "Leverage of a bloc whose Policy Alignment another of its country's blocs shares (an Interstate Compact)"),
+    "audit_months": (24, "months before a bloc may be audited again"),
+    "audit_hold": (10, "points an audit takes off its Regional Administration and Development Board"),
+    "audit_auth": (25, "the authority an audit costs, for six months"),
+    "fc_months": (60, "a fiscal compact's months: its aim's pressure adds no Leverage, and its states keep more tax"),
+    "fc_lev_min": (30, "a bloc needs this Leverage to be offered a fiscal compact (below it, it has nothing to trade)"),
+    "fc_griev": (2, "Grievance a fiscal compact settles"),
+    "fc_stand": (10, "Standing a fiscal compact adds"),
+    "fc_tax": (-0.1, "tax capacity a member state of a compact keeps for itself (te_rb_fiscal_compact)"),
+    "enf_auth": (100, "the authority Federal Enforcement costs for a year, raised by the bloc's State Guard"),
+    "enf_griev": (2, "Grievance Federal Enforcement adds"),
+    "ai_fc_lev": (60, "an AI government offers a fiscal compact to a bloc of this Leverage"),
     # --- the actor ---
     "income_share": (0.0002, "a bloc's income a year as a share of its member states' GDP (under the Funds cap)"),
 }

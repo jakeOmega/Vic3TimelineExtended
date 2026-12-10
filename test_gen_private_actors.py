@@ -1701,7 +1701,10 @@ class AuditsTest(unittest.TestCase):
               "common/script_values/te_pa_org_values.txt",
               "common/script_values/te_pa_osa_values.txt",
               # and the approval an imposition costs, in whole points (te_pa_sa_backers_pts, 2026-12-08)
-              "common/script_values/te_pa_actions_values.txt")
+              "common/script_values/te_pa_actions_values.txt",
+              # Phase 2's Regional Blocs (slice c2): where a bloc's own month stamps are set, which the generated
+              # te_pa_gen_ca_stamps_shift moves (private_actors_config.CA_MONTH_STAMPS)
+              "common/scripted_effects/te_rb_effects.txt")
 
     @classmethod
     def setUpClass(cls):

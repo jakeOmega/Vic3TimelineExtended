@@ -1730,6 +1730,34 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_763
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 800 }
+		localization_key = te_pa_ledger_verb_800
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 801 }
+		localization_key = te_pa_ledger_verb_801
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 802 }
+		localization_key = te_pa_ledger_verb_802
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 803 }
+		localization_key = te_pa_ledger_verb_803
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 804 }
+		localization_key = te_pa_ledger_verb_804
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 805 }
+		localization_key = te_pa_ledger_verb_805
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 806 }
+		localization_key = te_pa_ledger_verb_806
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }

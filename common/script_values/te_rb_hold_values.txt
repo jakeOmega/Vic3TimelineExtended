@@ -182,7 +182,13 @@ te_rb_lev_griev_value = {
 	max = te_rb_lev_griev_max
 }
 te_rb_lev_drag_value = { value = te_rb_drag_borne multiply = te_rb_lev_drag }
-te_rb_lev_aim_value = { value = te_rb_p_aim_now multiply = te_rb_lev_aim divide = 100 }
+# A fiscal compact settles its aim: no Leverage from it while the compact holds (slice c2).
+te_rb_lev_aim_value = {
+	value = te_rb_p_aim_now
+	multiply = te_rb_lev_aim
+	divide = 100
+	if = { limit = { te_rb_fc_on = yes } value = 0 }
+}
 te_rb_lev_cau_value = { value = te_pa_v_rbc multiply = te_rb_lev_cau }
 # Entrenchment's term is slice c3's (its grants); 0 until then.
 te_rb_lev_law_value = {
@@ -198,6 +204,7 @@ te_rb_lev_raw = {
 	if = { limit = { has_variable = te_rb_lev_drag } add = var:te_rb_lev_drag }
 	if = { limit = { has_variable = te_rb_lev_aim } add = var:te_rb_lev_aim }
 	if = { limit = { has_variable = te_rb_lev_cau } add = var:te_rb_lev_cau }
+	if = { limit = { has_variable = te_rb_lev_cmp } add = var:te_rb_lev_cmp }
 	if = { limit = { has_variable = te_rb_lev_law } add = var:te_rb_lev_law }
 }
 te_rb_lev_cap = {
@@ -206,3 +213,39 @@ te_rb_lev_cap = {
 }
 te_rb_lev_value = { value = te_rb_lev_raw min = 0 max = te_rb_lev_cap }
 te_rb_lev_held_value = { value = te_rb_lev_value subtract = te_rb_lev_raw }
+
+# ---------------------------------------------------------------------------
+# Slice c2: the verbs' and the actions' stamps and figures (te_rb_effects.txt § Slice c2)
+# ---------------------------------------------------------------------------
+
+# Months since each stamp (0 while unset).
+te_rb_mr_age = { value = 0 if = { limit = { has_variable = te_pa_rb_mr_m } value = te_history_month_index subtract = var:te_pa_rb_mr_m } }
+te_rb_fc_age = { value = 0 if = { limit = { has_variable = te_pa_rb_fc_m } value = te_history_month_index subtract = var:te_pa_rb_fc_m } }
+te_rb_audit_age = { value = 0 if = { limit = { has_variable = te_pa_rb_audit_m } value = te_history_month_index subtract = var:te_pa_rb_audit_m } }
+# Months left of each, for the page.
+te_rb_mr_left = { value = 0 if = { limit = { te_rb_mr_on = yes } value = te_rb_mr_months subtract = te_rb_mr_age } }
+te_rb_fc_left = { value = 0 if = { limit = { te_rb_fc_on = yes } value = te_rb_fc_months subtract = te_rb_fc_age } }
+
+# Leverage's Interstate Compact term: te_rb_cmp_lev while another bloc of its country presses the same law
+# (te_rb_cmp, written each quarter by te_rb_cmp_check).
+te_rb_lev_cmp_value = {
+	value = 0
+	if = { limit = { var:te_rb_cmp ?= 1 } value = te_rb_cmp_lev }
+}
+
+# An audit's holdings after it: each of the two less te_rb_audit_hold, at least 0.
+te_rb_audit_rba_after = { value = te_pa_v_rba subtract = te_rb_audit_hold min = 0 }
+te_rb_audit_rbd_after = { value = te_pa_v_rbd subtract = te_rb_audit_hold min = 0 }
+
+# A fiscal compact's Grievance and Standing after it.
+te_rb_griev_after_fc = {
+	value = 0
+	if = { limit = { has_variable = te_pa_griev } value = var:te_pa_griev subtract = te_rb_fc_griev }
+	min = 0
+}
+te_rb_stand_after_fc = {
+	value = 0
+	if = { limit = { has_variable = te_pa_stand } value = var:te_pa_stand }
+	add = te_rb_fc_stand
+	max = 100
+}
