@@ -5919,3 +5919,23 @@ first guesses until then.
 1068. **The rule off.** Private Actors switched off: the three modifiers go within a month, and come back a month
       after it is switched on.
 
+### Phase 2 (c1): holdings, Leverage and aims (items 1069 to 1074; 2026-12-10)
+
+Slice (c1) (`private_actors.md` § Regional Blocs, "Holdings, Leverage and aims"). Sizes are first guesses until the
+soak.
+
+1069. **The holdings.** A federal country's bloc page (the USA switched to Federal System by console) shows four
+      holdings at 5 or more a quarter after the switch, climbing toward their ceilings (60, 50, 60, 40) as its Funds
+      allow; a unitary country's (France, Russia once it forms blocs) shows only its Regional Caucus, at most 20.
+1070. **The ceiling hover.** Each holding's hover lists Base and the state-power law, adding up to the ceiling; switching
+      to Unitary State drops three to 0 and they wear away over the next years.
+1071. **The state modifiers.** A member state lists "Regional Development Board" (migration pull) and, while its bloc
+      cooperates (the page's Cooperation at 50% or more), "Regional State Guard" (turmoil effects).
+1072. **Leverage.** The meter reads 0 to 100 and its hover's lines add up to it; a restrained bloc's Grievance raises
+      it; under Traditional Vassalage the law's line reads +15, under Devolved Administration +5; a unitary lobby never
+      passes 33.
+1073. **Aims.** In 1836 USA the southern bloc's aim should read Policy Alignment (slavery kept) only where slavery is
+      banned, and otherwise Fiscal Share or Jurisdictional Autonomy; the ledger says the bloc "now presses for" its aim
+      when it changes.
+1074. **Money.** A bloc's Funds section shows points bought and upkeep each year, and its Funds do not run to 0.
+

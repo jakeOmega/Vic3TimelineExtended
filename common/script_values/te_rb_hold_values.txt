@@ -1,0 +1,208 @@
+﻿# Private Actors Phase 2, slice c1: a Regional Bloc's holdings, Leverage and aims (plan docs/superpowers/plans/
+# 2026-12-10-pa-regional-blocs.md § c1; spec docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-
+# design.md § 3.3; docs/systems/mod_systems/private_actors.md § Regional Blocs). The effects are te_rb_effects.txt's
+# (§ Slice c1), the weights scripts/generators/data/rb_weights.py's (te_rb_weights_generated.txt).
+#
+# Container actor scope, a bloc, unless said: its country is parent. Every reading is 0 while unset.
+
+# ---------------------------------------------------------------------------
+# The holdings: Regional Administration (rba), the Development Board (rbd), the Regional Caucus (rbc), the State
+# Guard (rbg). The strength module's step and buying run on them as on a firm's (te_pa_strength_effects.txt), so each
+# has the strength module's six values: its ceiling, base price and upkeep, the price and upkeep of its next point
+# and its loss a quarter unpaid, paid in Funds.
+# ---------------------------------------------------------------------------
+
+te_pa_v_rba = { value = 0 if = { limit = { has_variable = te_pa_rba } value = var:te_pa_rba } }
+te_pa_v_rbd = { value = 0 if = { limit = { has_variable = te_pa_rbd } value = var:te_pa_rbd } }
+te_pa_v_rbc = { value = 0 if = { limit = { has_variable = te_pa_rbc } value = var:te_pa_rbc } }
+te_pa_v_rbg = { value = 0 if = { limit = { has_variable = te_pa_rbg } value = var:te_pa_rbg } }
+
+# The law's factor on a holding's ceiling: 1 under Federal System, Devolution and Feudal Contracts (full ceilings,
+# owner, 2026-12-10); a unitary lobby holds its Caucus at te_rb_h_unitary and nothing else.
+te_rb_h_law_adm = {
+	value = 1
+	if = { limit = { parent ?= { te_rb_unitary_lobby = yes } } value = 0 }
+}
+te_rb_h_law_cau = {
+	value = 1
+	if = { limit = { parent ?= { te_rb_unitary_lobby = yes } } value = te_rb_h_unitary }
+}
+
+# Each holding's ceiling terms (te_pa_ct_terms_<h>, te_pa_strength_effects.txt): its base, and what the law takes off
+# it. The two add up to the ceiling.
+te_pa_ct_rba_base_value = { value = te_rb_h_base_rba }
+te_pa_ct_rba_law_value = { value = te_rb_h_base_rba multiply = { value = te_rb_h_law_adm subtract = 1 } }
+te_pa_ct_rbd_base_value = { value = te_rb_h_base_rbd }
+te_pa_ct_rbd_law_value = { value = te_rb_h_base_rbd multiply = { value = te_rb_h_law_adm subtract = 1 } }
+te_pa_ct_rbc_base_value = { value = te_rb_h_base_rbc }
+te_pa_ct_rbc_law_value = { value = te_rb_h_base_rbc multiply = { value = te_rb_h_law_cau subtract = 1 } }
+te_pa_ct_rbg_base_value = { value = te_rb_h_base_rbg }
+te_pa_ct_rbg_law_value = { value = te_rb_h_base_rbg multiply = { value = te_rb_h_law_adm subtract = 1 } }
+
+te_pa_rba_ceiling_value = { value = te_pa_ct_rba_base_value add = te_pa_ct_rba_law_value min = 0 max = 100 }
+te_pa_rbd_ceiling_value = { value = te_pa_ct_rbd_base_value add = te_pa_ct_rbd_law_value min = 0 max = 100 }
+te_pa_rbc_ceiling_value = { value = te_pa_ct_rbc_base_value add = te_pa_ct_rbc_law_value min = 0 max = 100 }
+te_pa_rbg_ceiling_value = { value = te_pa_ct_rbg_base_value add = te_pa_ct_rbg_law_value min = 0 max = 100 }
+
+te_pa_rba_base_price = { value = te_pa_strength_base_price }
+te_pa_rbd_base_price = { value = te_pa_strength_base_price }
+te_pa_rbc_base_price = { value = te_pa_strength_base_price }
+te_pa_rbg_base_price = { value = te_pa_strength_base_price }
+te_pa_rba_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_rbd_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_rbc_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_rbg_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_rba_in_conn = 0
+te_pa_rbd_in_conn = 0
+te_pa_rbc_in_conn = 0
+te_pa_rbg_in_conn = 0
+
+# te_pa_st_s staged (te_pa_strength_effects.txt): the next point's price and the quarter's upkeep, in pounds of the day,
+# on the firms' curve; the loss a quarter unpaid.
+te_pa_rba_price_value = { value = te_pa_rba_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_rbd_price_value = { value = te_pa_rbd_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_rbc_price_value = { value = te_pa_rbc_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_rbg_price_value = { value = te_pa_rbg_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_rba_upkeep_value = { value = te_pa_rba_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_rbd_upkeep_value = { value = te_pa_rbd_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_rbc_upkeep_value = { value = te_pa_rbc_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_rbg_upkeep_value = { value = te_pa_rbg_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_rba_unpaid_quarter = { value = te_rb_h_decay_year divide = te_pa_quarters_a_year }
+te_pa_rbd_unpaid_quarter = { value = te_rb_h_decay_year divide = te_pa_quarters_a_year }
+te_pa_rbc_unpaid_quarter = { value = te_rb_h_decay_year divide = te_pa_quarters_a_year }
+te_pa_rbg_unpaid_quarter = { value = te_rb_h_decay_year divide = te_pa_quarters_a_year }
+
+# Its holdings' upkeep a quarter, from the figures their steps wrote, and the reserve its buying keeps: a year's of it,
+# as te_pa_st_reserve_value keeps a firm's.
+te_rb_upk_sum = {
+	value = 0
+	if = { limit = { te_pa_v_rba > 0 has_variable = te_pa_rba_upk } add = var:te_pa_rba_upk }
+	if = { limit = { te_pa_v_rbd > 0 has_variable = te_pa_rbd_upk } add = var:te_pa_rbd_upk }
+	if = { limit = { te_pa_v_rbc > 0 has_variable = te_pa_rbc_upk } add = var:te_pa_rbc_upk }
+	if = { limit = { te_pa_v_rbg > 0 has_variable = te_pa_rbg_upk } add = var:te_pa_rbg_upk }
+}
+te_rb_reserve_value = { value = te_rb_upk_sum multiply = te_pa_quarters_a_year multiply = te_pa_buy_reserve_years }
+
+# ---------------------------------------------------------------------------
+# What its states bear and how they differ (te_rb_quarter writes them)
+# ---------------------------------------------------------------------------
+
+# Its members' mean divergence (te_rb_dv, slice b), weighted by their weight: written by te_rb_quarter as te_rb_dvm.
+te_rb_v_dvm = { value = 0 if = { limit = { has_variable = te_rb_dvm } value = var:te_rb_dvm } }
+
+# The drag its states bear, 0-1: the country's drag times its members' mean divergence, twice (a bloc of the
+# country's typical divergence, about a half, bears the drag as it stands).
+te_rb_drag_borne = {
+	value = 0
+	if = {
+		limit = { parent ?= { has_variable = te_rb_drag } }
+		value = parent.var:te_rb_drag
+		multiply = te_rb_v_dvm
+		multiply = 2
+	}
+	min = 0
+	max = 1
+}
+
+# Its GDP's shortfall against its weight, 0-1: (its weight share less its GDP share) over its weight share.
+te_rb_gdp_short = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_share
+			var:te_rb_share > 0
+			has_variable = te_rb_gdp_sum
+			parent ?= {
+				has_variable = te_rb_gdp_tot
+				var:te_rb_gdp_tot > 0
+			}
+		}
+		value = var:te_rb_share
+		subtract = { value = var:te_rb_gdp_sum divide = parent.var:te_rb_gdp_tot }
+		divide = var:te_rb_share
+	}
+	min = 0
+	max = 1
+}
+
+# ---------------------------------------------------------------------------
+# Aims (spec § 3.3): 1 Fiscal Share, 2 Regional Development, 3 Jurisdictional Autonomy, 4 Policy Alignment. Each has a
+# pressure, 0-100; the aim held keeps te_rb_aim_held while its pressure is above 0 (te_rb_aim_pick).
+# ---------------------------------------------------------------------------
+
+te_rb_p_aim1 = { value = te_rb_drag_borne multiply = te_rb_aim_fiscal min = 0 max = 100 }
+te_rb_p_aim2 = { value = te_rb_gdp_short multiply = te_rb_aim_dev min = 0 max = 100 }
+te_rb_p_aim3 = {
+	value = te_rb_v_dvm
+	multiply = te_rb_aim_auto
+	if = { limit = { parent ?= { te_rb_unitary_lobby = yes } } multiply = te_rb_aim_auto_unitary }
+	min = 0
+	max = 100
+}
+# Policy Alignment's law (te_rb_aim_law, from its first defining trait, never culture): 1 slavery kept (its slaves'
+# share above the nation's), 2 Protectionism (industry above), 3 Free Trade (agriculture above), 4 Worker Protections
+# (towns above). Its pressure while that law is not in force.
+te_rb_p_aim4 = {
+	value = 0
+	if = {
+		limit = { te_rb_aim_law_unmet = yes }
+		value = te_rb_aim_policy
+	}
+}
+te_rb_aim_law_value = {
+	value = 0
+	if = { limit = { var:te_rb_tr1 ?= 4 } value = 1 }
+	else_if = { limit = { var:te_rb_tr1 ?= 2 } value = 2 }
+	else_if = { limit = { var:te_rb_tr1 ?= 1 } value = 3 }
+	else_if = { limit = { var:te_rb_tr1 ?= 3 } value = 4 }
+}
+te_rb_s_aim1 = { value = te_rb_p_aim1 if = { limit = { var:te_rb_aim ?= 1 te_rb_p_aim1 > 0 } add = te_rb_aim_held } }
+te_rb_s_aim2 = { value = te_rb_p_aim2 if = { limit = { var:te_rb_aim ?= 2 te_rb_p_aim2 > 0 } add = te_rb_aim_held } }
+te_rb_s_aim3 = { value = te_rb_p_aim3 if = { limit = { var:te_rb_aim ?= 3 te_rb_p_aim3 > 0 } add = te_rb_aim_held } }
+te_rb_s_aim4 = { value = te_rb_p_aim4 if = { limit = { var:te_rb_aim ?= 4 te_rb_p_aim4 > 0 } add = te_rb_aim_held } }
+
+# The pressure of the aim it holds, 0 with none.
+te_rb_p_aim_now = {
+	value = 0
+	if = { limit = { var:te_rb_aim ?= 1 } value = te_rb_p_aim1 }
+	else_if = { limit = { var:te_rb_aim ?= 2 } value = te_rb_p_aim2 }
+	else_if = { limit = { var:te_rb_aim ?= 3 } value = te_rb_p_aim3 }
+	else_if = { limit = { var:te_rb_aim ?= 4 } value = te_rb_p_aim4 }
+}
+
+# ---------------------------------------------------------------------------
+# Leverage (spec § 3.3): the bloc's fourth reading, 0-100, where a firm has Boldness and an organization Militancy.
+# Its terms (te_rb_lev_<t>, written by te_rb_lev_write and copied to the row, so the hover adds up to the figure).
+# ---------------------------------------------------------------------------
+
+te_rb_lev_griev_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_griev } value = var:te_pa_griev multiply = te_rb_lev_griev }
+	min = 0
+	max = te_rb_lev_griev_max
+}
+te_rb_lev_drag_value = { value = te_rb_drag_borne multiply = te_rb_lev_drag }
+te_rb_lev_aim_value = { value = te_rb_p_aim_now multiply = te_rb_lev_aim divide = 100 }
+te_rb_lev_cau_value = { value = te_pa_v_rbc multiply = te_rb_lev_cau }
+# Entrenchment's term is slice c3's (its grants); 0 until then.
+te_rb_lev_law_value = {
+	value = 0
+	if = { limit = { parent ?= { has_law = law_type:law_devolution } } value = te_rb_lev_devolution }
+	else_if = { limit = { parent ?= { has_law = law_type:law_feudal_contracts } } value = te_rb_lev_feudal }
+}
+# The sum of the terms written, held to 0-100, and under te_rb_lev_unitary_max for a unitary lobby; the bound's term
+# is what it took off (te_rb_lev_held, negative or 0).
+te_rb_lev_raw = {
+	value = 0
+	if = { limit = { has_variable = te_rb_lev_griev } add = var:te_rb_lev_griev }
+	if = { limit = { has_variable = te_rb_lev_drag } add = var:te_rb_lev_drag }
+	if = { limit = { has_variable = te_rb_lev_aim } add = var:te_rb_lev_aim }
+	if = { limit = { has_variable = te_rb_lev_cau } add = var:te_rb_lev_cau }
+	if = { limit = { has_variable = te_rb_lev_law } add = var:te_rb_lev_law }
+}
+te_rb_lev_cap = {
+	value = 100
+	if = { limit = { parent ?= { te_rb_unitary_lobby = yes } } value = te_rb_lev_unitary_max }
+}
+te_rb_lev_value = { value = te_rb_lev_raw min = 0 max = te_rb_lev_cap }
+te_rb_lev_held_value = { value = te_rb_lev_value subtract = te_rb_lev_raw }

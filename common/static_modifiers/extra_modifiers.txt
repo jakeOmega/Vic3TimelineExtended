@@ -8910,4 +8910,16 @@ te_rb_member_relief = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	state_tax_capacity_mult = 0.10
 }
+# A member of a Regional Bloc's Development Board (slice c1; te_rb_state_pulse, x the Board's strength over 100): the
+# bloc courts settlers and capital to its states. Figure: te_rb_dev_pull (test_rb_holdings.py holds the two equal).
+te_rb_dev_board = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_migration_pull_mult = 0.25
+}
+# A member of a cooperating Regional Bloc's State Guard (slice c1; te_rb_state_pulse, x the Guard's strength over
+# 100): a local force keeps order. Figure: te_rb_grd_turmoil.
+te_rb_state_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_turmoil_effects_mult = -0.3
+}
 

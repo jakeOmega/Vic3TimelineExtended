@@ -210,8 +210,12 @@ te_pa_ca_turn = {
 	te_pa_griev_fade_year = yes
 	set_variable = { name = te_pa_cycle value = te_pa_ca_cycle_value }
 	te_pa_ca_seat = yes
-	# A type's turn goes here (Phase 2: var:te_pa_ca_type ?= 2, none in slice a: a bloc's geography is its country's
-	# refresh, te_rb_refresh; Phase 3: 3).
+	# A type's turn goes here (Phase 3: var:te_pa_ca_type ?= 3). Phase 2's Regional Blocs: its aim (te_rb_turn; a
+	# bloc's geography is its country's refresh, te_rb_refresh).
+	if = {
+		limit = { te_rb_is_bloc = yes }
+		te_rb_turn = yes
+	}
 	te_pa_ai_posture = yes
 	te_pa_fv_turn = yes
 	change_variable = { name = te_pa_turns add = 1 }
@@ -254,7 +258,11 @@ te_pa_ca_quarter_one = {
 		}
 	}
 	# A type's quarter goes here: its holdings' steps, then te_pa_strength_quarter_start and te_pa_strength_buy_quarter
-	# once the strength module has its container branches (none hold a holding in Phase 1).
+	# (their container branches). Phase 2's Regional Blocs: its holdings, Leverage and aim's pressure (te_rb_quarter).
+	if = {
+		limit = { te_rb_is_bloc = yes }
+		te_rb_quarter = yes
+	}
 	te_pa_row_sync = yes
 }
 

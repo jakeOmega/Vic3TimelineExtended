@@ -110,13 +110,16 @@ te_rb_law_feudal = 1
 te_rb_relief_max = 0.8
 
 # a bloc's cooperation from a posture other than Restrained
-te_rb_coop_post = 0.4
+te_rb_coop_post = 0.3
 
 # from Standing of 50 or more
-te_rb_coop_stand = 0.3
+te_rb_coop_stand = 0.25
 
 # from Grievance under 2
-te_rb_coop_griev = 0.3
+te_rb_coop_griev = 0.2
+
+# from its Regional Administration, in proportion to its strength (slice c1)
+te_rb_coop_adm = 0.25
 
 # a bloc this cooperative gives bureaucracy back and relieves its states' taxes
 te_rb_coop_giveback = 0.5
@@ -141,6 +144,75 @@ te_rb_disp_checks = 2
 
 # refreshes the weakest bloc must have stood before it can be displaced
 te_rb_disp_tenure = 4
+
+# an open holding is held at least at this strength (open by default, as an organization's body)
+te_rb_h_floor = 5
+
+# Regional Administration's ceiling before the law
+te_rb_h_base_rba = 60
+
+# the Development Board's ceiling before the law
+te_rb_h_base_rbd = 50
+
+# the Regional Caucus's ceiling before the law
+te_rb_h_base_rbc = 60
+
+# the State Guard's ceiling before the law
+te_rb_h_base_rbg = 40
+
+# a unitary lobby's ceiling factor, on its Caucus alone (owner, 2026-12-10: a third of the ceilings)
+te_rb_h_unitary = 0.34
+
+# the strength a holding loses a year while its upkeep goes unpaid
+te_rb_h_decay_year = 5
+
+# the migration pull in a member state of a Development Board at full strength
+te_rb_dev_pull = 0.25
+
+# the turmoil's effects in a member state of a cooperative State Guard at full strength
+te_rb_grd_turmoil = -0.3
+
+# Leverage for each point of Grievance
+te_rb_lev_griev = 8
+
+# the most Grievance adds
+te_rb_lev_griev_max = 40
+
+# Leverage at a full drag on its states (the country's drag times its members' mean divergence, x2)
+te_rb_lev_drag = 60
+
+# Leverage while its aim is unmet, at its aim's pressure of 100
+te_rb_lev_aim = 20
+
+# Leverage for each point of its Regional Caucus
+te_rb_lev_cau = 0.25
+
+# Leverage's rest under Devolution
+te_rb_lev_devolution = 5
+
+# Leverage's rest under Feudal Contracts (owner, 2026-12-10)
+te_rb_lev_feudal = 15
+
+# a unitary lobby's Leverage is held under this (a third of the range)
+te_rb_lev_unitary_max = 33
+
+# the aim held keeps this bonus while its pressure is above 0, as a firm's goal
+te_rb_aim_held = 15
+
+# Fiscal Share's pressure for each unit of the drag on its states
+te_rb_aim_fiscal = 200
+
+# Regional Development's pressure for each unit its GDP share falls short of its weight share, over its weight share
+te_rb_aim_dev = 150
+
+# Jurisdictional Autonomy's pressure for each unit of its members' mean divergence
+te_rb_aim_auto = 100
+
+# Jurisdictional Autonomy's pressure is multiplied by this under Unitary State
+te_rb_aim_auto_unitary = 1.5
+
+# Policy Alignment's pressure while the law its first trait asks for is not in force
+te_rb_aim_policy = 50
 
 # a bloc's income a year as a share of its member states' GDP (under the Funds cap)
 te_rb_income_share = 0.0002

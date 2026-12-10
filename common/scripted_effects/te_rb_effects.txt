@@ -1260,6 +1260,10 @@ te_rb_coop_one = {
 te_rb_state_pulse = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_outlier }
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_member_relief }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_dev_board }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_state_guard }
+	te_pa_drop = { VAR = te_rb_dev_m }
+	te_pa_drop = { VAR = te_rb_grd_m }
 	if = {
 		limit = { te_pa_on = yes }
 		te_pa_drop = { VAR = te_rb_out_m }
@@ -1288,6 +1292,48 @@ te_rb_state_pulse = {
 			}
 			add_modifier = { name = te_rb_member_relief multiplier = var:te_rb_rel_m }
 		}
+		# slice c1: its bloc's Development Board, and its State Guard while the bloc cooperates (te_rb_hold_slot)
+		te_rb_hold_slot = { N = 1 }
+		te_rb_hold_slot = { N = 2 }
+		te_rb_hold_slot = { N = 3 }
+		te_rb_hold_slot = { N = 4 }
+		te_rb_hold_slot = { N = 5 }
+		if = {
+			limit = {
+				has_variable = te_rb_dev_m
+				var:te_rb_dev_m > 0.005
+			}
+			add_modifier = { name = te_rb_dev_board multiplier = var:te_rb_dev_m }
+		}
+		if = {
+			limit = {
+				has_variable = te_rb_grd_m
+				var:te_rb_grd_m > 0.005
+			}
+			add_modifier = { name = te_rb_state_guard multiplier = var:te_rb_grd_m }
+		}
+	}
+}
+# State scope, te_rb_state_pulse (slice c1): the multipliers of its bloc's Development Board (its strength over 100)
+# and State Guard (the same, while the bloc's cooperation reaches te_rb_coop_giveback), where it is a member of slot N.
+te_rb_hold_slot = {
+	if = {
+		limit = {
+			var:te_rb_slot ?= $N$
+			owner.var:te_rb_b$N$ ?= { has_variable = te_pa_rbd }
+		}
+		set_variable = { name = te_rb_dev_m value = { value = owner.var:te_rb_b$N$.var:te_pa_rbd divide = 100 } }
+	}
+	if = {
+		limit = {
+			var:te_rb_slot ?= $N$
+			owner.var:te_rb_b$N$ ?= {
+				has_variable = te_pa_rbg
+				has_variable = te_rb_coop
+				var:te_rb_coop >= te_rb_coop_giveback
+			}
+		}
+		set_variable = { name = te_rb_grd_m value = { value = owner.var:te_rb_b$N$.var:te_pa_rbg divide = 100 } }
 	}
 }
 te_rb_rel_slot = {
@@ -1603,6 +1649,43 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top3_s TO = te_pa_r_rb_top3_s }
 	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_party_ig TO = te_pa_r_rb_party_ig }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_party_s TO = te_pa_r_rb_party_s }
+	# slice c1: Leverage and its terms, the aim, its law and pressure, the cooperation, the four holdings
+	# (each's strength, ceiling, trend, state and ceiling terms)
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev TO = te_pa_r_rb_lev }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_griev TO = te_pa_r_rb_lev_griev }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_drag TO = te_pa_r_rb_lev_drag }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_aim TO = te_pa_r_rb_lev_aim }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_cau TO = te_pa_r_rb_lev_cau }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_law TO = te_pa_r_rb_lev_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_held TO = te_pa_r_rb_lev_held }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_aim TO = te_pa_r_rb_aim }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_aim_law TO = te_pa_r_rb_aim_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_aim_p TO = te_pa_r_rb_aim_p }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_coop TO = te_pa_r_rb_coop }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rba TO = te_pa_r_rba }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rba_ceil TO = te_pa_r_rba_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rba_dy TO = te_pa_r_rba_dy }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rba_st TO = te_pa_r_rba_st }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_base TO = te_pa_r_ct_rba_base }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_law TO = te_pa_r_ct_rba_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd TO = te_pa_r_rbd }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd_ceil TO = te_pa_r_rbd_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd_dy TO = te_pa_r_rbd_dy }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd_st TO = te_pa_r_rbd_st }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_base TO = te_pa_r_ct_rbd_base }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_law TO = te_pa_r_ct_rbd_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc TO = te_pa_r_rbc }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc_ceil TO = te_pa_r_rbc_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc_dy TO = te_pa_r_rbc_dy }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc_st TO = te_pa_r_rbc_st }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_base TO = te_pa_r_ct_rbc_base }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_law TO = te_pa_r_ct_rbc_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg TO = te_pa_r_rbg }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg_ceil TO = te_pa_r_rbg_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg_dy TO = te_pa_r_rbg_dy }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg_st TO = te_pa_r_rbg_st }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_base TO = te_pa_r_ct_rbg_base }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_law TO = te_pa_r_ct_rbg_law }
 	if = {
 		limit = { has_variable_list = te_pa_r_rb_swings }
 		clear_variable_list = te_pa_r_rb_swings
@@ -1633,6 +1716,212 @@ te_rb_ca_row_copy = {
 			}
 		}
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Slice c1: holdings, Leverage and aims
+# ---------------------------------------------------------------------------
+
+# Container actor scope, a bloc, te_pa_ca_turn's mark (scope:te_pa_home its country), once a year: its aim.
+te_rb_turn = {
+	te_rb_aim_pick = yes
+}
+
+# Container actor scope, a bloc: its aim, the highest score of the four (te_rb_s_aim<k>: the pressure, and
+# te_rb_aim_held for the aim it holds while that is above 0); a tie keeps the earlier; none above 0 is none. Policy
+# Alignment's law is read first, from its first defining trait. A change writes 760 to 763 (the new aim's code, 759 +
+# code) in a country the system has already run in; to none writes nothing.
+te_rb_aim_pick = {
+	set_variable = { name = te_rb_aim_law value = te_rb_aim_law_value }
+	set_local_variable = { name = te_rb_ab value = 0 }
+	set_local_variable = { name = te_rb_ac value = 0 }
+	set_local_variable = { name = te_rb_a1 value = te_rb_s_aim1 }
+	set_local_variable = { name = te_rb_a2 value = te_rb_s_aim2 }
+	set_local_variable = { name = te_rb_a3 value = te_rb_s_aim3 }
+	set_local_variable = { name = te_rb_a4 value = te_rb_s_aim4 }
+	te_rb_aim_try = { K = 1 }
+	te_rb_aim_try = { K = 2 }
+	te_rb_aim_try = { K = 3 }
+	te_rb_aim_try = { K = 4 }
+	set_local_variable = { name = te_rb_a0 value = 0 }
+	if = {
+		limit = { has_variable = te_rb_aim }
+		set_local_variable = { name = te_rb_a0 value = var:te_rb_aim }
+	}
+	if = {
+		limit = { local_var:te_rb_ac = 0 }
+		te_pa_drop = { VAR = te_rb_aim }
+	}
+	else = {
+		set_variable = { name = te_rb_aim value = local_var:te_rb_ac }
+		if = {
+			limit = {
+				NOT = { local_var:te_rb_a0 = local_var:te_rb_ac }
+				scope:te_pa_home = { has_variable = te_pa_q_in }
+			}
+			if = {
+				limit = { var:te_rb_aim = 1 }
+				te_pa_ledger_firm = { VERB = 760 }
+			}
+			else_if = {
+				limit = { var:te_rb_aim = 2 }
+				te_pa_ledger_firm = { VERB = 761 }
+			}
+			else_if = {
+				limit = { var:te_rb_aim = 3 }
+				te_pa_ledger_firm = { VERB = 762 }
+			}
+			else = {
+				te_pa_ledger_firm = { VERB = 763 }
+			}
+		}
+	}
+	set_variable = { name = te_rb_aim_p value = te_rb_p_aim_now }
+}
+te_rb_aim_try = {
+	if = {
+		limit = { local_var:te_rb_a$K$ > local_var:te_rb_ab }
+		set_local_variable = { name = te_rb_ab value = local_var:te_rb_a$K$ }
+		set_local_variable = { name = te_rb_ac value = $K$ }
+	}
+}
+
+# Container actor scope, a bloc, te_pa_ca_quarter_one's mark (scope:te_pa_home its country), after its income: its
+# members' mean divergence (te_rb_dvm, for the drag it bears); its holdings' steps (te_rb_h_quarter), then its buying
+# as the strength module's te_pa_strength_buy_quarter does a firm's (the reserve, a year's upkeep of its holdings;
+# te_rb_buy, its aim's holding first; each holding's trend), without the firm's retrenchment, regulator and
+# concessions, which a bloc has none of; Leverage; and its aim's pressure as it stands.
+te_rb_quarter = {
+	te_rb_dvm_write = yes
+	te_pa_strength_quarter_start = yes
+	te_rb_h_quarter = { H = rba }
+	te_rb_h_quarter = { H = rbd }
+	te_rb_h_quarter = { H = rbc }
+	te_rb_h_quarter = { H = rbg }
+	set_variable = { name = te_pa_st_reserve value = te_rb_reserve_value }
+	te_rb_buy = { N = te_pa_buy_points_quarter }
+	te_rb_trend = yes
+	te_rb_lev_write = yes
+	set_variable = { name = te_rb_aim_p value = te_rb_p_aim_now }
+}
+
+# Container actor scope, a bloc: its members' mean divergence, by their weight (te_rb_w), over its incorporated
+# members (an unincorporated state reads none, as diversity reads incorporated states only).
+te_rb_dvm_write = {
+	set_local_variable = { name = te_rb_dw value = 0 }
+	set_local_variable = { name = te_rb_dx value = 0 }
+	every_in_list = {
+		variable = te_rb_states
+		limit = {
+			has_variable = te_rb_dv
+			has_variable = te_rb_w
+		}
+		change_local_variable = { name = te_rb_dw add = var:te_rb_w }
+		change_local_variable = { name = te_rb_dx add = { value = var:te_rb_w multiply = var:te_rb_dv } }
+	}
+	set_variable = { name = te_rb_dvm value = 0 }
+	if = {
+		limit = { local_var:te_rb_dw > 0 }
+		set_variable = { name = te_rb_dvm value = { value = local_var:te_rb_dx divide = local_var:te_rb_dw } }
+	}
+}
+
+# Container actor scope, a bloc: holding H's quarter. Open by default: while its ceiling is above 0 it is held at
+# te_rb_h_floor at least and takes the strength module's step (te_pa_strength_step: the ceiling and its terms, the
+# upkeep paid or the holding worn, a holding above its ceiling worn toward it, the next point's price). Once the law
+# shuts it (a ceiling of 0) it wears down by the step and ends at 0, its figures with it.
+te_rb_h_quarter = {
+	if = {
+		limit = { te_pa_$H$_ceiling_value > 0 }
+		if = {
+			limit = { te_pa_v_$H$ < te_rb_h_floor }
+			set_variable = { name = te_pa_$H$ value = te_rb_h_floor }
+		}
+		te_pa_strength_step = { H = $H$ }
+		if = {
+			limit = { te_pa_v_$H$ < te_rb_h_floor }
+			set_variable = { name = te_pa_$H$ value = te_rb_h_floor }
+		}
+	}
+	else_if = {
+		limit = { te_pa_v_$H$ > 0 }
+		te_pa_strength_step = { H = $H$ }
+		if = {
+			limit = { te_pa_v_$H$ <= 0.5 }
+			te_rb_h_end = { H = $H$ }
+		}
+	}
+}
+
+# Container actor scope, a bloc: holding H ends: its strength, the strength module's figures and its ceiling terms.
+te_rb_h_end = {
+	te_pa_drop = { VAR = te_pa_$H$ }
+	te_pa_strength_drop_figures = { H = $H$ }
+	te_pa_drop = { VAR = te_pa_$H$_st }
+	te_pa_drop = { VAR = te_pa_$H$_dy }
+	te_pa_drop = { VAR = te_pa_$H$_q0 }
+	te_pa_ct_terms_$H$ = { DO = drop }
+}
+
+# Container actor scope, a bloc, te_rb_quarter (N points a holding at most): the
+# holding its aim wants first (Fiscal Share its Administration, Regional Development its Development Board,
+# Jurisdictional Autonomy its State Guard, Policy Alignment its Caucus), then the Administration, the Caucus, the Board
+# and the Guard. A holding the law shuts has a ceiling of 0 and buys nothing (te_pa_strength_buy).
+te_rb_buy = {
+	if = {
+		limit = { var:te_rb_aim ?= 2 }
+		te_pa_strength_buy = { H = rbd N = $N$ }
+	}
+	else_if = {
+		limit = { var:te_rb_aim ?= 3 }
+		te_pa_strength_buy = { H = rbg N = $N$ }
+	}
+	else_if = {
+		limit = { var:te_rb_aim ?= 4 }
+		te_pa_strength_buy = { H = rbc N = $N$ }
+	}
+	te_pa_strength_buy = { H = rba N = $N$ }
+	te_pa_strength_buy = { H = rbc N = $N$ }
+	te_pa_strength_buy = { H = rbd N = $N$ }
+	te_pa_strength_buy = { H = rbg N = $N$ }
+}
+
+# Container actor scope, a bloc: the strength module's trend of each holding, once its quarter's buying is done.
+te_rb_trend = {
+	te_pa_strength_trend = { H = rba }
+	te_pa_strength_trend = { H = rbd }
+	te_pa_strength_trend = { H = rbc }
+	te_pa_strength_trend = { H = rbg }
+}
+
+# Container actor scope, a bloc: Leverage (te_rb_lev, 0-100), its terms first (te_rb_lev_<t>), then their sum held,
+# and what the bound took (te_rb_lev_held), so the hover adds up to the figure.
+te_rb_lev_write = {
+	set_variable = { name = te_rb_lev_griev value = te_rb_lev_griev_value }
+	set_variable = { name = te_rb_lev_drag value = te_rb_lev_drag_value }
+	set_variable = { name = te_rb_lev_aim value = te_rb_lev_aim_value }
+	set_variable = { name = te_rb_lev_cau value = te_rb_lev_cau_value }
+	set_variable = { name = te_rb_lev_law value = te_rb_lev_law_value }
+	set_variable = { name = te_rb_lev_held value = te_rb_lev_held_value }
+	set_variable = { name = te_rb_lev value = te_rb_lev_value }
+}
+
+# Each holding's ceiling terms, in the hover's order (te_pa_strength_step writes them; te_rb_h_row copies them).
+te_pa_ct_terms_rba = {
+	te_pa_ct_do_$DO$ = { H = rba T = base }
+	te_pa_ct_do_$DO$ = { H = rba T = law }
+}
+te_pa_ct_terms_rbd = {
+	te_pa_ct_do_$DO$ = { H = rbd T = base }
+	te_pa_ct_do_$DO$ = { H = rbd T = law }
+}
+te_pa_ct_terms_rbc = {
+	te_pa_ct_do_$DO$ = { H = rbc T = base }
+	te_pa_ct_do_$DO$ = { H = rbc T = law }
+}
+te_pa_ct_terms_rbg = {
+	te_pa_ct_do_$DO$ = { H = rbg T = base }
+	te_pa_ct_do_$DO$ = { H = rbg T = law }
 }
 
 # ---------------------------------------------------------------------------

@@ -385,6 +385,8 @@ NOT_ON_COUNTRY = {
     # Regional Blocs (slice b): an outlier state's unrest and a cooperating bloc's member states' tax relief, state
     # modifiers from the state pulse (te_rb_state_pulse)
     "te_rb_outlier": "states", "te_rb_member_relief": "states",
+    # slice c1: a bloc's Development Board and its cooperative State Guard on its member states
+    "te_rb_dev_board": "states", "te_rb_state_guard": "states",
     "te_pa_pv_patron": "interest groups",
     "te_pa_pv_rsv_clout": "interest groups",
     "te_pa_pv_seat_calm": "political movements",

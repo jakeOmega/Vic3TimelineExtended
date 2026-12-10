@@ -546,6 +546,12 @@ concept_te_pa_cartel = {}
 concept_te_pa_town = {}
 concept_te_pa_concession = {}
 concept_te_pa_locals = {}
+# Phase 2's Regional Blocs, slice c1: a bloc's fourth reading and its four holdings (te_rb_hold_values.txt).
+concept_te_pa_rb_leverage = {}
+concept_te_pa_rb_admin = {}
+concept_te_pa_rb_devboard = {}
+concept_te_pa_rb_caucus = {}
+concept_te_pa_rb_guard = {}
 # The rights track's third pass (2026-11-30): the reach of a petition for investment rights, how attainable the rights
 # are against the country that grants them, and its words as keywords, as the reasons are (te_pa_rp_box_word,
 # te_pa_rp_row_word, te_pa.160's reach sentence; te_pa_rights_triggers.txt § The grantor and the reach).

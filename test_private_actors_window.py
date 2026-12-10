@@ -593,10 +593,10 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
 
     def test_every_term_has_a_concept(self):
         # the reasons, the goals and the reach's words are keywords, held to their own tests, and an organization's
-        # aims and kinds are OrgConceptTest's
+        # aims and kinds are OrgConceptTest's, and a Regional Bloc's Leverage and holdings test_rb_holdings.py's
         ours = {c for c in self.concepts if c.startswith("concept_te_pa_") and
                 not c.startswith(("concept_te_pa_reason_", "concept_te_pa_goal_", "concept_te_pa_reach_",
-                                  "concept_te_pa_org_"))}
+                                  "concept_te_pa_org_", "concept_te_pa_rb_"))}
         self.assertEqual(ours, {f"concept_te_pa_{t}" for t in TERMS})
         for term, (source, values) in TERMS.items():
             concept = f"concept_te_pa_{term}"

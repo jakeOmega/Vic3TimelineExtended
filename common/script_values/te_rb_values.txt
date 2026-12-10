@@ -236,7 +236,7 @@ te_rb_law_factor = {
 	}
 }
 
-# Container actor scope, a bloc: its cooperation, 0 to 1 (slice b; slice c1 adds its Regional Administration).
+# Container actor scope, a bloc: its cooperation, 0 to 1 (slice b; slice c1 added its Regional Administration).
 te_rb_coop_now = {
 	value = 0
 	if = {
@@ -259,6 +259,8 @@ te_rb_coop_now = {
 		}
 		add = te_rb_coop_griev
 	}
+	# slice c1: its Regional Administration, in proportion to its strength
+	add = { value = te_pa_v_rba multiply = te_rb_coop_adm divide = 100 }
 	max = 1
 }
 
