@@ -1932,6 +1932,20 @@ every point of Entrenchment adds 4. Under a unitary law a provincial lobby can
 hold only the Regional Veto, and its other privileges lapse. Revoking one costs
 Grievance and Favor.
 
+You can also impose four liabilities on any bloc, at 1 Grievance and some Favor
+each, and lift them for free. The bloc's Grievance rises a little each year
+while it bears them:
+
+- **Interstate Commerce Preemption** (weight 1): its Development Board can grow
+  less. It can't stand beside a Regulatory Carve-Out.
+- **Revenue Clawback** (weight 1): its states collect 5% more tax, and its
+  Regional Administration can grow less. It can't stand beside Fiscal Autonomy.
+- **Conditional Grants** (weight 1): it can't begin Non-Compliance, and its
+  Leverage falls by 10.
+- **Federal Receivership** (weight 2): the capital runs the region. Its holdings
+  wear away, its Development Board and State Guard stop working, and any
+  Non-Compliance ends and can't begin again.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

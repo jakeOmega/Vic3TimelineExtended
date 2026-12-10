@@ -17959,3 +17959,75 @@ te_pa_gen_pv_name_lpc = {
 		localization_key = te_pa_pv_name_lpc_1
 	}
 }
+
+# Country scope. The icp grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_icp = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_icp_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_icp_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_icp_1
+	}
+}
+
+# Country scope. The rcl grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_rcl = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_rcl_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_rcl_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_rcl_1
+	}
+}
+
+# Country scope. The cgr grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_cgr = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_cgr_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_cgr_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_cgr_1
+	}
+}
+
+# Country scope. The rcv grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_rcv = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_rcv_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_rcv_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_rcv_1
+	}
+}

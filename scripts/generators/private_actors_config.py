@@ -508,7 +508,9 @@ MA_MONTH_STAMPS: tuple = (
 # a bloc's Non-Compliance, fiscal compact and last audit.
 CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", "te_pa_rb_pvai_m",
                           # a bloc's grants (PV_GRANTS kind "bloc"): each its month and its Favor's month
-                          *(f"te_pa_pv_{g}{s}" for g in ("fis", "blk", "rco", "veto", "lpc") for s in ("", "_fv_month")))
+                          *(f"te_pa_pv_{g}{s}" for g in ("fis", "blk", "rco", "veto", "lpc") for s in ("", "_fv_month")),
+                          # its liabilities (slice c3b), imposed only, so no mode and no Favor month
+                          *(f"te_pa_pv_{g}" for g in ("icp", "rcl", "cgr", "rcv")))
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
@@ -2739,6 +2741,25 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_lpc_1", "te_pa_pv_name_lpc_2", "te_pa_pv_name_lpc_3"),
             why="Local Police Control: the region's own police keep order in its states. Its State Guard's ceiling "
                 "+20 and its calm half again as strong; Phase 3's criminal networks read it"),
+    # A bloc's liabilities (slice c3b): each imposed on it (no agreement: a bloc has no board to sign one), Grievance +1
+    # and Favor's hostile action when imposed, its weight on Burden, whose Grievance comes at its turn. A unitary
+    # country's lobby may bear any of them (the owner, 2026-12-10: "the Caucus-related grant and liabilities").
+    PvGrant("icp", "bloc", "liability", "te_pa_pv_icp", 1, upkeep=(("bur", 0.5),), modes=("coerced",),
+            names=("te_pa_pv_name_icp_1", "te_pa_pv_name_icp_2", "te_pa_pv_name_icp_3"),
+            why="Interstate Commerce Preemption: national rules for trade across the region's borders. Its Development "
+                "Board's ceiling -15; never beside a Regulatory Carve-Out"),
+    PvGrant("rcl", "bloc", "liability", "te_pa_pv_rcl", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_rcl_1", "te_pa_pv_name_rcl_2", "te_pa_pv_name_rcl_3"),
+            why="Revenue Clawback: the capital takes back revenue the region raised. Its states' tax capacity +5%, its "
+                "Regional Administration's ceiling -15; never beside Fiscal Autonomy"),
+    PvGrant("cgr", "bloc", "liability", "te_pa_pv_cgr", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_cgr_1", "te_pa_pv_name_cgr_2", "te_pa_pv_name_cgr_3"),
+            why="Conditional Grants: the region's funds hang on its compliance with national law. No Non-Compliance "
+                "may begin, Leverage -10"),
+    PvGrant("rcv", "bloc", "liability", "te_pa_pv_rcv", 2, upkeep=(("bur", 1.0), ("auth", 75)), modes=("coerced",),
+            names=("te_pa_pv_name_rcv_1", "te_pa_pv_name_rcv_2", "te_pa_pv_name_rcv_3"),
+            why="Federal Receivership / Direct Rule: the capital runs the region. Every holding's ceiling is 0 and the "
+                "Board and Guard act on no state, a Non-Compliance ends and none may begin"),
 )
 # The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): how each grant shows on the actor's
 # page, one row a grant in PV_GRANTS' order (test_pa_privileges.py's PickerTableTest). gen_private_actors.py writes from
@@ -2929,6 +2950,23 @@ PV_PICKER: tuple = (
            (("grant", "te_rb_pv_lpc_grant_sgui", "te_rb_pv_lpc_grant_btn", "te_rb_pv_lpc_grant_btn_tt"),
             ("revoke", "te_rb_pv_lpc_revoke_sgui", "te_rb_pv_lpc_revoke_btn", "te_rb_pv_lpc_revoke_btn_tt")),
            year_rows=(("ceil", False), ("calm", True))),
+    # a bloc's liabilities (slice c3b): imposed only; the imposing costs no group's approval (a bloc has none)
+    PvPick("icp", _ICONS + "private_actors_icons/pv_icp.dds",
+           (("imp", "te_rb_lb_icp_imp_sgui", "te_rb_lb_icp_imp_btn", "te_rb_lb_icp_imp_btn_tt"),
+            ("lift", "te_rb_lb_icp_lift_sgui", "te_rb_lb_icp_lift_btn", "te_rb_lb_icp_lift_btn_tt")),
+           year_rows=(("ceil", False),), imp_appr=False),
+    PvPick("rcl", _ICONS + "private_actors_icons/pv_rcl.dds",
+           (("imp", "te_rb_lb_rcl_imp_sgui", "te_rb_lb_rcl_imp_btn", "te_rb_lb_rcl_imp_btn_tt"),
+            ("lift", "te_rb_lb_rcl_lift_sgui", "te_rb_lb_rcl_lift_btn", "te_rb_lb_rcl_lift_btn_tt")),
+           year_rows=(("tax", True), ("ceil", False)), imp_appr=False),
+    PvPick("cgr", _ICONS + "private_actors_icons/pv_cgr.dds",
+           (("imp", "te_rb_lb_cgr_imp_sgui", "te_rb_lb_cgr_imp_btn", "te_rb_lb_cgr_imp_btn_tt"),
+            ("lift", "te_rb_lb_cgr_lift_sgui", "te_rb_lb_cgr_lift_btn", "te_rb_lb_cgr_lift_btn_tt")),
+           year_rows=(("mr", True), ("lev", True)), imp_appr=False),
+    PvPick("rcv", _ICONS + "private_actors_icons/pv_rcv.dds",
+           (("imp", "te_rb_lb_rcv_imp_sgui", "te_rb_lb_rcv_imp_btn", "te_rb_lb_rcv_imp_btn_tt"),
+            ("lift", "te_rb_lb_rcv_lift_sgui", "te_rb_lb_rcv_lift_btn", "te_rb_lb_rcv_lift_btn_tt")),
+           year_rows=(("hold", True), ("mr", True)), imp_appr=False),
 )
 
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.

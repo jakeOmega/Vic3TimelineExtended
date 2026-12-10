@@ -289,6 +289,18 @@ te_rb_pv_lpc_ceil = 20
 # a cooperative State Guard's calm is this share stronger under Local Police Control
 te_rb_pv_lpc_calm = 0.5
 
+# Development Board's ceiling lost under Interstate Commerce Preemption
+te_rb_lb_icp_ceil = 15
+
+# tax capacity in a member state of a bloc under a Revenue Clawback (te_rb_lb_rcl_states)
+te_rb_lb_rcl_tax = 0.05
+
+# Regional Administration's ceiling lost under a Revenue Clawback
+te_rb_lb_rcl_ceil = 15
+
+# Leverage lost under Conditional Grants
+te_rb_lb_cgr_lev = 10
+
 # an AI government grants a bloc of this Leverage the privilege that answers its aim
 te_rb_ai_pv_lev = 40
 

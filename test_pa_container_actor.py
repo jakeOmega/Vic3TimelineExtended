@@ -412,12 +412,15 @@ class GrantKindTest(unittest.TestCase):
     def test_none_on_main(self):
         self.assertFalse([g.id for g in self.cfg.PV_GRANTS if g.kind == "ca"])
         # Phase 2's Regional Blocs: a bloc's own stamps (slice c2's, the AI's grant), then its grants' months and their
-        # Favor's months (slice c3a, kind "bloc")
-        bloc = [g.id for g in self.cfg.PV_GRANTS if g.kind == "bloc"]
-        self.assertEqual(bloc, ["fis", "blk", "rco", "veto", "lpc"])
+        # Favor's months (slice c3a, kind "bloc"), then its liabilities' months (slice c3b, imposed only: no Favor month)
+        priv = [g.id for g in self.cfg.PV_GRANTS if g.kind == "bloc" and g.side == "privilege"]
+        liab = [g.id for g in self.cfg.PV_GRANTS if g.kind == "bloc" and g.side == "liability"]
+        self.assertEqual(priv, ["fis", "blk", "rco", "veto", "lpc"])
+        self.assertEqual(liab, ["icp", "rcl", "cgr", "rcv"])
         self.assertEqual(self.cfg.CA_MONTH_STAMPS,
                          ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", "te_pa_rb_pvai_m",
-                          *(f"te_pa_pv_{g}{s}" for g in bloc for s in ("", "_fv_month"))))
+                          *(f"te_pa_pv_{g}{s}" for g in priv for s in ("", "_fv_month")),
+                          *(f"te_pa_pv_{g}" for g in liab)))
 
     def test_a_container_grant_is_read_on_a_container_alone_and_its_country_through_parent(self):
         self.with_fake()

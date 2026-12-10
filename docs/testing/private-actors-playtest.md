@@ -5973,3 +5973,17 @@ Slice (c3a) (`private_actors.md` § Regional Blocs, "Privileges"). Sizes are fir
 1085. **The AI.** In an observer run, AI governments grant blocs of Leverage 40 the privilege their aim names, no more
       than once in ten years a bloc, and never past the Entitled line.
 
+### Phase 2 (c3b): a bloc's liabilities (items 1086 to 1089; 2026-12-10)
+
+Slice (c3b) (`private_actors.md` § Regional Blocs, "Liabilities"). Sizes are first guesses until the soak.
+
+1086. **The picker.** On one of the player's own blocs, the popup's Liabilities row offers all four under any law, a
+      unitary lobby's too; Interstate Commerce Preemption grays beside a Regulatory Carve-Out and a Revenue Clawback
+      beside Fiscal Autonomy, each saying why.
+1087. **Imposing.** Imposing a Revenue Clawback raises the bloc's Grievance by 1, costs Favor, writes a ledger line, and
+      its states list "Regional Revenue Clawback" within a month; the bloc's Grievance keeps rising a little each year.
+1088. **Receivership.** Federal Receivership ends a running Non-Compliance at once; the bloc's holdings show ceiling 0
+      and wear down, and its states lose the Development Board and State Guard modifiers within a month.
+1089. **Conditional Grants.** A bloc under it with Leverage over 50 begins no Non-Compliance, and its Leverage shows
+      the 10 it loses.
+

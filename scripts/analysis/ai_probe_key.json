@@ -5051,6 +5051,38 @@
   "844": [
    "outcome",
    "loses Local Police Control under a unitary state"
+  ],
+  "845": [
+   "state",
+   "is put under Interstate Commerce Preemption by its government"
+  ],
+  "846": [
+   "state",
+   "is put under a Revenue Clawback by its government"
+  ],
+  "847": [
+   "state",
+   "is put under Conditional Grants by its government"
+  ],
+  "848": [
+   "state",
+   "is put under Federal Receivership by its government"
+  ],
+  "850": [
+   "state",
+   "has its Interstate Commerce Preemption lifted"
+  ],
+  "851": [
+   "state",
+   "has its Revenue Clawback lifted"
+  ],
+  "852": [
+   "state",
+   "has its Conditional Grants lifted"
+  ],
+  "853": [
+   "state",
+   "comes out of Federal Receivership"
   ]
  }
 }
