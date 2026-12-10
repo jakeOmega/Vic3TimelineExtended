@@ -156,6 +156,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `rb_ring_fill` (Phase 2 a) | the first refresh whose capital anchors bloc 1 (`te_rb_self_checks`) | the capital reads ring 0 and each land neighbour of the same owner ring 0 or 1: `any_neighbouring_state` gives the rings | BROKEN: a neighbour reads no ring, or a higher one | build the rings from the generated adjacency (`scripts/analysis/demographics_state_adjacency.json`) as a literal table |
 | `rb_no_orphans` (Phase 2 a) | the first refresh after 1840 that holds a bloc | every state with a slot names a live bloc of its owner, and every bloc holds a state | BROKEN: a state names a dead or empty slot (the prune or a conquest left it) | clear every state's slot at the start of each refresh (`te_rb_state_clear` on all), so the assignment starts clean |
 | `rb_culture_key` (Phase 2 a) | the first refresh whose bloc 1 stored a culture | the stored culture has people in its anchor: `culture_percent_state` inside a culture walk reads the anchor's plurality | BROKEN: it reads none | drop the culture term (`cult_major` and `cult_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py`) |
+| `rb_inputs_ready` (Phase 2, 2026-12-10) | the world's first country refresh of its blocs | OK always, with `waited=N`: the months the first refresh waited for the census's people and class counts (`te_rb_inputs_ready`). `waited` above 0 confirms the cause of the 1836 seats on ties | none: a wait is the guard working | if `waited` grows past a few months, the census walk is not running at the start; read `te_demog_events.1` |
 | `rb_ig_share` (Phase 2 a2) | the first refresh that holds a bloc, after the politics store | the country's groups' national shares (`te_rb_s0`) sum to 0.5 or more: the value form of `ig_state_pol_strength_share` reads | BROKEN: under 0.5 (it reads nothing) | a ladder of the trigger form at 0.1 to 0.5 in `te_rb_politics_nat` and `te_rb_politics` |
 ## An observer run (Task 11a)
 
@@ -6018,3 +6019,6 @@ bloc on one page.
 1096. **One page a bloc.** Click each bloc's row on the tab, then each in the window's list: each opens its own page
       alone, and Recent shows only that bloc's lines (the focus key is the seat's id, `te_pa_r_seat`; a line written
       before this build shows in no bloc's Recent).
+1097. **The first refresh waits for its inputs.** `debug.log` holds `TE_SELF_CHECK OK rb_inputs_ready` once, with
+      `waited=` the months the first refresh waited; with item 1094's seats right, and no state of a bloc country
+      reading `te_rb_w` 0 at the first refresh.

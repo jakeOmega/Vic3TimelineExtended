@@ -55,9 +55,30 @@ te_rb_country_month = {
 			set_variable = { name = te_rb_in_first value = 1 }
 		}
 		change_variable = { name = te_rb_in add = -1 }
+		# Before the first refresh, the inputs must have been read (te_rb_inputs_ready): with no census counts every
+		# state weighs 0, the seeds fall on ties and the seats wander (the 1836 USA's on Connecticut, New Jersey and
+		# West Virginia, owner 2026-12-10). Until they are, the refresh waits a month at a time, counted in
+		# te_rb_wait_n for the self-check rb_inputs_ready.
 		if = {
+			limit = {
+				var:te_rb_in <= 0
+				has_variable = te_rb_in_first
+				te_rb_inputs_ready = no
+			}
+			set_variable = { name = te_rb_in value = 1 }
+			if = {
+				limit = { NOT = { has_variable = te_rb_wait_n } }
+				set_variable = { name = te_rb_wait_n value = 0 }
+			}
+			change_variable = { name = te_rb_wait_n add = 1 }
+		}
+		else_if = {
 			limit = { var:te_rb_in <= 0 }
 			set_variable = { name = te_rb_in value = 12 }
+			if = {
+				limit = { has_variable = te_rb_in_first }
+				te_rb_inputs_check = yes
+			}
 			if = {
 				limit = { te_rb_runs = yes }
 				te_rb_refresh = yes
@@ -2484,6 +2505,23 @@ te_rb_state_clear = {
 #   rb_culture_key a bloc's stored culture is a culture with people in its anchor (the plurality stand-in reads)
 #   rb_ig_share    the groups' national shares (te_rb_s0, the politics view) sum to at least 0.5: the value form of
 #                  ig_state_pol_strength_share reads
+# Country scope, its first refresh: rb_inputs_ready, once for the world. OK where the country's states read people
+# (te_dg_walk_pop) and class counts (te_dg_cls_peasants) at once; the months it waited for them otherwise (te_rb_wait_n),
+# which says the census had not run by the country's first month. BROKEN never: a wait is the guard working.
+te_rb_inputs_check = {
+	if = {
+		limit = { NOT = { has_global_variable = te_rb_sc_inputs_done } }
+		set_global_variable = te_rb_sc_inputs_done
+		if = {
+			limit = { has_variable = te_rb_wait_n }
+			debug_log = "TE_SELF_CHECK OK rb_inputs_ready country=[THIS.GetCountry.GetTagName] waited=[THIS.GetCountry.MakeScope.Var('te_rb_wait_n').GetValue|0] (the first refresh waited this many months for the census's people and class counts: without the wait every state weighed 0 and the seats fell on ties) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK rb_inputs_ready country=[THIS.GetCountry.GetTagName] waited=0 (the census's people and class counts were there at the first refresh) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
 te_rb_self_checks = {
 	if = {
 		limit = {
