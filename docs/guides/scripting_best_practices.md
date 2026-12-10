@@ -6881,3 +6881,12 @@ the days a bare `name = 30` script value, set `x` to 740913 on 26 November 2029:
 count of days, so two stamps subtract to the days between them. `has_variable = x` read yes until the days ran out
 and no 35 days later. A rule that must survive a variable arriving without its timer (a revolution's winner inherits
 variables) should read the stamped date against `game_date`, not rest on the timer alone; the hold does both.
+
+## A script value that reads itself overflows the game's stack: give the raw figure its own value
+
+Crashed the game 2026-12-10, the moment the National Politics tab drew it. `te_np_fric_mood` clamped radicals less
+loyalists, then zeroed a dead zone with `limit = { te_np_fric_mood < te_fric_mood_min ... }`. A script value's own
+name in its body is not "the value so far": it calls the value again, which calls it again, until
+EXCEPTION_STACK_OVERFLOW, with nothing in `error.log` and no parse error at load. The same holds for a chain (`a`
+reads `b` reads `a`). To test the value being built, compute it as its own script value (`te_np_fric_mood_raw`) and
+read that. `test_script_value_recursion.py` fails on any such cycle in `common/script_values/`.
