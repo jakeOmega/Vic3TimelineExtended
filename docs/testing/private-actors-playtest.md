@@ -5820,13 +5820,18 @@ parent's death; a dead loser's lists still read at `on_civil_war_won`) were read
       or "Left side and right side during comparison were of different types" with `container` on either side.
       `timing` against a host-less run of the same span: within the band of chance (each actor is one turn a year
       and one quarter step).
-1045. **The tab.** The container section shows the country's Test Actor with its Funds, Connections, Standing, Favor
-      and Grievance; the firms' and the movements' sections are as before. The ledger draws the actor's lines with
-      its own row and its name, and neither the firm's row nor the movement's draws them.
-1046. **The window.** The Test Actor is in the window's list; clicking it opens its page (the focus key is
-      `te_pa_ca:` and the actor's name, through a custom loc on a container: the one reading here no test can make).
-      The page is read-only: header, currencies and Recent, no posture or action buttons. Clicking a firm and a
-      movement after it opens theirs.
+1045. **The tab.** An "Other Actors" section after Movements shows the country's Test Actor: its name, "Income" (its own
+      income over its last year) and four bars (Funds, Connections, Standing, Favor), with the arrow on one's own
+      country only. The firms' and the movements' sections are as before. The ledger draws the actor's lines (700, and
+      the AI's posture lines 14 to 16) with its own row and its name, and neither the firm's row nor the movement's
+      draws them.
+1046. **The window.** "Other Actors" is in the window's list between Movements and Firms; clicking the Test Actor (the
+      arrow in the tab, or the list's button) opens its page. The focus key is `te_pa_ca:` and the actor's name through
+      a custom loc on a container, given to `Concatenate`: the one reading here no test can make (if no page opens,
+      the fallback is a key built from the type number). The page is read-only: the head (posture line and its hover,
+      Grievance, the Favor meter, Resting Level 20), the four currencies closed by default and "Not read yet" before
+      its first turn, and Recent (its own lines; "None" while it has none, a count read through the actor's parent in
+      a GUI value). No grants card and no buttons. Clicking a firm and a movement after it opens theirs.
 1047. **The money.** After four quarters the actor's Funds have risen by about the country's GDP × 0.00025 (the row's
       own income over its last year), and its turn count is 1 or 2; nothing it does spends.
 1048. **The rule off and on.** Switch the rule off mid-game: the container section and its rows go; the actor's record
