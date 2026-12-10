@@ -129,9 +129,10 @@ WINDOW_BODIES = [
      None),
     ("te_pa_tab_body", os.path.join(REPO, "gui", "te_pa_tab.gui"),
      "te_pa_tab_header", "te_window_private_actors_tab_sgui", None,
+     # Phase 1's container host: the container actors' section after the movement actors' (none on main)
      "te_pa_tab_layout", ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel",
-                          "te_pa_wants_panel", "te_pa_ma_roster_panel", "te_pa_roster_panel",
-                          "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"],
+                          "te_pa_wants_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
+                          "te_pa_roster_panel", "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"],
      None),
 ]
 
