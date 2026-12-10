@@ -17,7 +17,7 @@
 # national mean and spread), and each slot's copies the states read: te_rb_m<n>_<share> (its means) and te_rb_cu<n>
 # (its anchor's culture).
 # State variables: te_rb_w (weight), te_rb_p_agr, _ind, _urb, _slv (the shares), te_rb_slot (0 none), te_rb_col
-# (1 to 12), te_rb_is_anchor, te_rb_anchor_st (its bloc's anchor, the map's hover), te_rb_ring_<n> and te_rb_ar_<n>
+# (1 to 12), te_rb_is_anchor, te_rb_hist_seat (a historical seat, te_rb_seed_at), te_rb_anchor_st (its bloc's anchor, the map's hover), te_rb_ring_<n> and te_rb_ar_<n>
 # (this refresh's rings from bloc n's core and from its anchor), te_rb_seed_no (the refresh count before which it may
 # not seed again), and the assignment's record: te_rb_alt (its second-best slot, 0 none), te_rb_margin (its best
 # affinity less its second-best), te_rb_c1_<term> and te_rb_c2_<term> (the two blocs' affinities by term: geo, prof,
@@ -111,6 +111,10 @@ te_rb_refresh = {
 	te_rb_each = { DO = te_rb_means }
 	te_rb_each = { DO = te_rb_anchor_rings }
 	te_rb_displace_check = yes
+	if = {
+		limit = { var:te_rb_yr = 1 }
+		te_rb_seed_historic = yes
+	}
 	te_rb_seed_all = yes
 	te_rb_each = { DO = te_rb_means }
 	te_rb_assign_pass = yes
@@ -646,7 +650,8 @@ te_rb_anchor_move = {
 }
 
 # Country scope: bloc N's anchor check. Its heaviest incorporated member challenges an anchor it outweighs by
-# te_rb_anchor_ratio; at te_rb_anchor_checks refreshes running it takes the seat (723).
+# te_rb_anchor_ratio (te_rb_anchor_ratio_hist at a historical seat, te_rb_hist_seat); at te_rb_anchor_checks
+# refreshes running it takes the seat (723).
 te_rb_anchor_check = {
 	clear_saved_scope = te_rb_top
 	ordered_scope_state = {
@@ -667,7 +672,13 @@ te_rb_anchor_check = {
 			else_if = {
 				limit = { scope:te_rb_top = { NOT = { has_variable = te_rb_is_anchor } } }
 				set_local_variable = { name = te_rb_need value = var:te_rb_anchor.var:te_rb_w }
-				change_local_variable = { name = te_rb_need multiply = te_rb_anchor_ratio }
+				if = {
+					limit = { var:te_rb_anchor = { has_variable = te_rb_hist_seat } }
+					change_local_variable = { name = te_rb_need multiply = te_rb_anchor_ratio_hist }
+				}
+				else = {
+					change_local_variable = { name = te_rb_need multiply = te_rb_anchor_ratio }
+				}
 				if = {
 					limit = { scope:te_rb_top.var:te_rb_w >= local_var:te_rb_need }
 					change_variable = { name = te_rb_anchor_chal_n add = 1 }
@@ -746,6 +757,37 @@ te_rb_seed_one = {
 		if = {
 			limit = { exists = scope:te_rb_seed }
 			te_rb_make = yes
+			te_rb_each = { DO = te_rb_means }
+			te_rb_each = { DO = te_rb_anchor_rings }
+			set_local_variable = { name = te_rb_changed value = 1 }
+		}
+	}
+}
+
+# Country scope, te_rb_seed_historic (te_rb_historic_generated.txt, on the country's first refresh): a bloc seeded at
+# the country's state in region S, where it may seed (te_rb_seed_ok) and under the cap, as te_rb_seed_one. The state
+# keeps te_rb_hist_seat, so a challenger to its seat needs te_rb_anchor_ratio_hist.
+te_rb_seed_at = {
+	if = {
+		limit = {
+			var:te_rb_count < te_rb_cap_value
+			any_scope_state = {
+				state_region = s:$S$
+				te_rb_seed_ok = yes
+			}
+		}
+		clear_saved_scope = te_rb_seed
+		random_scope_state = {
+			limit = {
+				state_region = s:$S$
+				te_rb_seed_ok = yes
+			}
+			save_scope_as = te_rb_seed
+		}
+		if = {
+			limit = { exists = scope:te_rb_seed }
+			te_rb_make = yes
+			scope:te_rb_seed = { set_variable = { name = te_rb_hist_seat value = 1 } }
 			te_rb_each = { DO = te_rb_means }
 			te_rb_each = { DO = te_rb_anchor_rings }
 			set_local_variable = { name = te_rb_changed value = 1 }

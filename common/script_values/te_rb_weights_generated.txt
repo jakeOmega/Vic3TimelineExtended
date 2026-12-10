@@ -67,6 +67,9 @@ te_rb_seed_min_ring = 2
 # a member at this times the anchor's weight challenges it
 te_rb_anchor_ratio = 1.25
 
+# a member at this times a historical seat's weight challenges it (HISTORIC_SEEDS)
+te_rb_anchor_ratio_hist = 2
+
 # refreshes running a challenger must lead to take the anchor
 te_rb_anchor_checks = 2
 
