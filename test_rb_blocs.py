@@ -32,7 +32,8 @@ TRIGGERS = ROOT / "common/scripted_triggers/te_rb_triggers.txt"
 VALUES = ROOT / "common/script_values/te_rb_values.txt"
 RB_FILES = (EFFECTS, TRIGGERS, VALUES,
             ROOT / "common/script_values/te_rb_slots_generated.txt",
-            ROOT / "common/script_values/te_rb_weights_generated.txt")
+            ROOT / "common/script_values/te_rb_weights_generated.txt",
+            ROOT / "common/scripted_effects/te_rb_historic_generated.txt")
 
 
 def text(path):
@@ -76,6 +77,24 @@ class EntryTest(unittest.TestCase):
         self.assertIsNotNone(block)
         self.assertIn("te_rb_state_clear = yes", block.group(0))
 
+    def test_historical_seats_seed_on_the_first_refresh_only(self):
+        """The 1836 starts' seats (rb_weights.HISTORIC_SEEDS, owner 2026-12-10) seed on a country's first refresh, each
+        through te_rb_seed_at (te_rb_seed_ok: never an unincorporated state), and keep te_rb_hist_seat."""
+        body = top_level(EFFECTS)["te_rb_refresh"]
+        m = re.search(r"limit\s*=\s*\{\s*var:te_rb_yr\s*=\s*1\s*\}\s*te_rb_seed_historic\s*=\s*yes", body)
+        self.assertIsNotNone(m)
+        at = top_level(EFFECTS)["te_rb_seed_at"]
+        self.assertEqual(at.count("te_rb_seed_ok = yes"), 2)
+        self.assertIn("te_rb_hist_seat", at)
+        self.assertIn("te_rb_anchor_ratio_hist", top_level(EFFECTS)["te_rb_anchor_check"])
+        gen = text(ROOT / "common/scripted_effects/te_rb_historic_generated.txt")
+        sys.path.insert(0, str(ROOT / "scripts" / "generators" / "data"))
+        import rb_weights
+        for tag, seats in rb_weights.HISTORIC_SEEDS.items():
+            for st in seats:
+                with self.subTest(tag=tag, state=st):
+                    self.assertIn(f"te_rb_seed_at = {{ S = {st} }}", gen)
+
     def test_type_2_is_hosted(self):
         trig = bare(text(ROOT / "common/scripted_triggers/te_pa_ca_triggers.txt"))
         self.assertIn("var:te_pa_ca_type ?= 2", trig)
@@ -90,7 +109,7 @@ class EntryTest(unittest.TestCase):
                 order.append(step)
         self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor",
                                  "te_rb_cap_trim", "te_rb_means", "te_rb_anchor_rings", "te_rb_displace_check",
-                                 "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_anchor_check",
+                                 "te_rb_seed_historic", "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_anchor_check",
                                  "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_store",
                                  "te_rb_self_checks"])
 

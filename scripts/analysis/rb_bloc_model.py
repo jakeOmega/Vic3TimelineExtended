@@ -207,6 +207,7 @@ class Country:
         self.year = 0
         self.disp_n = 0
         self.log = []
+        self.hist = set()          # te_rb_hist_seat: the historical seats seeded on the first refresh
         self._profile()
 
     # The weights and the profile (te_rb_profile_all).
@@ -332,6 +333,21 @@ class Country:
             seeded = True
         return seeded
 
+    def seed_historic(self):
+        """te_rb_seed_historic, on a country's first refresh: its historical seats (rb_weights.HISTORIC_SEEDS) seed
+        first, in order, each where it may seed and only up to the cap. A seat seeded so keeps the mark
+        (te_rb_hist_seat): a challenger needs anchor_ratio_hist times its weight, not anchor_ratio."""
+        seeded = False
+        for s in rb_weights.HISTORIC_SEEDS.get(self.tag, ()):
+            if len(self.blocs) >= self.cap() or s not in self.s or not self.s[s]["incorporated"]:
+                continue
+            ar = {b.n: self.rings([b.anchor]) for b in self.blocs.values()}
+            if all(ar[b.n].get(s, 99) >= W("seed_min_ring") for b in self.blocs.values()):
+                self.make(s)
+                self.hist.add(s)
+                seeded = True
+        return seeded
+
     def seedable(self, s):
         return self.year - self.no_seed.get(s, -999) >= W("seed_wait")
 
@@ -428,7 +444,8 @@ class Country:
             top = max(inc, key=lambda x: (self.s[x]["w"], x))
             if b.anchor not in b.members:
                 b.anchor, b.anchor_chal = top, 0
-            elif top != b.anchor and self.s[top]["w"] >= W("anchor_ratio") * self.s[b.anchor]["w"]:
+            elif top != b.anchor and self.s[top]["w"] >= W("anchor_ratio_hist" if b.anchor in self.hist else "anchor_ratio") \
+                    * self.s[b.anchor]["w"]:
                 b.anchor_chal += 1
                 if b.anchor_chal >= W("anchor_checks"):
                     b.anchor, b.anchor_chal = top, 0
@@ -441,6 +458,9 @@ class Country:
         changed = self.floor_and_cap()
         self.bloc_means()
         changed = self.displace() or changed
+        if self.year == 1:
+            changed = self.seed_historic() or changed
+            self.bloc_means()
         changed = self.seed() or changed
         self.bloc_means()
         for _ in range(W("form_passes") if changed else 1):

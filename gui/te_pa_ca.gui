@@ -32,14 +32,20 @@ types te_pa_ca_types
 	###
 	### THE WINDOW'S FOCUS KEY. The window shows the page whose name the
 	### client-side key te_pa_actor_focus holds: a firm's company's
-	### GetNameNoFormatting, a movement's own. A container actor's is
-	### Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') ),
-	### read on its row (the open button, the list's button, the page's mount
-	### in gui/te_pa_window.gui) or on a ledger entry (Recent's lines, whose
-	### te_pa_l_ca_type gives the same name). The prefix keeps it from ever
+	### GetNameNoFormatting, a movement's own. A container actor's is its
+	### seat's id after a prefix, read on its row (the open button, the
+	### list's button, the page's mount in gui/te_pa_window.gui, the grant
+	### popup's mount) as
+	### Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString )
+	### or on a ledger entry (Recent's lines) by the seat the line stored,
+	### te_pa_l_ca_key, in the same form. The prefix keeps it from ever
 	### matching a firm's or a movement's name, so the three kinds' pages
-	### never show together; a type's names must differ within a country (one
-	### debug actor a country; Phase 2's blocs by their anchors).
+	### never show together; a type's seats must differ within a country
+	### (Phase 2's blocs are seated at their anchors, one bloc a state).
+	### It was the actor's name through custom loc (te_pa_ca_name) until
+	### 2026-12-10: the name read no anchor there, every bloc's key came out
+	### the same and the window drew every bloc's page at once (owner,
+	### playtest item 1054).
 	###
 	### READ ONLY IN PHASE 1. The page draws what the row holds and nothing
 	### more: no posture buttons, actions, petitions, requests or grants,
@@ -76,7 +82,7 @@ types te_pa_ca_types
 		parentanchor = vcenter
 		tooltip = "te_pa_ca_open_tt"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
-		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
@@ -262,9 +268,9 @@ types te_pa_ca_types
 	### wraps and the row grows to it, as the others' do.
 	type te_pa_ca_switch_row = button {
 		using = clean_button
-		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') ) ) )]"
+		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
-		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_ca_switch_tt"
 
@@ -1276,13 +1282,21 @@ types te_pa_ca_types
 					direction = vertical
 					ignoreinvisible = yes
 
+					### the line's key (te_pa_l_ca_key, its actor's seat as it stood) tested in a container of
+					### its own, so a line written before the key existed reads nothing
 					flowcontainer = {
-						visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') ) )]"
+						visible = "[ScriptContainer.HasVariable('te_pa_l_ca_key')]"
 						direction = vertical
 						ignoreinvisible = yes
-						margin_bottom = 4
 
-						te_pa_ca_ledger_row = {}
+						flowcontainer = {
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetIDString ) )]"
+							direction = vertical
+							ignoreinvisible = yes
+							margin_bottom = 4
+
+							te_pa_ca_ledger_row = {}
+						}
 					}
 				}
 			}

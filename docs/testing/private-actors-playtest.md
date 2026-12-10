@@ -6001,3 +6001,20 @@ Slice (c3c) (`private_actors.md` § Regional Blocs, "Entitled"). Sizes are first
 1093. **Receivership.** Imposing Federal Receivership on a bloc with a settlement removes the page's line and the
       states' compact modifier within a month.
 
+
+### Phase 2: historical bloc seats and one page a bloc (items 1094 to 1096; 2026-12-10)
+
+The owner, 2026-12-10: the 1836 US blocs sat on Connecticut, New Jersey and West Virginia, and the window drew every
+bloc on one page.
+
+1094. **The 1836 seats.** A new game, a month in: the United States' blocs are the New York, Virginia and Ohio Blocs;
+      France's Ile-de-France and Languedoc; Austria's Austria and Lombardy; Spain's New Castile and Catalonia; Brazil's
+      Rio de Janeiro and Pernambuco; Mexico's Mexico and Yucatan; China's Beijing, Nanjing, Guangdong and Sichuan; the
+      Ottomans' Eastern Thrace, Bosnia, Ankara and Baghdad; Egypt's Lower Egypt and Syria; Russia's Moscow, Kiev and
+      Kazan beside two more by score (`rb_weights.HISTORIC_SEEDS`). No unincorporated state is a seat.
+1095. **The seats hold.** Ten years on, observer: the US seats are unchanged (a member needs twice a historical
+      seat's weight to take it, `anchor_ratio_hist`). If New York's bloc is already on Connecticut a year in, the
+      weights read 0 at the first refresh (`te_rb_w`), which would also explain the old seats: report it.
+1096. **One page a bloc.** Click each bloc's row on the tab, then each in the window's list: each opens its own page
+      alone, and Recent shows only that bloc's lines (the focus key is the seat's id, `te_pa_r_seat`; a line written
+      before this build shows in no bloc's Recent).

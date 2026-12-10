@@ -39,6 +39,7 @@ WEIGHTS = {
     "seed_min_ring": (2, "a later seed (or a challenger) must lie at least this many rings from every anchor"),
     # --- anchor, floor, displacement ---
     "anchor_ratio": (1.25, "a member at this times the anchor's weight challenges it"),
+    "anchor_ratio_hist": (2, "a member at this times a historical seat's weight challenges it (HISTORIC_SEEDS)"),
     "anchor_checks": (2, "refreshes running a challenger must lead to take the anchor"),
     # --- the politics view (slice a2: read-only) ---
     "cohesion_full": (60, "a bloc whose members' mean margin over their next-best bloc reaches this reads Cohesion 100"),
@@ -137,3 +138,23 @@ WEIGHTS = {
 
 def value(key):
     return WEIGHTS[key][0]
+
+
+# The 1836 starts' historical seats (owner, 2026-12-10): on a country's first refresh, its blocs seed at these states
+# first, in this order, each only where it may seed (incorporated, owned, te_rb_seed_min_ring from every seat before
+# it) and only up to the country's cap; the rest of the cap seeds by score. After that the seats move by the usual
+# rule (anchor_ratio, anchor_checks). gen_rb_weights.py writes te_rb_seed_historic from this table; the offline
+# model reads it too.
+HISTORIC_SEEDS = {
+    "USA": ("STATE_NEW_YORK", "STATE_VIRGINIA", "STATE_OHIO"),  # the North, the South, the West
+    "FRA": ("STATE_ILE_DE_FRANCE", "STATE_LANGUEDOC"),  # Paris, the Midi (Provence lost its slot to Brittany)
+    "AUS": ("STATE_AUSTRIA", "STATE_LOMBARDY"),  # the hereditary lands, Lombardy-Venetia
+    # Moscow, Little Russia, the Volga; the rest by score. Ingria alone is a one-state bloc, under the floor at once.
+    "RUS": ("STATE_MOSCOW", "STATE_KIEV", "STATE_KAZAN"),
+    "SPA": ("STATE_NEW_CASTILE", "STATE_CATALONIA"),  # Madrid, Barcelona
+    "BRZ": ("STATE_RIO_DE_JANEIRO", "STATE_PERNAMBUCO"),  # the Court, the Northeast
+    "MEX": ("STATE_MEXICO", "STATE_YUCATAN"),  # the capital, Yucatan
+    "CHI": ("STATE_BEIJING", "STATE_NANJING", "STATE_GUANGDONG", "STATE_SICHUAN"),  # north, Jiangnan, south, west
+    "TUR": ("STATE_EASTERN_THRACE", "STATE_BOSNIA", "STATE_ANKARA", "STATE_BAGHDAD"),  # Rumelia, Bosnia, Anatolia, Iraq
+    "EGY": ("STATE_LOWER_EGYPT", "STATE_SYRIA"),  # the Delta, Syria
+}

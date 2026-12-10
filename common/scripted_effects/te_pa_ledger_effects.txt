@@ -124,6 +124,11 @@ te_pa_ledger_add = {
 					limit = { scope:te_pa_l_actor ?= { te_pa_is_ca = yes } }
 					set_variable = { name = te_pa_l_akind value = 3 }
 					set_variable = { name = te_pa_l_ca_type value = scope:te_pa_l_actor.var:te_pa_ca_type }
+					# the window's focus key (gui/te_pa_ca.gui's contract): its seat as it stood, as its row's te_pa_r_seat
+					if = {
+						limit = { scope:te_pa_l_actor = { has_variable = te_pa_seat } }
+						set_variable = { name = te_pa_l_ca_key value = scope:te_pa_l_actor.var:te_pa_seat }
+					}
 					# Phase 2's Regional Blocs: the anchor the bloc's name reads (te_pa_ca_name), as it stood.
 					if = {
 						limit = { scope:te_pa_l_actor = { has_variable = te_rb_anchor } }

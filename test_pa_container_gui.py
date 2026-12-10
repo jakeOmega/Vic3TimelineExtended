@@ -8,8 +8,9 @@ Task 2): a container actor's own section, list, read-only page and ledger line, 
   movement's, and Recent the same test;
 - no container type, and no text of the container's own, reads a company, a political movement, an owner, the player,
   or a culture or religion (the spec's identity bar): the actor has no vanilla object, and a container has no owner;
-- the window's focus key is one form everywhere, its name by type after the prefix 'te_pa_ca:', so it never matches a
-  firm's or a movement's (both vanilla names, which hold no colon);
+- the window's focus key is one form everywhere, its seat's id after the prefix 'te_pa_ca:' (on a ledger line the seat
+  the line stored), so it never matches a firm's or a movement's (both vanilla names, which hold no colon) and two
+  blocs never share one;
 - the page is read only in Phase 1: every click sets a client-side flag, none runs script;
 - the name is the custom loc te_pa_ca_name, read off a row, a ledger entry or the actor, and the cells fit their text.
 
@@ -36,7 +37,10 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
-FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') )"
+# The focus key: the actor's seat's id (a row's te_pa_r_seat), and on a ledger line the seat it stored
+# (te_pa_l_ca_key). Not its name through custom loc: there every bloc's key came out the same (2026-12-10).
+FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString )"
+FOCUS_LINE = "Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetIDString )"
 # What no container type and no container text may read: a company or a political movement (the actor has neither),
 # an owner (a container has none: its country is its parent), the player (the page shows the shown country), and a
 # culture or religion (the spec's identity bar, § 2.3).
@@ -113,7 +117,10 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertIn(container, recent)
         # the kind's test wraps the name's, so the container's custom loc names no firm's or movement's line
         outer = recent.index(container)
-        self.assertLess(outer, recent.index(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )"))
+        self.assertLess(outer, recent.index(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS_LINE} )"))
+        # a line written before the key existed is shut out before the key is read
+        self.assertLess(recent.index("ScriptContainer.HasVariable('te_pa_l_ca_key')"),
+                        recent.index(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS_LINE} )"))
         self.assertLess(outer, recent.index("te_pa_ca_ledger_row = {}"))
 
     def test_the_window_mounts_its_list_and_page(self):
@@ -205,10 +212,12 @@ class ContainerGuiTest(unittest.TestCase):
         for where, text in (("te_pa_ca.gui", self.ca_bare), ("the window's mount", mount)):
             for m in re.finditer(r"'te_pa_actor_focus'", text):
                 with self.subTest(where=where, at=m.start()):
-                    self.assertTrue(text.startswith(f"'te_pa_actor_focus', {FOCUS} )", m.start()),
+                    self.assertTrue(text.startswith(f"'te_pa_actor_focus', {FOCUS} )", m.start())
+                                    or text.startswith(f"'te_pa_actor_focus', {FOCUS_LINE} )", m.start()),
                                     text[m.start():m.start() + 120])
         self.assertEqual(self.ca_bare.count(f"GetVariableSystem.Set( 'te_pa_actor_focus', {FOCUS} )"), 2)
-        self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )"), 2)
+        self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )"), 1)
+        self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS_LINE} )"), 1)
         # a firm's and a movement's key are their vanilla names: no other kind's key carries the prefix, but the grant
         # picker's mount of a bloc's popup (slice c3a), which reads it in the one form
         rest = _no_comments(pa_gui()).replace(self.ca_bare, "").replace(mount, "")
