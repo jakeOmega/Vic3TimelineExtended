@@ -347,6 +347,9 @@ REF_KINDS = {
     # with its country's others (te_rb_effects.txt)
     ("scope", "te_rb_act"): "container",
     ("scope", "te_rb_cmp_me"): "container",
+    # slice c3c: an Entitled bloc's demand, the bloc saved and held on its country for te_pa.6
+    ("scope", "te_rb_ent_bloc"): "container",
+    ("var", "te_rb_ent_ask"): "container",
     ("scope", "te_pa_ma_gone"): "movement",     # te_pa_ma_suspend
     ("scope", "te_pa_mam_actor"): "movement",   # te_pa_gen_ma_mirror_write
     ("scope", "te_pa_note_mv"): "movement",     # organizations A1a: a stage notice's movement (te_pa_org_stage_set)

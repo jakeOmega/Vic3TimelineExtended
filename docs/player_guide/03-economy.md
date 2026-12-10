@@ -1946,6 +1946,13 @@ while it bears them:
   wear away, its Development Board and State Guard stop working, and any
   Non-Compliance ends and can't begin again.
 
+A bloc whose privileges reach Entrenchment 4 is **Entitled**. Its Caucus votes
+down your reforms, so laws are harder to enact, and the harder the stronger its
+Caucus. Every ten years it demands a permanent fiscal settlement. If you concede,
+its states keep 10% of their tax capacity for good, a compact that never runs
+out. If you refuse, its Grievance rises by 2 and you lose 20 Favor with it.
+Federal Receivership takes a settlement back.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

@@ -262,7 +262,7 @@ te_rb_fc_age = { value = 0 if = { limit = { has_variable = te_pa_rb_fc_m } value
 te_rb_audit_age = { value = 0 if = { limit = { has_variable = te_pa_rb_audit_m } value = te_history_month_index subtract = var:te_pa_rb_audit_m } }
 # Months left of each, for the page.
 te_rb_mr_left = { value = 0 if = { limit = { te_rb_mr_on = yes } value = te_rb_mr_months subtract = te_rb_mr_age } }
-te_rb_fc_left = { value = 0 if = { limit = { te_rb_fc_on = yes } value = te_rb_fc_months subtract = te_rb_fc_age } }
+te_rb_fc_left = { value = 0 if = { limit = { te_rb_fc_on = yes NOT = { has_variable = te_rb_fc_perm } } value = te_rb_fc_months subtract = te_rb_fc_age } }
 
 # Leverage's Interstate Compact term: te_rb_cmp_lev while another bloc of its country presses the same law
 # (te_rb_cmp, written each quarter by te_rb_cmp_check).
@@ -295,3 +295,11 @@ te_rb_stand_after_fc = {
 # Months since an AI government last granted the bloc a privilege (0 while unset).
 te_rb_pvai_age = { value = 0 if = { limit = { has_variable = te_pa_rb_pvai_m } value = te_history_month_index subtract = var:te_pa_rb_pvai_m } }
 te_rb_ai_pv_months = { value = te_rb_ai_pv_years multiply = 12 }
+
+# Slice c3c: the months since an Entitled bloc last demanded a permanent fiscal settlement (te_pa_rb_ent_m), and the
+# months between its demands.
+te_rb_ent_age = { value = 0 if = { limit = { has_variable = te_pa_rb_ent_m } value = te_history_month_index subtract = var:te_pa_rb_ent_m min = 0 } }
+te_rb_ent_ask_months = { value = te_rb_ent_ask_years multiply = 12 }
+# Country scope, te_rb_drag_refresh: an Entitled bloc's Caucus, its strength over 100 (0-1), the weight of its hold
+# on the legislature (te_rb_entitled_caucus's multiplier, summed over its blocs).
+te_rb_ent_cau_value = { value = 0 if = { limit = { te_rb_entitled = yes has_variable = te_pa_rbc } value = var:te_pa_rbc divide = 100 } }

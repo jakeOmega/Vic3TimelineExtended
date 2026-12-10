@@ -6724,6 +6724,11 @@
  te_pa.5.d_one:0 "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] is now in force, and under it no company may hold a monopoly. [SCOPE.sCompany('te_pa_ch_f1').GetName] holds one by our charter: the sole right to build in its main line of business. Its directors ask that the charter stand for [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] more years. Shopkeepers and small manufacturers, who opposed the charter from the first, want it ended now. Whether the charter falls with the law or stands is for the government to say."
  te_pa.5.f:0 "A clerk in a chartered company's head office laid the charter beside a printed copy of the new law and went through the two line by line. Where the law said that no company might hold a monopoly, he underlined it. Where the charter gave the company the sole right to build in its trade, he underlined that too, and wrote the page of the law beside it in the margin. When he had finished he put both papers in one folder, tied it, and carried it upstairs to the directors."
  te_pa.5.t:0 "Charters Under the New Law"
+ te_pa.6.a:0 "Grant the settlement. The region has earned it."
+ te_pa.6.b:0 "No government can sign away the treasury of the next."
+ te_pa.6.d:0 "The delegation from the [SCOPE.sState('te_rb_ent_seat').GetName] Bloc no longer asks for favors. The privileges we have granted the region, its leaders say, are its by right, and the region will now settle its accounts with the capital for good: it wants to keep part of the taxes its states raise, by a settlement no future government can undo. Until it has one, its members in the legislature will vote down any reform the government brings."
+ te_pa.6.f:0 "From the delegation's memorandum, as read into the record:\n\nThe [SCOPE.sState('te_rb_ent_seat').GetName] Bloc has paid into the national treasury for longer than any of us has sat in this chamber. It asks nothing it has not earned. It asks only that what it earns stay where it is earned, and that the arrangement be written so that it outlasts those who sign it."
+ te_pa.6.t:0 "A Region Asks for Its Due"
 
 #
 # TE_PA_ORG

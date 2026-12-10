@@ -8899,6 +8899,13 @@ te_rb_unitary_drag = {
 	country_bureaucracy_mult = -0.10
 	political_movement_radicalism_add = 0.10
 }
+# Regional Blocs, slice c3c: an Entitled bloc's Caucus blocks reforms in the legislature (country, te_rb_drag_refresh,
+# x the sum of its Entitled blocs' Caucus strengths over 100).
+te_rb_entitled_caucus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_law_enactment_success_add = -0.05
+	country_law_enactment_stall_mult = 0.10
+}
 # An outlier state (te_rb_state_pulse, x its divergence x its owner's drag): ruled by rules made for another region.
 te_rb_outlier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
