@@ -43,7 +43,12 @@
 # (te_rb_in, drawn after its first refresh). Nothing in a country that does not run it (te_rb_runs).
 te_rb_country_month = {
 	if = {
-		limit = { te_rb_runs = yes }
+		limit = {
+			OR = {
+				te_rb_runs = yes
+				te_rb_div_runs = yes
+			}
+		}
 		if = {
 			limit = { NOT = { has_variable = te_rb_in } }
 			set_variable = { name = te_rb_in value = 1 }
@@ -53,7 +58,13 @@ te_rb_country_month = {
 		if = {
 			limit = { var:te_rb_in <= 0 }
 			set_variable = { name = te_rb_in value = 12 }
-			te_rb_refresh = yes
+			if = {
+				limit = { te_rb_runs = yes }
+				te_rb_refresh = yes
+			}
+			else = {
+				te_rb_div_only = yes
+			}
 			if = {
 				limit = { has_variable = te_rb_in_first }
 				remove_variable = te_rb_in_first
@@ -74,6 +85,8 @@ te_rb_country_month = {
 			}
 		}
 	}
+	# Slice b: the drag and the relief, monthly from the stored figure (te_rb_drag_refresh)
+	te_rb_drag_refresh = yes
 }
 
 # Country scope: the refresh, its steps in order. A step that ends or makes a bloc sets the local te_rb_changed, so
@@ -90,6 +103,7 @@ te_rb_refresh = {
 	set_variable = { name = te_rb_ease value = te_rb_ease_now }
 	te_rb_prune = yes
 	te_rb_profile_all = yes
+	te_rb_div_store = yes
 	te_rb_each = { DO = te_rb_repin }
 	te_rb_each = { DO = te_rb_means }
 	te_rb_each = { DO = te_rb_floor }
@@ -1094,6 +1108,205 @@ te_rb_store = {
 		set_variable = { name = te_rb_leaves value = 0 }
 		te_pa_row_sync = yes
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Slice b: Regional Diversity, the unitary drag and the federal relief
+# ---------------------------------------------------------------------------
+
+# Country scope, the yearly tick of a country with te_rb_div_min_states incorporated states but too few for blocs:
+# the profile and the figure alone.
+te_rb_div_only = {
+	save_scope_as = te_rb_home
+	save_scope_as = te_pa_home
+	te_rb_profile_all = yes
+	te_rb_div_store = yes
+}
+
+# Country scope, after the profile (te_rb_profile_all): each incorporated state's divergence te_rb_dv (0-1) and the
+# country's Regional Diversity te_rb_div (0-100, their weighted mean x 100). A state's divergence: its four shares'
+# summed gap from the nation's means over te_rb_div_prof_full (at most 1) x te_rb_div_prof_w, and
+# te_rb_div_cult_w where the country's primary cultures are under half its people (identity bar, spec § 2.3:
+# primary_cultures_percent_state against its owner, a generic match, never a named culture). An unincorporated state
+# reads 0 and does not count: diversity reads incorporated states only (owner, 2026-12-10).
+te_rb_div_store = {
+	set_local_variable = { name = te_rb_dw value = 0 }
+	set_local_variable = { name = te_rb_dd value = 0 }
+	every_scope_state = {
+		te_pa_drop = { VAR = te_rb_dv }
+		if = {
+			limit = {
+				is_incorporated = yes
+				has_variable = te_rb_w
+			}
+			set_variable = { name = te_rb_dv value = te_rb_dv_prof }
+			change_variable = { name = te_rb_dv multiply = te_rb_div_prof_w }
+			te_rb_div_culture = yes
+			change_local_variable = { name = te_rb_dw add = var:te_rb_w }
+			change_local_variable = { name = te_rb_dd add = { value = var:te_rb_dv multiply = var:te_rb_w } }
+		}
+	}
+	set_variable = { name = te_rb_div value = 0 }
+	if = {
+		limit = { local_var:te_rb_dw > 0 }
+		set_variable = { name = te_rb_div value = { value = local_var:te_rb_dd divide = local_var:te_rb_dw multiply = 100 min = 0 max = 100 } }
+	}
+	# the card's three most divergent states
+	te_rb_div_top = { K = 1 POS = 0 }
+	te_rb_div_top = { K = 2 POS = 1 }
+	te_rb_div_top = { K = 3 POS = 2 }
+}
+te_rb_div_top = {
+	te_pa_drop = { VAR = te_rb_dtop$K$ }
+	ordered_scope_state = {
+		limit = { has_variable = te_rb_dv }
+		order_by = te_rb_dv_value
+		position = $POS$
+		check_range_bounds = no
+		save_scope_as = te_rb_dts
+		scope:te_rb_home = { set_variable = { name = te_rb_dtop$K$ value = scope:te_rb_dts } }
+	}
+}
+
+# State scope, te_rb_div_store (identity bar: the one slice-b definition allowed to read culture, spec § 2.3). The
+# culture part of its divergence, where its owner's primary cultures are under half its people.
+te_rb_div_culture = {
+	owner = { save_scope_as = te_rb_dv_own }
+	if = {
+		limit = {
+			NOT = {
+				primary_cultures_percent_state = {
+					target = scope:te_rb_dv_own
+					value >= 0.5
+				}
+			}
+		}
+		change_variable = { name = te_rb_dv add = te_rb_div_cult_w }
+	}
+	if = {
+		limit = { var:te_rb_dv > 1 }
+		set_variable = { name = te_rb_dv value = 1 }
+	}
+}
+
+# Country scope, monthly (te_rb_country_month): the drag (te_rb_drag, 0-1) from the stored figure, the state-power
+# law's factor and the relief; each bloc's cooperation and give-back; the country modifier te_rb_unitary_drag, its
+# one refresh site, removed and added again. The give-back joins the grants' bureaucracy sum (te_pa_pv_sum_bur reads
+# var:te_rb_giveback), so te_pa_pv_bur and te_pa_pv_bur_back keep their one refresh site.
+te_rb_drag_refresh = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_unitary_drag }
+	te_pa_drop = { VAR = te_rb_drag }
+	te_pa_drop = { VAR = te_rb_relief }
+	te_pa_drop = { VAR = te_rb_giveback }
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_variable = te_rb_div
+		}
+		save_scope_as = te_rb_home
+		save_scope_as = te_pa_home
+		set_local_variable = { name = te_rb_rl value = 0 }
+		set_local_variable = { name = te_rb_gb value = 0 }
+		te_rb_each = { DO = te_rb_coop_one }
+		set_variable = { name = te_rb_relief value = 0 }
+		if = {
+			limit = { te_rb_relief_law = yes }
+			set_variable = { name = te_rb_relief value = { value = local_var:te_rb_rl multiply = te_rb_relief_max max = te_rb_relief_max } }
+			if = {
+				limit = { local_var:te_rb_gb > 0 }
+				set_variable = { name = te_rb_giveback value = { value = local_var:te_rb_gb multiply = te_rb_giveback_share multiply = te_rb_bur_unit } }
+			}
+		}
+		set_variable = { name = te_rb_drag value = { value = var:te_rb_div divide = 100 multiply = te_rb_law_factor multiply = { value = 1 subtract = var:te_rb_relief } min = 0 max = 1 } }
+		if = {
+			limit = { var:te_rb_drag > 0.005 }
+			add_modifier = { name = te_rb_unitary_drag multiplier = var:te_rb_drag }
+		}
+	}
+}
+
+# Country scope, te_rb_drag_refresh: bloc N's cooperation te_rb_coop (0-1: a posture other than Restrained, Standing
+# of 50 or more, Grievance under 2; slice c1 adds its Regional Administration), its weighted part of the relief and,
+# at te_rb_coop_giveback or more under a relief law, its give-back (741 when it starts).
+te_rb_coop_one = {
+	var:te_rb_b$N$ = {
+		set_variable = { name = te_rb_coop value = te_rb_coop_now }
+		set_local_variable = { name = te_rb_x value = { value = var:te_rb_coop multiply = var:te_rb_share } }
+		change_local_variable = { name = te_rb_rl add = local_var:te_rb_x }
+		if = {
+			limit = {
+				var:te_rb_coop >= te_rb_coop_giveback
+				scope:te_rb_home = { te_rb_relief_law = yes }
+			}
+			change_local_variable = { name = te_rb_gb add = var:te_rb_coop }
+			if = {
+				limit = { NOT = { has_variable = te_rb_gives } }
+				set_variable = { name = te_rb_gives value = 1 }
+				if = {
+					limit = { scope:te_rb_home = { has_variable = te_pa_q_in } }
+					te_pa_ledger_firm = { VERB = 741 }
+				}
+			}
+		}
+		else = {
+			te_pa_drop = { VAR = te_rb_gives }
+		}
+	}
+}
+
+# State scope, te_pa_state_monthly (ROOT the state, so a multiplier resolves here): the two state modifiers' one
+# refresh site. te_rb_outlier on a state of te_rb_outlier_min divergence or more, x its divergence x its owner's drag;
+# te_rb_member_relief on a member of a bloc that gives back, x the bloc's cooperation. Both off with the rule.
+te_rb_state_pulse = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_outlier }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_member_relief }
+	if = {
+		limit = { te_pa_on = yes }
+		te_pa_drop = { VAR = te_rb_out_m }
+		te_pa_drop = { VAR = te_rb_rel_m }
+		if = {
+			limit = {
+				has_variable = te_rb_dv
+				var:te_rb_dv >= te_rb_outlier_min
+				owner ?= { has_variable = te_rb_drag }
+			}
+			set_variable = { name = te_rb_out_m value = { value = var:te_rb_dv multiply = owner.var:te_rb_drag } }
+			if = {
+				limit = { var:te_rb_out_m > 0.005 }
+				add_modifier = { name = te_rb_outlier multiplier = var:te_rb_out_m }
+			}
+		}
+		te_rb_rel_slot = { N = 1 }
+		te_rb_rel_slot = { N = 2 }
+		te_rb_rel_slot = { N = 3 }
+		te_rb_rel_slot = { N = 4 }
+		te_rb_rel_slot = { N = 5 }
+		if = {
+			limit = {
+				has_variable = te_rb_rel_m
+				var:te_rb_rel_m > 0
+			}
+			add_modifier = { name = te_rb_member_relief multiplier = var:te_rb_rel_m }
+		}
+	}
+}
+te_rb_rel_slot = {
+	if = {
+		limit = {
+			var:te_rb_slot ?= $N$
+			owner.var:te_rb_b$N$ ?= { has_variable = te_rb_gives }
+		}
+		set_variable = { name = te_rb_rel_m value = owner.var:te_rb_b$N$.var:te_rb_coop }
+	}
+}
+
+# Country scope, te_pa_teardown: the country modifier and the figures the grants' sum reads (the states' modifiers go
+# at their own pulse with the rule off).
+te_rb_teardown = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_unitary_drag }
+	te_pa_drop = { VAR = te_rb_drag }
+	te_pa_drop = { VAR = te_rb_relief }
+	te_pa_drop = { VAR = te_rb_giveback }
 }
 
 # ---------------------------------------------------------------------------

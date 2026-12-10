@@ -2946,6 +2946,8 @@ blockoverride "link_own" {
 				te_pa_ma_roster_panel = {}
 				### Phase 1's container host: the container actors' section, shown only while one exists.
 				te_pa_ca_roster_panel = {}
+				### Regional Blocs slice b: the Regional Diversity card, shown once the country reads the figure.
+				te_rb_div_card = {}
 				te_pa_roster_panel = {}
 				te_pa_politics_panel = {}
 				te_pa_abroad_panel = {}
@@ -2977,6 +2979,8 @@ blockoverride "link_own" {
 			### Phase 1's container host: the container actors' section under
 			### it, shown only while one exists.
 			te_pa_ca_roster_panel = {}
+			### Regional Blocs slice b: the Regional Diversity card.
+			te_rb_div_card = {}
 		}
 
 		blockoverride "column_2" {

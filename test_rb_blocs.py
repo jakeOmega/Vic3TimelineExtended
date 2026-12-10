@@ -88,7 +88,7 @@ class EntryTest(unittest.TestCase):
             step = do or call
             if not order or order[-1] != step:
                 order.append(step)
-        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_repin", "te_rb_means", "te_rb_floor",
+        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor",
                                  "te_rb_cap_trim", "te_rb_means", "te_rb_anchor_rings", "te_rb_displace_check",
                                  "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_anchor_check",
                                  "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_store",
@@ -112,7 +112,8 @@ class SlotTest(unittest.TestCase):
 
 
 class IdentityTest(unittest.TestCase):
-    ALLOWED = {"te_rb_profile_culture", "te_rb_culture_at", "te_rb_aff_culture", "te_rb_self_checks"}
+    ALLOWED = {"te_rb_profile_culture", "te_rb_culture_at", "te_rb_aff_culture", "te_rb_self_checks",
+               "te_rb_div_culture"}  # slice b: the primary cultures' share, a generic match
     READS = re.compile(r"\b(culture_percent_state|\w*_scope_culture|has_culture\w*|\w*religion\w*|"
                        r"culture\s*=\s*cu:|cu:\w+|rel:\w+)\b")
 

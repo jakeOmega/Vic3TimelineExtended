@@ -8890,3 +8890,24 @@ fossil_fuel_tariffs_modifier = {
 	country_oil_export_tariffs_rate_add = 0.10
 	country_authority_cost_add = 100
 }
+
+# Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
+# its one refresh site with the multiplier. The unitary drag (country, te_rb_drag_refresh, x te_rb_drag 0-1): a
+# one-size-fits-all administration over regions unlike each other.
+te_rb_unitary_drag = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_bureaucracy_mult = -0.10
+	political_movement_radicalism_add = 0.10
+}
+# An outlier state (te_rb_state_pulse, x its divergence x its owner's drag): ruled by rules made for another region.
+te_rb_outlier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.20
+	state_bureaucracy_population_base_cost_factor_mult = 0.20
+}
+# A member of a bloc that cooperates under Federal System or Devolution (te_rb_state_pulse, x the bloc's cooperation).
+te_rb_member_relief = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_tax_capacity_mult = 0.10
+}
+

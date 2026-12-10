@@ -1,0 +1,51 @@
+﻿### Regional Blocs, slice b (private_actors.md § Regional Blocs): the Regional Diversity card, a Country the
+### datacontext. Mounted on the Private Actors tab under Other Actors, and built as its own type so the National
+### Politics tab can take it as it stands (the plan's Decisions). Every figure is the country's stored one
+### (te_rb_div_store yearly, te_rb_drag_refresh monthly) or the law's factor.
+
+types te_rb_types
+{
+	type te_rb_div_card = flowcontainer {
+		visible = "[Country.MakeScope.Var('te_rb_div').IsSet]"
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_pa_panel = {
+			te_pa_heading = {
+				blockoverride "heading_text" {
+					text = "te_rb_div_head"
+				}
+				blockoverride "heading_right" {
+					tooltip = "te_rb_div_tt"
+					text = "te_rb_div_score"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+				margin_top = 4
+
+				te_pa_line = {
+					tooltip = "te_rb_div_law_tt"
+					text = "te_rb_div_law"
+				}
+				te_pa_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.Var('te_rb_relief').GetValue, '(CFixedPoint)0' )]"
+					tooltip = "te_rb_div_relief_tt"
+					text = "te_rb_div_relief"
+				}
+				te_pa_line = {
+					tooltip = "te_rb_div_drag_tt"
+					text = "te_rb_div_drag"
+				}
+				te_pa_line = {
+					visible = "[Country.MakeScope.Var('te_rb_dtop1').IsSet]"
+					tooltip = "te_rb_div_top_tt"
+					text = "te_rb_div_top"
+				}
+			}
+		}
+	}
+}

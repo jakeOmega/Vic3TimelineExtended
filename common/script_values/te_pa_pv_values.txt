@@ -477,6 +477,12 @@ te_pa_pv_sum_bur = {
 			add = te_pa_gen_pv_up_bur_value
 		}
 	}
+	# Regional Blocs slice b: the bureaucracy a federal or devolved country's cooperative blocs give back
+	# (te_rb_drag_refresh stores it monthly), netted here so te_pa_pv_bur and te_pa_pv_bur_back keep one refresh site.
+	if = {
+		limit = { has_variable = te_rb_giveback }
+		subtract = var:te_rb_giveback
+	}
 }
 # Country scope, te_pa_pv_refresh_now (te_pa_pv_s_bur set). The bureaucracy the grants give back on the net, where they
 # give back more than they take (Regulatory Self-Governance): te_pa_pv_bur_back's multiplier, 0 or more.

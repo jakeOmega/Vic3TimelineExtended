@@ -3058,6 +3058,8 @@ law_feudal_contracts = {
 		state_incorporation_speed_mult = -0.25
 		country_authority_cost_add = 100
 		country_legislative_override_capacity_add = -3
+		# Regional Blocs slice b, display only (te_rb_display_types.txt)
+		country_te_rb_diversity_weight_mult = 1
 	}
 
 	ai_enact_weight_modifier = {
@@ -3079,6 +3081,8 @@ law_unitary_state = {
 		state_incorporation_speed_mult = 0.2
 		country_legislative_override_capacity_add = 1
 		country_colonial_garrison_effectiveness_add = 0.1
+		# Regional Blocs slice b, display only (te_rb_display_types.txt)
+		country_te_rb_diversity_weight_mult = 1
 	}
 
 	ai_enact_weight_modifier = {
@@ -3103,6 +3107,9 @@ law_federal_system = {
 		state_decree_cost_mult = -0.25
 		country_legislative_override_capacity_add = -1
 		country_colonial_stability_drift_add = 0.1
+		# Regional Blocs slice b, display only (te_rb_display_types.txt)
+		country_te_rb_diversity_weight_mult = 0.5
+		country_te_rb_bloc_relief_max_mult = 0.8
 	}
 
 	ai_enact_weight_modifier = {
@@ -3131,6 +3138,9 @@ law_devolution = {
 		country_legislative_override_capacity_add = -2
 		country_colonial_stability_drift_add = 0.25
 		country_colonial_garrison_effectiveness_add = -0.25
+		# Regional Blocs slice b, display only (te_rb_display_types.txt)
+		country_te_rb_diversity_weight_mult = 0.35
+		country_te_rb_bloc_relief_max_mult = 0.8
 	}
 
 	ai_enact_weight_modifier = {

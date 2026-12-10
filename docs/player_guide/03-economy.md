@@ -1857,7 +1857,21 @@ than across the country. Under What Holds It Together it gives the bloc's
 next-best bloc), its defining traits, such as Agrarian or Industrial, and its
 **swing states**, the members nearest to leaving at the next yearly count. A
 state's hover in the list says what draws it to the bloc and to its next best.
-For now blocs only form and show; they have no effects yet.
+**Regional Diversity.** Every country with four incorporated states or more
+reads, once a year, how much its states differ from one another: in farming,
+industry, towns and slaves, and where a state's people are mostly not of the
+country's primary cultures. The score runs from 0 to 100 and shows on the
+Private Actors tab, with the states most unlike the rest. A country bears it as
+a **drag**: at a full drag bureaucracy falls by 10% and movements grow 10% more
+radical, and each outlying state, one that differs from the rest by a quarter
+or more, collects up to 20% less tax and costs up to 20% more bureaucracy to
+run. Unitary State and Traditional Vassalage bear all of the score, Federal
+System half and Devolved Administration 35%. Under those two, each regional
+bloc relieves the drag by its share of the country and how far it cooperates:
+a bloc cooperates while you do not restrain it, its Standing is 50 or more and
+its Grievance is under 2, and the relief reaches at most 80%. A bloc that
+cooperates at least halfway also runs part of the administration, giving back
+bureaucracy, and its states collect up to 10% more tax.
 
 ## Tariffs for all goods at once
 

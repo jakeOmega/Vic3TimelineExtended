@@ -79,6 +79,51 @@ te_rb_swing_margin = 10
 # a profile share is a defining trait where the bloc's mean departs this many spreads from the nation's
 te_rb_trait_min = 0.5
 
+# a country with this many incorporated states reads its Regional Diversity, blocs or not
+te_rb_div_min_states = 4
+
+# a state whose four shares differ from the nation's by this much in sum is a full profile outlier
+te_rb_div_prof_full = 0.4
+
+# the profile's part of a state's divergence
+te_rb_div_prof_w = 0.6
+
+# the part of a state's divergence where its primary cultures are under half its people
+te_rb_div_cult_w = 0.4
+
+# a state this divergent bears the outlier modifier
+te_rb_outlier_min = 0.25
+
+# the drag's factor under Unitary State
+te_rb_law_unitary = 1
+
+# under Federal System
+te_rb_law_federal = 0.5
+
+# under Devolution
+te_rb_law_devolution = 0.35
+
+# under Feudal Contracts: the full drag and no relief (owner, 2026-12-10)
+te_rb_law_feudal = 1
+
+# the most a federal or devolved country's cooperative blocs relieve of the drag
+te_rb_relief_max = 0.8
+
+# a bloc's cooperation from a posture other than Restrained
+te_rb_coop_post = 0.4
+
+# from Standing of 50 or more
+te_rb_coop_stand = 0.3
+
+# from Grievance under 2
+te_rb_coop_griev = 0.3
+
+# a bloc this cooperative gives bureaucracy back and relieves its states' taxes
+te_rb_coop_giveback = 0.5
+
+# the share of an institution level's bureaucracy a fully cooperative bloc gives back
+te_rb_giveback_share = 0.15
+
 # a bloc under this share of its country's weight (or holding one state) is under the floor
 te_rb_floor = 0.06
 
